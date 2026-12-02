@@ -3,9 +3,10 @@ import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from exit_witness import Analysis, read_cfg
+from exit_witness import Analysis, all_paths_hit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +64,7 @@ class OracleTests(unittest.TestCase):
                     if w["kind"] == "hit":
                         path = w["path"]
                         self.assertEqual(path[-1], t)
+                        self.assertEqual(len(path) - 1, w["worst_case_edges"])
                         self.assertEqual(w["worst_case_edges"], max(p.index(t) for p in paths[c]))
                     elif w["kind"] == "exit":
                         path = w["path"]
@@ -83,6 +85,16 @@ class CliTests(unittest.TestCase):
     def cli(self, *args, raw=None):
         return subprocess.run([sys.executable, str(ROOT / "exit_witness.py"), *args],
                               input=raw, text=True, capture_output=True, cwd=ROOT)
+
+    def test_only_requested_target_computed(self):
+        data = json.loads((ROOT / "examples" / "split-length.json").read_text())
+        with patch("exit_witness.all_paths_hit", wraps=all_paths_hit) as compute:
+            result = Analysis(data["entry"], data["blocks"]).explain("c", "t")
+        self.assertEqual(compute.call_count, 1)
+        self.assertEqual(compute.call_args.args[-1], ["t"])
+        hit = next(row["witness"] for row in result["successors"] if row["forces_target"])
+        self.assertEqual(hit, {"kind": "hit", "path": ["s", "first", "second", "t"],
+                               "worst_case_edges": 3})
 
     def test_examples_roundtrip(self):
         for args, expected in [(["report", "examples/cleanup.json"], "report.json"),

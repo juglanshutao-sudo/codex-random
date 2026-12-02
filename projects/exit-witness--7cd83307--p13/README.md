@@ -34,3 +34,27 @@ python3 -m unittest discover -s tests -v
 ```
 
 独立小图 oracle 遍历三个命名节点的全部 512 种有向图（允许自环），枚举终止和首次重复路径，核对必经关系、父节点、控制依赖、最大步数和每条见证边。格式、入口和导出的回读另有 CLI 测试。[来源与比较](research.md) · [迭代证据](iterations.md)
+
+单次 explain 仅计算一个目标的 rank。每个肯定见证都给出恰好达到 worst_case_edges 的首次命中路径。[长短路径示例](examples/split-length.json) 在 s 可一步直达 t，但其最长首次命中路径为 s → first → second → t。运行 `python3 exit_witness.py explain examples/split-length.json c t` 可查看。单目标传播耗时 O(V+E)，每个需要展示的后继另需最多 O(V+E) 构造路径，见证可能共享部分路径。使用 `python3 evidence/measure_query.py exit_witness.py` 可重测运行时间及内存。
+
+## 从编译器生成的图追查一次清零操作
+
+[轮询函数](examples/poll.c) 在 mode > 0 时等待硬件寄存器变为非零，再将其清零。GCC 14.2.0 在基本块 bb6 中实现轮询，在 bb7 清零。[已导出的图](examples/poll-gcc.json) 可在只有 Python 的机器上使用。
+
+```sh
+python3 exit_witness.py explain examples/poll-gcc.json bb4 bb7
+```
+
+从 bb4 选 bb7，清零块已经到达；选 bb5，则存在 bb5 → bb6 → bb6 → … 的执行。任意从 bb4 退出的路径都经过 bb7，但硬件一直没有就绪时可无限避开它。[查询结果](evidence/why-poll.json)
+
+对自己的函数，使用 GCC 的 GIMPLE CFG 图和 Graphviz 导出 JSON。下面的命令也可复现示例。需要 GCC 和支持 dot_json 的 Graphviz，编译生成的文件都在临时目录。
+
+```sh
+d=$(mktemp -d)
+gcc -O0 -fdump-tree-cfg-graph="$d/poll.cfg" -c examples/poll.c -o "$d/poll.o"
+dot -Tdot_json "$d/poll.cfg.dot" > "$d/poll.dot.json"
+python3 gcc_cfg.py "$d/poll.dot.json" poll_register > "$d/graph.json"
+python3 exit_witness.py report "$d/graph.json"
+```
+
+转换器按函数 cluster 分离块，保留 GCC 的 ENTRY 和 EXIT 伪块，忽略布局用不可见边以及 GCC 14.2 标为 fake 的边，保留真实回边。平行边按目的块合并。这里的 EXIT 表示离开所分析的函数。遇到不同的边样式将报错。支持范围是已验证的 GCC GIMPLE 导出样式，块号及控制流形状取决于编译器与优化选项。测试在存在 gcc 与 dot 时实际编译双函数输入，再对照 GCC 文本转储的后继表逐边检查。

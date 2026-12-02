@@ -1,0 +1,33 @@
+{
+  "controller": "c",
+  "target": "t",
+  "dependent": true,
+  "successors": [
+    {
+      "successor": "avoid",
+      "forces_target": false,
+      "witness": {
+        "kind": "lasso",
+        "stem": [],
+        "cycle": [
+          "avoid",
+          "avoid"
+        ]
+      }
+    },
+    {
+      "successor": "s",
+      "forces_target": true,
+      "witness": {
+        "kind": "hit",
+        "path": [
+          "s",
+          "first",
+          "second",
+          "t"
+        ],
+        "worst_case_edges": 3
+      }
+    }
+  ]
+}

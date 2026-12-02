@@ -59,24 +59,6 @@ def all_paths_hit(graph, predecessors, targets):
     return rank
 
 
-def shortest_path(graph, start, predicate):
-    parents = {start: None}
-    queue = deque([start])
-    while queue:
-        node = queue.popleft()
-        if predicate(node):
-            path = []
-            while node is not None:
-                path.append(node)
-                node = parents[node]
-            return path[::-1]
-        for child in graph[node]:
-            if child not in parents:
-                parents[child] = node
-                queue.append(child)
-    raise RuntimeError("missing promised path")
-
-
 class Analysis:
     def __init__(self, entry, blocks):
         self.entry = entry
@@ -84,43 +66,44 @@ class Analysis:
         self.ignored = sorted(set(blocks) - live)
         self.graph = {n: blocks[n] for n in sorted(live)}
         self.exits = [n for n in self.graph if not self.graph[n]]
-        pred = {n: [] for n in self.graph}
+        self.predecessors = {n: [] for n in self.graph}
         for n, children in self.graph.items():
             for c in children:
-                pred[c].append(n)
-        self.can_exit = reach(pred, self.exits)
-        self.must_exit = set(all_paths_hit(self.graph, pred, self.exits))
-        self.ranks = {t: all_paths_hit(self.graph, pred, [t]) for t in self.graph}
-        # In a CFG with one synthetic exit, delete t and see who still reaches a real exit.
-        self.finite = {n: [] for n in sorted(self.can_exit)}
-        for target in sorted(self.can_exit):
-            avoids = reach(pred, self.exits, forbidden=target)
-            for n in self.can_exit - avoids:
-                self.finite[n].append(target)
+                self.predecessors[c].append(n)
 
-    def dependent_rows(self):
+    def dependent_rows(self, target_ranks):
         for controller, children in self.graph.items():
             if len(children) < 2:
                 continue
-            for target, ranks in self.ranks.items():
+            for target, ranks in target_ranks.items():
                 force = [c for c in children if c in ranks]
                 if force and len(force) < len(children):
                     yield dict(controller=controller, target=target, forcing=force,
                                allowing_avoidance=[c for c in children if c not in ranks])
 
     def report(self):
+        can_exit = reach(self.predecessors, self.exits)
+        must_exit = set(all_paths_hit(self.graph, self.predecessors, self.exits))
+        target_ranks = {t: all_paths_hit(self.graph, self.predecessors, [t]) for t in self.graph}
+        # In a CFG with one synthetic exit, delete t and see who still reaches a real exit.
+        finite = {n: [] for n in sorted(can_exit)}
+        for target in sorted(can_exit):
+            avoids = reach(self.predecessors, self.exits, forbidden=target)
+            for n in can_exit - avoids:
+                finite[n].append(target)
+
         # Strict postdominators form an ancestor chain on the exit-reaching subgraph.
         parents = {n: max((t for t in targets if t != n),
-                          key=lambda t: len(self.finite[t]), default=None)
-                   for n, targets in self.finite.items()}
+                          key=lambda t: len(finite[t]), default=None)
+                   for n, targets in finite.items()}
         return dict(entry=self.entry, unreachable=self.ignored, exits=self.exits,
-                    termination={n: ("always_exits" if n in self.must_exit else
-                                     "may_exit_or_diverge" if n in self.can_exit else "never_exits")
+                    termination={n: ("always_exits" if n in must_exit else
+                                     "may_exit_or_diverge" if n in can_exit else "never_exits")
                                  for n in self.graph},
-                    exit_postdominators=self.finite, exit_forest_parent=parents,
-                    maximal_postdominators={n: [t for t, r in self.ranks.items() if n in r]
+                    exit_postdominators=finite, exit_forest_parent=parents,
+                    maximal_postdominators={n: [t for t, r in target_ranks.items() if n in r]
                                             for n in self.graph},
-                    control_dependence=list(self.dependent_rows()))
+                    control_dependence=list(self.dependent_rows(target_ranks)))
 
     def avoid(self, start, ranks):
         path = []
@@ -138,12 +121,16 @@ class Analysis:
     def explain(self, controller, target):
         if controller not in self.graph or target not in self.graph:
             raise ValueError("explanation requires two reachable, declared blocks")
-        ranks = self.ranks[target]
+        ranks = all_paths_hit(self.graph, self.predecessors, [target])
         outcomes = []
         for c in self.graph[controller]:
             if c in ranks:
-                witness = dict(kind="hit", path=shortest_path(self.graph, c, lambda n: n == target),
-                               worst_case_edges=ranks[c])
+                path = [c]
+                while path[-1] != target:
+                    node = path[-1]
+                    path.append(next(child for child in self.graph[node]
+                                     if ranks[child] == ranks[node] - 1))
+                witness = dict(kind="hit", path=path, worst_case_edges=ranks[c])
             else:
                 witness = self.avoid(c, ranks)
             outcomes.append(dict(successor=c, forces_target=c in ranks, witness=witness))

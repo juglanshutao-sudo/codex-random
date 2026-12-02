@@ -1,12 +1,28 @@
 {
   "id": "20261201-7cd83307-P13",
-  "status": "ready_for_review",
-  "version": "V1",
+  "status": "ready_for_independent_retest",
+  "version": "V3",
   "title": "Exit Witness",
   "category": "G",
   "summary": "Find branch outcomes that force execution, including paths which loop forever.",
   "mechanism": "Exit-normalized postdominance forest and all-maximal-path backward propagation with edge-checked lasso and finite witnesses.",
   "entrypoint": "python3 exit_witness.py explain examples/cleanup.json dispatch cleanup",
-  "evidence": ["evidence/report.json", "evidence/why-cleanup.json", "evidence/v0.txt", "tests/test_analysis.py", "iterations.md"],
-  "reviews": []
+  "evidence": [
+    "evidence/report.json",
+    "evidence/why-cleanup.json",
+    "evidence/v0.txt",
+    "tests/test_analysis.py",
+    "iterations.md",
+    "evidence/why-longest.json",
+    "evidence/query-v1.csv",
+    "evidence/query-v2.csv",
+    "evidence/v2-sha256.txt",
+    "examples/poll.c",
+    "examples/poll-gcc.json",
+    "evidence/why-poll.json",
+    "tests/test_gcc.py"
+  ],
+  "reviews": [
+    "reviews/p04-v1.md"
+  ]
 }
