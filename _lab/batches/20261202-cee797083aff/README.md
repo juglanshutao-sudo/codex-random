@@ -15,3 +15,7 @@
 最终的 16 份登记和 16 份题目事件已从远端回读，目录树无差异。成功事务基线为 `c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38`，接纳提交为 `020f59118c867ff2003fb1f02f0c60a91e8e9dd3`，序号 1630–1645。上一次推送因另一组先登记被拒，本次重新读取最新记录、比较机制并分配序号。洗牌投影、行列式估计、自组织列表和生态推断界为探索项。年轮、棋谱、探空和 EBSD 四项以实测输入和工作流文件作为需求依据。候选池保留字串竞赛、中断面法、双耳交错和棒槌蕾丝与同期项目的碰撞记录。
 
 [候选池与来源](selection.json) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/020f59118c867ff2003fb1f02f0c60a91e8e9dd3/registry/20261202-cee797083aff)
+
+[浏览本批作品与运行入口](gallery.md)。展示由项目规范元数据派生，可运行 `python gallery.py --check` 核对。
+
+[项目负责人任务范围](owner-scope.txt) · [独立评审范围](review-scope.txt)
