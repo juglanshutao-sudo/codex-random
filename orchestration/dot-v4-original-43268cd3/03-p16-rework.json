@@ -1,0 +1,8 @@
+{
+ "task_id":"43268cd3-r1-P16-rework","revision":1,"mode":"deepen_existing","batch_id":"20261201-43268cd3","project_id":"20261201-43268cd3-P16","predecessor":"43268cd3-r1-P16-audit","parent":"dot-v4-original-owner-fanout","baseline":"dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+ "owner":"/root/p16","mapping":"原批次主会话可访问，其下 P16 原研发任务身份见 V3 派单、终审以及规范 project.json。本次采用定向 followup；成功投递与接收分别登记。",
+ "scope":"单写 wick-press--4326--p16 的功能、回归测试与使用说明。共享 Git 由本批主会话操作。原登记、其他项目、全局索引不可改。",
+ "problem":"新独审 Chromium 两次：本局 #42 已提交1122、草稿56，导入 #1729 四幕场记看至第一幕并 Esc 后，只能回看 #42，原导入及进度必须重新选文件。其次键盘激活下一幕后焦点落 BODY，再按 Enter 不翻页。",
+ "acceptance":["同次使用中两类回放明确可选；切换、关闭再打开导入的回放回到已读幕，原局草稿及回合数保持。无效导入保留上一份有效回放，替换有效新文件行为清楚。","真实 Chromium 键盘前进与后退至少各两幕；触发控件或边界另一可用控件合理持焦。独立核实移动布局及原导出、反事实预演兼容。"],
+ "reviewer":"v4_wick_audit（未参与实现）","dispatch":"待投递","development":"两项已在基线复现","review":"需改进","save":"V3 在 main；新工作未保存"
+}
