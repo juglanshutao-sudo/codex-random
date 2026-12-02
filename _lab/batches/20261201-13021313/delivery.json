@@ -162,12 +162,15 @@
       "title": "黄铜信使",
       "category": "B",
       "owner": "/root/p09",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "8bccd76c8a3a58e0c40e5d838e4d855f23f9fd35",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "9a01faaca24ec25f3d1249b04b01c25c732fc5ed",
+      "source_commit": "9a01faaca24ec25f3d1249b04b01c25c732fc5ed",
+      "evidence": "evidence/strategy.csv"
     },
     "P10": {
       "directory": "umbra-film--13021313--p10",
