@@ -1,0 +1,418 @@
+{
+  "format": "roadiri/1",
+  "config": {
+    "distance_unit": "m",
+    "elevation_unit": "mm",
+    "sample_step_m": 0.25,
+    "segment_edges_m": [
+      0.0,
+      40.0,
+      73.5,
+      100.0,
+      120.0
+    ],
+    "window_m": 7.62,
+    "window_step_m": 0.25,
+    "exclusions_m": [
+      [
+        56.0,
+        58.5
+      ]
+    ],
+    "stations": [
+      {
+        "branch": "主线",
+        "at_m": 0.0,
+        "station_m": 12000.0,
+        "direction": 1.0
+      },
+      {
+        "branch": "短链后",
+        "at_m": 60.0,
+        "station_m": 12030.0,
+        "direction": 1.0
+      },
+      {
+        "branch": "反向支线",
+        "at_m": 96.0,
+        "station_m": 8075.0,
+        "direction": -1.0
+      }
+    ],
+    "init_m": 11.0
+  },
+  "model": {
+    "speed_km_h": 80,
+    "tire_stiffness_per_s2": 653,
+    "suspension_stiffness_per_s2": 63.3,
+    "damping_per_s": 6,
+    "mass_ratio": 0.15,
+    "forward_slope_steps": 1,
+    "speed_m_s": 22.22222222222222,
+    "estimator": "Sayers endpoint relative slope × interval length"
+  },
+  "sources": [
+    {
+      "id": "F1",
+      "file": "survey-a.csv"
+    },
+    {
+      "id": "F2",
+      "file": "survey-b.csv"
+    }
+  ],
+  "duplicate_endpoints": [
+    {
+      "retained": "F1:178",
+      "also_in": "F2:2"
+    }
+  ],
+  "sample_count": 466,
+  "runs": [
+    {
+      "side": "left",
+      "from_m": 0.0,
+      "to_m": 88.0,
+      "initialization": "applied",
+      "raw_bracket": [
+        "F1:2",
+        "F2:178"
+      ]
+    },
+    {
+      "side": "left",
+      "from_m": 92.0,
+      "to_m": 120.0,
+      "initialization": "applied",
+      "raw_bracket": [
+        "F2:179",
+        "F2:291"
+      ]
+    },
+    {
+      "side": "right",
+      "from_m": 0.0,
+      "to_m": 30.75,
+      "initialization": "applied",
+      "raw_bracket": [
+        "F1:2",
+        "F1:125"
+      ]
+    },
+    {
+      "side": "right",
+      "from_m": 35.25,
+      "to_m": 88.0,
+      "initialization": "applied",
+      "raw_bracket": [
+        "F1:143",
+        "F2:178"
+      ]
+    },
+    {
+      "side": "right",
+      "from_m": 92.0,
+      "to_m": 120.0,
+      "initialization": "applied",
+      "raw_bracket": [
+        "F2:179",
+        "F2:291"
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "side": "left",
+      "from_m": 88.0,
+      "to_m": 92.0,
+      "reason": "acquisition_gap",
+      "raw_bracket": [
+        "F2:178",
+        "F2:179"
+      ]
+    },
+    {
+      "side": "right",
+      "from_m": 30.75,
+      "to_m": 35.25,
+      "reason": "missing_endpoint",
+      "raw_bracket": [
+        "F1:125",
+        "F1:143"
+      ]
+    },
+    {
+      "side": "right",
+      "from_m": 88.0,
+      "to_m": 92.0,
+      "reason": "acquisition_gap",
+      "raw_bracket": [
+        "F2:178",
+        "F2:179"
+      ]
+    }
+  ],
+  "overall": {
+    "from_m": 0.0,
+    "to_m": 120.0,
+    "raw_bracket": [
+      "F1:2",
+      "F2:291"
+    ],
+    "station_spans": [
+      {
+        "from_m": 0.0,
+        "to_m": 60.0,
+        "branch": "主线",
+        "station_from_m": 12000.0,
+        "station_to_m": 12060.0
+      },
+      {
+        "from_m": 60.0,
+        "to_m": 96.0,
+        "branch": "短链后",
+        "station_from_m": 12030.0,
+        "station_to_m": 12066.0
+      },
+      {
+        "from_m": 96.0,
+        "to_m": 120.0,
+        "branch": "反向支线",
+        "station_from_m": 8075.0,
+        "station_to_m": 8051.0
+      }
+    ],
+    "eligible_m": 117.5,
+    "left": {
+      "covered_m": 113.5,
+      "suspension_travel_m": 0.3498752508010383,
+      "iri_m_per_km": 3.082601328643509
+    },
+    "right": {
+      "covered_m": 109.0,
+      "suspension_travel_m": 0.3052068806044138,
+      "iri_m_per_km": 2.800063124811136
+    },
+    "paired": {
+      "covered_m": 109.0,
+      "suspension_travel_m": 0.3214439775010202,
+      "iri_m_per_km": 2.9490273165231216
+    }
+  },
+  "sections": [
+    {
+      "from_m": 0.0,
+      "to_m": 40.0,
+      "raw_bracket": [
+        "F1:2",
+        "F1:162"
+      ],
+      "station_spans": [
+        {
+          "from_m": 0.0,
+          "to_m": 40.0,
+          "branch": "主线",
+          "station_from_m": 12000.0,
+          "station_to_m": 12040.0
+        }
+      ],
+      "eligible_m": 40.0,
+      "left": {
+        "covered_m": 40.0,
+        "suspension_travel_m": 0.09771961371065209,
+        "iri_m_per_km": 2.442990342766302
+      },
+      "right": {
+        "covered_m": 35.5,
+        "suspension_travel_m": 0.0849239726042027,
+        "iri_m_per_km": 2.392224580400076
+      },
+      "paired": {
+        "covered_m": 35.5,
+        "suspension_travel_m": 0.08522470495572174,
+        "iri_m_per_km": 2.4006959142456825
+      }
+    },
+    {
+      "from_m": 40.0,
+      "to_m": 73.5,
+      "raw_bracket": [
+        "F1:162",
+        "F2:120"
+      ],
+      "station_spans": [
+        {
+          "from_m": 40.0,
+          "to_m": 60.0,
+          "branch": "主线",
+          "station_from_m": 12040.0,
+          "station_to_m": 12060.0
+        },
+        {
+          "from_m": 60.0,
+          "to_m": 73.5,
+          "branch": "短链后",
+          "station_from_m": 12030.0,
+          "station_to_m": 12043.5
+        }
+      ],
+      "eligible_m": 31.0,
+      "left": {
+        "covered_m": 31.0,
+        "suspension_travel_m": 0.14833221559938747,
+        "iri_m_per_km": 4.784910180625402
+      },
+      "right": {
+        "covered_m": 31.0,
+        "suspension_travel_m": 0.11790225050514064,
+        "iri_m_per_km": 3.8032984033916337
+      },
+      "paired": {
+        "covered_m": 31.0,
+        "suspension_travel_m": 0.1331172330522642,
+        "iri_m_per_km": 4.294104292008522
+      }
+    },
+    {
+      "from_m": 73.5,
+      "to_m": 100.0,
+      "raw_bracket": [
+        "F2:120",
+        "F2:211"
+      ],
+      "station_spans": [
+        {
+          "from_m": 73.5,
+          "to_m": 96.0,
+          "branch": "短链后",
+          "station_from_m": 12043.5,
+          "station_to_m": 12066.0
+        },
+        {
+          "from_m": 96.0,
+          "to_m": 100.0,
+          "branch": "反向支线",
+          "station_from_m": 8075.0,
+          "station_to_m": 8071.0
+        }
+      ],
+      "eligible_m": 26.5,
+      "left": {
+        "covered_m": 22.5,
+        "suspension_travel_m": 0.052950021400662184,
+        "iri_m_per_km": 2.3533342844738745
+      },
+      "right": {
+        "covered_m": 22.5,
+        "suspension_travel_m": 0.051507257404733886,
+        "iri_m_per_km": 2.2892114402103947
+      },
+      "paired": {
+        "covered_m": 22.5,
+        "suspension_travel_m": 0.0522286394026977,
+        "iri_m_per_km": 2.32127286234212
+      }
+    },
+    {
+      "from_m": 100.0,
+      "to_m": 120.0,
+      "raw_bracket": [
+        "F2:211",
+        "F2:291"
+      ],
+      "station_spans": [
+        {
+          "from_m": 100.0,
+          "to_m": 120.0,
+          "branch": "反向支线",
+          "station_from_m": 8071.0,
+          "station_to_m": 8051.0
+        }
+      ],
+      "eligible_m": 20.0,
+      "left": {
+        "covered_m": 20.0,
+        "suspension_travel_m": 0.050873400090336585,
+        "iri_m_per_km": 2.5436700045168292
+      },
+      "right": {
+        "covered_m": 20.0,
+        "suspension_travel_m": 0.050873400090336585,
+        "iri_m_per_km": 2.5436700045168292
+      },
+      "paired": {
+        "covered_m": 20.0,
+        "suspension_travel_m": 0.050873400090336585,
+        "iri_m_per_km": 2.5436700045168292
+      }
+    }
+  ],
+  "short_windows": {
+    "grid_starts": 450,
+    "width_m": 7.62,
+    "step_m": 0.25,
+    "left": {
+      "complete_windows": 364,
+      "peak": {
+        "from_m": 63.75,
+        "to_m": 71.37,
+        "raw_bracket": [
+          "F2:81",
+          "F2:112"
+        ],
+        "station_spans": [
+          {
+            "from_m": 63.75,
+            "to_m": 71.37,
+            "branch": "短链后",
+            "station_from_m": 12033.75,
+            "station_to_m": 12041.37
+          }
+        ],
+        "iri_m_per_km": 11.95781054057457
+      }
+    },
+    "right": {
+      "complete_windows": 316,
+      "peak": {
+        "from_m": 63.5,
+        "to_m": 71.12,
+        "raw_bracket": [
+          "F2:80",
+          "F2:111"
+        ],
+        "station_spans": [
+          {
+            "from_m": 63.5,
+            "to_m": 71.12,
+            "branch": "短链后",
+            "station_from_m": 12033.5,
+            "station_to_m": 12041.12
+          }
+        ],
+        "iri_m_per_km": 8.711164671625038
+      }
+    },
+    "paired": {
+      "complete_windows": 316,
+      "peak": {
+        "from_m": 63.5,
+        "to_m": 71.12,
+        "raw_bracket": [
+          "F2:80",
+          "F2:111"
+        ],
+        "station_spans": [
+          {
+            "from_m": 63.5,
+            "to_m": 71.12,
+            "branch": "短链后",
+            "station_from_m": 12033.5,
+            "station_to_m": 12041.12
+          }
+        ],
+        "iri_m_per_km": 10.318502327187304
+      }
+    }
+  }
+}
