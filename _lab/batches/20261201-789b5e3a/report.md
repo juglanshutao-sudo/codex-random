@@ -2,6 +2,10 @@
 
 优先体验 [齿条对弈](../../../rack-and-reckon--789b--p09/)的同一局面不同落法，再看[纸栅动画的滑膜预演](../../../slit-album--789b--p14/evidence/v1/proof/cycle.gif)。想核对一个研究结论，可以从[捕获重捕实验](../../../overlap-census--789b--p03/)开始。同质总体上有效的区间，在两次捕获偏好相同时也可能覆盖不足。
 
+16 项均已合入默认分支。推送后重新获取远端，逐项比对项目目录树、元数据摘要、演示、复验与总索引，并核对共同登记的最终状态。
+
+[默认分支合入提交](https://github.com/juglanshutao-sudo/codex-random/commit/0a24292ca9f3c731763dcfc75a7d239778eba546) · [共同登记结案提交](https://github.com/juglanshutao-sudo/codex-random/commit/ab15bddf7c963277fa7493402efcabbcf667a076) · [16 项干净归档复跑与原始输出](verification.md)
+
 ## 选题与团队
 
 - 每个槽位有一位实际派发的负责人，身份从 /root/p01 到 /root/p16。主智能体负责共享登记、部分修订、冻结源码、从干净归档复跑及远端集成。宿主上限为主智能体加六名子智能体，开发、返修和独立审查随名额分波执行。下表的审查链接列出具体人、版本、原始问题和复验结果。
@@ -37,7 +41,7 @@
 
 已取得项目清单 16/16。清单标记已交付且项目目录与默认分支一致 16/16。
 
-[选题登记快照](https://github.com/juglanshutao-sudo/codex-random/tree/4f5fe7b5980a87d1f59919922bdfd94c180a3a0c/registry/20261201-789b5e3a) · [本批作品与运行方式](gallery.md)
+[选题登记快照](https://github.com/juglanshutao-sudo/codex-random/tree/ab15bddf7c963277fa7493402efcabbcf667a076/registry/20261201-789b5e3a) · [本批作品与运行方式](gallery.md)
 
 | 槽位 | 项目 | 类别 | 核心机制 | 状态 | 负责人 | 保存位置 | 演示与核验 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
