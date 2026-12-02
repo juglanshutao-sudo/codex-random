@@ -1,0 +1,16 @@
+The Last Ferry / Dress 02 [1c93b21c924d] · 12 calls · 3 dressers minimum
+→ The Last Ferry / Dress 03 · passage closed [163559a28318] · 12 calls · 4 dressers minimum
+Changed venue field: revision
+Changed venue field: links
+T06 · changed carry_path, carry_walk
+Q03#1: T01 → T03, arrival {'path': ['Port wing', 'Starboard wing'], 'walk': 10, 'slack': 0} → {'path': ['Starboard wing'], 'walk': 0, 'slack': 8}
+Q03#2: T02 → T04, arrival {'path': ['Port wing', 'Starboard wing'], 'walk': 10, 'slack': 0} → None
+Q04#1: T03 → T01, arrival {'path': ['Starboard wing'], 'walk': 0, 'slack': 128} → {'path': ['Port wing', 'Crossover', 'Starboard wing'], 'walk': 35, 'slack': 95}
+Q05#1: T01 → T02, arrival {'path': ['Starboard wing', 'Port wing'], 'walk': 16, 'slack': 109} → {'path': ['Port wing'], 'walk': 0, 'slack': 160}
+Q07#1: T03 → T04, arrival {'path': ['Starboard wing'], 'walk': 0, 'slack': 187} → {'path': ['Starboard wing'], 'walk': 0, 'slack': 305}
+Q08#1: T01 → T01, arrival {'path': ['Port wing', 'Starboard wing'], 'walk': 10, 'slack': 280} → {'path': ['Starboard wing'], 'walk': 0, 'slack': 317}
+Q09#1: T02 → T02, arrival {'path': ['Starboard wing', 'Port wing'], 'walk': 16, 'slack': 159} → {'path': ['Port wing'], 'walk': 0, 'slack': 290}
+Q10#1: T03 → T03, arrival {'path': ['Starboard wing'], 'walk': 0, 'slack': 340} → {'path': ['Starboard wing'], 'walk': 0, 'slack': 405}
+Q11#1: T01 → T04, arrival {'path': ['Starboard wing'], 'walk': 0, 'slack': 207} → {'path': ['Starboard wing'], 'walk': 0, 'slack': 340}
+Q12#1: T02 → T01, arrival {'path': ['Port wing'], 'walk': 0, 'slack': 205} → {'path': ['Starboard wing', 'Port wing'], 'walk': 16, 'slack': 191}
+T06#1: T02 → T03, arrival {'path': ['Starboard wing', 'Port wing'], 'walk': 16, 'slack': 199} → {'path': ['Starboard wing', 'Port wing'], 'walk': 16, 'slack': 199}

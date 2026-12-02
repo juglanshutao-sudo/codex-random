@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P06",
+  "title": "后台换装工作单",
+  "category": "C",
+  "core_mechanism": "按时钟回放演员穿脱和衣物流转，再将能走到的任务接成路径，用二分图匹配求最少服装工和同等大小的冲突凭证。",
+  "status": "awaiting_independent_review",
+  "version": "V1",
+  "keywords": ["剧场", "服装连续性", "快速换装", "路径覆盖", "工作单"],
+  "run": "python -B wardrobe.py reopen demo/plan.json",
+  "demo": "demo/dresser-sheets.html",
+  "review": "evidence/review.md"
+}
