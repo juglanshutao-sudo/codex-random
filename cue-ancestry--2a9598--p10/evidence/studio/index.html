@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字幕时间谱</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#192f31;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(20px,6vw,76px) 5vw}
+h1{font-size:clamp(34px,5vw,64px);line-height:1.1;letter-spacing:-.04em;margin:.25em 0}
+header{border-top:5px solid #1c7062;padding:16px 0 28px}h2{font-size:18px}a{color:#185f53}
+details{margin:10px 0;background:#fff;border:1px solid #c8d1ca;border-radius:4px}
+summary{cursor:pointer;padding:15px}summary span{white-space:pre-line;font-weight:600}
+code{color:#1c6659;margin-right:14px}small{display:block;margin-left:25px;color:#465b57}
+pre{margin:0;padding:18px;font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf1eb}
+</style><main><header><div>CUE ANCESTRY</div><h1>字幕时间谱</h1><div>studio.ttml · 5 个文本段</div></header>
+<nav><a href="subtitles.vtt" download>下载 WebVTT</a>　<a href="trace.json" download>下载精确时间清单</a></nav>
+<h2>选择字幕，展开时间来源</h2><details id="C0001"><summary><code>C0001</code><span>听到提示音以后，
+请保持安静。</span><small>00:00:10.000 → 00:00:12.002 · 已导出</small></summary><pre>/tt/body[1] [par] begin=00:00:10.000
+  原点 media:0 @ 0s → 开始 10s
+  终点 18s ← children
+
+/tt/body[1]/div[1] #studio [seq] dur=8s timeContainer=seq
+  原点 /tt/body[1]:begin @ 10s → 开始 10s
+  终点 18s ← /tt/body[1]/div[1] (dur→18s)
+
+/tt/body[1]/div[1]/p[1] [par] dur=60f
+  原点 /tt/body[1]/div[1]:begin @ 10s → 开始 10s
+  终点 6001/500s ← /tt/body[1]/div[1]/p[1] (dur→6001/500s)</pre></details><details id="C0002"><summary><code>C0002</code><span>左侧耳机</span><small>00:00:12.502 → 00:00:14.502 · 已导出</small></summary><pre>/tt/body[1] [par] begin=00:00:10.000
+  原点 media:0 @ 0s → 开始 10s
+  终点 18s ← children
+
+/tt/body[1]/div[1] #studio [seq] dur=8s timeContainer=seq
+  原点 /tt/body[1]:begin @ 10s → 开始 10s
+  终点 18s ← /tt/body[1]/div[1] (dur→18s)
+
+/tt/body[1]/div[1]/div[1] #headphones [par] begin=24000t
+  原点 /tt/body[1]/div[1]/p[1]:end @ 6001/500s → 开始 6251/500s
+  终点 7751/500s ← children
+
+/tt/body[1]/div[1]/div[1]/p[1] [par] dur=2s
+  原点 /tt/body[1]/div[1]/div[1]:begin @ 6251/500s → 开始 6251/500s
+  终点 7251/500s ← /tt/body[1]/div[1]/div[1]/p[1] (dur→7251/500s)</pre></details><details id="C0003"><summary><code>C0003</code><span>右侧耳机</span><small>00:00:13.502 → 00:00:15.502 · 已导出</small></summary><pre>/tt/body[1] [par] begin=00:00:10.000
+  原点 media:0 @ 0s → 开始 10s
+  终点 18s ← children
+
+/tt/body[1]/div[1] #studio [seq] dur=8s timeContainer=seq
+  原点 /tt/body[1]:begin @ 10s → 开始 10s
+  终点 18s ← /tt/body[1]/div[1] (dur→18s)
+
+/tt/body[1]/div[1]/div[1] #headphones [par] begin=24000t
+  原点 /tt/body[1]/div[1]/p[1]:end @ 6001/500s → 开始 6251/500s
+  终点 7751/500s ← children
+
+/tt/body[1]/div[1]/div[1]/p[2] [par] begin=1s dur=2s
+  原点 /tt/body[1]/div[1]/div[1]:begin @ 6251/500s → 开始 6751/500s
+  终点 7751/500s ← /tt/body[1]/div[1]/div[1]/p[2] (dur→7751/500s)</pre></details><details id="C0004"><summary><code>C0004</code><span>录音结束。</span><small>00:00:16.002 → 00:00:18.000 · 已导出</small></summary><pre>/tt/body[1] [par] begin=00:00:10.000
+  原点 media:0 @ 0s → 开始 10s
+  终点 18s ← children
+
+/tt/body[1]/div[1] #studio [seq] dur=8s timeContainer=seq
+  原点 /tt/body[1]:begin @ 10s → 开始 10s
+  终点 18s ← /tt/body[1]/div[1] (dur→18s)
+
+/tt/body[1]/div[1]/p[2] [par] begin=500ms dur=4s
+  原点 /tt/body[1]/div[1]/div[1]:end @ 7751/500s → 开始 8001/500s
+  终点 18s ← /tt/body[1]/div[1] (dur→10001/500s)</pre></details><details id="C0005"><summary><code>C0005</code><span>这句在上界之外。</span><small>00:00:18.000 → 00:00:18.000 · 空区间</small></summary><pre>/tt/body[1] [par] begin=00:00:10.000
+  原点 media:0 @ 0s → 开始 10s
+  终点 18s ← children
+
+/tt/body[1]/div[1] #studio [seq] dur=8s timeContainer=seq
+  原点 /tt/body[1]:begin @ 10s → 开始 10s
+  终点 18s ← /tt/body[1]/div[1] (dur→18s)
+
+/tt/body[1]/div[1]/p[3] [par] dur=1s
+  原点 /tt/body[1]/div[1]/p[2]:end @ 18s → 开始 18s
+  终点 18s ← /tt/body[1]/div[1] (dur→19s)</pre></details></main></html>
