@@ -1,0 +1,73 @@
+"""Offline UI run using a temporary localhost server. Optional screenshots go into the specified directory."""
+import argparse
+import json
+import shutil
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--screenshots', type=Path)
+args = parser.parse_args()
+if args.screenshots:
+    args.screenshots.mkdir(parents=True, exist_ok=True)
+
+def snap(page, name):
+    if args.screenshots:
+        page.screenshot(path=str(args.screenshots / (name+'-v1.png')))
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:%d/'%server.server_port
+with TemporaryDirectory() as temp, sync_playwright() as playwright:
+    browser=playwright.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+    p=browser.new_page(viewport={'width':1332,'height':930})
+    errors=[];p.on('pageerror',lambda error:errors.append(str(error)))
+    p.goto(url);p.wait_for_selector('#choices button')
+    snap(p,'desktop')
+    p.get_by_role('button',name='选择 B1',exact=True).click()
+    assert 'R1、B2、R2、B3' in p.locator('#forecast-body').inner_text()
+    snap(p,'preview')
+    p.get_by_role('button',name='确认剪下 B1').click()
+    p.wait_for_function("document.querySelector('#turn').textContent==='红方胜出'")
+    snap(p,'after')
+    p.reload();assert p.locator('#turn').inner_text()=='红方胜出'
+    p.locator('#book').click();assert p.locator('.recordrow').count()==3
+    with p.expect_download() as dl:
+        p.locator('#export').click()
+    download=Path(temp)/'record.json';dl.value.save_as(download)
+    assert json.loads(download.read_text())['moves']==['B1','R3']
+    p.locator('.recordrow').nth(1).click();assert p.locator('#turn').inner_text()=='棋谱回放'
+    p.get_by_role('button',name='上一手').click();assert p.locator('#forecast-body').inner_text()=='初始局面'
+    p.get_by_role('button',name='下一手').click();assert 'R1、B2、R2、B3' in p.locator('#forecast-body').inner_text()
+    p.locator('#action').click();p.locator('#book').click()
+    p.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"unknown"}'})
+    p.wait_for_function("document.querySelector('#load-status').textContent.includes('载入失败')")
+    p.locator('#file').set_input_files(str(root/'evidence/sample-record.json'))
+    p.wait_for_function("document.querySelector('#turn').textContent==='蓝方胜出'")
+    p.locator('#action').click();assert p.locator('#turn').inner_text()=='蓝方落剪'
+    p.locator('#settings').click();p.get_by_label('同机双人').check();p.get_by_label('红先').check();p.locator('#apply').click()
+    assert p.locator('#turn').inner_text()=='红方落剪'
+    p.locator('#diagram [data-edge]').first.focus();p.keyboard.press('Enter')
+    assert p.locator('#action').is_enabled()
+    p.locator('#action').click();p.locator('#restart').click();p.locator('#keep').click()
+    assert '第 2 手' in p.locator('#turn-no').inner_text()
+    p.locator('#atlas button').nth(2).click();p.locator('#agree').click()
+    assert '双锚峡' in p.locator('#level-name').inner_text()
+    p.locator('#how').click();p.keyboard.press('Escape');assert not p.locator('#modal').is_visible()
+    m=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+    m.goto(url);m.wait_for_selector('#choices button');snap(m,'mobile')
+    assert m.evaluate('document.documentElement.scrollWidth')==390
+    m.locator('#choices button').first.tap();assert m.locator('#action').is_enabled()
+    assert not errors, errors
+    browser.close()
+server.shutdown()
+print('OK desktop, phone, tap, keyboard, labelled preview, machine reply, ending, restart, restore, replay navigation, JSON round trip, invalid input, local opponent and first colour.')
