@@ -25,3 +25,7 @@
 与 Dehornoy 辫词工具和 Emory 课堂练习的实际差距之一是只能复核六个固定例子。新增练习编辑器：作者定义带符号的两端词、长步限制及是否可插逆对。游戏仅接受在资源上限内找到确切路径的实例，给出最短路，允许自行走另一条路线并携带自定义规则导出可重验的证书。英文 UI 显式区分穷尽给定界限与达到搜索资源上限。六关旧存档与旧证书格式保持兼容。
 
 node tests/practice.mjs 覆盖格式、空目标、双边反例、带符号插入依赖、显式资源上限和伪造帧。python3 tests/practice_oracle.py 用独立的 Python 模板替代和队列枚举做差分核验；固定种子 713，160 次逐例查询中 61 可达、99 不能建关（含相同起终点），全部最短距离与 ES 模块结果一致。额外浏览器流程在 390px 下自拟 2 1 2 −1 → 1 2、尝试过低预算、成功建关、重载、通关并导出。在另一桌面上下文先拒绝篡改预算，再验证原证书并逐步复盘。范围仍为四股、有界局部变换，不提供一般判等或作者身份鉴定。证据：[独立逐例结果](evidence/practice-oracle.json)、[负例与上限](evidence/practice-checks.json)、[自拟证书](evidence/practice-proof.json)、[编辑器](evidence/practice-studio.png)、[跨上下文核验](evidence/practice-verified.png)。
+
+## V3 终验补正 · 一步航段的英文数量
+
+独立终验在一步插入航段中发现最短路栏显示 “1 moves”。最短路、预算说明、完成提示与日志现在按实际数量显示 move 或 moves。使用 python3 tests/revision_browser.py 在 Chromium 实际新建 ∅ → −3 3，预算与最短路均为 1，插入后到达。断言覆盖 “0 moves”、“1 move”、“Arrived in 1 move.” 以及两步航段的 “2 moves”。[一步通关原屏](evidence/one-move.png) · [浏览器检查结果](evidence/revision-browser.json)

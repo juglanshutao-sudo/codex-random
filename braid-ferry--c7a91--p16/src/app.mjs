@@ -1,5 +1,5 @@
 import {levels} from './levels.mjs';
-import {RULES,moveSize,moves,same,apply,trace,solve,makeCert,verifyCert,parsePracticeWord,createPractice,practiceSpec} from './engine.mjs';
+import {RULES,moveNoun,moveSize,moves,same,apply,trace,solve,makeCert,verifyCert,parsePracticeWord,createPractice,practiceSpec} from './engine.mjs';
 import {chart,notation,wordText} from './chart.mjs';
 const $=s=>document.getElementById(s), two=i=>String(i).padStart(2,'0');
 const key='braid-ferry/v1', icons={slide:'≋',cancel:'∅',commute:'⇄',insert:'+'};
@@ -39,7 +39,7 @@ function move(m){
   const next=apply(level,word,m);
   path=[...path,m];states=[...states,next];word=next;
   selected=Math.min(m.at,Math.max(0,word.length-1));hinted=null;persist();render();
-  note(won()?'Arrived in '+path.length+' moves. Your route certificate is ready.':RULES[m.rule]+' applied at '+slotRange(m)+'.');
+  note(won()?'Arrived in '+path.length+' '+moveNoun(path.length)+'. Your route certificate is ready.':RULES[m.rule]+' applied at '+slotRange(m)+'.');
   focusControl();
 }
 function focusControl(){
@@ -73,8 +73,8 @@ function render(){
   showWindow(active,!done&&!over);
   $('target-chart').innerHTML=chart(level.target,{mini:true});
   $('target-word').innerHTML=level.target.map(g=>'<span>'+notation(g)+'</span>').join('')||'identity';
-  $('used').innerHTML=path.length+' <small>/ '+level.budget+'</small>';$('par').innerHTML=level.par+' <small>moves</small>';
-  $('log-count').textContent=path.length+' '+(path.length===1?'move':'moves');
+  $('used').innerHTML=path.length+' <small>/ '+level.budget+'</small>';$('par').innerHTML=level.par+' <small>'+moveNoun(level.par)+'</small>';
+  $('log-count').textContent=path.length+' '+moveNoun(path.length);
   $('log').innerHTML=path.length?'<ol>'+path.map((m,j)=>'<li><span class="log-no">'+two(j+1)+'</span>'+RULES[m.rule]+' · '+slotRange(m)+'</li>').join('')+'</ol>':'<p>Your first rewrite starts the log.</p>';
   $('log-actions').replaceChildren();
   if(path.length)addButton('log-actions','Replay moves',()=>replay(level,states,path,0));

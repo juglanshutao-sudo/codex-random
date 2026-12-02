@@ -23,7 +23,7 @@
   "run": "python3 -m http.server 8080 --bind 127.0.0.1",
   "url": "http://127.0.0.1:8080/",
   "test": "node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py && node tests/practice.mjs && python3 tests/practice_oracle.py && python3 tests/revision_browser.py",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "status": "review",
   "owner": "/root/p16",
   "license": "MIT",
@@ -46,7 +46,8 @@
     "evidence/practice-oracle.json",
     "evidence/revision-browser.json",
     "evidence/practice-studio.png",
-    "evidence/practice-verified.png"
+    "evidence/practice-verified.png",
+    "evidence/one-move.png"
   ],
   "reviews": [
     "reviews/review_systems.md"

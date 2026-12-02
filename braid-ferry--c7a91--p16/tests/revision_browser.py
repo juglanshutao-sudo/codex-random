@@ -97,6 +97,21 @@ try:
     mobile.locator("#routes").tap();mobile.locator("#resume-practice").tap()
     assert mobile.locator("#used").inner_text()=="2 / 3"
     checks.append("Touch authored signed words; insufficient budget rejected; shortest distance 2; reload/resume and export succeeded. Fresh context rejected shrunken bounds then verified/replayed portable custom proof.")
+    p.keyboard.press("Escape")
+    p.locator("#routes").click();p.locator("#author").click()
+    p.locator("#start-word").fill("∅");p.locator("#end-word").fill("-3 3")
+    p.locator("#budget").fill("1");p.locator("#cap").fill("2");p.locator("#allow-pair").check()
+    p.get_by_role("button",name="Check and start practice").click()
+    assert p.locator("#par").inner_text()=="1 move"
+    assert "within 1 move." in p.locator("#blurb").inner_text()
+    assert p.locator("#log-count").text_content()=="0 moves"
+    p.get_by_role("button",name="Insert inverse pair").click()
+    p.locator("#pair").select_option("-3");p.locator("#apply-pair").click()
+    assert p.locator("#log-count").text_content()=="1 move"
+    assert p.locator("#notice").inner_text()=="Arrived in 1 move. Your route certificate is ready."
+    assert "1 moves" not in p.locator("body").inner_text().lower()
+    p.screenshot(path=str(root/"evidence/one-move.png"),full_page=True)
+    checks.append("One-move practice ∅ → −3 3: par and budget read 1 move, voyage log changes from 0 moves to 1 move, and arrival reads Arrived in 1 move.")
     print(json.dumps({"browser":browser.version,"checks":checks},indent=2))
     browser.close()
 finally:server.shutdown()

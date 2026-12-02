@@ -1,5 +1,6 @@
 export const RULES = {slide:'Braid slide', commute:'Distant swap', cancel:'Cancel pair', insert:'Insert pair'};
 export const same = (a,b) => a.length===b.length && a.every((x,i)=>x===b[i]);
+export const moveNoun=count=>count===1?'move':'moves';
 export const moveSize = {slide:3, commute:2, cancel:2, insert:0};
 export function validWord(level,word){
   return Array.isArray(word) && word.length<=level.max && word.every(x=>Number.isInteger(x)&&x!==0&&Math.abs(x)<level.strands);
@@ -84,7 +85,7 @@ export function createPractice(spec){
   if(result.status==='cap') throw Error('Search stopped at 12,000 states. Use a smaller crossing cap or disable insertion.');
   if(result.status==='exhausted') throw Error('No route within these bounds. Try a different budget, cap or insertion setting.');
   level.par=result.path.length;
-  level.blurb='Reach your authored destination within '+level.budget+' moves. Inverse-pair insertion is '+(level.insert?'open.':'closed.');
+  level.blurb='Reach your authored destination within '+level.budget+' '+moveNoun(level.budget)+'. Inverse-pair insertion is '+(level.insert?'open.':'closed.');
   return level;
 }
 export function makeCert(level,path){
