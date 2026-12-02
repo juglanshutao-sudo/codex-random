@@ -74,3 +74,11 @@
 | P14 | 3.0.0 | [f3248d96](https://github.com/juglanshutao-sudo/codex-random/commit/f3248d960c4f85b6a6eed1b3bc99d11b4db25a8b) | [systems](../../../metamer-lamp--c7a91--p14/reviews/final-systems.md) |
 | P15 | 3.0.0 | [d7f62489](https://github.com/juglanshutao-sudo/codex-random/commit/d7f62489f30ddb2b74a2c4826a108c7d57aaa2c8) | [systems](../../../cross-slot--c7a91--p15/reviews/final-systems.md) |
 | P16 | 1.2.1 | [bfd709ce](https://github.com/juglanshutao-sudo/codex-random/commit/bfd709ceadf40e886892fb42a412f6f4c94c520a) | [systems](../../../braid-ferry--c7a91--p16/reviews/final-systems.md) |
+
+## 远端交付回执
+
+16 个项目已整合到默认分支 main，共同登记序号 433—448 均已更新为 completed。通过重新获取远端，逐项比对了交付目录的 Git tree、代码入口、演示和最终独立评审。核对时仓库统一目录共收录 1067 个项目。
+
+[项目工作分支提交](https://github.com/juglanshutao-sudo/codex-random/commit/ae07cc58f90de1dbbe5c168fa882bc527c4bf27d) · [默认分支整合提交](https://github.com/juglanshutao-sudo/codex-random/commit/921a3a2d9554833598adcc493edb60f4212f2afe) · [登记完成提交](https://github.com/juglanshutao-sudo/codex-random/commit/dda0bb24f4e7126961f38811c8533134675e4e3a) · [逐项远端对象回执](remote-receipt.json)
+
+网页作品按各项目 README 的方式启动本地服务。浏览器测试使用 Chromium，手机操作采用触摸与窄屏模拟。转盘及排练分本的打印测量使用导出的 PDF。
