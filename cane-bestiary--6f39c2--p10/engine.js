@@ -31,15 +31,19 @@
       if(memo.has(id)) return memo.get(id);
       active.add(id);
       let count=1,depth=1;
+      const descendants=new Set();
       for (const c of r.nodes[id].children) {
         const child=visit(c.ref);
+        descendants.add(c.ref);
+        for(const id of child.descendants) descendants.add(id);
         count+=child.count; depth=Math.max(depth,1+child.depth);
       }
       active.delete(id);
       requireValue(depth<=12 && count<=15000,'配方展开超出预算 '+id);
-      const value={count,depth};memo.set(id,value);return value;
+      const value={count,depth,descendants};memo.set(id,value);return value;
     }
     for(const id of ids) visit(id);
+    requireValue(r.stages.at(-1)===r.root && r.stages.every((id,i)=>i===0 || memo.get(id).descendants.has(r.stages[i-1])),'剖面谱系须依祖先顺序并终止于根节点');
     requireValue(memo.get(r.root).count*r.layout.length<=45000,'整版展开超出预算');
     return r;
   }
@@ -54,23 +58,36 @@
     }
     return fill;
   }
-  function sample(r,id,x,y) {
+  function trace(r,id,x,y) {
     const node=r.nodes[id];
     if(!contains(node,x,y)) return null;
     for(let i=node.children.length-1;i>=0;i--) {
       const c=node.children[i], t=c.angle*Math.PI/180, dx=x-c.x, dy=y-c.y;
-      const color=sample(r,c.ref,(dx*Math.cos(t)+dy*Math.sin(t))/c.sx,(-dx*Math.sin(t)+dy*Math.cos(t))/c.sy);
-      if(color!==null) return color;
+      const hit=trace(r,c.ref,(dx*Math.cos(t)+dy*Math.sin(t))/c.sx,(-dx*Math.sin(t)+dy*Math.cos(t))/c.sy);
+      if(hit) return [{id,child:i},...hit];
     }
-    return node.fill;
+    return [{id,child:null}];
+  }
+  function sample(r,id,x,y) {
+    const branch=trace(r,id,x,y);
+    return branch ? r.nodes[branch.at(-1).id].fill : null;
+  }
+  function locate(r,x,y) {
+    for(let index=r.layout.length-1;index>=0;index--) {
+      const l=r.layout[index], t=l.angle*Math.PI/180;
+      const dx=(x-l.x)/l.r,dy=(y-l.y)/l.r;
+      const branch=trace(r,r.root,dx*Math.cos(t)+dy*Math.sin(t),-dx*Math.sin(t)+dy*Math.cos(t));
+      if(branch) return {index,branch};
+    }
+    return null;
   }
   const geometry=n=>n.points ? '<polygon fill-rule="evenodd" clip-rule="evenodd" points="'+n.points.map(p=>p.join(',')).join(' ')+'"/>' : '<circle r="1"/>';
   function definitions(r,p) {
     return '<defs>'+Object.entries(r.nodes).map(([id,n])=>{
-      const shape=geometry(n), name=p+id;
-      const children=n.children.map(c=>'<use href="#'+p+c.ref+'" transform="translate('+c.x+' '+c.y+') rotate('+c.angle+') scale('+c.sx+' '+c.sy+')"/>').join('');
-      const clip=n.children.length?'<clipPath id="'+name+'_clip">'+shape+'</clipPath>':'';
-      return clip+'<g id="'+name+'"><g fill="'+n.fill+'">'+shape+'</g>'+(children?'<g clip-path="url(#'+name+'_clip)">'+children+'</g>':'')+'</g>';
+      const shape=geometry(n), name=p+'node-'+id, clipName=p+'clip-'+id;
+      const children=n.children.map(c=>'<use href="#'+p+'node-'+c.ref+'" transform="translate('+c.x+' '+c.y+') rotate('+c.angle+') scale('+c.sx+' '+c.sy+')"/>').join('');
+      const clip=n.children.length?'<clipPath id="'+clipName+'">'+shape+'</clipPath>':'';
+      return clip+'<g id="'+name+'"><g fill="'+n.fill+'">'+shape+'</g>'+(children?'<g clip-path="url(#'+clipName+')">'+children+'</g>':'')+'</g>';
     }).join('')+'</defs>';
   }
   const use=(id,x,y,r,a=0)=>'<use href="#'+id+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+r+')"/>';
@@ -86,16 +103,16 @@
       }
       return '<circle cx="'+l.x+'" cy="'+l.y+'" r="'+(l.r+3)+'"/>'+lines;
     }).join('');
-    return open(720,540,r.title+' · '+r.latin)+definitions(r,p)+'<rect width="720" height="540" fill="#172b2a"/><g stroke="#677568" opacity=".44" fill="none" stroke-width=".65"><path d="M23 23h674v494H23zM23 42h674M23 495h674"/>'+marks+'</g><g font-family="monospace" font-size="9" letter-spacing="1.2" fill="#c0c0a4"><text x="34" y="35">CANE BESTIARY</text><text x="685" y="35" text-anchor="end">PLATE '+esc(r.number)+'</text><text x="34" y="510">'+esc(r.latin.toUpperCase())+'</text><text x="685" y="510" text-anchor="end">TRANSVERSE SECTIONS</text></g>'+r.layout.map(l=>use(p+r.root,l.x,l.y,l.r,l.angle)).join('')+'</svg>';
+    return open(720,540,r.title+' · '+r.latin)+definitions(r,p)+'<rect width="720" height="540" fill="#172b2a"/><g stroke="#677568" opacity=".44" fill="none" stroke-width=".65"><path d="M23 23h674v494H23zM23 42h674M23 495h674"/>'+marks+'</g><g font-family="monospace" font-size="9" letter-spacing="1.2" fill="#c0c0a4"><text x="34" y="35">CANE BESTIARY</text><text x="685" y="35" text-anchor="end">PLATE '+esc(r.number)+'</text><text x="34" y="510">'+esc(r.latin.toUpperCase())+'</text><text x="685" y="510" text-anchor="end">TRANSVERSE SECTIONS</text></g>'+r.layout.map(l=>use(p+'node-'+r.root,l.x,l.y,l.r,l.angle)).join('')+'</svg>';
   }
   function section(r,id,p='sec_') {
     validate(r); requireValue(own(r.nodes,id),'未知节点');
-    return open(120,120,r.nodes[id].label)+definitions(r,p)+use(p+id,60,60,52)+'</svg>';
+    return open(120,120,r.nodes[id].label)+definitions(r,p)+use(p+'node-'+id,60,60,52)+'</svg>';
   }
   function lineage(r,p='gen_') {
     validate(r);
     const w=152*r.stages.length;
-    return open(w,180,r.title+' · 剖面')+definitions(r,p)+'<rect width="100%" height="100%" fill="#172b2a"/>'+r.stages.map((id,i)=>use(p+id,76+i*152,80,52)+'<text x="'+(76+i*152)+'" y="155" fill="#eddfc5" font-family="sans-serif" text-anchor="middle">'+esc(r.nodes[id].label)+'</text>').join('')+'</svg>';
+    return open(w,180,r.title+' · 剖面')+definitions(r,p)+'<rect width="100%" height="100%" fill="#172b2a"/>'+r.stages.map((id,i)=>use(p+'node-'+id,76+i*152,80,52)+'<text x="'+(76+i*152)+'" y="155" fill="#eddfc5" font-family="sans-serif" text-anchor="middle">'+esc(r.nodes[id].label)+'</text>').join('')+'</svg>';
   }
-  Object.assign(exports,{validate,sample,section,plate,lineage});
+  Object.assign(exports,{validate,sample,locate,section,plate,lineage});
 })(typeof module!=='undefined'?module.exports:(window.Cane={}));

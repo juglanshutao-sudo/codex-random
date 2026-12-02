@@ -44,3 +44,22 @@ t('CLI fails before writing malformed input; valid output agrees with library',(
  const prev=fs.readFileSync(output,'utf8'), broken=path.join(dir,'bad.json');fs.writeFileSync(broken,'{');assert.notEqual(run(broken,'plate',output).status,0);assert.equal(fs.readFileSync(output,'utf8'),prev);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+t('lineage follows ancestry to the root; SVG clip and source IDs are disjoint',()=>{
+  const r=small();
+  r.nodes.core_clip=r.nodes.core;delete r.nodes.core;
+  r.nodes.shell.children[0].ref='core_clip';
+  r.nodes.core=r.nodes.shell;r.root='core';r.stages=['core_clip','core'];
+  const svg=plate(r), ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+  const original=fixture('owl');original.stages=['pupil','cane'];assert.doesNotThrow(()=>validate(original));
+  r.stages=['last','core_clip','core'];assert.throws(()=>validate(r),/谱系/);
+  r.stages=['core_clip'];assert.throws(()=>validate(r),/谱系/);
+});
+t('locating a mark returns the upper slice, clipped path, and exact packing slot',()=>{
+  const r=small(),l=r.layout[0],copy={...l,angle:0};
+  r.layout=[copy,copy];
+  const at=(x,y)=>require('./engine').locate(r,l.x+x*l.r,l.y+y*l.r);
+  assert.deepEqual(at(.3,0),{index:1,branch:[{id:'shell',child:1},{id:'last',child:null}]});
+  assert.deepEqual(at(.3,.23),{index:1,branch:[{id:'shell',child:0},{id:'core',child:null}]});
+  assert.equal(at(1.3,.4),null);
+});
