@@ -98,3 +98,5 @@ python3 rows.py pairs .build/matches.bin
 |分桶累计写出|182,158 字节|182,158 字节|
 
 V3 有 1,800 个建表行并入已有计数节点（`folded_build_rows`），产生 2,003 次非零匹配累加（`match_additions`）。这里仅改进建表与探测，分区策略仍按原始行成本作保守估算；不同键很多时会继续分块。运行 `python3 examples/count_compare.py .build/bucketjoin` 可以用本机生成的数据重测。若需要双版本对照，在 V2 提交 `283f932835a013b7e01a5275c0c98d4b807a4a49` 的独立检出目录先用 `make` 构建，随后将该可执行文件路径放在现版之前作为第一个参数。[生成器和 SQLite 查询](examples/count_compare.py) · [双版本原始计数](evidence/v3-paired.txt) · [十二项回归](evidence/v3-tests.txt) · [作者再次运行评审原脚本](evidence/v3-recheck.txt)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

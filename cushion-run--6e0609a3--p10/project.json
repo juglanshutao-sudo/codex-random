@@ -10,17 +10,21 @@
   "inputs_outputs": "方向和力度 → 轨迹、目标与成绩回放",
   "project_path": "cushion-run--6e0609a3--p10",
   "title": "Cushion Run · 库边连线",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": false,
   "v1_commit": "ebfd4e16c2753627717d0870a047f4ebc74ec94d",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_games"
+  ],
   "run": "python3 -m http.server 3610；访问该目录 index.html",
   "demo": "index.html",
   "evidence": [
     "evidence/desktop.png",
     "evidence/mobile.png",
     "docs/V1.md"
-  ]
+  ],
+  "reviewed_commit": "61804bd7a576e3e2f809c9915ffa0f052b0a46be",
+  "review": "docs/reviews/README.md"
 }

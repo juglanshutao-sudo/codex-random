@@ -10,17 +10,22 @@
   "inputs_outputs": "关卡、方向输入 → 解路、步数、重玩",
   "project_path": "halfturn-courier--6e0609a3--p09",
   "title": "半转邮路 · Halfturn Courier",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": false,
   "v1_commit": "cd426fe9d0c4f57cddba49ad6d3580b01cdb02d9",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_games"
+  ],
   "run": "打开 index.html，或解压 Halfturn-Courier.zip 后打开 HTML",
   "demo": "Halfturn-Courier.zip",
   "evidence": [
     "evidence/desktop.png",
     "evidence/mobile.png",
-    "evidence/browser.txt"
-  ]
+    "evidence/browser.txt",
+    "docs/v3.md"
+  ],
+  "reviewed_commit": "ca503f3558e083d7efa8814e1bdf8ab0857bf148",
+  "review": "docs/reviews/README.md"
 }
