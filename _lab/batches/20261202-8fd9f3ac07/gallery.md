@@ -8,7 +8,7 @@
 
 版画观众生成并收藏同一条街的日夜叙事组画。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗。
 
-**独立评审中**　[项目与运行说明](../../../night-facades--8fd9--p11/) · [演示](../../../night-facades--8fd9--p11/index.html) · [实图](../../../night-facades--8fd9--p11/evidence/v3/household-print.png) · [参照与依据](../../../night-facades--8fd9--p11/README.md) · [评审记录](../../../night-facades--8fd9--p11/../_lab/batches/20261202-8fd9f3ac07/reviews/P11/visual_review.md)
+**已通过独立复验**　[项目与运行说明](../../../night-facades--8fd9--p11/) · [演示](../../../night-facades--8fd9--p11/index.html) · [实图](../../../night-facades--8fd9--p11/evidence/v3/household-print.png) · [参照与依据](../../../night-facades--8fd9--p11/README.md) · [评审记录](../../../night-facades--8fd9--p11/../_lab/batches/20261202-8fd9f3ac07/reviews/P11/visual_review.md)
 
 在项目目录运行 `python3 -m http.server 8011 --bind 127.0.0.1`。
 
@@ -18,7 +18,7 @@
 
 双人或单人棋手选择切口争取最后合法一步。分裂棋堆、禁切约束和组合博弈证明性走法。
 
-**独立评审中**　[项目与运行说明](../../../faultline-duel--8fd9--p10/) · [演示](../../../faultline-duel--8fd9--p10/index.html) · [实图](../../../faultline-duel--8fd9--p10/evidence/v3-desktop-strategy.png) · [参照与依据](../../../faultline-duel--8fd9--p10/docs/design.md) · [评审记录](../../../faultline-duel--8fd9--p10/../_lab/batches/20261202-8fd9f3ac07/reviews/P10/visual_review.md)
+**已通过独立复验**　[项目与运行说明](../../../faultline-duel--8fd9--p10/) · [演示](../../../faultline-duel--8fd9--p10/index.html) · [实图](../../../faultline-duel--8fd9--p10/evidence/v3-desktop-strategy.png) · [参照与依据](../../../faultline-duel--8fd9--p10/docs/design.md) · [评审记录](../../../faultline-duel--8fd9--p10/../_lab/batches/20261202-8fd9f3ac07/reviews/P10/visual_review.md)
 
 在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`。
 
@@ -26,7 +26,7 @@
 
 玩家规划水闸顺序以有限的蓄量灌满不同梯田。有向闸门一次均衡与限步状态搜索。
 
-**独立评审中**　[项目与运行说明](../../../lockgarden--8fd9--p15/) · [演示](../../../lockgarden--8fd9--p15/index.html) · [实图](../../../lockgarden--8fd9--p15/evidence/v3-branch-desktop.png) · [参照与依据](../../../lockgarden--8fd9--p15/docs/design.md) · [评审记录](../../../lockgarden--8fd9--p15/../_lab/batches/20261202-8fd9f3ac07/reviews/P15/visual_review.md)
+**已通过独立复验**　[项目与运行说明](../../../lockgarden--8fd9--p15/) · [演示](../../../lockgarden--8fd9--p15/index.html) · [实图](../../../lockgarden--8fd9--p15/evidence/v3-branch-desktop.png) · [参照与依据](../../../lockgarden--8fd9--p15/docs/design.md) · [评审记录](../../../lockgarden--8fd9--p15/../_lab/batches/20261202-8fd9f3ac07/reviews/P15/visual_review.md)
 
 在项目目录运行 `python3 -m http.server 8015 --bind 127.0.0.1`。
 
@@ -36,7 +36,7 @@
 
 字幕编辑逐条检查并改排长台词。保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示。
 
-**独立评审中**　[项目与运行说明](../../../cue-measure--8fd9--p05/) · [演示](../../../cue-measure--8fd9--p05/evidence/sintel/captions.vtt) · [参照与依据](../../../cue-measure--8fd9--p05/docs/charter.md) · [评审记录](../../../cue-measure--8fd9--p05/../_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md)
+**已通过独立复验**　[项目与运行说明](../../../cue-measure--8fd9--p05/) · [演示](../../../cue-measure--8fd9--p05/evidence/sintel/captions.vtt) · [参照与依据](../../../cue-measure--8fd9--p05/docs/charter.md) · [评审记录](../../../cue-measure--8fd9--p05/../_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md)
 
 在项目目录运行 `python3 cue_measure.py examples/sintel-en.vtt output --width 33`。
 
@@ -44,7 +44,7 @@
 
 数字馆藏制作员编排带转录的扫描卷册。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注。
 
-**独立评审中**　[项目与运行说明](../../../canvas-folio--8fd9--p06/) · [演示](../../../canvas-folio--8fd9--p06/demo/manifest.json) · [实图](../../../canvas-folio--8fd9--p06/evidence/mirador-west.png) · [参照与依据](../../../canvas-folio--8fd9--p06/CHARTER.md) · [评审记录](../../../canvas-folio--8fd9--p06/../_lab/batches/20261202-8fd9f3ac07/reviews/P06/workflow_review.md)
+**已通过独立复验**　[项目与运行说明](../../../canvas-folio--8fd9--p06/) · [演示](../../../canvas-folio--8fd9--p06/demo/manifest.json) · [实图](../../../canvas-folio--8fd9--p06/evidence/mirador-west.png) · [参照与依据](../../../canvas-folio--8fd9--p06/CHARTER.md) · [评审记录](../../../canvas-folio--8fd9--p06/../_lab/batches/20261202-8fd9f3ac07/reviews/P06/workflow_review.md)
 
 在项目目录运行 `python3 folio.py check demo`。
 
@@ -52,7 +52,7 @@
 
 GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world file 像素中心仿射映射、半格边界和可逆性诊断。
 
-**独立评审中**　[项目与运行说明](../../../raster-footfall--8fd9--p07/) · [演示](../../../raster-footfall--8fd9--p07/evidence/footprint.png) · [实图](../../../raster-footfall--8fd9--p07/evidence/footprint.png) · [参照与依据](../../../raster-footfall--8fd9--p07/README.md) · [评审记录](../../../raster-footfall--8fd9--p07/../_lab/batches/20261202-8fd9f3ac07/reviews/P07/workflow_review.md)
+**已通过独立复验**　[项目与运行说明](../../../raster-footfall--8fd9--p07/) · [演示](../../../raster-footfall--8fd9--p07/evidence/footprint.png) · [实图](../../../raster-footfall--8fd9--p07/evidence/footprint.png) · [参照与依据](../../../raster-footfall--8fd9--p07/README.md) · [评审记录](../../../raster-footfall--8fd9--p07/../_lab/batches/20261202-8fd9f3ac07/reviews/P07/workflow_review.md)
 
 在项目目录运行 `python3 footfall.py --image examples/tilted.png inspect`。
 
@@ -60,7 +60,7 @@ GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world fil
 
 嵌入式显示制作者检查目标界面文案能否由 BDF 字模完整渲染。解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切。
 
-**独立评审中**　[项目与运行说明](../../../glyph-ration--8fd9--p08/) · [演示](../../../glyph-ration--8fd9--p08/evidence/fixed-preview.png) · [实图](../../../glyph-ration--8fd9--p08/evidence/fixed-preview.png) · [参照与依据](../../../glyph-ration--8fd9--p08/docs/research.md) · [评审记录](../../../glyph-ration--8fd9--p08/../_lab/batches/20261202-8fd9f3ac07/reviews/P08/formats_review.md)
+**已通过独立复验**　[项目与运行说明](../../../glyph-ration--8fd9--p08/) · [演示](../../../glyph-ration--8fd9--p08/evidence/fixed-preview.png) · [实图](../../../glyph-ration--8fd9--p08/evidence/fixed-preview.png) · [参照与依据](../../../glyph-ration--8fd9--p08/docs/research.md) · [评审记录](../../../glyph-ration--8fd9--p08/../_lab/batches/20261202-8fd9f3ac07/reviews/P08/formats_review.md)
 
 在项目目录运行 `python3 glyph_ration.py show evidence/fixed-v2.json`。
 
@@ -70,7 +70,7 @@ GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world fil
 
 钟乐编排者把换钟法记号和段落连接成可演奏的谱。place notation 相邻换位、触段编排及重复行真值验证。
 
-**独立评审中**　[项目与运行说明](../../../tower-method--8fd9--p09/) · [演示](../../../tower-method--8fd9--p09/examples/classroom/practice.mp3) · [参照与依据](../../../tower-method--8fd9--p09/README.md) · [评审记录](../../../tower-method--8fd9--p09/../_lab/batches/20261202-8fd9f3ac07/reviews/P09/formats_review.md)
+**已通过独立复验**　[项目与运行说明](../../../tower-method--8fd9--p09/) · [演示](../../../tower-method--8fd9--p09/examples/classroom/practice.mp3) · [参照与依据](../../../tower-method--8fd9--p09/README.md) · [评审记录](../../../tower-method--8fd9--p09/../_lab/batches/20261202-8fd9f3ac07/reviews/P09/formats_review.md)
 
 在项目目录运行 `python3 tower.py prove examples/plain.json`。
 
@@ -78,7 +78,7 @@ GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world fil
 
 创作者从灰阶深度图制作可打印的随机点立体图。逐扫描线视差等价约束与遮挡检测。
 
-**独立评审中**　[项目与运行说明](../../../stereofold--8fd9--p16/) · [演示](../../../stereofold--8fd9--p16/examples/pelagic-bell/sheet.pdf) · [实图](../../../stereofold--8fd9--p16/evidence/print-preview.png) · [参照与依据](../../../stereofold--8fd9--p16/docs/design.md) · [评审记录](../../../stereofold--8fd9--p16/../_lab/batches/20261202-8fd9f3ac07/reviews/P16/formats_review.md)
+**已通过独立复验**　[项目与运行说明](../../../stereofold--8fd9--p16/) · [演示](../../../stereofold--8fd9--p16/examples/pelagic-bell/sheet.pdf) · [实图](../../../stereofold--8fd9--p16/evidence/print-preview.png) · [参照与依据](../../../stereofold--8fd9--p16/docs/design.md) · [评审记录](../../../stereofold--8fd9--p16/../_lab/batches/20261202-8fd9f3ac07/reviews/P16/formats_review.md)
 
 在项目目录运行 `python3 stereofold.py verify examples/pelagic-bell`。
 
@@ -88,7 +88,7 @@ GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world fil
 
 轨迹研究者从有标签散步记录训练道路匹配器并复核含歧义观测。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练。
 
-**独立评审中**　[项目与运行说明](../../../trail-likelihood--8fd9--p12/) · [演示](../../../trail-likelihood--8fd9--p12/evidence/trail-review.png) · [实图](../../../trail-likelihood--8fd9--p12/evidence/trail-review.png) · [参照与依据](../../../trail-likelihood--8fd9--p12/SOURCES.md) · [评审记录](../../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
+**已通过独立复验**　[项目与运行说明](../../../trail-likelihood--8fd9--p12/) · [演示](../../../trail-likelihood--8fd9--p12/evidence/trail-review.png) · [实图](../../../trail-likelihood--8fd9--p12/evidence/trail-review.png) · [参照与依据](../../../trail-likelihood--8fd9--p12/SOURCES.md) · [评审记录](../../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
 
 在项目目录运行 `python3 trail.py evaluate examples/public-drive.json evidence/public-model.json public-eval.json`。
 
@@ -148,7 +148,7 @@ GIS 资料接收员核对扫描栅格的落位和反算像素。六参 world fil
 
 索引学习者对静态文本建压缩检索索引并定位子串。BWT、秩检查点与抽样后缀恢复。
 
-**独立评审中**　[项目与运行说明](../../../bwt-shelf--8fd9--p14/) · [演示](../../../bwt-shelf--8fd9--p14/evidence/batch-demo.jsonl) · [参照与依据](../../../bwt-shelf--8fd9--p14/README.md) · [评审记录](../../../bwt-shelf--8fd9--p14/../_lab/batches/20261202-8fd9f3ac07/reviews/P14/formats_review.md)
+**已通过独立复验**　[项目与运行说明](../../../bwt-shelf--8fd9--p14/) · [演示](../../../bwt-shelf--8fd9--p14/evidence/batch-demo.jsonl) · [参照与依据](../../../bwt-shelf--8fd9--p14/README.md) · [评审记录](../../../bwt-shelf--8fd9--p14/../_lab/batches/20261202-8fd9f3ac07/reviews/P14/formats_review.md)
 
 在项目目录运行 `python3 shelf.py locate examples/cc0.bws Commons`。
 

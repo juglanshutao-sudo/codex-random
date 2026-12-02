@@ -79,3 +79,5 @@ python -m unittest -v
 [阶段与验收](STAGES.md) · [需求、算法参照与数据许可](SOURCES.md) · [模型与 CLI](trail.py) · [合成器](fixtures.py) · [独立留出脚本](study.py) · [逐点错配](evidence/study/original.json) · [完整备选路径的穷举校验](test_trail.py)
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P12/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](SOURCES.md)。

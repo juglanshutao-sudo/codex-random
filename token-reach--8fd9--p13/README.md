@@ -82,7 +82,8 @@ python3 -B workload.py
 
 ```sh
 python3 -m tokenreach replay report.json --shortest
-python3 -m tokenreach replay report.json --kind target --shortest --max-states 20000
+python3 -m tokenreach explore examples/buffer.json --target '{"stock":3}' --json target-report.json
+python3 -m tokenreach replay target-report.json --kind target --shortest --max-states 20000
 ```
 
 普通重放证明路径合法、末端满足性质。`--shortest` 还从输入模型单独检查所有更浅的状态层。返回 0 表示已证最短，2 表示路径或输入有误，或找到了更短见证（打印替代路线），3 表示路径合法但审计预算用尽。审计默认最多纳入 10000 个不同标识，可独立调整。例中两步可证最短，先申请、归还再走原路的四步序列可合法重放，但会被审计找出两步替代路线。[示例结果](evidence/v2-audit.txt)
@@ -108,3 +109,5 @@ python3 -m tokenreach basin examples/sorter.json --at 2
 极大执行指无限触发序列，或在没有使能变迁处结束的有限序列。分析允许任意使能变迁被选中，没有附加公平调度假设。运行中人为暂停与“必然死锁”无关。报告为每个标识保存 `can_deadlock`、`can_run_forever`（真、假、未知）和 `can_reach_cut`。一个标识既有死锁路径又有循环证明，即使全图截断，也能判定为可避免死锁。`check-basin` 依据报告内的模型重新计算使能、边、最短深度、截断数和分类，并重放所选起点的死锁路径和非空循环。报告中的输入模型是这项核对的信任起点。
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P13/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](docs/references.md)。
