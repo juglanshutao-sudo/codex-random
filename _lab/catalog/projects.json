@@ -322,6 +322,21 @@
     "path": "bottle-flags--8e47ad13--p06"
   },
   {
+    "title": "和声翻页簿",
+    "summary": "",
+    "category": "D",
+    "status": "V1 available for independent review",
+    "source": "braille-musicbox--c714--p14/project.json",
+    "source_sha256": "d45c4b72df5a7188ba99f06baf198219b8be9ac17a439dd42234f6089f16e19d",
+    "project_id": "20261201-c7149f02-P14",
+    "demo": [
+      "examples/arc.score",
+      "examples/arc/workbook.txt",
+      "examples/arc/arrangement.mid"
+    ],
+    "path": "braille-musicbox--c714--p14"
+  },
+  {
     "title": "Brickbill",
     "summary": "解析多文件子模型实例、颜色继承、重复实例的数量与装配路径",
     "category": "C",
@@ -568,9 +583,9 @@
     "title": "Carbon Rosette · 复写花盘",
     "summary": "",
     "category": "A",
-    "status": "V1 ready for independent review",
+    "status": "V3 owner verified, independent review tracked separately",
     "source": "carbon-rosette--c714--p11/project.json",
-    "source_sha256": "804e73229e2435273ed594c870970edc7c804c6860e1c97a538818e0081d609d",
+    "source_sha256": "83871ad778b7e7afea5bb3012da8bff37cd6dea8363be374dee154911b73861a",
     "project_id": "20261201-c7149f02-P11",
     "demo": "editions/moth-hour/print.svg",
     "path": "carbon-rosette--c714--p11"
@@ -2161,13 +2176,16 @@
   },
   {
     "title": "提醒清单 · iCalendar Alarm Audit",
-    "summary": "",
+    "summary": "解析非循环 VEVENT 的 VALARM 相对及绝对触发，展开重复提醒，输出迁移前后的错失提醒",
     "category": "C",
-    "status": "V3 implemented; independent verification pending",
+    "status": "研发及独立复验通过",
     "source": "ical-alarm--c714--p05/project.json",
-    "source_sha256": "789ba4dedc2c8d5a89e4c8836e3bf0a9d9d99e645f8a8c144979d00392043fd7",
+    "source_sha256": "985df537f2adbeea5d9268bda1c6ad2da99b510be271a4d6e2f2248ea81f56f4",
     "project_id": "20261201-c7149f02-P05",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "examples/report.json",
+    "batch_id": "20261201-c7149f02",
     "path": "ical-alarm--c714--p05"
   },
   {
@@ -2920,6 +2938,17 @@
     "path": "margin-compass--993475da--p11"
   },
   {
+    "title": "Margin Scribe · 页边分区器",
+    "summary": "",
+    "category": "E",
+    "status": "V1 reviewable",
+    "source": "margin-scribe--c714--p13/project.json",
+    "source_sha256": "bb5e113250e7605d6ac6327d9adf471d3e2a6ce09cd101fd7d4c7458a6b2ba60",
+    "project_id": "20261201-c7149f02-P13",
+    "demo": "evidence/holdout/review-corrected.csv",
+    "path": "margin-scribe--c714--p13"
+  },
+  {
     "title": "附标落点师",
     "summary": "从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线",
     "category": "E",
@@ -3364,14 +3393,16 @@
   },
   {
     "title": "署名核对簿 · ORCID Roll",
-    "summary": "",
+    "summary": "校验 ORCID MOD 11-2，按作品署名位置建证据图，只以有效标识合并人名并呈现同名歧义",
     "category": "C",
-    "status": "V3 implemented; independent review tracked separately",
+    "status": "研发及独立复验通过",
     "source": "orcid-roll--c714--p07/project.json",
-    "source_sha256": "b5436ce7968e234a1dcaf05b9fbff80c286f6ac5b57b5a5730187c1e8fa97358",
+    "source_sha256": "a97f4a707cc2e282790f7bd0a372417eab2be5ee1bc6600ea2edac749b0c5e47",
     "project_id": "20261201-c7149f02-P07",
     "version": "3",
+    "review": "docs/independent-review/README.md",
     "demo": "examples/report/summary.json",
+    "batch_id": "20261201-c7149f02",
     "path": "orcid-roll--c714--p07"
   },
   {
@@ -4689,13 +4720,16 @@
   },
   {
     "title": "Proof Loom · 序列推演机",
-    "summary": "",
+    "summary": "无割经典命题序列演算，独立证明树检查器与反例赋值",
     "category": "G",
-    "status": "V3 owner verified",
+    "status": "研发及独立复验通过",
     "source": "proof-loom--c714--p10/project.json",
-    "source_sha256": "c7d7ff0a02590b768595eb11919a89803008aa96e8d41bbf3a8baef3a08871bf",
+    "source_sha256": "d6d48e8eb03a25c421057baa7d623d44a7dea8c67b50ee258ef8040059b000d1",
     "project_id": "20261201-c7149f02-P10",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "examples/detachment.json",
+    "batch_id": "20261201-c7149f02",
     "path": "proof-loom--c714--p10"
   },
   {
@@ -4992,13 +5026,16 @@
   },
   {
     "title": "电台文字校样 · RDS Typesetter",
-    "summary": "",
+    "summary": "按 PI、地址、A/B 切换和 CR 管理 RadioText 缓冲，显示每字符来源及缺段，导出经核对的消息",
     "category": "C",
-    "status": "V3",
+    "status": "研发及独立复验通过",
     "source": "rds-typesetter--c714--p08/project.json",
-    "source_sha256": "17e3f6479ecc1a472ede91a669647ff9fea70eaddff6e57afd26fac3d071e79f",
+    "source_sha256": "9b24889e91be258e604bcd05991bb23e71eea92d147dff75687519ae4841b400",
     "project_id": "20261201-c7149f02-P08",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "examples/shift.hex",
+    "batch_id": "20261201-c7149f02",
     "path": "rds-typesetter--c714--p08"
   },
   {
@@ -5443,9 +5480,9 @@
     "title": "The Salt Council · 盐井议约",
     "summary": "",
     "category": "B",
-    "status": "V1",
+    "status": "V3 implementation verified",
     "source": "salt-council--c714--p09/project.json",
-    "source_sha256": "194c69731a7dcf212542cacd19648576f7f8ce1fee35195d05faba137b242948",
+    "source_sha256": "e506f70865d4a4f3322598b795a5733c664c12e2cf85a8adddae812f15969888",
     "project_id": "20261201-c7149f02-P09",
     "demo": "demo/green-inheritance.json",
     "path": "salt-council--c714--p09"
@@ -7249,14 +7286,16 @@
   },
   {
     "title": "音书章节账本 · Chapterbook",
-    "summary": "",
+    "summary": "累计各段时长，将逻辑章节切成有归属的局部片段，重开 SMIL 校验覆盖、序与总时长",
     "category": "C",
-    "status": "V3 implementation ready for independent verification",
+    "status": "研发及独立复验通过",
     "source": "vtt-chapters--c714--p06/project.json",
-    "source_sha256": "725212880f2abffbc3f5c4e9b0fdc3a32fe096896410b982d062cb791d1263cc",
+    "source_sha256": "1995a394aa35ba63a3d8bda30e6b0be635681dcc3e6109b2df12105af4c29d77",
     "project_id": "20261201-c7149f02-P06",
     "version": "V3",
+    "review": "docs/independent-review/README.md",
     "demo": "demo/book.json",
+    "batch_id": "20261201-c7149f02",
     "path": "vtt-chapters--c714--p06"
   },
   {
