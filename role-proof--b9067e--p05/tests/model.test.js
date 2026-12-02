@@ -1,0 +1,35 @@
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const model = fs.existsSync(require("node:path").join(__dirname, "../model.js")) ? require("../model.js") : {};
+test("two Lin Che records keep distinct snapshots and a shared role", () => {
+  assert.equal(typeof model.sign, "function", "model must record actual role snapshots");
+  const a = {id:"LC-A",name:"Lin Che",roles:["investigation"],history:[]};
+  const b = {id:"LC-B",name:"Lin Che",roles:["investigation"],history:[]};
+  const book = {schema:1,title:"Trial",people:[a,b]};
+  for (const p of book.people) model.sign(p,"Email reply","2026-11-30T09:00:00.000Z");
+  a.roles.push("writing-review-editing");
+  assert.equal(model.status(a),"stale");
+  assert.equal(model.status(b),"confirmed");
+  assert.deepEqual(model.diff(a),{added:["writing-review-editing"],removed:[]});
+  assert.throws(()=>model.statement(book,"role",true), /确认/);
+  const draft = model.statement(book,"role",false);
+  assert.match(draft,/Investigation: Lin Che \[LC-A\], Lin Che \[LC-B\]/);
+  assert.match(draft,/Writing – review & editing: Lin Che \[LC-A\]/);
+  a.roles.shift();
+  assert.deepEqual(model.diff(a),{added:["writing-review-editing"],removed:["investigation"]});
+  model.sign(a,"Meeting minutes","2026-12-02T08:00:00.000Z");
+  assert.equal(a.history.length,2);
+  assert.match(model.statement(book,"person",true),/Lin Che \[LC-B\]: Investigation/);
+  assert.deepEqual(model.validate(JSON.parse(JSON.stringify(book))),book);
+});
+test("empty and malformed workbooks cannot acquire submission status",()=>{
+  assert.equal(typeof model.validate,"function");
+  const p = {id:"A",name:"Lin",roles:[],history:[]};
+  const book = {schema:1,title:"Trial",people:[p]};
+  assert.throws(()=>model.sign(p,"Email"),/角色/);
+  assert.throws(()=>model.statement({...book,people:[]},"person",true),/作者/);
+  assert.throws(()=>model.validate({...book,people:[p,{...p,id:"a"}]}),/重复/);
+  assert.throws(()=>model.validate({...book,people:[{...p,roles:["unknown"]}]}),/角色/);
+  assert.throws(()=>model.validate({...book,people:[{...p,history:[{roles:[],at:"tomorrow",source:""}]}]}));
+});
