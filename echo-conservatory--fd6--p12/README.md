@@ -59,3 +59,5 @@ The [campaign journal](evidence/restoration.json) replays all seven rooms from a
 [Design charter](DESIGN.md) · [Development and visual studies](NOTES.md) · [Screenshot actions and hashes](evidence/capture.json) · [Narrow monochrome session](evidence/pocket-echo.png) · [Campaign ending](evidence/canopy-restored.png)
 
 Original maps, prose and code under the [MIT license](LICENSE). Art consists of ASCII characters rendered in the player’s terminal. The screenshots show Xfce Terminal with DejaVu Sans Mono. No fonts or runtime artwork ship with the game.
+
+Type `survey` for a comparison of the legal next moves. It tries each action on a copy of the position, applies the simultaneous movement and collision rule, and searches the remaining beat/strike budget. The report gives the shortest total beats including the proposed move, or explains that restoration is unreachable. It leaves the journal untouched and omits the solution tape. Type `map` to return to play. [Silt Stair example](evidence/choice-survey.txt)

@@ -89,6 +89,7 @@ class View:
 
 HELP = [
     'FIELD KEY',
+    'survey compares all next moves by remaining route length, without revealing a tape.',
     'M seeks the bell. N flees it. Guide M onto m and N onto n on the same beat.',
     '. floor    # rock    digits = bells',
     'Distance counts floor steps around rock. A creature hears only within reach. Equal paths prefer north, east, south, west.',
@@ -117,6 +118,28 @@ def describe(action, event, preview=False):
     return lines
 
 
+def measure(count, singular):
+    return f"{count} {singular}" if count == 1 else f"{count} {singular}s"
+
+
+def survey(j):
+    """Evaluate each next action against both budgets without revealing a solution tape."""
+    room = j.room
+    lines = ["CHOICE SURVEY"]
+    for action in room.actions(j.state):
+        event = tick(room, j.state, action)
+        rest = solve(room, event.state)
+        if rest is None:
+            outcome = "no restoration within the remaining budget"
+        else:
+            outcome = "restore in " + measure(1 + len(rest), "beat")
+        detail = f"; both hold ({event.conflict})" if event.conflict else ""
+        lines.append(f"{action}: {outcome}{detail}.")
+    if len(lines) == 1:
+        lines.append("This chamber has ended.")
+    return lines
+
+
 def summary(j, action, e):
     print(f'{j.room.id:10} {len(j.tapes[-1]):2} {action:4}  M {pos(e.state.moth):3} N {pos(e.state.newt):3}  '
           f'echo {e.state.echo or "-"}  strikes {e.state.strikes}  beats {e.state.beats}  '
@@ -132,7 +155,7 @@ def play(j, plain=False):
             print('\033[2J\033[H', end='')
         print('\n'.join(' '+line for line in view.screen(j, report, page).splitlines()))
         try:
-            words = shlex.split(input(' field> '))
+            words = shlex.split(input(' field> ' if sys.stdin.isatty() else ''))
         except (EOFError, KeyboardInterrupt):
             print()
             return
@@ -151,6 +174,8 @@ def play(j, plain=False):
                 page = HELP
             elif cmd in ('map','board') and not args:
                 pass
+            elif cmd == 'survey' and not args:
+                page = survey(j)
             elif cmd == 'journal' and not args:
                 page = ['FIELD JOURNAL'] + [
                     f'{ROOMS[j.start+i].name}  {" ".join(tape) or "(entrance)"}'
@@ -177,7 +202,7 @@ def play(j, plain=False):
                     report = ['Both creatures are home.']
                 else:
                     answer = tape[0] if cmd == 'hint' else ' '.join(tape)
-                    report = [f'{cmd.title()}   {answer}   ({len(tape)} beats to restore)']
+                    report = [f'{cmd.title()}   {answer}   ({measure(len(tape), "beat")} to restore)']
             else:
                 is_preview = cmd == 'look'
                 if cmd in ('pulse','look') and len(args)==1:
@@ -210,7 +235,7 @@ def main(argv=None):
     try:
         if args.replay:
             j = Journal.load(args.replay, summary)
-            print(f'{j.room.name} / {j.room.status(j.state)} / {len(j.tapes)} rooms in journal')
+            print(f'{j.room.name} / {j.room.status(j.state)} / {measure(len(j.tapes), "room")} in journal')
         else:
             j = Journal.load(args.load) if args.load else Journal(IDS.index(args.room) if args.room else 0)
             if args.solve:

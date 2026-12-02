@@ -30,3 +30,7 @@ Real Xfce Terminal sessions received typed keystrokes on an isolated X11 display
 - PuzzleScript documents a phase boundary between applying rules and moving entities. Here sensing, conflict resolution and budget commit are separate and replayable. The engine covers one ecological rule set. [Turn rules](https://www.puzzlescript.net/Documentation/rules101.html)
 
 The ecology is fictional. There is no real-time audio cue, procedural generator, or input deadline. The solver establishes puzzle reachability and minimum length. It cannot establish enjoyment or first-time difficulty. Reviews of play and image legibility are tracked independently of the author's audits. The renderer targets terminals at least 32 columns wide, with scrollback or about 30 visible rows for later rooms. Tested with Python 3.12.14 on Linux.
+
+V2 independent blind play restored Silt Stair in three actions. Review found two singular forms in the hint and replay and a prompt that ran into the next screen when replaying piped commands. The CLI now prints singular quantities correctly and emits the interactive prompt only on a terminal input.
+
+V3 the batch lead added an optional choice survey, supplementing the single optimal hint with a forecast of whether each other move leaves a feasible path. The initial chamber test exercises the survey, preserves the same one-beat hint and verifies prompt-free transcript output. Seven tests passed. The primary campaign and saved replay format are unchanged.
