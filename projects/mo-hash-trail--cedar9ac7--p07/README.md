@@ -60,3 +60,5 @@ GNU 的发行流程用 msgfmt 编译发布目录，msgunfmt 可还原文本；�
 范围为普通 GNU MO 修订 0.0。会拒绝含运行时系统片段的 0.1 等修订，错误信息指出版本。当前读取整文件，针对极大或排列异常的表，全录审计与构建重放的最坏探测量可达条目数乘槽数。报告的成本单位是访问次数。完整十六进制可核对原字节；未知字符集可用 `--hex` 查询，文本视图尝试显示可读 ASCII。
 
 负责人 P07。代码、手工槽表、发行目录以外的样本与测试均为本项目原创；参考实现未复制。GNU gettext 写入器采用 GPL-3.0-or-later，glibc 的 intl 部分采用 LGPL-2.1-or-later，CPython 采用 PSF License。发行目录留在原系统，本项目只保存目录指纹、访问路径和实验记录。主入口是 [mo_trail.py](mo_trail.py)，样本可由 [生成器](examples/make_catalog.py) 用标准库重建。
+
+V1、V2 实际受审主程序的逐字节版本分别保存在 [V1 源码快照](evidence/versions/v1.py.gz) 和 [V2 源码快照](evidence/versions/v2.py.gz)，解压后的 SHA-256 见独审记录。
