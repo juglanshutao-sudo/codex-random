@@ -70,3 +70,25 @@ V1 回读真实 PDF 的页框、50 mm 矢量标尺、渲染像素与页外留白
 
 
 V2 修复双向拼页。原版英文封面要求二选一裁边，在 2×3 纸样的内部页只裁一边会遮住轮廓。修正后的每张 PDF 和 SVG 都标出该页要裁的框边与裁边文字，封面和本指南给出相同的逐行铺页顺序。[V1 独立审查](evidence/review-v1.md) · [2×3 Letter 双向拼页示例](demo/360mm-letter/pattern.pdf) · [逐页回读和验证](evidence/v2-readback.txt)
+
+## 预演拼页与定位错位
+
+```bash
+python3 assemble.py demo/360mm-letter --preview assembled.png
+python3 assemble.py demo/360mm-letter --shift R2C2 3 0 --preview shifted.png
+python3 assemble.py demo/360mm-letter --leave-edge R2C2 top --leave-edge R3C2 top
+python3 -m unittest -v test_lantern test_assembly
+```
+
+第一条命令将已导出的六张 Letter 页按裁边、平移、叠放的实际顺序合成。第二条让中排右页向右偏 3 mm，预览中红点是母版轮廓上缺少深色切线的位置。第三条模拟两张内部页保留上纸边造成的遮挡。预演只要发现缺口就返回 1，输入错误返回 2。报告列出首个缺口的母版毫米坐标，以及每张表层纸盖住的缺失采样点数。对照对应页号的上边和左边是否均已修剪、十字是否对齐，再按正确位置重铺。
+
+V3 将逐页的数字校验延伸到整张不透明纸的叠放。CCNY 的制作经验指出了小片对位的困难；Metrifold 的打印说明强调校尺；BoxTemplate 示例按整片分张。本项目的整瓣跨页方案需要直接观察纸边叠放以后还剩下哪些裁切线。预演从 PDF 像素取墨、从独立导出的 SVG 读取母版，以最多 0.4 mm 的步距采样，在 4 像素/mm 图像中检查每个点附近 5×5 像素窗。它能发现可见轮廓缺口，亚毫米偏差可能落在探测窗内。结果描述数字叠页，纸张伸缩、人工压痕和胶水干燥仍待实物测量。
+
+| 2×3 Letter 预演 | 找到裁线的采样点 / 全部 | 缺失 |
+|---|---:|---:|
+| 按标记裁边并贴合 | 4,153 / 4,153 | 0 |
+| 内部页只裁上框 | 4,106 / 4,153 | 47 |
+| 内部页只裁左框 | 3,941 / 4,153 | 212 |
+| R2C2 向右移 3 mm | 3,332 / 4,153 | 821 |
+
+[正确叠放的数字拼页](evidence/joined-letter.png) · [R2C2 错位及红色缺口](evidence/shifted-letter.png) · [逐例 JSON](evidence/v3-assembly.json) · [回归测试](evidence/v3-tests.txt)
