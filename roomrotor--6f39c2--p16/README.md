@@ -23,13 +23,15 @@ python3 roomrotor.py verify examples/no-solution.json /tmp/roomrotor-proof.json
 {"松":["竹"],"竹":["松"]}
 ```
 
-人数须为至少 2 的偶数。每人恰好列出全部其他人一次。输入不支持并列、缺项、自配、重复键。候选配对用二元数组列表表示，如 `[["松","竹"]]`，每人须恰好出现一次。文件路径可用 `-` 从标准输入读取，每条命令至多一个标准输入。
+人数须为至少 2 的偶数。每人恰好列出全部其他人一次。输入不支持并列、缺项、自配、重复键。候选配对用二元数组列表表示，如 `[["松","竹"]]`，每人须恰好出现一次。文件路径可用 `-` 从标准输入读取，每条命令至多一个标准输入。JSON 标准输入和输出均使用 UTF-8，即使调用方设置不同的终端编码也可通过管道交换。
 
 | 命令 | 正常输出 |
 |---|---|
 | `solve PROFILE` | `schema=roomrotor/1`、`steps` 和 `status`。有解附 `pairs`，无解附 `empty` |
 | `audit PROFILE PAIRS` | `stable` 和 `blocking_pairs`。每条按 `pair` 的成员顺序列出现搭档、互选名次、现搭档名次，第一名记作 1 |
 | `verify PROFILE CERT` | `verified=true`、结果和核对步数。请提供生成证书时的原始排序 |
+| `census PROFILE` | 列出至多十人的每份完美配对，并给每个不稳定分组一对可复查的阻塞者 |
+| `verify-census PROFILE CERT` | 按原始排序检查逐项清单，核对覆盖的分组数和稳定配对数 |
 
 命令执行成功（含有效的无解或不稳定结果）返回 0，输入或证书错误返回 2，原因写入标准错误。多个稳定配对可能同时成立；求解器输出其中一份。相同排序重新排列 JSON 的键仍得到相同输出。
 
@@ -39,11 +41,25 @@ python3 roomrotor.py verify examples/no-solution.json /tmp/roomrotor-proof.json
 2. 第一阶段结束后，若有人还保留第二选择，取他的次选，再取该次选的末选，如此走到成员第一次重复。只截取重复形成的环。在同一份删边前的表上，每个环成员的次选都删去排在该成员后面的对象，将这些无向边一次删除。每条 `rotation` 给出有序环以及规范排序的删边集合。
 3. 在有效的 Irving 规约中，出现空表就证明不存在稳定配对。全部成对的单元素表给出答案。复核器从原排序重建可选边，对每个提议、环的首末关系、边集和终止条件分别检查，最后重新在原排序上查阻塞对。复核器使用独立实现，不调用求解器。
 
+## 逐个分组解释小组为什么无解
+
+八位成员共有 7 × 5 × 3 × 1 = 105 种搭档分组。要给一个不熟悉旋转规约的人说明无解，可列出每一种分组，并为它找出一对双方都更愿意选择对方的成员：
+
+```sh
+python3 roomrotor.py census examples/no-solution.json > /tmp/roomrotor-census.json
+python3 roomrotor.py verify-census examples/no-solution.json /tmp/roomrotor-census.json
+```
+
+第二条命令输出 `matchings_checked=105` 和 `stable_count=0`。逐项清单中的 `pairs` 表示一种分组，`blocker` 为可核查的一对成员；若为 `null`，该分组就是稳定解。核验时，每组都必须是合法、互不重复的分组，总数恰好等于理论分组数，每个阻塞者都满足原始双向严格偏好。对稳定解另遍历全部成员组合。这套核验无需运行 Irving 算法，也无需信任清单生成器的枚举顺序。
+
+[八人无解的完整逐项清单](evidence/no-solution.census.json) 可直接用 `verify-census` 打开。换用 `two-rotations.json` 会得到 105 份分组中的两个稳定解。十人需要 945 份分组，十二人即达 10,395 份；逐项模式限十人，较大组可继续用 `solve` 和 `verify`。紧凑 UTF-8 JSON 计量下，八人无解示例的 Irving 轨迹为 858 字节，逐项清单为 7,652 字节。见 [同输入比较](evidence/proof-comparison.json)。
+
 ## 验收与边界
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -v
 PYTHONDONTWRITEBYTECODE=1 python3 experiment.py
+PYTHONDONTWRITEBYTECODE=1 python3 compare_proofs.py
 ```
 
 验收要求为四人所有 1,296 份排序与完整配对枚举零分歧，以及较大有解、无解、必须旋转的实例通过。四人中 1,248 份有解，48 份无解。六人（种子 0–199）和八人（种子 0–79）也与逐项枚举全部配对一致。测试还破坏证书、输入无效排序和配对，并通过命令行往返中文编号。见 [原始结果](evidence/oracle.json) 和 [迭代记录](ITERATIONS.md)。

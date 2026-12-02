@@ -98,6 +98,17 @@ class CommandTests(unittest.TestCase):
         result = cli("verify", "examples/two-members.json", "-", stdin=run.stdout)
         self.assertEqual(json.loads(result.stdout)["status"], "stable")
 
+    def test_machine_pipes_are_utf8(self):
+        raw = (ROOT / "examples/two-members.json").read_bytes()
+        for codec in ("ascii", "cp1252"):
+            env = dict(os.environ, PYTHONIOENCODING=codec)
+            for path in ("-", "examples/two-members.json"):
+                with self.subTest(codec=codec, path=path):
+                    proc = subprocess.run([sys.executable, "roomrotor.py", "solve", path], cwd=ROOT,
+                                          env=env, input=raw, capture_output=True)
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    self.assertEqual(json.loads(proc.stdout.decode("utf-8"))["pairs"], [["松","竹"]])
+
     def test_audit_and_error_channels(self):
         result = cli("audit", "examples/two-rotations.json", "examples/candidate.json")
         self.assertFalse(json.loads(result.stdout)["stable"])
