@@ -1,0 +1,87 @@
+{
+  "condition": {
+    "id": "tr006-cm",
+    "source_kind": "public_characterization",
+    "press": "ANSI/CGATS/GRACoL TR 006-2007 reference printing condition",
+    "paper": "U.S. Grade 1 coated, ISO 12647-2 type 1",
+    "inks": [
+      "Process cyan",
+      "Process magenta"
+    ],
+    "print_order": "Source characterisation condition; actual physical ink sequence unspecified",
+    "illuminant": "D50",
+    "observer": "2deg",
+    "measurement": "0/45, white backing; standardized reference values",
+    "source": "https://registry.color.org/cmyk-registry/cgats_tr_006"
+  },
+  "source_sha256": {
+    "condition": "d1bce7c5f14ce601ae8dac053a418015498d7b263be174dec80011f8921894be",
+    "chart": "4989eeb8f738ceedfcd028d6c2ad98c82fa21fe8757ea13dffc0cb7db7dc6ced",
+    "art": "650784cd350150d3cc918d42fcaf54744d37ecc2571becbf194f45998365f1e8"
+  },
+  "size_wh": [
+    580,
+    690
+  ],
+  "dpi_xy": [
+    299.9994,
+    299.9994
+  ],
+  "target_profile": "sRGB built-in",
+  "plate_polarity": "0=100% ink, 255=paper",
+  "grid_levels": 33,
+  "feasible_recipes": 998,
+  "ink_limit_pct": 160,
+  "max_exported_ink_pct": 159.2156862745098,
+  "tie_tolerance_de00": 0.25,
+  "smooth": true,
+  "pixels_changed_by_smoothing": 18,
+  "exported_recipe_de00": {
+    "n": 400200,
+    "median": 3.0341317917911006,
+    "p95": 5.56378085896075,
+    "max": 33.049003998076216
+  },
+  "best_lattice_de00": {
+    "n": 400200,
+    "median": 2.952806453104912,
+    "p95": 5.56378085896075,
+    "max": 33.049003998076216
+  },
+  "threshold_de00": 4,
+  "outside_pixels": 200083,
+  "outside_fraction": 0.4999575212393803,
+  "outside_definition": "white if minimum attainable lattice CIEDE2000 > threshold; 0=within",
+  "heat_stops_de00": [
+    0,
+    4,
+    8
+  ],
+  "heat_stops_srgb": [
+    [
+      245,
+      240,
+      222
+    ],
+    [
+      232,
+      129,
+      53
+    ],
+    [
+      122,
+      26,
+      55
+    ]
+  ],
+  "validation": {
+    "fit_count": 25,
+    "forward_heldout_de00": {
+      "n": 86,
+      "median": 0.1838460049022418,
+      "p95": 0.9465143741381261,
+      "max": 1.012479521088886
+    },
+    "independent_repeat_de00": null
+  }
+}
