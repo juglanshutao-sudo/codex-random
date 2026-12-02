@@ -40,3 +40,18 @@ sha256sum evidence/ledger-ferry.png evidence/rules.png evidence/worked-example.p
 ```
 
 **Disposition** — accepted for the six-night printed ledger and digital replay objective. I checked the print images on screen and simulated the physical bookkeeping by transcribing the values. This exercise used software-generated dice and did not include physical printing or a new human player.
+
+## Final V3 retest
+
+**Accepted at `a131e4f9ceb45e49fde1188c7f0f93e050e7cd31`.** The new illustrated lesson gives the workshop state and distinguishes night five’s revealed 4/1 from the 36 possible ordered rolls on night six. Its 6 × 6 grid isolates the upper-left nine low rolls. The side explanations link those outcomes to the four-wax requirement. The two bottom answers identify distinct aims, earning more on average or ensuring renewal. The final rulebook PDF SHA-256 is `5995b230b788365a50c395ab131acf9fe00559932d608fac5b48fa96de3503b3`. I re-rendered all three rulebook pages at 1.65× and obtained byte-identical evidence PNGs. The new lesson image SHA-256 is `5ca5e633c522b2294fe79e3141aa6bc64c61be7d52b3e1da3464eb172cb65e2b`.
+
+I independently computed the available final deliveries for both assignments of every roll. All 36 cells extracted from the actual rulebook agree. Selling C yields 9 coins in nine cases and 22 in 27, for mean 18.75 and a 75% renewal rate. Waiting yields 15 in every case. The CLI recommendations agree for each objective. A replay containing only five rolls and four previous choices produced identical results to the complete record. I entered the complete recorded dice and decisions through `--table`, including a mistyped opening die and both live help queries. The final score was 15 and the saved dice and choices reproduced the input record. I also repeated V1’s different seed game, all-waits loss and 3,288-path enumeration. The eight tests and all nine A4 PDF preflight pages passed. Physical dice and paper remain untested.
+
+```sh
+cd /workspace/review60/V3-P12
+python -B /tmp/review-60-visual-P12/ledger_probe.py "$PWD"
+python -B /tmp/review-60-visual-P12/odds_final.py "$PWD"
+python -B -m unittest -v
+python -B check_print.py
+sha256sum print/rulebook.pdf evidence/odds-lesson.png
+```
