@@ -266,9 +266,9 @@
     "title": "珠绳谱 · Bead Rung",
     "summary": "",
     "category": "D",
-    "status": "V1 frozen for independent review",
+    "status": "V3 implemented, independent review pending",
     "source": "bead-rung--c714--p12/project.json",
-    "source_sha256": "3ba13dde54f5b49bc1c6b4dcbf9511738b7ce117fd18dff3a72d77792743e242",
+    "source_sha256": "f0e38c35bd5f0d3d76ac73b2c80b260dc5ea4c7169d802917e8f8734867f6f56",
     "project_id": "20261201-c7149f02-P12",
     "demo": "examples/tideglass/sheet.pdf",
     "path": "bead-rung--c714--p12"
@@ -420,17 +420,16 @@
   },
   {
     "title": "和声翻页簿",
-    "summary": "",
+    "summary": "限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路",
     "category": "D",
-    "status": "V1 available for independent review",
+    "status": "研发及独立复验通过",
     "source": "braille-musicbox--c714--p14/project.json",
-    "source_sha256": "d45c4b72df5a7188ba99f06baf198219b8be9ac17a439dd42234f6089f16e19d",
+    "source_sha256": "9b0bdd7d10265280b0070e74376fff745e839748e29dc4d3cf2e9e67f0d60416",
     "project_id": "20261201-c7149f02-P14",
-    "demo": [
-      "examples/arc.score",
-      "examples/arc/workbook.txt",
-      "examples/arc/arrangement.mid"
-    ],
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
+    "demo": "examples/arc/listen.wav",
+    "batch_id": "20261201-c7149f02",
     "path": "braille-musicbox--c714--p14"
   },
   {
@@ -715,13 +714,16 @@
   },
   {
     "title": "Carbon Rosette · 复写花盘",
-    "summary": "",
+    "summary": "以多边形半平面反射追踪叠层来源，反演每个针孔穿透的原始位置并排印",
     "category": "A",
-    "status": "V3 owner verified, independent review tracked separately",
+    "status": "研发及独立复验通过",
     "source": "carbon-rosette--c714--p11/project.json",
-    "source_sha256": "83871ad778b7e7afea5bb3012da8bff37cd6dea8363be374dee154911b73861a",
+    "source_sha256": "75b513928312544eaa48bf236c59172046bd5e1de34441139ae1107d9bba70e1",
     "project_id": "20261201-c7149f02-P11",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "editions/moth-hour/print.svg",
+    "batch_id": "20261201-c7149f02",
     "path": "carbon-rosette--c714--p11"
   },
   {
@@ -1566,6 +1568,20 @@
     "run": "python3 experiment.py --out results",
     "batch_id": "20261201-fen-781d",
     "path": "delta-rill--fen--p03"
+  },
+  {
+    "title": "差分书页 · Delta Vellum",
+    "summary": "对滚动块匹配产生 COPY/ADD 指令，按源和结果摘要验证、原子输出",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "delta-vellum--c714--p16/project.json",
+    "source_sha256": "476ea8dfdd648d087a04cdb94d82112b91fca374b4bf9fb636f5f1d186d63851",
+    "project_id": "20261201-c7149f02-P16",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
+    "demo": "demo/update.vlm",
+    "batch_id": "20261201-c7149f02",
+    "path": "delta-vellum--c714--p16"
   },
   {
     "title": "关系分解台",
@@ -2549,6 +2565,17 @@
     "path": "helium-cup--68f0cdf3--p06"
   },
   {
+    "title": "Hex Courier · 六角邮差",
+    "summary": "",
+    "category": "B",
+    "status": "V1-reviewable",
+    "source": "hex-courier--c714--p15/project.json",
+    "source_sha256": "3d4b20d2258839a6a3dfabbab2b87912c79589d5dece17e6abe9b11e4c9b0bd7",
+    "project_id": "20261201-c7149f02-P15",
+    "demo": "demo/saltmere.json",
+    "path": "hex-courier--c714--p15"
+  },
+  {
     "title": "Hex Strata · 固件档案地址核对",
     "summary": "处理段基址或线性基址及记录和校验，合并重叠地址并归因",
     "category": "C",
@@ -3512,9 +3539,9 @@
     "title": "Margin Scribe · 页边分区器",
     "summary": "",
     "category": "E",
-    "status": "V1 reviewable",
+    "status": "V3 owner verified",
     "source": "margin-scribe--c714--p13/project.json",
-    "source_sha256": "bb5e113250e7605d6ac6327d9adf471d3e2a6ce09cd101fd7d4c7458a6b2ba60",
+    "source_sha256": "e6decebeff1850706e1f282d705d621919c2858964fdb895a9efe077cc652692",
     "project_id": "20261201-c7149f02-P13",
     "demo": "evidence/holdout/review-corrected.csv",
     "path": "margin-scribe--c714--p13"
@@ -6379,13 +6406,16 @@
   },
   {
     "title": "The Salt Council · 盐井议约",
-    "summary": "",
+    "summary": "有预报信息的有限回合公共资源游戏，滞后盐度、收成和投票联合结算",
     "category": "B",
-    "status": "V3 implementation verified",
+    "status": "研发及独立复验通过",
     "source": "salt-council--c714--p09/project.json",
-    "source_sha256": "e506f70865d4a4f3322598b795a5733c664c12e2cf85a8adddae812f15969888",
+    "source_sha256": "fe324a16c536b6a2d4b106107ee2c207c11acf06cd2340909128ff5f3b3a9c04",
     "project_id": "20261201-c7149f02-P09",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "demo/green-inheritance.json",
+    "batch_id": "20261201-c7149f02",
     "path": "salt-council--c714--p09"
   },
   {
