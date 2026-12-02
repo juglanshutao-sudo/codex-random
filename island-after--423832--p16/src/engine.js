@@ -127,17 +127,42 @@ export function analyze(s) {
   return { counts, owners, islands, distances: [a, b] };
 }
 export const openCount = (s) => s.terrain.split(".").length - 3;
+const NEIGHBORS = RAYS.map((rays) =>
+  rays.filter((ray) => ray.length).map((ray) => ray[0]),
+);
+function walkingDistances(s, side) {
+  // A one-cell flood cheaply estimates which side is closer to contested space.
+  const dist = new Uint8Array(49).fill(64),
+    queue = [s.pieces[side]],
+    other = s.pieces[1 - side];
+  dist[queue[0]] = 0;
+  for (let at = 0; at < queue.length; at++) {
+    const cell = queue[at];
+    for (const next of NEIGHBORS[cell]) {
+      if (dist[next] !== 64 || s.terrain[next] !== "." || next === other)
+        continue;
+      dist[next] = dist[cell] + 1;
+      queue.push(next);
+    }
+  }
+  return dist;
+}
 const staticScore = (s) => {
-  const [mine, theirs] = [s.turn, 1 - s.turn].map((side) =>
-    rays(s, s.pieces[side], s.pieces[1 - side]),
-  );
-  if (!mine.length) return -1000 - openCount(s);
-  const unique = (a, b) => a.filter((c) => !b.includes(c)).length;
-  return (
-    3 * (mine.length - theirs.length) +
-    unique(mine, theirs) -
-    unique(theirs, mine)
-  );
+  const active = s.turn,
+    opponent = 1 - active;
+  const mine = rays(s, s.pieces[active], s.pieces[opponent]).length;
+  if (!mine) return -1000 - openCount(s);
+  const theirs = rays(s, s.pieces[opponent], s.pieces[active]).length;
+  const ownDistance = walkingDistances(s, active),
+    otherDistance = walkingDistances(s, opponent);
+  let space = 0;
+  for (const cell of CELLS) {
+    if (s.terrain[cell] !== "." || s.pieces.includes(cell)) continue;
+    const exclusive = ownDistance[cell] === 64 || otherDistance[cell] === 64;
+    space +=
+      Math.sign(otherDistance[cell] - ownDistance[cell]) * (exclusive ? 3 : 1);
+  }
+  return space + 2 * (mine - theirs);
 };
 function exact(s, memo) {
   const key = s.terrain + s.pieces.join(",") + ":" + s.turn;

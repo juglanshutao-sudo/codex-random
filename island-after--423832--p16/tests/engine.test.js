@@ -98,3 +98,46 @@ test("replay validates every turn before installing a record", () => {
     assert.throws(() => readRecord(bad));
   assert.equal(readRecord(r).record.moves.length, 1);
 });
+import { continuation, ranking, debrief } from "../src/analysis.js";
+import { readFileSync } from "node:fs";
+test("every Hinge candidate has a terminal witness and agrees with its signed score", () => {
+  const s = fromRows(STUDIES.hinge.rows);
+  const ranks = ranking(s);
+  for (const candidate of ranks) {
+    const path = continuation(s, candidate.move);
+    assert.equal(path.winner, candidate.value > 0 ? s.turn : 1 - s.turn);
+    assert.equal(
+      path.moves.length,
+      openCount(s) - (Math.abs(candidate.value) - 1000),
+    );
+    assert.equal(winner(path.states.at(-1)), path.winner);
+    assert.deepEqual(path.moves.reduce(play, s), path.states.at(-1));
+  }
+});
+test("postgame identifies exact losing choices and preserves the played record", () => {
+  const s = fromRows(STUDIES.hinge.rows),
+    bad = ranking(s).find((c) => c.value < 0);
+  const branch = continuation(s, bad.move);
+  assert.equal(debrief(branch.states, branch.moves).slip, 0);
+  const good = readRecord(
+    JSON.parse(
+      readFileSync(new URL("../examples/hinge-finish.json", import.meta.url)),
+    ),
+  );
+  assert.equal(debrief(good.states, good.record.moves).slip, -1);
+  assert.equal(good.record.moves.length, 3);
+});
+test("separation moment is the first permanent crossing cut", () => {
+  const s = fromRows([
+    "#######",
+    "#######",
+    "#######",
+    "C...T..",
+    "#######",
+    "#######",
+    "#######",
+  ]);
+  const next = play(s, { to: 22, seal: 23 });
+  const result = debrief([s, next], [{ to: 22, seal: 23 }]);
+  assert.equal(result.separation, 1);
+});

@@ -26,3 +26,15 @@ The game uses native JavaScript modules, CSS, Canvas 2D and local storage. There
 - [Design comparisons and source study](DESIGN.md) cover rules, adversarial search and board input.
 
 The navigator searches the complete continuation at eight or fewer open cells. Larger positions use a two-ply search with ranked opening candidates. Original assets and source were created for this project.
+
+## Solve and revisit
+
+At eight open cells or fewer, **Explore endgame** evaluates every legal combination of slide and seal. Pick a candidate to see which beacon can force the win. The miniature chart plays its continuation one full turn at a time, with the current two coordinates and the flooded square. Closing the table returns to your original game.
+
+After the last move, **Game debrief** links to the first seal that separated the two beacons, when a separation occurred. It also finds the first move in the solved endgame that surrendered a forced win, or links to the start of exact analysis. Open the [22-turn Narrows replay](examples/narrows-crossing.json) to inspect its turn-15 separation and the winning alternative before turn 21. [Game debrief](evidence/crossing.png) · [Alternative line](evidence/variation.png)
+
+## 中文速玩
+
+双击 `offline.html`，或运行上文的本地服务器命令。用珊瑚色灯塔走到圆点，再从新位置选一个叉号把该格永久淹没。两次选择都沿横、竖或斜线，不能穿过海水或对手。谁先无路可走，谁就输。**New game** 可选双人同屏、随机种子岛和三个残局。把示例牌谱导入 **Record file → Open JSON** 即可复盘。
+
+[规则与分析测试结果](evidence/v3-rules.txt) · [对局抽测](evidence/navigator.txt) · [盲审问题与实测修正](evidence/v2-review.md) · [封锁阶段](evidence/seal.png)

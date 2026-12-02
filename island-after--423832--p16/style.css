@@ -826,3 +826,105 @@ h1 em {
     font-size: 10px;
   }
 }
+
+#tablebtn {
+  margin-top: 13px;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#debrief {
+  border-top: 1px solid var(--ink);
+  padding: 14px 0 16px;
+}
+#debrief h3 {
+  font: normal 27px var(--serif);
+  letter-spacing: -0.045em;
+}
+#recap {
+  display: grid;
+  gap: 5px;
+  margin-top: 7px;
+}
+#recap button,
+#recap p {
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+#recap button {
+  padding: 6px 9px;
+}
+.mini {
+  width: min(230px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  margin: 12px auto;
+  background: #16383b;
+  border: 3px solid #16383b;
+}
+.mini > span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff15;
+}
+.mini .dry {
+  background: #e2d1a4;
+  border: 1px solid #aa9f7a;
+}
+.mini .wet {
+  background: #1f444a;
+}
+.mini .flood {
+  box-shadow: inset 0 0 0 2px #e1a878;
+}
+.mini .piece {
+  width: 74%;
+}
+.linecaption {
+  text-align: center;
+  min-height: 2.8em;
+  font: 13px/1.4 var(--mono);
+}
+.linesteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.linesteps button {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+#lineat {
+  font: 12px var(--mono);
+}
+
+.miniframe {
+  display: grid;
+  width: min(248px, 100%);
+  grid-template-columns: 16px 1fr;
+  grid-template-rows: 16px 1fr;
+  margin: 12px auto;
+  align-items: stretch;
+}
+.minix,
+.miniy {
+  display: grid;
+  font: 10px var(--mono);
+  color: var(--muted);
+  place-items: center;
+}
+.minix {
+  grid-column: 2;
+  grid-template-columns: repeat(7, 1fr);
+}
+.miniy {
+  grid-row: 2;
+  grid-template-rows: repeat(7, 1fr);
+}
+.miniframe .mini {
+  width: 100%;
+  margin: 0;
+}

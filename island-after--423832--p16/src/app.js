@@ -1,3 +1,4 @@
+import { debrief, notation, ranking, showVariation } from "./analysis.js";
 import {
   NAMES,
   coord,
@@ -326,12 +327,31 @@ function render() {
   $("prev").disabled = cursor === 0;
   $("next").disabled = live;
   $("live").disabled = live;
-  $("studyinfo").hidden = !study || finished || !live;
+  $("tablebtn").hidden =
+    finished || openCount(s) > 8 || computer || pending !== null;
+  $("tablebtn").onclick = () => showVariation(dialog, s, record.moves[cursor]);
+  $("debrief").hidden = !finished;
+  if (finished) renderDebrief();
+  $("studyinfo").hidden = !study || finished || !live || computer;
   if (study && !finished && live) {
     $("studyinfo").innerHTML = '<button id="hint">Hint</button><span></span>';
-    $("studyinfo").lastChild.textContent = hint
-      ? study.hint
-      : study.note + ". Win against the navigator.";
+    let guidance = study.note + ". Win against the navigator.";
+    if (hint) {
+      if (pending !== null) {
+        const best = ranking(s).find(({ move }) => move.to === pending);
+        guidance =
+          "From " +
+          coord(pending) +
+          ", try sealing " +
+          coord(best.move.seal) +
+          ". " +
+          (best.value > 0
+            ? "This slide can force a win."
+            : "Tide can answer every seal from here.");
+      } else if (cursor === 0) guidance = study.hint;
+      else guidance = "From here, try " + notation(s, ranking(s)[0].move) + ".";
+    }
+    $("studyinfo").lastChild.textContent = guidance;
     $("hint").onclick = () => {
       hint = !hint;
       render();
@@ -343,6 +363,46 @@ function render() {
       const m = choose(s);
       if (m) commit(m);
     }, 240);
+}
+function renderDebrief() {
+  const { separation, endgame, slip } = debrief(states, record.moves);
+  $("recap").replaceChildren();
+  function moment(text, position) {
+    const element = document.createElement(position === null ? "p" : "button");
+    element.textContent = text;
+    if (position !== null) element.onclick = () => locate(position);
+    $("recap").append(element);
+  }
+  if (separation === -1)
+    moment("Both beacons finished on the same island.", null);
+  else if (separation === 0)
+    moment("The beacons began on separate islands.", 0);
+  else
+    moment(
+      "Turn " +
+        separation +
+        " · " +
+        coord(record.moves[separation - 1].seal) +
+        " split the beacons onto different islands.",
+      separation,
+    );
+  if (slip >= 0)
+    moment(
+      "Before turn " +
+        (slip + 1) +
+        " · " +
+        NAMES[states[slip].turn] +
+        " had a winning alternative.",
+      slip,
+    );
+  else if (endgame >= 0)
+    moment(
+      "Before turn " +
+        (endgame + 1) +
+        " · examine the first fully solved position.",
+      endgame,
+    );
+  else moment("The game ended before the eight-cell endgame.", null);
 }
 $("overlay").onclick = () => {
   overlay = !overlay;
@@ -392,7 +452,7 @@ $("new").onclick = () => {
     $("seedarea").hidden = pick !== "seed";
     $("chartnote").textContent = chartFor(
       pick,
-      Number($("seed").value) || 0,
+      pick === "seed" ? record.seed : 0,
     ).note;
     $("mode").disabled = !!STUDIES[pick];
     if (STUDIES[pick]) $("mode").value = "solo";
