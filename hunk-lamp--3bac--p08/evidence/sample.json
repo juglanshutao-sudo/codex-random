@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "summary": {
+    "changed": 7,
+    "covered": 3,
+    "uncovered": 1,
+    "uninstrumented": 1,
+    "absent": 2,
+    "measured": 4,
+    "coverage_percent": 75.0
+  },
+  "metadata_only_sections": 0,
+  "files": [
+    {
+      "old_path": "priority.py",
+      "new_path": "severity.py",
+      "hunks": [
+        {
+          "old_start": 4,
+          "old_count": 3,
+          "new_start": 4,
+          "new_count": 6,
+          "lines": [
+            {
+              "line": 5,
+              "state": "uninstrumented",
+              "hits": null,
+              "text": "    # A ten-error interval qualifies for an alert."
+            },
+            {
+              "line": 6,
+              "state": "covered",
+              "hits": 1,
+              "text": "    if errors >= 50:"
+            },
+            {
+              "line": 7,
+              "state": "uncovered",
+              "hits": 0,
+              "text": "        return \"critical\""
+            },
+            {
+              "line": 8,
+              "state": "covered",
+              "hits": 1,
+              "text": "    if errors >= 10:"
+            }
+          ],
+          "summary": {
+            "changed": 4,
+            "covered": 2,
+            "uncovered": 1,
+            "uninstrumented": 1,
+            "absent": 0,
+            "measured": 3,
+            "coverage_percent": 66.67
+          }
+        },
+        {
+          "old_start": 12,
+          "old_count": 2,
+          "new_start": 15,
+          "new_count": 2,
+          "lines": [
+            {
+              "line": 16,
+              "state": "covered",
+              "hits": 1,
+              "text": "    return f\"[{severity.upper()}]\""
+            }
+          ],
+          "summary": {
+            "changed": 1,
+            "covered": 1,
+            "uncovered": 0,
+            "uninstrumented": 0,
+            "absent": 0,
+            "measured": 1,
+            "coverage_percent": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "old_path": null,
+      "new_path": "retry_window.py",
+      "hunks": [
+        {
+          "old_start": 0,
+          "old_count": 0,
+          "new_start": 1,
+          "new_count": 2,
+          "lines": [
+            {
+              "line": 1,
+              "state": "absent",
+              "hits": null,
+              "text": "def delay(attempt):"
+            },
+            {
+              "line": 2,
+              "state": "absent",
+              "hits": null,
+              "text": "    return min(2 ** attempt, 60)"
+            }
+          ],
+          "summary": {
+            "changed": 2,
+            "covered": 0,
+            "uncovered": 0,
+            "uninstrumented": 0,
+            "absent": 2,
+            "measured": 0,
+            "coverage_percent": null
+          }
+        }
+      ]
+    }
+  ]
+}
