@@ -119,6 +119,7 @@
         {
           "start": "2001-01-01T00:00:00",
           "end": "2001-01-02T00:00:00",
+          "duration_us": 86400000000,
           "kind": "single",
           "sources": [
             [
@@ -130,6 +131,7 @@
         {
           "start": "2001-01-02T00:00:00",
           "end": "2001-01-02T03:00:00",
+          "duration_us": 10800000000,
           "kind": "single",
           "sources": [
             [
@@ -141,6 +143,7 @@
         {
           "start": "2001-01-02T03:00:00",
           "end": "2001-01-02T05:00:00",
+          "duration_us": 7200000000,
           "kind": "overlap",
           "sources": [
             [
@@ -156,6 +159,7 @@
         {
           "start": "2001-01-02T05:00:00",
           "end": "2001-01-03T00:00:00",
+          "duration_us": 68400000000,
           "kind": "single",
           "sources": [
             [
@@ -167,6 +171,7 @@
         {
           "start": "2001-01-03T00:00:00",
           "end": "2001-01-04T00:00:00",
+          "duration_us": 86400000000,
           "kind": "single",
           "sources": [
             [
@@ -176,6 +181,17 @@
           ]
         }
       ],
+      "interval_budget": {
+        "envelope_us": 259200000000,
+        "gap_us": 0,
+        "union_us": 259200000000,
+        "overlap_us": 7200000000,
+        "redundant_row_us": 7200000000,
+        "by_source_count_us": {
+          "1": 252000000000,
+          "2": 7200000000
+        }
+      },
       "duplicates": [],
       "spacing": [],
       "issues": [
