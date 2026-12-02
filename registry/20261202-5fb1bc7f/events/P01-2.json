@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P01",
+  "slot": "P01",
+  "name": "Torsion Table",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-5fb1bc7f/P01/2",
+  "transaction_id": "ef42f26f-eb32-4d10-a3a0-69f4c6d56f78",
+  "claim_sequence": 1842,
+  "based_on_coordination_commit": "151900653f59a8615556ebeb8551abc0d5e7a954",
+  "purpose": "固体力学学生",
+  "main_user_action": "调整宽厚比及网格检查矩形杆扭转刚度误差",
+  "core_mechanism": "Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似",
+  "inputs_outputs": "尺寸、材料与扭矩→扭转常数、转角及误差过线地图",
+  "distinct_from_related_projects": [
+    "fringe-ledger 与原相位课题重合；新机制研究不同的固体扭转边界值问题"
+  ],
+  "project_path": "torsion-table--5fb1bc7f--p01",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:59:09.634492+00:00",
+  "replaces_claim_event": "20261202-5fb1bc7f/P01/1"
+}

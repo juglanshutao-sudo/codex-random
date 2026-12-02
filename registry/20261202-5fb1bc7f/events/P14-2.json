@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P14",
+  "slot": "P14",
+  "name": "Curl Allowance",
+  "category": "D",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-5fb1bc7f/P14/2",
+  "transaction_id": "ef42f26f-eb32-4d10-a3a0-69f4c6d56f78",
+  "claim_sequence": 1845,
+  "based_on_coordination_commit": "151900653f59a8615556ebeb8551abc0d5e7a954",
+  "purpose": "衍纸课程材料包设计者",
+  "main_user_action": "由实测纸厚与放卷圈径标定图样并将裁条分配到有限原料",
+  "core_mechanism": "紧卷面积关系和松卷标定区间估计各形状纸长，再按颜色与最坏需求排料、检验余料",
+  "inputs_outputs": "卷形图样、标定样本、原料→作品定位图、区间裁长、分配与余料",
+  "distinct_from_related_projects": [
+    "水拓旧候选重复 float-ink；新机制是衍纸材料校准、制样和有界排料；与 coil-template 的定长紧卷量规相比，核心是用松卷实测拟合批次差异、把校准区间传至多色备料和有限原料切割。"
+  ],
+  "project_path": "curl-allowance--5fb1bc7f--p14",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:59:09.635623+00:00",
+  "replaces_claim_event": "20261202-5fb1bc7f/P14/1"
+}

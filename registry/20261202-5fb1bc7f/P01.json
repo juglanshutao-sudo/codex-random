@@ -4,22 +4,23 @@
   "batch_id": "20261202-5fb1bc7f",
   "project_id": "20261202-5fb1bc7f-P01",
   "slot": "P01",
-  "name": "Residue Loom",
+  "name": "Torsion Table",
   "category": "F",
   "owner": "/root/p01",
-  "claim_event_id": "20261202-5fb1bc7f/P01/1",
-  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
-  "claim_sequence": 1502,
-  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
-  "purpose": "相位图像研究者",
-  "main_user_action": "选择孔洞、噪声及可靠度并比较相位重建",
-  "core_mechanism": "掩膜上的可靠度排序森林按整数周数展开，分类连通分量与闭环冲突",
-  "inputs_outputs": "包裹相位、掩膜及真值→按分量校正误差和残差",
+  "claim_event_id": "20261202-5fb1bc7f/P01/2",
+  "transaction_id": "ef42f26f-eb32-4d10-a3a0-69f4c6d56f78",
+  "claim_sequence": 1842,
+  "based_on_coordination_commit": "151900653f59a8615556ebeb8551abc0d5e7a954",
+  "purpose": "固体力学学生",
+  "main_user_action": "调整宽厚比及网格检查矩形杆扭转刚度误差",
+  "core_mechanism": "Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似",
+  "inputs_outputs": "尺寸、材料与扭矩→扭转常数、转角及误差过线地图",
   "distinct_from_related_projects": [
-    "相位包裹/孔洞展开有别于光学相位图渲染与谱相位估计"
+    "fringe-ledger 与原相位课题重合；新机制研究不同的固体扭转边界值问题"
   ],
-  "project_path": "residue-loom--5fb1bc7f--p01",
+  "project_path": "torsion-table--5fb1bc7f--p01",
   "work_branch": "lab/20261202-5fb1bc7f",
   "status": "registered",
-  "last_material_progress_at": "2026-12-02T18:44:55.932133+00:00"
+  "last_material_progress_at": "2026-12-02T18:59:09.634492+00:00",
+  "replaces_claim_event": "20261202-5fb1bc7f/P01/1"
 }

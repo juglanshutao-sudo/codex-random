@@ -4,22 +4,23 @@
   "batch_id": "20261202-5fb1bc7f",
   "project_id": "20261202-5fb1bc7f-P09",
   "slot": "P09",
-  "name": "Term Accord",
+  "name": "Lift Orchard",
   "category": "G",
   "owner": "/root/p09",
-  "claim_event_id": "20261202-5fb1bc7f/P09/1",
-  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
-  "claim_sequence": 1510,
-  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
-  "purpose": "语言实现者",
-  "main_user_action": "提交有限一阶项等式并回放统一证明",
-  "core_mechanism": "带 occurs-check 的替换复合，输出冲突位置与可独立回放的最一般合一证据",
-  "inputs_outputs": "方程组→幂等代换或失败见证",
+  "claim_event_id": "20261202-5fb1bc7f/P09/2",
+  "transaction_id": "ef42f26f-eb32-4d10-a3a0-69f4c6d56f78",
+  "claim_sequence": 1844,
+  "based_on_coordination_commit": "151900653f59a8615556ebeb8551abc0d5e7a954",
+  "purpose": "实验整数同余求解的开发者",
+  "main_user_action": "输入整数多项式、素数和指数，逐层核验所有模素数幂根",
+  "core_mechanism": "Hensel 提升树区分单后继、整族奇异提升和消亡，预算耗尽保留可续前沿，独立检查器验证分支完整性",
+  "inputs_outputs": "多项式/素数/目标深度或检查点→根族、失败见证、可重放证书",
   "distinct_from_related_projects": [
-    "研究一阶项合一的可重放语义"
+    "旧一阶项合一重合；树自动机备选也已被认领。新题计算素数幂同余的完整根族"
   ],
-  "project_path": "term-accord--5fb1bc7f--p09",
+  "project_path": "lift-orchard--5fb1bc7f--p09",
   "work_branch": "lab/20261202-5fb1bc7f",
   "status": "registered",
-  "last_material_progress_at": "2026-12-02T18:44:55.933534+00:00"
+  "last_material_progress_at": "2026-12-02T18:59:09.635287+00:00",
+  "replaces_claim_event": "20261202-5fb1bc7f/P09/1"
 }
