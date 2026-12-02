@@ -2,6 +2,7 @@
 "use strict";
 const Blazon = (() => {
   const inks = {vert:"#21564a", sable:"#282b28", azure:"#375a77", gules:"#aa4939", argent:"#f5ead4", or:"#e5b955", purpure:"#73526a"};
+  const layerInks=[...Object.keys(inks),"counterchanged"];
   const outline = "M1.5 1.5H98.5V46C98.5 75 79 98 50 112C21 98 1.5 75 1.5 46Z";
   const stamps = {
     // Asymmetric cuts remain holes in every tincture.
@@ -62,9 +63,9 @@ const Blazon = (() => {
       } else if(node.kind==="part"){
         node.name=word(1,Object.values(regions).flat(),"a part");end(2);
       } else if(node.kind==="ordinary"){
-        node.shape=word(1,Object.keys(ordinaries),"an ordinary");node.ink=word(2,Object.keys(inks),"a tincture");end(3);
+        node.shape=word(1,Object.keys(ordinaries),"an ordinary");node.ink=word(2,layerInks,"a layer ink");node.inkColumn=tok[2].col;end(3);
       } else if(node.kind==="charge"){
-        node.shape=word(1,Object.keys(stamps),"a charge");node.ink=word(2,Object.keys(inks),"a tincture");
+        node.shape=word(1,Object.keys(stamps),"a charge");node.ink=word(2,layerInks,"a layer ink");node.inkColumn=tok[2].col;
         word(3,["at"],"at");node.at=word(4,Object.keys(anchors),"a position");
         node.facing=tok.length>5?word(5,["upright","reversed","inverted"],"an orientation"):"upright";
         end(tok.length>5?6:5);
@@ -90,6 +91,21 @@ const Blazon = (() => {
         return;
       } else if(n.children.length) wrong(n.children[0],`A ${n.kind} cannot contain another layer.`);
       n.children.forEach(check);
+      if(n.kind==="part"||n.kind==="plate"){
+        const counters=n.children.filter(layer=>layer.ink==="counterchanged");
+        if(counters.length){
+          const palette=new Set();
+          function collect(background){
+            if(background.kind==="field")palette.add(background.ink);
+            else background.children.forEach(part=>collect(part.children[0]));
+          }
+          collect(n.children[0]);
+          if(palette.size!==2){
+            throw new Diagnostic(counters[0].line,counters[0].inkColumn,
+              "Counterchanged needs exactly two field inks in this plate or part.");
+          }
+        }
+      }
     }
     for(const n of roots){if(n.kind!=="plate")wrong(n,"Top-level entries must be plates.");check(n);}
     return roots;
@@ -103,8 +119,33 @@ const Blazon = (() => {
   const rect=b=>`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`;
   function drawing(plate,prefix) {
     const defs=[`<clipPath id="${prefix}-shield"><path d="${outline}"/></clipPath>`];
-    function paint(n,b) {
-      if(n.kind==="plate"||n.kind==="part")return n.children.map(v=>paint(v,b)).join("");
+    // A stencil may span many leaves. Union each base ink's leaves once per
+    // scope so all its counterchanged layers reuse two clip paths.
+    function masks(owner,box){
+      const byInk=new Map();
+      function visit(background,area){
+        if(background.kind==="field"){
+          if(!byInk.has(background.ink))byInk.set(background.ink,[]);
+          byInk.get(background.ink).push(rect(area));
+          return;
+        }
+        for(const part of background.children){
+          visit(part.children[0],split(area,background.axis,part.name));
+        }
+      }
+      visit(owner.children[0],box);
+      const pair=[...byInk.keys()];
+      return pair.map((ink,i)=>{
+        const id=`${prefix}-counter-${owner.line}-${i}`;
+        defs.push(`<clipPath id="${id}">${byInk.get(ink).join("")}</clipPath>`);
+        return {id,color:inks[pair[1-i]]};
+      });
+    }
+    function paint(n,b,counterMasks) {
+      if(n.kind==="plate"||n.kind==="part"){
+        const local=n.children.some(layer=>layer.ink==="counterchanged")?masks(n,b):null;
+        return n.children.map(v=>paint(v,b,local)).join("");
+      }
       let shape="";
       if(n.kind==="divide"){
         for(const part of n.children){
@@ -120,6 +161,11 @@ const Blazon = (() => {
         const mirror=n.facing==="reversed"?-1:1,flip=n.facing==="inverted"?-1:1;
         shape=`<path fill-rule="evenodd" transform="translate(${b.x+ax*b.w} ${b.y+ay*b.h}) scale(${scale*mirror*flip} ${scale*flip})" d="${stamps[n.shape]}"/>`;
       }
+      if(n.ink==="counterchanged"){
+        const halves=counterMasks.map(({id,color})=>
+          `<g clip-path="url(#${id})" fill="${color}">${shape}</g>`).join("");
+        return `<g ${meta(n)}>${halves}</g>`;
+      }
       return `<g ${meta(n)}${n.ink?` fill="${inks[n.ink]}"`:""}>${shape}</g>`;
     }
     const layers=paint(plate,{x:0,y:0,w:100,h:113});
@@ -131,10 +177,11 @@ const Blazon = (() => {
   // Conservative upper widths choose line breaks; longer lines also carry an
   // explicit SVG advance so different fallbacks fit the printed cell.
   function caption(title) {
-    const units = Array.from(title);
+    const units = Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(title),s=>s.segment);
     const measure = c => {
       if (/^[ ilI.,'!:|]$/.test(c)) return 9;
-      if (/^[a-z0-9]$/.test(c)) return 15;
+      if (/^[mw]$/.test(c)) return 19;
+      if (/^[a-z0-9]$/.test(c)) return 13;
       if (/^[A-Z]$/.test(c) && !/[MW]/.test(c)) return 18;
       return 23;
     };
@@ -152,8 +199,9 @@ const Blazon = (() => {
       if(chars)rows.push(chars);
     }
     return rows.map((line,index)=>{
-      const lng=Array.from(line),estimate=lng.reduce((a,c)=>a+measure(c),0);
-      const fit=estimate>=158 && /[^a-z .-]|[mw]{3,}/i.test(line.replace(/^[A-Z]/,""))?` textLength="${Math.min(205,estimate)}" lengthAdjust="spacingAndGlyphs"`:"";
+      const estimate=Array.from(line).reduce((a,c)=>a+measure(c),0);
+      const wideText=/[^a-z .'-]|[mw]{3,}/i.test(line);
+      const fit=estimate>=158 && wideText?` textLength="${Math.min(205,estimate)}" lengthAdjust="spacingAndGlyphs"`:"";
       return `<text data-caption="true" x="116" y="${280+index*23}" text-anchor="middle" font-family="Georgia,serif" font-size="21"${fit}>${esc(line)}</text>`;
     });
   }
@@ -163,7 +211,7 @@ const Blazon = (() => {
       const x=25+(i%columns)*250,y=85+rowHeights.slice(0,Math.floor(i/columns)).reduce((total,v)=>total+v,0);
       return `<g transform="translate(${x} ${y})"><path d="M0 0H232" stroke="#999681"/><text x="4" y="20" font-family="monospace" font-size="11">PLATE ${String(i+1).padStart(2,"0")}</text><g transform="translate(23 35) scale(1.85)">${drawing(p,`roll-${i}`)}</g>${captions[i].join("")}</g>`;
     });
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>Blazon Block · Roll of arms</title><metadata id="blazon-source" data-format="blazon-block-1">${esc(source)}</metadata><rect width="100%" height="100%" fill="#f4eddb"/><g fill="#253d34"><text x="25" y="51" font-family="Georgia,serif" font-size="35">Roll of arms</text><text x="${w-25}" y="50" text-anchor="end" font-family="monospace" font-size="10">BLAZON BLOCK</text>${cells.join("")}</g></svg>\n`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>Blazon Block · Roll of arms</title><metadata id="blazon-source" data-format="blazon-block-1">${esc(source).replace(/\r/g,"&#13;")}</metadata><rect width="100%" height="100%" fill="#f4eddb"/><g fill="#253d34"><text x="25" y="51" font-family="Georgia,serif" font-size="35">Roll of arms</text><text x="${columns===1?25:w-25}" y="${columns===1?70:50}" text-anchor="${columns===1?"start":"end"}" font-family="monospace" font-size="10">BLAZON BLOCK</text>${cells.join("")}</g></svg>\n`;
   }
   return {parse,shield,atlas,inks,Diagnostic};
 })();

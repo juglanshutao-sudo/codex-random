@@ -14,4 +14,7 @@ grep -q 'bad.blz:2:9:' "$build/err"
 cmp "$build/roll.svg" examples/fieldbook.svg
 python evidence/probe.py > "$build/probe"
 cmp evidence/probe.txt "$build/probe"
+python raster_test.py > "$build/raster"
+cmp evidence/counterproof.txt "$build/raster"
+cat "$build/raster"
 python browser_test.py

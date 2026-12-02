@@ -43,6 +43,16 @@ class PassportTests(unittest.TestCase):
             self.assertEqual(linear(weights, gens), basis_col)
         for t, rec in zip(targets, doc["results"]):
             self.assertEqual((doc["rank"], doc["index"], rec["member"]), expected(gens,t))
+            if not rec["member"]:
+                proof = rec["obstruction"]
+                u, v = proof["normal"]
+                m = proof["modulus"]
+                residues = [u*x + v*y for x,y in [*gens, t]]
+                if m:
+                    residues = [r % m for r in residues]
+                self.assertEqual(residues[:-1], [0]*len(gens))
+                self.assertEqual(residues[-1], proof["target_value"])
+                self.assertNotEqual(residues[-1], 0)
             self.assertEqual(len(rec["coefficients"]), len(gens))
             p = linear(rec["coefficients"], gens)
             self.assertEqual(p, linear(rec["basis_coordinates"], doc["basis"]))

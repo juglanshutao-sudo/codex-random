@@ -17,6 +17,19 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+def click_ink(page, hit):
+    hit.scroll_into_view_if_needed()
+    ink_point = hit.evaluate("""path => {
+      const r=path.getBoundingClientRect();
+      for(let y=r.top+2;y<r.bottom;y+=2){
+        for(let x=r.left+2;x<r.right;x+=2){
+          if(document.elementFromPoint(x,y)===path)return [x,y];
+        }
+      }
+    }""")
+    assert ink_point is not None
+    page.mouse.click(*ink_point)
+
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
@@ -37,18 +50,14 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
         page.locator("#layer").select_option("15")
         selection = lambda: page.locator("#source").evaluate("e=>e.value.slice(e.selectionStart,e.selectionEnd)")
         assert selection() == "charge tern or at heart"
-        hit.scroll_into_view_if_needed()
-        ink_point = hit.evaluate("""path => {
-          const r=path.getBoundingClientRect();
-          for(let y=r.top+2;y<r.bottom;y+=2){
-            for(let x=r.left+2;x<r.right;x+=2){
-              if(document.elementFromPoint(x,y)===path)return [x,y];
-            }
-          }
-        }""")
-        assert ink_point is not None
-        page.mouse.click(*ink_point)
+        click_ink(page,hit)
         assert selection() == "charge tern or at heart"
+        page.get_by_role("button",name="Plate 3, Moon Gate").click()
+        halves=page.locator("#proof [data-kind=charge]").last.locator("path")
+        assert halves.count()==2
+        for half in halves.all():
+            click_ink(page,half)
+            assert selection()=="charge key counterchanged at heart reversed"
         source = page.locator("#source")
         edited = source.input_value().replace("Soundings", "East Bank").replace("field azure","field azurx")
         source.fill(edited)
@@ -84,6 +93,16 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
         assert all(left>=2 and right<=230 for left,right,*_ in boxes),boxes
         assert [b[3] for b in boxes if b[2]=="Oak"]==[False]
         print(name, "wide caption bounds in 232-unit cells",min(b[0] for b in boxes),max(b[1] for b in boxes))
+        single_header = page.evaluate("""() => {
+          const holder=document.createElement("div");
+          holder.innerHTML=Blazon.atlas('plate "Single"\\n  field vert');
+          document.body.append(holder);
+          return [...holder.querySelectorAll("svg > g > text")].map(t=>{
+            const box=t.getBBox();return [box.x,box.y,box.x+box.width,box.y+box.height];
+          });
+        }""")
+        assert len(single_header)==2 and single_header[0][3]<single_header[1][1],single_header
+        print(name,"single-plate header line separation",single_header[1][1]-single_header[0][3])
         page.close()
     b.close()
 server.shutdown()

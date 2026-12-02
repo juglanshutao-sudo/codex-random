@@ -19,7 +19,7 @@ node print.js examples/fieldbook.blz /tmp/arms.svg
 
 1. 选择一枚盾，点击右枝或在 **Locate a layer** 选对应图层，编辑器会选中整条指令。把第一枚右枝的 argent 改为 or，或删除 reversed，对照同一块盾左右的效果。
 2. 拼写错误会提示具体行列，**Go to error** 选中该词。修改后印样实时恢复。浏览器尝试将当前草稿保存在本机的 localStorage。
-3. **Save source** 下载纯文本。**Export atlas** 下载含文章标题、图层行号、完整源文的独立 SVG。**Open roll** 可以重新打开前述两种文件；导出的 SVG 可用浏览器或 Inkscape 直接阅读。纯文本和 SVG 是可带走的保存副本。
+3. **Save source** 下载纯文本。**Export atlas** 下载含图版标题、图层行号、完整源文的独立 SVG。**Open roll** 可以重新打开前述两种文件；导出的 SVG 可用浏览器或 Inkscape 直接阅读。纯文本和 SVG 是可带走的保存副本。
 4. CLI 检查语法后通过临时文件替换目的文件。语法出错会返回非零状态、打印文件与行列，已有输出不会被截断。
 
 ## 语言
@@ -44,9 +44,16 @@ plate "Evening Post"
 | ordinary 形 颜色 | chief、fess、pale、bend、chevron |
 | charge 形 颜色 at 位置 [朝向] | sprig、tern、key、mullet、crescent、lozenge |
 | 位置 | heart、chief、base、dexter、sinister |
+| 反色印模 | ordinary、charge 的颜色还可写 counterchanged。按当前 plate 或 part 的底色互换，要求底层叶区恰有两种墨。普通纹和已叠印的图案不计入这两种底色。|
 | 朝向 | upright、reversed（左右反射）、inverted（旋转 180°） |
 
 每份图册最多 24 枚、100,000 个 UTF-16 代码单元。标题最多 42 个 Unicode 码点，层级最多 16 级。诊断从第 1 行、第 1 列计数，列与浏览器编辑选择同为 UTF-16 单元。此语言面向虚构创作和教学，使用一款盾型和上述有限词汇。历史纹章的自然语言、注册审核、CMYK 分色均超出此次范围。
+
+## 同一印模穿过四个色区
+
+[两版反色对照](examples/counterproof.svg) 与[对应源稿](examples/counterproof.blz)把同一飞鸟叠在蓝白相间的四分盾上。第一版始终印蓝，半只鸟隐入同色背景。第二版使蓝底上的鸟印白、白底上的鸟印蓝；两种墨仍然指回同一条 charge 指令。每个拥有反色图层的作用域只建立两张可复用的裁剪图，全张普通纹也可使用同样的反色。
+
+复核脚本另印纯色飞鸟和无图案底版，取两图均完全着墨的内部像素作对照。在排除抗锯齿边缘的 3,698 个采样点中，固定蓝墨改变了 1,723 个，反色印模改变了全部 3,698 个，分区逐点符合对应的另一种底色。这项结果描述随附样张。[原始计数](evidence/counterproof.txt) · [复算脚本](raster_test.py)
 
 ## 为什么做这道工序
 

@@ -33,7 +33,7 @@
       return b;
     }));
     const nodes=allNodes(plate);
-    by("inks").replaceChildren(...[...new Set(nodes.map(n=>n.ink).filter(Boolean))].map(ink=>{
+    by("inks").replaceChildren(...[...new Set(nodes.map(n=>n.ink).filter(ink=>Object.hasOwn(Blazon.inks,ink)))].map(ink=>{
       const item=document.createElement("li"),chip=document.createElement("i");chip.style.background=Blazon.inks[ink];item.append(chip,ink);return item;
     }));
     layers.replaceChildren(new Option("Select a source line…",""),...nodes.map(n=>new Option(`${n.line} · ${srclines[n.line-1].trim()}`,String(n.line))));

@@ -5,7 +5,8 @@ import argparse
 import json
 import sys
 from dataclasses import dataclass
-from pathlib import Path
+from math import gcd
+from input_format import load_json, read_request
 
 
 @dataclass
@@ -83,6 +84,33 @@ def reduce_target(basis, target):
     return quotients, [x, y]
 
 
+def obstruction(basis, target):
+    """Find an integer linear functional separating a nonmember from the lattice."""
+    x, y = target
+    if not basis:
+        normal, modulus = ([1, 0] if x else [0, 1]), 0
+    elif len(basis) == 1:
+        col = basis[0]
+        g = gcd(col.x, col.y)
+        if col.y * x != col.x * y:
+            normal, modulus = [col.y // g, -col.x // g], 0
+        elif col.y:
+            normal, modulus = [0, 1], col.y
+        else:
+            normal, modulus = [1, 0], col.x
+    else:
+        horizontal, upper = basis
+        if y % upper.y:
+            normal, modulus = [0, 1], upper.y
+        else:
+            g = gcd(upper.y, upper.x)
+            normal = [upper.y // g, -upper.x // g]
+            modulus = horizontal.x * upper.y // g
+    value = normal[0] * x + normal[1] * y
+    return {"normal": normal, "modulus": modulus,
+            "target_value": value % modulus if modulus else value}
+
+
 def solve(request):
     generators, targets = read_request(request)
     basis = hermite(generators)
@@ -94,42 +122,17 @@ def solve(request):
         for multiple, col in zip(q, basis):
             for i, weight in col.weights.items():
                 weights[i] += multiple * weight
-        results.append({"target": target, "member": remainder == [0, 0],
+        record = {"target": target, "member": remainder == [0, 0],
                         "basis_coordinates": q, "remainder": remainder,
-                        "coefficients": weights})
-    return {"rank": len(basis),
+                        "coefficients": weights}
+        if not record["member"]:
+            record["obstruction"] = obstruction(basis, target)
+        results.append(record)
+    return {"format": "lattice-passport/2", "rank": len(basis),
             "index": basis[0].x * basis[1].y if len(basis) == 2 else "infinite",
             "basis": [[p.x, p.y] for p in basis],
             "basis_coefficients": [[p.weights.get(i, 0) for i in range(count)] for p in basis],
             "results": results}
-
-
-def read_request(request):
-    if not isinstance(request, dict) or set(request) != {"generators", "targets"}:
-        raise ValueError("request must have exactly generators and targets")
-    for key, seq in request.items():
-        if not isinstance(seq, list):
-            raise ValueError(f"{key} must be an array")
-        for i, v in enumerate(seq):
-            if not isinstance(v, list) or len(v) != 2 or any(type(x) is not int for x in v):
-                raise ValueError(f"{key}[{i}] must be a pair of JSON integers")
-    return request["generators"], request["targets"]
-
-
-def unique_fields(items):
-    data = {}
-    for key, value in items:
-        if key in data:
-            raise ValueError(f"duplicate field {key!r}")
-        data[key] = value
-    return data
-
-
-def load_json(path):
-    if path == "-":
-        return json.load(sys.stdin, object_pairs_hook=unique_fields)
-    with Path(path).open(encoding="utf-8") as f:
-        return json.load(f, object_pairs_hook=unique_fields)
 
 
 def main():

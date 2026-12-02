@@ -23,3 +23,15 @@ test("SVGs independent, deterministic and escapable; editor and print example ag
  assert.ok(fs.readFileSync(__dirname+"/index.html","utf8").includes(">"+example+"</textarea>"));
  assert.throws(()=>B.parse('plate "X"\n  field or\n'.repeat(25)),/at most 24/);
 });
+test("counterchange maps exactly the local pair, keeps one source anchor, and rejects ambiguous fields",()=>{
+ const fixture=fs.readFileSync(__dirname+"/examples/counterproof.blz","utf8");
+ const plate=B.parse(fixture)[1],img=B.shield(plate),layer=plate.children.at(-1);
+ assert.equal(img.match(new RegExp(`data-line="${layer.line}"`,"g")).length,1);
+ assert.equal(img.match(/<clipPath id="proof-counter-/g).length,2);
+ const three=fixture.replaceAll("field azure","field vert").replace("field vert","field gules").replace("charge tern azure","charge tern counterchanged");
+ assert.throws(()=>B.parse(three),e=>e.line===15&&e.column===15&&/exactly two/.test(e.message));
+ const local='plate "Nested"\n  divide pale\n    part dexter\n      divide fess\n        part chief\n          field azure\n        part base\n          field argent\n      ordinary pale counterchanged\n    part sinister\n      field gules';
+ assert.match(B.shield(B.parse(local)[0]),/proof-counter-3/);
+ assert.throws(()=>B.parse('plate "X"\n  field argent\n  charge key counterchanged at heart'),/exactly two field inks/);
+ assert.equal(B.atlas(fixture),fs.readFileSync(__dirname+"/examples/counterproof.svg","utf8"));
+});

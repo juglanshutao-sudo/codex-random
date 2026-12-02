@@ -10,7 +10,8 @@ Sage 的公开整数子模例题取两个步长 (1,1)、(1,−2)，求 (2,−1) 
 
 ```sh
 python3 passport.py samples/sage-module.json > /tmp/passport.json
-cat /tmp/passport.json
+python3 check.py samples/sage-module.json /tmp/passport.json
+# {"verified": true, "rank": 2, "targets": 3}
 python3 passport.py - <<'JSON'
 {"generators":[[6,9],[-4,-6]],"targets":[[2,3],[1,1],[1,0]]}
 JSON
@@ -20,6 +21,14 @@ JSON
 每个输入向量是矩阵的一列。返回的 `basis` 同样逐列列出；`basis_coefficients[j][i]` 指第 j 个基向量中，第 i 个原步长的用量。秩 2 的基为 [(a,0),(b,d)]，a、d 均正且 0 ≤ b < a，指数为 a·d；其余秩在整个 ℤ² 中的指数为字符串 `infinite`。秩 1 的基取最后一个非零坐标为正，保留直线上的实际步距。空生成集与全零生成集的基均为空。
 
 每条结果满足 `目标 = Σ coefficients[i] × 原步长[i] + remainder`。当 `member` 为真，余向量为零；其余情况中，系数记录到规范余向量的位移。`basis_coordinates` 是同一位移在格基里的坐标。阶梯列的主元从末行向上按欧几里得除法消去，因此任何同一陪集上的两点都归约到相同的余向量。对秩不足 2 的格，未消去方向上的坐标可无界。输出见证依赖输入列顺序，可以有多解。
+
+## 如何直接证明走不到
+
+每个新格式的非成员条目都带有 `obstruction`。将 `normal` 与每个原生成元点乘。如果 `modulus` 为零，各点积应严格等于零；为正，则各点积应是该模数的倍数。目标点积给出非零值或非零余数 `target_value`，因此任何原列整数组合都到不了目标。
+
+在公开例的 (1,0) 目标上，检查 x−y 即可。两个原步长的结果为 0、3，目标为 1，模数为 3。[一维格样本](samples/off-line.json) 还展示两种不同原因。步长 (12,18)、(−8,−12) 所在直线满足 3x−2y=0，而目标 (1,1) 给出 1。点 (2,3) 虽在直线上，纵向步距却是 6，它的纵坐标余 3。[对应证书](evidence/off-line.json)
+
+`check.py 请求文件 证书文件` 可离线核对保存的结果，可用一个 `-` 代表标准输入。它独立验证基与输入格互含、主元规范、环境指数、两套系数、余数、目标顺序与分离证据。对每份请求或证书错误返回状态 2，错误消息指出首处问题。无格式标签的初版证书仍可凭规范余数验证；新格式 `lattice-passport/2` 会检查每个否定结果带有分离证据。
 
 ## 算法和参照
 
@@ -35,4 +44,4 @@ JSON
 
 [输入](samples/sage-module.json) · [保存的完整输出](evidence/sage-module.json) · [阶段记录](STAGES.md) · [一键验证](verify.sh)。
 
-复核脚本从任意工作目录运行，重新执行符号 Bézout 探针，比较源码 CLI 实际输出，运行独立的二阶子式 gcd 判据和原列回代。使用 25 个小坐标点的全部 325 种无序含重列对检查 8125 个目标判定，还覆盖重复列、零列、斜线、横轴、纵轴、大整数及非法输入。可查阅公开文档中的 API 与数字样例；未复制三方代码、图片或教程正文。实现、验证和补充样本由 /root/p15 使用 Python、shell 和 SymPy 对照编写，工程位于 lattice-passport--8e47ad13--p15。
+复核脚本从任意工作目录运行，重新执行符号 Bézout 探针，比较源码 CLI 实际输出，运行独立的二阶子式 gcd 判据和原列回代。使用 25 个小坐标点的全部 325 种无序含重列对检查 8125 个目标判定，还覆盖重复列、零列、斜线、横轴、纵轴、大整数及非法输入。另以故意伪造的子格、系数、结论和点积证据检查验收程序。安装 SymPy 1.14 后，运行 `python3 -B evidence/compare_sympy.py` 可复算表中的外部对照。[外部对照原始结果](evidence/sympy.txt)可查阅公开文档中的 API 与数字样例；未复制三方代码、图片或教程正文。实现、验证和补充样本由 /root/p15 使用 Python、shell 和 SymPy 对照编写，工程位于 lattice-passport--8e47ad13--p15。

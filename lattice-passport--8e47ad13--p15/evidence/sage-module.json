@@ -1,4 +1,5 @@
 {
+  "format": "lattice-passport/2",
   "rank": 2,
   "index": 3,
   "basis": [
@@ -58,7 +59,15 @@
       "coefficients": [
         0,
         0
-      ]
+      ],
+      "obstruction": {
+        "normal": [
+          1,
+          -1
+        ],
+        "modulus": 3,
+        "target_value": 1
+      }
     },
     {
       "target": [
