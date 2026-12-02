@@ -12,12 +12,14 @@ import sys
 import tempfile
 import zlib
 
+from prefix import possible
+
 HEADER = struct.Struct(">4sQII")
 WORD = struct.Struct(">I")
 FOOTER = struct.Struct(">4sQI")
 MAX_PAYLOAD = 1 << 20
 RESERVED = ".kiln-"
-NONCONTROL = bytes(range(32, 256))
+MIN_PAYLOAD = len(b'[["del","a"]]')
 
 
 def validate(ops):
@@ -71,25 +73,25 @@ def replay(source):
         if not raw.startswith(prefix[:len(raw)]):
             return stop("corrupt", start, "unexpected header signature or transaction number")
         if len(raw) < HEADER.size:
-            # Compare the smallest possible completed length against the bound.
+            # Incomplete big-endian length fields constrain an interval.
             part = raw[len(prefix):len(prefix) + WORD.size]
-            if int.from_bytes(part.ljust(WORD.size, b"\0"), "big") > MAX_PAYLOAD:
+            lowest = int.from_bytes(part.ljust(WORD.size, b"\0"), "big")
+            highest = int.from_bytes(part.ljust(WORD.size, b"\xff"), "big")
+            if lowest > MAX_PAYLOAD or highest < MIN_PAYLOAD:
                 return stop("corrupt", start, "impossible partial payload length")
             return stop("torn_tail", start, "short transaction header")
         header, seen_crc = raw[:HEADER.size], raw[HEADER.size:]
         _, _, length, body_crc = HEADER.unpack(header)
         crc = zlib.crc32(header)
-        if not WORD.pack(crc).startswith(seen_crc) or not 1 <= length <= MAX_PAYLOAD:
+        if not WORD.pack(crc).startswith(seen_crc) or not MIN_PAYLOAD <= length <= MAX_PAYLOAD:
             return stop("corrupt", start, "bad header CRC or payload length")
         if len(seen_crc) < WORD.size:
             return stop("torn_tail", start, "short header checksum")
         body_at = source.tell()
         payload = source.read(length)
         if len(payload) < length:
-            # A later binary frame within a supposedly short JSON payload cannot
-            # occur in a prefix of a writer-produced transaction.
-            if payload.translate(None, NONCONTROL) or (payload and payload[:1] != b"["):
-                return stop("corrupt", body_at, "impossible JSON prefix in short body")
+            if not possible(payload, length, body_crc):
+                return stop("corrupt", body_at, "operation prefix contradicts declared length, grammar or checksum")
             return stop("torn_tail", body_at, "short transaction payload")
         if zlib.crc32(payload) != body_crc:
             return stop("corrupt", body_at, "bad payload CRC")

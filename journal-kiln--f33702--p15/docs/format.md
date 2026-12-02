@@ -6,7 +6,7 @@ The empty file is a valid journal. Transactions are numbered from one in physica
 |---|---:|---|
 | 0 | 4 | ASCII JKT1 |
 | 4 | 8 | Consecutive transaction number |
-| 12 | 4 | Canonical payload byte length, 1 through 1,048,576 |
+| 12 | 4 | Canonical payload byte length, 13 through 1,048,576 (the shortest legal batch is [["del","a"]]) |
 | 16 | 4 | IEEE CRC-32 of payload, as returned by zlib.crc32 |
 | 20 | 4 | CRC-32 of the preceding 20 header bytes |
 | 24 | N | Compact UTF-8 JSON array of ordered operation arrays |
@@ -16,7 +16,7 @@ JSON uses Python json.dumps with ensure_ascii=False and separators comma and col
 
 ## Crash vs corruption
 
-An exact end after a commit is clean. A matching incomplete marker or header, or a short plausible payload at the end, exposes the last fully committed prefix and is reported as torn_tail. A checksum mismatch, impossible header sequence or marker mismatch is corrupt, including at EOF. A binary control byte from a later frame inside a short JSON payload is inconsistent with the writer's grammar and signals corruption. The parser stops at the first failure. It never jumps ahead to replay subsequent operations on an unknown state.
+An exact end after a commit is clean. A matching incomplete marker or header, or a short plausible payload at the end, exposes the last fully committed prefix and is reported as torn_tail. A checksum mismatch, impossible header sequence or marker mismatch is corrupt, including at EOF. A partial big-endian header length must still admit a legal length. The payload prefix must be a path through the canonical UTF-8 operation grammar, with an accepting state reachable in exactly the number of missing bytes. This accounts for partial multi-byte code points, canonical escapes, nonempty keys, and the closing syntax of complete operations. With one to four bytes missing, linear elimination over the CRC-32 bit contributions recovers the only possible suffix or proves none exists. That suffix must also complete the grammar. For longer gaps the parser checks syntax and length, and defers CRC until the full payload is available. Some combined damage and truncation can therefore look like an interrupted append. fault_at is the start offset of the first suspect header, body or footer. Checksums alone cannot localize the changed byte. The parser stops at the first failure. It never jumps ahead to replay subsequent operations on an unknown state.
 
 The recovery model assumes a torn append left a byte prefix of the intended file. A discarded suffix and a missing suffix can be indistinguishable from bytes alone. Corruption inside an incomplete field can also be ambiguous until its checksum becomes available. An exact old transaction prefix is a valid file; detecting loss of later complete transactions requires an external end marker or backup. repair is an explicit truncation for a known interrupted append. Preserve a copy and investigate externally if history or media damage is uncertain.
 

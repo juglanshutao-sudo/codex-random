@@ -10,9 +10,14 @@
   "owner": "/root/p15",
   "status": "in_review",
   "run": "python3 -B demo.py",
-  "verify": "python3 -B -m unittest discover -v && python3 -B campaign.py",
+  "verify": "python3 -B -m unittest discover -v && python3 -B campaign.py && python3 -B crash_windows.py",
   "demo": "evidence/demo.txt",
   "research": false,
   "demand": true,
-  "docs": "docs/stages.md"
+  "docs": "docs/stages.md",
+  "version": "V3",
+  "contributors": [
+    "/root/p15",
+    "/root/journal_owner"
+  ]
 }
