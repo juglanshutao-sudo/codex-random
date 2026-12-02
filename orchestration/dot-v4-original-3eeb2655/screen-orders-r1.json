@@ -1,0 +1,208 @@
+{
+  "task_id": "3eeb-screen",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "scope": "本批其余 15 个既有项目基本核验。三位不同研究审查者分别覆盖四个探索项目的三种责任。P15 试点单列。",
+  "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+  "tasks": [
+    {
+      "task_id": "3eeb-screen-r_lit",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P01",
+          "path": "projects/record-stop--3eeb--p01",
+          "tree": "ae93f39fe5792a0061114be5e7f722010654e71b"
+        },
+        {
+          "slot": "P02",
+          "path": "projects/noisy-compass--3eeb--p02",
+          "tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788"
+        },
+        {
+          "slot": "P03",
+          "path": "projects/clock-sieve--3eeb--p03",
+          "tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4"
+        },
+        {
+          "slot": "P04",
+          "path": "projects/shelf-shadow--3eeb--p04",
+          "tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65"
+        }
+      ],
+      "acceptance": "独立核对问题、既有来源和结论边界。逐项对照原审评论与产物，查验反例是否已准确写入面向读者的说法。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_r_lit"
+    },
+    {
+      "task_id": "3eeb-screen-r_method",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P01",
+          "path": "projects/record-stop--3eeb--p01",
+          "tree": "ae93f39fe5792a0061114be5e7f722010654e71b"
+        },
+        {
+          "slot": "P02",
+          "path": "projects/noisy-compass--3eeb--p02",
+          "tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788"
+        },
+        {
+          "slot": "P03",
+          "path": "projects/clock-sieve--3eeb--p03",
+          "tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4"
+        },
+        {
+          "slot": "P04",
+          "path": "projects/shelf-shadow--3eeb--p04",
+          "tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65"
+        }
+      ],
+      "acceptance": "独立核对计算方法、基准与选取的数据和实现，逐项对照已有审查与固定版本。每项实际读取或数值交叉核查，报告证据。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_r_method"
+    },
+    {
+      "task_id": "3eeb-screen-r_rep",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P01",
+          "path": "projects/record-stop--3eeb--p01",
+          "tree": "ae93f39fe5792a0061114be5e7f722010654e71b"
+        },
+        {
+          "slot": "P02",
+          "path": "projects/noisy-compass--3eeb--p02",
+          "tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788"
+        },
+        {
+          "slot": "P03",
+          "path": "projects/clock-sieve--3eeb--p03",
+          "tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4"
+        },
+        {
+          "slot": "P04",
+          "path": "projects/shelf-shadow--3eeb--p04",
+          "tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65"
+        }
+      ],
+      "acceptance": "独立核对复现与反例，优先使用独立 oracle、固定实验产物或新手可执行的复现路径。每项提供当前版本实测。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_r_rep"
+    },
+    {
+      "task_id": "3eeb-screen-tools",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P05",
+          "path": "projects/scene-eighths--3eeb--p05",
+          "tree": "7f035507ef153005b74e42ba7322e5ccbc0ee2f8"
+        },
+        {
+          "slot": "P06",
+          "path": "projects/plural-witness--3eeb--p06",
+          "tree": "780118099415ca02cac119a3c5f5fb37f5284ec2"
+        },
+        {
+          "slot": "P07",
+          "path": "projects/wheel-tags--3eeb--p07",
+          "tree": "c90ca370798706aefb6636a7ba62de78a8a2d0c4"
+        },
+        {
+          "slot": "P08",
+          "path": "projects/loop-ledger--3eeb--p08",
+          "tree": "0205fbb38571c05bf67cd46e5ef8f4973328ae70"
+        }
+      ],
+      "acceptance": "从独立临时目录实际运行各项目的主要用例，检查打包、读写与对外声称的结果。核对原评审、参照和证据，按价值分层。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_tools"
+    },
+    {
+      "task_id": "3eeb-screen-arts",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P09",
+          "path": "projects/salt-council--3eeb--p09",
+          "tree": "19088c709a0b4460962834468e8a9a58cc4a059d"
+        },
+        {
+          "slot": "P10",
+          "path": "projects/mirror-verse--3eeb--p10",
+          "tree": "c8b29a6627c81f7ed31dc59c0a419d2ce4d42f67"
+        },
+        {
+          "slot": "P11",
+          "path": "projects/reed-organ--3eeb--p11",
+          "tree": "de4914db1077d7f2ef952e90695bd6dd59afb37e"
+        },
+        {
+          "slot": "P14",
+          "path": "projects/lantern-ferry--3eeb--p14",
+          "tree": "2a14a68889f67f2c4d8c45d3240ad871cae12697"
+        }
+      ],
+      "acceptance": "按游戏、镜诗和音频各自的目标直接体验四项，核对真实操作、音频与截图。使用临时归档和各自端口；给出实测、现有突出差距与优先级。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_arts"
+    },
+    {
+      "task_id": "3eeb-screen-sys",
+      "revision": 1,
+      "batch": "20261202-3eeb2655",
+      "mode": "audit_existing",
+      "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "projects": [
+        {
+          "slot": "P12",
+          "path": "projects/stitch-graph--3eeb--p12",
+          "tree": "0ad9ae5fbcd0753071691d9097b8ea433ecec016"
+        },
+        {
+          "slot": "P13",
+          "path": "projects/delta-choir--3eeb--p13",
+          "tree": "b95438da7f02384771cfc7e5da9e5df218f34c15"
+        },
+        {
+          "slot": "P16",
+          "path": "projects/braid-group--3eeb--p16",
+          "tree": "bdc513f9457f0742e532523d0ff07743bcbd70f2"
+        }
+      ],
+      "acceptance": "优先检查最后交付的 P16 证书重放与边界，同时实际运行 P12 图案工单及 P13 更正回放，核对有效证据与重要发布差距。",
+      "allowed_writes": "只读项目，私有临时提取；仅写独立审查证据。",
+      "dependency": "3eeb-P15 试点通过",
+      "dispatch": "prepared",
+      "target": "v4_sys"
+    }
+  ]
+}
