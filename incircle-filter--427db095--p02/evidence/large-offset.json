@@ -1,0 +1,281 @@
+{
+  "config": {
+    "count": 48,
+    "scale": 1,
+    "offset": 1099511627776.0,
+    "steps": 1,
+    "seed": 271828,
+    "reps": 5
+  },
+  "python": "3.12.14",
+  "groups": {
+    "ordinary": {
+      "n": 48,
+      "exact_cases": 0,
+      "exact_fraction": 0.0,
+      "exact_stages": {},
+      "truth_labels": {
+        "inside": 21,
+        "outside": 27
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            49083,
+            47991,
+            46920,
+            45648,
+            49272
+          ],
+          "median_ns_per_case": 1000
+        },
+        "filtered": {
+          "batch_ns": [
+            95390,
+            110593,
+            94319,
+            92476,
+            121829
+          ],
+          "median_ns_per_case": 1987
+        },
+        "always_exact": {
+          "batch_ns": [
+            285842,
+            216449,
+            343127,
+            218834,
+            237330
+          ],
+          "median_ns_per_case": 4944
+        }
+      }
+    },
+    "ring": {
+      "n": 48,
+      "exact_cases": 48,
+      "exact_fraction": 1.0,
+      "exact_stages": {
+        "incircle": 48
+      },
+      "truth_labels": {
+        "on": 48
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            47500,
+            47760,
+            44826,
+            47229,
+            47350
+          ],
+          "median_ns_per_case": 986
+        },
+        "filtered": {
+          "batch_ns": [
+            274656,
+            287244,
+            269138,
+            282067,
+            269738
+          ],
+          "median_ns_per_case": 5722
+        },
+        "always_exact": {
+          "batch_ns": [
+            194708,
+            185353,
+            227917,
+            188939,
+            186025
+          ],
+          "median_ns_per_case": 3936
+        }
+      }
+    },
+    "lower-x": {
+      "n": 48,
+      "exact_cases": 0,
+      "exact_fraction": 0.0,
+      "exact_stages": {},
+      "truth_labels": {
+        "inside": 32,
+        "outside": 16
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            45908,
+            48111,
+            45176,
+            44726,
+            49053
+          ],
+          "median_ns_per_case": 956
+        },
+        "filtered": {
+          "batch_ns": [
+            94149,
+            173035,
+            94519,
+            143222,
+            109201
+          ],
+          "median_ns_per_case": 2275
+        },
+        "always_exact": {
+          "batch_ns": [
+            219985,
+            218252,
+            323607,
+            221227,
+            300674
+          ],
+          "median_ns_per_case": 4609
+        }
+      }
+    },
+    "higher-x": {
+      "n": 48,
+      "exact_cases": 0,
+      "exact_fraction": 0.0,
+      "exact_stages": {},
+      "truth_labels": {
+        "outside": 32,
+        "inside": 16
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            46078,
+            60429,
+            46118,
+            44956,
+            48642
+          ],
+          "median_ns_per_case": 961
+        },
+        "filtered": {
+          "batch_ns": [
+            94068,
+            108049,
+            92597,
+            90163,
+            136882
+          ],
+          "median_ns_per_case": 1960
+        },
+        "always_exact": {
+          "batch_ns": [
+            235798,
+            214597,
+            232504,
+            235358,
+            205684
+          ],
+          "median_ns_per_case": 4844
+        }
+      }
+    },
+    "local-before-offset": {
+      "n": 48,
+      "exact_cases": 48,
+      "exact_fraction": 1.0,
+      "exact_stages": {
+        "incircle": 48
+      },
+      "truth_labels": {
+        "on": 48
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            48892,
+            47620,
+            44305,
+            59478,
+            48582
+          ],
+          "median_ns_per_case": 1012
+        },
+        "filtered": {
+          "batch_ns": [
+            287465,
+            291240,
+            269438,
+            271150,
+            269588
+          ],
+          "median_ns_per_case": 5649
+        },
+        "always_exact": {
+          "batch_ns": [
+            201698,
+            191413,
+            214197,
+            192925,
+            298531
+          ],
+          "median_ns_per_case": 4202
+        }
+      },
+      "rounded_back_to_unperturbed": 48
+    },
+    "line": {
+      "n": 48,
+      "exact_cases": 48,
+      "exact_fraction": 1.0,
+      "exact_stages": {
+        "orientation": 48
+      },
+      "truth_labels": {
+        "degenerate": 48
+      },
+      "baseline_errors": 0,
+      "filtered_errors": 0,
+      "timing": {
+        "baseline": {
+          "batch_ns": [
+            21611,
+            21461,
+            20179,
+            21212,
+            22062
+          ],
+          "median_ns_per_case": 447
+        },
+        "filtered": {
+          "batch_ns": [
+            205343,
+            205153,
+            205934,
+            203771,
+            222509
+          ],
+          "median_ns_per_case": 4278
+        },
+        "always_exact": {
+          "batch_ns": [
+            155670,
+            166025,
+            158784,
+            151674,
+            234506
+          ],
+          "median_ns_per_case": 3308
+        }
+      }
+    }
+  }
+}

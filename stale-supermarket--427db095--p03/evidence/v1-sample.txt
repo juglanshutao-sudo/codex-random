@@ -1,0 +1,5 @@
+Wrote 48 requests to examples/burst.csv
+random   n=48  mean_wait=1.5402  p95=6.3162  longer_candidate=35.42%
+fresh    n=48  mean_wait=0.3027  p95=1.8884  longer_candidate=0.00%
+stale    n=48  mean_wait=0.6765  p95=3.1818  longer_candidate=27.08%
+Wrote request traces and drained server ledger to evidence/burst
