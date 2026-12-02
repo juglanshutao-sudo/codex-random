@@ -33,3 +33,11 @@ python3 kerf.py plan demo/strip-rack.json -o strips.plan.json
 python3 kerf.py print demo/strip-rack.json strips.plan.json -o strips.html
 python3 -m unittest -v
 ```
+
+## V3 · 从整板图到工作台
+
+CutOptim 手册的分步锯切流程促使本轮改进工序交接。V2 的操作员需要自己将长路径和下一刀对应。V3 每刀用两张短板签标识产物，卡上写明来源、量距边、两侧尺寸及去向。沿量距方向的剖面和相加等式可在切前核对。PackingSolver 的多目标求解和 Fleszar 的支配图样剪枝仍是求解深度参照；本轮新增的是取料、分割、交件、回库存的独立执行机制。[三项参照及差距](README.md#工作流程参照与差距)
+
+样单采用 Woodland Trust 于 2021 年公开的鸟箱尺寸，原文以厘米标注，输入换算为整数毫米。单板选其建议长度的上限 1500 mm，假设锯缝 3 mm，把两块斜侧面建为长边 250 的直角毛坯。六次横切的实际数字回放中，当前板在原板上的 y 坐标依次为 0、353、606、859、1072、1275 mm。末块余料长 102 mm。手算面积核对为 225000 = 207000 + 2700 + 15300 mm²。案例只验证矩形备料阶段。[制作资料](https://www.woodlandtrust.org.uk/blog/how-to-build-a-nest-box-for-birds/) · [六刀操作卡](demo/nestbox.cards.pdf)
+
+将卡片导出为两页 A4 PDF，实际检查第一张排版并读回末张交件信息。测试通过真实 CLI 重建样本 HTML 和 JSON，比对保存的文件；另将两个工序换序、重复使用板签、漏收一块板、更改子板尺寸、量距、旋转标记或订单指纹，台面核验均拒绝。复杂工单的层次图和逐刀台面都可使用；现场尺寸误差、工夹具及实物制作仍需独立复核。[台面模块](bench.py) · [测试](test_bench.py) · [全部运行结果](evidence/v3-tests.txt) · [逐刀核验实录](evidence/v3-audit.txt)
