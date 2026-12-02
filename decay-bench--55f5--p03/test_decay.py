@@ -35,6 +35,30 @@ class DecayTests(unittest.TestCase):
         result = estimate(measurement(0.7, 42, 101, kind="changing_noise"), RATE)
         self.assertEqual(result["compensated"]["reason"], "nonstationary_tail")
 
+    def test_shape_preserves_t20_and_exposes_two_slope_case(self):
+        for kind, expected in (("stationary", "similar"), ("two_slope", "slower_late_decay")):
+            data = measurement(0.7, 42, 101, kind=kind)
+            default = estimate(data, RATE)
+            with_shape = estimate(data, RATE, shape=True)
+            for method in default:
+                self.assertEqual(default[method]["t20_s"], with_shape[method]["t20_s"])
+            self.assertEqual(with_shape["compensated"]["shape"]["flag"], expected)
+
+    def test_crop_offsets_and_invalid_ranges(self):
+        cli = Path(__file__).with_name("decay.py")
+        wav = cli.with_name("examples") / "voices-room1.wav"
+        run = subprocess.run([sys.executable, cli, wav, "--start", "1.01", "--end", "1.3", "--shape"],
+                             capture_output=True, check=True)
+        report = json.loads(run.stdout)
+        self.assertAlmostEqual(report["duration_s"], 0.29)
+        self.assertEqual(report["source_start_s"], 1.01)
+        self.assertIn("shape", report["baseline"])
+        self.assertIsNone(report["compensated"]["t20_s"])
+        for start, end in [("nan", "1.2"), ("0.5", "0.2"), ("0", "2.1"), ("0", "0.000001")]:
+            run = subprocess.run([sys.executable, cli, wav, "--start", start, "--end", end],
+                                 capture_output=True)
+            self.assertEqual(run.returncode, 2)
+
     def test_subnormal_energy(self):
         result = estimate([1.0, 1.0, 2 ** -537], RATE)
         self.assertEqual(result["baseline"]["reason"], "too_few_fit_samples")

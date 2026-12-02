@@ -10,7 +10,7 @@
   "run": "python decay.py evidence/v1/example.wav",
   "owner": "P03",
   "status": "under_review",
-  "version": "V2",
+  "version": "V3",
   "evidence": [
     "DESIGN.md",
     "STAGES.md",
@@ -22,7 +22,14 @@
     "evidence/v1/tests.txt",
     "evidence/v2/before.txt",
     "evidence/v2/after.txt",
-    "evidence/v2/reproduction.txt"
+    "evidence/v2/reproduction.txt",
+    "evidence/v3/shape-cases.csv",
+    "evidence/v3/shape-summary.json",
+    "evidence/v3/shape-profiles.png",
+    "evidence/v3/measured-crops.json",
+    "evidence/v3/tests.txt",
+    "evidence/v3/reproduction.txt",
+    "examples/ATTRIBUTION.md"
   ],
   "facts": {
     "language": "Python",
@@ -31,6 +38,11 @@
     "primary_cases": 48,
     "adversarial_cases": 4,
     "primary_candidate_coverage": 1,
-    "hypothesis": "supported within the frozen synthetic experiment"
+    "hypothesis": "supported within the frozen synthetic experiment",
+    "exploratory_shape_cases": 48,
+    "measured_room_recordings": 1,
+    "measured_crops": 3,
+    "test_methods": 9,
+    "measured_room_truth": null
   }
 }

@@ -6,12 +6,14 @@
 
 ## 运行
 
-Python 3.10+，仅使用标准库。在本目录执行下列命令，实测环境为 Linux 和 CPython 3.12.14。
+分析和实验使用 Python 3.10+ 标准库。重新绘图可选用 Matplotlib 3.10.8。在本目录执行下列命令，实测环境为 Linux 和 CPython 3.12.14。
 
 ```sh
 python decay.py evidence/v1/example.wav
 python decay.py recording.wav --channel 2
 python study.py /tmp/decaybench-reproduction
+python decay.py examples/voices-room1.wav --start 1.01 --end 1.50 --shape
+python profile_study.py /tmp/decaybench-profiles
 python -m unittest -v
 ```
 
@@ -25,6 +27,28 @@ python -m unittest -v
 
 固定网格使用 3 个 RT × 3 个初始 SNR × 8 个种子。种子在条件间复用，适合配对比较，不能把 72 行看成独立录音。中低 SNR 合并中位数受两档 SNR 的等权重影响，应结合分层结果阅读。实验没有按输出好坏筛选样本，也不对双斜率强设参考真值。完整参考、假设、拒绝条件、机制和三份参照的差距见[研究设计](DESIGN.md)。[全部 72 行](evidence/v1/grid.csv) · [阶段证据](STAGES.md)
 
+## 能量曲线的早晚斜率
+
+`--shape` 在通过 T20 可用性检查后，分别拟合 0 至 −10 dB 和 −15 至 −25 dB 两段，对每段外推 60 dB 所需的秒数。late_over_early 等于晚段外推值除以早段外推值。≥1.5 提示晚段变慢，≤2/3 提示晚段变快。此经验阈值是在观察过 V1 双斜率后选定的探索性标记。原样例的补偿 T20 为 1.569 s，R² 为 0.995，早晚两段却分别给出 0.806 和 1.608 s。
+
+![探索样例的晚段与早段估计比；灰区为没有触发标记的范围。](evidence/v3/shape-profiles.png)
+
+图中每点对应一个种子，短线表示各条件中位数。另设的 48 行实验包含两个拐点、三种晚段系数和八个新种子。32 个系数发生改变的条件中，17 个被正确标记，15 个显示 similar。两个不变系数对照组共计 16 行，复用八个种子，全都显示 similar。当拐点靠近早段或晚段拟合窗之外时，曲线可能在两窗内看起来相近。选窗诊断不能恢复两个物理衰减常数。[全部估计](evidence/v3/shape-cases.csv) · [分组计数](evidence/v3/shape-summary.json)
+
+## 有录音底噪的实际空间
+
+仓库附录音是 SRI/Lab41 的 VOiCES Room 1 瞬态记录，采用 TorchAudio 分发的 8 kHz 文件。命令中的 `--start` 和 `--end` 取源文件秒数，按最近采样边界取整，包含起点并排除终点。拟合窗与交点以截取起点为零。三次裁剪共享相同起点 1.01 s。
+
+| 源文件终点 | 原始 T20 | 补偿结果 |
+| --- | ---: | --- |
+| 1.30 s | 0.801 s | 曲线未达到完整拟合区间 |
+| 1.50 s | 1.203 s | 低端到交点仅余 1.10 dB |
+| 2.00 s | 3.690 s | 低端到交点仅余 1.42 dB |
+
+增加录音尾部明显改变了原始积分值。缺少校准真值，三次裁剪都未满足补偿估计的可用条件。首次终点沿用 TorchAudio 的主脉冲片段，另两次用于检查尾长敏感性。[实测文件逐次输出](evidence/v3/measured-crops.json) · [音频署名、许可证与源链接](examples/ATTRIBUTION.md)
+
 ## 复现与来源
 
-执行 study.py 会在指定目录写入或覆盖 grid.csv、adverse.csv、summary.json 和 example.wav。与 evidence/v1 下的同名文件比较可核对 V1。源码、测试、种子与人工合成 WAV 均由本批 P03 项目负责人原创，未引入第三方实现或音频。研究资料保留原作权利与链接。独立审查由批次负责人记录，作者不签发独立通过结论。
+执行 study.py 会在指定目录写入或覆盖 grid.csv、adverse.csv、summary.json 和 example.wav。与 evidence/v1 下的同名文件比较可核对 V1。源码、测试、种子与人工合成 WAV 均由本批 P03 项目负责人原创。附带的 VOiCES 实测 WAV 遵循 CC BY 4.0。研究资料保留原作权利与链接。独立审查由批次负责人记录，作者不签发独立通过结论。
+
+可选重绘命令为 `python plot_profiles.py /tmp/decaybench-profiles/shape-cases.csv /tmp/decaybench-profiles/shape-profiles.png`。独立 V1 审查覆盖已有研究、方法实现与反例复现，发现的两个边界错误和时间窗表述已在 V2 修正。[方法](../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md) · [反例](../_lab/batches/20261201-55f5acddbf/reviews/P03-replica.md) · [研究问题](../_lab/batches/20261201-55f5acddbf/reviews/P03-scholar.md)

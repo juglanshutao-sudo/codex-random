@@ -56,7 +56,25 @@ def fit_window(energy, rate, upper=-5.0, lower=-25.0):
     return reject("incomplete_fit_range")
 
 
-def compensated(power, rate):
+def describe_shape(energy, rate):
+    """Compare early and late local slopes on the same integrated energy curve."""
+    early = fit_window(energy, rate, 0, -10)
+    late = fit_window(energy, rate, -15, -25)
+    if any(window["status"] != "ok" for window in (early, late)):
+        return {"status": "unavailable", "reason": "missing_local_fit"}
+    ratio = late["t20_s"] / early["t20_s"]
+    flag = "similar"
+    if ratio >= 1.5:
+        flag = "slower_late_decay"
+    elif ratio <= 1 / 1.5:
+        flag = "faster_late_decay"
+    return {"status": "ok", "flag": flag, "late_over_early": ratio,
+            "early_extrapolated_s": early["t20_s"], "late_extrapolated_s": late["t20_s"],
+            "early_window_s": [early["fit_start_s"], early["fit_end_s"]],
+            "late_window_s": [late["fit_start_s"], late["fit_end_s"]]}
+
+
+def compensated(power, rate, shape=False):
     block = max(8, round(0.010 * rate))
     n = len(power)
     counts = n // block
@@ -101,10 +119,12 @@ def compensated(power, rate):
         diagnostics["endpoint_margin_db"] = margin
         if margin < 5:
             return reject("endpoint_near_noise_floor", **diagnostics)
+        if shape:
+            fit["shape"] = describe_shape(energy, rate)
     return {**fit, **diagnostics}
 
 
-def estimate(samples, rate):
+def estimate(samples, rate, *, shape=False):
     if not isinstance(rate, int) or rate <= 0:
         raise ValueError("sample rate must be a positive integer in Hz")
     if not samples or not all(math.isfinite(value) for value in samples):
@@ -113,8 +133,11 @@ def estimate(samples, rate):
     if peak == 0:
         return {"baseline": reject("zero_energy"), "compensated": reject("zero_energy")}
     power = [(value / peak) ** 2 for value in samples]
-    return {"baseline": fit_window(reverse_integral(power, len(power)), rate),
-            "compensated": compensated(power, rate)}
+    energy = reverse_integral(power, len(power))
+    baseline = fit_window(energy, rate)
+    if shape and baseline["status"] == "ok":
+        baseline["shape"] = describe_shape(energy, rate)
+    return {"baseline": baseline, "compensated": compensated(power, rate, shape)}
 
 
 def read_wav(path, channel=1):
@@ -144,14 +167,28 @@ def main():
     parser = argparse.ArgumentParser(description="Estimate broadband T20 from an impulse-response PCM WAV")
     parser.add_argument("wav")
     parser.add_argument("--channel", type=int, default=1, help="1-based channel (default 1)")
+    parser.add_argument("--shape", action="store_true", help="compare early and late local decay slopes")
+    parser.add_argument("--start", type=float, help="first included time in the WAV (seconds)")
+    parser.add_argument("--end", type=float, help="exclusive end time in the WAV (seconds)")
     args = parser.parse_args()
     try:
         samples, rate = read_wav(args.wav, args.channel)
-        result = estimate(samples, rate)
+        location = {}
+        if args.start is not None or args.end is not None:
+            start = 0.0 if args.start is None else args.start
+            end = len(samples) / rate if args.end is None else args.end
+            if not 0 <= start < end <= len(samples) / rate:
+                raise ValueError("expected 0 <= start < end <= recording duration in seconds")
+            first, last = round(start * rate), round(end * rate)
+            if first == last:
+                raise ValueError("selected time window contains no samples")
+            samples = samples[first:last]
+            location = {"source_start_s": first / rate, "source_end_s": last / rate}
+        result = estimate(samples, rate, shape=args.shape)
     except (ValueError, OSError, EOFError, wave.Error) as exc:
         parser.exit(2, f"input error: {exc}\n")
     print(json.dumps({"sample_rate_hz": rate, "channel": args.channel,
-                      "duration_s": len(samples) / rate, **result}, indent=2, allow_nan=False))
+                      "duration_s": len(samples) / rate, **location, **result}, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
