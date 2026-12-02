@@ -15,6 +15,11 @@ for id in 01 02 03 04; do
 done
 if python3 vault.py solve 03 --capacity 2 > "$tmpdir/out" 2>&1; then exit 1; fi
 grep -q 'no solution' "$tmpdir/out"
+python3 vault.py coach 04 '+A +B +C -A' > "$tmpdir/hint.json"
+python3 - "$tmpdir/hint.json" <<'CHECK'
+import json,sys
+assert json.load(open(sys.argv[1])) == dict(occupied='BC',steps=4,remaining=15,next_move='+A',extra_steps=2)
+CHECK
 python3 -m unittest -v
 python3 - <<'PY'
 from pathlib import Path

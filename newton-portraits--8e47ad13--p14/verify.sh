@@ -17,7 +17,8 @@ a,b=Path(sys.argv[1]),Path('edition')
 for old in sorted(b.glob('*.png')):
     with Image.open(old) as x, Image.open(a/old.name) as y:
         assert x.size == y.size and ImageChops.difference(x.convert('RGB'),y.convert('RGB')).getbbox() is None, old.name
-assert json.loads((a/'counts.json').read_text())==json.loads((b/'counts.json').read_text())
+for data in ('counts.json','orbits.json'):
+    assert json.loads((a/data).read_text())==json.loads((b/data).read_text())
 assert (a/'index.html').read_bytes()==(b/'index.html').read_bytes()
 print('Verified three plates, masks, print sheet, counts, and reading room.')
 PY

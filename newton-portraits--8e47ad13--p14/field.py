@@ -59,10 +59,14 @@ def samples(size, half):
     return axis[None, :] + 1j * axis[::-1, None]
 
 
-def field(starts, roots, limit, tolerance):
+def field(starts, roots, limit, tolerance, *, trajectory=None):
     """Return root IDs (-1 unknown), accepted step, and signed travel in radians."""
     shape = np.shape(starts)
     z = np.asarray(starts, dtype=complex).ravel().copy()
+    if trajectory is not None:
+        if z.size != 1:
+            raise ValueError("one start required for a trajectory")
+        trajectory.append(complex(z[0]))
     root_id = np.full(z.size, -1, dtype=np.int8)
     steps = np.zeros(z.size, dtype=np.uint8)
     totals = np.zeros((z.size, 3))
@@ -100,6 +104,8 @@ def field(starts, roots, limit, tolerance):
                 (product.real < 0) & (abs(product.imag) <= 1e-14 * abs(product)))
             totals[live] += np.where(ambiguous, 0, increments)
         z[live] = nxt
+        if trajectory is not None and live.size:
+            trajectory.append(complex(nxt[0]))
     return tuple(a.reshape(shape) for a in (root_id, steps, angle))
 
 

@@ -1,4 +1,4 @@
-"""Measure the reviewer's near-Nyquist stress case in two rings of its tail."""
+"""Measure the reviewer's upper-register stress case in two rings of its tail."""
 import sys
 import wave
 

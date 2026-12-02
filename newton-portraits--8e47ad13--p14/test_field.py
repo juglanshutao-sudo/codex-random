@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 from field import Edition, field, samples
-from print_edition import make
+from print_edition import make, trace_panel
 
 HERE=Path(__file__).resolve().parent
 
@@ -52,6 +52,25 @@ class FieldTests(unittest.TestCase):
         np.testing.assert_array_equal(np.choose(a+1,[-1,1,0,2]),b)
         np.testing.assert_array_equal(n,n2)
         np.testing.assert_allclose(turn,turn2)
+
+    def test_printed_orbit_against_expanded_polynomial(self):
+        import cmath
+        z0 = -.55+.85j
+        for t in (0,.5,1):
+            data,_ = trace_panel(self.ed,t,z0)
+            path = [complex(*xy) for xy in data["points"]]
+            poly = np.poly(self.ed.at(t))
+            derivative = np.polyder(poly)
+            for a,b in zip(path,path[1:]):
+                expected = a - np.polyval(poly,a)/np.polyval(derivative,a)
+                self.assertAlmostEqual(abs(b-expected),0,places=12)
+            r = self.ed.at(t)["ABC".index(data["root"])]
+            self.assertLessEqual(abs(path[-1]-r),self.ed.tolerance)
+            turn = sum(cmath.phase((b-r)/(a-r)) for a,b in zip(path,path[1:-1]))
+            self.assertAlmostEqual(turn,data["angle_rad"],places=10)
+            self.assertEqual(data["updates"],len(path)-1)
+        at_root,_ = trace_panel(self.ed,0,self.ed.roots[0])
+        self.assertEqual((at_root["updates"],at_root["angle_rad"]),(0,0))
 
     def test_grid_orientation(self):
         g=samples(2,1)

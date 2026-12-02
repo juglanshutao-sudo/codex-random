@@ -42,3 +42,5 @@ wire: D4! . A4? . D5+F5 . . .
 | STK Plucked.cpp，实际查阅 setFrequency 与 pluck 的延迟补偿和噪声滤波。[源码](https://github.com/thestk/stk/blob/master/src/Plucked.cpp) | 本实现按音高换算回路损耗，按目标基频进行相位补偿。STK 支持在已有弦振动上再次激励。 |
 
 这些参照是文献及源码查阅，未安装或宣称试听这些程序。乐谱、Python 实现及展示录音均为本项目原创，未引入外部采样。源码、乐谱和音频采用 [MIT 许可](LICENSE)。测试使用 unittest、NumPy FFT、Python wave、FFprobe 与 FFplay。编曲价值来自声音探索，未做用户访谈或市场验证。负责人 /root/p10；研发记录见 [STAGES](STAGES.md)。
+
+独立评审用一个零阻尼 C7 发现高音尾部的直流偏置。修正后该窗口中 40 Hz 以下功率占比从 99.998% 降到 0.0093%。在最终总带上可另运行 `python3 evidence/check_playback.py`，把播放器送给虚拟音频设备的 PCM 与总带逐帧比对。此环境无法验证扬声器听感。[独立复验](reviews/p12.md)

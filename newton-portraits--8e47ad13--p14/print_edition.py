@@ -86,19 +86,53 @@ def poster(ed, imgs, records):
             d.text((base+23,785),f"{'ABC'[k]}  {count*100/(size_label**2):.1f}%",font=font(17,"mono"),fill=INK)
         d.text((x,821),f"{meta['unresolved']} of {size_label**2:,} starts unresolved",font=font(16),fill=MUTED)
     d.line((margin,866,w-margin,866),fill=INK,width=2)
-    letterspace(d,(margin,887),"READING THE INK",14,2)
+    letterspace(d,(margin,884),"TURN ABOUT THE ARRIVAL ROOT",14,2)
     for i,a in enumerate([-9,-3,0,3,9]):
         swatch = tuple(np.rint(tint(rgb(ed.inks[0]),np.array(a))).astype(int))
         d.rectangle((margin+39*i,928,margin+39*i+38,953),fill=swatch)
     d.text((margin+215,915),"Dark  /  clockwise",font=font(19),fill=INK)
     d.text((margin+215,945),"Light  /  counterclockwise",font=font(19),fill=INK)
-    d.text((650,905),"Square fields share one complex plane.",font=font(19),fill=INK)
+    d.rectangle((650,898,670,918),fill=INK)
+    d.text((684,893),"Unresolved start  /  white in the separate masks",font=font(19),fill=INK)
     d.text((650,943),f"Re, Im  ±{ed.half_window:g}     ·     {ed.steps} updates     ·     capture radius {ed.tolerance:g}",font=font(17,"mono"),fill=MUTED)
     return sheet
 
 
-def make(out, ed, size):
+def trace_panel(ed, t, start):
+    path = []
+    roots = ed.at(t)
+    ids, steps, angle = field([start],roots,ed.steps,ed.tolerance,trajectory=path)
+    reached = int(ids[0])
+    record = {"t": t, "root": "ABC"[reached] if reached >= 0 else None,
+              "updates": len(path)-1, "angle_rad": float(angle[0]) if reached >= 0 else None,
+              "points": [[z.real,z.imag] for z in path]}
+    scale = 160 / (2 * ed.half_window)
+
+    def xy(z):
+        return (80+z.real*scale, 80-z.imag*scale)
+
+    path_string = " ".join(f"{x:.4f},{y:.4f}" for x,y in map(xy,path))
+    marks = []
+    for j,r in enumerate(roots):
+        x,y = xy(r)
+        marks.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="4.2" fill="{ed.inks[j]}" stroke="{INK}" stroke-width="1"/>')
+    x,y = xy(start)
+    label = "Unresolved" if reached < 0 else f'Root {record["root"]} · {record["angle_rad"]:+.2f} rad'
+    dots = "".join(f'<circle cx="{a:.3f}" cy="{b:.3f}" r="1.4" fill="{MUTED}"/>' for a,b in map(xy,path[1:-1]))
+    plot = f'''<div class="probe"><svg viewBox="0 0 160 160" role="img" aria-label="Orbit at time {t}, {label}">
+    <path d="M 0 80 H 160 M 80 0 V 160" fill="none" stroke="{RULE}" stroke-dasharray="2 3"/>
+    <polyline points="{path_string}" fill="none" stroke="{INK}" stroke-width="1.2"/>
+    {dots}{"".join(marks)}<circle cx="{x:.3f}" cy="{y:.3f}" r="3.3" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>
+    </svg><div><code>t = {t:.2f}</code><br>{label}<br>{len(path)-1} updates</div></div>'''
+    return record,plot
+
+
+def make(out, ed, size, probe=None):
     out.mkdir(parents=True, exist_ok=True)
+    if probe is None:
+        probe = ed.half_window * complex(-11/36,17/36)
+    if not np.isfinite(probe) or max(abs(probe.real),abs(probe.imag)) > ed.half_window:
+        raise ValueError("probe must lie inside the field")
     imgs, records = [], []
     for i,t in enumerate(TIMES,1):
         img, mask, record = portrait(ed,t,size)
@@ -119,6 +153,9 @@ def make(out, ed, size):
         <a class="field" href="plate-{i}.png" aria-label="Open full resolution plate {i}"><img src="plate-{i}.png" alt="Newton basins for exposure {i}"></a>
         <div class="shares">{shares}</div><p>{r["unresolved"]:,} of {size**2:,} starts unresolved · <a href="mask-{i}.png">Mask {ROMAN[i-1]}</a></p></article>''')
     page = (HERE/"room.html").read_text().replace("@FIELDS@", "".join(fields))
+    trace = [trace_panel(ed,t,probe) for t in TIMES]
+    (out/"orbits.json").write_text(json.dumps([r for r,_ in trace],indent=2)+"\n")
+    page = page.replace("@TRACE@", "".join(p for _,p in trace)).replace("@START@",f"{probe.real:.4g} {probe.imag:+.4g}i")
     for tag, val in {"@STEPS@":ed.steps,"@TOL@":ed.tolerance,"@HALF@":ed.half_window,
                      "@A@":ed.inks[0],"@B@":ed.inks[1],"@C@":ed.inks[2]}.items():
         page = page.replace(tag,str(val))
@@ -129,13 +166,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--spec",type=Path,default=HERE/"edition.json")
     ap.add_argument("--size",type=int,default=512, help="32..1536 pixels per field")
+    ap.add_argument("--probe", nargs=2, type=float, metavar=("RE", "IM"), help="trace one additional starting coordinate across all three plates")
     ap.add_argument("--out",type=Path,required=True,help="edition output directory")
     args=ap.parse_args()
     try:
         if not 32 <= args.size <= 1536:
             raise ValueError("size must be 32..1536")
         ed=Edition.load(args.spec)
-        make(args.out,ed,args.size)
+        make(args.out,ed,args.size,complex(*args.probe) if args.probe else None)
     except (OSError,ValueError) as exc:
         ap.exit(2,f"edition: {exc}\n")
     print(args.out/"index.html")
