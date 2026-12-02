@@ -5,7 +5,7 @@
   "category": "D",
   "mechanism": "将多个原始帧按物理相位交错制图、输出匹配缝栅并数值重建各帧",
   "purpose": "纸艺创作者将图像序列编译成可打印和逐相位校样的栅栏动画",
-  "status": "awaiting_reverification",
+  "status": "delivered",
   "version": "V3",
   "run": "bash verify.sh",
   "demo": "evidence/v1/proof/cycle.gif",
@@ -13,5 +13,13 @@
   "evidence": "evidence/v1/proof/proof.json",
   "owner": "/root/p14",
   "batch_id": "20261201-789b5e3a",
-  "core_mechanism": "将多个原始帧按物理相位交错制图、输出匹配缝栅并数值重建各帧"
+  "core_mechanism": "将多个原始帧按物理相位交错制图、输出匹配缝栅并数值重建各帧",
+  "verified_source_commit": "393664fc248633233f41198b74513c3bf7d1c08d",
+  "initial_reviewers": [
+    "/root/visual"
+  ],
+  "final_reviewers": [
+    "/root/p11",
+    "/root/p12"
+  ]
 }

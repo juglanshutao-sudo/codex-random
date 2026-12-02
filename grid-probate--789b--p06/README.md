@@ -46,3 +46,5 @@ GEXT 给出圈格，GRBS 的非零字节减一后按 RTBL 的显式整数键查�
 ## 从字节定位到提示
 
 比较过两个交件后，可将有差异的文件偏移直接送入 `python3 grid_probate.py samples/corner-1.3.puz --offset 98 --offset 18 --json`。98 属于 1 横提示，同时计入两种校验；18 是校验存储位。提示的 NUL 计入字段范围，但没有计入文本滚动和。可重复传入偏移，报告保留原文件 SHA-256。[真实查询](evidence/offsets.txt)
+
+[查看独立审查、修订和复验记录](REVIEW.md)

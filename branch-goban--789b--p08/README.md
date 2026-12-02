@@ -51,3 +51,5 @@ bash verify.sh
     python3 goban.py compare fixtures/ko-lesson.sgf --at 1.1 --with 1.2
 
 两条变化从节点 2 分开，回提后各方俘子数一致，盘面在 aa 和 ee 两处不同。JSON 保留共同祖先、两条分支的节点序列、终点轮次及俘子。相同盘面也可有不同的着手历史。查看[实际输出](evidence/variation-diff.json)。
+
+[查看独立审查、修订和复验记录](REVIEW.md)

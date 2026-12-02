@@ -71,3 +71,5 @@ Node 的 `Intl.Segmenter` 使用 ICU 的扩展字素边界。Python 只按返回
 验收由同一文件导出、重开并重算；在组合重音、显式变体、没有任何单张能覆盖的簇上逐条比对人工预期，同时检查缺字与无效文件的退出行为。V0 至 V4 的实验、独立评审发现的损坏报告问题、修正结果和剩余边界记录在[迭代证据](evidence/iterations.md)。负责人为 `/root/p07`。当前评审状态见[项目记录](project.json)。
 
 源码和邀请函按 [MIT](LICENSE) 分发。四个字体是从 Debian Noto Sans、Noto Sans Arabic、Noto Color Emoji 制作并改名的 SIL OFL 1.1 子集；`tools/make_fonts.py` 保留了来源文件名、筛选字符及名称处理，可选重建。原上游和完整许可见[文字字体版权](examples/fonts/NOTO-COPYRIGHT.txt)及[emoji 字体版权](examples/fonts/EMOJI-COPYRIGHT.txt)。项目没有复制参考产品的代码。
+
+[查看独立审查、修订和复验记录](REVIEW.md)

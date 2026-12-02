@@ -61,3 +61,5 @@ python3 experiment.py --out replay
 在 8 kHz 下改取 1 kHz 短周期音调，固定 −12 dBFS 并平移 32 次初始相位。线性量化的 SQNR 从 35.15 变到 42.84 dB，µ-law 从 34.44 变到 44.46 dB。仅报告单个起始相位会漏掉这一变化。[逐相位读数](evidence/phase/short-period.csv)
 
 若起始相位连续均匀，在每个量化判决区间内对平方误差进行 Gauss–Legendre 求积，按四分之一正弦周期加权。12 点与 24 点结果在所有计算档位相差不到 10⁻⁹ dB。在 −14 至 −11 dBFS 以 0.01 dB 间隔检查，两法优势交换了九次；离散扫描仍无法排除更细尺度上的变化。复算运行 `python3 phase_limits.py --out replay-phase`。[原始曲线](evidence/phase/continuous-phase.csv) · [交点区间](evidence/phase-run.txt)
+
+[查看独立审查、修订和复验记录](REVIEW.md)

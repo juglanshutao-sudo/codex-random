@@ -6,7 +6,7 @@
   "category": "B",
   "mechanism": "在共用环形刻度上用有方向与齿距的三齿齿条占位，首齿加倍，目标距离较小者胜",
   "purpose": "对战电脑或同屏玩家，在逼近目标与封锁应手之间取舍",
-  "status": "awaiting_reverification",
+  "status": "delivered",
   "version": "V3",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "verification": "bash verify.sh",
@@ -16,5 +16,12 @@
   "evidence": "evidence/run.json",
   "owner": "/root/p09",
   "batch_id": "20261201-789b5e3a",
-  "core_mechanism": "轮流放置有方向和齿距的齿条，封锁共用刻度并按覆盖数值组合计分"
+  "core_mechanism": "轮流放置有方向和齿距的齿条，封锁共用刻度并按覆盖数值组合计分",
+  "verified_source_commit": "d955d50e90b264d41af10257a2d2110cb6dad29a",
+  "initial_reviewers": [
+    "/root/visual"
+  ],
+  "final_reviewers": [
+    "/root/visual"
+  ]
 }

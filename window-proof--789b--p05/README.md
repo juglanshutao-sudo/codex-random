@@ -54,3 +54,5 @@ bash verify.sh
 `bash run.sh render examples/phantom.dcm compare --preset 0 --compare-preset 2` 会把每种实际出现的存储码、像素数、两次灰度和有符号差值导出为 comparison.csv。两次映射保持同一窗函数、模态与极性，可按像素数加权检查变暗或变亮的区域。[样本差异表](evidence/v3/comparison.csv)
 
 线性窗按十进制参数建立精确的有理仿射映射，最多计算 65,536 个码位，用整数在极性变换后执行半值向上取整。SIGMOID 使用浮点指数。新增测试分别重开两个极性在半灰阶两侧和正中的实际 PNG。[验证记录](evidence/v3/verify.txt)
+
+[查看独立审查、修订和复验记录](REVIEW.md)

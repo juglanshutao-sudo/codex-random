@@ -76,3 +76,5 @@ bash verify.sh
 - PARI/GP 的 matdet 按系数域选算法，整数采用模方法，模环含合数时另有 matdetmod。这里把可逆元前提落实为可校验的素数约束，以有符号整数和可携凭证为交付边界。[PARI/GP matdet](https://pari.math.u-bordeaux.fr/dochtml/html/Vectors__matrices__linear_algebra_and_sets.html#matdet)
 
 上述资料于 2026-12-02 查阅。实现、示例生成器、原始数据和文档由本项目编写，随 [MIT 许可](LICENSE) 发布，无捆绑的外部库、图像或第三方数据。示例在 `examples/`，复现程序在 `checks/`，版绑定数据和演示在 `evidence/`。负责人为 `/root/p16`，项目登记为 `20261201-789b5e3a-P16`，独立审查状态见 `project.json`。
+
+[查看独立审查、修订和复验记录](REVIEW.md)

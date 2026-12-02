@@ -71,3 +71,5 @@ Cubase 明确支持把位置标记、循环标记起点和标记轨关联导出�
 原创代码、Shutter Alley 音乐和场记样例采用 MIT 许可。外部样曲 hapax-demo.mid 原样取自 Mario Castro 的 hapax-arrange，附[其 MIT 许可](examples/hapax-LICENSE.txt)。链接文档只作参照。Fourmilab 的 MIDICSV 为公有领域软件。其发行包内的商业歌曲仅留本次读取后的技术描述，复现时可从上游自行取得原文件。
 
 运行 `bash verify.sh` 检查实盘导出、重开、逆查与异常。系统有 libavutil 时同时调用 FFmpeg 检查帧号。可选的第三方编解码器复验步骤见[迭代与环境](evidence/iterations.md)。版本、负责人及独立审查状态见[项目登记](project.json)。
+
+[查看独立审查、修订和复验记录](REVIEW.md)

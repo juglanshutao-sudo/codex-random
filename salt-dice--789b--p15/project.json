@@ -5,11 +5,21 @@
   "category": "B",
   "mechanism": "三个持续无放回样袋，条件风险、跨班筛料和主动封存",
   "purpose": "完成一趟盐滩合同，比较地区与持仓风险，导出和复盘止盈决策",
-  "status": "awaiting_reverification",
+  "status": "delivered",
   "version": "V3",
   "run": "python3 -m http.server 8080 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "awaiting_reverification",
+  "review": "REVIEW.md",
   "evidence": "evidence/iterations.md",
-  "owner": "/root/p15"
+  "owner": "/root/p15",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "有限袋无放回抽取、可查风险与跨回合有限配给",
+  "verified_source_commit": "3c068ceeca45f7b2fdea02c06b8047f0b8e62630",
+  "initial_reviewers": [
+    "/root/visual"
+  ],
+  "final_reviewers": [
+    "/root/p09",
+    "/root/visual"
+  ]
 }

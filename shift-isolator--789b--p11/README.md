@@ -67,3 +67,5 @@ python shift.py regimes evidence/v1/model.json data/cycles.csv evidence/v1/queue
 冷却效率 100% 的 489 个留出周期，在训练和校准阶段都没有同工况正常参照。该组 476 个森林告警中有 166 个试验标签为无泄漏。效率 20% 的 63 个留出周期有 80 个同工况校准参照，11 个森林告警中有 4 个无泄漏。报告还列出绝对路径长度差最大的树及两条完整判断路径。这些数字帮助复核人员查找适宜参照，没有调整分类阈值。冷却效率取实验者设置的 profile 字段，现场使用这项分析需要独立取得相应工况。训练时只冻结数值向量和周期；本次使用的工况列通过报告中的条件摘要指纹记录，历史工况的准确性仍取决于数据来源。[1783 的完整路径对照](evidence/v3/cooler-1783.json) · [1428 的同工况对照](evidence/v3/cooler-1428.json)
 
 写入命令会在开始前核对输入和输出指向的文件，包括符号链接、硬链接及 SQLite 的日志、WAL 和共享内存文件。已有独立输出仍可刷新。若自定义传感器与 CSV 交接字段重名，导出的所有传感器列统一加 `sensor.` 前缀。例如输入含 `iso_score` 与 `sensor.iso_score`，它们就分别位于 `sensor.iso_score` 与 `sensor.sensor.iso_score`，模型分数仍在 `iso_score`。旧冻结模型和队列可直接重新导出。[修订复验](evidence/v3/verification.json)
+
+[查看独立审查、修订和复验记录](REVIEW.md)

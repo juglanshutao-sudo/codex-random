@@ -6,12 +6,21 @@
   "mechanism": "将公开 R/T 表的共同留出温度用于两点 Beta 和三点 Steinhart–Hart 的分区误差与扰动角点比较",
   "purpose": "仪表实验者评估温度校准点布置对插值外推的影响",
   "owner": "/root/p01",
-  "status": "awaiting_reverification",
+  "status": "delivered",
   "version": "V3",
   "run": "bash verify.sh",
   "demo": "evidence/v1/placement.png",
   "review": "REVIEW.md",
   "evidence": "evidence/v1/default/manifest.json",
   "batch_id": "20261201-789b5e3a",
-  "core_mechanism": "由 NTC 标称电阻表取校准点，比较两点 Beta 与三点 Steinhart-Hart 模型在保留温度的误差和噪声敏感性"
+  "core_mechanism": "由 NTC 标称电阻表取校准点，比较两点 Beta 与三点 Steinhart-Hart 模型在保留温度的误差和噪声敏感性",
+  "verified_source_commit": "4bba735e995904f7a96cd2ceb00d72f868a47200",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/methods",
+    "/root/reproduce"
+  ],
+  "final_reviewers": [
+    "/root/p13"
+  ]
 }

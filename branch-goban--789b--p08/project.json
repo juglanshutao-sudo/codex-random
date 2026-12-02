@@ -6,7 +6,7 @@
   "mechanism": "SGF FF[4] 棋谱树逐父节点回放，先提对方无气棋块再验禁自杀与简单劫",
   "purpose": "棋谱编辑选择并核对非主线变化，导出可独立重开的 SGF",
   "owner": "/root/p08",
-  "status": "awaiting_reverification",
+  "status": "delivered",
   "version": "V3",
   "run": "python3 goban.py show fixtures/ko-lesson.sgf --at 1.1",
   "demo": "evidence/recapture.txt",
@@ -14,5 +14,12 @@
   "evidence": "evidence/iterations.md",
   "verify": "bash verify.sh",
   "batch_id": "20261201-789b5e3a",
-  "core_mechanism": "沿 SGF FF4 变化树重播落子、提子、设置与劫，分支内保留独立棋盘"
+  "core_mechanism": "沿 SGF FF4 变化树重播落子、提子、设置与劫，分支内保留独立棋盘",
+  "verified_source_commit": "1f3d646331212d2241a9a3635c3ea170cacbc0ec",
+  "initial_reviewers": [
+    "/root/p11"
+  ],
+  "final_reviewers": [
+    "/root/p13"
+  ]
 }
