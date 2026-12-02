@@ -52,3 +52,7 @@ python3 -B examples/check_external.py /path/to/world_l1.mbtiles
 ```
 
 项目负责人为批次 P06。范围与验收的依据见[需求和三个参照](evidence/references.md)。[研发记录](evidence/iterations.md)记载实际运行结果和待审事项。Python 实现、测试、美术化网格及演示库均为本项目原创。运行时仅依赖 Python 自带的 SQLite 和标准库。上游文件只用于本地互操作检验，仓库交付其指纹及验证脚本。
+
+### 导出前后核查
+
+`--check-formats` 读取已知载荷头，若 PNG、JPEG、WebP 或 AVIF 等签名与声明冲突，写出瓦片位置并返回 4。仅识别到 gzip 不能确定内部格式，报告另计。缺少元数据时仍可依签名命名。迁移目录后可运行 `python3 verify_export.py examples/dateline.mbtiles examples/output`，逐瓦核对登记地址、原库字节、文件长度和清单 SHA-256，并核对每层行数。它核查清单中应当交付的内容。[示例核查结果](evidence/export-verify.json)
