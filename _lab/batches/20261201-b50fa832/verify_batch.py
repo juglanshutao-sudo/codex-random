@@ -41,7 +41,9 @@ def check_project(d, project, complete, remote_ref):
         git("merge-base", "--is-ancestor", released, remote_ref)
     for key in ("instructions","evidence_path","review_path"):
         artifact(project,d[key])
-    records = d["review"]
+    records = d["reviews"]
+    if len(d["references"]) < 3:
+        raise ValueError("fewer than three comparison sources")
     reviewers, roles = set(), set()
     for record in records:
         who = record["reviewer"]
@@ -59,6 +61,15 @@ def check_project(d, project, complete, remote_ref):
     if recheck["reviewer"] == d["owner"] or recheck["code_commit"] != released:
         raise ValueError("final recheck must identify independent reviewer and release code")
     artifact(project,recheck["report"])
+    report = (project / recheck["report"]).read_text()
+    if released not in report or recheck["reviewer"] not in report:
+        raise ValueError("final report differs from named reviewer or release code")
+    if complete:
+        # Compare Git objects for the whole directory, including receipts and reports.
+        local_tree = git("rev-parse", "HEAD:" + relative)
+        remote_tree = git("rev-parse", remote_ref + ":" + relative)
+        if local_tree != remote_tree:
+            raise ValueError("local and remote project trees differ")
     changed=git("diff","--name-only",released,remote_ref or "HEAD","--",relative)
     ignored=(relative+"/reviews/",)
     bad=[p for p in changed.splitlines() if p!=relative+"/project.json" and not p.startswith(ignored)]
