@@ -66,3 +66,5 @@ python -B oracle_sweep.py
 ### 用原始排名解释一个结果
 
 运行 `python3 partner_witness.py explain examples/contested.json D w` 可查看 C 的每个原始选项。每个选项均给出占用、会导致阻挡的两人，或在第几次提议中被哪位排名更高的人取代。对于可行查询，输出完整分配及双方各自的名次。解释直接取自通过验证的证书，可使用 `-o FILE` 留存。[D–w 争用实例](evidence/v3-contested.txt)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

@@ -10,16 +10,21 @@
   "inputs_outputs": "平衡严格完整偏好表 → 每条边的见证匹配或拒绝理由",
   "project_path": "partner-witness--6e0609a3--p13",
   "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": false,
   "v1_commit": "970834d94f9747a6120c6dbd88b5e37313f6eb2a",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_systems"
+  ],
   "run": "python3 partner_witness.py map examples/holes.json",
   "demo": "examples/holes-atlas.json",
   "evidence": [
     "evidence/oracle-v1.txt",
-    "evidence/tests-v1.txt"
-  ]
+    "evidence/tests-v1.txt",
+    "evidence/v3-contested.txt"
+  ],
+  "reviewed_commit": "39811e44dc954e7ccc48cf8281d9abb3eacd5d0b",
+  "review": "docs/reviews/README.md"
 }

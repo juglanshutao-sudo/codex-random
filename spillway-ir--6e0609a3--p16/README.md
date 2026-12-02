@@ -36,3 +36,5 @@ python3 -B spillway.py demo examples/pressure.ssa -k 3 --args 101 -41 23 --timel
 [V1 独立评审](evidence/review/V1.md) · [V2 修复与反例复现](evidence/V2.md)
 
 [V3 重载复用与四档预算的实测比较](evidence/V3.md) 覆盖 1000 对镜像和 6000 次执行。运行 `python3 -B compare_policies.py` 即可重做比较。
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

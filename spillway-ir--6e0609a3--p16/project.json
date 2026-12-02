@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "category": "G",
+  "core_mechanism": "直线 SSA 活跃区间、线性扫描、显式栈槽溢出和载入，双解释器对照",
+  "purpose": "编译原理学习者核对寄存器分配后的程序",
+  "main_user_action": "调整可用寄存器，运行整数 SSA 并比较分配前后结果",
+  "inputs_outputs": "IR 与输入、寄存器预算 → 指令、分配轨迹与差分检查",
+  "project_path": "spillway-ir--6e0609a3--p16",
+  "title": "Spillway IR · 看清一次寄存器溢出",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "ec64da280e71125459d546e543c5db11a015c1db",
+  "independent_reviewers": [
+    "/root/review_systems"
+  ],
+  "run": "python3 spillway.py run examples/pressure.json --args 101 -41 23 --timeline --trace",
+  "demo": "evidence/pressure-trace.txt",
+  "evidence": [
+    "evidence/V1.md"
+  ],
+  "reviewed_commit": "bbc76f5f57b41d4771a74fc05bb7e588c84ec4ec",
+  "review": "docs/reviews/README.md"
+}
