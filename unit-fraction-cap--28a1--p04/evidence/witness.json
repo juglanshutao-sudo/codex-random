@@ -1,0 +1,55 @@
+{
+  "q": "5/12",
+  "D": 6,
+  "K": 2,
+  "greedy": {
+    "status": "D_exceeded",
+    "ds": [
+      3
+    ],
+    "steps": [
+      {
+        "before": "5/12",
+        "d": 3,
+        "after": "1/12"
+      }
+    ],
+    "remaining": "1/12",
+    "next_d": 12
+  },
+  "exact": {
+    "status": "shortest",
+    "ds": [
+      4,
+      6
+    ],
+    "steps": [
+      {
+        "before": "5/12",
+        "d": 4,
+        "after": "1/6"
+      },
+      {
+        "before": "1/6",
+        "d": 6,
+        "after": "0"
+      }
+    ],
+    "layers": [
+      {
+        "size": 1,
+        "nodes": 1,
+        "too_few": 0,
+        "outside_sum_bounds": 0,
+        "outcome": "exhausted"
+      },
+      {
+        "size": 2,
+        "nodes": 3,
+        "too_few": 0,
+        "outside_sum_bounds": 1,
+        "outcome": "found"
+      }
+    ]
+  }
+}
