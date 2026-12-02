@@ -1,0 +1,12 @@
+  pc  instruction        slots  stack (bottom to top)
+   0  LOAD rate             1  10
+   1  LOAD fee              2  10 2
+   2  NEG                   2  10 -2
+   3  ADD                   1  8
+   4  PUSH 2                2  8 2
+   5  DIV                   1  4
+   6  LOAD reserve          2  4 11
+   7  RSUB                  1  7
+   8  LOAD total            2  7 48
+   9  RDIV                  1  48/7
+value=48/7  plan=optimal  peak=2

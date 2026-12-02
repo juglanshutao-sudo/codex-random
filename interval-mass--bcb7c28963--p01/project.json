@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P01",
+  "slot": "P01",
+  "project_path": "interval-mass--bcb7c28963--p01",
+  "category": "F",
+  "core_mechanism": "Turnbull 质量分配与中点替代经验分布的覆盖和误差对照",
+  "inputs_outputs": "检查区间与删失模式→估计曲线、似然及误差表",
+  "owner": "/root/p01",
+  "main_user_action": "用访问区间重建事件时间分布并检查不可辨识区间",
+  "claim_event_id": "b918e7c764614250922dc273366856ff",
+  "title": "Interval Mass · 两次巡检之间的失效分布",
+  "run": "python3 -B interval_mass.py data/overlap.csv --times 1 1.5 2",
+  "demo": "results/overlap.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "5b0fd8ee1cd4b0c0848c7813190971ff5cb65fe4",
+  "exploratory": true,
+  "demand_evidence": "",
+  "reviewers": []
+}

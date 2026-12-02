@@ -487,6 +487,20 @@
     "path": "biquad-bench--228c491e5f--p16"
   },
   {
+    "title": "Bitmap Census · 倒排集合交集实验",
+    "summary": "分块稀疏数组及密集位图的交集基数，比较固定表示和阈值",
+    "category": "G",
+    "status": "审查中",
+    "source": "bitmap-census--bcb7c28963--p04/project.json",
+    "source_sha256": "27267f03e7637b1717ca6eb349311c2f9419c52307797de7c1e52479b48727d6",
+    "project_id": "20261202-bcb7c28963-P04",
+    "version": "V1",
+    "demo": "evidence/primary.csv",
+    "run": "python3 -B experiment.py --out reproduced --repeats 5",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "bitmap-census--bcb7c28963--p04"
+  },
+  {
     "title": "Blade Ledger · 基刃账本",
     "summary": "基向量交换计数和度规处理几何积、外积与反转，并用独立矩阵作用检验",
     "category": "G",
@@ -2897,6 +2911,27 @@
     "path": "filter-folio--a83f6b--p11"
   },
   {
+    "title": "Finding Aid Pulls · 档案实体盒调卷单",
+    "summary": "解析 EAD3 component 与 container 父子标识、继承式馆藏层级和实体容器树，显式诊断断链歧义",
+    "category": "C",
+    "status": "审查中",
+    "source": "findingaid-pulls--bcb7c28963--p05/project.json",
+    "source_sha256": "c6d002218b756384bf1aa79ea0c97f5558b8a15c7267879f6fc5924177573aca",
+    "project_id": "20261202-bcb7c28963-P05",
+    "version": "V1",
+    "demo": "evidence/harbor-slip.txt",
+    "run": "python3 pulls.py pull examples/harbor.xml prints proofs exhibits",
+    "batch_id": "20261202-bcb7c28963",
+    "keywords": [
+      "archives",
+      "EAD3",
+      "retrieval",
+      "containers",
+      "IDREF"
+    ],
+    "path": "findingaid-pulls--bcb7c28963--p05"
+  },
+  {
     "title": "Finiteglass",
     "summary": "可达状态划分最小化及乘积自动机 BFS 生成最短区分词，支持部分转移",
     "category": "G",
@@ -2962,6 +2997,20 @@
     "run": "python3 cuesmith.py examples/two-pulses.flac",
     "batch_id": "20261201-a9e47c31",
     "path": "flac-cuesmith--a9e47c31--p07"
+  },
+  {
+    "title": "Fold Atelier · 屈折纸工坊",
+    "summary": "三面六角 flexagon 三角纸带的正反面置换、旋转与翻面模拟",
+    "category": "D",
+    "status": "审查中",
+    "source": "flexagon-atelier--bcb7c28963--p10/project.json",
+    "source_sha256": "ca05a60a3fbb99df1cb9e65817d2663fcaecc873d66ce1c9550a6df32ce411b9",
+    "project_id": "20261202-bcb7c28963-P10",
+    "version": "V1",
+    "demo": "evidence/print-A4.pdf",
+    "run": "index.html",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "flexagon-atelier--bcb7c28963--p10"
   },
   {
     "title": "抛接谱工房",
@@ -3375,6 +3424,20 @@
     "run": "python reliquary.py samples/lantern-shoal.apng my-stills",
     "batch_id": "20261201-d87c50",
     "path": "frame-reliquary--d87c50--p05"
+  },
+  {
+    "title": "Freight Lots · 库存转运实验台",
+    "summary": "固定费用流分配的供应站状态动态规划及贪心配对实验",
+    "category": "F",
+    "status": "审查中",
+    "source": "freight-lots--bcb7c28963--p02/project.json",
+    "source_sha256": "38cda86d2ee9ce525802ee636c5fdf89a01ecdf0ce2886474b0eaae7f3b6966b",
+    "project_id": "20261202-bcb7c28963-P02",
+    "version": "V1",
+    "demo": "examples/conflict.json",
+    "run": "python3 -B freight.py examples/conflict.json --policy exact",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "freight-lots--bcb7c28963--p02"
   },
   {
     "title": "Fretwalk",
@@ -4378,6 +4441,20 @@
       "forge"
     ],
     "path": "interval-forge--a93e6c--p01"
+  },
+  {
+    "title": "Interval Mass · 两次巡检之间的失效分布",
+    "summary": "Turnbull 质量分配与中点替代经验分布的覆盖和误差对照",
+    "category": "F",
+    "status": "审查中",
+    "source": "interval-mass--bcb7c28963--p01/project.json",
+    "source_sha256": "e7b8fd2572b89edc6bfd44facdf01755e409a7846be254438ed8f74bcfe6ec8e",
+    "project_id": "20261202-bcb7c28963-P01",
+    "version": "V1",
+    "demo": "results/overlap.json",
+    "run": "python3 -B interval_mass.py data/overlap.csv --times 1 1.5 2",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "interval-mass--bcb7c28963--p01"
   },
   {
     "title": "时段语法",
@@ -5428,6 +5505,20 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "match-folio--33bd978d--p12"
+  },
+  {
+    "title": "Memo Fieldbook · 旧调查表的备注交接簿",
+    "summary": "dBASE III DBF 软删除标记、DBT 指针、块终止与逐单元格来源追踪",
+    "category": "C",
+    "status": "审查中",
+    "source": "memo-fieldbook--bcb7c28963--p08/project.json",
+    "source_sha256": "e77e0094e97935f80246ba2279c0a8557c5992981f9c9baa8f7fbe0a79b69122",
+    "project_id": "20261202-bcb7c28963-P08",
+    "version": "V1",
+    "demo": "evidence/survey-export/manifest.json",
+    "run": "python3 fieldbook.py --help",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "memo-fieldbook--bcb7c28963--p08"
   },
   {
     "title": "热量格点 · Mesh Heat",
@@ -9117,6 +9208,20 @@
     "path": "reed-atlas--e903cee0--p06"
   },
   {
+    "title": "苇渡 · 三班摆渡记",
+    "summary": "货物配载影响吃水，前瞻潮窗并平衡两岸等候与限期",
+    "category": "B",
+    "status": "审查中",
+    "source": "reed-ferry--bcb7c28963--p09/project.json",
+    "source_sha256": "851ccb47f0824ec96593c37f820a4d185bebdfa702e71ee16e3ce1602f9d76a6",
+    "project_id": "20261202-bcb7c28963-P09",
+    "version": "V1",
+    "demo": "evidence/desktop.png",
+    "run": "index.html",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "reed-ferry--bcb7c28963--p09"
+  },
+  {
     "title": "词界学徒",
     "summary": "从带词界语料训练分词器，显示多种读法，接受并重放纠正",
     "category": "E",
@@ -11121,6 +11226,20 @@
     "path": "stable-pair--4326--p14"
   },
   {
+    "title": "Stack Contours · 表达式的最小栈深度",
+    "summary": "Sethi–Ullman 次序规划与操作数方向保真栈机、字节码静态验算",
+    "category": "G",
+    "status": "审查中",
+    "source": "stack-contours--bcb7c28963--p13/project.json",
+    "source_sha256": "a9b3db94333a8219122db4d5cdb6688c40b7216387760d6c537ebd2e4b53dd1b",
+    "project_id": "20261202-bcb7c28963-P13",
+    "version": "V1",
+    "demo": "evidence/explain.txt",
+    "run": "python3 contours.py --help",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "stack-contours--bcb7c28963--p13"
+  },
+  {
     "title": "Stack Scope · 尺寸链公差研究台",
     "summary": "带符号尺寸链、确定性极值见证与独立分布采样",
     "category": "F",
@@ -11334,6 +11453,20 @@
     "run": "python3 stereofold.py verify examples/pelagic-bell",
     "batch_id": "20261202-8fd9f3ac07",
     "path": "stereofold--8fd9--p16"
+  },
+  {
+    "title": "绣框内的每一针 · Stitch Envelope",
+    "summary": "Tajima 三字节带符号平衡编码累积坐标及逐段绣框几何",
+    "category": "C",
+    "status": "审查中",
+    "source": "stitch-envelope--bcb7c28963--p07/project.json",
+    "source_sha256": "0da98401f99f7fac557cb3bf04419a3b6fea88c6a5b82f2619b626a41ba8d8af",
+    "project_id": "20261202-bcb7c28963-P07",
+    "version": "V1",
+    "demo": "evidence/star-offset.json",
+    "run": "python3 preflight.py examples/Star.DST --hoop 65 65 --out proof",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "stitch-envelope--bcb7c28963--p07"
   },
   {
     "title": "环针谱 · Stitchround",
@@ -12704,6 +12837,20 @@
     "path": "tzif-inspect--62de97--p05"
   },
   {
+    "title": "UFO 字体源组件闭包",
+    "summary": "沿 UFO3 layercontents、contents.plist 和 GLIF component 建有向图，保留菱形共享节点并检查层内依赖闭包",
+    "category": "C",
+    "status": "审查中",
+    "source": "ufo-dependencies--bcb7c28963--p06/project.json",
+    "source_sha256": "76c1da603c715fc1d76d49832536a3961a8affedc3844b4eadbf992251429d04",
+    "project_id": "20261202-bcb7c28963-P06",
+    "version": "V1",
+    "demo": "evidence/demo-trace.json",
+    "run": "python3 demo.py Quarry.ufo && python3 ufo_deps.py trace Quarry.ufo badge",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "ufo-dependencies--bcb7c28963--p06"
+  },
+  {
     "title": "Umbra Dial · 水平日晷纸样",
     "summary": "时角到水平晷面的投影与同纬度晷针的等比例展开",
     "category": "D",
@@ -13149,6 +13296,20 @@
     "path": "wal-readmark--8e47ad13--p02"
   },
   {
+    "title": "Thermal Ridge Atlas · 热响应反演",
+    "summary": "复传递矩阵生成观测并比较单频和双频参数残差面上的等效解集与误差",
+    "category": "F",
+    "status": "审查中",
+    "source": "wall-inverse--bcb7c28963--p03/project.json",
+    "source_sha256": "4c5a0d90aa248d3e1fec027561132c1b751a4510c48aa8f6c9b9bbcdf09dc1f5",
+    "project_id": "20261202-bcb7c28963-P03",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 -B experiment.py --out reproduced",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "wall-inverse--bcb7c28963--p03"
+  },
+  {
     "title": "迟到事件工坊",
     "summary": "显式水位与允许延迟、窗口重发、迟到旁路和可重放快照",
     "category": "G",
@@ -13325,6 +13486,20 @@
     "run": "python wing_preset.py audit examples/dress-1.json",
     "batch_id": "20261201-228c491e5f",
     "path": "wing-preset--228c491e5f--p07"
+  },
+  {
+    "title": "Word Pair Atelier · 双语词对齐工作台",
+    "summary": "含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性",
+    "category": "E",
+    "status": "审查中",
+    "source": "word-pair-atelier--bcb7c28963--p11/project.json",
+    "source_sha256": "d547a03c739a6617807a74a2ca0c870c94adfc0b5d8678c07e1555bff2a0dfc9",
+    "project_id": "20261202-bcb7c28963-P11",
+    "version": "V1",
+    "demo": "evidence/heldout-score.json",
+    "run": "python3 atelier.py score evidence/demo-model.json data/heldout.tsv",
+    "batch_id": "20261202-bcb7c28963",
+    "path": "word-pair-atelier--bcb7c28963--p11"
   },
   {
     "title": "色池试织 · Pooling Swatch",

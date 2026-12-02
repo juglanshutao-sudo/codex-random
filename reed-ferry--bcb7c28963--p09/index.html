@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeadc"><title>苇渡 · 三班摆渡记</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="mast"><div class="wordmark"><span class="brand-seal" aria-hidden="true">渡</span><h1>苇渡</h1><span class="latin">REED FERRY</span></div><nav><button id="campaign">班次</button><button id="log">航簿</button><button id="guide">玩法</button></nav></header>
+<div class="spread">
+<section class="left" aria-label="渡口与潮汐">
+  <figure class="river"><canvas id="landscape" width="1000" height="370" aria-hidden="true"></canvas>
+    <figcaption><small id="chapter"></small><h2 id="name"></h2></figcaption></figure>
+  <div class="riverfoot"><span id="position"></span><span id="clock"></span></div>
+  <section class="forecast"><div class="head"><div><small>潮候</small><h2>六刻潮尺</h2></div><span class="unit">水深 / 格</span></div>
+    <div id="bars" class="bars"></div>
+    <p id="forecastNote" class="caption"></p></section>
+</section>
+<section class="desk"><div class="head desk-head"><div><small id="direction"></small><h2>本岸候渡</h2></div><button id="manifest" class="textbtn">全班客单 ↗</button></div>
+  <p class="cue" id="cue"></p>
+  <div id="tickets"></div>
+  <section class="load"><div class="loadline"><span>船上吃水</span><strong><b id="draft"></b><em> 格</em></strong><span id="available"></span></div>
+    <div class="meter" id="meter" aria-hidden="true"></div><div class="smallline"><span id="equation"></span><span id="seat"></span></div></section>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <div class="actionrow"><button id="cross" class="primary"></button><button id="wait">等一刻</button></div>
+  <div id="last" aria-live="polite"></div><section id="ending" hidden></section>
+</section>
+</div>
+<footer><span id="progress"></span><div><button id="undo">撤回一刻</button><button id="restart">重开本班</button></div></footer>
+<p id="storageNotice" role="status"></p>
+</main>
+<dialog id="dialog"><div class="dlghead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭窗口">关闭 ×</button></div><div id="dialogBody"></div></dialog>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>
