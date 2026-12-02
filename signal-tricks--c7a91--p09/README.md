@@ -68,3 +68,5 @@ V3 用独立全排列结果对照全部 3,159 种公开提示。516 种可唯一
 ## 实现与授权
 
 原生 HTML、CSS、JavaScript 模块，运行时无第三方库。规则文本、三种花色图形、站点、海岛电台插画及渲染脚本均随本项目提供，采用 [MIT](LICENSE)。系统字体由浏览器提供。上述商业作品仅作比较。方案形成时使用 Codex Designer 指定分支的方法、Wish 可证伪试验、Python / Pillow、Node.js、Chromium 和 Playwright，工具不作为产品代码分发。
+
+[最终独立复验与首轮问题记录](reviews/README.md)
