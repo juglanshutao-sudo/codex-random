@@ -53,7 +53,29 @@ def awards(cards, contacts):
 
 def count_layers(cards, row):
     """Audit all physical seams without looking at stored history."""
-    return awards(cards, ((-upper, lower) for pile in row for upper,lower in zip(pile,pile[1:])))
+    circles = squares = 0
+    for pile in row:
+        oriented = [cards[abs(n)-1] if n>0 else cards[abs(n)-1][::-1] for n in pile]
+        for upper, lower in zip(oriented, oriented[1:]):
+            seam = upper[1]+lower[0]
+            circles += seam == "OO"
+            squares += seam == "XX"
+    return circles, squares
+
+
+def terminal_result(game, forecast=None):
+    """Adjudicate the physical stack, then check the roll call and optional solver forecast."""
+    if len(game.row)!=1:
+        raise ValueError("unfinished sitting has no terminal result")
+    ids=sorted(abs(n) for n in game.row[0])
+    if ids!=list(range(1,len(game.cards)+1)):
+        raise RuntimeError("terminal stack has missing or repeated tickets")
+    circles,squares=count_layers(game.cards,game.row)
+    if (circles,squares)!=game.score:
+        raise RuntimeError("terminal layers disagree with roll call")
+    if forecast is not None and circles-squares!=forecast:
+        raise RuntimeError("terminal layers disagree with solver forecast")
+    return circles,squares
 
 
 def exposed(cards,row):

@@ -81,3 +81,16 @@ class PaperRules(unittest.TestCase):
             path.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
                 p.load(path)
+
+    def test_terminal_audit_rejects_unfinished_tally_and_prediction(self):
+        game=p.Game(("XO","O.","O.","XO"))
+        with self.assertRaisesRegex(ValueError,"unfinished"):
+            p.terminal_result(game)
+        game.play("L2")
+        game.play("R1")
+        circles,squares=p.terminal_result(game)
+        with self.assertRaisesRegex(RuntimeError,"forecast"):
+            p.terminal_result(game,circles-squares+1)
+        game.score=(circles+1,squares)
+        with self.assertRaisesRegex(RuntimeError,"roll call"):
+            p.terminal_result(game)
