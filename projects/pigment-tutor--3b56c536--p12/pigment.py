@@ -174,3 +174,22 @@ def library(key):
         raise ValueError("Unknown plate.")
     with Image.open(ROOT/"assets"/BUILTINS[key][0]) as im:
         return im.convert("RGB")
+
+def uncertain_regions(score, painted, tile=24):
+    """Rank unannotated tiles by mean margin uncertainty; focus the closest call within each."""
+    height,width=score.shape
+    uncertainty=1-np.abs(2*score-1)
+    regions=[]
+    for top in range(0,height,tile):
+        for left in range(0,width,tile):
+            right,bottom=min(left+tile,width),min(top+tile,height)
+            if np.any(painted[top:bottom,left:right]):
+                continue
+            patch=uncertainty[top:bottom,left:right]
+            row,col=np.unravel_index(np.argmax(patch),patch.shape)
+            if patch[row,col]<.70:
+                continue
+            x,y=left+int(col),top+int(row)
+            regions.append({"bounds":[left,top,right,bottom],"point":[x,y],
+                            "mean_uncertainty":float(patch.mean()),"score":float(score[y,x])})
+    return sorted(regions,key=lambda r:-r["mean_uncertainty"])
