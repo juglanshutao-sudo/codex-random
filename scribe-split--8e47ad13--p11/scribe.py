@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from model import Scorer, decode, normalize, train
+from model import Scorer, review_path, normalize, train
 
 
 def read(path):
@@ -38,11 +38,12 @@ def analyze(model, raw, penalty):
     paragraphs = [p.strip() for p in re.split(r"\n[^\S\n]*\n",text) if p.strip()]
     scorer = Scorer(model)
     rows = [scorer.row(p) for p in paragraphs]
-    path = decode(rows, penalty)
+    path, gaps = review_path(rows, penalty)
     entries = []
     for i,(p,row,author) in enumerate(zip(paragraphs,rows,path),1):
         n = len(normalize(p))
         entries.append({"paragraph":i,"text":p,"model_author":author,
+                        "alternative_author":gaps[i-1][0],"path_gap_nats":round(gaps[i-1][1],6),
                         "bits_per_character":{a:round(-v/(math.log(2)*n),6) for a,v in row.items()},
                         "unknown_characters":sum(c not in scorer.vocab for c in normalize(p)),"revisions":[]})
     return {"format":"scribe-case-1","manuscript_sha256":hashlib.sha256(raw).hexdigest(),
@@ -73,6 +74,7 @@ def main():
     r.add_argument("--out",required=True)
     e = cmds.add_parser("export"); e.add_argument("case")
     s = cmds.add_parser("show"); s.add_argument("case")
+    s.add_argument("--priority",action="store_true",help="show smallest whole-path revision costs first")
     args = p.parse_args()
     if args.command == "train":
         save(args.output,train(read(args.documents),args.order))
@@ -103,8 +105,16 @@ def main():
                             b["revisions"][-1]["reason"] if b["revisions"] else "",b["text"]])
                 last = author
         else:
-            for b in c["paragraphs"]:
+            entries = c["paragraphs"]
+            if args.priority:
+                if any("path_gap_nats" not in b for b in entries):
+                    raise ValueError("this case predates priority scores; analyze the original manuscript again")
+                entries = sorted(entries, key=lambda b:b["path_gap_nats"])
+            for b in entries:
                 print(f'{b["paragraph"]:3}  {effective(b):12}  {b["text"][:55]}')
+                if args.priority:
+                    print(f'     Alternative {b["alternative_author"]}, whole-path gap {b["path_gap_nats"]:.3f} nats'
+                          f', unknown characters {b["unknown_characters"]}')
                 print("     "+", ".join(f"{a} {v:.3f} bpc" for a,v in b["bits_per_character"].items()))
     return 0
 

@@ -23,6 +23,8 @@ def train(documents, order=3):
         author, ident = doc["author"], doc["id"]
         if not isinstance(author, str) or not author.strip() or not isinstance(ident, str) or not ident.strip():
             raise ValueError("author and id must be nonempty strings")
+        if author.strip() == "?":
+            raise ValueError("'?' is reserved for unresolved editorial judgments")
         if ident in ids:
             raise ValueError("duplicate document id: " + ident)
         ids.add(ident)
@@ -78,21 +80,51 @@ class Scorer:
         return result
 
 
-def decode(rows, penalty):
-    if not rows or not math.isfinite(penalty) or penalty < 0:
-        raise ValueError("need paragraphs and a finite nonnegative change cost")
-    previous = rows[0].copy()
+def forward(rows, penalty):
+    """Best score for each possible final author at each prefix."""
+    scores = [rows[0].copy()]
     parents = []
     for row in rows[1:]:
-        cell = {}
+        previous = scores[-1]
         back = {}
+        cell = {}
         for author in row:
-            scores = {a: v - (penalty if a != author else 0) for a, v in previous.items()}
-            back[author] = max(scores, key=scores.get)
-            cell[author] = scores[back[author]] + row[author]
-        previous = cell
+            options = {a: v - (penalty if a != author else 0) for a,v in previous.items()}
+            winner = max(options, key=options.get)
+            back[author] = winner
+            cell[author] = options[winner] + row[author]
+        scores.append(cell)
         parents.append(back)
-    path = [max(previous, key=previous.get)]
+    return scores, parents
+
+
+def validate_path_input(rows, penalty):
+    if not rows or not math.isfinite(penalty) or penalty < 0:
+        raise ValueError("need paragraphs and a finite nonnegative change cost")
+
+
+def trace(scores, parents):
+    last = scores[-1]
+    path = [max(last, key=last.get)]
     for back in reversed(parents):
         path.append(back[path[-1]])
     return list(reversed(path))
+
+
+def decode(rows, penalty):
+    validate_path_input(rows, penalty)
+    return trace(*forward(rows, penalty))
+
+
+def review_path(rows, penalty):
+    """Penalty for forcing another author at i, allowing every other label to change."""
+    validate_path_input(rows, penalty)
+    left, parents = forward(rows, penalty)
+    right, _ = forward(rows[::-1], penalty)
+    path = trace(left, parents)
+    gaps = []
+    for i,(row,chosen) in enumerate(zip(rows,path)):
+        constrained = {a:left[i][a] + right[-1-i][a] - row[a] for a in row}
+        other = max((a for a in row if a != chosen),key=constrained.get)
+        gaps.append((other,max(0.0,constrained[chosen]-constrained[other])))
+    return path, gaps

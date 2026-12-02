@@ -47,3 +47,11 @@ python3 evaluate.py data/train.json data/held.json
 ## 数据和再现
 
 历史正文为美国公版 1787–1788 年《联邦党人文集》选段。数据取自 GITenberg 保存的 Gutenberg #1404 ASCII 版，由 The Constitution Society 与匿名志愿者制作电子文本。仅随附公版原作正文及本项目来源索引，篇目署名沿用该版本。用户在美国之外应按所在地法律确认公版状态。按完整文件 SHA-256 校验后，`python3 data/extract.py /path/to/1404.txt /existing/output` 可重新抽取两个 JSON。示例拼接与微型探针由本项目构造，历史作家没有合写这些示例文稿。原始语料、构造顺序、实际训练与推断明确分开。工具 Python 标准库、curl、shell。源码及原创测试、文档采用 MIT（见 LICENSE）。[原始电子文本](https://raw.githubusercontent.com/GITenberg/The-Federalist-Papers_1404/master/1404.txt) · [版本目录](https://www.gutenberg.org/ebooks/1404)
+
+## 把复核时间用在哪一段
+
+`python3 scribe.py show /tmp/scribe-case.json --priority` 按改判整条路径需要牺牲的分数从小到大排序。程序正、反各解码一次，求每个位置强制为另一作者时其余所有段可自由重排的最佳总分。与原最佳总分之差为路径代价差（nats），零表示存在并列解。样稿第 4 段代价差 9.546，排在第 2 段（19.745）前，第一段（56.759）排最后。这个次序反映当前候选与模型的敏感程度，不能换算为真实署名的概率。[样稿的复核次序](evidence/queue.txt)
+
+例如编辑可用 `revise /tmp/scribe-case.json 4 '?' --reason '等候核对第38篇' --out /tmp/pending.json`（在前面加 `python3 scribe.py`），随后在 pending.json 上再次运行 revise 将第 4 段恢复为 Madison。独立的 model_author 和两次 revisions 均保留。保存自早期版本的案件可继续显示、改判和导出；重新分析原稿可得到路径代价差。
+
+配对评估入口仅接受两个完全匹配的候选集合、每人相同数目的独立文稿，按作者内文号字符串排序后两两配对，每对段数须相同。训练/普通稿件分析支持任意两个或更多候选。问号专用于人工标记待核。
