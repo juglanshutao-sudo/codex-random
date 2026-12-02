@@ -1,0 +1,45 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P11",
+  "slot": "P11",
+  "writer": "/root/p11",
+  "path": "tabletop-pas--aab35e--p11",
+  "category": "A",
+  "selection": {
+    "slug": "tabletop-pas",
+    "title": "《交班》一支铅笔的双手桌面舞",
+    "priority": "备选",
+    "audience": "小剧场排练者、坐在桌前即可参与的两名读者",
+    "experience": "两位表演者各用一只手，在纸面站位上交班。铅笔平放，双方轮流按住、推移或旋转，在所有交接拍至少有一人保持接触。谁先伸手、谁等半拍决定一段动作看起来像争夺、照顾还是告别。",
+    "input": "两位表演者、铅笔、一块有站位的桌垫，作者编排的六段动作、交接拍及可替换的慢速谱。",
+    "output": "六段约两分钟的原创动作谱、各手分谱、桌垫、俯视动画和拍点音轨。排练者能在无声条件下用同一谱对拍。",
+    "mechanism": "笔位、笔角和接触者组成每拍状态。推、转、让、等是具体状态转移；速度版本重映射时值后仍保留交接重叠，谱面和动画共用同一状态记录。",
+    "hard_parts": [
+      "站位移动、左右手可及范围及合握处要在人能执行的距离内。",
+      "交接时手势可辨且无逻辑断点，各段要体现动作动机的回归、冲突和收束。"
+    ],
+    "uncertainty": "桌面动画的可达估计不能代替真人演练；不同手长及坐姿可能需要缩放桌垫。",
+    "validation": "逐拍检查接触不空、固定枢轴转动及各手位移界限，比较双分谱与俯视动作；输出慢速排练版本。有人可用时做盲谱演练。",
+    "conditions": "Python、SVG、FFmpeg 可离线输出动作片；全程使用铅笔的侧面，普通桌面和两位参与者即可。",
+    "value": "一件日常物件让所有权和等待成为舞蹈中可以真正看见、执行的事件。",
+    "history": "pinjoint-score 面向纸偶关节 IK；two-mouths-at-closing 面向合读的齐拍。本题的约束来自两位表演者共同移动的一支实体笔和接触点。",
+    "references": [
+      {
+        "name": "Yvonne Rainer《Hand Movie》",
+        "url": "https://www.moma.org/collection/works/125928",
+        "distinction": "把单手的舒展与日渐复杂的动作当作雕塑观看。新作由两手和一个共同移动的物件构成关系。"
+      },
+      {
+        "name": "Thierry De Mey《Musique de tables》",
+        "url": "https://brahms.ircam.fr/en/works/work/7639/",
+        "distinction": "三位打击乐演奏者在桌上表演；动作也是作品的观看对象。新作以物件的连续接触代替敲击动作的组织原则。"
+      },
+      {
+        "name": "Burrows、Fargion《Both Sitting Duet》访谈",
+        "url": "https://sceneweb.no/en/production/9617/Both_Sitting%20Duet",
+        "distinction": "从已有音乐逐小节转写为两人坐姿动作。新作从原创铅笔的状态图生成双方分谱。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": "pinjoint-score 面向纸偶关节 IK；two-mouths-at-closing 面向合读的齐拍。本题的约束来自两位表演者共同移动的一支实体笔和接触点。"
+}

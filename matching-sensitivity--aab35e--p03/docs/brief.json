@@ -1,0 +1,74 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P03",
+  "slot": "P03",
+  "writer": "/root/p03",
+  "path": "matching-sensitivity--aab35e--p03",
+  "category": "F",
+  "selection": {
+    "slug": "matching-sensitivity",
+    "title": "取消一条资格后还有谁能接班",
+    "category": "离散算法",
+    "user": "维护班次与岗位资格图的排程者、离散算法学生",
+    "goal": "在无权二分图中找出取消后最大指派数会减少的每条边，并量化维持现有指派的最短改派成本。",
+    "operation": "点一条员工—岗位资格边，观察原指派、替岗的交替路径或最大指派数减少的证明，再调节交叉培训边密度。",
+    "mechanism": "先求最大匹配M；不在M中的边零成本删除。删去M中的边后从所有未配左点向所有未配右点做最短交替增广路，恢复则翻转其边；失败则求最小顶点覆盖验证新最优值。",
+    "inputs": "左右顶点、资格边、计入改派的基准匹配、图族和随机种子。",
+    "outputs": "逐边最大基数损失、保持规模的最少原匹配边变动数、最短改派路径或顶点覆盖证书、关键边比例及按种子数据。",
+    "hard_parts": [
+      "非完美图可能经原本未配的点绕行，不能只在被删边的两个端点间找路。",
+      "同图不同最大匹配有相同关键边集，但改派费用相对于基准匹配会变；需把两者分开。"
+    ],
+    "uncertainty": "有限图族中增加跨岗边通常降低关键边比例，但关键边数量在最大基数变化时可以增加。",
+    "hypothesis": "在先植入唯一完美匹配的图上，逐渐加入跨岗资格边，同一图中关键边数量单调不增；比较不同平均度时测其下降幅度与最短改派长度。",
+    "baseline": "逐边删除并从零求最大匹配；≤4×4全列最大匹配，取交集与最小对称差为真值。",
+    "variables": "随机、链状与分块三种图；平衡/缺额、植入完美匹配、跨岗边密度；必要时置换编号测试。",
+    "falsifier": "预设增边序列发生关键边增加，或任何小图中丢失边与所有最大匹配之交不符，即反驳对应结论。",
+    "conditions": "主假设限最大基数从第一步起已饱和的图；另展示缺额图反例及孤立点。计费可取被移除的原匹配边数，定义含被撤边在内。",
+    "value": "一个可验证的替岗办法比只给能否匹配更能解释脆弱资格及最小改派成本。",
+    "spike": "独立SciPy逐边重算：3×3单位图三条边均关键；在前两行加入交叉资格后只有边(2,2)关键，其他两条可以互换。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/projects/match-dual--8c7d55fa--p15/README.md",
+        "difference": "原作面向单次完整带权指派、给原问题的对偶证书。本项对全部单边撤销测基数与最短改派，处理不完美图。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/cross-slot--c7a91--p15/README.md",
+        "difference": "原作是词槽传播与 Hall 缺集。本项研究删除灵敏度、局部重用和替岗长度。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Tassa，Finding All Allowed Edges in a Bipartite Graph",
+        "url": "https://arxiv.org/abs/1107.4711",
+        "scope": "作者摘要，allowed语义与已有最大匹配下的开销",
+        "capability": "给出所有至少出现在一个最大匹配中的边。",
+        "gap": "本项的关键边需要存在于每一个最大匹配，且要有撤销后替岗的最短见证。"
+      },
+      {
+        "title": "NetworkX bipartite.matching 源码",
+        "url": "https://networkx.org/documentation/stable/_modules/networkx/algorithms/bipartite/matching.html",
+        "scope": "Hopcroft–Karp、交替可达与 to_vertex_cover",
+        "capability": "提供求最大匹配及由匹配构造最小顶点覆盖的实现。",
+        "gap": "单次求解不报告逐边撤销造成的改派和差分证书。"
+      },
+      {
+        "title": "SciPy maximum_bipartite_matching",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csgraph.maximum_bipartite_matching.html",
+        "scope": "CSR边、矩形输入、-1哨兵、显式零",
+        "capability": "独立重算基数，覆盖不平衡图及空分区。",
+        "gap": "可能给出另一份同样最优的匹配；逐边比较基数，以独立枚举核验换边成本。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/projects/match-dual--8c7d55fa--p15/README.md",
+      "difference": "原作面向单次完整带权指派、给原问题的对偶证书。本项对全部单边撤销测基数与最短改派，处理不完美图。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/cross-slot--c7a91--p15/README.md",
+      "difference": "原作是词槽传播与 Hall 缺集。本项研究删除灵敏度、局部重用和替岗长度。"
+    }
+  ]
+}

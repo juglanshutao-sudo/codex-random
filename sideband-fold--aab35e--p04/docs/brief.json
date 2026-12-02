@@ -1,0 +1,82 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P04",
+  "slot": "P04",
+  "writer": "/root/p04",
+  "path": "sideband-fold--aab35e--p04",
+  "category": "F",
+  "selection": {
+    "slug": "sideband-fold",
+    "title": "包络线何时偏离原调制波",
+    "category": "信号处理",
+    "user": "做调幅分析或教授解析信号的音频工程师",
+    "goal": "定量区分载波和调制谱支撑重叠导致的包络偏差、有限采样窗产生的边缘伪差。",
+    "operation": "移动调制频率跨越载频，再切换整数周期/截短窗和已知频率拟合，查看真包络、Hilbert幅值、分边带分量与误差。",
+    "mechanism": "构造正包络a=1+m cos(2πfmt+φ)，与载波相乘；周期DFT置零负频并加倍正频形成解析信号；余弦乘积把下边带写成fc−fm，跨零后其符号/相位改变。模型参照用已知载波、fm和载波相位的3列实回归拟合包络常数及2个谐波系数。",
+    "inputs": "载频、调频、各自初相、深度0<m<1、采样率与长度、截窗位置和噪声种子。",
+    "outputs": "三条波形、各侧带位置及折叠前符号、全段和去边缘RMSE、矩阵秩/条件数、参数扫表。",
+    "hard_parts": [
+      "DC边界与常规正频的FFT加倍规则不同；须标识fm=fc、零频和奈奎斯特分量。",
+      "非整数周期截窗和真正谱支撑重叠都能造误差。用整数格点和独立三角恒等式排除窗效应；控制fc+fm低于奈奎斯特。"
+    ],
+    "uncertainty": "两者相等时相位会影响结果；离格、噪声和载波频率不准可能破坏已知结构拟合的优势。",
+    "hypothesis": "N=1024、fc=20、m=.6、两相位.2/.3弧度、无噪声时，fm=5/15的Hilbert包络RMSE<1e-10，fm=30大于.1；良态且频率已知时三列拟合误差回到1e-10以内。",
+    "baseline": "合成真包络、已知载波和调制频率的最小二乘模型、显式有限项三角展开的解析信号参照。",
+    "variables": "fm/fc、初相、深度、整数/非整数记录、噪声；对照相同采样率与总长度。",
+    "falsifier": "主条件出现任一阈值不达即登记反例；已知结构模型频率有偏为单独压力条件。",
+    "conditions": "主条件正包络、单音载波、无采样频率混叠；只讨论这些受控信号的包络解释。",
+    "value": "让读者识别可信的包络假设，并判定异常源于谱重叠还是记录截断。",
+    "spike": "用SciPy hilbert独立计算，N=1024，fc=20，m=.6，φm=.3，φc=.2，无噪声。fm=5/15/30的RMSE分别为3.58e-15、3.84e-15、0.3110063。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/alias-observatory--e9485e--p01/README.md",
+        "difference": "原作主动选择离散观测时隙以辨别两种频率；本项均匀充分采样，主动跨越侧带的零频边界，检验包络估计。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/gap-estuary--c714--p01/README.md",
+        "difference": "原作比较采样日历，本项主实验固定采样日历，调制谱支撑是自变量。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/carrier-letters--7f42--p11/README.md",
+        "difference": "原作对声音诗进行多频带声码合成；本项比较已知调制波和估计包络的可恢复条件。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Bedrosian，A Product Theorem for Hilbert Transforms",
+        "url": "https://www.rand.org/pubs/research_memoranda/RM3439.html",
+        "scope": "RAND原始研究备忘录摘要及书目信息",
+        "capability": "提供乘积Hilbert变换可拆分的充分条件。",
+        "gap": "本项将充分条件转换为指定离散周期模型的可证伪数值判据。"
+      },
+      {
+        "title": "SciPy hilbert",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html",
+        "scope": "FFT解析信号构造、振幅和瞬时频率例",
+        "capability": "提供独立计算的参考算法和可复现接口。",
+        "gap": "示例没有按下侧带跨零系统扫参。"
+      },
+      {
+        "title": "SciPy envelope",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.envelope.html",
+        "scope": "FFT周期假设、谱重叠演示与方法局限",
+        "capability": "有助区分非周期边缘误差和频带重叠。",
+        "gap": "本研究对同一真包络分别开关两种成因，并用已知结构拟合验证。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/alias-observatory--e9485e--p01/README.md",
+      "difference": "原作主动选择离散观测时隙以辨别两种频率；本项均匀充分采样，主动跨越侧带的零频边界，检验包络估计。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/gap-estuary--c714--p01/README.md",
+      "difference": "原作比较采样日历，本项主实验固定采样日历，调制谱支撑是自变量。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/carrier-letters--7f42--p11/README.md",
+      "difference": "原作对声音诗进行多频带声码合成；本项比较已知调制波和估计包络的可恢复条件。"
+    }
+  ]
+}

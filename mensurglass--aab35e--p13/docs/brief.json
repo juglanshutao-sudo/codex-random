@@ -1,0 +1,49 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P13",
+  "slot": "P13",
+  "writer": "/root/p13",
+  "path": "mensurglass--aab35e--p13",
+  "category": "D",
+  "selection": {
+    "slug": "mensurglass",
+    "title": "双读谱",
+    "type": "计算机音乐创作",
+    "goal": "让作曲者用一行原创谱写出两个节奏分岔又相会的声部，听见改一个符形怎样移动两人的重逢处。",
+    "operation": "在终端输入一列音高与时值符形，指定两个读谱记号和声部移调。锁定某个会合音后插入短音、切换分组点，立即看到两人各读到源谱第几个音，也能分别试听并导出合奏。",
+    "mechanism": "固定共同的 minima 脉冲，给两个声部独立指定 tempus/prolatio 的二分或三分关系。显式划分支持的三分组，在限定规则内处理长值缩减和成对短值中后者增值，解释器逐符记录适用规则。将两条读法的有理数事件边界合并为垂直音程表，可列出持续中的异音和真正同时起音的点。由于不同层级采用不同分割，并非全曲统一变速。",
+    "input": "共用源谱（音高、brevis/semibrevis/minima、分组点），两枚度量记号、移调和一个目标会合位置。",
+    "output": "双行终端乐谱、规则注释、会合点与冲突区间、独立 MIDI 声部以及一首可听的原创二声部微型曲。",
+    "difficulties": [
+      "给不完全时值与增值划出可独立复核的历史规则子集，遇到歧义时呈现读法或请求显式分组。",
+      "编辑一个分组后，两声部持续音跨越的所有区间都须重算，且仍须追溯到同一个源符。"
+    ],
+    "uncertainty": "历史学派和时期的解释有差异，是否可用足够少的规则保留真正非均匀的错位，需先用手算谱例验证。限制为显式分组的教学创作语法，作品例子自作。",
+    "verification": "先手算 6–12 个符号，包含同音形在两读法中等长与不等长、较早结束的声部及未闭合分组；逐项对照事件表。重读 MIDI 检查每次起音和音尾，改一个短音后核对预测的会合点确实移位。",
+    "conditions": "只需离线标准库、简易 MIDI 写入器和可选本地 PCM 合成；使用受限记谱子集，在脱离外部字库的终端可显示完整操作。若最小样例仅呈现整齐倍速，先收窄并重新选择两组记号。",
+    "value": "作者把作曲决策落到同一行谱引起的不同时间关系，有可听成品，也有能解释分岔原因的演奏版。",
+    "history": "已排除 Pleat Score（风箱指法）和朗诵拍谱（诗行重音与节拍对齐）。Retrograde Room 做顺序逆行与延迟叠置，Sundial Choir 按周期发声，本作决定时值的是每个声部的分割层级和符形上下文。已查主索引。",
+    "references": [
+      {
+        "name": "北得州大学音乐理论样卷",
+        "url": "https://music.unt.edu/mhte/sites/default/files/qual_sample_0.pdf#page=2",
+        "capability": "分析四种 mensuration 组合，以及两声部间不恒定的位移。",
+        "gap": "供分析的成谱和文字，不提供改写一个源符后试听双读结果的操作。"
+      },
+      {
+        "name": "Measuring Polyphony 的数字化工作实例",
+        "url": "https://martha-thomae.github.io/projects/guatemala.html",
+        "capability": "项目逐项说明分声部布局、上下文时值、自动对齐与编辑校订。",
+        "gap": "流程从已有手稿的多个声部恢复合谱，本案由同一原创音符列派生声部以创作会合点。"
+      },
+      {
+        "name": "MuseScore Studio 的有量记谱说明",
+        "url": "https://handbook.musescore.org/alternative-notation/mensural-notation-and-mensurstrich",
+        "capability": "可显示古谱记号和 mensurstrich，文档明确说明替换显示的记号不会改变时值比例。",
+        "gap": "本作让两个记号真正参与解释器计算，改记号即改变演奏。"
+      }
+    ],
+    "demand": "https://martha-thomae.github.io/projects/guatemala.html"
+  },
+  "distinct_from_related_projects": "已排除 Pleat Score（风箱指法）和朗诵拍谱（诗行重音与节拍对齐）。Retrograde Room 做顺序逆行与延迟叠置，Sundial Choir 按周期发声，本作决定时值的是每个声部的分割层级和符形上下文。已查主索引。"
+}

@@ -1,0 +1,57 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P06",
+  "slot": "P06",
+  "writer": "/root/p06",
+  "path": "sfz-portpack--aab35e--p06",
+  "category": "C",
+  "selection": {
+    "slug": "sfz-portpack",
+    "name": "SFZ 乐器交付包",
+    "role": "正式",
+    "person": "制作可移植采样乐器的声音设计师",
+    "goal": "只拣出入口乐器实际引用的映射和采样，交付一份换目录后仍可解析的乐器。",
+    "mechanism": "在明确的素材根内从主 .sfz 展开字面量 #include，追踪静态 sample= 和 default_path；从顶层乐器定位依赖，保留原相对结构，收集已引用采样并产出带哈希的 ZIP。",
+    "input": "本地素材根和其中一份入口 SFZ；限定字面相对路径，支持含空格名、普通内置波形",
+    "output": "可移位的 ZIP、清单，或包含文件名和行号的无法交付原因；源文件不改写",
+    "hard": [
+      "SFZ 里含空格的采样名和同一行的后续 opcode 需要正确分界，嵌套 include 的路径应从顶层定位。",
+      "相同 include 在不同控制上下文可指向不同采样，发现大小写冲突、循环、未知宏或跨出素材根时应定位源指令。"
+    ],
+    "uncertainty": "播放器对 default_path 重置和前缀语义有差异，首版承诺一种写明的路径子集。",
+    "validation": "包含两级 include、一个有空格名样本、同一文件多次引用、未用采样及内置波形；解包到新目录后再跑依赖遍历对照哈希。删去或改错大小写须指出对应行。",
+    "conditions": "素材所有本地引用静态可解，全部位于指定根目录；不需要解码音频或安装采样器。",
+    "value": "减少在另一操作系统打开工程后才发现某些音域静音，以及把不相关采样全部打包的负担。",
+    "evidence": [
+      {
+        "url": "https://github.com/sfztools/sfizz/discussions/1231",
+        "observed": "sfizz 用户展示多个分立映射搭配不同 default_path 和共享音源的实践。",
+        "inferred": "这种结构交付给另一台机器时需要同时确定多条依赖链；帖子未量化打包需求。"
+      },
+      {
+        "url": "https://sfzformat.com/opcodes/sample/",
+        "observed": "文档注明采样文件缺失会导致播放器忽略相应 region，路径中可以有空格。",
+        "inferred": "可以把音域静音这一后果提前为带行号的交付失败。"
+      }
+    ],
+    "refs": [
+      [
+        "ToolQuill SFZ Auditor",
+        "https://toolquill.net/music-production/sfz-sample-keymap-auditor",
+        "浏览器工具审计缺失及大小写并可重写 sample=；这里实际输出含所需素材的 ZIP，并独立重验清单。"
+      ],
+      [
+        "Polyphone",
+        "https://www.polyphone.io/en/documentation/manual/menu",
+        "从编辑器导出 SFZ 目录及样本；本题保留已有文本映射和文件层次，仅收集现有依赖。"
+      ],
+      [
+        "sfizz",
+        "https://github.com/sfztools/sfizz",
+        "SFZ 的 C++ 解析和合成库，可通过 JACK 客户端播放；本题直接从既存入口打包完整静态依赖，可在另一目录按清单重新核对。"
+      ]
+    ],
+    "spec": "https://sfzformat.com/tutorials/modular_instruments/"
+  },
+  "distinct_from_related_projects": "keybed-map 审采样区覆盖；reed-map 从自制乐器生成素材。本作从既有多层 include 乐器反求实际文件依赖闭包，交付可搬迁且逐项验真归档。"
+}
