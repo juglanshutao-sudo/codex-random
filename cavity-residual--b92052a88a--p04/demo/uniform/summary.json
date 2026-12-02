@@ -1,0 +1,39 @@
+{
+  "budget": 80,
+  "target": 1e-05,
+  "memory": 4,
+  "patches": 8,
+  "q": 0.999,
+  "reference": [
+    1000.0000000000393,
+    1000.0000000000394,
+    1000.0000000000394,
+    1000.0000000000394,
+    1000.0000000000393,
+    1000.0000000000393,
+    1000.0000000000393,
+    1000.0000000000393
+  ],
+  "oracle_residual": 1.1368683772161603e-13,
+  "condition_inf": 1999.0000000000787,
+  "methods": {
+    "plain": {
+      "first_true": null,
+      "first_bound": null,
+      "first_residual": null,
+      "final_error": 924.0034012386143,
+      "final_residual": 0.9240034012385792,
+      "restarts": 0,
+      "negative_candidates": 0
+    },
+    "anderson": {
+      "first_true": 3,
+      "first_bound": 3,
+      "first_residual": 3,
+      "final_error": 7.048583938740194e-11,
+      "final_residual": 0.0,
+      "restarts": 2,
+      "negative_candidates": 0
+    }
+  }
+}

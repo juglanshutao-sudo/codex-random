@@ -1,0 +1,39 @@
+{
+  "budget": 80,
+  "target": 1e-05,
+  "memory": 4,
+  "patches": 8,
+  "q": 0.0,
+  "reference": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "oracle_residual": 0.0,
+  "condition_inf": 1.0,
+  "methods": {
+    "plain": {
+      "first_true": 2,
+      "first_bound": 2,
+      "first_residual": 2,
+      "final_error": 0.0,
+      "final_residual": 0.0,
+      "restarts": 0,
+      "negative_candidates": 0
+    },
+    "anderson": {
+      "first_true": 2,
+      "first_bound": 2,
+      "first_residual": 2,
+      "final_error": 0.0,
+      "final_residual": 0.0,
+      "restarts": 0,
+      "negative_candidates": 0
+    }
+  }
+}
