@@ -230,6 +230,7 @@ class Machine:
 
 HELP = {"step [n]": "execute or replay n instructions", "back [n]": "undo n instructions",
         "replay [n]": "redo n recorded instructions", "run [limit]": "run to HALT within budget",
+        "rewind store NAME | emit | read": "stop immediately before the previous matching event",
         "state": "inspect stack, memory and I/O tapes", "list": "show assembly and encoded bytes",
         "history [n]": "show last n executed instructions", "quit": "end this session"}
 
@@ -237,6 +238,22 @@ HELP = {"step [n]": "execute or replay n instructions", "back [n]": "undo n inst
 def dispatch(vm, command):
     fields = command.split()
     name, args = fields[0], fields[1:]
+    if name == "rewind":
+        if args == ["emit"]:
+            matches = lambda edit: edit.emitted is not None
+        elif args == ["read"]:
+            matches = lambda edit: edit.read
+        elif len(args) == 2 and args[0] == "store" and re.fullmatch(SYMBOL, args[1]):
+            matches = lambda edit: edit.cell is not None and edit.cell.name == args[1]
+        else:
+            raise Fault("expected rewind store NAME, rewind read, or rewind emit")
+        for index in range(vm.position - 1, -1, -1):
+            edit = vm.history[index]
+            if matches(edit):
+                while vm.position > index:
+                    vm.back()
+                return {"matched": dict(step=index + 1, **vm.program.instruction(edit.pc))}
+        raise Fault("no matching event in the executed prefix")
     numeric = {"step", "back", "replay", "history", "run"}
     if name not in numeric | {"state", "list", "help", "quit"}:
         raise Fault(f"unknown debugger command {name!r}; try help")
@@ -285,7 +302,7 @@ def dispatch(vm, command):
 def session(vm, commands, interactive=False):
     def event(command, **details):
         row = dict(command=command, position=vm.position, recorded=len(vm.history), state=vm.state())
-        if vm.pc < len(vm.program.lines):
+        if not vm.halted and vm.pc < len(vm.program.lines):
             row["next"] = vm.program.instruction(vm.pc)
         print(json.dumps(dict(row, **details), ensure_ascii=False), flush=True)
 
