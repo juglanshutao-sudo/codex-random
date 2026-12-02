@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-386df166-P03",
+  "batch_id": "20261202-386df166",
+  "slot": "P03",
+  "title": "Datum Circuit · 高程网中的盲边",
+  "category": "F",
+  "owner": "/root/p03",
+  "purpose": "测量平差研究者",
+  "main_user_action": "给定有向高差、方差与锚点，比较观测网设计",
+  "core_mechanism": "解锚定的加权图拉普拉斯系统，借助冗余数标记桥边不可检粗差，比较回路增设",
+  "inputs_outputs": "水准网→高程、残差可靠性、配对RMSE",
+  "project_path": "projects/datum-circuit--386df166--p03",
+  "distinct_from_related_projects": [
+    "Level Loop 按线性手簿平分闭合差，本题比较多环网络模型与桥边可观测性"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "bdff6ef",
+  "run": "python levelnet.py examples/triangle.json",
+  "demo": "evidence/v3.json",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p04",
+    "/root/p01",
+    "/root/p02"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "锚定合成水准网下的估计、可检性及故障定位局限。",
+  "source_baseline": "bdff6ef"
+}

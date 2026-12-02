@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P06",
+  "batch_id": "20261202-386df166",
+  "slot": "P06",
+  "title": "Spine Ancestry · 声部行迹",
+  "category": "C",
+  "owner": "/root/p06",
+  "purpose": "计算音乐学者",
+  "main_user_action": "跟踪Humdrum各声部在变宽乐谱中的行位置",
+  "core_mechanism": "传播拆分、合并、成对交换与新增声部的来源集合，定位原始令牌",
+  "inputs_outputs": "Humdrum乐谱→声部谱系与逐行提取",
+  "project_path": "projects/spine-ancestry--386df166--p06",
+  "distinct_from_related_projects": [
+    "EPUB spine 与乐谱排版均没有变宽音乐谱列的来源语义"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "7c501c0d",
+  "run": "python spine.py why examples/concurrent.krn 8 2",
+  "demo": "evidence/v3-reverse.json",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root"
+  ],
+  "research": false,
+  "demand_evidence": "README.md",
+  "references": "README.md",
+  "verified_scope": "Humdrum 谱系与原始字段坐标，含并发路径变化和反查。",
+  "source_baseline": "7c501c0d"
+}

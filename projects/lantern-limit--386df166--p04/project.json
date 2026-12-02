@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-386df166-P04",
+  "batch_id": "20261202-386df166",
+  "slot": "P04",
+  "title": "Lantern Limit · 面积失真的灯笼",
+  "category": "F",
+  "owner": "/root/p04",
+  "purpose": "计算几何学习者",
+  "main_user_action": "扫描圆柱剖分的纬向与轴向细化比例",
+  "core_mechanism": "将Schwarz灯笼三角面积极限、法向偏离与定向投影修正联系，测错配时失效域",
+  "inputs_outputs": "细化参数→面积、边长、误差与极限表",
+  "project_path": "projects/lantern-limit--386df166--p04",
+  "distinct_from_related_projects": [
+    "既有网格拓扑或渲染项目不比较这一多极限顺序"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "84dbdba8",
+  "run": "python lantern.py scan",
+  "demo": "evidence/lantern-limits.png",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p01",
+    "/root/p02",
+    "/root/p03"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "单位圆柱三种细化途径以及指定法向扰动。",
+  "source_baseline": "84dbdba8"
+}

@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-386df166-P01",
+  "batch_id": "20261202-386df166",
+  "slot": "P01",
+  "title": "Wing Annulus · 星翼扣减",
+  "category": "F",
+  "owner": "/root/p01",
+  "purpose": "孔径测光研究者",
+  "main_user_action": "变换采样、天空环、PSF及估计参数",
+  "core_mechanism": "把有限天空环自扣的 Moffat 星翼与孔径透过率同时纳入估计，对比模型错配与校准星",
+  "inputs_outputs": "星像参数→偏差、响应、像素交叉验证",
+  "project_path": "projects/wing-annulus--386df166--p01",
+  "distinct_from_related_projects": [
+    "既有光度计数或热源研究不估计有限天空环的星翼扣减"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "bdff6ef",
+  "run": "python experiment.py grid --out output",
+  "demo": "evidence/flux-budget.png",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p03",
+    "/root/p02",
+    "/root/p04"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "解析和离散合成星像；校准星迁移与模型错配，未对天文观测进行端到端标定。",
+  "source_baseline": "bdff6ef"
+}
