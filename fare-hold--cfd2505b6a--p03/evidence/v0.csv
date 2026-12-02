@@ -1,0 +1,7 @@
+scenario,hold,flight_A,flight_B,expected
+always_one,0,8,8,8.0
+always_one,1,14,14,14.0
+always_one,2,10,10,10.0
+zero_or_two,0,8,8,8.0
+zero_or_two,1,4,14,9.0
+zero_or_two,2,0,20,10.0
