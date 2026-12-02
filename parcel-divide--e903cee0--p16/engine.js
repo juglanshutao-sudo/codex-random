@@ -67,6 +67,22 @@ const Parcel = (() => {
     }
     return {value,cut,pick};
   }
+  // Perfect hindsight against the implemented deterministic mill, after settlement.
+  // "ceiling" is the highest attainable total after committing to this choice.
+  function study(o, state) {
+    const mill=solver(o,1);
+    function options(s) {
+      if(!s.rect) return [];
+      if(s.cutter===0) return cuts(s.rect).map(c=>({...c,pick:mill.pick(s,c)}));
+      const c=mill.cut(s);
+      return [0,1].map(pick=>({...c,pick}));
+    }
+    function ceiling(s) {
+      if(!s.rect) return s.scores[0];
+      return Math.max(...options(s).map(event=>ceiling(apply(o,s,event))));
+    }
+    return options(state).map(event=>({event,ceiling:ceiling(apply(o,state,event))}));
+  }
   function legalHistory(o,history) {
     if(!Array.isArray(history) || history.length>o.depth) throw Error("Invalid survey history");
     const mill=solver(o,1);
@@ -78,6 +94,6 @@ const Parcel = (() => {
       return apply(o,s,e);
     },initial(o));
   }
-  return {fruits,orchards,area,initial,cuts,halves,worth,contains,apply,solver,legalHistory};
+  return {fruits,orchards,area,initial,cuts,halves,worth,contains,apply,solver,study,legalHistory};
 })();
 if(typeof module!=="undefined") module.exports=Parcel;

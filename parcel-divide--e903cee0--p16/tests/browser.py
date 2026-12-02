@@ -42,6 +42,7 @@ with sync_playwright() as p:
     page.on("pageerror",lambda err: errors.append(str(err)))
     page.goto(url)
     assert page.title().startswith("Parcel Divide")
+    assert page.locator(".preview-label").inner_text()=="Your parcel values · Mill prices are private"
     page.screenshot(path=EVIDENCE/"desktop.png",full_page=True)
     page.locator("#rules").focus();page.keyboard.press("Enter")
     assert page.locator("dialog").is_visible()
@@ -58,12 +59,34 @@ with sync_playwright() as p:
         previous=save_data(page)
         page.reload()
         assert previous==save_data(page)
-        if i==0:page.screenshot(path=EVIDENCE/"choose.png",full_page=True)
+        if i==0:
+            page.screenshot(path=EVIDENCE/"choose.png",full_page=True)
+            page.locator("#inspect").click()
+            assert page.locator("#alternate").count()==0
+            assert "Revealed mill tariff" not in page.locator("body").inner_text()
+            page.locator("#exitreplay").click()
         go(page,events[1:]); assert page.locator("#actiontitle").inner_text()=="Contract fulfilled"
         assert int(page.locator("#you").inner_text())==route["win"]["scores"][0]
         assert int(page.locator("#mill").inner_text())==route["win"]["scores"][1]
         page.locator("#review").click(); assert page.locator("#you").inner_text()=="0"
-        for turn in events:page.locator("#forward").click()
+        before_study=save_data(page)
+        assert page.locator("#alternate").is_visible()
+        assert "Revealed mill tariff" in page.locator(".study").inner_text()
+        if i==0:
+            assert page.locator("#ceiling").inner_text()=="21 pts"
+            page.locator("#alternate").select_option("0")
+            assert page.locator("#ceiling").inner_text()=="11 pts"
+            assert page.locator("#advantage").inner_text()=="10 pts below your recorded choice (21 pts)"
+            assert "Studied boundary" in page.locator("#map-key").inner_text()
+            page.screenshot(path=EVIDENCE/"study.png",full_page=True)
+        for k,turn in enumerate(events):
+            page.locator("#forward").click()
+            if i==0 and k==0:
+                page.locator("#alternate").select_option("1")
+                assert page.locator("#ceiling").inner_text()=="18 pts"
+                assert "3 pts below" in page.locator("#advantage").inner_text()
+        assert page.locator(".study h3").inner_text()=="Closing account"
+        assert save_data(page)==before_study
         assert page.locator("#you").inner_text()==str(route["win"]["scores"][0])
         assert page.locator("#forward").is_disabled()
         page.locator("#exitreplay").click()
@@ -72,6 +95,10 @@ with sync_playwright() as p:
             page.locator("#retry").click();go(page,route["loss"]["events"])
             assert page.locator("#actiontitle").inner_text()=="Contract missed"
             assert save_data(page)["books"][0]["best"]==route["win"]["events"]
+            page.locator("#review").click()
+            page.locator("#alternate").select_option("1")
+            assert page.locator("#advantage").inner_text()=="14 pts above your recorded choice (7 pts)"
+            page.locator("#exitreplay").click()
         observed.append({"orchard":route["name"],"turns":len(events),"scores":route["win"]["scores"],"target":route["goal"]})
     data=save_data(page);data["books"][0]["events"]=[{"axis":"v","line":999,"pick":0}]
     page.evaluate("([k,d])=>localStorage.setItem(k,JSON.stringify(d))",[KEY,data]);page.reload()
@@ -83,15 +110,35 @@ with sync_playwright() as p:
     mobile=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
     mobile.goto(url)
     assert mobile.evaluate("document.documentElement.scrollWidth===innerWidth")
+    assert mobile.locator(".preview-label").is_visible()
+    jump_y=mobile.locator("#jump").bounding_box()["y"]
+    commit_box=mobile.locator("#commit").bounding_box()
+    assert jump_y<844
+    assert commit_box["y"]+commit_box["height"]<=844,commit_box
     mobile.screenshot(path=EVIDENCE/"mobile.png",full_page=True)
+    mobile.screenshot(path=EVIDENCE/"mobile-first-screen.png")
+    mobile.locator("#jump").tap()
+    assert mobile.locator("#axis-v").evaluate("el=>el===document.activeElement")
+    mobile.evaluate("scrollTo(0,0)")
     mobile.locator(".tree").nth(0).tap();mobile.locator("#commit").tap()
     assert mobile.locator("#pick-0").is_visible()
     mobile.locator("#pick-1").tap();mobile.locator("#commit").tap()
+    short=browser.new_page(viewport={"width":320,"height":568},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
+    short.goto(url)
+    assert short.locator("#jump").bounding_box()["y"]<568
+    assert short.evaluate("document.documentElement.scrollWidth===innerWidth")
+    short.locator("#jump").tap()
+    shortbox=short.locator("#commit").bounding_box()
+    assert shortbox["y"]+shortbox["height"]<=568 and shortbox["y"]>=0
+    assert short.locator("#axis-v").evaluate("el=>el===document.activeElement")
+    short.screenshot(path=EVIDENCE/"compact-controls.png")
+    short.locator("#commit").tap()
+    assert short.locator("#actiontitle").inner_text()=="Pick your parcel"
     blocked=browser.new_page()
     blocked.add_init_script("Storage.prototype.setItem=function(){throw Error('storage disabled')}")
     blocked.goto(url);blocked.locator("#commit").click();assert "storage is unavailable" in blocked.locator("#notice").inner_text()
     assert not errors,errors
-    result={"chromium":browser.version,"viewports":["1280x900","390x844"],"completed":observed,"browserErrors":errors,"verified":["keyboard controls and dialog focus return","draft and active turn preserved across reload","completed and failed contracts","entire replay returns settlement scores","best route retained on loss","damaged chapter isolation and malformed JSON","storage write failure still playable","mobile touch and overflow"]}
+    result={"chromium":browser.version,"viewports":["1280x900","390x844","320x568"],"initialMobile":{"jumpY":jump_y,"commitBox":commit_box,"shortPhoneAfterJump":shortbox},"completed":observed,"browserErrors":errors,"verified":["keyboard controls and dialog focus return","draft and active turn preserved across reload","completed and failed contracts","entire replay returns settlement scores","best route retained on loss","damaged chapter isolation and malformed JSON","storage write failure still playable","mobile touch and overflow","both replay roles compare alternatives against independently enumerated ceilings","private tariffs withheld from live replay","study leaves saved route and score untouched","the first phone confirmation is visible on 390x844 and one jump away on 320x568"]}
     (EVIDENCE/"browser.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
     browser.close()

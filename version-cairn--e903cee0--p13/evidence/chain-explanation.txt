@@ -1,0 +1,22 @@
+Conflicting requests root[0], root[1]
+'link0' is forced to 'v' because root[0] allows '*'.
+'link1' is forced to 'v' because 'link0' at 'v' requires '*'.
+'link2' is forced to 'v' because 'link1' at 'v' requires '*'.
+'link3' is forced to 'v' because 'link2' at 'v' requires '*'.
+'link4' is forced to 'v' because 'link3' at 'v' requires '*'.
+'link5' is forced to 'v' because 'link4' at 'v' requires '*'.
+'link6' is forced to 'v' because 'link5' at 'v' requires '*'.
+'link7' is forced to 'v' because 'link6' at 'v' requires '*'.
+'link8' is forced to 'v' because 'link7' at 'v' requires '*'.
+'link9' is forced to 'v' because 'link8' at 'v' requires '*'.
+'link10' is forced to 'v' because 'link9' at 'v' requires '*'.
+'link11' is forced to 'v' because 'link10' at 'v' requires '*'.
+'link12' is forced to 'v' because 'link11' at 'v' requires '*'.
+'link13' is forced to 'v' because 'link12' at 'v' requires '*'.
+'link14' is forced to 'v' because 'link13' at 'v' requires '*'.
+'link15' is forced to 'v' because 'link14' at 'v' requires '*'.
+'link16' is forced to 'v' because 'link15' at 'v' requires '*'.
+'link17' is forced to 'v' because 'link16' at 'v' requires '*'.
+'link18' is forced to 'v' because 'link17' at 'v' requires '*'.
+'link19' is forced to 'v' because 'link18' at 'v' requires '*'.
+No release of 'terminal' satisfies these requirements together: root[1] allows ['b'] and 'link19' at 'v' requires ['a'].

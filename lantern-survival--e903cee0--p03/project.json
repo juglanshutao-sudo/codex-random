@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P03",
   "slot": "P03",
   "name": "Lantern Survival",
-  "summary": "删失如何改变平均存活时长。Kaplan–Meier restricted mean versus complete-case and censor-as-event estimates on generated event/censor clocks.",
+  "summary": "删失如何改变平均存活时长。",
   "category": "F",
   "purpose": "Statistical researchers studying incomplete durations",
   "main_user_action": "Compare duration estimates under different censoring mechanisms",
@@ -20,12 +20,14 @@
   "final_code_commit": "0db69b84578e59b91fcb5dc0ddfa30d21ba6650d",
   "demo": "evidence/bias.png",
   "evidence": "evidence/summary.csv",
+  "iterations": "docs/iterations.md",
   "run": "python survival.py examples/tied.csv --horizon 5",
   "checks": [
     "python -B -m unittest -v"
   ],
   "research_result": "在记录的模型和输入范围内获得支持",
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
     "reviews/P03-final.md",
     "reviews/P03-method.md",

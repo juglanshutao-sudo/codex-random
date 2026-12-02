@@ -2,8 +2,24 @@
   "chromium": "156.0.8078.79",
   "viewports": [
     "1280x900",
-    "390x844"
+    "390x844",
+    "320x568"
   ],
+  "initialMobile": {
+    "jumpY": 160.171875,
+    "commitBox": {
+      "x": 31,
+      "y": 782.921875,
+      "width": 328,
+      "height": 43.875
+    },
+    "shortPhoneAfterJump": {
+      "x": 26,
+      "y": 287.71875,
+      "width": 268,
+      "height": 43.875
+    }
+  },
   "completed": [
     {
       "orchard": "Bramble Acre",
@@ -42,6 +58,10 @@
     "best route retained on loss",
     "damaged chapter isolation and malformed JSON",
     "storage write failure still playable",
-    "mobile touch and overflow"
+    "mobile touch and overflow",
+    "both replay roles compare alternatives against independently enumerated ceilings",
+    "private tariffs withheld from live replay",
+    "study leaves saved route and score untouched",
+    "the first phone confirmation is visible on 390x844 and one jump away on 320x568"
   ]
 }
