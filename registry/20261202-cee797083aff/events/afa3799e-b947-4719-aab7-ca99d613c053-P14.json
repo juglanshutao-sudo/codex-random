@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "最后一筐床单",
+  "category": "A",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P14",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1643,
+  "purpose": "短诗读者与小型朗读会",
+  "main_user_action": "依次读洗衣房停业前一夜的三首诗；翻到每首背页，再读同一句在交班、认领和告别三种语境下指向的人。",
+  "core_mechanism": "原创中文 pantoum 三联诗，每首四节四行，八个独立原句按 ABCD / BEDF / EGFH / GCHA 重现；新邻行与断句使旧句改变说话对象。三个时点各完成一个叙事转折。",
+  "inputs_outputs": "三首原创定稿与分页方案 → 可阅读的排印诗册、纯文本朗读本、背页句路",
+  "distinct_from_related_projects": [
+    [
+      "projects/mirror-verse--3eeb--p10",
+      "footfall-press--6e0609a3--p14"
+    ],
+    "mirror-verse 重排词素或行序作镜面对读；本作从跨节复句与相邻句义取得叙事转折，直接交付完成的诗集。"
+  ],
+  "project_path": "last-laundry--cee797--p14",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.080203+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "相同的分区边际能支持两种相反的组间差吗？",
+  "category": "F",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P04",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1633,
+  "purpose": "分析汇总调查和分区参与率的数据方法研究者。",
+  "main_user_action": "输入各区总人数、A组人数、参与总数，扫描分区合并或完整保留，重建总体两组参与率差的可达区间和极端列联表。",
+  "core_mechanism": "逐区以整数界 max(0,A+Y−N)≤x≤min(A,Y) 约束 A 组参与数；求全区加权率差的精确可达端点及各区端点表，再将按区参与率对 A 组占比的生态回归点估计与端点比较。",
+  "inputs_outputs": "区×(N,A,Y) 与合并映射 → 有理数端点、可能符号、逐区四格整数见证、回归斜率和合并前后区间宽度。",
+  "distinct_from_related_projects": [
+    "20261201-fd6c785e3e-P01 rate-reversal；20261202-18dc73-P01 历史日相位分配。",
+    "历史 Rate Reversal 从已知分层率作 Kitagawa 分解；这里从分区边际恢复未知整数内格，比较聚合后可识别范围并输出两张同边际表。 同期 pairwise-margin 对运输矩阵挑选观测格以缩窄计数，本题研究生态回归在聚合/分区后组率差方向的可识别界与反例。"
+  ],
+  "project_path": "margin-witness--cee797--p04",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.078413+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "芽在圈里",
+  "category": "B",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P16",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1645,
+  "purpose": "两位纸笔棋玩家与拓扑谜题爱好者",
+  "main_user_action": "选一个面和两处可用端点，在该面内绕过或包住指定内边界，落下新芽；交替走到无人能走，复盘最后一次把活芽隔开的手。",
+  "core_mechanism": "完整普通 Sprouts 的组合走法：面中边界圈记录顶点出现位置与孤立点。取同圈的两个可用角时拆面并分配其余边界分量；异圈则用新边连接边界。自环耗同一顶点两条余命，新点度二。全盘以同一面的可用端点/余命判终局。",
+  "inputs_outputs": "初始芽数、面、端点角及被包分量集合 → 合法后继、完整双人对局、可交换复盘谱和原创残局",
+  "distinct_from_related_projects": [
+    [
+      "reef-mosaic--33bd978d--p14",
+      "corner-cartographer--2cf221aeab--p14"
+    ],
+    "礁盘围界在固定平面图上按区计分；本局每手增点增边，玩家可令自由曲线把指定孤立芽或孔圈分隔至不同面，最后一手获胜。"
+  ],
+  "project_path": "inside-the-bud--cee797--p16",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.080642+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

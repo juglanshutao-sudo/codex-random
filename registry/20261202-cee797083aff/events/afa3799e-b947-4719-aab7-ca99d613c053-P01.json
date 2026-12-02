@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "发完牌还剩多少次序偏差？",
+  "category": "F",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P01",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1630,
+  "purpose": "研究随机排列和发牌规则的概率教师。",
+  "main_user_action": "指定起始牌色串、洗牌次数、分手规则和总变差容忍度，在同一副牌上寻找整序和手牌先后过线的实例。",
+  "core_mechanism": "按正向 Gilbert–Shannon–Reeds 模型，在每个标号排列上用逆位置序列的下降点数得到 a=2^k 次序概率。把质量分别投影到牌色串与每手指定颜色的张数，计算相对于均匀标号排列的对应总变差。",
+  "inputs_outputs": "初始牌色、有限 n、轮数、按块或轮流发牌 → 各层精确有理质量、总变差、过线轮次和最偏结果。",
+  "distinct_from_related_projects": [
+    "20261201-8e47ad13-P13 necklace-rank；20261202-3eeb2655-P01 record-stop。",
+    "过去的多重集排名按均匀词典次序编码；这里同一观察结果的非均匀排列权重随洗牌轮次而变。"
+  ],
+  "project_path": "riffle-projection--cee797--p01",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.077714+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "渡口两岸",
+  "category": "A",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P15",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1644,
+  "purpose": "喜欢拼贴双联画的读者与纸艺制作者",
+  "main_user_action": "并排看同一个渡口的晨与暮，循水纹找前景的渡船；打印一张刀路和两张纹纸，叠切后把相应部件交换，拼成成对的画。",
+  "core_mechanism": "借鉴 première partie / contre-partie 镶饰法，把两张坐标固定的不同原创纹纸叠在一份分区刀路下；逐区从上下两层各取一片，分别发到正板与副板，邻接边共用切线。水纹的深浅和方向决定潮水、船影与屋檐的前后关系，依两种底纹分别组织视觉重心。",
+  "inputs_outputs": "原创渡口轮廓、两张纹纸与逐片调配 → 晨暮双联画、等大纹纸和单份叠切母样、双幅装配背签",
+  "distinct_from_related_projects": [
+    [
+      "orbit-cover--5abd1a--p16",
+      "ink-subsets--a9e47c31--p13",
+      "disk-vespers--a9e47c31--p10"
+    ],
+    "拼板印刷工坊在格点上求拼块摆法；套印工房按叠色预测分色。这里先作两张有方向的独立纹纸，以一个共用边界图切出成对实物，再按反向材料分配成两件互嵌作品。"
+  ],
+  "project_path": "ferry-counterpart--cee797--p15",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.080446+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

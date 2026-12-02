@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "下一轮的邻居",
+  "category": "D",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P13",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1642,
+  "purpose": "初次带长列对舞的领舞者与小型民舞团",
+  "main_user_action": "把四对舞者的名牌按两列摆好，叫出四个乐句；逐轮看哪对退到队端、何时换向回场，再拿口令卡领一次完整的舞。",
+  "core_mechanism": "为一支原创 duple minor improper 单次推进舞编排 A1、A2、B1、B2 共 64 拍。每个 figure 作用于有伴侣、相邻对与朝向身份的舞位。乐句结束重组四人小组，在无邻队端等待一轮并换向，贯穿完整往返。",
+  "inputs_outputs": "人数、舞伴编号与原创动作谱 → 可打印领舞卡、逐句走位页、逐轮邻居与候场清单",
+  "distinct_from_related_projects": [
+    [
+      "cue-quartet--3bac--p10",
+      "slit-ballet--ece7--p10"
+    ],
+    "cue-quartet 依赖有限四人动作事件触发；本作让多对舞者在长列中按舞位与身分重组，队端处理和带舞口令是成品核心。"
+  ],
+  "project_path": "next-neighbors--cee797--p13",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079945+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

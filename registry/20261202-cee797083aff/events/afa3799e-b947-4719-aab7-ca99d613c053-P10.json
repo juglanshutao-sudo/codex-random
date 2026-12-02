@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "保存点外键账",
+  "category": "G",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P10",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1639,
+  "purpose": "编写 SQLite 数据迁移的开发者要判断暂时缺失父记录的操作先在哪一步失败，以及能否在原事务修复。",
+  "main_user_action": "重放两表的插删改、事务、同名嵌套保存点、回滚与提交，观察未满足引用和第一条失败语句。",
+  "core_mechanism": "按行构造父键与子键、在语句末或最外层提交结算约束。用保存点栈重放 ROLLBACK TO / RELEASE；为受限子集区分 NO ACTION 和 RESTRICT 对父记录改删的检查时机，保留失败事务的后续修复能力。",
+  "inputs_outputs": "单列整数主键的父子表定义、约束模式、显式操作序列 JSON → 每步行与违规引用、保存点栈、错误发生边界及可继续操作标志。",
+  "distinct_from_related_projects": [
+    "wal-readmark 研究读者释放与检查点；version-weir 比较快照隔离写偏差；dwc-link 对归档静态关联。三者均无保存点级约束结算。",
+    "同一个缺父引用可穿过内层 RELEASE，在外层提交失败后也能继续修复；衡量的是引用完整性及事务边界。"
+  ],
+  "project_path": "savepoint-debt--cee797--p10",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079345+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "异常分枝簿",
+  "category": "G",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P09",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1638,
+  "purpose": "维护 Python 并发任务的程序员在拆分成组的失败时，需要知道每项失败最后由谁处理。",
+  "main_user_action": "输入嵌套 ExceptionGroup 和按顺序列出的 except* 子句，选择吞掉、原样重抛或抛出一个新异常，查看每步子树与末端未捕获树。",
+  "core_mechanism": "对叶类型按内建异常继承关系切分，保留祖先、原始叶身份和次序。每个处理器只看前序剩余子树，再把原样重抛和未命中的叶按原树结构投影合并，将处理器中新抛的异常独立归集。",
+  "inputs_outputs": "嵌套组和具唯一 ID 的普通异常叶、处理规则 JSON → 各处理器匹配和残余子树、最终传播树或已处理标记，以及逐叶出处。",
+  "distinct_from_related_projects": [
+    "uncovered-case 推导构造子模式覆盖，virtual-dispatch-ledger 选择单一注册实现；二者均不处理一次失败触发多个处理器及原树合并。",
+    "按原树的叶身份切分再合并，处理器内产生的异常不会流入同级后续处理器。"
+  ],
+  "project_path": "exception-bough--cee797--p09",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079175+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

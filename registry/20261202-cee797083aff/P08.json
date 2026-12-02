@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "双相钢邻点取向差",
+  "category": "C",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P08",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1637,
+  "purpose": "处理钢材 EBSD 扫描的材料分析人员",
+  "main_user_action": "给一份方格扫描 ANG 取向数据，查看各像素与同相邻居的平均取向差，追查边界处哪些点被剔除。",
+  "core_mechanism": "解析相号、方形网格坐标及 Bunge 欧拉角，把取向转为旋转，在立方晶系 24 个正旋转对称操作下求代表等价类的最小夹角，再按显式四邻域与角阈值对同相有效邻点求均值。",
+  "inputs_outputs": "SqrGrid 立方相 .ang、角阈值 → KAM 空间 CSV/PGM 预览、有效邻点数及指定像素的逐边角度与剔除原因。",
+  "distinct_from_related_projects": [
+    "star-section-ledger 展开晶体学 STAR 行列；exif-frames 使用固定影像坐标翻转，二者均不对材料取向作对称约化。",
+    "两个数值完全不同但受晶体对称操作关联的取向可以给出零角差；不同物相在空间上紧邻也要单列。"
+  ],
+  "project_path": "cubic-neighbors--cee797--p08",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079051+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

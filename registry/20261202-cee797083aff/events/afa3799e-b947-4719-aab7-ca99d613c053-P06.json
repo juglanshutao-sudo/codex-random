@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "棋谱重复局面取证",
+  "category": "C",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P06",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1635,
+  "purpose": "赛事裁判培训者与棋谱编辑",
+  "main_user_action": "给一盘标准棋 PGN，查看在何手可因重复申和、哪些先前手数构成同一局面，或验证拟走一步所形成的申和。",
+  "core_mechanism": "按合法着法重放主线，为每个半回合按棋子布局、行棋方、有效易位权和合法吃过路兵可能性构造等价键，登记从初始局面起的出现序号；把已发生三次、拟走后第三次和已发生五次分别定位。",
+  "inputs_outputs": "标准 PGN、可选拟走 SAN → 报告当前及有关历史半回合、合法状态、见证 FEN 以及输入棋谱中缺少的历史范围。",
+  "distinct_from_related_projects": [
+    "variation-press 把递归变例拆成练习；Berger Desk 计算锦标赛对阵和积分。",
+    "证据是三个或五个过去可核对的状态；用户可以检验外观看似相同的局面是否因易位权或过路兵权而不同。"
+  ],
+  "project_path": "repetition-witness--cee797--p06",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.078802+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

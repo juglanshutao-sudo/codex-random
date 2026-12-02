@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "共用游标",
+  "category": "G",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P11",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1640,
+  "purpose": "编写 POSIX 文件处理程序的开发者复盘 dup 或 fork 后读错字节、偏移意外变化的确定性顺序。",
+  "main_user_action": "重放指定次序的 open、dup2、fork、seek、read、close 和 close-on-exec 标志变化，比较父子进程每次读到的字节与描述符绑定。",
+  "core_mechanism": "显式分开进程 fd 表、打开文件描述（共享偏移）和底层文件内容。fork 复制 fd 表但保留描述引用；dup2 原子替换目的项并在新旧相同时保留标志；另一次 open 独立建立描述。",
+  "inputs_outputs": "内存普通文件及进程操作序列 JSON → 每次读取、偏移变化、逐进程 fd 至描述的映射、CLOEXEC 状态与存活引用。",
+  "distinct_from_related_projects": [
+    "tar-link-map 追踪归档硬链接与 inode；fork-map 解码 AppleDouble 描述符表；这些条目不模拟打开文件描述的共享偏移。",
+    "把各 fd 的 close-on-exec 与同一打开文件描述的偏移拆开建模；一次 close 只解除一个进程的一个引用。"
+  ],
+  "project_path": "shared-offset--cee797--p11",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079551+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

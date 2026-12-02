@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "年轮样芯合成年表",
+  "category": "C",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P05",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1634,
+  "purpose": "古气候研究助理",
+  "main_user_action": "从已交叉定年的样芯宽度文件合成一个站点的逐年指数，找出哪些样芯主导了某一年。",
+  "core_mechanism": "按 Tucson RWL 固定列、系列 ID 和十年行拼接各芯的公历年份，识别宽度精度与终止标记。用每芯有效均值作水平基线，以比值标准化，按年用 Tukey 双权重位置估计合并，同时导出权重、算术平均对照和当年样芯深度。",
+  "inputs_outputs": "Tucson .rwl → 含年份、稳健指数、算术指数、样芯数的 CSV，以及各芯基线、逐年权重和异常记录。",
+  "distinct_from_related_projects": [
+    "sapwood-register 给匿名模拟木样定位生长年份；glacier-core 建积累与密实化的冰芯年代模型。",
+    "输入已经定年，这里计算同一年各样芯共同的生长信号并解释稳健汇总对异常宽轮的降权。 并发 ring-shift 通过同伴参考查错年，本项目合成年表和样芯深度。"
+  ],
+  "project_path": "ringwidth-chronology--cee797--p05",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.078550+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "跨块合字",
+  "category": "G",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P12",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1641,
+  "purpose": "实现流式文本索引或拼接规范化字段的开发者，需要查明分块边界如何改变最终的 Unicode NFC。",
+  "main_user_action": "提供按码点分块的字符序列，逐块查看已安全输出的前缀、保留尾部以及拼接后与逐块 NFC 的首次差异。",
+  "core_mechanism": "按固定 UCD 版本递归典范分解、按 combining class 稳定重排、执行受阻合成和 Hangul 算法。在能证明的安全边界前提交；保留仍可能与后续块重排或合成的尾段，末尾 flush。确定性字节输出需要跨块保留状态。",
+  "inputs_outputs": "Unicode 标量值块列表或 UTF-8 行分块 → NFC 文本、码点级分解/重排/合成轨迹、各块输出和缓冲长度、与逐块拼接的差异。",
+  "distinct_from_related_projects": [
+    "metric-lexicon 用 NFC 为 BK 树预处理，glyph-relay 处理字簇字体覆盖；均未实现规范化的边界或归并机制。",
+    "核心结果是跨块 NFC 的精确等价和可提交边界，包含组合阻挡、组合排除与 Hangul L/V/T。"
+  ],
+  "project_path": "normalization-splice--cee797--p12",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.079750+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}

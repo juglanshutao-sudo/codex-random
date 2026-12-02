@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cee797083aff",
+  "project_id": "20261202-cee797083aff-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "相同度数的二分图，匹配计数估计会差多少？",
+  "category": "F",
+  "claim_event_id": "afa3799e-b947-4719-aab7-ca99d613c053-P02",
+  "transaction_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "attempt_id": "afa3799e-b947-4719-aab7-ca99d613c053",
+  "based_on_coordination_commit": "c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38",
+  "claim_sequence": 1631,
+  "purpose": "组合计数与随机算法课程的实验者。",
+  "main_user_action": "选择相同阶数和度序列的偶环分解及带弦对照图，设置重复次数，比较有限样本相对误差和全零样本频率。",
+  "core_mechanism": "用独立随机正负符号替换邻接矩阵的非零项，取整数行列式平方估计永久量；以子集逐行 DP 求精确匹配数。对同阶二正则图扫描交替环数并独立计算矩。",
+  "inputs_outputs": "0/1 方阵、等度图族、种子和预算 → 真值、逐重复均值、相对 MSE、全零概率、理论与实测对照表。",
+  "distinct_from_related_projects": [
+    "20261202-c7a91-P15 cross-slot；20261201-55f5acddbf-P02 方向判别精确行列式。",
+    "填字审计使用最大匹配及 Hall 见证检验能否同时填词，本研究的对象是完美匹配总数及无偏估计的有限预算风险。"
+  ],
+  "project_path": "sign-permanent--cee797--p02",
+  "work_branch": "lab/20261202-cee797083aff",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:24.078063+00:00",
+  "blocker_or_next_action": "进入核心风险验证和完整实现",
+  "replaces_claim_event": null
+}
