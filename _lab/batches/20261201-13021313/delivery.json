@@ -215,12 +215,16 @@
       "title": "会合轨迹机",
       "category": "G",
       "owner": "/root/p12",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "4b10926a16d4d6e34574d4732485eacde9e5daa0",
+      "source_commit": "4b10926a16d4d6e34574d4732485eacde9e5daa0",
+      "evidence": "evidence/v3-pressroom.txt",
+      "demand_evidence": "docs/design.md"
     },
     "P13": {
       "directory": "stitchround--13021313--p13",

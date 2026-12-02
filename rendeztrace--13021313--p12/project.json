@@ -5,7 +5,7 @@
   "category": "G",
   "purpose": "Let learners test small communicating protocols and replay how a waiting partner choice changes their outcome.",
   "core_mechanism": "Breadth-first exploration of atomic named-channel rendezvous with independent witness replay.",
-  "status": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
   "version": "3.0",
   "keywords": [
     "concurrency",
@@ -17,5 +17,6 @@
   "directory": "rendeztrace--13021313--p12",
   "run": "rendeztrace.py",
   "demo": "examples/dispatch.rv",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "4b10926a16d4d6e34574d4732485eacde9e5daa0"
 }
