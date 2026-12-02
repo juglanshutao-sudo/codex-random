@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-fd6c785e3e-P03",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Counter Eclipse · 饱和计数器双解",
+  "category": "F",
+  "core_mechanism": "逐光子重启死时间的平稳计数器，双曝光滤光反演与等时长单曝光基线的种子级配对试验",
+  "summary": "在相等观测均值的两种真实通量下重放独立的光子到达序列，量化滤光计数的选支、拒答与误差。",
+  "version": "V1",
+  "run": "python3 eclipse.py trace --rate 3 --duration 10 --seed 41",
+  "demo": "REPORT.md",
+  "status": "in_review"
+}
