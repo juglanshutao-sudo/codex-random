@@ -1,0 +1,15 @@
+Seam Workshop · WMO 000000 · 01/31 H01 … 02/01 H24
+month field             expected   ok absent duplicate sentinel blank invalid coverage
+01    dry_bulb             24    22     0     0     2     0     0    91.667%
+02    dry_bulb             24    21     1     1     1     0     0    87.500%
+01    global_horizontal    24    24     0     0     0     0     0   100.000%
+02    global_horizontal    24    21     1     1     1     0     0    87.500%
+01    wind_speed           24    24     0     0     0     0     0   100.000%
+02    wind_speed           24    21     1     1     0     1     0    87.500%
+缺口与原文件物理行号（小时标签为 EPW 1–24）
+absent (timeline)  02/01 H02 … 02/01 H02  1 h  缺口前 [33] / 后 [34]
+duplicate (timeline)  02/01 H04 … 02/01 H04  1 h  [35, 36] → [35, 36]
+sentinel dry_bulb  01/31 H23 … 02/01 H01  3 h  [31] → [33]
+sentinel global_horizontal  02/01 H03 … 02/01 H03  1 h  [34] → [34]
+blank wind_speed  02/01 H07 … 02/01 H07  1 h  [39] → [39]
+重复 02/01 H04 L35 (1991), L36 (1991)
