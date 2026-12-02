@@ -34,3 +34,9 @@ python3 -B wal_readmark.py report /tmp/readmark-invalid.json
 复验提交 `e155577651928e2fa4b75e58fbb7f35477ec5b7a`，wal_readmark.py SHA-256 `d6fe44fdd9ddd759bca0fbb1042077eb4325bbbb51fd12cdd8e6caa360bf6cf3`。在相同环境重新运行 verify.sh，6 项测试通过。对 V1 留存的原始反例文件执行 report，以状态 2 退出并明确报出所在轮次、no-reader 分支和无效计数 [-1,-1,61832,0]；未输出假设支持数量。
 
 新生成 `run --repeats 3 --spacing 7` 后 H3 为 3/3。另在此新文件中仅将第一轮 no-reader 的首个 PASSIVE 从已回填 15 改为 14，保留有效帧数 15。报告正常计算，H3 降到 2/3，H2 仍为 9/9。修正可区分观测缺失与有效反驳。**复验结论**：L-1 已关闭，问题与已有工作审查通过。三个假设在所述单写者、固定页、串行快照场景内获得支持。
+
+## V3 独立复验
+
+受审提交 `1b8c98f90cb5a2f79d525b7a2c9fbc114e4ceda6`，`evidence/modes.json` SHA-256 `13c193ce179ef1950bc694d4728b1c988a38b45c35ffafd6802155942e35a764`。检查 checkpoint_modes.py 的快照获取、独立数据库、额外 UPDATE 和超时设置，重新运行 `python3 -B checkpoint_modes.py` 与 verify.sh。8 个条件的 16 份观测一致，6 个回归用例通过。没有再写时，持有读事务的 FULL 返回 (0,1,1)，RESTART 和 TRUNCATE 都是 (1,1,1)。再写后，PASSIVE 在仍有一帧积压时返回 (0,2,1)，其他三种都返回 (1,2,1)。读者退出后仅 TRUNCATE 当即把长度降至零。
+
+另作时序反例：在新 WAL 中更新一行，先做 FULL 得 (0,1,1)，再让第二连接 BEGIN 并读取该行；保持读事务，首连接 TRUNCATE 便成功返回 (0,0,0)，WAL 为零字节，第二连接仍读到相同数值 2。结论依赖读者取得快照时是否仍需借助 WAL，和官方检查点定义吻合。**V3 结论**：新增八条件实验在声明范围内获得支持，L 通过。[SQLite 检查点模式](https://sqlite.org/c3ref/wal_checkpoint_v2.html)
