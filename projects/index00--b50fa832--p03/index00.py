@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 from compare import compare
-from delivery import checked_manifest, dump, export, rebuild, verify
-from pcm import Invalid
+from delivery import checked_manifest, dump, export, open_delivery, rebuild, verify
 from sheet import POLICIES, read_sheet
 
 
@@ -20,9 +19,13 @@ def main(argv=None):
         if name == "export":
             p.add_argument("directory", type=Path, help="new output directory")
         p.add_argument("--policy", choices=POLICIES, default="previous")
-    p = actions.add_parser("compare", help="compare PCM, attribution and track/index marks of two CUE layouts")
-    p.add_argument("left", type=Path)
-    p.add_argument("right", type=Path)
+    for name, help_text in [
+        ("compare", "compare PCM, attribution and index marks of two source CUE layouts"),
+        ("compare-deliveries", "audit two handover directories and trace their PCM and file ownership without sources"),
+    ]:
+        p = actions.add_parser(name, help=help_text)
+        p.add_argument("left", type=Path)
+        p.add_argument("right", type=Path)
     p = actions.add_parser("verify", help="authenticate a delivery against its source CUE and PCM")
     p.add_argument("cue", type=Path)
     p.add_argument("directory", type=Path)
@@ -37,8 +40,13 @@ def main(argv=None):
             manifest = checked_manifest(args.directory)
             disc = read_sheet(args.cue, manifest["policy"], args.encoding)
             print("verified disc PCM sha256", verify(disc, args.directory, manifest))
-        elif args.command == "compare":
-            report = compare(read_sheet(args.left, encoding=args.encoding), read_sheet(args.right, encoding=args.encoding))
+        elif args.command in ("compare", "compare-deliveries"):
+            if args.command == "compare-deliveries":
+                left, right = open_delivery(args.left), open_delivery(args.right)
+            else:
+                left = read_sheet(args.left, encoding=args.encoding)
+                right = read_sheet(args.right, encoding=args.encoding)
+            report = compare(left, right)
             print(dump(report), end="")
             return 0 if report["equivalent"] else 1
         else:

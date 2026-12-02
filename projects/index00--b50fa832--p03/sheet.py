@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path, PureWindowsPath
 
-from pcm import Invalid, SECTOR, inspect
+from pcm import Invalid, SECTOR, chunks, inspect
 
 POLICIES = ("previous", "next", "separate")
 
@@ -20,6 +20,13 @@ class Track:
 class Disc:
     sources: dict
     ledger: dict
+    outputs: dict | None = None
+
+    def read_span(self, row, offset=0, count=None):
+        frames = row["frames"] - offset if count is None else count
+        if self.outputs is not None:
+            return chunks(self.outputs[row["output"]], row["output_start"]+offset, frames)
+        return chunks(self.sources.get(row["source"]), (row["source_start"] or 0)+offset, frames)
 
 
 def timestamp(token):
@@ -106,17 +113,18 @@ def read_sheet(cue, policy="previous", encoding="utf-8-sig"):
             raise Invalid(f"{cue.name}:{number}: {err}") from err
     if not tracks or set(sources) != used:
         raise Invalid("missing tracks or FILE without an index")
-    return allocate(sources, tracks, policy)
+    lengths = {name: audio.frames for name, audio in sources.items()}
+    return Disc(sources, allocate(lengths, tracks, policy))
 
 
-def allocate(sources, tracks, policy):
+def allocate(lengths, tracks, policy):
     offsets = {}
     total = 0
-    for name, source in sources.items():
+    for name, size in lengths.items():
         if total % SECTOR:
             raise Invalid("intermediate WAVE ends between CD sectors")
         offsets[name] = total
-        total += source.frames
+        total += size
     marks = []
     for track in tracks:
         if not track.marks or track.marks[-1][0] != 1:
@@ -140,7 +148,7 @@ def allocate(sources, tracks, policy):
         sizes[out] = sizes.get(out, 0) + count
         disc_pos += count
 
-    files = list(sources)
+    files = list(lengths)
     file_index = 0
     for i, (begin, track, ix, name, local) in enumerate(marks):
         if (ix, name, local) == track.marks[0] and track.pregap:
@@ -152,13 +160,13 @@ def allocate(sources, tracks, policy):
         while cursor < end:
             source = files[file_index]
             local = cursor - offsets[source]
-            length = min(end-cursor, sources[source].frames-local)
+            length = min(end-cursor, lengths[source]-local)
             emit(track.number, "recorded-pregap" if ix == 0 else "program",
                  source, local, length)
             cursor += length
-            if local + length == sources[source].frames:
+            if local + length == lengths[source]:
                 file_index += 1
     ledger = dict(format="index00/1", unit="stereo_pcm_frame", sample_rate=44100,
-                  policy=policy, frames=disc_pos, sources={k:v.frames for k,v in sources.items()},
+                  policy=policy, frames=disc_pos, sources=lengths,
                   indices=indices, spans=spans, output_frames=sizes)
-    return Disc(sources, ledger)
+    return ledger

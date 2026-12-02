@@ -2,24 +2,18 @@
 import hashlib
 import json
 import os
-import re
 import shutil
 import struct
 import tempfile
 from collections import defaultdict
-from pathlib import Path
 
 from pcm import Invalid, chunks, inspect, writer
-from sheet import POLICIES, output_name
+from manifest import checked_manifest, same_json
+from sheet import Disc
 
 
 def dump(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
-
-
-def from_source(disc, row, offset=0, count=None):
-    return chunks(disc.sources.get(row["source"]), (row["source_start"] or 0)+offset,
-                  row["frames"]-offset if count is None else count)
 
 
 def first_difference(left, right):
@@ -42,7 +36,7 @@ def export(disc, target):
             digest = hashlib.sha256()
             with writer(str(target / name)) as out:
                 for row in rows:
-                    for data in from_source(disc, row):
+                    for data in disc.read_span(row):
                         out.writeframesraw(data)
                         digest.update(data)
                         disc_hash.update(data)
@@ -56,39 +50,19 @@ def export(disc, target):
     return manifest
 
 
-def checked_manifest(directory):
-    data = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or data.get("format") != "index00/1" or data.get("policy") not in POLICIES:
-        raise Invalid("unrecognized delivery manifest")
-    rows = data.get("spans")
-    if not isinstance(rows, list) or not rows:
-        raise Invalid("missing manifest spans")
-    pos, sizes = 0, {}
-    for row in rows:
-        if not isinstance(row, dict):
-            raise Invalid("invalid manifest span")
-        track, role, frames = row.get("track"), row.get("role"), row.get("frames")
-        if type(track) != int or not 1 <= track <= 99 or role not in ("program", "recorded-pregap", "synthetic-pregap"):
-            raise Invalid("invalid track or role")
-        if type(frames) != int or frames <= 0 or row.get("disc_start") != pos:
-            raise Invalid("invalid disc span extent")
-        name = output_name(track, role, data["policy"])
-        if row.get("output") != name or row.get("output_start") != sizes.get(name, 0):
-            raise Invalid("invalid output attribution or extent")
-        pos += frames
-        sizes[name] = sizes.get(name, 0)+frames
-    hashes = data.get("output_sha256")
-    if pos != data.get("frames") or sizes != data.get("output_frames"):
-        raise Invalid("manifest length disagrees with spans")
-    if not isinstance(hashes, dict) or set(hashes) != set(sizes):
-        raise Invalid("invalid output hash inventory")
-    for digest in [data.get("pcm_sha256"), *hashes.values()]:
-        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
-            raise Invalid("invalid SHA-256")
-    return data
-
-
 def delivery_files(directory, manifest):
+    expected = set(manifest["output_frames"]) | {"manifest.json"}
+    sidecars = {".txt", ".md", ".json", ".csv", ".log", ".sha256", ".jpg", ".jpeg", ".png"}
+    for path in sorted(directory.iterdir()):
+        if path.is_symlink() or not path.is_file():
+            raise Invalid(f"unexpected delivery entry: {path.name}")
+        if path.name not in expected:
+            if path.suffix.lower() not in sidecars:
+                raise Invalid(f"unexpected delivery file: {path.name}")
+            with path.open("rb") as sidecar:
+                header = sidecar.read(12)
+            if header[:4] in (b"RIFF", b"RIFX", b"RF64") and header[8:12] == b"WAVE":
+                raise Invalid(f"unexpected WAVE among delivery sidecars: {path.name}")
     files = {}
     for name, length in manifest["output_frames"].items():
         path = directory / name
@@ -100,14 +74,13 @@ def delivery_files(directory, manifest):
     return files
 
 
-def check_audio(directory, manifest, disc=None, out=None):
-    files = delivery_files(directory, manifest)
+def check_audio(files, manifest, disc=None, out=None):
     hashes = {name: hashlib.sha256() for name in files}
     total = hashlib.sha256()
     for row in manifest["spans"]:
         name = row["output"]
         actual = chunks(files[name], row["output_start"], row["frames"])
-        expected = from_source(disc, row) if disc else None
+        expected = disc.read_span(row) if disc else None
         offset = 0
         for data in actual:
             if expected:
@@ -117,6 +90,8 @@ def check_audio(directory, manifest, disc=None, out=None):
                     frame += offset
                     raise Invalid(f"PCM mismatch at disc {row['disc_start']+frame}, {name} "
                                   f"frame {row['output_start']+frame}, channel {channel}: expected {a}, found {b}")
+            if row["role"] == "synthetic-pregap" and data != bytes(len(data)):
+                raise Invalid(f"{name}: nonzero PCM in declared synthetic pregap")
             hashes[name].update(data)
             total.update(data)
             if out:
@@ -131,18 +106,27 @@ def check_audio(directory, manifest, disc=None, out=None):
 
 
 def verify(disc, directory, manifest):
-    if any(manifest.get(key) != value for key, value in disc.ledger.items()):
+    if any(not same_json(value, manifest.get(key)) for key, value in disc.ledger.items()):
         raise Invalid("source ledger disagrees with delivery manifest")
-    return check_audio(directory, manifest, disc=disc)
+    return check_audio(delivery_files(directory, manifest), manifest, disc=disc)
+
+
+def open_delivery(directory):
+    manifest = checked_manifest(directory)
+    files = delivery_files(directory, manifest)
+    check_audio(files, manifest)
+    return Disc({}, manifest, outputs=files)
 
 
 def rebuild(directory, target):
     manifest = checked_manifest(directory)
+    if target.parent.resolve().is_relative_to(directory.resolve()):
+        raise Invalid("choose a reconstruction path outside the delivery directory")
     if target.exists():
         raise Invalid(f"output already exists: {target}")
     with tempfile.NamedTemporaryFile(dir=target.parent) as tmp:
         with writer(tmp) as out:
-            digest = check_audio(directory, manifest, out=out)
+            digest = check_audio(delivery_files(directory, manifest), manifest, out=out)
         tmp.flush()
         os.link(tmp.name, target)
     return digest

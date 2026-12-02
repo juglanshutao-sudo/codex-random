@@ -1,11 +1,14 @@
 """Align different CUE layouts on the disc timeline and compare bounded PCM blocks."""
-from delivery import first_difference, from_source
+from delivery import first_difference
 
 
-def location(row, offset):
+def location(disc, row, offset):
     local = row["source_start"]
-    return dict(track=row["track"], role=row["role"], source=row["source"],
-                source_frame=None if local is None else local+offset)
+    result = dict(track=row["track"], role=row["role"], source=row["source"],
+                  source_frame=None if local is None else local+offset)
+    if disc.outputs is not None:
+        result.update(output=row["output"], output_frame=row["output_start"]+offset)
+    return result
 
 
 def compare(left, right):
@@ -24,22 +27,22 @@ def compare(left, right):
         b = right.ledger["spans"][j] if pos < ends[1] else None
         end = min(x["disc_start"]+x["frames"] for x in (a,b) if x)
         count = end-pos
-        la = location(a, pos-a["disc_start"]) if a else None
-        lb = location(b, pos-b["disc_start"]) if b else None
+        la = location(left, a, pos-a["disc_start"]) if a else None
+        lb = location(right, b, pos-b["disc_start"]) if b else None
         row = dict(disc_start=pos, frames=count, left=la, right=lb)
         if a and b:
             offset = 0
             row["audio"] = "equal"
             row["attribution_equal"] = (la["role"], la["track"]) == (lb["role"], lb["track"])
-            for l, r in zip(from_source(left, a, pos-a["disc_start"], count),
-                            from_source(right, b, pos-b["disc_start"], count)):
+            for l, r in zip(left.read_span(a, pos-a["disc_start"], count),
+                            right.read_span(b, pos-b["disc_start"], count)):
                 if l != r:
                     frame, channel, lv, rv = first_difference(l, r)
                     frame += offset
                     row["first_difference"] = dict(disc_frame=pos+frame, channel=channel,
                                                    left_value=lv, right_value=rv,
-                                                   left=location(a, pos+frame-a["disc_start"]),
-                                                   right=location(b, pos+frame-b["disc_start"]))
+                                                   left=location(left, a, pos+frame-a["disc_start"]),
+                                                   right=location(right, b, pos+frame-b["disc_start"]))
                     row["audio"] = "different"
                     if first is None:
                         first = row["first_difference"]
@@ -56,7 +59,23 @@ def compare(left, right):
             i += 1
         if b and pos == b["disc_start"] + b["frames"]:
             j += 1
-    return dict(equivalent=audio_equal and roles_equal and not mark_diffs,
+    report = dict(equivalent=audio_equal and roles_equal and not mark_diffs,
                 audio_equal=audio_equal, attribution_equal=roles_equal, index_differences=mark_diffs,
                 left_frames=ends[0], right_frames=ends[1], first_pcm_difference=first,
                 intervals=rows)
+    if left.outputs is not None and right.outputs is not None:
+        moved = 0
+        for row in rows:
+            a, b = row["left"], row["right"]
+            if a is None or b is None:
+                row["same_output_position"] = False
+            else:
+                row["same_output_position"] = (a["output"], a["output_frame"]) == (b["output"], b["output_frame"])
+                if not row["same_output_position"]:
+                    moved += row["frames"]
+        report["delivery"] = dict(
+            left_policy=ledgers[0]["policy"], right_policy=ledgers[1]["policy"],
+            left_pcm_sha256=ledgers[0]["pcm_sha256"], right_pcm_sha256=ledgers[1]["pcm_sha256"],
+            same_output_positions=all(row["same_output_position"] for row in rows),
+            relocated_frames_in_common_extent=moved)
+    return report

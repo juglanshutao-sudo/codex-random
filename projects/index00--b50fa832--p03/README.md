@@ -16,6 +16,8 @@ python3 index00.py export "$demo/inputs/split.cue" "$demo/delivery" --policy pre
 python3 index00.py verify "$demo/inputs/split.cue" "$demo/delivery"
 python3 index00.py rebuild "$demo/delivery" "$demo/rebuilt.wav"
 python3 index00.py compare "$demo/inputs/image.cue" "$demo/inputs/split.cue"
+python3 index00.py export "$demo/inputs/image.cue" "$demo/separate" --policy separate
+python3 index00.py compare-deliveries "$demo/delivery" "$demo/separate"
 ```
 
 For your own collection, substitute the path to your CUE. Export and rebuild require new output paths in existing parent directories. Each delivery contains playable WAVE files and a UTF-8 `manifest.json`. A recipient can run `rebuild` with just that directory. It streams its files in disc order, checks their PCM hashes and the complete disc hash, then publishes the new WAVE. Keep a trusted copy of the manifest or verify the delivery again with the source CUE. Hashes identify PCM and do not authenticate the sender.
@@ -44,6 +46,14 @@ Use `compare LEFT.cue RIGHT.cue` when a producer sends a different physical layo
 
 `verify` checks all ledger fields against fresh parsing of the original, every output's decoded PCM against its source spans, then all PCM hashes. WAVE ancillary metadata and headers are outside the PCM hash. Export creates ordinary WAVE/PCM headers. The original RIFF layouts, tags and CUE text are retained separately by the archivist.
 
+## Audit two received directories
+
+`compare-deliveries LEFT RIGHT` needs only the two exported directories. It validates each manifest, its directory inventory, the individual output hashes and the complete reconstructed PCM hash before comparing the two timelines. Each interval identifies the physical output and local playback position on both sides, along with the source name and position declared in the receipt. Source filenames in this mode are archival claims. Run `verify` with the original CUE and media to check them independently.
+
+An equivalent disc can play differently when a listener opens a single track. In the demo above, the nine-sector recorded gap begins at disc frame 23,520. Its 5,292 frames move from `track-01.wav` frame 23,520 to `pregap-02.wav` frame zero. `delivery.relocated_frames_in_common_extent` counts frames whose receiving filename or local position differs. The `intervals` array identifies those frames. A different policy alone does not change disc equivalence. Recorded and generated silence remain separately attributable. An exit status of 1 accompanies a valid comparison with differing audio, marks or ownership. A damaged package exits 2 with the reason on stderr.
+
+Every handoff directory must be flat. Its expected WAVE filenames and frame counts follow from its indices, source lengths, declared gaps and allocation policy. JSON booleans and fractional numbers are rejected in integer fields. Duplicate JSON keys are rejected. Additional regular sidecars with the extensions `.txt`, `.md`, `.json`, `.csv`, `.log`, `.sha256`, `.jpg`, `.jpeg` or `.png` are allowed, with case-insensitive extensions. A sidecar carrying a WAVE header is rejected. Symlinks, nested directories, other extensions and surplus tracks fail the inventory check. Sidecar contents are outside the receipt's hashes. Write a rebuilt full-disc WAV outside the checked package.
+
 ## Accepted ingest profile
 
 - Single or multiple little-endian RIFF WAVE source files, format code 1, 44,100 Hz, stereo signed 16-bit PCM. Ancillary chunks are skipped with RIFF padding respected. Each intermediate source must end on a CD-sector boundary. A final partial sector is preserved to its last complete stereo frame.
@@ -68,6 +78,9 @@ python3 -m unittest -v
 # Optional, requires FFmpeg, POSIX shell, and Debian sound-theme-freedesktop.
 work=$(mktemp -d)
 sh evidence/real-audio-check.sh "$work/voice"
+# All three policies, original sources removed before comparison and reconstruction.
+# Requires FFplay in addition to FFmpeg and the Freedesktop theme.
+python3 evidence/compare-handoffs.py
 # Optional independent PCM decoder, should print the manifest's disc PCM digest.
 ffmpeg -nostdin -v error -i examples/sound-check.wav -f hash -hash sha256 -
 ```
