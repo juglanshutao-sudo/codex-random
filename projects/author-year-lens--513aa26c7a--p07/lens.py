@@ -1,0 +1,322 @@
+"""An inspectable author–year experiment with two published profiles."""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unicodedata
+
+
+def normalized(value, where):
+    if not isinstance(value, str):
+        raise ValueError(f"{where} must be text")
+    if any(unicodedata.category(ch) == "Cc" and ch not in " \t\n\r" for ch in value):
+        raise ValueError(f"{where} contains a control character")
+    return unicodedata.normalize("NFC", " ".join(value.split()))
+
+
+def checked_id(value):
+    if isinstance(value, bool) or not isinstance(value, (int, str)) or not str(value).strip():
+        raise ValueError("expected a nonempty string or integer ID")
+    return str(value)
+
+
+@dataclass(frozen=True)
+class Name:
+    family: str
+    given: str = ""
+    literal: bool = False
+
+    def form(self, level):
+        if self.literal or level == 0 or not self.given:
+            return self.family
+        words = self.given.split()
+        initials = " ".join("-".join(part[0] + "." for part in word.split("-")) for word in words)
+        return (initials if level == 1 else self.given) + " " + self.family
+
+
+def read_name(obj, where):
+    if not isinstance(obj, dict):
+        raise ValueError(f"{where} must be a name object")
+    extra = set(obj) - {"literal", "family", "given"}
+    if extra:
+        raise ValueError(f"{where}: unsupported name fields {sorted(extra)}")
+    if "literal" in obj:
+        if len(obj) != 1:
+            raise ValueError(f"{where}: literal and personal fields are mutually exclusive")
+        text = normalized(obj["literal"], where)
+        if not text:
+            raise ValueError(f"{where}: empty literal")
+        return Name(text, literal=True)
+    family = normalized(obj.get("family", ""), where + ".family")
+    if not family:
+        raise ValueError(f"{where}: family is required")
+    given = normalized(obj.get("given", ""), where + ".given")
+    # Support Latin multiword and hyphenated names, canonicalizing single initials.
+    # Reject other conventions instead of silently producing incorrect initials.
+    words = []
+    for word in given.split():
+        parts = []
+        for part in word.split("-"):
+            if len(part) == 2 and part.endswith("."):
+                part = part[0]
+            if not part or not part[0].isupper() or not all("LATIN" in unicodedata.name(c, "") and c.isalpha() for c in part):
+                raise ValueError(f"{where}: unsupported given-name component {part!r}")
+            parts.append(part + "." if len(part) == 1 else part)
+        words.append("-".join(parts))
+    return Name(family, " ".join(words))
+
+
+@dataclass(frozen=True)
+class Item:
+    id: str
+    names: tuple
+    year: int
+    title: str
+
+
+def import_items(library, selection):
+    if not isinstance(library, list) or not isinstance(selection, list) or not selection:
+        raise ValueError("expected a CSL-JSON array and a nonempty JSON array of citation IDs")
+    indexed = {}
+    for obj in library:
+        if not isinstance(obj, dict):
+            raise ValueError("expected a CSL-JSON object")
+        key = checked_id(obj.get("id"))
+        if key in indexed:
+            raise ValueError(f"duplicate bibliography ID {key!r}")
+        indexed[key] = obj
+    keys = [checked_id(k) for k in selection]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate citation ID in selection")
+    items = {}
+    for key in keys:
+        if key not in indexed:
+            raise ValueError(f"unknown citation ID {key!r}")
+        obj = indexed[key]
+        try:
+            dates = obj["issued"]["date-parts"]
+            year = dates[0][0]
+        except (KeyError, TypeError, IndexError):
+            raise ValueError(f"{key}: issued.date-parts must contain a year") from None
+        if not isinstance(dates, list) or len(dates) != 1 or not isinstance(dates[0], list) or type(year) is not int or not 1000 <= year <= 9999:
+            raise ValueError(f"{key}: one Gregorian date with a four-digit year is required")
+        authors = obj.get("author", [])
+        if not isinstance(authors, list):
+            raise ValueError(f"{key}: author must be an array")
+        names = tuple(read_name(a, f"{key}.author[{i}]") for i, a in enumerate(authors))
+        items[key] = Item(key, names, year, normalized(obj.get("title", ""), f"{key}.title"))
+    return items
+
+
+def sort_key(item):
+    return (unicodedata.normalize("NFKC", item.title).casefold(), item.id)
+
+
+def suffix(index):
+    letters = ""
+    while index:
+        index, digit = divmod(index - 1, 26)
+        letters = chr(ord("a") + digit) + letters
+    return letters
+
+
+class Rendering:
+    def __init__(self, item):
+        self.item = item
+        self.count = 1 if len(item.names) >= 3 else len(item.names)
+        self.levels = [0] * len(item.names)
+        self.suffix = ""
+
+    def label(self):
+        names = [n.form(self.levels[i]) for i, n in enumerate(self.item.names[:self.count])]
+        author = ", ".join(names)
+        if self.count < len(self.item.names):
+            author += (", " if self.count > 1 else " ") + "et al."
+        return (author + " " if author else "") + str(self.item.year) + self.suffix
+
+
+def blocks(states, keys):
+    grouped = defaultdict(list)
+    for key in sorted(keys):
+        grouped[states[key].label()].append(key)
+    return [{"label": label, "ids": ids} for label, ids in sorted(grouped.items())]
+
+
+def analyze(library, selection, style):
+    items = import_items(library, selection)
+    states = {k: Rendering(item) for k, item in items.items()}
+    initial = {k: s.label() for k, s in states.items()}
+    initial_blocks = [g for g in blocks(states, items) if len(g["ids"]) > 1]
+    trace = []
+
+    def change(ids, operation, fields, apply):
+        before = blocks(states, ids)
+        for k in ids:
+            apply(states[k])
+        after = blocks(states, ids)
+        trace.append(dict(round=len(trace) + 1, operation=operation, fields=fields,
+                          before=before, after=after))
+        return [b["ids"] for b in after if len(b["ids"]) > 1]
+
+    if style == "editor":
+        # Work inside the surviving citation block. At each author position the
+        # by-cite rule tries short, initialized and full forms before moving on.
+        for original in initial_blocks:
+            pending = [original["ids"]]
+            last = max(len(items[k].names) for k in original["ids"])
+            for pos in range(last):
+                next_blocks = []
+                # Citeproc advances the name-list depth for the unresolved
+                # siblings of this original collision together. If none can
+                # split even at full detail, keep the last useful depth.
+                if not any(len({tuple(n.form(2) for n in items[k].names) for k in ids}) > 1
+                           for ids in pending):
+                    break
+                for ids in pending:
+                    provisionals = [ids]
+                    if any(states[k].count <= pos < len(items[k].names) for k in ids):
+                        def reveal(s):
+                            s.count = max(s.count, min(pos + 1, len(s.item.names)))
+                        provisionals = change(ids, "add-author", [f"author[{pos}]"], reveal)
+                    for group in provisionals:
+                        if any(pos >= len(items[k].names) for k in group):
+                            next_blocks.append(group)
+                            continue
+                        full = {items[k].names[pos].form(2) for k in group}
+                        if len(full) == 1:
+                            next_blocks.append(group)
+                            continue
+                        field = [f"author[{pos}].given", f"author[{pos}].family", f"author[{pos}].literal"]
+                        def set_initials(s):
+                            s.levels[pos] = 1
+                        for remainder in change(group, "given-initials", field, set_initials):
+                            if len({items[k].names[pos].form(2) for k in remainder}) > 1:
+                                def set_full(s):
+                                    s.levels[pos] = 2
+                                next_blocks.extend(change(remainder, "given-full", field, set_full))
+                            else:
+                                next_blocks.append(remainder)
+                pending = next_blocks
+                if not pending:
+                    break
+
+    for group in blocks(states, items):
+        if len(group["ids"]) < 2:
+            continue
+        ranked = sorted(group["ids"], key=lambda k: sort_key(items[k]))
+        ranks = {k: i for i, k in enumerate(ranked, 1)}
+        change(ranked, "year-suffix", ["issued.date-parts[0][0]", "title", "id"],
+               lambda s: setattr(s, "suffix", suffix(ranks[s.item.id])))
+        trace[-1]["bibliography_order"] = ranked
+
+    rows = []
+    for k, item in items.items():
+        warnings = [f"author[{i}].given missing" for i, n in enumerate(item.names) if not n.literal and not n.given]
+        if not item.names:
+            warnings.append("author missing")
+        if not item.title:
+            warnings.append("title missing")
+        source_names = [{"literal": n.family} if n.literal else {"family": n.family, "given": n.given}
+                        for n in item.names]
+        rows.append(dict(id=k, initial=initial[k], final=states[k].label(), warnings=warnings,
+                         source=dict(author=source_names, year=item.year, title=item.title)))
+    return dict(schema="author-year-lens/1", kind="analysis", style=style, rows=rows,
+                collisions=initial_blocks, rounds=trace,
+                bibliography_order=sorted(items, key=lambda k: sort_key(items[k])))
+
+
+def compare(old, new, selection, style):
+    before = analyze(old, selection, style)
+    after = analyze(new, selection, style)
+    old_rows = {checked_id(r["id"]): r for r in old}
+    new_rows = {checked_id(r["id"]): r for r in new}
+    changes = []
+    for prior, current in zip(before["rows"], after["rows"]):
+        k = prior["id"]
+        fields = [f for f in ("author", "issued", "title") if old_rows[k].get(f) != new_rows[k].get(f)]
+        if fields or prior["final"] != current["final"]:
+            changes.append(dict(id=k, edited=fields, before=prior["final"], after=current["final"],
+                                label_changed=prior["final"] != current["final"]))
+    return dict(schema=before["schema"], kind="comparison", style=style,
+                changes=changes, before=before, after=after)
+
+
+def render_text(report):
+    if report["kind"] == "comparison":
+        lines = ["修订影响 · " + report["style"]]
+        for r in report["changes"]:
+            reason = ", ".join(r["edited"]) or "同组条目修订"
+            lines.append(f"{r['id']}  {r['before']} → {r['after']}  [{reason}]")
+        return "\n".join(lines + ([] if report["changes"] else ["无相关修订或标签变化"]))
+    lines = ["同引辨名室 · " + report["style"]]
+    for row in report["rows"]:
+        warnings = "  [" + ", ".join(row["warnings"]) + "]" if row["warnings"] else ""
+        lines.append(f"{row['id']}  {row['initial']} → {row['final']}{warnings}")
+    for step in report["rounds"]:
+        groups = " | ".join(g["label"] + " (" + ", ".join(g["ids"]) + ")" for g in step["after"])
+        lines.append(f"#{step['round']} {step['operation']}  {step['before'][0]['label']} → {groups}  [{', '.join(step['fields'])}]")
+    return "\n".join(lines)
+
+
+def load(path):
+    with Path(path).open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write(text, output, inputs):
+    if not output:
+        print(text)
+        return
+    target = Path(output)
+    if target.resolve() in {Path(p).resolve() for p in inputs}:
+        raise ValueError("output would replace an input file")
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=target.parent, delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(text + "\n", encoding="utf-8")
+        os.replace(tmp, target)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Inspect the selected author–year citation labels.")
+    commands = parser.add_subparsers(dest="cmd", required=True)
+    for name in ("analyze", "compare"):
+        command = commands.add_parser(name)
+        command.add_argument("library")
+        if name == "compare":
+            command.add_argument("revision")
+        command.add_argument("selection", help="JSON array of citation IDs")
+        command.add_argument("--style", choices=("editor", "suffix"), default="editor")
+        command.add_argument("--format", choices=("json", "text"), default="text")
+        command.add_argument("-o", "--output")
+    show = commands.add_parser("show", help="read an exported report")
+    show.add_argument("report")
+    args = parser.parse_args()
+    try:
+        if args.cmd == "show":
+            report = load(args.report)
+            if not isinstance(report, dict) or report.get("schema") != "author-year-lens/1" or report.get("kind") not in ("analysis", "comparison"):
+                raise ValueError("unsupported report format")
+            print(render_text(report))
+            return
+        inputs = [args.library, args.selection]
+        library, selection = map(load, inputs)
+        if args.cmd == "compare":
+            inputs.append(args.revision)
+            report = compare(library, load(args.revision), selection, args.style)
+        else:
+            report = analyze(library, selection, args.style)
+        output = json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else render_text(report)
+        write(output, args.output, inputs)
+    except (ValueError, OSError, KeyError, TypeError, IndexError) as e:
+        parser.exit(2, f"lens: {e}\n")
+
+
+if __name__ == "__main__":
+    main()

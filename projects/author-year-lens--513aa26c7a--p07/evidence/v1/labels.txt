@@ -1,0 +1,15 @@
+同引辨名室 · editor
+cole-red  Cole 2020 → Julia Cole 2020
+cole-ash  Cole 2020 → June Cole 2020
+cole-tide  Cole 2020 → M. Cole 2020
+patel-fern  Patel et al. 2020 → Patel, Ng, Reed 2020
+patel-dune  Patel et al. 2020 → Patel, Ng, Poe 2020
+patel-old  Patel et al. 2020 → Patel, Wu, et al. 2020
+circle-a  Index Circle 2020 → Index Circle 2020a  [title missing]
+circle-b  Index Circle 2020 → Index Circle 2020b
+roe  Roe 2020 → Roe 2020  [author[0].given missing]
+#1 given-initials  Cole 2020 → J. Cole 2020 (cole-ash, cole-red) | M. Cole 2020 (cole-tide)  [author[0].given, author[0].family, author[0].literal]
+#2 given-full  J. Cole 2020 → Julia Cole 2020 (cole-red) | June Cole 2020 (cole-ash)  [author[0].given, author[0].family, author[0].literal]
+#3 add-author  Patel et al. 2020 → Patel, Ng, et al. 2020 (patel-dune, patel-fern) | Patel, Wu, et al. 2020 (patel-old)  [author[1]]
+#4 add-author  Patel, Ng, et al. 2020 → Patel, Ng, Poe 2020 (patel-dune) | Patel, Ng, Reed 2020 (patel-fern)  [author[2]]
+#5 year-suffix  Index Circle 2020 → Index Circle 2020a (circle-a) | Index Circle 2020b (circle-b)  [issued.date-parts[0][0], title, id]

@@ -1,0 +1,64 @@
+# 同引辨名室
+
+一组书目有各自的 ID，排入正文却可能都显示成 `Cole 2020`。本工具从编辑指定的引用集合开始，记录每次显示首字母、展开给名、增加合作者或补年份后缀时，同一个标签下还剩哪些作品。比较两份书目可以看到修改一条记录后，哪些未动的引文也跟着变了。
+
+## 快速运行
+
+需要 Python 3.10+。在本目录运行以下核心演示。最后一行重新打开已保存的 JSON。
+
+```sh
+python -B lens.py analyze examples/library.json examples/cited.json
+python -B lens.py compare examples/library.json examples/revised.json examples/cited.json
+python -B lens.py compare examples/library.json examples/revised.json examples/cited.json --format json -o /tmp/lens-impact.json
+python -B lens.py show /tmp/lens-impact.json
+```
+
+示例中，Cole 三篇文章先分成 J. 与 M. 两组，J. 组再展开为 Julia 和 June。编辑把第二篇的 June 改成 Julia，第一篇随之从 `Julia Cole 2020` 改排成 `J. Cole 2020b`。补进一位合作者后，Patel 组另两篇已经可以在显示第二位作者时区分。为机构作品补上 `Winter ledger` 后，两篇的 a、b 对调。完整修订见 `examples/revised.json`，逐条影响见 `examples/impact.json`。
+
+```sh
+python -B lens.py analyze examples/library.json examples/cited.json --style suffix
+python -B lens.py analyze examples/series.json examples/series-cited.json
+python -B lens.py show examples/report.json
+```
+
+`analyze LIBRARY SELECTION` 接收 CSL-JSON 数组和 JSON ID 数组，例如 `["cole-red","cole-ash"]`。`compare BEFORE AFTER SELECTION` 在同一集合、同一样式下比较。ID 必须在两版中存在，数字 ID 以十进制文本与字符串 ID 匹配。记录顺序只影响按引用顺序展示的行。重复 ID、未知 ID、格式错误和输入输出路径相同会产生诊断，退出码为 2。导出时按同目录临时文件替换目标，示例报告可在其他机器用 `show` 重开。
+
+## 两个固定样式
+
+| 设置 | editor | suffix |
+| --- | --- | --- |
+| 原始短名 | 一至二位作者全列姓氏，三位起显示首位 + et al. | 相同 |
+| 补全给名 | 在发生碰撞的引文中，依作者位置尝试首字母及全名 | 关闭 |
+| 增加姓名 | 仍有可区分的作者时逐位揭示 | 关闭 |
+| 同标签同年 | 书目排序分配 a…z、aa、ab… | 相同 |
+
+样式文件为 `styles/editor.csl` 和 `styles/suffix.csl`。两者都使用 en-US、逗号连接、每篇一条的独立引文、不加外括号。by-cite 依次考虑每位作者，可以在揭示第二位作者之前展开第一位的给名。只在仍冲突的块里继续。一个最初冲突块中的未决子组可能一起增加作者数；若完全写出所有作者也不能进一步拆开任何子组，就保留当前显示深度。机构 literal 原样显示。缺给名的个人保留姓氏并标记缺字段；同形标签没有提供作者身份判定依据。
+
+书目排序先将标题按空白折叠、Unicode NFKC、casefold 后比较 Unicode 码点，空标题排最前，同键按原始字符串 ID 的码点排序。每个剩余冲突组都单独从 a 起编号。`tests/oracle.py` 在副本中将这一顺序写为 `call-number` 临时排名，让两个 CSL 文件在独立处理器上得到相同的排序条件。直接把原始书目交给其他处理器时，缺少该列会退回处理器自己的标题排序。
+
+## 输入边界与报告
+
+个人姓名支持 Unicode 姓氏，以及大写字母开头的拉丁给名、空格分词、连字符和单字母缩写。单字母统一加点。机构用 `{"literal":"Index Circle"}`。缺失作者列表时仅显示年，缺标题仍可用 ID 破同序。含粒子、代际后缀、混合姓名表示或其他给名体系会在选中时报告不支持。年份采用单个 `issued.date-parts` 的四位公历年；月份、日期不参与排序或标签。输入为纯文本元数据。本实验限定这两个配置，不处理其他 CSL 样式、引文位置、前后缀、作者替代、语言转写或多引文折叠。
+
+JSON 中 `rows` 保存每项的初始与最终标签、归一化来源字段和缺项；`collisions` 保存原始冲突组；`rounds` 按实际处理顺序给出动作、字段路径及动作前后的 ID 分组；年份后缀另列组内书目顺序。`compare` 导出两份完整报告及 `changes`。其中 `edited` 记录涉及的原始 author、issued、title 字段，空数组表示同组其他记录变更。无关的未选记录不参加分组或分配后缀。
+
+## 验证
+
+```sh
+python -B -m unittest discover -s tests -v
+python -B tests/oracle.py examples/library.json examples/cited.json
+python -B tests/oracle.py examples/series.json examples/series-cited.json
+(cd evidence/v0 && sha256sum -c SHA256SUMS)
+sha256sum -c evidence/v1/SHA256SUMS
+```
+
+单测覆盖分裂次序、缺给名、机构同形、相同作者、28 作、输入置换、未选书目、异常输入以及 CLI 导出重开。独立对照需要带内置 citeproc 的 Pandoc；无 Pandoc 时两个测试会显示跳过。V1 实测使用 Pandoc 3.1.11.1，两种样式都在原书目、修订书目及 28 作序列逐项比对，另检验多位作者同首字母时的显示深度。原始结果见 `evidence/v1/`，阶段记录见 `STAGES.md`。
+
+## 参照、需求与许可
+
+- [CSL 1.0.2 消歧规范](https://docs.citationstyles.org/en/stable/specification.html#disambiguation) 描述姓名、年份后缀、by-cite 和其他策略。本实验公开两个固定样式及其排序条件。
+- [Zotero 姓名消歧说明](https://www.zotero.org/support/kb/given_name_disambiguation) 记录用户因引文突然出现名或首字母而查找姓名录入差异的需求。这里可查看具体碰撞 ID，并重算元数据修订前后受影响的引文。
+- [CSL 处理器测试集](https://github.com/citation-style-language/test-suite) 采用独立输入、样式和期望渲染的对照方式。这里的合成测试书目及两份 CSL 均为本项目原创，对照端实际调用 Pandoc citeproc。
+- 既有项目 citation-hop--c792--p06 关注引用闭包，bib-portage--993475da--p07 关注书目键的移植。本项目输入为已确定的键，交付正文可见标签的冲突来源和修订影响。
+
+原创源码、样式和合成示例采用 MIT 许可，见 LICENSE。参照资料保留其各自许可；运行主程序无需网络、外部处理器或第三方 Python 包。未在编辑部生产稿或文献管理器插件中验证。

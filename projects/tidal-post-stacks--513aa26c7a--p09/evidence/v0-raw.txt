@@ -1,0 +1,18 @@
+{"row": [["A", 1], ["A", 2], ["B", 3], ["B", 1], ["B", 1], ["C", 2], ["C", 1], ["C", 1], ["A", 1]], "orders": [["A", 3], ["B", 5], ["C", 5]]}
+merge 1 keep A {'dead': 2177, 'win': 630}
+merge 3 keep B {'dead': 684, 'win': 315}
+merge 4 keep B {'dead': 1627, 'win': 315}
+merge 6 keep C {'dead': 802, 'win': 252}
+merge 7 keep C {'dead': 176}
+merge 8 keep A {'dead': 156}
+merge 8 keep C {'win': 504, 'dead': 1494}
+{'dead': 7116, 'win': 2016}
+{"row": [["A", 1], ["A", 2], ["B", 3], ["B", 1], ["B", 1], ["C", 2], ["C", 1], ["C", 1], ["A", 1]], "orders": [["A", 20], ["B", 5], ["C", 5]]}
+merge 1 keep A {'dead': 963}
+merge 3 keep B {'dead': 192}
+merge 4 keep B {'dead': 889}
+merge 6 keep C {'dead': 346}
+merge 7 keep C {'dead': 112}
+merge 8 keep A {'dead': 92}
+merge 8 keep C {'dead': 674}
+{'dead': 3268}
