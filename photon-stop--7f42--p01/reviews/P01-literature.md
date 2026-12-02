@@ -15,3 +15,43 @@ Coakley 将观测对半拆分，用另一半的条件似然确定 EM 停点，�
 探索性对手额外知道被模拟的核错配级别，在开发集内按「光量 × 核系数」独立选固定步数，仍不接触留出真值。三个核的步数组（按光量从低至高）为 (1,2,6)、(1,4,10)、(2,6,12)，对应自选相对变化 +3.8176%、+1.5677%、+4.3657%。第三个比较方向翻转。真实部署时真核一般未知，因此这项对照用于隔离共享固定策略的影响，不能替换登记终点。
 
 **范围。** 对当前均衡、仿真、已知真值的积分指标，核宽匹配时 5% 降幅遭到反驳，两个边界组符合预设增损容许线。开发校准条件、对象族权重及候选范围必须随结论保留。置信声明为按核分别作出；未验证真实显微镜或其他 PSF 家族。
+
+## 可移植复算脚本
+
+把以下代码另存为 review.py，执行 `python3 review.py /path/to/project-copy`。
+
+```python
+import csv, gzip, json, math, sys
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+from scipy.optimize import brentq, minimize_scalar
+
+def p(_):
+    return Path(sys.argv[1])
+
+def load(path):
+    with (gzip.open(path,'rt') if path.name.endswith('gz') else path.open()) as f: return list(csv.DictReader(f))
+
+def photon():
+    curves=load(p(1)/'evidence/main/curves.csv.gz')
+    dev=defaultdict(lambda:defaultdict(list)); cases=defaultdict(list)
+    for row in curves:
+        part,fam,exp,k,idx,step,nll,mse=[row[i] for i in ['partition','family','exposure','kernel_factor','sample','iteration','sensor_nll','object_nmse']]
+        if part=='development':dev[(exp,k)][int(step)].append(float(mse));continue
+        cases[(fam,exp,k,idx)].append((int(step),float(nll),float(mse)))
+    tuned={key:min(values,key=lambda s:np.mean(values[s])) for key,values in dev.items()}
+    book={};sums=defaultdict(list)
+    for key,arr in cases.items():
+        f,e,k,i=key; scores={s:v for s,_,v in arr}; sel=min(arr,key=lambda x:x[1]);oracle=min(arr,key=lambda x:x[2]); tuned0={'0.5':1,'2.0':3,'8.0':8}[e]; book[key]=(sel[2],scores[tuned0]);sums[k].append([sel[2],scores[tuned0],scores[tuned[(e,k)]]])
+    for k,ar in sorted(sums.items()):
+        mean=np.mean(ar,0);print(k,'n',len(ar),'steps',[tuned[(i,k)] for i in ['0.5','2.0','8.0']], 'vs pooled/per-kernel %',100*(mean[0]/mean[1:]-1))
+    f=p(1)/'evidence/failure/images.npz'; data=np.load(f);print('failure arrays', list(data),[(x,data[x].shape) for x in data])
+    corr=[]
+    for key,arr in cases.items():
+        f,e,k,i=key
+        if k=='1.0':corr.append((book[key][0]-book[key][1],f,e))
+    print('matched frac worse',np.mean([v>0 for v,_,_ in corr]),'by family', {f:np.mean([v for v,ff,_ in corr if ff==f]) for f in ['line','points','steps']})
+
+photon()
+```
