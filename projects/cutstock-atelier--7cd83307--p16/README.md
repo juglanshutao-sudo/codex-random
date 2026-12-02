@@ -1,5 +1,7 @@
 # Stock Ledger · 有限库存直料下料单
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 A cabinet shop has two window stiles, two rails and two stops to cut from four measured sticks. Which sticks should come off the rack, and how much usable length will go back? Stock Ledger produces a bench sheet and a machine-checkable certificate from an order and named inventory. One job represents a single interchangeable material and cross-section. Everything runs offline on Python 3.10+ using the standard library.
 
 ```sh

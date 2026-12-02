@@ -2,7 +2,7 @@
   "id": "20261201-7cd83307-P16",
   "title": "Stock Ledger",
   "category": "C",
-  "status": "v3-awaiting-independent-retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0.0",
   "summary": "Plan and audit finished-part quantities against a finite rack of measured linear stock.",
   "mechanism": "Inventory-bounded pattern enumeration, branch-and-bound objective, explicit end separation, deterministic proof replay and per-board material reconciliation.",
@@ -21,9 +21,14 @@
     "evidence/v3.sha256",
     "docs/search-study.md"
   ],
-  "review": [
-    "reviews/p07-v1.md"
-  ],
+  "review": "reviews/README.md",
   "references": "docs/references.md",
-  "history": "docs/history.md"
+  "history": "docs/history.md",
+  "project_id": "20261201-7cd83307-P16",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/cutstock-atelier--7cd83307--p16",
+  "core_mechanism": "Bounded pattern enumeration and branch-and-bound minimization with cut certificates and verified material accounting.",
+  "validated_commit": "f39157b5b5d2f10a59d8dac3b7b4f7c2fcecf734",
+  "owner": "/root/p16",
+  "demo": "README.md"
 }
