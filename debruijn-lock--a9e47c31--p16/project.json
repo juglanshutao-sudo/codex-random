@@ -9,10 +9,30 @@
   "core_mechanism": "把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获",
   "inputs_outputs": "项和步数预算→规范形式与规约轨迹",
   "project_path": "debruijn-lock--a9e47c31--p16",
-  "title": "debruijn-lock",
+  "title": "De Bruijn Lock · λ 绑定与归约见证",
   "claim_event_id": "9321f527-4bd4-474f-8461-ae101f3a2222",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "已登记",
-  "version": "立项"
+  "status": "V1 待独立评审",
+  "version": "V1",
+  "keywords": [
+    "locally nameless",
+    "de Bruijn indices",
+    "beta reduction",
+    "variable capture"
+  ],
+  "run": "python3 cli.py < examples/capture.lambda",
+  "runtime": "Python 3.10+ 标准库，实测 3.12.14",
+  "demo": "evidence/successor.json",
+  "source": [
+    "calculus.py",
+    "cli.py"
+  ],
+  "value_evidence": "docs/design.md",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/successor.json"
+  ],
+  "format": "离线 λ 演算命令行解释器",
+  "summary": "逐步核对无类型 λ 项的变量绑定、捕获规避和正规序归约。"
 }
