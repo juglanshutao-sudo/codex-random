@@ -1,0 +1,41 @@
+{
+  "name": "分支应答 · 强互模拟检查器",
+  "slug": "branch-reply",
+  "category": "G",
+  "purpose": "有限过程模型作者检查两个容许分支的协议模型能否逐动作相互模拟，读回对方每种应答为何成功或失败。",
+  "action": "比较两个带初态的标号迁移系统，在通过时复查初态对所属的闭合关系，在失败时逐层选择对手应答，走到无同标号迁移的状态。",
+  "mechanism": "从状态对全集开始同步剔除违背双向匹配义务的状态对，记录剔除轮次、发起侧、动作和全部可应答后继。成功输出不动点关系，失败时沿严格递减轮次构造有向无环的失败策略。",
+  "io": "两份有限有向标号图、各自初态 → 强互模拟结论、闭合关系或含全部防守分支的失败证书。",
+  "diff": "历史 finiteglass--fe49a5ab--p16 与 state-lens--7c41--p14 在确定性识别器或转导机中求最短差异词。本候选接受同标号多个后继，用双向量词检查每一步分支，并能在两个系统迹集合完全相同时给出分叉证据。同期登记检索了互模拟、双模拟、bisimulation、partition refinement。",
+  "hard": [
+    "必须对指定一条攻击迁移列出所有同标号防守应答，考虑循环，并让每个失败分支严格降低轮次。",
+    "证明等价需双向检验闭合关系；证明不等价的 DAG 须可用原输入独立复验，且状态改名和重复边不得左右结论。"
+  ],
+  "uncertainty": "单条失败序列会丢失对手的另一个合法选择，必须先用同迹异分叉案例验证证书的全覆盖性。",
+  "verify": "比较 a.(b+c) 与 a.b+a.c 的两张小图，二者迹相同但强互模拟失败；交换左右、复制等价后继、重命名与增加不可达结点，检查不变性。用合并图上的独立签名分割核对随机小图，篡改或删除证书分支须被单独校验器拒绝。",
+  "requirements": "Python 3 标准库、有限非概率图、JSON 状态及标号，原样比较所有标签并记录可核对的证书。",
+  "value": "研究与需求，规格模型和实现模型均可检查，分歧保留分支。",
+  "demand": "mCRL2 的 ltscompare 接受两份过程模型，用户可明确选择强互模拟并请求反例。CADP 的同类工具允许把失败诊断送往图形查看器，构成实在的模型回归工作流。",
+  "refs": [
+    {
+      "title": "mCRL2，Labelled transition systems",
+      "url": "https://www.mcrl2.org/mcrl2/web/user_manual/fundamentals/labelled_transition_systems.html",
+      "note": "用两张迹等价但不能强互模拟的图阐释分支承诺不同，并写出双向逐标号匹配定义。"
+    },
+    {
+      "title": "mCRL2，ltscompare",
+      "url": "https://www.mcrl2.org/mcrl2/web/user_manual/tools/release/ltscompare.html",
+      "note": "两份输入可通过 bisim 比较，反例能写出对一图成立而对另一图不成立的 Hennessy–Milner 公式。此处考察其验收方式。"
+    },
+    {
+      "title": "CADP，BISIMULATOR",
+      "url": "https://cadp.inria.fr/man/bisimulator.html",
+      "note": "工具把两个 LTS 的状态对作为诊断结点，可输出诊断供 BCG 工具查看，强等价把所有动作标签一视同仁。"
+    }
+  ],
+  "slot": "P16",
+  "project_path": "projects/branch-reply--513aa26c7a--p16",
+  "owner": "/root/p16",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

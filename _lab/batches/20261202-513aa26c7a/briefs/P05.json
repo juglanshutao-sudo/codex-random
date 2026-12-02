@@ -1,0 +1,54 @@
+{
+  "name": "引文归址",
+  "slug": "source-citation-witness",
+  "purpose": "让论文复现者用已取得的源码核对引用的精确文件与行段。",
+  "action": "给本地源码目录和一条带目录 anchor、path、lines 的 SWHID，逐层核对并导出引文回执。",
+  "mechanism": "按 Git blob/tree 的字节框定、名称字节排序、条目模式与符号链接内容计算 cnt 和 dir，再把 path 绑定到重算的目录锚，独立核对内容 ID 与行区间。",
+  "io": "源码树、带目录锚点的 qualified cnt SWHID → 基线目录/内容核对、分量状态、逐行摘录和机器可读回执。",
+  "diff": "leaf-delta--c1d9afb7--p08 比较两个内容树的变化；本案核对文献所声明的对象、锚、路径和行范围。bag-witness--c345--p08 核对 BagIt 清单。",
+  "hard": [
+    "目录与同名前缀文件的排序、执行位和符号链接内容均影响 dir ID。",
+    "区分内容相同但路径/目录锚已改变，以及内容正确却行区间不存在；拒绝根外路径和经符号链接遍历。"
+  ],
+  "uncertainty": "范围为 POSIX 导出的源树、cnt 与 dir 类型；origin/visit 只能作为声明记录。Git 子模块、rev/snp 锚给出具体不支持状态。",
+  "verify": [
+    "用 git hash-object 和 git write-tree 独立验证可执行文件、软链接、前缀名的独立夹具；空目录须有独立 SWH 向量。",
+    "改字节、改模式、挪位置、越界行段给出按分量区别的失败回执，原始路径残留无外部读取。"
+  ],
+  "requirements": "Python 标准库与本机 git 作为独立验证工具；原始 UTF-8 文本发布样例和二进制诊断。",
+  "value": "研究者可以在没有联网归档服务时对同行提交的源码片段取证。",
+  "refs": [
+    {
+      "name": "SWHID core identifiers",
+      "url": "https://www.swhid.org/specification/v1.1/5.Core_identifiers/",
+      "capability": "对象头、字节顺序、目录模式和 Git 兼容树编码"
+    },
+    {
+      "name": "SWHID qualified identifiers",
+      "url": "https://www.swhid.org/specification/v1.2/6.Qualified_identifiers/",
+      "capability": "目录锚、绝对资源路径、行段的独立含义"
+    },
+    {
+      "name": "Git ls-tree",
+      "url": "https://git-scm.com/docs/git-ls-tree",
+      "capability": "检查树中原始对象、名称和模式"
+    },
+    {
+      "name": "swh identify",
+      "url": "https://docs.softwareheritage.org/_modules/swh/model/cli.html",
+      "capability": "参考实现的本地对象与目录 ID 计算"
+    }
+  ],
+  "demand": {
+    "url": "https://www.softwareheritage.org/how-to-archive-reference-code/",
+    "evidence": "Software Heritage 教程针对论文中引用整棵源目录和具体片段提供可长期标识的引用流程。",
+    "improvement": "把引用中的可验证声明逐项绑定本地树，让复现者分辨内容改动、错误位置和无效行段。"
+  },
+  "category": "实用软件",
+  "candidate_role": "primary",
+  "slot": "P05",
+  "project_path": "projects/source-citation-witness--513aa26c7a--p05",
+  "owner": "/root/p05",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

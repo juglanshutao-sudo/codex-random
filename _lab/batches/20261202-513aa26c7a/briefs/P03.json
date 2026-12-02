@@ -1,0 +1,41 @@
+{
+  "name": "两次舍入之间",
+  "slug": "midpoint-relay",
+  "category": "G",
+  "purpose": "让编译器及数值课程使用者找出二进制窄化时中间精度产生的中点误选。",
+  "action": "指定输入二进有理数、三个有效位宽与两级舍入方式，查看逐位邻数、真实中点和最短反例。",
+  "mechanism": "在单一正正规 binade 内枚举整数格点；直接最近偶数、两次最近偶数与中间向奇数舍入进行三路精确对照；按末位奇偶及到中点距离汇总不一致比例。",
+  "io": "输入格点宽度、q、p 与可选二进有理数 → 最小整数见证、两条舍入链、ULP 差、各精度格点失败占比。",
+  "diff": "rounding-microscope--2791--p13（登记 20261201-2791e7e3/P13）做单次 FP8 编解码/运算；sumledger--fe49a5ab--p01 对照排列求和误差。本题计算整个精度组合的两级转换分歧集合及奇数舍入的适用界。",
+  "hard": [
+    "使用整数商余和独立邻值枚举作两种预言机，避免宿主浮点预先舍入。",
+    "区分本已可表示时原样保留与不精确时截断再置奇，覆盖上端跨 2 的进位。"
+  ],
+  "uncertainty": "中间只比目标多一位时向奇舍入可能仍误；只在声明的规格和精度差范围报告。",
+  "verify": "q=4,p=3 时精确 73/64：先最近为 9/8，再距 1 与 5/4 同远，选偶为 1；直接最近为 5/4。对 p=2…8、q=p+1…p+5 和 2⁻¹⁴ 格点分别报告两策略分歧，检查 q≥p+2 的预测。",
+  "requirements": "Python 3 标准库 Fraction 与整数，不需改本机浮点模式。",
+  "value": "精确回答窄化路径是否等价及哪里可能相差一个 ULP，生成能进入语言或库回归测试的输入。",
+  "refs": [
+    {
+      "name": "Boldo & Melquiond, When double rounding is odd",
+      "url": "https://guillaume.melquiond.fr/doc/05-imacs17_1-article.pdf",
+      "capability": "给出二次舍入反例与向奇舍入正确性的充分条件。"
+    },
+    {
+      "name": "Berkeley SoftFloat Release 3e",
+      "url": "https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html",
+      "capability": "区分 nearest-even 与可选 jamming/round-to-odd 模式，定义不精确运算行为。"
+    },
+    {
+      "name": "GNU MPFR 手册",
+      "url": "https://www.mpfr.org/mpfr-current/mpfr.html",
+      "capability": "以显式位精度及 MPFR_RNDN 最近偶数模式提供独立数值对拍模型。"
+    }
+  ],
+  "hypothesis": "最近偶数两次转换在声明的域中存在反例；中间位宽至少比目标多两位，向奇后最近偶数应与直达一致。用少一位的格点作为可失效对照。",
+  "slot": "P03",
+  "project_path": "projects/midpoint-relay--513aa26c7a--p03",
+  "owner": "/root/p03",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": true
+}

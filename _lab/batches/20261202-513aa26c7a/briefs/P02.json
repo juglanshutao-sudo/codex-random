@@ -1,0 +1,41 @@
+{
+  "name": "分箱消失的误差",
+  "slug": "bin-cancellation",
+  "category": "F",
+  "purpose": "让概率预报研究者判断可靠性图能否发现同一分箱里的正负误校准。",
+  "action": "输入预测概率、验证次数与事件数，切换分箱宽度或固定边界，观察各箱内部贡献及抵消量。",
+  "mechanism": "对有理数概率分层表直接计算细粒度绝对误差和粗分箱 ECE，将两者差逐箱分解为 2 倍正负偏差较小方；对已校准有限样本用二项分布或重复模拟量化绝对值正偏。",
+  "io": "概率及频数 CSV、箱边或等频箱数、随机种子→逐箱抵消证书、重采样误差分布、校准图表与原始 Brier 分数。",
+  "diff": "近邻 octave-trace--891262b57f--p02（登记 20261201-891262b57f/P02）固定音高识别器，用 Brier 比较风险模型；本题研究同一组概率的分组如何遮盖校准误差。scoreline-workshop--deda--p16 训练队伍概率预测，本题无需训练模型。",
+  "hard": [
+    "严格处理重复概率、空箱、分位点相同和 0/1 边界，保持聚合分母一致。",
+    "分离确定性分箱抵消与有限样本引起的正偏，真值已知时可检验两种效应方向相反。"
+  ],
+  "uncertainty": "较细分箱也会放大少样本噪声；仅以观测细分 ECE 为真值会高估发现能力。",
+  "verify": "两组各 100 条预测 p=0.42 与 0.48，对应 60 与 30 次事件；放入同箱 ECE=0，分开 ECE=0.18，逐箱抵消证书精确合计。再以真实发生率等于所报概率的样本做网格。",
+  "requirements": "Python 3 标准库；接收汇总表，图版可原生 SVG 导出。",
+  "value": "预报和模型评估中可以展示一张看似完美的图为什么掩盖失准，并报告数据有限带来的反向偏差。",
+  "refs": [
+    {
+      "name": "scikit-learn calibration_curve",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.calibration.calibration_curve.html",
+      "capability": "给出等宽与等频分箱，包括空箱处理和输出的预测/实测均值。"
+    },
+    {
+      "name": "Dimitriadis 等，Stable reliability diagrams",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33597296/",
+      "capability": "指出传统分箱图对方案选择敏感，提供等张回归替代方案与不确定性评估。"
+    },
+    {
+      "name": "ECMWF 概率预报验证指南",
+      "url": "https://confluence.ecmwf.int/spaces/FUG/pages/673551875/Section%2B12.B%2BStatistical%2BConcepts%2B-%2BProbabilistic%2BData",
+      "capability": "用可靠性图和 Brier 评分实际核查概率预报。"
+    }
+  ],
+  "hypothesis": "对嵌套分箱、固定样本与绝对误差，粗分箱 ECE 不会超过细分值。预设抵消样本差值为 0.18。对真实完美校准系统，观测细分误差可受样本量上升而衰减；出现反例必须先核验分区是否嵌套。",
+  "slot": "P02",
+  "project_path": "projects/bin-cancellation--513aa26c7a--p02",
+  "owner": "/root/p02",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": true
+}

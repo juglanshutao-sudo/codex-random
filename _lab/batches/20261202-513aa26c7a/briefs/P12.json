@@ -1,0 +1,49 @@
+{
+  "name": "纸窗深处",
+  "slug": "aperture-stage",
+  "category": "创作工具",
+  "purpose": "让书艺创作者把平行的前景窗、剪影和后景排成能撑开的隧道书，先预览读者看得到的内容。",
+  "action": "编辑毫米尺寸的分层图案及间隔，移动视点看遮挡；更改前窗后导出切线、折线和装配页。",
+  "mechanism": "每层使用统一的细胞网格或有限轮廓，按针孔视点将窗口投影到后层求交；求每层保留纸材与外框的连通性，标记会掉落的孤岛；按目标层距出两条相配的折边。",
+  "io": "分层轮廓、孔径、层距和视点 → 可重开场景、正视/侧视图、分层毫米纸样、纸桥和遮挡报告。",
+  "diff": "flexagon-atelier 翻面置换，umbra-film 多平面影像编镜头。这里同时做视孔可见性与实际纸材连通检查，并从同一几何输出独立裁片及折边。",
+  "hard": [
+    "区分需挖孔与需保留的材料，找出断开的岛；将可见区域反投影后定位到具体纸层。",
+    "保持切割尺寸、折边层距标记和预览一致，报告预计可见的背板与真正的几何模型边界。"
+  ],
+  "uncertainty": "实体厚度、胶接和实际手工精度未知；仅承诺平板平行、理想铰/展开的纸样及数字样机。",
+  "verify": [
+    "同心窗口与偏心矩形用手算边界比对；特造缺桥与全遮挡层应得到定位。",
+    "用相同照片机模型射线独立取样，经导出解析毫米尺寸、层号与旁标；报告是否实际打印。"
+  ],
+  "requirements": "Python 和 SVG，矩形或格网轮廓，原创场景；实际制作需要纸张与打印。",
+  "value": "创作需求；书艺教师或学生可在裁纸前比较层序和精确视孔影响。",
+  "refs": [
+    {
+      "name": "University of Utah Book Arts",
+      "url": "https://lib.utah.edu/collections/book-arts/community/Tunnel%20Book%20Lesson%20Plan.pdf",
+      "capability": "展示视孔大小和角度如何改变观察，以及折叠两边与分层制作。"
+    },
+    {
+      "name": "University of Florida Rare Books",
+      "url": "https://rarebooks.uflib.ufl.edu/research-teaching/tunnel-books/",
+      "capability": "结合馆藏实物和书艺策展人的分步教学，说明平行分层书的设计与制作。"
+    },
+    {
+      "name": "Dallas Arboretum 模板",
+      "url": "https://dallasarboretum.imgix.net/wp-content/uploads/2020/05/06092629/Tunnel-Book-Template.pdf",
+      "capability": "给出四片分层和两条折边，指出重排层和更改粘接点会改变视域和深度。"
+    }
+  ],
+  "demand": {
+    "url": "https://lib.utah.edu/collections/book-arts/community/Tunnel%20Book%20Lesson%20Plan.pdf",
+    "evidence": "课程要求学生用重叠切层构建小场景，改变视孔和观察角度，再手工组装。",
+    "improvement": "可先发现悬空部件和被遮的主角，修改图案后再出纸样；未做实体试装时单列。",
+    "accessed": "2026-12-02"
+  },
+  "slot": "P12",
+  "project_path": "projects/aperture-stage--513aa26c7a--p12",
+  "owner": "/root/p12",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

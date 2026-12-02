@@ -1,0 +1,49 @@
+{
+  "name": "同引辨名室",
+  "slug": "author-year-lens",
+  "purpose": "帮助文献编辑定位作者年份引用互相撞名的具体原因，并比较元数据修订的影响。",
+  "action": "导入 CSL-JSON、指定本次引用集合，选择声明的作者年份实验样式；观察改正姓名、补作者或补标题后哪些引文变样。",
+  "mechanism": "按固定且公开的样式为每条书目渲染短标签，按 by-cite 范围显式执行姓名展开、增加合作者、按书目顺序分配年份后缀，逐轮记录碰撞块的分裂与来源字段。",
+  "io": "CSL-JSON、引文 ID 列表、固定样式选项 → 每个引文的最初/最终标签、冲突分组、逐轮对照报告。",
+  "diff": "citation-hop--c792--p06 和 bib-portage--993475da--p07 都围绕引用集合闭包和文献键；本案已有正确键，验证人类可见的标签是否撞名及如何消除。",
+  "hard": [
+    "同姓同首字母异名、机构 literal 和姓名列表截断需独立处理；不同名的展开不得改变无关组。",
+    "已启用的消歧方法按规格顺序生效，26 个以上同年同作者引文的后缀与手册排序保持一致。"
+  ],
+  "uncertainty": "固定作者–年份样式，明确 locale/排序及姓名支持范围；不得自称通用 CSL 引擎。没有给名证据只报告缺字段，不推定两条资料是同一人。",
+  "verify": [
+    "逐轮核对同姓同年、同姓同首字母、et al.、两作完全同作者和 28 作后缀。",
+    "以固定 CSL 样式和 citeproc 独立渲染作最终标签的交叉验证；验证导入顺序置换和未选书目行为。"
+  ],
+  "requirements": "Python 标准库或本机可用的 citeproc 参照，在明文附固定样式、输入及规范排序定义。",
+  "value": "编辑能识别是姓名录入不同还是样式主动消歧，再修书目并导出修订范围。",
+  "refs": [
+    {
+      "name": "CSL 1.0.2 specification",
+      "url": "https://docs.citationstyles.org/en/stable/specification.html#disambiguation",
+      "capability": "给名、增加姓名、条件及年份后缀等消歧顺序和作用域"
+    },
+    {
+      "name": "Zotero support",
+      "url": "https://www.zotero.org/support/kb/given_name_disambiguation",
+      "capability": "说明同姓及姓名不一致带来的意外名字和首字母"
+    },
+    {
+      "name": "CSL processor test suite",
+      "url": "https://github.com/citation-style-language/test-suite",
+      "capability": "独立输入、样式、渲染期望的处理器对照夹具"
+    }
+  ],
+  "demand": {
+    "url": "https://www.zotero.org/support/kb/given_name_disambiguation",
+    "evidence": "Zotero FAQ 记录用户发现部分引文突然出现名或首字母，并教用户查阅及订正作者资料。",
+    "improvement": "把同一库中具体触发冲突的条目及影响范围成组列出，保留修改前后差异。"
+  },
+  "category": "实用软件",
+  "candidate_role": "primary",
+  "slot": "P07",
+  "project_path": "projects/author-year-lens--513aa26c7a--p07",
+  "owner": "/root/p07",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

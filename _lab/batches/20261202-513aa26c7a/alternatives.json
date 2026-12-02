@@ -1,0 +1,238 @@
+[
+  {
+    "name": "发牌偏差簿",
+    "slug": "deal-observatory",
+    "category": "F",
+    "purpose": "概率课教师考察同一牌堆经过交错洗牌后，某种发牌结果何时接近公平。",
+    "action": "选初始牌序、洗牌次数与发牌路线，查看最偏向的手牌事件及其被哪些完整牌序共同贡献，导出逐次证书。",
+    "mechanism": "采用随机切牌／按余量交错的 GSR 正向洗牌，以逆置换降序段的闭式概率枚举 4–8 张带身份牌；依发牌路线把牌序概率推送到玩家所得红牌数或花色手牌向量，精确计算两种分布的总变差，给出实现该距离的正偏事件集合。",
+    "io": "输入带编号及颜色的牌堆、洗牌轮数、逐张或成包发牌路线与观察规则，输出精确有理数概率、最大偏差事件与可复验 CSV。",
+    "diff": "登记 20261201-60acf055/P01（spin-window）在有限伊辛环传播单点转移核，比较能量与平衡带；此题核查 GSR 置换的逆向段数与发牌路线诱导的手牌分区。20261201-8e47ad13/P03（mass-ruler）比较直方图距离；此题输出导致手牌偏向的具体牌序与最优事件。",
+    "hard": [
+      "闭式公式的升段约定取决于正、逆置换，必须用逐张正向交错独立核验。",
+      "同色牌可交换导致观测压缩；均匀参考概率必须按完整牌序的原像数加权。"
+    ],
+    "uncertainty": "交错与成包发牌的优劣可能随初始颜色排列反转。小牌堆个案不能外推真实 52 张。",
+    "verify": "对 n≤6 独立枚举切牌与所有交错字，验证一轮分布，再验证两轮卷积；n=8 用分数校核总质量、推送收缩与证书事件概率差，对交替色及一整段同色两种牌序公开全部结果。",
+    "requirements": "Python 3 标准库，桌面单核即可复现 n≤8 的枚举。",
+    "value": "以可复验手牌事件说明特定发牌观察的公平程度，适合概率教学和小牌组游戏设计。",
+    "refs": [
+      {
+        "name": "Bayer & Diaconis, Trailing the Dovetail Shuffle to Its Lair",
+        "url": "https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/ConvergeRates/Shuffling/BayerDiaconis1992.pdf",
+        "capability": "给出 a-shuffle 组合律和由升段数得到的精确排列概率。"
+      },
+      {
+        "name": "Conger & Viswanath, Riffle shuffles of decks with repeated cards",
+        "url": "https://arxiv.org/abs/math/0503233",
+        "capability": "考察可交换的同值牌如何改变观察到的混合。"
+      },
+      {
+        "name": "Conger & Viswanath, Shuffling cards for blackjack, bridge, and other card games",
+        "url": "https://arxiv.org/abs/math/0606031",
+        "capability": "用重复牌与降序多项式分析具体纸牌游戏的结果分布。"
+      }
+    ],
+    "hypothesis": "8 张身份各异、颜色交替的有序牌经 3 次正向 GSR 洗牌，轮流发给二人时，甲所得红牌数相对均匀洗牌的总变差低于 0.03，而整副牌序仍高于 0.30；任何一项越过阈值即推翻命题。"
+  },
+  {
+    "name": "热表双时钟",
+    "slug": "heat-clock-pair",
+    "category": "F",
+    "purpose": "暖通教学者量化流量和温差分开记录时，同一热过程能产生多大累计能量偏差。",
+    "action": "输入或构造分段流量、温差轨迹，调整两通道时间戳偏移和记录窗宽，比较同步乘积积分与窗口均值乘积；输出可交换复验的最坏工况。",
+    "mechanism": "固定比热近似下，对公共断点间两条线性函数的乘积解析积分。重放双时钟采样与保持，以窗内协方差精确拆出均值相乘造成的能量误差；独立改变温差时钟相位以量化同步误差。",
+    "io": "输入 kg/s、K、时间秒和窗口参数，输出 Wh、逐窗有符号误差、最坏相位及事件轨迹 CSV。",
+    "diff": "20261201-deda2bae/P01（slewbound-quadrature）从单个有界斜率信号构造积分包络，20261201-b50fa832/P05（Hidden Peak）研究单函数中漏测窄峰。此题由两通道相关性和异步配对造成误差，给出同均值、不同真实热量的成对反例。",
+    "hard": [
+      "不同节点的分段线性轨迹需在公共分段上解析乘积并保持单位一致。",
+      "同一工况同时存在时间偏移与窗口内协方差，需通过同步／异步对照分别测量。"
+    ],
+    "uncertainty": "常比热和合成负载仅适合测量原理实验。真实设备的积分算法与实际流体物性可能改变误差。",
+    "verify": "同相与反相斜坡均有手算闭式积分，恒定通道必须还原均值相乘，时间单位与流量单位换算后结果一致；用密网格积分独立复算并导出相位扫描反例。",
+    "requirements": "Python 3 标准库；内置合成轨迹，CSV 可选；无需热量表。",
+    "value": "为缺乏设备的能源计量教学提供能手算核对、能重放的异步计量样例。",
+    "refs": [
+      {
+        "name": "Measurement Canada, Terms and conditions for the approval of thermal energy meters §7.1",
+        "url": "https://ised-isde.canada.ca/site/measurement-canada/en/laws-and-requirements/terms-and-conditions-approval-thermal-energy-meters",
+        "capability": "给出质量流量与焓差乘积的热能积分及量纲。"
+      },
+      {
+        "name": "UK Government, Heat Meter Accuracy Testing",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8050cd40f0b62302692c81/Heat_Meter_Accuracy_Testing_Final_Report_16_Jun_incAnxG_for_publication.pdf#page=37",
+        "capability": "分析动态负载、间歇取水、温度响应与温度/流量采样时间带来的误差。"
+      },
+      {
+        "name": "Kamstrup MULTICAL 603",
+        "url": "https://www.kamstrup.com/en-en/product-centre/multical-603",
+        "capability": "给出 2 秒积分间隔、分钟级记录和多种读数周期的实物参照。"
+      }
+    ],
+    "hypothesis": "构造归一化窗 t∈[0,1]、质量流量 q=1+t，温差分别取 3+3t 与 6−3t。两窗的均值乘积热量相等，真实平均功率在乘常比热前分别为 7 和 6.5；同步积分应回复两值，任一不符则推翻实现。"
+  },
+  {
+    "name": "放映拣卷单",
+    "slug": "reel-dependency-slip",
+    "category": "实用软件",
+    "purpose": "为电影节资料员在放映前核对字幕版 VF 所需的原版素材，定位缺件属于哪卷、哪种轨。",
+    "action": "选择 VF 的 CPL 与若干本机 OV/VF 目录，逐卷查找画面、声音、字幕，导出待调取清单，再加入原版目录复核。",
+    "mechanism": "从指定 CompositionPlaylist 的 Reel/AssetList 提取角色和 UUID，以所有给定包的 AssetMap 和 PKL 交叉连接到实际本地文件；对重复 UUID 比较大小和已验证摘要，对不同字节的候选保留冲突。",
+    "io": "SMPTE 单卷盘、单块文件的 ASSETMAP.xml、PKL、CPL 和本地素材 → 按放映卷排序的清单、唯一缺失 UUID 集合、来源包及实际大小/摘要，JSON 和 TSV。",
+    "diff": "range-reel 用 HLS 字节区间合并；reel-reconnect 用帧区间证据推测剪辑素材；本案由指定 CPL 的角色 ID 和内容指纹确定跨 DCP 依赖。",
+    "hard": [
+      "同一资产可供多卷使用，也可由多个已挂载包提供；保持多处引用且只请求一次缺件。",
+      "明确标示无供应、无本地文件、PKL 声明冲突、读取后校验失败及未知资产种类，不以同名文件替代。"
+    ],
+    "uncertainty": "支持已声明的 SMPTE 2D MainPicture/MainSound/MainSubtitle 常见子集；多卷盘、加密授权、MXF 解码、完整影院合规需专用设备和流程。",
+    "verify": [
+      "构造两卷 VF 复用 OV 的同一声音文件，独挂 VF 得到唯一缺件列表，添加 OV 后逐项闭合。",
+      "改变一字节、删除本地文件和构造同 UUID 分歧的第二包，要求输出对应卷、角色及冲突，独立复算 SHA-1。"
+    ],
+    "requirements": "Python 标准库；原创小型 XML 夹具和媒体占位字节用于资产定位演示，清楚标示不是可放映影片。",
+    "value": "字幕 VF 可复用未随包到达的原版画面、声音；按所选片单提前列出需调取的准确资产。",
+    "refs": [
+      {
+        "name": "DCP-o-matic 用户手册 5.3.2",
+        "url": "https://dcpomatic.com/manual-2.18.x/pdf/dcpomatic.pdf#page=19",
+        "capability": "选择复用既有影像/声音并新增译字幕，放映时同时摄取 OV 与 VF。"
+      },
+      {
+        "name": "NeoDCP Player",
+        "url": "https://www.neodcp.com/features/",
+        "capability": "按 PKL、CPL、reel、MXF 检视资产，并显示 VF 的无法定位引用和哈希结果。"
+      },
+      {
+        "name": "DCI Compliance Test Plan",
+        "url": "https://ctp.dcimovies.com/5a469c66c7393136f99eb06c7039e10cfea457e3/ctp.html",
+        "capability": "公开资产映射、实际文件大小、PKL 摘要的逐项交叉核对程序。"
+      }
+    ],
+    "demand": {
+      "url": "https://dcpomatic.com/manual-2.18.x/pdf/dcpomatic.pdf#page=19",
+      "evidence": "手册以交付多种翻译字幕时共享原版影像和声音为例，说明放映员必须摄取两包。",
+      "improvement": "开始摄取前按卷列出 VF 引用及本机可解析性，能明确提出缺件请求。"
+    },
+    "candidate_role": "backup"
+  },
+  {
+    "name": "转向见证簿",
+    "slug": "junction-witness",
+    "category": "实用软件",
+    "purpose": "让 OpenStreetMap 编辑者在分割道路后复核一条限制关系实际约束的有向道路序列。",
+    "action": "读入局部 OSM XML，指定 relation，将一个候选行驶序列逐段重放，输出禁止或只允许的实际连接，定位坏成员。",
+    "mechanism": "把 OSM way 拆成有向相邻节点段，结合 from/via/to 成员顺序编译约束；仅在入路与全部 via 的有向链被走过后比较出口，给出具体序列和歧义出处。",
+    "io": "OSM XML、relation ID、候选有向节点路径 → 有向道路 ID 与节点证据、允许或拦截及原因，文本/JSON。",
+    "diff": "已检索登记中 OSM、OpenStreetMap、转向、turn restriction，未见相同核心；既有 transfer-clock 查询公交换乘连接，本案重建路口关系并解释一次通过的受限出口。",
+    "hard": [
+      "支持单 via node 及有序多个 via ways，区分同一 way 上的不同方向，识别 oneway=-1。",
+      "保留多个可能连接的歧义与截取文件里缺失成员；no_* 和 only_* 在同一已走入路上约束的出口集合不同。"
+    ],
+    "uncertainty": "仅承诺普通机动车、无条件、单 from/to、明确 oneway 标志的局部关系。条件、多车型、复杂通行权、缺失邻接等均显式归为超范围。",
+    "verify": [
+      "小路网枚举所有有向路径，对照手列真值表及独立路径枚举核对 no/only、反向单行和双 via 边界。",
+      "同一个 via→to 从其他入路进入不受当前限制；分割道路后损坏 from 及截取 XML 缺点分别得到结构诊断。"
+    ],
+    "requirements": "Python 标准库；带手算结果的原创 XML 路口样例和可复现 CLI 操作。",
+    "value": "分路后的错误成员可让导航应用漏掉或错误实施限制；编辑者获得可重放的具体节点路径。",
+    "refs": [
+      {
+        "name": "OpenStreetMap restriction 标记说明",
+        "url": "https://wiki.openstreetmap.org/wiki/Relation:restriction",
+        "capability": "规定 from、via、to 的构造及 no/only 类语义，建议做路由验证。"
+      },
+      {
+        "name": "JOSM TurnRestrictions",
+        "url": "https://josm.openstreetmap.de/wiki/Help/Plugin/TurnRestrictions",
+        "capability": "原始和高级编辑模式维护原始成员、标签及 via 对象。"
+      },
+      {
+        "name": "OSM Inspector Turn Restrictions",
+        "url": "https://wiki.openstreetmap.org/wiki/OSM_Inspector/Views/Turn_Restrictions",
+        "capability": "标记道路拆分造成的多 from、多 to，以及混用 via 类型等错误。"
+      }
+    ],
+    "demand": {
+      "url": "https://wiki.openstreetmap.org/wiki/OSM_Inspector/Views/Turn_Restrictions",
+      "evidence": "检查器逐例记录编辑器在道路拆分后留下错误 from/to 成员的情况及修正步骤。",
+      "improvement": "每条报告列出规则实际匹配的行车前缀及出口，便于比较修正前后的行为。"
+    },
+    "candidate_role": "backup"
+  },
+  {
+    "name": "双星洗牌局",
+    "slug": "faro-twins",
+    "category": "完整游戏",
+    "purpose": "给喜欢魔术数学的玩家一叠可编号扑克牌，把两张标记牌同时送达舞台目标位。",
+    "action": "从两个起始位置推断先内洗还是外洗；在有限洗牌步数里达到两项目标，失手可回看轨迹、重开挑战。",
+    "mechanism": "精确交错两半牌堆，玩家实际改变全排列；求解器只存两张带身份牌的有序位置，BFS 找最短洗牌词，按真最短距离分难度出题。",
+    "io": "偶数牌数、标记、种子 → 终端游戏，纸面挑战与轨迹记录，最短证书与存档。",
+    "diff": "peg-table 计算纸牌游戏的点数和出牌收益，本案所有动作都是全牌组置换，约束两个有身份目标的同步可达性。",
+    "hard": [
+      "对偶位置关系使一些目标根本不可达；需与超预算解区分。",
+      "分别实现全牌重放及有序对求解，避免将当前下标与目标置换方向颠倒。"
+    ],
+    "uncertainty": "某些小牌组只有很短的轨道；生成器仅从实算出的距离等级选关。",
+    "verify": [
+      "四到十六张牌将有序对 BFS 最短解同逐层全牌枚举比较。",
+      "复演真实胜局、超步失败和对称不可达的自选关；同种子复开、纸题回录对齐。"
+    ],
+    "requirements": "Python 标准库，原创脚本和纸面关卡，可用编号纸片模拟。",
+    "value": "体验价值；看似不可区分的内外洗形成两条可追踪的轨迹。",
+    "refs": [
+      {
+        "name": "Diaconis 等，Perfect Shuffles",
+        "url": "https://pages.uoregon.edu/kantor/PAPERS/PerfectShuffles.pdf",
+        "capability": "定义两种固定置换，并指出互为中心对称的位置在洗后仍对称。"
+      },
+      {
+        "name": "Diaconis 与 Graham，Elmsley",
+        "url": "https://fanchung.ucsd.edu/ron/papers/pre_elmsley.pdf",
+        "capability": "推导单牌最短内外洗操作，可作为双目标退化到单目标的参考。"
+      },
+      {
+        "name": "Cornell 数学教学",
+        "url": "https://pi.math.cornell.edu/~numb3rs/spulido/Numb3rs_season5/Numb3rs_519.html",
+        "capability": "以四张和五十二张牌设计恢复原序的活动，引入周期与实体演示。"
+      }
+    ]
+  },
+  {
+    "name": "镜前潮盘",
+    "slug": "mirror-carousel",
+    "category": "视觉与交互作品",
+    "purpose": "把原创潮池生物的几个运动周期刻成一组镜前幻盘，浏览者选择相位观看同一段动作的不同组合。",
+    "action": "选动作脚本、扇区和相位，导出后逐帧查看快门读出的循环，比较镜像与旋向；可把同一设计打印成盘。",
+    "mechanism": "将动画的离散姿态按角度反向摆正，沿外缘排等距狭缝，再按镜面反射、选定视窗和盘的旋转采样，生成由实际盘面读取的逐帧预览。",
+    "io": "原创动画参数、帧数和相位 → SVG 印盘，逐帧图/动画、接触表和可重放配置。",
+    "diff": "moire-folio 叠加相位场；lenticular-proof 交错多视角列；slit-orchestra 由狭缝影像读声。本案创作并重新采样一张旋转镜面幻盘来产生周期动画。",
+    "hard": [
+      "镜像与旋向的组合会倒播；以有方向的非对称角色校正。",
+      "离散步序须在周期接缝连续；打印纸样、狭缝与采样的帧相位一致。"
+    ],
+    "uncertainty": "只有数字模拟时不能确认真实反射亮度、惯性和纸盘强度。",
+    "verify": [
+      "将导出的盘面重读，核对示踪点经过的帧序与镜面对称测试。",
+      "对不同相位和扇区导出两份原创动作，检查回环与步进；报告验证过的数字/实体范围。"
+    ],
+    "requirements": "Python、矢量图、栅格渲染器和可选 GIF 编码器；纸盘实体需打印和镜面。",
+    "value": "表达价值；把潮池里的张合、觅食和漂动编成可重复阅读的动态版画。",
+    "refs": [
+      {
+        "name": "George Eastman Museum",
+        "url": "https://www.eastman.org/sites/default/files/2020_ActivityKit_Phenakistoscope.pdf",
+        "capability": "逐帧绘在狭缝间并对镜旋转，活动说明明确实体观察路径。"
+      },
+      {
+        "name": "Cooper Hewitt Optical Amusements",
+        "url": "https://www.cooperhewitt.org/2017/07/28/optical-amusements/",
+        "capability": "实物展示图像数匹配狭缝数的循环动画组织。"
+      },
+      {
+        "name": "Museums Victoria collection",
+        "url": "https://collections.museumsvictoria.com.au/items/376261",
+        "capability": "有可换的双面图盘，介绍不同运动情景与等距狭缝/镜面读盘。"
+      }
+    ]
+  }
+]

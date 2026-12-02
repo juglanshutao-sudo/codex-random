@@ -1,0 +1,41 @@
+{
+  "name": "控制笼细分台",
+  "slug": "quad-stencil",
+  "category": "G",
+  "purpose": "几何工具作者查看低面数控制笼在开边、角点和非常规顶点附近怎样收圆，导出细分后的可编辑网格。",
+  "action": "加载多边形 OBJ，指定有限细分层数及边界角点策略，导出四边面网格，查询选中顶点由哪些原始控制顶点贡献。",
+  "mechanism": "按面点、共享边点和顶点一环计算 Catmull–Clark 模板，每条原有面角生成一个四边形。逐层累计稀疏仿射权重，可用同一组权重重放修改过的控制坐标。",
+  "io": "有一致绕序的流形多边形 OBJ、细分层数、边界策略 → 可重读 OBJ、原控制点权重表及控制笼与细分面的并列预览。",
+  "diff": "历史 hemisphere-topology--60acf055--p16 和 mesh-hem--68f0cdf3--p09 检查定向性、非流形与边界。这个内核实际生成几何体和控制点依赖权重；输入同一开口多边形时，角点策略可输出不同坐标。同期登记检索了 Catmull、曲面细分、细分曲面及 subdivision。",
+  "hard": [
+    "相邻面共享同一个边点，输入任意边数的面和非常规价数时仍须维持四边面绕序。",
+    "跨多层合并稀疏权重，并对开边角点选择插值或平滑，且所有权重之和保持为 1。"
+  ],
+  "uncertainty": "开口控制笼边端的策略可能无意混用；先细分一个单位正方形分别检查首角为 (1/8,1/8) 或 (0,0)。",
+  "verify": "立方体一级应有 26 点、24 四边面，开方片一级为 9 点、4 面。用平移和缩放验证仿射等变，用控制点权重独立还原所有导出坐标，重读 OBJ 校核边邻接；再测多边形和两扇相触的非法顶点。",
+  "requirements": "Python 3 标准库，正方形、立方体、开口五边面和非法顶点 OBJ 样本，离线矢量预览。",
+  "value": "需求与研究，可从同一控制笼得到可编辑几何和能核对的模板。",
+  "demand": "CGAL 的 CAD 示例从粗网格连续生成多层模型。Pixar 的角色建模使用控制笼及边界/角点规则控制轮廓。候选复现从输入笼到可继续编辑的结果网格这一操作，提供独立核对点位的权重。",
+  "refs": [
+    {
+      "title": "CGAL，3D Surface Subdivision Methods",
+      "url": "https://doc.cgal.org/6.1.1/Subdivision_method_3/index.html",
+      "note": "PQQ 的顶点、边、面三类模板和 border_node 单列，边界代码明确给出边中点及 1:6:1 边界顶点加权。"
+    },
+    {
+      "title": "OpenSubdiv，Subdivision Surfaces",
+      "url": "https://opensubdiv.org/docs/subdivision_surfaces.html",
+      "note": "Vertex Boundary Interpolation 区分平滑边界与保留仅邻接一个面的角点，两种策略可用同一个方形开口面检验。"
+    },
+    {
+      "title": "DeRose、Kass、Truong，Subdivision Surfaces in Character Animation",
+      "url": "https://graphics.pixar.com/library/Geri/paper.pdf",
+      "note": "角色控制笼经每个面角生成四边面。图 4 说明常规及非常规价数，图 6 示范给边界和角点分别指定锐度的造型效果。"
+    }
+  ],
+  "slot": "P14",
+  "project_path": "projects/quad-stencil--513aa26c7a--p14",
+  "owner": "/root/p14",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

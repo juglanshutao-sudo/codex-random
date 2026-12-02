@@ -1,0 +1,41 @@
+{
+  "name": "年龄尾数的两种来历",
+  "slug": "cohort-echo",
+  "category": "F",
+  "purpose": "帮助人口统计教学者区分报龄偏好与真实出生队列波动。",
+  "action": "生成或导入两次人口年龄表，调整两个普查日的间距、特定出生队列规模及按五取整的比例，检查峰值是沿年龄还是出生年移动。",
+  "mechanism": "在固定年龄窗比较普查的 Whipple 指数，另按年龄/出生年两种坐标追踪相对于局部平滑基线的逐岁残差；模拟端逐人或按整数计数应用报龄转移，保留已知真实年龄结构。",
+  "io": "单岁计数、普查年、队列冲击与末位偏好→年龄和队列残差双表、Whipple 指数、歧义标志与相同单截面反例。",
+  "diff": "邻近 phase-walk--5abd1a--p01（登记 20261201-5abd1a/P01）研究周期样带抽样相位；这里两张独立日期标记的普查表按出生年重对齐，用真实队列位移与报告尾数锁定的差别审视指标。历史索引及登记无命中 Whipple、年龄堆积、age heaping。",
+  "hard": [
+    "移动到出生年坐标时取共有年龄窗并记录边界流入流出，区分结构峰值与裁窗。",
+    "构造第一期逐岁计数完全相同、第二期不同的两套生成过程，使区分依据可以重算。"
+  ],
+  "uncertainty": "间隔为五年时，两种机制的峰可同时落在 0/5，若年龄资料存在迁移、死亡变化或样本噪声，解释还会混合。",
+  "verify": "用 23–62 岁每龄相同人数验 Whipple=100；全数落 0/5 验 500。构造相同第一截面的人为堆积和天然出生队列峰，分别取间隔 1 年、5 年；输出每组错判、未分开病例和模拟真值，重复计数复核。",
+  "requirements": "Python 3 标准库，采用合成完整分布和可选双期汇总 CSV。无个人记录。",
+  "value": "读懂人口年鉴质量指标，定位需要寻找第二次普查或年龄来源的情形。",
+  "refs": [
+    {
+      "name": "UNSD 人口年鉴表 3a 说明",
+      "url": "https://unstats.un.org/unsd/demographic/products/dyb/dyb2016/notes/notes03a.pdf",
+      "capability": "给出 23–62 岁窗口、0/5 尾数分子与五分之一分母。"
+    },
+    {
+      "name": "IUSSP 人口资料总体评估",
+      "url": "https://demographicestimation.iussp.org/content/general-assessment-age-and-sex-data",
+      "capability": "结合单岁分布和历次普查检查资料，解释年龄结构可能来自真实人口变化或报告质量。"
+    },
+    {
+      "name": "popstudy Myers",
+      "url": "https://search.r-project.org/CRAN/refmans/popstudy/html/Myers.html",
+      "capability": "展示按十个末位分别识别偏好与回避的补充观察。"
+    }
+  ],
+  "hypothesis": "在封闭、无死亡的两类生成总体中，可以得到相同单截面和 Whipple；相隔一年时，年龄与队列对齐下的残差差异能分开预置的两例。明示五年间隔或低信噪比下的错误及不可判定。",
+  "slot": "P01",
+  "project_path": "projects/cohort-echo--513aa26c7a--p01",
+  "owner": "/root/p01",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": true
+}

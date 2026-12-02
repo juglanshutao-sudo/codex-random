@@ -1,0 +1,49 @@
+{
+  "name": "引文经纬",
+  "slug": "quote-weft",
+  "category": "创作工具",
+  "purpose": "给英文纸面谜题编者制作小型双离合字谜，避免反复手对字母和题号。",
+  "action": "编者输入原创引文、署名关键词、候选答案/提示，锁住几题，再查完整余题；导出空白题纸、谜底和编号键。",
+  "mechanism": "把引文字母做多重集，按题首字母限制，每槽从候选库选一个不同答案；记忆化回溯让全部答案的字母精确耗尽原文。以出现位置构造答案格与引文格的一一映射，保留标点间距。",
+  "io": "英文短引文、首字母串、原创答案与释义、锁定槽 → 可重开稿件、编号字谜题纸与谜底、库存/矛盾报告。",
+  "diff": "lacuna-folio 删去底本词块以制诗，mirror-verse 逆读词素，ink-census 在字模数量约束下接订单。此处把完整底本打散成答案并双向编号，另外满足竖向署名。",
+  "hard": [
+    "重复字母须逐实例分配，使任一格号只出现一次；答案词的重用与重复字母不同。",
+    "在确定词库内区分确无解和达到搜索预算，锁词改动后不能沿用失效的编号。"
+  ],
+  "uncertainty": "原创词库太小容易无解；交付至少两份编辑过的可重开小谜和一个可手算无解例，清楚说明词库边界。",
+  "verify": [
+    "把每份题纸答案逐格映回，核对引文、标点、首字母、题号双射和版本锁；从引文反填也要一致。",
+    "小词库逐组合穷举匹配解数；无解例给实际短缺或耗尽状态，预算到期单独标示。"
+  ],
+  "requirements": "Python 标准库、原创英文例句及带释义词库、可印 SVG。",
+  "value": "创作需求；编者保留选词与写提示的决定，修改后立即核对库存并生成可盲试的题纸。",
+  "refs": [
+    {
+      "name": "JGames Creator",
+      "url": "https://www.jgames.com/crostics/creator.html",
+      "capability": "显示引文剩余字母，支持给余下槽尝试填充及手动写提示。"
+    },
+    {
+      "name": "NYT acrostic constructors",
+      "url": "https://nytacrostics.com/about-us/",
+      "capability": "制谜者自述从引文筛选、结构化答案表到提示起草、回改和测试的流程。"
+    },
+    {
+      "name": "Sue Gleason 制作指南",
+      "url": "https://www.doublecrostic.com/guidelines.html",
+      "capability": "建议短引文入门、先固定长答案并优先消耗过量字母。"
+    }
+  ],
+  "demand": {
+    "url": "https://nytacrostics.com/about-us/",
+    "evidence": "专业作者说明拟词表须满足格式和引文字母条件，写提示还可能引起答案表返工。",
+    "improvement": "锁定仍满意的题后，能重新寻找余词并重算编号，改稿可由双向回读核实。",
+    "accessed": "2026-12-02"
+  },
+  "slot": "P11",
+  "project_path": "projects/quote-weft--513aa26c7a--p11",
+  "owner": "/root/p11",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

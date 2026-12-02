@@ -1,0 +1,49 @@
+{
+  "name": "十二音双签",
+  "slug": "aggregate-duet",
+  "category": "创作工具",
+  "purpose": "让作曲学生把音列及互补配置写成两段可听、可修改的十二音二重奏。",
+  "action": "录入自创的十二音序列，为乐段指定上声部形态、两条节奏及音域；列出可配下声部，锁一个版本试听，再改节奏导出。",
+  "mechanism": "枚举 P/I/R/RI 的移调形态；配对要求前六与前六、后六与后六都覆盖十二个音级，并保持各声部音序。按每个乐句边界同步、声部音域和相邻音跳距选八度；两声部从同一事件表并行写入 MIDI。",
+  "io": "音列、乐段配置及节奏 → 可回读乐稿、互补证书、两通道 MIDI 与可试听 WAV。",
+  "diff": "bell-orbit 按三和弦与旋律的相对位置选音；retrograde-room 做逆序延迟；braille-musicbox 承诺调性四部配写。此案以六音集合交并和指定的串行音序筛选声部配对。",
+  "hard": [
+    "确定 RI 的索引约定，处理产生相同音序的对称形态。",
+    "使两套节奏在各六音边界同步，单独处理时值与实际音区，在导出数据中再次复核聚合。"
+  ],
+  "uncertainty": "互补对可能只有另一半逆行形成的平凡版本；显式区分非平凡配对，展示能产生对比的原创音列。",
+  "verify": [
+    "独立集合枚举核对每个配对的两个聚合；验证音列缺号/重号、窄音域等诊断。",
+    "重新解析 MIDI，检查每个声部音高顺序、六音分界及原例联奏，再比较两份改稿的实际不同。"
+  ],
+  "requirements": "Python 3 和本地 MIDI/WAV 写出；使用原创乐段，不引入外部录音。",
+  "value": "创作及教学。改善可观察为同一原稿可快速试两个保留聚合的配法并回读音级。",
+  "refs": [
+    {
+      "name": "music21.serial",
+      "url": "https://music21.org/music21docs/moduleReference/moduleSerial.html",
+      "capability": "用已知行变换对示范 areCombinatorial，可校准命名与配对。"
+    },
+    {
+      "name": "Open Music Theory",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/composing-with-twelve-tones/",
+      "capability": "用主体及六音互补的对题示范如何防止半周期内重用音级。"
+    },
+    {
+      "name": "UH 十二音练习册",
+      "url": "https://www.uh.edu/~tkoozin/Workbook_part_4.pdf#page=58",
+      "capability": "要求先分析一条全组合音列，再为钢琴或班级乐器创作短曲。"
+    }
+  ],
+  "demand": {
+    "url": "https://www.uh.edu/~tkoozin/Workbook_part_4.pdf#page=58",
+    "evidence": "原始教学练习要求学生从音列组合性质的分析进入手写短曲创作。",
+    "improvement": "学生可保存配法并回听对照，又能核对实际音符集合；节省多少时间尚需用户试用。",
+    "accessed": "2026-12-02"
+  },
+  "slot": "P10",
+  "project_path": "projects/aggregate-duet--513aa26c7a--p10",
+  "owner": "/root/p10",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

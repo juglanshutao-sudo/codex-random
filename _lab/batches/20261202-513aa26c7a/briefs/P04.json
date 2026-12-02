@@ -1,0 +1,41 @@
+{
+  "name": "检偏角度台",
+  "slug": "analyzer-aperture",
+  "category": "F",
+  "purpose": "帮助光学实验课为固定次数的线偏振强度读数选取检偏角度，并判断仪器何时难以恢复方向。",
+  "action": "安排四次曝光的检偏角，选择真实偏振度、方位和强度噪声，将均匀角与狭角聚簇在相同噪声复本比较。",
+  "mechanism": "由 I(θ)=(S0+S1 cos2θ+S2 sin2θ)/2 生成强度，以设计矩阵恢复 S0–S2；把矩阵秩、S1/S2 解析协方差与配对蒙特卡洛重建误差对应，方位误差按 180° 周期计算。",
+  "io": "曝光角列表、S0、线偏振度/方位与读出噪声 → 强度样本、秩和不确定度、参数与轴向误差统计及不可识别标志。",
+  "diff": "polar-room 是可编辑薄膜拼贴的光学正向仿真；本题用给定测光读数反演线性 Stokes 分量，检验测量角对误差传播的作用。登记 20261201-891262b57f/P04 residual-ledger 研究求解器残差重启，与测量设计不同。",
+  "hard": [
+    "方向 0° 与 180° 等价，弱偏振时方位不可识别；必须给出低信号提示且保留线性分量误差。",
+    "区分秩亏和病态满秩，验证理论方差条件与模拟读出噪声假设一致。"
+  ],
+  "uncertainty": "固定读出高斯噪声时的优劣可能随曝光依赖的方差改写；这里限定理想线偏振器，S3 无法由该组读数识别。",
+  "verify": "用无噪声 0/45/90/135° 四角差分闭式对照；全同角输入返回秩亏；比较 [0,45,90,135] 与 [0,5,10,15] 在相同真值多种方位下的平均 S1/S2 方差及模拟标准误，另验零偏振和 179° 回绕。",
+  "requirements": "Python 3；NumPy 可用 SVD，或用标准库三列 QR 加独立闭式对照；模拟测光即可运行。",
+  "value": "实验课在采购或采集前能判断角度覆盖不足会放大多少误差，并从四次强度读数独立复算。",
+  "refs": [
+    {
+      "name": "polanalyser",
+      "url": "https://github.com/elerac/polanalyser",
+      "capability": "给出四方向原始偏振通道、Stokes 恢复和线偏振度/方向计算。"
+    },
+    {
+      "name": "pypolar Mueller examples",
+      "url": "https://pypolar.readthedocs.io/en/latest/06-Mueller-Matrices.html",
+      "capability": "给出不同角度理想线偏振器的 Mueller 矩阵，可独立核查测量算子。"
+    },
+    {
+      "name": "NumPy lstsq",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html",
+      "capability": "返回最小二乘解、秩与奇异值，作为病态和秩亏诊断参照。"
+    }
+  ],
+  "hypothesis": "相同四次曝光、独立同方差读出噪声下，均匀角方案的 S1/S2 重建均方误差低于 0–15° 聚簇方案。用解析协方差和共同噪声试验双重核验；不把零偏振的角度误差作为结论。",
+  "slot": "P04",
+  "project_path": "projects/analyzer-aperture--513aa26c7a--p04",
+  "owner": "/root/p04",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": true
+}

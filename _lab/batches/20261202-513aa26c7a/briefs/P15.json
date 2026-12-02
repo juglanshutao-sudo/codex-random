@@ -1,0 +1,41 @@
+{
+  "name": "逐列会合 · 多表联接执行器",
+  "slug": "prefix-loom-join",
+  "category": "G",
+  "purpose": "查询引擎学习者用同一组整数关系枚举环形图案，比较列顺序与偏斜数据怎样改变候选键的访问工作。",
+  "action": "加载带列名的表，指定全局变量顺序，在三角形或其他多关系查询中观察每层哪些候选键可共同延伸；导出结果并切换变量顺序比较。",
+  "mechanism": "按全局列序为每个输入关系建立有序前缀树。逐变量对包含该变量的关系的当前子节点执行 leapfrog seek 求交，匹配后下降，回溯时复位各自游标。",
+  "io": "整数集关系、自然联接变量顺序 → 有序结果行、逐层开树与 seek 次数、命中前缀及可对照的二元联接中间行数。",
+  "diff": "历史 bag-ledger--fd6--p16 解释多重集关系代数的行重数，delta-choir--3eeb--p13 传播带符号的增量。本候选执行静态集合的多元查询，核心是跨表按共同列域逐层求交，能展示倾斜输入上过早物化中间表的成本。同期登记检索了 triejoin、leapfrog、worst-case optimal 和最坏情况最优。",
+  "hard": [
+    "不同谓词漏掉若干全局变量时，下降和回溯只能移动相应层级的游标。",
+    "重复输入行、空输入、非相连关系与高度偏斜键必须保持集合语义，计数器还须明确包含哪些索引或访问工作。"
+  ],
+  "uncertainty": "在小规模输入上索引构造可能占主导；将建索引与枚举的操作数或时间单列，只说明已测工作量。",
+  "verify": "SQLite 用整数非空列及 SELECT DISTINCT 对拍，交叉比较所有合法变量序；预设 R={(i,0)},S={(0,j)},T={(i,i)}，前两表形成 n² 个中间二元组合而完整联接正好 n 行。加空表、重复行及笛卡尔积。",
+  "requirements": "Python 3 标准库含 sqlite3、整数关系样例及固定种子的稀疏与偏斜图。",
+  "value": "研究，实际执行关系查询，记录每个变量位置的代价。",
+  "demand": "研究型。EmptyHeaded 把图模式的三角形匹配写作三表查询，并考察倾斜邻接集合的求交成本；它为本候选提供输入形态与观测指标。",
+  "refs": [
+    {
+      "title": "Todd Veldhuizen，Leapfrog Triejoin",
+      "url": "https://openproceedings.org/2014/conf/icdt/Veldhuizen14.pdf",
+      "note": "第 3 节的有序迭代器给出 seek、next 和求交过程，树层则另有 open/up，用于按变量枚举自然联接。"
+    },
+    {
+      "title": "Aberger 等，EmptyHeaded",
+      "url": "https://ppl.stanford.edu/papers/emptyheaded.pdf",
+      "note": "以三角查询说明偏斜图数据中的集合交集、前缀树和变量循环，说明为什么应记录访问规模。"
+    },
+    {
+      "title": "SQLite，SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "note": "SELECT 的 FROM/USING/NATURAL 规则按共同列过滤笛卡尔积，DISTINCT 删除重复行，为整数集合关系提供独立核验入口。"
+    }
+  ],
+  "slot": "P15",
+  "project_path": "projects/prefix-loom-join--513aa26c7a--p15",
+  "owner": "/root/p15",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}
