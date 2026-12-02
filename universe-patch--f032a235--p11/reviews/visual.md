@@ -9,3 +9,11 @@
 | “Allocation blocked”准确列出 U3、512、H3、303，并要求编辑固定记录。弹框里的操作是 × 或 Cancel。 | 明白原因后仍需关窗并自行找回相应记录。 | 提供“查看 H3 / 303”并定位到冲突记录，或关闭时把焦点返回冲突行。 |
 
 桌面地址图、选中格详情和右侧登记行的对照清楚。预览在同一行给出宇宙、编号、旧状态和新地址并明确变更条数。保留段有斜线纹理，跨地址长段容易辨认。
+
+## 独立功能核对
+
+2026-12-01 19:03 UTC，任务 `/root/visual`，SHA `bd72fc64d2c950e8edc4bb429fb1451a7e247e9f`。在仓库运行 `git archive bd72fc64 universe-patch--f032a235--p11`，解至 `/tmp/visual-f032-P11`。Linux、Node 24.22.3、Python 3.12.14、Chromium 156.0.8078.79、PyMuPDF。核查 core.js 的闭区间、分配和 CSV，app.js 的增改、阻塞、交接与打印状态。
+
+归档实跑 `node tests/spike.cjs`、`node tests/core.cjs`，边界 512、固定交叠及首适应反例均通过，400 个确定性工程中 350 个完整分配、50 个原子阻塞。`python3 tests/browser.py --out /tmp/visual-f032-P11/generated` 以 Chromium 实际完成编辑、跨宇宙分配/撤回、保存、文件重开、纠正冲突及生成 CSV/PDF。独立脚本 `python handoff-check.py <归档项目> /tmp/visual-f032-P11/generated` 从 JSON 重建闭区间，逐字段核 CSV、逐行核 PDF，结果是 10 条记录、176 个互不重叠的宇宙/地址对、1 页 A4。
+
+**合法位置字段会撑破手机登记表并侵入地址栏（中）。** 在 390×844 视口编辑灯号 101，位置设为 `LX1_UPSTAGE_RIGHT_` 重复 5 次（90 个字符，小于 160），点击 Save record。脚本测得页面 scrollWidth 从 390 变为 755，行中文字右边界为 x=755。同一行模型有换行保护，位置行的 `.regline small` 没有，影响核读地址及整个页面的横向稳定性。请对现场标识添加安全换行，并核长 ID、位置、项目名。复验同输入后仍应为 390，末列地址无覆盖、完整可见；另核交接区能定位非当前宇宙的待办，手机有触控可用的精确地址方式。

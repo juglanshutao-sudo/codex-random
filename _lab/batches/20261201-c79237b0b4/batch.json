@@ -1,0 +1,211 @@
+{
+  "batch_id": "20261201-c79237b0b4",
+  "coordination_branch": "lab/coordination",
+  "claim_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "replacement_commit": "4cb85c056aa817561d1615bce66f478420a69007",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261201-c79237b0b4-P01",
+      "path": "raking-bench--c792--p01",
+      "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+      "owner": "/root/p01",
+      "reviewers": [
+        "/root/p02",
+        "/root/p04",
+        "/root/p06"
+      ],
+      "research": true,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261201-c79237b0b4-P02",
+      "path": "phase-ballot--c792--p02",
+      "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+      "owner": "/root/p02",
+      "reviewers": [
+        "/root/p04",
+        "/root/p01",
+        "/root/p06"
+      ],
+      "research": true,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261201-c79237b0b4-P03",
+      "path": "urn-coupling--c792--p03",
+      "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+      "owner": "/root/p03",
+      "reviewers": [
+        "/root/p02",
+        "/root/p01",
+        "/root/p06"
+      ],
+      "research": true,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261201-c79237b0b4-P04",
+      "path": "turnstile-bench--c792--p04",
+      "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+      "owner": "/root/p04",
+      "reviewers": [
+        "/root/p02",
+        "/root/p01",
+        "/root/p06"
+      ],
+      "research": true,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261201-c79237b0b4-P05",
+      "path": "yarn-grade--c792--p05",
+      "source_revision": "e37df8ce9e70e75a1edb12a2448fac1c605e60a4",
+      "owner": "/root/p05",
+      "reviewers": [
+        "/root/p04"
+      ],
+      "research": false,
+      "demand_evidence": "docs/research.md"
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261201-c79237b0b4-P06",
+      "path": "citation-hop--c792--p06",
+      "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+      "owner": "/root/p06",
+      "reviewers": [
+        "/root/p02"
+      ],
+      "research": false,
+      "demand_evidence": "REFERENCES.md"
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261201-c79237b0b4-P07",
+      "path": "control-splits--c792--p07",
+      "source_revision": "8d93c085bde31977d5b487c5bd81fb4a3e85e8d0",
+      "owner": "/root/p07",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand_evidence": "docs/research.md"
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261201-c79237b0b4-P08",
+      "path": "range-reel--c792--p08",
+      "source_revision": "8d93c085bde31977d5b487c5bd81fb4a3e85e8d0",
+      "owner": "/root/p08",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand_evidence": "evidence/RESEARCH.md"
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261201-c79237b0b4-P09",
+      "path": "icehouse-draft--c792--p09",
+      "source_revision": "f4c12b22e558292718f40acb6f7521f2e9a330ba",
+      "owner": "/root/p09",
+      "reviewers": [
+        "/root",
+        "/root/exhibit_review"
+      ],
+      "research": false,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261201-c79237b0b4-P10",
+      "path": "sundial-choir--c792--p10",
+      "source_revision": "dc7a221c11c5756df7629e99e2caae49d804e622",
+      "owner": "/root/p10",
+      "reviewers": [
+        "/root"
+      ],
+      "research": false,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261201-c79237b0b4-P11",
+      "path": "knot-margin--c792--p11",
+      "source_revision": "f4c12b22e558292718f40acb6f7521f2e9a330ba",
+      "owner": "/root/p11",
+      "reviewers": [
+        "/root",
+        "/root/exhibit_review"
+      ],
+      "research": false,
+      "demand_evidence": "evidence/design.md"
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261201-c79237b0b4-P12",
+      "path": "lineage-type--c792--p12",
+      "source_revision": "677c95a162bae8c6c6d478bdfe12059bcd42d9fd",
+      "owner": "/root/p12",
+      "reviewers": [
+        "/root",
+        "/root/p13"
+      ],
+      "research": false,
+      "demand_evidence": "RESEARCH.md"
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261201-c79237b0b4-P13",
+      "path": "vessel-divvy--c792--p13",
+      "source_revision": "677c95a162bae8c6c6d478bdfe12059bcd42d9fd",
+      "owner": "/root/p13",
+      "reviewers": [
+        "/root/p14"
+      ],
+      "research": false,
+      "demand_evidence": "RESEARCH.md"
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261201-c79237b0b4-P14",
+      "path": "reed-lattice--c792--p14",
+      "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+      "owner": "/root/p14",
+      "reviewers": [
+        "/root/field_review"
+      ],
+      "research": false,
+      "demand_evidence": "README.md"
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261201-c79237b0b4-P15",
+      "path": "cairn-pass--c792--p15",
+      "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+      "owner": "/root/p15",
+      "reviewers": [
+        "/root/field_review"
+      ],
+      "research": false,
+      "demand_evidence": null
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261201-c79237b0b4-P16",
+      "path": "lens-contact--c792--p16",
+      "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+      "owner": "/root/p16",
+      "reviewers": [
+        "/root/field_review"
+      ],
+      "research": false,
+      "demand_evidence": "RESEARCH.md"
+    }
+  ]
+}

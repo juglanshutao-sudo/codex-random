@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P06",
+  "slot": "P06",
+  "title": "纸上沟通路径 · Board Route",
+  "category": "C",
+  "path": "board-route--f032a235--p06",
+  "purpose": "沟通板使用者制作离线备用沟通册",
+  "core_mechanism": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
+  "inputs_outputs": "Open Board 包 → 纸页、词汇索引和按键路径",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+  },
+  "owner": "/root/p06",
+  "review": "reviews/README.md",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": false
+}

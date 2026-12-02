@@ -81,6 +81,12 @@ class LogTests(unittest.TestCase):
                 path.write_text('\n'.join([*lines[:3], *[lines[3]] * 45, lines[-1]]) + '\n')
                 paths.append(path)
             result = rl.audit(paths, 3)
+            self.assertEqual({f.status for f in result[3].values()}, {'ambiguous'})
+            self.assertTrue(all(len(f.peers) == 45 and not f.optional for f in result[3].values()))
+            for path in paths:
+                lines = path.read_text().splitlines()
+                path.write_text('\n'.join([*lines[:3], *[lines[3]] * 501, lines[-1]]) + '\n')
+            result = rl.audit(paths, 3)
             self.assertEqual({f.status for f in result[3].values()}, {'manual-cluster'})
 
 

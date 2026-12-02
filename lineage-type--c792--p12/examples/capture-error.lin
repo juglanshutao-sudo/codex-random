@@ -1,0 +1,4 @@
+# The two names denote the same unknown argument.
+fun input ->
+  let alias = input in
+  (succ alias, not alias)

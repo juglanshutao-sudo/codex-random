@@ -1,0 +1,32 @@
+$ python3 -B citation_hop.py samples/manuscript.json samples/library.json samples/recovered.json --format csljson
+[
+  {"id": "transect-2018", "type": "article-journal", "author": [{"family": "Tern", "given": "I."}], "title": "Transect intervals in tidal flats", "issued": {"date-parts": [[2018]]}, "container-title": "Field Notes in Coastal Surveys"},
+  {"id": "field-protocol", "type": "report", "author": [{"literal": "Field Station"}], "title": "Standard beach survey protocol", "issued": {"date-parts": [[2022]]}},
+  {"id": "harbor-2024", "type": "report", "author": [{"literal": "Harbor Survey Group"}], "title": "County marker coordinates", "issued": {"date-parts": [[2024]]}}
+]
+exit 0
+
+$ python3 -B citation_hop.py samples/manuscript.json evidence/submission.json --strict-unused
+5 citation occurrences | 3 distinct bibliography IDs | 0 missing | 0 duplicate | 0 unused
+exit 0
+
+$ python3 -B -m unittest discover -s tests -v
+test_cli_exit_and_no_clobber (test_audit.ManuscriptTest.test_cli_exit_and_no_clobber) ... ok
+test_fresh_pandoc_ast (test_audit.ManuscriptTest.test_fresh_pandoc_ast) ... ok
+test_integer_ids_case_and_invalid_values (test_audit.ManuscriptTest.test_integer_ids_case_and_invalid_values) ... ok
+test_invalid_input_outputs_nothing (test_audit.ManuscriptTest.test_invalid_input_outputs_nothing) ... ok
+test_malformed_document_rejected (test_audit.ManuscriptTest.test_malformed_document_rejected) ... ok
+test_metadata_key_escaping_and_occurrences_inside_affixes (test_audit.ManuscriptTest.test_metadata_key_escaping_and_occurrences_inside_affixes) ... ok
+test_metastr_and_code_do_not_activate_wildcard (test_audit.ManuscriptTest.test_metastr_and_code_do_not_activate_wildcard) ... ok
+test_physical_library_counted_once (test_audit.ManuscriptTest.test_physical_library_counted_once) ... ok
+test_sample_occurrences_and_definitions_resolve (test_audit.ManuscriptTest.test_sample_occurrences_and_definitions_resolve) ... ok
+test_wildcard_scoped_to_nocite_and_still_checks_explicit_keys (test_audit.ManuscriptTest.test_wildcard_scoped_to_nocite_and_still_checks_explicit_keys) ... ok
+test_export_matches_rendered_bibliography (test_export.ExportTest.test_export_matches_rendered_bibliography) ... ok
+test_full_records_in_source_order_and_exact_numbers (test_export.ExportTest.test_full_records_in_source_order_and_exact_numbers) ... ok
+test_no_partial_export_when_ambiguous_and_strict_unused (test_export.ExportTest.test_no_partial_export_when_ambiguous_and_strict_unused) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.074s
+
+OK
+exit 0

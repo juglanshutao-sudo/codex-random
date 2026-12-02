@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edeadf"><title>影席棋 · Shadow Quorum</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><div class="shell">
+<header class="mast">
+  <div class="wordmark"><div class="emblem" aria-hidden="true"><i></i><i></i><i></i></div><div><span class="en">Shadow Quorum</span><h1>影席棋</h1></div></div>
+  <nav aria-label="对局工具"><button id="rules" type="button">棋规</button><button id="new" type="button">新对局</button></nav>
+</header>
+<main>
+  <section class="play" aria-label="落子棋台">
+    <header class="board-head"><div><span class="kicker">THE BOARD</span><h2>双庭棋盘</h2></div><button id="lines" type="button" aria-pressed="true">显示视线</button></header>
+    <div class="slate">
+      <div class="letters" aria-hidden="true"></div><div class="numbers" aria-hidden="true"></div>
+      <div class="field"><div id="board" aria-label="棋盘，方向键移动，回车选格"></div><svg id="beams" aria-hidden="true" viewBox="0 0 700 700"></svg></div>
+    </div>
+    <div class="legend"><span><i class="legend-red"></i>朱席</span><span><i class="legend-blue"></i>青席</span><span><i class="legend-wall"></i>石墙</span><span><i class="legend-line"></i>可见选票</span></div>
+  </section>
+  <aside aria-label="对局与审计">
+    <section class="turn-panel"><div class="spread"><span class="kicker">TO MOVE</span><span id="mode"></span></div><div class="turn-title"><i id="turn-mark"></i><h2 id="turn"></h2></div><p id="hint"></p><div id="preview"></div><button id="place" class="primary" disabled>请先选择空格</button><div id="progress"></div></section>
+    <section class="ledger"><div class="spread"><h2>领地计分</h2><span id="neutral"></span></div><div class="scores"><div><span class="sname red">▲ 朱席</span><b id="red-score"></b></div><div class="versus">／</div><div><span class="sname blue">● 青席</span><b id="blue-score"></b></div></div><div class="scorebar" aria-hidden="true"><i></i><i></i><i></i></div><details id="audit"><summary>逐区验票</summary><div id="zones"></div><p class="minor">点选一行标出整区。点空格可查该格收到的两方票数。</p></details></section>
+    <section class="record"><div class="spread"><h2>棋谱</h2><button id="undo" type="button" class="text-button">悔棋</button></div><div class="timeline"><button id="prev" type="button" aria-label="上一手">‹</button><span id="time"></span><button id="next" type="button" aria-label="下一手">›</button></div><button id="live" type="button" hidden>回到最新局面</button></section>
+  </aside>
+</main><p id="storage" role="status" hidden></p><span id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></span>
+</div>
+<dialog id="rules-dialog"><div class="modal-head"><div><span class="kicker">RULEBOOK</span><h2>棋规</h2></div><button data-close aria-label="关闭棋规">×</button></div>
+<ol class="rule-list"><li><b>双方各落六子</b><p>开局各有一枚驻子，朱在 B2，青在 F6。朱先行，双方轮流在任一空格落一子。新增棋子不能移动或移除。</p></li><li><b>沿直线投票</b><p>每枚棋子向上、下、左、右投射视线，向途经的每个空格各投一票。任一棋子、石墙或盘边都会截断视线。</p></li><li><b>相邻空格并区</b><p>上下左右连通的空格组成一个区，斜角不连通。区域内所有空格的选票相加，多数方得到整个区，每个空格值一分。票数相同（含零票）则双方均得零分。</p></li><li><b>第十二手结算</b><p>所有区域的得分相加，总分较高者胜；同分和棋。中途计分会随落子重新计算。棋子与墙本身都不计分。</p></li></ol>
+<p class="tip">试试在 B4 落子。这里连接左庭的上下两厅，一枚棋子就能把它们分开。</p><button class="primary" data-close>回到棋盘</button></dialog>
+<dialog id="new-dialog"><div class="modal-head"><div><span class="kicker">NEW MATCH</span><h2>开始新对局</h2></div><button data-close aria-label="取消">×</button></div><p>选择青席对手。开局后将替换本机当前棋谱。</p><fieldset><legend>青席对手</legend><label><input type="radio" name="opponent" value="cpu" checked>电脑棋手 <small>推演下一手应对</small></label><label><input type="radio" name="opponent" value="local">同屏玩家 <small>轮流使用此设备</small></label></fieldset><button id="start" class="primary">开局</button></dialog>
+</body></html>

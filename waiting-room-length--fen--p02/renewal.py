@@ -64,11 +64,13 @@ def exact(law, window):
     }
 
 
-def inspect_path(law, window, rng):
-    """Choose the initial covering cycle in equilibrium, then renew up to inspection."""
+def inspect_path(law, window, rng, *, initial="stationary"):
+    """Initialize at equilibrium or an ordinary event, then renew up to inspection."""
+    if initial not in ("ordinary", "stationary"):
+        raise ValueError("initial must be ordinary or stationary")
     tick = rng.randrange(window)
-    length = law.draw(rng, stationary=True)
-    start = -rng.randrange(length)
+    length = law.draw(rng, stationary=(initial == "stationary"))
+    start = -rng.randrange(length) if initial == "stationary" else 0
     while start + length <= tick:
         start += length
         length = law.draw(rng)

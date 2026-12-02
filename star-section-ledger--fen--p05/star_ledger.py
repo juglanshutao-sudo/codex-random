@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+CIF2_MAGIC = re.compile(r"(?:\xef\xbb\xbf)?#\\#CIF_2\.0(?=[ \t\r\n])")
 EOL = re.compile(r"\r\n|\r|\n")
 WHITE = re.compile(r"[ \t\r\n]+")
 WORD = re.compile(r"[^ \t\r\n]+")
@@ -109,7 +110,7 @@ class Document:
             yield Token(role, "bare", value, start, i)
 
     def parse(self):
-        if self.text.startswith("#\\#CIF_2.0"):
+        if CIF2_MAGIC.match(self.text):
             self.warn("unsupported-version", "CIF2 has a different lexical grammar.", 0)
             return self
         for bad in INVALID.finditer(self.text):
@@ -199,6 +200,44 @@ class Document:
                 "valid": not self.diagnostics, "blocks": self.blocks, "diagnostics": self.diagnostics}
 
 
+def extract_column(doc, block_name, tag_name):
+    blocks = [b for b in doc.blocks if b["name"].lower() == block_name.lower()]
+    if len(blocks) != 1:
+        raise ValueError(f"Block {block_name!r} has {len(blocks)} matches; need one.")
+    block = blocks[0]
+    matches = []
+    for item in block["items"]:
+        if item["kind"] == "pair":
+            if item["tag"]["value"].lower() == tag_name.lower():
+                matches.append((item, None))
+        else:
+            for index, column in enumerate(item["columns"]):
+                if column["value"].lower() == tag_name.lower():
+                    matches.append((item, index))
+    if len(matches) != 1:
+        raise ValueError(f"Tag {tag_name!r} in {block_name!r} has {len(matches)} matches; need one.")
+    item, index = matches[0]
+    if index is None:
+        raise ValueError(f"{tag_name} is a scalar. Use --json for the complete block.")
+    entries = []
+
+    def add(row, partial):
+        cell = row[index] if index < len(row) else None
+        record = {"row": len(entries) + 1, "partial_row": partial, "cell": cell}
+        if cell is not None:
+            start, end = cell["bytes"]
+            record["source_text"] = doc.text[start:end]
+        entries.append(record)
+
+    for row in item["rows"]:
+        add(row, False)
+    if item["partial_row"]:
+        add(item["partial_row"], True)
+    return {"schema": "star-section-ledger/column/1", "source_sha256": doc.sha256,
+            "block": block["name"], "tag": item["columns"][index],
+            "entries": entries, "valid": not doc.diagnostics, "diagnostics": doc.diagnostics}
+
+
 def summary(doc):
     for block in doc.blocks:
         print(f"data_{block['name']}")
@@ -219,12 +258,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--json", action="store_true", help="write all values, source spans and diagnostics as JSON")
+    parser.add_argument("--column", nargs=2, metavar=("BLOCK", "TAG"),
+                        help="export one loop column as JSON with original source spellings")
     args = parser.parse_args()
     try:
         doc = Document(args.file.read_bytes()).parse()
     except OSError as error:
         parser.exit(2, f"Input error: {error}\n")
-    if args.json:
+    if args.column:
+        try:
+            result = extract_column(doc, *args.column)
+        except ValueError as error:
+            for issue in doc.diagnostics:
+                print(f"L{issue['at'][0]} C{issue['at'][1]} {issue['code']}: {issue['message']}", file=sys.stderr)
+            parser.exit(2, f"Selection error: {error}\n")
+        print(json.dumps(result, ensure_ascii=True, indent=2))
+    elif args.json:
         print(json.dumps(doc.report(), ensure_ascii=True, indent=2))
     else:
         summary(doc)

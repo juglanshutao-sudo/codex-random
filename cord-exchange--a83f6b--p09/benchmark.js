@@ -1,0 +1,26 @@
+/* Recorded no-callback dispatch. tests/dispatch.cjs independently computes the minimum. */
+const closingBellBenchmark = [
+  {"type": "answer", "call": 1},
+  {"type": "patch", "call": 1, "port": 3},
+  {"type": "ring", "call": 1},
+  {"type": "wait"},
+  {"type": "wait"},
+  {"type": "answer", "call": 0},
+  {"type": "clear", "call": 1},
+  {"type": "patch", "call": 0, "port": 2},
+  {"type": "ring", "call": 0},
+  {"type": "wait"},
+  {"type": "answer", "call": 2},
+  {"type": "patch", "call": 2, "port": 3},
+  {"type": "ring", "call": 2},
+  {"type": "clear", "call": 0},
+  {"type": "answer", "call": 3},
+  {"type": "patch", "call": 3, "port": 0},
+  {"type": "ring", "call": 3},
+  {"type": "wait"},
+  {"type": "wait"},
+  {"type": "wait"},
+  {"type": "clear", "call": 2},
+  {"type": "clear", "call": 3},
+];
+if (typeof module === "object" && module.exports) module.exports = closingBellBenchmark;

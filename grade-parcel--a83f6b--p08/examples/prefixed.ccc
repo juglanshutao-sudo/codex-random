@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<g:ColorCorrectionCollection xmlns:g="urn:ASC:CDL:v1.2" xmlns="urn:production:camera" xmlns:camera="urn:production:camera" xml:lang="en">
+  <g:InputDescription>Test negative in a fixed input color space</g:InputDescription>
+  <g:ColorCorrection id="Q/19-Dusk" camera:id="int-07">
+    <g:Description>Exterior / museum steps</g:Description>
+    <g:SOPNode>
+      <g:Slope>1.10 0.90 1.05</g:Slope>
+      <g:Offset>-0.013 0.021 +0.005</g:Offset>
+      <g:Power>1.07 0.95 1.03</g:Power>
+    </g:SOPNode>
+    <g:SatNode><g:Saturation>0.72</g:Saturation></g:SatNode>
+    <camera:Memo camera:unit="A"><Filter>ND.6</Filter><Free xmlns="">Rain</Free></camera:Memo>
+  </g:ColorCorrection>
+</g:ColorCorrectionCollection>

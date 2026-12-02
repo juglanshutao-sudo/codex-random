@@ -1,0 +1,67 @@
+{
+  "project_id": "20261201-c79237b0b4-P14",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "category": "E",
+  "purpose": "Sequence-model learners",
+  "core_mechanism": "从带词界语料训练分词器，显示多种读法，接受并重放纠正",
+  "main_user_action": "Train segmenter on word-spaced text and inspect ambiguous unspaced strings",
+  "inputs_outputs": "training corpus and unspaced text → ranked splits and score breakdown",
+  "project_path": "reed-lattice--c792--p14",
+  "title": "词界学徒",
+  "status": "研发与独立复验通过",
+  "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P14-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P14/1",
+  "evidence": [
+    "evidence/after.txt",
+    "evidence/alice.model.json",
+    "evidence/ambiguity.txt",
+    "evidence/another.txt",
+    "evidence/before.txt",
+    "evidence/check_queue.py",
+    "evidence/corrected.model.json",
+    "evidence/heldout.json",
+    "evidence/queue-heldout.txt",
+    "evidence/replayed.model.json",
+    "evidence/review-queue.json",
+    "evidence/review-queue.txt",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/v1-validation.txt",
+    "evidence/v2-red.txt",
+    "evidence/v2-sha256.txt",
+    "evidence/v2-validation.txt",
+    "evidence/v3-red.txt",
+    "evidence/v3-sha256.txt",
+    "evidence/v3-validation.txt",
+    "evidence/workshop.model.json"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P14-review.md",
+  "reviewers": [
+    "/root/field_review"
+  ],
+  "version": "V3",
+  "summary": "从带词界语料训练分词器，显示多种读法，接受并重放纠正",
+  "demo": "evidence/heldout.json",
+  "run": "python3 reed.py inspect evidence/workshop.model.json sealamp -k 3",
+  "exploratory": false,
+  "demand_evidence": "README.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
+  ]
+}

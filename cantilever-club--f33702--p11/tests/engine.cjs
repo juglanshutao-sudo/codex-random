@@ -69,3 +69,19 @@ for(let sample=0;sample<2000;sample++){
 }
 console.log(joints+' joints in 2000 arbitrary stacks match both independent endpoint torques');
 console.log('ballast direction, exhausted budget, invalid replay, terminal lock, failed scoring and replay passed');
+const study={v:1,site:0,seed:117,moves:[[0,6,-1],[2,10,1]]};
+let last=E.replay(study);
+const drop=E.contacts(last.blocks);
+assert.equal(drop.at(-1).stable,true);
+assert.equal(drop.at(-1).margin,0);
+assert.equal(drop[3].stable,false);
+assert.equal(drop[3].right*drop[3].mass-drop[3].moment,-8);
+const reversed=E.place(E.replay(study,1),[2,10,-1]);
+assert.equal(reversed.status,'playing');
+assert.equal(E.points(E.replay({v:1,site:0,seed:117,moves:demos[0]})),78);
+const csv=E.forceCSV(study).trim().split('\n');
+assert.equal(csv.length,10);
+const columns=csv[0].split(',');
+const observed=Object.fromEntries(csv.at(-2).split(',').map((value,i)=>[columns[i],value]));
+assert.equal(observed.joint,'J3');assert.equal(observed.right_torque_kg_cm,'-8');assert.equal(observed.status,'tipped');assert.equal(observed.joint_stable,'false');
+console.log('counterfactual flip rescues J3 while J4 is neutral; original nine contact rows and 78-point winning score verified');

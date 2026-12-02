@@ -1,0 +1,8 @@
+# P11 visual review · blind observations by /root/p09
+
+Before seeing source, project documents or rationale I used view_image to open desktop.png, mobile.png and tipped.png under P11/evidence. The experience I was asked to assess is selecting and ballasting pieces, reading the at-risk support, and playing on mouse and touch.
+
+- The harbour illustration serves as the measuring surface. The contrasting target line, axis, ghost footprint and large reach/mark/lifts counters make the spatial goal intelligible on both layouts. Selecting Girder, moving the offset and setting ballast direction read as separate steps. On the 390 px layout, controls remain beside their labels and the primary action is prominent.
+- Reading which interface will fail takes an extra lookup. A tiny triangle appears below the stack, while the inspection area names QUAY/J1/J2/J3; the picture has no obvious joint identifiers. On the phone these indicators and axis numbers are very small. The stable-state phrase “22 cm tip” can sound like a warning that the beam will tip; identifying this as projected reach would reduce ambiguity.
+- In the tipped screenshot the log explicitly says joint 3, and the slope is visible. A green “Run complete” plus green-tinted verdict does not distinguish the tipping failure until the reader reaches the words. Consider linking the verdict directly to the failed joint and giving the corresponding contact a visible marker. The header's field-guide icon renders as a hollow rectangle on both screenshots; verify the intended glyph.
+- These are visual observations from the supplied captures only. Interaction, touch target measurements and persistence remain for frozen-source testing.

@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACE = json.loads((ROOT / "evidence/v0-traces.json").read_text())["perfect"]
 URL = "http://127.0.0.1:39109/"
 
-def operate(page, shift, tap=False):
+def operate(page, shift, tap=False, actions=None):
     page.locator("#shift").select_option(str(shift))
     def press(loc):
         loc.tap() if tap else loc.click()
     completed, results = 0, []
-    for a in TRACE[shift]["actions"]:
+    for a in (actions or TRACE[shift]["actions"]):
         model = page.evaluate("state")
         c = model["calls"][a["call"]] if "call" in a else None
         if a["type"] == "answer":
@@ -24,14 +24,17 @@ def operate(page, shift, tap=False):
             press(page.locator(f'[data-port="{a["port"]}"]'))
         elif a["type"] in ("ring","clear"):
             press(page.locator(f'[data-pair="{c["circuit"]}"]'))
-            press(page.locator("#primary"))
+            press(page.locator("#compactAction" if tap else "#primary"))
         else:
-            assert page.locator("#primary").inner_text()=="Wait one beat",model
-            press(page.locator("#primary"))
+            if page.locator("#primary").inner_text()=="Wait one beat":
+                press(page.locator("#compactAction" if tap else "#primary"))
+            else:
+                press(page.locator("#defer"))
         completed += 1
         assert int(page.locator("#beat").inner_text()) == completed, (completed,a,page.locator("#detail").inner_text())
         if completed==2:
-            page.screenshot(path=str(ROOT / "evidence" / ("phone.png" if tap else "desktop.png")),full_page=True)
+            if shift<2:
+                page.screenshot(path=str(ROOT / "evidence" / ("phone.png" if tap else "desktop.png")),full_page=True)
             page.reload()
             assert int(page.locator("#beat").inner_text()) == completed
         results.append(page.locator("#cue").inner_text())
@@ -41,6 +44,17 @@ def operate(page, shift, tap=False):
     assert f"Beat {completed-1:02}" in page.locator("#playStatus").inner_text()
     page.locator("#scrub").fill("0")
     assert "Beat 00" in page.locator("#playStatus").inner_text()
+    if shift==2:
+        page.locator("#scrub").fill("1")
+        assert "Answer Station" in page.locator("#benchAction").inner_text()
+        if tap:
+            assert "Answer Post Office" in page.locator("#playAction").inner_text()
+            assert "1 callback." in page.locator("#benchTotals").inner_text()
+            assert "First timeout at beat 3" in page.locator("#benchResult").inner_text()
+            page.screenshot(path=str(ROOT/"evidence"/"dispatch-comparison.png"))
+        else:
+            assert "Answer Station" in page.locator("#playAction").inner_text()
+            assert "0 callbacks" in page.locator("#benchTotals").inner_text()
     press(page.locator("#close"))
     assert int(page.locator("#beat").inner_text())==completed
     return {"shift":shift,"beats":completed,"served":peak,"input":"touch" if tap else "pointer","reloaded_at":2}
@@ -63,11 +77,33 @@ def main():
                 assert "Wrong subscriber" in page.locator("#detail").inner_text()
                 assert int(page.locator("#beat").inner_text())==1
                 page.locator("#restart").click();page.locator("#confirm").click()
+            if tap:
+                page.locator("#shift").select_option("1")
+                for _ in range(14): page.locator("#compactAction").tap()
+                page.locator('[data-port="2"]').tap()
+                assert "Printworks" in page.locator("#cue").inner_text()
+                page.locator('[data-port="5"]').tap()
+                assert int(page.locator("#beat").inner_text())==16
+                assert page.locator('[data-pair="1"] small').inner_text()=="On hold"
+                assert page.locator('[data-pair="0"] small').inner_text()=="On hold"
+                page.locator('[data-pair="0"]').tap()
+                page.locator('[data-port="5"]').tap()
+                assert "is busy" in page.locator("#detail").inner_text()
+                assert int(page.locator("#beat").inner_text())==16
+                report.append({"regression":"answer calling destination into Pair B; preserve busy-line refusal","beat":16})
+                page.locator("#restart").tap();page.locator("#confirm").tap()
             report.append(operate(page,shift,tap))
             page.locator("#shift").select_option(str(1-shift))
             assert int(page.locator("#beat").inner_text())==0
             page.locator("#shift").select_option(str(shift))
             assert page.locator("#cue").inner_text()=="Shift complete"
+            bench=json.loads((ROOT/"evidence/v3-dispatch.json").read_text())
+            report.append(operate(page,2,tap,bench["postOfficeFirst" if tap else "stationFirst"]["actions"]))
+            # A two-shift V1 save must still restore progress and gain an empty third desk.
+            page.evaluate("""() => {const k='briarwick.cord-exchange.v1';const d=JSON.parse(localStorage.getItem(k));d.sessions.length=2;d.shift=0;localStorage.setItem(k,JSON.stringify(d));}""")
+            page.reload();page.locator("#shift").select_option(str(shift))
+            assert page.locator("#cue").inner_text()=="Shift complete"
+            page.locator("#shift").select_option("2");assert page.locator("#beat").inner_text()=="00"
             page.evaluate("localStorage.setItem('briarwick.cord-exchange.v1','bad')")
             page.reload();assert int(page.locator("#beat").inner_text())==0
             assert "Unreadable" in page.locator("#saved").inner_text()

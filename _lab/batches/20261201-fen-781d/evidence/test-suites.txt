@@ -1,0 +1,206 @@
+test_daily_ephemeris_and_transitions (test_seasonal.Controls.test_daily_ephemeris_and_transitions) ... ok
+test_four_way_controls (test_seasonal.Controls.test_four_way_controls) ... ok
+test_circular_equatorial_control (test_sundial.SolarTests.test_circular_equatorial_control) ... ok
+test_earth_branch_crossing_and_seasons (test_sundial.SolarTests.test_earth_branch_crossing_and_seasons) ... ok
+test_ephemeris_anchor (test_sundial.SolarTests.test_ephemeris_anchor) ... ok
+test_inverse_kepler (test_sundial.SolarTests.test_inverse_kepler) ... ok
+test_noon_anchor (test_sundial.SolarTests.test_noon_anchor) ... ok
+test_parameter_controls_and_calendar (test_sundial.SolarTests.test_parameter_controls_and_calendar) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
+P01 日晷时差 · sun-dial-drift: verified
+test_analytic_window_by_exhaustive_enumeration (test_renewal.RenewalTests.test_analytic_window_by_exhaustive_enumeration) ... ok
+test_closed_horizon_equal_event (test_renewal.RenewalTests.test_closed_horizon_equal_event) ... ok
+test_hand_law (test_renewal.RenewalTests.test_hand_law) ... ok
+test_path_invariants (test_renewal.RenewalTests.test_path_invariants) ... ok
+test_replay (test_renewal.RenewalTests.test_replay) ... ok
+test_independent_countdown_chain (test_startup.StartupTests.test_independent_countdown_chain) ... ok
+test_opening_and_closing_align (test_startup.StartupTests.test_opening_and_closing_align) ... ok
+test_opening_in_one_tick_window (test_startup.StartupTests.test_opening_in_one_tick_window) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.027s
+
+OK
+P02 候间长度 · waiting-room-length: verified
+test_catalog (test_followup.FollowupTests.test_catalog) ... ok
+test_mixed_tags_and_budget (test_followup.FollowupTests.test_mixed_tags_and_budget) ... ok
+test_padded_cli (test_followup.FollowupTests.test_padded_cli) ... ok
+test_damaged_files (test_rill.RillTests.test_damaged_files) ... ok
+test_invalid_inputs (test_rill.RillTests.test_invalid_inputs) ... ok
+test_known_vectors (test_rill.RillTests.test_known_vectors) ... ok
+test_optimal_parameter (test_rill.RillTests.test_optimal_parameter) ... ok
+test_roundtrip (test_rill.RillTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.159s
+
+OK
+P03 差值溪流 · delta-rill: verified
+test_conditioning_removes_dominant_hotspot_error (test_conditioned.ConditionalApproximation.test_conditioning_removes_dominant_hotspot_error) ... ok
+test_small_support_and_permutation (test_conditioned.ConditionalApproximation.test_small_support_and_permutation) ... ok
+test_third_draw_formula_separates_twins (test_moment.MomentCase.test_third_draw_formula_separates_twins) ... ok
+test_classic_365_crossing (test_urn.UrnTests.test_classic_365_crossing) ... ok
+test_matches_exhaustion_with_zero_and_skew (test_urn.UrnTests.test_matches_exhaustion_with_zero_and_skew) ... ok
+test_no_positive_weights (test_urn.UrnTests.test_no_positive_weights) ... ok
+test_one_category_and_censoring (test_urn.UrnTests.test_one_category_and_censoring) ... ok
+test_pair_moment_does_not_determine_survival (test_urn.UrnTests.test_pair_moment_does_not_determine_survival) ... ok
+test_rational_scale_and_permutation (test_urn.UrnTests.test_rational_scale_and_permutation) ... ok
+test_simulation_repeatability_and_conservation (test_urn.UrnTests.test_simulation_repeatability_and_conservation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.073s
+
+OK
+P04 初碰分布 · urn-collision: verified
+test_original_bytes_on_real_sample_and_multiline (test_column.ColumnAudit.test_original_bytes_on_real_sample_and_multiline) ... ok
+test_partial_position_and_ambiguity (test_column.ColumnAudit.test_partial_position_and_ambiguity) ... ok
+test_cif2_and_empty (test_ledger.LedgerTests.test_cif2_and_empty) ... ok
+test_cli_cif2_marker_boundary_and_bom (test_ledger.LedgerTests.test_cli_cif2_marker_boundary_and_bom) ... ok
+test_cli_real_damaged_and_unreadable (test_ledger.LedgerTests.test_cli_real_damaged_and_unreadable) ... ok
+test_errors (test_ledger.LedgerTests.test_errors) ... ok
+test_loop_rows_and_source_spans (test_ledger.LedgerTests.test_loop_rows_and_source_spans) ... ok
+test_partial_row_preserves_next_item (test_ledger.LedgerTests.test_partial_row_preserves_next_item) ... ok
+test_semicolon_comments_apostrophes_and_crlf (test_ledger.LedgerTests.test_semicolon_comments_apostrophes_and_crlf) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.635s
+
+OK
+P05 晶体环表 · star-section-ledger: verified
+test_all_pcm_widths_both_modes (test_loopledger.LoopTests.test_all_pcm_widths_both_modes) ... ok
+test_bad_and_off (test_loopledger.LoopTests.test_bad_and_off) ... ok
+test_instrument_ranges_and_salvage (test_loopledger.LoopTests.test_instrument_ranges_and_salvage) ... ok
+test_one_frame_and_existing_file (test_loopledger.LoopTests.test_one_frame_and_existing_file) ... ok
+test_plain_file (test_loopledger.LoopTests.test_plain_file) ... ok
+test_recursive_catalog (test_loopledger.LoopTests.test_recursive_catalog) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.038s
+
+OK
+P06 音色循环账 · aiff-loopledger: verified
+test_encoded_fragment_components (test_atlas.StoryboardTest.test_encoded_fragment_components) ... ok
+test_malformed_then_valid (test_atlas.StoryboardTest.test_malformed_then_valid) ... ok
+test_normal_cli_and_export (test_atlas.StoryboardTest.test_normal_cli_and_export) ... ok
+test_paths (test_atlas.StoryboardTest.test_paths) ... ok
+test_preview_boundary_and_errors (test_atlas.StoryboardTest.test_preview_boundary_and_errors) ... ok
+test_preview_decodes_image_body (test_atlas.StoryboardTest.test_preview_decodes_image_body) ... ok
+test_signature_bom_and_non_image (test_atlas.StoryboardTest.test_signature_bom_and_non_image) ... ok
+test_time_window_and_nesting (test_atlas.StoryboardTest.test_time_window_and_nesting) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.533s
+
+OK
+P07 缩略图集巡检 · vtt-spritesheet: verified
+test_frame_result_available_while_input_remains_open (test_live.LiveOutput.test_frame_result_available_while_input_remains_open) ... ok
+test_chunk_crosses_tuple (test_tuplecheck.TupleTests.test_chunk_crosses_tuple) ... ok
+test_fields_and_repeated_type (test_tuplecheck.TupleTests.test_fields_and_repeated_type) ... ok
+test_inspect_pipe_complete_prefix_on_failure (test_tuplecheck.TupleTests.test_inspect_pipe_complete_prefix_on_failure) ... ok
+test_invalid_header_and_tail (test_tuplecheck.TupleTests.test_invalid_header_and_tail) ... ok
+test_malformed_stream_atomicity_and_offsets (test_tuplecheck.TupleTests.test_malformed_stream_atomicity_and_offsets) ... ok
+test_reopen_split (test_tuplecheck.TupleTests.test_reopen_split) ... ok
+test_sample_width_boundary (test_tuplecheck.TupleTests.test_sample_width_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.172s
+
+OK
+P08 PAM 元组巡检 · pam-tuplecheck: verified
+test_unterminated_multiline_field (test_basis.ErrorLocations.test_unterminated_multiline_field) ... ok
+test_all_two_by_three_contexts_recover_all_closures (test_basis.ImplicationBasis.test_all_two_by_three_contexts_recover_all_closures) ... ok
+test_all_tables_through_3_by_3 (test_lattice.LatticeTests.test_all_tables_through_3_by_3) ... ok
+test_read_error_and_label_roundtrip (test_lattice.LatticeTests.test_read_error_and_label_roundtrip) ... ok
+test_sample_and_limits (test_lattice.LatticeTests.test_sample_and_limits) ... ok
+test_truth_and_counterexamples_by_row (test_lattice.LatticeTests.test_truth_and_counterexamples_by_row) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.034s
+
+OK
+P09 意图格 · intent-lattice: verified
+✔ tests/engine.test.js (104.733273ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.673035
+P10 Button Escrow · 纽扣寄售桌: verified
+test_cli_export_and_replay (test_kiln.KilnTests.test_cli_export_and_replay) ... ok
+test_example_proves_and_separates (test_kiln.KilnTests.test_example_proves_and_separates) ... ok
+test_forged_separating_model_even_with_valid_member_proofs (test_kiln.KilnTests.test_forged_separating_model_even_with_valid_member_proofs) ... ok
+test_input (test_kiln.KilnTests.test_input) ... ok
+test_model_can_evaluate_unseen_applications (test_kiln.KilnTests.test_model_can_evaluate_unseen_applications) ... ok
+test_published_periods (test_kiln.KilnTests.test_published_periods) ... ok
+test_random_against_oracle (test_kiln.KilnTests.test_random_against_oracle) ... ok
+test_semantics_over_all_four_value_unary_models (test_kiln.KilnTests.test_semantics_over_all_four_value_unary_models) ... ok
+test_tamper (test_kiln.KilnTests.test_tamper) ... ok
+test_unrelated_query_linear_membership_proofs (test_kiln.KilnTests.test_unrelated_query_linear_membership_proofs) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.248s
+
+OK
+P11 同余窑 · congruence-kiln: verified
+test_antiphase_routing (test_grain.RenderChecks.test_antiphase_routing) ... ok
+test_bad_score_preserves_existing_output (test_grain.RenderChecks.test_bad_score_preserves_existing_output) ... ok
+test_clipped_scan_uses_reflection (test_grain.RenderChecks.test_clipped_scan_uses_reflection) ... ok
+test_extreme_panning_and_smooth_section_ends (test_grain.RenderChecks.test_extreme_panning_and_smooth_section_ends) ... ok
+test_pcm_widths_stereo_and_truncation (test_grain.RenderChecks.test_pcm_widths_stereo_and_truncation) ... ok
+test_recipe_and_variation (test_grain.RenderChecks.test_recipe_and_variation) ... ok
+test_recipe_audit_fields_are_verified (test_grain.RenderChecks.test_recipe_audit_fields_are_verified) ... ok
+test_routing_threshold_and_right_selection (test_grain.RenderChecks.test_routing_threshold_and_right_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.229s
+
+OK
+P12 颗粒年鉴 · grain-almanac: verified
+test_cli_roundtrip (test_fallback.PairFallbackTests.test_cli_roundtrip) ... ok
+test_every_three_state_binary_machine (test_fallback.PairFallbackTests.test_every_three_state_binary_machine) ... ok
+test_shortest_claim_separate_from_witness (test_fallback.PairFallbackTests.test_shortest_claim_separate_from_witness) ... ok
+test_budget_boundaries (test_synchrony.SynchronyTests.test_budget_boundaries) ... ok
+test_cerny_thresholds (test_synchrony.SynchronyTests.test_cerny_thresholds) ... ok
+test_cli_roundtrip_and_limits (test_synchrony.SynchronyTests.test_cli_roundtrip_and_limits) ... ok
+test_corrupt_results (test_synchrony.SynchronyTests.test_corrupt_results) ... ok
+test_empty_alphabet (test_synchrony.SynchronyTests.test_empty_alphabet) ... ok
+test_every_small_binary_machine (test_synchrony.SynchronyTests.test_every_small_binary_machine) ... ok
+test_malformed_and_ambiguous_input (test_synchrony.SynchronyTests.test_malformed_and_ambiguous_input) ... ok
+test_reject_initial_layer_before_allocation (test_synchrony.SynchronyTests.test_reject_initial_layer_before_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.380s
+
+OK
+P13 复位词 · synchrony-word: verified
+test_hand_calculation_and_normalization (test_folio.ModelTests.test_hand_calculation_and_normalization) ... ok
+test_literal_unicode_separators_in_json_lines (test_folio.ModelTests.test_literal_unicode_separators_in_json_lines) ... ok
+test_no_acceptable_calibration (test_folio.ModelTests.test_no_acceptable_calibration) ... ok
+test_offsets_in_original_codepoints (test_folio.ModelTests.test_offsets_in_original_codepoints) ... ok
+test_split_guards (test_folio.ModelTests.test_split_guards) ... ok
+test_failed_writes_keep_inputs (test_folio.WorkflowTests.test_failed_writes_keep_inputs) ... ok
+test_optional_per_language_gate_and_evidence (test_folio.WorkflowTests.test_optional_per_language_gate_and_evidence) ... ok
+test_reopen_revise_restore (test_folio.WorkflowTests.test_reopen_revise_restore) ... ok
+test_testset_is_unseen_and_repeatable (test_folio.WorkflowTests.test_testset_is_unseen_and_repeatable) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.012s
+
+OK
+P14 分段语种校订 · folio-language: verified
+Rosette loop winding 1 • forward/reverse × both starting sheets passed
+Double orbit winding 2 • forward/reverse × both starting sheets passed
+Offset oval winding 0 • forward/reverse × both starting sheets passed
+Segment guard, open arcs, schema and square residual passed.
+Sparse four-vertex triangle refined from 4 to 160 points; bounded dense trace and singular interruption passed.
+P15 双页笔迹 · Sheet Moth · sheet-moth: verified
+1003 deterministic cases, independent BFS + adaptive decision-tree oracle accepted all.
+Truthful cases: 195 one-false cases: 808 longest sampled certificate: 3
+P16 宫阙投书 · palace-parcel: verified

@@ -68,3 +68,55 @@ class WorkflowTests(unittest.TestCase):
                 Image.new(mode,size).save(root/'b.png')
                 self.run_cli('new',root/'a.png',root/'b.png',root/'p',good=False)
                 self.assertFalse((root/'p').exists())
+
+class InputContractTests(unittest.TestCase):
+    def run_command(self,script,*args):
+        return subprocess.run([sys.executable,'-B',str(CLI.with_name(script)),*map(str,args)],
+                              capture_output=True,text=True)
+
+    def test_filter_numbers_are_json_numbers(self):
+        with TemporaryDirectory() as td:
+            root=Path(td)
+            Image.new('L',(1,1),45).save(root/'gray.png')
+            project=root/'p'
+            self.run_command('folio.py','new',root/'gray.png',root/'gray.png',project)
+            proof=root/'good'
+            self.run_command('folio.py','render',project,proof)
+            for value in ('0.92',True):
+                conf=json.loads((project/'folio.json').read_text())
+                conf['matrix'][0]=[value,.065,.015] if isinstance(value,str) else [value,0,0]
+                (project/'folio.json').write_text(json.dumps(conf))
+                report=json.loads((proof/'report.json').read_text())
+                report['profile']=conf
+                (proof/'report.json').write_text(json.dumps(report))
+                for result in (self.run_command('folio.py','render',project,root/'bad'),
+                               self.run_command('verify.py',project,proof)):
+                    self.assertNotEqual(result.returncode,0)
+                    self.assertIn('matrix[0][0]',result.stderr)
+                    self.assertNotIn('Traceback',result.stderr)
+                self.assertFalse((root/'bad').exists())
+
+    def test_true_packed_2_bit_png(self):
+        import struct,zlib
+        def chunk(tag,data):
+            return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data))
+        data=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',4,1,2,0,0,0,0))+
+              chunk(b'IDAT',zlib.compress(b'\x00\x1b'))+chunk(b'IEND',b''))
+        with TemporaryDirectory() as td:
+            root=Path(td)
+            packed=root/'packed.png'
+            packed.write_bytes(data)
+            with Image.open(packed) as im:
+                self.assertEqual(im.tobytes(),bytes([0,85,170,255]))
+                im.save(root/'gray8.png')
+            project=root/'p'
+            self.run_command('folio.py','new',root/'gray8.png',root/'gray8.png',project)
+            proof=root/'proof'
+            self.run_command('folio.py','render',project,proof)
+            (project/'red.png').write_bytes(data)
+            for result in (self.run_command('folio.py','new',packed,packed,root/'bad'),
+                           self.run_command('folio.py','render',project,root/'bad2'),
+                           self.run_command('verify.py',project,proof)):
+                self.assertNotEqual(result.returncode,0)
+                self.assertIn('8-bit',result.stderr)
+                self.assertNotIn('Traceback',result.stderr)

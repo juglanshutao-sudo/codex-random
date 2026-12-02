@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P06",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P06",
+  "name": "Sheet Provenance",
+  "category": "C",
+  "project_path": "sheet-provenance--33f78d6c--p06",
+  "summary": "科研数据整理者按显式列映射合并异构表并拆回。用逐行来源标识连接统一表与各源的结构描述。",
+  "purpose": "科研数据整理者按显式列映射合并异构表并拆回",
+  "core_mechanism": "用逐行来源标识连接统一表与各源的结构描述",
+  "inputs_outputs": "CSV/TSV 和映射→统一表与逐源恢复",
+  "conditions": "Python",
+  "owner": "/root/p06",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "sheet-provenance"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "2500e5f3817b4f36f75f4327e4429e25751711f2",
+  "source": "README.md",
+  "review": null,
+  "evidence": null,
+  "demo": null
+}

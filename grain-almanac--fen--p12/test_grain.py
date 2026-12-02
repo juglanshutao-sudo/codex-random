@@ -47,6 +47,23 @@ class RenderChecks(unittest.TestCase):
             grain.make_bundle(self.source, self.score, 91, self.base / "bad", broken)
         self.assertFalse((self.base / "bad").exists())
 
+    def test_recipe_audit_fields_are_verified(self):
+        original = grain.make_bundle(self.source, self.score, 71, self.base / "original")
+        mutations = (
+            ("sample_rate", lambda r: r.update(sample_rate=777777)),
+            ("sections[0].rms_pcm[0]", lambda r: r["sections"][0].update(rms_pcm=[111, 222])),
+            ("sections[0].grains", lambda r: r["sections"][0].pop("grains")),
+            ("surplus", lambda r: r.update(surplus=True)),
+        )
+        for field, mutate in mutations:
+            with self.subTest(field=field):
+                changed = copy.deepcopy(original)
+                mutate(changed)
+                with self.assertRaises(ValueError) as error:
+                    grain.make_bundle(self.source, self.score, 71, self.base / "tampered", changed)
+                self.assertIn(field, str(error.exception))
+                self.assertFalse((self.base / "tampered").exists())
+
     def test_bad_score_preserves_existing_output(self):
         invalid = copy.deepcopy(self.score)
         invalid["sections"][0]["scan"] = [0, float("nan")]
@@ -56,6 +73,32 @@ class RenderChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "new output"):
             grain.make_bundle(self.source, self.score, 1, self.base)
 
+    def test_antiphase_routing(self):
+        path = self.base / "antiphase.wav"
+        frames = [(3000 if i % 16 < 8 else -3000) for i in range(8000)]
+        with wave.open(str(path), "wb") as wav:
+            wav.setparams((2, 2, 8000, 0, "NONE", "not compressed"))
+            wav.writeframes(b"".join(struct.pack("<hh", x, -x) for x in frames))
+        for mode in ("auto", "left", "right", "mid", "side"):
+            self.score["source_channel"] = mode
+            rec = grain.make_bundle(path, self.score, 37, self.base / mode)
+            self.assertEqual(rec["channel_used"], "left" if mode == "auto" else mode)
+            self.assertEqual(rec["sections"][0]["peak_pcm"] == 0, mode == "mid")
+        for mode in ("left", "side"):
+            self.assertEqual((self.base / mode / "mix.wav").read_bytes(),
+                             (self.base / "auto/mix.wav").read_bytes())
+        self.score["source_channel"] = "side"
+        with self.assertRaisesRegex(ValueError, "stereo"):
+            grain.make_bundle(self.source, self.score, 37, self.base / "mono-side")
+
+    def test_routing_threshold_and_right_selection(self):
+        path = self.base / "probes.wav"
+        for a, b, expected in [(12, -16, "right"), (8, -16, "mid"), (1, 1, "mid"), (0, 0, "mid")]:
+            with wave.open(str(path), "wb") as wav:
+                wav.setparams((2, 2, 8000, 0, "NONE", "not compressed"))
+                wav.writeframes(struct.pack("<hh", a, b))
+            self.assertEqual(grain.read_source(path, "auto")[3], expected)
+
     def test_pcm_widths_stereo_and_truncation(self):
         for width in (1, 2, 3, 4):
             path = self.base / f"w{width}.wav"
@@ -64,7 +107,7 @@ class RenderChecks(unittest.TestCase):
             with wave.open(str(path), "wb") as out:
                 out.setparams((2, width, 8000, 1, "NONE", "not compressed"))
                 out.writeframes(pair)
-            sig, _, _ = grain.read_source(path)
+            sig, _, _, _ = grain.read_source(path)
             self.assertEqual(list(sig), [.25])
         path.write_bytes(path.read_bytes()[:-1])
         with self.assertRaisesRegex(ValueError, "truncated"):

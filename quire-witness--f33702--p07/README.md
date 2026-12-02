@@ -31,3 +31,4 @@ python3 -B -m unittest discover -s tests -v
 
 VisColl 记载宾夕法尼亚大学的实际编目流程，由模型同时生成公式和馆藏图；Cambridge 的实例给出缺叶位置和现存叶码；TEI 的教学例将残根和旧对叶写在同段说明。由这些事实推测，离线批量追溯“哪条纸、哪个位置、什么来源”能帮助二次校核。目前没有直接访谈或工时测量。实物鉴定、装订影像配准及完整 VisColl 导入属于后续馆藏项目的工作。[来源、具体参照与差距](docs/sources.md) · [运行证据与阶段记录](docs/stages.md)
 
+[独立评审、问题与复验](docs/reviews/README.md)

@@ -1,6 +1,7 @@
 """Check local storyboard WebVTT tracks against their atlas files."""
 import argparse
 from dataclasses import asdict, dataclass
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ from PIL import Image
 
 STAMP = re.compile(r"(?:(\d{2,}):)?([0-5]\d):([0-5]\d)\.(\d{3})", re.ASCII)
 TIMING = re.compile(r"(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+.*)?")
-CROP = re.compile(r"xywh=(?:pixel:)?([0-9]+),([0-9]+),([0-9]+),([0-9]+)")
+CROP = re.compile(r"(?:pixel:)?([0-9]+),([0-9]+),([0-9]+),([0-9]+)")
 
 
 class Finding(Exception):
@@ -150,13 +151,31 @@ def dimensions(path, cache):
     return item
 
 
+def crop_value(fragment):
+    # A storyboard cue describes exactly one rectangle. Split literal delimiters
+    # before decoding; %3D and %26 inside a component remain data.
+    pairs = fragment.split("&")
+    if len(pairs) != 1:
+        raise Finding("fragment", "expected one xywh component per storyboard cue")
+    name, equals, value = pairs[0].partition("=")
+    if not equals or re.search(r"%(?![0-9A-Fa-f]{2})", fragment):
+        raise Finding("fragment", "missing literal '=' separator or malformed percent escape")
+    try:
+        name, value = (unquote(part, errors="strict") for part in (name, value))
+    except UnicodeDecodeError as err:
+        raise Finding("fragment", "fragment is not valid UTF-8") from err
+    if name != "xywh":
+        raise Finding("fragment", "expected one xywh component per storyboard cue")
+    return value
+
+
 def verify(cue, track, root, site_root, cache):
     path, fragment = location(cue.reference, track, root, site_root)
     cue.asset = path.relative_to(root).as_posix()
     cue.size = dimensions(path, cache)
     w, h = cue.size
     if fragment:
-        match = CROP.fullmatch(fragment)
+        match = CROP.fullmatch(crop_value(fragment))
         if not match:
             raise Finding("fragment", "expected xywh=[pixel:]x,y,width,height in integer pixels")
         try:
@@ -213,11 +232,41 @@ def audit(path, root=None, start=0, end=None):
             try:
                 verify(cue, track, base, root is not None, cache)
             except Finding as err:
-                report(err.code, cue.line, str(err), cue.start_ms, cue.end_ms)
+                report(err.code, cue.line, f"{cue.reference!r}: {err}", cue.start_ms, cue.end_ms)
     window_end = end if end is not None else max([start] + [c.end_ms for c in cues])
     timeline(cues, start, window_end, report)
     return dict(track=str(path), window_ms=[start, window_end], end_supplied=end is not None,
                 cues=[asdict(c) for c in cues], issues=issues)
+
+
+def preview(result, base, position):
+    """Decode the image and return the exact pixels visible in the cue at position."""
+    begin, end = result["window_ms"]
+    if not begin <= position < end:
+        raise Finding("outside-window", f"{clock(position)} is outside the audit window")
+    active = [c for c in result["cues"] if c["start_ms"] <= position < c["end_ms"]]
+    if not active:
+        raise Finding("gap", f"no thumbnail at {clock(position)}")
+    if len(active) > 1:
+        lines = ", ".join(str(c["line"]) for c in active)
+        raise Finding("overlap", f"multiple thumbnails at {clock(position)} on lines {lines}")
+    cue = active[0]
+    if not cue["verified"]:
+        raise Finding("unverified", f"line {cue['line']}: {cue['reference']!r} failed the audit")
+    path = (base / cue["asset"]).resolve()
+    if not path.is_relative_to(base):
+        raise Finding("outside-root", "asset now resolves outside the release root")
+    try:
+        with Image.open(path, formats=["JPEG", "PNG", "WEBP", "GIF"]) as im:
+            if tuple(cue["size"]) != im.size:
+                raise Finding("image", "asset dimensions changed during audit")
+            x, y, w, h = cue["crop"]
+            tile = im.crop((x, y, x + w, y + h)).convert("RGBA")
+            data = BytesIO()
+            tile.save(data, format="PNG")
+            return data.getvalue()
+    except (OSError, ValueError, Image.DecompressionBombError) as err:
+        raise Finding("image", f"cannot decode {cue['asset']}: {err}") from err
 
 
 def main():
@@ -226,13 +275,26 @@ def main():
     parser.add_argument("--root", type=Path, help="local release root, also maps / URLs")
     parser.add_argument("--start", type=stamp, default=0, help="first required time, [HH:]MM:SS.mmm")
     parser.add_argument("--end", type=stamp, help="exclusive required end, [HH:]MM:SS.mmm")
-    parser.add_argument("--format", choices=["text", "json"], default="text")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--format", choices=["text", "json"], default="text")
+    output.add_argument("--preview-at", type=stamp, help="write the thumbnail at [HH:]MM:SS.mmm to stdout as PNG")
     args = parser.parse_args()
     try:
         result = audit(args.track, args.root, args.start, args.end)
     except (OSError, ValueError, RuntimeError) as err:
         print(f"atlas audit: {err}", file=sys.stderr)
         return 2
+    if args.preview_at is not None:
+        try:
+            base = (args.root or args.track.absolute().parent).resolve()
+            sys.stdout.buffer.write(preview(result, base, args.preview_at))
+        except Finding as err:
+            print(f"{err.code}: {err}", file=sys.stderr)
+            return 1
+        except (OSError, RuntimeError) as err:
+            print(f"atlas audit: {err}", file=sys.stderr)
+            return 2
+        return 0
     if args.format == "json":
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

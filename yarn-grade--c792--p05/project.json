@@ -1,0 +1,68 @@
+{
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "色池试织 · Pooling Swatch",
+  "directory": "yarn-grade--c792--p05",
+  "category": "D",
+  "demand_driven": true,
+  "exploratory": false,
+  "purpose": "Hand knitters testing multicolor yarn",
+  "action": "Measure the dye sequence and swatch consumption, compare candidate widths, export a stitch chart",
+  "mechanism": "Exact cyclic dye phase and mixed-boundary detection, flat-row reversal, finite yarn-use scenarios and alignment scoring",
+  "format": "Python standard-library CLI",
+  "keywords": [
+    "knitting",
+    "planned pooling",
+    "variegated yarn",
+    "periodic intervals"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "entry": "pooling.py",
+  "demo": "evidence/heather-chart.svg",
+  "evidence": [
+    "evidence/heather-card.txt",
+    "evidence/heather-cells.csv",
+    "evidence/heather-chart.svg",
+    "evidence/heather-fit.json",
+    "evidence/heather-plan.json",
+    "evidence/purple-green-card.txt",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1-version.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-version.txt"
+  ],
+  "source_version": "evidence/v3-version.txt",
+  "references": "docs/research.md",
+  "project_id": "20261201-c79237b0b4-P05",
+  "core_mechanism": "由段染纱的色段长度预测针织配色，反推耗线区间",
+  "main_user_action": "Compare planned pooling across widths and tension ranges",
+  "inputs_outputs": "measured color lengths, stitch consumption → predicted swatch, ranked widths and uncertainty",
+  "project_path": "yarn-grade--c792--p05",
+  "source_revision": "e37df8ce9e70e75a1edb12a2448fac1c605e60a4",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P05-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P05/2",
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P05-review.md",
+  "reviewers": [
+    "/root/p04"
+  ],
+  "summary": "由段染纱的色段长度预测针织配色，反推耗线区间",
+  "run": "python3 pooling.py plan examples/heather.json",
+  "demand_evidence": "docs/research.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

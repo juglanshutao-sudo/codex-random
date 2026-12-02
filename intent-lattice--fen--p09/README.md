@@ -48,3 +48,7 @@ NextClosure 始于空集的闭包，从右往左尝试增加一个缺失属性�
 Run `python3 lattice.py basis samples/divisibility.csv` to export an implication basis. Start with a set of attributes, add the conclusions of all rules whose premises are already present, and repeat until the set stops changing. The result is its full context closure. Rules with zero support describe impossible combinations in the input context. The JSON retains the support count so they can be identified. [Sample rule set](evidence/basis.json)
 
 The generator visits at most 4,096 subsets in an order that puts every strict subset first. A premise yields a new rule precisely when it is closed under all earlier rules but differs from its context closure. This enumerates the pseudo-intents (the Duquenne–Guigues basis). The size bound applies to the basis command. The ordinary implication query uses direct derivation and can handle wider contexts.
+
+## 交付核对
+
+已复验版本 `9d9c8c445398`。可在本目录运行 `python3 lattice.py verify samples/divisibility.csv`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P09-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P14",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P14",
+  "name": "Shadow Quorum",
+  "category": "B",
+  "project_path": "shadow-quorum--33f78d6c--p14",
+  "summary": "双人或单人与电脑在小棋盘争夺多数区域。轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区。",
+  "purpose": "双人或单人与电脑在小棋盘争夺多数区域",
+  "core_mechanism": "轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区",
+  "inputs_outputs": "落子→可审计区域计分、复盘与胜负",
+  "conditions": "浏览器",
+  "owner": "/root/p14",
+  "research": false,
+  "keywords": [
+    "体验",
+    "B",
+    "shadow-quorum"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "926afed9019e0767796dc329b6613a8b896bb464",
+  "source": "README.md",
+  "review": null,
+  "evidence": "evidence/browser.json",
+  "demo": "index.html"
+}

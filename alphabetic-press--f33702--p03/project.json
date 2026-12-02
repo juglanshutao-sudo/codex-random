@@ -8,7 +8,7 @@
   "mechanism": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
   "path": "alphabetic-press--f33702--p03",
   "owner": "/root/p03",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python3 press.py compare examples/weights.json",
   "verify": "python3 verify.py",
   "demo": "evidence/summary.json",
@@ -25,8 +25,9 @@
     "p10"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": false,
     "research": true
-  }
+  },
+  "delivery_commit": "68cf0bec2995977aeb32c50a4edbc614ce14be87"
 }

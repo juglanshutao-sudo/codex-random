@@ -1,0 +1,279 @@
+--- range_reel.py
++++ range_reel.py
+@@ -10,7 +10,7 @@
+ import re
+ import sys
+ from collections import defaultdict
+-from dataclasses import dataclass
++from dataclasses import dataclass, replace
+ from decimal import Decimal, ROUND_HALF_UP
+ from pathlib import Path
+ from tempfile import TemporaryDirectory
+@@ -214,6 +214,21 @@
+     return Playlist(target, version, seq, period, segments, "#EXT-X-INDEPENDENT-SEGMENTS" in seen)
+ 
+ 
++def select_window(playlist, selector):
++    """Resolve the complete playlist first so the cut inherits byte offsets and its active map."""
++    if selector is None:
++        return playlist
++    first_text, sep, last_text = selector.partition(":")
++    first = uint(first_text, "first sequence")
++    last = uint(last_text, "last sequence") if sep else first
++    low = playlist.segments[0].number
++    high = playlist.segments[-1].number
++    if not low <= first <= last <= high:
++        raise ReelError(f"sequence window {selector!r} must be inside {low}:{high}, in playback order")
++    segments = playlist.segments[first - low:last - low + 1]
++    return replace(playlist, sequence=first, period=segments[0].period, segments=segments)
++
++
+ def coverage(spans):
+     by_path = defaultdict(set)
+     for span in spans:
+@@ -251,12 +266,18 @@
+             "segments": rows, "physical": [span.record() for span in physical]}
+ 
+ 
+-def copy_span(root, span, dest):
+-    source = (root / span.path).resolve()
++def regular_file(root, name):
++    source = (root / name).resolve()
+     if not source.is_relative_to(root) or not source.is_file():
+-        raise ReelError(f"missing or nonlocal regular file: {span.path}")
++        raise ReelError(f"missing or nonlocal regular file: {name}")
++    return source
++
++
++def fingerprint(root, span, sink=None):
++    """Hash the exact bytes in a span, optionally writing the same bytes to a sink."""
++    source = regular_file(root, span.path)
+     digest = hashlib.sha256()
+-    with source.open("rb") as src, dest.open("xb") as out:
++    with source.open("rb") as src:
+         size = os.fstat(src.fileno()).st_size
+         stop = size if span.stop is None else span.stop
+         if stop > size:
+@@ -268,9 +289,44 @@
+             if not block:
+                 raise ReelError(f"{span.path}: short read")
+             digest.update(block)
+-            out.write(block)
++            if sink is not None:
++                sink.write(block)
+             remaining -= len(block)
+-    return {"file": dest.name, "bytes": stop - span.start, "sha256": digest.hexdigest()}
++    return {"bytes": stop - span.start, "sha256": digest.hexdigest()}
++
++
++def layout(playlist):
++    """Return the normalized playback manifest and ordered (filename, source span) work list."""
++    lines = ["#EXTM3U", f"#EXT-X-VERSION:{playlist.version}",
++             f"#EXT-X-TARGETDURATION:{playlist.target}", "#EXT-X-PLAYLIST-TYPE:VOD",
++             f"#EXT-X-MEDIA-SEQUENCE:{playlist.sequence}",
++             f"#EXT-X-DISCONTINUITY-SEQUENCE:{playlist.period}"]
++    if playlist.independent:
++        lines.append("#EXT-X-INDEPENDENT-SEGMENTS")
++    mapped = {}
++    files = []
++    period = playlist.period
++    last_map = None
++    for seg in playlist.segments:
++        lines.extend(["#EXT-X-DISCONTINUITY"] * (seg.period - period))
++        period = seg.period
++        if seg.init and seg.init != last_map:
++            if seg.init not in mapped:
++                name = f"init-{len(mapped):04d}.mp4"
++                files.append((name, seg.init))
++                mapped[seg.init] = name
++            lines.append(f'#EXT-X-MAP:URI="{mapped[seg.init]}"')
++        last_map = seg.init
++        suffix = Path(seg.span.path).suffix.lower()
++        if seg.init and suffix in (".mp4", ".m4v", ".m4a"):
++            suffix = ".m4s"
++        elif not re.fullmatch(r"\.[a-z0-9]{1,8}", suffix):
++            suffix = ".bin"
++        name = f"seg-{seg.number:06d}{suffix}"
++        files.append((name, seg.span))
++        lines.extend([f"#EXTINF:{seg.duration},{seg.title}", name])
++    lines.append("#EXT-X-ENDLIST")
++    return "\n".join(lines) + "\n", files
+ 
+ 
+ def extract(playlist, root, output):
+@@ -279,40 +335,16 @@
+     if output.exists() or output.is_symlink():
+         raise ReelError(f"output already exists: {output}")
+     result = plan(playlist)
++    manifest, files = layout(playlist)
++    receipts = []
+     with TemporaryDirectory(dir=output.parent, prefix=".range-reel-") as scratch:
+         stage = Path(scratch) / "package"
+         stage.mkdir()
+-        lines = ["#EXTM3U", f"#EXT-X-VERSION:{playlist.version}",
+-                 f"#EXT-X-TARGETDURATION:{playlist.target}", "#EXT-X-PLAYLIST-TYPE:VOD",
+-                 f"#EXT-X-MEDIA-SEQUENCE:{playlist.sequence}",
+-                 f"#EXT-X-DISCONTINUITY-SEQUENCE:{playlist.period}"]
+-        if playlist.independent:
+-            lines.append("#EXT-X-INDEPENDENT-SEGMENTS")
+-        mapped = {}
+-        files = []
+-        period = playlist.period
+-        last_map = None
+-        for seg in playlist.segments:
+-            lines.extend(["#EXT-X-DISCONTINUITY"] * (seg.period - period))
+-            period = seg.period
+-            if seg.init and seg.init != last_map:
+-                if seg.init not in mapped:
+-                    name = f"init-{len(mapped):04d}.mp4"
+-                    files.append(copy_span(root, seg.init, stage / name))
+-                    mapped[seg.init] = name
+-                lines.append(f'#EXT-X-MAP:URI="{mapped[seg.init]}"')
+-            last_map = seg.init
+-            suffix = Path(seg.span.path).suffix.lower()
+-            if seg.init and suffix in (".mp4", ".m4v", ".m4a"):
+-                suffix = ".m4s"
+-            elif not re.fullmatch(r"\.[a-z0-9]{1,8}", suffix):
+-                suffix = ".bin"
+-            name = f"seg-{seg.number:06d}{suffix}"
+-            files.append(copy_span(root, seg.span, stage / name))
+-            lines.extend([f"#EXTINF:{seg.duration},{seg.title}", name])
+-        lines.append("#EXT-X-ENDLIST")
+-        (stage / "index.m3u8").write_text("\n".join(lines) + "\n", encoding="utf-8")
+-        result["files"] = files
++        for name, span in files:
++            with (stage / name).open("xb") as sink:
++                receipts.append({"file": name, **fingerprint(root, span, sink)})
++        (stage / "index.m3u8").write_text(manifest, encoding="utf-8")
++        result["files"] = receipts
+         (stage / "plan.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+         # Exclusive reservation prevents overwriting an existing or concurrently published directory.
+         output.mkdir()
+@@ -324,20 +356,48 @@
+     return result
+ 
+ 
++def verify(playlist, root, output):
++    """Re-derive filenames, expected manifest, source bytes and ledger from the input package."""
++    output = output.resolve()
++    root = root.resolve()
++    manifest, files = layout(playlist)
++    index = regular_file(output, "index.m3u8")
++    if index.read_bytes() != manifest.encode("utf-8"):
++        raise ReelError("index.m3u8 differs from expected playback order or metadata")
++    ledger = plan(playlist)
++    receipts = []
++    for name, span in files:
++        expected = fingerprint(root, span)
++        actual = fingerprint(output, Span(name))
++        if actual != expected:
++            raise ReelError(f"{name} differs from source {span.path} at [{span.start},{span.stop})")
++        receipts.append({"file": name, **actual})
++    ledger["files"] = receipts
++    if json.loads(regular_file(output, "plan.json").read_text(encoding="utf-8")) != ledger:
++        raise ReelError("plan.json differs from the re-derived source ledger")
++    return len(receipts)
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     sub = parser.add_subparsers(dest="command", required=True)
+     for action, help_text in [("plan", "print logical segments and unique physical ranges as JSON"),
+-                              ("extract", "write standalone slices, playlist and SHA-256 ledger")]:
++                              ("extract", "write standalone slices, playlist and SHA-256 ledger"),
++                              ("verify", "compare packaged bytes, manifest and ledger against the original sources")]:
+         command = sub.add_parser(action, help=help_text)
+         command.add_argument("playlist", type=Path)
+-        if action == "extract":
+-            command.add_argument("output", type=Path, help="new directory under an existing parent")
++        command.add_argument("--sequence", metavar="FIRST[:LAST]", help="absolute HLS media sequence or inclusive window")
++        if action != "plan":
++            command.add_argument("output", type=Path, help="package directory (must be new for extract)")
+     args = parser.parse_args(argv)
+     try:
+         playlist = parse(args.playlist.read_text(encoding="utf-8"))
++        playlist = select_window(playlist, args.sequence)
+         if args.command == "plan":
+             print(json.dumps(plan(playlist), indent=2))
++        elif args.command == "verify":
++            count = verify(playlist, args.playlist.resolve().parent, args.output)
++            print(f"Verified {count} files, index.m3u8 and plan.json against source bytes")
+         else:
+             result = extract(playlist, args.playlist.resolve().parent, args.output)
+             print(f"{len(result['segments'])} segments, {len(result['maps'])} maps -> {args.output / 'index.m3u8'}")
+--- tests/test_range_reel.py
++++ tests/test_range_reel.py
+@@ -8,7 +8,7 @@
+ import unittest
+ from pathlib import Path
+ 
+-from range_reel import ReelError, Span, coverage, extract, parse, plan
++from range_reel import ReelError, Span, coverage, extract, parse, plan, select_window, verify
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ DEMO = ROOT / "demo"
+@@ -57,6 +57,19 @@
+                      [segment("a"), segment("a", "3")]):
+             with self.subTest(body=body), self.assertRaisesRegex(ReelError, "previous media"):
+                 playlist("\n".join(body))
++
++    def test_window_after_discontinuity_retains_map_and_disjoint_bytes(self):
++        full = parse((DEMO / "rundown.m3u8").read_text())
++        window = select_window(full, "72")
++        self.assertEqual((window.sequence, window.period), (72, 6))
++        result = plan(window)
++        self.assertEqual(result["unique_bytes"], 10094)
++        self.assertEqual([(s["start"], s["stop"]) for s in result["physical"]], [(0, 826), (18644, 27912)])
++        self.assertEqual(window.segments[0].init, full.segments[2].init)
++        self.assertEqual([s.period for s in select_window(full, "71:72").segments], [5, 6])
++        for selector in ["69", "72:73", "72:71", "72:", "-70", "71:72:73"]:
++            with self.subTest(selector=selector), self.assertRaises(ReelError):
++                select_window(full, selector)
+ 
+     def test_out_of_order_overlap_and_full_file(self):
+         spans = [Span("a", 7, 12), Span("a", 3, 8), Span("a", 12, 19), Span("a", 21, 22),
+@@ -162,6 +175,44 @@
+         self.assertEqual(len(expected), 24)
+         self.assertEqual(frame_hashes(self.out / "index.m3u8"), expected)
+ 
++    def test_verify_compares_source_even_after_ledger_is_rewritten(self):
++        (self.root / "one.ts").write_bytes(b"ABCD")
++        data = playlist(segment("one.ts"))
++        result = extract(data, self.root, self.out)
++        self.assertEqual(verify(data, self.root, self.out), 1)
++        changed = b"ABCE"
++        (self.out / result["files"][0]["file"]).write_bytes(changed)
++        result["files"][0]["sha256"] = hashlib.sha256(changed).hexdigest()
++        (self.out / "plan.json").write_text(json.dumps(result))
++        with self.assertRaisesRegex(ReelError, "differs from source"):
++            verify(data, self.root, self.out)
++
++    def test_verification_checks_manifest_and_ledger(self):
++        data = select_window(parse((DEMO / "rundown.m3u8").read_text()), "71:72")
++        result = extract(data, DEMO, self.out)
++        self.assertEqual(verify(data, DEMO, self.out), 3)
++        ledger = self.out / "plan.json"
++        ledger.write_text("{}")
++        with self.assertRaisesRegex(ReelError, "source ledger"):
++            verify(data, DEMO, self.out)
++        ledger.write_text(json.dumps(result))
++        index = self.out / "index.m3u8"
++        index.write_text(index.read_text().replace("DISCONTINUITY-SEQUENCE:5", "DISCONTINUITY-SEQUENCE:4"))
++        with self.assertRaisesRegex(ReelError, "metadata"):
++            verify(data, DEMO, self.out)
++
++    @unittest.skipUnless(shutil.which("ffmpeg"), "optional independent FFmpeg decoder unavailable")
++    def test_incident_window_decodes_exact_last_eight_source_frames(self):
++        data = select_window(parse((DEMO / "rundown.m3u8").read_text()), "72")
++        extract(data, DEMO, self.out)
++        def decode(path):
++            return subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo",
++                                            "-pix_fmt", "yuv420p", "-"])
++        original = decode(DEMO / "reel.mp4")
++        incident = decode(self.out / "index.m3u8")
++        self.assertEqual(len(incident), 128 * 72 * 3 // 2 * 8)
++        self.assertEqual(incident, original[-len(incident):])
++
+     def test_cli_exit_and_context(self):
+         source = self.root / "broken.m3u8"
+         source.write_text("#EXTM3U\n#EXTINF:1,\n#EXT-X-BYTERANGE:7\nlocal.ts\n#EXT-X-ENDLIST")

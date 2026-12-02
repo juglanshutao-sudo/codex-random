@@ -112,9 +112,12 @@ def read_keys(stream, width, seed):
     records = 0
     for number, raw in enumerate(stream, 1):
         token = raw.strip()
-        if not token or not token.isascii() or not token.isdecimal() or len(token) > 20:
+        if not token or not token.isascii() or not token.isdecimal():
             raise ValueError(f"line {number}: expected a decimal uint64")
-        value = int(token)
+        digits = token.lstrip("0") or "0"
+        if len(digits) > 20:
+            raise ValueError(f"line {number}: value exceeds uint64")
+        value = int(digits)
         if value > MAX_U64:
             raise ValueError(f"line {number}: value exceeds uint64")
         h.add(value)

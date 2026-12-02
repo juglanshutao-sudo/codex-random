@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P07",
+  "slot": "P07",
+  "title": "十年条带 · Decade Strip",
+  "category": "C",
+  "path": "decade-strip--f032a235--p07",
+  "purpose": "树轮资料员把图森十年分行测量表转为可核对的逐年表并复原",
+  "core_mechanism": "识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码",
+  "inputs_outputs": "Tucson RWL → 年度环宽、单位、来源及可复读 RWL",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+  },
+  "owner": "/root/p07",
+  "review": "",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": false
+}
