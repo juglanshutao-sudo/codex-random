@@ -21,7 +21,7 @@ class View:
         self.join = Counter()
         self.by_left = Counter()
 
-    def commit(self, changes):
+    def commit(self, changes, *, work=None, adaptive=True):
         """Validate a transaction, then publish one delta. Keys and values are strings."""
         deltas = {"left": {}, "right": {}}
         for change in changes:
@@ -32,25 +32,57 @@ class View:
                 raise ValueError("side must be left or right")
             if not isinstance(key, str) or not isinstance(value, str) or type(w) is not int:
                 raise ValueError("key and value must be strings, weight an integer")
+            try:
+                key.encode("utf-8")
+                value.encode("utf-8")
+            except UnicodeEncodeError as exc:
+                raise ValueError("key and value must contain valid Unicode scalar values") from exc
             accumulate(deltas[side].setdefault(key, Counter()), value, w)
+        next_sizes = {"left": {}, "right": {}}
         for side, index in (("left", self.left), ("right", self.right)):
             for key, updates in deltas[side].items():
                 old = index.get(key, {})
+                size = len(old)
                 for value, w in updates.items():
-                    if old.get(value, 0) + w < 0:
+                    existing = old.get(value, 0)
+                    after = existing + w
+                    size += (after > 0) - (existing > 0)
+                    if after < 0:
                         raise ValueError(f"transaction retracts missing {side} row {(key, value)!r}")
+                next_sizes[side][key] = size
         output = Counter()
 
-        def product(key, left, right):
-            for x, a in left.items():
-                for y, b in right.items():
-                    accumulate(output, (key, x, y), a * b)
+        pair_products = 0
 
-        for key, left_updates in deltas["left"].items():
-            product(key, left_updates, self.right.get(key, {}))
-            product(key, left_updates, deltas["right"].get(key, {}))
-        for key, right_updates in deltas["right"].items():
-            product(key, self.left.get(key, {}), right_updates)
+        rebuilt_keys = 0
+
+        def product(key, left, right, sign=1):
+            nonlocal pair_products
+            if not left or not right:
+                return
+            pair_products += len(left) * len(right)
+            for x, a in left.items():
+                signed_a = a if sign == 1 else -a
+                for y, b in right.items():
+                    accumulate(output, (key, x, y), signed_a * b)
+
+        for key in deltas["left"].keys() | deltas["right"].keys():
+            left, right = self.left.get(key, Counter()), self.right.get(key, Counter())
+            dl = deltas["left"].get(key, Counter())
+            dr = deltas["right"].get(key, Counter())
+            direct = len(dl)*len(right) + len(left)*len(dr) + len(dl)*len(dr)
+            size_l = next_sizes["left"].get(key, len(left))
+            size_r = next_sizes["right"].get(key, len(right))
+            refresh = len(left)*len(right) + size_l*size_r
+            if adaptive and refresh < direct:
+                # Final input counts are nonnegative. Counter addition drops exact zeros.
+                product(key, left, right, -1)
+                product(key, left + dl, right + dr)
+                rebuilt_keys += 1
+            else:
+                product(key, dl, right)
+                product(key, left, dr)
+                product(key, dl, dr)
 
         groups = Counter()
         for row, weight in output.items():
@@ -65,4 +97,6 @@ class View:
                     accumulate(bucket, value, weight)
                 if not bucket:
                     del index[key]
+        if work is not None:
+            work.update(pair_products=pair_products, full_pairs=len(self.join), rebuilt_keys=rebuilt_keys)
         return output, groups

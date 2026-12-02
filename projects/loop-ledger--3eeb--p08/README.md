@@ -11,10 +11,11 @@ python3 loop_ledger.py inspect examples/flute.wav
 python3 loop_ledger.py apply examples/flute.wav examples/sustain.json my-flute.wav
 python3 loop_ledger.py inspect my-flute.wav
 python3 loop_ledger.py verify examples/flute.wav my-flute.wav --definition examples/sustain.json
+python3 loop_ledger.py regions my-flute.wav -o my-regions.tsv
 python3 loop_ledger.py render my-flute.wav my-audition.wav --loop 0 --cycles 3
 ```
 
-[原始采样片段](examples/flute.wav) · [编辑定义](examples/sustain.json) · [已埋标记的乐器](examples/instrument.wav) · [三轮试听](examples/audition.wav)
+[原始采样片段](examples/flute.wav) · [编辑定义](examples/sustain.json) · [已埋标记的乐器](examples/instrument.wav) · [三轮试听](examples/audition.wav) · [循环区间表](examples/regions.tsv)
 
 ## 编辑自己的录音
 
@@ -32,14 +33,18 @@ python3 loop_ledger.py render my-flute.wav my-audition.wav --loop 0 --cycles 3
 
 对没有 `smpl` 的文件，inspect 提供根音 60 和空循环作为编辑起点。apply 将完整的乐器定义写进新文件；已有 `smpl` 则就地保留其块位置、厂商标识、产品、时钟、SMPTE 信息、厂商尾部和填充字节。音频块、广播元数据和未知块均按原顺序逐字节核对。verify 可选的 `--definition` 还会检查根音和整个循环表是否与预期相符。
 
+regions 把每个循环的闭区间和半开区间并排列出，附帧数和秒数。例中 RIFF 的末帧为 43102，使用半开区间的程序应取 43103 作为停止位置；表中的时间列按整数帧边界换算，小数循环偏移仍保存在编辑定义中。
+
 试听独立选择一个循环，按 `--cycles` 生成有限副本。交替型播放顺序如 1,2,3,2，再从 1 开始；反向型如 3,2,1。试听使用原速原音高，不模拟调音、键盘、音符释放或硬件的重复计数。扩展模式和小数分帧循环可保存，无法精确试听时会报错。试听文件只含 fmt 和 PCM 音频块，最大输出音频 128 MiB。
 
-支持小端 RIFF WAVE 整数 PCM 8/16/24/32 位、交错多声道，整文件读入内存。浮点、压缩、RF64、WAVE_FORMAT_EXTENSIBLE、多个 fmt/data/smpl、截断与长度矛盾均会报错。采样器各自决定是否采用第二个循环或调音信息。
+支持小端 RIFF WAVE 整数 PCM 8/16/24/32 位、交错多声道，支持 WAVE_FORMAT_EXTENSIBLE 的整数 PCM 子类型，校验有效位数和声道掩码。整文件读入内存。浮点、压缩、RF64、多个 fmt/data/smpl、截断与长度矛盾均会报错。采样器各自决定是否采用第二个循环或调音信息。
 
 ## 复现与来源
 
 ```sh
 python3 -B -m unittest -v
+# 可选的第三方回读，需系统安装 libsndfile
+python3 -B evidence/readback.py
 ```
 
 源码入口为 `loop_ledger.py`，底层 RIFF 读写见 `riff.py`。负责人 P08。需求场景、三个产品参照和样本授权见[资料与样本](SOURCES.md)；风险与测量见[迭代证据](evidence/iterations.md)。

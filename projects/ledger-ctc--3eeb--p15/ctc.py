@@ -54,3 +54,39 @@ def prefix_beam(matrix, width=24):
         best = sorted(next_beams, key=lambda k: (-logsum(*next_beams[k]), k))
         beams = {prefix: next_beams[prefix] for prefix in best[:width]}
     return sorted(((k, logsum(*v)) for k,v in beams.items()), key=lambda kv: (-kv[1], kv[0]))
+
+
+def forced_path(probabilities, prefix):
+    """Maximum-likelihood frame path constrained to collapse to this prefix."""
+    frame_count = len(probabilities)
+    if any(c < 1 or c >= probabilities.shape[1] for c in prefix):
+        raise ValueError("invalid forced label")
+    minimum = len(prefix) + sum(a == b for a, b in zip(prefix, prefix[1:]))
+    if minimum > frame_count:
+        raise ValueError("too few frames for the requested sequence")
+    labels = np.zeros(2 * len(prefix) + 1, dtype=int)
+    labels[1::2] = prefix
+    allow_skip = np.zeros(len(labels), dtype=bool)
+    allow_skip[2:] = (labels[2:] != 0) & (labels[2:] != labels[:-2])
+    with np.errstate(divide="ignore"):
+        emission = np.log(probabilities)
+    previous = np.full(len(labels), -np.inf)
+    previous[0] = 0.
+    back = np.empty((frame_count, len(labels)), dtype=np.uint8)
+    choices = np.full((3, len(labels)), -np.inf)
+    for t in range(frame_count):
+        choices[0] = previous
+        choices[1, 1:] = previous[:-1]
+        choices[2, 2:] = np.where(allow_skip[2:], previous[:-2], -np.inf)
+        back[t] = np.argmax(choices, axis=0)
+        previous = choices.max(axis=0) + emission[t, labels]
+    state = len(labels) - 1
+    if state and previous[state - 1] > previous[state]:
+        state -= 1
+    if not np.isfinite(previous[state]):
+        raise ValueError("requested sequence has no positive-probability alignment")
+    path = np.zeros(frame_count, dtype=int)
+    for t in reversed(range(frame_count)):
+        path[t] = labels[state]
+        state -= int(back[t, state])
+    return path

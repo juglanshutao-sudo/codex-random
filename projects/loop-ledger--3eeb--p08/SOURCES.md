@@ -11,6 +11,8 @@
 | [libsndfile](https://libsndfile.github.io/libsndfile/command.html#sfc_get_instrument) | SFC_GET_INSTRUMENT 的根音、循环次数、方向、起止以及固定的 16 项接口 | 本工具读取 RIFF 原字段和所有循环，保留厂商扩展；对其他文件格式的支持比该库窄。 |
 | [SFZ Format](https://sfzformat.com/opcodes/loop_end/) | loop_end 为包含端点；播放器缺省使用文件的第一个循环；编辑器的索引偏移会造成末帧越界 | JSON 显式包含结束帧、支持末帧并检查文件长度；多循环需明确选取。 |
 
+V3 按 Microsoft 的格式定义读取扩展头、有效位宽与声道掩码；另用 libsndfile 1.2.2 回读实例，观察它以 43103 作为右端输出，RIFF 原始含端帧为 43102。[WAVEFORMATEXTENSIBLE 结构](https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible) · [独立读取结果](evidence/readback.json)
+
 ## 示例与授权
 
 长笛音频来自 Versilian Studios LLC 的 VS Chamber Orchestra 2 Community Edition，采用 CC0-1.0。样本版本为仓库提交 440300901dfe9275fd84e0b7763af1f8443ae62e，文件名 LDFlute_susNV_A3_v1_1.wav，原始 SHA-256 为 6fc8d707afddfaaf3003551b95a83b52f514adbe488bfea1c8c5250080a07278。保留原录音前 66,150 帧、fmt 和原始 bext，附加带 0xe7 填充的私有 xtra 块做字节探针。未重采样或改变 PCM 数值。原文件名的八度标法保留，测得主要频峰约 440 Hz，例子设置 MIDI 69。instrument.wav 和 audition.wav 是编辑与试听的派生件，同用 CC0。[授权说明](https://versilian-studios.com/vsco-community/) · [精确源文件](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav) · [CC0 全文](https://creativecommons.org/publicdomain/zero/1.0/legalcode)

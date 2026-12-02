@@ -13,9 +13,17 @@
   "validation": "全量重算参照",
   "name": "差分合唱",
   "description": "算法学习者在可回放轨迹中理解数据流增量计算",
-  "status": "独立评审中",
-  "version": "409fe3b",
+  "status": "研发验收通过",
+  "version": "2c92cba",
   "exploratory": false,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p12"
+  ],
+  "run": "python choir.py replay examples/festival.jsonl --base examples/festival.csv --verify",
+  "demo": "evidence/explain.txt",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p12.md"
+  ]
 }

@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import cached_property
 import json
 from pathlib import Path
 import re
@@ -49,7 +50,15 @@ def read_inventory(args):
 
 
 def load_target(path):
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    def unique_fields(pairs):
+        document = {}
+        for key, value in pairs:
+            if key in document:
+                raise ValueError(f"{path}：目标 JSON 中存在重复字段 {key!r}")
+            document[key] = value
+        return document
+
+    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
     if not isinstance(data, dict) or not isinstance(data.get("name"), str) or not data["name"].strip() or not data["name"].isprintable():
         raise ValueError(f"{path}：请提供非空单行 name")
     entries = data.get("tags")
@@ -73,7 +82,51 @@ def parse_requirement(text):
     return req
 
 
-def check_cell(target, prefs, requirement, wheels, allow_pre):
+AXES = ("interpreter", "abi", "platform")
+# Match two components first, then one. Exact matches are handled separately.
+SUBSETS = ((0, 1), (0, 2), (1, 2), (0,), (1,), (2,))
+
+
+def coordinates(tag):
+    return (tag.interpreter, tag.abi, tag.platform)
+
+
+class Target:
+    def __init__(self, prefs):
+        self.prefs = prefs
+
+    @cached_property
+    def partials(self):
+        index = {}
+        for tag in self.prefs:
+            axes = coordinates(tag)
+            for subset in SUBSETS:
+                key = (subset, tuple(axes[i] for i in subset))
+                index.setdefault(key, tag)
+        return index
+
+    def nearest(self, tags):
+        # Pick one real wheel/target pair: minimize changed axes, then prefer
+        # the target's own order. Comparing axes independently can invent a tag.
+        candidates = []
+        first_target = next(iter(self.prefs))
+        for offered in tags:
+            axes = coordinates(offered)
+            options = [(3, self.prefs[first_target], first_target)]
+            for subset in SUBSETS:
+                key = (subset, tuple(axes[i] for i in subset))
+                supported = self.partials.get(key)
+                if supported is not None:
+                    options.append((3 - len(subset), self.prefs[supported], supported))
+            changes, rank, supported = min(options, key=lambda option: option[:2])
+            candidates.append((changes, rank, str(offered), supported, axes))
+        _, rank, offered, supported, axes = min(candidates, key=lambda item: item[:3])
+        differences = [axis for axis, left, right in zip(AXES, axes, coordinates(supported)) if left != right]
+        return {"offered": offered, "target": str(supported), "rank": rank, "different": differences}
+
+
+def check_cell(target, index, requirement, wheels, allow_pre):
+    prefs = index.prefs
     compatible = []
     records = []
     for wheel in wheels:
@@ -88,7 +141,7 @@ def check_cell(target, prefs, requirement, wheels, allow_pre):
             continue
         best = min((tag for tag in wheel.tags if tag in prefs), key=prefs.get, default=None)
         if best is None:
-            record.update(status="no-shared-tag", offered=sorted(map(str, wheel.tags)))
+            record.update(status="no-shared-tag", offered=sorted(map(str, wheel.tags)), nearest=index.nearest(wheel.tags))
             continue
         rank = prefs[best]
         record.update(status="compatible", rank=rank, tag=str(best), build=list(wheel.build))
@@ -103,7 +156,11 @@ def check_cell(target, prefs, requirement, wheels, allow_pre):
             reason = "no-shared-tag"
         else:
             reason = "no-eligible-version"
+    newer = sorted({w.version for w, entry in zip(wheels, records)
+                    if selected and entry["status"] == "no-shared-tag" and w.version > Version(selected["version"])},
+                   reverse=True)
     return {"target": target, "requirement": str(requirement), "selected": selected,
+            "newer_without_matching_tag": list(map(str, newer)),
             "reason": reason, "candidates": records}
 
 
@@ -115,16 +172,16 @@ REASONS = {"project-absent": "清单中没有该项目", "no-shared-tag": "轮�
 def report(args):
     catalog = read_inventory(args)
     requirements = [parse_requirement(text) for text in args.require]
-    targets = dict()
+    targets = {}
     for path in args.target:
         name, prefs = load_target(path)
         if name in targets:
             raise ValueError(f"重复的目标名称：{name!r}")
-        targets[name] = prefs
-    cells = [check_cell(name, prefs, req, catalog.get(canonicalize_name(req.name), []), args.pre)
-             for name, prefs in targets.items() for req in requirements]
+        targets[name] = Target(prefs)
+    cells = [check_cell(name, index, req, catalog.get(canonicalize_name(req.name), []), args.pre)
+             for name, index in targets.items() for req in requirements]
     return {"format_version": 1, "wheel_count": sum(map(len, catalog.values())),
-            "targets": {name: len(prefs) for name, prefs in targets.items()},
+            "targets": {name: len(index.prefs) for name, index in targets.items()},
             "cells": cells, "covered": sum(c["selected"] is not None for c in cells), "total": len(cells)}
 
 
@@ -135,6 +192,8 @@ def render(data, explain=False):
         selected = cell["selected"]
         if selected:
             lines.append(f'  ✓ {label}  →  {selected["filename"]}  [#{selected["rank"]} {selected["tag"]}]')
+            if cell["newer_without_matching_tag"]:
+                lines.append("      更高版本缺少匹配标签：" + ", ".join(cell["newer_without_matching_tag"]))
         else:
             lines.append(f'  × {label}  →  {REASONS[cell["reason"]]}')
         if explain:
@@ -143,7 +202,9 @@ def render(data, explain=False):
                 if candidate["status"] == "compatible":
                     detail += f' #{candidate["rank"]} {candidate["tag"]}'
                 elif candidate["status"] == "no-shared-tag":
-                    detail += "：" + ", ".join(candidate["offered"])
+                    near = candidate["nearest"]
+                    detail += (f'；最接近的一对 {near["offered"]} → #{near["rank"]} {near["target"]}'
+                               f'；差异 {", ".join(near["different"])}')
                 lines.append(f'      {candidate["filename"]}  {detail}')
     return "\n".join(lines)
 
