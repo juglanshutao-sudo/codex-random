@@ -40,7 +40,7 @@
     ];
   }
   function resolve(s, action, sky, week) {
-    if(!Object.hasOwn(works,action)) throw new Error("Unknown public work.");
+    if(typeof action !== "string" || !Object.hasOwn(works,action)) throw new Error("Unknown public work.");
     if(action!=="draw" && s.coin<1) throw new Error("The treasury needs 1 coin for that order.");
     const v={...s}, notes=[];
     v.soil=bound(v.soil+v.pending); v.pending=0;
@@ -85,7 +85,7 @@
   function compareOrder(game, week, action) {
     if(!Number.isInteger(week) || week<1 || week>game.actions.length)
       throw new Error("Choose an issued week.");
-    if(!Object.hasOwn(works,action)) throw new Error("Unknown public work.");
+    if(typeof action !== "string" || !Object.hasOwn(works,action)) throw new Error("Unknown public work.");
     if(game.actions[week-1]===action) throw new Error("Choose a different public work.");
     const actions=game.actions.slice(0,week-1);
     let alternate=replay(game.seed,actions), blocked=null;
