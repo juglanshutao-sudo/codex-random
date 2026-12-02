@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from releases import compare
 from cabinet import FontError, display_name, inspect_font, map_location
 
 
@@ -41,6 +42,30 @@ def summary(report, lang):
     return "\n".join(lines + [""] + findings_text(report["findings"]))
 
 
+def comparison_text(result):
+    lines = [f'Explicit named records: {result["before_records"]} → {result["after_records"]}']
+    for key, label in (("removed_axes", "Removed axes"), ("added_axes", "Added axes")):
+        if result[key]:
+            lines.append(label + ": " + ", ".join(result[key]))
+    for curve in result["curves"]:
+        line = f'{curve["tag"]}  maximum mapped-coordinate drift {curve["max_abs_drift"]:.8g}'
+        if curve["witness"]:
+            w = curve["witness"]
+            line += f' at design {w["design"]:g} ({w["before"]:.6g} → {w["after"]:.6g})'
+        lines.append(line)
+    if not result["named_locations_comparable"]:
+        lines.append("Axis sets differ. Named locations require matching axis tags for comparison.")
+        return "\n".join(lines)
+    counts = result["location_counts"]
+    lines += ["", "Named locations: " + ", ".join(f"{v} {k}" for k,v in counts.items())]
+    for item in result["changed_locations"]:
+        point = "  ".join(f"{k}={v:g}" for k,v in item["coordinates"].items())
+        labels = " → ".join(", ".join(safe_label(s) for s in side) or "∅"
+                            for side in (item["before"], item["after"]))
+        lines.append(f'{item["state"]:9} {point}  {labels}')
+    return "\n".join(lines)
+
+
 def coordinates(args, report):
     base = {}
     if args.instance is not None:
@@ -64,11 +89,14 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     for action, description in [("inspect","list axes, breakpoints and named records"),
                                 ("audit","run supported release checks"),
-                                ("map","trace a named or custom location")]:
+                                ("map","trace a named or custom location"),
+                                ("compare","check named locations and coordinate drift across two releases")]:
         cmd = sub.add_parser(action, help=description, description=description)
         cmd.add_argument("font", type=Path, help="stand-alone .ttf or .otf")
         cmd.add_argument("--json", action="store_true", help="emit structured JSON to stdout")
-        if action == "inspect":
+        if action == "compare":
+            cmd.add_argument("candidate", type=Path, help="second release font")
+        if action in ("inspect", "compare"):
             cmd.add_argument("--lang", default="en", help="preferred display language, e.g. fr-CA")
         if action == "audit":
             cmd.add_argument("--strict", action="store_true", help="also fail on warnings")
@@ -86,6 +114,9 @@ def main(argv=None):
                 body.append(f'{a["tag"]}  {a["requested"]:10g} {a["design"]:10g}'
                             f'  {a["normalized"]:10.6f}  {a["mapped"]:10.6f}{note}')
             human = "\n".join(body)
+        elif args.command == "compare":
+            result = compare(report, inspect_font(args.candidate.read_bytes()), args.lang)
+            human = comparison_text(result)
         elif args.command == "audit":
             result = report["findings"]
             human = "\n".join(findings_text(result))

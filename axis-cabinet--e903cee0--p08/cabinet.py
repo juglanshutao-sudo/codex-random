@@ -2,6 +2,7 @@
 import bisect
 import locale
 import math
+import re
 import struct
 
 
@@ -126,6 +127,8 @@ def read_fvar(table, findings):
             raise FontError(f"fvar: duplicate axis tag {tag}")
         tags.add(tag)
         loc = f"fvar.axis[{i}]"
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]* *", tag):
+            issue(findings, "axis-tag", loc, f"{tag!r}: expected letters and digits with trailing padding")
         if not low <= default <= high:
             issue(findings, "axis-range", loc, f"{tag}: expected min <= default <= max")
         if flags & ~1:
@@ -234,37 +237,45 @@ def display_name(report, ident, language="en"):
     return min(records, key=rank)["text"] if records else f"[name ID {ident}]"
 
 
+def ensure_mappable(report):
+    for finding in report["findings"]:
+        if finding["code"] in {"axis-tag", "axis-range", "avar-anchors", "avar-order", "avar-range"}:
+            raise FontError(f"mapping unavailable: {finding['location']} {finding['code']}")
+
+
 def map_location(report, values):
     axes = report["axes"]
     unknown = set(values) - {a["tag"] for a in axes}
     if unknown:
         raise FontError(f"unknown axis {sorted(unknown)[0]!r}")
-    for finding in report["findings"]:
-        if finding["code"] in {"axis-range", "avar-anchors", "avar-order", "avar-range"}:
-            raise FontError(f"mapping unavailable: {finding['location']} {finding['code']}")
+    ensure_mappable(report)
     result = []
     for a in axes:
-        tag, lo, default, hi = (a[key] for key in ("tag","minimum","default","maximum"))
-        user = values.get(tag, default)
-        if not math.isfinite(user):
-            raise FontError(f"{tag}: coordinate must be finite")
-        design = max(lo, min(hi, user))
-        if design < default:
-            linear = (design-default)/(default-lo)
-        elif design > default:
-            linear = (design-default)/(hi-default)
-        else:
-            linear = 0.0
-        points = a["points"]
-        mapped = linear
-        if points:
-            index = bisect.bisect_left([p[0] for p in points], linear)
-            x1,y1 = points[index]
-            if x1 == linear:
-                mapped = y1
-            else:
-                x0,y0 = points[index - 1]
-                mapped = y0 + (linear-x0)*(y1-y0)/(x1-x0)
-        result.append(dict(tag=tag, requested=user, design=design, clamped=user != design,
-                           defaulted=tag not in values, normalized=linear, mapped=mapped))
+        tag = a["tag"]
+        result.append(map_axis(a, values.get(tag, a["default"]), tag not in values))
     return result
+
+
+def map_axis(a, user, defaulted=False):
+    tag, lo, default, hi = (a[key] for key in ("tag","minimum","default","maximum"))
+    if not math.isfinite(user):
+        raise FontError(f"{tag}: coordinate must be finite")
+    design = max(lo, min(hi, user))
+    if design < default:
+        linear = (design-default)/(default-lo)
+    elif design > default:
+        linear = (design-default)/(hi-default)
+    else:
+        linear = 0.0
+    points = a["points"]
+    mapped = linear
+    if points:
+        index = bisect.bisect_left(points, linear, key=lambda point: point[0])
+        x1,y1 = points[index]
+        if x1 == linear:
+            mapped = y1
+        else:
+            x0,y0 = points[index - 1]
+            mapped = y0 + (linear-x0)*(y1-y0)/(x1-x0)
+    return dict(tag=tag, requested=user, design=design, clamped=user != design,
+                defaulted=defaulted, normalized=linear, mapped=mapped)
