@@ -5,10 +5,31 @@
   "purpose": "把单一观察点的矢量图稿转换为直排楼梯逐级实尺寸印刷模板与安装校样。",
   "main_user_action": "录入各级实测尺寸、眼点和图稿，运行制版并按阶次打印。",
   "core_mechanism": "用仰角可见域裁剪平行立面，逆投影矢量轮廓；从已写出的模板正向重建设计视点与偏移视点。",
-  "keywords": ["anamorphosis", "阶梯装置", "视点变形", "矢量裁剪", "实尺寸印刷", "拼页"],
-  "status": "v1_review_pending",
-  "version": "V1",
+  "keywords": [
+    "anamorphosis",
+    "阶梯装置",
+    "视点变形",
+    "矢量裁剪",
+    "实尺寸印刷",
+    "拼页"
+  ],
+  "status": "v3_retest_pending",
+  "version": "V3",
   "run": "python riser.py examples/flight.json -o my-print",
-  "review": "待独立审查",
-  "evidence": ["evidence/v0.json", "evidence/proof.png", "evidence/tests.txt", "evidence/iterations.md", "evidence/references.md", "examples/tide-gate/manifest.json", "examples/tide-gate/roll-1to1.pdf", "examples/tide-gate/a4-tiles.pdf"]
+  "review": "V1 独立评审指出内嵌 SVG 视口尺寸错误。V2 作者复现并修正，V3 实现站位扫描；待独立复验。",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/proof.png",
+    "evidence/tests.txt",
+    "evidence/iterations.md",
+    "evidence/references.md",
+    "examples/tide-gate/manifest.json",
+    "examples/tide-gate/roll-1to1.pdf",
+    "examples/tide-gate/a4-tiles.pdf",
+    "evidence/v2-tests.txt",
+    "evidence/survey-pdf-check.json",
+    "examples/tide-gate/standing-guide.pdf",
+    "examples/tide-gate/view-scan.json",
+    "examples/tide-gate/view-grid.csv"
+  ]
 }

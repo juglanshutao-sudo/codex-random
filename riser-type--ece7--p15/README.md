@@ -4,7 +4,7 @@
 
 ![原创样作“汐门”的安装校样。橙色落日下是浅色河道与灯塔，左图为设计视点，右下是偏移视点](evidence/proof.png)
 
-**直接体验**　[观察校样](examples/tide-gate/proof.svg) · [整幅卷材 PDF](examples/tide-gate/roll-1to1.pdf) · [A4 拼页 PDF](examples/tide-gate/a4-tiles.pdf) · [逐级 SVG](examples/tide-gate/risers) · [原稿《汐门》](examples/tide-gate.svg)
+**直接体验**　[站位测量单 PDF](examples/tide-gate/standing-guide.pdf) · [观察校样](examples/tide-gate/proof.svg) · [整幅卷材 PDF](examples/tide-gate/roll-1to1.pdf) · [A4 拼页 PDF](examples/tide-gate/a4-tiles.pdf) · [逐级 SVG](examples/tide-gate/risers) · [原稿《汐门》](examples/tide-gate.svg)
 
 ## 运行
 
@@ -25,7 +25,7 @@ python riser.py examples/flight.json -o my-print
 2. 复制 [测量单](examples/flight.json)。`steps` 从最低一级起，每对数值是该立面的实测高度和其后踏面的进深。最后一个进深决定校样中的顶面。全部长度为毫米。
 3. `eye_mm` 和 `check_eye_mm` 依次写横向位置、观看者到第一级立面的水平前距、眼睛相对地面的高度。横向位置须落在阶宽内。两个眼点分别控制设计和复看，改变复看眼点只影响校样。
 4. 想象在第一级立面所在的竖直平面上挂一张画。`frame_mm` 依次写画框左边距、顶边距地高度、宽、高。原稿按比例居中放入框内，向前后各级投射。示例的画框左边距 165 mm，顶边标高 714 mm。如果在校样里图案跑空，先核对顶边标高、画框大小与眼点。
-5. 将 `artwork` 指向测量单旁的 SVG 文件。支持带 `viewBox` 的实心路径、闭合多边形、矩形、圆和椭圆、嵌套分组和奇偶填充。路径可用直线、相对命令、二次/三次贝塞尔或椭圆弧。使用 `#RGB` 或 `#RRGGBB` 平涂；字体先转轮廓，描边先扩展，几何变换先应用到坐标。渐变、透明、滤镜、位图、CSS 和变换属性会报错，并指出不支持的项目。
+5. 将 `artwork` 指向测量单旁的 SVG 文件。支持带 `viewBox` 的实心路径、闭合多边形、矩形、圆和椭圆、嵌套分组和奇偶填充。路径可用直线、相对命令、二次/三次贝塞尔或椭圆弧。使用 `#RGB` 或 `#RRGGBB` 平涂；字体先转轮廓，描边先扩展，几何变换先应用到坐标。内嵌的第二层 SVG 视口须先将其尺寸、位置和裁切展平为路径；工具会在写出制版文件前拒绝未展平的子视口。渐变、透明、滤镜、位图、CSS 和变换属性会报错，并指出不支持的项目。
 
 原始图稿包含《汐门》的浅米色天空，所以样例会在天空区域着色。使用带透明背景的 SVG，可让立面原色透出。
 
@@ -34,6 +34,22 @@ python riser.py examples/flight.json -o my-print
 - **卷材**　每级单独占一页，页面即成品尺寸，顺序 R01 至 R07 由下往上。每级 SVG 的 `width` 与 `height` 同样使用 mm。示例第一级为 1440 × 112 mm，第二级为 1440 × 109 mm。这里的空白是立面的一部分，裁切时保留整张边界。
 - **A4 拼页**　选 A4 横向、实际大小 / 100%，关闭缩放。先试印一页，用实体尺核对页脚 50 mm 标线。按页眉 R、ROW、COL 分类；TOP 朝上，从左上开始。每张露出的成品区有外侧裁切角标，相邻张重叠 8 mm。将后张左边或上边的重叠端覆盖前张，前张边缘应对齐后张距边 8 mm 的小标记。双向拼页时保持相同叠放顺序。裁下模板以后，小纸上页眉编号随之去除，先在背面记下级号和方向。
 - **覆盖记录**　`manifest.json` 逐级记录实测尺寸、前缘深度、可见高度和图案裁剪框，也逐页记录拼页坐标。撞上前级遮挡时，对应的远级只输出可见部分。程序可以输出一张合法的空白立面，安装时仍按编号保留其位置。
+
+## 从设计眼点移动多少
+
+打开 [站位测量单](examples/tide-gate/standing-guide.pdf)，在地面标出 R01 左缘和设计眼点。样例的观察者位于距左缘 720 mm、阶前 3400 mm、眼高 640 mm 处。保持另两项不变，10 mm 网格上相邻的通过点覆盖下表所列偏移量。
+
+| 移动方向 | 已扫描的连续通过节点范围 | 对应绝对坐标 |
+|---|---|---|
+| 左右 | −20 至 +20 mm | 距左缘 700 至 740 mm |
+| 远近 | −210 至 +230 mm | 阶前 3190 至 3630 mm |
+| 高低 | −20 至 +20 mm | 眼高 620 至 660 mm |
+
+同时改变前距与横向位置时，按测量单的地面图查点。图中每格代表一个采样眼点，边框标出设计站位，绿色代表通过。不能把三个单轴区间组合为一个全部可用的长方体。网格之间、未测试的眼高组合及实地观察仍需现场核对。
+
+每次制版都会重新读取输出的 SVG，在每个有候选图案的立面裁剪框内均匀取 7 × 5 个格心，通过贝塞尔路径绕数或奇偶规则寻找实际着墨位置。将这些锚点从新眼点正向投到第一级平面，计算与设计坐标的欧氏距离（mm），同时重算遮挡。通过条件是所有锚点仍可见，且最大位移在阈值以内。若没有锚点或某个候选立面未采到墨点，测量单给出采样不足。细线、小于采样间距的局部特征以及双目视觉均超出该判据。
+
+测量单中的 `view_scan` 可选项包括 `tolerance_mm`（最大错位）、`step_mm`（站位间隔）和 `half_steps`（横向、前距、眼高各方向的单侧步数，各 1 至 24）。若不填写，默认值分别是 8、10 和 [12,20,12]。样作使用 [12,24,12]。完整的逐级锚点、单轴误差与偏移见证见 [扫描数据](examples/tide-gate/view-scan.json)，并行移动的每个地面网格点见 [CSV](examples/tide-gate/view-grid.csv)。
 
 ## 投影与核对
 
@@ -47,6 +63,7 @@ python riser.py examples/flight.json -o my-print
 python -m pip install -r requirements-test.txt
 PYTHONDONTWRITEBYTECODE=1 python tests/spike.py
 PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python tests/check_survey.py examples/tide-gate
 ```
 
 [实际运行与阶段记录](evidence/iterations.md) · [需求和参照比较](evidence/references.md) · [V0 数值结果](evidence/v0.json) · [测试输出](evidence/tests.txt)

@@ -13,6 +13,7 @@ from artwork import read_art
 from geometry import eye_from, layout, visible
 from plates import build, plate_svg, read_plate, roll_pdf, tile_pdf
 from proof import proof_svg
+from survey import survey
 
 
 def compile_job(config_path, destination, roll_only=False):
@@ -47,7 +48,9 @@ def compile_job(config_path, destination, roll_only=False):
         roll_pdf(saved,temp/'roll-1to1.pdf')
         tiles=[] if roll_only else tile_pdf(saved,temp/'a4-tiles.pdf')
         proof_svg(temp/'proof.svg',name,faces,eye,witness,view,ink,saved)
-        manifest={'name':name,'units':'mm','sheet_order':'R01 at the bottom; rows top down; columns left to right',
+        scan=survey(temp,config,faces,saved,eye,witness)
+        manifest={'view_scan':'view-scan.json','standing_guide':'standing-guide.pdf',
+                  'sampled_anchor_count':len(scan['anchors']),'name':name,'units':'mm','sheet_order':'R01 at the bottom; rows top down; columns left to right',
                   'eye_mm':config['eye_mm'],'witness_eye_mm':config['check_eye_mm'],
                   'frame_mm':config['frame_mm'],'risers':records,'a4_tiles':tiles}
         (temp/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf8')

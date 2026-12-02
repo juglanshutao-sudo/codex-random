@@ -135,6 +135,54 @@ class RiserTest(unittest.TestCase):
             self.build('bad')
         self.assertFalse((self.base/'bad').exists())
 
+    def test_nested_viewport_and_flattened_equivalent(self):
+        self.config.update({'width_mm':100, 'steps':[[100,100]], 'eye_mm':[50,300,50],
+                            'check_eye_mm':[50,300,50], 'frame_mm':[0,100,100,100]})
+        outer='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">'
+        self.art.write_text(outer+'<svg width="20" height="20" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f00"/></svg></svg>')
+        with self.assertRaisesRegex(ValueError,'nested <svg> viewport'):
+            self.build()
+        self.assertFalse((self.base/'out').exists())
+        self.art.write_text(outer+'<g><rect width="20" height="20" fill="#f00"/></g></svg>')
+        self.build()
+        for name,dx,dy in [('roll-1to1.pdf',0,0),('a4-tiles.pdf',11,22)]:
+            with pymupdf.open(self.base/'out'/name) as doc:
+                pix=doc[0].get_pixmap(matrix=pymupdf.Matrix(25.4/72,25.4/72))
+                self.assertEqual(pix.pixel(dx+10,dy+10),(255,0,0))
+                self.assertEqual(pix.pixel(dx+60,dy+60),(255,255,255))
+
+    def test_station_deviation_visibility_and_plates(self):
+        self.config.update({'eye_mm':[200,650,600],'check_eye_mm':[200,650,0],
+                            'frame_mm':[0,620,420,680],
+                            'view_scan':{'tolerance_mm':6,'step_mm':10,'half_steps':[3,4,3]}})
+        self.art.write_text('<svg viewBox="0 0 420 680"><rect width="420" height="680" fill="#222"/></svg>')
+        self.build('a')
+        scan=json.loads((self.base/'a/view-scan.json').read_text())
+        samples={s['offset_mm']:s for s in scan['single_axis']['x']['samples']}
+        self.assertEqual(samples[0]['max_mm'],0)
+        self.assertEqual(samples[0]['status'],'pass')
+        # Shift of a fixed point under a lateral change depends only on its
+        # depth. R03 is at 520 mm, hence 520/(520+650) mm per mm eye shift.
+        self.assertAlmostEqual(samples[10]['max_mm'],5200/1170,places=4)
+        self.assertEqual(samples[10]['status'],'pass')
+        self.assertEqual(samples[30]['status'],'fail')
+        self.assertGreater(scan['witness']['hidden'],0)
+        self.assertEqual(scan['witness']['status'],'fail')
+        self.config['check_eye_mm']=[250,800,500]
+        self.build('b')
+        for out in ('roll-1to1.pdf','a4-tiles.pdf','risers/R01.svg','risers/R02.svg','risers/R03.svg','view-grid.csv'):
+            self.assertEqual((self.base/'a'/out).read_bytes(),(self.base/'b'/out).read_bytes(),out)
+        self.assertNotEqual((self.base/'a/standing-guide.pdf').read_bytes(),(self.base/'b/standing-guide.pdf').read_bytes())
+
+    def test_no_ink_station_is_insufficient(self):
+        self.config['frame_mm']=[2000,120,420,230]
+        self.build()
+        scan=json.loads((self.base/'out/view-scan.json').read_text())
+        self.assertEqual(scan['anchors'],[])
+        self.assertEqual(scan['witness']['status'],'insufficient')
+        self.assertIsNone(scan['single_axis']['x']['connected_passing_sample_offsets_mm'])
+        self.assertEqual(scan['floor_passing'],0)
+
     def test_curve_and_relative_commands(self):
         self.art.write_text('<svg viewBox="-4 -3 10 8"><g fill="#abc"><path d="M-2 -1 q2 -2 4 0 a2 2 0 0 1 -2 2z"/></g></svg>')
         result=self.build()

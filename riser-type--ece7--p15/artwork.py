@@ -79,6 +79,8 @@ def read_art(path):
         tag = el.tag.split('}')[-1]
         if tag in ('desc', 'title', 'metadata'):
             return
+        if tag == 'svg' and el is not root:
+            raise ValueError('nested <svg> viewport is unsupported; apply its scale, position and clip to filled paths')
         if tag not in attr:
             raise ValueError(f'unsupported SVG element <{tag}>; flatten to filled paths')
         unknown = set(el.attrib) - attr[tag] - {'fill', 'fill-rule', 'id'}
