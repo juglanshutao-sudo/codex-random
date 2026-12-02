@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy import signal
-from score import COPIES, DURATION, SECTIONS, WIDTH, compose, page
+from score import COPIES, INK_ACCENTS, DURATION, SECTIONS, WIDTH, compose, page
 
 SEED = 81347
 TAU = 2 * np.pi
@@ -129,11 +129,28 @@ def make(sr):
         memory_gain = 3 + j*1.6
         take = fade(level*(base+memory_gain*resonance),sr,.026,release)
         place(memory,take,dst,pan,sr)
+        markers = []
+        for e in events:
+            if a <= e.time < b:
+                elapsed = (e.time-a)/speed if speed>0 else (b-e.time)/abs(speed)
+                if elapsed < len(take)/sr:
+                    markers.append(dict(action=e.action, character=e.character, source_time=e.time,
+                                        mapped_mark=round(dst+elapsed,5)))
         copies.append(dict(take=j+1,start=dst,end=round(dst+len(take)/sr,5),
                            src_start=a,src_end=b,src_hash=hashlib.sha256(source.tobytes()).hexdigest(),
                            rate=speed,uncut_duration=round(dur,5),cutoff=cutoff,
-                           gain=level,pan=pan))
+                           gain=level,pan=pan,source_marks=markers))
     direct, memory = room(direct,sr), room(memory,sr)
+    # Brief, rounded fader movements on the wet tape bus expose two live strokes.
+    # These begin 28 ms before the hammer, hold through the 120 ms stroke,
+    # then return to unity over 90 ms. Other words retain their original balance.
+    for strike, depth in INK_ACCENTS:
+        start = round((strike-.028)*sr)
+        t = np.arange(round(.248*sr)) / sr
+        opening = np.clip(t/.028,0,1)
+        closing = np.clip((.248-t)/.09,0,1)
+        envelope = np.sin(np.pi/2*np.minimum(opening, closing))**2
+        memory[start:start+len(t)] *= (10**(-depth*envelope/20))[:,None]
     mix = direct + memory
     scale = .845 / np.max(np.abs(mix))
     return events, copies, (mix*scale, direct*scale, memory*scale)
