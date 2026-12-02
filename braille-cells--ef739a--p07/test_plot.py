@@ -75,6 +75,19 @@ class PlotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "partial-cell"):
             check(pef, proof, (3,4))
 
+    def test_unexpected_sheet_children_are_not_skipped(self):
+        self.render("title Edge\ncanvas 2 3\nsheet 1 1\npoint 0 0")
+        pef = self.root / "out/sheets.pef"
+        proof = self.root / "out/proof.txt"
+        for parent in ("body", "volume", "section", "page"):
+            tree = ET.parse(pef)
+            node = tree.find(".//p:" + parent, NS)
+            ET.SubElement(node, "{" + NS["p"] + "}graphic")
+            changed = self.root / (parent + ".pef")
+            tree.write(changed)
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                check(changed, proof)
+
     def test_existing_export_preserved(self):
         recipe = BASE / "examples/confluence.plot"
         out = self.root / "out"

@@ -26,6 +26,16 @@ def check(pef, proof, dimensions=None):
     ident = root.findtext("p:head/p:meta/dc:identifier", namespaces=NS)
     if fmt != "application/x-pef+xml" or not ident:
         raise ValueError("missing PEF metadata")
+    # The writer emits a single flat hierarchy; an unrecognized child can
+    # contain extra graphic content that a row-only comparison would miss.
+    pef_tag = "{" + NS["p"] + "}"
+    hierarchy = {"body": "volume", "volume": "section", "section": "page", "page": "row"}
+    for parent, child in hierarchy.items():
+        for element in root.iter(pef_tag + parent):
+            if any(node.tag != pef_tag + child for node in element):
+                raise ValueError(f"unexpected child of {parent}, expected {child}")
+    if [node.tag for node in root] != [pef_tag + "head", pef_tag + "body"]:
+        raise ValueError("unexpected PEF root structure")
     volumes = root.findall("p:body/p:volume", NS)
     if len(volumes) != 1:
         raise ValueError("expected one volume")
