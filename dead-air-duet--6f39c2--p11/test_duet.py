@@ -79,6 +79,23 @@ class GameTests(unittest.TestCase):
             self.assertIn('第 1 封',proc.stderr)
             self.assertNotIn('Traceback',proc.stderr)
 
+    def test_print_cli_rejects_partial_and_lost_walkthrough_before_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            existing = folder/'05-walkthrough.pdf'
+            existing.write_bytes(b'previous proof')
+            source = folder/'record.json'
+            for rows, extra in (([['AC','?']],{}),([['AC','?']]*8,{'ballots':['CEBDA']*2})):
+                source.write_text(json.dumps({'case':'last-ferry','telegrams':rows,**extra}))
+                result = subprocess.run([sys.executable,'-B',str(duet.BASE/'make_print.py'),
+                                         '--record',str(source),'--out',str(folder)],
+                                        capture_output=True,text=True)
+                self.assertEqual(result.returncode,2)
+                self.assertIn('已复播成功的完整记录',result.stderr)
+                self.assertNotIn('Traceback',result.stderr)
+                self.assertEqual(existing.read_bytes(),b'previous proof')
+                self.assertEqual(sorted(x.name for x in folder.iterdir()),['05-walkthrough.pdf','record.json'])
+
     def test_case_failure(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/'case.json'

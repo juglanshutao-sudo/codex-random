@@ -53,7 +53,7 @@ def rules(c):
     return block(c,'共读 · 开局前',c['title'],f"""
     <p class="intro">{h(c['intro'])}</p>
     <div class="band"><b>两人同桌 · 两支笔</b><span>五只蜡筒</span><span>{c['budget']} 封电报</span></div>
-    <h2>分发档案</h2><p>单面打印。01 号纸给{left}，02 号纸给{right}。两人中间放 03 电报簿。04 结算纸先扣下，05 演练局留到结束后。有屏风更好。封底前只许报电码和回电。</p>
+    <h2>分发档案</h2><p>单面打印。01 号纸给{left}，02 号纸给{right}。两人中间放 03 电报簿。04 结算纸先扣下，05 演练局留到结束后。有屏风更好。封单前只许报电码、回电和「可封单」。</p>
     {cylinders(c)}
     <h2>发一封电报</h2><p>{left}先问，之后严格轮流。一封电报里，提问者从十组电码中选一组。第一字母是否<strong>早于</strong>第二字母？例如 AC 问「A 在 C 之前吗？」不要求紧挨。</p>
     <p class="code">{' &nbsp; '.join(QUESTIONS)}</p>
@@ -69,6 +69,7 @@ def role(c, index):
     words = initial(c)[index]
     rows = ''.join(f'<div class="line"><span class="box"></span><span class="rowid">{i:02}</span><span class="word">{w}</span></div>'
                    for i,w in enumerate(words,1))
+    focus = ' · '.join(r.get('focus',QUESTIONS))
     clues = ''.join(f'<div class="clue"><strong>0{i}</strong><span>{h(cl["text"])}</span></div>' for i,cl in enumerate(r['clues'],1))
     return block(c,'私密 · 仅本人可看',r['place'],f"""
     <p class="intro">{h(r['memo'])}</p>
@@ -77,6 +78,7 @@ def role(c, index):
     <h2>可行播出单</h2><p class="small">这里列全了符合你证词的 {len(words)} 种顺序，从左到右是第 1 至 5 筒。每次收到确答，在方框打叉排除不合的行。「?」保持原样。</p>
     <div class="ledger">{rows}</div>
     <div class="note small"><b>轮到你回答时</b>，逐行读两字母的前后。只看留下的行。全部相同才发「+」或「−」。轮到你问时，找一组在你余行里有两种先后的字母。</div>
+    <p class="small"><b>可选参考频点　<span class="code">{focus}</span></b><br>需要引导时，只在这些码中选本方余行仍有分歧的一题。同样合适可任选；都已确定则任选一个。每封仍须照常求证与记账。</p>
     <h2>我的播出单</h2>{tiles()}<p class="small">交单时我还剩 ______ 行。填好遮住，等搭档一起亮单。</p>
     """,f"0{index+1} / {r['name']}私密档案")
 
@@ -107,12 +109,14 @@ def ending(c):
     <div class="note intro">{h(c['ending'])}</div>
     <h2>复播成功</h2><p>在电量用尽前或最后一封用完时，两方都只余一行，而且各自播出单都与原带相同。在电报簿的「复播成功」框打勾。</p>
     <h2>封存</h2><p>任一方仍有多行、顺序有误或消耗超过 {c['budget']} 封，勾「封存」。可以交换角色纸，一同找出第一封没有排除任何行的电报。05 演练局记录了一条能走通的线路。</p>
-    <h2>手工验带</h2><p>把两张清单摊开。左岸有 {len(a)} 行，右岸有 {len(b)} 行。逐行对照，只有上面的五字码同时出现。任何一位值班员独自开播都有别的方案。</p>
+    <h2>手工验带</h2><p>把两张清单摊开。{h(c['roles'][0]['name'])}有 {len(a)} 行，{h(c['roles'][1]['name'])}有 {len(b)} 行。逐行对照，只有上面的五字码同时出现。任何一位值班员独自开播都有别的方案。</p>
     ""","04 / 封单后才揭晓")
 
 
 def walkthrough(c, record):
     turns, _, result = replay(c, record)
+    if result != '复播成功':
+        raise ValueError('演练局必须是已复播成功的完整记录：请核对电量内的回电、两方唯一余行与两张正确播出单。')
     a,b = initial(c)
     names = [h(r['name']) for r in c['roles']]
     rows = ''.join(f'<tr><td>{i+1}</td><td>{names[i%2]}</td><td class="code">{t.question}</td><td>{t.reply}</td><td>{t.counts[0]} / {t.counts[1]}</td></tr>'
@@ -128,9 +132,10 @@ def walkthrough(c, record):
 
 
 def render(case, record, dest, chromium=None):
-    from playwright.sync_api import sync_playwright
     pages = [('00-rules', rules(case)),('01-west',role(case,0)),('02-east',role(case,1)),
              ('03-log',log(case)),('04-sealed',ending(case)),('05-walkthrough',walkthrough(case,record))]
+    import fitz
+    from playwright.sync_api import sync_playwright
     dest.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest) as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chromium or which('chromium'),args=['--no-sandbox'])
@@ -144,7 +149,11 @@ def render(case, record, dest, chromium=None):
             return last.getBoundingClientRect().bottom>s.querySelector('footer').getBoundingClientRect().top-4; }""")
             if overflow:
                 raise ValueError(f'{name} 超出纸张版心')
-            page.pdf(path=str(Path(tmp)/(name+'.pdf')),prefer_css_page_size=True,print_background=True)
+            pdf = page.pdf(prefer_css_page_size=True,print_background=True)
+            with fitz.open(stream=pdf,filetype='pdf') as document:
+                if len(document) != 1:
+                    raise ValueError(f'{name} 必须在一页之内')
+                document.ez_save(Path(tmp)/(name+'.pdf'))
         browser.close()
         for name,_ in pages:
             (Path(tmp)/(name+'.pdf')).replace(dest/(name+'.pdf'))

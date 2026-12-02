@@ -1,5 +1,6 @@
 """Dead Air Duet. Offline adjudication for the enclosed two-player paper game."""
 import argparse
+from collections import deque
 from dataclasses import dataclass
 from itertools import combinations, permutations
 import json
@@ -41,6 +42,10 @@ def check_role(role):
     if not isinstance(role, dict) or not all(isinstance(role.get(k), str) and role[k].strip()
                                              for k in ('name', 'place', 'memo')):
         raise ValueError('角色名称、地点、手记需要非空文字')
+    focus = role.get('focus', list(QUESTIONS))
+    if (not isinstance(focus,list) or not focus or any(q not in QUESTIONS for q in focus)
+            or len(set(focus)) != len(focus)):
+        raise ValueError('参考频点须为互不重复的有效电码')
     if not isinstance(role.get('clues'), list) or not role['clues']:
         raise ValueError('角色必须有线索')
     for clue in role['clues']:
@@ -139,6 +144,27 @@ def replay(case, record):
     return turns, ledgers, outcome
 
 
+def rescue(ledgers, asker, budget):
+    """A shortest legal continuation, including any compulsory no-change turn."""
+    queue = deque([(ledgers, asker, ())])
+    seen = {(ledgers, asker)}
+    while queue:
+        current, who, path = queue.popleft()
+        if all(len(ws) == 1 for ws in current):
+            return path
+        if len(path) >= budget:
+            continue
+        # For equivalent first moves, prefer a question still open to the asker.
+        questions = sorted(QUESTIONS, key=lambda q: answer(current[who],q) != '?')
+        for q in questions:
+            after,turn = transmit(current,who,q)
+            state = (after,1-who)
+            if state not in seen:
+                seen.add(state)
+                queue.append((after,1-who,path+(turn,)))
+    return None
+
+
 def main():
     p = argparse.ArgumentParser(description='沉默电台 · 纸本记录复核台（结算后使用）')
     p.add_argument('--case', type=Path, default=DEFAULT, help='案卷 JSON')
@@ -147,6 +173,8 @@ def main():
     sub.add_parser('pack', help='定位纸本材料')
     log = sub.add_parser('replay', help='复核回电、轮次、电量与交单')
     log.add_argument('record', type=Path)
+    cue = sub.add_parser('cue',help='选用中继台：根据公开电报簿只提示下一道电码')
+    cue.add_argument('record',type=Path)
     args = p.parse_args()
     try:
         case = load_case(args.case)
@@ -159,6 +187,14 @@ def main():
             if not (folder/'00-rules.pdf').is_file():
                 raise ValueError('该案卷尚无印件，请运行 make_print.py')
             print(folder/'00-rules.pdf')
+        elif args.action == 'cue':
+            record = read_json(args.record)
+            turns, ledgers, outcome = replay(case,record)
+            if outcome != '进行中':
+                print('本局已到封单或结算时刻。')
+            else:
+                path = rescue(ledgers,len(turns)%2,case['budget']-len(turns))
+                print(f'下封试问 {path[0].question}' if path else '剩余电量已不足以让双方都获得唯一解。')
         else:
             turns, _, outcome = replay(case, read_json(args.record))
             for i,t in enumerate(turns,1):
