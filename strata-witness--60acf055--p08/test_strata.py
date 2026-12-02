@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from strata import analyze, read_rows
+from strata import analyze, read_rows, to_dot, to_text
 
 HERE = Path(__file__).parent
 FIELDS = "left,relation,right,source\n"
@@ -122,6 +122,50 @@ class Audit(unittest.TestCase):
             out = Path(td)/"signed"
             self.assertEqual(run("riverside-checked.csv").returncode,0)
             self.check_paths(json.loads((out/"audit.json").read_text()))
+
+    def test_literal_separator_and_quoted_names_are_unambiguous(self):
+        claims = [("A","equal","B"),("A","before","A = B"),('"A = B"',"context","")]
+        report = analyze(as_csv(claims))
+        labels = to_text(report).split("MATRIX GROUPS\n")[1].splitlines()
+        self.assertEqual(len(set(labels)), 3)
+        self.assertIn("  A = B", labels)
+        self.assertIn('  "A = B"', labels)
+        self.assertIn("label=" + json.dumps('"A = B"'), to_dot(report))
+
+    def test_inventory_crosscheck_and_archived_replay(self):
+        source = HERE / "examples/riverside-checked.csv"
+        register = HERE / "examples/context-register.csv"
+        with tempfile.TemporaryDirectory() as td:
+            def run(src, reg, out):
+                return subprocess.run([sys.executable, "-B", str(HERE / "strata.py"), str(src),
+                    "--register", str(reg), "--out", str(out)], capture_output=True)
+            out = Path(td) / "checked"
+            bad = run(HERE / "examples/cross-reference-error.csv", register, out)
+            self.assertEqual(bad.returncode, 2)
+            self.assertIn(b"L2 'T1-810'", bad.stderr)
+            self.assertFalse(out.exists())
+            self.assertEqual(run(source, register, out).returncode, 0)
+            self.assertEqual((out / "register.csv").read_bytes(), register.read_bytes())
+            report = json.loads((out / "audit.json").read_text())
+            self.assertEqual(report["register"]["register_only"], ["T5-041"])
+            self.assertIn("T5-041", report["matrix_groups"])
+            self.assertTrue(all("T5-041" not in (e["earlier"],e["later"]) for e in report["edges"]))
+            record = report["register"]["contexts"]["T5-041"]
+            self.assertEqual(record["line"], 15)
+            replay = Path(td) / "replay"
+            self.assertEqual(run(out / "input.csv", out / "register.csv", replay).returncode, 0)
+            for file in out.iterdir():
+                self.assertEqual(file.read_bytes(), (replay / file.name).read_bytes())
+
+    def test_inventory_only_and_duplicate_ids(self):
+        header = FIELDS.encode()
+        r = analyze(header, b"context,source\n007,card7\n")
+        self.assertEqual(r["matrix_groups"], ["007"])
+        self.assertEqual(r["register"]["register_only"], ["007"])
+        with self.assertRaisesRegex(ValueError, "duplicate context '007'; first appears on line 2"):
+            analyze(header, b"context,source\n007,card7\n007,copy\n")
+        with self.assertRaisesRegex(ValueError, "register: no contexts"):
+            analyze(header, b"context,source\n")
 
     def test_reject_invalid_evidence(self):
         for row in ["A,before,B,","A,maybe,B,s","A,before,,s","A,context,B,s",

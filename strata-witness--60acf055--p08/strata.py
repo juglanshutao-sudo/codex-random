@@ -20,12 +20,11 @@ VOCAB = {word: kind for kind, words in KINDS.items() for word in words}
 REQUIRED = {"left", "relation", "right", "source"}
 
 
-def read_rows(data):
+def csv_records(data, required):
     reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
     headers = next(reader, [])
-    if len(headers) != len(set(headers)) or "" in headers or not REQUIRED <= set(headers):
-        raise ValueError("header needs unique named columns including left,relation,right,source")
-    rows = []
+    if len(headers) != len(set(headers)) or "" in headers or not required <= set(headers):
+        raise ValueError("header needs unique named columns including " + ", ".join(sorted(required)))
     while True:
         start = reader.line_num + 1
         cells = next(reader, None)
@@ -35,7 +34,17 @@ def read_rows(data):
             continue
         if len(cells) != len(headers):
             raise ValueError(f"line {start}: expected {len(headers)} fields, got {len(cells)}")
-        fields = dict(zip(headers, cells))
+        yield start, reader.line_num, dict(zip(headers, cells))
+
+
+def check_id(name, line):
+    if any(ord(c) < 32 or ord(c) == 127 for c in name):
+        raise ValueError(f"line {line}: control character in context identifier")
+
+
+def read_rows(data, allow_empty=False):
+    rows = []
+    for start, end, fields in csv_records(data, REQUIRED):
         a, b, source = (fields[k].strip() for k in ("left", "right", "source"))
         term = " ".join(fields["relation"].lower().split())
         kind = VOCAB.get(term)
@@ -43,14 +52,29 @@ def read_rows(data):
             raise ValueError(f"line {start}: unknown relation {term!r}")
         if not a or not source or (kind == "context") != (b == ""):
             raise ValueError(f"line {start}: left and source required; only context has blank right")
-        if any(ord(c) < 32 or ord(c) == 127 for c in a + b):
-            raise ValueError(f"line {start}: control character in context identifier")
+        check_id(a + b, start)
         if kind == "after":
             a, b, kind = b, a, "before"
-        rows.append(dict(line=start, end_line=reader.line_num, fields=fields, kind=kind, a=a, b=b))
-    if not rows:
+        rows.append(dict(line=start, end_line=end, fields=fields, kind=kind, a=a, b=b))
+    if not rows and not allow_empty:
         raise ValueError("no observations")
     return rows
+
+
+def read_register(data):
+    records = {}
+    for start, end, fields in csv_records(data, {"context", "source"}):
+        name = fields["context"].strip()
+        if not name or not fields["source"].strip():
+            raise ValueError(f"line {start}: context and source required")
+        check_id(name, start)
+        if name in records:
+            first = records[name]["line"]
+            raise ValueError(f"line {start}: duplicate context {name!r}; first appears on line {first}")
+        records[name] = {"line": start, "end_line": end, "fields": fields}
+    if not records:
+        raise ValueError("no contexts in register")
+    return records
 
 
 class Groups:
@@ -175,9 +199,22 @@ def shortest(graph, start, end):
     raise AssertionError(f"missing evidence path {start!r} to {end!r}")
 
 
-def analyze(data):
-    rows = read_rows(data)
-    nodes = sorted({n for r in rows for n in (r["a"], r["b"]) if n})
+def analyze(data, register=None):
+    rows = read_rows(data, allow_empty=register is not None)
+    observed = {n for r in rows for n in (r["a"], r["b"]) if n}
+    inventory = None
+    nodes = sorted(observed)
+    if register is not None:
+        try:
+            inventory = read_register(register)
+        except (ValueError, csv.Error) as exc:
+            raise ValueError(f"register: {exc}") from exc
+        if not observed <= inventory.keys():
+            missing = [(r["line"], n) for r in rows for n in (r["a"], r["b"])
+                       if n and n not in inventory]
+            details = ", ".join(f"L{line} {name!r}" for line, name in missing)
+            raise ValueError(f"unknown contexts in relationship CSV (check register): {details}")
+        nodes = sorted(inventory)
     sets = Groups(nodes)
     for r in rows:
         if r["kind"] == "equal":
@@ -221,9 +258,24 @@ def analyze(data):
                 {"line": r["line"], "steps": shortest(reduced, r["a"], r["b"])} for r in claims
             ]
         edges.append(edge)
-    return {"format": "strata-witness/1", "snapshot_sha256": hashlib.sha256(data).hexdigest(),
+    report = {"format": "strata-witness/1", "snapshot_sha256": hashlib.sha256(data).hexdigest(),
             "rows": rows, "groups": dict(members), "conflicts": conflicts, "edges": edges,
             "matrix_groups": sorted(safe)}
+    if inventory is not None:
+        report["register"] = {"sha256": hashlib.sha256(register).hexdigest(),
+                              "contexts": inventory,
+                              "register_only": sorted(inventory.keys() - observed)}
+    return report
+
+
+def display_id(name):
+    if all(c.isalnum() or c in "._-" for c in name):
+        return name
+    return json.dumps(name, ensure_ascii=False)
+
+
+def group_label(names):
+    return " = ".join(display_id(name) for name in names)
 
 
 def to_dot(report):
@@ -231,7 +283,7 @@ def to_dot(report):
     lines = ['digraph matrix {', '  rankdir=BT;', '  node [shape=box];',
              '  labelloc="t";', '  label="Earlier below · retained sequence";']
     for g in report["matrix_groups"]:
-        label = " = ".join(report["groups"][g])
+        label = group_label(report["groups"][g])
         lines.append(f"  {quote(g)} [label={quote(label)}];")
     for edge in report["edges"]:
         if edge["status"] == "kept":
@@ -246,34 +298,44 @@ def to_text(report):
               f"{len(report['conflicts'])} conflicting components",
               "Arrows run earlier -> later. Equal joins explicitly recorded portions of one unit."]
 
+    if "register" in report:
+        register = report["register"]
+        result.append(f"Register SHA-256 {register['sha256']} | {len(register['contexts'])} contexts")
+        for name in register["register_only"]:
+            record = register["contexts"][name]
+            result.append(f"REGISTER ONLY   {display_id(name)}   "
+                          f"register L{record['line']} [{record['fields']['source']}]")
+
     def trail(title, witness):
         result.append(f"  {title} L{witness['line']}")
         for s in witness["steps"]:
             rec = rows[s["line"]]
-            result.append(f"    {s['from']} {s['relation']} {s['to']}   "
+            result.append(f"    {display_id(s['from'])} {s['relation']} {display_id(s['to'])}   "
                           f"L{s['line']} [{rec['fields']['source']}]")
 
     for c in report["conflicts"]:
-        result.append("\nCONFLICT   " + ", ".join(c["groups"]))
+        result.append("\nCONFLICT   " + ", ".join(map(display_id, c["groups"])))
         for w in c["witnesses"]:
             trail("closed witness for", w)
     for e in report["edges"]:
-        result.append(f"\n{e['status'].upper()}   {e['earlier']} -> {e['later']}  "
+        result.append(f"\n{e['status'].upper()}   {display_id(e['earlier'])} -> {display_id(e['later'])}  "
                       + ", ".join(f"L{n}" for n in e["lines"]))
         for w in e.get("alternatives", []):
             trail("replacement for", w)
     result.append("\nMATRIX GROUPS")
-    result.extend("  " + " = ".join(report["groups"][g]) for g in report["matrix_groups"])
+    result.extend("  " + group_label(report["groups"][g]) for g in report["matrix_groups"])
     return "\n".join(result) + "\n"
 
 
-def publish(data, report, out):
+def publish(data, report, out, register=None):
     if os.path.lexists(out):
         raise ValueError(f"destination already exists: {out}; choose a new directory")
     with TemporaryDirectory(dir=out.parent, prefix=".strata-") as tmp:
         work = Path(tmp) / "bundle"
         work.mkdir()
         (work / "input.csv").write_bytes(data)
+        if register is not None:
+            (work / "register.csv").write_bytes(register)
         for name, content in (("audit.json", json.dumps(report, ensure_ascii=False, indent=2) + "\n"),
                               ("matrix.dot", to_dot(report)), ("review.txt", to_text(report))):
             (work / name).write_bytes(content.encode())
@@ -284,16 +346,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path, help="UTF-8 register with source references")
     parser.add_argument("--out", required=True, type=Path, help="new bundle directory")
+    parser.add_argument("--register", type=Path, help="complete context inventory CSV (context,source)")
     args = parser.parse_args()
     try:
         data = args.csv.read_bytes()
-        report = analyze(data)
-        publish(data, report, args.out)
+        register = args.register.read_bytes() if args.register else None
+        report = analyze(data, register)
+        publish(data, report, args.out, register)
     except (OSError, ValueError, csv.Error) as exc:
         print(f"strata: {exc}", file=sys.stderr)
         return 2
     print(to_text(report), end="")
-    print(f"\nSaved input.csv, audit.json, review.txt, matrix.dot in {args.out}")
+    extra = ", register.csv" if register is not None else ""
+    print(f"\nSaved input.csv{extra}, audit.json, review.txt, matrix.dot in {args.out}")
     return 1 if report["conflicts"] else 0
 
 
