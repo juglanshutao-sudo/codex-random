@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P02",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "窗移噪声显微镜",
+  "category": "F",
+  "core_mechanism": "从循环全频帧的逐相位覆盖量预测伪逆算子增益，分别对照 SVD 和实测系数噪声",
+  "purpose": "信号研究者区分可逆 STFT 的平均与最坏扰动增益",
+  "main_user_action": "调节窗、步长及扰动方向，核对恢复误差",
+  "inputs_outputs": "窗与位移→谱界、RMS、失效条件",
+  "nearest_difference": "Sonogram Letterpress 和 Spectral Void 处理声音编辑，本项检验可逆帧的两种噪声放大",
+  "owner": "/root/p02",
+  "status": "V1 已验证，待独立审查",
+  "version": "V1",
+  "entry": "frame_noise.py",
+  "demo": "examples/registered.json",
+  "evidence": "evidence/registered.txt",
+  "verify": "python verify.py"
+}

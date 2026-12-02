@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P04",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "重根误差账",
+  "category": "F",
+  "core_mechanism": "以两个独立有理目标校核系数舍入及实际浮点求值，成对比较基底求和与 de Casteljau",
+  "purpose": "数值计算者追溯多重根附近的错误符号",
+  "main_user_action": "改变根、阶数和机器输入，分离两种误差",
+  "inputs_outputs": "根与浮点参数→精确误差分解、变号图与失败例",
+  "nearest_difference": "Chord Error 比较曲线细分几何误差，此题研究数值求值和存储多项式变化",
+  "owner": "/root/p04",
+  "status": "V1 独立审查基线",
+  "version": "V1",
+  "entry": "ledger.py",
+  "demo": "examples/grid.json",
+  "evidence": "evidence/v1/summary.json",
+  "verify": "python -B tests/verify.py"
+}
