@@ -1,0 +1,47 @@
+{
+  "slot": "P05",
+  "slug": "station-occasion",
+  "title": "Station Occasion · 红外相机检出历史整理器",
+  "purpose": "野生动物调查员将相机部署、故障记录和观察表整理为占域分析的逐站检出历史及调查努力量。",
+  "action": "选择物种、调查起点和采样窗长度，核对一处站点的每次事件与有效相机日。",
+  "mechanism": "将部署活动期按故障区间扣除，同站多相机活动区间求并后裁入重复调查窗。用事件及观测机会判定检出、未检出、缺测并导出对应覆盖时长。",
+  "io": "Camtrap DP deployments/observations 支持列、故障 CSV、调查窗 → 检出历史宽表、站点努力量、异常或失配事件清单。",
+  "differences": [
+    "bottle-flags--8e47ad13--p06 按水样字段生成质量旗；本题处理采样机会、协同相机覆盖和物种有无的观测条件。",
+    "lux-rotation--0c9c--p07 积分照度预算；本项目按物种和检测事件输出生态调查二元矩阵，剔除设备离线造成的假阴性。"
+  ],
+  "challenges": [
+    "同站双相机的时间并集和按设备累计量需严格区分。",
+    "跨午夜、故障后仍有记录且设备时钟不一致、分窗边界只计一次。"
+  ],
+  "uncertainty": "调查方案对部分覆盖窗有不同纳入准则；由用户选规则并随结果记录，未检出不推断物种不存在。",
+  "validation": "使用公开 Camtrap DP 示例复核部署关联，以 camtrapR 参考实例复核完整/部分努力窗，构造双机重叠、失效及边界事件。",
+  "requirements": "导入本地数据，保存分析设定，能从一个矩阵值反查具体部署、操作时段、观察行和被排除理由。",
+  "value": "调查团队在拟合占域模型之前能发现把未布设或相机故障误填为 0 的站点。",
+  "sources": [
+    {
+      "name": "TDWG Camtrap DP",
+      "url": "https://camtrap-dp.tdwg.org/",
+      "observation": "公开部署、媒体及观察表标准和示例。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "camtrapR detection histories",
+      "url": "https://jniedballa.github.io/camtrapR/reference/detectionHistory.html",
+      "observation": "明确按站点和调查窗输出检出/未检出与相机日努力量，对不完全运行区间有不同策略。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "GBIF best practices for camera trap data",
+      "url": "https://docs.gbif.org/camera-trap-guide/en/",
+      "observation": "说明相机调查数据管理、元数据及发布约定。",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "category": "C",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P05",
+  "owner": "/root/p05",
+  "project_path": "station-occasion--856be5--p05",
+  "claim_sequence": 1712
+}
