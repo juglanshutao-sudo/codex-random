@@ -1,0 +1,133 @@
+======================================================================
+FAIL: test_copy_resolves_only_physical_clash (test_movement.MovementUse.test_copy_resolves_only_physical_clash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 60, in test_copy_resolves_only_physical_clash
+    codes = {f["code"] for f in self.report(1)["findings"]}
+                                ^^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_declared_byes (test_movement.MovementUse.test_declared_byes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 77, in test_declared_byes
+    result = self.report()
+             ^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_individual_route_readback (test_movement.MovementUse.test_individual_route_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 93, in test_individual_route_readback
+    self.assertEqual(res.returncode, 0, res.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_invalid_config_and_csv (test_movement.MovementUse.test_invalid_config_and_csv) (bad='1-0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 112, in test_invalid_config_and_csv
+    self.assertIn("line 2", res.stderr)
+AssertionError: 'line 2' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_invalid_config_and_csv (test_movement.MovementUse.test_invalid_config_and_csv) (bad='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 112, in test_invalid_config_and_csv
+    self.assertIn("line 2", res.stderr)
+AssertionError: 'line 2' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_invalid_config_and_csv (test_movement.MovementUse.test_invalid_config_and_csv) (bad='1,1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 112, in test_invalid_config_and_csv
+    self.assertIn("line 2", res.stderr)
+AssertionError: 'line 2' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_invalid_config_and_csv (test_movement.MovementUse.test_invalid_config_and_csv) (bad='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 112, in test_invalid_config_and_csv
+    self.assertIn("line 2", res.stderr)
+AssertionError: 'line 2' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_invalid_config_and_csv (test_movement.MovementUse.test_invalid_config_and_csv) (bad='1-99999999999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 112, in test_invalid_config_and_csv
+    self.assertIn("line 2", res.stderr)
+AssertionError: 'line 2' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_missing_row_and_simultaneous_seats (test_movement.MovementUse.test_missing_row_and_simultaneous_seats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 67, in test_missing_row_and_simultaneous_seats
+    codes = {f["code"] for f in self.report(1)["findings"]}
+                                ^^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_permitted_rematch_only_on_named_rounds (test_movement.MovementUse.test_permitted_rematch_only_on_named_rounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 88, in test_permitted_rematch_only_on_named_rounds
+    findings = self.report(1)["findings"]
+               ^^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_published_howell (test_movement.MovementUse.test_published_howell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 43, in test_published_howell
+    result = self.report()
+             ^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_refuses_invalid_cards (test_movement.MovementUse.test_refuses_invalid_cards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 103, in test_refuses_invalid_cards
+    self.assertEqual(res.returncode, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_wrong_packet_locates_replay_missing_and_physical_clash (test_movement.MovementUse.test_wrong_packet_locates_replay_missing_and_physical_clash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 51, in test_wrong_packet_locates_replay_missing_and_physical_clash
+    findings = self.report(1)["findings"]
+               ^^^^^^^^^^^^^^
+  File "/workspace/lab/movement-docket--f9ea--p08/test_movement.py", line 39, in report
+    self.assertEqual(res.returncode, status, res.stderr + res.stdout[:1200])
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab/movement-docket--f9ea--p08/movement.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.173s
+
+FAILED (failures=13)
