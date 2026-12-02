@@ -1,0 +1,27 @@
+{
+  "chromium": "156.0.8078.79",
+  "density": 0.74,
+  "exposure": 0.513,
+  "samples": 380952,
+  "b_layer_observed": "变换 B 访问 94,136 次（24.71%），其中 94,136 次在画幅内。此层单独曝光，导出始终使用全版。",
+  "cycle_observed": "从 A 无法抵达 C、D。 轨迹进入确定循环 A → B → A，收缩后趋向周期落点。 本次仅有 2 个像素着墨。",
+  "precision_full_png_sha256": "4786cc0e3a54243a02c1995fd447fa5009ac1c1bde725b66e7cf13bd814c53ed",
+  "cycle_full_png_sha256": "cb1f51bdbd85c0b19e009cb07d865f7c96bdf2dd67739dd5ad18d49f3ca30b24",
+  "size": [
+    1300,
+    1100
+  ],
+  "cycle_nonpaper_pixels": 2,
+  "checks": [
+    "exact controls and readouts",
+    "long decimals retained",
+    "layer differs from print",
+    "export full from isolated layer",
+    "re-import and byte-identical full prints",
+    "two-cycle",
+    "unreachable state",
+    "absorbing state",
+    "cropped walk",
+    "mobile keyboard increment"
+  ]
+}

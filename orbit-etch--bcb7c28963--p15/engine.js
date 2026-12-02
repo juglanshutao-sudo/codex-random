@@ -1,5 +1,5 @@
 // A single deterministic orbit. Row i lists the possible successors of map i.
-export function trace(p, width, height) {
+export function trace(p, width, height, layer=-1) {
   const hits = new Uint32Array(width * height);
   const visits = [0,0,0,0], edges = Array.from({length:4}, () => [0,0,0,0]);
   const cdf = p.weights.map(row => {
@@ -10,7 +10,7 @@ export function trace(p, width, height) {
   const [left,bottom,right,top] = p.bounds;
   const sx = width/(right-left), sy = height/(top-bottom);
   const samples = Math.round(width * height * p.density);
-  let state = p.seed, x = 0, y = 0, last = 0, inside = 0;
+  let state = p.seed, x = 0, y = 0, last = 0, inside = 0, layerInside = 0;
   for (let i = -40; i < samples; i++) {
     state = (Math.imul(1664525,state) + 1013904223) >>> 0;
     const u = state / 4294967296, row = cdf[last];
@@ -24,13 +24,13 @@ export function trace(p, width, height) {
       visits[next]++;
       const col = Math.floor((x-left)*sx), r = Math.floor((top-y)*sy);
       if (col>=0 && col<width && r>=0 && r<height) {
-        hits[r*width+col]++;
+        if(layer===-1 || next===layer){hits[r*width+col]++;layerInside++;}
         inside++;
       }
     }
     last = next;
   }
-  return {hits,visits,edges,samples,inside};
+  return {hits,visits,edges,samples,inside,layerInside};
 }
 function rgb(hex) {
   return [1,3,5].map(offset => parseInt(hex.slice(offset,offset+2),16));
@@ -58,4 +58,21 @@ export function expose(p, hits) {
   const packed = new Uint32Array(pixels.buffer), packedLut = new Uint32Array(lut.buffer);
   for(let i=0;i<hits.length;i++) packed[i] = packedLut[Math.min(hits[i],4095)];
   return {pixels,filled};
+}
+
+// Analyze structural reachability separately from the finite sampled counts.
+// A forced cycle is reported only if every step from the initial state has one exit.
+export function topology(weights){
+  const exits=weights.map(row=>row.map((w,i)=>w>0?i:-1).filter(i=>i>=0));
+  const reachable=[true,false,false,false], queue=[0];
+  for(const state of queue){
+    for(const next of exits[state])if(!reachable[next]){reachable[next]=true;queue.push(next);}
+  }
+  const path=[];
+  let state=0;
+  while(!path.includes(state) && exits[state].length===1){
+    path.push(state);state=exits[state][0];
+  }
+  const repeated=path.indexOf(state);
+  return {reachable,forcedCycle:repeated<0?[]:path.slice(repeated)};
 }

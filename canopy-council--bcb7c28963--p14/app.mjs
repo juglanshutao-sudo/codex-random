@@ -1,5 +1,6 @@
 import {NAMES,AGES,ACTIONS,SEASONS,available,coord,initial,readRecord,settle,shade,step,turn,outcome} from './engine.mjs';
 import {choose} from './rival.mjs';
+import {restComparison} from './review.mjs';
 const $ = id => document.getElementById(id);
 const KEY='canopy-council-v1';
 const fresh = mode => ({game:'canopy-council',version:1,mode,moves:[]});
@@ -21,6 +22,7 @@ function save(){
 function renderBoard(s) {
   const player=turn(s);
   $('board').classList.toggle('red-seeds',player===1);
+  $('legendSeed').lastElementChild.textContent=s.finished?'终局已封盘':NAMES[player]+'可播';
   for (let i=0;i<25;i++){
     const button=$('board').children[i], t=s.board[i], shadows=shade(s.board,i);
     const open=available(s,i).includes('sow');
@@ -35,6 +37,7 @@ function renderBoard(s) {
 function describe(s,i) {
   const tree=s.board[i], sh=shade(s.board,i);
   const masks=[0,1].filter(p=>s.seeds[i]&(1<<p)).map(p=>NAMES[p]).join('、');
+  if (s.finished) return '终局定格。相邻树冠 '+sh+' 株。';
   if (!tree) return (sh>=2?'有 '+sh+' 株相邻树冠，封荫禁止播种。':masks?'本季有'+masks+'种子。':'本季无落籽。')+
     (sh<2?'相邻树冠 '+sh+' 株。':'');
   if (tree.age<2) return (sh>=2?'双荫阻滞，本季停止生长。':'季末自然长为'+AGES[tree.age+1]+'。')+'相邻树冠 '+sh+' 株。';
@@ -75,10 +78,51 @@ function render(){
   if ($('inspectSeason')) $('inspectSeason').onclick=()=>seasonDialog(s.lastSeason);
   $('replay').hidden=!hist;
   if (hist){
+    $('replayResult').hidden=!s.finished;
+    $('replayResult').textContent=s.finished?outcome(s)+' · 青杉 '+s.scores[0]+'，赤枫 '+s.scores[1]:'';
     $('slider').max=record.moves.length;$('slider').value=cursor;
     $('prev').disabled=cursor===0;$('next').disabled=cursor===record.moves.length;
     $('rLabel').textContent=cursor===0?'开局布置':('第 '+cursor+' 手 · '+NAMES[turn(states[cursor-1])]+' · '+fmtMove(record.moves[cursor-1]));
+    reviewTools();
   }
+}
+
+function treeText(t){return t?NAMES[t.player]+AGES[t.age]:'空地';}
+function variationText(result){
+  if(result.kind==='unfinished') return '<p>本季还缺 '+result.missing+' 手，季末收成尚未确定。</p>';
+  if(result.kind==='blocked') return '<p>替换后，第 '+result.ply+' 手「'+fmtMove(result.move)+'」已不合法。本季棋谱在这里分叉，收成无法直接比较。</p>';
+  const rows=NAMES.map((name,i)=>'<tr><th scope="row">'+name+'</th><td>+'+result.actual[i]+'</td><td>+'+result.alternative[i]+'</td></tr>').join('');
+  const land=result.land.map(t=>coord(t.i)+' '+treeText(t.actual)+' → '+treeText(t.alternative)).join('，') || '相同';
+  const seedLines=[];
+  result.seeds.forEach((diff,p)=>{
+    if(diff.originalOnly.length) seedLines.push(NAMES[p]+'仅原谱有种 '+diff.originalOnly.map(coord).join('、'));
+    if(diff.alternativeOnly.length) seedLines.push(NAMES[p]+'仅休整有种 '+diff.alternativeOnly.map(coord).join('、'));
+  });
+  return '<table><caption>第 '+result.season+' 季结籽</caption><thead><tr><th>阵营</th><th>原谱</th><th>若休整</th></tr></thead><tbody>'+rows+
+    '</tbody></table><p><b>季末林格</b>　'+land+'。</p><p><b>落籽范围</b>　'+(seedLines.join('。')||'两条路径相同')+'。</p>';
+}
+function reviewTools() {
+  const links=$('seasonLinks');
+  links.replaceChildren();
+  const completed=Math.floor(record.moves.length/4);
+  if(completed){
+    const label=document.createElement('span');label.textContent='跳到季末';links.append(label);
+    for(let k=1;k<=completed;k++){
+      const b=document.createElement('button');b.textContent='第 '+k+' 季';
+      b.setAttribute('aria-pressed',String(k*4===cursor));
+      b.onclick=()=>startReplay(k*4);links.append(b);
+    }
+  }
+  const pane=$('variation');pane.replaceChildren();
+  if(cursor===0 || record.moves[cursor-1].type==='rest')return;
+  const details=document.createElement('details');
+  const summary=document.createElement('summary');
+  summary.textContent='如果第 '+cursor+' 手改为休整';
+  const body=document.createElement('div');details.append(summary,body);pane.append(details);
+  details.ontoggle=()=>{
+    if(!details.open || body.childElementCount)return;
+    body.innerHTML='<p class="smalllabel">保留本季后续原谱行动，比较这一季结束时的差异。</p>'+variationText(restComparison(record,states,cursor));
+  };
 }
 function autoSelect(){
   const s=live();
@@ -117,7 +161,10 @@ function guide(){
   show('林地手册','<p><strong>目标</strong>　六季后，累计结籽分高者获胜。同分为平局。</p><h3>选择一格，再行动</h3><ul><li><b>播种</b>　叶标是本方有种、邻荫小于 2 的空地。播下新苗。</li><li><b>抚育</b>　让光照足够的己方新苗或幼树立刻长一级。</li><li><b>疏伐</b>　移走一株己树，立刻改变周围光照。也可休整。</li></ul><h3>季末如何变化</h3><p>双方各两手，每季轮换先手。四向邻格中，每株成冠或老冠提供 1 荫。达到 2 荫就封闭播种，幼龄停止长大。</p><p>以季末同一张棋盘计算。新苗 → 幼树 → 成冠 → 老冠 → 空地。成冠与老冠当季分别按 0 / 1 / ≥2 邻荫得 2 / 1 / 0 分，随后变老或倒伏。</p><p>有分的树向横纵合计 1 至 2 步的格子撒种，替换上季种带。每季青杉在 A3、赤枫在 E3 还各有固定种源。选择任一格可查状态。</p>');
 }
 function startReplay(index){
-  cursor=index;clearTimeout(timer);if(dialog.open)dialog.close();render();
+  cursor=index;
+  const move=record.moves[index-1];
+  if(move && move.type!=='rest')selected=move.i;
+  clearTimeout(timer);if(dialog.open)dialog.close();render();
   $('replay').scrollIntoView({block:'nearest'});
 }
 function exportRecord(){

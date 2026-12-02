@@ -13,7 +13,7 @@ try{
     if(Object.hasOwn(shelf,local.active)) active=local.active;
   }
 }catch{recovered=true;}
-let p,tab='weights',mapIndex=0,job=0,timer,valid=true;
+let p,tab='weights',mapIndex=0,layer=-1,job=0,timer,valid=true;
 let exporter=null,exportAttempt=0;
 const worker=new Worker('./worker.js',{type:'module'});
 const weights=[],coefficients=[];
@@ -69,25 +69,34 @@ function build(){
     const input=makeNumber('系数 '+letter,-4,4,'any',v=>{p.maps[mapIndex][j]=v;change();});
     coefficients.push(input);label.append(input);$('mapGrid').append(label);
   }
+  for(const [index,name] of ['全版',...LETTERS].entries()){
+    const button=element('button',{'aria-pressed':index===0,'aria-label':index?'只看变换 '+name+' 的落点':'查看全版'});
+    button.textContent=name;button.onclick=()=>{setLayer(index-1);change();};
+    $('layers').append(button);
+  }
   ['纸张','浅墨','中墨','深墨'].forEach((name,i)=>{
     const input=element('input',{type:'color',title:name,'aria-label':name});
     input.addEventListener('input',()=>{if(i)p.inks[i-1]=input.value;else p.paper=input.value;change();});
-    $('colors').append(input);
+    const label=element('label');label.append(input,document.createTextNode(name));$('colors').append(label);
   });
+}
+function setLayer(selected){
+  layer=selected;
+  [...$('layers').children].forEach((button,i)=>button.setAttribute('aria-pressed',i===layer+1));
 }
 function showMap(){
   [...$('mapSelectors').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===mapIndex));
   coefficients.forEach((el,j)=>{const value=p.maps[mapIndex][j];el.value=Number.isFinite(value)?value:'';});
 }
 function activate(id){
-  active=id;p=structuredClone(shelf[id]);
+  active=id;p=structuredClone(shelf[id]);setLayer(-1);
   const [name,cn]=printName(p.name),small=element('em');small.textContent=cn||'';
   $('name').replaceChildren(document.createTextNode(name),small);
   $('num').textContent=String(plates.findIndex(x=>x.id===id)+1).padStart(2,'0');
   [...$('library').children].forEach((el,i)=>el.setAttribute('aria-pressed',plates[i].id===id));
   weights.forEach((row,i)=>row.forEach((el,j)=>{el.value=p.weights[i][j];matrixTone(el,p.weights[i][j]);}));
   for(const key of ['density','exposure','seed'])$(key).value=p[key];
-  [...$('colors').children].forEach((el,i)=>el.value=[p.paper,...p.inks][i]);
+  [...$('colors').querySelectorAll('input')].forEach((el,i)=>el.value=[p.paper,...p.inks][i]);
   showMap();change();
 }
 function change(){
@@ -95,13 +104,13 @@ function change(){
   try{const current=validate(p);shelf[active]=current;valid=true;store();}
   catch(e){valid=false;$('notice').textContent=e.message;$('readout').textContent='参数未生效 · '+e.message;}
   $('export').disabled=$('save').disabled=!valid;
-  if(!valid)return;
+  if(!valid){$('miniName').textContent='参数无效 · 保留上一印样';$('diagnosis').textContent='';return;}
   $('notice').textContent='';
-  $('densityOut').textContent=p.density.toFixed(1)+' 次 / 像素';
-  $('exposureOut').textContent=p.exposure.toFixed(2)+' ×';
-  $('stamp').textContent='SEED '+String(p.seed).padStart(6,'0');
-  $('readout').textContent='正在压印…';
-  timer=setTimeout(()=>worker.postMessage({p,width:780,height:660,job:next}),50);
+  $('densityOut').textContent=String(p.density)+' 次 / 像素';
+  $('exposureOut').textContent=String(p.exposure)+' ×';
+  $('stamp').textContent='SEED '+p.seed;
+  $('readout').textContent='正在压印…';$('diagnosis').textContent='';$('miniName').textContent='正在压印…';
+  timer=setTimeout(()=>worker.postMessage({p,width:780,height:660,layer,job:next}),50);
 }
 function paint(canvas,data){
   canvas.width=data.width;canvas.height=data.height;
@@ -113,7 +122,22 @@ worker.onmessage=({data})=>{
   paint($('art'),data);
   const cover=(100*data.filled/(data.width*data.height)).toFixed(1);
   const clipped=(100*(1-data.inside/data.samples)).toFixed(1);
-  $('readout').textContent=data.samples.toLocaleString('zh-CN')+' 步  ·  着墨 '+cover+'%  ·  取景外 '+clipped+'%';
+  $('readout').textContent=data.samples.toLocaleString('zh-CN')+' 步  ·  '+(layer<0?'全版':'变换 '+LETTERS[layer])+'着墨 '+cover+'%  ·  取景外 '+clipped+'%';
+  const notes=[];
+  const unreachable=data.reachable.map((ok,i)=>ok?'':LETTERS[i]).filter(Boolean);
+  if(unreachable.length)notes.push('从 A 无法抵达 '+unreachable.join('、')+'。');
+  const forced=data.forcedCycle;
+  if(forced.length===1)notes.push('轨迹锁在 '+LETTERS[forced[0]]+' 的自环，收缩后趋向一个固定点。');
+  if(forced.length>1)notes.push('轨迹进入确定循环 '+[...forced,forced[0]].map(i=>LETTERS[i]).join(' → ')+'，收缩后趋向周期落点。');
+  if(layer>=0){
+    const n=data.visits[layer], fraction=(100*n/data.samples).toFixed(2);
+    notes.push('变换 '+LETTERS[layer]+' 访问 '+n.toLocaleString('zh-CN')+' 次（'+fraction+'%），其中 '+data.layerInside.toLocaleString('zh-CN')+' 次在画幅内。此层单独曝光，导出始终使用全版。');
+  }
+  if(data.filled<=4 && data.inside && layer===-1)notes.push('本次仅有 '+data.filled+' 个像素着墨。');
+  if(!data.inside)notes.push('本次采样全部落在取景外，可缩小平移系数 e、f。');
+  $('diagnosis').textContent=notes.join(' ');
+  const mini=$('mini');mini.getContext('2d').drawImage($('art'),0,0,mini.width,mini.height);
+  $('miniName').textContent=printName(p.name)[0]+' · '+(layer<0?'全版':'变换 '+LETTERS[layer]);
   $('art').dataset.job=job;
 };
 worker.onerror=()=>{$('readout').textContent='渲染线程启动失败，请使用本地 HTTP 服务打开。';};
@@ -122,7 +146,20 @@ document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{
   document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',el===btn));
   $('weights').hidden=tab!=='weights';$('maps').hidden=tab!=='maps';
 });
-for(const key of ['density','exposure','seed'])$(key).addEventListener('input',()=>{p[key]=$(key).valueAsNumber;change();});
+$('seed').addEventListener('input',()=>{p.seed=$('seed').valueAsNumber;change();});
+for(const [key,increment] of [['density',.1],['exposure',.01]]){
+  const slider=$(key);
+  function apply(value){
+    const min=Number(slider.min),max=Number(slider.max);
+    p[key]=Math.max(min,Math.min(max,Number((Math.round(value/increment)*increment).toFixed(2))));
+    slider.value=String(p[key]);change();
+  }
+  slider.addEventListener('input',()=>apply(slider.valueAsNumber));
+  slider.addEventListener('keydown',event=>{
+    const dir={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[event.key];
+    if(dir){event.preventDefault();apply(p[key]+dir*increment);}
+  });
+}
 $('shuffle').onclick=()=>{p.seed=crypto.getRandomValues(new Uint32Array(1))[0];$('seed').value=p.seed;change();};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async()=>{

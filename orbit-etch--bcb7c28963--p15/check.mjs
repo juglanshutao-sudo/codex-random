@@ -18,3 +18,19 @@ for(const plate of plates){
   assert.notEqual(hash(expose(p,trace(unconditioned,520,440).hits).pixels),signature);
   console.log(JSON.stringify({plate:p.id,samples:result.samples,filled,visits:result.visits,sha256:signature}));
 }
+
+const {topology}=await import('./engine.js');
+const recipe={...plates[0],density:.74,exposure:.513};
+const gray=trace(recipe,130,110);
+const layers=Array.from({length:4},(_,i)=>trace(recipe,130,110,i));
+assert.equal(layers.reduce((n,l)=>n+l.layerInside,0),gray.inside);
+for(let k=0;k<gray.hits.length;k++){
+  assert.equal(layers.reduce((n,l)=>n+l.hits[k],0),gray.hits[k]);
+}
+const cycle={...recipe,weights:[[0,1,0,0],[1,0,0,0],[0,0,1,0],[0,0,0,1]]};
+assert.deepEqual(topology(cycle.weights),{reachable:[true,true,false,false],forcedCycle:[0,1]});
+const traceCycle=trace(cycle,780,660);
+assert.deepEqual(traceCycle.visits,[190476,190476,0,0]);
+assert.equal(traceCycle.hits.filter(n=>n>0).length,2);
+assert.deepEqual(topology(recipe.weights).forcedCycle,[]);
+console.log('Conditional pixel counts sum to the whole plate; A/B forced cycle matches 380952 recorded visits and two inked pixels.');
