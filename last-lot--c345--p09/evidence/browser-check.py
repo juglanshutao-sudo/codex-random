@@ -3,7 +3,7 @@ from pathlib import Path
 import json,sys,shutil,threading
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(sys.argv[1]);OUT.mkdir(parents=True,exist_ok=True)
 def review_cases(browser,url):
@@ -129,7 +129,7 @@ def check(p,url):
     assert page.locator('#code').text_content()=='DIFFERENT'
     page.locator('[data-open="session"]').first.click()
     page.locator('#import').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"bad"}'})
-    assert '导入失败' in page.locator('#message').inner_text()
+    expect(page.locator('#message')).to_contain_text('导入失败')
     page.locator('#import').set_input_files(OUT/'mid-sale.json')
     page.wait_for_function("!document.querySelector('dialog').open")
     assert page.locator('#code').text_content()=='KILN-007'
