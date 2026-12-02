@@ -1,0 +1,48 @@
+{
+  "batch": "20261202-3eeb2655",
+  "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+  "acks": [
+    {
+      "task_id": "3eeb-screen-r_lit",
+      "revision": 1,
+      "target": "/root/v4_r_lit",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "核对四棵项目树与原审材料，查看来源、问题和反例。"
+    },
+    {
+      "task_id": "3eeb-screen-r_method",
+      "revision": 1,
+      "target": "/root/v4_r_method",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "比对四个 tree，定位原评审、README、实验实现和数据。"
+    },
+    {
+      "task_id": "3eeb-screen-r_rep",
+      "revision": 1,
+      "target": "/root/v4_r_rep",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "核对四棵树、四份 README 和评审清单，随后私有归档。"
+    },
+    {
+      "task_id": "3eeb-screen-tools",
+      "revision": 1,
+      "target": "/root/v4_tools",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "核对各树、README 和适用旧审，准备实际运行 CLI。"
+    },
+    {
+      "task_id": "3eeb-screen-arts",
+      "revision": 1,
+      "target": "/root/v4_arts",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "读取角色验收条款并私有归档核对 README 和原评审。"
+    },
+    {
+      "task_id": "3eeb-screen-sys",
+      "revision": 1,
+      "target": "/root/v4_sys",
+      "dispatch": "宿主成功创建新独立任务，收到真实接受及第一动作回执。",
+      "first_action": "先提取 P16，核对 README、原复评和证书路径。"
+    }
+  ]
+}
