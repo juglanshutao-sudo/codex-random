@@ -1,0 +1,5 @@
+two unique inferred sides 0 [('q1', [{'side': 'A', 'access': '00:28:00'}]), ('q2', [{'side': 'B', 'access': '00:30:24'}])]
+CR field roundtrip 2 'line one\rline two' expected two rows with embedded CR
+witness A 00:01:00 columns id,title,synopsis,index_source,local,side,side_source,access,access_id
+witness B 00:31:23 columns id,title,synopsis,index_source,local,side,side_source,access,access_id
+first-row contradiction 1 ['矛盾 | 第一处前缀断在 k（probe card）', '上一行 None 可达面：—']
