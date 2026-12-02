@@ -4,6 +4,7 @@ from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
+from geometry import windows
 import sqlite3
 
 
@@ -12,6 +13,9 @@ def verify(source, directory):
     if report.get("schema") != "tilepier/1" or report.get("mode") != "extract":
         raise ValueError("expected a completed extraction")
     root = directory.resolve()
+    plans = {level["z"]: windows(level["z"], report["bbox_wsen"]) for level in report["levels"]}
+    if len(plans) != len(report["levels"]):
+        raise ValueError("duplicate zoom levels in summary")
     counts, seen, problems = {}, set(), []
     uri = source.resolve(strict=True).as_uri()+"?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db, (root/"present.jsonl").open() as rows:
@@ -19,6 +23,9 @@ def verify(source, directory):
         for line in rows:
             item = json.loads(line)
             z, x, y = (item[k] for k in ("z","x","y"))
+            if z not in plans or not any(w.x0 <= x <= w.x1 and w.y0 <= y <= w.y1 for w in plans[z]):
+                problems.append({"tile":[z,x,y], "reason":"address outside recorded extraction plan"})
+                continue
             name = Path(item["path"])
             file = (root/name).resolve()
             if not file.is_relative_to(root/"tiles") or list(name.parts[:-1]) != ["tiles",str(z),str(x)] or name.stem != str(y):
