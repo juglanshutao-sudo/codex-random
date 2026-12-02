@@ -1,0 +1,49 @@
+test_invalid_idat_with_correct_crc_blocks_trace_and_pack (test_ufo_deps.HandOff.test_invalid_idat_with_correct_crc_blocks_trace_and_pack) ... FAIL
+test_excessive_png_dimensions_do_not_allocate_pixels (test_ufo_deps.HandOff.test_excessive_png_dimensions_do_not_allocate_pixels) ... FAIL
+test_all_animated_frames_are_decoded_on_reopen (test_ufo_deps.HandOff.test_all_animated_frames_are_decoded_on_reopen) ... ERROR
+test_bad_second_animated_frame_is_detected (test_ufo_deps.HandOff.test_bad_second_animated_frame_is_detected) ... FAIL
+
+======================================================================
+ERROR: test_all_animated_frames_are_decoded_on_reopen (test_ufo_deps.HandOff.test_all_animated_frames_are_decoded_on_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-4c9a/ufo-dependencies--bcb7c28963--p06/test_ufo_deps.py", line 161, in test_all_animated_frames_are_decoded_on_reopen
+    self.assertEqual(result["verified"]["images"]["registration.png"],
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'images'
+
+======================================================================
+FAIL: test_invalid_idat_with_correct_crc_blocks_trace_and_pack (test_ufo_deps.HandOff.test_invalid_idat_with_correct_crc_blocks_trace_and_pack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-4c9a/ufo-dependencies--bcb7c28963--p06/test_ufo_deps.py", line 141, in test_invalid_idat_with_correct_crc_blocks_trace_and_pack
+    self.assertEqual((code, report["closed"]), (1, False))
+AssertionError: Tuples differ: (0, True) != (1, False)
+
+First differing element 0:
+0
+1
+
+- (0, True)
++ (1, False)
+
+======================================================================
+FAIL: test_excessive_png_dimensions_do_not_allocate_pixels (test_ufo_deps.HandOff.test_excessive_png_dimensions_do_not_allocate_pixels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-4c9a/ufo-dependencies--bcb7c28963--p06/test_ufo_deps.py", line 151, in test_excessive_png_dimensions_do_not_allocate_pixels
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_bad_second_animated_frame_is_detected (test_ufo_deps.HandOff.test_bad_second_animated_frame_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-4c9a/ufo-dependencies--bcb7c28963--p06/test_ufo_deps.py", line 171, in test_bad_second_animated_frame_is_detected
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.117s
+
+FAILED (failures=3, errors=1)

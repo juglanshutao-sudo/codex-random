@@ -3,12 +3,17 @@ import io
 import json
 from pathlib import Path
 import plistlib
+import struct
+import zlib
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from fontTools.pens.recordingPen import RecordingPointPen
 from fontTools.ufoLib import UFOReader
+from fontTools.ufoLib.glifLib import GlyphSet
+from PIL import Image
 
 from demo import create, glyph, plist
 from ufo_deps import main
@@ -116,6 +121,73 @@ class HandOff(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("checksum", result["issues"][0]["detail"])
         self.assertFalse(self.out.exists())
+
+    def rewrite_png_chunk(self, kind, mutate):
+        path = self.source / "images/registration.png"
+        data = bytearray(path.read_bytes())
+        start = data.index(kind)
+        size = struct.unpack_from(">I", data, start - 4)[0]
+        end = start + 4 + size
+        data[start + 4:end] = mutate(bytes(data[start + 4:end]))
+        struct.pack_into(">I", data, end, zlib.crc32(data[start:end]))
+        path.write_bytes(data)
+        return path
+
+    def test_invalid_idat_with_correct_crc_blocks_trace_and_pack(self):
+        path = self.rewrite_png_chunk(b"IDAT", lambda payload: b"\x00" + payload[1:])
+        with Image.open(path) as png, self.assertRaises(OSError):
+            png.load()
+        for action in ("trace", "pack"):
+            extra = ["--output", self.out] if action == "pack" else []
+            code, report, _ = self.cli(action, self.source, "badge", *extra)
+            self.assertEqual((code, report["closed"]), (1, False))
+            problem, = report["issues"]
+            self.assertEqual((problem["file"], problem["path"]),
+                             ("registration.png", ["badge", "Aacute", "tick"]))
+            self.assertIn("decode", problem["detail"])
+            self.assertFalse(self.out.exists())
+
+    def test_excessive_png_dimensions_do_not_allocate_pixels(self):
+        self.rewrite_png_chunk(b"IHDR", lambda payload: struct.pack(">II", 10000, 10000) + payload[8:])
+        code, result, _ = self.cli("pack", self.source, "badge", "--output", self.out)
+        self.assertEqual(code, 1)
+        self.assertIn("pixel", result["issues"][0]["detail"])
+        self.assertFalse(self.out.exists())
+
+    def test_all_animated_frames_are_decoded_on_reopen(self):
+        path = self.source / "images/registration.png"
+        first, second = Image.new("RGB", (8, 4), "red"), Image.new("RGB", (8, 4), "blue")
+        first.save(path, format="PNG", save_all=True, append_images=[second], duration=100)
+        code, result, _ = self.cli("pack", self.source, "badge", "--output", self.out)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["verified"]["images"]["registration.png"],
+                         {"width": 8, "height": 4, "frames": 2})
+        self.assertEqual(result["verified"]["point_pen_operations"], 28)
+
+    def test_bad_second_animated_frame_is_detected(self):
+        path = self.source / "images/registration.png"
+        first, second = Image.new("RGB", (8, 4), "red"), Image.new("RGB", (8, 4), "blue")
+        first.save(path, format="PNG", save_all=True, append_images=[second], duration=100)
+        self.rewrite_png_chunk(b"fdAT", lambda payload: payload[:4] + b"\x00" + payload[5:])
+        code, report, _ = self.cli("pack", self.source, "badge", "--output", self.out)
+        self.assertEqual(code, 1)
+        self.assertIn("decode", report["issues"][0]["detail"])
+        self.assertFalse(self.out.exists())
+
+    def test_disagreement_between_raw_and_reopened_glyph_blocks_publication(self):
+        read_glyph = GlyphSet.readGlyph
+
+        def altered_read(glyph_set, name, info, pointPen, validate):
+            read_glyph(glyph_set, name, info, pointPen, validate)
+            if name == "A":
+                info.width += 1
+
+        with patch.object(GlyphSet, "readGlyph", new=altered_read):
+            code, result, error = self.cli("pack", self.source, "badge", "--output", self.out)
+        self.assertEqual((code, result), (2, {}))
+        self.assertIn("attributes differ: A", error)
+        self.assertFalse(self.out.exists())
+        self.assertFalse(any(self.root.glob(".ufo-deps-*")))
 
     def test_nonfinite_affine_transform_is_localized(self):
         (self.default / self.mapping["spare"]).write_bytes(glyph("spare", components=[("A", {"xScale": "nan"})]))
