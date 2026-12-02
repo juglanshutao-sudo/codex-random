@@ -1,0 +1,5 @@
+Exact Fraction oracle: 393216 transitions matched (all input and four delay codes, 3-bit state, 12 arithmetic configurations).
+Naive history replay: 768 initial output-history trials matched every basin, canonical cycle and maximum transient.
+Runtime: Python 3.12.14, SciPy 1.17.0, NumPy 2.3.5
+SciPy sosfilt: ideal + quantized-coefficient linear tracks, 128-sample impulse and 257 seeded samples, max absolute error 2.22e-16.
+SciPy freqz_sos: 257 DC-to-Nyquist grid points, max absolute gain error 6.661e-16.

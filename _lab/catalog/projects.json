@@ -273,6 +273,21 @@
     "path": "bib-portage--993475da--p07"
   },
   {
+    "title": "二阶节试验台",
+    "summary": "逐样本定点更新与浮点基准比较稳定性及零输入极限环",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "biquad-bench--228c491e5f--p16/project.json",
+    "source_sha256": "ba0c4ec82416b75f5757562ed0982a51685219bc0284e9e2d83b51056d29d3b8",
+    "project_id": "20261201-228c491e5f-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-basins.txt",
+    "run": "python bench.py examples/crossover.json",
+    "batch_id": "20261201-228c491e5f",
+    "path": "biquad-bench--228c491e5f--p16"
+  },
+  {
     "title": "blazon-block",
     "summary": "编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌",
     "category": "D",
@@ -1124,6 +1139,21 @@
     "run": "python3 -m http.server 8016 --bind 127.0.0.1",
     "batch_id": "20261201-e9485e",
     "path": "crater-colony--e9485e--p16"
+  },
+  {
+    "title": "折线议会",
+    "summary": "端部连续票堆逆序翻面覆盖相邻堆，以新接缝符号分配得分并求解终局",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "crease-parliament--228c491e5f--p11/project.json",
+    "source_sha256": "d3cb377b6d8727fa2ff8e20f3aa982ee86dc71c3f59edacef18df0c64b4d6f21",
+    "project_id": "20261201-228c491e5f-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-coach.txt",
+    "run": "python play.py replay examples/03-lost-majority.json --coach",
+    "batch_id": "20261201-228c491e5f",
+    "path": "crease-parliament--228c491e5f--p11"
   },
   {
     "title": "Crossing Drift",
@@ -5564,6 +5594,21 @@
     "path": "ripple-lantern--a9f31e--p16"
   },
   {
+    "title": "布卷验收图",
+    "summary": "按实际幅宽长度归一化四分制疵点记录、合并逐卷和批次验收",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "roll-inspect--228c491e5f--p14/project.json",
+    "source_sha256": "224bbcb571fe3241c199593c0547d59e32d5b5f68fb65fd11fc85fba1151fb71",
+    "project_id": "20261201-228c491e5f-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sample-print.pdf",
+    "run": "python roll_inspect.py examples/lot.json examples/defects.csv --contract examples/contract.json --out receiving-27",
+    "batch_id": "20261201-228c491e5f",
+    "path": "roll-inspect--228c491e5f--p14"
+  },
+  {
     "title": "Roomtone · 回声测绘室",
     "summary": "在房间里拍一下手，哪面墙会最先把声音送回听者？拖动声源和听者，看声路在墙面折返，再用同一段合成声音试听。三个房间、三种墙面和三种发声方式可以自由组合。",
     "category": "历史",
@@ -6839,6 +6884,21 @@
     "path": "synchrony-word--fen--p13"
   },
   {
+    "title": "空椅",
+    "summary": "私有角色谱以杯、纸、空椅的可见状态和可交换事件推进三幕",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "table-of-pauses--228c491e5f--p09/project.json",
+    "source_sha256": "f2e36a008727361825f3c9c4bbd52623651728f4e660fe6faf07b0617e198fda",
+    "project_id": "20261201-228c491e5f-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "print/cup.pdf",
+    "run": "python rehearse.py --order CPT",
+    "batch_id": "20261201-228c491e5f",
+    "path": "table-of-pauses--228c491e5f--p09"
+  },
+  {
     "title": "Table Reed",
     "summary": "周期谐波合成、相位连续的跨帧插值与按播放基频带限的离线渲染",
     "category": "D",
@@ -7278,6 +7338,21 @@
     "run": "python3 experiment.py replay 2 41 14",
     "batch_id": "20261201-43268cd3",
     "path": "trellis-margin--4326--p04"
+  },
+  {
+    "title": "三杯盲评",
+    "summary": "六种次序平衡与盲码配盘分离主持及答题记录并用精确二项尾检验",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "triangle-tray--228c491e5f--p08/project.json",
+    "source_sha256": "8381c0c4abcca8f2bcb36dfbcca34a23bc2ff1e178eab28b96958c4637d4fd9d",
+    "project_id": "20261201-228c491e5f-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/cup-labels-preview.png",
+    "run": "python examples/demo.py citrus-demo",
+    "batch_id": "20261201-228c491e5f",
+    "path": "triangle-tray--228c491e5f--p08"
   },
   {
     "title": "路口转向证词",

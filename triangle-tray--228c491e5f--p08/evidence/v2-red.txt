@@ -1,0 +1,27 @@
+test_absent_missing_and_sealed_archive (test_flow.Flow.test_absent_missing_and_sealed_archive) ... ok
+test_an_invalid_batch_never_seals_or_scores (test_flow.Flow.test_an_invalid_batch_never_seals_or_scores) ... ok
+test_only_code_cards_serializable_and_reprintable (test_flow.Flow.test_only_code_cards_serializable_and_reprintable) ... ok
+test_received_invalid_ballots_are_audited_separately (test_flow.Flow.test_received_invalid_ballots_are_audited_separately) ... FAIL
+test_staff_identification_and_sample_key_are_in_repeated_header (test_flow.Flow.test_staff_identification_and_sample_key_are_in_repeated_header) ... FAIL
+test_zero_returns_does_not_make_a_statistical_claim (test_flow.Flow.test_zero_returns_does_not_make_a_statistical_claim) ... ok
+
+======================================================================
+FAIL: test_received_invalid_ballots_are_audited_separately (test_flow.Flow.test_received_invalid_ballots_are_audited_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 119, in test_received_invalid_ballots_are_audited_separately
+    self.assertIn('原因',self.cli('seal',self.db,path,'--accept-missing',good=False))
+AssertionError: '原因' not found in '无法完成：CSV 表头应为 card,choice\n'
+
+======================================================================
+FAIL: test_staff_identification_and_sample_key_are_in_repeated_header (test_flow.Flow.test_staff_identification_and_sample_key_are_in_repeated_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 138, in test_staff_identification_and_sample_key_are_in_repeated_header
+    self.assertIn(needle,header)
+AssertionError: '仅工作人员' not found in '<tr><th>卡号</th><th>左\u3000码 / 样</th><th>中\u3000码 / 样</th><th>右\u3000码 / 样</th><th>复核</th></tr>'
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.355s
+
+FAILED (failures=2)

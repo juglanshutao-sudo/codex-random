@@ -1,0 +1,14 @@
+test_each_detached_cup_label_carries_its_own_card_and_correct_position (test_flow.Flow.test_each_detached_cup_label_carries_its_own_card_and_correct_position) ... FAIL
+
+======================================================================
+FAIL: test_each_detached_cup_label_carries_its_own_card_and_correct_position (test_flow.Flow.test_each_detached_cup_label_carries_its_own_card_and_correct_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 143, in test_each_detached_cup_label_carries_its_own_card_and_correct_position
+    self.assertTrue(path.is_file(),"缺少可裁杯签")
+AssertionError: False is not true : 缺少可裁杯签
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+FAILED (failures=1)

@@ -1,0 +1,39 @@
+test_census_requires_single_small_section (test_hardware.HardwareTests.test_census_requires_single_small_section) ... ok
+test_complete_small_state_partition (test_hardware.HardwareTests.test_complete_small_state_partition) ... FAIL
+test_linear_tracks_agree_for_exact_coefficients (test_hardware.HardwareTests.test_linear_tracks_agree_for_exact_coefficients) ... ERROR
+test_partial_sums_overflow_before_cancellation (test_hardware.HardwareTests.test_partial_sums_overflow_before_cancellation) ... FAIL
+
+======================================================================
+ERROR: test_linear_tracks_agree_for_exact_coefficients (test_hardware.HardwareTests.test_linear_tracks_agree_for_exact_coefficients)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_hardware.py", line 23, in test_linear_tracks_agree_for_exact_coefficients
+    [row["quantized_linear_output_real"] for row in result["trace"]])
+     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'quantized_linear_output_real'
+
+======================================================================
+FAIL: test_complete_small_state_partition (test_hardware.HardwareTests.test_complete_small_state_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_hardware.py", line 29, in test_complete_small_state_partition
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : case error: unknown field: census
+
+
+======================================================================
+FAIL: test_partial_sums_overflow_before_cancellation (test_hardware.HardwareTests.test_partial_sums_overflow_before_cancellation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_hardware.py", line 11, in test_partial_sums_overflow_before_cancellation
+    saturated = analyze(dict(case, accumulator_bits=8))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: case error: unknown field: accumulator_bits
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.344s
+
+FAILED (failures=2, errors=1)

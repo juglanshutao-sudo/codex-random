@@ -1,0 +1,42 @@
+{
+  "slot": "P08",
+  "project_path": "triangle-tray--228c491e5f--p08",
+  "claim_event_id": "20261201-228c491e5f/P08/1",
+  "claim_sequence": 905,
+  "core_mechanism": "六种次序平衡与盲码配盘分离主持及答题记录并用精确二项尾检验",
+  "purpose": "食品感官组组织差异三角检验",
+  "category": "C",
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P08",
+  "owner_agent": "/root/p08",
+  "title": "三杯盲评",
+  "name": "三杯盲评 · Triangle Tray",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "demand_driven": true,
+  "main_user_action": "为两批饮品制作平衡盲盘、收回答案并封存独立差异检验。",
+  "keywords": [
+    "triangle test",
+    "blind sensory panel",
+    "exact binomial",
+    "randomization"
+  ],
+  "entry": "tray.py",
+  "run": "python examples/demo.py citrus-demo",
+  "demo": "evidence/cup-labels-preview.png",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/v3-tests.txt",
+    "evidence/v3-print.txt",
+    "evidence/v3-session/report.txt",
+    "evidence/v3-session/staff-only.zip",
+    "evidence/cup-labels-preview.png"
+  ],
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "cc71cd2a841e4bb66ffd51fdf5c0f370fa46a261",
+  "independent_reviewers": [
+    "/root/ordinary"
+  ]
+}

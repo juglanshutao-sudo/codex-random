@@ -1,0 +1,99 @@
+CREASE PARLIAMENT    /    Open roll
+Tickets F/B   #1 ./X   #2 ./O   #3 ./O   #4 O/.   #5 X/O   #6 X/O
+Tickets F/B   #7 ./X   #8 ./O
+Stacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.
+F 正朝上，B 背朝上；印记按上面 / 下面读。O 圆印，X 方印，. 空白。
+
+SITTING 01  |  8 columns  |  O Circle 0    X Square 0
+  columns 1–6  ·  顶层向下读 / top first
+  depth     1        2        3        4        5        6    
+    1    #1F ./X  #2F ./O  #3F ./O  #4F O/.  #5F X/O  #6F X/O
+  columns 7–8  ·  顶层向下读 / top first
+  depth     7        8    
+    1    #7F ./X  #8F ./O
+O Circle to fold / 待折   L1  R1  L2  R2  L3  R3  L4  R4
+
+Record · Circle folds R3 / 圆印折
+  旧列 6 翻到旧列 5 (现列 5) · top first / 顶层向下
+    #6F  ->  #6B  |  on #5F
+  #6F [X] meets #5F [X]  ->  Square 方印 +1
+  旧列 7 翻到旧列 4 (现列 4) · top first / 顶层向下
+    #7F  ->  #7B  |  on #4F
+  #7F [.] meets #4F [O]  ->  no vote 无票
+  旧列 8 翻到旧列 3 (现列 3) · top first / 顶层向下
+    #8F  ->  #8B  |  on #3F
+  #8F [.] meets #3F [.]  ->  no vote 无票
+
+SITTING 02  |  5 columns  |  O Circle 0    X Square 1
+  columns 1–5  ·  顶层向下读 / top first
+  depth     1        2        3        4        5    
+    1    #1F ./X  #2F ./O  #8B O/.  #7B X/.  #6B O/X
+    2                      #3F ./O  #4F O/.  #5F X/O
+X Square to fold / 待折   L1  R1  L2  R2
+
+Record · Square folds R2 / 方印折
+  旧列 4 翻到旧列 3 (现列 3) · top first / 顶层向下
+    #7B #4F  ->  #4B #7F  |  on #8B
+  #7B [X] meets #8B [O]  ->  no vote 无票
+  旧列 5 翻到旧列 2 (现列 2) · top first / 顶层向下
+    #6B #5F  ->  #5B #6F  |  on #2F
+  #6B [O] meets #2F [.]  ->  no vote 无票
+
+SITTING 03  |  3 columns  |  O Circle 0    X Square 1
+  columns 1–3  ·  顶层向下读 / top first
+  depth     1        2        3    
+    1    #1F ./X  #5B O/X  #4B ./O
+    2             #6F X/O  #7F ./X
+    3             #2F ./O  #8B O/.
+    4                      #3F ./O
+O Circle to fold / 待折   L1  R1
+
+Record · Circle folds L1 / 圆印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1F  ->  #1B  |  on #5B
+  #1F [.] meets #5B [O]  ->  no vote 无票
+
+SITTING 04  |  2 columns  |  O Circle 0    X Square 1
+  columns 1–2  ·  顶层向下读 / top first
+  depth     1        2    
+    1    #1B X/.  #4B ./O
+    2    #5B O/X  #7F ./X
+    3    #6F X/O  #8B O/.
+    4    #2F ./O  #3F ./O
+X Square to fold / 待折   L1  R1
+
+Record · Square folds L1 / 方印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1B #5B #6F #2F  ->  #2B #6B #5F #1F  |  on #4B
+  #1B [X] meets #4B [.]  ->  no vote 无票
+
+SITTING 05  |  1 column  |  O Circle 0    X Square 1
+  columns 1–1  ·  顶层向下读 / top first
+  depth     1    
+    1    #2B O/.
+    2    #6B O/X
+    3    #5F X/O
+    4    #1F ./X
+    5    #4B ./O
+    6    #7F ./X
+    7    #8B O/.
+    8    #3F ./O
+Independent layer recount    O 0  /  X 1   (7 sealed seams)
+Square wins 方印胜  ·  Circle 0 — 1 Square
+
+复盘教练 / Roll-call coach · 以下票差均为终局圆减方
+First loss / 首次让分 · 第 1 折 · Circle 圆印 R3 · 最优票差 +1 → -1 · 损失 2
+可保持最佳终局的折法 / best folds    R2 L3 L4 R4
+两条线均从同一局面出发，分岔后双方均下最优手。
+
+实走分支 / played · R3 R2 L1 L1
+$ python play.py line --cards .X .O .O O. XO XO .X .O --moves R3 R2 L1 L1
+终堆 / top to bottom    #2B #6B #5F #1F #4B #7F #8B #3F
+Independent layer recount    O 0  /  X 1   (7 sealed seams)
+Square wins 方印胜  ·  Circle 0 — 1 Square
+
+替代分支 / alternative · R2 R1 R1 R1 L1 L1
+$ python play.py line --cards .X .O .O O. XO XO .X .O --moves R2 R1 R1 R1 L1 L1
+终堆 / top to bottom    #2B #1F #4B #6B #7F #8B #5F #3F
+Independent layer recount    O 1  /  X 0   (7 sealed seams)
+Circle wins 圆印胜  ·  Circle 1 — 0 Square

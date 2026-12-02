@@ -1,0 +1,124 @@
+test_bad_input_is_actionable (test_bench.BenchTests.test_bad_input_is_actionable) ... ok
+test_budget_and_silence (test_bench.BenchTests.test_budget_and_silence) ... FAIL
+test_cascade_hidden_state_prevents_false_cycle (test_bench.BenchTests.test_cascade_hidden_state_prevents_false_cycle) ... FAIL
+test_crossover_clips_second_section (test_bench.BenchTests.test_crossover_clips_second_section) ... FAIL
+test_cycle_proved_by_full_state (test_bench.BenchTests.test_cycle_proved_by_full_state) ... FAIL
+test_output_clip_vs_wrap_and_rail (test_bench.BenchTests.test_output_clip_vs_wrap_and_rail) ... FAIL
+test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) ... 
+  test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='nearest_even') ... FAIL
+  test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='toward_zero') ... FAIL
+  test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='floor') ... FAIL
+test_singular_unit_pole_and_exact_nyquist_zero (test_bench.BenchTests.test_singular_unit_pole_and_exact_nyquist_zero) ... FAIL
+
+======================================================================
+FAIL: test_budget_and_silence (test_bench.BenchTests.test_budget_and_silence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 66, in test_budget_and_silence
+    self.assertEqual(analyze(dict(case, zero_budget=1))["tail"]["status"], "budget")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_cascade_hidden_state_prevents_false_cycle (test_bench.BenchTests.test_cascade_hidden_state_prevents_false_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 58, in test_cascade_hidden_state_prevents_false_cycle
+    result = analyze(case)
+             ^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_crossover_clips_second_section (test_bench.BenchTests.test_crossover_clips_second_section)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 86, in test_crossover_clips_second_section
+    result = analyze(example("crossover"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_cycle_proved_by_full_state (test_bench.BenchTests.test_cycle_proved_by_full_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 28, in test_cycle_proved_by_full_state
+    result = analyze(example("residual"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_output_clip_vs_wrap_and_rail (test_bench.BenchTests.test_output_clip_vs_wrap_and_rail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 49, in test_output_clip_vs_wrap_and_rail
+    result = analyze(dict(case, overflow=mode))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='nearest_even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 41, in test_rounding_negative_half_and_feedback_sign
+    result = analyze(dict(case, rounding=mode))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='toward_zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 41, in test_rounding_negative_half_and_feedback_sign
+    result = analyze(dict(case, rounding=mode))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) (mode='floor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 41, in test_rounding_negative_half_and_feedback_sign
+    result = analyze(dict(case, rounding=mode))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_singular_unit_pole_and_exact_nyquist_zero (test_bench.BenchTests.test_singular_unit_pole_and_exact_nyquist_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 71, in test_singular_unit_pole_and_exact_nyquist_zero
+    singular = analyze(dict(case, sos=[[1,0,0,1,-1,0]]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_bench.py", line 18, in analyze
+    raise AssertionError(proc.stderr)
+AssertionError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/biquad-bench--228c491e5f--p16/bench.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.203s
+
+FAILED (failures=9)
