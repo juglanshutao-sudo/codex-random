@@ -10,12 +10,44 @@
   "main_user_action": "轮流播种、封荫与结籽，在季末竞争林冠",
   "claim_event_id": "cd475ca8c24f4bdd9dae23449eeb9b3f",
   "title": "林冠议会 · Canopy Council",
-  "run": "index.html",
-  "demo": "README.md",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "1bb79e57e981a55dfe7b980a74bb38f50291958b",
+  "run": "在本目录运行 python3 -m http.server 8000 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:8000/",
+  "demo": "evidence/desktop.png",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "c221391cc7c2576ad7c3f058ed5466ced2765308",
   "exploratory": false,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/visual_review",
+      "role": "截图盲评及浏览器实操",
+      "report": "docs/reviews/visual.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "a868b0703e6738cfe2d4966b726eb74e6f0898bf",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/desktop.png",
+      "sha256": "d1f0a75a39e1c4a7940cd90c922a93657c2c6ed0721c038db03bcfffefb3766b"
+    },
+    {
+      "path": "evidence/rest-comparison.json",
+      "sha256": "c6a82126a52d97639bf93be85c95a639c9bf48e7b65082ac2fdc27adc5b1e760"
+    },
+    {
+      "path": "evidence/v2-browser.json",
+      "sha256": "f82bc339eaad5560dd4042ab888cabf4b61c661465787450dcee9f7c27fb56a7"
+    },
+    {
+      "path": "evidence/mobile.png",
+      "sha256": "21b03559a00a42b29582f1a386506ff8b92a17293355ce431f6781a9544e57f3"
+    },
+    {
+      "path": "docs/reviews/visual.md",
+      "sha256": "be325370c10df1cc7188ad23dd519a51bbabfee26ee016ab1b417affea863b54"
+    }
+  ]
 }

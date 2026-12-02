@@ -85,3 +85,7 @@ python3 revision_check.py
 - 以实际界面从全版、分层态、重载工程分别导出精细工程；三次同尺寸 PNG 的 SHA-256 全部是 `4786cc0e3a54243a02c1995fd447fa5009ac1c1bde725b66e7cf13bd814c53ed`。双周期工程经另一工程切换、重新导入后的两次成品也逐字节相同。此前 2600 × 2200 成品哈希保持一致。[回归及退化测试记录](evidence/revision.json) · [高清导出记录](evidence/browser.json)
 
 这些指标来自 Chromium 156.0.8078.79 和已提供的工程。单层像素的曝光取决于分层本身的直方图；手机小样的尺寸仅用于查看整体变化，单像素退化画面需要查看着墨计数或按原始尺寸打开 PNG。
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

@@ -12,10 +12,62 @@
   "title": "Freight Lots · 库存转运实验台",
   "run": "python3 -B freight.py examples/conflict.json --policy exact",
   "demo": "examples/conflict.json",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "b4322588241932fd6b03c4b9f7d08beb135ef933",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "a70a2a8aa982598d17d99fe5ccb13bd368e86325",
   "exploratory": true,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/research_questions",
+      "role": "研究问题与推广范围",
+      "report": "docs/reviews/questions.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "独立方法与基线",
+      "report": "docs/reviews/methods.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_reproduce",
+      "role": "独立复现及破坏性样例",
+      "report": "docs/reviews/reproduce.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "3fea62d4f112fdbf48ea8edfccbb302c4f1b2616",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "examples/conflict.json",
+      "sha256": "78260da12c28885443669431982ab590a0ea3523bf5d453f8ec267b1850574f0"
+    },
+    {
+      "path": "evidence/holdout.csv",
+      "sha256": "b214ed9537811196dc8ece2d141064bede06c64bd7834f86f71045fcdd10d857"
+    },
+    {
+      "path": "evidence/summary.json",
+      "sha256": "1c7be5420152fff185f1e6fc97ce6778d11f1e77bdfbcc211c0a55f9d080b277"
+    },
+    {
+      "path": "evidence/runs.csv",
+      "sha256": "e71af3024a35af259bee8cc4b17389a2e16b40e320c7e2b2402dc0556708d7ae"
+    },
+    {
+      "path": "docs/reviews/questions.md",
+      "sha256": "1a900892838dce197449a2df86a70d23d88c92132ca53132302d8b39a442782c"
+    },
+    {
+      "path": "docs/reviews/methods.md",
+      "sha256": "342b02f0d3fb10d9cd100e08fb7dad474d3d9757efb0c53031a99544a5304bb7"
+    },
+    {
+      "path": "docs/reviews/reproduce.md",
+      "sha256": "8c7a07851432ac0394fa1035097fb542623db9cc7c2cfcbc7245d449f85ec241"
+    }
+  ]
 }

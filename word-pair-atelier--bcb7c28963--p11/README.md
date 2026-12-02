@@ -121,3 +121,7 @@ python3 atelier.py score evidence/demo-model.json data/coordination-probes.tsv -
 g++ -O2 -std=c++11 -I. src/atools.cc src/alignment_io.cc -o /tmp/p11-atools
 python3 -B tests/atools_parity.py /tmp/p11-atools
 ```
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

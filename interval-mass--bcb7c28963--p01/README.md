@@ -64,3 +64,7 @@ JSON 中 `cells` 与 `mass` 一一对应。每个点有 `lower`、`uniform`、`u
 ## 成果、依据与阶段
 
 负责人为 P01，属于工程与科研类别。知识价值在于把优化误差、巡检所能分辨的区间以及估计误差三个量分别测出来。独立巡检是外部设计条件，单凭失效区间无法断定它成立。[方法资料与比较](docs/sources.md) · [阶段记录](docs/stages.md)
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

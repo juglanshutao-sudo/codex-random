@@ -83,3 +83,7 @@ python3 pulls.py recheck examples/needs-review.xml evidence/exceptions.json
 | 3 | 原 XML 字节或重算结果出现差异，需核对来源版本、档号和变动位置 |
 
 XML 空白、编码和换行变动也会改变字节摘要。复核证明当前文件可重现这份单据；身份认证、审批和实时可用性由机构系统提供。[可复核样例](evidence/accession-receipt.json) · [原件与变更样本的实测](evidence/v3-replay.txt) · [阶段记录及已知边界](evidence/stages.md)
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

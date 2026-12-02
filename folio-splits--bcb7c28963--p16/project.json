@@ -10,12 +10,44 @@
   "main_user_action": "核对两棵 Newick 树的共有分裂和冲突见证",
   "claim_event_id": "6892caccb50148969b22e881fa88e6cd",
   "title": "Folio Splits · 树拓扑核对",
-  "run": "参见 README.md 中 compare 与 verify 命令",
-  "demo": "README.md",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "eca802989b22a27c2a5e0098ca0bd4a8efab26b2",
+  "run": "python3 -B folio.py compare examples/left.nwk examples/right.nwk",
+  "demo": "evidence/comparison.json",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "ea7956f06c697e5b98751fcfd9c37d0c068eb353",
   "exploratory": false,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/other_review",
+      "role": "独立命令行验收",
+      "report": "docs/reviews/other.md",
+      "version": "ea7956f06c697e5b98751fcfd9c37d0c068eb353"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "589db0d89ecd6298a81de62b5f7cd0a495a00923",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/comparison.json",
+      "sha256": "5547fde917290e66c17fea41632aeed92809f02ccd7a51af3c3f7b1de5136b72"
+    },
+    {
+      "path": "evidence/scale-results.json",
+      "sha256": "3f171449b9019acd23ea52463a111f1adf80846192519461e1fca047b434015f"
+    },
+    {
+      "path": "evidence/v2.txt",
+      "sha256": "48f748a925596a8c21c6c502fe5c88cd648d8d4cfd428eb27232913bccbfa1d6"
+    },
+    {
+      "path": "evidence/acceptance-v3.txt",
+      "sha256": "b9e5e42f6c85bc3c348dd40e8bb01575111a63eceac11a16e87795018632cb8a"
+    },
+    {
+      "path": "docs/reviews/other.md",
+      "sha256": "d692c68764651c378796368d95c9bfd94d93f48360b9a3ad825d4aee01ffe950"
+    }
+  ]
 }

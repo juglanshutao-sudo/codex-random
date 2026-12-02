@@ -68,3 +68,7 @@ PDF 实测为横向 A4、单页。浏览器生成 PDF 只验证排版与标称�
 2026-12-02 在 V1 快照 `a5c0416` 上复现标题和键盘问题，随后在新版重开浏览器下载的 SVG，用 SVG 坐标量取标题边界。新增键盘脚本也把最长标题另存为单页 PDF。试折的三个圆点取自下一次合拢背面时相邻折线的外端点；六个朝向分别检查三点相间。实际截图可对照选中格、印墨名、捏点与折叠阶段。[修复前原始读数](evidence/v1-reproduced.json) · [修复后读数](evidence/v2-regression.json) · [长标题 PDF](evidence/long-title.pdf) · [试折截图](evidence/flex.png) · [组装区截图](evidence/assembly.png)
 
 双轴校准采用 **0.4 mm** 作为本工坊的提示阈值，相当于 40 mm 的 1%。这是一项设计选择。两轴差超过阈值，界面提示复核纸张方向与拉伸。两轴均匀偏离时，以 100% 为本次打印设定，建议比例为 `100 × 40 ÷ 两轴实测均值`。回归输入 38、38 mm 得到 105.3%，输入 40、38 mm 指出双轴不一致，另测两轴合格、零值和空值。校准只解释手工输入的读数，缩放后的纸张仍需复测。[五组输入输出](evidence/calibration-cases.json) · [完整印面](evidence/print-preview.png)
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

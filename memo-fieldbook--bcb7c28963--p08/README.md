@@ -110,3 +110,7 @@ python3 -m venv /tmp/memo-db3-check
 ```
 
 最后一条依赖 Debian 的 python3-gdal。可用 [GDAL 生成的日期证据](evidence/v2-gdal-dates.json) 对照其结果。
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

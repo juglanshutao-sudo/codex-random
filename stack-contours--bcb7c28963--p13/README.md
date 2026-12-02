@@ -87,3 +87,7 @@ python3 tests/enumerate_trees.py
 | V1 | 完成语法、两种编译、静态检查、精确执行和独立归纳证书核查，实测进程间导出、重开及错误路径。8 个测试方法含 500 个固定种子的混合运算样例。独立枚举 1–8 叶的全部 626 棵有序满二叉树及 64,979 种子树顺序，直接累加每条指令的栈变化核对全局最优值和左序基线。见 [测试结果](evidence/tests.txt)、[穷举结果](evidence/exhaustive.txt)。 | 穷举结论覆盖有限规模；更大树依赖归纳证明。后续审查发现替代见证的解释错误，见 V2。 |
 | V2 | 独立评审以先 LOAD b 的合法最优见证复现 `a-b` 被解释为左先。修复解释与验证共享的源节点映射，增加平局、重复出现的同形子树回归，10 个测试方法通过。[修复前](evidence/v2-before.txt) · [修复后](evidence/v2-after.txt) · [测试记录](evidence/v2-tests.txt) | 此阶段的容量不足只指出根峰值。 |
 | V3 | 新增按源节点查询实际指令区间、局部峰值和推导算式，并按预算定位首个越界时的活跃值与归纳阻碍子树。记录通过、可改变顺序、所有顺序均失败和零预算案例。[实测预算](evidence/capacity.txt) · [复验](evidence/v3-tests.txt) · [初审算例复验](evidence/review-regression.txt) | 容量报告使用本机槽位模型，数值错误及外部机器特性在证明范围之外。 |
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

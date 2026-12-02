@@ -67,3 +67,7 @@ python check_font.py /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf 1EA4 1EB3 0
 - FontParts 的层 API 以 Aacute 与 Aring 共享 A 说明基字的反向索引。证书保留每条入边的来源和次数，既能追溯父字形，也保留设计中同一组件的多个实例。[FontParts Layer](https://fontparts.robotools.dev/en/latest/objectref/objects/layer.html)
 - fontTools 的 GLIF 读写接口可按原文件读取 GLIF 并独立抽取组件关系。导出前使用 PointPen 取得矩阵，输出后使用 UFOReader 的组件读取器做交叉检查。[fontTools glifLib](https://fonttools.readthedocs.io/en/latest/ufoLib/glifLib.html) · [UFOReader](https://fonttools.readthedocs.io/en/latest/ufoLib/index.html)
 - UFO3 规定 GLIF 组件可递归引用本层字形，禁止环；层名及文件名都要从清单解析。实现据此决定图层、循环语义及导出文件名。[GLIF 组件](https://unifiedfontobject.org/versions/ufo3/glyphs/glif/) · [图层清单](https://unifiedfontobject.org/versions/ufo3/layercontents.plist/) · [字形映射](https://unifiedfontobject.org/versions/ufo3/glyphs/contents.plist/)
+
+## 独立评审与交付记录
+
+[独立评审与修复复验](docs/reviews/README.md) · [运行版本及证据摘要](project.json) · [同批作品与验收](../_lab/batches/20261202-bcb7c28963/report.md)

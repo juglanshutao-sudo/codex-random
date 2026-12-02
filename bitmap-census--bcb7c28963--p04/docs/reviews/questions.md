@@ -21,3 +21,13 @@ PY
 ```
 
 独立判定为登记的均匀无放回、暖内存样本支持主假设。对集中且彼此分离的 ID，主假设的简单外推失败。作者已限制分布范围。未发现影响已登记主指标的待修问题。
+
+## 最终复验 · 计算通过，报告计时数待对齐
+
+评审 A 复验提交 `c221391cc7c2576ad7c3f058ed5466ced2765308`，环境同上。运行 `python -B test_census.py`，九项测试通过，含混入相等非整数的输入回归。执行 `python -B experiment.py --out <临时目录> --repeats 5` 后 240/240 个基数正确，主检验降低量为 0.873684，`primary.csv`、`thresholds.csv` 与存档逐字节一致。执行 `python -B sparse_queries.py <临时目录>/sparse.csv`，48 行逐字节相同。四片相交时，T1024/T4096 在片内查询读 192/1,672 B，在片外读 192/96 B。零匹配分片时载荷读量为零，目录仍占文件空间。新增 README 对 ID 位置和读取口径的解释得到复核。
+
+另由 `evidence/timings.csv` 以 seed、scope、shape、query、layout、threshold 分组，对 1,200 次计时求中位数，逐一匹配 `samples.csv` 全部 240 个配置。再取中密、分散组的五种子中位数，针/同规模查询的微秒数依次为 T1024 的 9.918/83.060，T4096 的 101.485/2191.843，全位集的 79.128/77.284，全数组的 116.883/2221.116。该提交 `docs/research.md` 表内仍为上轮时延，和链接的现行数据不符。这个问题涉及八个展示数，主检验和阈值反例已通过。
+
+### 计时表修正复验 · 通过
+
+修正提交 `7435b924811ea492a1190dce8a367b7622fa2d3a` 对 P04 仅修改 `docs/research.md`。通过 `git show 7435b924:bitmap-census--bcb7c28963--p04/docs/research.md` 读取该提交固定内容，以 Python csv、statistics.median 对存档每个布局取中密分散组五个种子的针/同规模中位数，换算为微秒后与四行八个单元格逐值判等。运行输出 `Verified all 8 timing cells and 2 evidence links.`。表中的四对数值与上节独立复算一致，逐试次计时和配置汇总均有链接。报告与测量脱节的问题已关闭，P04 最终通过。
