@@ -1,0 +1,64 @@
+[
+  {
+    "file": "D6902766_001.nc",
+    "sha256": "f9b5bda9cb477cbfca419c1b00755075c5a8b21327b0a8934dfb9de6e2714715",
+    "profiles": [
+      {
+        "index": 0,
+        "mode": "D",
+        "temperature_column": "TEMP_ADJUSTED",
+        "accepted_temp": 441,
+        "brackets_at_100_dbar": [
+          [
+            95,
+            99.80000305175781,
+            23.82699966430664
+          ],
+          [
+            96,
+            100.80000305175781,
+            23.780000686645508
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "mode": "R",
+        "temperature_column": "TEMP",
+        "accepted_temp": 2,
+        "brackets_at_100_dbar": []
+      }
+    ]
+  },
+  {
+    "file": "D6902766_002.nc",
+    "sha256": "30c894795fd4f1383b0bafea6c938c4d8b3a5d9dfe58d033f9ecaede94c8011a",
+    "profiles": [
+      {
+        "index": 0,
+        "mode": "D",
+        "temperature_column": "TEMP_ADJUSTED",
+        "accepted_temp": 438,
+        "brackets_at_100_dbar": [
+          [
+            95,
+            99.4000015258789,
+            24.017000198364258
+          ],
+          [
+            96,
+            100.5,
+            24.016000747680664
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "mode": "R",
+        "temperature_column": "TEMP",
+        "accepted_temp": 1,
+        "brackets_at_100_dbar": []
+      }
+    ]
+  }
+]
