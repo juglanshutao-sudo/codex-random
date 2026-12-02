@@ -45,3 +45,9 @@ bash verify.sh
 `fixtures/ko-lesson.sgf` 和 `fixtures/fault-study.sgf` 为本项目原创、可再分发的教学谱。前者含两盘，后者有意包含局部错误。`fixtures/sgfmill-sample.sgf` 逐字节取自 Sgfmill 1.1.1 发布包的测试常量 `sgfmill_tests/sgf_moves_tests.py::SAMPLE_SGF`，有独立的 MIT 授权。三份均为测试或教学棋谱。原创代码与棋谱采用 MIT。[项目许可证](LICENSE) · [上游许可](fixtures/SGFMILL-LICENSE.rst) · [Sgfmill 发行包](https://pypi.org/project/sgfmill/1.1.1/)
 
 负责人为批次 20261201-789b5e3a 的 P08。解析、规则、回放与命令入口分别在 `sgftree.py`、`rules.py`、`review.py`、`goban.py`。开发使用 Python、shell、官方资料及 Sgfmill 外部对照。独立审查状态见项目登记。[迭代、环境、来源校验和与复验办法](evidence/iterations.md) · [项目登记](project.json)
+
+## 比较两条变化
+
+    python3 goban.py compare fixtures/ko-lesson.sgf --at 1.1 --with 1.2
+
+两条变化从节点 2 分开，回提后各方俘子数一致，盘面在 aa 和 ee 两处不同。JSON 保留共同祖先、两条分支的节点序列、终点轮次及俘子。相同盘面也可有不同的着手历史。查看[实际输出](evidence/variation-diff.json)。

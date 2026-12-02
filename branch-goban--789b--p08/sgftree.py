@@ -97,8 +97,17 @@ def parse(data):
     return games
 
 
+SIMPLE_TEXT = set("AN BR BT CA CP DT EV GN N ON OT PB PC PW RE RO RU SO US WR WT".split())
+TEXT = {"C", "GC"}
+
+
 def decode(values, codec):
-    def text(raw):
+    def text(key, raw):
         raw = ESCAPE.sub(lambda m: b"" if m[1] in (b"\r\n", b"\n\r", b"\r", b"\n") else m[1], raw)
-        return raw.decode(codec).replace("\r\n", "\n").replace("\n\r", "\n").replace("\r", "\n")
-    return {key: [text(v) for v in entries] for key, entries in values.items()}
+        value = raw.decode(codec).replace("\r\n", "\n").replace("\n\r", "\n").replace("\r", "\n")
+        if key in SIMPLE_TEXT or key in TEXT:
+            value = re.sub(r"[\t\v\f]", " ", value)
+            if key in SIMPLE_TEXT:
+                value = value.replace("\n", " ")
+        return value
+    return {key: [text(key, v) for v in entries] for key, entries in values.items()}

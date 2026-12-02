@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from goban import compare
+from rules import LETTERS
 from review import choose, history, replay
 from sgftree import parse
 
@@ -26,6 +28,7 @@ def main():
     faults = Path("fixtures/fault-study.sgf")
     report = json.loads(run("audit", lesson))
     assert len(report["games"]) == 2
+    parsed_lesson = states(lesson.read_bytes())
     game, rect = report["games"]
     assert list(map(len, report["games"])) == [13, 6]
     assert rect[-1]["board"] == ["XO..", "XO..", "X..."]
@@ -61,6 +64,34 @@ def main():
     print("16-node fault study: 6 localized errors, 1 blocked child, independent legal siblings usable")
     with TemporaryDirectory() as dirname:
         work = Path(dirname)
+        whitespace = work / "typed.sgf"
+        whitespace.write_bytes(b"(;FF[4]GN[First\r\nsecond]N[soft\\\nwrap]C[a\tb\n\rc])")
+        ws = json.loads(run("audit", whitespace))["games"][0][0]["properties"]
+        assert (ws["GN"], ws["N"], ws["C"]) == (["First second"], ["softwrap"], ["a b\nc"])
+        ws_out = work / "typed-export.sgf"
+        run("extract", whitespace, ws_out)
+        assert whitespace.read_bytes()[1:-1] in ws_out.read_bytes()
+        comparison = json.loads(run("compare", lesson, "--at", "1.1", "--with", "1.2"))
+        assert comparison == json.loads(Path("evidence/variation-diff.json").read_text())
+        assert comparison["shared_node"] == 2 and comparison["left"]["line"] == [3, 4, 5]
+        assert [(p["point"], p["left"], p["right"]) for p in comparison["changed_points"]] == [
+            ("aa", ".", "O"), ("ee", "X", ".")]
+        for left in range(1, len(game)+1):
+            for right in range(1, len(game)+1):
+                p, q = game[left-1], game[right-1]
+                a = history(parsed_lesson, left)
+                b = history(parsed_lesson, right)
+                delta = compare(a, b)
+                ancestors = {r.node.id for r in a}
+                assert delta["shared_node"] == next(r.node.id for r in reversed(b) if r.node.id in ancestors)
+                applied = [list(row) for row in p["board"]]
+                for change in delta["changed_points"]:
+                    x, y = map(LETTERS.index, change["point"])
+                    assert applied[y][x] == change["left"]
+                    applied[y][x] = change["right"]
+                assert ["".join(row) for row in applied] == q["board"]
+        run("compare", faults, "--at", "#1", "--with", "#5", status=2)
+        print("Typed SGF whitespace, unchanged raw export, 169 ordered branch pairs and invalid comparison verified")
         for branch in ["1.1", "1.2", "2.1", "2.2", "3", "#2"]:
             output = work / f"line-{branch}.sgf"
             run("extract", lesson, output, "--at", branch)

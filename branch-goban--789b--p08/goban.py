@@ -62,18 +62,43 @@ def show(path, game):
         print("  →", summary(game[child - 1]))
 
 
+def compare(left, right):
+    for path in (left, right):
+        if path[-1].error:
+            raise ValueError("selected line is invalid: " + summary(path[-1]))
+    shared = 0
+    for a, b in zip(left, right):
+        if a.node.id != b.node.id:
+            break
+        shared += 1
+    a, b = left[-1].pos, right[-1].pos
+    def endpoint(path):
+        pos = path[-1].pos
+        return dict(node=path[-1].node.id, line=[r.node.id for r in path[shared:]],
+                    next=pos.next_player, moves=pos.moves,
+                    prisoners_by_black=pos.taken_black, prisoners_by_white=pos.taken_white)
+    symbols = ".XO"
+    changes = [dict(point=a.label(i), left=symbols[x], right=symbols[y])
+               for i, (x, y) in enumerate(zip(a.board, b.board)) if x != y]
+    return dict(shared_node=left[shared-1].node.id,
+                left=endpoint(left), right=endpoint(right), changed_points=changes)
+
+
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name, meaning in (("tree", "list all nodes, forks, and diagnostics"),
                           ("audit", "emit JSON with every board and diagnosis"),
                           ("show", "select an exact node or a variation"),
+                          ("compare", "compare positions reached by two variations"),
                           ("extract", "export the path up to the selected node to a new SGF")):
         command = sub.add_parser(name, help=meaning)
         command.add_argument("source", type=Path)
-        if name in {"show", "extract"}:
+        if name in {"show", "extract", "compare"}:
             command.add_argument("--game", type=int, default=1, help="one-based game number")
             command.add_argument("--at", default="main", help="quoted '#ID', main, or choices e.g. 1.2")
+        if name == "compare":
+            command.add_argument("--with", dest="other", required=True, help="second variation or node")
         if name == "extract":
             command.add_argument("destination", type=Path, help="new file, must not exist")
     args = parser.parse_args()
@@ -99,6 +124,9 @@ def run():
         raise ValueError(f"expected --game 1..{len(games)}")
     game = replay(games[args.game - 1])
     path = history(game, choose(game, args.at))
+    if args.command == "compare":
+        print(json.dumps(compare(path, history(game, choose(game, args.other))), indent=2))
+        return 0
     if args.command == "show":
         show(path, game)
         return int(bool(path[-1].error))
