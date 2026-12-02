@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P09",
+  "slot": "P09",
+  "title": "云底折返",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-e013739f2ac3-P09-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1836,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "玩家在热气流退散之前完成滑翔打卡并返场",
+  "main_user_action": "玩家在热气流退散之前完成滑翔打卡并返场",
+  "core_mechanism": "有预测的移动热泡改变高度预算，按次序绕标记点，自主选取盘升和滑翔路线",
+  "inputs_outputs": "关卡种子、飞行决策 → 完整航迹和抵达或迫降结局",
+  "distinct_from_related_projects": [
+    "igc-daybook 分析飞行记录，sunset-chaser 推算日照，本作是能通关的热泡导航游戏"
+  ],
+  "project_path": "cloudmark-rally--e013--p09",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

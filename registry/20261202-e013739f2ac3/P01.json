@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P01",
+  "slot": "P01",
+  "title": "迟报分流台",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-e013739f2ac3-P01-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1828,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "队列研究者重放一批到达与服务事件",
+  "main_user_action": "队列研究者重放一批到达与服务事件",
+  "core_mechanism": "按同一过期观测快照比较全局最短、二选最短和随机分派，共用服务样本与平局优先级",
+  "inputs_outputs": "到达/服务种子、刷新周期、负载 → 等待分布与策略差",
+  "distinct_from_related_projects": [
+    "lotline 比较服务合线，本项目检验全局滞后引起的同步扎堆"
+  ],
+  "project_path": "lagged-dispatch--e013--p01",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

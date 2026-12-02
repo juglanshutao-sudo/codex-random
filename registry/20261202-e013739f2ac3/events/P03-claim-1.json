@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P03",
+  "slot": "P03",
+  "title": "热步竞时",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-e013739f2ac3-P03-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1830,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "数值计算者比较同精度下显式热扩散推进开销",
+  "main_user_action": "数值计算者比较同精度下显式热扩散推进开销",
+  "core_mechanism": "显式欧拉与阻尼切比雪夫超步在共享离散拉普拉斯上对照精确谱衰减",
+  "inputs_outputs": "温度模态、网格、误差门限 → 精度、算子调用及中间放大",
+  "distinct_from_related_projects": [
+    "既有切比雪夫插值与热反演均不研究超步序列的成本和稳定性"
+  ],
+  "project_path": "heat-supersteps--e013--p03",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

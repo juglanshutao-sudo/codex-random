@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P07",
+  "slot": "P07",
+  "title": "磷光检片",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-e013739f2ac3-P07-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1834,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "卡拉 OK 资料归档者按时间提取图形轨并检查绘图指令",
+  "main_user_action": "卡拉 OK 资料归档者按时间提取图形轨并检查绘图指令",
+  "core_mechanism": "解释 CD+G 调色表、异或字块与滚屏控制，在目标时间重建索引画面",
+  "inputs_outputs": "CDG 包、时间 → 展示帧和指令时间表",
+  "distinct_from_related_projects": [
+    "既有音轨 cue 点工具不执行卡拉 OK 图形机"
+  ],
+  "project_path": "phosphor-cue--e013--p07",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

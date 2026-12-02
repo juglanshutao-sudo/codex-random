@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P16",
+  "slot": "P16",
+  "title": "翻径森林",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-e013739f2ac3-P16-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1839,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "数据结构学习者在动态森林中按顺序计算有向路径上的函数组合",
+  "main_user_action": "数据结构学习者在动态森林中按顺序计算有向路径上的函数组合",
+  "core_mechanism": "link-cut tree 换根、连接和断边，双向聚合非交换仿射映射",
+  "inputs_outputs": "结点函数和操作流 → 路径复合值及连通关系",
+  "distinct_from_related_projects": [
+    "splay-migration 统计搜索树旋转，本题维护可变拓扑下的非交换路径积"
+  ],
+  "project_path": "turning-forest--e013--p16",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P02",
+  "slot": "P02",
+  "title": "整簇换签",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-e013739f2ac3-P02-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1829,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "实验设计者检验群组试验中错误置换单位置换的代价",
+  "main_user_action": "实验设计者检验群组试验中错误置换单位置换的代价",
+  "core_mechanism": "指定零效应下比较精确整簇枚举与按个体打乱处理的拒绝率",
+  "inputs_outputs": "簇内相关、重复数、种子 → 两类检验误报率及不确定性",
+  "distinct_from_related_projects": [
+    "既有抽样区间项目不按整簇随机分派生成零假设分布"
+  ],
+  "project_path": "intact-labels--e013--p02",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

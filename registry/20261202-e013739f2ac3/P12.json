@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P12",
+  "slot": "P12",
+  "title": "失物索引",
+  "category": "A",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-e013739f2ac3-P12-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1837,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "读者从遗失物条目不同入口推断离站前一小时发生的事",
+  "main_user_action": "读者从遗失物条目不同入口推断离站前一小时发生的事",
+  "core_mechanism": "互见条目分散可信度不同的证词，三个阅读路线汇合，纸面索引保留同一线索图",
+  "inputs_outputs": "所选入口与引用 → 可回访短篇网络和可打印编号索引",
+  "distinct_from_related_projects": [
+    "variant-folio 是文本校勘，note-return 检查电子书链接，本作利用交叉检索本身叙事"
+  ],
+  "project_path": "index-of-left-things--e013--p12",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

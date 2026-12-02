@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P15",
+  "slot": "P15",
+  "title": "极大颜色",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-e013739f2ac3-P15-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1838,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "算法读者求解无限奇偶博弈并核对双方胜策",
+  "main_user_action": "算法读者求解无限奇偶博弈并核对双方胜策",
+  "core_mechanism": "递归吸引域求胜区，独立验证位置策略对抗任意对手路径",
+  "inputs_outputs": "带所有者与优先级的有向图 → 胜区、策略及错误证人",
+  "distinct_from_related_projects": [
+    "时间自动机的单方可达性不检验无限博弈败者子环"
+  ],
+  "project_path": "last-colour--e013--p15",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

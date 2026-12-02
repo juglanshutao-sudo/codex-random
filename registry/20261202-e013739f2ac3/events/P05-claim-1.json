@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P05",
+  "slot": "P05",
+  "title": "四边齿度检尺",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-e013739f2ac3-P05-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1832,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "集邮者测量暗底正向邮票扫描图的复合齿度并复核齿尖位置",
+  "main_user_action": "集邮者测量暗底正向邮票扫描图的复合齿度并复核齿尖位置",
+  "core_mechanism": "四边独立提取纸边、稳健拟合含漏齿的等距齿格并报告证据不足",
+  "inputs_outputs": "扫描、分辨率 → 每二十毫米齿数、四边证据及标注图",
+  "distinct_from_related_projects": [
+    "perforation-log 识别打孔纸卷音符，本题计量扫描件的物理齿距"
+  ],
+  "project_path": "perf-four--e013--p05",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P08",
+  "slot": "P08",
+  "title": "单舞决赛记分台",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-e013739f2ac3-P08-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1835,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "国标舞计分员从裁判序位计算并复核单舞决赛名次",
+  "main_user_action": "国标舞计分员从裁判序位计算并复核单舞决赛名次",
+  "core_mechanism": "按 Skating System 规则5至8逐阈累计多数，比较人数及名次和，再深入同分组",
+  "inputs_outputs": "完整裁判票 → 最终名次与每步裁决账本",
+  "distinct_from_related_projects": [
+    "帆船弃分或桥牌积分不采用逐级扩大名次阈值的多数判定"
+  ],
+  "project_path": "floor-majority--e013--p08",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}

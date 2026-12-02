@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P06",
+  "slot": "P06",
+  "title": "默认值账本",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-e013739f2ac3-P06-01",
+  "transaction_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "attempt_id": "6a42c6690fcb491f855ade30299fbf3a",
+  "claim_sequence": 1833,
+  "based_on_coordination_commit": "9b22473184ba3e9b0a1e3d2602def823d29645bc",
+  "purpose": "数据整理者展开稀疏 ARFF 并核对缺值和隐含默认值",
+  "main_user_action": "数据整理者展开稀疏 ARFF 并核对缺值和隐含默认值",
+  "core_mechanism": "解析属性词典与引用语义，分别统计零、名义首值与显式缺失",
+  "inputs_outputs": "ARFF → 完整 CSV 和属性数据字典/计数",
+  "distinct_from_related_projects": [
+    "mesh-order-budget 重排矩阵，本工具恢复 ARFF 属性语义"
+  ],
+  "project_path": "arff-unfold--e013--p06",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:56:29.440116+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}
