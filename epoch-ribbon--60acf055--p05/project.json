@@ -2,12 +2,15 @@
   "title": "Epoch Ribbon · 测站历元覆盖审计",
   "category": "C",
   "mechanism": "按 RINEX 3 定长历元标志读取普通观测、断电与特殊记录，以 100 ns 整数格点和容差映射生成覆盖段、缺口与重复记录。",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "batch_id": "20261201-60acf055",
   "slot": "P05",
   "version": "V3",
   "entry": "epoch_ribbon.py",
   "demo": "evidence/cli.txt",
-  "review": "iterations.md",
-  "owner": "/root/p05"
+  "review": "REVIEW.md",
+  "owner": "/root/p05",
+  "project_id": "20261201-60acf055-P05",
+  "core_mechanism": "按 RINEX 3 定长历元标志读取普通观测、断电与特殊记录，以 100 ns 整数格点和容差映射生成覆盖段、缺口与重复记录。",
+  "verified_source_commit": "bd8570b6012a1f546d4a960a9784d384258ca47e"
 }

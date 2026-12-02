@@ -31,3 +31,18 @@ python -B epoch_ribbon.py /tmp/review-60-workflow-P05/two-sites.rnx
 ```
 
 修正责任 /root/p05。建议在遇到不同标志点时给出指明新旧站名、位置和切分方式的拒绝，或明确给出以文件为单位且含所有测站的覆盖统计，同时保存转换的行号。常规档案、逐格复算及失败保护验收通过。含测站切换时的归属需修正并独立复验。
+
+## V3 最终独立复验 · 通过
+
+/root/p06 在只读快照 V3-P05、树对象 `bd8570b6012a1f546d4a960a9784d384258ca47e` 复验。源码中 flag 3 / 4 的 MARKER NAME 已在读入阶段检查；不同站名退出，同名再占站留下提示。重新运行 V1 独立探针，原两站文件得到退出码 2，第 18 行错误包含 TRAINING、SECOND-STATION 及拆分单站文件提示，输出目录不存在。只把第二站名换回 TRAINING，返回 0、覆盖 2/2 并提示同站再占用。P05-W1 在所测边界已关闭。
+
+```sh
+cd /workspace/review60/V3-P05
+TMPDIR=/tmp/review-60-workflow-P05 python -B -m unittest discover -s tests -v
+python -B /tmp/review-60-workflow-P05/probe.py /workspace/review60/V3-P05 /tmp/review-60-workflow-P05/run-V3
+python -B /tmp/review-60-workflow-P05/cadence.py /workspace/review60/V3-P05 /tmp/review-60-workflow-P05/run-V3
+```
+
+13 项自带测试通过。独立复算 CEDA 按全日计划分母仍是 5760，覆盖 4675，展开报告内的 815 段后与逐格枚举的 1085 个缺格完全相同。训练场景仍为 4/11；损坏的 gzip 和重复输出目录都返回 2，既有输出校验保持一致。
+
+针对 V3 新增的正文节拍统计，直接解压 CEDA，读取非空观测行的当日秒数、去重排序，对相邻差值另建计数。4674 对包含 13 种间距，前五为 15 s × 3860、30 s × 729、45 s × 61、60 s × 10、75 s × 4。逐组按报告两个行号回读原始记录，秒差均与所列值相等。对单站 RINEX 3 OBS 的历元覆盖、缺档、输入保护、交付文件及上述异常边界接受该版本。结果限于文件内记录的存在和时间间隔，未验证定位精度或实际停机原因。
