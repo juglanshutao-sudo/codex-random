@@ -34,3 +34,30 @@ head -1 '../new results/trials.csv'
 ```
 
 Observed exit 1, previous line replaced by CSV header. Independent disposition: numerical reproduction passes on frozen V1. Output recovery and delivery documentation await recheck. Signed /root/p01.
+
+## Final independent recheck · 2026-12-02 UTC
+
+Reviewed code commit 33e838ae207f1c39fba7072a60ed428e7fb3ecde in a new temporary archive. calibration.py SHA-256 266e16335091f5a13a48edf01b9f1bedde4f3c7597d2fbd68a34beffc93b6f9e, sensitivity.py SHA-256 24812f8f6ad4bb5ec444562f2b37c908d34ea45444f7677cd3d8456cb66a730f. The subsequent entry README has SHA-256 48231b92740396d549ded580848499f507fb1cf46c344ed0d50eb9f3b3cf3f20.
+
+```bash
+mkdir -p /tmp/f9ea-p03-final-check
+git archive 33e838a leverage-line--f9ea--p03 | tar -x -C /tmp/f9ea-p03-final-check
+cd /tmp/f9ea-p03-final-check/leverage-line--f9ea--p03
+mkdir -p '../blocked/summary.json'
+echo precious-previous-result > ../blocked/trials.csv
+python3 -B calibration.py run --out ../blocked
+cat ../blocked/trials.csv
+python3 -B -m unittest -v
+python3 -B calibration.py run --out '../valid run'
+python3 -B calibration.py run --out '../valid run'
+python3 -B sensitivity.py --out '../valid geometry'
+cmp '../valid run/trials.csv' evidence/trials.csv
+cmp '../valid run/summary.json' evidence/summary.json
+diff -rq '../valid geometry' evidence/geometry
+```
+
+The conflict exits 1 with a clear diagnostic; the sentinel survives byte-for-byte. Repeating a valid write succeeds. All four primary/sensitivity output tables reproduce byte-for-byte and seven tests pass. The revised README includes primary and sensitivity commands, the k=22 majority-bad counterexample, and the V3 post-hoc scope. Both V1 issues are closed.
+
+I independently regenerated the 900 sensitivity datasets in the order specified (seed → noise → far coordinates → shuffled indices). For every selected row I reconstructed x from sign and rank, applied the shared signed shift or the wrong-line shift in the relevant arm, and refitted every dataset with SciPy 1.17.0. Maximum absolute difference across the slopes, intercepts and RMSEs for all 2,700 fits was 5.69e-14. The paired k=14 Siegel wins are 100, 42, 100 and median improvements are 2.67889, −0.0006313, 1.99478. The matched-sign two-sided result is a counterexample to unconditional transfer of H2. I opened the six-panel archived plot, which distinguishes the full and working ranges and displays both scattered signs in the two-sided conditions.
+
+**Final reproduction and counterexample disposition: passed, signed /root/p01.** The conclusions apply to the stated simulated mechanisms and the documented post-hoc geometry extension.

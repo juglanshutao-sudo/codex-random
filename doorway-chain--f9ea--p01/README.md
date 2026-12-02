@@ -7,12 +7,17 @@
 在本目录使用 Python 3.10+ 标准库。保存的实验由 CPython 3.12.14 在 Linux 上执行。在新的结果目录运行以下命令。
 
 ```bash
-python3 v0.py | diff - evidence/v0.json
-python3 -m unittest -v
-python3 doorway.py experiment --out results
-python3 doorway.py trace --graph doorway --m 12 --r 1 --method mixed --seed 0 --steps 64 > results/trace.csv
-diff -r evidence/v1 results
-sha256sum -c evidence/v1.sha256
+out=$(mktemp -d)
+python3 -B v0.py | diff - evidence/v0.json
+python3 -B -m unittest -v
+python3 -B doorway.py experiment --out "$out/v1"
+python3 -B doorway.py trace --graph doorway --m 12 --r 1 --method mixed --seed 0 --steps 64 > "$out/v1/trace.csv"
+diff -r evidence/v1 "$out/v1"
+python3 -B reliability.py "$out/v1/chains.csv" > "$out/individual.csv"
+cmp "$out/individual.csv" evidence/v2/individual.csv
+python3 -B time_average.py > "$out/moments.csv"
+cmp "$out/moments.csv" evidence/v3/moments.csv
+sha256sum -c evidence/v1.sha256 evidence/v2.sha256 evidence/v3.sha256
 ```
 
 `chains.csv` 保存 2,304 条链的 6,912 个嵌套时间点。每行列出初末状态、提议次数、候选权重查询次数、接受次数（含接受原地提议）、全局提议次数、右侧访问数和两方向穿越总数。将右侧访问数除以步数得到时间平均占用率。`summary.csv` 保存全部 72 个条件，含矩阵预期、跨链样本均值和标准误、末态总变差距离、零穿越链数。`trace` 命令逐次给出提议分支、候选状态、接受与否和实际下一状态。每一对方法从相同初态开始，此后使用独立随机流；同一条链的三个时间点有关联。[逐链原始结果](evidence/v1/chains.csv) · [全条件结果](evidence/v1/summary.csv) · [回放样例](evidence/v1/trace.csv)
@@ -30,8 +35,29 @@ sha256sum -c evidence/v1.sha256
 
 单桥条件下，预期占用率的绝对偏差减少 0.37919，预期穿越数为局部法的 41.5 倍。完整图对照中的绝对偏差变化为 0.00001453。权重列举、比值 4、团尺寸 6 和 24，以及其他预算见全条件结果。起点是平稳分布在左侧的条件分布；该设定下的末态总变差只描述这一初态。全局提议依赖整个离散状态空间的均匀抽样能力。转移预算包含拒绝步，未比较实际耗时。
 
+## 一条链可能偏多少
+
+在主条件（每侧 12 个状态、两侧等权、从左侧出发、256 步）下，混合法的 96 条链平均占用率为 0.50419，非常接近目标 0.5。但逐条计算每条链的时间平均与目标相差多远，平均绝对误差达到 0.10120，仍有 6 条超出 [0.25, 0.75]。
+
+| 主条件的单链统计 | 局部提议 | 混合提议 |
+|---|---:|---:|
+| 96 条链实测平均绝对误差 | 0.45752 | 0.10120 |
+| 96 条链实测标准差 | 0.22027 | 0.12991 |
+| 绝对误差大于 0.25 的链数 | 89/96 | 6/96 |
+| 矩阵预期的单链标准差 | 0.23616 | 0.14116 |
+| 矩阵预期的单链均方根误差 | 0.46404 | 0.14260 |
+| 矩阵预期的整段零穿越概率 | 0.777767 | 0.00000960 |
+
+单链标准差描述从指定初态分布重复运行的轨迹波动。前一张表中的标准误衡量 96 条轨迹的平均值能估到多准，等于样本标准差除以 √96。均方根误差还计入了从左侧启动产生的偏差。混合法在 96 条链中观测到零次“整段未穿越”，矩阵仍给出很小的非零概率。去掉瓶颈后，主对照的预期穿越数从 92.754 降至 92.271。瓶颈、起始侧和观察长度均是解释该结果的条件。[V2 逐链误差的 72 组统计](evidence/v2/individual.csv) · [V3 矩阵统计](evidence/v3/moments.csv)
+
 ## 实现与审查
 
 V0 在每侧三个状态的均匀例子中使用有理数核对门节点与普通节点之间的详细平衡。直接接受相邻提议，两方向概率流分别为 1/18 和 1/12。按提议比修正后均为 1/18。[V0 记录](evidence/v0.json)
 
-V1 将逐步采样实现与按对称概率流枚举的转移矩阵分开。每个条件独立计数转移和查询次数，第一步的解析结果另有回归测试。原始证据绑定程序、预注册协议和数据哈希。V1 正等待独立复验与反馈修正。[测试输出](evidence/v1-tests.txt) · [指纹](evidence/v1.sha256) · [问题预审](../_lab/batches/20261201-f9ea0616/reviews/P01-literature.md) · [方法预审](../_lab/batches/20261201-f9ea0616/reviews/P01-methods.md)
+V1 将逐步采样实现与按对称概率流枚举的转移矩阵分开。每个条件独立计数转移和查询次数，第一步的解析结果另有回归测试。原始证据绑定程序、预注册协议和数据哈希。[V1 测试输出](evidence/v1-tests.txt) · [指纹](evidence/v1.sha256)
+
+V2 针对独立审查指出的均值局限，从每条链的右侧访问数重新计算误差、轨迹间标准差、中位占用率和超阈值数量。缺行、重复种子或非法计数会报错。独立评审核对了 72 组实测统计。[计算程序](reliability.py) · [指纹](evidence/v2.sha256)
+
+V3 逐步递推累计右侧访问次数的一阶、二阶矩，并在左侧子矩阵中传播尚未穿越的质量。全部 72 组结果经过独立矩阵复算；另用三步小链枚举全部路径，检验时间平均方差和零穿越概率。数值结论只覆盖预定状态空间和初态分布。[递推程序](time_average.py) · [5 项测试](evidence/v3-tests.txt) · [指纹](evidence/v3.sha256)
+
+独立复验对应源码版本 `33e838a` 和各阶段 SHA-256 清单。评审分别从文献、实现与轨迹复现核查结果。V2/V3 的逐链关注点已由问题评审与方法评审复验。[问题与文献](../_lab/batches/20261201-f9ea0616/reviews/P01-literature.md) · [方法与全网格验证](../_lab/batches/20261201-f9ea0616/reviews/P01-methods.md) · [独立复现、反例与跟进](../_lab/batches/20261201-f9ea0616/reviews/P01-reproduction.md)

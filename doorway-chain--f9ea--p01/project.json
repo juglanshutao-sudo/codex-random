@@ -5,7 +5,7 @@
   "category": "探索实验 / 数值概率",
   "purpose": "测量双团图瓶颈与均匀全局提议对有限步采样偏差的影响。",
   "core_mechanism": "配对初态的 Metropolis–Hastings 随机轨迹，与独立枚举的有限状态转移矩阵核对。",
-  "main_user_action": "运行全条件实验并重放单条采样轨迹，比较局部法与全局混合提议。",
+  "main_user_action": "复现实验并回放轨迹，分别查看方法的平均偏差、单链误差和整段零穿越概率。",
   "keywords": [
     "马尔可夫链",
     "详细平衡",
@@ -14,23 +14,38 @@
   ],
   "directory": "doorway-chain--f9ea--p01",
   "owner": "P01 researcher",
-  "status": "V1_review_pending",
-  "version": "V1",
-  "research_result": "在声明范围内获得支持，独立复验待完成",
-  "run": "python3 doorway.py experiment --out results",
-  "artifact": "doorway.py",
+  "status": "研发达标，已独立复验",
+  "version": "V3",
+  "research_result": "在声明范围内获得支持",
+  "run": [
+    "python3 doorway.py experiment --out results",
+    "python3 reliability.py results/chains.csv",
+    "python3 time_average.py"
+  ],
+  "artifact": [
+    "doorway.py",
+    "reliability.py",
+    "time_average.py"
+  ],
   "evidence": [
     "PROTOCOL.md",
     "evidence/v0.json",
     "evidence/v1.sha256",
     "evidence/v1/summary.csv",
     "evidence/v1/chains.csv",
-    "evidence/v1/verdict.json"
+    "evidence/v1/verdict.json",
+    "evidence/v2/individual.csv",
+    "evidence/v3/moments.csv",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256",
+    "evidence/v3-tests.txt"
   ],
   "reviews": [
     "../_lab/batches/20261201-f9ea0616/reviews/P01-literature.md",
-    "../_lab/batches/20261201-f9ea0616/reviews/P01-methods.md"
+    "../_lab/batches/20261201-f9ea0616/reviews/P01-methods.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P01-reproduction.md"
   ],
   "protocol_sha256": "bac2104aea475c169680ff8b7fb44227ae0b86a59cab93246fa913a4e1aa9759",
-  "registration": "fc81f43"
+  "registration": "fc81f43",
+  "reviewed_code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde"
 }
