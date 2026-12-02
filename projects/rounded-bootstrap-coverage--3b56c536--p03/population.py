@@ -21,29 +21,42 @@ def normal_cdf(x, location, scale):
     return math.erfc(-float(z) / math.sqrt(2)) / 2
 
 
-def recorded_probability(t, include_equal, grid, location, scale):
+def threshold(t, include_equal, grid):
     if not grid.width:
-        return normal_cdf(t, location, scale)
+        return t
     position = t / grid.width - grid.phase
     last = math.floor(position) if include_equal else math.ceil(position) - 1
-    return normal_cdf(grid.center(last) + grid.width/2, location, scale)
-
-
-def binomial_terms(n, count_range, p):
-    return math.fsum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in count_range)
+    return grid.center(last) + grid.width / 2
 
 
 def coverage(n, grid, location, scale, method, target):
     boot, sign = interval_ranks(n)
     lo, hi = boot if method == "percentile" else sign
     pad = grid.width/2 if method == "sign_half_bin" else 0
-    # Failure on the left and on the right are disjoint. A point mass exactly
-    # at the target contributes to neither tail of a closed interval.
-    left_p = recorded_probability(target + pad, True, grid, location, scale)
-    right_p = recorded_probability(target - pad, False, grid, location, scale)
-    too_high = binomial_terms(n, range(lo), left_p)
-    too_low = binomial_terms(n, range(hi, n+1), right_p)
-    return max(0.0, min(1.0, 1 - too_high - too_low))
+    lower = threshold(target-pad, False, grid)
+    upper = threshold(target+pad, True, grid)
+    below = normal_cdf(lower, location, scale)
+    above = normal_cdf(-upper, -location, scale)
+    if lower >= location:
+        middle = normal_cdf(-lower, -location, scale) - above
+    elif upper <= location:
+        middle = normal_cdf(upper, location, scale) - below
+    else:
+        # erf is accurate near the origin where subtracting two CDFs loses digits.
+        z1 = float(max(-40, (lower-location)/scale)) / math.sqrt(2)
+        z2 = float(min(40, (upper-location)/scale)) / math.sqrt(2)
+        middle = (math.erf(z2) - math.erf(z1)) / 2
+    # The closed interval covers the target when fewer than hi observations
+    # lie strictly below its lower threshold and at most n-lo lie above.
+    # Sum nonnegative multinomial masses to retain very small probabilities.
+    def powers(prob):
+        return [0.0] + [k*math.log(prob) if prob else -math.inf for k in range(1,n+1)]
+    a, mid, c = (powers(prob) for prob in (below, middle, above))
+    logfactorial = [math.lgamma(k+1) for k in range(n+1)]
+    terms = (math.exp(logfactorial[n]-logfactorial[i]-logfactorial[j]-logfactorial[n-i-j]+
+                      a[i]+c[j]+mid[n-i-j])
+             for i in range(hi) for j in range(min(n-i,n-lo)+1))
+    return min(1.0, math.fsum(terms))
 
 
 def rows(config):
