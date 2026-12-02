@@ -13,16 +13,17 @@
   "claim_event_id": "569981f3-0e7f-4453-b1cf-f935a08d5f1c",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "待独立复验",
+  "status": "已通过独立评审与复验",
   "version": "V3",
-  "review_baseline": "V1 SHA-256 manifest 36dc3c4b18cd5f42fca09b933119c2f1bd02cb9de612cc93adee43892d50a0f2",
-  "run": "python core.py sample examples/drift-ridge.csv 2 4",
+  "review_baseline": "cdf1d3d",
+  "run": "python3 core.py sample examples/drift-ridge.csv 2 4",
   "demo": "examples/drift-ridge/profile.svg",
   "value_evidence": "docs/references.md",
-  "format": "Python CLI／可复核的分层模型",
+  "format": "Python CLI／分层压密教学仿真",
   "reviews": [
     "docs/review-p13.md"
   ],
   "review": "docs/review-p13.md",
-  "summary": "用年度质量收支与孔隙压缩方程重建粒雪层界，从深度段反查年层与质量，并比较压密假设。"
+  "summary": "从一个深度区间取出逐年质量分量，比较不同压密速率下同一年的埋深。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }
