@@ -1,0 +1,284 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 1,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "diagnostic": {
+          "code": "BL001",
+          "file": "examples/move_error.own",
+          "loan": null,
+          "message": "owner 'original' is moved",
+          "node": 2,
+          "span": {
+            "column": 3,
+            "length": 12,
+            "line": 7
+          },
+          "subject": "original"
+        },
+        "inputs": {},
+        "outcome": "error",
+        "steps": 3
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 3,
+    "truncations": [],
+    "witnesses": [
+      {
+        "diagnostic": {
+          "code": "BL001",
+          "file": "examples/move_error.own",
+          "loan": null,
+          "message": "owner 'original' is moved",
+          "node": 2,
+          "span": {
+            "column": 3,
+            "length": 12,
+            "line": 7
+          },
+          "subject": "original"
+        },
+        "id": "W001",
+        "inputs": {},
+        "lifetime_mode": "nll",
+        "node_path": [
+          0,
+          1,
+          2
+        ],
+        "schema": "borrow-lens-witness/v1",
+        "source_name": "examples/move_error.own",
+        "source_sha256": "05577666b8d29f048707fb7dc4a140aed0bce33f18334ff99073c0d65fde69b9",
+        "trace": [
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "original": "alive",
+                "transferred": "uninitialized"
+              },
+              "references": {}
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "original": "uninitialized",
+                "transferred": "uninitialized"
+              },
+              "references": {}
+            },
+            "instruction": "new original",
+            "node": 0,
+            "span": {
+              "column": 3,
+              "length": 12,
+              "line": 5
+            },
+            "step": 0
+          },
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "original": "moved",
+                "transferred": "alive"
+              },
+              "references": {}
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "original": "alive",
+                "transferred": "uninitialized"
+              },
+              "references": {}
+            },
+            "instruction": "move transferred <- original",
+            "node": 1,
+            "span": {
+              "column": 3,
+              "length": 28,
+              "line": 6
+            },
+            "step": 1
+          },
+          {
+            "before": {
+              "booleans": {},
+              "owners": {
+                "original": "moved",
+                "transferred": "alive"
+              },
+              "references": {}
+            },
+            "error": {
+              "code": "BL001",
+              "file": "examples/move_error.own",
+              "loan": null,
+              "message": "owner 'original' is moved",
+              "node": 2,
+              "span": {
+                "column": 3,
+                "length": 12,
+                "line": 7
+              },
+              "subject": "original"
+            },
+            "instruction": "use original",
+            "node": 2,
+            "span": {
+              "column": 3,
+              "length": 12,
+              "line": 7
+            },
+            "step": 2
+          }
+        ]
+      }
+    ]
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/move_error.own",
+    "sha256": "05577666b8d29f048707fb7dc4a140aed0bce33f18334ff99073c0d65fde69b9"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "confirmed",
+        "code": "BL001",
+        "facts": {
+          "owner": "original",
+          "possible_states": [
+            "moved"
+          ]
+        },
+        "file": "examples/move_error.own",
+        "id": "D001",
+        "loan": null,
+        "message": "owner 'original' may be unavailable",
+        "node": 2,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 7
+        },
+        "subject": "original",
+        "witness_ids": [
+          "W001"
+        ],
+        "witness_status": "saved"
+      }
+    ],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 3,
+        "converged": true,
+        "worklist_visits": 4
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 4
+      }
+    },
+    "loan_regions": [],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 5
+        },
+        "successors": [
+          1
+        ],
+        "text": "new original"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "original"
+        ],
+        "live_out": [
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 28,
+          "line": 6
+        },
+        "successors": [
+          2
+        ],
+        "text": "move transferred <- original"
+      },
+      {
+        "block": "start",
+        "id": 2,
+        "live_in": [
+          "original"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 7
+        },
+        "successors": [
+          3
+        ],
+        "text": "use original"
+      },
+      {
+        "block": "start",
+        "id": 3,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 8
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "witnessed_error",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 1,
+    "confirmed_diagnostics": 1,
+    "saved_witnesses": 1,
+    "static_diagnostics": 1
+  },
+  "version": "1.0.0"
+}

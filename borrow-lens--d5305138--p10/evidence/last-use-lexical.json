@@ -1,0 +1,511 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 1,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "diagnostic": {
+          "code": "BL004",
+          "file": "examples/last_use.own",
+          "loan": 1,
+          "message": "access to 'document' conflicts with shared loan L1",
+          "node": 3,
+          "span": {
+            "column": 3,
+            "length": 29,
+            "line": 11
+          },
+          "subject": "document"
+        },
+        "inputs": {},
+        "outcome": "error",
+        "steps": 4
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 4,
+    "truncations": [],
+    "witnesses": [
+      {
+        "diagnostic": {
+          "code": "BL004",
+          "file": "examples/last_use.own",
+          "loan": 1,
+          "message": "access to 'document' conflicts with shared loan L1",
+          "node": 3,
+          "span": {
+            "column": 3,
+            "length": 29,
+            "line": 11
+          },
+          "subject": "document"
+        },
+        "id": "W001",
+        "inputs": {},
+        "lifetime_mode": "lexical",
+        "node_path": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "schema": "borrow-lens-witness/v1",
+        "source_name": "examples/last_use.own",
+        "source_sha256": "6258afd95feb35099c0c0d58ed299e7f532f6eb2c6ff153b357657027907c61b",
+        "trace": [
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": "uninitialized"
+              }
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "document": "uninitialized"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": "uninitialized"
+              }
+            },
+            "instruction": "new document",
+            "node": 0,
+            "span": {
+              "column": 3,
+              "length": 12,
+              "line": 8
+            },
+            "step": 0
+          },
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": 1
+              }
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": "uninitialized"
+              }
+            },
+            "instruction": "borrow reader = &document",
+            "node": 1,
+            "span": {
+              "column": 3,
+              "length": 25,
+              "line": 9
+            },
+            "step": 1
+          },
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": 1
+              }
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": 1
+              }
+            },
+            "instruction": "use reader",
+            "node": 2,
+            "span": {
+              "column": 3,
+              "length": 10,
+              "line": 10
+            },
+            "step": 2
+          },
+          {
+            "before": {
+              "booleans": {},
+              "owners": {
+                "document": "alive"
+              },
+              "references": {
+                "editor": "uninitialized",
+                "reader": 1
+              }
+            },
+            "error": {
+              "code": "BL004",
+              "file": "examples/last_use.own",
+              "loan": 1,
+              "message": "access to 'document' conflicts with shared loan L1",
+              "node": 3,
+              "span": {
+                "column": 3,
+                "length": 29,
+                "line": 11
+              },
+              "subject": "document"
+            },
+            "instruction": "borrow editor = &mut document",
+            "node": 3,
+            "span": {
+              "column": 3,
+              "length": 29,
+              "line": 11
+            },
+            "step": 3
+          }
+        ]
+      }
+    ]
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "lexical",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/last_use.own",
+    "sha256": "6258afd95feb35099c0c0d58ed299e7f532f6eb2c6ff153b357657027907c61b"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "confirmed",
+        "code": "BL004",
+        "facts": {
+          "access": "exclusive",
+          "borrow_span": {
+            "column": 3,
+            "length": 25,
+            "line": 9
+          },
+          "owner": "document",
+          "reference": "reader"
+        },
+        "file": "examples/last_use.own",
+        "id": "D001",
+        "loan": 1,
+        "message": "borrow of 'document' may conflict with shared loan L1",
+        "node": 3,
+        "span": {
+          "column": 3,
+          "length": 29,
+          "line": 11
+        },
+        "subject": "document",
+        "witness_ids": [
+          "W001"
+        ],
+        "witness_status": "saved"
+      },
+      {
+        "classification": "static_may",
+        "code": "BL004",
+        "facts": {
+          "access": "exclusive",
+          "borrow_span": {
+            "column": 3,
+            "length": 25,
+            "line": 9
+          },
+          "owner": "document",
+          "reference": "reader"
+        },
+        "file": "examples/last_use.own",
+        "id": "D002",
+        "loan": 1,
+        "message": "write of 'editor' may conflict with shared loan L1",
+        "node": 4,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 12
+        },
+        "subject": "editor",
+        "witness_ids": [],
+        "witness_status": "not_observed_before_first_error"
+      },
+      {
+        "classification": "static_may",
+        "code": "BL004",
+        "facts": {
+          "access": "exclusive",
+          "borrow_span": {
+            "column": 3,
+            "length": 25,
+            "line": 9
+          },
+          "owner": "document",
+          "reference": "reader"
+        },
+        "file": "examples/last_use.own",
+        "id": "D003",
+        "loan": 1,
+        "message": "drop of 'document' may conflict with shared loan L1",
+        "node": 6,
+        "span": {
+          "column": 3,
+          "length": 13,
+          "line": 14
+        },
+        "subject": "document",
+        "witness_ids": [],
+        "witness_status": "not_observed_before_first_error"
+      }
+    ],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 7,
+        "converged": true,
+        "worklist_visits": 8
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 8
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ends_on_edges": [],
+        "issued_at": {
+          "column": 3,
+          "length": 25,
+          "line": 9
+        },
+        "kind": "shared",
+        "loan": 1,
+        "owner": "document",
+        "reference": "reader"
+      },
+      {
+        "active_on_entry": [
+          4,
+          5
+        ],
+        "ends_on_edges": [
+          [
+            5,
+            6
+          ]
+        ],
+        "issued_at": {
+          "column": 3,
+          "length": 29,
+          "line": 11
+        },
+        "kind": "mutable",
+        "loan": 3,
+        "owner": "document",
+        "reference": "editor"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 8
+        },
+        "successors": [
+          1
+        ],
+        "text": "new document"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [
+          "document",
+          "reader"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 25,
+          "line": 9
+        },
+        "successors": [
+          2
+        ],
+        "text": "borrow reader = &document"
+      },
+      {
+        "block": "start",
+        "id": 2,
+        "live_in": [
+          "document",
+          "reader"
+        ],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 10
+        },
+        "successors": [
+          3
+        ],
+        "text": "use reader"
+      },
+      {
+        "block": "start",
+        "id": 3,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [
+          "document",
+          "editor"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 29,
+          "line": 11
+        },
+        "successors": [
+          4
+        ],
+        "text": "borrow editor = &mut document"
+      },
+      {
+        "block": "start",
+        "id": 4,
+        "live_in": [
+          "document",
+          "editor"
+        ],
+        "live_out": [
+          "document",
+          "editor"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 12
+        },
+        "successors": [
+          5
+        ],
+        "text": "write editor"
+      },
+      {
+        "block": "start",
+        "id": 5,
+        "live_in": [
+          "document",
+          "editor"
+        ],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 13
+        },
+        "successors": [
+          6
+        ],
+        "text": "drop editor"
+      },
+      {
+        "block": "start",
+        "id": 6,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 13,
+          "line": 14
+        },
+        "successors": [
+          7
+        ],
+        "text": "drop document"
+      },
+      {
+        "block": "start",
+        "id": 7,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 15
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "single_scope_lexical_baseline"
+  },
+  "status": "witnessed_error",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 1,
+    "confirmed_diagnostics": 1,
+    "saved_witnesses": 1,
+    "static_diagnostics": 3
+  },
+  "version": "1.0.0"
+}

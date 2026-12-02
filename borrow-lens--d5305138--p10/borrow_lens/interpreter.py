@@ -231,7 +231,7 @@ def replay(program, witness):
         raise InputError("witness source hash differs; analyze the edited source again", program.filename)
     mode, inputs, path, expected = (witness.get(k) for k in
                                     ("lifetime_mode", "inputs", "node_path", "diagnostic"))
-    if mode not in {"nll", "lexical"} or not isinstance(inputs, dict):
+    if not isinstance(mode, str) or mode not in {"nll", "lexical"} or not isinstance(inputs, dict):
         raise InputError("invalid witness mode or input assignment", program.filename)
     if not isinstance(path, list) or not path or len(path) > 1_000_000 or any(type(n) is not int for n in path):
         raise InputError("invalid witness node path", program.filename)

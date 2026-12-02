@@ -1,0 +1,60 @@
+{
+  "project_id": "20261202-d5305138-P10",
+  "batch_id": "20261202-d5305138",
+  "slot": "P10",
+  "title": "借用路径镜 · Borrow Lens",
+  "category": "G",
+  "core_mechanism": "自定义所有权IR、CFG上的引用liveness与may状态固定点、独立具体解释器、分离静态可能冲突和可重放错误见证",
+  "path": "borrow-lens--d5305138--p10",
+  "owner": "/root/p10",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "python3 -m borrow_lens analyze examples/last_use.own --details",
+  "demo": "evidence/loop-conflict.png",
+  "preview_kind": "Graphviz render of actual exported CFG; not a browser screenshot",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+      "read_at": "2026-12-02",
+      "observation": "官方教程专门解释借用冲突与last-use结束借用，并说明学习者容易困惑",
+      "inference": "逐点状态与可重放实例适合所有权学习；学习效率尚未经用户实验验证"
+    },
+    {
+      "url": "https://github.com/rust-lang/polonius",
+      "read_at": "2026-12-02",
+      "observation": "官方仓库提供facts生成、算法选择和tuple输出的实验工作流",
+      "inference": "小型独立语言加JSON/解释器对照可支持可审计的编译器教学实验"
+    }
+  ],
+  "references": [
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "https://rustc-dev-guide.rust-lang.org/borrow-check.html",
+    "https://rust-lang.github.io/polonius/rules/loans.html",
+    "https://github.com/rust-lang/polonius"
+  ],
+  "validation": {
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "evidence_command": "python3 scripts/reproduce.py",
+    "unit_tests": 33,
+    "generated_cfgs": 180,
+    "evidence_cases": 10,
+    "offline_install_verified": true,
+    "independent_review": "pending"
+  },
+  "phases": {
+    "V0": "completed: frozen lexical baseline fails a known NLL case",
+    "V1": "implemented and locally verified",
+    "V2": "pending independent review",
+    "V3": "proposed: next-use path explanations for live loans"
+  },
+  "limitations": [
+    "Custom IR, not Rust compatibility or a Polonius implementation",
+    "NLL uses syntactic CFG future-use; concrete branches do not refine lifetime reachability",
+    "Static unions lose correlations and continue after potential faults",
+    "Concrete execution stops at first error per input; incomplete budgets never prove safety",
+    "No fields, functions, reborrows, lifetime generics, destructors, unsafe or concurrency"
+  ],
+  "license": "MIT"
+}

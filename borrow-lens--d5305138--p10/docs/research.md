@@ -21,7 +21,7 @@
 
 - Rust Book 源项目以 MIT/Apache-2.0 双许可发布（[源仓库](https://github.com/rust-lang/book)）；此处链接与概念性归纳，没有复制文本或源代码。
 - Polonius 官方仓库提供 MIT 与 Apache-2.0 许可；本项目不包含其源码。
-- rustc-dev-guide 按其项目 [许可文件](https://github.com/rust-lang/rustc-dev-guide/blob/master/LICENSE) 署名来源；未复制正文或实现，最终分发不包含该许可文本。
+- rustc-dev-guide 的[官方仓库](https://github.com/rust-lang/rustc-dev-guide)显示 MIT/Apache-2.0 双许可（LICENSE-MIT 与 LICENSE-APACHE）；未复制正文或实现，最终分发不包含其正文。先尝试的旧 `/blob/master/LICENSE` 地址不可读取，随后实际打开当前仓库核对。
 - Codex Designer `feat/codex-wish-native` 是本次实际读取的工作方法来源（MIT），未复制模板或脚本到本项目。
 
 本项目的新贡献是这个独立 DSL、解释性 CLI、明确分离的 may 报警与可重放具体执行证据，不是发明借用检查、数据流固定点或 NLL。

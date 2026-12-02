@@ -1,0 +1,38 @@
+Borrow Lens 1.0.0 | ACCEPTED in the declared IR model
+Source: examples/user_template.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 0 | saved witnesses: 0
+Concrete inputs: 2/2 | states: 14 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 9 start: new draft
+      in={edit} out={draft,edit} next=[1]
+  n1 line 10 start: branch edit ? change : archive
+      in={draft,edit} out={draft} next=[2, 6]
+  n2 line 12 change: borrow handle = &mut draft
+      in={draft} out={draft,handle} next=[3]
+  n3 line 13 change: write handle
+      in={draft,handle} out={draft,handle} next=[4]
+  n4 line 14 change: drop handle
+      in={draft,handle} out={draft} next=[5]
+  n5 line 15 change: jump finish
+      in={draft} out={draft} next=[10]
+  n6 line 17 archive: move archived <- draft
+      in={draft} out={archived} next=[7]
+  n7 line 18 archive: use archived
+      in={archived} out={archived} next=[8]
+  n8 line 19 archive: drop archived
+      in={archived} out={-} next=[9]
+  n9 line 20 archive: return
+      in={-} out={-} next=[]
+  n10 line 22 finish: drop draft
+      in={draft} out={-} next=[11]
+  n11 line 23 finish: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+  L2 mutable draft via handle: active on entry [3, 4]; end edges [[4, 5]]
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

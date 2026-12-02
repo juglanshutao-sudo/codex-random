@@ -1,0 +1,5 @@
+{"clock":"logical","format":"history-witness/v1","initial":["ticket"],"model":"queue","type":"meta"}
+{"args":{},"client":"take-a","id":"take-a","op":"dequeue","time":0,"type":"invoke"}
+{"args":{},"client":"take-b","id":"take-b","op":"dequeue","time":1,"type":"invoke"}
+{"client":"take-b","id":"take-b","result":{"empty":false,"value":"ticket"},"time":2,"type":"ok"}
+{"client":"take-a","id":"take-a","result":{"empty":false,"value":"ticket"},"time":3,"type":"ok"}

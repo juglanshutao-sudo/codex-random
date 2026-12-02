@@ -1,0 +1,7 @@
+{"clock":"logical","format":"history-witness/v1","initial":[],"model":"set","type":"meta"}
+{"args":{"value":"a"},"client":"add-a","id":"add-a","op":"add","time":0,"type":"invoke"}
+{"args":{"value":"b"},"client":"add-b","id":"add-b","op":"add","time":1,"type":"invoke"}
+{"client":"add-b","id":"add-b","result":true,"time":2,"type":"ok"}
+{"client":"add-a","id":"add-a","result":true,"time":3,"type":"ok"}
+{"args":{},"client":"snapshot","id":"snapshot","op":"snapshot","time":4,"type":"invoke"}
+{"client":"snapshot","id":"snapshot","result":["a"],"time":5,"type":"ok"}

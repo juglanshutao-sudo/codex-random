@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "case": "last-use-nll",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 0,
+      "confirmed_diagnostics": 0,
+      "exit_code": 0,
+      "saved_witnesses": 0,
+      "source": "examples/last_use.own",
+      "states_executed": 8,
+      "static_diagnostics": 0,
+      "status": "accepted"
+    },
+    {
+      "case": "last-use-lexical",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 1,
+      "confirmed_diagnostics": 1,
+      "exit_code": 1,
+      "saved_witnesses": 1,
+      "source": "examples/last_use.own",
+      "states_executed": 4,
+      "static_diagnostics": 3,
+      "status": "witnessed_error"
+    },
+    {
+      "case": "borrow-conflict",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 1,
+      "confirmed_diagnostics": 1,
+      "exit_code": 1,
+      "saved_witnesses": 1,
+      "source": "examples/borrow_conflict.own",
+      "states_executed": 3,
+      "static_diagnostics": 2,
+      "status": "witnessed_error"
+    },
+    {
+      "case": "may-only",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 0,
+      "confirmed_diagnostics": 0,
+      "exit_code": 1,
+      "saved_witnesses": 0,
+      "source": "examples/may_only.own",
+      "states_executed": 12,
+      "static_diagnostics": 1,
+      "status": "static_may_only"
+    },
+    {
+      "case": "loop-conflict",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 1,
+      "confirmed_diagnostics": 1,
+      "exit_code": 1,
+      "saved_witnesses": 1,
+      "source": "examples/loop_conflict.own",
+      "states_executed": 12,
+      "static_diagnostics": 1,
+      "status": "witnessed_error"
+    },
+    {
+      "case": "safe-cycle",
+      "closed_cycles": 1,
+      "concrete_complete": true,
+      "concrete_error_inputs": 0,
+      "confirmed_diagnostics": 0,
+      "exit_code": 0,
+      "saved_witnesses": 0,
+      "source": "examples/safe_cycle.own",
+      "states_executed": 4,
+      "static_diagnostics": 0,
+      "status": "accepted"
+    },
+    {
+      "case": "budget-exhausted",
+      "closed_cycles": 0,
+      "concrete_complete": false,
+      "concrete_error_inputs": 0,
+      "confirmed_diagnostics": 0,
+      "exit_code": 3,
+      "saved_witnesses": 0,
+      "source": "examples/safe_cycle.own",
+      "states_executed": 1,
+      "static_diagnostics": 0,
+      "status": "inconclusive"
+    },
+    {
+      "case": "move-error",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 1,
+      "confirmed_diagnostics": 1,
+      "exit_code": 1,
+      "saved_witnesses": 1,
+      "source": "examples/move_error.own",
+      "states_executed": 3,
+      "static_diagnostics": 1,
+      "status": "witnessed_error"
+    },
+    {
+      "case": "drop-order",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 1,
+      "confirmed_diagnostics": 1,
+      "exit_code": 1,
+      "saved_witnesses": 1,
+      "source": "examples/drop_order.own",
+      "states_executed": 3,
+      "static_diagnostics": 2,
+      "status": "witnessed_error"
+    },
+    {
+      "case": "user-template",
+      "closed_cycles": 0,
+      "concrete_complete": true,
+      "concrete_error_inputs": 0,
+      "confirmed_diagnostics": 0,
+      "exit_code": 0,
+      "saved_witnesses": 0,
+      "source": "examples/user_template.own",
+      "states_executed": 14,
+      "static_diagnostics": 0,
+      "status": "accepted"
+    }
+  ],
+  "graphviz": {
+    "available": true,
+    "rendered": true
+  },
+  "independent_review": "pending",
+  "python": "3.12.16",
+  "schema": "borrow-lens-evidence/v1",
+  "test_protocol": "33 unittest methods; 180 fixed-seed generated CFGs checked in NLL and lexical modes"
+}

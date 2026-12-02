@@ -103,7 +103,7 @@
       "slot": "P10",
       "path": "borrow-lens--d5305138--p10",
       "owner": "/root/p10",
-      "stage": "in-development-after-environment-recovery",
+      "stage": "V1-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -111,7 +111,7 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "in-development",
+      "stage": "in-development-core-checkpoint",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -119,7 +119,7 @@
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "registered",
+      "stage": "in-development-core-checkpoint",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -151,7 +151,7 @@
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "V1-master-render-running",
+      "stage": "render-status-and-media-verification",
       "review_assignments": [],
       "remote_delivery": null,
       "render_session_id": 25218
@@ -163,5 +163,6 @@
     "restored_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1",
     "original_path_restored": true,
     "unpublished_results_require_reconstruction": true
-  }
+  },
+  "owners_dispatched": 16
 }

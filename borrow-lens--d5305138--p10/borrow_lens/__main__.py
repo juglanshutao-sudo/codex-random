@@ -51,10 +51,11 @@ def save_text(path, text, force=False):
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
-        # Recheck for ordinary non-concurrent user errors. --force explicitly permits replacement.
-        if not force and destination.exists():
-            raise InputError(f"output appeared during export: {destination}")
-        os.replace(temporary, destination)
+        if force:
+            os.replace(temporary, destination)
+        else:
+            # Atomic no-clobber publication: a concurrent creator wins rather than being overwritten.
+            os.link(temporary, destination)
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -115,8 +116,8 @@ def main(argv=None):
                 raise InputError("witness file exceeds 32 MB", options.witness)
             try:
                 witness = json.loads(raw_witness)
-            except (ValueError, UnicodeDecodeError) as error:
-                raise InputError("witness is not valid UTF-8 JSON", options.witness) from error
+            except (ValueError, UnicodeDecodeError, RecursionError) as error:
+                raise InputError("witness JSON is invalid or nested too deeply", options.witness) from error
             result = replay(program, witness)
             result["verification_scope"] = "Source hash, input assignment, executed node path and first error; trace is freshly recomputed."
             rendered = (json_text(result) if options.format == "json" else
@@ -132,6 +133,9 @@ def main(argv=None):
         source_path = Path(options.source).resolve() if options.source != "-" else None
         if source_path in resolved:
             raise InputError("an export cannot overwrite its source program")
+        for path in resolved:
+            if not path.parent.is_dir() or path.is_dir():
+                raise InputError(f"invalid output destination: {path}; its parent must exist and it must not be a directory")
         if not options.force:
             for path in resolved:
                 if path.exists():

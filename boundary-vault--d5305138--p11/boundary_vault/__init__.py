@@ -1,0 +1,2 @@
+"""Unencrypted local content-addressed snapshots for Linux."""
+__version__ = '1.0.0'

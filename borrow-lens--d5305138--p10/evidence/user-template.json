@@ -1,0 +1,325 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 2,
+    "input_assignments_total": 2,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {
+          "edit": false
+        },
+        "outcome": "return",
+        "steps": 6
+      },
+      {
+        "inputs": {
+          "edit": true
+        },
+        "outcome": "return",
+        "steps": 8
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 14,
+    "truncations": [],
+    "witnesses": []
+  },
+  "exit_code": 0,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/user_template.own",
+    "sha256": "cbe49922ef25059a3f9e21ddcb1abe7f2006319a2ba2aa9833910646e6115bef"
+  },
+  "static": {
+    "diagnostics": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 10,
+        "converged": true,
+        "worklist_visits": 12
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 12
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [
+          3,
+          4
+        ],
+        "ends_on_edges": [
+          [
+            4,
+            5
+          ]
+        ],
+        "issued_at": {
+          "column": 3,
+          "length": 26,
+          "line": 12
+        },
+        "kind": "mutable",
+        "loan": 2,
+        "owner": "draft",
+        "reference": "handle"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [
+          "edit"
+        ],
+        "live_out": [
+          "draft",
+          "edit"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 9,
+          "line": 9
+        },
+        "successors": [
+          1
+        ],
+        "text": "new draft"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "draft",
+          "edit"
+        ],
+        "live_out": [
+          "draft"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 30,
+          "line": 10
+        },
+        "successors": [
+          2,
+          6
+        ],
+        "text": "branch edit ? change : archive"
+      },
+      {
+        "block": "change",
+        "id": 2,
+        "live_in": [
+          "draft"
+        ],
+        "live_out": [
+          "draft",
+          "handle"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 26,
+          "line": 12
+        },
+        "successors": [
+          3
+        ],
+        "text": "borrow handle = &mut draft"
+      },
+      {
+        "block": "change",
+        "id": 3,
+        "live_in": [
+          "draft",
+          "handle"
+        ],
+        "live_out": [
+          "draft",
+          "handle"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 13
+        },
+        "successors": [
+          4
+        ],
+        "text": "write handle"
+      },
+      {
+        "block": "change",
+        "id": 4,
+        "live_in": [
+          "draft",
+          "handle"
+        ],
+        "live_out": [
+          "draft"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 14
+        },
+        "successors": [
+          5
+        ],
+        "text": "drop handle"
+      },
+      {
+        "block": "change",
+        "id": 5,
+        "live_in": [
+          "draft"
+        ],
+        "live_out": [
+          "draft"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 15
+        },
+        "successors": [
+          10
+        ],
+        "text": "jump finish"
+      },
+      {
+        "block": "archive",
+        "id": 6,
+        "live_in": [
+          "draft"
+        ],
+        "live_out": [
+          "archived"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 22,
+          "line": 17
+        },
+        "successors": [
+          7
+        ],
+        "text": "move archived <- draft"
+      },
+      {
+        "block": "archive",
+        "id": 7,
+        "live_in": [
+          "archived"
+        ],
+        "live_out": [
+          "archived"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 18
+        },
+        "successors": [
+          8
+        ],
+        "text": "use archived"
+      },
+      {
+        "block": "archive",
+        "id": 8,
+        "live_in": [
+          "archived"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 13,
+          "line": 19
+        },
+        "successors": [
+          9
+        ],
+        "text": "drop archived"
+      },
+      {
+        "block": "archive",
+        "id": 9,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 20
+        },
+        "successors": [],
+        "text": "return"
+      },
+      {
+        "block": "finish",
+        "id": 10,
+        "live_in": [
+          "draft"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 22
+        },
+        "successors": [
+          11
+        ],
+        "text": "drop draft"
+      },
+      {
+        "block": "finish",
+        "id": 11,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 23
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "accepted",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 0
+  },
+  "version": "1.0.0"
+}

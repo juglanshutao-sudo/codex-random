@@ -89,7 +89,7 @@ def text_report(program, report, details=False):
             lines.append("  No saved witness for this diagnostic; do not treat the may path as executable.")
     if report["static"]["diagnostics"] and not concrete["error_inputs"] and concrete["complete"]:
         lines.append("\nAll selected input runs closed without an error. Static may results retain infeasible CFG combinations.")
-    elif report["static"]["diagnostics"]:
+    elif any(not d["witness_ids"] for d in report["static"]["diagnostics"]):
         lines.append("\nUnmatched static diagnostics may involve infeasible combinations or paths after an earlier error.")
     for witness in concrete["witnesses"]:
         assignment = ", ".join(f"{k}={str(v).lower()}" for k, v in witness["inputs"].items()) or "(no inputs)"
