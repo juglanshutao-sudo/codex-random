@@ -1,0 +1,16 @@
+{
+  "title": "Shift Isolator · 液压循环异常复核",
+  "project_id": "20261201-789b5e3a-P11",
+  "slot": "P11",
+  "category": "E",
+  "mechanism": "训练 Isolation Forest，按期外隔离深度排序，核对逐树分裂路径并与边际 MAD 比较",
+  "purpose": "工况分析员在保留循环时间顺序的条件下复核液压泵异常读数",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "bash verify.sh",
+  "demo": "evidence/v1/reviewed.csv",
+  "review": "awaiting_review",
+  "evidence": "evidence/v1/verification.json",
+  "owner": "/root/p11",
+  "project_path": "shift-isolator--789b--p11"
+}
