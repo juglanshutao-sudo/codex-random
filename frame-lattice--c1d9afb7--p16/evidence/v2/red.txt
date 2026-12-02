@@ -1,0 +1,23 @@
+test_local_zero_extension_witnesses (test_components.DisconnectedDiagnostics.test_local_zero_extension_witnesses) ... FAIL
+test_stable_panel_and_two_isolated_nodes (test_components.DisconnectedDiagnostics.test_stable_panel_and_two_isolated_nodes) ... FAIL
+
+======================================================================
+FAIL: test_local_zero_extension_witnesses (test_components.DisconnectedDiagnostics.test_local_zero_extension_witnesses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_components.py", line 15, in test_local_zero_extension_witnesses
+    self.assertIn("components", error)
+AssertionError: 'components' not found in {'kind': 'mechanism', 'message': 'free displacement can leave all member lengths unchanged to first order', 'rank': 6, 'nullity': 6, 'mode': {'f.y': 1.0}}
+
+======================================================================
+FAIL: test_stable_panel_and_two_isolated_nodes (test_components.DisconnectedDiagnostics.test_stable_panel_and_two_isolated_nodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_components.py", line 42, in test_stable_panel_and_two_isolated_nodes
+    self.assertIn("components", error)
+AssertionError: 'components' not found in {'kind': 'mechanism', 'message': 'free displacement can leave all member lengths unchanged to first order', 'rank': 5, 'nullity': 1, 'mode': {'loose.y': 1.0}}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.279s
+
+FAILED (failures=2)

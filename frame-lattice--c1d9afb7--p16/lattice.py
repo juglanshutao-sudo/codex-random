@@ -108,18 +108,69 @@ def build(data):
     return coords, compatibility, weights, fixed, loads
 
 
-def check_rank(compatibility, weights, labels):
+def connected_parts(nodes, members):
+    adjacent = {node:[] for node in nodes}
+    for row, member in enumerate(members.values()):
+        a,b = member["nodes"]
+        adjacent[a].append((b,row))
+        adjacent[b].append((a,row))
+    seen = set()
+    for start in nodes:
+        if start in seen:
+            continue
+        stack = [start]
+        seen.add(start)
+        group, rows = [], set()
+        while stack:
+            node = stack.pop()
+            group.append(node)
+            for neighbor,row in adjacent[node]:
+                rows.add(row)
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+        yield group, sorted(rows)
+
+
+def check_components(data, compatibility, fixed, labels):
+    nodes = list(data["nodes"])
+    members = list(data["members"])
+    index = {name:i for i,name in enumerate(nodes)}
+    reports = []
+    total_rank = 0
+    last_mode = None
+    for group, rows in connected_parts(nodes, data["members"]):
+        indices = sorted(index[n] for n in group)
+        dofs = [2*i+j for i in indices for j in (0,1)]
+        free = [i for i in dofs if not fixed[i]]
+        block = compatibility[np.ix_(rows,free)]
+        modes = []
+        rank = 0
+        if free:
+            # The full right basis of a wide (or empty-row) block includes rigid motions.
+            _, singular, vectors = np.linalg.svd(block, full_matrices=len(free)>len(rows))
+            threshold = singular.max(initial=0)*max(block.shape)*np.finfo(float).eps
+            rank = int(np.count_nonzero(singular>threshold))
+            for vector in vectors[rank:]:
+                vector = vector/max(abs(vector))
+                displacement = {labels[i]:float(x) for i,x in zip(free,vector) if x != 0}
+                modes.append({"displacement":displacement, "max_abs_extension":
+                              float(np.max(np.abs(block @ vector), initial=0.))})
+                last_mode = displacement
+        total_rank += rank
+        reports.append({"nodes":[nodes[i] for i in indices], "members":[members[i] for i in rows],
+                        "fixed_dofs":[labels[i] for i in dofs if fixed[i]], "free_dofs":len(free),
+                        "rank":rank, "nullity":len(free)-rank, "modes":modes})
+    if last_mode is not None:
+        raise ModelError("free displacement can leave all member lengths unchanged to first order",
+                         "mechanism", rank=total_rank, nullity=int(np.count_nonzero(~fixed))-total_rank,
+                         mode=last_mode, components=reports)
+
+
+def reduced_stiffness(compatibility, weights):
     columns = compatibility.shape[1]
     if columns == 0:
         return np.empty((0,0)), 1.
-    # A wide matrix needs full Vh to reveal all independent mechanisms.
-    _, singular, vectors = np.linalg.svd(compatibility, full_matrices=columns > len(weights))
-    rank = int(np.count_nonzero(singular > singular[0]*max(compatibility.shape)*np.finfo(float).eps))
-    if rank < columns:
-        mode = vectors[-1] / max(abs(vectors[-1]))
-        raise ModelError("free displacement can leave all member lengths unchanged to first order",
-                         "mechanism", rank=rank, nullity=columns-rank,
-                         mode={name:float(x) for name, x in zip(labels, mode) if abs(x)>1e-8})
     stiffness = compatibility.T @ (weights[:,None]*compatibility)
     eig = np.linalg.eigvalsh(stiffness)
     ratio = eig[0]/eig[-1]
@@ -129,13 +180,16 @@ def check_rank(compatibility, weights, labels):
     return stiffness, float(1/ratio)
 
 
-def solve(data, case=None):
+def solve(data, case=None, work=None):
     coords, c, weights, fixed, loads = build(data)
-    if case is not None and case not in loads:
-        raise ModelError(f"unknown load case {case!r}")
+    selected = tuple(work) if work is not None else (case,) if case is not None else tuple(loads)
+    for name in selected:
+        if name not in loads:
+            raise ModelError(f"unknown load case {name!r}")
     idx = np.flatnonzero(~fixed)
     labels = [f"{name}.{axis}" for name in data["nodes"] for axis in "xy"]
-    stiffness, cond = check_rank(c[:,idx], weights, [labels[i] for i in idx])
+    check_components(data, c, fixed, labels)
+    stiffness, cond = reduced_stiffness(c[:,idx], weights)
     result = {"input_units": data["units"], "free_dofs": len(idx), "condition_Kff":cond,
               "warning": "poor conditioning" if cond > 1e8 else None, "cases": {}}
 
@@ -143,7 +197,7 @@ def solve(data, case=None):
         return {name:vec[2*i:2*i+2].tolist() for i, name in enumerate(data["nodes"])}
 
     for name, force in loads.items():
-        if case is not None and name != case:
+        if name not in selected:
             continue
         displacement = np.zeros_like(force)
         if len(idx):
@@ -162,19 +216,34 @@ def solve(data, case=None):
             "force_residual_N": external.sum(axis=0).tolist(),
             "moment_residual_Nm": float(arms[:,0] @ external[:,1] - arms[:,1] @ external[:,0]),
             "free_residual_max_N": float(np.max(abs(residual[idx]), initial=0.))}
+    if work is not None:
+        a,b = work
+        left,right = result["cases"][a],result["cases"][b]
+        # Nodal vectors have the same order as the model, and are expressed in SI.
+        ua = np.array(list(left["displacement_m"].values())).ravel()
+        ub = np.array(list(right["displacement_m"].values())).ravel()
+        wab = float(loads[a] @ ub)
+        wba = float(loads[b] @ ua)
+        internal = math.fsum(n*right["extension_m"][m] for m,n in left["axial_N"].items())
+        result["mutual_work"] = {"case_a":a, "case_b":b, "force_a_on_displacement_b_J":wab,
+                                "force_b_on_displacement_a_J":wba, "axial_a_on_extension_b_J":internal,
+                                "max_abs_difference_J":max(wab,wba,internal)-min(wab,wba,internal)}
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", help="JSON file, or - for stdin")
-    parser.add_argument("--case", help="emit one named load case (default: all)")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--case", help="emit one named load case (default: all)")
+    group.add_argument("--work", nargs=2, metavar=("CASE_A","CASE_B"),
+                       help="compare reciprocal external work and member internal work (joules)")
     args = parser.parse_args()
     try:
         raw = sys.stdin.read() if args.model == "-" else Path(args.model).read_text(encoding="utf-8")
         data = json.loads(raw, object_pairs_hook=unique)
         with np.errstate(over="raise", invalid="raise", divide="raise"):
-            result = solve(data, args.case)
+            result = solve(data, args.case, args.work)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
     except (ValueError, OSError, np.linalg.LinAlgError, FloatingPointError, OverflowError) as err:
         print(json.dumps(getattr(err, "detail", {"kind":"error", "message":str(err)}),
