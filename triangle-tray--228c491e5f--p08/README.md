@@ -60,3 +60,5 @@ python3 tray.py archive tasting.db staff-only.zip
 ## 源码与证据
 
 `method.py` 负责随机化及精确检验，`session.py` 负责 SQLite 场次、CSV 点收与封存，`paper.py` 负责角色分开的纸件与归档，`tray.py` 是命令入口。`examples/demo.py` 驱动实际 CLI，`tests/` 覆盖方法和全流程。[阶段与复现记录](evidence/stages.md)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

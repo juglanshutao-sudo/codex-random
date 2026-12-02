@@ -1,0 +1,471 @@
+{
+  "format": "strata-witness/1",
+  "snapshot_sha256": "fad6d37afd36a460f2b4f0bda3bcaa97b49bea968add04cca866254ddd6cc11a",
+  "rows": [
+    {
+      "line": 2,
+      "end_line": 2,
+      "fields": {
+        "left": "T1-090",
+        "relation": "below",
+        "right": "T1-081",
+        "source": "东剖面 S3 格 4",
+        "observation": "旧地表上叠北侧灰土"
+      },
+      "kind": "before",
+      "a": "T1-090",
+      "b": "T1-081"
+    },
+    {
+      "line": 3,
+      "end_line": 3,
+      "fields": {
+        "left": "T1-090",
+        "relation": "before",
+        "right": "T1-082",
+        "source": "南剖面 S5 格 2",
+        "observation": "旧地表上叠南侧砂层"
+      },
+      "kind": "before",
+      "a": "T1-090",
+      "b": "T1-082"
+    },
+    {
+      "line": 4,
+      "end_line": 4,
+      "fields": {
+        "left": "T1-081",
+        "relation": "earlier than",
+        "right": "T1-070",
+        "source": "层位表 081 栏 7",
+        "observation": "北部灰土上覆踩踏面"
+      },
+      "kind": "before",
+      "a": "T1-081",
+      "b": "T1-070"
+    },
+    {
+      "line": 5,
+      "end_line": 5,
+      "fields": {
+        "left": "T1-070",
+        "relation": "above",
+        "right": "T1-082",
+        "source": "层位表 070 栏 9",
+        "observation": "南侧砂层上方的踩踏面"
+      },
+      "kind": "before",
+      "a": "T1-082",
+      "b": "T1-070"
+    },
+    {
+      "line": 6,
+      "end_line": 6,
+      "fields": {
+        "left": "T1-070",
+        "relation": "after",
+        "right": "T1-090",
+        "source": "现场草图 M1",
+        "observation": "旧地表早于踩踏面"
+      },
+      "kind": "before",
+      "a": "T1-090",
+      "b": "T1-070"
+    },
+    {
+      "line": 7,
+      "end_line": 7,
+      "fields": {
+        "left": "T1-071",
+        "relation": "equals",
+        "right": "T1-070",
+        "source": "剖面拼合 S3/S5",
+        "observation": "同一踩踏面分两格记录"
+      },
+      "kind": "equal",
+      "a": "T1-071",
+      "b": "T1-070"
+    },
+    {
+      "line": 8,
+      "end_line": 8,
+      "fields": {
+        "left": "T1-071",
+        "relation": "晚于",
+        "right": "T1-081",
+        "source": "照片册 P14 手注",
+        "observation": "与层位表 081 为独立出处"
+      },
+      "kind": "before",
+      "a": "T1-081",
+      "b": "T1-071"
+    },
+    {
+      "line": 9,
+      "end_line": 9,
+      "fields": {
+        "left": "T2-114",
+        "relation": "equal",
+        "right": "T2-214",
+        "source": "剖面 S8 线 2",
+        "observation": "被后期沟切断的同一回填"
+      },
+      "kind": "equal",
+      "a": "T2-114",
+      "b": "T2-214"
+    },
+    {
+      "line": 10,
+      "end_line": 10,
+      "fields": {
+        "left": "T2-214",
+        "relation": "same as",
+        "right": "T2-314",
+        "source": "剖面 S9 线 4",
+        "observation": "向西延伸到第三格"
+      },
+      "kind": "equal",
+      "a": "T2-214",
+      "b": "T2-314"
+    },
+    {
+      "line": 11,
+      "end_line": 11,
+      "fields": {
+        "left": "T2-314",
+        "relation": "早于",
+        "right": "T2-114",
+        "source": "草录 M2 箭头 6",
+        "observation": "箭头指向有待核查"
+      },
+      "kind": "before",
+      "a": "T2-314",
+      "b": "T2-114"
+    },
+    {
+      "line": 12,
+      "end_line": 12,
+      "fields": {
+        "left": "T3-012",
+        "relation": "before",
+        "right": "T3-011",
+        "source": "层位表 012 栏 7",
+        "observation": "底层早于铺垫"
+      },
+      "kind": "before",
+      "a": "T3-012",
+      "b": "T3-011"
+    },
+    {
+      "line": 13,
+      "end_line": 13,
+      "fields": {
+        "left": "T3-011",
+        "relation": "before",
+        "right": "T3-010",
+        "source": "层位表 011 栏 7",
+        "observation": "铺垫早于覆盖"
+      },
+      "kind": "before",
+      "a": "T3-011",
+      "b": "T3-010"
+    },
+    {
+      "line": 14,
+      "end_line": 14,
+      "fields": {
+        "left": "T3-010",
+        "relation": "before",
+        "right": "T3-012",
+        "source": "草录 M3 箭头 4",
+        "observation": "与剖面序列相抵触"
+      },
+      "kind": "before",
+      "a": "T3-010",
+      "b": "T3-012"
+    },
+    {
+      "line": 15,
+      "end_line": 15,
+      "fields": {
+        "left": "T3-010",
+        "relation": "before",
+        "right": "T3-001",
+        "source": "层位表 001 栏 9",
+        "observation": "上方表土"
+      },
+      "kind": "before",
+      "a": "T3-010",
+      "b": "T3-001"
+    },
+    {
+      "line": 16,
+      "end_line": 16,
+      "fields": {
+        "left": "T4-025",
+        "relation": "context",
+        "right": "",
+        "source": "分区登记簿 T4",
+        "observation": "探方内未建立时序的孤立柱洞"
+      },
+      "kind": "context",
+      "a": "T4-025",
+      "b": ""
+    }
+  ],
+  "groups": {
+    "T1-070": [
+      "T1-070",
+      "T1-071"
+    ],
+    "T1-081": [
+      "T1-081"
+    ],
+    "T1-082": [
+      "T1-082"
+    ],
+    "T1-090": [
+      "T1-090"
+    ],
+    "T2-114": [
+      "T2-114",
+      "T2-214",
+      "T2-314"
+    ],
+    "T3-001": [
+      "T3-001"
+    ],
+    "T3-010": [
+      "T3-010"
+    ],
+    "T3-011": [
+      "T3-011"
+    ],
+    "T3-012": [
+      "T3-012"
+    ],
+    "T4-025": [
+      "T4-025"
+    ]
+  },
+  "conflicts": [
+    {
+      "groups": [
+        "T2-114"
+      ],
+      "witnesses": [
+        {
+          "line": 11,
+          "steps": [
+            {
+              "from": "T2-314",
+              "to": "T2-114",
+              "line": 11,
+              "relation": "before"
+            },
+            {
+              "from": "T2-114",
+              "to": "T2-214",
+              "line": 9,
+              "relation": "equal"
+            },
+            {
+              "from": "T2-214",
+              "to": "T2-314",
+              "line": 10,
+              "relation": "equal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        "T3-010",
+        "T3-011",
+        "T3-012"
+      ],
+      "witnesses": [
+        {
+          "line": 14,
+          "steps": [
+            {
+              "from": "T3-010",
+              "to": "T3-012",
+              "line": 14,
+              "relation": "before"
+            },
+            {
+              "from": "T3-012",
+              "to": "T3-011",
+              "line": 12,
+              "relation": "before"
+            },
+            {
+              "from": "T3-011",
+              "to": "T3-010",
+              "line": 13,
+              "relation": "before"
+            }
+          ]
+        },
+        {
+          "line": 13,
+          "steps": [
+            {
+              "from": "T3-011",
+              "to": "T3-010",
+              "line": 13,
+              "relation": "before"
+            },
+            {
+              "from": "T3-010",
+              "to": "T3-012",
+              "line": 14,
+              "relation": "before"
+            },
+            {
+              "from": "T3-012",
+              "to": "T3-011",
+              "line": 12,
+              "relation": "before"
+            }
+          ]
+        },
+        {
+          "line": 12,
+          "steps": [
+            {
+              "from": "T3-012",
+              "to": "T3-011",
+              "line": 12,
+              "relation": "before"
+            },
+            {
+              "from": "T3-011",
+              "to": "T3-010",
+              "line": 13,
+              "relation": "before"
+            },
+            {
+              "from": "T3-010",
+              "to": "T3-012",
+              "line": 14,
+              "relation": "before"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "earlier": "T1-081",
+      "later": "T1-070",
+      "lines": [
+        4,
+        8
+      ],
+      "status": "kept"
+    },
+    {
+      "earlier": "T1-082",
+      "later": "T1-070",
+      "lines": [
+        5
+      ],
+      "status": "kept"
+    },
+    {
+      "earlier": "T1-090",
+      "later": "T1-070",
+      "lines": [
+        6
+      ],
+      "status": "redundant",
+      "alternatives": [
+        {
+          "line": 6,
+          "steps": [
+            {
+              "from": "T1-090",
+              "to": "T1-081",
+              "line": 2,
+              "relation": "before"
+            },
+            {
+              "from": "T1-081",
+              "to": "T1-070",
+              "line": 4,
+              "relation": "before"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "earlier": "T1-090",
+      "later": "T1-081",
+      "lines": [
+        2
+      ],
+      "status": "kept"
+    },
+    {
+      "earlier": "T1-090",
+      "later": "T1-082",
+      "lines": [
+        3
+      ],
+      "status": "kept"
+    },
+    {
+      "earlier": "T2-114",
+      "later": "T2-114",
+      "lines": [
+        11
+      ],
+      "status": "disputed"
+    },
+    {
+      "earlier": "T3-010",
+      "later": "T3-001",
+      "lines": [
+        15
+      ],
+      "status": "withheld"
+    },
+    {
+      "earlier": "T3-010",
+      "later": "T3-012",
+      "lines": [
+        14
+      ],
+      "status": "disputed"
+    },
+    {
+      "earlier": "T3-011",
+      "later": "T3-010",
+      "lines": [
+        13
+      ],
+      "status": "disputed"
+    },
+    {
+      "earlier": "T3-012",
+      "later": "T3-011",
+      "lines": [
+        12
+      ],
+      "status": "disputed"
+    }
+  ],
+  "matrix_groups": [
+    "T1-070",
+    "T1-081",
+    "T1-082",
+    "T1-090",
+    "T3-001",
+    "T4-025"
+  ]
+}

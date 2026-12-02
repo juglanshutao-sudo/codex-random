@@ -643,6 +643,28 @@
     "path": "block-tide--f032a235--p10"
   },
   {
+    "title": "走台册",
+    "summary": "按运动线段求同一时刻最近距离和障碍交点",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "blocking-folio--228c491e5f--p10/project.json",
+    "source_sha256": "515535fb2e0f5285b75af82a0e4c10b147e4c954d30b9623187f0cd826d46b5f",
+    "project_id": "20261201-228c491e5f-P10",
+    "version": "V4",
+    "review": "reviews/README.md",
+    "demo": "evidence/rehearsed.pdf",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-228c491e5f",
+    "keywords": [
+      "stage-management",
+      "blocking",
+      "geometry",
+      "authoring",
+      "prompt-book"
+    ],
+    "path": "blocking-folio--228c491e5f--p10"
+  },
+  {
     "title": "Bloom Orchard",
     "summary": "Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing",
     "category": "G",
@@ -1365,12 +1387,12 @@
     "category": "F",
     "status": "研发与独立复验通过",
     "source": "catenary-bias--228c491e5f--p02/project.json",
-    "source_sha256": "df108296f0f1786f9b78e9993fcbb56829abe7feac790048a763bb035f951894",
+    "source_sha256": "8cf4e16777a95c2cf6398cd3be9205991fbfe30f6dcaceb2028e2ec7f5b4dba7",
     "project_id": "20261201-228c491e5f-P02",
     "version": "V3",
     "review": "reviews/README.md",
     "demo": "evidence/crossings.png",
-    "run": "python cable.py --help",
+    "run": "python cable.py infer --span 100 --weight 12 --sag 10 --error 0.1",
     "batch_id": "20261201-228c491e5f",
     "keywords": [
       "catenary",
@@ -4388,6 +4410,21 @@
     "path": "horner-witness--af1d--p03"
   },
   {
+    "title": "书脊合拢的时刻",
+    "summary": "倒装书跨页共显候车椅线索并在中心会合",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "hours-in-the-gutter--228c491e5f--p12/project.json",
+    "source_sha256": "11a077c0c56a52ef172f6c016d83e2f9f66b2f4ba33ffe2f168669477c5caefc",
+    "project_id": "20261201-228c491e5f-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "book/reader.pdf",
+    "run": "打开 book/reader.pdf，可从两个封面开始",
+    "batch_id": "20261201-228c491e5f",
+    "path": "hours-in-the-gutter--228c491e5f--p12"
+  },
+  {
     "title": "House Step",
     "summary": "最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论",
     "category": "F",
@@ -5256,12 +5293,12 @@
     "category": "G",
     "status": "研发与独立复验通过",
     "source": "landmark-detour--228c491e5f--p03/project.json",
-    "source_sha256": "ea6275669b77901252d6e855b732f6614cf5aaebcc4434eb4cfadb31b737132c",
+    "source_sha256": "b490c0a04a1bccc0c9d431662640488e397315d1ffd6dcd408a1c7f88244070d",
     "project_id": "20261201-228c491e5f-P03",
     "version": "V3",
     "review": "reviews/README.md",
     "demo": "evidence/sensitivity/groups.csv",
-    "run": "python detour.py study --help",
+    "run": "python detour.py route examples/wall.txt --start 2,0 --goal 6,0 --budget 4",
     "batch_id": "20261201-228c491e5f",
     "path": "landmark-detour--228c491e5f--p03"
   },
@@ -9744,12 +9781,12 @@
     "category": "F",
     "status": "研发与独立复验通过",
     "source": "ramp-relaxation--228c491e5f--p04/project.json",
-    "source_sha256": "a7001bd695e02650a66e5949ec108a3a3555394606c2780169ed4dcb75f16a10",
+    "source_sha256": "5fb6fe5f9c1e070f5216f91d5e73db3d9cca3f9fb0459bd9c6ca30170d3c2896",
     "project_id": "20261201-228c491e5f-P04",
     "version": "V3",
     "review": "reviews/README.md",
     "demo": "evidence/exploratory/sensitivity.png",
-    "run": "python study.py --help",
+    "run": "python relax.py fit examples/hold.csv --strain 0.01 --duration 1.26 --taus 0.3 2",
     "batch_id": "20261201-228c491e5f",
     "path": "ramp-relaxation--228c491e5f--p04"
   },
@@ -10970,12 +11007,12 @@
     "category": "F",
     "status": "研发与独立复验通过",
     "source": "section-sphere-inversion--228c491e5f--p01/project.json",
-    "source_sha256": "50244841fcb0615e17d5f4b37fe3072a7a18507f6b0803881954528c039f1048",
+    "source_sha256": "bbd79a44d88704f2f531b9d2160880045f7657153cc365ec8f4a911e2487d5fa",
     "project_id": "20261201-228c491e5f-P01",
     "version": "V3",
     "review": "reviews/README.md",
     "demo": "evidence/rmse.png",
-    "run": "python spheres.py --help",
+    "run": "python spheres.py infer evidence/profiles.csv --small 1 --large 2",
     "batch_id": "20261201-228c491e5f",
     "path": "section-sphere-inversion--228c491e5f--p01"
   },
@@ -12445,6 +12482,20 @@
       "event replay"
     ],
     "path": "strata-press--fe49a5ab--p10"
+  },
+  {
+    "title": "Strata Witness · 地层关系复核台",
+    "summary": "并查集与带来源的原始记录双图，强连通分量定位互斥时序，在可靠诱导图上执行传递约简并回溯最短证据",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "strata-witness--60acf055--p08/project.json",
+    "source_sha256": "f2d97c6b0f15a6d1f614193eb5c143194d3a92706d38603fdf7d3526ea73628d",
+    "project_id": "20261201-60acf055-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/cli-v3.txt",
+    "batch_id": "20261201-60acf055",
+    "path": "strata-witness--60acf055--p08"
   },
   {
     "title": "条带复原 · Stripe Salvage",
