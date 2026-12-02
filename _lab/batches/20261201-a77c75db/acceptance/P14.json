@@ -1,0 +1,47 @@
+{
+  "slot": "P14",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/branch-sheet--a77c75db--p14",
+  "source_tree": "109b4acbab654cdd484198e8ecf8f1c1d67fef95",
+  "utc": "2026-12-02T02:01:53+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/branch-sheet--a77c75db--p14",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v test_sheet differential",
+      "exit_code": 0,
+      "output": "test_atomic_bad_edit (test_sheet.WorkbookTests.test_atomic_bad_edit) ... ok\ntest_batch_flip_and_dependency_replacement (test_sheet.WorkbookTests.test_batch_flip_and_dependency_replacement) ... ok\ntest_cli_schema_and_replay (test_sheet.WorkbookTests.test_cli_schema_and_replay) ... ok\ntest_delete_missing_restore_and_left_error (test_sheet.WorkbookTests.test_delete_missing_restore_and_left_error) ... ok\ntest_grammar_and_errors (test_sheet.WorkbookTests.test_grammar_and_errors) ... ok\ntest_lazy_cycle_reconnects (test_sheet.WorkbookTests.test_lazy_cycle_reconnects) ... ok\ntest_left_operand_recovers_and_begins_reading_right (test_sheet.WorkbookTests.test_left_operand_recovers_and_begins_reading_right) ... ok\ntest_long_chain_without_host_recursion (test_sheet.WorkbookTests.test_long_chain_without_host_recursion) ... ok\ntest_nested_if_and_duplicate_reads (test_sheet.WorkbookTests.test_nested_if_and_duplicate_reads) ... ok\ntest_numeric_limit_and_unselected_syntax (test_sheet.WorkbookTests.test_numeric_limit_and_unselected_syntax) ... ok\ntest_old_branch_pruned_even_when_values_equal (test_sheet.WorkbookTests.test_old_branch_pruned_even_when_values_equal) ... ok\ntest_fixed_seeds (differential.DifferentialTests.test_fixed_seeds) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.942s\n\nOK"
+    },
+    {
+      "command": "python sheet.py examples/switch.json",
+      "exit_code": 0,
+      "output": "[0] initial\n  重算顺序   A1, B1, C1, D1, E1, Z1\n  新增读取   D1→A1, D1→B1, E1→D1\n  撤销读取   —\n    A1 = 0.0   读取 —\n    B1 = 12.0   读取 —\n    C1 = 12.0   读取 —\n    D1 = 12.0   读取 A1, B1   IF 假\n    E1 = 36.0   读取 D1\n    Z1 = 15.0   读取 —\n[1] 两个报价相等，改用第二报价\n  重算顺序   A1, D1, E1\n  新增读取   D1→C1\n  撤销读取   D1→B1\n    A1 = 1.0   读取 —\n    D1 = 12.0   读取 A1, C1   IF 真\n    E1 = 36.0   读取 D1\n[2] 更改已停用的第一报价\n  重算顺序   B1\n  新增读取   —\n  撤销读取   —\n    B1 = 20.0   读取 —\n[3] 激活的报价反向引用结果\n  重算顺序   C1, D1, E1\n  新增读取   C1→D1\n  撤销读取   —\n    D1 = #CYCLE! C1→D1→C1   读取 A1, C1   IF 真\n    C1 = #CYCLE! C1→D1→C1   读取 D1\n    E1 = #CYCLE! C1→D1→C1   读取 D1\n[4] 切回第一报价，闭环解除\n  重算顺序   A1, C1, D1, E1\n  新增读取   D1→B1\n  撤销读取   D1→C1\n    A1 = 0.0   读取 —\n    D1 = 20.0   读取 A1, B1   IF 假\n    C1 = 19.0   读取 D1\n    E1 = 60.0   读取 D1\n[5] 删除第一报价\n  重算顺序   C1, D1, E1\n  新增读取   —\n  撤销读取   —\n    D1 = #REF! B1   读取 A1, B1   IF 假\n    C1 = #REF! B1   读取 D1\n    E1 = #REF! B1   读取 D1\n[6] 重新提供第一报价\n  重算顺序   B1, C1, D1, E1\n  新增读取   —\n  撤销读取   —\n    B1 = 18.0   读取 —\n    D1 = 18.0   读取 A1, B1   IF 假\n    C1 = 17.0   读取 D1\n    E1 = 54.0   读取 D1\n[7] 再次提交相同数值\n  重算顺序   —\n  新增读取   —\n  撤销读取   —"
+    },
+    {
+      "command": "python differential.py --seeds 64 --edits 75",
+      "exit_code": 0,
+      "output": "{\n  \"#CYCLE!\": 13175,\n  \"#DIV/0!\": 200,\n  \"#REF!\": 11952,\n  \"edge_additions\": 6834,\n  \"edge_removals\": 6464,\n  \"edits_per_seed\": 75,\n  \"full_roots\": 29712,\n  \"incremental_roots\": 13938,\n  \"mismatches\": 0,\n  \"seeds\": [\n    0,\n    63\n  ],\n  \"snapshots\": 4864\n}"
+    },
+    {
+      "command": "python footprint.py",
+      "exit_code": 0,
+      "output": "[\n  {\n    \"case\": \"inactive quote, linked row\",\n    \"edit\": {\n      \"C1\": 5\n    },\n    \"incremental\": 1,\n    \"full_roots\": 1202,\n    \"edges_added\": 0,\n    \"edges_removed\": 0\n  },\n  {\n    \"case\": \"active quote, linked row\",\n    \"edit\": {\n      \"B1\": 5\n    },\n    \"incremental\": 3,\n    \"full_roots\": 1202,\n    \"edges_added\": 0,\n    \"edges_removed\": 0\n  },\n  {\n    \"case\": \"switch every row\",\n    \"edit\": {\n      \"A1\": 1\n    },\n    \"incremental\": 402,\n    \"full_roots\": 1202,\n    \"edges_added\": 400,\n    \"edges_removed\": 400\n  },\n  {\n    \"case\": \"inactive quote after switch\",\n    \"edit\": {\n      \"B1\": 7\n    },\n    \"incremental\": 1,\n    \"full_roots\": 1202,\n    \"edges_added\": 0,\n    \"edges_removed\": 0\n  },\n  {\n    \"case\": \"active quote, unlinked row\",\n    \"edit\": {\n      \"C3\": 9\n    },\n    \"incremental\": 2,\n    \"full_roots\": 1202,\n    \"edges_added\": 0,\n    \"edges_removed\": 0\n  },\n  {\n    \"case\": \"repeat same edit\",\n    \"edit\": {\n      \"C3\": 9\n    },\n    \"incremental\": 0,\n    \"full_roots\": 1202,\n    \"edges_added\": 0,\n    \"edges_removed\": 0\n  }\n]"
+    }
+  ],
+  "artifacts": {},
+  "passed": true
+}

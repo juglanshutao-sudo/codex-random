@@ -101,3 +101,5 @@ OPENBLAS_NUM_THREADS=1 python check_sweep.py --model evidence/wine-model.json --
 Wine 由 Stefan Aeberhard 与 M. Forina 署名，UCI 引用年份 1992，DOI 10.24432/C5PC7J。178 个酒样来自同一意大利地区的三个品种，包含 13 项化学分析读数。本项目使用 scikit-learn 内置副本，类别编号由 0–2 加一还原为 1–3。报告中的原始读数、经变换的候选和模型统计量均据此生成。UCI 数据使用 CC BY 4.0。[数据与归属](https://archive.ics.uci.edu/dataset/109/wine) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 项目自行编写的代码使用 [MIT 许可](LICENSE)。NumPy、SciPy、scikit-learn 均以 BSD-3-Clause 发布；按依赖包所附许可使用。源码没有打包第三方库或课程素材。[NumPy](https://numpy.org/doc/stable/license.html) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) · [scikit-learn](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING)
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)

@@ -33,3 +33,7 @@ python evidence/compare.py
 | [Netpbm ilbmtoppm](https://netpbm.sourceforge.net/doc/ilbmtoppm.html) | 现有位图和掩码导出流程，以及要求明确显示模式的实用边界。 |
 
 附带的微图、港口素材和生成器由本项目创作。历史样本的哈希对比只覆盖这一份馆藏输入。硬件显示色彩、动画、HAM8 及动态调色板属于本版范围之外。
+
+本目录未另行授权再分发原创程序及随附原创素材。外部文献和历史资料沿用各自的许可。
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)

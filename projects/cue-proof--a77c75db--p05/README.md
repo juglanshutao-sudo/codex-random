@@ -61,3 +61,5 @@ python3 -B verify_demo.py
 本目录的程序、测试和对话样例为本项目原创，按 MIT 许可证提供。外部规范、文档和 FFmpeg 仅作参照，均未随程序分发。FFmpeg 是可选的对照实验依赖。[许可](LICENSE)
 
 当 NOTE、NOTE 加文字、STYLE 或 REGION 后接合法时码行时，可用作字幕标识。NOTE 后若为似是而非的时码示例，校样会提示手工判定，并保护原始备注字节。
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)

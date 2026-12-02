@@ -84,3 +84,5 @@ python render.py --score build/my-score --seed 1881 --out build/alternate --wav
 若全作没有信号，母带增益取 1，FLAC 和 WAV 每个样本均为 0，线性峰值 `peak_pcm` 为 0。某声道或某章在数字静默时，dBFS 无有限值，报告以 JSON `null` 表示。单声道分析谱总能量为零时，谱重心和频带占比也记作 `null`。
 
 `python test_render.py` 从命令行入口渲染全零压力谱、全休止谱（含 0.125 秒短章）与无重叠双声部问答，严格解析报告，解码验证交付音频，并按谱独立推导第二章的首次和后续重叠窗口。[修订前回归](evidence/review-before.txt) · [修订后结果](evidence/review-after.txt)
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)

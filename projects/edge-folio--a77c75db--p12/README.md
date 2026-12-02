@@ -71,3 +71,5 @@ python3 tools/trim_study.py examples/headland.print.html
 ## 素材与许可
 
 海岬灯塔和月下归帆均由原创 Pillow 绘图程序生成，几何构图和定种子纹理可复现。执行 `python3 tools/draw_plates.py` 可重画两张源图。书芯渲染为原创 Canvas 几何投影。馆藏和商业网站仅作文字参照，工程没有嵌入其图像、字体、模板或代码。界面使用本机字体，中文回退至 Noto CJK、宋体。当前目录没有单独发布的开放源码许可，第三方依赖适用各自许可。Pillow 采用 HPND 类许可，Playwright 采用 Apache-2.0，PyMuPDF 采用 AGPL 或商业许可，均未打包到工作台。
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)

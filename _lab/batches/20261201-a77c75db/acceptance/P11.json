@@ -1,0 +1,46 @@
+{
+  "slot": "P11",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/pendulum-letters--a77c75db--p11",
+  "source_tree": "d0315ecf8ee85fb3e2d55adddbaddcf00447890c",
+  "utc": "2026-12-02T02:02:01+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "Pillow": "13.0.0",
+    "playwright": "1.62.0",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/pendulum-letters--a77c75db--p11",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "node tests/model.test.mjs",
+      "exit_code": 0,
+      "output": "✔ three scores round trip exactly and independently (1.974096ms)\n✔ invalid versions, nonfinite or off-grid settings and gate entries rejected (6.00466ms)\n✔ equality at three analytic times for uncoupled undamped axes (0.302394ms)\n✔ decay acts on each physical axis independently (0.214242ms)\n✔ pen-up creates exact independent ranges, including edges and silent sheets (0.284998ms)\n✔ each plate starts and ends on the analytic trajectory on the score grid (3.828161ms)\n✔ sampled extreme frequency/damping settings stay below 0.31 units chord error (7.825767ms)\n✔ legacy whitespace titles normalize without changing the score or existing ordinary spaces (0.297246ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 36.090849"
+    },
+    {
+      "command": "python tests/spike.py",
+      "exit_code": 0,
+      "output": "{\n  \"canvas_units\": [\n    1000,\n    700\n  ],\n  \"gate\": [\n    1,\n    1,\n    0,\n    1,\n    0,\n    0,\n    1,\n    1,\n    1,\n    0,\n    1,\n    1\n  ],\n  \"down_intervals_s\": [\n    [\n      0,\n      12\n    ],\n    [\n      18,\n      24\n    ],\n    [\n      36,\n      54\n    ],\n    [\n      60,\n      72\n    ]\n  ],\n  \"max_midpoint_error_units\": {\n    \"24\": 2.28682,\n    \"60\": 0.36843,\n    \"120\": 0.09219\n  },\n  \"predeclared_limit\": \"0.15 canvas units at 120 samples/s, four independent strokes\"\n}"
+    },
+    {
+      "command": "python tests/browser.py",
+      "exit_code": 0,
+      "output": "{\n  \"desktop\": {\n    \"viewport\": [\n      1440,\n      1000\n    ],\n    \"png_bytes\": 2708070,\n    \"png_dimensions\": [\n      3000,\n      2100\n    ],\n    \"default_canvas_sha256\": \"9ba4a717ed923267a5d46fd1d58761104bd83ebd1b2acad83e43d716cedf9b58\",\n    \"edited_canvas_sha256\": \"e457b78b608369fb54dbdd62c921f55c06e9212f76b4107fa2acdb59d9cb54a7\",\n    \"sample_changed\": true,\n    \"pause_and_resume\": true,\n    \"pen_up_at_13s\": true,\n    \"replay_endpoint_identical\": true,\n    \"scrub_home_end\": true,\n    \"refresh_and_file_reopen_identical\": true,\n    \"invalid_file_preserved_score\": true,\n    \"errors\": []\n  },\n  \"title_regression\": {\n    \"clipboard_paste_then_refresh_before_blur\": true,\n    \"canonical_download_reopen\": true,\n    \"legacy_local_and_file_migrated_without_parameter_loss\": true,\n    \"invalid_control_preserved_title\": true\n  },\n  \"mobile\": {\n    \"viewport\": [\n      390,\n      844\n    ],\n    \"touch\": true,\n    \"reduced_motion\": true,\n    \"touch_and_keyboard_preview_navigation\": true,\n    \"horizontal_overflow\": false,\n    \"touch_gate_and_single_plate\": true,\n    \"file_reopen_and_export\": true\n  },\n  \"chromium\": \"156.0.8078.79\"\n}"
+    }
+  ],
+  "artifacts": {},
+  "passed": true
+}

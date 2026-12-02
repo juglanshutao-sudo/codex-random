@@ -69,3 +69,5 @@ python variation_press.py verify examples/lesson.pgn examples/book
 | V1.1 树覆盖复验 | 对预先固定的 12 个种子分别生成单线、三层二叉及两层三叉棋谱，由上游从原树写 PGN。验收要求每条来源路径恰出现一次，题面起点、解答逐着及终局零差异。36 局共 216 条路径，三个条件均零差异。[分条件实录](evidence/seeded.txt) | 随机构造的树只含八个半回合，特殊着另由人工样例覆盖。 |
 
 三局演示、评注和测试为本项目原创；无棋手隐私数据或外部教学材料。程序及原创样例使用 GPL-3.0-or-later。依赖为 Niklas Fiekas 等的 chess 1.11.2，仓库内附未修改源码、完整许可、上游 tar.gz 摘要与可重建脚本。[项目许可](LICENSE) · [依赖复建](vendor/README.md)
+
+[独立审查、修订及可复现的验收记录](reviews/README.md)
