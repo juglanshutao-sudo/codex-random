@@ -1,0 +1,47 @@
+{
+  "chromium": "156.0.8078.79",
+  "baseline": false,
+  "checkpoints": {
+    "2944": {
+      "sha256": "0c74c1eeb4a57b3f0e2bf9d66428df8719ebe3db3c046c32500856f9694cb289",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1695
+    },
+    "3000": {
+      "sha256": "9f2098b6c37751b16ffd2f627c9dd56bc4379f3bfa53fe91c1d287216532225c",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1472
+    },
+    "3001": {
+      "sha256": "733017c16d654568f7aa11ed7cff7acffbf06990416f42f42e5153618753d35c",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1468
+    },
+    "3008": {
+      "sha256": "536d15e1f642d261b23061979a267ad4dcb443930492e0a97f2540f68a48778a",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1440
+    },
+    "3399": {
+      "sha256": "4f4c77bc82b40221ef6c4811bc75dc70679b1f17c1153e70d10aaa8c98edab1b",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 0,
+      "svg_sha256": "afcb38a5ef885f63b87ca4050ed37a9000cec252cbc6343e0cd281fb8cfa2fcb"
+    }
+  },
+  "undo_from_3002": 3001,
+  "undo_errors": [],
+  "reload_after_generating_3008": {
+    "bridges": 3008,
+    "design": "dense-checker"
+  },
+  "invalid_large_file_controls": {
+    "endpoint": "无法打开设计。桥位或宽度无效。",
+    "width": "无法打开设计。桥位或宽度无效。"
+  }
+}

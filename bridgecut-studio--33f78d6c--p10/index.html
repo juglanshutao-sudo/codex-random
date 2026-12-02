@@ -15,7 +15,10 @@
 <div class="suggestion" id="suggestion"><div class="detail"><canvas id="detailArt" width="120" height="64" aria-label="局部放大的拟搭桥端点"></canvas></div><div><b>下一条建议</b><small id="spanInfo"></small><small>○ 连通纸面　● 孤岛</small></div></div><div class="actiongroup"><button class="primary" id="apply">采用下一条建议 <span>↗</span></button><button id="all">连接所有孤岛</button></div>
 <div class="ledger"><div class="label"><h3>已搭纸桥</h3><span id="bridgeCount">0</span></div><div id="bridges"></div><div id="editing" hidden><button id="move">重画桥位</button><button id="remove">移除</button></div></div>
 <button id="export" class="export">导出切割 SVG <span>↓</span></button></aside></div>
-<p id="notice" role="status" aria-live="polite"></p></main>
+<p id="notice" role="status" aria-live="polite"></p>
+<div id="storageStatus" role="status" hidden><span id="storageMessage"></span>
+<button id="recoverDraft" type="button" hidden>下载原草稿</button>
+<button id="replaceDraft" type="button" hidden>用当前设计替换草稿</button></div></main>
 <dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="imagefile" accept="image/png,image/jpeg,image/webp,.pbm" hidden><input type="file" id="designfile" accept=".json,.bridgecut" hidden>
 <script src="geometry.js"></script><script src="viewport.js"></script><script src="specimens.js"></script><script src="studio.js"></script>
