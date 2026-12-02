@@ -91,6 +91,20 @@
           "Notes"
         ]
       ],
+      "dead_incoming": {
+        "strong": [
+          [
+            "Notes",
+            "ClosedFile"
+          ]
+        ],
+        "weak": [
+          [
+            "Editor",
+            "ClosedFile"
+          ]
+        ]
+      },
       "blocked_entries": [
         {
           "table": "Cache",
@@ -242,6 +256,24 @@
           "Preview"
         ]
       ],
+      "dead_incoming": {
+        "strong": [
+          [
+            "AST",
+            "Memo"
+          ],
+          [
+            "AST",
+            "Token"
+          ]
+        ],
+        "weak": [
+          [
+            "Editor",
+            "Preview"
+          ]
+        ]
+      },
       "blocked_entries": [
         {
           "table": "Cache",
@@ -365,6 +397,10 @@
       "dead": [],
       "cleared_weak": [],
       "removed_entries": [],
+      "dead_incoming": {
+        "strong": [],
+        "weak": []
+      },
       "blocked_entries": [],
       "single_wave": {
         "missed": []

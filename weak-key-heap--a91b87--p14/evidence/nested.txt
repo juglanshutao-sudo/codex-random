@@ -1,0 +1,36 @@
+GC first
+  wave 0   K, T
+    K <- root
+    T <- root
+  wave 1   Q, U
+    Q <- strong U -> Q
+    U <- T[K] -> U
+  wave 2   V
+    V <- U[Q] -> V
+  fixed point: K, Q, T, U, V
+  swept: Dead, X, Y
+    blocked Dead[K] -> X (unmarked table)
+    blocked T[X] -> Y (unmarked key)
+    cleared weak T -> Y
+    removed T[X] -> Y
+  one snapshot wave misses: V
+  one in-place pass misses: V
+  strong table retains extra: X, Y
+    X <- strong-key from T
+    Y <- strong-value from T
+
+GC second
+  wave 0   T
+    T <- root
+  fixed point: T
+  swept: K, Q, U, V
+    blocked T[K] -> U (unmarked key)
+    blocked U[Q] -> V (unmarked table, key)
+    removed T[K] -> U
+  one snapshot wave misses: ∅
+  one in-place pass misses: ∅
+  strong table retains extra: K, Q, U, V
+    K <- strong-key from T
+    Q <- strong U -> Q
+    U <- strong-value from T
+    V <- strong-value from U

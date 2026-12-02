@@ -52,3 +52,22 @@ python3 -B -m unittest -v
 作者在 Linux / CPython 3.12.14 自测。V0 探针实测三轮链、自支持环和弱边清理。V1 含 600 个固定种子随机构图（每图 0–6 个对象），独立预言机枚举所有满足蕴含的子集并取交集，再逐条检查首次标记见证。CLI 测试覆盖多轮回收、对象名重用、表值替换、删除、输入错误、文本和 JSON 输出。[核心验证](test_heap.py) · [模型与见证验证](test_oracle.py) · [CLI 测试](test_workbench.py) · [作者实测输出](evidence/tests.txt)
 
 程序、测试、文档和虚构编译缓存场景为本项目原创；输出由示例生成。文献于 2026-12-01 查阅。依赖仅为 Python 标准库，按 Python 软件基金会许可证发行。项目未额外附加第三方代码或数据。[Python 许可证](https://docs.python.org/3/license.html)
+
+## 复跑独立评审使用的堆
+
+在首次回收中，一个可达键出现在死亡表中，同时一个活表持有尚不可达的键。另一张表 U 的存活还依赖前一轮表项。用 `python3 -B workbench.py examples/nested.heap` 可在同一张图上对照三种情况。移除 K 后重新回收，存活集缩为 {T}。独立评审提出的输入与五种后置非法编辑已转成自动回归用例。[独立评审](reviews/p16.md) · [回归测试](test_review_case.py) · [实际轨迹](evidence/nested.txt)
+
+## 从保存的回收记录追问一个对象
+
+`explain.py` 读取已经导出的 JSON。用从 1 开始的回收序号选择时刻，同名对象即使在清扫后重新分配也能区分。
+
+```sh
+python3 -B workbench.py examples/compiler.heap --json > /tmp/compiler-trace.json
+python3 -B explain.py /tmp/compiler-trace.json 1 IR
+python3 -B explain.py /tmp/compiler-trace.json 1 ClosedFile
+python3 -B explain.py /tmp/compiler-trace.json 1 Stats
+```
+
+第一条查询从根列到 IR，分别展开表 Memo 与键 Token 的保活前提，两者共有的 AST 只列一次。第二条查询从 ClosedFile 的所有潜在保活来源向回追，Notes 需要 ClosedFile 才能被标记，而 ClosedFile 又依赖 Notes，输出给出首个闭环。弱观察者和弱键位置都单独列出。第三条查询说明独立可达的 File 不能使死亡表 Orphan 生效。死亡解释覆盖这次标记结束时所有传入强边和所有以该对象为值的表项；若图中含多个环，只展示其中一个环作例证。[存活证明](evidence/why-live.txt) · [自支撑环](evidence/why-cycle.txt) · [死亡表](evidence/why-owner.txt)
+
+对象在该次回收前尚未分配或已经回收时，命令以退出码 2 说明其缺席。旧版 JSON 可以直接查存活对象；死亡解释需要新版导出增加的 `dead_incoming`，否则命令提示从原场景重新导出。[查询测试](test_explain.py)

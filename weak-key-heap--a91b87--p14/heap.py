@@ -60,6 +60,10 @@ def collect(objects, roots, strong, weak, entries):
         "cleared_weak": [list(edge) for edge in sorted(weak) if edge[0] in live and edge[1] not in live],
         "removed_entries": [[table, key, value] for (table, key), value in sorted(entries.items())
                             if table in live and key not in live],
+        "dead_incoming": {
+            "strong": [list(edge) for edge in sorted(strong) if edge[1] not in live],
+            "weak": [list(edge) for edge in sorted(weak) if edge[1] not in live],
+        },
         "blocked_entries": [
             {"table": table, "key": key, "value": value,
              "missing": [role for role, obj in (("table", table), ("key", key)) if obj not in live]}

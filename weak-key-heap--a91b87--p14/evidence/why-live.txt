@@ -1,0 +1,8 @@
+GC 1 document_open | IR live
+  wave 0  Cache <- root
+  wave 0  Editor <- root
+  wave 0  File <- strong Editor
+  wave 1  AST <- Cache[File] (table and key live)
+  wave 1  Token <- strong AST
+  wave 1  Memo <- strong AST
+  wave 2  IR <- Memo[Token] (table and key live)
