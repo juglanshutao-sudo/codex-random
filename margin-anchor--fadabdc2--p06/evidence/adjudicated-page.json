@@ -1,0 +1,88 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "id": "urn:uuid:5c28cd51-c6ea-51d8-a925-13c8301664c8",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "urn:example:margin:comment-1",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Compare the description of the war.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "a great civil war",
+            "prefix": "d equal.\n\nNow we are engaged in ",
+            "suffix": ", testing whether that nation, o"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 203,
+            "end": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:margin:comment-3",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Trace this editorial phrase.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "the proposition",
+            "prefix": "ed in Liberty, and dedicated to ",
+            "suffix": " that all men are created equal."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 132,
+            "end": 147
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:margin:comment-4",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Compare the quotation marks on each side.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "all men are created equal",
+            "prefix": "dicated to the proposition that ",
+            "suffix": ".\n\nNow we are engaged in a great"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 153,
+            "end": 178
+          }
+        ]
+      }
+    }
+  ]
+}

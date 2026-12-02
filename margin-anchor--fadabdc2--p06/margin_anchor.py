@@ -57,8 +57,12 @@ def new_file(path, data):
 
 
 def absolute_iri(value):
-    return (isinstance(value, str) and bool(value) and not any(c.isspace() for c in value)
-            and bool(urlsplit(value).scheme))
+    if not isinstance(value, str) or not value or any(c.isspace() for c in value):
+        return False
+    try:
+        return bool(urlsplit(value).scheme)
+    except ValueError:
+        return False
 
 
 def records(value):
@@ -148,8 +152,12 @@ def migrate(annotation, old, new, old_source, new_source, limit):
                candidate_count=len(hits), candidates=[excerpt(new, i, quote) for i in hits[:limit]])
     if start is None:
         return row, None
+    row["selected"] = excerpt(new, start, quote)
+    return row, retarget(annotation, new_source, new, start, quote)
+
+
+def retarget(annotation, new_source, new, start, quote):
     selected = excerpt(new, start, quote)
-    row["selected"] = selected
     updated = copy.deepcopy(annotation)
     target = updated["target"]
     target["source"] = new_source
@@ -161,7 +169,15 @@ def migrate(annotation, old, new, old_source, new_source, limit):
     # Re-read the exported W3C target independently of how the match was found.
     if original(updated, new_source, new)[:2] != (start, quote):
         raise RuntimeError("generated selectors failed readback")
-    return row, updated
+    return updated
+
+
+def annotation_page(confirmed):
+    if not confirmed:
+        return None
+    digest = hashlib.sha256(json_bytes(confirmed)).hexdigest()
+    return {"@context": ANNO, "id": uuid.uuid5(uuid.NAMESPACE_URL, digest).urn,
+            "type": "AnnotationPage", "items": confirmed}
 
 
 def compare(annotations, old, new, old_info, new_info, limit):
@@ -173,15 +189,90 @@ def compare(annotations, old, new, old_info, new_info, limit):
         counts[row["status"]] = counts.get(row["status"], 0)+1
         if updated:
             confirmed.append(updated)
-    page = None
-    if confirmed:
-        digest = hashlib.sha256(json_bytes(confirmed)).hexdigest()
-        page = {"@context": ANNO, "id": uuid.uuid5(uuid.NAMESPACE_URL, digest).urn,
-                "type": "AnnotationPage", "items": confirmed}
     return {"format": FORMAT, "old": old_info, "new": new_info,
             "offsets": "Unicode code points, half-open; UTF-8 BOM removed, CRLF/CR to LF",
             "summary": counts, "review": rows,
-            "page": page}
+            "page": annotation_page(confirmed)}
+
+
+DECISION_FORMAT = "margin-anchor/decision/1"
+
+
+def fingerprint(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                         allow_nan=False).encode("ascii")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def decision_for(bundle, item, start, reviewer, reason, comparison_digest=None):
+    """Bind an explicit choice to the exact automatic comparison the editor saw."""
+    if not isinstance(bundle, dict) or bundle.get("format") != FORMAT or "adjudication" in bundle:
+        raise ValueError("decision requires the original automatic comparison bundle")
+    rows = bundle.get("review")
+    if type(item) is not int or not isinstance(rows, list) or not 0 <= item < len(rows):
+        raise ValueError("item must identify an existing zero-based ledger row")
+    row = rows[item]
+    if not isinstance(row, dict) or row.get("status") not in ("ambiguous", "review"):
+        raise ValueError("only a review or ambiguous item can receive a candidate decision")
+    if not all(isinstance(label, str) and label.strip() for label in (reviewer, reason)):
+        raise ValueError("reviewer and reason must both contain text")
+    candidates = row.get("candidates")
+    if not isinstance(candidates, list) or type(start) is not int:
+        raise ValueError("choose an explicit code-point start from displayed candidates")
+    matches = [c for c in candidates if isinstance(c, dict) and c.get("start") == start]
+    if len(matches) != 1:
+        raise ValueError("start must match a displayed candidate; widen --candidate-limit if needed")
+    annotation = row.get("original_annotation")
+    if not isinstance(annotation, dict) or not isinstance(row.get("exact"), str):
+        raise ValueError("bundle lacks original annotation evidence")
+    receipt = {"format": DECISION_FORMAT, "comparison_sha256": comparison_digest or fingerprint(bundle),
+               "item": item, "annotation_id": annotation.get("id"), "original_status": row["status"],
+               "old": bundle.get("old"), "new": bundle.get("new"), "exact": row["exact"],
+               "selection": matches[0], "reviewer": reviewer.strip(), "reason": reason.strip()}
+    receipt["decision_sha256"] = fingerprint(receipt)
+    return receipt
+
+
+def replay_decisions(bundle, new, receipts):
+    """Verify every receipt before publishing a derived page in original order."""
+    digest = fingerprint(bundle)
+    by_item = {}
+    for receipt in receipts:
+        if not isinstance(receipt, dict) or receipt.get("format") != DECISION_FORMAT:
+            raise ValueError("unrecognized editorial decision")
+        if receipt.get("comparison_sha256") != digest:
+            raise ValueError("decision belongs to a different comparison; inspect the current ledger")
+        selection = receipt.get("selection")
+        if not isinstance(selection, dict):
+            raise ValueError("decision has no selected range")
+        item = receipt.get("item")
+        expected = decision_for(bundle, item, selection.get("start"), receipt.get("reviewer"),
+                                receipt.get("reason"), digest)
+        if fingerprint(receipt) != fingerprint(expected):
+            raise ValueError("decision contents or digest differ from the inspected evidence")
+        if item in by_item:
+            raise ValueError(f"multiple decisions for item {item}")
+        by_item[item] = expected
+    resolved = copy.deepcopy(bundle)
+    annotations = []
+    counts = {}
+    for row in resolved["review"]:
+        receipt = by_item.get(row["item"])
+        if receipt:
+            row["automatic_status"] = row["status"]
+            row["automatic_reason"] = row["reason"]
+            row["status"] = "editor-confirmed"
+            row["reason"] = receipt["reason"]
+            row["selected"] = receipt["selection"]
+            row["editor_decision"] = receipt
+        if row["status"] in ("confirmed", "editor-confirmed"):
+            annotations.append(retarget(row["original_annotation"], bundle["new"]["source"],
+                                        new, row["selected"]["start"], row["exact"]))
+        counts[row["status"]] = counts.get(row["status"], 0) + 1
+    resolved["adjudication"] = {"comparison_sha256": digest, "decisions": len(by_item)}
+    resolved["summary"] = counts
+    resolved["page"] = annotation_page(annotations)
+    return resolved
 
 
 def load_json(path):
@@ -208,9 +299,17 @@ def main(argv=None):
     migrate_cmd.add_argument("--old-source", required=True, help="original target source identifier")
     migrate_cmd.add_argument("--new-source", required=True, help="revised target source identifier")
     migrate_cmd.add_argument("--candidate-limit", type=int, default=12, help="max excerpts per item (default 12)")
+    migrate_cmd.add_argument("--decision", action="append", type=Path, default=[], metavar="RECEIPT",
+                             help="replay an editor decision, repeat for additional receipts")
+    decide_cmd = sub.add_parser("decide", help="record an editor's choice from a comparison")
+    decide_cmd.add_argument("bundle", type=Path)
+    decide_cmd.add_argument("--item", type=int, required=True, help="zero-based review item")
+    decide_cmd.add_argument("--start", type=int, required=True, help="displayed candidate start offset")
+    decide_cmd.add_argument("--reviewer", required=True, help="editor signing off the choice")
+    decide_cmd.add_argument("--reason", required=True, help="why the candidate identifies this passage")
     export_cmd = sub.add_parser("export", help="extract confirmed W3C AnnotationPage from a bundle")
     export_cmd.add_argument("bundle", type=Path)
-    for cmd in (migrate_cmd, export_cmd):
+    for cmd in (migrate_cmd, decide_cmd, export_cmd):
         cmd.add_argument("--out", type=Path, help="new output file, default stdout")
     args = parser.parse_args(argv)
     try:
@@ -220,8 +319,12 @@ def main(argv=None):
             old, old_info = snapshot(args.old, args.old_source)
             new, new_info = snapshot(args.new, args.new_source)
             value = compare(load_json(args.annotations), old, new, old_info, new_info, args.candidate_limit)
+            if args.decision:
+                value = replay_decisions(value, new, [load_json(path) for path in args.decision])
             summary = ", ".join(f"{n} {k}" for k, n in sorted(value["summary"].items()))
             print(f"Reviewed {len(value['review'])} · {summary or 'no annotations'}", file=sys.stderr)
+        elif args.command == "decide":
+            value = decision_for(load_json(args.bundle), args.item, args.start, args.reviewer, args.reason)
         else:
             bundle = load_json(args.bundle)
             if not isinstance(bundle, dict) or bundle.get("format") != FORMAT:

@@ -77,6 +77,13 @@ class Anchoring(unittest.TestCase):
             with self.subTest(s=s):
                 self.assertEqual(run("abc","zabc",s)[0]["status"], status)
 
+    def test_unparseable_identifier_isolated_to_one_annotation(self):
+        valid = annotation(pos(0, 1))
+        bad = dict(valid, id="http://[")
+        result = compare([bad, valid], "x", "yx", {"source": OLD}, {"source": NEW}, 12)
+        self.assertEqual([r["status"] for r in result["review"]], ["invalid", "confirmed"])
+        self.assertEqual([a["id"] for a in result["page"]["items"]], [valid["id"]])
+
     def test_ambiguous_origin(self):
         row, updated = run("abc and abc","abc",quote("abc"))
         self.assertEqual((row["status"],updated),("ambiguous-origin",None))

@@ -18,13 +18,38 @@ python3 -B verify.py
 
 The two excerpts reproduce the first two paragraphs of the Nicolay and Hay transcriptions of Abraham Lincoln's Gettysburg Address. The four editorial annotations are original demonstration data. Two attach successfully. The two-word spelling of “battle field” disappears. Another quoted phrase survives, but the quotation marks specified in its original context disappear. That item stays in review. See the actual [review ledger](evidence/gettysburg.json) and [exported annotation page](evidence/confirmed.json).
 
+## Record an editorial decision and reopen it
+
+In the historical example the equality clause still has exactly one occurrence, at code-point interval [153, 178). Its quotation marks changed. A demonstration editor read both opening sentences and decided the existing note about those marks belongs on the surviving clause. The automatic ledger still records the original contextual conflict.
+
+```sh
+python3 -B margin_anchor.py decide comparison.json --item 3 --start 153 \
+  --reviewer 'Demonstration editor' \
+  --reason 'Both copies contain the complete equality clause in the opening sentence. The missing quotation marks are exactly the change this note tracks.' \
+  --out equality-decision.json
+
+python3 -B margin_anchor.py compare examples/nicolay.txt examples/hay.txt examples/annotations.json \
+  --old-source https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html \
+  --new-source https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html \
+  --decision equality-decision.json --out reviewed.json
+
+python3 -B margin_anchor.py export reviewed.json --out reviewed-page.json
+```
+
+Choose an explicit candidate from a `review` or `ambiguous` row. Both `--item` and `--start` are zero-based. To see candidates beyond the displayed limit, rerun the original comparison with a larger `--candidate-limit` and create the receipt from that evidence. A deleted quotation has no candidate. Replaying a decision never creates a substitute for it.
+
+Keep the original snapshots, annotation input and decision files together. Each receipt records the editor's stated name and reason, candidate interval and context, source IRIs, raw source SHA-256 digests, and a content digest of the automatic comparison. Reopening rebuilds the comparison before accepting a receipt, then reads every exported quote and range against the revised text. If the snapshots or annotation evidence change, inspect the new comparison and make a fresh decision. Duplicate decisions for the same item are rejected. Multiple editors may decide different items by supplying `--decision` more than once. The derived page retains input order.
+
+The digest detects accidental edits. Reviewer identity is self-declared; an audit requiring authenticated authors must verify its records separately. The example keeps two automatic confirmations and one explicit editor confirmation. Its lost quotation remains in the ledger. [Saved editorial receipt](evidence/gettysburg-decision.json) · [Reopened review ledger](evidence/gettysburg-adjudicated.json) · [Exported adjudicated page](evidence/adjudicated-page.json)
+
 ## Reading the ledger
 
 | Status | Meaning | Editor's next step |
 | --- | --- | --- |
 | confirmed | Original target verified. A unique literal in both snapshots agrees with its supplied context, or a contextual witness isolates the same occurrence in both. An unchanged snapshot can reuse its verified position. | Inspect the selected span and use the exported page. |
+| editor-confirmed | An editor explicitly chose a verified literal candidate. The row retains its automatic status, evidence, reviewer and reason. | Inspect the decision and export the adjudicated page. |
 | review | One literal survives, but identity evidence is insufficient or conflicts with the supplied context. | Compare the original and candidate excerpts. |
-| ambiguous | Multiple new occurrences compete. | Compare the candidates and choose the intended location in an annotation editor. |
+| ambiguous | Multiple new occurrences compete. | Compare the candidates and record the intended start with `decide`. |
 | lost | The exact old quotation is absent. | Find the revised wording, if any, before attaching anew. |
 | ambiguous-origin | A quote-only target identifies several old locations. | Add an old position or discriminating context and rerun. |
 | invalid / foreign / unsupported | Invalid original selection, different source, or selector semantics outside this profile. | Inspect the reason and original annotation. |
