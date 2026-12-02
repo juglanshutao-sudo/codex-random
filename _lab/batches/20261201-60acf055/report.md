@@ -8,7 +8,7 @@
 
 16 项均已在共同登记分支获得先后顺序。首次十二项见 `85ea44a`，补充四项见 `369d2f4`。跨团队撞题曾涉及 APNG 处置、VCD 驻留、定量时序约束与形式概念格，重选后均已远端回读核对。目录调研初次覆盖 63 个历史作品，整合时从最新 main 的规范元数据重建公共索引。
 
-当前 10/16 项已完成研发与独立复验，其中探索 4/4，需求 4/4。当前有 8 项已回读主分支并取得[交付回执](delivery.json)。完整测试与缺陷复验见[评审](reviews/)，各次被审版本见[回执](receipts/)。
+当前 11/16 项已完成研发与独立复验，其中探索 4/4，需求 4/4。当前有 10 项已回读主分支并取得[交付回执](delivery.json)。完整测试与缺陷复验见[评审](reviews/)，各次被审版本见[回执](receipts/)。
 
 | 槽位 | 项目与源码 | 类别 | 主要操作 | 状态 | 证据 |
 |---|---|---|---|---|---|
@@ -24,10 +24,10 @@
 | P10 | [缝光乐团 · Slit Orchestra](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/slit-orchestra--60acf055--p10/) | A | 听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。 | V3 待复验 | [快照](receipts/V3-P10.json) |
 | P11 | [打烊之前的两张嘴](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/two-mouths-at-closing--60acf055--p11/) | A | 两名读者可读自己的分谱，依靠听得见的提示会合；也可按总谱依次读左栏、右栏或按时间读整场，选择一处预写的节奏变奏。 | V3 待复验 | [快照](receipts/V3-P11.json) |
 | P12 | [灯芯账 · Candle Invoice](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/candle-invoice--60acf055--p12/) | B | 每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。 | V3 待复验 | [快照](receipts/V3-P12.json) |
-| P13 | [Binder Trace · 自由变量去了哪里？](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/binder-trace--60acf055--p13/) | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | 研发通过 | [演示](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/binder-trace--60acf055--p13/evidence/v3-lesson.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/binder-trace--60acf055--p13/REVIEW.md) |
-| P14 | [Shannon Ledger · 布尔模型账本](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/shannon-ledger--60acf055--p14/) | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | 研发通过 | [演示](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/shannon-ledger--60acf055--p14/evidence/replay-v3.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/shannon-ledger--60acf055--p14/REVIEW.md) |
-| P15 | [Lift Pyramid · 可逆整数图像金字塔](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/lift-pyramid--60acf055--p15/) | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | V3 待复验 | [快照](receipts/V3-P15.json) |
-| P16 | [半边验面台 · Hemisphere Topology](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/hemisphere-topology--60acf055--p16/) | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | V1 审查中 | [快照](receipts/V1-P16.json) |
+| P13 | [Binder Trace · 自由变量去了哪里？](https://github.com/juglanshutao-sudo/codex-random/tree/4bca38409033a9485daf5969035acf355958b456/binder-trace--60acf055--p13/) | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | 已合入 main，远端已核对 | [演示](https://github.com/juglanshutao-sudo/codex-random/blob/4bca38409033a9485daf5969035acf355958b456/binder-trace--60acf055--p13/evidence/v3-lesson.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/blob/4bca38409033a9485daf5969035acf355958b456/binder-trace--60acf055--p13/REVIEW.md) |
+| P14 | [Shannon Ledger · 布尔模型账本](https://github.com/juglanshutao-sudo/codex-random/tree/4bca38409033a9485daf5969035acf355958b456/shannon-ledger--60acf055--p14/) | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | 已合入 main，远端已核对 | [演示](https://github.com/juglanshutao-sudo/codex-random/blob/4bca38409033a9485daf5969035acf355958b456/shannon-ledger--60acf055--p14/evidence/replay-v3.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/blob/4bca38409033a9485daf5969035acf355958b456/shannon-ledger--60acf055--p14/REVIEW.md) |
+| P15 | [Lift Pyramid · 可逆整数图像金字塔](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/lift-pyramid--60acf055--p15/) | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | 研发通过 | [演示](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/lift-pyramid--60acf055--p15/evidence/cli-v3.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/blob/lab/20261201-60acf055/lift-pyramid--60acf055--p15/REVIEW.md) |
+| P16 | [半边验面台 · Hemisphere Topology](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/hemisphere-topology--60acf055--p16/) | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | V3 待复验 | [快照](receipts/V3-P16.json) |
 
 ## 复原
 

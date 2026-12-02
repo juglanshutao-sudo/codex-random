@@ -2,7 +2,7 @@
   "title": "Lift Pyramid · 可逆整数图像金字塔",
   "category": "G",
   "mechanism": "整样本镜像延拓下的可逆整数 5/3 预测与更新，逐层行列分解、精确重建和子带编辑。",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "batch_id": "20261201-60acf055",
   "slot": "P15",
   "project_id": "20261201-60acf055-P15",
@@ -10,5 +10,7 @@
   "version": "V3",
   "entry": "lift.py",
   "demo": "evidence/cli-v3.txt",
-  "review": "../_lab/batches/20261201-60acf055/reviews/P15-system.md"
+  "review": "REVIEW.md",
+  "core_mechanism": "整样本镜像延拓下的可逆整数 5/3 预测与更新，逐层行列分解、精确重建和子带编辑。",
+  "verified_source_commit": "5fb5317a034b34b5f6238ad347a3189a9234e323"
 }
