@@ -73,7 +73,7 @@ def inventory(data):
         end = cursor + s["size"]
         s["byte_range"] = [cursor, end]
         s["loop_range"] = None
-        if s["size"] and data[cursor:cursor + 5] == b"ADPCM":
+        if s["size"] >= 5 and data[cursor:cursor + 5] == b"ADPCM":
             raise FormatError(f"slot {s['slot']} has an ADPCM marker; raw PCM ranges unavailable")
         if s["loop_size"] > 2:
             lo = cursor + s["loop_start"]
@@ -119,10 +119,26 @@ def render(report):
     return "\n".join(lines)
 
 
+def inspect_slot(data, report, slot):
+    occurrences = []
+    for pattern in report["patterns"]:
+        start = pattern["byte_range"][0]
+        for cell in range(256):
+            offset = start + 4 * cell
+            a, b, c, d = data[offset:offset + 4]
+            if ((a & 0xf0) | (c >> 4)) == slot:
+                occurrences.append(dict(pattern=pattern["pattern"], row=cell // 4, channel=cell % 4 + 1,
+                                        orders=pattern["orders"], byte_offset=offset, raw=data[offset:offset+4].hex(),
+                                        period=((a & 15) << 8) | b, effect=c & 15, argument=d))
+    return dict(sha256=report["sha256"], instrument=report["samples"][slot-1], occurrences=occurrences)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("module", type=Path)
     parser.add_argument("--json", action="store_true", help="export all 31 slots as machine-readable JSON")
+    parser.add_argument("--slot", type=int, choices=range(1, 32), metavar="1..31",
+                        help="write JSON evidence for each cell explicitly naming this instrument")
     args = parser.parse_args()
     try:
         with args.module.open("rb") as source:
@@ -130,7 +146,10 @@ def main():
         if len(data) > MAX_SIZE:
             raise FormatError("file exceeds maximum supported raw MOD geometry")
         report = inventory(data)
-        print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
+        if args.slot is not None:
+            print(json.dumps(inspect_slot(data, report, args.slot), ensure_ascii=False, indent=2))
+        else:
+            print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
     except (OSError, FormatError) as error:
         print(f"paula-map: {error}", file=sys.stderr)
         return 2

@@ -40,3 +40,5 @@ python3 paula_map.py /tmp/nebulos.mod | diff - evidence/nebulos.txt
 ```
 
 实测环境 Python 3.12.14、FFmpeg 7.1.5/libopenmpt。ffprobe 识别总时长 820.26 秒，ffplay 在 SDL 虚拟音频设备播放前 2 秒，此项验证解码与播放链路，未作主观听感判断。开发使用 Python、struct、unittest、sha256sum 和 FFmpeg。[阶段与复核记录](STAGES.md)
+
+运行 `python3 paula_map.py examples/openmpt-loader.mod --slot 1`，可逐格追溯一次显式乐器引用的字节地址、原始四字节、图样、行、通道及关联次序。档案中重用同一图样时，一条物理记录会关联多个次序位置。[1 号槽的完整清册](evidence/slot1.json)

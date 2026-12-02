@@ -15,3 +15,4 @@ head -c 1060 examples/openmpt-loader.mod > "$work/cut.mod"
 if python3 paula_map.py "$work/cut.mod" > "$work/stdout" 2> "$work/stderr"; then exit 1; else test "$?" = 2; fi
 test ! -s "$work/stdout"
 printf '%s\n' 'CLI report, reopened JSON and malformed-file status verified.'
+python3 paula_map.py examples/openmpt-loader.mod --slot 1 | diff -u evidence/slot1.json -

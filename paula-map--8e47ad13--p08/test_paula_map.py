@@ -1,6 +1,7 @@
 from pathlib import Path
 import unittest
-from paula_map import inventory, FormatError
+from paula_map import inventory, inspect_slot, FormatError
+from struct import pack_into
 
 FIXTURE = Path(__file__).parent / "examples/openmpt-loader.mod"
 
@@ -36,6 +37,20 @@ class CatalogTests(unittest.TestCase):
         r = inventory(self.raw)
         self.assertIsNone(r["samples"][0]["loop_range"])
         self.assertIn({"slot": 1, "issue": "loop-outside-sample"}, r["findings"])
+
+    def test_magic_cannot_span_two_distinct_samples(self):
+        module = bytearray(1084 + 1024)
+        module[1080:1084] = b"M.K."
+        module[950] = 2
+        for slot, words in enumerate((1, 2)):
+            pack_into(">HBBHH", module, 42 + 30*slot, words, 0, 64, 0, 1)
+        module[1084:1092] = bytes.fromhex("01ac1000 00002000")
+        module.extend(b"ADPCMX")
+        r = inventory(module)
+        self.assertEqual(r["samples"][0]["byte_range"], [2108, 2110])
+        spot = inspect_slot(module, r, 1)["occurrences"][0]
+        self.assertEqual((spot["raw"], spot["orders"], spot["period"]), ("01ac1000", [0,1], 428))
+        self.assertEqual(inspect_slot(module, r, 2)["occurrences"][0]["channel"], 2)
 
     def test_no_loop_sentinel(self):
         self.raw[48:50] = b'\x00\x01'
