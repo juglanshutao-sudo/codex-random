@@ -11,3 +11,7 @@ Goal: train, hold out honest test data, read an external file, review a saved pr
 Run `python -m unittest -v` and `python evidence/workflow.py` from the product root. Four tests passed covering train-only fitting, disjoint pools, independent quantile checks for the 36 held-out sets, reordered columns, failed batch rollback, reimport, revisions, exports and file collision. Seven separate command invocations exercised actual persistence. On the reported split 33/36 sets covered; the 3 misses all belonged to class_2. Human workflow on row 162 retained the empty set after the final class_2 decision. [Test log](test-v1.txt) · [Report](holdout.json) · [Reopen/export transcript](review-replay.json)
 
 Bounds: Wine has anonymous target classes and a single small region. Review names are self-reported. External format is restricted to a single measurement schema, and range checks only inspect one feature at a time. Classroom review decisions in the replay are scripted demonstrations.
+
+## V2 · 来源与交付边界
+
+独立评审确认原始流程与秩统计无误，发现新写的软件没有自己的许可说明。现增加源码 MIT 文本，同时把训练数据 CC BY 4.0、DOI 和导入资料来源分别带入导出收据。三项来源分开，使导出的证据文件也能保留署名上下文。原模型及预测未重写。

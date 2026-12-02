@@ -182,6 +182,10 @@ def run(args):
         if args.cmd == "show":
             return present({"batch": batch, "samples": samples})
         document = {"format": "cultivar-desk/export-1", "batch": batch, "model": model,
+                    "provenance": {"software_license": "MIT", "dataset": model["data"],
+                                   "dataset_doi": model["dataset_doi"],
+                                   "dataset_license": "https://creativecommons.org/licenses/by/4.0/",
+                                   "measurement_source": batch["source"]},
                     "held_out_evaluation": report, "samples": samples}
         atomic_new(args.out, lambda p: p.write_text(present(document) + "\n", encoding="utf-8"))
         return f"Exported {len(samples)} samples to {args.out}"

@@ -54,7 +54,7 @@ python cultivar.py export desk.sqlite "$batch" reviewed.json
 
 ## 来源、许可与复现
 
-Aeberhard, S. 与 Forina, M. (1992), Wine，UCI Machine Learning Repository，DOI 10.24432/C5PC7J，CC BY 4.0。使用 scikit-learn 随包提供的 178 行、13 列数据。CSV 示例取自该数据的第 15、84、162 行，增加示例 ID 并去掉类别；同一默认测试集中的演示样品不能当作新独立验证数据。数据数值、对应特征名与标签一同计算摘要。库代码按各上游许可证分发（NumPy、SciPy、scikit-learn 为 BSD 许可）；本项目源代码为 P15 作者原创。[UCI 数据页及署名](https://archive.ics.uci.edu/dataset/109/wine) · [数据许可](https://creativecommons.org/licenses/by/4.0/) · [scikit-learn 数据入口](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html)
+Aeberhard, S. 与 Forina, M. (1992), Wine，UCI Machine Learning Repository，DOI 10.24432/C5PC7J，CC BY 4.0。使用 scikit-learn 随包提供的 178 行、13 列数据。CSV 示例取自该数据的第 15、84、162 行，增加示例 ID 并去掉类别；同一默认测试集中的演示样品不能当作新独立验证数据。数据数值、对应特征名与标签一同计算摘要。库代码按各上游许可证分发（NumPy、SciPy、scikit-learn 为 BSD 许可）；本项目的原创建模、CLI 和文档采用 [MIT](LICENSE)；分发的教学测量样例仍按所列 UCI 数据许可。导出的 JSON 分别记录软件许可、训练数据读本、DOI 及收件来源。[UCI 数据页及署名](https://archive.ics.uci.edu/dataset/109/wine) · [数据许可](https://creativecommons.org/licenses/by/4.0/) · [scikit-learn 数据入口](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html)
 
 ```sh
 python evidence/probe.py
