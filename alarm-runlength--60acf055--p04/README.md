@@ -15,6 +15,12 @@ python -B alarm.py trace examples/shift.json 010110110111 --cusum 6 --run 3
 
 复制并编辑 [shift.json](examples/shift.json) 即可设置正常率、变化率、班长、起始件、持续件数、加减分和候选阈值。`focus` 指定想逐件检查的一个网格点。比例可用十进制字符串或分数，如 `"1/10"`。`--fractions` 将 CSV 中的有理数保存为分数，默认输出 16 位有效数字。输入文件只读，结果目录已存在时命令以退出码 2 告知原因。
 
+长班次也可复制精确端点。例如 [900 件示例](examples/long-shift.json) 中，缺陷率为十万分之一，首次缺陷即报警。其误报为 1−(99999/100000)⁹⁰⁰，最简分母有 4501 位。运行以下回归会先保存默认结果，再把导出的精确下界写回 JSON，以分数模式核对阈值和第 900 件的存活概率。[往返记录](evidence/v4-roundtrip.txt)
+
+```sh
+python -B -m unittest discover -s validation -p test_alarm.py -k long -v
+```
+
 ## 先看两条预先指定的预测
 
 两图统一使用 5% 全班误报上限，阈值仅用全正常班次选择。CUSUM 触发线为 6 分，实际误报 4.7617%；连续缺陷触发线为 3 件，实际误报 3.3819%。下面的检出率以第 11 件到来前仍在监视的班次为分母。

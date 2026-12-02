@@ -103,6 +103,36 @@ class AlarmTests(unittest.TestCase):
             _, risk, selected, above = prepare(d)
             self.assertEqual(stable_interval(risk, selected, above)[1:], (F(1), True))
 
+    def test_long_finite_horizon_exact_boundary_roundtrip(self):
+        from alarm import probability
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            config = json.loads((ROOT / "examples" / "long-shift.json").read_text())
+            path = root / "case.json"
+            path.write_text(json.dumps(config))
+            cmd = [sys.executable, "-B", str(ROOT/"alarm.py"), "study", str(path)]
+            for directory, extra_args in (("decimal", []), ("copied", ["--fractions"])):
+                dest = root / directory
+                res = subprocess.run([*cmd, "--out", str(dest), *extra_args],
+                                     capture_output=True, text=True)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                interval = json.loads((dest / "budget-interval.json").read_text())
+                lo = interval["lower"]
+                self.assertEqual(len(lo.split("/")[1]), 4501)
+                self.assertIn(lo, res.stdout)
+                expected = 1 - F(99999, 100000)**900
+                self.assertTrue(probability(lo, "budget") == expected)
+                with (dest / "calibration.csv").open() as f:
+                    selected = list(csv.DictReader(f))
+                self.assertEqual([r["threshold"] for r in selected], ["1", "1"])
+                if extra_args:
+                    self.assertTrue(all(r["null_fa"] == lo for r in selected))
+                    with (dest / "timeline.csv").open() as f:
+                        last = next(r for r in csv.DictReader(f) if r["t"] == "900")
+                    self.assertTrue(probability(last["alive_after"], "survival") == 1-expected)
+                config["budget"] = lo
+                path.write_text(json.dumps(config))
+
     def test_pareto_same_cost_ties_and_undefined(self):
         rows = [dict(null_fa=f, conditional=c)
                 for f, c in ((0, 0), (1, 0), (1, 2), (1, 2), (2, 1), (3, None))]

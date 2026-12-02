@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -23,7 +24,15 @@ def probability(x, label):
     try:
         if type(x) not in (int, str, Decimal):
             raise ValueError
-        p = Fraction(x)
+        if isinstance(x, str) and "/" in x:
+            # Decimal converts exact integer strings without changing the interpreter's
+            # process-wide int/string digit limit. Reject fractional ratio components.
+            ratio = re.fullmatch(r"([+-]?\d(?:_?\d)*)\s*/\s*(\d(?:_?\d)*)", x.strip())
+            if ratio is None:
+                raise ValueError
+            p = Fraction(int(Decimal(ratio[1])), int(Decimal(ratio[2])))
+        else:
+            p = Fraction(x)
         if not 0 <= p <= 1:
             raise ValueError
         return p
@@ -179,10 +188,18 @@ def order(c, r):
     return "cusum" if c > r else "run"
 
 
+def exact_text(x):
+    # Decimal(int) is exact regardless of the active decimal context precision.
+    numerator = str(Decimal(x.numerator))
+    if x.denominator == 1:
+        return numerator
+    return numerator + "/" + str(Decimal(x.denominator))
+
+
 def display(x, exact=False):
     if isinstance(x, Fraction):
         if exact:
-            return str(x)
+            return exact_text(x)
         with localcontext() as ctx:
             ctx.prec = 16
             return str(Decimal(x.numerator) / Decimal(x.denominator))
@@ -253,8 +270,8 @@ def study(d, path, dest, exact):
     calibration = calibrate(d, risk, selected, above)
     candidates, grid, timeline = scan(d, null, risk, selected)
     lower, upper, closed_upper = stable_interval(risk, selected, above)
-    bounds = {"lower": str(lower), "lower_inclusive": True,
-              "upper": str(upper), "upper_inclusive": closed_upper}
+    bounds = {"lower": exact_text(lower), "lower_inclusive": True,
+              "upper": exact_text(upper), "upper_inclusive": closed_upper}
     bracket = "]" if closed_upper else ")"
     if dest is not None:
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -275,7 +292,7 @@ def study(d, path, dest, exact):
               f"next more sensitive risk {display(row['above_null_fa']) or 'none'}")
     if not exact:
         print(f"Approximate budget interval: [{display(lower)}, {display(upper)}{bracket}.")
-    print(f"Exact budget interval (copy endpoints as strings): [{lower}, {upper}{bracket}.")
+    print(f"Exact budget interval (copy endpoints as strings): [{bounds['lower']}, {bounds['upper']}{bracket}.")
     focus = next(x for x in grid if (x["p"], x["length"]) == d.focus)
     print(f"Focus p={display(focus['p'])}, length={focus['length']}; conditional detection:")
     print(f"  cusum {display(focus['cusum'])}, run {display(focus['run'])}, higher {focus['higher']}")

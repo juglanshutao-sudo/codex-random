@@ -5,7 +5,7 @@
   "batch_id": "20261201-60acf055",
   "slot": "P04",
   "owner": "/root/p04",
-  "version": "V3",
+  "version": "V4",
   "status": "in_review",
   "mechanism": "对二元观测的整数反射 CUSUM 与连续缺陷规则做吸收状态的有理数传播，按有限时正常误报上限选阈值并评估暂态脉冲。",
   "demo": "python -B alarm.py study examples/shift.json",
@@ -21,8 +21,10 @@
     "evidence/sensitivity/policies.csv",
     "evidence/sensitivity/comparison.csv",
     "evidence/sensitivity/outcomes.csv",
-    "evidence/replay-check.txt"
+    "evidence/replay-check.txt",
+    "evidence/v4-roundtrip.txt",
+    "evidence/v4-tests.txt"
   ],
-  "review": "三份 V1 独立意见已落实，V3 待独立复验。",
+  "review": "P04-R2 已修正并由作者回测，V4 待独立复验。",
   "sensitivity_entrypoint": "sensitivity.py"
 }
