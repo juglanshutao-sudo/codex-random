@@ -1,0 +1,16 @@
+digraph matrix {
+  rankdir=BT;
+  node [shape=box];
+  labelloc="t";
+  label="Earlier below · retained sequence";
+  "T1-070" [label="T1-070 = T1-071"];
+  "T1-081" [label="T1-081"];
+  "T1-082" [label="T1-082"];
+  "T1-090" [label="T1-090"];
+  "T3-001" [label="T3-001"];
+  "T4-025" [label="T4-025"];
+  "T1-081" -> "T1-070";
+  "T1-082" -> "T1-070";
+  "T1-090" -> "T1-081";
+  "T1-090" -> "T1-082";
+}
