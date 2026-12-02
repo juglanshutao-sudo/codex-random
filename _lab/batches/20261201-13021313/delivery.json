@@ -57,16 +57,17 @@
       "title": "同刻排队实验",
       "category": "G",
       "owner": "/root/p04",
-      "status": "V1 已冻结并保存到批次分支，独立评审中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": true,
       "reviews": [
+        "reviews/final.md",
         "reviews/literature.md",
         "reviews/method.md",
         "reviews/repro-root.md"
       ],
-      "tested_commit": null,
-      "source_commit": "671658b2a3f8ccecb87b3aa99ca677d77507b6a3",
-      "evidence": "evidence/full/results.md"
+      "tested_commit": "e92c0eba53051722d9f3edfded68fc2830302f75",
+      "source_commit": "e92c0eba53051722d9f3edfded68fc2830302f75",
+      "evidence": "evidence/current/transitions.md"
     },
     "P05": {
       "directory": "dwc-link--13021313--p05",

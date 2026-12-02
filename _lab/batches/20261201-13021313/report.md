@@ -7,7 +7,7 @@
 | P01 | [细梁锁定实验](../../../shearlock--13021313--p01/README.md) | F | 双节点 Timoshenko 梁的完全 vs 选择性减缩积分，以解析剪切与弯曲挠度和离散刚度作对照 | 研发与独立复验通过，等待主分支整合 · [证据](../../../shearlock--13021313--p01/results/graded.csv) |
 | P02 | [倒排表的交叉点](../../../posting-run--13021313--p02/README.md) | G | 比较同页目录的位图游程包与 delta-ULEB128 postings，测量全部序列化字节与查询检查量 | 研发与独立复验通过，等待主分支整合 · [证据](../../../posting-run--13021313--p02/evidence/sensitivity.txt) |
 | P03 | [变点后的预测带](../../../shockband--13021313--p03/README.md) | F | 因果滚动残差分位数与固定 split conformal 区间在异方差冲击时比较覆盖、宽度及区间分数 | 研发与独立复验通过，等待主分支整合 · [证据](../../../shockband--13021313--p03/recovery.md) |
-| P04 | [同刻排队实验](../../../tickwheel--13021313--p04/README.md) | G | 固定或自适应循环日历桶与堆稳定调度，记录扫描、重分桶、时间和出队等价性 | V1 已冻结并保存到批次分支，独立评审中 · [证据](../../../tickwheel--13021313--p04/evidence/full/results.md) |
+| P04 | [同刻排队实验](../../../tickwheel--13021313--p04/README.md) | G | 固定或自适应循环日历桶与堆稳定调度，记录扫描、重分桶、时间和出队等价性 | 研发与独立复验通过，等待主分支整合 · [证据](../../../tickwheel--13021313--p04/evidence/current/transitions.md) |
 | P05 | [标本附表对账](../../../dwc-link--13021313--p05/README.md) | C | 依 meta.xml 声明解码 core 和 extension 记录，显式处理核心 ID 重复、扩展外键缺失与字段来源 | 已交付主分支并核对远端 · [证据](../../../dwc-link--13021313--p05/evidence/estuary-handoff.json) |
 | P06 | [爬升账本](../../../ridgeledger--13021313--p06/README.md) | C | 分轨段累计，比较逐点与有阈值迟滞的爬升，输出逐段转折证据，隔离高程缺失与不同轨段 | 已交付主分支并核对远端 · [证据](../../../ridgeledger--13021313--p06/evidence/puhoi-sensitivity.csv) |
 | P07 | [灯光走谱](../../../cuefade--13021313--p07/README.md) | D | 编译稀疏 cue 对通道的继承、淡入淡出与瞬跳，生成定时 DMX 值及逐通道可溯源走谱 | V1 已冻结，独立评审与修正中 · [证据](../../../cuefade--13021313--p07/README.md) |
