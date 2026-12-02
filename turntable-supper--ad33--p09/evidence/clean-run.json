@@ -1,0 +1,71 @@
+[
+  {
+    "command": [
+      "solve",
+      "ferry"
+    ],
+    "exit": 0,
+    "last_line": "全桌达标"
+  },
+  {
+    "command": [
+      "replay",
+      "river",
+      "copy/replays/river-win.json"
+    ],
+    "exit": 0,
+    "last_line": "全桌达标"
+  },
+  {
+    "command": [
+      "solve",
+      "ferry",
+      "--after",
+      "copy/replays/ferry-fourth-turn.json"
+    ],
+    "exit": 1,
+    "last_line": "从当前局面无法全桌达标。"
+  },
+  {
+    "command": [
+      "solve",
+      "ferry",
+      "--nodes",
+      "1"
+    ],
+    "exit": 3,
+    "last_line": "已检查 1 个节点，尚未得出结论"
+  },
+  {
+    "command": [
+      "replay",
+      "ferry",
+      "copy/replays/river-win.json"
+    ],
+    "exit": 2,
+    "last_line": "无法开席。 局谱菜单指纹不符"
+  },
+  {
+    "command": [
+      "play",
+      "river",
+      "--save",
+      "mid.json"
+    ],
+    "exit": 0,
+    "last_line": "碗底账　外婆〔藕〕　阿岑〔〕　小禾〔〕　舅舅〔芋〕　阿满〔〕　阿桥〔〕"
+  },
+  {
+    "command": [
+      "play",
+      "river",
+      "--after",
+      "mid.json"
+    ],
+    "exit": 0,
+    "last_line": "碗底账　外婆〔藕〕　阿岑〔鱼〕　小禾〔〕　舅舅〔芋〕　阿满〔菇〕　阿桥〔〕"
+  },
+  {
+    "test_game": "OK"
+  }
+]
