@@ -1,0 +1,28 @@
+test_intercept_and_strain_failures (test_bragg.MechanismTests.test_intercept_and_strain_failures) ... ok
+test_repeated_angles (test_bragg.MechanismTests.test_repeated_angles) ... ok
+test_single_peak (test_bragg.MechanismTests.test_single_peak) ... ok
+test_two_peaks_in_radians (test_bragg.MechanismTests.test_two_peaks_in_radians) ... ok
+test_zero_corrected_width (test_bragg.MechanismTests.test_zero_corrected_width) ... ok
+test_bias_pole_bracketing (test_diagnose.DiagnosticTests.test_bias_pole_bracketing) ... ok
+test_empty_common_set_does_not_impute_errors (test_diagnose.DiagnosticTests.test_empty_common_set_does_not_impute_errors) ... ok
+test_one_unresolvable_metric_prevents_ratio_claim (test_diagnose.DiagnosticTests.test_one_unresolvable_metric_prevents_ratio_claim) ... ok
+test_only_used_inputs_invalidate_method (test_diagnose.DiagnosticTests.test_only_used_inputs_invalidate_method) ... ok
+test_review_edges (test_diagnose.DiagnosticTests.test_review_edges) ... ok
+test_config_rejects_negative_noise_and_nonfinite_input (test_study.StudyTests.test_config_rejects_negative_noise_and_nonfinite_input) ... ok
+test_decision_boundaries (test_study.StudyTests.test_decision_boundaries) ... ok
+test_noiseless_limits (test_study.StudyTests.test_noiseless_limits) ... ok
+test_raw_width_pairing_and_standard_bias (test_study.StudyTests.test_raw_width_pairing_and_standard_bias) ... ok
+test_streaming_study_can_be_replayed (test_study.StudyTests.test_streaming_study_can_be_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.016s
+
+OK
+byte comparison OK  evidence/study/config.json
+byte comparison OK  evidence/study/decisions.csv
+byte comparison OK  evidence/study/draws.csv
+byte comparison OK  evidence/study/first_failure_peaks.csv
+byte comparison OK  evidence/study/summary.csv
+byte comparison OK  evidence/study/trials.csv.gz
+byte comparison OK  evidence/diagnosis/common-valid.csv
+byte comparison OK  evidence/diagnosis/critical-offsets.csv

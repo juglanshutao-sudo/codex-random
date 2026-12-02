@@ -67,7 +67,10 @@ def assess(narrow, wide):
     if any(row[key] is None for row in (narrow, wide) for key in targets):
         return 'no_valid_pair'
     # A positive reduction requires a strictly positive reference error.
-    if (all(narrow[k] > 0 and wide[k] <= 0.8 * narrow[k] for k in targets) and
+    floors = {'d_med_nm': 1e-9, 'e_med_ue': 1e-6}
+    if all(max(narrow[k], wide[k]) <= floors[k] for k in targets):
+        return 'at_numerical_floor'
+    if (all(narrow[k] > floors[k] and wide[k] <= 0.8 * narrow[k] for k in targets) and
             wide['invalid_fraction'] <= narrow['invalid_fraction'] + 0.02 + 1e-15):
         return 'supported'
     return 'not_supported'

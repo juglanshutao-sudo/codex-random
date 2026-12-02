@@ -79,4 +79,6 @@ def compare(rows, cfg):
         corrected = Fit('nonpositive_observation')
     if min(observed[0], standard[0]) <= 0:
         single = Fit('nonpositive_observation')
-    return {'corrected': corrected, 'uncorrected': fit(angles, observed, k_lambda), 'single': single}
+    uncorrected = (Fit('nonpositive_observation') if any(v <= 0 for v in observed)
+                   else fit(angles, observed, k_lambda))
+    return {'corrected': corrected, 'uncorrected': uncorrected, 'single': single}
