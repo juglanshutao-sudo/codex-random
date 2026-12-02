@@ -13,3 +13,26 @@
 | P08 | cba65ac | python3 -B -m unittest -q，12 项通过，覆盖同优先级边界及官方优先级表。 |
 
 共同的 Linux / CPython 环境和启动条件见 start.md。最终复验单独绑定修订后的代码版。
+
+## 定版逐项复跑
+
+从各自已提交的定版源码分别解包，再由主智能体通过项目公开的测试入口执行。14 个 Python 项目共通过 210 项单元测试，跳过 0 项。两个 Node 项目均完成自己的路线与存档检查。独立评审另行复核实际文件、浏览器页面、实验数据、干预样例和回归问题。
+
+| 槽位 | 定版 | 复现命令 | 结果 |
+|---|---|---|---|
+| P01 | `74cdc0425f` | `python -B -m unittest discover -s tests -q` | 16 项通过 |
+| P02 | `a1759b8ef3` | `python3 -B -m unittest discover -s tests -q` | 10 项通过 |
+| P03 | `107343ab14` | `python3 -B -m unittest -q` | 21 项通过 |
+| P04 | `74cdc0425f` | `python3 -B -m unittest discover -s tests -q` | 16 项通过 |
+| P05 | `5063aac6d3` | `python3 -B -m unittest -q` | 17 项通过 |
+| P06 | `5063aac6d3` | `python3 -B -m unittest -q` | 14 项通过 |
+| P07 | `5063aac6d3` | `python3 -B -m unittest -q` | 8 项通过 |
+| P08 | `5063aac6d3` | `python3 -B -m unittest -q` | 14 项通过 |
+| P09 | `fdb75151ff` | `node tests/game.cjs` | 两名替角、六种场景和同提示本换角重演均通过 |
+| P10 | `3661efbbc1` | `python3 -B -m unittest -q` | 10 项通过 |
+| P11 | `a91f127e88` | `python3 -B -m unittest discover -s tests -q` | 20 项通过 |
+| P12 | `ccdc06c520` | `node src/test-engine.js` | 48 条路线往返、存档与对读均通过 |
+| P13 | `ccdc06c520` | `python3 -B -m unittest -q` | 25 项通过 |
+| P14 | `ccdc06c520` | `python3 -B -m unittest -q` | 14 项通过 |
+| P15 | `22c1f5187d` | `python3 -B -m unittest discover -s tests -q` | 10 项通过 |
+| P16 | `ae4e06cddb` | `python3 -B -m unittest -q` | 15 项通过 |

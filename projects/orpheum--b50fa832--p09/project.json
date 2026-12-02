@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/orpheum--b50fa832--p09",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": false,
   "review": "reviews/",
   "version": "V3",
@@ -54,5 +54,12 @@
       "url": "https://www.uaf.edu/theatrefilm/stage-managers-handbook.php",
       "observed": "实际提示包括待命与执行，密集提示可以合并，并须落在具体台词、动作或节拍；为成组 GO 的规则提供依据。"
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  },
+  "audience_validation": "真人试玩未进行，五人理解度目标没有实测结果。"
 }

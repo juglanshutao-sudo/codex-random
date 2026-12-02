@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/revisit-carry--b50fa832--p11",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": false,
   "review": "reviews/",
   "version": "V3",
@@ -63,5 +63,11 @@
       "url": "https://warcio.readthedocs.io/en/latest/",
       "compare": "提供流式读写与按偏移提取单条记录；导出要对多份文件的目标记录求闭包并记录入选理由。"
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
 }
