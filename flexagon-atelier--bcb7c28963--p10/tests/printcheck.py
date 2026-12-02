@@ -53,3 +53,28 @@ for face,slots in expect.items():
     assert all(abs(t[0]-tris[0][0])<1e-5 for t in tris),face
     assert all(abs(t[2]-tris[(i+1)%6][1])<1e-5 for i,t in enumerate(tris)),face
 print('A4 physical dimensions, two aligned print rows, 18 unique proof labels, unmirrored motifs, all 18 printed apexes and 18 perimeter joins verified.')
+# The exported intermediate diagrams must match independently projected leaves.
+for stage,hinges,next_joint in [(1,[3],6),(2,[3,6],9)]:
+    panel=svg.find(f'.//s:svg[@data-stage="{stage}"]',ns)
+    triangles=[]
+    for n in range(1,11):
+        triangles.append([project((k*20,0 if k%2 else H),n,hinges,False) for k in range(n-1,n+2)])
+    pts=sum(triangles,[])
+    left,right=min(p.real for p in pts),max(p.real for p in pts)
+    top,bottom=min(p.imag for p in pts),max(p.imag for p in pts)
+    scale=min(108/(right-left),62/(bottom-top))
+    def to_frame(z):
+        return 60+35j+(z-complex((left+right)/2,(top+bottom)/2))*scale
+    for n in range(1,11):
+        printed=panel.find(f's:g[@data-leaf="{n}"]/s:polygon',ns).get('points')
+        xy=[complex(*map(float,p.split(','))) for p in printed.split()]
+        assert all(abs(z-to_frame(w))<1.e-5 for z,w in zip(xy,triangles[n-1]))
+    if stage==2:
+        order=[int(g.get('data-leaf')) for g in panel.findall('s:g',ns)]
+        assert order.index(9)<order.index(1) and order.index(6)<order.index(7)
+    mark=panel.find(f's:path[@data-hinge="{next_joint}"]',ns).get('d')
+    marker=[complex(*map(float,p.split(','))) for p in mark[1:].split('L')]
+    assert all(abs(z-to_frame(w))<1e-5 for z,w in zip(marker,triangles[next_joint-1][1:]))
+assert svg.find('.//s:path[@id="gauge-x"]',ns).get('d')=='M247 190 V187 H287 V190'
+assert svg.find('.//s:path[@id="gauge-y"]',ns).get('d')=='M244 147 H247 V187 H244'
+print('Independent checks: 20 intermediate leaf projections, prescribed layer order, two marked hinge lines and both 40 mm axes verified.')

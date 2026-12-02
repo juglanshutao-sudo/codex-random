@@ -59,10 +59,15 @@ const FlexModel = (() => {
     const state=fold([phase,phase+3,phase+6]);
     const visible=faces[top].map(v=>v.leaf);
     const e=faces[top][0], underside=state.faceUp[e.leaf-1]!==e.side;
+    // The next pinch closes the three hinges shared by pairs on the old back.
+    // Mark their outer endpoints in the current view, including a flipped view.
+    const rimHinges=[back+1, back+4, back+7].map(j=>state.leaves[j-1].slice(1));
     return read(state,visible,underside).map(v=>{
       const item=entry(v.leaf,v.side);
       // Local art vertex (center, left rim, right rim) to displayed vertex.
-      return {...item,order:item.vertices.map(i=>v.vertices.indexOf(i))};
+      const corner=state.leaves[v.leaf-1][v.vertices[1]];
+      const pinch=rimHinges.some(edge=>edge.some(p=>close(p,corner)));
+      return {...item,order:item.vertices.map(i=>v.vertices.indexOf(i)),pinch};
     });
   }
   return {H,raw,fold,faces,entry,exposed};

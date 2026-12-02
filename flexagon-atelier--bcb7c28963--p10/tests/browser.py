@@ -20,7 +20,9 @@ with sync_playwright() as pw:
     page.goto(url)
     page.locator('#artboard [data-slot]').first.wait_for()
     page.screenshot(path=out/'desktop.png',full_page=True)
-    before=page.locator('#artboard').inner_html()
+    assert page.locator('#artboard text').text_content()=='A1'
+    assert page.locator('.swatches small').all_text_contents()==['朱砂','苔绿','紫陶','海蓝','墨金','莓红']
+    assert page.locator('#foldSteps button').count()==4
     page.locator('[data-face="1"]').click()
     page.locator('[data-slot="4"]').focus()
     page.keyboard.press('Enter')
@@ -62,7 +64,26 @@ with sync_playwright() as pw:
         page.locator('#pinch').click()
     assert seen==['FACE A','FACE C','FACE B','FACE A']
     page.locator('#flip').click()
+    assert page.locator('#artboard [data-pinch-corner]').count()==3
     page.screenshot(path=out/'flex.png',full_page=True)
+    page.locator('#assembly summary').click()
+    for stage in range(4):
+        page.locator(f'[data-step="{stage}"]').click()
+        assert page.locator('#foldDrawing [data-leaf]').count()==10
+        if stage<3:assert page.locator('#foldDrawing [data-hinge]').get_attribute('data-hinge')==str(3*(stage+1))
+        else:assert '1、10、9' in page.locator('#foldCaption').inner_text()
+    page.locator('[data-step="2"]').click()
+    probes=[]
+    for x,y,msg in [('40','40','可按图剪裁'),('38','38','105.3%'),('40','38','两轴差'),('0','40','大于 0'),('40','','等待')]:
+        page.locator('#measureX').fill(x)
+        page.locator('#measureY').fill(y)
+        result=page.locator('#measurement').inner_text()
+        assert msg in result
+        probes.append({'x_mm':x,'y_mm':y,'result':result})
+    (out/'calibration-cases.json').write_text(json.dumps(probes,ensure_ascii=False,indent=2))
+    page.locator('#measureX').fill('38')
+    page.locator('#measureY').fill('38')
+    page.locator('#assembly').screenshot(path=out/'assembly.png')
     phone=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
     phone.goto(url)
     phone.locator('#artboard [data-slot]').first.wait_for()
@@ -75,6 +96,8 @@ with sync_playwright() as pw:
     assert sheet.locator('svg').first.get_attribute('width')=='297mm'
     assert sheet.locator('svg').first.get_attribute('height')=='210mm'
     assert sheet.get_by_text('GLUE',exact=True).count()==2
+    for stage in [1,2]:
+        assert sheet.locator(f'svg[data-stage="{stage}"] [data-leaf]').count()==10
     sheet.screenshot(path=out/'print-preview.png')
     sheet.pdf(path=out/'print-A4.pdf',width='297mm',height='210mm',margin={k:'0' for k in ('top','bottom','left','right')},print_background=True)
     assert not errors,errors
