@@ -55,3 +55,7 @@ On initial desktop inspection, uppercase styling made the shelf labels α/β app
 All 40 leaf-side passages, witnesses, endings, case data, source code and generated screenshots are original to this project, released with the [MIT license](LICENSE). Font shapes are supplied by the user's local browser fonts. The optional test driver uses [Playwright (Apache-2.0)](https://github.com/microsoft/playwright-python/blob/main/LICENSE) and a local Chromium installation with its [distributed licenses](https://www.chromium.org/chromium-projects/). No package install is needed to play.
 
 V3 comparison opportunity: when a citation pair permits both witnesses, the interface currently explains the ambiguity. Exposing one actual competing assembly, together with its surviving physical and literary evidence, would let readers examine exactly how the alternative remains possible.
+
+## V2 · 读屏对话框名称
+
+Independent review of the frozen game found that Field guide and Casebook opened unnamed dialogs in Chromium’s accessibility tree. Every dialog now takes its accessible name from its visible heading. The browser test locates the guide by “Working with a gathering” and the casebook by “Your casebook”, including after importing a saved file. The original game only labeled the controls that opened these dialogs.
