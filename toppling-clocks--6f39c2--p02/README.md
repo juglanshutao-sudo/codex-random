@@ -72,3 +72,11 @@ python3 -c 'import gzip,json; print(json.dumps(json.load(gzip.open("evidence/stu
 - Ivashkevich、Ktitarev 和 Priezzhev 研究开放边界发起雪崩的分波性质。这提示需要明确界定“持续多久”，因此这里直接输出同步轮的活跃格数。[Waves of topplings in an Abelian sandpile](https://doi.org/10.1016/0378-4371(94)90188-0)
 
 2026-12-01 记录的测量需求是同时保留倾倒工作量与传播时长，以判断它们会给哪些扰动不同的优先级。上述文献和软件提供定义与比较对象。所有代码、整数样本、图及表均为本项目本地生成，未再分发第三方文献、代码或数据。可选的静态图重绘脚本依赖 Matplotlib 3.5+，运行 `python3 evidence/plot_demo.py`。实验度量限于这个开放的离散模型。
+
+## 独立平衡样本复验
+
+运行 `python3 equilibrium.py`，可复现 1,536 个单独生成的再生盘。Wilson 环擦除随机游走在有线汇点图上抽均匀生成树，边界通往汇点的平行边分别计数。沿树到汇点的距离确定燃烧轮次，以父边在上一层邻边中的序号恢复高度。2×2 方格穷举全部 256 份父边指定，其中 192 份构成树，和燃烧检验识别的 192 个再生盘逐一对应。[Wilson 算法](https://doi.org/10.1145/237814.237880) · [燃烧双射](https://arxiv.org/abs/cond-mat/9808047)
+
+每个尺寸独立生成 512 个盘，严格逆序依次为 1/55、0/56、2/61。此次只有一个尺寸越过 2%。预登记轨迹中有两个尺寸达到门槛，两个取样方案都观察到逆序，门槛达成数对有限样本敏感。JSON 中的 `edge_longer_discordances` 单列逆序时边界扰动持续更久的个数。同步持续时间定义可对照平行更新文献。[独立样本原始计数](evidence/equilibrium.json) · [Laurson、Alava 与 Zapperi](https://arxiv.org/abs/cond-mat/0509401)
+
+自定义实验接受非负整数种子，拒绝负种子，以防 CPython 将相反符号的整数映射到同一驱动轨迹。

@@ -58,6 +58,8 @@ def paired_chain(n, seed, samples):
 
 
 def validate(sizes, seeds, samples):
+    if any(type(seed) is not int or seed < 0 for seed in seeds):
+        raise ValueError("seeds must be nonnegative integers")
     if len(set(sizes)) != len(sizes) or len(set(seeds)) != len(seeds):
         raise ValueError("size and seed lists must each be unique")
     if not sizes or not seeds or any(type(n) is not int or not 3 <= n <= 31 for n in sizes):
