@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P15",
+  "slot": "P15",
+  "name": "choose-atlas",
+  "category": "G",
+  "purpose": "组合算法开发者按序号直接定位、分片及恢复枚举",
+  "core_mechanism": "精确二项式/组合数系统排名反排名与不重叠区间分发",
+  "inputs_outputs": "n,k、序号/子集→对应值及枚举片段",
+  "project_path": "choose-atlas--62de97--p15",
+  "owner": "/root/p15",
+  "claim_sequence": 287,
+  "schema_version": "1.0",
+  "title": "组合分片册",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "0fee5772764a9f393dc73d7c8b183164b1c349b2",
+  "initial_review_commit": "ef05ac97249535718a56e1290ab80ae2cc71afbc",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_system",
+  "development_assistants": [
+    "/root/finish_art"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/python/cpython/blob/HEAD/Doc/library/itertools.rst",
+    "https://github.com/sympy/sympy/blob/HEAD/sympy/combinatorics/subsets.py",
+    "https://github.com/more-itertools/more-itertools/blob/HEAD/more_itertools/recipes.py"
+  ],
+  "run": "python atlas.py unrank 8 3 41",
+  "demo": "evidence/combined-demo.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/combined-demo.txt",
+    "reviews/P15-final.md"
+  ],
+  "finding": "七片合计 84 行与独立枚举一致，可核验断点、缺片、重片和有序母集身份。"
+}

@@ -43,3 +43,7 @@ python exchange.py --story snow --seed 17 --demo deadline --compare 0 1/A
 ```
 
 这次改线让 02:01 原定的 1/C 不再可用，家书回音超时，得分从 22 降至 20。我们把对照行动逐条输入另一个真实 CLI 进程，两个交班簿完全相同。另以 CLI 玩到结束再存档、重开、分流，得到同一份对照。七项测试通过。[对照回放记录](evidence/branch.txt) · [测试记录](evidence/tests-final.txt)
+
+## 最终验收
+
+V3 代码版本 `0fee5772764a` 已完成独立复验。两个剧本。改变第一分钟接线后，同班表从 22 分降至 20 分，交班结果与独立重玩相符。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

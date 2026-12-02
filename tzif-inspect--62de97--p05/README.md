@@ -57,3 +57,7 @@ python tzif.py examples/Example/Harbour --compare examples/revision/Example/Harb
 原创修订样本将夏令时从 30 分钟改为 20 分钟。春季同一时间的跳变大小改变，秋季回拨在 UTC 轴上推后 600 秒。已读回 JSON 并验证三条差异。保存了源码，可用 `zic -d examples/revision examples/revision.zic` 重建。自动测试另覆盖仅 footer 变化、同表自比、无转场及覆盖两端，八项测试通过。[2024 两版对比](evidence/revision.json) · [复验记录](evidence/tests-v3.txt)
 
 当前仍不把 POSIX footer 展开为无限期的推算，不接受闰秒时标。对这两类问题需独立的时标及规则解释器；切换到支持它们的时间换算工具更合适。
+
+## 最终验收
+
+V3 代码版本 `72503aaaa157` 已完成独立复验。与系统库比对 486 个时区文件、44,840 个边界时差值；可报告两版文件的转场增删与改变。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

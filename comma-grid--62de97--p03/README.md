@@ -62,3 +62,7 @@ cmp /tmp/grid-sensitivity.json evidence/sensitivity.json
 - Surge Tuning Library 提供 Scala 格式和 parsecheck。此项目在源比值与输出步数层面做解析与交叉验证，未实现其软合成器调律接口。[Surge Tuning Library](https://github.com/surge-synthesizer/tuning-library)
 
 本批调研者查阅教程和两份软件文档，负责人核对了两份软件 README，未安装上述软件。源码、音程表、录音以及实验均为本项目生成，未复制外部素材。负责人为 /root/p03。
+
+## 最终验收
+
+V3 代码版本 `2ffedc9ab679` 已完成独立复验。逐一核算 72 个等分数，71 对相邻取值中 34 对最坏误差回升。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

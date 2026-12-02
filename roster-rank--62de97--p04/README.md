@@ -71,3 +71,7 @@ diff evidence/rank-gaps.csv reproduced/rank-gaps.csv
 ```
 
 [逐试次差分](evidence/rank-gaps.csv) · [120 个最优匹配](evidence/optimal-solutions.json) · [合计与分母](evidence/rank-gap-summary.json) · [V3 校验](evidence/tests-v3.txt)
+
+## 最终验收
+
+V3 代码版本 `6621013a1108` 已完成独立复验。1,920 组配对试次。给出同覆盖可保留首选的反例，也构造了满配必须牺牲首选的链。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

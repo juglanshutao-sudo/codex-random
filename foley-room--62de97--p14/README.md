@@ -50,3 +50,7 @@ python -B -m unittest -v
 ```
 
 用两份原创声剧分别导出全部 9、6 条分轨并独立读回、重组。两部作品的最大差值均为 1 个母带 PCM16 量化单位，测试检查每条分轨的静音起止、全局帧数、双通道叠加和未知编号退出。[测试与重组结果](evidence/checks-v3.txt) · [FFprobe 读取实测](evidence/stem-codec.json)
+
+## 最终验收
+
+V3 代码版本 `ceaeb2d3ed05` 已完成独立复验。两部原创声剧可编辑、独奏与分轨。9/6 轨重组逐样本误差均至多 1 个 PCM16 量化单位。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

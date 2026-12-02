@@ -44,3 +44,7 @@ python passage.py listening-take --profile examples/shoulder.csv --seconds 12 --
 ```
 
 [单独试听峰与垭口](examples/evening/audition.wav) · [对应旅行帧和试听帧](examples/evening/audition.csv)。每两秒开始一个提示音，后段留有静音。record.json 给出相邻发音窗口重叠的次数和最短起音间距。极近的峰、谷、峰在原时钟可能落在同一帧，试听仍使用三个不同的时槽。测试读回 PCM 核对时长、间隔、静音和峰值；示例原作 WAV 与 V1 逐字节相同。尚无真人听辨实验。[最终测试](evidence/final-tests.txt)
+
+## 最终验收
+
+V3 代码版本 `ceaeb2d3ed05` 已完成独立复验。12 秒原创立体声，三个地标的原始帧与逐个试听位置可对照。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)

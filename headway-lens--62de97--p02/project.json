@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P02",
+  "slot": "P02",
+  "name": "headway-lens",
+  "category": "F",
+  "purpose": "交通教学者试验等车乘客如何被长班距过度代表",
+  "core_mechanism": "固定总周期及车次数，精确积分随机到站等待与整形班距的代价",
+  "inputs_outputs": "班距和到站分布→等待与位移曲线",
+  "project_path": "headway-lens--62de97--p02",
+  "owner": "/root/p02",
+  "claim_sequence": 274,
+  "schema_version": "1.0",
+  "title": "等候的代价",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "a32eaf9cca0a6632a07a0d502ef039813d5b88bf",
+  "initial_review_commit": "01f9c54193803a00a20798011fae250ee3d1cb51",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "final_reviewer": "/root/science_close",
+  "development_assistants": [],
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [
+    "https://onlinepubs.trb.org/Onlinepubs/trr/1980/746/746-005.pdf",
+    "https://www.sciencedirect.com/science/article/pii/S0191261515001149",
+    "https://trid.trb.org/View/1514474",
+    "https://www.sciencedirect.com/science/article/pii/S0965856411001030"
+  ],
+  "run": "python mixture.py --scan 12",
+  "demo": "evidence/mixed.csv",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/mixed.csv",
+    "reviews/P02-final.md"
+  ],
+  "finding": "144 组主实验。簇状示例的旧表乘客达 3/8 时平均收益消失，此时 5/16 等得更久。"
+}

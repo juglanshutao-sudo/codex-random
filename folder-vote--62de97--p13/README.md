@@ -65,3 +65,7 @@ python -B -m unittest -v
 ```
 
 [六项实测结果](evidence/tests-v3.txt)
+
+## 最终验收
+
+V3 代码版本 `59c93cebbf6d` 已完成独立复验。54 条合成路径留组评估，默认建议 31 条且均命中；统一前缀压力场景中 43 条仅 18 条正确。 [初审、修正与复验记录](reviews/README.md) · [项目元数据](project.json)
