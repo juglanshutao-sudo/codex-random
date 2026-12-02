@@ -21,10 +21,11 @@
     "title": "AscenderScope",
     "summary": "定位静态字体越过 Win、Typo 与 hhea 窗口的字形、码点与上下越界量。",
     "category": "C",
-    "status": "见项目",
+    "status": "candidate for independent retest",
     "source": "ascender-scope--55f5--p07/project.json",
-    "source_sha256": "b7b96d5e3e3156fd7796507a8630f00cee4bfeb3ba5c8d79e7237a0149e33324",
+    "source_sha256": "d28c28eabcb67e8bf3c8d1ac654ccaccc3c7bc45caca719e6e6fb8c1a147ef3c",
     "project_id": "20261201-55f5acddbf-P07",
+    "version": "V3",
     "run": "python ascenderscope.py examples/adversary.ttf",
     "batch_id": "20261201-55f5acddbf",
     "path": "ascender-scope--55f5--p07"
@@ -54,6 +55,18 @@
     "demo": "evidence/stages.md",
     "batch_id": "20261201-a93e6c",
     "path": "calendar-fold--a93e6c--p06"
+  },
+  {
+    "title": "Cam Folio",
+    "summary": "Design a centred translating roller cam, export physical-scale SVG and kinematic CSV, and reproduce a 36-case experiment on the mid-rise pressure-angle rule.",
+    "category": "F",
+    "status": "见项目",
+    "source": "cam-folio--55f5--p16/project.json",
+    "source_sha256": "820d93cc15c228a8b899a54b7728117b2ffe4f7fdc2333061c58f2654293949c",
+    "project_id": "20261201-55f5acddbf-P16",
+    "run": "python3 -B camfolio.py examples/index-wheel.json --out build/index-wheel",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "cam-folio--55f5--p16"
   },
   {
     "title": "卷页编目",
@@ -106,13 +119,12 @@
   },
   {
     "title": "ClockScatter",
-    "summary": "An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo experiment measuring estimator bias and across-trace variance.",
+    "summary": "A trace analyzer and reproducible study comparing estimator bias, finite-record variance and effective degrees of freedom across averaging times and noise models.",
     "category": "F",
-    "status": "V1 已验证，待审查修订",
+    "status": "见项目",
     "source": "clock-scatter--55f5--p01/project.json",
-    "source_sha256": "352df980b4582a411c9f3d657fc476e9acd791e611082a01e5ddc952033792e1",
+    "source_sha256": "b0198953cc54b69bc81fdde08aa11428132dc98a30353622f6791f0f8cda1119",
     "project_id": "20261201-55f5acddbf-P01",
-    "version": "V1",
     "run": "python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
     "batch_id": "20261201-55f5acddbf",
     "path": "clock-scatter--55f5--p01"
@@ -147,6 +159,18 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "cue-measure--8fd9--p05"
+  },
+  {
+    "title": "Cultivar Desk",
+    "summary": "用 Wine 的 13 项理化测量产生候选类别，逐类核对覆盖与集合宽度，重开与导出人工复核轨迹。",
+    "category": "E",
+    "status": "见项目",
+    "source": "cultivar-desk--55f5--p15/project.json",
+    "source_sha256": "e034bab8e5bb291e3aa5c18b3408ef4ae88c15c5b8263a5e7c64018b3cafa1d6",
+    "project_id": "20261201-55f5acddbf-P15",
+    "run": "python evidence/workflow.py",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "cultivar-desk--55f5--p15"
   },
   {
     "title": "并路电阻簿",
@@ -188,9 +212,9 @@
     "category": "F",
     "status": "under_review",
     "source": "decay-bench--55f5--p03/project.json",
-    "source_sha256": "2295d300e6e6500aa7c9ac592c7385943636f7240d6d511fa2104e62d314c5a9",
+    "source_sha256": "dd98613d23d2214b07f90cd208dca31477f71eae847f3a41a939b77526bf50c1",
     "project_id": "20261201-55f5acddbf-P03",
-    "version": "V1",
+    "version": "V3",
     "run": "python decay.py evidence/v1/example.wav",
     "batch_id": "20261201-55f5acddbf",
     "path": "decay-bench--55f5--p03"
@@ -248,6 +272,18 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "faultline-duel--8fd9--p10"
+  },
+  {
+    "title": "Flip Register",
+    "summary": "以原创六姿态飞蛾为起点绘制、复制、调时并向引擎交付可复核的像素动画。",
+    "category": "D",
+    "status": "见项目",
+    "source": "flip-register--55f5--p11/project.json",
+    "source_sha256": "71f7cc497618c03c989af6f334b162be9f6a2997d74008701e31b1748b521f93",
+    "project_id": "20261201-55f5acddbf-P11",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "flip-register--55f5--p11"
   },
   {
     "title": "浮墨 · Float Ink",
@@ -405,6 +441,18 @@
     "path": "kepler-18-observatory"
   },
   {
+    "title": "KerfNest",
+    "summary": "从盒体内尺寸与实测板厚生成六块相配的指接板，预览排版和爆炸装配图，以毫米比例导出切割轮廓。",
+    "category": "tool",
+    "status": "见项目",
+    "source": "kerf-nest--55f5--p10/project.json",
+    "source_sha256": "09eb29ac255a172200a0afcb2e00300d2a004c0ad37836eaf797e473872b72e6",
+    "project_id": "20261201-55f5acddbf-P10",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "kerf-nest--55f5--p10"
+  },
+  {
     "title": "旋坯 · Kiln Profile",
     "summary": "把丰肩罐的中腹向外拉，同样的 500 mL 水就会落到更低的位置。换成长颈瓶，这杯水会漫过瓶口。旋坯让你亲手修出轮廓，量出里面装得下多少水，再带走一张可以沿线裁切的等大截面图。",
     "category": "历史",
@@ -441,6 +489,18 @@
     "path": "late-apex"
   },
   {
+    "title": "LicenseFork",
+    "summary": "发行工程师逐包核对许可字段，按明确策略保留可选分支、审查原因和源码范围。",
+    "category": "C",
+    "status": "见项目",
+    "source": "license-fork--55f5--p08/project.json",
+    "source_sha256": "096be5571babebcdf0e083d417e32302e5ac875c7a85ea0fafa3d640ee82744e",
+    "project_id": "20261201-55f5acddbf-P08",
+    "run": "python3 licensefork.py expr 'MIT AND (GPL-3.0-only OR Apache-2.0 WITH LLVM-exception)' --policy examples/policy.json --explain",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "license-fork--55f5--p08"
+  },
+  {
     "title": "折光邮局 · Light Post",
     "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。",
     "category": "历史",
@@ -466,11 +526,11 @@
     "title": "LogStride",
     "summary": "资料馆可将一份 LAS 测井文件变成分曲线缺测区间表、深度异常清单及带源文件指纹的工单。",
     "category": "C",
-    "status": "V1 ready for independent review",
+    "status": "candidate for independent retest",
     "source": "log-stride--55f5--p05/project.json",
-    "source_sha256": "fdcca1b0391a56511093e39399b288515bf2503bab6e1d5630883c4c269708f9",
+    "source_sha256": "35b976b76b3e5675e8f792cf7b5a25e4cd0cce10cda86bff2285b6a0c6541c71",
     "project_id": "20261201-55f5acddbf-P05",
-    "version": "V1",
+    "version": "V3",
     "run": "python3 -B logstride.py examples/intake.las",
     "batch_id": "20261201-55f5acddbf",
     "path": "log-stride--55f5--p05"
@@ -479,14 +539,25 @@
     "title": "MeterWalk",
     "summary": "乐谱编辑者按小节与声部定位越线、缺时及稀疏进入，查看对应 XML 子元素与分数拍位。",
     "category": "C",
-    "status": "V1 已验证，待审查修订",
+    "status": "见项目",
     "source": "meter-walk--55f5--p06/project.json",
-    "source_sha256": "5d071ef72513e6a83aca421370b4935c3b7041a25370139b9852f83d05f38dbd",
+    "source_sha256": "bcf2d6a96995839b5973f5d26365b7a7a7880dd306c34ef1018edf3512a05b2d",
     "project_id": "20261201-55f5acddbf-P06",
-    "version": "V1",
     "run": "python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline",
     "batch_id": "20261201-55f5acddbf",
     "path": "meter-walk--55f5--p06"
+  },
+  {
+    "title": "Mirror Folio",
+    "summary": "选择多边形、发射角和种子，逐次积累反射轨迹，暂停并导出可重开的双色几何版画。",
+    "category": "art",
+    "status": "见项目",
+    "source": "mirror-folio--55f5--p12/project.json",
+    "source_sha256": "41a81d3458d2070d63b6280633db0633e823066c38565c9d4fdf6cde84a7448a",
+    "project_id": "20261201-55f5acddbf-P12",
+    "run": "python -m http.server 8012 --bind 127.0.0.1",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "mirror-folio--55f5--p12"
   },
   {
     "title": "错综 · Mispick",
@@ -670,14 +741,13 @@
   },
   {
     "title": "Quarterfall",
-    "summary": "已验证四个方向稳定堆落及两步棋子的身份追踪。",
-    "category": "B",
-    "status": "核心实验已验证，界面开发中",
+    "summary": "六乘六重力四连棋，每次落子后重力顺时针转向。可挑战电脑、查看终局与逐步回放。",
+    "category": "game",
+    "status": "见项目",
     "source": "quarterfall--55f5--p09/project.json",
-    "source_sha256": "b735d16e46e025bfab225cc1a33b87914ec67250b651635dfbcc332e308eef7d",
+    "source_sha256": "428c0b2dc6205cb82fb08004b3fd38788c9b0040e08584a69fd5242204f18dba",
     "project_id": "20261201-55f5acddbf-P09",
-    "version": "V0",
-    "run": "node tests/spike.mjs",
+    "run": "python -m http.server 8000",
     "batch_id": "20261201-55f5acddbf",
     "path": "quarterfall--55f5--p09"
   },
@@ -773,13 +843,12 @@
   },
   {
     "title": "SeatForge",
-    "summary": "在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。",
-    "category": "F",
-    "status": "V1 已验证，待审查修订",
+    "summary": "在固定优先序与容量下比较两种分配机制的改报机会，以首轮优先人数计算 Boston 可达学校，并用全报告穷举复核。",
+    "category": "research",
+    "status": "见项目",
     "source": "seat-forge--55f5--p04/project.json",
-    "source_sha256": "e45363940ef0aa18e6efa55ff26adfea4c1e253f383ce36811975f44f839096a",
+    "source_sha256": "2387fde660bb77282a14a39b0c7fd76f52fcaddbd8013828548dfdf2c5eba3d3",
     "project_id": "20261201-55f5acddbf-P04",
-    "version": "V1",
     "run": "python seatforge.py examples/crossing.json",
     "batch_id": "20261201-55f5acddbf",
     "path": "seat-forge--55f5--p04"
@@ -1094,6 +1163,19 @@
     "path": "tower-method--8fd9--p09"
   },
   {
+    "title": "Trace Lantern",
+    "summary": "检查有限事件记录的时序约束，定位触发点和守卫断裂位置。",
+    "category": "G",
+    "status": "awaiting-independent-review",
+    "source": "trace-lantern--55f5--p13/project.json",
+    "source_sha256": "740362b6aa6c8c8d9da9794cbcab1e9aeefea61f343f962aef854896c2f30436",
+    "project_id": "20261201-55f5acddbf-P13",
+    "version": "V1",
+    "run": "python3 -B lantern.py 'G (request -> F ack)' examples/retry.json --proof",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "trace-lantern--55f5--p13"
+  },
+  {
     "title": "轨迹校对台",
     "summary": "从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练",
     "category": "E",
@@ -1110,11 +1192,11 @@
     "title": "TurnWitness",
     "summary": "判断三个 binary64 平面点的精确转向，复现浮点抵消与溢出。",
     "category": "F",
-    "status": "awaiting-independent-review",
+    "status": "awaiting-independent-retest",
     "source": "turn-witness--55f5--p02/project.json",
-    "source_sha256": "8957543290fa4bc0d966e9eb51c686d2768e70a45b2736f0bebc4c6fcf738760",
+    "source_sha256": "7773a4792608512198eec01ca07f5f050cf6a6316eaa71007ed1d3684707ea4b",
     "project_id": "20261201-55f5acddbf-P02",
-    "version": "V1",
+    "version": "V3",
     "run": "python3 turnwitness.py 0 0 134217728 134217729 134217729 134217730",
     "batch_id": "20261201-55f5acddbf",
     "path": "turn-witness--55f5--p02"
@@ -1142,6 +1224,19 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "unit-forge--a93e6c--p13"
+  },
+  {
+    "title": "UnitQuill",
+    "summary": "从一组物理方程反推未知变量的量纲、自由维度与有源码位置的矛盾证书。",
+    "category": "G",
+    "status": "candidate for independent retest",
+    "source": "unit-quill--55f5--p14/project.json",
+    "source_sha256": "8341b663e8c74f173643d980e242e341397d2c35a3d288dc464d9aee2a232c63",
+    "project_id": "20261201-55f5acddbf-P14",
+    "version": "V3",
+    "run": "python3 -B unitquill.py --constraints examples/rc.uq",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "unit-quill--55f5--p14"
   },
   {
     "title": "Vein Garden",
