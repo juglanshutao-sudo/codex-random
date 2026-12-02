@@ -1,0 +1,72 @@
+{
+  "operation": "intersection",
+  "inputs": {
+    "A": {
+      "file": "a.moc",
+      "sha256": "9b85fb84bc2d576efecafc1dd1c2a1858fd7fd70005d1f6ad1b2d8323f580dca",
+      "format": "ASCII",
+      "nominal_order": 29,
+      "occupied_input_orders": [
+        0,
+        1,
+        2
+      ],
+      "input_cell_mentions": "6",
+      "normalized_range_count": 1,
+      "redundant_depth29_pixels": "18014398509481984"
+    },
+    "B": {
+      "file": "b.moc",
+      "sha256": "4e3a88d422bfe5fcb8322b2c547a34abe37b065c1280f15a294fbb624e71d9c4",
+      "format": "ASCII",
+      "nominal_order": 29,
+      "occupied_input_orders": [
+        1
+      ],
+      "input_cell_mentions": "5",
+      "normalized_range_count": 2,
+      "redundant_depth29_pixels": "0"
+    }
+  },
+  "depth29_full_sky_pixels": "3458764513820540928",
+  "nominal_output_order": 29,
+  "output_cell_count": 4,
+  "output_range_count": 2,
+  "areas": {
+    "A": {
+      "depth29_pixels": "576460752303423488",
+      "sky_fraction": 0.16666666666666666,
+      "square_degrees": 6875.493541569878
+    },
+    "B": {
+      "depth29_pixels": "360287970189639680",
+      "sky_fraction": 0.10416666666666667,
+      "square_degrees": 4297.183463481174
+    },
+    "intersection": {
+      "depth29_pixels": "288230376151711744",
+      "sky_fraction": 0.08333333333333333,
+      "square_degrees": 3437.746770784939
+    },
+    "A_minus_B": {
+      "depth29_pixels": "288230376151711744",
+      "sky_fraction": 0.08333333333333333,
+      "square_degrees": 3437.746770784939
+    },
+    "B_minus_A": {
+      "depth29_pixels": "72057594037927936",
+      "sky_fraction": 0.020833333333333332,
+      "square_degrees": 859.4366926962348
+    },
+    "union": {
+      "depth29_pixels": "648518346341351424",
+      "sky_fraction": 0.1875,
+      "square_degrees": 7734.930234266113
+    },
+    "output": {
+      "depth29_pixels": "288230376151711744",
+      "sky_fraction": 0.08333333333333333,
+      "square_degrees": 3437.746770784939
+    }
+  }
+}

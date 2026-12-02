@@ -1,0 +1,83 @@
+{
+  "operation": "intersection",
+  "inputs": {
+    "A": {
+      "file": "P-GALEXGR6-AIS-FUV.fits",
+      "sha256": "baef8d644e71a91232fe88f163778e66471cf333edc6d023f5430236088aa896",
+      "format": "FITS/NUNIQ",
+      "nominal_order": 29,
+      "occupied_input_orders": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "input_cell_mentions": "71002",
+      "normalized_range_count": 25143,
+      "redundant_depth29_pixels": "0"
+    },
+    "B": {
+      "file": "P-SDSS9-r.fits",
+      "sha256": "9f46945fff8644ea97814c027bd62fb024eb69db517a7849dbb9a05f91b076cb",
+      "format": "FITS/NUNIQ",
+      "nominal_order": 29,
+      "occupied_input_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "input_cell_mentions": "160269",
+      "normalized_range_count": 60315,
+      "redundant_depth29_pixels": "0"
+    }
+  },
+  "depth29_full_sky_pixels": "3458764513820540928",
+  "nominal_output_order": 29,
+  "output_cell_count": 122891,
+  "output_range_count": 45425,
+  "areas": {
+    "A": {
+      "depth29_pixels": "2359235293858496512",
+      "sky_fraction": 0.6821034749348959,
+      "square_degrees": 28138.788219583486
+    },
+    "B": {
+      "depth29_pixels": "1253587566565785600",
+      "sky_fraction": 0.3624379634857178,
+      "square_degrees": 14951.639262994751
+    },
+    "intersection": {
+      "depth29_pixels": "1038743819132076032",
+      "sky_fraction": 0.3003222147623698,
+      "square_degrees": 12389.180687931814
+    },
+    "A_minus_B": {
+      "depth29_pixels": "1320491474726420480",
+      "sky_fraction": 0.38178126017252606,
+      "square_degrees": 15749.607531651674
+    },
+    "B_minus_A": {
+      "depth29_pixels": "214843747433709568",
+      "sky_fraction": 0.062115748723347984,
+      "square_degrees": 2562.458575062939
+    },
+    "union": {
+      "depth29_pixels": "2574079041292206080",
+      "sky_fraction": 0.7442192236582438,
+      "square_degrees": 30701.246794646424
+    },
+    "output": {
+      "depth29_pixels": "1038743819132076032",
+      "sky_fraction": 0.3003222147623698,
+      "square_degrees": 12389.180687931814
+    }
+  }
+}
