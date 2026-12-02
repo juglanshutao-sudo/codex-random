@@ -1,0 +1,204 @@
+{
+  "description": "One event at a time, +/-60 ticks, all other cues held at authored values",
+  "rows": [
+    {
+      "act": 1,
+      "arms": [
+        {
+          "original": 240,
+          "successful_tick_offsets": [
+            [
+              -60,
+              20
+            ]
+          ]
+        }
+      ],
+      "drops": [
+        {
+          "original": 180,
+          "successful_tick_offsets": [
+            [
+              -4,
+              4
+            ],
+            [
+              6,
+              13
+            ]
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "release": 180,
+          "contact": {
+            "tick": 240,
+            "distance": 11.801232287262176,
+            "speed": 192.06400988554395,
+            "open": true,
+            "platform": false
+          }
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "arms": [
+        {
+          "original": 300,
+          "successful_tick_offsets": [
+            [
+              -60,
+              41
+            ]
+          ]
+        }
+      ],
+      "drops": [
+        {
+          "original": 240,
+          "successful_tick_offsets": [
+            [
+              -4,
+              7
+            ]
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "release": 240,
+          "contact": {
+            "tick": 315.079167781439,
+            "distance": 14.000000000000002,
+            "speed": 197.32430565664123,
+            "open": true,
+            "platform": false
+          }
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "arms": [
+        {
+          "original": 240,
+          "successful_tick_offsets": [
+            [
+              -60,
+              33
+            ]
+          ]
+        },
+        {
+          "original": 660,
+          "successful_tick_offsets": [
+            [
+              -60,
+              0
+            ]
+          ]
+        }
+      ],
+      "drops": [
+        {
+          "original": 180,
+          "successful_tick_offsets": [
+            [
+              -4,
+              4
+            ]
+          ]
+        },
+        {
+          "original": 660,
+          "successful_tick_offsets": [
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "release": 180,
+          "contact": {
+            "tick": 262.8220857164558,
+            "distance": 14,
+            "speed": 249.14765118890787,
+            "open": true,
+            "platform": false
+          }
+        },
+        {
+          "release": 660,
+          "contact": {
+            "tick": 680.5784009816032,
+            "distance": 14.000000000000004,
+            "speed": 192.76986629409132,
+            "open": true,
+            "platform": false
+          }
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "arms": [
+        {
+          "original": 180,
+          "successful_tick_offsets": [
+            [
+              -60,
+              34
+            ]
+          ]
+        }
+      ],
+      "drops": [
+        {
+          "original": 120,
+          "successful_tick_offsets": [
+            [
+              -4,
+              10
+            ]
+          ]
+        },
+        {
+          "original": 600,
+          "successful_tick_offsets": [
+            [
+              -4,
+              22
+            ]
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "release": 120,
+          "contact": {
+            "tick": 190.0240682045771,
+            "distance": 14.000000000000002,
+            "speed": 190.4946536989523,
+            "open": true,
+            "platform": false
+          }
+        },
+        {
+          "release": 600,
+          "contact": {
+            "distance": 0,
+            "speed": 154.42812442589718,
+            "open": true,
+            "tick": 700,
+            "platform": true
+          }
+        }
+      ]
+    }
+  ]
+}

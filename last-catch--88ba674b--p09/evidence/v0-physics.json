@@ -1,0 +1,226 @@
+{
+  "clock": 120,
+  "cases": [
+    {
+      "act": 1,
+      "name": "初次会合",
+      "windows": [
+        [
+          240,
+          338
+        ]
+      ],
+      "drops": [
+        180
+      ],
+      "rates": [
+        {
+          "rate": 30,
+          "result": "won",
+          "tick": 241,
+          "contacts": [
+            241
+          ]
+        },
+        {
+          "rate": 60,
+          "result": "won",
+          "tick": 241,
+          "contacts": [
+            241
+          ]
+        },
+        {
+          "rate": 120,
+          "result": "won",
+          "tick": 241,
+          "contacts": [
+            241
+          ]
+        }
+      ],
+      "oneBeatLater": {
+        "status": "miss",
+        "reason": "搭档收着手臂",
+        "closest": {
+          "distance": 27.62392531464972,
+          "speed": 146.53449084161298,
+          "open": false,
+          "tick": 252.01293285221846,
+          "platform": false
+        }
+      },
+      "empty": "搭档收着手臂",
+      "zeroRelativeSpeedLimit": "相对速度过快"
+    },
+    {
+      "act": 2,
+      "name": "错拍双摆",
+      "windows": [
+        [
+          300,
+          398
+        ]
+      ],
+      "drops": [
+        240
+      ],
+      "rates": [
+        {
+          "rate": 30,
+          "result": "won",
+          "tick": 316,
+          "contacts": [
+            316
+          ]
+        },
+        {
+          "rate": 60,
+          "result": "won",
+          "tick": 316,
+          "contacts": [
+            316
+          ]
+        },
+        {
+          "rate": 120,
+          "result": "won",
+          "tick": 316,
+          "contacts": [
+            316
+          ]
+        }
+      ],
+      "oneBeatLater": {
+        "status": "miss",
+        "reason": "搭档收着手臂",
+        "closest": {
+          "distance": 27.920404612546317,
+          "speed": 189.31399815653828,
+          "open": true,
+          "tick": 360,
+          "platform": false
+        }
+      },
+      "empty": "搭档收着手臂",
+      "zeroRelativeSpeedLimit": "相对速度过快"
+    },
+    {
+      "act": 3,
+      "name": "折返接力",
+      "windows": [
+        [
+          240,
+          338
+        ],
+        [
+          660,
+          758
+        ]
+      ],
+      "drops": [
+        180,
+        660
+      ],
+      "rates": [
+        {
+          "rate": 30,
+          "result": "won",
+          "tick": 681,
+          "contacts": [
+            263,
+            681
+          ]
+        },
+        {
+          "rate": 60,
+          "result": "won",
+          "tick": 681,
+          "contacts": [
+            263,
+            681
+          ]
+        },
+        {
+          "rate": 120,
+          "result": "won",
+          "tick": 681,
+          "contacts": [
+            263,
+            681
+          ]
+        }
+      ],
+      "oneBeatLater": {
+        "status": "miss",
+        "reason": "搭档收着手臂",
+        "closest": {
+          "distance": 4.729039877696773,
+          "speed": 193.55713904409708,
+          "open": false,
+          "tick": 255.86245504457207,
+          "platform": false
+        }
+      },
+      "empty": "搭档收着手臂",
+      "zeroRelativeSpeedLimit": "相对速度过快"
+    },
+    {
+      "act": 4,
+      "name": "第三落台",
+      "windows": [
+        [
+          180,
+          278
+        ]
+      ],
+      "drops": [
+        120,
+        600
+      ],
+      "rates": [
+        {
+          "rate": 30,
+          "result": "won",
+          "tick": 700,
+          "contacts": [
+            191,
+            700
+          ]
+        },
+        {
+          "rate": 60,
+          "result": "won",
+          "tick": 700,
+          "contacts": [
+            191,
+            700
+          ]
+        },
+        {
+          "rate": 120,
+          "result": "won",
+          "tick": 700,
+          "contacts": [
+            191,
+            700
+          ]
+        }
+      ],
+      "oneBeatLater": {
+        "status": "miss",
+        "reason": "搭档收着手臂",
+        "closest": {
+          "distance": 28.2262870937695,
+          "speed": 144.55379964828504,
+          "open": false,
+          "tick": 200.43750883334573,
+          "platform": false
+        }
+      },
+      "empty": "搭档收着手臂",
+      "zeroRelativeSpeedLimit": "相对速度过快"
+    }
+  ],
+  "sweptFixture": "0 px at mid-step; 14.1 px offset stays outside; half-open catcher window"
+}
