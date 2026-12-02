@@ -1,3 +1,4 @@
+import csv
 import io
 import subprocess
 import sys
@@ -83,6 +84,46 @@ class TimelineTests(unittest.TestCase):
                 return super().read(n)
         t = read_timeline(Guarded(fixture()))
         self.assertEqual(t.sample(0, 8)['elapsed_s'], '5.125')
+
+    def test_year_sentinel(self):
+        def date(short, full):
+            blob = bytearray(fixture())
+            blob[88:168] = f'Startdate {full} X X X'.encode().ljust(80)
+            blob[168:176] = short.encode()
+            return read_timeline(io.BytesIO(blob)).origin
+        for short, full, year in [('01.01.85', '01-JAN-1985', 1985),
+                                  ('01.01.84', '01-JAN-2084', 2084),
+                                  ('01.01.yy', '01-JAN-2085', 2085),
+                                  ('29.02.yy', '29-FEB-2400', 2400)]:
+            self.assertEqual(date(short, full).year, year)
+        for short, full in [('01.01.yy', 'X'), ('01.01.yy', '01-JAN-2084'),
+                            ('01.01.yy', '02-JAN-2085'), ('01.01.yy', '01-FEB-2085'),
+                            ('01.01.85', '01-JAN-2085'), ('29.02.yy', '29-FEB-2100')]:
+            with self.subTest(short=short, full=full), self.assertRaises(FormatError):
+                date(short, full)
+
+    def test_event_alignment_across_gap(self):
+        raw = fixture()
+        # Secondary annotation track, third record. Four events share one physical record.
+        start = 1280 + 126 * 2 + 78
+        labels = b'-1\x14a\x14\0+2.5\x14b\x14\0+5.125\x14c\x14\0+0.125\x14d\x14\0'
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'marks.edf'
+            path.write_bytes(raw[:start] + labels.ljust(48, b'\0') + raw[start + 48:])
+            out = subprocess.check_output([sys.executable, ROOT / 'islands.py', 'alignment',
+                                          path, '2'], text=True)
+        rows = list(csv.DictReader(io.StringIO(out)))
+        self.assertEqual([(r['clock_status'], r['clock_sample'], r['packed_status'], r['packed_sample'])
+                          for r in rows], [('before', '', 'before', ''), ('gap', '', 'recorded', '7'),
+                                            ('recorded', '6', 'after', ''), ('recorded', '0', 'recorded', '0')])
+
+    def test_negative_rational_cli(self):
+        for token in ['-1/8', '-0.125', '-1e-3', '-1']:
+            result = subprocess.run([sys.executable, ROOT / 'islands.py', 'time',
+                                     ROOT / 'examples/three-records.edf', '0', token],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('"status": "before"', result.stdout)
 
     def test_domain_errors(self):
         t = self.load()

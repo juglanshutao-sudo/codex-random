@@ -158,17 +158,26 @@ class Timeline:
 
 def read_origin(fixed):
     try:
-        day, month, year = map(int, fixed[168:176].split(b'.'))
-        hour, minute, second = map(int, fixed[176:184].split(b'.'))
-        year += 1900 if year >= 85 else 2000
-        # EDF+ full startdate, when provided, disambiguates the year.
-        recording = fixed[88:168].rstrip().split(b' ')
-        if len(recording) > 1 and recording[0] == b'Startdate' and recording[1] != b'X':
-            d, m, y = recording[1].decode('ascii').split('-')
-            months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split()
-            if int(d) != day or months.index(m) + 1 != month or int(y) % 100 != year % 100:
+        short = re.fullmatch(rb'([0-9]{2})\.([0-9]{2})\.([0-9]{2}|yy)', fixed[168:176])
+        clock = re.fullmatch(rb'([0-9]{2})\.([0-9]{2})\.([0-9]{2})', fixed[176:184])
+        if short is None or clock is None:
+            raise ValueError
+        day, month = map(int, short.groups()[:2])
+        hour, minute, second = map(int, clock.groups())
+        code = short[3]
+        year = None if code == b'yy' else (1900 if int(code) >= 85 else 2000) + int(code)
+        recording = fixed[88:168].split()
+        if len(recording) >= 2 and recording[0] == b'Startdate' and recording[1] != b'X':
+            full = re.fullmatch(rb'([0-9]{2})-([A-Z]{3})-([0-9]{4})', recording[1])
+            months = b'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split()
+            if full is None or int(full[1]) != day or months.index(full[2]) + 1 != month:
                 raise ValueError
-            year = int(y)
+            full_year = int(full[3])
+            if (year is None and full_year <= 2084) or (year is not None and full_year != year):
+                raise ValueError
+            year = full_year
+        if year is None:
+            raise ValueError
         return datetime(year, month, day, hour, minute, second)
     except (ValueError, UnicodeDecodeError) as error:
         raise FormatError('invalid or inconsistent header date/time') from error
@@ -254,14 +263,21 @@ def main():
     for cmd, help_text in [('summary', 'inspect clocks, rates and counts as JSON'),
                            ('spans', 'export recorded islands and gaps as CSV'),
                            ('events', 'export named annotations from all tracks as CSV'),
+                           ('alignment', 'compare per-event sample alignment with a packed timeline as CSV'),
                            ('sample', 'map a zero-based signal sample to elapsed time'),
                            ('time', 'locate an elapsed second in a signal')]:
         sub = subs.add_parser(cmd, help=help_text)
         sub.add_argument('file', help='local 16-bit EDF+C or EDF+D file')
-        if cmd in ('sample', 'time'):
+        if cmd in ('sample', 'time', 'alignment'):
             sub.add_argument('signal', type=int, help='zero-based signal ID from summary')
+        if cmd in ('sample', 'time'):
             sub.add_argument('value', help='zero-based sample' if cmd == 'sample' else 'decimal or rational seconds')
-    args = parser.parse_args()
+    argv = sys.argv[1:]
+    # argparse recognizes negative integers/decimals as positionals, but classifies
+    # fractions and scientific notation as options. Mark the final numeric token.
+    if len(argv) == 4 and argv[0] == 'time' and re.match(r'^-(?:[0-9]|\.)', argv[-1]):
+        argv.insert(-1, '--')
+    args = parser.parse_args(argv)
     try:
         with open(args.file, 'rb') as stream:
             t = read_timeline(stream)
@@ -270,6 +286,22 @@ def main():
             csvout.writerow(['kind', 'start_s', 'end_s_exclusive', 'duration_s', 'first_record', 'last_record'])
             for kind, start, end, first, last in t.spans():
                 csvout.writerow([kind, seconds(start), seconds(end), seconds(end - start), first, last])
+        elif args.command == 'alignment':
+            n = t.signal_count(args.signal)
+            csvout.writerow(['event_id', 'storage_record', 'annotation_track', 'onset_s',
+                             'signal', 'clock_status', 'clock_sample', 'packed_status', 'packed_sample'])
+            for event_id, (rec, track, onset, _, _) in enumerate(t.events):
+                actual = t.locate(args.signal, onset)
+                packed_index = (onset - t.starts[0]) * n // t.duration
+                if packed_index < 0:
+                    packed = 'before'
+                elif packed_index >= n * len(t.starts):
+                    packed = 'after'
+                else:
+                    packed = 'recorded'
+                csvout.writerow([event_id, rec, track, seconds(onset), args.signal,
+                                 actual['status'], actual.get('sample'), packed,
+                                 packed_index if packed == 'recorded' else None])
         elif args.command == 'events':
             csvout.writerow(['record', 'signal', 'onset_s', 'duration_s', 'annotation'])
             for rec, channel, onset, dur, label in t.events:

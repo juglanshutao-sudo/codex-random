@@ -1,0 +1,109 @@
+{
+  "fixture_sha256": "256e44ac3905a7567e342db2b2e4067fbb10fb895064df083727bcfccec6c749",
+  "internal_gap": {
+    "kind": "gap",
+    "start_s": "2",
+    "end_s_exclusive": "3",
+    "duration_s": "1",
+    "first_record": "",
+    "last_record": ""
+  },
+  "signal_event_maps": [
+    [
+      {
+        "event_id": "0",
+        "storage_record": "0",
+        "annotation_track": "2",
+        "onset_s": "0.5",
+        "signal": "0",
+        "clock_status": "recorded",
+        "clock_sample": "50",
+        "packed_status": "recorded",
+        "packed_sample": "50"
+      },
+      {
+        "event_id": "1",
+        "storage_record": "1",
+        "annotation_track": "2",
+        "onset_s": "1",
+        "signal": "0",
+        "clock_status": "recorded",
+        "clock_sample": "100",
+        "packed_status": "recorded",
+        "packed_sample": "100"
+      },
+      {
+        "event_id": "2",
+        "storage_record": "2",
+        "annotation_track": "2",
+        "onset_s": "3.5",
+        "signal": "0",
+        "clock_status": "recorded",
+        "clock_sample": "250",
+        "packed_status": "recorded",
+        "packed_sample": "350"
+      },
+      {
+        "event_id": "3",
+        "storage_record": "3",
+        "annotation_track": "2",
+        "onset_s": "4.5",
+        "signal": "0",
+        "clock_status": "recorded",
+        "clock_sample": "350",
+        "packed_status": "after",
+        "packed_sample": ""
+      }
+    ],
+    [
+      {
+        "event_id": "0",
+        "storage_record": "0",
+        "annotation_track": "2",
+        "onset_s": "0.5",
+        "signal": "1",
+        "clock_status": "recorded",
+        "clock_sample": "50",
+        "packed_status": "recorded",
+        "packed_sample": "50"
+      },
+      {
+        "event_id": "1",
+        "storage_record": "1",
+        "annotation_track": "2",
+        "onset_s": "1",
+        "signal": "1",
+        "clock_status": "recorded",
+        "clock_sample": "100",
+        "packed_status": "recorded",
+        "packed_sample": "100"
+      },
+      {
+        "event_id": "2",
+        "storage_record": "2",
+        "annotation_track": "2",
+        "onset_s": "3.5",
+        "signal": "1",
+        "clock_status": "recorded",
+        "clock_sample": "250",
+        "packed_status": "recorded",
+        "packed_sample": "350"
+      },
+      {
+        "event_id": "3",
+        "storage_record": "3",
+        "annotation_track": "2",
+        "onset_s": "4.5",
+        "signal": "1",
+        "clock_status": "recorded",
+        "clock_sample": "350",
+        "packed_status": "after",
+        "packed_sample": ""
+      }
+    ]
+  ],
+  "observed_event_channel_pairs": 8,
+  "matching_pairs": 4,
+  "different_sample_pairs": 2,
+  "outside_packed_timeline_pairs": 2
+}

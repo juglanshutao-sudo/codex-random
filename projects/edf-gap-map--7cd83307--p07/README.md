@@ -38,3 +38,23 @@ python3 -m unittest discover -s tests -v
 ```
 
 示例是按公开格式手写的合成文件，生成器和该示例以 CC0-1.0 提供。两条波形分别为 4 Hz 和 3 Hz，两条注释轨与波形交错。参见 [需求及来源比较](research.md)、[迭代与证据](iterations.md)。
+
+## 核对连续拼接对事件定位的影响
+
+```sh
+python3 islands.py alignment examples/three-records.edf 2
+python3 islands.py time examples/three-records.edf 0 -1/8
+```
+
+`alignment` 针对所选普通通道逐事件导出两种样本位置。第一种按 TAL 记录时钟查询，第二种假设相同数量的记录从首记录起点无间断地排列。两者都用向下取整定位采样格。表格给出事件编号、存放记录和注释轨，可按事件编号对照同一文件的 `events`。第二种结果是明确设定的基线，不代表某个第三方软件的实测输出。[示例 CSV](evidence/alignment.csv)
+
+**跨工具样本。** MNE issue 13429 的提交人提供的合成文件含两个 100 Hz 通道。读回记录 0–2 秒与 3–5 秒，发现中间缺 1 秒。每个通道中，3.5 秒的事件按 TAL 落在样本 250，拼接基线给出 350。4.5 秒的事件按 TAL 落在样本 350，拼接基线已超出文件。8 对「事件 × 通道」中，4 对一致，2 对偏移 100 个样本，2 对超出拼接时间范围。[复验结果](evidence/upstream-alignment.json) · [上游工单](https://github.com/mne-tools/mne-python/issues/13429)
+
+要独立复验，下载工单的合成附件并运行下列命令。复验脚本核对固定 SHA-256，通过命令行重读两种对齐结果，再将每个时刻从样本号反查。核心 CLI 及内置示例均可离线运行。
+
+```sh
+curl -fL https://github.com/user-attachments/files/22546797/basic_EDF_D.txt -o /tmp/basic_EDF_D.edf
+python3 evidence/replay_upstream.py /tmp/basic_EDF_D.edf
+```
+
+EDF+ 在 2084 年后的短日期年份写作 `yy`。读取器校验完整 Startdate 字段的日期、短日期的日月与实际公历天数。头部没有可用完整年份或两个日期冲突时，错误信息写到 stderr。

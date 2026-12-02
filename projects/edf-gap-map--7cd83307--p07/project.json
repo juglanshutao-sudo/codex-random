@@ -2,12 +2,30 @@
   "id": "20261201-7cd83307-P07",
   "title": "Record Islands",
   "category": "C",
-  "status": "V1 ready for review",
-  "version": "1.0.0",
+  "status": "V3 ready for independent retest",
+  "version": "3.0.0",
   "summary": "Recover acquisition spans, internal gaps and original event times in positive-duration sampled EDF+ files.",
   "mechanism": "Seek to per-record timekeeping TALs in interleaved annotation signals and map mixed-rate samples with exact arithmetic.",
   "entrypoint": "islands.py",
   "run": "python3 islands.py spans examples/three-records.edf",
-  "evidence": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/summary.json", "evidence/spans.csv", "evidence/events.csv", "evidence/sample.json", "evidence/gap-query.json"],
-  "review": ["research.md", "iterations.md"]
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/summary.json",
+    "evidence/spans.csv",
+    "evidence/events.csv",
+    "evidence/sample.json",
+    "evidence/gap-query.json",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/upstream-alignment.json",
+    "evidence/alignment.csv"
+  ],
+  "review": [
+    "research.md",
+    "iterations.md",
+    "reviews/p13-v1.md"
+  ]
 }
