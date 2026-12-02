@@ -138,6 +138,38 @@ def encode(layout, source, target):
     return record
 
 
+def audit(layout, source, target):
+    """Stream at most one fault per invalid field and a final count record."""
+    def emit(data):
+        target.write(json.dumps(data, ensure_ascii=False) + '\n')
+
+    records = bad_records = bad_fields = tail_bytes = 0
+    while raw := source.read(layout.length):
+        record = records + 1
+        if len(raw) != layout.length:
+            tail_bytes = len(raw)
+            emit({'kind': 'truncated', 'record': record, 'bytes_present': tail_bytes,
+                  'first_missing_offset': records * layout.length + tail_bytes})
+            break
+        records += 1
+        field_count = 0
+        for field in layout.fields:
+            start = field.offset
+            try:
+                decode_field(field, raw[start:start + field.width])
+            except PackedError as error:
+                nibble = error.nibble
+                offset = (record - 1) * layout.length + start + nibble // 2
+                emit({'kind': 'field', 'record': record, 'field': field.name, 'byte': offset,
+                      'half': 'low' if nibble % 2 else 'high', 'reason': str(error)})
+                field_count += 1
+        bad_fields += field_count
+        bad_records += bool(field_count)
+    emit({'kind': 'summary', 'complete_records': records, 'bad_records': bad_records,
+          'bad_fields': bad_fields, 'trailing_bytes': tail_bytes})
+    return records, bool(bad_fields or tail_bytes)
+
+
 @contextmanager
 def atomic_output(path, binary):
     options = {} if binary else {'encoding': 'utf-8', 'newline': ''}
@@ -160,26 +192,31 @@ def convert(mode, layout_path, source_path, target_path):
             raise ValueError('output must differ from the input and layout paths')
     layout = read_layout(layout_path)
     binary_output = mode == 'encode'
-    options = {'encoding': 'utf-8', 'newline': ''} if binary_output else {}
+    options = {'encoding': 'utf-8-sig', 'newline': ''} if binary_output else {}
     with source_path.open('r' if binary_output else 'rb', **options) as source:
         with atomic_output(target_path, binary_output) as target:
-            operation = encode if binary_output else decode
+            operation = {'encode': encode, 'decode': decode, 'audit': audit}[mode]
             return operation(layout, source, target)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['decode', 'encode'])
+    parser.add_argument('mode', choices=['decode', 'encode', 'audit'])
     parser.add_argument('layout', type=Path, help='JSON record layout')
-    parser.add_argument('input', type=Path, help='binary for decode, UTF-8 CSV for encode')
+    parser.add_argument('input', type=Path, help='binary for audit/decode, UTF-8 CSV for encode')
     parser.add_argument('output', type=Path, help='destination replaced on success')
     args = parser.parse_args()
     try:
         count = convert(args.mode, args.layout, args.input, args.output)
     except (ValueError, OSError, csv.Error, RuntimeError) as error:
         parser.exit(2, f'nibble-ledger: {error}\n')
+    if args.mode == 'audit':
+        count, damaged = count
+        print(f'audit: {count} complete record(s)', file=sys.stderr)
+        return int(damaged)
     print(f'{args.mode}: {count} record(s)', file=sys.stderr)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

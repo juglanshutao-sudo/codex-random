@@ -30,6 +30,14 @@ def download(path):
         raise ValueError(f'upstream fixture mismatch: {path.name}')
 
 
+AWS_FIELDS = [f'{kind}_{digits}' for digits in (4, 9, 18) for kind in ('unsigned', 'signed')]
+
+
+def check_header(header):
+    if header != ['record', 'record_hex', *AWS_FIELDS]:
+        raise ValueError(f'expected AWS reference fields {AWS_FIELDS}, got {header}')
+
+
 def verify(binary, oracle, temp):
     rows = temp / 'rows.csv'
     rebuilt = temp / 'rebuilt.bin'
@@ -37,15 +45,18 @@ def verify(binary, oracle, temp):
     layout = str(ROOT / 'examples/aws-layout.json')
     subprocess.run([*cmd, 'decode', layout, binary, rows], check=True)
     count = 0
+    comparisons = 0
     with rows.open(newline='') as table, oracle.open('rt', encoding='ascii') as reference:
         reader = csv.DictReader(table)
+        check_header(reader.fieldnames)
         for count, (row, expected) in enumerate(zip_longest(reader, reference), 1):
             if row is None or expected is None:
                 raise ValueError(f'different input lengths at record {count}')
             cells = expected.rstrip('\r\n').split('|')[9:15]
             if len(cells) != 6:
                 raise ValueError(f'reference record {count} is missing fields')
-            for name, original in zip(reader.fieldnames[2:], cells):
+            for name, original in zip(AWS_FIELDS, cells):
+                comparisons += 1
                 if int(row[name]) != int(original):
                     raise ValueError(f'record {count}, {name}: {row[name]} != {original}')
     if count != 89280:
@@ -53,7 +64,7 @@ def verify(binary, oracle, temp):
     subprocess.run([*cmd, 'encode', layout, rows, rebuilt], check=True)
     if not filecmp.cmp(binary, rebuilt, shallow=False):
         raise ValueError('reconstructed bytes differ')
-    print(f'{count} records, {count * 6} packed values agree numerically, '
+    print(f'{count} records, {comparisons} packed values agree numerically, '
           f'{binary.stat().st_size} bytes restored exactly')
 
 

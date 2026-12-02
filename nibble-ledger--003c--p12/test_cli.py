@@ -50,6 +50,31 @@ class RecordWorkflow(unittest.TestCase):
         self.run_cli('decode', self.bin, self.csv)
         self.assertEqual([r['amount'] for r in self.read_rows()], ['-17.09', '-7.25', '-0.01'])
 
+    def test_bom_and_reference_completeness(self):
+        from verify_aws import AWS_FIELDS, check_header
+        check_header(['record', 'record_hex', *AWS_FIELDS])
+        for names in (AWS_FIELDS[:-1], list(reversed(AWS_FIELDS))):
+            with self.assertRaises(ValueError):
+                check_header(['record', 'record_hex', *names])
+        self.csv.write_text('units,amount\n42,-0.00\n', encoding='utf-8-sig')
+        self.run_cli('encode', self.csv, self.bin)
+        self.assertEqual(len(self.bin.read_bytes()), 12)
+
+    def test_streamed_damage_report(self):
+        raw = bytearray(BINARY.read_bytes())
+        raw[15] = 0x0A
+        raw[22] = 0x01
+        self.bin.write_bytes(raw + b'xx')
+        self.run_cli('audit', self.bin, self.csv, expected=1)
+        hits = [json.loads(line) for line in self.csv.read_text().splitlines()]
+        self.assertEqual([(r['field'], r['record'], r['byte']) for r in hits[:2]],
+                         [('amount', 2, 15), ('units', 2, 22)])
+        self.assertEqual(hits[2]['first_missing_offset'], 38)
+        self.assertEqual(hits[-1], {'kind': 'summary', 'complete_records': 3, 'bad_records': 1,
+                                   'bad_fields': 2, 'trailing_bytes': 2})
+        self.run_cli('audit', BINARY, self.csv)
+        self.assertEqual(len(self.csv.read_text().splitlines()), 1)
+
     def test_new_rows_zero_fill_gaps(self):
         self.csv.write_text('units,amount\n42,-0.00\n')
         self.run_cli('encode', self.csv, self.bin)
