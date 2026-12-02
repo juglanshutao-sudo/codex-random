@@ -1,0 +1,210 @@
+{
+  "odd16": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 256,
+    "sample_max": 256,
+    "maxima_mm": [
+      100
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 0.2226599444404726,
+    "phase_error_rad": 0.0025352735817295836
+  },
+  "removed5": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010001010101010",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 196,
+    "sample_max": 196,
+    "maxima_mm": [
+      100
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 0.2226599444404726,
+    "phase_error_rad": 0.0025352735817295836
+  },
+  "transparent": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1111111111111111",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 0,
+    "sample_max": 3.9993476721617385,
+    "maxima_mm": [
+      123
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 0.2226599444404726,
+    "phase_error_rad": 0.0025352735817295836
+  },
+  "opaque": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "0000000000000000",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 0,
+    "sample_max": 0,
+    "maxima_mm": [],
+    "alignment_mm": 100,
+    "flat": true,
+    "step_rad": 0.2226599444404726,
+    "phase_error_rad": 0.0025352735817295836
+  },
+  "detuned": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 665,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 100,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 9.472135954999588,
+    "sample_max": 256,
+    "maxima_mm": [
+      80
+    ],
+    "alignment_mm": 80,
+    "flat": false,
+    "step_rad": 0.1781279555523781,
+    "phase_error_rad": 0.0020282188653836667
+  },
+  "restored": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 665,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 80,
+      "startMm": 75,
+      "endMm": 125,
+      "points": 201
+    },
+    "probe": 256,
+    "sample_max": 256,
+    "maxima_mm": [
+      80
+    ],
+    "alignment_mm": 80,
+    "flat": false,
+    "step_rad": 0.1781279555523781,
+    "phase_error_rad": 0.0020282188653836667
+  },
+  "coarse": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010101010101010101010101010101010101010101010101010",
+      "probeMm": 100,
+      "startMm": 90,
+      "endMm": 110,
+      "points": 4
+    },
+    "probe": 4096,
+    "sample_max": 34.78427907533687,
+    "maxima_mm": [
+      96.66666666666667
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 15.40704443139823,
+    "phase_error_rad": 0.023471598671554822
+  },
+  "resolved": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010101010101010101010101010101010101010101010101010",
+      "probeMm": 100,
+      "startMm": 90,
+      "endMm": 110,
+      "points": 401
+    },
+    "probe": 4096,
+    "sample_max": 4096,
+    "maxima_mm": [
+      100
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 0.12404338936993975,
+    "phase_error_rad": 0.023471598671554822
+  },
+  "high_angle": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 100,
+      "startMm": 0.5,
+      "endMm": 2,
+      "points": 5
+    },
+    "probe": 256,
+    "sample_max": 1.2088893749860734,
+    "maxima_mm": [
+      1.625
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 4308.469924923144,
+    "phase_error_rad": 3564.6356253662652
+  },
+  "edge": {
+    "inputs": {
+      "designNm": 532,
+      "probeNm": 532,
+      "focalMm": 100,
+      "mask": "1010101010101010",
+      "probeMm": 100,
+      "startMm": 97,
+      "endMm": 99,
+      "points": 17
+    },
+    "probe": 256,
+    "sample_max": 250.56850610049213,
+    "maxima_mm": [
+      99
+    ],
+    "alignment_mm": 100,
+    "flat": false,
+    "step_rad": 0.06669251609738314,
+    "phase_error_rad": 0.0011719433857122557
+  }
+}
