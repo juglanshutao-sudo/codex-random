@@ -6,6 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from assemble import assemble
 from verify import verify
 
 
@@ -28,6 +29,13 @@ class PressTest(unittest.TestCase):
         report=verify(self.out)
         self.assertEqual(report["grid"],[2,3])
         self.assertGreater(report["raster_cross_probes"],12)
+
+    def test_readme_letter_ten_gores_header(self):
+        result = self.run_job("--diameter","360","--gores","10","--tab","7",
+                              "--paper","Letter","--margin","12","--overlap","14")
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(verify(self.out)["grid"],[1,3])
+        self.assertEqual(assemble(self.out)["absent"],0)
 
     def test_miniature_with_large_tabs(self):
         result=self.run_job("--diameter","40","--gores","18","--tab","18","--overlap","35","--margin","32")

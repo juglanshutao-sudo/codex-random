@@ -94,3 +94,5 @@ V3 将逐页的数字校验延伸到整张不透明纸的叠放。CCNY 的制作
 [正确叠放的数字拼页](evidence/joined-letter.png) · [R2C2 错位及红色缺口](evidence/shifted-letter.png) · [逐例 JSON](evidence/v3-assembly.json) · [回归测试](evidence/v3-tests.txt)
 
 [独立初审、修正及冻结版本复验](docs/reviews/README.md)
+
+V4 修正 Letter 双位数瓣数的页眉。按上方 360 mm、10 瓣的命令输出时，旧印版的页眉距右侧纸边仅 9.92 mm。新版 PDF 和 SVG 将文字右端锚在印框边，实测为 12.00 mm。胶舌渐细时，将裁线画在压痕上层，数字拼页保留此例的全部 4,033 个裁线探点。复验还覆盖 A4 和 Letter 各自 5 与 32 mm 的留白设置。[版本前后回读](evidence/v4-readback.txt)

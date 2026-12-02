@@ -45,10 +45,11 @@ class Writer:
                 p.lineTo(x,y)
             c.drawPath(p)
 
-    def text(self,x,y,text,size=3.2,font="Helvetica",color=INK):
+    def text(self,x,y,text,size=3.2,font="Helvetica",color=INK,*,right_align=False):
         bold = "Bold" in font
         family = "monospace" if "Courier" in font else "sans-serif"
-        self.xml.append(f'<text x="{x:.4f}" y="{y:.4f}" fill="{color}" font-size="{size}" font-family="{family}" font-weight="{"bold" if bold else "normal"}">{escape(text)}</text>')
+        anchor = ' text-anchor="end"' if right_align else ""
+        self.xml.append(f'<text{anchor} x="{x:.4f}" y="{y:.4f}" fill="{color}" font-size="{size}" font-family="{family}" font-weight="{"bold" if bold else "normal"}">{escape(text)}</text>')
         if self.pdf:
             c = self.pdf
             c.saveState()
@@ -56,7 +57,10 @@ class Writer:
             c.scale(1,-1)
             c.setFillColor(HexColor(color))
             c.setFont(font,size)
-            c.drawString(0,0,text)
+            if right_align:
+                c.drawRightString(0,0,text)
+            else:
+                c.drawString(0,0,text)
             c.restoreState()
 
     def clip(self, frame):
@@ -159,8 +163,11 @@ def render(out,job,shape,art,tiles,marks,report):
     pdf.setTitle("Lantern Gores | full-size paper pattern")
     pdf.setAuthor("Lantern Gores")
     cover(pdf,job,tiles,report)
+    # Where a tapered flap rejoins its fold, the cutting outline must stay
+    # visible above the dashed score and the lighter registration marks.
+    print_order = sorted(shape,key=lambda stroke: stroke.kind == "cut")
     master = Writer(*art)
-    for s in shape:
+    for s in print_order:
         master.stroke(s.points,s.kind)
     master.finish(out/"master.svg")
     (out/"tiles").mkdir()
@@ -169,7 +176,7 @@ def render(out,job,shape,art,tiles,marks,report):
         x,y,fw,fh = tile["page_frame_mm"]
         ox,oy = tile["origin_master_mm"]
         page.text(x,y-7,f"LANTERN GORES   /   {tile['id']}",5,"Helvetica-Bold")
-        page.text(x+fw-50,y-7,f"{job.paper}  /  TRACE {job.gores}  /  100%",3.1,"Courier",TEAL)
+        page.text(x+fw,y-7,f"{job.paper}  /  TRACE {job.gores}  /  100%",3.1,"Courier",TEAL,right_align=True)
         trims = tile["trim_edges"]
         if trims:
             action = "TRIM BOTH: TOP + LEFT" if len(trims)==2 else f"TRIM {trims[0].upper()}"
@@ -183,13 +190,13 @@ def render(out,job,shape,art,tiles,marks,report):
         if "left" in trims:
             page.stroke([(x,y),(x,y+fh)],"trim")
         page.clip((x,y,fw,fh))
-        for s in shape:
-            page.stroke([(px-ox+x,py-oy+y) for px,py in s.points],s.kind)
         for mx,my in marks:
             if ox<=mx<=ox+fw and oy<=my<=oy+fh:
                 px,py = x+mx-ox,y+my-oy
                 page.stroke([(px-2.3,py),(px+2.3,py)],"cross")
                 page.stroke([(px,py-2.3),(px,py+2.3)],"cross")
+        for s in print_order:
+            page.stroke([(px-ox+x,py-oy+y) for px,py in s.points],s.kind)
         page.unclip()
         y_bar = y+fh+9
         scale_bar(page,x+1,y_bar)
