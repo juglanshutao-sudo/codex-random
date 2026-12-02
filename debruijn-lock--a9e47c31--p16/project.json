@@ -13,8 +13,8 @@
   "claim_event_id": "9321f527-4bd4-474f-8461-ae101f3a2222",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "V1 待独立评审",
-  "version": "V1",
+  "status": "V3 待独立最终复验",
+  "version": "V3",
   "keywords": [
     "locally nameless",
     "de Bruijn indices",
@@ -26,7 +26,8 @@
   "demo": "evidence/successor.json",
   "source": [
     "calculus.py",
-    "cli.py"
+    "cli.py",
+    "witness.py"
   ],
   "value_evidence": "docs/design.md",
   "evidence": [
@@ -34,5 +35,6 @@
     "evidence/successor.json"
   ],
   "format": "离线 λ 演算命令行解释器",
-  "summary": "逐步核对无类型 λ 项的变量绑定、捕获规避和正规序归约。"
+  "summary": "逐步核对无类型 λ 项的变量绑定、捕获规避和正规序归约。",
+  "review_baseline": "V1 calculus.py sha256 e74c6ab02bc8a0ba62c0a8439c19ae16cdb6dc61b12a58b0c25db82b915dc983"
 }

@@ -9,10 +9,20 @@
   "core_mechanism": "随年积累与保质量的密度演化把层水当量映射成深度和年代区间",
   "inputs_outputs": "年积累和密度参数→芯样年龄剖面及逆查",
   "project_path": "glacier-core--a9e47c31--p14",
-  "title": "glacier-core",
+  "title": "Glacier Core · 粒雪柱年代剖面",
   "claim_event_id": "569981f3-0e7f-4453-b1cf-f935a08d5f1c",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "已登记",
-  "version": "立项"
+  "status": "待独立复验",
+  "version": "V3",
+  "review_baseline": "V1 SHA-256 manifest 36dc3c4b18cd5f42fca09b933119c2f1bd02cb9de612cc93adee43892d50a0f2",
+  "run": "python core.py sample examples/drift-ridge.csv 2 4",
+  "demo": "examples/drift-ridge/profile.svg",
+  "value_evidence": "docs/references.md",
+  "format": "Python CLI／可复核的分层模型",
+  "reviews": [
+    "docs/review-p13.md"
+  ],
+  "review": "docs/review-p13.md",
+  "summary": "用年度质量收支与孔隙压缩方程重建粒雪层界，从深度段反查年层与质量，并比较压密假设。"
 }

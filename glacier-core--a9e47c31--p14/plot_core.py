@@ -23,10 +23,13 @@ def render(path, rows, layers):
         ax.set_axisbelow(True)
     age_segments = [[(l.age_top_yr,l.top_m),(l.age_base_yr,l.base_m)] for l in layers]
     chron.add_collection(LineCollection(age_segments, colors="#006b67", linewidths=2.6))
-    for prev, nxt in zip(layers, layers[1:]):
-        if nxt.age_top_yr > prev.age_base_yr:
-            chron.plot([prev.age_base_yr,nxt.age_top_yr],[prev.base_m,nxt.top_m],
-                       color="#b25227",linestyle=":",lw=2.5)
+    contacts = [(0, layers[0].age_top_yr, 0.)]
+    contacts.extend((a.age_base_yr, b.age_top_yr, a.base_m) for a, b in zip(layers, layers[1:]))
+    contacts.append((layers[-1].age_base_yr, len(rows), layers[-1].base_m))
+    for young, old, contact_depth in contacts:
+        if old > young:
+            chron.plot([young, old], [contact_depth, contact_depth], color="#b25227",
+                       linestyle=":", lw=2.5, clip_on=False, zorder=4, gid=f"hiatus-{young}-{old}")
     chron.set_xlim(0, max(1,len(rows))*1.03)
     chron.set_ylim(layers[-1].base_m,0)
     chron.set_xlabel("Age at depth (years before final year-end)")

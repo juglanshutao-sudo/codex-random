@@ -1,6 +1,6 @@
 """A one-square-metre dry firn column. SI units throughout."""
 import csv
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from math import exp, expm1, isfinite
 from pathlib import Path
 
@@ -116,6 +116,9 @@ def simulate(rows):
         layers.append(Layer(r.year, depth, base, age, age+1, r.mass/thickness,
                             r.mass, r.accumulation_m_we))
         depth = base
+    # Use the layered geometry as the canonical interface depth in both exports.
+    # Forward and reverse summation can differ by a few floating-point units.
+    budgets[-1] = replace(budgets[-1], end_depth_m=depth)
     return budgets, layers
 
 

@@ -190,9 +190,15 @@ def named(term: Term) -> str:
                 serial += 1
             name = f"x{serial}"
             value = f"λ{name}. " + render(node.body, (name, *env), serial + 1, 0)
-            return f"({value})" if precedence > 0 else value
-        value = render(node.fn, env, serial, 1) + " " + render(node.arg, env, serial, 2)
-        return f"({value})" if precedence > 1 else value
+            parenthesize = precedence > 0
+        else:
+            value = render(node.fn, env, serial, 1) + " " + render(node.arg, env, serial, 2)
+            parenthesize = precedence > 1
+        if parenthesize:
+            value = "(" + value + ")"
+        if len(value) > MAX_CHARS:
+            raise LimitError(f"canonical named term exceeds {MAX_CHARS} characters")
+        return value
     return render(term, (), 0, 0)
 
 
