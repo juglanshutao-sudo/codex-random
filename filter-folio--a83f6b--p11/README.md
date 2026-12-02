@@ -92,4 +92,4 @@ python compare.py
 
 新版首页校样将栈桥的一段用方框标在合成图上，底部把同一区域的两幅有符号残差放大两倍，额外使用 0.04 的满量程，让桩柱、栏杆和木板误差在正常查看尺寸下可见。原始误差 PNG 继续使用 0.15 的量程。运行 `python proof_sheet.py` 可再生首页校样。
 
-已保存的 [色块拟合工程](examples/calibrated-tide/folio.json) 与 [该工程的合成图](examples/calibrated-tide-proof/composite.png) 可以直接复核。运行 `python verify.py examples/calibrated-tide examples/calibrated-tide-proof` 会检查这次拟合产生的完整文件包。
+已保存的 [色块拟合工程](examples/calibrated-tide/folio.json) 与 [该工程的合成图](examples/calibrated-tide-proof/composite.png) 可以直接复核。运行 `python verify.py examples/calibrated-tide examples/calibrated-tide-proof` 会用 `folio.json` 中已经保存的响应模型核对输出图像、误差和报告。要查验模型与原始读数的关系，请用上一节的 `folio.py calibrate` 命令从所保留的色块 CSV 重新拟合，并比较生成的校准报告。
