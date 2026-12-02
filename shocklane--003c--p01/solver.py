@@ -1,6 +1,6 @@
 """One-dimensional finite-volume update for normalized LWR traffic density."""
 
-from math import fsum
+from math import fsum, isfinite
 
 
 SCHEMES = ("godunov", "classical_lf", "fixed_rusanov")
@@ -30,6 +30,17 @@ def step(density, left, right, courant, scheme):
     if not 0 < courant <= 1:
         raise ValueError("dt/dx must be in (0,1] for the normalized speed bound")
     extended = [left, *density, right]
+    if scheme == "classical_lf" and not isfinite(1.0 / courant):
+        # Multiplying a jump by an overflowing reciprocal produces NaN even
+        # for a constant state. Average neighbours in the original LF stencil.
+        updated = [(a + b) / 2 - courant * ((physical_flux(b) - physical_flux(a)) / 2)
+                   for a, b in zip(extended, extended[2:])]
+        def boundary(a, b):
+            value = (physical_flux(a) + physical_flux(b)) / 2 - ((b - a) / 2) / courant
+            if not isfinite(value):
+                raise ValueError("classical LF boundary flux exceeds floating-point range")
+            return value
+        return updated, boundary(left, extended[1]), boundary(extended[-2], right)
     interfaces = zip(extended, extended[1:])
     if scheme == "godunov":
         flux = [godunov(a, b) for a, b in interfaces]
