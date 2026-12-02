@@ -1,5 +1,7 @@
 # 实验室批次 20261202-b32bae84e856
 
+[浏览本批作品、运行入口与审查状态](gallery.md)
+
 工作模式为 `create_batch`。本页是本批立项与接续入口。项目的研发、审查和交付进展按实际证据更新。
 
 [16 项远端登记](https://github.com/juglanshutao-sudo/codex-random/tree/982521b32825875880d17788c7abe5a343ff5924/registry/20261202-b32bae84e856) · [逐项回读记录](registration.json) · [六项备选](alternatives.md)

@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-b32bae84e856",
-  "project_id": "20261202-b32bae84e856/P01",
+  "project_id": "20261202-b32bae84e856-P01",
   "slot": "P01",
   "title": "双面热脉冲",
   "category": "F",
@@ -9,5 +9,10 @@
   "version": "V1",
   "demo": "evidence/joint_residuals.png",
   "run": "python experiment.py --config example.json --out results",
-  "keywords": ["接触热阻", "热流阶跃", "剖面似然", "热参数可辨识性"]
+  "keywords": [
+    "接触热阻",
+    "热流阶跃",
+    "剖面似然",
+    "热参数可辨识性"
+  ]
 }

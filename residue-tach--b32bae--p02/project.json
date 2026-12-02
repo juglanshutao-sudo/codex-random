@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-b32bae84e856",
-  "project_id": "20261202-b32bae84e856/P02",
+  "project_id": "20261202-b32bae84e856-P02",
   "slot": "P02",
   "title": "漏掉几圈？双间隔余角测速",
   "category": "F",
@@ -9,5 +9,12 @@
   "version": "V1",
   "demo": "evidence/rates.png",
   "run": "python tach.py examples/equal.json",
-  "keywords": ["绝对角编码器", "测速", "采样节拍", "速度等价类", "同分拒判", "von Mises"]
+  "keywords": [
+    "绝对角编码器",
+    "测速",
+    "采样节拍",
+    "速度等价类",
+    "同分拒判",
+    "von Mises"
+  ]
 }

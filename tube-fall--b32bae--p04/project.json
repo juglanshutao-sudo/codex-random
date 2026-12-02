@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-b32bae84e856",
-  "project_id": "20261202-b32bae84e856/P04",
+  "project_id": "20261202-b32bae84e856-P04",
   "slot": "P04",
   "title": "管中落球｜用实测壁阻因子核查黏度修正",
   "category": "F",
@@ -9,5 +9,14 @@
   "version": "V1",
   "demo": "evidence/wall_effect.png",
   "run": "python -B run.py row 0.89",
-  "keywords": ["falling sphere", "viscosity", "Stokes", "Faxen", "wall effect", "Haberman-Sayre", "测量区间", "落球黏度"]
+  "keywords": [
+    "falling sphere",
+    "viscosity",
+    "Stokes",
+    "Faxen",
+    "wall effect",
+    "Haberman-Sayre",
+    "测量区间",
+    "落球黏度"
+  ]
 }
