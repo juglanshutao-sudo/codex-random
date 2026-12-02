@@ -1,0 +1,38 @@
+31 source rows | 1 series | SHA-256 c17d0dd5028ce167b7ce1c92ed8fdd4dd0a39816a577bbbd5546292b3596d30d
+
+01_00060_00003  [column 4, 14n]
+  DD 01  parameter 00060  statistic 00003
+  Discharge, cubic feet per second (Mean)
+  empty values: 0
+  01_00060_00003_cd  [column 5]  {"A": 30, "P": 1}
+3 source rows | 3 series | SHA-256 a45cab15cbf603536674db2a8dbd6a5bbadecaa2c9b649f5d7fee8119e7236a8
+
+03_00060_00003  [column 4, 14n]
+  DD 03  parameter 00060  statistic 00003
+  Discharge, primary recorder (Mean)
+  empty values: 1
+  03_00060_00003_cd  [column 9]  {"A,e": 1, "": 1, "P": 1}
+
+07_00060_00003  [column 5, 14n]
+  DD 07  parameter 00060  statistic 00003
+  Discharge, alternate recorder (Mean)
+  empty values: 1
+  07_00060_00003_cd  [column 7]  {"P": 1, "A": 1, "": 1}
+
+08_00065_00001  [column 6, 14n]
+  DD 08  parameter 00065  statistic 00001
+  Gage height (Maximum)
+  empty values: 1
+  qualifier column absent
+saved 31 observations to /tmp/d79-p07/v1-run/chattooga.zip
+verified 2050 source bytes | SHA-256 c17d0dd5028ce167b7ce1c92ed8fdd4dd0a39816a577bbbd5546292b3596d30d
+verified 2050 source bytes | SHA-256 c17d0dd5028ce167b7ce1c92ed8fdd4dd0a39816a577bbbd5546292b3596d30d
+c17d0dd5028ce167b7ce1c92ed8fdd4dd0a39816a577bbbd5546292b3596d30d  examples/chattooga.rdb
+c17d0dd5028ce167b7ce1c92ed8fdd4dd0a39816a577bbbd5546292b3596d30d  /tmp/d79-p07/v1-run/recovered.rdb
+source_line,agency_cd,site_no,datetime,tz_cd,descriptor,parameter,statistic,value_column,value_position,qualifier_column,qualifier_position,value_raw,qualifier_raw,value_status,qualifier_status
+8,EX,00000001,2020-02-28,,03,00060,00003,03_00060_00003,4,03_00060_00003_cd,9,010.00,"A,e",present,present
+8,EX,00000001,2020-02-28,,07,00060,00003,07_00060_00003,5,07_00060_00003_cd,7,9.8,P,present,present
+8,EX,00000001,2020-02-28,,08,00065,00001,08_00065_00001,6,,,2.440,,present,no-column
+9,EX,00000001,2020-02-29,,03,00060,00003,03_00060_00003,4,03_00060_00003_cd,9,Ice,,present,blank
+gage: [Errno 17] File exists: '/tmp/d79-p07/v1-run/.gage-azl89pe8' -> '/tmp/d79-p07/v1-run/recovered.rdb'
+existing destination exit=2

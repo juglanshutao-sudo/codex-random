@@ -1,0 +1,10 @@
+# Synthetic data for column-pairing tests. Units and site are illustrative.
+#    DD parameter statistic   Description
+#    03   00060     00003     Discharge, primary recorder (Mean)
+#    07   00060     00003     Discharge, alternate recorder (Mean)
+#    08   00065     00001     Gage height (Maximum)
+agency_cd	site_no	datetime	03_00060_00003	07_00060_00003	08_00065_00001	07_00060_00003_cd	note	03_00060_00003_cd
+5s	15s	20d	14n	14n	14n	10s	40s	10s
+EX	00000001	2020-02-28	010.00	9.8	2.440	P	"A,B"	A,e
+EX	00000001	2020-02-29	Ice			A		
+EX	00000001	2020-03-01		10.20	2.1		backup only	P
