@@ -1,0 +1,10 @@
+{
+  "jugs": [
+    {"name": "red", "capacity": 1, "start": 0},
+    {"name": "green", "capacity": 1, "start": 0},
+    {"name": "blue", "capacity": 1, "start": 0},
+    {"name": "gold", "capacity": 1, "start": 0}
+  ],
+  "operations": ["fill"],
+  "goal": {"volumes": {"red": 1, "green": 1, "blue": 1, "gold": 1}}
+}

@@ -1,0 +1,46 @@
+{
+  "image": "docker.io/library/hello-world",
+  "platform": "linux/amd64",
+  "layer_size": 2415,
+  "trace": {
+    "at": 1,
+    "layers": [
+      {
+        "layer": 1,
+        "archive": "sha256:4f55086f7dd096d48b0e49be066971a8ed996521c2e190aa21b2435a847198b4"
+      }
+    ],
+    "path": "/hello",
+    "entry": {
+      "layer": 1,
+      "member": "hello",
+      "mode": "0755",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "1774301639",
+      "kind": "file",
+      "size": 10072,
+      "sha256": "f4061a47648b7d8fffda5253cebff1d179df9457cfc7e539ad3e3bdc6872c341"
+    },
+    "history": [
+      {
+        "action": "add",
+        "layer": 1,
+        "cause": "hello",
+        "entry": {
+          "layer": 1,
+          "member": "hello",
+          "mode": "0755",
+          "uid": 0,
+          "gid": 0,
+          "implicit": false,
+          "mtime": "1774301639",
+          "kind": "file",
+          "size": 10072,
+          "sha256": "f4061a47648b7d8fffda5253cebff1d179df9457cfc7e539ad3e3bdc6872c341"
+        }
+      }
+    ]
+  }
+}

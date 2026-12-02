@@ -1,0 +1,608 @@
+{
+  "format": "motif/2",
+  "phase": "cyclic",
+  "example_scope": "all_training_rows",
+  "min_gap": 0.035,
+  "classes": {
+    "even": {
+      "center": [
+        0.0024850596971730827,
+        -0.0015274039813737278,
+        0.02484997994509861,
+        -0.00010212236833808662,
+        -0.026702348799946662,
+        0.0009968355073877314
+      ],
+      "radius": 0.12,
+      "held_group_errors": [
+        0.006995779992043701,
+        0.016707881223650283,
+        0.04452309756085331,
+        0.013272215455104744,
+        0.014104006362964279
+      ],
+      "examples": [
+        {
+          "id": "drummer1/session1/1/recorded",
+          "group": "drummer1/session1/1",
+          "intervals_ms": [
+            189.0625,
+            187.5,
+            190.625,
+            189.0625,
+            182.8125,
+            189.0625
+          ]
+        },
+        {
+          "id": "drummer1/session1/1/scaled-fast",
+          "group": "drummer1/session1/1",
+          "intervals_ms": [
+            136.125,
+            135.0,
+            137.25,
+            136.125,
+            131.625,
+            136.125
+          ]
+        },
+        {
+          "id": "drummer1/session1/1/scaled-slow",
+          "group": "drummer1/session1/1",
+          "intervals_ms": [
+            259.01562,
+            256.875,
+            261.15625,
+            259.01562,
+            250.45313,
+            259.01562
+          ]
+        },
+        {
+          "id": "drummer2/session1/1/recorded",
+          "group": "drummer2/session1/1",
+          "intervals_ms": [
+            2197.7291,
+            2190.91092,
+            2193.18365,
+            2187.50182,
+            2194.32001,
+            2173.86545
+          ]
+        },
+        {
+          "id": "drummer2/session1/1/scaled-fast",
+          "group": "drummer2/session1/1",
+          "intervals_ms": [
+            1582.36496,
+            1577.45586,
+            1579.09222,
+            1575.00131,
+            1579.91041,
+            1565.18312
+          ]
+        },
+        {
+          "id": "drummer2/session1/1/scaled-slow",
+          "group": "drummer2/session1/1",
+          "intervals_ms": [
+            3010.88887,
+            3001.54796,
+            3004.66159,
+            2996.8775,
+            3006.21841,
+            2978.19566
+          ]
+        },
+        {
+          "id": "drummer2/session2/1/recorded",
+          "group": "drummer2/session2/1",
+          "intervals_ms": [
+            154.80754,
+            143.26909,
+            156.73061,
+            155.76907,
+            157.69215,
+            170.19214
+          ]
+        },
+        {
+          "id": "drummer2/session2/1/scaled-fast",
+          "group": "drummer2/session2/1",
+          "intervals_ms": [
+            111.46143,
+            103.15374,
+            112.84604,
+            112.15373,
+            113.53835,
+            122.53834
+          ]
+        },
+        {
+          "id": "drummer2/session2/1/scaled-slow",
+          "group": "drummer2/session2/1",
+          "intervals_ms": [
+            212.08633,
+            196.27865,
+            214.72094,
+            213.40363,
+            216.03825,
+            233.16323
+          ]
+        },
+        {
+          "id": "drummer3/session1/1/recorded",
+          "group": "drummer3/session1/1",
+          "intervals_ms": [
+            283.33355,
+            282.14307,
+            284.52402,
+            283.33355,
+            289.28593,
+            284.52402
+          ]
+        },
+        {
+          "id": "drummer3/session1/1/scaled-fast",
+          "group": "drummer3/session1/1",
+          "intervals_ms": [
+            204.00015,
+            203.14301,
+            204.8573,
+            204.00015,
+            208.28587,
+            204.8573
+          ]
+        },
+        {
+          "id": "drummer3/session1/1/scaled-slow",
+          "group": "drummer3/session1/1",
+          "intervals_ms": [
+            388.16696,
+            386.536,
+            389.79791,
+            388.16696,
+            396.32173,
+            389.79791
+          ]
+        },
+        {
+          "id": "drummer4/session1/1/recorded",
+          "group": "drummer4/session1/1",
+          "intervals_ms": [
+            344.8275,
+            341.95394,
+            344.8275,
+            347.70106,
+            340.51716,
+            347.70106
+          ]
+        },
+        {
+          "id": "drummer4/session1/1/scaled-fast",
+          "group": "drummer4/session1/1",
+          "intervals_ms": [
+            248.2758,
+            246.20683,
+            248.2758,
+            250.34476,
+            245.17235,
+            250.34476
+          ]
+        },
+        {
+          "id": "drummer4/session1/1/scaled-slow",
+          "group": "drummer4/session1/1",
+          "intervals_ms": [
+            472.41368,
+            468.47689,
+            472.41368,
+            476.35046,
+            466.5085,
+            476.35046
+          ]
+        }
+      ]
+    },
+    "lilt": {
+      "center": [
+        0.3313158195907813,
+        -0.30626058846330617,
+        0.3081045609939239,
+        -0.320187543848092,
+        0.3395366927479534,
+        -0.35250894102126085
+      ],
+      "radius": 0.1476282128125753,
+      "held_group_errors": [
+        0.032234715704226535,
+        0.09841880854171686,
+        0.0439009924699597,
+        0.029400727142100444,
+        0.09609446437351003
+      ],
+      "examples": [
+        {
+          "id": "drummer1/session1/239/recorded",
+          "group": "drummer1/session1/239",
+          "intervals_ms": [
+            303.84585,
+            152.88446,
+            293.26894,
+            150.96139,
+            304.80739,
+            148.07677
+          ]
+        },
+        {
+          "id": "drummer1/session1/239/scaled-fast",
+          "group": "drummer1/session1/239",
+          "intervals_ms": [
+            218.76901,
+            110.07681,
+            211.15363,
+            108.6922,
+            219.46132,
+            106.61528
+          ]
+        },
+        {
+          "id": "drummer1/session1/239/scaled-slow",
+          "group": "drummer1/session1/239",
+          "intervals_ms": [
+            416.26881,
+            209.45171,
+            401.77844,
+            206.8171,
+            417.58612,
+            202.86518
+          ]
+        },
+        {
+          "id": "drummer2/session3/1/recorded",
+          "group": "drummer2/session3/1",
+          "intervals_ms": [
+            697.05848,
+            322.05866,
+            760.29374,
+            324.99984,
+            708.82317,
+            322.05866
+          ]
+        },
+        {
+          "id": "drummer2/session3/1/scaled-fast",
+          "group": "drummer2/session3/1",
+          "intervals_ms": [
+            501.8821,
+            231.88224,
+            547.41149,
+            233.99988,
+            510.35269,
+            231.88224
+          ]
+        },
+        {
+          "id": "drummer2/session3/1/scaled-slow",
+          "group": "drummer2/session3/1",
+          "intervals_ms": [
+            954.97011,
+            441.22037,
+            1041.60242,
+            445.24978,
+            971.08775,
+            441.22037
+          ]
+        },
+        {
+          "id": "drummer3/session1/15/recorded",
+          "group": "drummer3/session1/15",
+          "intervals_ms": [
+            318.75,
+            170.83333,
+            335.41667,
+            171.875,
+            350.0,
+            188.54167
+          ]
+        },
+        {
+          "id": "drummer3/session1/15/scaled-fast",
+          "group": "drummer3/session1/15",
+          "intervals_ms": [
+            229.5,
+            123.0,
+            241.5,
+            123.75,
+            252.0,
+            135.75
+          ]
+        },
+        {
+          "id": "drummer3/session1/15/scaled-slow",
+          "group": "drummer3/session1/15",
+          "intervals_ms": [
+            436.6875,
+            234.04167,
+            459.52083,
+            235.46875,
+            479.5,
+            258.30208
+          ]
+        },
+        {
+          "id": "drummer4/session1/8/recorded",
+          "group": "drummer4/session1/8",
+          "intervals_ms": [
+            348.2141,
+            189.73204,
+            351.56231,
+            187.4999,
+            344.86589,
+            185.26776
+          ]
+        },
+        {
+          "id": "drummer4/session1/8/scaled-fast",
+          "group": "drummer4/session1/8",
+          "intervals_ms": [
+            250.71415,
+            136.60707,
+            253.12486,
+            134.99993,
+            248.30344,
+            133.39279
+          ]
+        },
+        {
+          "id": "drummer4/session1/8/scaled-slow",
+          "group": "drummer4/session1/8",
+          "intervals_ms": [
+            477.05332,
+            259.9329,
+            481.64037,
+            256.87486,
+            472.46627,
+            253.81683
+          ]
+        },
+        {
+          "id": "drummer5/session2/9/recorded",
+          "group": "drummer5/session2/9",
+          "intervals_ms": [
+            181.49036,
+            99.7596,
+            177.88459,
+            109.37499,
+            181.49036,
+            115.3846
+          ]
+        },
+        {
+          "id": "drummer5/session2/9/scaled-fast",
+          "group": "drummer5/session2/9",
+          "intervals_ms": [
+            130.67306,
+            71.82691,
+            128.07691,
+            78.74999,
+            130.67306,
+            83.07691
+          ]
+        },
+        {
+          "id": "drummer5/session2/9/scaled-slow",
+          "group": "drummer5/session2/9",
+          "intervals_ms": [
+            248.64179,
+            136.67065,
+            243.70189,
+            149.84373,
+            248.64179,
+            158.0769
+          ]
+        }
+      ]
+    },
+    "skip": {
+      "center": [
+        0.4796941941421565,
+        0.09427509775859347,
+        -0.5945985649287919,
+        0.5048276858543678,
+        0.06957733313607009,
+        -0.5537757459623961
+      ],
+      "radius": 0.12,
+      "held_group_errors": [
+        0.05324502960364152,
+        0.04135128607368733,
+        0.02167637155906251,
+        0.027122760001039192,
+        0.03644242400504159
+      ],
+      "examples": [
+        {
+          "id": "drummer1/session1/76/recorded",
+          "group": "drummer1/session1/76",
+          "intervals_ms": [
+            333.333,
+            238.19421,
+            105.55545,
+            329.16634,
+            227.08311,
+            113.88877
+          ]
+        },
+        {
+          "id": "drummer1/session1/76/scaled-fast",
+          "group": "drummer1/session1/76",
+          "intervals_ms": [
+            239.99976,
+            171.49983,
+            75.99992,
+            236.99976,
+            163.49984,
+            81.99992
+          ]
+        },
+        {
+          "id": "drummer1/session1/76/scaled-slow",
+          "group": "drummer1/session1/76",
+          "intervals_ms": [
+            456.66621,
+            326.32606,
+            144.61097,
+            450.95788,
+            311.10386,
+            156.02762
+          ]
+        },
+        {
+          "id": "drummer1/session2/4/recorded",
+          "group": "drummer1/session2/4",
+          "intervals_ms": [
+            502.08333,
+            317.70833,
+            180.20833,
+            498.95833,
+            321.875,
+            178.125
+          ]
+        },
+        {
+          "id": "drummer1/session2/4/scaled-fast",
+          "group": "drummer1/session2/4",
+          "intervals_ms": [
+            361.5,
+            228.75,
+            129.75,
+            359.25,
+            231.75,
+            128.25
+          ]
+        },
+        {
+          "id": "drummer1/session2/4/scaled-slow",
+          "group": "drummer1/session2/4",
+          "intervals_ms": [
+            687.85417,
+            435.26042,
+            246.88542,
+            683.57292,
+            440.96875,
+            244.03125
+          ]
+        },
+        {
+          "id": "drummer1/session3/2/recorded",
+          "group": "drummer1/session3/2",
+          "intervals_ms": [
+            324.324,
+            214.18897,
+            115.54042,
+            322.29697,
+            218.9187,
+            105.4053
+          ]
+        },
+        {
+          "id": "drummer1/session3/2/scaled-fast",
+          "group": "drummer1/session3/2",
+          "intervals_ms": [
+            233.51328,
+            154.21606,
+            83.18911,
+            232.05382,
+            157.62146,
+            75.89182
+          ]
+        },
+        {
+          "id": "drummer1/session3/2/scaled-slow",
+          "group": "drummer1/session3/2",
+          "intervals_ms": [
+            444.32388,
+            293.4389,
+            158.29038,
+            441.54686,
+            299.91862,
+            144.40526
+          ]
+        },
+        {
+          "id": "drummer10/session1/1/recorded",
+          "group": "drummer10/session1/1",
+          "intervals_ms": [
+            500.00003,
+            318.54841,
+            165.32259,
+            477.82261,
+            310.48389,
+            161.29033
+          ]
+        },
+        {
+          "id": "drummer10/session1/1/scaled-fast",
+          "group": "drummer10/session1/1",
+          "intervals_ms": [
+            360.00002,
+            229.35485,
+            119.03227,
+            344.03228,
+            223.5484,
+            116.12904
+          ]
+        },
+        {
+          "id": "drummer10/session1/1/scaled-slow",
+          "group": "drummer10/session1/1",
+          "intervals_ms": [
+            685.00005,
+            436.41132,
+            226.49195,
+            654.61698,
+            425.36293,
+            220.96776
+          ]
+        },
+        {
+          "id": "drummer3/session1/8/recorded",
+          "group": "drummer3/session1/8",
+          "intervals_ms": [
+            308.33356,
+            190.47633,
+            105.95246,
+            284.52402,
+            203.57158,
+            105.95246
+          ]
+        },
+        {
+          "id": "drummer3/session1/8/scaled-fast",
+          "group": "drummer3/session1/8",
+          "intervals_ms": [
+            222.00017,
+            137.14296,
+            76.28577,
+            204.8573,
+            146.57154,
+            76.28577
+          ]
+        },
+        {
+          "id": "drummer3/session1/8/scaled-slow",
+          "group": "drummer3/session1/8",
+          "intervals_ms": [
+            422.41698,
+            260.95258,
+            145.15487,
+            389.79791,
+            278.89307,
+            145.15487
+          ]
+        }
+      ]
+    }
+  }
+}

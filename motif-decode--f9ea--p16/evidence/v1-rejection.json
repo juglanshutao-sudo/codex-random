@@ -1,0 +1,35 @@
+{
+  "prediction": "unknown",
+  "candidate": "skip",
+  "reasons": [
+    "outside_class_radius",
+    "competing_class_too_close"
+  ],
+  "distance": 1.1452180829103809,
+  "class_radius": 0.12,
+  "runner_up": "lilt",
+  "runner_distance": 1.1541845120036405,
+  "gap": 0.00896642909325962,
+  "min_gap": 0.035,
+  "nearest_training_example": {
+    "id": "drummer1/session1/76/scaled-slow",
+    "group": "drummer1/session1/76",
+    "intervals_ms": [
+      456.66621,
+      326.32606,
+      144.61097,
+      450.95788,
+      311.10386,
+      156.02762
+    ]
+  },
+  "log_ratio_residuals": [
+    -1.1106578734222285,
+    1.1093136527702172,
+    -0.034341503233145,
+    -1.080492867449958,
+    1.9022316901333387,
+    -0.7860530987982257
+  ],
+  "largest_mismatch_interval": 5
+}

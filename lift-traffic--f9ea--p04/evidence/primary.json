@@ -1,0 +1,43 @@
+{
+  "profile": "balanced",
+  "rate_per_min": 6,
+  "capacity": 6,
+  "pairs": 24,
+  "delta_s": 43.56116666666667,
+  "ci95_s": [
+    26.89804166666667,
+    60.820875
+  ],
+  "nearest": {
+    "passengers": 90.70833333333333,
+    "p95_wait_s": 169.02808333333334,
+    "mean_wait_s": 65.19136582331483,
+    "max_wait_s": 260.21279166666665,
+    "p95_journey_s": 197.01850000000002,
+    "mean_journey_s": 89.16456290721112,
+    "long_fraction": 0.12471221903926606,
+    "waiting_at_cutoff": 7.25,
+    "in_car_at_cutoff": 2.5,
+    "distance_floors": 191.75,
+    "seat_load_fraction": 0.3404922469008048,
+    "peak_load": 5.958333333333333,
+    "stops": 109.04166666666667,
+    "last_exit_s": 1019.8249583333334
+  },
+  "sweep": {
+    "passengers": 90.70833333333333,
+    "p95_wait_s": 125.46691666666666,
+    "mean_wait_s": 60.80277481215071,
+    "max_wait_s": 184.17804166666667,
+    "p95_journey_s": 158.45341666666667,
+    "mean_journey_s": 85.21586463294028,
+    "long_fraction": 0.05251677791596646,
+    "waiting_at_cutoff": 6.791666666666667,
+    "in_car_at_cutoff": 2.4583333333333335,
+    "distance_floors": 184.20833333333334,
+    "seat_load_fraction": 0.3541972976308317,
+    "peak_load": 5.958333333333333,
+    "stops": 110.79166666666667,
+    "last_exit_s": 1003.7762916666667
+  }
+}
