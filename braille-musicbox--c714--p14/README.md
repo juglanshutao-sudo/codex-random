@@ -10,7 +10,7 @@ python -m unittest -v
 python spike.py
 ```
 
-把 `my-arrangement/arrangement.mid` 拖进乐谱软件或 DAW，按轨单听。打开同目录 `workbook.txt`，每一行从低至高列出四个音。例曲第二个和弦把低音降到 E2 的当步代价为 16，改用 E3 当步只需 6，但后者整段最低代价要高 4 分。可直接打开已生成的 [MIDI](examples/arc/arrangement.mid) 和 [逐连接记录](examples/arc/workbook.txt)。
+把 `my-arrangement/arrangement.mid` 拖进乐谱软件或 DAW，按轨单听。打开同目录 `workbook.txt`，每一行从低至高列出四个音。例曲第二个和弦选择 E2 时，从上一和弦到此处的连接代价为 16，改用 E3 时为 6。两种配法在该和弦上还各有 2 分纵向代价，分别合计 18 和 8。选择 E3 后，整段最低总代价反而高 4 分。可直接打开已生成的 [MIDI](examples/arc/arrangement.mid) 和 [逐连接记录](examples/arc/workbook.txt)。
 
 ## 对照试听
 
