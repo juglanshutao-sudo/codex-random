@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P02",
+  "slot": "P02",
+  "name": "hinge-rank",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-2ead8e54c8/P02/1",
+  "transaction_id": "e03ba58f34d7442d9ccefa0725401a61",
+  "attempt_id": "e03ba58f34d7442d9ccefa0725401a61",
+  "claim_sequence": 1398,
+  "based_on_coordination_commit": "47e6be4894c4128106461bd8e0f2eb5677ca7890",
+  "purpose": "帮助几何机构研究者区分杆数足够、图在一般位置刚性、给定坐标一阶刚性三种结论。",
+  "main_user_action": "移动一个顶点至共线位置，选择候选斜撑，查看一般位置与当前坐标的秩、运动见证和加撑前后变化。",
+  "core_mechanism": "对不超过九点的简单图按 Laman 子集不等式贪心选择独立杆件得一般秩；对实际二维坐标构造长度平方约束的雅可比矩阵，分数消元，比较每根候选斜撑的独立增量。",
+  "inputs_outputs": "顶点有理坐标、杆件、候选撑杆 → 两种秩、局部过密子集或零空间速度、候选撑杆增量。",
+  "distinct_from_related_projects": [
+    "frame-lattice--c1d9afb7--p16 求外载荷下的平衡位移与内力；本题无载荷、无固定支点，比较抽象图和具体坐标的一阶约束。",
+    "frame-lattice 已包含有理数消元与桁架零模态，本实验区别是 Laman 独立子集、一般位置秩与实际秩及补杆决策。"
+  ],
+  "project_path": "hinge-rank--2ead--p02",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:06.984835+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

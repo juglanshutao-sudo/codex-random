@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P04",
+  "slot": "P04",
+  "name": "roommate-repair",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-2ead8e54c8/P04/1",
+  "transaction_id": "e03ba58f34d7442d9ccefa0725401a61",
+  "attempt_id": "e03ba58f34d7442d9ccefa0725401a61",
+  "claim_sequence": 1400,
+  "based_on_coordination_commit": "47e6be4894c4128106461bd8e0f2eb5677ca7890",
+  "purpose": "帮助匹配机制学习者测量一组严格的室友偏好距离出现稳定配对还差多少次邻位交换。",
+  "main_user_action": "输入小型虚构偏好表，查看原始阻挡对和最短相邻调整证书，逐次重放后核验每一对。",
+  "core_mechanism": "枚举完美配对，对每个配对以原始阻挡边构图；对一条仍未解除的边在两端分支，把该端的配偶向前提升到超过对方。每人最终成本为该行的最大必要提升量。分支限界求最小总提升，再跨配对取最小。",
+  "inputs_outputs": "偶数人对全体其余人的严格全排序 → 最小邻位交换数、修改记录、最终配对、前后阻挡清单。",
+  "distinct_from_related_projects": [
+    "pairseat--13021313--p11 从比较判断拟合展品排序；此处保留各自完整偏好，优化阻挡对的消除。",
+    "match-folio--33bd978d--p12 从字段证据链接两张名录；室友问题是单群体偏好且稳定性由双向偏好决定。",
+    "roomrotor 的 Irving 只判断当前偏好，研究目标是计算使问题恢复可解的最小相邻换位成本及操作见证。"
+  ],
+  "project_path": "roommate-repair--2ead--p04",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:06.984835+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}
