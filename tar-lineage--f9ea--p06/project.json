@@ -12,13 +12,16 @@
     "opaque directory",
     "provenance"
   ],
-  "status": "reviewed",
+  "status": "已通过独立复验",
   "version": "V3",
   "artifact": "lineage.py",
   "run": "python3 lineage.py trace /share/cache/fr/list examples/*.tar.gz",
-  "review": "../_lab/batches/20261201-f9ea0616/reviews/P06-review.md",
+  "review": "REVIEW.md",
   "project_id": "20261201-f9ea0616-P06",
   "directory": "tar-lineage--f9ea--p06",
   "owner": "/root/p06",
-  "evidence": "VERSIONS.md"
+  "evidence": "VERSIONS.md",
+  "batch_id": "20261201-f9ea0616",
+  "slot": "P06",
+  "demo": "evidence/hello-world.json"
 }

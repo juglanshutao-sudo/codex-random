@@ -1,0 +1,54 @@
+{
+  "P04": {
+    "code_commit": "9cbd2b0277f59d4d02e14d0b0b4e095740379908",
+    "code_sha256": {
+      "check.py": "e4f8a12ff7c81c4a2c99dde3f40c4a299650cc00d6c59a4d43dbf68541cabc59",
+      "lift.py": "0e5d212c5491c9b8c14bdb8292fb5cfef681d63e8165ee2d3e65c5a76a6946e3",
+      "sensitivity.py": "3d3cb9d3c68d3353555e265d9adbc3d291851e4adb1cb14cb1026166019531f3",
+      "study.py": "0edb0ef05a34f793cd9d1344d9da229890f6a66e1e8a39fbb0e4ae010995a12b"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P04-literature.md",
+      "/root/catalog": "reviews/P04-methods.md",
+      "/root/p05": "reviews/P04-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/primary.json",
+      "REVIEW.md"
+    ]
+  },
+  "P05": {
+    "code_commit": "df003483f9b4e7dc8f5a65edb482518c2b3e8724",
+    "code_sha256": {
+      "braille_cells.py": "7f24c9d8c7a2c1a28c325569314524385cd6453b2c4b91e86338177b71c05fa4"
+    },
+    "reviewers": {
+      "/root/p06": "reviews/P05-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/v3-lookups.json",
+      "REVIEW.md"
+    ]
+  },
+  "P06": {
+    "code_commit": "df003483f9b4e7dc8f5a65edb482518c2b3e8724",
+    "code_sha256": {
+      "fixtures.py": "6e9e7a7f756e6dc5eefa76a532cc0cde158a83660d020a74308330ccb9c74f2f",
+      "lineage.py": "fdfb96fc18db4991a79c67cfe35094b1c2f2d30e0227f4641e43c91688a8d4d1",
+      "measure_query.py": "b9382177e6b24eb08e22a909800ece71ff8464aaa048166f5758598f3e1be1ef"
+    },
+    "reviewers": {
+      "/root/p04": "reviews/P06-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/hello-world.json",
+      "REVIEW.md"
+    ]
+  }
+}
