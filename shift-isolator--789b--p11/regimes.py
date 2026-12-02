@@ -62,6 +62,10 @@ def condition_audit(m, q, rows, group, selected):
               'longer':sum(t['delta'] > 0 for t in tree_results),
               'equal':sum(t['delta'] == 0 for t in tree_results),
               'features':m['features'], 'largest_absolute_path_difference':strongest}
-    return {'model':q['model'], 'group':group,'conditions':by_condition, 'case_cycle':selected,
+    future_ids = {cycle for cycle in rows_by_id if cycle > m['cal_end']}
+    queue_ids = {case['cycle'] for case in q['cases']}
+    coverage = {'source_future_cycles': len(future_ids), 'queue_cycles': len(queue_ids),
+                'complete': future_ids == queue_ids}
+    return {'coverage': coverage, 'model':q['model'], 'group':group,'conditions':by_condition, 'case_cycle':selected,
             'case_condition':condition, 'anchor':anchor,
             'source_context_digest':digest([[i,raw[group]] for i,_,_,raw in rows if group in raw])}
