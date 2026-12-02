@@ -1,0 +1,9 @@
+{
+  "tool": "GNU objcopy (GNU Binutils for Debian) 2.44",
+  "command": "objcopy -I srec -O binary new.s19 new.bin",
+  "first_address": "0x00001000",
+  "bytes": 24,
+  "hex": "42 4f 4f 54 76 31 00 ff 00 00 00 00 00 00 00 00 41 50 50 44 41 54 41 21",
+  "sha256": "dc11d83dd35b34e4850807bef2ad8a9d3a0ec9e7733c3e188b82c24b4907f4e0",
+  "gap": "0x1008..0x100F reads as zero in the dense binary, absent from the S-records"
+}

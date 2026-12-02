@@ -1,0 +1,32 @@
+{
+  "controller": "bb4",
+  "target": "bb7",
+  "dependent": true,
+  "successors": [
+    {
+      "successor": "bb5",
+      "forces_target": false,
+      "witness": {
+        "kind": "lasso",
+        "stem": [
+          "bb5"
+        ],
+        "cycle": [
+          "bb6",
+          "bb6"
+        ]
+      }
+    },
+    {
+      "successor": "bb7",
+      "forces_target": true,
+      "witness": {
+        "kind": "hit",
+        "path": [
+          "bb7"
+        ],
+        "worst_case_edges": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "unit": "mm",
+  "kerf": 3,
+  "stock": [
+    {"id": "rack-A", "length": 1830, "left_trim": 8, "right_trim": 6},
+    {"id": "rack-B", "length": 1210, "left_trim": 4, "right_trim": 0},
+    {"id": "rack-C", "length": 960, "left_trim": 0, "right_trim": 0},
+    {"id": "offcut-D", "length": 553, "left_trim": 0, "right_trim": 0}
+  ],
+  "parts": [
+    {"id": "stile", "length": 900, "count": 2},
+    {"id": "rail", "length": 550, "count": 2},
+    {"id": "stop", "length": 300, "count": 2}
+  ]
+}

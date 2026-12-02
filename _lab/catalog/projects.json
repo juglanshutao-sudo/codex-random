@@ -5040,6 +5040,20 @@
     "path": "projects/ambi-order--a77c75db--p06"
   },
   {
+    "title": "Ancestry Lens",
+    "summary": "Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams.",
+    "category": "F",
+    "status": "已通过研发与独立复验",
+    "source": "projects/ancestry-lens--7cd83307--p03/project.json",
+    "source_sha256": "4cc9f7b550e46d08f030e90b14cc069af7cfccb095b825bab12bf86bbea1f0b2",
+    "project_id": "20261201-7cd83307-P03",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/ancestry-lens--7cd83307--p03"
+  },
+  {
     "title": "Batch Balance",
     "summary": "Offline reconciliation CLI finds forced or ambiguous posting groups, exports competing component witnesses, discloses incomplete proofs, and replays source-checked lock decisions.",
     "category": "C",
@@ -5077,6 +5091,20 @@
     "run": "python3 sheet.py examples/switch.json",
     "batch_id": "20261201-a77c75db",
     "path": "projects/branch-sheet--a77c75db--p14"
+  },
+  {
+    "title": "Bucket Witness",
+    "summary": "Bipartite matching feasibility oracle versus bounded two-choice kick walks and augmenting path relocation.",
+    "category": "G",
+    "status": "已通过研发与独立复验",
+    "source": "projects/bucket-witness--7cd83307--p04/project.json",
+    "source_sha256": "c78280d668aa608cbd1036cb6d553da8d115daa5b257f9466f9623dfa966b947",
+    "project_id": "20261201-7cd83307-P04",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/load-curves.svg",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/bucket-witness--7cd83307--p04"
   },
   {
     "title": "Burst or Step",
@@ -5190,6 +5218,20 @@
     "path": "projects/cue-proof--a77c75db--p05"
   },
   {
+    "title": "Stock Ledger",
+    "summary": "Bounded pattern enumeration and branch-and-bound minimization with cut certificates and verified material accounting.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/cutstock-atelier--7cd83307--p16/project.json",
+    "source_sha256": "06c1ba433c7a0b3872c7540b5544a152294655591859bfe08f0a4e93ab0080c7",
+    "project_id": "20261201-7cd83307-P16",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/cutstock-atelier--7cd83307--p16"
+  },
+  {
     "title": "重绘面积实验",
     "summary": "对比逐矩形、包围盒与考虑调用成本的贪心/精确分组，以真实覆盖并集与重复绘制像素计代价",
     "category": "F",
@@ -5259,6 +5301,21 @@
     "path": "projects/drift-chopper--a77c75db--p03"
   },
   {
+    "title": "Record Islands",
+    "summary": "Parse EDF+D per-record timekeeping TAL bytes and build a bidirectional sample-to-wall-time gap index.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/edf-gap-map--7cd83307--p07/project.json",
+    "source_sha256": "6009ddddeda36922fb8593438fb1a618ff54cb2c49e28da346b1b52242e0889d",
+    "project_id": "20261201-7cd83307-P07",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "run": "python3 islands.py spans examples/three-records.edf",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/edf-gap-map--7cd83307--p07"
+  },
+  {
     "title": "书口暗画工房",
     "summary": "把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证",
     "category": "D",
@@ -5272,6 +5329,34 @@
     "run": "python3 -m http.server 8080 --bind 127.0.0.1  # 在浏览器打开 http://127.0.0.1:8080/",
     "batch_id": "20261201-a77c75db",
     "path": "projects/edge-folio--a77c75db--p12"
+  },
+  {
+    "title": "Readalong Atlas",
+    "summary": "Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/epub-overlay-audit--7cd83307--p08/project.json",
+    "source_sha256": "501d7c5736e4a9e2e5d74c3d805e22aa14bbee29c59748246f48b446bdedbbaa",
+    "project_id": "20261201-7cd83307-P08",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/river-broken.json",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/epub-overlay-audit--7cd83307--p08"
+  },
+  {
+    "title": "Exit Witness",
+    "summary": "Compute postdominator sets and immediate postdominators on an exit-normalized control-flow graph, derive control dependence, distinguish nonterminating regions and explain edges.",
+    "category": "G",
+    "status": "已通过研发与独立复验",
+    "source": "projects/exit-witness--7cd83307--p13/project.json",
+    "source_sha256": "2959f307da3ee78174a35bf10c2ef116ad37250809e90100b9e4c0a1042dfaa8",
+    "project_id": "20261201-7cd83307-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/exit-witness--7cd83307--p13"
   },
   {
     "title": "铅笔四重奏",
@@ -5317,6 +5402,36 @@
     "run": "python heat_compass.py probe --mode 2 1 --ratio tuned --base-grid 24 --base-steps 12",
     "batch_id": "20261201-a77c75db",
     "path": "projects/heat-compass--a77c75db--p02"
+  },
+  {
+    "title": "Hinge Harbor",
+    "summary": "Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards.",
+    "category": "B",
+    "status": "已通过研发与独立复验",
+    "source": "projects/hinge-harbor--7cd83307--p09/project.json",
+    "source_sha256": "698a8b8d626ce3acda9721bee9da845d69845bdfbbb59cfe453d7102aeb89f46",
+    "project_id": "20261201-7cd83307-P09",
+    "version": "1.2.0",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/hinge-harbor--7cd83307--p09"
+  },
+  {
+    "title": "Thermal Daybook",
+    "summary": "Separate valid and invalid B fixes, reconstruct midnight rollover, compare pressure and GPS altitude and produce a time-indexed flight audit.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/igc-daybook--7cd83307--p15/project.json",
+    "source_sha256": "ae47f8f301d11ef055c13f98052fd86440bb0eddf2d0b6a8a7d3f895b794ff48",
+    "project_id": "20261201-7cd83307-P15",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/recorded-check.json",
+    "run": "python3 daybook.py samples/midnight.igc",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/igc-daybook--7cd83307--p15"
   },
   {
     "title": "Inversion Toll · 错序损失账本",
@@ -5421,6 +5536,20 @@
     "path": "projects/majority-circuit--88bb--p02"
   },
   {
+    "title": "Marginalia",
+    "summary": "Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions.",
+    "category": "B",
+    "status": "已通过研发与独立复验",
+    "source": "projects/margin-mystery--7cd83307--p11/project.json",
+    "source_sha256": "aff84ff8b35def6eafd1b2f5acfa8cb1e8abbcb99d85b8e03815790b3ec0196d",
+    "project_id": "20261201-7cd83307-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/margin-mystery--7cd83307--p11"
+  },
+  {
     "title": "Mass Round · 分到整件之后",
     "summary": "Common-phase systematic rounding, exact arc covariance, event-swept group laws and a constructive minimum-variance order.",
     "category": "F",
@@ -5509,6 +5638,35 @@
     "run": "python experiment.py --out run",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/noisy-compass--3eeb--p02"
+  },
+  {
+    "title": "Surveyor's Sum",
+    "summary": "Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles.",
+    "category": "F",
+    "status": "已通过研发与独立复验",
+    "source": "projects/origin-area--7cd83307--p02/project.json",
+    "source_sha256": "10e57bd75218fe969149304ba63233bd365c75572732044a8cacc89f86451d32",
+    "project_id": "20261201-7cd83307-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/frontier.png",
+    "run": "python surveyor.py inspect examples/parcel.csv",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/origin-area--7cd83307--p02"
+  },
+  {
+    "title": "Deficit Clock",
+    "summary": "Persist round credits and charge actual packet bytes against packet round robin; measure active shares and delay under bursts.",
+    "category": "F",
+    "status": "已通过研发与独立复验",
+    "source": "projects/packet-fair--7cd83307--p01/project.json",
+    "source_sha256": "fa3fadfbe242eb1f65c0478cca793d021f102c064716b45ed2bc62cb9901f024",
+    "project_id": "20261201-7cd83307-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sensitivity",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/packet-fair--7cd83307--p01"
   },
   {
     "title": "Panel Rank Weighting",
@@ -5631,6 +5789,34 @@
     "path": "projects/portglass--3b56c536--p15"
   },
   {
+    "title": "Tint Apprentice",
+    "summary": "Train a constrained tone curve from print-run groups, cross-validate smoothness or model size by held-out sheets, report inverse ambiguity, accept measured corrections and refit.",
+    "category": "E",
+    "status": "已通过研发与独立复验",
+    "source": "projects/press-calibrator--7cd83307--p12/project.json",
+    "source_sha256": "280598988b978347a185290a600b374be564124f5ea6177a03ad65df803ebc4b",
+    "project_id": "20261201-7cd83307-P12",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/proof.json",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/press-calibrator--7cd83307--p12"
+  },
+  {
+    "title": "Permutation Press",
+    "summary": "Compile a cycle-notation score with composition, exponentiation and block mirroring; print provenance across a complete cyclic typographic pattern.",
+    "category": "D",
+    "status": "已通过研发与独立复验",
+    "source": "projects/proof-press--7cd83307--p14/project.json",
+    "source_sha256": "03986118fb6d2407afbbbbd4017c3cc6878777e7e6340b06f45b9a1dfd9c33c5",
+    "project_id": "20261201-7cd83307-P14",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/proof-preview.png",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/proof-press--7cd83307--p14"
+  },
+  {
     "title": "Queue Glass · 队列剖面镜",
     "summary": "在同一有限到达序列中比较非抢占 FCFS、真时长 SJF 及受控对数相关性的预测 SJF",
     "category": "F",
@@ -5689,6 +5875,21 @@
     "run": "python organ.py take",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/reed-organ--3eeb--p11"
+  },
+  {
+    "title": "Breath Register",
+    "summary": "Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger.",
+    "category": "D",
+    "status": "已通过研发与独立复验",
+    "source": "projects/reed-organ-roll--7cd83307--p10/project.json",
+    "source_sha256": "868fb2ed30d0f3dd56ca14eea2cf628841288768aca5aa2a3ed6b6a158a4eb53",
+    "project_id": "20261201-7cd83307-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/folding-light/performance.wav",
+    "run": "python organ.py render examples/folding-light.breath take-01",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/reed-organ-roll--7cd83307--p10"
   },
   {
     "title": "Relation Rings · 面边界排查",
@@ -5832,6 +6033,20 @@
     "path": "projects/sprigtrace--3b56c536--p13"
   },
   {
+    "title": "Address Mosaic",
+    "summary": "Validate typed address widths and checksums, merge sparse ranges with overlap witnesses and canonical re-emission.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/srecord-join--7cd83307--p06/project.json",
+    "source_sha256": "fa34c807f1db443d6041c883cab0a9548c2a62e52ff908759db08dd4e36d601c",
+    "project_id": "20261201-7cd83307-P06",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/clean.json",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/srecord-join--7cd83307--p06"
+  },
+  {
     "title": "针路编译器",
     "summary": "按连通分量和奇顶点处理连针、重复与跳针成本",
     "category": "D",
@@ -5845,6 +6060,20 @@
     "run": "python stitch.py examples/shorebird.json my-heron --max-stitch-mm 2.5",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/stitch-graph--3eeb--p12"
+  },
+  {
+    "title": "Subtitle Spool",
+    "summary": "Join extension blocks, decode declared character table and extract timecodes using the display standard, retaining TTI byte provenance.",
+    "category": "C",
+    "status": "已通过研发与独立复验",
+    "source": "projects/stl-caption-ledger--7cd83307--p05/project.json",
+    "source_sha256": "dc49719fa3484cbc4e3d5a4619991f5bdf59945a3308c26cdf3256ccadebd535",
+    "project_id": "20261201-7cd83307-P05",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/night-quay.txt",
+    "batch_id": "20261201-7cd83307",
+    "path": "projects/stl-caption-ledger--7cd83307--p05"
   },
   {
     "title": "Tar Pax Map · 归档块图",

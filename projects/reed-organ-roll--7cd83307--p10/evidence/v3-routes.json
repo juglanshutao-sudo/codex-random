@@ -1,0 +1,28 @@
+{
+  "reservoir": {
+    "frames": 192000,
+    "duration_s": 8.0,
+    "unpowered_under_load_s": 1.0633333333333332,
+    "pumped": 2.22,
+    "spent": 2.22,
+    "spilled": 0.0,
+    "cue_rms_dbfs": {
+      "opening": -20.04,
+      "answer": -14.96
+    },
+    "max_row_conservation_error": 1.000000082740371e-09
+  },
+  "direct": {
+    "frames": 192000,
+    "duration_s": 8.0,
+    "unpowered_under_load_s": 4.566666666666666,
+    "pumped": 2.22,
+    "spent": 0.924935916,
+    "spilled": 1.295064084,
+    "cue_rms_dbfs": {
+      "opening": -17.81,
+      "answer": -13.61
+    },
+    "max_row_conservation_error": 1.734723475976807e-18
+  }
+}
