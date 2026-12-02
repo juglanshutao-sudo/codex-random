@@ -81,3 +81,5 @@ python3 kerf.py audit demo/nestbox.json nestbox.tape.json
 台面清单记录取料、切割、交件、留料。核验时仅需原订单和该清单。每张板签只能消费一次，每刀创建两张子签。核验器根据实存尺寸重新计算切割余量、方向和锯缝面积，逐块核对交件并检查最终全部板签都有去向。缺签、重复使用、先取后切或成品方向不符会使 `audit` 返回 2。
 
 案例采用 Woodland Trust 鸟箱的公开尺寸，取 150 × 1500 mm 原板、3 mm 示例锯缝，把两块斜侧板先裁为 150 × 250 mm 矩形毛坯。六刀得到六块毛坯和 150 × 102 mm 余料。后续斜切、钻孔和组装须参照原作。PDF 和逐刀清单经过数字回放，实际锯切和装配尚未验证。[两页操作卡 PDF](demo/nestbox.cards.pdf) · [离线 HTML](demo/nestbox.cards.html) · [订单](demo/nestbox.json) · [裁切树](demo/nestbox.plan.json) · [台面清单](demo/nestbox.tape.json) · [公开制作图](https://www.woodlandtrust.org.uk/blog/how-to-build-a-nest-box-for-birds/)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

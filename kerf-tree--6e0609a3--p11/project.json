@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "category": "D",
+  "core_mechanism": "有锯缝的递归断头切割、输出可独立复核的二叉裁切树与余料",
+  "purpose": "版材加工者从零件清单设计可执行直切计划",
+  "main_user_action": "调整允许旋转与锯缝并检查切割次序",
+  "inputs_outputs": "板材及零件 → 切割序列、尺寸和图样",
+  "project_path": "kerf-tree--6e0609a3--p11",
+  "title": "Kerf Tree · 板材下料工单",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "81808018a48515285a94259fdd02f1612e5a7def",
+  "independent_reviewers": [
+    "/root/review_systems"
+  ],
+  "run": "python3 kerf.py verify demo/cabinet.json demo/cabinet.plan.json",
+  "demo": "demo/cabinet.pdf",
+  "evidence": [
+    "evidence/v0.txt"
+  ],
+  "reviewed_commit": "d8cc785b2ab10f4cdb20195d8bda20c51dcd0382",
+  "review": "docs/reviews/README.md"
+}
