@@ -1,0 +1,11 @@
+{
+  "sound_speed_m_s": 343.0,
+  "frequencies_hz": {"first": 70, "last": 7000, "step": 70},
+  "layouts_m": {"staggered": [0.032, 0.082, 0.119], "uniform": [0.032, 0.082, 0.132], "short_pair": [0.032, 0.067, 0.119]},
+  "terminations": {"absorber": [0.25, -0.30], "rigid": [1, 0]},
+  "noise_rms_pa": 0.012,
+  "gain_db": [0, 0.08, -0.12],
+  "phase_deg": [0, 0.7, -0.9],
+  "first_seed": 2170,
+  "replicates": 36
+}
