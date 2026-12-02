@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Turnleaf Folio",
+    "slug": "turnleaf-folio",
+    "category": "D",
+    "users": "Book artists and poetry readers",
+    "mechanism": "Solve inscriptions for an authored lattice of hinged, two-sided paper flaps. Each read state projects a stack of mirrored faces and cut windows; inversely assign tokens to reachable physical faces and report contradictory states.",
+    "inputs": "physical lattice/hinges, cut cells, front and back faces, named fold orders, desired poems",
+    "outputs": "duplex sheet with fold/cut marks, separately rendered state readings, contradictions with state and surface ID, editable recipe",
+    "novelty": "volvelle-desk uses concentric rotary lookup; hours-in-the-gutter pairs opposing bound pages. Here fold order changes occluding faces and one placement satisfies several requested readings.",
+    "difficulties": [
+      "Mirror source cells across each hinge and handle reverse print orientation",
+      "Inverse assignment with holes and overlap, including contradictory visible words"
+    ],
+    "uncertainty": "Registration accuracy on a real printer and how readily readers discover an unlabelled fold sequence.",
+    "acceptance": "Recover at least three meaningfully different authored readings from one sheet via an independent forward oracle; contradictory two-state requirement must identify shared surface; reopen project and rerender at mm scale. Explicitly separate digital from physical trial.",
+    "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+    "references": [
+      {
+        "title": "Smithsonian History on Stage",
+        "url": "https://www.sil.si.edu/pdf/paper_engineering_lesson_plan_final_rev.pdf#page=13",
+        "observed": "Teaching guide includes an eighteenth-century lift-flap work where lifting a hinged leaf reveals hidden material.",
+        "target": "Use a readable physical action and clear construction key.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "Origami Simulator",
+        "url": "https://origamisimulator.org/",
+        "observed": "Flat mesh folded by dynamics on a GPU; source describes simultaneous actuation.",
+        "target": "Track folds in order and test reversal using exact grid transformations; limit to flat final states.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "FOLD",
+        "url": "https://github.com/edemaine/fold",
+        "observed": "Open geometry format separates crease patterns and folded models.",
+        "target": "Give hinge, face, and source cell stable identifiers on sheet and proof.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      }
+    ],
+    "demand": "Smithsonian lesson directly assigns making with paper mechanisms; inverse placement is our inference, with no claim about demand scale."
+  },
+  {
+    "name": "Marbling Tidebook",
+    "slug": "marbling-tidebook",
+    "category": "A",
+    "users": "Readers of generative print editions and marbling artists",
+    "mechanism": "Reconstruct every sample by reversing ordered stylus shears, combing and expanding paint drops; allow sampling of its source mark and comparison of reordered gestures.",
+    "inputs": "editable bath, palette, drops, direction/spacing/strength of combs and sequence",
+    "outputs": "original triptych, replayable recipe, step samples and traced pigment IDs; full-resolution export",
+    "novelty": "cadence-ribbon is temporal sound synthesis; no Ebru/marbling bath candidate was matched in checked registry. This is a series of hand-authored transformations and retraceable pigment histories.",
+    "difficulties": [
+      "Invert ordered area-displacing circular drops without losing interior pigment identity",
+      "Antialias fine stretched boundaries and distinguish mutually noncommuting strokes"
+    ],
+    "uncertainty": "Thin colored filaments can disappear under coarse sampling; budget/quality tradeoff must be shown.",
+    "acceptance": "Reversing a pure stroke returns probes to source within tolerance; isolated drop area agrees with geometric prediction inside canvas; alternate order across interacting strokes changes result; render all plates and inspect at display and small sizes.",
+    "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+    "references": [
+      {
+        "title": "The Mathematics of Marbling",
+        "url": "https://people.csail.mit.edu/jaffer/Marbling/Mathematics",
+        "observed": "Composed homeomorphisms deform material boundaries and order changes a pattern.",
+        "target": "Check inverse and order with synthetic probes.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "PST-marble 1.6",
+        "url": "https://people.csail.mit.edu/jaffer/Marbling/How-To",
+        "observed": "Authors present an editable drop-and-rake source to generate reproducible marbled sheets.",
+        "target": "Expose editable scores and seed-free replay.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "UNESCO Türkiye / Ebru",
+        "url": "https://www.unesco.org.tr/Home/Page/3005?slug=Ebru,-Turkish-Art-of-Marbling",
+        "observed": "Practitioners float pigments and manipulate a viscous bath to transfer designs.",
+        "target": "Choose contrasts and gestures informed by liquid surfaces; label mathematical stylization.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      }
+    ],
+    "demand": "Artistic goal; digital source histories and sampling diagnostics are proposed features, not a market claim."
+  },
+  {
+    "name": "Sestina Relay",
+    "slug": "sestina-relay",
+    "category": "D",
+    "users": "Poetry teachers and collaborators writing in separate sessions",
+    "mechanism": "Deal stable lexical obligations to six stanzas plus envoi. Merge independently edited verse sheets against the original plan; locate conflicting drafts or ending assignments and reconstruct only accepted poetry.",
+    "inputs": "six distinct end words, declared envoi variant, project and stanza draft packets",
+    "outputs": "editable project, signed/identified slots and conflict reports, complete original 39-line poem, printable reading edition",
+    "novelty": "footfall-press synthesizes lines under metre; this preserves human-written drafts and tests lexical constraints across shuffled files with a conflict-aware merge.",
+    "difficulties": [
+      "Normalize punctuation/case as declared while rejecting a token which merely ends in a matching substring",
+      "Distinguish harmless duplicate imports and divergent edits to same slot; envoi uses medial vs terminal placement"
+    ],
+    "uncertainty": "A single rule for the envoi cannot represent all sestina variants; specify supported profiles and extension behavior.",
+    "acceptance": "Split, externally edit, import in permuted order, reject or surface divergent submissions without silently discarding either text. Produce 39 original lines, test final punctuation and envoi misplacement, reopen and compare the accepted manuscript.",
+    "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+    "references": [
+      {
+        "title": "Lunch Bag Sestinas",
+        "url": "https://poets.org/text/lunch-bag-sestinas-writing-collaborative-poems",
+        "observed": "Teacher describes distributing and combining material in a real classroom session.",
+        "target": "Make assignments independent with transparent contribution history.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "Academy sestina glossary",
+        "url": "https://poets.org/glossary/sestina",
+        "observed": "Glossary specifies stanza permutations, envoi end and inner word roles and alternatives.",
+        "target": "Check six-by-six permutation cycle and explicitly choose envoi variants.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "The Confessions of a Sestinas Editor",
+        "url": "https://www.pw.org/content/confessions_sestinas_editor",
+        "observed": "Editor's discussion documents fixed repetition and literary freedom including exceptions.",
+        "target": "Separate conformance diagnostics from judgements about poetic quality.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      }
+    ],
+    "demand": "The classroom account documents real multiauthor sestina teaching; file-based offline handoff and conflict diagnostics are product hypotheses."
+  },
+  {
+    "name": "Picot Ledger",
+    "slug": "picot-ledger",
+    "category": "D",
+    "users": "Pattern writers transcribing shuttle-tatted motifs for learners",
+    "mechanism": "Compile ordered double stitches, rings, chains, named picots, reverse-work steps and explicit joins. Resolve each target at the event it is used; annotate face and links in paired working instructions and a diagram.",
+    "inputs": "editable motif score and schematic placement or authored coordinates",
+    "outputs": "numbered SVG diagrams, ordered stitch ledger, join witness with source event and face, original motif collection",
+    "novelty": "Indexed textile mechanisms concern other structures; tatting has thread-on-ring closing and joins to already formed picots whose identity depends on working order.",
+    "difficulties": [
+      "Preserve previous-ring vs current-ring named targets across repeats and deliberate multi-joins",
+      "Flip working face explicitly and keep labels/joins readable in exported schematic"
+    ],
+    "uncertainty": "Topology validation alone cannot certify physical lace tension or flatness; deliberately shared picots are legal.",
+    "acceptance": "Work through an original linked ring/chain motif, detect unresolved/later picot, allow explicit multiple joins, count double stitches against a manual trace, preserve named sources after save/reopen and inspect print both visually and via parse.",
+    "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+    "references": [
+      {
+        "title": "Ring of Tatters glossary",
+        "url": "https://ringoftatters.org.uk/glossary.html",
+        "observed": "Documents distinct join, picot, chain, and reverse-work symbols; repeated joins depend on context.",
+        "target": "State exact supported notation subset.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "RustiKate diagram reading",
+        "url": "https://www.rustikate.com/tatting/read-diagram",
+        "observed": "Written instructions and schematic ring, chain and picot symbols are complementary; reverse work can be left implicit.",
+        "target": "Put reversal and target IDs in both outputs.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "Handy Hands / Simple Medallion",
+        "url": "https://www.hhtatting.com/wp-content/uploads/2019/04/HandyHandsSimpleMedallionCoaster.pdf",
+        "observed": "Worked pattern joins previous, first, and center rings; some picots receive multiple joins.",
+        "target": "Validate direction in time and preserve deliberate shared joins without copying pattern.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      }
+    ],
+    "demand": "RustiKate documents readers interpreting diagrams with unstated reversals; a paired order-aware diagram/ledger is an inferred improvement."
+  },
+  {
+    "name": "Curl Allowance",
+    "slug": "curl-allowance",
+    "category": "D – alternate",
+    "users": "Quilling teachers designing cut plans for classroom kits",
+    "mechanism": "Author arrays of pinched coils and scrolls; calibrate strip thickness and measured release on sample coils, propagate uncertainty to required paper cut lengths per colour, and pack a finite stock.",
+    "inputs": "original layout, shape families, sample caliper/coil measurements, stock lengths and scrap rule",
+    "outputs": "art sheet, calibrated ranges, per-stock cut map, rejected impossible cuts, editable score",
+    "novelty": "A calibration-aware material plan localizes measured and assumed factors per stock and marks risky kit packings; standard guides give nominal lengths.",
+    "difficulties": [
+      "Distinguish dense coil length from empirical loose-coil fill factor",
+      "Avoid representing interval uncertainty in strips as exact cut guarantees"
+    ],
+    "uncertainty": "Loose coils spring back differently across paper batches; avoid claims of physical reproducibility without maker trials.",
+    "acceptance": "Check calibrated and uncalibrated examples, known area and hand-packed small stock as oracle; every unit assigned once, no negative offcut, reopen artwork and cut map.",
+    "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+    "references": [
+      {
+        "title": "Quilling Guild terminology chart",
+        "url": "https://quilling-guild.weebly.com/uploads/1/3/5/9/13590118/techniques_and_terminology_chart_from_the_quilling_guild_april_2015_version.pdf",
+        "observed": "Glossary distinguishes loose, closed, open and pinched coils.",
+        "target": "Document supported shape families.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "Crafting Communities tutorial",
+        "url": "https://www.craftingcommunities.net/paperquillingtutorial",
+        "observed": "Gives rolling, releasing and gluing workflow.",
+        "target": "Preserve loose-coil calibration as a user input.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      },
+      {
+        "title": "Made Good Designs kit sheets",
+        "url": "https://madegooddesigns.com/tools/quilling-patterns/",
+        "observed": "Outputs lettered placement guides and cut lists; explicitly distinguishes ideal estimates from measured material.",
+        "target": "Compare stock plan and flag variation.",
+        "accessed": "2026-12-02 UTC",
+        "method": "read documentation"
+      }
+    ],
+    "demand": "Documented workflow kits use total strip length, counts, templates. Actual savings unmeasured."
+  }
+]

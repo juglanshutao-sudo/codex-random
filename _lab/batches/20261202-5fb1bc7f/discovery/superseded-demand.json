@@ -1,0 +1,47 @@
+{
+  "slot": "P05",
+  "name": "Sidecar Descent",
+  "slug": "sidecar-descent",
+  "category": "C",
+  "value": "需求",
+  "user": "核对 BIDS 原始数据的资料员",
+  "mechanism": "以实体键值子集、同后缀和目录祖先收集 JSON；同层多个适用文件报告歧义，合法层按字段覆盖并保留来源链。",
+  "input_output": "原始 BIDS 树、数据路径及可选键 → 有效元数据、逐字段前值/来源、歧义见证。",
+  "novelty": "历史中家庭图、文件清单工具未执行 BIDS 层级覆盖；本产品让操作者回答某字段为何出现在该次采集。",
+  "technical_challenges": [
+    "只沿直接祖先搜索，匹配实体的名称和值，区分后缀和复合扩展",
+    "同层冲突即使候选键不相交仍违反规范；下层遗漏键不能撤销上层"
+  ],
+  "largest_uncertainty": "数据树存在不适用、重复层级和异常布局时，如何在报告范围内清楚归类。",
+  "acceptance": "对照规范示例1得到 TR=3、ET=.040 并携带不同来源；示例2拒绝同层两个适用文件，额外检查兄弟文件及错误 JSON。",
+  "conditions": "本地目录和 JSON；无须读取影像体素。",
+  "need": {
+    "observed": "规范公开展示长 TR 采集覆盖根配置及同层歧义的真实整理场景。",
+    "inference": "数据整理时很难仅凭最终键值确定覆盖链；可通过规则示例与逐步出处核对改善。",
+    "primary_source": "https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle",
+    "access_date": "2026-12-02 UTC"
+  },
+  "references": [
+    {
+      "name": "BIDS Common Principles 1.11.2, §Inheritance Principle",
+      "url": "https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle",
+      "observed": "阅读规则 2、4、5 及示例1至3。",
+      "benchmark": "路径优先级及歧义以该规范为准。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "BIDS Validator, walkBack / loadSidecar",
+      "url": "https://bids-validator.readthedocs.io/en/stable/validation-model/inheritance-principle.html",
+      "observed": "阅读向上遍历和后缀、实体子集匹配的伪代码。",
+      "benchmark": "提供可指向具体层和源 JSON 的审计。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "PyBIDS BIDSLayout.get_metadata",
+      "url": "https://bids-standard.github.io/pybids/_modules/bids/layout/layout.html",
+      "observed": "查看 get_metadata 的数据库查询与范围参数。",
+      "benchmark": "取有效字典后另保留每次字段覆盖来源；范围限制到 raw。",
+      "access": "document or source inspection; no local run claimed"
+    }
+  ]
+}
