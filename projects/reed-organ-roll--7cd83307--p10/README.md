@@ -1,5 +1,7 @@
 # Breath Register
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 Compose a short piece for a fictional hand-pumped reed organ. Write the notes for one hand and the pump strokes for the other, then check where the reeds lose their wind. The included étude *Folding Light* lasts 21.82 seconds. Its middle chord stays depressed as the organ fades into a four-second gap. The return opens on a single bass D.
 
 [Listen to the complete performance](evidence/folding-light/performance.wav) · [Read the registration roll](evidence/folding-light/registration.svg) · [Edit the score](examples/folding-light.breath)

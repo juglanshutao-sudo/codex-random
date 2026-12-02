@@ -6,7 +6,7 @@
   "title": "Breath Register",
   "category": "D",
   "version": "V3",
-  "status": "in_review",
+  "status": "已通过研发与独立复验",
   "project_path": "projects/reed-organ-roll--7cd83307--p10",
   "summary": "Compose a hand-pumped reed-organ piece as coordinated keys, ranks, and strokes. Audition an original performance and locate air loss during held chords.",
   "mechanism": "Finite shared reservoir integrates shaped strokes with active-rank draw. Its pressure shapes band-limited reed voices and drives a synchronized printable score.",
@@ -44,7 +44,9 @@
     "evidence/valve-direct/performance.wav",
     "evidence/v3.sha256"
   ],
-  "review": [
-    "reviews/p16-v1.md"
-  ]
+  "review": "reviews/README.md",
+  "batch_id": "20261201-7cd83307",
+  "core_mechanism": "Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger.",
+  "validated_commit": "9502f3c763b68e2c963eca99d6f430b4974a3c60",
+  "demo": "evidence/folding-light/performance.wav"
 }
