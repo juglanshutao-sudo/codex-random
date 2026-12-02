@@ -32,3 +32,12 @@ cmp evidence/evaluation.json "$work/evaluation.json"
 if python3 scribe.py revise "$work/case.json" 0 Madison --reason x --out "$work/bad"; then exit 1; fi
 test ! -e "$work/bad"
 echo 'Verified training, inference, correction, export and held-out evaluation.'
+python3 scribe.py show "$work/unresolved" --priority > "$work/revised-queue"
+grep -F 'Model assignment Madison; editor decision ?' "$work/revised-queue" >/dev/null
+python3 - "$work/model.json" "$work/old-model.json" <<'PYTEST'
+import json, sys
+m=json.load(open(sys.argv[1])); m["counts"]["?"]=m["counts"].pop("Madison")
+with open(sys.argv[2],"w") as f: json.dump(m,f)
+PYTEST
+if python3 scribe.py analyze "$work/old-model.json" data/manuscript.txt "$work/collision"; then exit 1; fi
+test ! -e "$work/collision"

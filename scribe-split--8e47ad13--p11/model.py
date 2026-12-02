@@ -55,6 +55,8 @@ def fingerprint_doc(paragraphs):
 
 class Scorer:
     def __init__(self, model):
+        if "?" in model["counts"]:
+            raise ValueError("model contains reserved author '?'; rename that author and retrain")
         self.authors = sorted(model["counts"])
         self.vocab = set(model["vocab"])
         self.counts = model["counts"]

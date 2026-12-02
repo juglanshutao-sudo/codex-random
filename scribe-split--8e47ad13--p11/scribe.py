@@ -59,6 +59,8 @@ def case(path):
     c = read(path)
     if not isinstance(c,dict) or c.get("format") != "scribe-case-1":
         raise ValueError("expected a scribe case JSON")
+    if "?" in c["authors"]:
+        raise ValueError("case contains reserved author '?'; rename the training author and reanalyze")
     return c
 
 
@@ -113,6 +115,8 @@ def main():
             for b in entries:
                 print(f'{b["paragraph"]:3}  {effective(b):12}  {b["text"][:55]}')
                 if args.priority:
+                    if b["revisions"]:
+                        print(f'     Model assignment {b["model_author"]}; editor decision {effective(b)}')
                     print(f'     Alternative {b["alternative_author"]}, whole-path gap {b["path_gap_nats"]:.3f} nats'
                           f', unknown characters {b["unknown_characters"]}')
                 print("     "+", ".join(f"{a} {v:.3f} bpc" for a,v in b["bits_per_character"].items()))
