@@ -6,6 +6,7 @@ import json
 from itertools import product
 from pathlib import Path
 
+from listen import write_demo
 from rails import EVEN, ODD, make_pairs, observe, readout, tune
 
 
@@ -26,6 +27,8 @@ def run_case(low, b_low, b_upper, decay, fold="odd", seed=None):
 
 
 def case(args):
+    if args.pairs and args.audio and args.pairs.resolve() == args.audio.resolve():
+        raise ValueError("WAV and CSV outputs must use different paths")
     pairs, scales, results = run_case(args.low, args.b_low, args.b_upper, args.decay, args.train)
     held = EVEN if args.train == "odd" else ODD
     print("method   upper_Hz     cents   train_RMS_Hz   held_RMS_Hz   first_beat_Hz   all_RMS_Hz")
@@ -39,6 +42,8 @@ def case(args):
             rows.append({"method": name, "k": p.k, "partition": "held" if p.k in held else "train",
                          "low_partial_hz": p.low_hz, "upper_partial_hz": scale*p.upper_hz,
                          "weight": p.weight, "beat_hz": abs(p.low_hz-scale*p.upper_hz)})
+    if args.audio:
+        write_demo(args.audio, pairs[args.pair - 1], scales, args.decay)
     if args.pairs:
         write_table(args.pairs, rows)
 
@@ -99,6 +104,8 @@ def main():
     c.add_argument("--decay", type=float, default=.65, help="amplitude exponent p in n^(-p), 0–6")
     c.add_argument("--train", choices=("odd", "even"), default="odd")
     c.add_argument("--pairs", type=Path, metavar="CSV", help="write per-pair physical measurements")
+    c.add_argument("--audio", type=Path, metavar="WAV", help="render one pair in all three tunings")
+    c.add_argument("--pair", type=int, choices=range(1, 7), default=4, help="pair for the WAV")
     c.set_defaults(action=case)
     s = modes.add_parser("study", help="reproduce clean, control and perturbed experiments")
     s.add_argument("--out", type=Path, required=True, help="directory for three result files")

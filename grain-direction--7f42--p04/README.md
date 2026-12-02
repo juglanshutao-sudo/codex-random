@@ -36,3 +36,14 @@ python grain.py render --out /tmp/grain-picture --budget 16 --angle 18 --frequen
 - Heck 等人把蓝噪声谱结构与实际混叠联系起来。本实验保存真实积分残差和灰阶重建，仍欠缺其蓝噪声采样器与自然图像评估。[Blue Noise Sampling with Controlled Aliasing](https://graphics.uni-konstanz.de/publikationen/Heck2013BlueNoiseSampling/index.html)
 
 原创代码、程序生成数据和图片采用[MIT 许可证](LICENSE)。无外部素材或下载数据。NumPy 和 SciPy 为 BSD-3-Clause，Matplotlib 使用其 PSF 派生许可证；依赖经 pip 单独安装。使用 Python、NumPy 数组、SciPy QMC、Matplotlib 和 shell 验证。V0 的独立中点积分和分层覆盖结果见[原始日志](evidence/v0.txt)，V1 数据重建见[核验输出](evidence/v1-audit.txt)。独立批次评审由项目作者以外的评审另行执行。
+
+## 总体风险与精细定位
+
+随机区间较宽时，还可以对均匀及抖动分层方法先解析平均独立相位，再对方向分布做一维积分。在预定网格相邻异号的档位间定位总体差值的根，两个设计集预算的根分别在 **63.13°** 和 **51.79°**，两个留出预算分别在 **60.34°** 和 **52.55°**。这四个根都在预设的 45° 以外。相同随机分布下，三个格网与方向条件各额外 15,360 条独立模拟，理论值与样本均值相距均不到一个估计标准误。总体数值依赖本协议的频率权重及正弦纹理，无法直接推广到真实纹理或任意方向误差分布。
+
+```sh
+python population.py --protocol protocol.json --out /tmp/grain-population
+python tests/check_population.py
+```
+
+参阅[推导与积分方法](evidence/population.md)、[逐频总体期望](results/population.csv)、[总体根的括区](results/population-crossings.json)、[反例与实测校验](evidence/v3-validation.txt)及[各阶段记录](evidence/stages.md)。

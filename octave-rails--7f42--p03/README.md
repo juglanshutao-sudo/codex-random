@@ -22,6 +22,17 @@ python3 octave.py case --low 220 --b-low .0002 --b-upper .0004 --decay .65 --pai
 
 低音第二分音与上音第一分音构成第一对。折衷在示例中降低了留出误差，同时引入 1.28 Hz 的第一对拍频。`pairs.csv` 列出三种方法各六对的两侧频率、分组、振幅权重与绝对频差。[实跑输出](evidence/example.txt) · [分音对样表](evidence/example-pairs.csv)
 
+## 听第四对拍频
+
+[播放或下载 25 秒 WAV](evidence/pair-4.wav)。保持音量不变，依次听十二平均律（0–8 秒）、二对一（8.5–16.5 秒）、折衷（17–25 秒）。这是同一对持续正弦谱线。三个片段的幅度起伏分别约每秒 5.78、5.25、0.13 次。最后一段几乎用整个片段才完成一次起伏。
+
+```sh
+python3 octave.py case --pair 4 --audio demo.wav --pairs pairs.csv
+python3 measure_audio.py demo.wav pairs.csv --pair 4
+```
+
+换成 `--pair 1` 可听见相反的代价，二对一调法让第一对完全配准。音频导出随频率选择采样率并在超过上限时给出错误。可选波形分析器从 PCM 的 Hilbert 平方包络拟合单一调制频率，再与 CSV 比较，其演示校验频带为 0.05–40 Hz。可对照[从 WAV 独立测得的三项频率](evidence/wave-check.csv)。波形符合模型频差与听者主观评价是两个独立问题。
+
 ## 如何复现
 
 ```sh
@@ -32,7 +43,7 @@ diff evidence/trials.csv reproduced/trials.csv
 diff evidence/summary.json reproduced/summary.json
 ```
 
-`trials.csv` 的 3,024 行为每个方法的一次读数。一组三方法共享同一分音谱、观测噪声和评价条件。每行保存对数音程偏移、训练真值 RMS、留出真值 RMS、第一对绝对拍频、全六对 RMS；训练与留出各自用组内总权重归一。无噪声数据来自 3 个基频 × 3 个刚度 × 4 个刚度比 × 2 个谱形 × 2 个划分 × 3 方法。另有参考基频 220 Hz 下的 18 个非退化条件 × 2 个划分 × 24 个种子 × 3 方法。无噪声数据里，55、220、440 Hz 对同一谱形只会线性缩放 Hz 误差，不能当作独立重复。可选的绘图命令为 `python3 figure.py reproduced/conditions.csv reproduced/held-out.png`，需安装 Matplotlib。
+`trials.csv` 的 3,024 行为每个方法的一次读数。一组三方法共享同一分音谱、观测噪声和评价条件。每行保存对数音程偏移、训练真值 RMS、留出真值 RMS、第一对绝对拍频、全六对 RMS；训练与留出各自用组内总权重归一。无噪声数据来自 3 个基频 × 3 个刚度 × 4 个刚度比 × 2 个谱形 × 2 个划分 × 3 方法。另有参考基频 220 Hz 下的 18 个非退化条件 × 2 个划分 × 24 个种子 × 3 方法。无噪声数据里，55、220、440 Hz 对同一谱形只会线性缩放 Hz 误差，不能当作独立重复。可选的绘图命令为 `python3 figure.py reproduced/conditions.csv reproduced/held-out.png`，实测 Matplotlib 3.10.8。仅波形验证使用 NumPy 2.3.5 和 SciPy 1.17.0。
 
 ## 方法、对照和失效边界
 
@@ -45,10 +56,14 @@ diff evidence/summary.json reproduced/summary.json
 
 模型固定钢弦刚度，在小范围调整上音时同比缩放其频谱。它省略琴桥、缠弦、音板耦合、击弦位置造成的谱谷、随时间变化的振幅以及一键多弦。用 Hz 衡量相遇谱线频差能回答这项仿真问题；感知粗糙度、整琴调律曲线与听者偏好还需不同的证据。振幅指数及刚度格点为设计参数，未从特定钢琴拟合。
 
+## 多快的衰减会让增益跌破门槛？
+
+主实验结束后，额外以 0.025 的间隔扫过 p=0 至 3，再将每处观察到的达标状态变化二分到宽度小于 0.000001 的区间。9 组刚度参数各找到一处从达标到失效的变化，跨组的临界指数约为 **1.4215–1.5366**。这些数值属于当前奇数对训练、220 Hz、无扰动和预设双重门槛。它们是探索性结果，未改变主实验的 9/18 计数。运行 `python3 boundaries.py --out reproduced` 可重建[全部 1,089 行扫描](evidence/exponent-scan.csv)与[九个过渡区间](evidence/exponent-crossings.csv)。
+
 ## 参照与来源
 
 1. Gràcia 与 Sanz-Perela 从钉支边界推导有刚度的弦频谱。本文采用其频率关系，并换为实际第一分音归一。本文只考察八度，原作还研究了五度与粗糙度曲线。[The wave equation for stiff strings and piano tuning](https://arxiv.org/abs/1603.05516)
 2. Shah 与 Välimäki 用实录和听音试验比较高音区的匹配规则。他们在该音区得到第一分音对匹配的支持，因此这里保留该基线，同时披露它在折衷下付出的每秒拍数。[Automatic Tuning of High Piano Tones](https://doi.org/10.3390/app10061983)
 3. Giordano 的图 1、2 对照高低音区的实测分音强度，其整琴实验使用实测谱和感知模型。这里以两种可控衰减率拆解振幅效应，真实低音谱中的不规则峰谷超出该模型。[Explaining the Railsback stretch](https://doi.org/10.1121/1.4931439)
 
-负责人为本批次 P03。代码、合成输入、运行输出及图均为本项目生成。参考论文仅通过链接引用，采用作者或出版方各自的使用条款。工具为 Python 标准库、Matplotlib 和文献检索。版本、检验和审查入口见[阶段记录](STAGES.md)。
+负责人为本批次 P03。代码、合成输入、运行输出及图均为本项目生成。参考论文仅通过链接引用，采用作者或出版方各自的使用条款。项目未另行授予独立开源许可证。工具为 Python 标准库（PSF）、Matplotlib（Matplotlib 许可证）、可选的 NumPy/SciPy（BSD）和文献检索。版本、检验和审查入口见[阶段记录](STAGES.md)。
