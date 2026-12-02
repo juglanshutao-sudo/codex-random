@@ -62,7 +62,7 @@ def paragraphs(document):
         if raw.startswith("#"):
             continue
         if raw.startswith((" ", "\t")) and field:
-            fields[field].append(raw[1:].rstrip())
+            fields[field].append(raw[1:].rstrip(" \t"))
             continue
         result = FIELD.fullmatch(raw)
         if not result:
@@ -70,7 +70,7 @@ def paragraphs(document):
         field = result[1].lower()
         if field in fields:
             raise ValueError(f"line {line}: duplicate {result[1]} field")
-        fields[field] = [result[2].strip()]
+        fields[field] = [result[2].strip(" \t")]
         if first is None:
             first = line
     if fields:
