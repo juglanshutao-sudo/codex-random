@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P09",
+  "slot": "P09",
+  "name": "Term Accord",
+  "category": "G",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-5fb1bc7f/P09/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1510,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "语言实现者",
+  "main_user_action": "提交有限一阶项等式并回放统一证明",
+  "core_mechanism": "带 occurs-check 的替换复合，输出冲突位置与可独立回放的最一般合一证据",
+  "inputs_outputs": "方程组→幂等代换或失败见证",
+  "distinct_from_related_projects": [
+    "研究一阶项合一的可重放语义"
+  ],
+  "project_path": "term-accord--5fb1bc7f--p09",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.933534+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P05",
+  "slot": "P05",
+  "name": "Sidecar Descent",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-5fb1bc7f/P05/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1506,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "BIDS 公开目录维护者",
+  "main_user_action": "选择数据文件并逐键追查元数据来源",
+  "core_mechanism": "解析适用 sidecar 的实体约束与层级，保留继承、覆盖和同级歧义证据",
+  "inputs_outputs": "目录和文件→逐字段来源、歧义诊断",
+  "distinct_from_related_projects": [
+    "区别解析影像，作用于元数据继承审计"
+  ],
+  "project_path": "sidecar-descent--5fb1bc7f--p05",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.932861+00:00"
+}

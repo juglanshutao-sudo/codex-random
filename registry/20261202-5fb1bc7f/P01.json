@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P01",
+  "slot": "P01",
+  "name": "Residue Loom",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-5fb1bc7f/P01/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1502,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "相位图像研究者",
+  "main_user_action": "选择孔洞、噪声及可靠度并比较相位重建",
+  "core_mechanism": "掩膜上的可靠度排序森林按整数周数展开，分类连通分量与闭环冲突",
+  "inputs_outputs": "包裹相位、掩膜及真值→按分量校正误差和残差",
+  "distinct_from_related_projects": [
+    "相位包裹/孔洞展开有别于光学相位图渲染与谱相位估计"
+  ],
+  "project_path": "residue-loom--5fb1bc7f--p01",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.932133+00:00"
+}

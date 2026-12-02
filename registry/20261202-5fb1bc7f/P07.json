@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P07",
+  "slot": "P07",
+  "name": "Rating Reach",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-5fb1bc7f/P07/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1508,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "水文测站资料核验者",
+  "main_user_action": "应用分时段水位校正并复核测流点",
+  "core_mechanism": "日期生效的水位偏移与分段率定表联合计算残差及越界标记",
+  "inputs_outputs": "率定点、时间偏移与测流→逐次差异账本",
+  "distinct_from_related_projects": [
+    "与降雨模型不同，核对具体站点的率定关系"
+  ],
+  "project_path": "rating-reach--5fb1bc7f--p07",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.933243+00:00"
+}

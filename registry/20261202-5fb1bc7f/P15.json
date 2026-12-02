@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P15",
+  "slot": "P15",
+  "name": "Sestina Relay",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-5fb1bc7f/P15/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1516,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "合写六节诗的作者",
+  "main_user_action": "独立填节后合并草稿并解决异写",
+  "core_mechanism": "六节诗词尾置换和收束节内外词绑定位，三方合并定位格位冲突",
+  "inputs_outputs": "词尾、原创诗节和修改→冲突清单、定稿与印刷件",
+  "distinct_from_related_projects": [
+    "与音步生成不同，目标是协作约束和诗节合稿"
+  ],
+  "project_path": "sestina-relay--5fb1bc7f--p15",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.934485+00:00"
+}
