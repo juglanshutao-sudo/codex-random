@@ -1,0 +1,9 @@
+# 研发记录
+
+## V0 · 单点预研
+
+目标是独立验证登记给出的见证。以 Fraction 完整枚举 3、4 位候选，运行 `python3 -B evidence/v0/probe.py` 得到 `x=73/64 q=4 p=3 middle=9/8 via=1 direct=5/4` 及 PASS。原始脚本和标准输出分别保存在 evidence/v0/probe.py、evidence/v0/stdout.txt，SHA-256 前 12 位分别为 01277cfb5761、91f9008e1c33。此时仅有已知样本，尚缺全域枚举与向奇模型。
+
+## V1 · 两条路径与全域证据
+
+增加整数商余模型、独立枚举邻值模型、单点人读与 JSON 输出、全域分层统计、最小整数与最短分母见证、可还原失败输入的闭区间导出。执行 `python3 -B relay.py matrix --check` 得到 70 行报告；执行 `python3 -B relay.py matrix --runs` 得到 1,524 条原始区间。运行 `python3 -B verify.py`，5 项正常/边界/异常/回读用例通过；其中完整重算 573,440 个精度与输入对。版本由 evidence/V1.sha256 绑定。待独立审查后决定 V2 改动，尚未开展外部硬件或软件库实测。

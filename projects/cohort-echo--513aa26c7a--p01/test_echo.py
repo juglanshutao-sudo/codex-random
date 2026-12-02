@@ -1,0 +1,94 @@
+import csv
+from fractions import Fraction
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from demography import AGES, compare, reported, simulate, whipple
+from echo import read_table
+
+HERE = Path(__file__).resolve().parent
+
+
+class PopulationTest(unittest.TestCase):
+    def test_whipple_landmarks(self):
+        self.assertEqual(whipple({a: 10 for a in AGES})["index"], 100)
+        self.assertEqual(whipple({a: 10 * (a % 5 == 0) for a in AGES})["index"], 500)
+        self.assertIsNone(whipple({a: 0 for a in AGES})["index"])
+
+    def test_integer_moves(self):
+        self.assertEqual(reported({28: 3, 29: 0, 30: 0}, Fraction(1, 2)),
+                         {28: 1, 29: 0, 30: 2})
+
+    def test_counterexample(self):
+        for gap in [1, 5]:
+            truths, obs = zip(*(simulate(2010, gap, 100, Fraction(2, 5), None, 0, mode)
+                                for mode in [False, True]))
+            self.assertEqual(obs[0][2010], obs[1][2010])
+            self.assertNotEqual(truths[0][2010], truths[1][2010])
+            for t in truths:
+                self.assertEqual(sum(t[2010].values()), sum(t[2010 + gap].values()))
+            predictions = [compare(d)[0]["diagnosis"] for d in obs]
+            if gap == 1:
+                self.assertNotEqual(obs[0][2011], obs[1][2011])
+                self.assertEqual(predictions, ["age_locked", "cohort_locked"])
+            else:
+                self.assertEqual(predictions, ["ambiguous"] * 2)
+
+    def test_single_birth_and_boundaries(self):
+        _, data = simulate(2010, 5, 100, Fraction(0), 1965, 900)
+        s, _, cohorts = compare(data)
+        self.assertEqual(s["diagnosis"], "cohort_locked")
+        self.assertEqual(s["edges"]["exiting_population_first"], 500)
+        self.assertEqual(s["edges"]["entering_population_second"], 500)
+        self.assertEqual(len(s["score_first_ages"]), 35)
+        peak = next(row for row in cohorts if row[0] == 1965)
+        self.assertEqual((peak[2], peak[3], peak[4], peak[7]), (45, 50, 1000, 1000))
+
+    def test_short_support_and_missing_neighbors(self):
+        sparse = {year: {a: 10 for a in AGES} for year in [2010, 2050]}
+        s = compare(sparse)[0]
+        self.assertEqual(s["reason"], "insufficient_pairs")
+        sparse[2011] = sparse.pop(2050)
+        self.assertEqual(compare(sparse)[0]["score_first_ages"], list(range(25, 60)))
+
+    def test_cli_roundtrip_and_duplicate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            def cli(*args):
+                return subprocess.run([sys.executable, "-B", str(HERE / "echo.py"), *args],
+                                      capture_output=True, text=True)
+            self.assertEqual(cli("simulate", "--out", root / "a").returncode, 0)
+            src = root / "a/observed.csv"
+            self.assertEqual(cli("analyze", src, "--out", root / "b").returncode, 0)
+            for output in ["summary.json", "age.csv", "birth.csv", "observed.csv"]:
+                self.assertEqual((root / "a" / output).read_bytes(), (root / "b" / output).read_bytes())
+            self.assertEqual(cli("simulate", "--out", root / "b").returncode, 2)
+            with src.open("a") as f:
+                f.write("2010,23,100\n")
+            bad = cli("analyze", src, "--out", root / "bad")
+            self.assertEqual(bad.returncode, 2)
+            self.assertIn("重复", bad.stderr)
+            self.assertFalse((root / "bad").exists())
+
+    def test_saved_experiments_recompute(self):
+        folder = HERE / "evidence/v1/experiment"
+        by_case = {}
+        with (folder / "raw.csv").open() as f:
+            for row in csv.DictReader(f):
+                case = by_case.setdefault(row["case"], {})
+                table = case.setdefault(int(row["year"]), {})
+                table[int(row["age"])] = int(row["observed_count"])
+        self.assertEqual(len(by_case), 24)
+        with (folder / "cases.csv").open() as f:
+            for row in csv.DictReader(f):
+                if row["method"] == "residual":
+                    s = compare(by_case[row["case"]])[0]
+                    self.assertEqual(s["diagnosis"], row["prediction"])
+                    self.assertAlmostEqual(s["scores"]["age_distance"], float(row["age_distance"]))
+
+if __name__ == "__main__":
+    unittest.main()
