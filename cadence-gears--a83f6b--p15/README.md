@@ -9,6 +9,7 @@
 ```sh
 python cadence.py fit examples/calibration.csv bike.json --bands 4
 python cadence.py infer bike.json examples/holdout.csv review.csv
+python cadence.py shifts bike.json examples/holdout.csv shifts.csv
 python cadence.py label bike.json G2 '34/17 或 50/25' bike-labeled.json
 python cadence.py infer bike-labeled.json examples/holdout.csv review-labeled.csv
 ```
@@ -91,3 +92,24 @@ python boundaries.py /tmp/cadence-gears-boundaries
 ```
 
 正常刻度、将 G1 刻度改成 G2、含 98 秒未观测区间的三个控制分别输出相符、错配和证据不足。人工已知档提供了额外测量条件；普通骑行只凭速度和踏频仍无法区分刻度偏差与实际换档。[控制段与复核结果](evidence/v2/results.json)
+
+## V3 · 换挡发生在哪两次观察之间
+
+逐行表的 `shift_from` 记录新档达到稳定要求后的确认时刻。要复盘换挡本身，`shifts` 另导出区间。旧档最后一次可信样本为 `after_s`，新档头一次可信样本为 `by_s`，候选改变位于 **(after_s, by_s]**。此判断以两端档位识别正确为前提。两端均须形成不少于两秒的稳定观测。中间曾出现另一个短暂高置信档，也会在原因栏保留痕迹。
+
+```sh
+python cadence.py shifts examples/labeled.json evidence/v3/overlap-8180.csv shifts.csv
+python intervals_benchmark.py /tmp/cadence-gears-intervals
+```
+
+| 区间证据 | 读法 |
+| --- | --- |
+| adjacent | 最后看到旧档和首次看到新档的是相邻有效样本。 |
+| short_ambiguity | 两端之间只有模糊的踩踏样本，跨度在 `--bridge-s` 内（默认四秒）。示例在 23.6 秒最后看到旧档，25.8 秒首次看到新档，28.2 秒才确认。 |
+| interrupted | 中间有采样缺口、滑行、缺失、超长模糊段或短暂的其他分配。可观察到两个稳定端点不同。中间的换挡次数和时刻都无法推算。 |
+
+若中间已经回到原档，两个相同端点本身无法揭示漏记的往返变化。调整 `--bridge-s` 只改变连续模糊段的解释上限，无法补回丢失的观测。区间宽度由采样与拒判得到，不带统计覆盖概率。
+
+**对照实验。** 用原有标定模型，另生成 12 次不等间距的盲测骑行。六种条件各用两组新随机采样。每次比较相邻换挡、短暂模糊、记录缺口、滑行、缺测内多次换挡或长模糊段；原始输入只含时间、轮速、踏频。V1/V2 点事件输出 26 个确认时刻。V3 导出 36 个稳定端点变化，其中 28 个可定位，全部区间包含模拟真值，宽度中位数 0.8 秒、最大 2.2 秒；其余 8 个标记为证据中断。38 次模拟物理换挡里，有两组各两次均落在一个缺测窗口内，逐条恢复这些中间换挡缺少观测依据。实验没有同步实车档位标签。[独立于标定的盲测数据与导出](evidence/v3/) · [逐事件对照](evidence/v3/per_event.csv) · [原始真值](evidence/v3/truth.csv) · [汇总](evidence/v3/summary.json)
+
+V2 与 V3 的新输出从独立临时目录重跑，并与随附原始记录逐文件比对。V1 的标定、预测、改标和评估产物可按原命令复现。
