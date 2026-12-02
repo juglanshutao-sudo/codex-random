@@ -6,6 +6,8 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,prefs.matches?5:ms));
 const liveKey='quarterfall.match.v1', shelfKey='quarterfall.shelf.v1';
 const newGame=(moves=[],level='club',human=1,mode='cpu')=>({moves,level,human,mode});
 let storageFailed=false;
+let focusRequest=null;
+const edges=['top','right','bottom','left'];
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function write(key,data){try{localStorage.setItem(key,JSON.stringify(data));}catch{storageFailed=true;}}
 function normalized(data){
@@ -22,7 +24,6 @@ function box(el,g,l){const vertical=g%2===0;Object.assign(el.style,{left:vertica
 for(let i=0;i<36;i++){const well=document.createElement('i');well.className='well';position(well,i);$('wells').append(well);}
 function stones(board,outcome,entry){
   const layer=$('pieces'), winning=new Set(outcome?.lines.flat()??[]);
-  for(const el of layer.children) if(!board.includes(+el.dataset.token)) el.remove();
   for(const el of [...layer.children]) if(!board.includes(+el.dataset.token)) el.remove();
   board.forEach((id,i)=>{
     if(!id)return;
@@ -54,8 +55,8 @@ function lanes(state){
     const full=landing(state.board,g,l)===undefined;
     button.disabled=full||busy||!isHuman(state,match);box(button,g,l);
     const aim=()=>{selected=l;outline(state);};
-    button.onmouseenter=aim;button.onfocus=aim;button.onclick=()=>place(l);$('lanes').append(button);
-    const tick=document.createElement('span');tick.className='railmark'+(full?' blocked':'');tick.textContent=[(l+1)+'↓','←'+(l+1),(l+1)+'↑','→'+(l+1)][g];
+    button.onmouseenter=aim;button.onfocus=aim;button.onclick=e=>place(l,e.detail===0);$('lanes').append(button);
+    const tick=document.createElement('span');tick.className='railmark'+(full?' blocked':'');tick.dataset.gravity=g;tick.innerHTML='<b>'+(l+1)+'</b><svg viewBox="0 0 12 12"><path d="M6 1v9m-4-4 4 4 4-4" transform="rotate('+(g*90)+' 6 6)" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     const v=(8.4+(l+.5)*83.2/6)+'%';
     Object.assign(tick.style,{left:vertical?v:(g===1?'96%':'4%'),top:vertical?(g===0?'4.4%':'95%'):v,transform:'translate(-50%,-50%)'});
     $('rail').append(tick);
@@ -84,7 +85,7 @@ function display(state=viewed(),phase=null){
   $('indicator').style.background=over?'#477453':p===1?'#b7533c':'#92701f';
   $('role').textContent=over?'FINAL POSITION':viewing?'REPLAY POSITION':phase?'IN MOTION':game.mode==='local'?names[p].toUpperCase()+' TO PLAY':isHuman(state,game)?'YOUR TURN':'COMPUTER TURN';
   $('headline').textContent=over?resultText(state):phase|| (viewing?'Move '+viewing.cursor:!isHuman(state,game)?'Choosing a lane…':'Choose a lane');
-  const edges=['top','right','bottom','left'];
+  $('entryCue').textContent=over?'':(viewing?'':arrows[g]+' Enter from '+edges[g]);
   $('instruction').textContent=over?({double:'Both colors aligned after the turn.',full:'The board is full without a line.',four:'Four in a row on the '+(over.phase==='drop'?'drop.':'gravity turn.')}[over.reason]):viewing?'Step through the record below.':phase?'Watch the discs settle.':!isHuman(state,game)?'The computer plays '+names[p]+'.':'Enter from the '+edges[g]+' edge. Drop '+names[p]+' toward '+directions[g].toLowerCase()+'.';
   stones(state.board,over);lanes(state);history(moves);$('review').disabled=!moves.length||busy||!!viewing;
   $('transport').hidden=!viewing;
@@ -111,7 +112,7 @@ async function play(lane){
     display({...intermediate,gravity:next.gravity,board:next.board},'Gravity turning');await delay(320);
     if(version!==task)return;
   }
-  match.moves.push(lane);live=next;busy=false;save();display();await cpu();
+  match.moves.push(lane);live=next;busy=false;save();display();restoreBoardFocus();await cpu();
 }
 async function cpu(){
   if(viewing||live.outcome||isHuman(live,match)||busy)return;
@@ -120,7 +121,18 @@ async function cpu(){
   if(version!==task)return;
   await play(choose(live,match.level));
 }
-function place(lane){if(!busy&&!viewing&&!live.outcome&&isHuman(live,match)&&legal(live).includes(lane))void play(lane);}
+function restoreBoardFocus(){
+  if(!focusRequest || (!live.outcome && !isHuman(live,match)))return;
+  const request=focusRequest;focusRequest=null;
+  if($('dialog').open || (document.activeElement!==document.body && document.activeElement!==request.origin))return;
+  const button=live.outcome?$('review'):($('lanes').querySelector('[data-lane="'+request.lane+'"]:enabled')??$('lanes').querySelector('button:enabled'));
+  button?.focus({preventScroll:true});
+}
+function place(lane,keyboard=false){
+  if(busy||viewing||live.outcome||!isHuman(live,match)||!legal(live).includes(lane))return;
+  focusRequest=keyboard?{lane,origin:document.activeElement}:null;
+  void play(lane);
+}
 $('frame').addEventListener('click',event=>{
   if(event.target.closest('button'))return;
   const bounds=$('surface').getBoundingClientRect(), {clientX:x,clientY:y}=event,g=live.gravity;
@@ -129,8 +141,8 @@ $('frame').addEventListener('click',event=>{
   }
 });
 addEventListener('keydown',event=>{
-  if($('dialog').open||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)&&!document.activeElement.classList.contains('lane'))return;
-  if(/^[1-6]$/.test(event.key)){event.preventDefault();place(+event.key-1);}
+  if(event.defaultPrevented||event.repeat||event.altKey||event.metaKey||event.ctrlKey||$('dialog').open||document.activeElement.closest('input, select, textarea, [contenteditable=true]'))return;
+  if(/^[1-6]$/.test(event.key)){event.preventDefault();place(+event.key-1,true);}
 });
 function modal(title,content){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=content;if(!$('dialog').open)$('dialog').showModal();}
 $('close').onclick=()=>$('dialog').close();
@@ -142,10 +154,10 @@ $('setup').onclick=()=>{
   $('newForm').onsubmit=e=>{e.preventDefault();start(newGame([], $('level').value,+$('human').value,$('mode').value));$('dialog').close();};
 };
 function start(game){
-  task++;busy=false;viewing=null;selected=null;match=game;live=replay(game.moves);save();display();void cpu();
+  task++;focusRequest=null;busy=false;viewing=null;selected=null;match=game;live=replay(game.moves);save();display();void cpu();
 }
 function review(game,cursor){
-  task++;busy=false;selected=null;viewing={game:structuredClone(game),cursor};display();
+  task++;focusRequest=null;busy=false;selected=null;viewing={game:structuredClone(game),cursor};display();
   $('transport').scrollIntoView({block:'nearest',behavior:prefs.matches?'instant':'smooth'});
 }
 $('review').onclick=()=>review(match,match.moves.length);
