@@ -48,3 +48,7 @@ python3 readback.py examples/seam/sheets.pef examples/seam/proof.txt --dots 9 7
 ```
 
 [原始记录](evidence/) · [需求与参照](EVIDENCE.md) · [迭代](ITERATIONS.md)。项目 P07，负责人 `/root/p07`。绘图源、原始配方和示例输出由本项目创作；Python 标准库提供 XML 与 Unicode 支持。
+
+### 给拼页的人一张可视装配图
+
+`python3 assembly.py examples/confluence/sheets.pef examples/confluence/proof.txt my-key.svg` 先从 PEF 独立读回图点，与文字校样逐格核对，再绘制每张压印纸对应的点位。图中单元内与单元间使用不同间距，保留末页空白、纸张编号和排放顺序。需要新输出路径。图示用于拼页和校对；实际点距取决于压印机。[四张纸的溪流图](examples/confluence/assembly.svg) · [跨六张纸的边界例](examples/seam/assembly.svg)

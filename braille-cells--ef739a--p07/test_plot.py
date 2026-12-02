@@ -88,6 +88,22 @@ class PlotTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unexpected"):
                 check(changed, proof)
 
+    def test_assembly_cells_keep_page_membership_and_padding(self):
+        from assembly import write_key
+        pef = BASE / "examples/seam/sheets.pef"
+        proof = BASE / "examples/seam/proof.txt"
+        out = self.root / "key.svg"
+        pages, count = write_key(pef, proof, out)
+        root = ET.parse(out)
+        panels = root.findall("{*}g")
+        self.assertEqual([p.get("id") for p in panels], [f"sheet-{i+1}" for i in range(pages)])
+        counts = [len(p.findall("{*}circle")) for p in panels]
+        expected = [int(s.split("\t")[-1]) for s in pef.with_name("layout.tsv").read_text().splitlines()[1:]]
+        self.assertEqual((counts, sum(counts)), (expected, count))
+        self.assertEqual(panels[0].find("{*}circle").get("cx"), "1.5")
+        with self.assertRaises(FileExistsError):
+            write_key(pef, proof, out)
+
     def test_existing_export_preserved(self):
         recipe = BASE / "examples/confluence.plot"
         out = self.root / "out"
