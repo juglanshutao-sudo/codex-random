@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 FORMAT = 0x53464F31  # SFO1
+REVERSE_INDEX = "CREATE INDEX IF NOT EXISTS piece_origin ON pieces(origin,rev,source)"
 SCHEMA = (
     "CREATE TABLE revisions(id INTEGER PRIMARY KEY, parent INTEGER REFERENCES revisions, "
     "born_on TEXT NOT NULL, operation TEXT NOT NULL, detail TEXT NOT NULL, size INTEGER NOT NULL)",
@@ -15,6 +16,7 @@ SCHEMA = (
     "origin INTEGER NOT NULL REFERENCES chunks, source INTEGER NOT NULL, count INTEGER NOT NULL, "
     "PRIMARY KEY(rev,pos)) WITHOUT ROWID",
     "CREATE TABLE branches(name TEXT PRIMARY KEY, head INTEGER NOT NULL REFERENCES revisions)",
+    REVERSE_INDEX,
 )
 
 
@@ -91,16 +93,29 @@ def spans(db, rev, start, end):
         "SELECT pos,origin,source,count FROM pieces WHERE rev=? "
         "AND pos>= (SELECT max(pos) FROM pieces WHERE rev=? AND pos<=?) "
         "AND pos<? ORDER BY pos", (rev, rev, start, end))
+    expected = start
     for pos, origin, source, count in cursor:
         left, right = max(start, pos), min(end, pos + count)
+        if left != expected or right <= left or source < 0:
+            raise FolioError(f"damaged piece map at r{rev} offset {expected}")
         yield left, Piece(origin, source + left - pos, right - left)
+        expected = right
+    if expected != end:
+        raise FolioError(f"incomplete piece map at r{rev} offset {expected}")
 
 
 def fragment(db, piece):
     # BLOB offsets are bytes. Fixed-width storage preserves NUL and allows indexed slicing.
-    data, = db.execute("SELECT substr(data,?,?) FROM chunks WHERE origin=?",
-                       (4 * piece.source + 1, 4 * piece.count, piece.origin)).fetchone()
-    return data.decode("utf-32-le")
+    length = 4 * piece.count
+    row = db.execute("SELECT substr(data,?,?) FROM chunks WHERE origin=?",
+                     (4 * piece.source + 1, length, piece.origin)).fetchone()
+    where = f"r{piece.origin}[{piece.source},{piece.source + piece.count})"
+    if row is None or not isinstance(row[0], bytes) or len(row[0]) != length:
+        raise FolioError(f"missing or truncated source chunk at {where}")
+    try:
+        return row[0].decode("utf-32-le")
+    except UnicodeDecodeError as exc:
+        raise FolioError(f"invalid UTF-32 in source chunk at {where}") from exc
 
 
 def canonical(pieces):
@@ -163,3 +178,19 @@ def splice(db, name, start, end, *, text=None, donor=None, expect=None):
         raise FolioError("inconsistent piece lengths")
     db.execute("UPDATE branches SET head=? WHERE name=?", (new, name))
     return new
+
+
+def anchor(db, ref, offset):
+    rev, size = revision(db, ref)
+    if not 0 <= offset < size:
+        raise FolioError(f"offset {offset} names no code point in length {size}")
+    [(_, piece)] = spans(db, rev, offset, offset + 1)
+    return rev, piece, fragment(db, piece)
+
+
+def source_positions(db, rev, origin, source):
+    """Map one source code point to all its logical occurrences in a target snapshot."""
+    matches = db.execute("SELECT pos + (? - source) AS logical FROM pieces "
+                         "WHERE origin=? AND rev=? AND source<=? AND source+count>? "
+                         "ORDER BY logical", (source, origin, rev, source, source))
+    return [row[0] for row in matches]

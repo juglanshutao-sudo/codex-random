@@ -4,9 +4,11 @@ import argparse
 from contextlib import closing
 import json
 import os
+import shutil
 from pathlib import Path
 import sqlite3
 import sys
+import tempfile
 
 import folio
 
@@ -49,6 +51,12 @@ def make_parser():
     locate = sub.add_parser("locate", help="describe a single code point and its origin")
     locate.add_argument("ref")
     locate.add_argument("offset", type=int)
+    trace = sub.add_parser("trace", help="follow one original code point across branches or revisions")
+    trace.add_argument("ref")
+    trace.add_argument("offset", type=int)
+    targets = trace.add_mutually_exclusive_group()
+    targets.add_argument("--at", metavar="REF", nargs="+", help="look in these branches or revisions")
+    targets.add_argument("--all", action="store_true", help="look in all revisions, in creation order")
     log = sub.add_parser("log", help="show all revisions, or ancestors of a ref")
     log.add_argument("ref", nargs="?")
     sub.add_parser("stats", help="count revisions, chunks, stored and logical code points")
@@ -109,25 +117,39 @@ def inspect(db, args):
         emit(dict(revisions=revisions, chunks=chunks, pieces=pieces,
                   stored_code_points=stored, logical_code_points_across_revisions=logical))
         return
-    rev, size = folio.revision(db, args.ref)
-    if args.action == "locate":
-        if not 0 <= args.offset < size:
-            raise folio.FolioError(f"offset {args.offset} names no code point in length {size}")
-        [(pos, piece)] = folio.spans(db, rev, args.offset, args.offset + 1)
-        char = folio.fragment(db, piece)
-        emit(dict(revision=f"r{rev}", offset=pos, character=char, unicode=f"U+{ord(char):04X}",
-                  origin=f"r{piece.origin}", source_offset=piece.source))
+    if args.action in ("locate", "trace"):
+        rev, piece, char = folio.anchor(db, args.ref, args.offset)
+        origin = dict(origin=f"r{piece.origin}", source_offset=piece.source)
+        if args.action == "locate":
+            emit(dict(revision=f"r{rev}", offset=args.offset, character=char,
+                      unicode=f"U+{ord(char):04X}", **origin))
+            return
+        if args.at:
+            targets = [(ref, folio.revision(db, ref)[0]) for ref in args.at]
+        elif args.all:
+            targets = ((f"r{r}",r) for (r,) in db.execute("SELECT id FROM revisions ORDER BY id"))
+        else:
+            targets = db.execute("SELECT name,head FROM branches ORDER BY name")
+        for label, target in targets:
+            positions = folio.source_positions(db, target, piece.origin, piece.source)
+            emit(dict(target=label, revision=f"r{target}", character=char, **origin, offsets=positions))
         return
+    rev, size = folio.revision(db, args.ref)
     end = size if args.end is None else args.end
     folio.bounds(size, args.start, end)
-    for pos, piece in folio.spans(db, rev, args.start, end):
-        value = folio.fragment(db, piece)
-        if args.action == "show":
-            sys.stdout.buffer.write(value.encode("utf-8"))
-        else:
-            emit(dict(revision=f"r{rev}", start=pos, end=pos + piece.count,
-                      origin=f"r{piece.origin}", source_start=piece.source,
-                      source_end=piece.source + piece.count, text=value))
+    # A bad late piece must not publish a valid-looking prefix. Keep small exports in memory.
+    with tempfile.SpooledTemporaryFile(max_size=1 << 20) as ready:
+        for pos, piece in folio.spans(db, rev, args.start, end):
+            value = folio.fragment(db, piece)
+            if args.action == "show":
+                ready.write(value.encode("utf-8"))
+            else:
+                row = dict(revision=f"r{rev}", start=pos, end=pos + piece.count,
+                           origin=f"r{piece.origin}", source_start=piece.source,
+                           source_end=piece.source + piece.count, text=value)
+                ready.write((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
+        ready.seek(0)
+        shutil.copyfileobj(ready, sys.stdout.buffer)
 
 
 def run(args):
@@ -139,6 +161,9 @@ def run(args):
     with closing(folio.connect(args.archive, write=write)) as db, db:
         db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
         folio.check_format(db)
+        if write:
+            # Format 1 archives predating reverse lookup gain the index on their next edit.
+            db.execute(folio.REVERSE_INDEX)
         if args.action == "branch":
             new = folio.branch(db, args.name, args.ref)
             name = args.name

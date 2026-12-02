@@ -11,6 +11,7 @@ python3 examples/night_edition.py ./night-demo
 python3 splice.py ./night-demo/bulletin.folio show r1
 python3 splice.py ./night-demo/bulletin.folio locate main 9
 python3 splice.py ./night-demo/bulletin.folio log main
+python3 splice.py ./night-demo/bulletin.folio trace r2 9 --all
 ```
 
 最终公告为“末班船 23:45”。定位结果中，逻辑位置 9 的字符是“2”，来自 r2 新录文本的位置 0。它由 r4 借入，r4 的父版本仍为 r3。可直接打开[最终公告](evidence/v1/published.txt)、[示例档案](evidence/v1/bulletin.folio)与[命令实录](evidence/v1-session.txt)。
@@ -34,6 +35,7 @@ python3 splice.py note.folio show main > approved.txt
 | `graft BRANCH A B REF C D` | 以 REF 的 [C,D) 替换目标区间，保留原录入版本和源位置；同分支重叠借文使用操作前的快照。 |
 | `show [REF] [--start A --end B]` | 将整个版本或指定片段以 UTF-8 写到标准输出，保留换行、BOM 和 NUL。默认读 main。 |
 | `locate REF POS`、`spans [REF] [--start A --end B]` | 单码点溯源或输出区间内连续来源片段。输出格式分别为一个 JSON 对象与 JSON Lines。 |
+| `trace REF POS [--at REF … / --all]` | 先定位一个已录入的码点，再列出其在各分支头、指定版本或全部版本中的所有位置。空数组表示此来源在该稿不存在。 |
 | `log [REF]`、`stats` | 所有修订或指定版本的父链；统计保存的源文本、总逻辑文本及片段描述数。 |
 
 每个版本号形如 r1，永久可读。分支名以 ASCII 字母开头，后续可用字母、数字、点、横杠、下划线，最多 64 字符；r 加纯数字留给版本号。每个成功编辑生成版本，包括合法的空操作。写入在 SQLite 事务内完成。两个客户端持有相同旧坐标时，附上 `--expect rN` 可以使迟到的一方得到退出码 2 和实际分支头，再按新稿复核。正常退出为 0。
@@ -51,6 +53,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
 V0 的逐码点来源判定器在 201 个快照、30 个分支中核对 2,538 个字符来源。V1 的独立 CLI 进程实测并发编辑冲突、失败回滚、同版重叠借文、片段重新合并，以及 Unicode 和特殊换行的字节回读。渡口例档的各版本合计 90 个逻辑码点，磁盘上保存 31 个源码点及 12 条片段描述。这些计数不包括数据库页和索引开销。[验收约定](evidence/acceptance.md) · [V0 原始结果](evidence/v0.txt) · [V1 测试结果](evidence/v1-tests.txt)
+
+## 沿来源追踪一次改动
+
+审核员想知道“23:45”中的“2”有没有进入定稿。运行 `python3 splice.py evidence/v1/bulletin.folio trace r2 9 --all`，r1 至 r4 的结果依次是 `[]`、`[9]`、`[]`、`[9]`。r1 和 r3 的旧时间也以“2”开头，但那个“2”属于原始录入。借文可以让同一源码点在一个版本出现多次，输出会列全。默认按分支名逐行显示；`--at main weekend r1` 可指定稿本。该查询用（录入版本，目标版本，源位置）索引缩小候选片段。旧版档案可以直接只读查询，在下次成功写入时自动增加索引。[示例追踪输出](evidence/v3-trace.jsonl)
+
+种子 1414 的碎片化历史含 241 次快照、13 个分支、13,643 条片段记录。对 13 个来源逐版查找，共 3,133 项结果与独立维护的逐字符快照完全一致，找到 1,819 次出现。逐字符基线执行 3,232,476 次比较。记录中内存数据库查询耗时 17.84 ms，Python 平铺基线为 117.78 ms；该计时只覆盖来源查询，未包含建库、索引维护或命令行启动开销。用 `python3 examples/fragment_history.py` 可重新生成并比较。[实验源码](examples/fragment_history.py) · [原始测量](evidence/v3-history.json)
+
+独立审查用结构完整、源块缺字的 SQLite 档案查出 V1 的导出缺陷。读取路径现会验证片段覆盖、源块存在、UTF-32 字节数和编码；导出命令先在内存或临时文件中填好结果，坏块位于末尾时也能以状态码 2 结束并保持标准输出为空。此检查覆盖被请求区间，未读取的版本不会被全档扫描。[评审原件](../_lab/batches/20261201-af1d1e5384/reviews/P14-storage.md) · [损坏回归测试](tests/test_damage.py) · [V2 复测](evidence/v2-tests.txt) · [V3 全量复测](evidence/v3-tests.txt)
 
 ## 参考与工作场景
 
