@@ -196,11 +196,18 @@ def compare(image, reference, tolerance):
                 raw_different_pixels=sum(raw_peak.histogram()[1:]), visible_different_pixels=sum(tally[1:]),
                 over_tolerance=n, max_delta=peak.getextrema()[1], bbox=mask.getbbox(),
                 metric="maximum 8-bit premultiplied RGB or alpha channel difference")
+    if report["max_delta"]:
+        highest = peak.point(lambda v: 255 if v == report["max_delta"] else 0)
+        top = highest.getbbox()[1]
+        left = highest.crop((0, top, image.width, top + 1)).getbbox()[0]
+        report["peak_xy"] = [left, top]
+    else:
+        report["peak_xy"] = None
     heat = Image.new("RGB",image.size,(18,21,28))
     heat.paste((255,96,48), mask=mask)
     return report, heat
 
-def audit(src, output, tolerance, probe, legacy_groups=None):
+def audit(src, output, tolerance, probe, legacy_groups=None, probe_peak=False):
     check(not output.exists() and not output.is_symlink(), "destination already exists")
     with zipfile.ZipFile(src) as archive:
         doc=Document(archive,probe,legacy_groups)
@@ -210,6 +217,10 @@ def audit(src, output, tolerance, probe, legacy_groups=None):
         if "mergedimage.png" in archive.namelist():
             ref=png_image(archive, "mergedimage.png",doc.warnings)
             result,heat=compare(image,ref,tolerance)
+        if probe_peak and result.get("peak_xy") is not None:
+            probe = tuple(result["peak_xy"])
+            doc = Document(archive, probe, legacy_groups)
+            doc.render()
         report=dict(ora_version=doc.version or None, canvas=list(doc.size), layers=doc.layers,
                     comparison=result, warnings=sorted(doc.warnings))
         if probe:
@@ -241,13 +252,15 @@ def main():
     p.add_argument("source",type=Path,help="input .ora")
     p.add_argument("output",type=Path,help="new directory for PNGs and report.json")
     p.add_argument("--tolerance",type=int,default=0,metavar="0..255",help="maximum accepted per-channel discrepancy")
-    p.add_argument("--probe",type=coordinates,metavar="X,Y",help="trace source and composite values at one pixel")
+    diagnostic = p.add_mutually_exclusive_group()
+    diagnostic.add_argument("--probe-peak", action="store_true", help="trace the first worst visible discrepancy")
+    diagnostic.add_argument("--probe",type=coordinates,metavar="X,Y",help="trace source and composite values at one pixel")
     p.add_argument("--legacy-groups", choices=("isolate","auto"),
                    help="interpret only legacy groups with missing isolation; recorded per group")
     args=p.parse_args()
     try:
         check(0<=args.tolerance<=255,"tolerance must be between 0 and 255")
-        result=audit(args.source,args.output,args.tolerance,args.probe,args.legacy_groups)
+        result=audit(args.source,args.output,args.tolerance,args.probe,args.legacy_groups,args.probe_peak)
     except (OSError,ValueError,ET.ParseError,zipfile.BadZipFile,RuntimeError,Image.DecompressionBombError,EOFError) as exc:
         print(f"ora-proof: {exc}",file=sys.stderr)
         return 2
