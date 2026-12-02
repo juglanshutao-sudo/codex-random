@@ -10,6 +10,8 @@ import wave
 
 import numpy as np
 
+from wire import released_wire
+
 RINGS = ("pallet", "winder", "reed", "comb", "case")
 COLUMNS = ("step", "act", "frame", "sec", "ring", "tooth", "action", "energy_in",
            "energy_out", "midi", "gain", "pan", "noise_seed")
@@ -142,7 +144,7 @@ def modes(t, freq, partials):
     return signal
 
 
-def timbre(e, sr):
+def timbre(e, sr, capacity):
     ring = e["ring"]
     rng = np.random.Generator(np.random.PCG64(e["noise_seed"]))
     f = 440 * 2 ** ((e["midi"]-69)/12)
@@ -158,8 +160,11 @@ def timbre(e, sr):
         sound = .18*scrape*n*np.minimum(1,t/.025)*np.exp(-t/.077)
         sound += modes(t, f*1.86, [(1,.16,.028),(2.37,.10,.049)])
     elif ring == "reed":
-        sound = modes(t, f, [(1,.51,.36),(2.01,.24,.28),(3.02,.12,.19),(5.04,.09,.11)])
-        sound += .26*n*np.exp(-t/.010)
+        charge = e["energy_in"]/capacity
+        sound = released_wire(t, f, charge, rng)
+        # Weak body modes and the contact transient sit under the wire.
+        sound += modes(t, f, [(1,.12,.28),(2.015,.10,.19),(3.13,.06,.105)])
+        sound += (.12+.14*charge)*n*np.exp(-t/.009)
     elif ring == "comb":
         sound = modes(t, f, [(1,.29,.23),(2.72,.12,.075),(4.62,.09,.051)])
         sound += .14*n*np.exp(-t/.005)
@@ -170,13 +175,13 @@ def timbre(e, sr):
     return sound
 
 
-def synthesize(score, events, frames):
+def synthesize(score, events, frames, score_end):
     sr = score["sample_rate"]
     mix = np.zeros((frames, 2))
     for e in events:
         if e["action"] == "held" or e["gain"] == 0:
             continue
-        signal = timbre(e, sr)*e["gain"]
+        signal = timbre(e, sr, score["spring"]["capacity"])*e["gain"]
         start = e["frame"]
         angle = math.pi*(1+e["pan"])/4
         position = np.array([math.cos(angle), math.sin(angle)])
@@ -190,6 +195,14 @@ def synthesize(score, events, frames):
     peak = np.max(abs(mix))
     if peak:
         mix *= 0.80/peak
+    # Preserve the written final beat, then let the last sounding mode set the
+    # release length. Finish with 180 ms under -78 dBFS and a 50 ms fade.
+    active = np.flatnonzero(np.max(np.abs(mix), axis=1) > 10 ** (-78/20))
+    last_active = int(active[-1])+1 if active.size else 0
+    stop = min(frames, max(round(score_end*sr), last_active) + round(.180*sr))
+    mix = mix[:stop]
+    fade = min(len(mix), round(.050*sr))
+    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     return np.rint(mix*32767).astype("<i2")
 
 
@@ -197,12 +210,13 @@ def write_outputs(score, seed, out):
     validate(score)
     events, chapters, frames = timeline(score, seed)
     names = ["master.wav", "events.csv", "session.json"]
-    out.mkdir(parents=True, exist_ok=True)
-    for name in names:
-        if (out/name).exists():
-            raise ValueError(f"{out/name} already exists; choose a fresh output folder")
-    audio = synthesize(score, events, frames)
-    with tempfile.TemporaryDirectory(dir=out) as scratch:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError(f"{out} already exists and holds data; choose a fresh output folder")
+    audio = synthesize(score, events, frames, chapters[-1]["end"])
+    # Publish one complete directory. A competing renderer cannot replace a
+    # nonempty destination, including one that appeared while we were mixing.
+    with tempfile.TemporaryDirectory(dir=out.parent, prefix=".quiet-escapement-") as scratch:
         tmp = Path(scratch)
         with wave.open(str(tmp/names[0]), "wb") as w:
             w.setparams((2, 2, score["sample_rate"], 0, "NONE", "not compressed"))
@@ -212,11 +226,10 @@ def write_outputs(score, seed, out):
             writer.writeheader()
             writer.writerows(events)
         manifest = dict(title=score["title"], seed=seed, sample_rate=score["sample_rate"],
-                        frames=frames, chapters=chapters,
+                        frames=len(audio), chapters=chapters,
                         sha256={n: hashlib.sha256((tmp/n).read_bytes()).hexdigest() for n in names[:2]})
         (tmp/names[2]).write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
-        for name in names:
-            (tmp/name).replace(out/name)
+        tmp.replace(out)
     return manifest
 
 
