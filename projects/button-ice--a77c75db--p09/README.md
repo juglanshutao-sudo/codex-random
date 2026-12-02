@@ -23,7 +23,7 @@ node tests/engine.mjs
 python -B tests/browser.py
 ```
 
-浏览器验收使用 Playwright 及 Chromium，可通过 CHROMIUM 指定可执行文件。它会启动临时回环服务器，并在 evidence 中重写实测截图。在 Chromium 156 上，1360×850 的桌面和 390×844 的触屏视口均完成验收。实际打完 12 投、回放、导出重开，最终比分为 1∶1。[物理和计分记录](evidence/engine-results.json) · [浏览器记录](evidence/browser-results.json)
+浏览器验收使用 Playwright 及 Chromium，可通过 CHROMIUM 指定可执行文件。它会启动临时回环服务器，并在 evidence 中重写实测截图。在 Chromium 156 上，1360×850 的桌面和 390×844 的触屏视口均完成验收。实际打完 12 投、回放、导出重开，最终比分为 1∶1。复查后的桌面与手机截图中，预计轨迹图例和冰面虚线均使用深青色 `#215858`；终局隐藏该图例。[物理和计分记录](evidence/engine-results.json) · [浏览器记录](evidence/browser-results.json)
 
 预研用直投、守卫壶与串碰检查投掷反馈。完整版本加入搜索对手、计分及可重放存档。集成测试捕获到同一帧中动画时间早于点击时间时可能取到负数帧号，界面会停在“滑行中”。进度现限定在 0 到 1 之间。修正后重新完成整场桌面比赛与手机触控流程。
 
