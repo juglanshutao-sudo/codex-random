@@ -14,6 +14,18 @@ def exact_number(n):
     return str(Decimal(n))
 
 
+def assignment_counter(groups):
+    """Exact mass for a suffix of groups with some rhyme families reserved."""
+    @cache
+    def remaining(group, used):
+        if group == len(groups):
+            return 1
+        return sum(local * remaining(group + 1, used | (1 << f))
+                   for f, local in enumerate(groups[group])
+                   if local and not (used & (1 << f)))
+    return remaining
+
+
 class Stanza:
     def __init__(self, source):
         self.families = validate(source)
@@ -37,15 +49,8 @@ class Stanza:
             [prod(self.line_mass[i][f] for i in indices) for f in range(len(self.families))]
             for indices in self.positions
         ]
-        self.remaining = cache(self._remaining)
+        self.remaining = assignment_counter(self.group_mass)
         self.mass = self.remaining(0, 0)
-
-    def _remaining(self, group, used):
-        if group == len(self.labels):
-            return 1
-        return sum(local * self.remaining(group + 1, used | (1 << f))
-                   for f, local in enumerate(self.group_mass[group])
-                   if local and not (used & (1 << f)))
 
     def reason(self):
         for i, counts in enumerate(self.line_mass):

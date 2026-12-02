@@ -11,6 +11,7 @@ import tempfile
 
 from learning import fit
 from manuscript import canonical, fingerprint, read, require
+from repairs import apply_repair, diagnose
 from stanza import Stanza, compose
 
 
@@ -88,6 +89,7 @@ def main(argv=None):
     subs = p.add_subparsers(dest="action", required=True)
     for name, help_text in [("inspect", "inspect line and full stanza masses"),
                             ("compose", "draw and save a traceable edition"),
+                            ("diagnose", "find viable one-edit changes at a selected line"),
                             ("fit", "learn one word bank from a split author corpus"),
                             ("verify", "replay and independently scan a saved edition"),
                             ("render", "read an edition and export a Markdown chapbook")]:
@@ -96,6 +98,10 @@ def main(argv=None):
         if name == "compose":
             cmd.add_argument("--seed", required=True)
             cmd.add_argument("--count", default=3, type=int)
+        if name == "diagnose":
+            cmd.add_argument("--line", type=int, required=True, help="line number (1-based)")
+            cmd.add_argument("--apply", type=int, help="write the selected repair (1-based id)")
+            cmd.add_argument("--out", help="destination of the edited manuscript")
         if name == "fit":
             cmd.add_argument("corpus", help="training and held-out lines")
             cmd.add_argument("--out", required=True, help="save the fitted manuscript")
@@ -106,6 +112,14 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         stanza = Stanza(read(args.source))
+        if args.action == "diagnose":
+            require((args.apply is None) == (args.out is None), "--apply and --out must be used together")
+            report = diagnose(stanza, args.line)
+            if args.apply is not None:
+                revised = apply_repair(stanza.source, report, args.apply)
+                output(args.out, json.dumps(revised, ensure_ascii=False, indent=2) + "\n", [args.source])
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
         if args.action == "fit":
             fitted, metrics = fit(stanza.source, read(args.corpus))
             output(args.out, json.dumps(fitted, ensure_ascii=False, indent=2) + "\n", [args.source, args.corpus])
@@ -123,7 +137,9 @@ def main(argv=None):
             if args.action == "render":
                 output(args.out, render(edition), [args.source, args.edition])
             else:
-                print(f"Verified {edition['count']} poems, {lines} lines, source {edition['source_sha256']}")
+                poem_unit = "poem" if edition["count"] == 1 else "poems"
+                line_unit = "line" if lines == 1 else "lines"
+                print(f"Verified {edition['count']} {poem_unit}, {lines} {line_unit}, source {edition['source_sha256']}")
         return 0
     except (ValueError, OSError, RecursionError) as exc:
         print(f"footfall: {exc}", file=sys.stderr)

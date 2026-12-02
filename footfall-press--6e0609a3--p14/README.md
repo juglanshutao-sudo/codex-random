@@ -47,6 +47,21 @@ python3 -B press.py render examples/lock.json edition.json --out chapbook.md
 python3 -B press.py inspect examples/impossible.json
 ```
 
+## 找出能救活整节的单处修改
+
+[两行练习底稿](examples/broken-meter.json) 的第一行要求两个弱音节 `00`，第二行是 in time，韵式为 AA。把第一行改成 `001` 能写出 a low knell，但这两行无法同押。用下面的命令找出一个能印成整节的修改，再把它存成新底稿。
+
+```bash
+python3 -B press.py diagnose examples/broken-meter.json --line 1
+python3 -B press.py diagnose examples/broken-meter.json --line 1 --apply 1 --out repaired.json
+python3 -B press.py compose repaired.json --seed bell --count 1 --out repaired-edition.json
+python3 -B press.py verify repaired.json repaired-edition.json
+```
+
+报告给出惟一方案：翻转第 2 个音节，得到 `01`，示例行 a chime 与第二行共 60 张票。每个韵族的 `line_mass` 是当前行可用的票数，`other_lines_mass` 是该行以此韵收尾时其余所有行的票数。把两列逐项相乘、再求和，即得全节权重。另试 `python3 -B press.py diagnose examples/impossible.json --line 2`，会得到把 AB 改为 AA 的建议。
+
+诊断在指定行尝试逐个重音翻转、插入或删除一个音节，以及改变该行的韵式字母。位置从 1 开始，插入位置可以在行尾之后。产生相同格律或等价押韵关系的改动只列一次。一个可扫描的末词若缺韵族，报告提供对应词库与条目编号供作者试听、补录。多个地方都需修订时，单处修改清单可能为空。
+
 ## 从作者样句学习选词
 
 如果这个版本要更多地贴近领航员的视角，可用作者手写的 [16 行训练与留出样句](examples/pilot-corpus.json) 调整 `worker` 词库。每句仅容许出现一次该库的一个完整词或片语；分词时忽略大小写，库内必须有可区分的词形。训练与留出中重复的句子会被拒绝。
@@ -77,3 +92,5 @@ python3 -B -m unittest discover -s tests -v
 [行内权重原型与手算反例](evidence/V0.md) · [V1 命令、实测和边界](evidence/V1.md) · [小文法的独立穷举实现](tests/test_inside.py) · [整节、导出与训练复核](tests/test_press.py)
 
 [独立评审记录](evidence/independent-V1.md) · [V2 导出修复与 GFM 读回验证](evidence/V2.md)
+
+[V3 格律诊断实测与近邻穷举](evidence/V3.md) · [实际诊断报告](evidence/broken-meter-report.json)
