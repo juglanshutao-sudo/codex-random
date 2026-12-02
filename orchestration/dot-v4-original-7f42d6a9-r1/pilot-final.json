@@ -1,0 +1,18 @@
+{
+  "batch": "20261201-7f42d6a9",
+  "round": "V4 原批次群发 r1",
+  "revision": 1,
+  "task_id": "7f42-r1-pilot-final",
+  "mode": "final_review",
+  "projects": [
+    "P07"
+  ],
+  "baseline": "80b590a5f593a75fabef276390e511c7922990ad",
+  "target": "/root/dot_trace_audit",
+  "allowed_writes": "只读冻结副本。只写 /workspace/dot7/reviews/pilot-final.md。",
+  "acceptance": "独立复验全部三个初审失败、原计划重播、导出重新打开和新格式错误边界。",
+  "dispatch": "待投递",
+  "predecessors": [
+    "7f42-r1-pilot-repair/r2"
+  ]
+}
