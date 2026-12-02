@@ -1,0 +1,14 @@
+{
+  "project_id":"20261202-0c9c263bc407-P08",
+  "batch_id":"20261202-0c9c263bc407",
+  "owner":"/root/p08",
+  "title":"Boxmark Reconcile · 箱号复核",
+  "category":"C",
+  "core_mechanism":"ISO 6346 校验结合人工许可的 OCR 混淆及双份抄录，给出共同候选、证据及重看位置。",
+  "version":"V1",
+  "status":"V1 冻结待独审",
+  "review":"待独立评审",
+  "run":"python3 boxmark.py 'MSCU9721[09][56]1' MSCU9721961",
+  "demo":"examples/cases.json",
+  "keywords":["集装箱","OCR","双份抄录","ISO 6346","校验位"]
+}
