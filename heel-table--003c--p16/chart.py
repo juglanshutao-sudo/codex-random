@@ -15,7 +15,7 @@ RUST = "#ad4f29"
 GRID = "#dfe6df"
 
 
-def render(path, case, samples, state):
+def render(path, case, samples, state, events):
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 10,
                          "text.color": INK, "axes.labelcolor": INK,
                          "xtick.color": INK, "ytick.color": INK,
@@ -45,6 +45,13 @@ def render(path, case, samples, state):
             if xs[0] <= state.heel <= xs[-1]:
                 curve.axvline(state.heel, color=RUST, lw=.9, ls=":")
                 curve.scatter([state.heel], [state.gz], color=RUST, zorder=5, s=38)
+            for status, marker, color in (("stable", "o", SEA), ("unstable", "x", RUST)):
+                angles = [e["heel_deg"] for e in events if e["classification"] == status]
+                if angles:
+                    curve.scatter(angles, [0] * len(angles), s=26, marker=marker, color=color,
+                                  zorder=6, label=f"{status.title()} equilibrium")
+            if curve.get_legend_handles_labels()[0]:
+                curve.legend(frameon=False, fontsize=8, loc="best", handlelength=1)
             curve.set_title("Signed righting arm", loc="left", pad=12)
             curve.set_xlabel("Heel (deg)   /   positive lowers +x")
             curve.set_ylabel("GZ (m)")

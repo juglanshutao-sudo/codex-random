@@ -85,6 +85,8 @@ def sweep(values):
     samples = [float(low + i * step) for i in range(count + 1)]
     if samples[-1] < float(high):
         samples.append(float(high))
+    if any(a >= b for a, b in zip(samples, samples[1:])):
+        raise ValueError("sweep step is below angular floating-point resolution")
     return samples
 
 
@@ -99,12 +101,21 @@ class Case:
     focus: float
 
 
+def unique_fields(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f"duplicate JSON field: {key}")
+        data[key] = value
+    return data
+
+
 def read_case(path, *, area=None, gravity=None, sweep_deg=None, focus=None):
     path = Path(path)
     if path.stat().st_size > 250000:
         raise ValueError("case must be smaller than 250 kB")
     with path.open(encoding="utf-8") as f:
-        data = json.load(f)
+        data = json.load(f, object_pairs_hook=unique_fields)
     if not isinstance(data, dict):
         raise ValueError("case must be a JSON object")
     fields = {"name", "section_m", "area_m2", "gravity_m", "sweep_deg", "focus_deg"}

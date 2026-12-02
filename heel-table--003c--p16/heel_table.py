@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from equilibria import analyze
 from hydrostatics import solve
 from section_input import read_case
 
@@ -32,6 +33,11 @@ def write_outputs(directory, case):
         for s in states:
             for i, (left, right) in enumerate(s.spans, 1):
                 writer.writerow([s.heel, i, left, right, s.water_z])
+    scale = max(max(axis) - min(axis) for axis in zip(*case.points))
+    equilibrium = analyze(states, lambda a: solve(case.points, case.target, case.gravity, a).gz,
+                          scale)
+    (directory / "equilibria.json").write_text(json.dumps(equilibrium, indent=2) + "\n",
+                                                encoding="utf-8")
     effective_case = {"name": case.name, "section_m": case.points, "area_m2": case.target,
                       "gravity_m": case.gravity, "sweep_deg": case.sweep_spec,
                       "focus_deg": case.focus}
@@ -47,8 +53,8 @@ def write_outputs(directory, case):
     (directory / "section.json").write_text(json.dumps(section, indent=2, ensure_ascii=False)
                                               + "\n", encoding="utf-8")
     from chart import render
-    render(directory / "plate.png", case, states, view)
-    return len(states), max(abs(s.area - case.target) for s in states), view.gz
+    render(directory / "plate.png", case, states, view, equilibrium["events"])
+    return len(states), max(abs(s.area - case.target) for s in states), view.gz, equilibrium["events"]
 
 
 def run(case, destination):
@@ -87,9 +93,14 @@ def main():
     try:
         case = read_case(args.case, area=args.area, gravity=args.gravity,
                          sweep_deg=args.sweep, focus=args.focus)
-        n, residual, gz = run(case, args.out)
+        n, residual, gz, events = run(case, args.out)
     except (ValueError, OSError, ImportError, RecursionError) as err:
         p.exit(2, f"heel_table: {err}\n")
+    for event in events:
+        if event["kind"] == "crossing":
+            print(f"{event['heel_deg']:+.7f}°  {event['classification']}")
+        else:
+            print(f"{event['sample_interval_deg']}°  {event['kind']} (unresolved)")
     print(f"{n} angles | peak area residual {residual:.4g} m² | "
           f"GZ({case.focus:+g}°) = {gz:+.6f} m\n{args.out}")
 

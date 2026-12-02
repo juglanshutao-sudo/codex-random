@@ -23,6 +23,8 @@ def moments(ring):
 
 
 def at_level(a, b, level):
+    if abs(level - a[1]) > abs(level - b[1]):
+        a, b = b, a
     fraction = (level - a[1]) / (b[1] - a[1])
     return a[0] + fraction * (b[0] - a[0]), level
 
@@ -82,8 +84,10 @@ def solve(points, target, gravity, heel):
     c, s = cos(radians(heel)), sin(radians(heel))
     if heel % 90 == 0:
         c, s = round(c), round(s)
-    # Work around a body-local origin so input datum shifts do not affect integration.
-    x0, z0 = points[0]
+    # Measure tiny drafts from the lowest vertex, independently of input order.
+    # Compute its projection relative to a fixed nearby point for shifted datums.
+    ox, oz = min(points)
+    x0, z0 = min(points, key=lambda p: (-(p[0] - ox) * s + (p[1] - oz) * c, p))
     rx, rz = turn((x0, z0), c, s)
     hull = [turn((x - x0, z - z0), c, s) for x, z in points]
     g = turn((gravity[0] - x0, gravity[1] - z0), c, s)

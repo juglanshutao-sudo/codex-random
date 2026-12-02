@@ -65,6 +65,18 @@ class Physics(unittest.TestCase):
                 self.assertLess(abs(s.area - area), 1e-9 * area)
                 self.assertTrue(s.spans)
 
+    def test_nearly_dry_all_orderings_and_datums(self):
+        for dx, dz in [(0, 0), (9990, -8200)]:
+            p = [(x + dx, z + dz) for x, z in RECTANGLE]
+            for heel in (-180, -90, 0, 90, 180):
+                for area in (8.001e-8, 1.6e-7):
+                    for k in range(4):
+                        shifted = p[k:] + p[:k]
+                        for ring in (shifted, list(reversed(shifted))):
+                            state = solve(ring, area, (dx, 1 + dz), heel)
+                            self.assertLess(abs(state.area / area - 1), 1e-9)
+                            self.assertAlmostEqual(state.gz, 0, places=10)
+
     def test_vertex_on_waterline(self):
         points = [(-2, 0), (2, 0), (1, 1), (2, 2), (-2, 2), (-1, 1)]
         s = solve(points, 3, (0, 1), 0)
@@ -92,6 +104,15 @@ class Validation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sweep(bad)
 
+    def test_duplicate_load(self):
+        source = (ROOT / "examples/rectangle.json").read_text()
+        dupe = source.replace('"area_m2":', '"area_m2": 4.0, "area_m2":')
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "case.json"
+            path.write_text(dupe)
+            with self.assertRaisesRegex(ValueError, "duplicate JSON field: area_m2"):
+                read_case(path)
+
     def test_impossible_inputs(self):
         path = ROOT / "examples/rectangle.json"
         for overrides in ({"area": 0}, {"area": 8}, {"area": 1e-10}, {"focus": 181},
@@ -118,6 +139,8 @@ class EndToEnd(unittest.TestCase):
             section = json.loads((target / "section.json").read_text())
             self.assertEqual(section["heel_deg"], 5)
             self.assertEqual((target / "plate.png").read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            events = json.loads((target / "equilibria.json").read_text())["events"]
+            self.assertEqual([e["classification"] for e in events], ["stable"])
             saved = read_case(target / "case.json")
             self.assertEqual(saved.angles, [-10, 0, 10])
             self.assertEqual(saved.gravity, (.1, 1))
