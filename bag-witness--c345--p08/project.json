@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P08",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P08",
+  "title": "馆藏封包验收",
+  "category": "C",
+  "purpose": "数字档案管理员",
+  "core_mechanism": "流式验证载荷和标签摘要、列出缺失多余与路径不一致",
+  "main_user_action": "核对 BagIt 馆藏导出的清单与载荷",
+  "inputs_outputs": "本地 BagIt 包→带路径的验收报告",
+  "path": "bag-witness--c345--p08",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "数字档案管理员",
+    "馆藏封包验收"
+  ],
+  "version": "660d435c864e7f920c32206266752c0169d475ce",
+  "verified_snapshot": "d650700e52e3ce33e8e932a53cdd3fb74acb264f",
+  "owner": "/root/p08",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_finalpractical",
+    "/root/review_practical"
+  ],
+  "reverified_by": [
+    "/root/resume_finalpractical"
+  ],
+  "demo": "evidence/loc-checks.json",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

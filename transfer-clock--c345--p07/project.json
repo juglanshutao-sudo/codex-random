@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P07",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P07",
+  "title": "换乘余量账",
+  "category": "C",
+  "purpose": "公交数据维护者",
+  "core_mechanism": "按服务日历和服务日时钟连接计划到发、换乘下限",
+  "main_user_action": "用 GTFS 查一对站点间的换乘余量",
+  "inputs_outputs": "GTFS 时刻表与日期站点→逐次衔接证据",
+  "path": "transfer-clock--c345--p07",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "公交数据维护者",
+    "换乘余量账"
+  ],
+  "version": "d650700e52e3ce33e8e932a53cdd3fb74acb264f",
+  "verified_snapshot": "d650700e52e3ce33e8e932a53cdd3fb74acb264f",
+  "owner": "/root/p07",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_finalpractical",
+    "/root/review_practical"
+  ],
+  "reverified_by": [
+    "/root/resume_finalpractical"
+  ],
+  "demo": "evidence/cairns.csv",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}
