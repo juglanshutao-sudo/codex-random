@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "《少一把伞》可追溯的消失游行",
+  "category": "A",
+  "claim_event_id": "20261202-aab35e60dc-P12-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1825,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "把整幅游行剪成上下纸带，只能沿定位孔移到下一站。再数一次撑伞者，少了一位。翻出透明校样，追踪那把伞的骨架如何进入数位邻居的伞面，尝试为最后一站补画一段能维持错觉的笔画。",
+  "main_user_action": "把整幅游行剪成上下纸带，只能沿定位孔移到下一站。再数一次撑伞者，少了一位。翻出透明校样，追踪那把伞的骨架如何进入数位邻居的伞面，尝试为最后一站补画一段能维持错觉的笔画。",
+  "core_mechanism": "身份图以两带状态为边，纸段的长度和弧段首尾是跨状态的共享变量。求一组拼接对应同时满足两种人数；逐段标注守恒的长度和身份拆分，设计读者可手工完成的缺段题。",
+  "inputs_outputs": {
+    "input": "两条循环纸带、固定周长和定位孔序列、作者绘制的伞骨及人物零件、给定两种相位的目标人数和接缝条件。",
+    "output": "两套原创可剪纸本、坐标校准尺、逐笔画去向图、一个缺段让读者补画的逆问题，以及能离线切换两状态的作品样张。"
+  },
+  "distinct_from_related_projects": "slit-album 以狭缝读交错画面，myriorama-proof 连接风景卡边；本题在重排两种相位后改变可数人物数量，并要求按既定守恒变量补全遗失部件。",
+  "project_path": "vanishing-parade--aab35e--p12",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.988782+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "《候潮杯》双视口缘纸雕",
+  "category": "A",
+  "claim_event_id": "20261202-aab35e60dc-P09-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1822,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "沿展开图剪下纸带，依编号粘成三件独立的桌面小雕塑。从印在底座的眼位看杯口，窗口里浮出原创的潮池；绕到底座另一面，从杯缘中认出同一地点的叶舟。并排三件组成涨潮、满潮、退潮的小景。",
+  "main_user_action": "沿展开图剪下纸带，依编号粘成三件独立的桌面小雕塑。从印在底座的眼位看杯口，窗口里浮出原创的潮池；绕到底座另一面，从杯缘中认出同一地点的叶舟。并排三件组成涨潮、满潮、退潮的小景。",
+  "core_mechanism": "沿共同横坐标配对两投影的上下分支，反解每个口缘点的深度与高度。竖直母线形成可展开侧壁，按水平截线弧长展开；基座的视角标识和角度容差决定哪些轮廓能入选作品。",
+  "inputs_outputs": {
+    "input": "三对原创、共享横向定义域的上下单调分支轮廓，纸厚、目标视角、拼缝位置及最大纸幅。",
+    "output": "三件各可独立装配的 SVG/PDF 纸样、带 50mm 校准尺和观测位的装配页、两面视图和角度偏差图、展开后再折回的网格。"
+  },
+  "distinct_from_related_projects": "mirror-annulus 借圆柱镜把一张平面彩印还原；shadow-foundry 由三向轮廓雕刻体素外壳。本题求一条空间口缘再展开侧壁，成品在两侧直接观察。",
+  "project_path": "ambiguous-rim--aab35e--p09",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.987439+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

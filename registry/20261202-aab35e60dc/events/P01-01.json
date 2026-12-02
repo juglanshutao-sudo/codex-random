@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "同团到场与订位上限",
+  "category": "F",
+  "claim_event_id": "20261202-aab35e60dc-P01-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1816,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "保持每人到场率相同，只改变同组到场关联，比较按个人独立与按组建模所得订位上限。",
+  "main_user_action": "修改座席、到场率、组大小、组内相关与空置/超额成本，扫订位数，点一行检查到场分布和期望损失。",
+  "core_mechanism": "组独立，组内共享 beta 到场率，积分得到 beta-binomial 概率向量；跨组卷积，最后一组按订位余数计，穷举整数订位上限。ρ=0独立二项，ρ=1组全到或全缺。",
+  "inputs_outputs": {
+    "input": "单场定额C、候选订位区间、p、ρ、组大小g及两种损失；允许显式提供各组大小。",
+    "output": "最佳订位数及全部并列解、各方案空席/溢出概率和期望数量、误设独立的期望额外成本、可复算逐行CSV。"
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/stockout-lens--6e2fc8--p02/README.md",
+      "difference": "从删失销量恢复需求分位数，本项由已知团体到场模型精确决定订位上限。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/freight-lots--bcb7c28963--p02/README.md",
+      "difference": "原作在门店间进行固定启动费转运；本项无库存网络与运输操作。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/rare-count--7e91ac--p04/README.md",
+      "difference": "独立且异质的个体事件尾概率；本项固定同一边际，改变组内相关并重选最优整数决策。"
+    }
+  ],
+  "project_path": "group-overbook--aab35e--p01",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.983381+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

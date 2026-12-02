@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "BIM 两轮协调议程",
+  "category": "C",
+  "claim_event_id": "20261202-aab35e60dc-P05-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1820,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "对照两次会议前导出的 BCF 问题包，列出需要跟进的负责人、状态、评论及视点引用变化。",
+  "main_user_action": "对照两次会议前导出的 BCF 问题包，列出需要跟进的负责人、状态、评论及视点引用变化。",
+  "core_mechanism": "读取两个 BCF 3.0 ZIP，按 Topic GUID 而非标题、目录顺序或可变显示编号关联问题，再按 Comment GUID 对齐历史；对被引用视点文件定位并区分缺件、变更和记录未出现。",
+  "inputs_outputs": {
+    "input": "两份本地 BCF-XML 3.0 快照，可选负责人过滤",
+    "output": "会议议程 Markdown 和逐项 changes.json，包含原值、新值、话题 GUID、评论及文件路径"
+  },
+  "distinct_from_related_projects": "比对两次 BIM 协调会议的议题、评论和视点，区别于重复资产、时间线或通用 XML 差异。当前主索引及共同登记均未找到 BCF 3.0 议程工具。",
+  "project_path": "bcf-rounds--aab35e--p05",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.986433+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

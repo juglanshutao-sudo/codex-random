@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "磁带库的夜班",
+  "category": "B",
+  "claim_event_id": "20261202-aab35e60dc-P16-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1827,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "让系统课程学生在一臂双驱动器的离线磁带库里处理陆续到达的调阅请求，发现合并同带文件的收益与久候请求的代价。",
+  "main_user_action": "从当前可见的队列选择挂哪一卷、派给哪台驱动器、在已挂卷上先读哪一段，或者等待下一事件。在第一次错过截止时回到之前一个调度点，改一条决定，与原班次逐请求对照。",
+  "core_mechanism": "挂载和卸载争用一只机械臂，寻带和读取占用各自驱动器；文件在一维卷上占连续区间。新请求到达、换带、寻位和读取完成由独立事件推进，同刻采用明文约定的次序。基线可用 FIFO 及按卷聚单加年限优先。回放仅向决策者公开已到达请求。",
+  "inputs_outputs": {
+    "input": "原创场景或 CSV 到达流、卷号与位置、大小、截止时间、臂和驱动器耗时参数、调度选择。",
+    "output": "机械臂与驱动器时间图、每件请求首读/完成/逾期时刻、换卷数、最长等待、两条时间线从分歧点起的对比。"
+  },
+  "distinct_from_related_projects": "SpoolPlan 是章节交付与媒体时间基核验，Spool Queue 按打印余丝材质与重量分配整单。此作核算磁带卷挂卸、磁头位置、双驱动并行与请求饥饿。",
+  "project_path": "spoolshift--aab35e--p16",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.989841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

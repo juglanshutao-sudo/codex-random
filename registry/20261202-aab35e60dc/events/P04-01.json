@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "包络线何时偏离原调制波",
+  "category": "F",
+  "claim_event_id": "20261202-aab35e60dc-P04-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1819,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "定量区分载波和调制谱支撑重叠导致的包络偏差、有限采样窗产生的边缘伪差。",
+  "main_user_action": "移动调制频率跨越载频，再切换整数周期/截短窗和已知频率拟合，查看真包络、Hilbert幅值、分边带分量与误差。",
+  "core_mechanism": "构造正包络a=1+m cos(2πfmt+φ)，与载波相乘；周期DFT置零负频并加倍正频形成解析信号；余弦乘积把下边带写成fc−fm，跨零后其符号/相位改变。模型参照用已知载波、fm和载波相位的3列实回归拟合包络常数及2个谐波系数。",
+  "inputs_outputs": {
+    "input": "载频、调频、各自初相、深度0<m<1、采样率与长度、截窗位置和噪声种子。",
+    "output": "三条波形、各侧带位置及折叠前符号、全段和去边缘RMSE、矩阵秩/条件数、参数扫表。"
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/alias-observatory--e9485e--p01/README.md",
+      "difference": "原作主动选择离散观测时隙以辨别两种频率；本项均匀充分采样，主动跨越侧带的零频边界，检验包络估计。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/gap-estuary--c714--p01/README.md",
+      "difference": "原作比较采样日历，本项主实验固定采样日历，调制谱支撑是自变量。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/carrier-letters--7f42--p11/README.md",
+      "difference": "原作对声音诗进行多频带声码合成；本项比较已知调制波和估计包络的可恢复条件。"
+    }
+  ],
+  "project_path": "sideband-fold--aab35e--p04",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.985887+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

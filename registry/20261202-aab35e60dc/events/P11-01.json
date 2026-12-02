@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "《交班》一支铅笔的双手桌面舞",
+  "category": "A",
+  "claim_event_id": "20261202-aab35e60dc-P11-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1824,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "两位表演者各用一只手，在纸面站位上交班。铅笔平放，双方轮流按住、推移或旋转，在所有交接拍至少有一人保持接触。谁先伸手、谁等半拍决定一段动作看起来像争夺、照顾还是告别。",
+  "main_user_action": "两位表演者各用一只手，在纸面站位上交班。铅笔平放，双方轮流按住、推移或旋转，在所有交接拍至少有一人保持接触。谁先伸手、谁等半拍决定一段动作看起来像争夺、照顾还是告别。",
+  "core_mechanism": "笔位、笔角和接触者组成每拍状态。推、转、让、等是具体状态转移；速度版本重映射时值后仍保留交接重叠，谱面和动画共用同一状态记录。",
+  "inputs_outputs": {
+    "input": "两位表演者、铅笔、一块有站位的桌垫，作者编排的六段动作、交接拍及可替换的慢速谱。",
+    "output": "六段约两分钟的原创动作谱、各手分谱、桌垫、俯视动画和拍点音轨。排练者能在无声条件下用同一谱对拍。"
+  },
+  "distinct_from_related_projects": "pinjoint-score 面向纸偶关节 IK；two-mouths-at-closing 面向合读的齐拍。本题的约束来自两位表演者共同移动的一支实体笔和接触点。",
+  "project_path": "tabletop-pas--aab35e--p11",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.988328+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "SFZ 乐器交付包",
+  "category": "C",
+  "claim_event_id": "20261202-aab35e60dc-P06-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1821,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "只拣出入口乐器实际引用的映射和采样，交付一份换目录后仍可解析的乐器。",
+  "main_user_action": "只拣出入口乐器实际引用的映射和采样，交付一份换目录后仍可解析的乐器。",
+  "core_mechanism": "在明确的素材根内从主 .sfz 展开字面量 #include，追踪静态 sample= 和 default_path；从顶层乐器定位依赖，保留原相对结构，收集已引用采样并产出带哈希的 ZIP。",
+  "inputs_outputs": {
+    "input": "本地素材根和其中一份入口 SFZ；限定字面相对路径，支持含空格名、普通内置波形",
+    "output": "可移位的 ZIP、清单，或包含文件名和行号的无法交付原因；源文件不改写"
+  },
+  "distinct_from_related_projects": "keybed-map 审采样区覆盖；reed-map 从自制乐器生成素材。本作从既有多层 include 乐器反求实际文件依赖闭包，交付可搬迁且逐项验真归档。",
+  "project_path": "sfz-portpack--aab35e--p06",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.986918+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

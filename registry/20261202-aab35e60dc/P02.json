@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "同一个实函数，两个复步导数",
+  "category": "F",
+  "claim_event_id": "20261202-aab35e60dc-P02-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1817,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "观察实轴完全等价的两段程序怎样在很小的步长下给出稳定却错误的导数。",
+  "main_user_action": "选择一对实轴表达式，拖动步长，切换中心差分、复步和解析真值，查看首个丢失虚部的节点。",
+  "core_mechanism": "复步从 Im f(x+ih)/h 取一阶项；实轴上 z² 与 z·conj(z) 完全等价，其复延拓不同。对固定表达式树逐节点追踪传入与输出虚部，显示中心差分相消。",
+  "inputs_outputs": {
+    "input": "预定义等价表达式对、实数x、步长序列、算术精度；主例z²与z·conj(z)，正半轴z与abs(z)。",
+    "output": "每步估值、绝对误差、实扰动实际分辨率、虚部节点轨迹、稳定但偏错区间及CSV。"
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/skew-stencil--7c41--p02/README.md",
+      "difference": "原作输入离散读数和不对称节点，分析权重与测量扰动。本项对可执行表达式做复数求值，交换实轴等价表达式，追踪非解析路径。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/flux-depth--d389ba24--p02/README.md",
+      "difference": "原题热流逆推已有完整实现，因此移至导数方法的可移植性。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/wall-inverse--bcb7c28963--p03/README.md",
+      "difference": "周期传递矩阵反演的参数映射与本项无关。"
+    }
+  ],
+  "project_path": "imaginary-step--aab35e--p02",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.984459+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

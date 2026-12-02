@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "双读谱",
+  "category": "D",
+  "claim_event_id": "20261202-aab35e60dc-P13-01",
+  "transaction_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "attempt_id": "a9abf7ae-34f2-4626-bb9b-3e55b018abd5",
+  "claim_sequence": 1826,
+  "based_on_coordination_commit": "c330d32f5d812406bc4e1fe55962c7373484665d",
+  "purpose": "让作曲者用一行原创谱写出两个节奏分岔又相会的声部，听见改一个符形怎样移动两人的重逢处。",
+  "main_user_action": "在终端输入一列音高与时值符形，指定两个读谱记号和声部移调。锁定某个会合音后插入短音、切换分组点，立即看到两人各读到源谱第几个音，也能分别试听并导出合奏。",
+  "core_mechanism": "固定共同的 minima 脉冲，给两个声部独立指定 tempus/prolatio 的二分或三分关系。显式划分支持的三分组，在限定规则内处理长值缩减和成对短值中后者增值，解释器逐符记录适用规则。将两条读法的有理数事件边界合并为垂直音程表，可列出持续中的异音和真正同时起音的点。由于不同层级采用不同分割，并非全曲统一变速。",
+  "inputs_outputs": {
+    "input": "共用源谱（音高、brevis/semibrevis/minima、分组点），两枚度量记号、移调和一个目标会合位置。",
+    "output": "双行终端乐谱、规则注释、会合点与冲突区间、独立 MIDI 声部以及一首可听的原创二声部微型曲。"
+  },
+  "distinct_from_related_projects": "已排除 Pleat Score（风箱指法）和朗诵拍谱（诗行重音与节拍对齐）。Retrograde Room 做顺序逆行与延迟叠置，Sundial Choir 按周期发声，本作决定时值的是每个声部的分割层级和符形上下文。已查主索引。",
+  "project_path": "mensurglass--aab35e--p13",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:55:21.989365+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}
