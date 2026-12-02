@@ -1,0 +1,324 @@
+{
+  "batch": "20261201-68f0cdf3",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "platform": "Linux",
+  "projects": [
+    {
+      "slot": "P01",
+      "directory": "splay-migration--68f0cdf3--p01",
+      "reviewed": "947b80502a154dc154debc3a09097f30351fe3ee",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 0.246s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "directory": "strata-orchard--68f0cdf3--p02",
+      "reviewed": "ce284f184e0ed857e20cc6e1b82ff90dd087c2f9",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "Fontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n----------------------------------------------------------------------\nRan 12 tests in 1.898s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "directory": "rank-cancellation--68f0cdf3--p03",
+      "reviewed": "b5222d747eb40535b51b6e9f7437d5d66dc2d5a0",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 0.234s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "directory": "tempo-ribbon--68f0cdf3--p04",
+      "reviewed": "9d65659bb54d75fbe295266162dcbfe0b00fc4f6",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 13 tests in 0.708s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "directory": "font-rollcall--68f0cdf3--p05",
+      "reviewed": "ecfd4bd09c9ac9a0ee2162f711e257feb2d79dc4",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "output": "fsSelection bit 0 (italic) and head table macStyle bit 1 (italic) should match\nfsSelection bit 6 (regular) is set, bits 0 (italic) and 5 (bold) must be clear\n----------------------------------------------------------------------\nRan 14 tests in 1.343s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "directory": "helium-cup--68f0cdf3--p06",
+      "reviewed": "756ce894633ceafc9c5e3b8960d8d256aedff6a9",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 12 tests in 0.418s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "directory": "wedge-ledger--68f0cdf3--p07",
+      "reviewed": "a70a14992103da72a9c0d911b436c2ce8fb4d1aa",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 13 tests in 0.939s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "directory": "retry-quarry--68f0cdf3--p08",
+      "reviewed": "f1baace4b0049f063b1fbaed1ef32d068e0b7af8",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 13 tests in 0.504s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "directory": "mesh-hem--68f0cdf3--p09",
+      "reviewed": "c44d70e7cf6f8e57d48e985e557eb2abdc1fe722",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 20 tests in 0.854s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "directory": "lantern-dissolve--68f0cdf3--p10",
+      "reviewed": "99050a11efce0f10b1a46d81048dc600b2f60de6",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 15 tests in 0.316s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "directory": "salt-cairn--68f0cdf3--p11",
+      "reviewed": "8fe62462062bd011167c7b5cfbeb2e63d3ea894a",
+      "runs": [
+        {
+          "command": [
+            "node",
+            "tests/rules.cjs"
+          ],
+          "output": "✔ deterministic seed, varying schedule, same record applied repeatedly (2.878877ms)\n✔ lots expire separately at the end of their final harvest tide (0.625963ms)\n✔ overflow, exact capacity, over-delivery, die reuse and spent work (0.71034ms)\n✔ only required salt is consumed, early bonus, duplicate ship invalid (0.370688ms)\n✔ ending tide discards spare work, drain costs one action and clears only one pond (0.369557ms)\n✔ late next boat cannot fulfill the expired single even if a pond still matches (0.274533ms)\n✔ invalid seed, version, prototype-like command, bad record length and postgame rejected (1.212607ms)\n✔ preview predicts exact order gained or broken, with stock retained after preview (0.468275ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12.243975",
+          "exit": 0
+        },
+        {
+          "command": [
+            "node",
+            "tests/spike.cjs"
+          ],
+          "output": "256 seeds, 512 complete runs. Exact deliveries from empty basins: 1024 early singles and 1024 blends. Replay equality verified.",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "directory": "skyline-folio--68f0cdf3--p12",
+      "reviewed": "451bd617092dfa787f7ddede63b6d8e2c0e9c1af",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "4 阶 · 题号 9 · 题纸与解答已写入 /tmp/tmpgnhjiidr/folio\n唯一解。每层存活数 [1, 8, 26, 2, 1]；6 条线索的第二解见证全部有效。\n----------------------------------------------------------------------\nRan 12 tests in 0.692s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "directory": "parse-terrace--68f0cdf3--p13",
+      "reviewed": "c4610b0e09f1181a5713a59e75762b8e005ddc82",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 14 tests in 0.424s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "directory": "mirror-annulus--68f0cdf3--p14",
+      "reviewed": "3c3538103afbe058d841e3ada48e4afd25b3b994",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 17 tests in 8.024s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "directory": "codec-verdict--68f0cdf3--p15",
+      "reviewed": "1b2b56ce7f16de72595e6c7d42c4ad3adc2af050",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 15 tests in 0.814s\n\nOK",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "directory": "sine-stack--68f0cdf3--p16",
+      "reviewed": "18f4e9ca0673c4b6da299eedf02ff2e2d7e0217a",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "output": "----------------------------------------------------------------------\nRan 16 tests in 0.076s\n\nOK",
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}
