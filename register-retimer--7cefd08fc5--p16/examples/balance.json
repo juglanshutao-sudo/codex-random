@@ -1,0 +1,10 @@
+{
+  "vertices": {"mix": 3, "round": 2, "sum": 3, "clip": 2},
+  "edges": [
+    {"id":"mix_out","from":"mix","to":"round","registers":0},
+    {"id":"round_out","from":"round","to":"sum","registers":0},
+    {"id":"sum_out","from":"sum","to":"clip","registers":0},
+    {"id":"feedback","from":"clip","to":"mix","registers":2}
+  ],
+  "target": 5
+}

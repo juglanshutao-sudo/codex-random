@@ -1,0 +1,58 @@
+{
+  "target": 5,
+  "before": {
+    "delay": 10,
+    "from": "mix",
+    "to": "clip",
+    "edges": [
+      "mix_out",
+      "round_out",
+      "sum_out"
+    ]
+  },
+  "status": "feasible",
+  "potentials": {
+    "mix": 0,
+    "round": 0,
+    "sum": 1,
+    "clip": 1
+  },
+  "after": {
+    "delay": 5,
+    "from": "mix",
+    "to": "round",
+    "edges": [
+      "mix_out"
+    ]
+  },
+  "edges": [
+    {
+      "id": "mix_out",
+      "from": "mix",
+      "to": "round",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "round_out",
+      "from": "round",
+      "to": "sum",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": "sum_out",
+      "from": "sum",
+      "to": "clip",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "feedback",
+      "from": "clip",
+      "to": "mix",
+      "before": 2,
+      "after": 1
+    }
+  ]
+}

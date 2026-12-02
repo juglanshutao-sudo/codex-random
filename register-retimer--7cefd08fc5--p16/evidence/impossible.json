@@ -1,0 +1,59 @@
+{
+  "target": 4,
+  "before": {
+    "delay": 10,
+    "from": "mix",
+    "to": "clip",
+    "edges": [
+      "mix_out",
+      "round_out",
+      "sum_out"
+    ]
+  },
+  "status": "infeasible",
+  "witness": {
+    "sum": -1,
+    "cycle": [
+      {
+        "from": "clip",
+        "to": "round",
+        "bound": -1,
+        "reason": {
+          "kind": "timing",
+          "W": 0,
+          "D": 7,
+          "path": [
+            "round_out",
+            "sum_out"
+          ]
+        }
+      },
+      {
+        "from": "round",
+        "to": "mix",
+        "bound": -1,
+        "reason": {
+          "kind": "timing",
+          "W": 0,
+          "D": 5,
+          "path": [
+            "mix_out"
+          ]
+        }
+      },
+      {
+        "from": "mix",
+        "to": "clip",
+        "bound": 1,
+        "reason": {
+          "kind": "timing",
+          "W": 2,
+          "D": 5,
+          "path": [
+            "feedback"
+          ]
+        }
+      }
+    ]
+  }
+}
