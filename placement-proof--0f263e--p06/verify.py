@@ -1,0 +1,94 @@
+"""Black-box regression of placement.py. No shared numeric implementation."""
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent
+D = ROOT/'fixtures/duplex'
+O = ROOT/'fixtures/opulo'
+
+class PlacementAudit(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+
+    def check_run(self, cad, cpl, profile, expected, directory='report'):
+        out = self.base/directory
+        run = subprocess.run([sys.executable,str(ROOT/'placement.py'),str(cad),str(cpl),
+                              str(profile),'--out',str(out)],capture_output=True,text=True)
+        self.assertEqual(run.returncode,expected,(run.stdout,run.stderr))
+        if expected==2:
+            self.assertFalse(out.exists())
+            return run.stderr
+        ET.parse(out/'overlay.svg')
+        with (out/'parts.csv').open(newline='') as f:
+            rows = {r['ref']:r for r in csv.DictReader(f)}
+        return json.loads((out/'report.json').read_text()), rows
+
+    def test_duplex(self):
+        result, rows = self.check_run(D/'cad.csv',D/'cpl.csv',D/'profile.json',1)
+        self.assertEqual(result['frames']['top']['selected'],'proper')
+        self.assertEqual(result['frames']['bottom']['selected'],'mirrored')
+        self.assertAlmostEqual(result['frames']['bottom']['candidates'][0]['residuals_mm']['B3'],25.4)
+        self.assertEqual([r for r in rows if rows[r]['status']=='rotation'],['D3'])
+        self.assertAlmostEqual(float(rows['D3']['expected_ccw_deg']),135)
+        self.assertAlmostEqual(float(rows['D3']['delta_deg']),90)
+        self.assertAlmostEqual(float(rows['D2']['expected_x_mm']),67.30)
+        self.assertAlmostEqual(float(rows['D2']['expected_y_mm']),18.35)
+        self.assertAlmostEqual(float(rows['D2']['dx_mm']),0.5)
+        for ref,status in [('C1','ok'),('U1','ok'),('D4','ok'),('J7','angle_unknown'),('R7','wrong_side'),
+                           ('C9','missing_cpl'),('V1','missing_cad')]:
+            self.assertEqual(rows[ref]['status'],status)
+        self.assertEqual(float(rows['U1']['offset_deg']),30)
+
+    def test_source(self):
+        result, rows = self.check_run(O/'ftp-top.pos',O/'cpl.csv',O/'profile.json',1)
+        self.assertEqual(result['counts'],{'ok':81,'position':1,'rotation':1})
+        self.assertEqual(rows['D2']['status'],'rotation')
+        self.assertAlmostEqual(float(rows['D2']['delta_deg']),90)
+        self.assertAlmostEqual(float(rows['R10']['dx_mm']),0.5)
+
+    def test_collinear(self):
+        cad=self.base/'cad.csv'; cpl=self.base/'cpl.csv'
+        cad.write_text((D/'cad.csv').read_text().replace('B3,Fid,Fiducial,0.25,0.5','B3,Fid,Fiducial,0.25,0'))
+        cpl.write_text((D/'cpl.csv').read_text().replace('B3,73.65,24.7','B3,73.65,12'))
+        result,rows=self.check_run(cad,cpl,D/'profile.json',1)
+        self.assertEqual(result['frames']['bottom']['status'],'ambiguous')
+        self.assertEqual(rows['D2']['status'],'ambiguous_frame')
+        self.assertEqual(rows['D2']['dx_mm'],'')
+
+    def test_bad_holdout(self):
+        cpl=self.base/'cpl.csv'
+        cpl.write_text((D/'cpl.csv').read_text().replace('B3,73.65,24.7','B3,73.65,29.7'))
+        result, rows=self.check_run(D/'cad.csv',cpl,D/'profile.json',1)
+        self.assertEqual(result['frames']['bottom']['status'],'inconsistent')
+        self.assertEqual(rows['D4']['status'],'inconsistent_frame')
+
+    def test_clean_corrected_counterpart(self):
+        cpl=self.base/'cpl.csv'
+        with (O/'cpl.csv').open() as f, cpl.open('w',newline='') as g:
+            writer=csv.writer(g)
+            for row in csv.reader(f):
+                if row[0]=='D2':
+                    row[4]='45'
+                if row[0]=='R10':
+                    row[1]='80'
+                writer.writerow(row)
+        result,_=self.check_run(O/'ftp-top.pos',cpl,O/'profile.json',0)
+        self.assertEqual(result['counts'],{'ok':83})
+
+    def test_unit_mismatch_and_duplicate(self):
+        config=json.loads((O/'profile.json').read_text()); config['cad_unit']='in'
+        profile=self.base/'profile.json'; profile.write_text(json.dumps(config))
+        self.assertIn('mismatch',self.check_run(O/'ftp-top.pos',O/'cpl.csv',profile,2))
+        cpl=self.base/'cpl.csv'; cpl.write_text((D/'cpl.csv').read_text()+'F1,0,0,Top,0\n')
+        self.assertIn('duplicate',self.check_run(D/'cad.csv',cpl,D/'profile.json',2))
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)

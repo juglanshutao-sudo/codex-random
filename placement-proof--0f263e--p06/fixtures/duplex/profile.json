@@ -1,0 +1,15 @@
+{
+  "cad_unit":"in", "cpl_unit":"mm",
+  "fiducial_mm":0.02, "position_mm":0.1, "angle_deg":2,
+  "fiducials":{"top":["F1","F2","F3"],"bottom":["B1","B2","B3"]},
+  "angles":{
+    "top":{"cad":{"sense":"ccw","zero_ccw_deg":0},"cpl":{"sense":"ccw","zero_ccw_deg":0}},
+    "bottom":{"cad":{"sense":"ccw","zero_ccw_deg":0},"cpl":{"sense":"cw","zero_ccw_deg":90}}
+  },
+  "package_offsets":{
+    "QFN16":{"deg":30,"evidence":"Synthetic job card A: factory zero offset +30 degrees in CPL CCW frame."},
+    "LED0603":{"deg":0,"evidence":"Synthetic job card B: pin-1 datum aligned."},
+    "C0603":{"deg":0,"evidence":"Synthetic job card C: compare full footprint rotation including wrap."},
+    "R0603":{"deg":0,"evidence":"Synthetic job card D: library zeros aligned."}
+  }
+}

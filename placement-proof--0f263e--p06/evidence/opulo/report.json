@@ -1,0 +1,113 @@
+{
+  "result": "review",
+  "counts": {
+    "ok": 81,
+    "position": 1,
+    "rotation": 1
+  },
+  "cad_rows": 83,
+  "cpl_rows": 83,
+  "frames": {
+    "top": {
+      "status": "verified",
+      "fit": [
+        "FID1",
+        "FID2"
+      ],
+      "holdout": [
+        "FID3"
+      ],
+      "candidates": [
+        {
+          "kind": "proper",
+          "matrix": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0
+          ],
+          "translation_mm": [
+            120.0,
+            5.0
+          ],
+          "residuals_mm": {
+            "FID1": 0.0,
+            "FID2": 0.0,
+            "FID3": 0.0
+          },
+          "accepted": true
+        },
+        {
+          "kind": "mirrored",
+          "matrix": [
+            0.9665427509293681,
+            -0.25650557620817827,
+            -0.25650557620817827,
+            -0.9665427509293681
+          ],
+          "translation_mm": [
+            55.87360594795538,
+            88.364312267658
+          ],
+          "residuals_mm": {
+            "FID1": 1.4210854715202004e-14,
+            "FID2": 7.105427357601002e-15,
+            "FID3": 79.26239891046
+          },
+          "accepted": false
+        }
+      ],
+      "selected": "proper"
+    }
+  },
+  "profile": {
+    "cad_unit": "mm",
+    "cpl_unit": "mm",
+    "fiducial_mm": 0.01,
+    "position_mm": 0.1,
+    "angle_deg": 2,
+    "fiducials": {
+      "top": [
+        "FID1",
+        "FID2",
+        "FID3"
+      ]
+    },
+    "angles": {
+      "top": {
+        "cad": {
+          "sense": "ccw",
+          "zero_ccw_deg": 0
+        },
+        "cpl": {
+          "sense": "ccw",
+          "zero_ccw_deg": 0
+        }
+      }
+    },
+    "package_offsets": {
+      "LED_0603_1608Metric": {
+        "deg": 0,
+        "evidence": "Generated counterpart inherits CAD zero, make_cpl.py."
+      },
+      "R_0603_1608Metric": {
+        "deg": 0,
+        "evidence": "Generated counterpart inherits CAD zero, make_cpl.py."
+      }
+    }
+  },
+  "inputs": {
+    "cad": {
+      "filename": "ftp-top.pos",
+      "sha256": "c29c029135504daf48049968e47645fbe69a907b93791d59ef29ecbadf65314f"
+    },
+    "cpl": {
+      "filename": "cpl.csv",
+      "sha256": "b868a0311505483c14e7e3a7a83f43f44e7ad928cc7017d95d160ba984ff57b8"
+    },
+    "profile": {
+      "filename": "profile.json",
+      "sha256": "b2ac9854fc0d48db6aafd43268d5f3660a054a916aaeb50bbb21ab554d50c29e"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "cad_unit":"mm","cpl_unit":"mm",
+  "fiducial_mm":0.01,"position_mm":0.1,"angle_deg":2,
+  "fiducials":{"top":["FID1","FID2","FID3"]},
+  "angles":{"top":{"cad":{"sense":"ccw","zero_ccw_deg":0},"cpl":{"sense":"ccw","zero_ccw_deg":0}}},
+  "package_offsets":{
+    "LED_0603_1608Metric":{"deg":0,"evidence":"Generated counterpart inherits CAD zero, make_cpl.py."},
+    "R_0603_1608Metric":{"deg":0,"evidence":"Generated counterpart inherits CAD zero, make_cpl.py."}
+  }
+}
