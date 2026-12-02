@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import stat
 
 
 class ArchiveError(ValueError):
@@ -138,6 +139,83 @@ def extract(fp, entries, dest):
         raise
 
 
+def select_member(entries, index, name_hex, name, occurrence):
+    if index is not None:
+        if occurrence is not None:
+            raise ArchiveError("--occurrence applies only to a member name")
+        matches = [row for row in entries if row["index"] == index and row["kind"] == "file"]
+    else:
+        if occurrence is None or occurrence < 1:
+            raise ArchiveError("specify a positive --occurrence with a member name")
+        if name_hex is not None:
+            if not re.fullmatch(r"(?:[0-9a-fA-F]{2})+", name_hex):
+                raise ArchiveError("--name-hex requires one or more hexadecimal byte pairs")
+            key = name_hex.lower()
+        else:
+            try:
+                key = name.encode("utf-8").hex()
+            except UnicodeEncodeError as exc:
+                raise ArchiveError("use --name-hex for raw name bytes") from exc
+        matches = [row for row in entries if row["kind"] == "file"
+                   and row["name_hex"] == key and row["occurrence"] == occurrence]
+    if len(matches) != 1:
+        raise ArchiveError("no ordinary member matches the supplied identifier")
+    return matches[0]
+
+
+def extract_one(fp, row, dest):
+    # Exclusive creation also protects the archive itself and its hard links.
+    out = dest.open("xb")
+    try:
+        with out:
+            return digest(fp, row["data_offset"], row["size"], out)
+    except BaseException:
+        dest.unlink(missing_ok=True)
+        raise
+
+
+def verify(fp, entries, dest):
+    """Verify the full export, using the supplied original as its authority."""
+    if not dest.is_dir():
+        raise ArchiveError("expected an export directory")
+    manifest = dest / "manifest.json"
+    if not stat.S_ISREG(manifest.lstat().st_mode):
+        raise ArchiveError("manifest is not a regular file")
+    try:
+        rows = json.loads(manifest.read_text(encoding="utf-8"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ArchiveError("manifest contains invalid JSON") from exc
+    if not isinstance(rows, list) or len(rows) != len(entries):
+        raise ArchiveError("manifest record count differs from archive")
+    expected = {manifest.name}
+    verified = 0
+    for entry, saved in zip(entries, rows):
+        label = f"member {entry['index']}"
+        if not isinstance(saved,dict):
+            raise ArchiveError(f"{label}: expected manifest record")
+        # Never use a path supplied by a copied or edited manifest.
+        reference = dict(entry)
+        if entry["kind"] == "file":
+            filename = f"member-{entry['index']:06d}.bin"
+            expected.add(filename)
+            exported = dest / filename
+            actual_stat = exported.lstat()
+            if not stat.S_ISREG(actual_stat.st_mode) or actual_stat.st_size != entry["size"]:
+                raise ArchiveError(f"{label}: file type or length disagrees with archive")
+            original_hash = digest(fp, entry["data_offset"], entry["size"])
+            with exported.open("rb") as payload:
+                if digest(payload, 0, entry["size"]) != original_hash:
+                    raise ArchiveError(f"{label}: exported payload differs from archive")
+            reference.update(file=filename, sha256=original_hash)
+            verified += 1
+        if (reference != saved or any(type(v) is not type(saved[k]) for k,v in reference.items())):
+            raise ArchiveError(f"{label}: manifest differs from archive")
+    extra = sorted(path.name for path in dest.iterdir() if path.name not in expected)
+    if extra:
+        raise ArchiveError(f"unexpected directory entry: {extra[0]!r}")
+    return verified
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cmds = cli.add_subparsers(dest="command", required=True)
@@ -148,6 +226,17 @@ def main(argv=None):
     ex = cmds.add_parser("extract", help="export ordinary members to a new directory plus manifest.json")
     ex.add_argument("archive", type=Path)
     ex.add_argument("directory", type=Path)
+    pick = cmds.add_parser("pick", help="extract exactly one ordinary member into a new file")
+    pick.add_argument("archive", type=Path)
+    pick.add_argument("output", type=Path)
+    key = pick.add_mutually_exclusive_group(required=True)
+    key.add_argument("--index", type=int, help="physical index shown by list, starting at 1")
+    key.add_argument("--name", help="exact UTF-8 name, used with --occurrence")
+    key.add_argument("--name-hex", help="exact filename bytes in hexadecimal, used with --occurrence")
+    pick.add_argument("--occurrence", type=int, help="1-based occurrence of the exact name")
+    check = cmds.add_parser("verify", help="compare a complete export and its manifest to the original archive")
+    check.add_argument("archive", type=Path)
+    check.add_argument("directory", type=Path)
     args = cli.parse_args(argv)
     try:
         with args.archive.open("rb") as fp:
@@ -155,6 +244,13 @@ def main(argv=None):
             if args.command == "extract":
                 extract(fp, entries, args.directory)
                 print(f"{sum(e['kind']=='file' for e in entries)} members -> {args.directory}/manifest.json")
+            elif args.command == "pick":
+                row = select_member(entries, args.index, args.name_hex, args.name, args.occurrence)
+                checksum = extract_one(fp, row, args.output)
+                print(json.dumps({"index": row["index"], "size": row["size"], "sha256": checksum}))
+            elif args.command == "verify":
+                count = verify(fp, entries, args.directory)
+                print(json.dumps({"verified": True, "members": count, "records": len(entries)}))
             else:
                 if args.hash:
                     for row in entries:

@@ -29,8 +29,15 @@ with sync_playwright() as p:
                 if i==0 and j==1:
                     page.locator('#scrub').fill('3')
                     assert page.locator('#turn').inner_text()=='3 / 5'
-                    page.screenshot(path=here/'evidence'/('mobile.png' if mobile else 'desktop.png'),full_page=True)
-                    page.locator('#scrub').fill('5')
+                    active=page.locator('#tapes [aria-current="step"]').all_text_contents()
+                    assert active==['3','=','→'],active
+                    assert page.locator('#switchstate').inner_text()=='Echo 1 on A · open: A'
+                    if mobile:
+                        gap=page.locator('.pad').bounding_box()['y']-page.locator('#map').bounding_box()['y']-page.locator('#map').bounding_box()['height']
+                        assert 0 <= gap < 45,gap
+                    page.screenshot(path=here/'evidence'/('mobile-v3.png' if mobile else 'desktop-v3.png'),full_page=True)
+                    page.locator('#resume').click()
+                    assert page.locator('#turn').inner_text()=='5 / 5'
             assert 'steps' in page.locator('#note').inner_text()
             if i!=3:page.locator('#next').click()
         assert 'All four letters' in page.locator('#note').inner_text()
@@ -38,4 +45,20 @@ with sync_playwright() as p:
         assert not errors,errors
         print('touch' if mobile else 'keyboard',page.locator('#note').inner_text(),page.locator('#map').bounding_box())
         page.close()
+    page=b.new_page(viewport=dict(width=320,height=640))
+    page.goto(f'http://127.0.0.1:{server.server_port}/index.html')
+    page.evaluate("localStorage.setItem('echo-courier.1','{')")
+    page.reload()
+    assert 'could not be read' in page.locator('#storage').inner_text()
+    page.keyboard.press('ArrowRight')
+    assert page.locator('#storage').is_hidden()
+    page.reload()
+    assert page.locator('#turn').inner_text()=='1 / 1'
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.evaluate("() => { Storage.prototype.setItem=function(){throw new Error('quota')}; }")
+    page.keyboard.press('ArrowUp')
+    assert 'temporary' in page.locator('#storage').inner_text()
+    page.reload()
+    assert page.locator('#turn').inner_text()=='1 / 1'
+    print('Corrupt archive recovered after a saved step; rejected write retained prior archive. 320px viewport fits.')
     b.close()

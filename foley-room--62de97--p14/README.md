@@ -31,3 +31,22 @@ P14，负责人 /root/p14，批次 20261201-62de97。V0 将一段 100 毫秒的�
 V1 提供从声谱、引用解析、七种声音、混音到可重开的导出包。四项测试检查依赖、环与坏引用、声像和高重叠时的峰值、生成文件回读。两份示例共有 15 个事件。Chromium 播放探针将两个母带解码接入 AudioContext.destination，等待真实时钟播放结束并抽样声压峰值。环境中没有人工耳机试听数据，无法据此评价音色喜好。[测试输出](evidence/checks.txt) · [播放测量](evidence/browser-playback.txt)
 
 代码、声谱与程序声源均为本项目原创，未打包第三方采样或第三方代码。核心渲染器无第三方依赖。
+
+## 分轨校对与剪辑比对
+
+V2 针对 P14-1 增加按 cue 导出的分轨。需要单独听门轴和锁舌时运行下面的命令。每份 WAV 保留母带的完整时钟、双声道、静音边界和同一个母带增益。分轨采用 32 位 IEEE 浮点 WAV，可保留叠声相消前的瞬态余量；母带仍为 16 位 PCM。使用能读取浮点 WAV 的播放器或音频工作站。将分轨从第零帧开始以单位增益叠加即可重新混音。
+
+```sh
+python foley.py scores/last-key.json rehearsal --stem door --stem iron
+python foley.py scores/lost-ticket.json window-tracks --all-stems
+```
+
+V3 为每个事件加入总线前绝对峰值和场景内峰值帧。编辑一份声谱的 door.ms 后另存为 long-door.json，再渲染第二次。比较器按 ID 对齐两份新版时间线，列出直接改动的控制值、起止帧偏移、应用各自母带增益后的峰值变化，以及新增和移除的 cue。修改门轴时长 930 → 1600 毫秒后，锁舌与其后续三项均顺延 16080 帧，固定雨幕的起点未动。这是编辑影响清单；数值描述采样峰值，主观响度仍需试听。[实测差异](evidence/door-edit.json)
+
+```sh
+python foley.py long-door.json long-take
+python compare_takes.py rehearsal long-take
+python -B -m unittest -v
+```
+
+用两份原创声剧分别导出全部 9、6 条分轨并独立读回、重组。两部作品的最大差值均为 1 个母带 PCM16 量化单位，测试检查每条分轨的静音起止、全局帧数、双通道叠加和未知编号退出。[测试与重组结果](evidence/checks-v3.txt) · [FFprobe 读取实测](evidence/stem-codec.json)

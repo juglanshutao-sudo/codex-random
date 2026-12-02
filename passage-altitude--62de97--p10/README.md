@@ -34,3 +34,13 @@ python -B -m unittest -v
 负责人 /root/p10，批次 20261201-62de97，A 类。V0 先以平地、抖动山顶和双峰剖面验证带回差的转折识别，结果分别为零、一、三个事件。[原始输出](evidence/v0.txt)
 
 V1 把距离域剖面、声部、地标、分块渲染和可重读成果连成完整工作流。《暮肩》由项目内原创八点曲线编成，音源全部程序合成。四项自动测试验证声道强弱、真实 PCM 帧数与峰值、重演、地标帧精度以及加密同一折线后保持事件。宿主没有 /dev/snd，默认 Pulse 路径受限。SDL 虚拟声卡的播放检测只验证解码与时钟，听众可用随附 WAV 独立试听。[单测](evidence/tests.txt) · [FFprobe](evidence/ffprobe.json) · [播放](evidence/playback.txt) · [渲染测量](evidence/render.txt)
+
+## V2 输入修正与 V3 地标听辨
+
+独立评审发现多列 CSV 被静默接受。V2 改为逐行检查列数、坐标范围、有限性与里程顺序；例如第三行有多余观测值会在写出作品之前以行号报错。V3 保留按距离推进的原作，并为地标拥挤的剖面增加逐个听辨的编排。用下列命令从第 1 个地标试听 3 个，单次可选最多 32 个。
+
+```sh
+python passage.py listening-take --profile examples/shoulder.csv --seconds 12 --relief 35 --audition 1 3
+```
+
+[单独试听峰与垭口](examples/evening/audition.wav) · [对应旅行帧和试听帧](examples/evening/audition.csv)。每两秒开始一个提示音，后段留有静音。record.json 给出相邻发音窗口重叠的次数和最短起音间距。极近的峰、谷、峰在原时钟可能落在同一帧，试听仍使用三个不同的时槽。测试读回 PCM 核对时长、间隔、静音和峰值；示例原作 WAV 与 V1 逐字节相同。尚无真人听辨实验。[最终测试](evidence/final-tests.txt)

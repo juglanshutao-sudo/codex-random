@@ -16,18 +16,31 @@ class Landmark:
 
 def load_profile(path):
     with open(path, newline="", encoding="utf-8-sig") as source:
-        reader = csv.DictReader(source)
-        if reader.fieldnames != ["distance_m", "height_m"]:
-            raise ValueError("expected CSV columns distance_m,height_m")
-        points = [(float(r["distance_m"]), float(r["height_m"])) for r in reader]
-    if len(points) < 2 or len(points) > 100000:
-        raise ValueError("provide 2 to 100000 profile points")
-    x, z = np.array(points, dtype=float).T
-    if not np.isfinite(x).all() or not np.isfinite(z).all() or x[0] != 0 or np.any(np.diff(x) <= 0):
-        raise ValueError("finite heights and increasing distances starting at zero required")
-    if x[-1] > 10000000 or np.max(abs(z)) > 20000:
-        raise ValueError("route exceeds supported distance or elevation")
-    return x, z
+        reader = csv.reader(source, strict=True)
+        if next(reader, None) != ["distance_m", "height_m"]:
+            raise ValueError("expected CSV columns distance_m,height_m on line 1")
+        points = []
+        try:
+            for row in reader:
+                message = f"profile line {reader.line_num}"
+                if len(row) != 2:
+                    raise ValueError(f"{message}: expected two fields")
+                try:
+                    distance, height = map(float, row)
+                except ValueError:
+                    raise ValueError(f"{message}: expected numeric distance and height") from None
+                if not (0 <= distance <= 10000000 and -20000 <= height <= 20000):
+                    raise ValueError(f"{message}: non-finite or out-of-range coordinate")
+                if (not points and distance != 0) or (points and distance <= points[-1][0]):
+                    raise ValueError(f"{message}: distances must start at zero and increase")
+                if len(points) >= 100000:
+                    raise ValueError(f"{message}: route exceeds 100000 points")
+                points.append((distance, height))
+        except csv.Error as error:
+            raise ValueError(f"profile line {reader.line_num}: {error}") from error
+    if len(points) < 2:
+        raise ValueError("provide at least two profile points")
+    return np.array(points, dtype=float).T
 
 
 def landscape(seed):

@@ -8,6 +8,7 @@ from pathlib import Path
 import random
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import wave
@@ -117,22 +118,33 @@ def voice(kind, frames, rng):
         yield sample * min(1., i/(RATE*.003), (frames-1-i)/(RATE*.018))
 
 
+def stereo_samples(seed, cue):
+    n = cue["end_frame"] - cue["start_frame"]
+    key = f"{seed}/{cue['id']}".encode()
+    rng = random.Random(int.from_bytes(hashlib.sha256(key).digest(), "big"))
+    left = cue.get("pan", 0)
+    right = cue.get("pan_end", left)
+    for i, sample in enumerate(voice(cue["voice"], n, rng)):
+        theta = (left + (right-left)*i/(n-1) + 1)*math.pi/4
+        amp = sample * cue.get("gain", .7)
+        yield amp*math.cos(theta), amp*math.sin(theta)
+
+
 def render(score):
     cues = plan(score)
     frames = max(c["end_frame"] for c in cues)
-    mix = array('d',[0.])*(frames*2)
+    mix = array('d', [0.]) * (frames*2)
     for cue in cues:
-        n = cue["end_frame"]-cue["start_frame"]
-        key = f"{score['seed']}/{cue['id']}".encode()
-        rng = random.Random(int.from_bytes(hashlib.sha256(key).digest(),"big"))
-        left = cue.get("pan",0)
-        right = cue.get("pan_end",left)
-        for i, sample in enumerate(voice(cue["voice"],n,rng)):
-            theta = (left+(right-left)*i/(n-1)+1)*math.pi/4
-            pos = (i+cue["start_frame"])*2
-            amp = sample*cue.get("gain",.7)
-            mix[pos] += amp*math.cos(theta)
-            mix[pos+1] += amp*math.sin(theta)
+        peak = 0.
+        peak_at = cue["start_frame"]
+        for frame, (left, right) in enumerate(stereo_samples(score["seed"], cue), cue["start_frame"]):
+            mix[frame*2] += left
+            mix[frame*2+1] += right
+            absolute = max(abs(left), abs(right))
+            if absolute > peak:
+                peak, peak_at = absolute, frame
+        cue["pre_bus_peak"] = peak
+        cue["peak_frame"] = peak_at
     peak = max(map(abs,mix))
     gain = min(1., .94/peak) if peak else 1.
     pcm = array('h',(round(sample*gain*32767) for sample in mix))
@@ -142,17 +154,44 @@ def render(score):
                               master_gain=gain,peak_dbfs=round(20*math.log10(peak*gain),3) if peak else None,cues=cues)
 
 
-def compile_score(source, target):
+def write_stem(path, seed, cue, frames, gain):
+    # WAVE_FORMAT_IEEE_FLOAT retains headroom even when other voices cancel a peak.
+    payload = array('f', [0.]) * (frames*2)
+    for frame, (left, right) in enumerate(stereo_samples(seed, cue), cue["start_frame"]):
+        payload[2*frame] = left*gain
+        payload[2*frame+1] = right*gain
+    if sys.byteorder != 'little':
+        payload.byteswap()
+    with path.open("wb") as f:
+        size = len(payload)*4
+        f.write(struct.pack("<4sI4s", b"RIFF", size+48, b"WAVE"))
+        f.write(struct.pack("<4sIHHIIHH", b"fmt ", 16, 3, 2, RATE, RATE*8, 8, 32))
+        f.write(struct.pack("<4sII", b"fact", 4, frames))
+        f.write(struct.pack("<4sI", b"data", size))
+        payload.tofile(f)
+
+
+def compile_score(source, target, stems=(), all_stems=False):
     if target.exists():
         raise ScoreError("output directory already exists")
     data = source.read_bytes()
     score = json.loads(data)
     pcm, sheet = render(score)
+    known = {cue["id"] for cue in sheet["cues"]}
+    selected = known if all_stems else set(stems)
+    if set(stems)-known:
+        raise ScoreError("unknown stem IDs: " + ", ".join(sorted(set(stems)-known)))
     folder = Path(tempfile.mkdtemp(prefix=".foley-",dir=target.parent))
     try:
         with wave.open(str(folder/"master.wav"),"wb") as w:
             w.setparams((2,2,RATE,0,"NONE",""))
             w.writeframes(pcm)
+        if selected:
+            (folder/"stems").mkdir()
+            for cue in sheet["cues"]:
+                if cue["id"] in selected:
+                    cue["stem"] = f"stems/{cue['id']}.wav"
+                    write_stem(folder/cue["stem"], score["seed"], cue, sheet["frames"], sheet["master_gain"])
         sheet["pcm_sha256"] = hashlib.sha256(pcm).hexdigest()
         (folder/"timeline.json").write_text(json.dumps(sheet,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         (folder/"score.json").write_bytes(data)
@@ -167,9 +206,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("score", type=Path)
     parser.add_argument("output", type=Path,help="new directory under an existing parent")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--stem", action="append", default=[], help="export this cue at its score position; repeatable")
+    group.add_argument("--all-stems", action="store_true", help="export every cue on the master clock and gain")
     args = parser.parse_args()
     try:
-        summary = compile_score(args.score,args.output)
+        summary = compile_score(args.score,args.output,args.stem,args.all_stems)
     except (OSError, ValueError) as exc:
         parser.exit(2,f"foley: {exc}\n")
     print(f"{summary['title']} · {len(summary['cues'])} cues · {summary['frames']} stereo frames")

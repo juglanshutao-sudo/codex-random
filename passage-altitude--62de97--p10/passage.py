@@ -34,7 +34,26 @@ def motif(t, kind):
     return sound*.16
 
 
-def render(folder, x, z, seconds, relief):
+def audition_cues(folder, cues, first, count):
+    """Play the selected landmark phrases in isolation, each in a two-second slot."""
+    if first < 1 or not 1 <= count <= 32 or first > len(cues):
+        raise ValueError("audition needs an existing first landmark and a count from 1 to 32")
+    selected = cues[first-1:first-1+count]
+    slot = 2 * RATE
+    time = np.arange(slot) / RATE
+    with wave.open(str(folder/'audition.wav'), 'wb') as wav, (folder/'audition.csv').open('w', newline='') as stream:
+        wav.setparams((2, 2, RATE, 0, 'NONE', 'not compressed'))
+        table = csv.writer(stream)
+        table.writerow(['landmark', 'journey_frame', 'audition_frame', 'kind', 'distance_m'])
+        for number, (frame, event) in enumerate(selected):
+            sound = motif(time, event.kind)
+            sound[time >= 1.35] = 0
+            pcm = place(sound, -.46 if event.kind == 'col' else .46)
+            wav.writeframes(np.rint(pcm*32767).astype('<i2').tobytes())
+            table.writerow([first+number, frame, number*slot, event.kind, event.distance])
+
+
+def render(folder, x, z, seconds, relief, audition=None):
     """Render the continuous aerophone, low pedal and distinct landmark phrases."""
     events = landmarks(x,z,relief)
     frames = round(seconds*RATE)
@@ -43,6 +62,9 @@ def render(folder, x, z, seconds, relief):
     lead, tail = .20, 1.30
     travel = seconds-lead-tail
     cues = [(round((lead + e.distance/x[-1]*travel)*RATE), e) for e in events]
+    if audition is not None:
+        audition_cues(folder, cues, *audition)
+    gaps = [b[0] - a[0] for a, b in zip(cues, cues[1:])]
     peak = power = phase = 0.0
     last = frames-1
     with wave.open(str(folder/'journey.wav'), 'wb') as wav:
@@ -89,6 +111,8 @@ def render(folder, x, z, seconds, relief):
         for i,e in cues:
             w.writerow([i,f'{i/RATE:.6f}',e.kind,e.distance,e.height])
     return dict(sample_rate_hz=RATE,frames=frames,channels=2,relief_m=relief,landmarks=len(events),
+                overlapping_neighbors=sum(gap < 1.35*RATE for gap in gaps),
+                minimum_onset_gap_frames=min(gaps, default=None),
                 peak=round(peak,6),rms=round(math.sqrt(power/(frames*2)),6),
                 wav_sha256=hashlib.sha256((folder/'journey.wav').read_bytes()).hexdigest())
 
@@ -101,6 +125,8 @@ def main():
     group.add_argument('--profile',type=Path,help='CSV with distance_m,height_m')
     p.add_argument('--seconds',type=float,default=18,help='whole piece, 4 to 180 seconds')
     p.add_argument('--relief',type=float,default=25,help='minimum reversal in vertical metres')
+    p.add_argument('--audition', nargs=2, type=int, metavar=('FIRST','COUNT'),
+                   help='also render up to 32 isolated motifs, starting at this one-based landmark')
     a=p.parse_args()
     try:
         if not 4 <= a.seconds <= 180: raise ValueError('duration must be 4 to 180 seconds')
@@ -109,7 +135,7 @@ def main():
         with TemporaryDirectory(dir=a.output.parent) as temporary:
             dest=Path(temporary)/'render'
             dest.mkdir()
-            info=render(dest,x,z,a.seconds,a.relief)
+            info=render(dest,x,z,a.seconds,a.relief,a.audition)
             info['source'] = 'profile.csv' if a.profile else {'seed':a.seed}
             (dest/'record.json').write_text(json.dumps(info,indent=2)+'\n')
             dest.rename(a.output)
