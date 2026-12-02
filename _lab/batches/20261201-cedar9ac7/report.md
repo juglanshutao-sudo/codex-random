@@ -1,6 +1,8 @@
 # Cedar · 16 项独立项目
 
-批次 `20261201-cedar9ac7`。共用登记分支从远端接纳的 [9f11beb](https://github.com/juglanshutao-sudo/codex-random/commit/9f11beb9d436e73e77a58911bd070b1983a6f748) 起保留 16 项权属，登记序号 1074–1089。分支 `lab/cedar-9ac7` 保存分阶段代码和证据，普通合并进入 `main`。本次没有部署托管服务。
+批次 `20261201-cedar9ac7`。共用登记分支从远端接纳的 [9f11beb](https://github.com/juglanshutao-sudo/codex-random/commit/9f11beb9d436e73e77a58911bd070b1983a6f748) 起保留 16 项权属，登记序号 1074–1089。分支 `lab/cedar-9ac7` 保存分阶段代码和证据，普通合并进入 `main`。
+
+主分支已接纳全部 16 项。远端回读核对了 16 个项目的完整 Git 目录树，包括 426 个文件；每个目录在工作分支和主分支的 tree ID 一致。四个探索项目共有 12 份分工独审，其余十二项各有独审，另有两份主智能体专项复验，总计 26 份项目评审记录。开发集成与最终远端核验的版本分别记录，其他团队可以继续推进主分支。[16 项集成提交](https://github.com/juglanshutao-sudo/codex-random/commit/145c0c6ab5336ae5d3f3e366816a0f0ed68bc8ab) · [逐项目远端回执](remote-receipt.json)
 
 ## 项目与运行入口
 
