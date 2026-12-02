@@ -1,0 +1,13 @@
+$timescale 1ns $end
+$scope module chip $end
+$var wire 2 ! bus [3:2] $end
+$var wire 2 @ bus [1:0] $end
+$scope module tap $end
+$var wire 2 ! mirrored [0:1] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+b10 !
+bxz @
+#8

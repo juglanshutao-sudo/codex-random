@@ -1,0 +1,97 @@
+{
+  "priority": [
+    "Aya",
+    "Bo",
+    "Cy"
+  ],
+  "serial": {
+    "assignment": {
+      "Aya": "desk",
+      "Bo": "kitchen"
+    },
+    "trace": [
+      {
+        "entrant": "Aya",
+        "moves": [
+          [
+            "Aya",
+            null,
+            "desk"
+          ]
+        ]
+      },
+      {
+        "entrant": "Bo",
+        "moves": [
+          [
+            "Bo",
+            null,
+            "kitchen"
+          ]
+        ]
+      },
+      {
+        "entrant": "Cy",
+        "moves": []
+      }
+    ],
+    "metrics": {
+      "matched": 2,
+      "first": 2,
+      "rank_sum": 2,
+      "scarce_success": 2,
+      "scarce_n": 3
+    }
+  },
+  "augment": {
+    "assignment": {
+      "Aya": "garden",
+      "Bo": "kitchen",
+      "Cy": "desk"
+    },
+    "trace": [
+      {
+        "entrant": "Aya",
+        "moves": [
+          [
+            "Aya",
+            null,
+            "desk"
+          ]
+        ]
+      },
+      {
+        "entrant": "Bo",
+        "moves": [
+          [
+            "Bo",
+            null,
+            "kitchen"
+          ]
+        ]
+      },
+      {
+        "entrant": "Cy",
+        "moves": [
+          [
+            "Aya",
+            "desk",
+            "garden"
+          ],
+          [
+            "Cy",
+            null,
+            "desk"
+          ]
+        ]
+      }
+    ],
+    "metrics": {
+      "matched": 3,
+      "first": 2,
+      "rank_sum": 4,
+      "scarce_success": 3,
+      "scarce_n": 3
+    }
+  }
+}

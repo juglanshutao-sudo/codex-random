@@ -136,6 +136,67 @@ class Workflow(unittest.TestCase):
         self.cli("export", self.wav, "-o", alias, error=True)
         self.assertTrue(alias.is_symlink())
 
+    def test_sampler_zero_loops_permits_verified_move(self):
+        sampler = chunk(b"smpl", struct.pack("<9I", 0, 0, 20833, 60, 0, 0, 0, 0, 3) + b"abc", b"\xee")
+        self.wav.write_bytes(riff(chunks(fixture()) + [(b"smpl", sampler)]))
+        s = self.export()
+        s["cues"][1]["frame"] += 1
+        self.write(s)
+        self.assertEqual(len(self.cli("diff", self.wav, self.sheet)["changes"]), 1)
+        self.cli("apply", self.wav, self.sheet, self.out)
+        self.assertEqual(self.cli("export", self.out)["cues"], s["cues"])
+        old, new = [dict(chunks(p.read_bytes())) for p in (self.wav, self.out)]
+        self.assertEqual(new[b"smpl"], sampler)
+        self.assertEqual(new[b"data"], old[b"data"])
+
+    def test_actual_sampler_loop_protects_positions_and_allows_label_edits(self):
+        loop = struct.pack("<6I", 12, 0, 8000, 9000, 0, 2)
+        sampler = chunk(b"smpl", struct.pack("<9I", 0, 0, 20833, 60, 0, 0, 0, 1, 0) + loop)
+        self.wav.write_bytes(riff(chunks(fixture()) + [(b"smpl", sampler)]))
+        s = self.export()
+        s["cues"][1]["frame"] += 1
+        self.write(s)
+        self.assertIn("sampler loop", self.cli("apply", self.wav, self.sheet, self.out, error=True))
+        self.assertFalse(self.out.exists())
+        s["cues"][1].update(frame=8000, label="checked loop")
+        self.write(s)
+        self.cli("apply", self.wav, self.sheet, self.out)
+        self.assertEqual(self.cli("export", self.out)["cues"], s["cues"])
+        self.assertEqual(dict(chunks(self.out.read_bytes()))[b"smpl"], sampler)
+
+    def test_truncated_sampler_loop_or_vendor_data(self):
+        for payload in [bytes(35), struct.pack("<9I", 0,0,0,0,0,0,0,1,0),
+                        struct.pack("<9I", 0,0,0,0,0,0,0,0,9) + b"x"]:
+            with self.subTest(size=len(payload)):
+                self.wav.write_bytes(riff(chunks(fixture()) + [(b"smpl", chunk(b"smpl", payload))]))
+                self.assertIn("smpl", self.cli("inspect", self.wav, error=True))
+
+    def test_handoff_verifies_renamed_copy_and_optional_master(self):
+        receipt = self.cli("apply", self.wav, ROOT / "examples/reviewed.json", self.out)
+        self.write(receipt)
+        renamed = self.dir / "catalog-2026.wav"
+        self.out.rename(renamed)
+        result = self.cli("verify", renamed, self.sheet)
+        self.assertEqual(result["verified"], ["whole_file", "audio"])
+        result = self.cli("verify", renamed, self.sheet, "--source", self.wav)
+        self.assertEqual(result["verified"], ["whole_file", "audio", "source"])
+        self.assertIn("source SHA-256", self.cli("verify", renamed, self.sheet, "--source", renamed, error=True))
+
+    def test_handoff_distinguishes_audio_and_metadata_corruption(self):
+        receipt = self.cli("apply", self.wav, ROOT / "examples/reviewed.json", self.out)
+        self.write(receipt)
+        original = self.out.read_bytes()
+        changed = bytearray(original)
+        changed[original.index(b"Room tone")] ^= 1
+        self.out.write_bytes(changed)
+        self.assertIn("audio matches", self.cli("verify", self.out, self.sheet, error=True))
+        changed = bytearray(original)
+        changed[original.index(b"data") + 8] ^= 1
+        self.out.write_bytes(changed)
+        self.assertIn("audio SHA-256 differs", self.cli("verify", self.out, self.sheet, error=True))
+        self.write({"schema": "runfold.receipt/1", "audio_sha256": "no"})
+        self.assertIn("invalid receipt", self.cli("verify", self.out, self.sheet, error=True))
+
     def test_duplicate_json_key(self):
         self.sheet.write_text('{"schema":1,"schema":2}')
         self.assertIn("duplicate JSON key", self.cli("diff", self.wav, self.sheet, error=True))

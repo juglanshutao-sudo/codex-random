@@ -6,11 +6,28 @@
   "title": "Pinch Recorder",
   "category": "D",
   "mechanism": "Sample-held PCM angular peaks and adjacent-turn endpoint clearance bounds drive a bounded adaptive spiral pitch schedule.",
-  "summary": "An offline print instrument that compares the radial cost of fixed and adaptive groove spacing on the same mono recording.",
+  "summary": "Compare fixed and adaptive groove spacing from a mono recording, then inspect simultaneous signed PCM land at a selected source time.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "README.md",
-  "evidence": ["evidence/v0-probe.json", "evidence/v1-trials.json", "examples/graphite-pulse.wav", "examples/proof/proof.svg", "examples/proof/report.json", "examples/proof/sectors.csv", "ITERATIONS.md"],
+  "evidence": [
+    "evidence/v0-probe.json",
+    "evidence/v1-trials.json",
+    "examples/graphite-pulse.wav",
+    "examples/proof/proof.svg",
+    "examples/proof/report.json",
+    "examples/proof/sectors.csv",
+    "ITERATIONS.md",
+    "evidence/v2-before.json",
+    "evidence/v2-after.json",
+    "evidence/v3-trials.json",
+    "examples/proof/microscope.svg",
+    "examples/signed-cue.png"
+  ],
   "screenshot": "examples/proof.png",
-  "verify_argv": ["python3", "-B", "verify.py"]
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ]
 }

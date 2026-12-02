@@ -7,20 +7,47 @@
   "name": "Table Reed",
   "category": "D",
   "owner": "/root/p12",
-  "description": "Design a wavetable in harmonic amplitude and phase, export cue-marked and individual WAV cycles, reopen them and audition pitch-limited scans.",
-  "mechanism": "Complex spectral interpolation, common-gain PCM24 export, spectral recovery and a continuous oscillator with playback-pitch harmonic pruning.",
-  "keywords": ["wavetable", "sound design", "audio DSP", "harmonics", "CLI"],
+  "description": "Design periodic oscillator timbres, convert odd-length single cycles to synth slots, preserve authored morph stops within a frame budget and audition the exported PCM.",
+  "mechanism": "Complex spectral interpolation, periodic spectral resizing with discarded RMS, maximum-RMS grid selection, cue-marked PCM24 and pitch-pruned oscillator scanning.",
+  "keywords": [
+    "wavetable",
+    "sound design",
+    "audio DSP",
+    "harmonics",
+    "CLI"
+  ],
   "entrypoint": "table_reed.py",
-  "demo": "examples/estuary-scan.wav",
+  "demo": "examples/key-stop-comparison.wav",
   "preview": "evidence/estuary.png",
-  "version": "V1",
-  "status": "independent_review_pending",
+  "version": "V3",
+  "status": "已完成 · 独立终验通过",
   "assurance": {
     "exploratory": false,
     "demand_counted": true,
     "demand_source": "https://forum.vital.audio/t/import-single-cycle-waveforms/17631",
-    "decision": "pending",
-    "reviewers": [],
-    "verification": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/v1-measurements.json", "evidence/playback.txt"]
-  }
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/systems_review",
+        "report": "reviews/acceptance.md",
+        "revision": "fa082248674ac74600ec36a0fd690471a4e4d964"
+      }
+    ],
+    "verification": [
+      "evidence/v3-comparison.json",
+      "examples/key-stop-comparison.wav",
+      "evidence/v0.json",
+      "evidence/v1-tests.txt",
+      "evidence/v1-measurements.json",
+      "evidence/playback.txt",
+      "evidence/v2-resize.json",
+      "evidence/v3-tests.txt",
+      "evidence/v3-playback.txt"
+    ],
+    "final_code_commit": "fa082248674ac74600ec36a0fd690471a4e4d964"
+  },
+  "review": "reviews/README.md",
+  "core_mechanism": "周期谐波合成、相位连续的跨帧插值与按播放基频带限的离线渲染",
+  "run": "python table_reed.py audit examples/estuary-bank"
 }

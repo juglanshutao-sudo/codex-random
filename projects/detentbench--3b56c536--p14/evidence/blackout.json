@@ -1,0 +1,46 @@
+{
+  "source": "synth",
+  "resolution": 4,
+  "duration_us": 800,
+  "input_rows": 9,
+  "runs": [
+    {
+      "period_us": 100,
+      "phase_us": 0,
+      "samples": 9,
+      "last_sample_us": 800,
+      "observed_edges": 8,
+      "observed_detents": {
+        "whole": 2,
+        "residual_edges": 0
+      },
+      "reference_edges": 8,
+      "reference_minus_observed_edges": 0,
+      "truth_edges": 8,
+      "truth_minus_observed_edges": 0,
+      "sample_diagonals": 0,
+      "reference_diagonals": 0,
+      "collapsed_intervals": 0,
+      "first": {}
+    }
+  ],
+  "interrupt": {
+    "observed_edges": 4,
+    "reference_edges": 8,
+    "truth_edges": 8,
+    "coalesced_changes": 4,
+    "service_reads": 4,
+    "windows": [
+      {
+        "start_us": 100,
+        "resume_us": 500,
+        "changes": 5,
+        "service_reads": 1,
+        "before_ab": "00",
+        "at_resume_ab": "01",
+        "observed_edges": 1,
+        "reference_edges": 5
+      }
+    ]
+  }
+}

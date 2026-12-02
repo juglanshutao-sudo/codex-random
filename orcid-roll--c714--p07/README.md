@@ -33,3 +33,5 @@ Normalize ID wrappers and apply the MOD 11-2 checksum. The local “valid” res
 The CLI is offline and does not change source records. Exports preserve raw text, including punctuation and spreadsheet formula prefixes. Import CSV columns as text when reviewing third-party data in spreadsheets.
 
 See [sources and data credits](docs/sources.md) and the [iteration evidence](docs/iterations.md).
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

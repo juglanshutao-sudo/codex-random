@@ -1,6 +1,8 @@
 """Explain conservative row-group pruning for one local Parquet file."""
 import argparse
+from collections import defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 import json
 import math
 from pathlib import Path
@@ -66,6 +68,93 @@ def bind(file, tokens):
         if pa.types.is_floating(dtype) and not math.isfinite(scalar.as_py()):
             raise ValueError("comparison literals must be finite; use is-nan for NaN")
     return Predicate(name, leaves[0], op, dtype, scalar, unit)
+
+
+def ordered_literal(pred):
+    """Compare typed values without rounding timestamps or high-precision decimals."""
+    if pa.types.is_timestamp(pred.dtype) or pa.types.is_date32(pred.dtype):
+        return pred.scalar.value
+    value = pred.scalar.as_py()
+    if pa.types.is_decimal(pred.dtype):
+        # After binding, the Arrow decimal is exactly a multiple of its unit.
+        return int(Fraction(value) * Fraction(10) ** pred.dtype.scale)
+    return value
+
+
+def discrete_domain(dtype):
+    """Inclusive limits in the comparison units of ordered_literal."""
+    if pa.types.is_boolean(dtype):
+        return 0, 1
+    if pa.types.is_decimal(dtype):
+        maximum = 10 ** dtype.precision - 1
+        return -maximum, maximum
+    if pa.types.is_unsigned_integer(dtype):
+        return 0, 2 ** dtype.bit_width - 1
+    if pa.types.is_signed_integer(dtype) or pa.types.is_timestamp(dtype) or pa.types.is_date32(dtype):
+        size = 2 ** (dtype.bit_width - 1)
+        return -size, size - 1
+    return None
+
+
+def column_conflict(predicates):
+    """Return an emptiness proof for one column, or None when a match is possible."""
+    ops = {p.op for p in predicates}
+    if "is-null" in ops:
+        if ops != {"is-null"}:
+            return "is-null requires null; another condition requires a non-null match"
+        return None
+    ordered = ops & {"eq", "lt", "le", "gt", "ge"}
+    if "is-nan" in ops:
+        if ordered:
+            return "NaN cannot satisfy equality or ordered comparison to a finite literal"
+        # NaN satisfies every allowed ne literal and not-null.
+        return None
+
+    lower, upper, excluded = [], [], set()
+    for p in predicates:
+        if p.scalar is None:
+            continue
+        v = ordered_literal(p)
+        if p.op in {"eq", "gt", "ge"}:
+            lower.append((v, p.op == "gt"))
+        if p.op in {"eq", "lt", "le"}:
+            upper.append((v, p.op != "lt"))
+        if p.op == "ne":
+            excluded.add(v)
+    # For equal values, prefer an open endpoint to a closed one.
+    domain = discrete_domain(predicates[0].dtype)
+    if domain:
+        lo, hi = domain
+        if lower:
+            v, strict = max(lower)
+            lo = max(lo, v + int(strict))
+        if upper:
+            v, inclusive = min(upper)
+            hi = min(hi, v - int(not inclusive))
+        if lo > hi:
+            return "bounds leave no representable value of this type"
+        if hi - lo + 1 <= len(excluded) and all(v in excluded for v in range(lo, hi + 1)):
+            return "ne conditions exclude every representable value in the intersection"
+    elif lower and upper:
+        lo, low_open = max(lower)
+        hi, high_closed = min(upper)
+        if lo > hi or (lo == hi and (low_open or not high_closed)):
+            return "lower and upper bounds are disjoint"
+        if lo == hi and lo in excluded:
+            return "ne excludes the only value in the intersection"
+    return None
+
+
+def query_conflicts(predicates):
+    columns = defaultdict(list)
+    for i, pred in enumerate(predicates):
+        columns[pred.column].append((i, pred))
+    conflicts = []
+    for column, entries in columns.items():
+        reason = column_conflict([p for _, p in entries])
+        if reason:
+            conflicts.append({"column": column, "predicates": [i for i, _ in entries], "reason": reason})
+    return conflicts
 
 
 def decision(pred, group):
@@ -137,6 +226,7 @@ def actual_matches(file, group_index, predicates):
 def explain(path, filters, verify):
     with pq.ParquetFile(path) as file:
         predicates = [bind(file, spec) for spec in filters]
+        conflicts = query_conflicts(predicates)
         entries = []
         for i in range(file.num_row_groups):
             group = file.metadata.row_group(i)
@@ -144,7 +234,7 @@ def explain(path, filters, verify):
             item = {"group": i, "rows": group.num_rows,
                     "compressed_column_bytes": sum(group.column(j).total_compressed_size
                                                    for j in range(group.num_columns)),
-                    "decision": "skip" if any(skip for skip, _ in reasons) else "keep",
+                    "decision": "skip" if conflicts or any(skip for skip, _ in reasons) else "keep",
                     "rules": [{"predicate": j, "excluded": skip, "reason": reason}
                               for j, (skip, reason) in enumerate(reasons)]}
             if verify:
@@ -161,11 +251,14 @@ def explain(path, filters, verify):
                        kept_empty_groups=sum(e["matching_rows"] == 0 and e["decision"] == "keep"
                                              for e in entries))
     return {"file": str(path), "predicates": [p.label() for p in predicates],
-            "verified": verify, "summary": summary, "row_groups": entries}
+            "constraint_conflicts": conflicts, "verified": verify, "summary": summary, "row_groups": entries}
 
 
 def display(report):
     print(f"{report['file']}  |  " + " AND ".join(report["predicates"]))
+    for conflict in report["constraint_conflicts"]:
+        clauses = ", ".join(f"#{i+1}" for i in conflict["predicates"])
+        print(f"All groups excluded by {conflict['column']} ({clauses}): {conflict['reason']}.")
     print("GROUP  PLAN     ROWS   " + ("MATCHES  " if report["verified"] else "") + "EVIDENCE")
     for g in report["row_groups"]:
         matches = f"{g['matching_rows']:7}  " if report["verified"] else ""

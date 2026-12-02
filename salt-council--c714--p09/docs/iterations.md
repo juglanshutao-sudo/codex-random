@@ -21,3 +21,15 @@
 **Visual self-check.** Opened the actual [desktop](../evidence/desktop.png), [mobile](../evidence/mobile.png) and [ending](../evidence/ending.png) captures. All three sites and orders are legible, keyboard focus is available, status survives reload, and the mobile document stays within its viewport. The full-page mobile capture shows that issuing an order on 390×844 requires a short scroll. No motion is used. Independent review is coordinated separately.
 
 **Remaining.** Native-language UI is English. The game models fictional ordinal soil and water conditions. Only Chromium was exercised. On small screens the action consequence is below the fold after the turn, and two candidate futures currently require separate playthroughs to compare.
+
+## V3 · Counterfactual decision forks
+
+**Goal.** Let the player identify which harvest and council seats would have changed under a different earlier order, and continue the altered path if a work can no longer be funded.
+
+**Change.** Added an immutable comparison over the existing seed and recorded later works. The result includes the last comparable week if an order is unaffordable, plus paired resource totals, harvest, pending salt and ballots. Previewing never mutates the saved game. Adopting a fork requires a separate confirmation. The adopted record remains an ordinary exportable save. The guide now names the comparison, and the modal has a programmatic title.
+
+**Commands and observations.** Nine tests passed with `node tests/engine.test.js`, including three counterfactual boundary cases. `python tests/forks.py` used Chromium 156.0.8078.79. On the six-week winning sample, substituting first-week irrigation increased final grain from 5 to 12, reduced coin from 7 to 3 and lost the salt guild's final vote. The desktop run changed the selection by keyboard, verified retained focus, inspected the changed seat, canceled adoption, then adopted and reopened the losing ending. On a 360×780 touch viewport a different record ran out of funds before week 4. The player adopted its three-week prefix, drew salt and reopened week 5. A previously cashless week correctly exposed its only feasible work. [Rules output](../evidence/v3-tests.txt) and [browser output](../evidence/v3-browser.json).
+
+**Visual inspection.** Opened the actual [desktop fork](../evidence/fork-desktop.png) and [small-screen funding cutoff](../evidence/fork-mobile.png) captures. The counters and column labels fit, the desktop keyboard focus ring is visible, and phone selects stack. The dialog scrolls vertically to reveal later records and the adoption controls. The browser measurements confirmed no horizontal scrolling in the document or dialog.
+
+**Limit.** The counterfactual changes exactly one order and attempts the original suffix. To choose a new suffix, continue an interrupted path or start a new season. Cross-browser and assistive-technology user testing remain outside the evidence.

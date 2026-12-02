@@ -99,6 +99,63 @@ class Workflow(unittest.TestCase):
                         {"id": "id", "label": "missing", "note": None}, {"id": "id"}]:
             self.cli("assemble", self.custom(b'id,label,note', mapping), self.bundle, ok=False)
 
+    def test_long_fields_through_every_entrypoint(self):
+        for width in (131072, 131073, 262144):
+            with self.subTest(width=width):
+                # One mapped and one source-only field exercise both ingestion and reopen.
+                annotation = ("雪" * (width - 3)) + "\r\nX"
+                raw = ('id,label,note\n007,"' + annotation + '",' + 'y' * width).encode()
+                config = self.custom(raw)
+                bundle = self.d / f"large-{width}.zip"
+                merged = self.d / f"large-{width}.csv"
+                restored = self.d / f"large-{width}.original"
+                self.cli("assemble", config, bundle)
+                (self.d / "a.csv").unlink()
+                self.cli("verify", bundle)
+                report = json.loads(self.cli("trace", bundle, "a", "2").stdout)
+                self.assertEqual(report["columns"][1]["value"], annotation)
+                self.assertEqual(report["columns"][2]["value"], "y" * width)
+                self.cli("export", bundle, merged)
+                self.assertIn(annotation.encode(), merged.read_bytes())
+                self.cli("restore", bundle, "a", restored)
+                self.assertEqual(restored.read_bytes(), raw)
+                self.cli("export", bundle, merged, ok=False)
+                self.assertIn(annotation.encode(), merged.read_bytes())
+
+    def test_trace_explains_source_only_absent_and_empty(self):
+        raw = b'id,label,note\r\n"007",,"one\r\ntwo"\r\n'
+        config = self.custom(raw)
+        spec = json.loads(config.read_text())
+        spec["fields"].append("uncollected")
+        config.write_text(json.dumps(spec))
+        self.cli("assemble", config, self.bundle)
+        (self.d / "a.csv").unlink()
+        report = json.loads(self.cli("trace", self.bundle, "a", "2").stdout)
+        self.assertEqual(report["source"], "a")
+        self.assertEqual(report["record"], 2)
+        self.assertEqual(report["physical_lines"], [2, 3])
+        self.assertEqual(report["absent_fields"], ["uncollected"])
+        self.assertEqual(report["columns"], [
+            {"header": "id", "field": "id", "value": "007"},
+            {"header": "label", "field": "v", "value": ""},
+            {"header": "note", "field": None, "value": "one\r\ntwo"}])
+        for source, record in [("a", "1"), ("a", "3"), ("unknown", "2")]:
+            failure = self.cli("trace", self.bundle, source, record, ok=False)
+            self.assertFalse(failure.stdout)
+            self.assertTrue(failure.stderr)
+
+    def test_trace_checks_the_whole_bundle_before_emitting_json(self):
+        with zipfile.ZipFile(DEMO / "observations.zip") as archive:
+            manifest = json.loads(archive.read("manifest.json"))
+            table = archive.read("table.csv")
+        manifest["sources"][-1]["sha256"] = "0" * 64
+        with zipfile.ZipFile(self.bundle, "w") as archive:
+            archive.writestr("manifest.json", json.dumps(manifest))
+            archive.writestr("table.csv", table)
+        failure = self.cli("trace", self.bundle, "2007", "2", ok=False)
+        self.assertIn("source digest mismatch", failure.stderr)
+        self.assertFalse(failure.stdout)
+
     def test_tampering(self):
         self.cli("assemble", self.custom(b'id,label,note\na,b,c'), self.bundle)
         with zipfile.ZipFile(self.bundle) as z:

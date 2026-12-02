@@ -1,0 +1,115 @@
+{
+  "schema": 2,
+  "profile": "horizontal-640x360-snap",
+  "coordinates": "normalized xyxy",
+  "native_renderer": "Chromium 156.0.8078.79",
+  "intervals": "start inclusive, end exclusive",
+  "cost": 2,
+  "regions": [
+    {
+      "label": "Left margin",
+      "start_ms": 2000,
+      "end_ms": 4000,
+      "rect": [
+        0.12,
+        0.79,
+        0.16,
+        0.82
+      ]
+    }
+  ],
+  "review_count": 0,
+  "joint_conflicts": [],
+  "cues": [
+    {
+      "number": 1,
+      "id": "upper",
+      "start_ms": 0,
+      "end_ms": 2000,
+      "mode": "authored placement",
+      "candidates": [
+        {
+          "pose": "locked",
+          "rect": [
+            0.403125,
+            0.075,
+            0.596875,
+            0.14166666666666666
+          ],
+          "layout_rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [],
+          "outside": false,
+          "native_complete": true
+        }
+      ],
+      "status": "locked",
+      "pose": "locked",
+      "reason": null
+    },
+    {
+      "number": 2,
+      "id": "lower",
+      "start_ms": 2000,
+      "end_ms": 4000,
+      "mode": "authored placement",
+      "candidates": [
+        {
+          "pose": "locked",
+          "rect": [
+            0.403125,
+            0.775,
+            0.596875,
+            0.8416666666666667
+          ],
+          "layout_rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [],
+          "outside": false,
+          "native_complete": true
+        }
+      ],
+      "status": "locked",
+      "pose": "locked",
+      "reason": null
+    },
+    {
+      "number": 3,
+      "id": "stacked",
+      "start_ms": 4000,
+      "end_ms": 7000,
+      "mode": "authored placement",
+      "candidates": [
+        {
+          "pose": "locked",
+          "rect": [
+            0.3765625,
+            0.775,
+            0.6234375,
+            0.9583333333333334
+          ],
+          "layout_rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.98
+          ],
+          "conflicts": [],
+          "outside": false,
+          "native_complete": true
+        }
+      ],
+      "status": "locked",
+      "pose": "locked",
+      "reason": null
+    }
+  ]
+}

@@ -34,6 +34,8 @@ def main():
     cmds = parser.add_subparsers(dest="command",required=True)
     build = cmds.add_parser("settle",help="compute balances and proposed transfers")
     build.add_argument("ledger")
+    build.add_argument("--method", choices=("auto","exact","greedy"),default="auto",
+                       help="auto finds a minimum for up to 16 nonzero balances (default); greedy uses a direct pass")
     build.add_argument("--out",metavar="NEW_REPORT",help="also save a JSON audit report")
     explain = cmds.add_parser("statement",help="trace one participant's balance through the ledger")
     explain.add_argument("ledger")
@@ -48,7 +50,7 @@ def main():
         check(raw,digest,report)
         print(f"Verified {len(report['entries'])} events and {len(report['transfers'])} proposed transfers. All final balances replay to zero.")
         return
-    report = tally(raw,digest)
+    report = tally(raw,digest,getattr(args,"method","greedy"))
     fmt = lambda n: display(n,raw["digits"])
     if args.command == "statement":
         p = args.member
@@ -75,7 +77,10 @@ def main():
     print(f"{raw['title']} / {raw['currency']} / {len(report['entries'])} entries")
     for p,n in report["balances"].items():
         print(f"  {p:12} {fmt(n):>12}   {raw['members'][p]}")
-    print("Proposed payments (positive balances receive)")
+    info = report["plan"]
+    count = len(report["transfers"])
+    qualifier = "proved minimum" if info["proof"] != "none" else "minimum unproved"
+    print(f"Proposed payments: {count} ({qualifier}; lower bound {info['lower_bound']}; {info['method']})")
     for t in report["transfers"]:
         print(f"  {t['from']} -> {t['to']}   {fmt(t['amount'])}")
     if not report["transfers"]:

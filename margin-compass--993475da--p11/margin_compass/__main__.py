@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 
+from .batch import prepare, release
 from .estimate import MODEL
 from .research import train, evaluate
 from .workflow import inspect, export
@@ -31,6 +32,14 @@ def main():
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--accept", action="store_true")
     choice.add_argument("--angle", type=float, help="confirmed SOURCE skew in CCW degrees")
+    p = commands.add_parser("queue", help="build per-page previews and a decision CSV")
+    p.add_argument("sources", nargs="+", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--model", type=Path, default=MODEL)
+    p = commands.add_parser("release", help="apply or resume a reviewed queue")
+    p.add_argument("queue", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--decisions", type=Path, help="edited CSV; defaults to the queue's decisions.csv")
     a = parser.parse_args()
     try:
         if a.command == "train":
@@ -39,9 +48,17 @@ def main():
             result = evaluate(a.out, a.model, a.font_root)
         elif a.command == "inspect":
             result = inspect(a.source, a.out, a.model)
+        elif a.command == "queue":
+            result = prepare(a.sources, a.out, a.model)
+        elif a.command == "release":
+            result = release(a.queue, a.out, a.decisions)
         else:
             result = export(a.source, a.review, a.out, a.reviewer, a.angle, a.note)
         print(json.dumps(result, indent=2))
+        if a.command == "release" and result["errors"]:
+            sys.exit(1)
+        if a.command == "queue" and result["reviewable"] != result["total"]:
+            sys.exit(1)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, f"margin-compass: {exc}\n")
 

@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P09",
+  "slot": "P09",
+  "name": "tide-testimony",
+  "category": "B",
+  "purpose": "玩家询问证人并用时序证据作出判决",
+  "core_mechanism": "时间约束筛除冲突口供，要求玩家提交能解释案件的证据组合",
+  "inputs_outputs": "案件和询问→可重播的判决及结局",
+  "project_path": "tide-testimony--62de97--p09",
+  "owner": "/root/p09",
+  "claim_sequence": 281,
+  "schema_version": "1.0",
+  "title": "潮汐档案庭",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "0b8879ffab13dc2ea862e4859da87b43860e8e0a",
+  "initial_review_commit": "8ace2e8dadf82e27c6fe9c559e90065508c45793",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_util",
+  "development_assistants": [
+    "/root/finish_game"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/inkle/ink",
+    "https://github.com/ganelson/inform",
+    "https://github.com/microsoft/TextWorld"
+  ],
+  "run": "python court.py --seed 7",
+  "demo": "evidence/selective.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/selective.txt",
+    "reviews/P09-final.md"
+  ],
+  "finding": "三案庭审可保存；84 案枚举检查唯一可驳证言。判后可逐份撤证观察反例。"
+}

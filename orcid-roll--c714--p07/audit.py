@@ -113,13 +113,13 @@ def quarantine_collisions(signatures):
         if asserted:
             assertions[(row["doi"], asserted)].append(row)
     conflicts = []
-    for rows in assertions.values():
+    for (_, asserted), rows in assertions.items():
         if len(rows) < 2:
             continue
         positions = " ".join(str(r["position"]) for r in rows)
         for row in rows:
             row["entity"] = f"slot:{row['doi']}#{row['position']}"
-            conflicts.append(dict(row, positions=positions))
+            conflicts.append(dict(row, positions=positions, orcid=asserted))
     return conflicts
 
 

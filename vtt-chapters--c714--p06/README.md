@@ -49,3 +49,5 @@ python3 chapterbook.py verify demo/book.json from-labels
 本工具产出面向出版制作流程的 DAISY 风格 SMIL 片段及索引。完整 DAISY 发行还需要 NCC、出版元数据、文本同步以及针对目标阅读器的验收。这里验证的是生成片段的实际帧账，而非整本 DAISY 认证。WAV 解码范围以当前 Python 的 `wave` 模块为准，压缩音频请先转为 PCM WAV。读写时间与音频总字节数成正比，发行目录需容纳一份完整媒体副本。
 
 [需求与技术参照](docs/references.md) · [阶段记录](docs/iterations.md) · [CLI 与 FFprobe 证据](evidence/v1-cli.txt) · [测试结果](evidence/v1-tests.txt)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

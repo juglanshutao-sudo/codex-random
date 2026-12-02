@@ -35,3 +35,31 @@ test('distinct ending plus export roundtrip',()=>{
   assert.equal(fail.ending.title,'The empty granary');assert.equal(win.ending.title,'A green inheritance');
   assert.deepEqual(E.readRecord(JSON.parse(JSON.stringify(E.record(win)))),win);
 });
+test('changing extraction to irrigation trades coin for next harvest and reverses the charter',()=>{
+  const original=E.replay('KESTREL',['draw','draw','draw','flush','flush','flush']);
+  const saved=JSON.stringify(original);
+  const fork=E.compareOrder(original,1,'flush');
+  assert.equal(fork.blocked,null);
+  assert.deepEqual(fork.alternate.skies,original.skies);
+  assert.deepEqual(fork.alternate.actions,['flush','draw','draw','flush','flush','flush']);
+  assert.equal(fork.alternate.log[1].after.soil,0);
+  assert.equal(fork.alternate.log[1].harvest,2);
+  assert.equal(fork.alternate.ending.title,'A broken charter');
+  assert.equal(fork.alternate.state.seals,1);
+  assert.equal(JSON.stringify(original),saved);
+});
+test('a fork stops at the first order its treasury cannot afford',()=>{
+  const original=E.replay('KESTREL',['draw','mend','mend','mend','mend']);
+  const fork=E.compareOrder(original,1,'flush');
+  assert.deepEqual(fork.blocked,{week:4,action:'mend'});
+  assert.deepEqual(fork.alternate.actions,['flush','mend','mend']);
+  assert.equal(fork.alternate.state.coin,0);
+  assert.equal(fork.alternate.ending,null);
+  assert.doesNotThrow(()=>E.replay('KESTREL',[...fork.alternate.actions,'draw']));
+});
+test('comparison accepts only an alternate work within issued weeks and keeps the preceding history',()=>{
+  const game=E.replay('BRINE',['draw','mend','flush']);
+  for(const [week,action] of [[0,'mend'],[4,'flush'],[1,'draw'],[1,'toString'],[1.5,'draw']])assert.throws(()=>E.compareOrder(game,week,action));
+  const fork=E.compareOrder(game,3,'mend');
+  assert.deepEqual(fork.alternate.log.slice(0,2),game.log.slice(0,2));
+});

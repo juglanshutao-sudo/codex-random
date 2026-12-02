@@ -1,0 +1,77 @@
+{
+  "generator": "four deterministic schedules; ordered requests share the record pattern",
+  "record_pattern": [
+    1,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2
+  ],
+  "setup_us": [
+    80,
+    240,
+    800
+  ],
+  "per_record_us": 12,
+  "policies": [
+    {
+      "mode": "single",
+      "capacity": 1,
+      "window_us": 0
+    },
+    {
+      "mode": "eager",
+      "capacity": 8,
+      "window_us": 0
+    },
+    {
+      "mode": "count",
+      "capacity": 8,
+      "window_us": 0
+    },
+    {
+      "mode": "deadline",
+      "capacity": 8,
+      "window_us": 40
+    },
+    {
+      "mode": "deadline",
+      "capacity": 8,
+      "window_us": 120
+    },
+    {
+      "mode": "deadline",
+      "capacity": 8,
+      "window_us": 400
+    }
+  ],
+  "traces": {
+    "smooth": {
+      "requests": 256,
+      "records": 384,
+      "close_us": 12800,
+      "periodic_arrivals_per_s": 20000.0
+    },
+    "burst8": {
+      "requests": 256,
+      "records": 384,
+      "close_us": 12800,
+      "periodic_arrivals_per_s": 20000.0
+    },
+    "sparse": {
+      "requests": 256,
+      "records": 384,
+      "close_us": 512000,
+      "periodic_arrivals_per_s": 500.0
+    },
+    "overload": {
+      "requests": 256,
+      "records": 384,
+      "close_us": 2048,
+      "periodic_arrivals_per_s": 125000.0
+    }
+  }
+}

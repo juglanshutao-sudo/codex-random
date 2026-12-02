@@ -1,0 +1,42 @@
+{
+  "project_id": "20261202-18dc73-P05",
+  "batch_id": "20261202-18dc73",
+  "slot": "P05",
+  "title": "路口转向证词",
+  "category": "C",
+  "owner": "/root/p05",
+  "project_path": "turn-relation-book--18dc73--p05",
+  "target_user": "OSM 地图数据校对者",
+  "core_mechanism": "按路口相邻有向边展开转移，将单 via-node 的 no/only 关系追溯至具体的进入边、离开边与关系 ID，并列示矛盾、断裂及未求值的条件。",
+  "keywords": [
+    "OpenStreetMap",
+    "turn restrictions",
+    "data quality",
+    "directed edges"
+  ],
+  "run": "python turnbook.py examples/york-stoke.osm 270186",
+  "demo": "evidence/v3-relation-7784241.txt",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
+  "verification": "python -B -m unittest -v",
+  "evidence": [
+    "registration.md",
+    "evidence/v0.txt",
+    "evidence/three-arms.txt",
+    "evidence/york-stoke.csv",
+    "evidence/pender-granville.json",
+    "evidence/v1-tests.txt",
+    "docs/review.md",
+    "docs/revisions.md",
+    "evidence/v2-scope-after.txt",
+    "evidence/pender-granville-v3.json",
+    "evidence/v3-tests.txt"
+  ],
+  "technology": "Python 3.10+ standard-library CLI",
+  "demand_evidence": "https://community.openstreetmap.org/t/is-it-ok-to-have-multiple-only-turn-restrictions-from-the-same-way/147356",
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+}

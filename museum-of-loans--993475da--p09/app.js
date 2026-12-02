@@ -38,7 +38,12 @@ function wallRender(board,preview,done){
     const isNew=i===selected, old=s.wall[i],label=o?G.works[o.work]:null;
     const linkClass=(links.some(([a,b])=>a===i&&b===i+1)?' link-right':'')+(links.some(([a,b])=>a===i&&b===i+3)?' link-down':'');
     const tip=done?(o?desc(o):'Empty position'):(old?'Replace '+desc(old)+' (2 prestige fee)':'Hang at '+slotNames[i]);
-    return '<button type="button" class="slot '+(o?'filled':'empty')+(isNew?' chosen':'')+linkClass+'" data-pos="'+i+'" aria-pressed="'+isNew+'" aria-label="'+slotNames[i]+'. '+tip+'" title="'+tip+'" '+(done?'disabled':'')+'><span class="surface">'+(o?'<span class="frame">'+art(o)+'</span>':'<span class="cross">+</span>')+(isNew?'<b class="proof">PROOF</b>':'')+'</span>'+(o?'<small class="plaque"><b>'+label.title+'</b><span>'+label.family+' · Due '+shortMonth(o.due)+'</span></small>':'<small>'+slotNames[i]+' · Available</small>')+'</button>';
+    const surface=o?'<span class="frame">'+art(o)+'</span>':done?'':'<span class="cross">+</span>';
+    const caption=o?'<small class="plaque"><b>'+label.title+'</b><span>'+label.family+' · Due '+shortMonth(o.due)+'</span></small>':'<small>'+slotNames[i]+' · '+(done?'Empty':'Available')+'</small>';
+    const classes='slot '+(o?'filled':'empty')+(done?' archived':'')+(isNew?' chosen':'')+linkClass;
+    const content='<span class="surface">'+surface+(isNew?'<b class="proof">PROOF</b>':'')+'</span>'+caption;
+    if(done)return '<div class="'+classes+'" aria-label="'+slotNames[i]+'. '+tip+'">'+content+'</div>';
+    return '<button type="button" class="'+classes+'" data-pos="'+i+'" aria-pressed="'+isNew+'" aria-label="'+slotNames[i]+'. '+tip+'" title="'+tip+'">'+content+'</button>';
   }).join('');
 }
 function render(){
@@ -74,11 +79,15 @@ function render(){
   else{
     const headline=choice===null?'Keep the current hang':G.works[menu[choice].work].title+' at '+slotNames[pos];
     $('decision').innerHTML=headline+' · <b>'+signed(preview.gain)+'</b><div class="breakdown">'+tallyText(preview.points,preview.fee)+(preview.early?' · Return '+G.works[preview.early.work].title+' early':'')+'</div>';
+    if(choice!==null){
+      const baseline=G.project(s,null,null).gain;
+      $('decision').innerHTML+='<button class="compare-link" data-open="forecast">Compare with keeping the wall ('+signed(baseline)+') →</button>';
+    }
   }
   $('receipt').textContent=lastMessage||(last?G.months[last.turn-1]+' closed at '+signed(last.gain)+'. '+last.returned.length+' loan'+(last.returned.length===1?'':'s')+' returned.':'');
   const link=document.querySelector('.mobile-link');
-  link.textContent=done?'Register ↓':preview?'Review hang ↓':'Choose loan ↓';
-  link.href=preview?'#decision-title':'#desk';
+  link.textContent=done?'Season archive ↓':'Choose loan ↓';
+  link.href='#desk';
 }
 function changeDraft(newChoice,newPos){
   choice=newChoice;pos=newPos;save();render();
@@ -92,6 +101,22 @@ function openDialog(label,html){
 }
 function rules(){
   openDialog('Curator’s handbook','<h2>How to play</h2><p>Earn 200 prestige over twelve exhibitions. Two loans are already on your wall.</p><ol><li><b>Choose a loan</b> at the desk and select one of six wall positions. You may keep the current hang instead.</li><li><b>Read the exhibition proof.</b> Every work earns its printed monthly rate. A pair from the same family sharing a horizontal or vertical edge earns 3 extra. The current brief adds its own bonus.</li><li><b>Open the exhibition.</b> The wall scores once. Loans due this month then go home. Replacing a work before opening returns it immediately for a 2-point fee, even in its final month.</li></ol><h3>Brief calendar</h3><p>Jan–Mar · Flora +2 each<br>Apr–Jun · Form +2 each<br>Jul–Sep · Place +2 each<br>Oct–Dec · All three families together +6</p><p style="margin-top:12px">The register lets you revisit each month. All remaining loans go home after the December exhibition.</p>');
+}
+function forecast(){
+  if(choice===null||pos===null||s.turn>12)return;
+  const forecast=G.compareHang(s,choice,pos);
+  const loan=G.offers(s)[choice], prior=s.wall[pos];
+  const name=G.works[loan.work].title;
+  const caption=prior?'Replace '+G.works[prior.work].title+' at '+slotNames[pos]+' with '+name+' for a 2-point early return fee.':'Hang '+name+' at '+slotNames[pos]+'.';
+  const rows=forecast.rows.map(row=>'<tr><th scope="row">'+G.months[row.turn-1]+'</th><td>'+row.keep.gain+'</td><td>'+row.draft.gain+'</td><td>'+signed(row.delta)+'</td></tr>').join('');
+  function returns(event){
+    return event.returned.map(o=>G.works[o.work].title+' ('+o.reason.toLowerCase()+')').join(', ')||'None';
+  }
+  const schedule=forecast.rows.map(row=>{
+    const kept=returns(row.keep),drafted=returns(row.draft);
+    return '<li><b>'+G.months[row.turn-1]+'</b> '+(kept===drafted?'Both · '+kept:'Keep · '+kept+'<br><span>Draft · '+drafted+'</span>')+'</li>';
+  }).join('');
+  openDialog('Exhibition planning','<h2>Compare hangs</h2><p>'+caption+' The keep column opens the current wall.</p><table class="forecast"><caption>Monthly prestige assuming no later acquisitions</caption><thead><tr><th scope="col">Month</th><th scope="col">Keep</th><th scope="col">Draft</th><th scope="col">Change</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th scope="row">Total</th><td>'+forecast.keep+'</td><td>'+forecast.draft+'</td><td>'+signed(forecast.delta)+'</td></tr></tfoot></table><h3>Loan returns</h3><ul class="return-forecast">'+schedule+'</ul><p class="forecast-note">An early replacement is returned before scoring. Scheduled due dates and seasonal briefs apply in both columns.</p><div class="modal-actions"><button class="primary" data-dismiss>Back to the wall</button></div>');
 }
 function ledger(){
   openDialog('Season edition '+s.seed,'<h2>Loan register</h2>'+(s.history.length?s.history.map(h=>'<div class="archive-row"><button data-history="'+(h.turn-1)+'">'+G.months[h.turn-1]+' →</button><span>'+h.returned.length+' returned · <b>'+signed(h.gain)+'</b></span></div>').join(''):'<p>Open your January exhibition to record the first hang and its returns.</p>'));
@@ -110,7 +135,7 @@ function start(seed){
   if(urlSeed!==null){const u=new URL(location.href);u.searchParams.set('seed',seed);try{history.replaceState(null,'',u);}catch{}}
   $('dialog').close();render();window.scrollTo(0,0);
 }
-const openers={rules,ledger,edition};
+const openers={rules,ledger,edition,forecast};
 document.addEventListener('click',event=>{
   const el=event.target.closest('button');
   if(!el||el.disabled)return;
@@ -121,8 +146,10 @@ document.addEventListener('click',event=>{
   if(el.hasAttribute('data-choice')){
     const i=Number(el.dataset.choice);
     changeDraft(i,null);
-    if(matchMedia('(max-width:700px)').matches)$('gallery').scrollIntoView({block:'center'});
-    document.querySelector('[data-choice="'+i+'"]').focus({preventScroll:true});
+    if(phoneLayout.matches){
+      $('gallery').scrollIntoView({block:'start'});
+      (document.querySelector('button.slot.empty')||document.querySelector('button.slot')).focus({preventScroll:true});
+    }else document.querySelector('[data-choice="'+i+'"]').focus({preventScroll:true});
   }
   if(el.hasAttribute('data-pos')){
     const i=Number(el.dataset.pos);
@@ -144,4 +171,10 @@ document.addEventListener('click',event=>{
 document.addEventListener('submit',event=>{
   if(event.target.id==='new-form'){event.preventDefault();start(Number($('new-seed').value));}
 });
-load();save();render();
+const phoneLayout=matchMedia('(max-width:700px)');
+function placeConfirmation(){
+  const anchor=document.querySelector(phoneLayout.matches?'.hang':'.workspace');
+  anchor.after(document.querySelector('.dispatch'));
+}
+phoneLayout.addEventListener('change',placeConfirmation);
+placeConfirmation();load();save();render();

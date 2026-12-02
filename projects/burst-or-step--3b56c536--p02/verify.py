@@ -102,7 +102,12 @@ def check_penalty_sensitivity():
         for f in ("thresholds.csv","observations.csv.gz","protocol.json"):
             assert (output/f).read_bytes() == (ROOT/"results/sensitivity"/f).read_bytes()
         with gzip.open(output/"observations.csv.gz","rt") as stream:
-            assert len(list(csv.DictReader(stream))) == 3*3*2*12*24
+            data = list(csv.DictReader(stream))
+            assert len(data) == 3*3*2*12*24
+        design = json.loads((output/"protocol.json").read_text())
+        for name in ("penalty","cap","duration"):
+            assert {float(r[name]) for r in data} == set(design[name+"_grid"])
+        assert design["condition"] == "artifact" and "decision_rule" not in design
         assert all(r[3] == (r[4] if r[4] <= 12 else "") for r in result)
     print("PASS 5,184 held-out penalty/cap observations and 18 threshold comparisons")
 

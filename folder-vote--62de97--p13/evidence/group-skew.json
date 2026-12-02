@@ -1,0 +1,64 @@
+{
+  "method": "leave-one-group-out",
+  "n": 3,
+  "accepted": 0,
+  "correct_accepted": 0,
+  "majority_correct_on_accepted": 0,
+  "majority_correct": 0,
+  "untrainable_rows": 3,
+  "folds": [
+    {
+      "group": "desk1",
+      "train_rows": 2,
+      "test_rows": 1,
+      "train_labels": [
+        "Accounts"
+      ],
+      "trainable": false,
+      "unseen_labels": [
+        "Design"
+      ]
+    },
+    {
+      "group": "desk2",
+      "train_rows": 1,
+      "test_rows": 2,
+      "train_labels": [
+        "Design"
+      ],
+      "trainable": false,
+      "unseen_labels": [
+        "Accounts"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "path": "desk1/poster.pdf",
+      "group": "desk1",
+      "label": "Design",
+      "evaluated_path": "desk1/poster.pdf",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "untrainable fold"
+    },
+    {
+      "path": "desk2/invoice.pdf",
+      "group": "desk2",
+      "label": "Accounts",
+      "evaluated_path": "desk2/invoice.pdf",
+      "majority": "Design",
+      "suggestion": null,
+      "reason": "untrainable fold"
+    },
+    {
+      "path": "desk2/bill.pdf",
+      "group": "desk2",
+      "label": "Accounts",
+      "evaluated_path": "desk2/bill.pdf",
+      "majority": "Design",
+      "suggestion": null,
+      "reason": "untrainable fold"
+    }
+  ]
+}

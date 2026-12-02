@@ -1,0 +1,22 @@
+test_ashrae_handbook_chart (test_fog.MixerTests.test_ashrae_handbook_chart) ... ok
+test_cli_files_stdin_and_errors (test_fog.MixerTests.test_cli_files_stdin_and_errors) ... ok
+test_closed_valve_and_identical_inlets (test_fog.MixerTests.test_closed_valve_and_identical_inlets) ... ok
+test_dry_air_closed_form (test_fog.MixerTests.test_dry_air_closed_form) ... ok
+test_equal_temperature_moisture_averaging (test_fog.MixerTests.test_equal_temperature_moisture_averaging) ... ok
+test_fog_boundaries_are_continuous (test_fog.MixerTests.test_fog_boundaries_are_continuous) ... ok
+test_fog_equilibrium_and_liquid_enthalpy (test_fog.MixerTests.test_fog_equilibrium_and_liquid_enthalpy) ... ok
+test_invalid_inputs (test_fog.MixerTests.test_invalid_inputs) ... ok
+test_order_split_and_flow_scale (test_fog.MixerTests.test_order_split_and_flow_scale) ... ok
+test_random_multistream_physics (test_fog.MixerTests.test_random_multistream_physics) ... ok
+test_saturation_primary_table_anchor (test_fog.MixerTests.test_saturation_primary_table_anchor) ... ok
+test_chart_example_direct_measurements (test_measurements.MeasuredInputTests.test_chart_example_direct_measurements) ... ok
+test_exclusive_fields_and_impossible_psychrometers (test_measurements.MeasuredInputTests.test_exclusive_fields_and_impossible_psychrometers) ... ok
+test_low_wet_bulb_preserves_other_outputs (test_measurements.MeasuredInputTests.test_low_wet_bulb_preserves_other_outputs) ... ok
+test_mixed_flow_units_and_closed_volume (test_measurements.MeasuredInputTests.test_mixed_flow_units_and_closed_volume) ... ok
+test_precision_near_fog_onset (test_measurements.MeasuredInputTests.test_precision_near_fog_onset) ... ok
+test_saturated_wet_bulb_and_fog (test_measurements.MeasuredInputTests.test_saturated_wet_bulb_and_fog) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.369s
+
+OK

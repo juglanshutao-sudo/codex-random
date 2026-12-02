@@ -1,0 +1,53 @@
+{
+  "method": "bound",
+  "k": 3,
+  "quantum": 1,
+  "top": [
+    [
+      99,
+      2
+    ],
+    [
+      99,
+      14
+    ],
+    [
+      97,
+      8
+    ]
+  ],
+  "certificate": {
+    "reason": "strict_cutoff",
+    "kth_score": 97,
+    "max_unread_upper": 86,
+    "remaining_shards": 2
+  },
+  "pages": 3,
+  "rows": 6,
+  "payload_bytes": 96,
+  "metadata_bytes": 85,
+  "opened_shards": 2,
+  "trace": [
+    {
+      "shard": "east",
+      "first_row": 0,
+      "rows": 2,
+      "first_score": 99,
+      "last_score": 97
+    },
+    {
+      "shard": "north",
+      "first_row": 0,
+      "rows": 2,
+      "first_score": 99,
+      "last_score": 86
+    },
+    {
+      "shard": "east",
+      "first_row": 2,
+      "rows": 2,
+      "first_score": 74,
+      "last_score": 13
+    }
+  ]
+}

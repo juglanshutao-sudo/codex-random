@@ -1,0 +1,88 @@
+{
+  "gnu": "msgfmt (GNU gettext-tools) 0.23.1",
+  "python": "3.12.14",
+  "matrix": {
+    "entries": 2688,
+    "distinct_macros": 84,
+    "mutated_translations": 141,
+    "identified_by_context": 141,
+    "gnu_argument_4_findings": 141,
+    "clean_exit_pair": [
+      0,
+      0
+    ],
+    "mutated_exit_pair": [
+      1,
+      1
+    ]
+  },
+  "content_review": {
+    "default_and_gnu": [
+      0,
+      0
+    ],
+    "editorial_and_gnu": [
+      1,
+      0
+    ],
+    "diagnostic": {
+      "code": "singular-missing",
+      "field": "msgstr[0]",
+      "line": 11,
+      "message": "argument 1: expected string (%s), found no argument",
+      "msgid": "One job for %s",
+      "context": "operator-panel",
+      "references": [
+        "queue/view.c:21"
+      ],
+      "argument": 1,
+      "expected": "string",
+      "actual": null,
+      "source_line": 9,
+      "source_field": "msgid"
+    },
+    "repaired_editorial_and_gnu": [
+      0,
+      0
+    ]
+  },
+  "git": {
+    "sha256": "51f0bc551a578b02f2cf8b59dd586afb3667fdae2a8f54ed99f6617103f75297",
+    "stats": {
+      "entries": 5836,
+      "checked": 2281,
+      "translations": 2335,
+      "empty": 0,
+      "fuzzy": 0,
+      "unflagged": 3555,
+      "obsolete": 0
+    },
+    "clean_exit_pair": [
+      0,
+      0
+    ],
+    "compiled_mo_lookups": [
+      "Wie bitte (%s)?",
+      "%d Pfade aktualisiert\n"
+    ],
+    "mutated_exit_pair": [
+      1,
+      1
+    ],
+    "mutation": {
+      "code": "type",
+      "field": "msgstr",
+      "line": 1377,
+      "message": "argument 1: expected unsigned intmax (%<PRIuMAX>), found signed intmax (%<PRIdMAX>)",
+      "msgid": "timestamp too large for this system: %<PRIuMAX>",
+      "context": null,
+      "references": [],
+      "argument": 1,
+      "expected": "unsigned intmax",
+      "actual": "signed intmax",
+      "source_line": 1376,
+      "source_field": "msgid"
+    },
+    "gnu_mutation_output": "<stdin>:1377: format specifications in 'msgid' and 'msgstr' for argument 1 are not the same\n/tmp/pp-gettext/usr/bin/msgfmt: found 1 fatal error"
+  }
+}

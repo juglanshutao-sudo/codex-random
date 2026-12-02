@@ -1,0 +1,172 @@
+{
+  "file": "examples/no-statistics.parquet",
+  "predicates": [
+    "meter (int32) gt 5",
+    "meter (int32) le 5"
+  ],
+  "verified": true,
+  "summary": {
+    "groups": 8,
+    "skipped_groups": 0,
+    "rows": 256,
+    "skipped_rows": 0,
+    "skipped_compressed_column_bytes": 0,
+    "matching_rows": 0,
+    "wrongly_skipped_rows": 0,
+    "kept_empty_groups": 8
+  },
+  "row_groups": [
+    {
+      "group": 0,
+      "rows": 32,
+      "compressed_column_bytes": 609,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 1,
+      "rows": 32,
+      "compressed_column_bytes": 780,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 2,
+      "rows": 32,
+      "compressed_column_bytes": 775,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 3,
+      "rows": 32,
+      "compressed_column_bytes": 786,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 4,
+      "rows": 32,
+      "compressed_column_bytes": 779,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 5,
+      "rows": 32,
+      "compressed_column_bytes": 781,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 6,
+      "rows": 32,
+      "compressed_column_bytes": 785,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 7,
+      "rows": 32,
+      "compressed_column_bytes": 791,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "statistics absent"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "statistics absent"
+        }
+      ],
+      "matching_rows": 0
+    }
+  ]
+}

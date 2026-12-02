@@ -20,13 +20,17 @@ def spectra(t, y, frequencies=GRID):
         raise ValueError("observations and frequencies must be finite")
     if frequencies.ndim != 1 or not len(frequencies) or np.any(frequencies <= 0):
         raise ValueError("frequencies must be a nonempty positive vector")
-    if np.ptp(y) == 0:
+    if np.all(y == y[0]):
         raise ValueError("a constant series carries no measured variation")
     t = t - t.min()
     # Overall rescaling preserves normalized power; center first around a data point
     # to retain small fluctuations on top of a large DC level.
-    raw = y / np.max(np.abs(y))
-    centered = y - y[0]
+    magnitude = np.max(np.abs(y))
+    raw = y / magnitude
+    # Half-scaling is exact for normal doubles. It keeps opposite extremes'
+    # differences finite without obscuring adjacent floats on a high DC level.
+    before_centering = np.ldexp(y, -1) if magnitude > np.finfo(float).max / 2 else y
+    centered = before_centering - before_centering[0]
     centered /= np.max(np.abs(centered))
     centered -= np.mean(centered)
     result = {m: np.empty(len(frequencies)) for m in METHODS}
@@ -76,9 +80,38 @@ def window_power(t, f=1.):
     return float(abs(np.mean(np.exp(2j*np.pi*f*(t - t.min()))))**2)
 
 
+def alias_relation(t, first, second):
+    """Sufficient sampling equivalence test, independent of measured values."""
+    t = np.asarray(t, dtype=float)
+    relative = t - t.min()
+    for name, freq in (("difference", abs(second - first)), ("sum", first + second)):
+        cycles = relative * freq
+        residual = float(np.max(np.abs(cycles - np.rint(cycles))))
+        if residual <= 1e-10:
+            return {"relation": name, "window_frequency": freq, "max_phase_residual_cycles": residual}
+    return None
+
+
+def summarize(t, powers):
+    summary = {}
+    for method, power in powers.items():
+        peak = peak_summary(power, GRID, np.ptp(t))
+        # Tied powers may be accidental; test each against the chosen representative.
+        peak["sampling_aliases"] = []
+        for candidate in peak["tied_peaks"][1:]:
+            relation = alias_relation(t, peak["peak"], candidate)
+            if relation is not None:
+                peak["sampling_aliases"].append({"frequency": candidate, **relation})
+        peak["runner_relative_gap"] = None
+        if peak["runner"] is not None and peak["peak_power"] > 0:
+            gap = (peak["peak_power"] - peak["runner_power"]) / peak["peak_power"]
+            peak["runner_relative_gap"] = max(0., gap)
+        summary[method] = peak
+    return summary
+
+
 def diagnose(t, y):
-    powers = spectra(t, y)
-    return {m: peak_summary(p, GRID, np.ptp(t)) for m, p in powers.items()}
+    return summarize(t, spectra(t, y))
 
 
 def classify(result, truth, span):
@@ -108,11 +141,13 @@ def scan(path, spectrum_path=None):
     if spectrum_path:
         with Path(spectrum_path).open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream, lineterminator="\n")
-            writer.writerow(("frequency", *METHODS))
-            writer.writerows(zip(GRID, *(powers[m] for m in METHODS)))
+            writer.writerow(("frequency", *METHODS, "sampling_window_power"))
+            window = (window_power(t, f) for f in GRID)
+            writer.writerows(zip(GRID, *(powers[m] for m in METHODS), window))
     return {"observations": len(y), "span_days": float(np.ptp(t)),
             "daily_window_power": window_power(t),
-            "methods": {m: peak_summary(p, GRID, np.ptp(t)) for m, p in powers.items()}}
+            "twice_daily_window_power": window_power(t, 2.),
+            "methods": summarize(t, powers)}
 
 
 if __name__ == "__main__":

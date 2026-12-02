@@ -17,3 +17,11 @@ The Society of Indexers article “PDF Page Numbers” (April 2016, p. 10) descr
 2. **An existing incremental revision triggered parser recovery.** Reopening the successful nested-tree export with the project's own strict reader logged “Previous trailer cannot be read: ('Overwriting cache for 0 58',)” and a series of object-recovery diagnostics. Inspection found both successive xref stream headers named 58 0 obj. The external visual and label checks above passed. Close when two successive real edits can be reopened without these diagnostics, including page links/outlines from the original, or the tool clearly rejects unsupported input before publication. Verify with an independently opened fresh output.
 
 V1 completes the demonstrated scan-to-reader workflow. The two independent reproductions above remain open at this revision.
+
+## Final independent acceptance · V3
+
+**Revision `91aa082bd` | reviewer `/root/practical_review` | ACCEPT.** Both V1 findings are closed on the original reviewer inputs. The public CLI rejected the 4,093-prefix Roman map with exit 2 before creating the destination. Reducing the prefix to 4,092 allowed the 4,096-character VIII label to be saved and read back.
+
+Starting from the original nested `chapters.pdf`, I applied the tide map, near-limit map and tide map in succession and extracted each fresh PDF. Every strict reopen had empty stderr. Trailer sizes were 60, 61 and 62. Each output preserved its entire input byte prefix, five named bookmarks and link destination object 11 (generation 0, /Fit). Poppler returned all twelve expected labels and all twelve 60-DPI PPMs matched the original. A one-billion-page JSON map exercised the new reverse search across a literal/Roman boundary: I → [1,999999998], II → [999999999,999999999], P2000 → [1000000000,1000000000], P02000 → no matches. Each separate end-to-end CLI query completed in 0.12–0.18 seconds on this machine.
+
+Ran all 13 tests (OK, 0.859 s). Standalone reviewer procedure `/tmp/lab993-pr-review/final/f05.py` exited 0. The PDF results cover the exercised sample and revision history.

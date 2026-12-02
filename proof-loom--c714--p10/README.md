@@ -38,3 +38,5 @@ JSON records the original formula, certificate kind, and a tree or assignment. A
 `solve` and `check` exit 0 for either verified outcome and 2 for invalid input or an exceeded limit. Formula input is limited to 120 tokens and 4096 characters, search and replay to 20,000 nodes, and certificate files to 8 MiB. Proof search can grow exponentially. The logic has propositional atoms and four connectives. [Design references](docs/references.md) · [Development and verification](docs/iterations.md)
 
 All source and example files were written for this project and are distributed under the MIT license.
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

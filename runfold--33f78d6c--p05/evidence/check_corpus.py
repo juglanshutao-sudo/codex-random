@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,17 @@ INPUTS = {
 
 def run(*args):
     return json.loads(subprocess.check_output([sys.executable, CLI, *args]))
+
+
+def top_chunk(data, wanted):
+    offset = 12
+    while offset + 8 <= len(data):
+        tag, size = struct.unpack_from("<4sI", data, offset)
+        end = offset + 8 + size + size % 2
+        if tag == wanted:
+            return data[offset:end]
+        offset = end
+    raise ValueError(f"missing {wanted!r}")
 
 
 def check(archive):
@@ -47,15 +59,30 @@ def check(archive):
                      "standard_cues": len(rows["cues"])}
             if rows["cues"]:
                 rows["cues"][0]["label"] = "Archive review"
+                if key == "DSPQuattroMarkerLoopRegion":
+                    sampler = top_chunk(data, b"smpl")
+                    loop_count = struct.unpack_from("<I", sampler, 8 + 28)[0]
+                    if loop_count:
+                        raise ValueError("unexpected nonzero loop count")
+                    entry["declared_sampler_loops"] = loop_count
+                    rows["cues"][0]["frame"] += 1
                 sheet.write_text(json.dumps(rows), encoding="utf-8")
                 entry["edit_receipt"] = run("apply", src, sheet, edited)
+                receipt = root / (key + "-receipt.json")
+                receipt.write_text(json.dumps(entry["edit_receipt"]), encoding="utf-8")
+                entry["handoff"] = run("verify", edited, receipt, "--source", src)
                 del entry["edit_receipt"]["output"]
+                if key == "DSPQuattroMarkerLoopRegion":
+                    if top_chunk(edited.read_bytes(), b"smpl") != sampler:
+                        raise ValueError("sampler bytes changed")
+                    entry["sampler_chunk_byte_identical"] = True
                 if run("export", edited)["cues"] != rows["cues"]:
                     raise ValueError(f"saved labels differed for {key}")
                 chapter = json.loads(subprocess.check_output([
                     "ffprobe", "-v", "error", "-show_entries", "chapter=id,start:chapter_tags=title",
                     "-of", "json", edited]))["chapters"][0]
-                if chapter.get("tags", {}).get("title") != "Archive review":
+                if (chapter.get("tags", {}).get("title") != "Archive review"
+                        or chapter["start"] != rows["cues"][0]["frame"]):
                     raise ValueError(f"FFmpeg did not see label for {key}")
                 entry["ffprobe_first_chapter"] = chapter
             report.append(entry)

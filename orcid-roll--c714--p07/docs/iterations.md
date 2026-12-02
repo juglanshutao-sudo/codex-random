@@ -44,3 +44,7 @@ Independent assessment is maintained by the batch coordinator against frozen rev
 ## V2 · Independent review correction
 
 A reviewer found a deposited personal identifier on both an organisational signature and a named individual on the same DOI. Retaining that raw assertion for intra-work collision detection quarantines both slots while keeping the organisation ineligible for cross-work identity grouping. Verified the third uncontested slot remains distinct.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `bfe69c4fc51f351c90dc133af4354ba13185859b`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

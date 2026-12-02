@@ -41,7 +41,7 @@ with sync_playwright() as pw, TemporaryDirectory() as profile:
     entry(p,'y',2);p.locator('#check').click();require_text(p,'#feedback','Column 1')
     entry(p,'a',2);require_text(p,'#feedback','already belongs')
     p.locator('#undo').click();require_text(p,'#assigned','0 / 4')
-    entry(p,'y',0);entry(p,'b',3);p.keyboard.press('a');png(p,'desktop.png')
+    entry(p,'y',0);entry(p,'b',3);p.keyboard.press('a')
     assert p.locator('.carry .known').all_text_contents()==['1','0']
     p.locator('#show-carries').click();expect(p.locator('.carry').first).to_be_hidden()
     p.reload();require_text(p,'#assigned','2 / 4');expect(p.locator('.carry').first).to_be_hidden()
@@ -60,7 +60,7 @@ with sync_playwright() as pw, TemporaryDirectory() as profile:
         expect(p.locator('#dialog')).to_be_visible()
         require_text(p,'#dialog',f'{i+1} of 7')
         if i<6: p.locator('.dialog-next').click()
-    require_text(p,'#dialog-title','Palace decoded');png(p,'finale.png')
+    require_text(p,'#dialog-title','Palace decoded');png(p,'campaign-end-final.png')
     p.get_by_role('button',name='Replay chamber').click()
     require_text(p,'#assigned','0 / 8');require_text(p,'#overall','7/7')
     ctx.close()
@@ -73,11 +73,10 @@ with sync_playwright() as pw, TemporaryDirectory() as profile:
     p.locator('#tile-0-2').tap();p.locator('#digit-0').tap()
     p.locator('#key-B').tap();p.locator('#digit-3').tap();p.locator('#key-A').tap()
     assert p.evaluate('document.documentElement.scrollWidth === innerWidth')
-    png(p,'mobile.png')
     p.locator('#chambers').tap();p.get_by_role('button',name='The Treasury',exact=False).tap()
     for w in [320,360,390,650,651,768,1024,1280]:
         p.set_viewport_size({'width':w,'height':844})
-        assert p.evaluate('document.documentElement.scrollWidth === innerWidth'),w
+        assert p.evaluate('[document.documentElement.scrollWidth, innerWidth]')==[w,w],w
         assert p.evaluate("""() => {const a=document.querySelector('#equation').getBoundingClientRect(),b=document.querySelector('.tablet').getBoundingClientRect();return a.left>=b.left && a.right<=b.right}"""),w
     p.set_viewport_size({'width':390,'height':844})
     p.locator('#key-S').tap();p.locator('#digit-9').tap();p.locator('#erase').tap()

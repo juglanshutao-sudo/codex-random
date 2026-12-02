@@ -1,0 +1,12 @@
+{
+  "types": {
+    "Bit": {"Off": [], "On": []},
+    "MaybeBit": {"None": [], "Some": ["Bit"]}
+  },
+  "subject": ["Bit", "MaybeBit"],
+  "arms": [
+    {"label": "hot path", "pattern": ["()", "On", "_"]},
+    {"label": "payload", "pattern": ["()", "_", ["Some", "_"]]},
+    {"label": "old special case", "pattern": ["()", "On", ["Some", "Off"]]}
+  ]
+}

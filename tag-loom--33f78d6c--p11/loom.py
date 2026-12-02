@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Tag Loom · auditable offline text routing."""
 import argparse
-from collections import Counter
 from contextlib import closing
 from datetime import datetime, timezone
 import json
@@ -12,6 +11,7 @@ import sqlite3
 import sys
 import uuid
 
+from diagnostics import grouped_diagnostics
 from model import DEFAULTS, VERSION, Router, canonical, digest, normal
 
 
@@ -82,7 +82,8 @@ def train(args):
         os.link(tmp, dest)
     finally:
         tmp.unlink(missing_ok=True)
-    return {**meta, "labels": router.labels, "documents": len(rows), "vocabulary": len(router.vocab)}
+    return {**meta, "labels": router.labels, "documents": len(rows), "vocabulary": len(router.vocab),
+            "learned_documents": sum(router.learned_by_label.values()), "audit_only_ids": router.audit_only_ids}
 
 
 def snapshot(db):
@@ -128,7 +129,16 @@ def show(db, key, meta):
     if row is None:
         raise ValueError(f"unknown document {key}")
     history = [dict(r) for r in db.execute("SELECT revision,label,reason,actor,stamp FROM reviews WHERE id=? ORDER BY revision", (key,))]
-    return {"document":json.loads(row["body"]), "prediction":json.loads(row["prediction"]),
+    prediction = json.loads(row["prediction"])
+    if not history:
+        training_use = "pending"
+    elif history[-1]["label"] is None:
+        training_use = "excluded"
+    elif prediction["terms"] == 0:
+        training_use = "audit_only_no_terms"
+    else:
+        training_use = "learnable"
+    return {"document":json.loads(row["body"]), "prediction":prediction, "training_use":training_use,
             "model_id":meta["model_id"], "received":row["received"], "history":history,
             "revision":len(history)}
 
@@ -162,7 +172,7 @@ def queue(db, meta, include_all):
         hist = case["history"]
         state = ("excluded" if hist[-1]["label"] is None else "reviewed") if hist else "pending"
         view.append({"id":doc["id"], "source":doc["source"], "proposal":p["proposal"], "state":state,
-                     "revision":case["revision"], "final":hist[-1]["label"] if hist else None,
+                     "revision":case["revision"], "training_use":case["training_use"], "final":hist[-1]["label"] if hist else None,
                      "reasons":p["reasons"], "margin":p["margin"]})
     return sorted(view, key=lambda r: (r["proposal"] is not None, r["margin"], r["id"]))
 
@@ -177,7 +187,7 @@ def export(db, args, meta, seed):
             if case["history"] and case["history"][-1]["label"] is not None:
                 rows.append({**case["document"], "label":case["history"][-1]["label"],
                              "tag_loom_review":{"model_id":meta["model_id"], "prediction":case["prediction"],
-                                                "history":case["history"]}})
+                                                "history":case["history"], "training_use":case["training_use"]}})
     return rows
 
 
@@ -185,7 +195,7 @@ def evaluate(args, meta, seed):
     rows = read_rows(args.input, True)
     no_overlap(seed, rows, check_group=True)
     router = Router(seed)
-    counts = Counter(r["label"] for r in seed)
+    counts = router.learned_by_label
     baseline = min(counts, key=lambda k:(-counts[k],k))
     matrix = {label: {col:0 for col in [*router.labels, "__review__"]} for label in router.labels}
     correct, covered, raw_correct, baseline_correct = 0,0,0,0
@@ -219,6 +229,9 @@ def parser():
     for cmd, description in [("route","import and score unlabeled JSONL"), ("evaluate","score a group-disjoint labeled holdout")]:
         child = commands.add_parser(cmd, help=description)
         child.add_argument("input")
+    child = commands.add_parser("diagnose", help="compare margin policies on source groups within the training snapshot")
+    child.add_argument("--margins", type=float, nargs="+", default=[0.0, 4.0],
+                       help="additional minimum margins to compare alongside the active margin")
     child = commands.add_parser("queue", help="triage pending items, abstentions first")
     child.add_argument("--all", action="store_true")
     child = commands.add_parser("show", help="inspect original text, proposal and entire audit trail")
@@ -242,13 +255,15 @@ def main():
         result = train(args)
     else:
         with closing(connect(args.store)) as db:
-            if args.command in {"export","queue","show","evaluate"}:
+            if args.command in {"export","queue","show","evaluate","diagnose"}:
                 db.execute("BEGIN")
             meta, seed = snapshot(db)
             if args.command == "route":
                 result = route(db, args, meta, seed)
             elif args.command == "review":
                 result = review(db, args, meta, seed)
+            elif args.command == "diagnose":
+                result = grouped_diagnostics(seed, meta, args.margins)
             elif args.command == "queue":
                 result = queue(db, meta, args.all)
             elif args.command == "show":

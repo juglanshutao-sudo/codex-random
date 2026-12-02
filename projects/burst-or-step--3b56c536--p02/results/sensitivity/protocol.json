@@ -10,12 +10,6 @@
     3,
     5
   ],
-  "duration_grid": [
-    1,
-    2,
-    4,
-    8
-  ],
   "levels": [
     0,
     2,
@@ -26,10 +20,34 @@
   "seed_start": 71000,
   "seed_count": 24,
   "min_length": 1,
-  "penalty": 4,
-  "cap": 2.25,
   "match_tolerance": 1,
   "event_rule": "One fitted segment has the planted event level and both endpoints within one sample of truth.",
   "threshold_rule": "First tested duration with event detection in at least half the replicates.",
-  "decision_rule": "Pool the paired isolated one-sample burst cells at both amplitudes. Pass if average extra cuts fall strictly and mean persistent-step recall loses no more than 0.10."
+  "penalty_grid": [
+    2,
+    4,
+    6
+  ],
+  "cap_grid": [
+    1,
+    2.25,
+    4
+  ],
+  "duration_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "condition": "artifact",
+  "loss": "capped_squared",
+  "comparison": "First tested majority duration versus floor(2*penalty/min(squared pulse displacement,cap))+1."
 }

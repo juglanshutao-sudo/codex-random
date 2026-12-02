@@ -1,0 +1,29 @@
+msgfmt (GNU gettext-tools) 0.23.1
+case | expected | Plural Press | msgfmt --check-format
+Git German excerpt | 0 | 0 | 0
+Git-derived type mutation | 1 | 1 | 1
+positional reorder | 0 | 0 | 0
+numbered stars | 0 | 0 | 0
+lost precision parameter | 1 | 1 | 1
+mixed numbered and sequential | 1 | 1 | 1
+type mismatch | 1 | 1 | 1
+extra argument | 1 | 1 | 1
+missing argument | 1 | 1 | 1
+integer synonym | 0 | 0 | 0
+literal percent | 0 | 0 | 0
+unflagged prose | 0 | 0 | 0
+repeated reference | 0 | 0 | 0
+fuzzy skip | 0 | 0 | 0
+malformed target | 1 | 1 | 1
+empty translation | 0 | 0 | 0
+PRI max equals uintmax | 0 | 0 | 0
+PRI signed decimal synonyms | 0 | 0 | 0
+PRI signedness changed | 1 | 1 | 1
+PRI constant field width and reordering | 0 | 0 | 0
+PRI reordered star width and precision | 0 | 0 | 0
+PRI word length changed | 1 | 1 | 1
+PRI family changed | 1 | 1 | 1
+PRI pointer family not size_t | 1 | 1 | 1
+PRI invalid width | 1 | 1 | 1
+PRI spurious length modifier | 1 | 1 | 1
+review fixture | 1 | 1 | 1

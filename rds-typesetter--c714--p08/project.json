@@ -11,7 +11,7 @@
     "source-anchored editorial boundaries"
   ],
   "entrypoint": "python -B desk.py --help",
-  "status": "V3",
+  "status": "研发及独立复验通过",
   "purpose": "Trace RDS RadioText truncation and mixed copy to specific records and export inspected messages.",
   "demo": "examples/shift.hex",
   "evidence": [
@@ -22,5 +22,13 @@
     "examples/edition.json",
     "evidence/v3.txt",
     "examples/revised-edition.json"
-  ]
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "按 PI、地址、A/B 切换和 CR 管理 RadioText 缓冲，显示每字符来源及缺段，导出经核对的消息",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "01a90097f82fe6f1405c98de6826d7439b270058",
+  "reviewers": [
+    "/root/practical_review"
+  ],
+  "version": "3.0"
 }

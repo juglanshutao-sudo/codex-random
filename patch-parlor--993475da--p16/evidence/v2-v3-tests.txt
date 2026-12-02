@@ -1,0 +1,19 @@
+test_against_exhaustive_paths (test_quilting.Cuts.test_against_exhaustive_paths) ... ok
+test_corner_is_an_old_region_with_one_connected_turn (test_quilting.Cuts.test_corner_is_an_old_region_with_one_connected_turn) ... ok
+test_cli_reopens_png_and_repeats_from_seed_and_trace (test_quilting.Synthesis.test_cli_reopens_png_and_repeats_from_seed_and_trace) ... ok
+test_constant_photograph_retains_one_exact_color (test_quilting.Synthesis.test_constant_photograph_retains_one_exact_color) ... ok
+test_grid_only_visits_placements_that_add_pixels (test_quilting.Synthesis.test_grid_only_visits_placements_that_add_pixels) ... ok
+test_source_identity_matters_on_replay (test_quilting.Synthesis.test_source_identity_matters_on_replay) ... ok
+test_tiny_outputs_and_unaligned_edges (test_quilting.Synthesis.test_tiny_outputs_and_unaligned_edges) ... ok
+test_fft_scores_match_integer_oracle_at_every_source_origin (test_review.ExhaustiveSearch.test_fft_scores_match_integer_oracle_at_every_source_origin) ... ok
+test_estimate_on_exact_two_axis_pattern (test_review.GuidedQuilting.test_estimate_on_exact_two_axis_pattern) ... ok
+test_exact_phase_and_replay_on_structured_rgb (test_review.GuidedQuilting.test_exact_phase_and_replay_on_structured_rgb) ... ok
+test_paired_baseline_and_budget_are_fixed (test_review.GuidedQuilting.test_paired_baseline_and_budget_are_fixed) ... ok
+test_malformed_top_level_has_actionable_cli_diagnostic (test_review.ReviewedInputs.test_malformed_top_level_has_actionable_cli_diagnostic) ... ok
+test_native_and_big_endian_gray_preserve_full_range (test_review.ReviewedInputs.test_native_and_big_endian_gray_preserve_full_range) ... ok
+test_partial_range_16bit_photo_survives_export_and_replay (test_review.ReviewedInputs.test_partial_range_16bit_photo_survives_export_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.149s
+
+OK

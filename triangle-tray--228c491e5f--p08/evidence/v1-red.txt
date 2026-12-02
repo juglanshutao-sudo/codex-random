@@ -1,0 +1,41 @@
+test_absent_missing_and_sealed_archive (test_flow.Flow.test_absent_missing_and_sealed_archive) ... FAIL
+test_an_invalid_batch_never_seals_or_scores (test_flow.Flow.test_an_invalid_batch_never_seals_or_scores) ... FAIL
+test_only_code_cards_serializable_and_reprintable (test_flow.Flow.test_only_code_cards_serializable_and_reprintable) ... FAIL
+test_zero_returns_does_not_make_a_statistical_claim (test_flow.Flow.test_zero_returns_does_not_make_a_statistical_claim) ... FAIL
+
+======================================================================
+FAIL: test_absent_missing_and_sealed_archive (test_flow.Flow.test_absent_missing_and_sealed_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 21, in setUp
+    self.assertTrue((ROOT/'tray.py').is_file(), 'missing session CLI')
+AssertionError: False is not true : missing session CLI
+
+======================================================================
+FAIL: test_an_invalid_batch_never_seals_or_scores (test_flow.Flow.test_an_invalid_batch_never_seals_or_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 21, in setUp
+    self.assertTrue((ROOT/'tray.py').is_file(), 'missing session CLI')
+AssertionError: False is not true : missing session CLI
+
+======================================================================
+FAIL: test_only_code_cards_serializable_and_reprintable (test_flow.Flow.test_only_code_cards_serializable_and_reprintable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 21, in setUp
+    self.assertTrue((ROOT/'tray.py').is_file(), 'missing session CLI')
+AssertionError: False is not true : missing session CLI
+
+======================================================================
+FAIL: test_zero_returns_does_not_make_a_statistical_claim (test_flow.Flow.test_zero_returns_does_not_make_a_statistical_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_flow.py", line 21, in setUp
+    self.assertTrue((ROOT/'tray.py').is_file(), 'missing session CLI')
+AssertionError: False is not true : missing session CLI
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=4)

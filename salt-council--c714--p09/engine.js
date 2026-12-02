@@ -82,10 +82,28 @@
     }
     return {seed,actions:[...actions],skies,log,state,ending:ending(state,log)};
   }
+  function compareOrder(game, week, action) {
+    if(!Number.isInteger(week) || week<1 || week>game.actions.length)
+      throw new Error("Choose an issued week.");
+    if(!Object.hasOwn(works,action)) throw new Error("Unknown public work.");
+    if(game.actions[week-1]===action) throw new Error("Choose a different public work.");
+    const actions=game.actions.slice(0,week-1);
+    let alternate=replay(game.seed,actions), blocked=null;
+    for(let i=week-1;i<game.actions.length;i++){
+      const order=i===week-1?action:game.actions[i];
+      if(order!=="draw" && alternate.state.coin<1){
+        blocked={week:i+1,action:order};
+        break;
+      }
+      actions.push(order);
+      alternate=replay(game.seed,actions);
+    }
+    return {week,action,alternate,blocked};
+  }
   function readRecord(data){
     if(!data || data.format!=="salt-council/1" || !Array.isArray(data.actions)) throw new Error("Choose a Salt Council v1 season JSON.");
     return replay(data.seed,data.actions);
   }
   const record = game => ({format:"salt-council/1",seed:game.seed,actions:[...game.actions]});
-  return {works,weather,forecasts,ballots,resolve,replay,readRecord,record};
+  return {works,weather,forecasts,ballots,resolve,replay,readRecord,record,compareOrder};
 });

@@ -27,6 +27,15 @@ python3 lotline.py trace --law mixed --load .8 --servers 3 --seed 20261201 --rep
 
 结果目录需使用新名称。最后一条命令重建主实验第一组的全部顾客，去掉前 1,500 位后可自行从余下 3,000 位的等待计算 p95。输入自己的记录时提供三列 `arrival,work,tie`。分钟从零起算，到达时间须非递减，工作量为正，抽签值取 [0,1)。同一时刻按行序处理。若只有观测到的到达时刻和结账耗时，可为每行自行指定平局抽签值，并在两条路径中共用。可选的 `figure.py` 使用 Matplotlib 3.10.8 从汇总 CSV 重绘上图。
 
+## 能看到别人的篮子结了多久，会选哪一队
+
+在同一组混合篮子、80% 负荷下，顾客知道当前篮子已结账多久时，分列 p95 从 8.223 降至 **7.951 分钟**。在 92% 负荷下，这项信息的改善区间包含零。运行下面的三人例子，可以看到两条同样长的队给出不同的预计等待。[新增机制、控制与结果](docs/elapsed.md)
+
+```sh
+python3 lotline.py trace --input examples/elapsed.csv --servers 2 --law mixed --elapsed
+python3 lotline.py age-study --out age-results
+```
+
 ## 研究材料
 
 | 要查什么 | 入口 |
@@ -41,3 +50,7 @@ python3 lotline.py trace --law mixed --load .8 --servers 3 --seed 20261201 --rep
 本项目面向学习排队模型、检查仿真或设计服务流程的读者。研究值来自合成工作负载，未采集门店数据。作者为批次 20261201-993475da 的 P04 项目负责人。实验程序、图表和输入样例均为本批原创，引用论文只用于方法对照。第三方库的许可随各自发行包提供。
 
 独立复验找到了整批 p95 反向的六客实例。运行 `python3 lotline.py trace --input examples/six_baskets.csv --servers 2 --summary`，公共队 p95 为 5 分钟，分列为 4 分钟。去掉 `--summary` 可逐客检查轨迹。这组同时到达、两个收银台的实例界定了三台泊松到达实验的外推范围。
+
+## 独立终验与交付
+
+本批验收所用代码为 `85f76272f`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

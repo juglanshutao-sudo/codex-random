@@ -241,6 +241,26 @@ def reconstruct(manifest, data, selected=None):
     return output
 
 
+def trace_record(manifest, source_id, record_number, original):
+    """Explain one observation using bytes already checked against the source digest."""
+    src = next(s for s in manifest["sources"] if s["id"] == source_id)
+    count = len(src["layout"])
+    require(count > 0, f"source {source_id!r} contains only a header")
+    require(2 <= record_number <= count + 1,
+            f"data record must be between 2 and {count + 1} for {source_id!r}")
+    records = source_records(original.decode(src["encoding"]), src["delimiter"])
+    for number, start, end, values, _ in records:
+        if number == record_number:
+            columns = [{"header": h, "field": src["map"][h], "value": v}
+                       for h, v in zip(src["header"], values)]
+            mapped = set(src["map"].values())
+            return {"source": source_id, "filename": src["filename"], "record": number,
+                    "physical_lines": [start, end], "source_sha256": src["sha256"],
+                    "columns": columns,
+                    "absent_fields": [f for f in manifest["fields"] if f not in mapped]}
+    raise Problem(f"record {record_number} missing from reconstructed source")
+
+
 def pack(manifest, data):
     result = io.BytesIO()
     with zipfile.ZipFile(result, "w") as archive:
@@ -284,7 +304,14 @@ def main():
             sub.add_argument("source")
         if action != "verify":
             sub.add_argument("out", type=Path)
+    trace = commands.add_parser("trace", help="explain one source record and its field mappings as JSON")
+    trace.add_argument("bundle", type=Path)
+    trace.add_argument("source", help="value of _source in the merged table")
+    trace.add_argument("record", type=int, help="value of _record (header is 1, data begins at 2)")
     a = cli.parse_args()
+    # Source and archive readers share the same contract in each CLI process.
+    # This bound also fits the C long accepted by older Python on Windows.
+    csv.field_size_limit(2**31 - 1)
     try:
         if a.command == "assemble":
             manifest, data = assemble(a.config)
@@ -292,6 +319,10 @@ def main():
         else:
             manifest, data = unpack(a.bundle)
             original = reconstruct(manifest, data, getattr(a, "source", None))
+            if a.command == "trace":
+                report = trace_record(manifest, a.source, a.record, original)
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+                return 0
             if a.command == "export":
                 publish(a.out, data)
             elif a.command == "restore":

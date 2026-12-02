@@ -5,6 +5,8 @@
 <div class="workspace"><section class="art"><div class="sheet-head"><div><p class="eyebrow" id="source">Collection detail</p><h2 id="plate-title">Textile Design for Stencil</h2></div><span id="dims"></span></div>
 <div id="mat"><div class="canvas-shell"><canvas id="canvas" tabindex="0" aria-label="Plate brush surface. Arrow keys move the brush, Shift moves ten pixels, Space paints."></canvas></div></div>
 <div class="viewbar" aria-label="View layers"><span class="mini">View</span><div id="views"><button data-view="original" aria-pressed="true">Plate</button><button data-view="overlay">Overlay</button><button data-view="mask">Mask</button><button data-view="score">Score</button><button data-view="uncertainty">Uncertainty</button></div></div><p id="viewnote">Working detail from The Metropolitan Museum of Art.</p>
+<div class="patch-tools"><button id="inspect">Inspect uncertain patches</button><span id="patch-summary" aria-live="polite"></span></div>
+<div id="patch-panel" hidden><canvas id="loupe" width="96" height="96" aria-label="Magnified original patch with crosshair"></canvas><div class="patch-controls"><strong id="patch-coordinate"></strong><span id="patch-score"></span><div><button id="mark-pigment">Mark pigment</button> <button id="mark-paper">Mark paper</button> <button id="patch-close">Close</button></div></div></div>
 <section class="shelf"><h3>Plate drawer</h3><div id="plates"></div></section></section>
 <aside><div class="aside-head"><p class="eyebrow">Working controls</p><h2>Ink separation</h2></div>
 <section class="control"><h3>Brush examples</h3><div class="materials"><button id="pigment" aria-pressed="true"><i></i>Pigment</button><button id="paper" aria-pressed="false"><i></i>Paper</button></div>

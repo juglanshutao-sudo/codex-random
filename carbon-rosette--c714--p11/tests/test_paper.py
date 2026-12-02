@@ -74,3 +74,28 @@ class PaperTests(unittest.TestCase):
             p=subprocess.run([sys.executable,str(HERE/'press.py'),str(file),str(out)],capture_output=True)
             self.assertEqual(p.returncode,2)
             self.assertFalse(out.exists())
+
+    def test_uneven_edition_witness_exposes_clipped_fractions(self):
+        data=json.loads((HERE/'editions/tidal-comb/trace.json').read_text())
+        hits=[p for p in data['fragments'] if p['punch']==14]
+        self.assertEqual(sorted(round(p['fraction']*100,1) for p in hits),[20.6,68.6,100,100,100,100])
+        witness=ET.parse(HERE/'editions/tidal-comb/witness.svg')
+        labels=list(witness.getroot().itertext())
+        self.assertIn('6 HIT  /  2 PARTIAL',labels)
+        self.assertIn('20.6%',labels)
+        self.assertIn('68.6%',labels)
+
+    def test_follow_a_miss_and_invalid_follow_preserves_edition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            score=json.loads((HERE/'scores/moth-hour.json').read_text())
+            score['punches'].append(['oval',990,990,2,2,0])
+            file=Path(tmp)/'score.json'
+            file.write_text(json.dumps(score))
+            out=Path(tmp)/'out'
+            cmd=[sys.executable,str(HERE/'press.py'),str(file),str(out),'--follow']
+            subprocess.run(cmd+['17'],check=True,capture_output=True)
+            original=(out/'witness.svg').read_bytes()
+            self.assertIn(b'The die missed every layer.',original)
+            p=subprocess.run(cmd+['18'],capture_output=True)
+            self.assertEqual(p.returncode,2)
+            self.assertEqual((out/'witness.svg').read_bytes(),original)

@@ -1,0 +1,11 @@
+$ atlas init 9 3 7 4 work.sqlite
+{"created": "work.sqlite", "order": "lex-zero-based-v1"}
+$ atlas step work.sqlite 5
+{"order": "lex-zero-based-v1", "n": 9, "k": 3, "start": "48", "stop": "60", "next": "53", "remaining": "7", "complete": false}
+$ atlas status work.sqlite
+{"order": "lex-zero-based-v1", "n": 9, "k": 3, "start": "48", "stop": "60", "next": "53", "remaining": "7", "complete": false}
+$ atlas step work.sqlite 99
+{"order": "lex-zero-based-v1", "n": 9, "k": 3, "start": "48", "stop": "60", "next": "60", "remaining": "0", "complete": true}
+$ atlas export work.sqlite
+Export checked against itertools[48:60]. First and last rows: {'rank': '48', 'items': [1, 7, 8]} {'rank': '59', 'items': [2, 5, 7]}
+n=1000000000 k=32 midpoint rank has 253 digits; round-trip on Python 3.12.14 took 0.001152 seconds

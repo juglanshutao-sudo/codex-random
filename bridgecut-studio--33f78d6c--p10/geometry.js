@@ -7,12 +7,25 @@ const BridgeGeometry = (() => {
   }
   function stroke(mask, a, b, width, value) {
     const radius = width / SCALE / 2, dx = b.x-a.x, dy = b.y-a.y;
-    const squared = dx*dx + dy*dy;
+    const squared = dx*dx + dy*dy, diameter = width / SCALE;
     let changed = 0;
     for (let y=Math.max(RIM, Math.floor(Math.min(a.y,b.y)-radius)); y<=Math.min(H-RIM-1,Math.ceil(Math.max(a.y,b.y)+radius)); y++) {
       for(let x=Math.max(RIM, Math.floor(Math.min(a.x,b.x)-radius)); x<=Math.min(W-RIM-1,Math.ceil(Math.max(a.x,b.x)+radius)); x++) {
-        const t = squared ? Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/squared)) : 0;
-        if ((x-a.x-t*dx)**2+(y-a.y-t*dy)**2 <=radius*radius && mask[y*W+x] !== value) {
+        const ax=x-a.x, ay=y-a.y, dot=ax*dx+ay*dy;
+        let nx, ny, distance, limit;
+        if (dot>0 && dot<squared) {
+          const cross=dx*ay-dy*ax;
+          nx=-dy*cross; ny=dx*cross;
+          distance=4*cross*cross; limit=diameter*diameter*squared;
+        } else {
+          const endpoint=dot>0?b:a;
+          nx=x-endpoint.x; ny=y-endpoint.y;
+          distance=4*(nx*nx+ny*ny); limit=diameter*diameter;
+        }
+        // Keep exactly one side of a tied pair of cell centres. Canonical
+        // sheet axes make the result independent of endpoint drawing order.
+        const boundary=distance===limit && (nx>0 || (nx===0 && ny>0));
+        if ((distance<limit || boundary) && mask[y*W+x] !== value) {
           mask[y*W+x] = value;
           changed++;
         }
