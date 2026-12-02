@@ -1,0 +1,15 @@
+771 file pages × 512 B = 394,752 B
+635 b-tree/overflow pages   128 freelist pages (header)
+2 freelist trunks   126 freelist leaves   8 pointer maps   0 lock-byte pages
+SQLite 3.53.1 dbstat matched 635 pages
+
+  PAGES  SPILL    PAYLOAD B     UNUSED B    FILL  TREE
+    238    105        94795        23731   77.8%  archive
+    223    200        55277        56227   48.4%  settings
+    173    150        41285        45219   46.6%  by_label
+      1      0          252          140   49.2%  sqlite_schema
+{
+  "page": 2,
+  "kind": "pointer_map",
+  "verified_entries": 102
+}

@@ -1,0 +1,31 @@
+{
+  "project_id": "20261201-a9e47c31-P02",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "估计连续路径越界风险",
+  "main_user_action": "估计连续路径越界风险",
+  "core_mechanism": "同一路径端点配对，布朗桥条件越界概率与离散监测，解析首达作锚",
+  "inputs_outputs": "漂移扩散参数及网格→风险偏差与不确定度",
+  "project_path": "brownian-barrier--a9e47c31--p02",
+  "title": "两次观测之间 · Brownian Barrier",
+  "claim_event_id": "3ab2ad69-d46c-4c1b-8407-22acd81674eb",
+  "research": true,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 experiment.py --output barrier-run",
+  "demo": "evidence/main/summary.csv",
+  "reviews": [
+    "docs/review-p04.md",
+    "docs/review-p05.md",
+    "docs/review-p06.md"
+  ],
+  "review": "docs/review-p04.md",
+  "value_evidence": "PREREG.md",
+  "format": "NumPy CLI／随机过程实验",
+  "review_baseline": "3fed7bc",
+  "summary": "布朗桥估算观测间越界，解析概率和独立积分揭示离散监测的偏差。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
+}

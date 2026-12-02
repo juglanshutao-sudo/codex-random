@@ -1,0 +1,94 @@
+{
+  "format": "quorum-map/1",
+  "policy_sha256": "61658ffbddc9297f179983f6c2510cf4d6d1eb8fe8217c38194606bc6540ba70",
+  "replicas": [
+    "bridge",
+    "east",
+    "west"
+  ],
+  "roles": {
+    "read": {
+      "minimal_quorums": [
+        [
+          "bridge"
+        ],
+        [
+          "east",
+          "west"
+        ]
+      ],
+      "minimal_failure_cuts": [
+        [
+          "bridge",
+          "east"
+        ],
+        [
+          "bridge",
+          "west"
+        ]
+      ],
+      "tolerates_any_failures": 1
+    },
+    "write": {
+      "minimal_quorums": [
+        [
+          "bridge",
+          "east"
+        ],
+        [
+          "bridge",
+          "west"
+        ],
+        [
+          "east",
+          "west"
+        ]
+      ],
+      "minimal_failure_cuts": [
+        [
+          "bridge",
+          "east"
+        ],
+        [
+          "bridge",
+          "west"
+        ],
+        [
+          "east",
+          "west"
+        ]
+      ],
+      "tolerates_any_failures": 1
+    }
+  },
+  "intersections": {
+    "read/write": {
+      "all_intersect": false,
+      "witness": [
+        [
+          "bridge"
+        ],
+        [
+          "east",
+          "west"
+        ]
+      ]
+    },
+    "write/write": {
+      "all_intersect": true,
+      "witness": null
+    },
+    "read/read": {
+      "all_intersect": false,
+      "witness": [
+        [
+          "bridge"
+        ],
+        [
+          "east",
+          "west"
+        ]
+      ]
+    }
+  }
+}

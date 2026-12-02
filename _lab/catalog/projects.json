@@ -108,6 +108,21 @@
     "path": "alias-observatory--e9485e--p01"
   },
   {
+    "title": "别名表的重建成本 · Alias Toll",
+    "summary": "整数别名表与前缀二分的构造和查询成本分解",
+    "category": "F",
+    "status": "已通过独立评审与复验",
+    "source": "alias-toll--a9e47c31--p01/project.json",
+    "source_sha256": "a46696cdef8bb97f07d110ae7e772744a38f7e777e8c4110cfd4772cf46040eb",
+    "project_id": "20261201-a9e47c31-P01",
+    "version": "V3",
+    "review": "docs/review-p04.md",
+    "demo": "evidence/focus-report.txt",
+    "run": "python3 experiment.py --report evidence/run/paired.csv",
+    "batch_id": "20261201-a9e47c31",
+    "path": "alias-toll--a9e47c31--p01"
+  },
+  {
     "title": "Alphabetic Press",
     "summary": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
     "category": "G",
@@ -657,6 +672,21 @@
       "bridgecut-studio"
     ],
     "path": "bridgecut-studio--33f78d6c--p10"
+  },
+  {
+    "title": "两次观测之间 · Brownian Barrier",
+    "summary": "同一路径端点配对，布朗桥条件越界概率与离散监测，解析首达作锚",
+    "category": "F",
+    "status": "已通过独立评审与复验",
+    "source": "brownian-barrier--a9e47c31--p02/project.json",
+    "source_sha256": "3b3b83d2d557bb78cacc51f14595cae0164065c5e46e0f54e47f64132036948a",
+    "project_id": "20261201-a9e47c31-P02",
+    "version": "V3",
+    "review": "docs/review-p04.md",
+    "demo": "evidence/main/summary.csv",
+    "run": "python3 experiment.py --output barrier-run",
+    "batch_id": "20261201-a9e47c31",
+    "path": "brownian-barrier--a9e47c31--p02"
   },
   {
     "title": "Bucket Join · 有预算的磁盘等值连接",
@@ -2041,6 +2071,27 @@
     "path": "deadline-glass--a93e6c--p14"
   },
   {
+    "title": "De Bruijn Lock · 绑定与归约见证",
+    "summary": "把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获",
+    "category": "G",
+    "status": "已通过独立评审与复验",
+    "source": "debruijn-lock--a9e47c31--p16/project.json",
+    "source_sha256": "435acc14ce9e991a7562b1f36567b02c127c29958dbb6d923e114e9e053bcdcc",
+    "project_id": "20261201-a9e47c31-P16",
+    "version": "V3",
+    "review": "docs/review-review16.md",
+    "demo": "evidence/successor.json",
+    "run": "python3 cli.py < examples/capture.lambda",
+    "batch_id": "20261201-a9e47c31",
+    "keywords": [
+      "locally nameless",
+      "de Bruijn indices",
+      "beta reduction",
+      "variable capture"
+    ],
+    "path": "debruijn-lock--a9e47c31--p16"
+  },
+  {
     "title": "十年条带 · Decade Strip",
     "summary": "识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码",
     "category": "C",
@@ -2170,6 +2221,21 @@
     "run": "python3 demo.py",
     "batch_id": "20261201-f33702",
     "path": "dice-foundry--f33702--p08"
+  },
+  {
+    "title": "晚祷窗花 · Disk Vespers",
+    "summary": "沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘",
+    "category": "A",
+    "status": "已通过独立评审与复验",
+    "source": "disk-vespers--a9e47c31--p10/project.json",
+    "source_sha256": "80c23905db8aabfc05c937143de6fd386d180a480e6a3500f5010a002e91f675",
+    "project_id": "20261201-a9e47c31-P10",
+    "version": "V3",
+    "review": "docs/review-p09.md",
+    "demo": "evidence/folio.webp",
+    "run": "python3 render.py --edition vespers -o plate.svg",
+    "batch_id": "20261201-a9e47c31",
+    "path": "disk-vespers--a9e47c31--p10"
   },
   {
     "title": "分水岭图志 · Divide Atlas",
@@ -2667,6 +2733,21 @@
     "run": "python3 fixture_peel.py examples/bench/measured.s2p examples/bench/ind.s2p examples/bench/right.s2p --left-outer 1 --right-outer 1 --out recovered",
     "batch_id": "20261201-f032a235",
     "path": "fixture-peel--f032a235--p08"
+  },
+  {
+    "title": "轨内刻度 · FLAC Cuesmith",
+    "summary": "逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长",
+    "category": "C",
+    "status": "已通过独立评审与复验",
+    "source": "flac-cuesmith--a9e47c31--p07/project.json",
+    "source_sha256": "7738e3336353d6b071c6dbbf914f22de00ee4c829c8e2d271d4a8016ca4cc0ff",
+    "project_id": "20261201-a9e47c31-P07",
+    "version": "V3",
+    "review": "docs/review-p08.md",
+    "demo": "examples/regions.csv",
+    "run": "python3 cuesmith.py examples/two-pulses.flac",
+    "batch_id": "20261201-a9e47c31",
+    "path": "flac-cuesmith--a9e47c31--p07"
   },
   {
     "title": "抛接谱工房",
@@ -3233,6 +3314,21 @@
     "path": "geneva-motion--2791--p14"
   },
   {
+    "title": "拼幅溯源簿 · Seam Ledger",
+    "summary": "调和中心与角点原点，逐格记录覆盖与空值冲突",
+    "category": "C",
+    "status": "已通过独立评审与复验",
+    "source": "geotiff-nodata--a9e47c31--p06/project.json",
+    "source_sha256": "bcd0b294e9882d9d931cae6000b4b4f3531fab475731392ad0671b4e0085e6c6",
+    "project_id": "20261201-a9e47c31-P06",
+    "version": "V3",
+    "review": "docs/review-p05.md",
+    "demo": "examples/first/manifest.json",
+    "run": "python3 seam.py --policy first -o my-mosaic examples/west.asc examples/east.asc",
+    "batch_id": "20261201-a9e47c31",
+    "path": "geotiff-nodata--a9e47c31--p06"
+  },
+  {
     "title": "小样本基尼系数实验室",
     "summary": "配对模拟经验 Gini、有限样本缩放与留一法偏差校正，扫尾厚度与零膨胀",
     "category": "F",
@@ -3253,6 +3349,21 @@
       "Monte Carlo"
     ],
     "path": "gini-lens--6e0609a3--p02"
+  },
+  {
+    "title": "Glacier Core · 粒雪柱年代剖面",
+    "summary": "随年积累与保质量的密度演化把层水当量映射成深度和年代区间",
+    "category": "F",
+    "status": "已通过独立评审与复验",
+    "source": "glacier-core--a9e47c31--p14/project.json",
+    "source_sha256": "ce95774c562b1c4f3d49ab9422e2d296cdc49eca0e06373e424e224a966393bb",
+    "project_id": "20261201-a9e47c31-P14",
+    "version": "V3",
+    "review": "docs/review-p13.md",
+    "demo": "examples/drift-ridge/profile.svg",
+    "run": "python3 core.py sample examples/drift-ridge.csv 2 4",
+    "batch_id": "20261201-a9e47c31",
+    "path": "glacier-core--a9e47c31--p14"
   },
   {
     "title": "Glaze Balance",
@@ -3830,6 +3941,21 @@
       "neighbor"
     ],
     "path": "ink-neighbor--a93e6c--p12"
+  },
+  {
+    "title": "套印工房 · Pullproof",
+    "summary": "以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样",
+    "category": "D",
+    "status": "已通过独立评审与复验",
+    "source": "ink-subsets--a9e47c31--p13/project.json",
+    "source_sha256": "e23581b0814abf045f4124d2943de389b3a911569d09f268e422d4181896d124",
+    "project_id": "20261201-a9e47c31-P13",
+    "version": "V3",
+    "review": "docs/review-p14.md",
+    "demo": "evidence/tidal-heron-folio.pdf",
+    "run": "python3 -m http.server 4113 --bind 127.0.0.1",
+    "batch_id": "20261201-a9e47c31",
+    "path": "ink-subsets--a9e47c31--p13"
   },
   {
     "title": "InkGap · 断点笔迹复核实验",
@@ -4633,6 +4759,21 @@
     "path": "lexicon-restarts--deda--p02"
   },
   {
+    "title": "磁臂日程 · Lift Calendar",
+    "summary": "到时请求驱动的 LOOK 和冻结批次扫描，实测运动距离与尾部等待",
+    "category": "F",
+    "status": "已通过独立评审与复验",
+    "source": "lift-calendar--a9e47c31--p04/project.json",
+    "source_sha256": "8329ebc0cf7ad531f33e7a7c2c0afb13b6b51d85de2336ab2e5b8884c7e800ca",
+    "project_id": "20261201-a9e47c31-P04",
+    "version": "V3",
+    "review": "docs/review-p01.md",
+    "demo": "evidence/example-frozen.csv",
+    "run": "python3 disk.py example.csv frozen",
+    "batch_id": "20261201-a9e47c31",
+    "path": "lift-calendar--a9e47c31--p04"
+  },
+  {
     "title": "折光邮局 · Light Post",
     "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。",
     "category": "历史",
@@ -5164,6 +5305,28 @@
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
     "path": "necklace-rank--8e47ad13--p13"
+  },
+  {
+    "title": "Needle Align · 双语句段对齐",
+    "summary": "用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义",
+    "category": "E",
+    "status": "已通过独立评审与复验",
+    "source": "needle-align--a9e47c31--p11/project.json",
+    "source_sha256": "cc2f0fd26e24ea150bc7d40bcfeffa574f2a2c852c308fb20ea88acf2a5b0fd0",
+    "project_id": "20261201-a9e47c31-P11",
+    "version": "V3",
+    "review": "docs/review-p12.md",
+    "demo": "examples/review.tmx",
+    "run": "python3 cli.py train data/train.json -o model.json",
+    "batch_id": "20261201-a9e47c31",
+    "keywords": [
+      "supervised sentence alignment",
+      "dynamic programming",
+      "parallel corpus",
+      "TMX",
+      "exact edge marginals"
+    ],
+    "path": "needle-align--a9e47c31--p11"
   },
   {
     "title": "根的交换 · Newton Portraits",
@@ -7802,6 +7965,21 @@
     "path": "quorum-dice--a93e6c--p03"
   },
   {
+    "title": "Quorum Map · 法定集合检查器",
+    "summary": "对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集",
+    "category": "G",
+    "status": "已通过独立评审与复验",
+    "source": "quorum-map--a9e47c31--p12/project.json",
+    "source_sha256": "af04360e643b76b6df46a50d772f6ba041a95de7c0ede02464119e6339bef170",
+    "project_id": "20261201-a9e47c31-P12",
+    "version": "V3",
+    "review": "docs/review-p11.md",
+    "demo": "evidence/shared.certificate.json",
+    "run": "python3 quorum.py analyze examples/shared.json",
+    "batch_id": "20261201-a9e47c31",
+    "path": "quorum-map--a9e47c31--p12"
+  },
+  {
     "title": "辐射冷却时间 · Radiant Rest",
     "summary": "Stefan-Boltzmann 非线性积分与固定线化传热系数的偏差，检验温差范围与反例",
     "category": "F",
@@ -8670,6 +8848,21 @@
     "demo": "demo/green-inheritance.json",
     "batch_id": "20261201-c7149f02",
     "path": "salt-council--c714--p09"
+  },
+  {
+    "title": "潮间盐田 · Salt Pans",
+    "summary": "有限轮次在相邻池间搬运盐水，守恒输送与饱和析晶，竞争订单",
+    "category": "B",
+    "status": "已通过独立评审与复验",
+    "source": "salt-pans--a9e47c31--p09/project.json",
+    "source_sha256": "932a0824d9f4851bad682f93c4859e389d1a8c262ada4ba6fda480331acb2ef9",
+    "project_id": "20261201-a9e47c31-P09",
+    "version": "V3",
+    "review": "docs/review-p10.md",
+    "demo": "evidence/season-demo.webm",
+    "run": "python3 -m http.server 4109 --bind 127.0.0.1",
+    "batch_id": "20261201-a9e47c31",
+    "path": "salt-pans--a9e47c31--p09"
   },
   {
     "title": "盐议会 · Salt Parliament",
@@ -9725,6 +9918,21 @@
     "path": "splicemark-bwf--c1d9afb7--p06"
   },
   {
+    "title": "Split Pot · 分港",
+    "summary": "一人将异质物品划成三包、对手以有限行动先取或延后，连续轮资源延续",
+    "category": "B",
+    "status": "已通过独立评审与复验",
+    "source": "split-pot--a9e47c31--p15/project.json",
+    "source_sha256": "9ed3f199fe320c140051fa34f280980d0e1c3a68fe40e3c4ea4136c925aded9a",
+    "project_id": "20261201-a9e47c31-P15",
+    "version": "V3",
+    "review": "docs/review-review15.md",
+    "demo": "evidence/v3/desktop.png",
+    "run": "python3 -m http.server 4115 --bind 127.0.0.1",
+    "batch_id": "20261201-a9e47c31",
+    "path": "split-pot--a9e47c31--p15"
+  },
+  {
     "title": "Spoke Fork",
     "summary": "利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例",
     "category": "F",
@@ -9793,6 +10001,21 @@
       "quilt"
     ],
     "path": "sprite-quilt--a93e6c--p11"
+  },
+  {
+    "title": "数据库空间账单 · SQLite B-tree Map",
+    "summary": "从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷",
+    "category": "C",
+    "status": "已通过独立评审与复验",
+    "source": "sqlite-btree-map--a9e47c31--p08/project.json",
+    "source_sha256": "d3b3fa845ad8cc9dada49e2313ac6bfe64eec200a7acc514334c96a4d7334b4a",
+    "project_id": "20261201-a9e47c31-P08",
+    "version": "V3",
+    "review": "docs/review-p07.md",
+    "demo": "evidence/proj-verification.json",
+    "run": "python3 examples/make_fixture.py demo.db && python3 btree_map.py demo.db --verify",
+    "batch_id": "20261201-a9e47c31",
+    "path": "sqlite-btree-map--a9e47c31--p08"
   },
   {
     "title": "稳配证词",
@@ -10458,6 +10681,21 @@
     "version": "claim",
     "batch_id": "20261201-af1d1e5384",
     "path": "taper-atelier--af1d--p11"
+  },
+  {
+    "title": "归档硬链接图 · Tar Link Map",
+    "summary": "按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组",
+    "category": "C",
+    "status": "已通过独立评审与复验",
+    "source": "tar-link-map--a9e47c31--p05/project.json",
+    "source_sha256": "baf2e6ddb9e65a1a3bb8a116922aae56799bf624559f595d5d8484b0fc67202c",
+    "project_id": "20261201-a9e47c31-P05",
+    "version": "V3",
+    "review": "docs/review-p06.md",
+    "demo": "evidence/selection.txt",
+    "run": "python3 tar_link_map.py examples/edition.tar",
+    "batch_id": "20261201-a9e47c31",
+    "path": "tar-link-map--a9e47c31--p05"
   },
   {
     "title": "归档差异 · tariff-freeze",
@@ -11461,6 +11699,21 @@
       "textual criticism"
     ],
     "path": "variant-folio--a9f31e--p07"
+  },
+  {
+    "title": "帷幕问卷 · Veil Survey",
+    "summary": "等隐私比约束下对称 Warner 与不对称强迫应答通道的精确二项风险、裁剪偏差与不合规敏感性",
+    "category": "F",
+    "status": "已通过独立评审与复验",
+    "source": "veil-survey--a9e47c31--p03/project.json",
+    "source_sha256": "896ceaface74371fa18f3bf6003d3814a6c61c3a67e6728e014ec7b6bd4e6888",
+    "project_id": "20261201-a9e47c31-P03",
+    "version": "V3",
+    "review": "docs/review-p01.md",
+    "demo": "evidence/comparison.txt",
+    "run": "python3 veil.py case --ratio 2 --n 4 --p 1/2 --arm low-yes --counts",
+    "batch_id": "20261201-a9e47c31",
+    "path": "veil-survey--a9e47c31--p03"
   },
   {
     "title": "Vein Garden",

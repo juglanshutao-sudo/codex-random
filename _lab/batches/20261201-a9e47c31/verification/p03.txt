@@ -1,0 +1,17 @@
+p03 veil-survey--a9e47c31--p03
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_cli_diagnostics (test_veil.SurveyChecks.test_cli_diagnostics) ... ok
+test_conditioning_from_labelled_coin_outcomes (test_veil.SurveyChecks.test_conditioning_from_labelled_coin_outcomes) ... ok
+test_input_errors (test_veil.SurveyChecks.test_input_errors) ... ok
+test_probe (test_veil.SurveyChecks.test_probe) ... ok
+test_protocol_channels (test_veil.SurveyChecks.test_protocol_channels) ... ok
+test_sequence_oracle (test_veil.SurveyChecks.test_sequence_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK
+
+exit 0

@@ -1,0 +1,15 @@
+p04 lift-calendar--a9e47c31--p04
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_clock_invariants (test_disk.DiskTests.test_clock_invariants) ... ok
+test_domain (test_disk.DiskTests.test_domain) ... ok
+test_freeze (test_disk.DiskTests.test_freeze) ... ok
+test_ties_idle_and_direction (test_disk.DiskTests.test_ties_idle_and_direction) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+
+exit 0
