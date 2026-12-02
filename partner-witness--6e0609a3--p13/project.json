@@ -19,11 +19,12 @@
     "/root/review_systems"
   ],
   "run": "python3 partner_witness.py map examples/holes.json",
-  "demo": "examples/holes-atlas.json",
+  "demo": "evidence/v3-contested.txt",
   "evidence": [
     "evidence/oracle-v1.txt",
     "evidence/tests-v1.txt",
-    "evidence/v3-contested.txt"
+    "evidence/v3-contested.txt",
+    "examples/holes-atlas.json"
   ],
   "reviewed_commit": "39811e44dc954e7ccc48cf8281d9abb3eacd5d0b",
   "review": "docs/reviews/README.md"

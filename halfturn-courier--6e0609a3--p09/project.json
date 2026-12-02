@@ -18,13 +18,14 @@
   "independent_reviewers": [
     "/root/review_games"
   ],
-  "run": "打开 index.html，或解压 Halfturn-Courier.zip 后打开 HTML",
+  "run": "在源码目录运行 python3 -m http.server 3609 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:3609/。",
   "demo": "Halfturn-Courier.zip",
   "evidence": [
     "evidence/desktop.png",
     "evidence/mobile.png",
     "evidence/browser.txt",
-    "docs/v3.md"
+    "docs/v3.md",
+    "evidence/v3/desktop-review.png"
   ],
   "reviewed_commit": "ca503f3558e083d7efa8814e1bdf8ab0857bf148",
   "review": "docs/reviews/README.md"

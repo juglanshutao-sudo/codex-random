@@ -1,5 +1,6 @@
 """Verify this batch's project and evidence index from any working directory."""
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -28,10 +29,21 @@ def verify(records):
             relative = Path(target or "/")
             if relative.is_absolute() or ".." in relative.parts or not (path / relative).is_file():
                 issues.append(f"{path}: missing or invalid evidence path {target!r}")
+        if not re.fullmatch(r"V(?:[3-9]|[1-9][0-9]+)", row.get("version", "")):
+            issues.append(f"{path}: required iteration has not been reached")
+        for field in ("v1_commit", "reviewed_commit"):
+            if not re.fullmatch(r"[a-f0-9]{40}", row.get(field, "")):
+                issues.append(f"{path}: missing frozen revision {field}")
         research = row.get("exploratory", False)
         reviewers = row.get("independent_reviewers", [])
         if len(set(reviewers)) < (3 if research else 1) or row.get("owner") in reviewers:
             issues.append(f"{path}: insufficient independent reviewer identities")
+        for reviewer in reviewers:
+            identity = reviewer.removeprefix("/root/review_")
+            report = path / "docs" / "reviews" / (("game" if identity == "games" else identity) + "-final.md")
+            if (not report.is_file() or reviewer not in report.read_text() or
+                    row.get("reviewed_commit", "missing")[:7] not in report.read_text()):
+                issues.append(f"{path}: signed final review does not identify {reviewer} and its frozen code")
         if row.get("accepted") is not True:
             issues.append(f"{path}: outstanding acceptance")
         else:

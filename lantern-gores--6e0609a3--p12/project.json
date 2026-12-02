@@ -10,7 +10,7 @@
   "inputs_outputs": "几何参数 → 可打印等大样板、核尺与变形报告",
   "project_path": "lantern-gores--6e0609a3--p12",
   "title": "Lantern Gores · 球形纸灯笼裁片",
-  "version": "V3",
+  "version": "V4",
   "status": "研发与独立验收通过",
   "accepted": true,
   "exploratory": false,
@@ -19,11 +19,12 @@
     "/root/review_tools"
   ],
   "run": "python3 verify.py demo/300mm-a4",
-  "demo": "demo/300mm-a4/pattern.pdf",
+  "demo": "demo/360mm-letter/pattern.pdf",
   "evidence": [
     "evidence/v1-readback.json",
-    "evidence/printed-pages.png"
+    "evidence/printed-pages.png",
+    "evidence/v3-assembly.json"
   ],
-  "reviewed_commit": "66337482e5235967aac40223a5a8a25376ec8487",
+  "reviewed_commit": "c168c9187e699857920f0f90596d25e5c76ff522",
   "review": "docs/reviews/README.md"
 }

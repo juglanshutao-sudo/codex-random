@@ -19,9 +19,10 @@
     "/root/review_systems"
   ],
   "run": "python3 kerf.py verify demo/cabinet.json demo/cabinet.plan.json",
-  "demo": "demo/cabinet.pdf",
+  "demo": "demo/nestbox.cards.pdf",
   "evidence": [
-    "evidence/v0.txt"
+    "evidence/v0.txt",
+    "evidence/v3-tests.txt"
   ],
   "reviewed_commit": "d8cc785b2ab10f4cdb20195d8bda20c51dcd0382",
   "review": "docs/reviews/README.md"
