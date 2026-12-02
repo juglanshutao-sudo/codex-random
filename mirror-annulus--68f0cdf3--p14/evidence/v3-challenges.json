@@ -1,0 +1,68 @@
+[
+  {
+    "case": "test_empty_or_unknown_threshold",
+    "returncode": 2,
+    "message": "复核：误差阈值须在 0–255，最低可见比例须在 0–1"
+  },
+  {
+    "case": "test_empty_or_unknown_threshold",
+    "returncode": 2,
+    "message": "复核：误差阈值须在 0–255，最低可见比例须在 0–1"
+  },
+  {
+    "case": "test_empty_or_unknown_threshold",
+    "returncode": 2,
+    "message": "复核：误差阈值须在 0–255，最低可见比例须在 0–1"
+  },
+  {
+    "case": "test_good_legacy_and_strict_coverage",
+    "returncode": 0,
+    "visible_fraction": 1.0,
+    "visible_rgb_mean_absolute_error_0_255": 1.4739710789766407,
+    "worst_visible_tile_mae_0_255": 4.005945745076173,
+    "pdf_identity": "legacy_unrecorded"
+  },
+  {
+    "case": "test_good_legacy_and_strict_coverage",
+    "returncode": 2,
+    "message": "复核：可见比例 97.768%，须有可见像素且达到 100.000%"
+  },
+  {
+    "case": "test_hidden_ruler",
+    "returncode": 2,
+    "message": "复核：PDF 栅格校准标记不清晰：定位圈 47.4%，校准尺 0.0%"
+  },
+  {
+    "case": "test_matching_file_hash_but_blank_ink",
+    "returncode": 2,
+    "message": "复核：PDF 镜中全图平均色差 175.954 超出阈值 12 / 255"
+  },
+  {
+    "case": "test_registration_mismatch",
+    "returncode": 2,
+    "message": "复核：PDF 定位圈尺寸或位置偏差超过 0.10 mm"
+  },
+  {
+    "case": "test_replaced_white_pdf",
+    "returncode": 2,
+    "message": "复核：PDF 与生成报告登记的 SHA-256 不符"
+  },
+  {
+    "case": "test_replaced_white_pdf",
+    "returncode": 2,
+    "message": "复核：PDF 缺少可测量的定位圈矢量标记"
+  },
+  {
+    "case": "test_small_patch_fails_local_limit",
+    "returncode": 2,
+    "message": "复核：PDF 镜中局部平均色差 108.608 超出阈值 45 / 255"
+  },
+  {
+    "case": "test_small_patch_fails_local_limit",
+    "returncode": 0,
+    "visible_fraction": 1.0,
+    "visible_rgb_mean_absolute_error_0_255": 4.267319438752611,
+    "worst_visible_tile_mae_0_255": 108.60794278185585,
+    "pdf_identity": "matched"
+  }
+]
