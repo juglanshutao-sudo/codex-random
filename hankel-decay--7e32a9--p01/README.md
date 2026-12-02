@@ -14,6 +14,8 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python decay.py --out reproduce
 
 Inspect `summary.json` for the prespecified contrast, `cells.csv` for all factor combinations, and `trials.jsonl` for seed, paired predictions, and truth. Exit code zero means the experiment ran. The hypothesis judgment is the `primary.supported` field. Last-bit floating point values can vary across BLAS builds.
 
+Use a new output directory for each run. Any occupied output name, including a directory or dangling symbolic link, causes the run to fail without overwriting it. Files are staged on the destination filesystem, then published with exclusive hard links. On an ordinary publishing failure the run removes the links it made. Read `summary.json` as the completion marker because it is installed last. Forced termination or power loss can leave staging files or an incomplete directory; rerun in a new directory in that case. The output filesystem must support hard links.
+
 ## Question and results
 
 The experiment uses a 25 percentage-point advantage over Hann FFT as its primary threshold. In the 64 trials in the primary contrast, both sorted frequency estimates came within 2 Hz of their targets in 64 pencil trials, 0 Hann trials and 6 rectangular FFT trials. The result supports the claim on this synthetic grid. Across all 768 trials the corresponding counts were 639, 202 and 364. The metric tests absolute frequency accuracy without a separate minimum estimate separation. [Protocol](protocol.md) · [Aggregate output](evidence/summary.json) · [Cell table](evidence/cells.csv)
@@ -28,7 +30,26 @@ Each included trial contributes two errors, paired by sorted frequency with the 
 | Both frequencies within 2 Hz | 639 / 1278 | 1.743 | 1.407 |
 | Primary contrast | 64 / 128 | 0.5041 | 0.5043 |
 
-Nine trials had fewer than two positive-angle poles and are excluded from both damping estimates. The fitted method returned rates for all 759 eligible trials without fallback. It met the V3 threshold with a 61.3% pooled MAE reduction and 19.2% reduction in the subset meeting the frequency tolerance. The largest signed error by absolute value went from +1240.47 to +73.00 s⁻¹ pooled, and from +25.97 to +20.26 s⁻¹ in that subset. The imposed 0–80 s⁻¹ bound directly limits the pooled worst error. A post hoc check that clips the original pencil rates to the same bounds yields pooled MAE of 4.728 s⁻¹ and conditional MAE of 1.743 s⁻¹. All three comparisons use the same eligible trials. [Per-trial evidence](evidence/trials.jsonl)
+Nine trials had fewer than two positive-angle poles and are excluded from both damping estimates. The fitted method returned rates for all 759 eligible trials without fallback. It met the V3 threshold with a 61.3% pooled MAE reduction and 19.2% reduction in the subset meeting the frequency tolerance. The largest signed error by absolute value went from +1240.47 to +73.00 s⁻¹ pooled, and from +25.97 to +20.26 s⁻¹ in that subset. The imposed 0–80 s⁻¹ bound directly limits the pooled worst error. [Per-trial evidence](evidence/trials.jsonl)
+
+### Compare against simple clipping
+
+```sh
+OPENBLAS_NUM_THREADS=1 python decay.py --out compare-original --compare-damping
+OPENBLAS_NUM_THREADS=1 python decay.py --out compare-fresh --base-seed 672101 --compare-damping
+```
+
+The opt-in `damping-comparison.json` compares raw pencil rates, the same rates clipped to the fit’s [0, 80] s⁻¹ bounds, and waveform refitting at fixed pencil frequencies. All three use the same trials within each group. The comparison counts a fit fallback at the raw rates, matching the main pipeline. It includes per-trial wins and losses relative to clipping, judged by the mean of the two mode errors within each trial. Errors within 10⁻⁹ s⁻¹ are ties.
+
+| Seeds | Trial group | Trials | Raw MAE | Clipped MAE | Refit MAE | Refit gain over clipping |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 418357–418388 | All with two pencil modes | 759 | 9.921589 | 4.727948 | 3.842741 | 0.885207 |
+| 418357–418388 | Both frequencies within 2 Hz | 639 | 1.742714 | 1.742714 | 1.407308 | 0.335407 |
+| 672101–672132 | All with two pencil modes | 748 | 7.986748 | 4.656772 | 3.957119 | 0.699653 |
+| 672101–672132 | Both frequencies within 2 Hz | 649 | 2.168220 | 2.154663 | 1.872425 | 0.282238 |
+
+All errors and gains are in s⁻¹. The fresh-seed refit improved on clipping in 465 of the 748 eligible trials, tied in 2 and lost in 281. One trial fell back to the raw estimates. The average gains show an additional benefit after accounting for the bounds on this same synthetic grid. The grid still assumes equal initial amplitudes, exactly two modes, and fixed-norm noise at the specified SNR.
+
 
 The V0 noiseless check recovered tones at 177 and 184 Hz with decay rates of 7 and 11 s⁻¹ to better than 0.001 in each unit. Its calculation and the FFT frequency check are in `test_decay.py`. V1 introduces the paired parameter sweep, bounded frequency criterion, alternative FFT window, machine-readable raw trials, and explicit failure accounting.
 
