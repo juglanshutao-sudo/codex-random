@@ -1,0 +1,11 @@
+{
+  "title": "分耳织谱 · Ear Loom",
+  "category": "A",
+  "core_mechanism": "两条音高线逐拍路由至左右耳，切换监听并把逐耳听感连同条件保存",
+  "project_id": "20261202-2c70a828-P12",
+  "batch_id": "20261202-2c70a828",
+  "version": "V1",
+  "status": "V1 frozen for independent review",
+  "run": "python -m http.server 8012 --bind 127.0.0.1",
+  "demo": "demo/crossing.json"
+}
