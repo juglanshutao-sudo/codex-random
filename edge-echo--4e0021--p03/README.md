@@ -59,3 +59,7 @@ The code, generated fixtures and figures are released under the [MIT license](LI
 ### V2 独立审查修正
 
 将端点下界向下截取到 0.48679，保留严格的不等式。绘图命令在输出前逐条核对两种延拓的 32 个不同采样点，并拒绝缺行、重行及非有限值，避免把空数据绘成有效示例。数值面板及假设判定未改变。
+
+### V3 · 延拓多长才合适
+
+`python edge_echo.py inspect --length 32 --order 4 --cutoff .06 --pad-length 31` 可单独改变延拓长度。Gustafsson 方法不使用此参数。运行 `python padding_sweep.py` 可重算 810 组配对比较。相同输入和长历史参考下，奇反射把默认延拓加到观测长度减一，在 270 例中改善 119 例、恶化 151 例。偶反射改善 157 例、恶化 113 例（差异阈值为 10⁻¹²）。增加延拓长度没有一致地减少端点误差。此敏感性分析独立于原有三项假设。[逐例数据](evidence/padding.csv)

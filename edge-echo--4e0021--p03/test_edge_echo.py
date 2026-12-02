@@ -36,6 +36,17 @@ class EdgeTests(unittest.TestCase):
                 draw(root, root/"figure.png")
             self.assertFalse((root/"figure.png").exists())
 
+    def test_explicit_pad_length_and_unaffected_gustafsson(self):
+        case = Case(32, .25, 4, .06)
+        nominal = Experiment(case)
+        expanded = Experiment(case, pad_length=31)
+        b, a = signal.butter(case.order, case.cutoff)
+        np.testing.assert_array_equal(expanded.estimates["odd"],
+                                      signal.filtfilt(b, a, nominal.crop, padtype="odd", padlen=31))
+        np.testing.assert_array_equal(expanded.estimates["gust"], nominal.estimates["gust"])
+        with self.assertRaises(ValueError):
+            Experiment(case, pad_length=32)
+
     def test_indistinguishable_histories(self):
         exp = Experiment(Case(35, 0.6, 4, 0.06))
         for kind in HISTORIES:

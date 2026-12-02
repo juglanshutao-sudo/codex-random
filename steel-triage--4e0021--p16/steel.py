@@ -192,6 +192,11 @@ def predict(model, values):
     x = np.asarray(values,dtype=float)
     if x.shape != (27,) or not np.isfinite(x).all():
         raise ValueError("expected 27 finite numbers")
+    for lower, upper in (("X_Minimum", "X_Maximum"), ("Y_Minimum", "Y_Maximum"),
+                         ("Minimum_of_Luminosity", "Maximum_of_Luminosity")):
+        lo, hi = x[FEATURES.index(lower)], x[FEATURES.index(upper)]
+        if lo > hi:
+            raise ValueError(f"{lower} ({lo:g}) exceeds {upper} ({hi:g}); correct the measurements")
     with np.errstate(over="ignore",invalid="ignore"):
         z=(x-model["mean"])/model["scale"]
     if np.any(np.abs(z) > 1e10):
@@ -293,7 +298,11 @@ def review(db, ident, expected, label, note):
     return dict(case_id=ident,revision=expected+1,label=label)
 
 
-def export_queue(db,out):
+def export_queue(db, out, action=None, max_confidence=1.0):
+    if not 0 <= max_confidence <= 1:
+        raise ValueError("max-confidence must be between 0 and 1")
+    if action not in (None, "defer", "suggest"):
+        raise ValueError("action must be defer or suggest")
     out=Path(out)
     if out.exists():
         raise ValueError("export destination already exists")
@@ -304,6 +313,10 @@ def export_queue(db,out):
         count=0
         for r in conn.execute("select c.*,r.label,r.note from cases c left join reviews r on c.id=r.id and c.revision=r.revision order by c.id"):
             p=json.loads(r["prediction"])
+            if action is not None and p["action"] != action:
+                continue
+            if p["ranking"][0][1] > max_confidence:
+                continue
             w.writerow([r["id"],r["revision"],p["action"],*p["ranking"][0],p["ranking"][1][0],",".join(p["reasons"]),",".join(p["outside_training_range"]),r["label"],r["note"],r["model_id"]])
             count+=1
     return dict(exported=count,path=str(out))
@@ -323,6 +336,8 @@ def main(argv=None):
     p.add_argument("--label",choices=LABELS,required=True);p.add_argument("--note",default="")
     p=subs.add_parser("export",help="export current queue summary to a new CSV")
     p.add_argument("db",type=Path);p.add_argument("out",type=Path)
+    p.add_argument("--action", dest="filter_action", choices=["defer", "suggest"], help="only rows with this scoring action")
+    p.add_argument("--max-confidence", type=float, default=1.0, help="maximum top probability, inclusive")
     a=parser.parse_args(argv)
     try:
         if a.action=="train":
@@ -335,7 +350,7 @@ def main(argv=None):
         elif a.action=="review":
             result=review(a.db,a.case_id,a.revision,a.label,a.note)
         else:
-            result=export_queue(a.db,a.out)
+            result=export_queue(a.db,a.out,a.filter_action,a.max_confidence)
         print(json.dumps(result,indent=2,ensure_ascii=False))
     except (ValueError, OSError, sqlite3.Error, csv.Error, BadZipFile) as exc:
         parser.exit(2,f"steel: {exc}\n")

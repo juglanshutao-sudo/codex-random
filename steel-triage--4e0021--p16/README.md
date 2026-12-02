@@ -64,3 +64,25 @@ python steel.py export my-queue.sqlite my-review.csv
 - V1 提供四路切分、纯 JSON 可检验模型、校准与拒判、逐行解释、持久化修订和独立进程演示。[分割清单](evidence/benchmark/splits.csv) · [评估](evidence/benchmark/evaluation.json) · [逐行预测](evidence/benchmark/test_predictions.csv) · [演示](evidence/demo-log.json) · [完整样例解释](evidence/case.json) · [复核导出](evidence/review.csv)
 - 可深入评估的差距：整体准确率约束可能掩盖某些标签在接受样本中的低精确率。应将按类覆盖率和样本量与整体政策按独立样本比较。
 - 原始数据、派生物、作者与许可证说明见 [数据来源与署名](data/ATTRIBUTION.md)。
+
+### V2 · 输入纠错和队列筛选
+
+独立复核发现，即使 X 的起止坐标颠倒，旧版仍可能给出高置信度建议。检查全部 1,941 条原始记录后确认，X、Y 和亮度的最小值均未超过相应最大值，亮度有一条相等记录。新版在评分前检查三对值，允许相等。输入有错误时，诊断会列出 CSV 行号、case_id、字段和值，整批回滚。按原始测量记录核对数值、修正 CSV 后，重新运行 ingest。程序不会猜测哪个字段有误。
+
+```bash
+python steel.py export my-queue.sqlite deferred.csv --action defer --max-confidence 0.95
+```
+
+该示例使用随附的 12 条记录，导出六条同时满足拒判状态及最高概率不超过 0.95 的记录。省略筛选条件可导出整个队列。X、Y、亮度三次反例均触发行级错误，前面的有效记录也没有被写入。[V2 回归记录](evidence/v2-gate.json) · [独立复核](reviews/independent.md) · [集成复核](reviews/integration.md)
+
+### V3 · 哪些类别承担了拒判和误判
+
+运行 `python policy_audit.py` 可从固定的 389 行测试预测重算结果。脚本校验 V1 文件 SHA-256，不会训练或搜索新阈值。结果同时按真实标签和预测标签分组。按真实标签分组时，覆盖率表示该类观测有多大比例得到建议；按预测标签分组时，接受样本的正确率表示该建议标签的精确率。
+
+| 测试观测 | 有建议 / 该类观测 | 覆盖率，逐组 95% Wilson 区间 |
+|---|---:|---:|
+| 真实 K_Scatch | 72 / 78 | 92.3%（84.2%–96.4%） |
+| 真实 Bumps | 34 / 81 | 42.0%（31.8%–52.8%） |
+| 真实 Dirtiness | 1 / 11 | 9.1%（1.6%–37.7%） |
+
+34 项错误建议中，22 项预测为 Other_Faults；该标签的 75 项建议中仅 53 项正确，精确率为 70.7%（95% 区间 59.6%–79.8%）。对于预测为 Dirtiness 的项目，唯一获接受的建议有误；以一条记录估计该标签精确率时，区间为 0%–79.3%。这些样本量说明，整体接受正确率 84.7% 不能代表每类表现。全部 14 个分组的分母、错误数、覆盖率和区间见[完整分组结果](evidence/v3-subgroups.json)。区间按行独立、固定策略作近似，不作多重比较调整。真实分组可能包含同一钢卷的相关观测，源数据没有钢卷 ID。

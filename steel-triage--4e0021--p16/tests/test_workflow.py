@@ -68,3 +68,31 @@ class Workflow(unittest.TestCase):
             m=dict(self.model);m["temperature"]=99
             p.write_text(json.dumps(m))
             self.assertRaises(ValueError, steel.load_model,p)
+
+    def test_physical_bounds_and_filtered_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with (self.out/"example.csv").open() as f:
+                rows = list(csv.DictReader(f))
+            db = folder/"queue.sqlite"
+            steel.ingest(db,self.model,self.out/"example.csv")
+            for low, high in [("X_Minimum","X_Maximum"),("Y_Minimum","Y_Maximum"),("Minimum_of_Luminosity","Maximum_of_Luminosity")]:
+                good = dict(rows[0],case_id="must-roll-back")
+                bad = dict(rows[1],case_id="reversed")
+                bad[low],bad[high] = bad[high],bad[low]
+                path = folder/"reversed.csv"
+                with path.open("w",newline="") as f:
+                    w = csv.DictWriter(f,fieldnames=list(bad))
+                    w.writeheader()
+                    w.writerows([good,bad])
+                with self.assertRaisesRegex(ValueError, f"{low}.*{high}"):
+                    steel.ingest(db,self.model,path)
+                with self.assertRaisesRegex(ValueError,"unknown case"):
+                    steel.detail(db,"must-roll-back")
+            out = folder/"filtered.csv"
+            steel.export_queue(db,out,action="defer",max_confidence=.95)
+            with out.open() as f:
+                subset = list(csv.DictReader(f))
+            self.assertTrue(subset)
+            self.assertTrue(all(r["action"] == "defer" and float(r["top_probability"]) <= .95 for r in subset))
+            self.assertLess(len(subset),len(rows))

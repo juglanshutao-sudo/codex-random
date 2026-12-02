@@ -69,7 +69,10 @@ def history(case, kind, guard, crop):
 
 
 class Experiment:
-    def __init__(self, case):
+    def __init__(self, case, pad_length=None):
+        self.pad_length = 3*(case.order+1) if pad_length is None else pad_length
+        if not isinstance(self.pad_length, int) or not 0 <= self.pad_length < case.length:
+            raise ValueError("pad length must be an integer from 0 to length minus 1")
         self.case = case
         self.t = np.arange(case.length)
         self.crop = harmonic(self.t, case.phase)
@@ -80,7 +83,7 @@ class Experiment:
         self.estimates = {}
         for method in METHODS:
             options = (dict(method="gust", irlen=None) if method == "gust" else
-                       dict(method="pad", padtype=method, padlen=3*(case.order+1)))
+                       dict(method="pad", padtype=method, padlen=self.pad_length))
             self.estimates[method] = signal.filtfilt(b, a, self.crop, **options)
 
     def reference(self, kind):
@@ -217,6 +220,7 @@ def main():
         sub.add_argument("--length", type=int, default=32)
         sub.add_argument("--order", type=int, choices=[2, 4], default=4)
         sub.add_argument("--cutoff", type=float, default=0.06, help="fraction of Nyquist (default 0.06)")
+        sub.add_argument("--pad-length", type=int, help="extension samples on each side; Gustafsson is independent of padding")
         sub.add_argument("--phase", type=float, default=0, help="starting phase in cycles [0,1)")
         sub.add_argument("--csv", type=Path, help="save all sample rows to a new CSV file")
         if name == "inspect":
@@ -227,7 +231,7 @@ def main():
             result = study(args.out)
         else:
             case = Case(args.length, args.phase, args.order, args.cutoff)
-            exp = Experiment(case)
+            exp = Experiment(case, args.pad_length)
             if args.cmd == "inspect":
                 ref, delta, oracle = exp.reference(args.history)
                 result = {"history": args.history, "context_delta": delta, "oracle_delta": oracle,
@@ -242,6 +246,7 @@ def main():
                 result = {"index": i, "upper": float(upper[i]), "lower": float(lower[i]),
                           "half_gap": float(rows[i][-1]),
                           "shared_crop_estimates": {m: float(y[i]) for m,y in exp.estimates.items()}}
+            result["pad_length"] = exp.pad_length
             result["case"] = dict(zip(KEY,case.key()))
             result["context_lengths_each_side"] = [exp.guard, 2*exp.guard]
             if args.csv:
