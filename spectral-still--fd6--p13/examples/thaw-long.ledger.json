@@ -1,0 +1,91 @@
+{
+  "format": "spectral-still/ledger-1",
+  "title": "The Thaw Index",
+  "sample_rate": 22050,
+  "source_channels": 1,
+  "source_bits": 16,
+  "source_frames": 110250,
+  "source_duration_s": 5.0,
+  "fft_size": 2048,
+  "hop": 512,
+  "source_sha256": "2ed89651dc288dc16809f9fad19177029796281b63f346e3af38e154e8c88659",
+  "score_sha256": "4837b5cb3b9f1a6280a8c5d817b71c95b8d81821bd675f0adebba54728c8972c",
+  "output_sha256": "4df055694a8c1b31180af224adc0915889088873f7c98bb4e3ab87518f0cb66e",
+  "output_frames": 280035,
+  "pre_gain_peak": 0.4127795353057821,
+  "output_gain": 1.0,
+  "gestures": [
+    {
+      "id": "lift-the-hammer",
+      "type": "glide",
+      "out_start": 0,
+      "out_end": 5072,
+      "source_from_frame": 0.0,
+      "source_to_frame": 4189.5
+    },
+    {
+      "id": "after-the-hammer",
+      "type": "hold",
+      "out_start": 5072,
+      "out_end": 24255,
+      "source_from_frame": 4189.5,
+      "source_to_frame": 4189.5
+    },
+    {
+      "id": "draw-the-first-wire",
+      "type": "glide",
+      "out_start": 24255,
+      "out_end": 55125,
+      "source_from_frame": 4189.5,
+      "source_to_frame": 27342.0
+    },
+    {
+      "id": "two-wires",
+      "type": "hold",
+      "out_start": 55125,
+      "out_end": 77175,
+      "source_from_frame": 27342.0,
+      "source_to_frame": 27342.0
+    },
+    {
+      "id": "open-the-chord",
+      "type": "glide",
+      "out_start": 77175,
+      "out_end": 133403,
+      "source_from_frame": 27342.0,
+      "source_to_frame": 80129.7
+    },
+    {
+      "id": "the-rough-edge",
+      "type": "hold",
+      "out_start": 133403,
+      "out_end": 181472,
+      "source_from_frame": 80129.7,
+      "source_to_frame": 80129.7
+    },
+    {
+      "id": "turn-back",
+      "type": "glide",
+      "out_start": 181472,
+      "out_end": 212783,
+      "source_from_frame": 80129.7,
+      "source_to_frame": 57991.5
+    },
+    {
+      "id": "suspended",
+      "type": "hold",
+      "out_start": 212783,
+      "out_end": 250268,
+      "source_from_frame": 57991.5,
+      "source_to_frame": 57991.5
+    },
+    {
+      "id": "release",
+      "type": "glide",
+      "out_start": 250268,
+      "out_end": 280035,
+      "source_from_frame": 57991.5,
+      "source_to_frame": 109809.0
+    }
+  ]
+}

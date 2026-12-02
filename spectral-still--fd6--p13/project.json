@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-fd6c785e3e-P13",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Spectral Still",
+  "category": "creative_tool",
+  "core_mechanism": "Render authored hold and glide paths through the magnitude and instantaneous frequency of overlapping source spectra.",
+  "keywords": ["phase vocoder", "spectral freeze", "sound composition", "PCM WAV", "gesture score"],
+  "version": "1.0.0",
+  "run": "python spectral_still.py --help",
+  "demo": "python spectral_still.py render examples/plate.wav examples/thaw.json my-thaw.wav",
+  "status": "in_review"
+}
