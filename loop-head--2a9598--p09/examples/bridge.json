@@ -1,0 +1,5 @@
+{
+  "title":"对称桥接与双定水头",
+  "nodes":[{"id":"S","head":60},{"id":"L","demand":0},{"id":"U","demand":0},{"id":"K","head":52}],
+  "edges":[{"id":"SL","from":"S","to":"L","r":1},{"id":"UL","from":"U","to":"L","r":1},{"id":"UK","from":"U","to":"K","r":1},{"id":"KL","from":"K","to":"L","r":1},{"id":"SU","from":"S","to":"U","r":1}]
+}
