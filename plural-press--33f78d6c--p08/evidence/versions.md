@@ -10,7 +10,7 @@
 
 在 Debian 13、Python 3.12.14 与 GNU gettext-tools 0.23.1 上执行 11 组单测、17 组端到端差分。另对 Git v2.49.0 整份德语 PO 运行两种工具。V1 读出 5,836 条，选择 2,281 条，扫描 2,335 段非空译文；58 个含 `PRI` 宏的条目产生 142 个原文/译文不支持报告。GNU 验证全库退出 0。本轮保留差异基线供独立审查；其余包含合法 `$` 重排的译文没有触发参数差异。此结论只限该版本和这组样本。[整库结果](corpus-v1.json) · [差分](differential.txt)
 
-在本目录复现整库检查（需要 `curl`、GNU gettext 及网络）。第一个运行命令的预期退出码为 1，第二个为 0。对报告的 `files[0].diagnostics` 按 `msgid` 去重可复核 58 个条目。
+在本目录复现整库检查（需要 `curl`、GNU gettext 及网络）。以 V1 提交 `dc7f2869fa7c8e3bf46cba581ad5dde088ebc0d7` 执行时，本工具退出 1，GNU 退出 0。当前代码执行时两者均退出 0。
 
 ```sh
 curl -fL https://raw.githubusercontent.com/git/git/v2.49.0/po/de.po -o /tmp/git-v2.49.0-de.po
@@ -19,4 +19,24 @@ python3 -B plural_press.py --json /tmp/git-v2.49.0-de.po > /tmp/git-v2.49.0-de.r
 msgfmt --check-format -o /dev/null /tmp/git-v2.49.0-de.po
 ```
 
-独立审查尚待执行。V1 后优先根据真实目录的宏差异及独立反例确定深化目标。
+## V2 · 修复 GNU 兼容性
+
+独立工作流评审 `/root/systems_review` 复现 V1 单测与差分，指出 S08-1（真实目录合法宏失败）及 S08-2（说明低估 GNU 单例槽可以省略的参数）。S08-1 的最小样例为 `%<PRIuMAX>`；相同原译应通过，译文改为 `%<PRIdMAX>` 应被拒绝。S08-2 的反例将 `One job for %s` 译为 `Ein Auftrag`，GNU 与 V1 默认均通过。
+
+P08 扩展格式解析器，在同一语法中识别位置、标志、常量或星号宽度/精度和 84 个 `PRI` 宏，保存可移植有符号性、位宽与类型族。以 GNU 验证 `MAX` 与 `j` 的等价关系以及 `PTR` 与 `size_t` 的差异。将同一 Git 文件重新运行，142 个不支持报告降为 0；人工改变宏有符号性时仍有诊断。新加的 10 个 GNU 差分案例覆盖保留、重排、无效长度、星号、符号、宽度及类型族变化，27 个案例均与 GNU 的退出码一致。更新单例规则的说明；默认校验保留 GNU 的省略行为。[V2 差分](differential-v2.txt) · [V2 实现指纹](v2.sha256)
+
+## V3 · 单数译文内容校对
+
+同一 `msgid` 可在多个 `msgctxt` 下分别维护。新增 `--keep-singular-arguments`，使译者能要求单例槽保留单数原文占用的位置并回溯到实际原文行。在评审的“遗漏姓名”样例中，默认与 GNU 均通过；开启内容校对只报告丢失姓名的上下文。补回姓名后通过。若两种原文对同一位置约定冲突，另报 `source-contract` 供维护者核对。针对反转的单例索引、共享相同原文的上下文、类型冲突、非单例规则、原文矛盾和跨行宏做了 6 组回归测试。[V3 单测](tests-v3.txt)
+
+全库实验同时验证合法和改坏的 Git 德语目录：实际 `msgfmt --check-format` 编译 MO，Python `GNUTranslations` 重开并查读单数与复数。只改变原库的一处宏，GNU 和本工具均返回 1 并指出相同的行与参数号。另生成 `14 种整数宽度族 × 6 种转换 × 32 组上下文` 的 2,688 个条目，每条使用编号宽度、精度、字面百分号及重排。每 19 个条目改变一个宏的有符号性，两个校验器都发现 141 个故障，逐条核对本工具的上下文和原译位置。[原始结果](experiment-v3.json)
+
+下载上一节的 Git PO 并安装可执行 `msgfmt` 后运行：
+
+```sh
+python3 -B tests/catalog_experiment.py --git-catalog /tmp/git-v2.49.0-de.po
+```
+
+也可用 `--msgfmt <路径>` 指定 GNU 的可执行文件。脚本以 SHA-256 核验外部输入，逐步断言预期状态，最终输出 JSON。没有外部目录时，省略 `--git-catalog` 可复现宏矩阵与内容校对实验。
+
+范围边界：单例证明目前限于手册所列两类双形表达式及反向写法。GNU 语言规则分布、`range:`、C23 扩展、目录流式处理和语言判断均在已验证范围外。V2/V3 的作者复测证据已保存；独立复验由批次评审另行记录。

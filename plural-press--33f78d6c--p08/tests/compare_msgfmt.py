@@ -33,6 +33,16 @@ def main():
         ('fuzzy skip', po('%s', '%d', 'fuzzy, c-format'), 0),
         ('malformed target', po('%d', 'done %'), 1),
         ('empty translation', po('%s', ''), 0),
+        ('PRI max equals uintmax', po('%<PRIuMAX>', '%ju'), 0),
+        ('PRI signed decimal synonyms', po('%<PRIdFAST8>', '%<PRIiFAST8>'), 0),
+        ('PRI signedness changed', po('%<PRIuMAX>', '%<PRIdMAX>'), 1),
+        ('PRI constant field width and reordering', po('%s %08<PRIx32>', '%2$#10<PRIu32> %1$s'), 0),
+        ('PRI reordered star width and precision', po('%s %*.*<PRIuLEAST64>', '%4$*2$.*3$<PRIxLEAST64> %1$s'), 0),
+        ('PRI word length changed', po('%<PRIu32>', '%<PRIu64>'), 1),
+        ('PRI family changed', po('%<PRIuFAST16>', '%<PRIuLEAST16>'), 1),
+        ('PRI pointer family not size_t', po('%<PRIuPTR>', '%zu'), 1),
+        ('PRI invalid width', po('%<PRIu32>', '%<PRIu128>'), 1),
+        ('PRI spurious length modifier', po('%<PRIu32>', '%l<PRIu32>'), 1),
         ('review fixture', (ROOT/'examples/review.po').read_bytes(), 1),
     ]
     print(version)

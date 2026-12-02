@@ -1,5 +1,7 @@
 # 纸桥工房 · Bridgecut Studio
 
+[下载离线体验包](offline.zip)。解压后在该目录运行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器访问 `http://127.0.0.1:8000`。
+
 把一张深色图案做成可整张提起的单色纸刻模板。工作台标出会掉落的纸片，让你比较搭桥前后的印样，最后导出原尺寸的封闭切割轮廓。
 
 [打开工作台](index.html) · [桌面截图](evidence/v3/desktop.png) · [手机截图](evidence/v3/mobile.png) · [手机局部精修](evidence/v3/mobile-detail.png) · [成品印样](evidence/v3/print.png)

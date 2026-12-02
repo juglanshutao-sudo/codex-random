@@ -20,7 +20,8 @@ DIRECTIVE = re.compile(
     r"%(?:(?P<pos>[1-9][0-9]*)\$)?(?P<flags>[-+#0 'I]*)"
     r"(?P<width>\*(?:(?P<wpos>[1-9][0-9]*)\$)?|[1-9][0-9]*)?"
     r"(?:\.(?P<precision>\*(?:(?P<ppos>[1-9][0-9]*)\$)?|[0-9]*))?"
-    r"(?P<length>hh|ll|[hljztL])?(?P<conversion>[diouxXfFeEgGaAcspn])"
+    r"(?:(?P<length>hh|ll|[hljztL])?(?P<conversion>[diouxXfFeEgGaAcspn])"
+    r"|<PRI(?P<macro_conversion>[diouxX])(?P<macro_size>(?:FAST|LEAST)?(?:8|16|32|64)|MAX|PTR)>)"
 )
 
 
@@ -54,7 +55,13 @@ def signature(value):
         if not match:
             raise FormatError(offset, f'invalid or unsupported directive near {value[offset:offset + 16]!r}')
         conv = match['conversion']
-        kind = argument_kind(match['length'] or '', conv, offset)
+        if match['macro_size']:
+            # Keep ABI-dependent widths symbolic. Only MAX is portably the j length.
+            conv = match['macro_conversion']
+            size = 'intmax' if match['macro_size'] == 'MAX' else 'PRI' + match['macro_size']
+            kind = ('signed ' if conv in 'di' else 'unsigned ') + size
+        else:
+            kind = argument_kind(match['length'] or '', conv, offset)
         if conv == 'n' and (match['flags'] or match['width'] or match['precision'] is not None):
             raise FormatError(offset, 'flags, width and precision are unsupported on %n')
         uses = []

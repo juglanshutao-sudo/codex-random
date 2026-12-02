@@ -42,7 +42,7 @@ def plural_header(entries):
     return None, None
 
 
-def lint(text, include_fuzzy=False):
+def lint(text, include_fuzzy=False, keep_singular_arguments=False):
     entries, obsolete = read_catalog(text)
     nplurals, one = plural_header(entries)
     stats = Counter(entries=0, checked=0, translations=0, empty=0, fuzzy=0, unflagged=0, obsolete=obsolete)
@@ -85,17 +85,37 @@ def lint(text, include_fuzzy=False):
             stats['translations'] += 1
             actual = parse(key)
             expected = sources[base]
-            origin = base
             if actual is None or expected is None:
                 continue
-            # A form that only ever describes one item can spell the quantity out.
-            # Keep type and surplus-argument checks active for that form.
-            allow_omission = plural and one is not None and key == f'msgstr[{one}]'
+            # GNU's relaxed check allows *any* omitted slot, including a name.
+            singleton = plural and one is not None and key == f'msgstr[{one}]'
+            editorial = singleton and keep_singular_arguments
+            singular = sources['msgid'] or {}
+            if editorial:
+                for i, arg in singular.items():
+                    runtime = expected.get(i)
+                    if runtime and runtime.kind == arg.kind:
+                        continue
+                    runtime_kind = runtime.kind if runtime else None
+                    report('source-contract', 'msgid', fields['msgid'].locate(arg.offset),
+                           f'argument {i} in singular source ({arg.kind}) conflicts with ' +
+                           f'plural source ({runtime_kind or "no argument"})',
+                           argument=i, actual=arg.kind, expected=runtime_kind,
+                           source_field=base, source_line=(fields[base].locate(runtime.offset)
+                                                          if runtime else fields[base].line))
             for i in sorted(expected.keys() | actual.keys()):
                 want, got = expected.get(i), actual.get(i)
-                if (want and got and want.kind == got.kind) or (allow_omission and got is None):
+                if want and got and want.kind == got.kind:
                     continue
-                code = 'type' if want and got else 'missing' if want else 'extra'
+                origin = base
+                if singleton and got is None:
+                    if not editorial or i not in singular or singular[i].kind != want.kind:
+                        continue
+                    origin = 'msgid'
+                    want = singular[i]
+                    code = 'singular-missing'
+                else:
+                    code = 'type' if want and got else 'missing' if want else 'extra'
                 location = fields[key].locate(got.offset) if got else fields[key].line
                 source_line = fields[origin].locate(want.offset) if want else fields[origin].line
                 desired = f'{want.kind} ({want.token})' if want else 'no argument'
@@ -111,6 +131,8 @@ def main(argv=None):
     parser.add_argument('files', metavar='FILE', nargs='+', help='UTF-8 .po file, or - for stdin')
     parser.add_argument('--json', action='store_true', help='emit a single machine-readable report')
     parser.add_argument('--include-fuzzy', action='store_true', help='also check flagged fuzzy translations')
+    parser.add_argument('--keep-singular-arguments', action='store_true',
+                        help='also require arguments used in msgid in a proven one-item translation')
     args = parser.parse_args(argv)
     if args.files.count('-') > 1:
         parser.error('stdin may only be specified once')
@@ -119,7 +141,7 @@ def main(argv=None):
     for name in args.files:
         try:
             raw = sys.stdin.buffer.read() if name == '-' else Path(name).read_bytes()
-            stats, problems = lint(raw.decode('utf-8-sig'), args.include_fuzzy)
+            stats, problems = lint(raw.decode('utf-8-sig'), args.include_fuzzy, args.keep_singular_arguments)
             if problems:
                 status = max(status, 1)
         except (OSError, UnicodeDecodeError, POError) as err:

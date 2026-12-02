@@ -24,7 +24,7 @@ class Signatures(unittest.TestCase):
 
     def test_bad_directives(self):
         for fmt in ['%', '%q', '%2$d', '%5000$d', '%0$d', '%1$d %1$s', '%2$.*f', '%1$*2$d %s',
-                    '%Ld', '%hhf', '%05n', '%<PRIu64>', '%m', '%I64d! %*2$d']:
+                    '%Ld', '%hhf', '%05n', '%<PRIu65>', '%m', '%I64d! %*2$d']:
             with self.subTest(fmt=fmt), self.assertRaises(FormatError):
                 signature(fmt)
 
