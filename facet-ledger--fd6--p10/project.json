@@ -3,9 +3,15 @@
   "batch_id": "20261201-fd6c785e3e",
   "title": "Facet Ledger",
   "category": "engineering",
-  "core_mechanism": "Clip a convex mesh by an indexed sequence of faceting planes and trace the disappearance of previously exposed facets.",
-  "keywords": ["faceting", "convex geometry", "proof cutting", "meetpoints", "print"],
-  "version": "1.0.0",
+  "core_mechanism": "Resolve indexed cutting planes from physical offsets, lap depth or a live three-face meetpoint, clip the convex rough, and trace facet survival.",
+  "keywords": [
+    "faceting",
+    "convex geometry",
+    "proof cutting",
+    "meetpoints",
+    "print"
+  ],
+  "version": "3.0.0",
   "run": "python facet.py --help",
   "demo": "python facet.py verify evidence/meridian",
   "status": "in_review"

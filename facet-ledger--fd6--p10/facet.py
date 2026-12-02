@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from drawing import schedule, sheet
+from drawing import measurement, schedule, sheet
 from model import build
 
 
@@ -61,6 +61,11 @@ def proof(source, dest):
 def verify(dest):
     design = read(dest/"design.json")
     r = build(design)
+    # Original bundles predate meetpoint settings and use the first print layout.
+    with (dest/"ledger.json").open("rb") as stream:
+        v1 = stream.read(32).startswith(b'{"format":"facet-ledger/1",')
+    if v1 and all(step["setting"] != "through_faces" for step in r["steps"]):
+        r["format"] = "facet-ledger/1"
     for file, data in exports(design, r).items():
         if (dest/file).read_bytes() != data.encode():
             raise ValueError(f"replay differs at {file}")
@@ -106,7 +111,7 @@ def main():
         else:
             r = verify(args.destination)
         print(f'{args.action}: {r["title"]} | {len(r["steps"])} cuts | '
-              f'{len(r["facets"])} surviving faces | {r["final_volume_mm3"]:.6f} mm³ | {args.destination}')
+              f'{len(r["facets"])} surviving faces | {measurement(r["final_volume_mm3"],6)} mm³ | {args.destination}')
     except (ValueError,OSError,OverflowError,RecursionError) as exc:
         p.exit(2,f"facet: {exc}\n")
 
