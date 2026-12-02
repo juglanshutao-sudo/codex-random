@@ -21,7 +21,7 @@ class Quiet(SimpleHTTPRequestHandler):
 
 def capture(page, name):
     if args.evidence:
-        page.screenshot(path=args.evidence / (name + ".png"), full_page=True, animations="disabled")
+        page.screenshot(path=args.evidence / (name + ".png"), full_page=True, animations="disabled", timeout=60000, scale="css")
 
 def action(p, key):
     return p.locator(f'[data-action="{key}"]').first
@@ -42,12 +42,13 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(Quiet,directory=str(ROOT))) as
     Thread(target=server.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory() as profile:
         ctx = pw.chromium.launch_persistent_context(profile, executable_path=os.getenv("CHROMIUM_PATH") or None,
-                    viewport={"width":1280,"height":860}, reduced_motion="reduce", args=["--no-sandbox"])
+                    viewport={"width":1280,"height":860}, reduced_motion="reduce", args=["--no-sandbox","--disable-dev-shm-usage"])
         p=ctx.new_page()
         errors=[]
         p.on("pageerror", lambda err: errors.append(str(err)))
         url=f"http://127.0.0.1:{server.server_port}/"
         p.goto(url);p.wait_for_selector("#tray")
+        assert p.get_by_role("button", name="Run ledger", exact=True).count()==1
         capture(p,"desktop")
         p.locator("#rules").click();assert p.get_by_text("Earn the guild charter").is_visible()
         p.keyboard.press("Escape")
@@ -58,7 +59,12 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(Quiet,directory=str(ROOT))) as
         capture(p,"casting")
         finish_order(p);assert p.locator(".shop").is_visible()
         p.locator('[data-action="slot"][data-i="1"]').click()
-        p.locator('[data-action="pick"][data-m="p"]').click();capture(p,"refit")
+        p.locator('[data-action="pick"][data-m="bb"]').click()
+        assert p.locator(".manifest tbody tr").count()==4
+        assert "86.0%" in p.locator(".manifest tbody tr").nth(0).inner_text()
+        assert "38.1%" in p.locator(".manifest tbody tr").nth(1).inner_text()
+        capture(p,"refit")
+        p.locator('[data-action="pick"][data-m="p"]').click()
         action(p,"fit").click();assert "Prism" in p.locator(".rack-grid").inner_text()
         for _ in range(4):
             finish_order(p)
@@ -80,14 +86,14 @@ with ThreadingHTTPServer(("127.0.0.1",0), partial(Quiet,directory=str(ROOT))) as
         assert p.locator(".end").inner_text()==end
         assert not errors,errors
         ctx.close()
-        restored=pw.chromium.launch_persistent_context(profile, executable_path=os.getenv("CHROMIUM_PATH") or None, args=["--no-sandbox"])
+        restored=pw.chromium.launch_persistent_context(profile, executable_path=os.getenv("CHROMIUM_PATH") or None, args=["--no-sandbox","--disable-dev-shm-usage"])
         restored.new_page().goto(url)
         assert restored.pages[-1].locator(".end").inner_text()==end
         restored.close()
-        print("Desktop seed NORTH-17: first cast by keyboard, reload mid-pair, refit F2 to prism, all five commissions, JSON error and restore, full step replay:",steps,"decisions.")
+        print("Desktop seed GILD-24: first cast by keyboard, reload mid-pair, refit F2 to prism, all five commissions, JSON error and restore, full step replay:",steps,"decisions.")
         print("Closing and reopening the persistent Chromium profile preserved the ending.")
         print(end.replace("\n"," | "))
-    browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None,args=["--no-sandbox"])
+    browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None,args=["--no-sandbox","--disable-dev-shm-usage"])
     ctx=browser.new_context(viewport={"width":375,"height":812},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
     mobile=ctx.new_page();mobile.goto(url);action(mobile,"roll").tap()
     assert mobile.locator("body").evaluate("(e)=>document.documentElement.scrollWidth<=innerWidth")

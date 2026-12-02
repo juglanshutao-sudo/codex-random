@@ -46,7 +46,9 @@ function die(c,x,y,size,top,left,right,rotation) {
   face(c,[d,e,g,h],left,'#d4bb8e');face(c,[e,b,f,g],right,'#b79b70');
   face(c,[a,b,e,d],top,'#f3e1bb');c.restore();
 }
-const neighbor=[[1,2],[5,2],[1,5],[0,4],[3,5],[3,4]];
+// Indexed by upper socket. Each entry is [visible left, visible right].
+// Opposite socket numbers sum to seven. F1 above F2/F3 fixes the die's handedness.
+export const visibleSides=[[1,2],[5,2],[1,5],[0,4],[5,3],[3,4]];
 export function tray(el,faces,slots,rolled) {
   const box=el.getBoundingClientRect(),w=box.width,h=box.height,c=setup(el,w,h);
   const s=Math.min(w/570,h/220);
@@ -62,7 +64,7 @@ export function tray(el,faces,slots,rolled) {
     const sh=c.createRadialGradient(center,54,3,center,54,83);sh.addColorStop(0,'#102424');sh.addColorStop(1,'rgba(12,30,30,0)');ellipse(c,center,49,80,22,sh,null);
   }
   for(let i=0;i<2;i++){
-    const k=slots[i], [l,r]=neighbor[k];
+    const k=slots[i], [l,r]=visibleSides[k];
     die(c,i?102:-104,i?-3:-4,i?59:65,faces[k],faces[l],faces[r],i?.14:-.12);
     c.textAlign='center';c.fillStyle='#bad3c1';c.font='11px monospace';
     c.fillText(rolled?'CAST '+(i?'B':'A')+'  /  F'+(k+1):i?'REVERSE VIEW':'OBVERSE VIEW',i?102:-104,95);

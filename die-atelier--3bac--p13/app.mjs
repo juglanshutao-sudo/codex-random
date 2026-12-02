@@ -4,7 +4,7 @@ const el=id=>document.getElementById(id), STORAGE='die-atelier/run-v1';
 const sym=f=>'<span aria-hidden="true" class="sym '+f+'">'+({b:'✹',bb:'✹',g:'◆',gg:'◆',p:'◈'}[f])+'</span>';
 const percent=p=>p===0?'0%':p===1?'100%':(100*p).toFixed(1)+'%';
 const btn=(action,label,style='',attrs='')=>'<button data-action="'+action+'" class="'+style+'" '+attrs+'>'+label+'</button>';
-let live=start('NORTH-17'), view=null, step=0, slot=0, pick='bb', alertText='', storageOK=true;
+let live=start('GILD-24'), view=null, step=0, slot=0, pick='bb', alertText='', storageOK=true;
 try{const saved=localStorage.getItem(STORAGE);if(saved)live=decode(saved);}catch{alertText='Local run could not be restored. A fresh bench is ready.';}
 const state=()=>view||live;
 const narrate=(before,e)=>{
@@ -24,7 +24,7 @@ function orderCard(s) {
   const o=current(s);
   return '<aside class="order" aria-label="Current commission"><div class="order-top"><div class="section-cap">COMMISSION DOCKET</div><span class="stamp">ORDER '+String(s.round+1).padStart(2,'0')+' / 05</span></div><canvas class="order-art" id="art" aria-hidden="true"></canvas><h2>'+o.name+'</h2>'+
   Object.keys(MATERIAL).map(m=>'<div class="material-row">'+sym(m)+MATERIAL[m]+'<b>'+s.given[m]+' / '+o[m]+'</b></div>').join('')+
-  '<div class="summary"><span>Sealed <strong>'+seals(s)+' / 3</strong></span><span>Completion odds <strong>'+percent(forecast(s))+'</strong></span></div></aside>';
+  '<div class="summary"><span>Seals <strong>'+seals(s)+'</strong> · need 3</span><span>Completion odds <strong>'+percent(forecast(s))+'</strong></span></div></aside>';
 }
 function bench(s){
   let title='Cast the die twice',desc='Choose one result for this order, or melt the pair into a shim.';
@@ -37,7 +37,7 @@ function bench(s){
     moves+=btn('melt','Melt · +1 shim','melt');
   }
   const lights=Array.from({length:4},(_,i)=>'<i class="'+(i<s.rolls?'used':'')+'"></i>').join('');
-  return '<div class="bench"><div class="bench-head"><span class="section-cap">CASTING TRAY</span><span class="lights">'+lights+' &nbsp; '+(4-s.rolls)+' casts left</span></div><canvas class="tray" id="tray" aria-label="'+(s.pair?'Cast A '+FACES[s.faces[s.pair[0]]].name+', Cast B '+FACES[s.faces[s.pair[1]]].name:'Two views of your current die')+'" role="img"></canvas><div class="controls"><h2>'+title+'</h2><p>'+desc+'</p><div class="actions">'+moves+'</div></div></div>';
+  return '<div class="bench"><div class="bench-head"><span class="section-cap">CASTING TRAY</span><span class="lights">'+lights+' &nbsp; '+(4-s.rolls)+' pairs left</span></div><canvas class="tray" id="tray" aria-label="'+(s.pair?'Cast A '+FACES[s.faces[s.pair[0]]].name+', Cast B '+FACES[s.faces[s.pair[1]]].name:'Two views of your current die')+'" role="img"></canvas><div class="controls"><h2>'+title+'</h2><p>'+desc+'</p><div class="actions">'+moves+'</div></div></div>';
 }
 function tile(s,i,button=false){
   const f=s.faces[i],body=sym(f)+'<span><small class="rack-num">F'+(i+1)+'</small>'+FACES[f].name+'</span>';
@@ -47,11 +47,19 @@ function rack(s){
   const hits=Object.keys(MATERIAL).map(m=>MATERIAL[m]+' '+s.faces.filter(f=>FACES[f][m]).length+'/6').join(' · ');
   return '<section class="rack"><div class="rack-head"><div><h2>Your die faces</h2><p>Each socket has a 1 in 6 chance on a single cast.</p></div><span class="inventory">'+s.shims+' shims</span></div><div class="rack-grid">'+s.faces.map((_,i)=>tile(s,i)).join('')+'</div><div class="rack-stats"><span>Single-cast material odds</span><b>'+hits+'</b></div></section>';
 }
+function manifest(s, proposed){
+  const lines=s.orders.slice(s.round+1).map((o,i)=>{
+    const keep=chance(s.faces,o.b,o.g,LIMIT), fit=chance(proposed,o.b,o.g,LIMIT);
+    const direction=fit>keep+.000001?'up':fit<keep-.000001?'down':'flat';
+    return '<tr><th scope="row">'+o.name+'<small>'+o.b+' brass · '+o.g+' glass</small></th><td>'+percent(keep)+'</td><td class="'+direction+'">'+percent(fit)+'</td></tr>';
+  }).join('');
+  return '<aside class="manifest"><div class="section-cap">ORDER BOOK</div><h3>Refit forecast</h3><p>Best seal chance for each remaining order, assuming you keep this die for all of them.</p><table><thead><tr><th>Commission</th><th>Current</th><th>Refitted</th></tr></thead><tbody>'+lines+'</tbody></table></aside>';
+}
 function shop(s){
   const next=s.orders[s.round+1],line=s.book.at(-1),before=chance(s.faces,next.b,next.g,LIMIT),after=s.faces.slice();
   after[slot]=pick;
   const can=s.shims>=2&&s.faces[slot]!==pick;
-  return '<section class="shop"><div class="shop-head"><div class="section-cap">REFIT BENCH · ORDER '+(s.round+1)+' CLOSED</div><strong class="inventory">'+s.shims+' shims</strong></div><h2>'+line.name+(line.done?' sealed':' unfinished')+'</h2><p>'+(line.done?'Earned 1 shim. ':'')+'Fit one permanent face for 2 shims, or keep the die.</p><p><b>Next order · '+next.name+'</b> · '+next.b+' brass + '+next.g+' glass in 4 casts.</p><div class="tiny">1 · CHOOSE A SOCKET</div><div class="rack-grid">'+s.faces.map((_,i)=>tile(s,i,true)).join('')+'</div><div class="tiny">2 · CHOOSE ITS REPLACEMENT</div><div class="chooser">'+REFITS.map(f=>btn('pick',sym(f)+' '+FACES[f].name,'choice '+(f===pick?'on':''),'data-m="'+f+'" aria-pressed="'+(f===pick)+'"')).join('')+'</div><p>'+({bb:'Twin brass delivers up to 2 brass.',gg:'Twin glass delivers up to 2 glass.',p:'Prism delivers 1 brass or 1 glass. Choose after rolling.'}[pick])+'</p><div class="fit-odds">Next-order completion odds &nbsp; <b>'+percent(before)+' → '+percent(chance(after,next.b,next.g,LIMIT))+'</b></div><div class="actions">'+btn('fit','Fit F'+(slot+1)+' · 2 shims','primary',!can?'disabled':'')+btn('hold','Keep die →')+'</div>'+(!can?'<p>'+(s.shims<2?'You need 2 shims to refit.':'This socket already has that face.')+'</p>':'')+'</section>';
+  return '<div class="refit-grid"><section class="shop"><div class="shop-head"><div class="section-cap">REFIT BENCH · ORDER '+(s.round+1)+' CLOSED</div><strong class="inventory">'+s.shims+' shims</strong></div><h2>'+line.name+(line.done?' sealed':' unfinished')+'</h2><p>'+(line.done?'Earned 1 shim. ':'')+'Fit one permanent face for 2 shims, or keep the die.</p><p><b>Next order · '+next.name+'</b> · '+next.b+' brass + '+next.g+' glass in 4 pairs.</p><div class="tiny">1 · CHOOSE A SOCKET</div><div class="rack-grid">'+s.faces.map((_,i)=>tile(s,i,true)).join('')+'</div><div class="tiny">2 · CHOOSE ITS REPLACEMENT</div><div class="chooser">'+REFITS.map(f=>btn('pick',sym(f)+' '+FACES[f].name,'choice '+(f===pick?'on':''),'data-m="'+f+'" aria-pressed="'+(f===pick)+'"')).join('')+'</div><p>'+({bb:'Twin brass delivers up to 2 brass.',gg:'Twin glass delivers up to 2 glass.',p:'Prism delivers 1 brass or 1 glass. Choose after rolling.'}[pick])+'</p><div class="fit-odds">Next-order completion odds &nbsp; <b>'+percent(before)+' → '+percent(chance(after,next.b,next.g,LIMIT))+'</b></div><div class="actions">'+btn('fit','Fit F'+(slot+1)+' · 2 shims','primary',!can?'disabled':'')+btn('hold','Keep die →')+'</div>'+(!can?'<p>'+(s.shims<2?'You need 2 shims to refit.':'This socket already has that face.')+'</p>':'')+'</section>'+manifest(s,after)+'</div>';
 }
 function ended(s){
   return '<section class="end"><div class="section-cap">CAMPAIGN CLOSED</div><h2>'+(seals(s)>=3?'Guild charter earned':'The guild defers your charter')+'</h2><p><b>'+seals(s)+' of 5 commissions sealed · '+tally(s)+' workshop points.</b> Earn a charter by sealing at least 3.</p><div class="end-list">'+s.book.map((l,i)=>'<span>'+l.name+' <b>'+(l.done?'Sealed':'Unfinished')+' · '+l.given.b+'B / '+l.given.g+'G</b></span>').join('')+'</div><div class="actions">'+btn('review','Replay decisions','primary')+btn('new','Start another run')+'</div></section>';
@@ -60,7 +68,7 @@ function render(focus=''){
   const s=state();el('seed-label').textContent=s.seed;el('notice').textContent=alertText;
   const bar=el('replay-bar');bar.hidden=!view;
   if(view){bar.innerHTML='<b>Replay '+step+' / '+live.events.length+'</b> '+btn('prev','← Previous','',step===0?'disabled':'')+btn('next','Next →','',step===live.events.length?'disabled':'')+btn('exit','Return to live run');}
-  el('board').innerHTML=(s.phase==='shop'?shop(s):s.phase==='end'?ended(s):'<div class="grid">'+bench(s)+orderCard(s)+'</div>')+rack(s);
+  el('board').innerHTML=(s.phase==='shop'?shop(s):s.phase==='end'?ended(s):'<div class="grid">'+bench(s)+orderCard(s)+'</div>')+(s.phase==='shop'?'':rack(s));
   if(view)el('board').querySelectorAll('button').forEach(x=>x.disabled=true);
   el('save-status').textContent=!storageOK?'Local saving unavailable · export in Run ledger':view?'Viewing decision history':'Autosaves after each decision';
   draw();
