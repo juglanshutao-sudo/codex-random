@@ -29,9 +29,16 @@ def read_anchors(path):
             try:
                 if any(digits[6:].strip('0') for digits in re.findall(r'[.,](\d+)', row['time'])):
                     raise ValueError('timestamp precision exceeds the supported microsecond grid')
-                t = datetime.fromisoformat(row['time'].replace('Z', '+00:00'))
+                timestamp = row['time']
+                t = datetime.fromisoformat(timestamp.replace('Z', '+00:00'))
                 if t.tzinfo is None:
                     raise ValueError('include timezone offset')
+                # CPython folds a fractional offset with zero whole seconds to UTC.
+                fraction = re.search(r'([+-])00(?::?00(?::?00)?)?[.,](\d+)$', timestamp)
+                if fraction:
+                    micros = int(fraction[2][:6].ljust(6, '0'))
+                    sign = 1 if fraction[1] == '+' else -1
+                    t = t.replace(tzinfo=timezone(sign * timedelta(microseconds=micros)))
                 t = t.astimezone(timezone.utc)
                 if t.minute or t.second or t.microsecond:
                     raise ValueError('timestamp is off the UTC hour grid')

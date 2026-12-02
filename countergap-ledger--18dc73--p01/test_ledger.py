@@ -56,6 +56,21 @@ class LedgerTests(unittest.TestCase):
         rows = list(reconstruct([(BASE, n), (BASE + 4 * HOUR, n + 7)]))
         self.assertEqual([r['estimate_ticks'] for r in rows], [2, 2, 2, 1])
 
+    def test_fractional_utc_offset(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'anchors.csv'
+            for value, valid in [('00:00:00+00:00:00.5', False),
+                                 ('00:00:00.500000+00:00:00.500000', True),
+                                 ('00:59:59.500000-00:00:00.5', True)]:
+                with self.subTest(value=value):
+                    p.write_text('time,reading_ticks\n2024-01-01T' + value +
+                                 ',0\n2024-01-01T02:00Z,1\n')
+                    if valid:
+                        self.assertEqual(read_anchors(p)[0][0].microsecond, 0)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'off the UTC hour'):
+                            read_anchors(p)
+
     def test_invalid_input_preserves_report(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / 'out.csv'
