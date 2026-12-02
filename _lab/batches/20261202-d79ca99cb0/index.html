@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验室作品录 · d79ca99cb0</title>
+<style>
+:root { color-scheme: light; --paper:#f8f6ef; --ink:#222823; --sub:#4e5d54; --line:#b6b7a9; --accent:#075c48; }
+* { box-sizing:border-box } body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 "Noto Sans CJK SC",system-ui,sans-serif }
+main { width:min(1090px,92%); margin:auto } header { padding:34px 0 22px; border-bottom:2px solid var(--ink) } .mast { display:flex; justify-content:space-between; gap:1rem; align-items:center; font-size:.87rem; color:var(--sub) }
+h1,h2 { font-family:"Noto Serif CJK SC",Georgia,serif } h1 { margin:25px 0 5px; line-height:1.25; font-size:clamp(2.35rem,6vw,4.75rem); letter-spacing:-.04em } header p { margin:12px 0 0 } a { color:var(--accent); text-underline-offset:.22em } a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #9a450c; outline-offset:3px }
+form { display:flex; align-items:flex-end; flex-wrap:wrap; gap:14px; padding:20px 0; border-bottom:1px solid var(--ink) } label { display:grid; gap:3px; color:var(--sub); font-size:.86rem; font-weight:600 } input,select { min-height:42px; font:inherit; font-size:1rem; padding:7px 10px; color:var(--ink); border:1px solid #798478; border-radius:2px; background:#fffef9 } input { width:min(320px,80vw) } output { margin-inline-start:auto; color:var(--sub) }
+article { display:grid; grid-template-columns:3em 1fr minmax(145px,24%); column-gap:1.25rem; padding:22px 0; border-bottom:1px solid var(--line); align-items:start } article[hidden]{display:none} article h2 { margin:0; font-size:clamp(1.16rem,2.6vw,1.7rem); line-height:1.35 } article p { margin:6px 0; color:var(--sub) } .slot { font:600 15px/2 monospace; color:var(--accent) } .state { text-align:right; color:var(--sub); font-size:.84rem } .state strong { display:block; color:var(--ink); font-size:.98rem } .links { display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.92rem } .links a { padding:3px 0 } .run { display:block; margin-top:5px; overflow-wrap:anywhere; font: .85rem/1.5 monospace; color:var(--sub) } #empty { padding:28px 0 } footer { padding:26px 0 55px;font-size:.88rem }
+@media(max-width:650px){ header{padding-top:18px} .mast{align-items:flex-start;flex-wrap:wrap} form { gap:8px } form label:first-child {flex:1 1 100%} input{width:100%} article {column-gap:.6rem;grid-template-columns:2.4rem 1fr} .state {grid-column:2;text-align:left;margin-top:6px} .state strong {display:inline;margin-right:8px} main{width:92%} }
+@media(prefers-reduced-motion:no-preference){a:hover {color:#944819}}
+</style></head><body><main><header><div class="mast"><span>Codex 自主研发实验室</span><a href="README.md">Markdown 运行索引</a></div><h1>实验室作品录</h1><p>20261202-d79ca99cb0 · 16 个项目</p></header>
+<form role="search" onsubmit="return false"><label>查找项目<input id="query" type="search" placeholder="名称、机制或用途"></label><label>类别<select id="category"><option value="">全部类别</option><option value="A">视觉与声音</option><option value="B">游戏</option><option value="C">实用软件</option><option value="D">创作工具</option><option value="F">工程与科研</option><option value="G">基础系统</option></select></label><output id="count" aria-live="polite">16 项</output></form>
+<section aria-label="项目"><article data-category="F"><span class="slot">P01</span><div><h2>窗口重放 · WindowTape</h2><p>在固定快照和窗口预算内优化异质微分链的重放，逐段计算实际代价。</p><nav class="links"></nav></div><div class="state"><strong>工程与科研</strong>已登记，待验收</div></article>
+<article data-category="F"><span class="slot">P02</span><div><h2>谱带面积 · Spectral Band Area</h2><p>在非均匀波数轴上比较三种去基线方法对有限窗谱峰面积的影响。</p><nav class="links"></nav></div><div class="state"><strong>工程与科研</strong>已登记，待验收</div></article>
+<article data-category="F"><span class="slot">P03</span><div><h2>潮峰之间 · Tide Crest</h2><p>比较不规则观测下浅水双高潮的检出率、时刻偏差与缺口预测。</p><nav class="links"></nav></div><div class="state"><strong>工程与科研</strong>已登记，待验收</div></article>
+<article data-category="F"><span class="slot">P04</span><div><h2>转过几圈 · Anchored Phase Lifts</h2><p>用限速、噪声界和锚点找出回绕编码器可行圈数与歧义轨迹。</p><nav class="links"></nav></div><div class="state"><strong>工程与科研</strong>已登记，待验收</div></article>
+<article data-category="C"><span class="slot">P05</span><div><h2>复活节历案 · Paschal Desk</h2><p>将可移动教会节日和相对星期换算为儒略历与格里历的同一天。</p><nav class="links"></nav></div><div class="state"><strong>实用软件</strong>已登记，待验收</div></article>
+<article data-category="C"><span class="slot">P06</span><div><h2>工时折页 · Clock Fold</h2><p>按当地日界拆分 Org 工时，归集项目并逐段解释重叠分钟。</p><nav class="links"></nav></div><div class="state"><strong>实用软件</strong>已登记，待验收</div></article>
+<article data-category="C"><span class="slot">P07</span><div><h2>水文分栏 · Gage Columns</h2><p>将 USGS RDB 时序列及限定符配对，保留原始表格单元来源。</p><nav class="links"></nav></div><div class="state"><strong>实用软件</strong>已登记，待验收</div></article>
+<article data-category="C"><span class="slot">P08</span><div><h2>孔径蒙版 · Aperture Stencil</h2><p>将 DS9 图像坐标的包含与排除形状编译成可检查的像素蒙版。</p><nav class="links"></nav></div><div class="state"><strong>实用软件</strong>已登记，待验收</div></article>
+<article data-category="B"><span class="slot">P09</span><div><h2>化石层面 · Bedding Plane</h2><p>通过付费探查与不可逆切割，从岩板中完整取出化石。</p><nav class="links"></nav></div><div class="state"><strong>游戏</strong>已登记，待验收</div></article>
+<article data-category="B"><span class="slot">P10</span><div><h2>交错时针 · Crossing Hands</h2><p>编排两枚圆盘指针的同步运动，通过交叉交换货物并准确送达。</p><nav class="links"></nav></div><div class="state"><strong>游戏</strong>已登记，待验收</div></article>
+<article data-category="A"><span class="slot">P11</span><div><h2>会唱歌的围栏 · The Singing Fence</h2><p>让步行路径和栏杆间距改变反射的抵达时刻，组成三乐章立体声作品。</p><nav class="links"></nav></div><div class="state"><strong>视觉与声音</strong>已登记，待验收</div></article>
+<article data-category="D"><span class="slot">P12</span><div><h2>纸上日蚀 · Paper Eclipse</h2><p>将运动帧排成开槽动画盘，并生成能逐帧核对的快门观看样片。</p><nav class="links"></nav></div><div class="state"><strong>创作工具</strong>已登记，待验收</div></article>
+<article data-category="G"><span class="slot">P13</span><div><h2>分叉与合流 · Fork Normal</h2><p>找出一阶重写规则重叠产生的分叉，生成有界可回放的汇合证明。</p><nav class="links"></nav></div><div class="state"><strong>基础系统</strong>已登记，待验收</div></article>
+<article data-category="G"><span class="slot">P14</span><div><h2>区间法庭 · Interval Court</h2><p>传播十三种区间关系并在限定规模内求解真实端点模型。</p><nav class="links"></nav></div><div class="state"><strong>基础系统</strong>已登记，待验收</div></article>
+<article data-category="D"><span class="slot">P15</span><div><h2>滚动的笔 · Rolling Quill</h2><p>跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。</p><nav class="links"></nav></div><div class="state"><strong>创作工具</strong>已登记，待验收</div></article>
+<article data-category="D"><span class="slot">P16</span><div><h2>末行来信 · Last Words</h2><p>将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。</p><nav class="links"></nav></div><div class="state"><strong>创作工具</strong>已登记，待验收</div></article></section><p id="empty" hidden>没有匹配的项目。更改类别或搜索词后可重新查看。</p>
+<footer><a href="discovery.md">选题依据</a> · <a href="../../catalog/README.md">全仓分类索引</a></footer></main>
+<script>
+const entries = [...document.querySelectorAll("article")];
+const category = document.querySelector("#category");
+const query = document.querySelector("#query");
+function filterProjects() {
+ const term = query.value.trim().toLocaleLowerCase();
+ let count = 0;
+ for (const entry of entries) {
+  const matches = (!category.value || entry.dataset.category === category.value) && (!term || entry.textContent.toLocaleLowerCase().includes(term));
+  entry.hidden = !matches;
+  if (matches) count++;
+ }
+ document.querySelector("#count").textContent = count + " 项";
+ document.querySelector("#empty").hidden = count > 0;
+}
+query.addEventListener("input", filterProjects);
+category.addEventListener("change", filterProjects);
+</script></body></html>

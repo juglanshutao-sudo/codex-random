@@ -1,6 +1,7 @@
 """Rebuild this batch's Markdown gallery from the sixteen project records."""
 import argparse
 import json
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,14 +35,38 @@ def render():
     return '\n'.join(text) + '\n'
 
 
+def render_html():
+    scope = json.loads((HERE / 'scope.json').read_text())
+    categories = dict(A='视觉与声音', B='游戏', C='实用软件', D='创作工具', F='工程与科研', G='基础系统')
+    options = [f'<option value="{key}">{label}</option>' for key, label in categories.items()]
+    rows = []
+    for item in scope:
+        folder = item['project_path']
+        record = json.loads((ROOT / folder / 'project.json').read_text())
+        prefix = '../../../' + folder + '/'
+        links = []
+        for field, label in [('demo', '体验与演示'), ('review', '独立审查')]:
+            if record.get(field):
+                links.append(f'<a href="{escape(prefix + record[field])}">{label}</a>')
+        if (ROOT / folder / 'README.md').exists() and record.get('run'):
+            links.append(f'<a href="{escape(prefix)}README.md">运行说明</a>')
+        run = f'<code class="run">{escape(record["run"])}</code>' if record.get('run') else ''
+        key = record['category']
+        rows.append(f'<article data-category="{key}"><span class="slot">{item["slot"]}</span><div>'
+                    f'<h2>{escape(record["title"])}</h2><p>{escape(record["core_mechanism"])}</p>'
+                    f'<nav class="links">{"".join(links)}</nav>{run}</div>'
+                    f'<div class="state"><strong>{categories[key]}</strong>{escape(record["status"])}</div></article>')
+    return (HERE / 'gallery-template.html').read_text().replace('@@OPTIONS@@', ''.join(options)).replace('@@ROWS@@', '\n'.join(rows))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    content = render()
-    output = HERE / 'README.md'
-    if args.check:
-        if output.read_text() != content:
-            raise SystemExit('Batch gallery needs rebuilding')
-    else:
-        output.write_text(content)
+    for name, content in [('README.md', render()), ('index.html', render_html())]:
+        output = HERE / name
+        if args.check:
+            if output.read_text() != content:
+                raise SystemExit(f'Batch gallery needs rebuilding: {name}')
+        else:
+            output.write_text(content)
