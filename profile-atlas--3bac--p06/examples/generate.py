@@ -1,4 +1,5 @@
 """Generate a display profile with the system LittleCMS and a clearly altered copy."""
+import argparse
 from ctypes import CDLL, c_char_p, c_int, c_void_p
 from ctypes.util import find_library
 from pathlib import Path
@@ -31,4 +32,8 @@ def make_examples(directory):
 
 
 if __name__ == "__main__":
-    make_examples(Path(__file__).resolve().parent)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path, help="new directory to receive both profiles")
+    destination = parser.parse_args().directory
+    destination.mkdir(parents=True, exist_ok=False)
+    make_examples(destination)

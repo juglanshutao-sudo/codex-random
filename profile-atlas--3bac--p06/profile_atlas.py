@@ -48,7 +48,7 @@ def decode(data, kind):
             raise ValueError("missing curve count")
         count = u32(data, 8)
         if size != 12 + 2 * count:
-            raise ValueError("curve count does not match tag size")
+            raise ValueError(f"{count} curve entries require {12 + 2 * count} bytes, record declares {size}")
         if not count:
             return {"curve": "identity"}
         if count == 1:
