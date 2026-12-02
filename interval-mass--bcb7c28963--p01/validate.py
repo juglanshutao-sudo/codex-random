@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import random
 import unittest
 
@@ -83,6 +84,60 @@ class TurnbullTests(unittest.TestCase):
         for rows in ([], [(1, 1)], [(-1, 0)], [(1, math.inf)], [(math.nan, 1)]):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 fit(rows)
+
+
+class CsvInputTests(unittest.TestCase):
+    def run_csv(self, contents, *args):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "observations.csv"
+            path.write_bytes(contents.encode("utf-8"))
+            cli = Path(__file__).with_name("interval_mass.py")
+            return subprocess.run([sys.executable, "-B", str(cli), str(path), *args],
+                                  capture_output=True)
+
+    def test_reject_ambiguous_header(self):
+        for header, reason in (("L,R,R", "duplicate R"), ("L,L,R", "duplicate L"),
+                               ("L,R,", "column 3"), ("L, ,R", "column 2"),
+                               ("id,R", "missing L"), ("L,id", "missing R")):
+            with self.subTest(header=header):
+                result = self.run_csv(header + "\n0,1,2\n")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn("header", result.stderr.decode())
+                self.assertIn("line 1", result.stderr.decode())
+                self.assertIn(reason, result.stderr.decode())
+
+    def test_reject_unnamed_overflow(self):
+        for extra in ("9", ""):
+            with self.subTest(extra=extra):
+                # Quoted metadata spans two physical lines, then a blank line.
+                result = self.run_csv('L,R,note\n0,1,"a\nb"\n\n1,2,ok,' + extra + '\n')
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn("line 5", result.stderr.decode())
+                self.assertIn("4 fields", result.stderr.decode())
+                self.assertIn("3", result.stderr.decode())
+
+    def test_report_bad_row(self):
+        for row, reason in (("1", "R"), ("abc,2", "L"), ("1,", "R"),
+                            ("1,inf", "0 <= L < R"), ("2,1", "0 <= L < R"),
+                            ('0,"2', "CSV")):
+            with self.subTest(row=row):
+                result = self.run_csv("L,R\n0,1\n\n" + row + "\n")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn("line 4", result.stderr.decode())
+                self.assertIn(reason, result.stderr.decode())
+                self.assertNotIn("Traceback", result.stderr.decode())
+
+    def test_named_metadata_preserves_published_output(self):
+        data = ('R,note,L,tag\r\n2,"a,b",0,one\r\n2,"two\r\nlines",0\r\n'
+                '3,,1,\r\n\r\n4,ok,2,last\r\n')
+        result = self.run_csv(data, "--tol", "1e-10", "--times", "1", "1.5", "2", "2.5", "3")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, b"")
+        expected = Path(__file__).with_name("results") / "overlap.json"
+        self.assertEqual(result.stdout, expected.read_bytes())
 
 
 if __name__ == "__main__":
