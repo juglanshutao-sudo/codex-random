@@ -7,6 +7,10 @@
   "core_mechanism": "Invert a positive disparity confidence set and audit depth coverage, set shape and grid rounding against a Gaussian probability oracle.",
   "version": "3.0",
   "run": "python horizon.py measure 1.5 --sigma 1 --focal 800 --baseline .12 --step .5",
-  "demo": "evidence/measure.json",
-  "status": "in_review"
+  "demo": "PHASES.md",
+  "status": "独立复验通过",
+  "owner": "/root/p04",
+  "review": "REVIEW.md",
+  "verified_revision": "2ce4b7e3dcc87379a5b57526366f25fbec28a56f",
+  "development_stage": "V3"
 }

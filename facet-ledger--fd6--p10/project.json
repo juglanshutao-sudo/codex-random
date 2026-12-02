@@ -2,7 +2,7 @@
   "project_id": "20261201-fd6c785e3e-P10",
   "batch_id": "20261201-fd6c785e3e",
   "title": "Facet Ledger",
-  "category": "engineering",
+  "category": "D",
   "core_mechanism": "Resolve indexed cutting planes from physical offsets, lap depth or a live three-face meetpoint, clip the convex rough, and trace facet survival.",
   "keywords": [
     "faceting",
@@ -13,6 +13,11 @@
   ],
   "version": "3.0.0",
   "run": "python facet.py --help",
-  "demo": "python facet.py verify evidence/meridian",
-  "status": "in_review"
+  "demo": "evidence/meridian-sheet.pdf",
+  "status": "独立复验通过",
+  "owner": "/root/p10",
+  "review": "REVIEW.md",
+  "verified_revision": "d63803ff83489be934048096eb64c5643c5af78d",
+  "development_stage": "V3",
+  "name": "facet-ledger"
 }

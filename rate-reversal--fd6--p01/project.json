@@ -5,8 +5,12 @@
   "title": "Rate Reversal · 比率折面",
   "category": "F",
   "core_mechanism": "Kitagawa symmetric decomposition and sharp rational missing-stratum bounds with attaining assignments",
-  "version": "1.0.0",
+  "version": "V3",
   "run": "python3 -B reversal.py analyze examples/reversal.csv",
-  "demo": "data/reversal.json",
-  "status": "in_review"
+  "demo": "data/mix.json",
+  "status": "独立复验通过",
+  "owner": "/root/p01",
+  "review": "REVIEW.md",
+  "verified_revision": "b55843b55abef95b03f8e62804f9a6ee6e69ef24",
+  "development_stage": "V3"
 }

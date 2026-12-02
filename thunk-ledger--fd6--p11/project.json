@@ -5,12 +5,15 @@
   "title": "Thunk Ledger",
   "category": "G",
   "core_mechanism": "Lexical suspension heap with demand identities, update-in-place call-by-need and a nonmemoizing call-by-name comparator",
-  "version": "V1",
-  "owner": "P11 project agent",
-  "status": "in_review",
+  "version": "V3",
+  "owner": "/root/p11",
+  "status": "独立复验通过",
   "run": "python3 thunk.py --help",
-  "demo": "python3 thunk.py examples/diamond.tl --trace",
+  "demo": "evidence/binder-profile.txt",
   "test": "python3 -m unittest -v",
   "evidence": "evidence/diamond.json",
-  "license": "MIT"
+  "license": "MIT",
+  "review": "REVIEW.md",
+  "verified_revision": "274a61743906a8642bd0da24568f77d99e9fed71",
+  "development_stage": "V3"
 }

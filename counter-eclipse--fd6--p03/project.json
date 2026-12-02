@@ -7,6 +7,11 @@
   "summary": "在相等观测均值的两种真实通量下重放独立的光子到达序列，量化滤光计数的选支、拒答与误差。",
   "version": "V3",
   "run": "python3 eclipse.py trace --rate 3 --duration 10 --seed 41",
-  "demo": "REPORT.md",
-  "status": "in_review"
+  "demo": "FINITE_COUNTS.md",
+  "status": "独立复验通过",
+  "owner": "/root/p03",
+  "review": "REVIEW.md",
+  "verified_revision": "c1fb7cb96137eef1795913d17f8718f4984395c2",
+  "development_stage": "V3",
+  "name": "counter-eclipse"
 }

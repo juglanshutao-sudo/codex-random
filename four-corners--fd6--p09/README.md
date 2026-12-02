@@ -67,3 +67,5 @@ This is an original contemporary piece drawing on four-shape singing. A synthesi
 ### Rights
 
 The composition, score data, code, generated edition and guide audio are available under the [MIT License](LICENSE). The four Noto Music glyph outlines used for clefs and key signatures retain the [SIL Open Font License](assets/NOTO-LICENSE). The noteheads and other engraving geometry are drawn by the edition's renderer.
+
+To regenerate the four bundled outlines, install fontTools 4.61.1 and use NotoMusic-Regular.ttf from Debian fonts-noto-core 20201225-2 (SHA-256 `fdf04893f04fabd36261bc5fb4fb2b0ae4da268286318ab8919f34b3e3458397`). From this project directory run `python assets/extract.py /usr/share/fonts/truetype/noto/NotoMusic-Regular.ttf`. The checked-in outlines are sufficient for rendering the score.

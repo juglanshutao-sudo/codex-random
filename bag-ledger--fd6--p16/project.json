@@ -6,6 +6,11 @@
   "core_mechanism": "Typed multiset relational algebra with counted hash joins, colliding projections, duplicate-aware set operations and recursive tuple witnesses and per-tuple query-result comparison",
   "version": "3.0.0",
   "run": "python3 bagledger.py --help",
-  "demo": "python3 bagledger.py examples/transit.json -q zone_load --why '[\"North\"]'",
-  "status": "in_review"
+  "demo": "evidence/query-comparison.txt",
+  "status": "独立复验通过",
+  "owner": "/root/p16",
+  "review": "REVIEW.md",
+  "verified_revision": "6508137260ea2da32ac4736f058e00f24356a547",
+  "development_stage": "V3",
+  "name": "bag-ledger"
 }
