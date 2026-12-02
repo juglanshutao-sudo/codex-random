@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P13",
+  "slot": "P13",
+  "name": "defence-extension",
+  "title": "谁有资格留下 · 有向论证图的三种外延",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261203-28a1b902efaa/P13/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1796,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "为抽象论证的语义对照教学设计。ICCMA 与 ASPARTIX 已分别把存在性、特定论点查询、一个/所有外延当作不同任务，项目以明确的正反见证解释这种分工。",
+  "main_user_action": "添一条反驳或撤一条反驳，查一个论点在所有、部分或零个外延出现；要求程序出示正反例，分辨无稳定外延与空集合恰为某个外延。",
+  "core_mechanism": "在有限攻击图上求防御算子最小不动点、极大可容许集和覆盖全部外部论点的稳定集。逐查询列举支持与反驳见证，并输出实际攻击与防御边；对单边改动比较三种语义。",
+  "inputs_outputs": "小有向攻击图、可选论点与边增删 → 逐轮 grounded 层、preferred/stable 外延清单、论点归属与防御见证 JSON。",
+  "distinct_from_related_projects": "clause-kiln--c345--p12 处理正 Datalog 的唯一最小闭包；此处冲突产生多个互不相容的包含极大解，并允许稳定外延完全不存在。",
+  "project_path": "defence-extension--28a1--p13",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

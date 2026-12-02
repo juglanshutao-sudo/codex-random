@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P03",
+  "slot": "P03",
+  "name": "drift-weighing-order",
+  "title": "两件量块先量哪一件",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261203-28a1b902efaa/P03/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1786,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "给量块比较实验提供可复查的采样安排及其对换件延迟的敏感界。",
+  "main_user_action": "计量实验设计者给出读数顺序、漂移多项式和换件延迟，判断哪一阶漂移能抵消、下一组测量该如何排。",
+  "core_mechanism": "按二进位数奇偶生成 Thue–Morse 的两组均衡取样时序，计算两组实际采样时刻幂和差，与合成读数中估出的 A−B 偏差逐项比较。",
+  "inputs_outputs": "块阶 m、漂移系数、A 专属延迟或实测时刻 → 带时刻排程、各阶矩差、差值偏差、失效见证。",
+  "distinct_from_related_projects": "clock-orchard--33f78d6c--p03 从时间戳拟合时钟斜率和截距，本研究在测量前通过换件顺序抵消漂移。两库检索 Prouhet、Thue–Morse、仪器漂移未命中同机制。",
+  "project_path": "drift-weighing-order--28a1--p03",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

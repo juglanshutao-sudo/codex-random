@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P01",
+  "slot": "P01",
+  "name": "euler-crossover",
+  "title": "交错级数的加速分界",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261203-28a1b902efaa/P01/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1784,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "用可推导的等号点和反例解释同一算法何时值得付出二次差分的额外运算。",
+  "main_user_action": "数值分析读者指定公比 q、项数或容许误差，找出应改用哪种求和及首次失去可见精度增益的位置。",
+  "core_mechanism": "用同一前 N 项在有理数和 binary64 上分别计算普通交错部分和与 Euler 差分三角形；以精确余项和十进高精度真值分开截断误差、舍入误差。",
+  "inputs_outputs": "q、N、几何或对数族 → 各方法近似、精确截断误差、有符号浮点舍入误差、基于比值的决策与反例。",
+  "distinct_from_related_projects": "sumledger--fe49a5ab--p01 比有限输入的排列及补偿加法，本实验改变无限级数的截断权重，检验算法优势换向；两库无 Euler transform / 交错级数核心命中。",
+  "project_path": "euler-crossover--28a1--p01",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

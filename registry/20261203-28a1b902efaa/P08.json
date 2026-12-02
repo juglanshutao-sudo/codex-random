@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P08",
+  "slot": "P08",
+  "name": "catch-age-key",
+  "title": "鱼龄比例换算簿 · Catch Age Key",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261203-28a1b902efaa/P08/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1791,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "避免用成本较高的读龄子样本直接代替整个上岸批次的年龄比例，缺样部位可逐档交接。",
+  "main_user_action": "渔业数据员合并码头长度频数与较小的读龄表，为当期调查导出分层年龄组成，并定位需要补读的体长档。",
+  "core_mechanism": "在每一调查层、同一体长档内由已读龄子样本形成 P(龄|长)；按总体体长频数加权，给出期望各龄尾数、条件比例以及有长度却无读龄覆盖的尾数。逐档保存分子、分母。",
+  "inputs_outputs": "长度频数 CSV（调查层、体长档、总尾数）+ 读龄计数 CSV（层、同档、年龄、已读尾数）→ 年龄–体长键、期望尾数和未覆盖质量平衡 CSV。",
+  "distinct_from_related_projects": "使用年龄子样本产生条件概率，并按外部总体的体长组成抬升；各调查层独立，保留未分配尾数。",
+  "project_path": "catch-age-key--28a1--p08",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

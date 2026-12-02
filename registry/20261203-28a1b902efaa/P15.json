@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P15",
+  "slot": "P15",
+  "name": "meeting-beat",
+  "title": "三线相会 · 给速度卡农指定碰面的那一拍",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261203-28a1b902efaa/P15/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1798,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "速度卡农的会合有明确的作曲与分析依据。现有分析区分同一材料位置的会合、时间上的偶然重合以及速度交换；本项把这些关系写成可听、可反驳的原创谱面实验。",
+  "main_user_action": "在有三个可辨声部的原创小品中，把三人碰面的位置从主题中段挪到句尾，再加一个不可能的汇合；分别听速度交错的变化、检查哪几个约束不可能同时成立。",
+  "core_mechanism": "每声部按有理数秒/拍积分分段速度表，将同主题指定拍点必须相遇写成入场时差方程。在声部约束图上解各自起点并用有向和非零的闭环解释矛盾；可行谱生成音符表、会聚前后的回声时差和实际音轨。",
+  "inputs_outputs": "原创动机、每声部速度段、拍号位置的会合指令（明确使用主题起拍或释放点）→ 各声部入场时刻、带主题索引及采样位置的事件谱、立体声 WAV 和标尺图；无解返回可加总的时差圈。统一平移把最早入场设为 0；脱离约束的群分别标明自由度。",
+  "distinct_from_related_projects": "retrograde-room--423832--p14 是先指定逆行、增值与延迟再导出 MIDI；sundial-choir--c792--p10 用质数周期控制钟音。此题的入场时差是由多条独立会合要求逆求出来的，错误结论能以非零时差之和推翻。原创主题不取自参照作品。",
+  "project_path": "meeting-beat--28a1--p15",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P11",
+  "slot": "P11",
+  "name": "poule-proof",
+  "title": "击剑小组赛签表复核 · Poule Proof",
+  "category": "C",
+  "owner": "/root/p11",
+  "claim_event_id": "20261203-28a1b902efaa/P11/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1794,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "在成批排位进入淘汰赛前追查纸表抄录差异，并给出每个排名的可核依据。",
+  "main_user_action": "赛事成绩台人员核对签字记分表，定位抄反的单场分数与缺赛，随后产生淘汰赛排位依据。",
+  "core_mechanism": "读取裁判的循环小组赛对阵与逐场双方得分，用显式胜者字段处理优先权同分判胜。验证同组每对仅一场并生成双方镜像记分格，跨组按胜率、得失分差和总得分排名；完全相等保留待抽签状态。",
+  "inputs_outputs": "参赛者/分组 CSV 与逐场胜者及双方比分 CSV → 小组交叉记分表、跨组种子表和来源单元格清单。",
+  "distinct_from_related_projects": "Berger Desk 核查国际象棋的排轮与颜色。本候选用双方分值和同分优先胜者重建击剑的 TS/TR 计分格，以 V/M、分差、得分三项跨不同大小的小组比较。",
+  "project_path": "poule-proof--28a1--p11",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

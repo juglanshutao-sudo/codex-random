@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P09",
+  "slot": "P09",
+  "name": "cupyard-sprint",
+  "title": "十二只杯子的冲刺 · Cupyard Sprint",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261203-28a1b902efaa/P09/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1792,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "玩家可以看出一次掉杯怎样浪费整段时间，并用另一只手的分杯方法重跑同一赛道。",
+  "main_user_action": "在练习桌上拆一列六杯，摆成三、二、一层再收起；随后选择左手领或右手领，从松手开始跑 3-3-3 或 3-6-3，挑战自己的上次成绩并重看掉杯的位置。",
+  "core_mechanism": "把桌面、嵌套杯列、金字塔承托位和左右手各自持有的杯建成游戏状态。抓取时按持杯组拆分，放杯时检查底座或两只支承杯；先从一侧依次搭好三站，再沿同一方向收回三列。三杯和六杯的拆放动作不同。错角释放触发掉杯，须把杯收回才能继续。",
+  "inputs_outputs": "站位、手别、抓取数量、目标位、释放时刻 → 可见杯形、失误与回收、上下叠分段、游戏用时及按输入时间播放的手部轨迹。",
+  "distinct_from_related_projects": "对照本批 Poule Proof 是对击剑赛果数据进行复核；此处以实际输入拆放十二只虚拟杯，手的占用、下层支承、前后阶段和失误回收决定成绩。对照系统组 Ground Cut 的状态与目标亦独立。",
+  "project_path": "cupyard-sprint--28a1--p09",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

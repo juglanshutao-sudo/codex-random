@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P07",
+  "slot": "P07",
+  "name": "serial-runs",
+  "title": "期刊卷期馆藏单 · Serial Runs",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261203-28a1b902efaa/P07/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1790,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "馆员能追索到缺期记载的来源，读者与馆际互借人员能分辨未出版的期号与本馆未入藏的期号。",
+  "main_user_action": "连续出版物馆员选择馆藏记录，核查某卷应显示的卷号、期号和年月，打印供馆际互借人员回答读者的卷期清单。",
+  "core_mechanism": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+  "inputs_outputs": "MARCXML holdings 记录或集合→ 每份记录的可读馆藏运行清单、带源字段号的 CSV 和无法展示项。首版限定卷/期及年/月，区间端点原样保存。",
+  "distinct_from_related_projects": "Folio Sort 用 MARCXML 控制号和 ISBN 检索书目。此项目解释连续出版物馆藏字段与显示指示符，输出卷期及明示的中断。",
+  "project_path": "serial-runs--28a1--p07",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

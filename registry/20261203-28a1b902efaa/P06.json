@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P06",
+  "slot": "P06",
+  "name": "current-verticals",
+  "title": "河宽测流簿 · Current Verticals",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261203-28a1b902efaa/P06/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1789,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "测站可从总数回查任一垂线的原始输录，发现错误间距、单位和速度对。",
+  "main_user_action": "水文技术员从现场测流簿转录垂线，核算此次断面实测流量，并找出哪条垂线占最大流量以回查原表。",
+  "core_mechanism": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+  "inputs_outputs": "SI 制 CSV（垂线号、距起点、深度、测速方法及相应速度）→ 含宽度、面积、均速、部分流量的逐行 CSV 和总面积/流量摘要。",
+  "distinct_from_related_projects": "海洋瓶采质量清册处理海水样本质量旗。这里按实际测点距离对流速、深度做面积积分，导出水文站测次结果。",
+  "project_path": "current-verticals--28a1--p06",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}
