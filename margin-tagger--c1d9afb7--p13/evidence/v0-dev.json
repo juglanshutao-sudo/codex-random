@@ -1,0 +1,102 @@
+{
+  "training": {
+    "sentences": 200,
+    "tokens": 2581,
+    "sequence_sha256": "958b89462fd93a4ab5d8871a1af552277c453d616d954de06689c91b50f8e364",
+    "epochs": 2,
+    "seed": 17,
+    "mistakes": [
+      414,
+      104
+    ]
+  },
+  "dev": {
+    "input_sentences": 572,
+    "evaluated_sentences": 572,
+    "excluded_training_overlap": 0,
+    "excluded_holdout_duplicates": 0,
+    "overall": {
+      "n": 6644,
+      "model_correct": 6152,
+      "baseline_correct": 6095,
+      "model_accuracy": 0.925948223961469,
+      "baseline_accuracy": 0.9173690547862733
+    },
+    "known": {
+      "n": 6311,
+      "model_correct": 5939,
+      "baseline_correct": 6004,
+      "model_accuracy": 0.9410553002693709,
+      "baseline_accuracy": 0.951354777372841
+    },
+    "oov": {
+      "n": 333,
+      "model_correct": 213,
+      "baseline_correct": 91,
+      "model_accuracy": 0.6396396396396397,
+      "baseline_accuracy": 0.2732732732732733
+    },
+    "top_errors": [
+      {
+        "gold": "DET",
+        "predicted": "PRON",
+        "count": 72
+      },
+      {
+        "gold": "PART",
+        "predicted": "ADP",
+        "count": 71
+      },
+      {
+        "gold": "VERB",
+        "predicted": "ADJ",
+        "count": 68
+      },
+      {
+        "gold": "NOUN",
+        "predicted": "PROPN",
+        "count": 34
+      },
+      {
+        "gold": "PROPN",
+        "predicted": "NOUN",
+        "count": 28
+      },
+      {
+        "gold": "VERB",
+        "predicted": "PROPN",
+        "count": 22
+      },
+      {
+        "gold": "AUX",
+        "predicted": "VERB",
+        "count": 21
+      },
+      {
+        "gold": "VERB",
+        "predicted": "NOUN",
+        "count": 15
+      },
+      {
+        "gold": "ADP",
+        "predicted": "PROPN",
+        "count": 14
+      },
+      {
+        "gold": "DET",
+        "predicted": "ADP",
+        "count": 12
+      },
+      {
+        "gold": "PROPN",
+        "predicted": "VERB",
+        "count": 10
+      },
+      {
+        "gold": "ADJ",
+        "predicted": "PROPN",
+        "count": 9
+      }
+    ]
+  }
+}

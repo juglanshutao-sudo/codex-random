@@ -12,6 +12,7 @@
 python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav
 python3 splicemark.py assemble --mode union -o edit demo/inputs/boom.wav demo/inputs/room.wav
 python3 splicemark.py assemble --mode intersection -o common demo/inputs/boom.wav demo/inputs/room.wav
+python3 splicemark.py verify common demo/inputs/boom.wav demo/inputs/room.wav
 ```
 
 - **union** 从最早样本到最晚结束，保留每台录音机的全部录音。某来源尚未开始或已经结束时，该来源对应的声道填数字零。先用 plan 检查相距较远的文件会产生多大的声音文件。
@@ -19,6 +20,20 @@ python3 splicemark.py assemble --mode intersection -o common demo/inputs/boom.wa
 - 每份源文件可以有多个声道。输入顺序决定输出声道分组，组内保留原始顺序。可在 DAW 中展开 audition.wav 的声道试听。通道没有被混音或归一化。
 - map.json 的 channels_out 从 1 计数。样本帧位置从 0 计数，区间右端排除。offset_from_output_start 为负表示该来源提前开始。source_frames_used 和 output_frames_used 分别给出来源与输出的对应区间。
 - 可重新生成两份测试输入。运行 `python3 make_demo.py new-inputs`。样本由正弦函数与规定位置的脉冲合成。源码、证据与合成素材的许可见 [LICENSE](LICENSE)。
+
+## 移交前复核
+
+打开已导出的目录，按组装时的声道顺序指定原始录音。文件可以移到新目录，须保留文件名。成功退出为 0，标准输出是 JSON，可重定向保存。
+
+```sh
+python3 splicemark.py verify demo/overlap demo/inputs/boom.wav demo/inputs/room.wav
+```
+
+verify 从原始 BWF 重新计算每个时间区间与声道号，核对清单和输出 WAV 的帧数、位深、采样率、时码。然后逐块拆解导出声道，按原始时钟独立寻址，比对每一个使用的 PCM 字节以及补零区域，最后核对整段 PCM 摘要。报告列出各来源选用区间及其各自 SHA-256。示例中吊杆选取 [6503,39503)，立体声选取 [0,33000)；两者都在导出文件中覆盖 33000 帧。
+
+若声道值不符，命令以 2 退出，指出输出帧号、声道号、对应来源帧或补零。核验覆盖所选声音与清单中定义的摆放信息。交集以外的录音以及来源的其他 RIFF 私有块不参与该核验。报告可对照留存原件再次生成。
+
+assemble 在目标目录的同级隐藏临时目录完成两份文件，再执行系统提供的排他式目录重命名。目标出现时，两份产物均已关闭。已存在的目录（含空目录）会受到保护，同名并发组装只有一份能够发布。强制终止可能留下形如 `.edit.staging-*` 的未完成目录；相同命令可直接重试，确认先前进程终止后可移除其临时目录。并发、进程中断与重试已在 Linux 上实测，断电持久性未测。缺乏排他重命名支持的系统或文件系统会返回错误。
 
 ## 时基与格式
 
@@ -49,5 +64,9 @@ ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration_t
 ```
 
 V0 用 FFmpeg 7.1.5 生成 96 kHz PCM24 BWF，13:30 开始。FFprobe 和独立读取低高字的探针都得到 4665600000。V1 完成 plan、两套 assemble、流式交错、错误检查、产物与来源清单。[探针原始结果](evidence/v0.txt) · [测试结果](evidence/v1-tests.txt) · [各声道打板位置](evidence/v1-slate.txt) · [输出格式独立解析](evidence/v1-ffprobe.json)。
+
+V2 复现了独立评审指出的两个问题。根据实际 WAV 头布局计算的最后可容纳并集为 1073741656 个四字节样本帧。系统调用确保整套文件排他发布；测试在写至 1 MiB 时强杀进程，再以相同命令成功重试。[V2 测试记录](evidence/v2-tests.txt) · [改进与复现步骤](evidence/release-notes.md)。
+
+V3 增加离线 verify，能复核旧版已经交付的样例。16 项测试包括闰日午夜后第二块缓冲区的损坏定位，也包括修改导出音频后同时更新清单摘要的情形。另用 FFmpeg 独立裁切原件，两段 PCM 的 SHA-256 均与 verify 相同。[源样本核验报告](evidence/v3-demo-verification.json) · [FFmpeg 独立摘要](evidence/v3-ffmpeg-source-hashes.txt) · [V3 测试记录](evidence/v3-tests.txt)。
 
 项目编号 20261201-c1d9afb7-P06，负责人 /root/p06。原先的 CUE 选题在登记阶段与已接受的项目重合，时间帧试验记录保存在 [选题记录](evidence/prior-claim.md)。本目录交付 BWF 对齐项目。

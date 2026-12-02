@@ -1,0 +1,8 @@
+{"t":3,"query":"path","u":0,"v":2,"connected":true,"size_u":3,"components":4,"active":3,"path":[{"id":"east","add":0},{"id":"bridge","add":2}]}
+{"t":5,"query":"path","u":0,"v":2,"connected":true,"size_u":3,"components":4,"active":2,"path":[{"id":"spare","add":1},{"id":"bridge","add":2}]}
+{"t":7,"query":"ask","u":4,"v":4,"connected":true,"size_u":1,"components":4,"active":3}
+{"t":9,"query":"path","u":0,"v":2,"connected":false,"size_u":2,"components":5,"active":2,"cut":[0,1]}
+{"t":12,"query":"ask","u":0,"v":3,"connected":false,"size_u":1,"components":5,"active":2}
+{"t":13,"query":"path","u":2,"v":3,"connected":true,"size_u":2,"components":5,"active":2,"path":[{"id":"east","add":11}]}
+{"t":14,"query":"ask","u":5,"v":4,"connected":false,"size_u":1,"components":5,"active":2}
+{"summary":{"vertices":6,"events":15,"queries":7,"lifetimes":5,"placements":14,"merges":8,"rollbacks":8,"witness_work":19}}

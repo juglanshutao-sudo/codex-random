@@ -204,6 +204,20 @@
     "path": "ballot-belt--b7f31--p04"
   },
   {
+    "title": "节奏裁谱 · Barograph",
+    "summary": "按节拍权重和换行惩罚动态规划分配行宽",
+    "category": "D",
+    "status": "独立审查中",
+    "source": "barograph--c1d9afb7--p11/project.json",
+    "source_sha256": "a5d822f60cb2bddf53512bf07a5fdd49365f69c29d75a322b92b1cd86139a380",
+    "project_id": "20261201-c1d9afb7-P11",
+    "version": "V1",
+    "demo": "examples/relay.pdf",
+    "run": "python3 barograph.py examples/relay.rhythm practice.svg",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "barograph--c1d9afb7--p11"
+  },
+  {
     "title": "垒间事件簿",
     "summary": "从同一原始垒位快照解析隐式行动和显式推进，原子应用并校验结果，在无法判定的半局截断。",
     "category": "C",
@@ -855,6 +869,20 @@
     "path": "choose-atlas--62de97--p15"
   },
   {
+    "title": "和声渡口 · Chord Ferry",
+    "summary": "有限声部移动和共同音规则构成回合解题",
+    "category": "B",
+    "status": "独立审查中",
+    "source": "chord-ferry--c1d9afb7--p09/project.json",
+    "source_sha256": "a092404fb5526d291d7a7c6a5f9323a7b379f980764d937c71d1c2236c55a824",
+    "project_id": "20261201-c1d9afb7-P09",
+    "version": "V1",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "chord-ferry--c1d9afb7--p09"
+  },
+  {
     "title": "引文核对簿",
     "summary": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
     "category": "C",
@@ -1199,6 +1227,20 @@
     "demo": "evidence/bottlenecks.json",
     "batch_id": "20261201-b7f31",
     "path": "coupon-cabinet--b7f31--p02"
+  },
+  {
+    "title": "陨石纪时 · Crater Clock",
+    "summary": "按撞击顺序更新带抛射物的高度场",
+    "category": "A",
+    "status": "独立审查中",
+    "source": "crater-clock--c1d9afb7--p10/project.json",
+    "source_sha256": "25c0d7d65daf54472081e1ae7fd949a8efa9af63ac9a57f8ebb5948499387bea",
+    "project_id": "20261201-c1d9afb7-P10",
+    "version": "V1",
+    "demo": "evidence/v1/print.png",
+    "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "crater-clock--c1d9afb7--p10"
   },
   {
     "title": "Crater Colony · 裂谷殖民地",
@@ -2052,6 +2094,20 @@
     "path": "fourfold-gift--4326--p09"
   },
   {
+    "title": "Frame Lattice · 桁架力学实验台",
+    "summary": "组装杆件刚度、施加边界条件、求位移/轴力和支反力",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "frame-lattice--c1d9afb7--p16/project.json",
+    "source_sha256": "3e12664293d481894eca3f06d1f28fe31a149a67acebfd491f7571dcb4efe173",
+    "project_id": "20261201-c1d9afb7-P16",
+    "version": "V1",
+    "demo": "evidence/v1/load-path.png",
+    "run": "python lattice.py examples/three_joint.json",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "frame-lattice--c1d9afb7--p16"
+  },
+  {
     "title": "逐帧典藏 · Frame Reliquary",
     "summary": "依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。",
     "category": "C",
@@ -2706,6 +2762,20 @@
     "path": "interval-forge--a93e6c--p01"
   },
   {
+    "title": "连通往事 · Interval Wire",
+    "summary": "把边的活跃区间分配给时间段树，沿树使用可回滚并查集回答历史查询",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "interval-wire--c1d9afb7--p12/project.json",
+    "source_sha256": "f6724b153722efa977b085f204b79b9888d697474c16c7776c5d596a27c036a2",
+    "project_id": "20261201-c1d9afb7-P12",
+    "version": "V1",
+    "demo": "examples/relay.jsonl",
+    "run": "make && .build/interval-wire examples/relay.wire",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "interval-wire--c1d9afb7--p12"
+  },
+  {
     "title": "文档失链预检",
     "summary": "按域、角色和限定名解析 Sphinx inventory v2 的压缩记录，计算缺失和目标 URI 迁移",
     "category": "C",
@@ -2926,6 +2996,20 @@
     "path": "landmark-detour--228c491e5f--p03"
   },
   {
+    "title": "灯下探洞 · Lantern Descent",
+    "summary": "有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机",
+    "category": "B",
+    "status": "独立审查中",
+    "source": "lantern-descent--c1d9afb7--p14/project.json",
+    "source_sha256": "6c2314d778851d863429869b4920098e097fb9b47780cd18a12fac9cec5ee78f",
+    "project_id": "20261201-c1d9afb7-P14",
+    "version": "V1",
+    "demo": "evidence/desktop-play.png",
+    "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "lantern-descent--c1d9afb7--p14"
+  },
+  {
     "title": "双机幻灯谱",
     "summary": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
     "category": "D",
@@ -3066,6 +3150,20 @@
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
     "path": "lead-tail--8e47ad13--p01"
+  },
+  {
+    "title": "目录交接 · Leaf Delta",
+    "summary": "按内容寻址的 Merkle 子树差异遍历",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "leaf-delta--c1d9afb7--p08/project.json",
+    "source_sha256": "82956dcf396c8abf44bfe767c87a539772aac1428dd2ab750ea46f709e33940a",
+    "project_id": "20261201-c1d9afb7-P08",
+    "version": "V1",
+    "demo": "examples/difference.txt",
+    "run": "python3 leafdelta.py diff examples/intake.json examples/catalogued.json",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "leaf-delta--c1d9afb7--p08"
   },
   {
     "title": "景深随身卡",
@@ -3289,6 +3387,20 @@
     "project_id": "20261201-c7149f02-P13",
     "demo": "evidence/holdout/review-corrected.csv",
     "path": "margin-scribe--c714--p13"
+  },
+  {
+    "title": "边栏标注 · Margin Tagger",
+    "summary": "基于可观察词形、邻词、词尾和既有标签的平均感知机，训练误差驱动更新",
+    "category": "E",
+    "status": "独立审查中",
+    "source": "margin-tagger--c1d9afb7--p13/project.json",
+    "source_sha256": "1ef13968453655c1679afd6b5119cf3b124e6b4ea7ccce9f28e4a6502bebf0fd",
+    "project_id": "20261201-c1d9afb7-P13",
+    "version": "V1",
+    "demo": "evidence/reviewed.conllu",
+    "run": "python3 tagger.py queue evidence/model.json.gz examples/inquiry.txt --limit 5",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "margin-tagger--c1d9afb7--p13"
   },
   {
     "title": "附标落点师",
@@ -6635,11 +6747,11 @@
     "title": "同期录音 · Splicemark",
     "summary": "解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道",
     "category": "C",
-    "status": "独立审查中",
+    "status": "等待独立复验",
     "source": "splicemark-bwf--c1d9afb7--p06/project.json",
-    "source_sha256": "41a1a60a3637d84caecc72b2cf2864f5413ddb11ca3f4cb0fa0f6235bdaa31db",
+    "source_sha256": "bb8a91800deeb9d66f0aa01ed287f1a370566498535d6efb66c51ce42334a751",
     "project_id": "20261201-c1d9afb7-P06",
-    "version": "V1",
+    "version": "V3",
     "demo": "demo/overlap/audition.wav",
     "run": "python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav",
     "batch_id": "20261201-c1d9afb7",
@@ -7029,6 +7141,20 @@
     "run": "python3 -m http.server 4178 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "svg-viewport-lens--7e32a9--p08"
+  },
+  {
+    "title": "色差账本 · Swatch Ledger",
+    "summary": "按色块 ID 对齐 CIELAB 测量值，按 CIEDE2000 色差和用户容差核对",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "swatch-ledger--c1d9afb7--p07/project.json",
+    "source_sha256": "e13b57f1596b87bb3d6d6cc9009b9ce60ffcd949d0bbaf7bd7490d80769ab483",
+    "project_id": "20261201-c1d9afb7-P07",
+    "version": "V1",
+    "demo": "evidence/v1-reports/first/report.json",
+    "run": "python3 swatch.py examples/reference.csv examples/press-retest.csv --tolerance 2 --out report",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "swatch-ledger--c1d9afb7--p07"
   },
   {
     "title": "关键一票 · Swing Chamber",
@@ -7735,6 +7861,20 @@
     "run": "python tzif.py examples/Example/Harbour --json",
     "batch_id": "20261201-62de97",
     "path": "tzif-inspect--62de97--p05"
+  },
+  {
+    "title": "Umbra Dial · 水平日晷纸样",
+    "summary": "时角到水平晷面的投影与同纬度晷针的等比例展开",
+    "category": "D",
+    "status": "独立审查中",
+    "source": "umbra-dial--c1d9afb7--p15/project.json",
+    "source_sha256": "916837781f64cc0f8e8f9352a6d10aa11076964e7889a50c2f3b8c81b31ebc5e",
+    "project_id": "20261201-c1d9afb7-P15",
+    "version": "V1",
+    "demo": "examples/oxford/field-plates.pdf",
+    "run": "python umbra.py --latitude 39.9 --out my-dial",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "umbra-dial--c1d9afb7--p15"
   },
   {
     "title": "遗漏的分支",

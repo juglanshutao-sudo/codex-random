@@ -1,0 +1,22 @@
+{
+  "project_id": "20261201-c1d9afb7-P15",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P15",
+  "title": "Umbra Dial · 水平日晷纸样",
+  "category": "D",
+  "owner": "/root/p15",
+  "directory": "umbra-dial--c1d9afb7--p15",
+  "purpose": "供日晷制作者与天文社团按当地纬度生成可印的晷面与晷针",
+  "core_mechanism": "时角到水平晷面的投影与同纬度晷针的等比例展开",
+  "inputs_outputs": "有符号纬度、毫米尺寸与纸型 → 带双轴校准尺与剪折说明的 SVG 和 PDF",
+  "technology": "Python CLI / SVG / ReportLab PDF",
+  "keywords": ["水平日晷", "真太阳时", "裁折纸样", "三维投影"],
+  "status": "独立审查中",
+  "version": "V1",
+  "run": "python umbra.py --latitude 39.9 --out my-dial",
+  "demo": "examples/oxford/field-plates.pdf",
+  "preview": "evidence/v1/oxford-1.png",
+  "evidence": "evidence/v1/verification.json",
+  "demand_evidence": "docs/research.md",
+  "exploratory": false
+}

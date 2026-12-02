@@ -1,0 +1,30 @@
+{
+  "n0": 1,
+  "n1": 2.4,
+  "ns": 1.5,
+  "thickness_nm": 1877333.3333333335,
+  "lambda0_nm": 550,
+  "bandwidth": 0.25,
+  "samples_requested": 512,
+  "samples_used": 512,
+  "roundtrip_cycles_in_band": 4096.0,
+  "R": 0.039999999999999994,
+  "T": 0.9600000000000002,
+  "R_incoherent": 0.20661157024793386,
+  "T_incoherent": 0.7933884297520661,
+  "delta_R": -0.16661157024793388,
+  "max_energy_error": 2.220446049250313e-16,
+  "sampling": {
+    "samples_per_period": 0.125,
+    "below_two_samples_per_period": true
+  },
+  "band_reference": {
+    "R": 0.20661157024793386,
+    "terms": 8,
+    "truncation_bound": 9.562446001717643e-15,
+    "incoherent_gap_bound": 1.2312147679568491e-05,
+    "midpoint_abs_difference": 0.16661157024793388,
+    "comparison_tolerance": 1e-08,
+    "midpoint_status": "disagrees"
+  }
+}

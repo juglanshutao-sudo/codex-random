@@ -1,0 +1,19 @@
+# margin-tagger-1 model=22ec46ff0b322e458a4150f468570a50a7e2164ab793f8bfd70bcf65c2fdc117 source=1aeaf6c5fc941b2c8da98445f94486b148d248e14d7fdfee2bfd103334a48b95
+sentence	token	form	suggested	reviewed	runner_up	margin	vocabulary	feature_deltas
+1	1	show	VERB		ADV	16.00173672	known	word=show +5.941, pre=sh +4.156, prev+word=<S>/show +3.541, shape=x +2.140
+1	2	flights	NOUN		PRON	16.78028980	known	shape=x +7.655, left=show -5.007, suf1=s +4.666, pre=fl +4.628
+1	3	to	ADP		PART	9.29304799	known	shape=x +3.097, prev+word=NOUN/to +3.025, left=flights +2.941, prev2=VERB/NOUN -2.304
+1	4	zephyra	PROPN		VERB	14.45582674	OOV	suf1=a +8.831, bias +4.884, prev2=NOUN/ADP +2.324, shape=x -1.911
+1	5	on	ADP		PROPN	16.69538074	known	word=on +7.481, suf3=on +7.481, pre=on +5.320, bias -4.249
+1	6	monday	NOUN		PROPN	19.34525229	known	suf3=day +8.826, suf2=ay +7.669, bias -7.087, shape=x +6.001
+2	1	can	AUX		PROPN	17.02234097	known	word=can +7.222, right=i +6.018, pre=ca +5.335, bias -3.659
+2	2	i	PRON		PROPN	17.85359675	known	word=i +5.800, pre=i +5.800, suf2=i +5.800, suf3=i +5.800
+2	3	book	VERB		ADV	19.00151577	known	right=a +5.094, suf2=ok +3.253, suf3=ook +3.253, word=book +2.810
+2	4	a	DET		PROPN	19.31285068	known	word=a +6.109, pre=a +6.109, suf2=a +6.109, suf3=a +6.109
+2	5	hovercraft	NOUN		ADV	12.56296886	OOV	shape=x +6.230, pre=ho -4.614, left=a +4.422, suf2=ft +3.921
+2	6	from	ADP		ADV	24.53452883	known	right=boston +3.933, word=from +3.925, suf2=om +3.925, suf3=rom +3.925
+2	7	boston	PROPN		NUM	27.75978831	known	suf3=ton +7.359, left=from +3.900, pre=bo +3.383, word=boston +2.994
+3	1	can	AUX		PROPN	17.02234097	known	word=can +7.222, right=i +6.018, pre=ca +5.335, bias -3.659
+3	2	i	PRON		PROPN	17.85359675	known	word=i +5.800, pre=i +5.800, suf2=i +5.800, suf3=i +5.800
+3	3	book	VERB		ADV	13.90788716	known	suf2=ok +3.253, suf3=ook +3.253, word=book +2.810, shape=x +2.140
+3	4	online	NUM		NOUN	1.61726955	OOV	shape=x -8.729, pre=on +6.994, bias +5.963, suf3=ine -2.461
