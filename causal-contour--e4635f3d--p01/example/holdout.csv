@@ -1,0 +1,7 @@
+budget,split,speed_baseline,baseline_p90,shift_method,shift_p90,improvement,tenfold,most_accurate_raw,best_raw_p90
+64,delay_holdout,talbot,0.5534228881,talbot,1.252353776e-39,4.419061918e+38,True,dehoog,0.4039714531
+64,joint_holdout,talbot,0.1625745415,talbot,2.662897189e-42,6.105175303e+40,True,dehoog,2.145474401e-7
+128,delay_holdout,talbot,0.0001579104351,talbot,1.563178568e-77,1.010188077e+73,True,talbot,0.0001579104351
+128,joint_holdout,talbot,0.004666498675,talbot,2.289356654e-80,2.038344994e+77,True,dehoog,2.19288722e-9
+256,delay_holdout,talbot,6.125117784e-9,talbot,5.492073436e-153,1.115265092e+144,True,talbot,6.125117784e-9
+256,joint_holdout,talbot,0.00577748323,talbot,2.870099878e-157,2.012990305e+154,True,dehoog,1.666044313e-15
