@@ -132,6 +132,24 @@ def offset(n,line,column):
     return start+integer(column,end-start)
 
 
+# Bound the amount of old text copied on one keystroke. Unchanged versions
+# retain their source and newlines, including the pre-compaction leaf.
+TYPING_BLOCK = 64
+
+
+def append_piece(left, added):
+    if not left or not added or added.size >= TYPING_BLOCK:
+        return join(left, added)
+    tail = left
+    while not tail.src:
+        tail = tail.right
+    if tail.size + added.size > TYPING_BLOCK:
+        return join(left, added)
+    prefix, _ = split(left, left.size-tail.size)
+    text = tail.src.text[tail.start:tail.start+tail.size] + added.src.text
+    return join(prefix, source(text))
+
+
 class History:
     def __init__(self, text):
         self.roots = [source(text)]
@@ -150,7 +168,7 @@ class History:
         added = source(text)
         left,tail = split(n,start)
         _,right = split(tail,end-start)
-        self.roots.append(join(join(left,added),right))
+        self.roots.append(join(append_piece(left,added),right))
         self.parents.append(self.head)
         self.head = len(self.roots)-1
         return self.head

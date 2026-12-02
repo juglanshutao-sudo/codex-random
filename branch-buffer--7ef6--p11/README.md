@@ -25,7 +25,7 @@ Start another trace by changing the `initial` string and the `commands` array in
 | position | at | [line,column] |
 | offset | line,column | Scalar offset |
 
-All coordinates are zero based and count Unicode scalars. Combining marks each occupy a column. LF terminates a line, CR is ordinary text. An offset on LF names the preceding line's end. EOF is valid, including the sole position of an empty document and the empty final line after a trailing LF. Invalid indices, surrogates or malformed commands produce a nonzero exit. A failed command leaves prior save files intact. Writes to each destination use atomic replacement. Save and export are separate file operations.
+All coordinates are zero based and count Unicode scalars. Combining marks each occupy a column. LF terminates a line, CR is ordinary text. An offset on LF names the preceding line's end. EOF is valid, including the sole position of an empty document and the empty final line after a trailing LF. Invalid indices, surrogates or malformed commands produce a nonzero exit. Save and export must be distinct from all inputs, including symbolic links and hard links. To extend an archive, save to a fresh path. Duplicate JSON keys are rejected. Check the exit status before consuming a complete transcript, since earlier rows may already have printed when a command fails. A failed command leaves prior save files intact. Writes to each destination use atomic replacement. Save and export are separate file operations.
 
 ## Inside an edit
 
@@ -33,7 +33,7 @@ A leaf stores a source reference, starting offset and length. Each immutable sou
 
 ## Evidence and boundaries
 
-V0 examined a two-scalar prefix that occupies seven UTF-8 bytes. Built-in splitlines dropped the final empty line. See [probe and rejection condition](V0.md) and [raw output](evidence/v0.txt). V1 introduced immutable AVL spans and explicit LF indexing. Run `python verify.py` to reproduce [measurements](evidence/v1.txt). The seeded string oracle checks every offset in 1,801 retained versions, verifies each node's dimensions and balance, and exercises alternate parents. A sequence of 4,096 appends retained 8,178 of the prior root's 8,189 nodes by identity, reaching height 13. Per-character inserts still produced 4,096 pieces. Remaining costs include fragmentation, retaining discarded source text while older versions live, and archive replay. There is no pruning, merge, collaborative coordinate transform, or grapheme segmentation. Use graph to inspect growth.
+V0 examined a two-scalar prefix that occupies seven UTF-8 bytes. Built-in splitlines dropped the final empty line. See [probe and rejection condition](V0.md) and [raw output](evidence/v0.txt). V1 introduced immutable AVL spans and explicit LF indexing. [V1 measurements](evidence/v1.txt) record the original baseline. The seeded string oracle checks every offset in 1,801 retained versions, verifies each node's dimensions and balance, and exercises alternate parents. A sequence of 4,096 appends retained 8,178 of the prior root's 8,189 nodes by identity, reaching height 13. Per-character inserts still produced 4,096 pieces. Costs include fragmentation, retaining discarded source text while older versions live, and archive replay. There is no pruning, merge, collaborative coordinate transform, or grapheme segmentation. Use graph to inspect growth.
 
 ## Need and references
 
@@ -42,3 +42,13 @@ Sources inspected 2026-12-02. The sample texts, traces, code and test generator 
 - Peng Lyu's 2018-03-23 report describes an editor's need for fast line-oriented operations and excessive overhead from per-line objects on a high-line-count file. This observation motivates measuring subtree and piece counts here. VS Code handles production line-ending cases beyond this engine's LF contract. [Text Buffer Reimplementation](https://code.visualstudio.com/blogs/2018/03/23/text-buffer-reimplementation)
 - Charles Crowley describes immutable original storage, append-only additions, splitting spans and combining sequential inserts. This implementation indexes each inserted source separately and leaves adjacent inserts fragmented. The linked section carries no visible publication date. [The piece table method](https://www.cs.unm.edu/~crowley/papers/sds/node15.html)
 - Vim 9.2's undo manual, revised 2026-02-14, documents selecting numbered changes and navigating alternate branches. This supplies an observed workflow for explicit version selection. Branch Buffer exposes parents and coordinate queries to developers, while Vim also supports time-oriented navigation and undo blocks. [Vim undo manual](https://vimhelp.org/undo.txt.html)
+
+## Review follow-up · V2 and V3
+
+V2 rejects aliased output paths before command execution and rejects repeated JSON keys at all nesting levels. The reviewer reproduced destruction of an append input in V1. Tests now cover direct paths, equivalent paths, symbolic and hard links for both input roles and both output roles. [V2 test output](evidence/v2.txt)
+
+V3 bounds copying when typing. An insertion can repack the preceding piece and the inserted text into a fresh immutable piece when their combined length is at most 64 scalars. Every earlier version retains its original source and LF index. The cap limits rescanning and copying per insertion. Short edits at the start of a buffer can still fragment. Archives still replay their commands on open.
+
+Run `python measure.py` to compare the same 4,096 sequential insertions with compaction disabled and enabled, retaining all 4,097 roots. Final pieces fell from 4,096 to 64 and height from 13 to 7. In Python 3.12.14, live traced Python allocations fell from 5,906,968 to 3,263,408 bytes. This measures allocations, excludes interpreter RSS and makes no latency claim. The last two compacted roots shared 120 of the older root's 127 nodes. Graph piece and height counts reflect the new representation. [Raw comparison](evidence/measure.txt)
+
+Run `python verify.py` for the original seeded oracle, block-boundary tests with 1,034 retained Unicode versions, all file-alias regressions, and the independent reviewer's 46-command coordinate oracle. [V3 test output](evidence/v3.txt) · [V3 demo transcript](evidence/demo-v3.jsonl)

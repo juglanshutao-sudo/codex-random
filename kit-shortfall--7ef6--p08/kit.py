@@ -126,23 +126,11 @@ def allocation(bom, totals, kits):
     return assigned, witness
 
 
-def solve(snapshot):
-    bom, bins = parse(snapshot)
-    totals = Counter()
+def physical_picks(assigned, bins):
     locations = defaultdict(deque)
-    for (place, sku), q in bins.items():
-        totals[sku] += q
-        if q:
-            locations[sku].append([place, q])
-    lo = 0
-    hi = min(sum(totals[s] for s in approved)//q for q, approved in bom.values()) + 1
-    while lo+1 < hi:
-        mid = (lo+hi)//2
-        if allocation(bom, totals, mid)[1] is None:
-            lo = mid
-        else:
-            hi = mid
-    assigned, _ = allocation(bom, totals, lo)
+    for (place, sku), quantity in bins.items():
+        if quantity:
+            locations[sku].append([place, quantity])
     picks = []
     for line, sku, needed in assigned:
         while needed:
@@ -153,15 +141,59 @@ def solve(snapshot):
             location[1] -= take
             if location[1] == 0:
                 locations[sku].popleft()
-    _, witness = allocation(bom, totals, lo+1)
+    return picks
+
+
+def restock_plan(bom, bins, partial, witness):
+    """Complete a maximum original-stock flow by adding one unit per open slot."""
+    target = witness['target_kits']
+    picks = physical_picks(partial, bins)
+    filled = Counter()
+    additions = Counter()
+    for line, _, quantity in partial:
+        filled[line] += quantity
+    receiving_bin = 'Proposed receipts'
+    bin_names = {place for place, _ in bins}
+    while receiving_bin in bin_names:
+        receiving_bin += '+'
+    for line, (per_kit, approved) in bom.items():
+        remaining = target * per_kit - filled[line]
+        if remaining:
+            sku = approved[0]
+            additions[sku] += remaining
+            picks.append(dict(line=line, sku=sku, bin=receiving_bin, quantity=remaining))
+    return dict(target_kits=target, receiving_bin=receiving_bin, add_by_sku=dict(sorted(additions.items())),
+                minimum_added_units=sum(additions.values()), next_pick_list=picks)
+
+
+def solve(snapshot, replenish=False):
+    bom, bins = parse(snapshot)
+    totals = Counter()
+    for (_, sku), quantity in bins.items():
+        totals[sku] += quantity
+    lo = 0
+    hi = min(sum(totals[s] for s in approved)//q for q, approved in bom.values()) + 1
+    while lo+1 < hi:
+        mid = (lo+hi)//2
+        if allocation(bom, totals, mid)[1] is None:
+            lo = mid
+        else:
+            hi = mid
+    assigned, _ = allocation(bom, totals, lo)
+    partial, witness = allocation(bom, totals, lo+1)
     if witness is None:
         raise RuntimeError('capacity upper bound was feasible')
-    return dict(complete_kits=lo, pick_list=picks, next_kit_shortage=witness)
+    result = dict(complete_kits=lo, pick_list=physical_picks(assigned, bins), next_kit_shortage=witness)
+    if replenish:
+        result['replenishment'] = restock_plan(bom, bins, partial, witness)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', help='UTF-8 JSON file or - for stdin')
+    parser.add_argument('--replenish', action='store_true',
+                        help='include a minimum-unit what-if restock and picks for one more kit')
     args = parser.parse_args()
     try:
         if args.snapshot == '-':
@@ -169,7 +201,7 @@ def main():
         else:
             with open(args.snapshot, encoding='utf-8') as f:
                 data = json.load(f, object_pairs_hook=object_pairs)
-        print(json.dumps(solve(data), indent=2, ensure_ascii=False))
+        print(json.dumps(solve(data, args.replenish), indent=2, ensure_ascii=False))
     except (ValueError, OSError, RecursionError) as e:
         parser.exit(2, f'kit: {e}\n')
 

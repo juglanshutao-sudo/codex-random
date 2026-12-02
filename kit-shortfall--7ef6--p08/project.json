@@ -1,13 +1,26 @@
 {
-  "id":"20261201-7ef6eccb27-P08",
-  "name":"配料缺口台",
-  "category":"C",
-  "use":"Find the maximum number of complete kits from a flat BOM and bin stock.",
-  "mechanism":"Integer bipartite flow with binary search, deterministic bin picks and an independently verifiable minimum cut.",
-  "status":"in_review",
-  "version":"V1",
-  "keywords":["BOM","inventory","substitutes","max-flow","kitting"],
-  "run":"python kit.py examples/workbench.json",
-  "evidence":["evidence/v0.txt","evidence/v1.txt","evidence/workbench.json"],
-  "demo":"examples/workbench.json"
+  "id": "20261201-7ef6eccb27-P08",
+  "name": "配料缺口台",
+  "category": "C",
+  "use": "Find the maximum number of complete kits from a flat BOM and bin stock.",
+  "mechanism": "Integer bipartite flow with binary search, deterministic bin picks and an independently verifiable minimum cut. Optional minimum-unit restock plan with a complete feasible next pick list.",
+  "status": "in_review",
+  "version": "V3",
+  "keywords": [
+    "BOM",
+    "inventory",
+    "substitutes",
+    "max-flow",
+    "kitting"
+  ],
+  "run": "python kit.py --replenish examples/workbench.json",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/workbench.json",
+    "evidence/v2.txt",
+    "evidence/v3.txt",
+    "evidence/xy-restock.json"
+  ],
+  "demo": "examples/workbench.json"
 }

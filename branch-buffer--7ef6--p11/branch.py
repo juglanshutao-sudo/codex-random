@@ -12,7 +12,25 @@ ARGS = dict(edit=['start','end','text'], checkout=['version'], position=['at'],
 
 
 def read(path):
-    return json.loads(path.read_bytes().decode('utf8'))
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate JSON field: {key!r}")
+            obj[key] = value
+        return obj
+    return json.loads(path.read_bytes().decode('utf8'), object_pairs_hook=unique)
+
+
+def aliases(a, b):
+    if a is None or b is None:
+        return False
+    if a.resolve() == b.resolve():
+        return True
+    try:
+        return a.samefile(b)
+    except FileNotFoundError:
+        return False
 
 
 def execute(h, cmd):
@@ -39,10 +57,12 @@ def main():
     parser.add_argument('--save',type=Path,help='atomically save combined trace after success')
     parser.add_argument('--export',type=Path,help='write final checked-out version as UTF-8')
     args = parser.parse_args()
-    if args.save and args.export and args.save.resolve()==args.export.resolve():
+    for dest in (args.save, args.export):
+        for src in (args.trace, args.append):
+            if aliases(dest, src):
+                raise ValueError("output must differ from each input file")
+    if aliases(args.save, args.export):
         raise ValueError("save and export paths must differ")
-    if args.export and args.export.resolve() in {p.resolve() for p in (args.trace,args.append) if p}:
-        raise ValueError("export must differ from input")
     data = read(args.trace)
     if not isinstance(data,dict) or set(data) != {'initial','commands'}:
         raise ValueError("expected initial and commands")

@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import json
-from kit import parse, object_pairs, integer
+from kit import parse, object_pairs, integer, label
 
 
 def check(ok, message):
@@ -11,7 +11,7 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def audit(snapshot, result):
+def audit(snapshot, result, require_replenishment=False):
     bom, bins = parse(snapshot)
     stock = Counter()
     for (_, sku), qty in bins.items():
@@ -54,21 +54,41 @@ def audit(snapshot, result):
                                 total_demand=demand, min_cut_capacity=cut, max_filled=cut).items():
         check(integer(witness[field], 0, field) == expected, f'wrong {field}')
 
+    if require_replenishment or 'replenishment' in result:
+        plan = result['replenishment']
+        check(integer(plan['target_kits'], 1, 'restock target') == target, 'wrong restock target')
+        place = label(plan['receiving_bin'], 'receiving_bin')
+        check(all(b != place for b, _ in bins), 'receiving bin overlaps original inventory')
+        additions = plan['add_by_sku']
+        check(type(additions) is dict, 'add_by_sku must be an object')
+        extended = dict(bins)
+        for sku, qty in additions.items():
+            extended[place, sku] = integer(qty, 1, 'restock quantity')
+        units = integer(plan['minimum_added_units'], 1, 'minimum_added_units')
+        check(sum(additions.values()) == units == demand-cut, 'restock count misses certified minimum')
+        next_picks = assignments(plan['next_pick_list'], extended, True)
+        check(all(next_picks[line] == target*q for line, (q, _) in bom.items()),
+              'next pick list misses demand')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot')
     parser.add_argument('result')
+    parser.add_argument('--require-replenishment', action='store_true',
+                        help='reject plans that omit the restock proof')
     args = parser.parse_args()
     try:
         docs = []
         for path in (args.snapshot, args.result):
             with open(path, encoding='utf-8') as handle:
                 docs.append(json.load(handle, object_pairs_hook=object_pairs))
-        audit(*docs)
+        audit(*docs, require_replenishment=args.require_replenishment)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError) as exc:
         parser.exit(2, f'audit: {exc}\n')
     print('Verified feasible bin picks and next-target flow/cut equality.')
+    if 'replenishment' in docs[1]:
+        print('Verified minimum added units and complete next-target bin picks.')
 
 
 if __name__ == '__main__':
