@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "font": {
+    "file": "NotoSansArabic-Regular.ttf",
+    "face": 0,
+    "sha256": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e",
+    "name": "Noto Sans Arabic",
+    "units_per_em": 1000
+  },
+  "summary": {
+    "has_GDEF": true,
+    "has_LigCaretList": true,
+    "has_GSUB": true,
+    "type4_outputs": 571,
+    "GDEF_coverage": 551,
+    "scope": "ligatures",
+    "scope_rows": 561,
+    "other_rows_excluded": 14,
+    "shown_findings": {
+      "ambiguous-count": 1,
+      "multiple-sources": 1
+    }
+  },
+  "rows": [
+    {
+      "glyph": "uniFDF2",
+      "gid": 91,
+      "basis": [
+        "LigCaretList",
+        "GlyphClassDef=2",
+        "dlig",
+        "rlig"
+      ],
+      "gdef_coverage_index": 23,
+      "carets": [
+        {
+          "format": 1,
+          "design_coordinate": -322
+        },
+        {
+          "format": 1,
+          "design_coordinate": 0
+        },
+        {
+          "format": 1,
+          "design_coordinate": 963
+        }
+      ],
+      "sources": [
+        {
+          "components": [
+            "uni0627",
+            "uniFEDF",
+            "uniFEE0",
+            "uniFC63",
+            "uniFEEA"
+          ],
+          "lookup": 7,
+          "subtable": 0,
+          "rule_in_set": 0,
+          "extension": false,
+          "lookup_flag": 0,
+          "direct_feature_tags": [
+            "rlig"
+          ]
+        },
+        {
+          "components": [
+            "uni0627",
+            "uniFEDF",
+            "uniFEE0",
+            "uniFC63",
+            "uniFBA7"
+          ],
+          "lookup": 7,
+          "subtable": 0,
+          "rule_in_set": 1,
+          "extension": false,
+          "lookup_flag": 0,
+          "direct_feature_tags": [
+            "rlig"
+          ]
+        },
+        {
+          "components": [
+            "uni0627",
+            "uniFEDF",
+            "uniFEE0",
+            "uniFEEA"
+          ],
+          "lookup": 11,
+          "subtable": 0,
+          "rule_in_set": 1,
+          "extension": false,
+          "lookup_flag": 9,
+          "direct_feature_tags": [
+            "dlig"
+          ]
+        }
+      ],
+      "direct_boundary_counts": [
+        3,
+        4
+      ],
+      "findings": [
+        "multiple-sources",
+        "ambiguous-count"
+      ]
+    }
+  ]
+}
