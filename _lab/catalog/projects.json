@@ -8641,6 +8641,21 @@
     "path": "projects/queue-glass--88bb--p04"
   },
   {
+    "title": "quiet-escapement",
+    "summary": "按实际齿圈取模触发擒纵、蓄放弦噪声和空间声像，分幕混音",
+    "category": "A",
+    "status": "已通过研发与独立审查",
+    "source": "projects/quiet-escapement--cedar9ac7--p10/project.json",
+    "source_sha256": "7059a87bb48389d6eb63a03fbb8a91ce39c58bd818b6fbbc3231693e01c60171",
+    "project_id": "20261201-cedar9ac7-P10",
+    "version": "V3",
+    "review": "reviews/p09.md",
+    "demo": "album/master.wav",
+    "run": "python3 render.py score.json my-take",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/quiet-escapement--cedar9ac7--p10"
+  },
+  {
     "title": "Where Did the Rain Fall?",
     "summary": "Compute sharp per-bin feasible accumulation bounds under finite maximum intensity; compare point estimates with alternative compatible rain histories.",
     "category": "F",
@@ -8765,6 +8780,21 @@
     "run": "README.md",
     "batch_id": "20261201-b50fa832",
     "path": "projects/revisit-carry--b50fa832--p11"
+  },
+  {
+    "title": "rival-posthouses",
+    "summary": "同时秘密分配有限背负点给数条路线，用优势交付、相等延迟与未来疲劳决胜",
+    "category": "B",
+    "status": "已通过研发与独立审查",
+    "source": "projects/rival-posthouses--cedar9ac7--p09/project.json",
+    "source_sha256": "15c9f41030dc422e5a422c0784246eb20e9c1271709bb89c42ffd51349cfd775",
+    "project_id": "20261201-cedar9ac7-P09",
+    "version": "V3",
+    "review": "reviews/p10.md",
+    "demo": "north-coast.zip",
+    "run": "python3 -m http.server 8099 --bind 127.0.0.1",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/rival-posthouses--cedar9ac7--p09"
   },
   {
     "title": "Rounded Bootstrap Coverage",
@@ -8973,6 +9003,21 @@
     "demo": "evidence/clean.json",
     "batch_id": "20261201-7cd83307",
     "path": "projects/srecord-join--7cd83307--p06"
+  },
+  {
+    "title": "stitch-grammar",
+    "summary": "解析行级针法与重复，双向推进活针占用，逐针记录祖先与成圈",
+    "category": "D",
+    "status": "已通过研发与独立审查",
+    "source": "projects/stitch-grammar--cedar9ac7--p11/project.json",
+    "source_sha256": "3e12911d49a3ac6fe25be3f7cea5c62d088cf8798e6e7e9f495c1fbba5deafd3",
+    "project_id": "20261201-cedar9ac7-P11",
+    "version": "V3",
+    "review": "reviews/p12.md",
+    "demo": "examples/alder.svg",
+    "run": "python stitch.py check examples/alder.knit",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/stitch-grammar--cedar9ac7--p11"
   },
   {
     "title": "针路编译器",

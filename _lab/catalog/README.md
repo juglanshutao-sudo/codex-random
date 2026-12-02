@@ -2,7 +2,7 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（51）
+## 视觉与交互作品（52）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已交付。击键和回车合成声演化为取自首段的再录声部 [体验](../../after-backspace--52f415bb--p14/listening/after-backspace.opus) [审查](../../after-backspace--52f415bb--p14/reviews/acceptance.md)
 - [潮块 · Block Tide](../../block-tide--f032a235--p10/) · 已交付 · 独立终验通过。交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出 [体验](../../block-tide--f032a235--p10/evidence/compare-generation12.png) [审查](../../block-tide--f032a235--p10/reviews/README.md)
@@ -34,6 +34,7 @@
 - [镜句小谱](../../projects/mirror-verse--3eeb--p10/) · 研发验收通过。编译回文词素/行序的镜面对读，以对应索引揭示双叙事 [体验](../../projects/mirror-verse--3eeb--p10/index.html) [审查](../../projects/mirror-verse--3eeb--p10/reviews/)
 - [摆写信笺](../../projects/pendulum-letters--a77c75db--p11/) · 已完成。两组独立的阻尼摆驱动正交笔位，可将分段抬笔与触纸编成图形乐句，选择相位叠印成组信笺 [体验](../../projects/pendulum-letters--a77c75db--p11/index.html) [审查](../../projects/pendulum-letters--a77c75db--p11/reviews/README.md)
 - [Porcelain Hours](../../projects/porcelain-hours--b50fa832--p10/) · delivered。Synthesize an original evolving ceramic ensemble with resonator voices, an intentional formal arc and a deterministic score. [体验](../../projects/porcelain-hours--b50fa832--p10/edition/porcelain-hours.flac) [审查](../../projects/porcelain-hours--b50fa832--p10/reviews/)
+- [quiet-escapement](../../projects/quiet-escapement--cedar9ac7--p10/) · 已通过研发与独立审查。按实际齿圈取模触发擒纵、蓄放弦噪声和空间声像，分幕混音 [体验](../../projects/quiet-escapement--cedar9ac7--p10/album/master.wav) [审查](../../projects/quiet-escapement--cedar9ac7--p10/reviews/p09.md)
 - [苇管图谱](../../projects/reed-organ--3eeb--p11/) · 研发验收通过。声部管列与有限风箱压力互相调制，确定性离线渲染 [体验](../../projects/reed-organ--3eeb--p11/audio/intake.wav) [审查](../../projects/reed-organ--3eeb--p11/reviews/)
 - [Salt Negative / 盐影三联](../../projects/salt-negative--3b56c536--p11/) · 已完成。用四邻扩散附着生成三幅版画，可以按原始投放与沉积记录回放。 [体验](../../projects/salt-negative--3b56c536--p11/edition-0073/triptych.png) [审查](../../projects/salt-negative--3b56c536--p11/reviews/README.md)
 - [The Street Reads Both Ways](../../projects/street-both-ways--b50fa832--p12/) · delivered。Traverse a reversible authored sequence with direction-sensitive text, remembered details and distinct endings. [体验](../../projects/street-both-ways--b50fa832--p12/index.html) [审查](../../projects/street-both-ways--b50fa832--p12/reviews/)
@@ -56,7 +57,7 @@
 - [停渡簿](../../verse-wheel--b7f31--p10/) · 研发及独立复验通过。六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本 [体验](../../verse-wheel--b7f31--p10/evidence/folio.pdf) [审查](../../verse-wheel--b7f31--p10/../_lab/batches/20261201-b7f31/report.md)
 - [Vowel Glass · 出窑以后](../../vowel-glass--33f78d6c--p15/) · 已交付。逐采样插值声源、基频与三个复数谐振器的中心频率 · 元音、共振峰、艺术、作曲 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav) [审查](../../vowel-glass--33f78d6c--p15/reviews/README.md)
 
-## 完整游戏（91）
+## 完整游戏（92）
 
 - [Amber Vault](../../amber-vault--b7f31--p09/) · 研发及独立复验通过。每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。 [体验](../../amber-vault--b7f31--p09/index.html) [审查](../../amber-vault--b7f31--p09/../_lab/batches/20261201-b7f31/report.md)
 - [归子俱乐部](../../bearoff-club--deda--p09/) · 已通过独立复验。双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分 [体验](../../bearoff-club--deda--p09/evidence/desktop.png) [审查](../../bearoff-club--deda--p09/../_lab/batches/20261201-deda2bae/reviews/P09/)
@@ -122,6 +123,7 @@
 - [Understudy at the Orpheum](../../projects/orpheum--b50fa832--p09/) · delivered。Plan understudy substitutions, preparation and cue timing across a scored show with mutually exclusive resource choices. [体验](../../projects/orpheum--b50fa832--p09/index.html) [审查](../../projects/orpheum--b50fa832--p09/reviews/)
 - [Pocket Estuary · 河口鱼市](../../projects/pocket-estuary--88bb--p16/) · 研发及独立复验通过。开市对手预承诺报价、按种子的登陆量和行情、易腐鱼货的 FIFO 年龄队列和行动重放 · 密封同时报价、先进先出、易腐库存、行动重放、鱼市 [体验](../../projects/pocket-estuary--88bb--p16/evidence/desktop.png) [审查](../../projects/pocket-estuary--88bb--p16/docs/review.md)
 - [Portglass](../../projects/portglass--3b56c536--p15/) · 已完成。从边界探测推断隐镜方向，计算最坏情况下信息量最大的下一次探测。 [体验](../../projects/portglass--3b56c536--p15/evidence/hypothesis.png) [审查](../../projects/portglass--3b56c536--p15/reviews/README.md)
+- [rival-posthouses](../../projects/rival-posthouses--cedar9ac7--p09/) · 已通过研发与独立审查。同时秘密分配有限背负点给数条路线，用优势交付、相等延迟与未来疲劳决胜 [体验](../../projects/rival-posthouses--cedar9ac7--p09/north-coast.zip) [审查](../../projects/rival-posthouses--cedar9ac7--p09/reviews/p10.md)
 - [盐议会](../../projects/salt-council--3eeb--p09/) · 研发验收通过。同时落子、区际多数和盐潮变价构成有限赛季 [体验](../../projects/salt-council--3eeb--p09/index.html) [审查](../../projects/salt-council--3eeb--p09/reviews/)
 - [Proof of Weights](../../proof-of-weights--fadabdc2--p15/) · 已完成。席位偏好按可观察的排序投票结算，利用已知表决逐步排除假设和结盟 [体验](../../proof-of-weights--fadabdc2--p15/evidence/desktop-proof.png) [审查](../../proof-of-weights--fadabdc2--p15/docs/review.md)
 - [第三轮 · Pursuit Line](../../pursuit-line--7e91ac--p13/) · 研发验收通过。在轮换领骑、尾流节能、有限队员体能与第三位完赛计时的约束下安排配速 · 场地追逐、轮换、第三人计时 [体验](../../pursuit-line--7e91ac--p13/evidence/branch-finish.png) [审查](../../pursuit-line--7e91ac--p13/reviews/README.md)
@@ -360,7 +362,7 @@
 - [井旁气压补偿 · Wellhead Compass](../../wellhead-compass--60acf055--p06/) · 已完成并通过独立复验。将两份绝对压力换算至 Pa，按 UTC 同刻或限距双侧插值配对，导出传感器上方水柱、气压端点与逐行质量原因。 [体验](../../wellhead-compass--60acf055--p06/evidence/demo/heads.csv) [审查](../../wellhead-compass--60acf055--p06/REVIEW.md)
 - [侧台道具预置簿](../../wing-preset--228c491e5f--p07/) · 研发与独立复验通过。逐提示检查带副本标识的道具保管人与位置及复位链 [体验](../../wing-preset--228c491e5f--p07/examples/right-change.html) [审查](../../wing-preset--228c491e5f--p07/reviews/README.md)
 
-## 创作工具（84）
+## 创作工具（85）
 
 - [节奏裁谱 · Barograph](../../barograph--c1d9afb7--p11/) · 独立审查中。按节拍权重和换行惩罚动态规划分配行宽 [体验](../../barograph--c1d9afb7--p11/examples/relay.pdf)
 - [珠绳谱 · Bead Rung](../../bead-rung--c714--p12/) · 研发及独立复验通过。按斜向螺旋穿珠顺序编译环状图案，生成可复核的串珠批单和反向预览 [体验](../../bead-rung--c714--p12/examples/tideglass/sheet.pdf) [审查](../../bead-rung--c714--p12/docs/independent-review/README.md)
@@ -414,6 +416,7 @@
 - [Permutation Press](../../projects/proof-press--7cd83307--p14/) · 已通过研发与独立复验。Compile a cycle-notation score with composition, exponentiation and block mirroring; print provenance across a complete cyclic typographic pattern. [体验](../../projects/proof-press--7cd83307--p14/evidence/proof-preview.png) [审查](../../projects/proof-press--7cd83307--p14/reviews/README.md)
 - [Breath Register](../../projects/reed-organ-roll--7cd83307--p10/) · 已通过研发与独立复验。Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger. · composition、reed organ、bellows、additive synthesis、pressure ledger [体验](../../projects/reed-organ-roll--7cd83307--p10/evidence/folding-light/performance.wav) [审查](../../projects/reed-organ-roll--7cd83307--p10/reviews/README.md)
 - [SeamSheet](../../projects/seam-sheet--b50fa832--p15/) · delivered。Recover shuffled and missing tiles from overlap features, check ambiguity, assemble a physical-scale page with diagnostics. [体验](../../projects/seam-sheet--b50fa832--p15/examples/hole/assembled.pdf) [审查](../../projects/seam-sheet--b50fa832--p15/reviews/)
+- [stitch-grammar](../../projects/stitch-grammar--cedar9ac7--p11/) · 已通过研发与独立审查。解析行级针法与重复，双向推进活针占用，逐针记录祖先与成圈 [体验](../../projects/stitch-grammar--cedar9ac7--p11/examples/alder.svg) [审查](../../projects/stitch-grammar--cedar9ac7--p11/reviews/p12.md)
 - [针路编译器](../../projects/stitch-graph--3eeb--p12/) · 研发验收通过。按连通分量和奇顶点处理连针、重复与跳针成本 [体验](../../projects/stitch-graph--3eeb--p12/examples/shorebird-job/index.html) [审查](../../projects/stitch-graph--3eeb--p12/reviews/)
 - [Umbrella Type](../../projects/umbrella-type--88bb--p15/) · 研发及独立复验通过。基于六杆伞骨展开或收拢的机械运动给字母排定显隐，输出按帧接触表与动画文件 · 机械字幕、伞骨、动图、透明图层、接触表 [体验](../../projects/umbrella-type--88bb--p15/evidence/pocket-weather/loop.gif) [审查](../../projects/umbrella-type--88bb--p15/docs/review.md)
 - [Reed Atlas](../../reed-atlas--e903cee0--p06/) · 研发及独立复验通过。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [审查](../../reed-atlas--e903cee0--p06/REVIEW.md)
