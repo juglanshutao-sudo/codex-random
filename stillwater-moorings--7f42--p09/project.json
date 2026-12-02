@@ -1,0 +1,34 @@
+{
+  "project_id": "20261201-7f42d6a9-P09",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P09",
+  "name": "Stillwater Moorings",
+  "category": "B",
+  "purpose": "回合制解谜玩家",
+  "main_user_action": "划艇、候潮和系留以通行",
+  "core_mechanism": "交替潮汐驱移与系泊动作，离散状态求解器验证可达性和解长",
+  "inputs_outputs": "水道关卡与行动 → 出口、复盘与解",
+  "distinct_from_related_projects": [
+    "与列车调车和航邮排时不同，潮相与系泊决定可达状态"
+  ],
+  "title": "潮港系泊 · Stillwater Moorings",
+  "owner_task": "/root/p09",
+  "path": "stillwater-moorings--7f42--p09",
+  "technical_form": "JavaScript 离线游戏",
+  "status": "待独立复验",
+  "version": "bf09387ec15d",
+  "source_commit": "bf09387ec15dc444afa17d12e72bb64a6716201b",
+  "entrypoint": "index.html",
+  "run": "打开 index.html",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/browser.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "潮汐",
+    "航行",
+    "回合解谜"
+  ]
+}

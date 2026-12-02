@@ -1,0 +1,34 @@
+{
+  "project_id": "20261201-7f42d6a9-P16",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P16",
+  "name": "ProofSlice",
+  "category": "G",
+  "purpose": "优化研究者",
+  "main_user_action": "抽取并复验单个界的推导",
+  "core_mechanism": "在声明支持的 VIPR 证书规则内进行有理推导重放、依赖切片和编号重写",
+  "inputs_outputs": "完成的证明与目标界 → 可单独检查的证书和诊断",
+  "distinct_from_related_projects": [
+    "与 Datalog 推导轨迹不同，实作线性不等式证明的有理算术及依赖重写"
+  ],
+  "title": "证明切片 · ProofSlice",
+  "owner_task": "/root/p16",
+  "path": "proof-slice--7f42--p16",
+  "technical_form": "Python / VIPR 1.0 与 1.1",
+  "status": "待独立复验",
+  "version": "bf09387ec15d",
+  "source_commit": "bf09387ec15dc444afa17d12e72bb64a6716201b",
+  "entrypoint": "proofslice.py",
+  "run": "python proofslice.py slice examples/two-shifts.vipr combined -o combined.vipr",
+  "demo": "evidence/combined.vipr",
+  "evidence": [
+    "evidence/crosscheck.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "VIPR",
+    "有理重放",
+    "证书切片"
+  ]
+}
