@@ -9,10 +9,23 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'evidence'
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
+ def log_request(self,code='-',size='-'):
+  responses.append((self.path,int(code)))
+responses=[]
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
 addr=f'http://127.0.0.1:{srv.server_port}/'
 checks=[]
+def ordinal_contrast(page):
+ colors=page.locator('.clue.kept small').first.evaluate("""e=>[getComputedStyle(e).color,getComputedStyle(e.parentNode).backgroundColor]""")
+ def lum(c):
+  rgb=[int(v)/255 for v in c[4:-1].split(',')]
+  linear=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in rgb]
+  return sum(v*w for v,w in zip(linear,[.2126,.7152,.0722]))
+ light,dark=sorted([lum(c) for c in colors],reverse=True)
+ ratio=(light+.05)/(dark+.05)
+ assert ratio>=4.5,(colors,ratio)
+ return {'colors':colors,'ratio':round(ratio,2)}
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
  pg=b.new_page(viewport={'width':1280,'height':820},device_scale_factor=1)
@@ -34,7 +47,8 @@ with sync_playwright() as p:
  assert 'Minimum reached' in pg.locator('.result').inner_text()
  pg.locator('[data-action=file]').click()
  assert 'Filed best: 2' in pg.locator('.result').inner_text()
- pg.screenshot(path=OUT/'composer.png')
+ desktop_contrast=ordinal_contrast(pg)
+ pg.evaluate('scrollTo(0,0)');pg.screenshot(path=OUT/'composer.png',full_page=True)
  pg.locator('[data-removed="0"]').click()
  for _ in range(5):pg.locator('[data-action=step]').press('Enter')
  witness=pg.locator('.log').inner_text()
@@ -66,6 +80,8 @@ with sync_playwright() as p:
  mobile.locator('[data-card="F8"]').tap();assert 'Tide 8' in mobile.locator('.hero').inner_text()
  mobile.locator('[data-action=compose]').tap();mobile.locator('[data-toggle="2"]').tap()
  assert mobile.locator('[data-toggle="2"]').get_attribute('aria-pressed')=='false'
+ mobile_contrast=ordinal_contrast(mobile)
+ mobile.screenshot(path=OUT/'mobile-composer.png',full_page=True)
  for width in [320,360,768,1024]:
   mobile.set_viewport_size({'width':width,'height':800});assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
  checks+=['390 px touch play and compose, width guard at 320/360/768/1024 CSS pixels']
@@ -73,7 +89,11 @@ with sync_playwright() as p:
  assert pg.locator('.card').count()==5
  assert not errors,errors
  checks+=['Corrupt save recovered, no uncaught browser errors']
+ assert any(path=='/art/beacon.svg' and code==200 for path,code in responses),responses
+ assert not any(code>=400 for _,code in responses),responses
+ assert mobile.locator('.guide-icon path').count()==1
  b.close()
 srv.shutdown()
+(OUT/'visual-retest.json').write_text(json.dumps({'desktop_kept_ordinal':desktop_contrast,'mobile_kept_ordinal':mobile_contrast,'http_statuses':sorted(set(responses)),'guide':'Local inline vector path present'},indent=2)+'\n')
 (OUT/'browser.json').write_text(json.dumps({'browser':'Chromium via Playwright','checks':checks,'solved_hand':official,'counterexample':witness,'custom_target':''.join(custom)},indent=2)+'\n')
 print('\n'.join(checks))
