@@ -1,0 +1,73 @@
+{
+  "primary_budget_cents": 8,
+  "required_loops": 5,
+  "threshold_relative_drop": 0.2,
+  "n_loops": 9,
+  "passing_loops": 3,
+  "hypothesis_met": false,
+  "primary": [
+    {
+      "loop": "AB-1",
+      "fixed": 7.641287028789577,
+      "adaptive": 7.64128702878952,
+      "relative_drop": 7.438494264988549e-15,
+      "meets_threshold": false
+    },
+    {
+      "loop": "AB-2",
+      "fixed": 7.641287028789577,
+      "adaptive": 7.641287028789577,
+      "relative_drop": 0.0,
+      "meets_threshold": false
+    },
+    {
+      "loop": "AB-3",
+      "fixed": 8.412524998188076,
+      "adaptive": 7.641287028789577,
+      "relative_drop": 0.09167734652373827,
+      "meets_threshold": false
+    },
+    {
+      "loop": "AC-1",
+      "fixed": 7.641287028789577,
+      "adaptive": 7.641287028789577,
+      "relative_drop": 0.0,
+      "meets_threshold": false
+    },
+    {
+      "loop": "AC-2",
+      "fixed": 8.412524998188019,
+      "adaptive": 7.641287028789577,
+      "relative_drop": 0.09167734652373205,
+      "meets_threshold": false
+    },
+    {
+      "loop": "AC-3",
+      "fixed": 11.64128702878952,
+      "adaptive": 7.641287028789577,
+      "relative_drop": 0.3436046194984911,
+      "meets_threshold": true
+    },
+    {
+      "loop": "BC-1",
+      "fixed": 6.798143982887325,
+      "adaptive": 6.798143982887325,
+      "relative_drop": 0.0,
+      "meets_threshold": false
+    },
+    {
+      "loop": "BC-2",
+      "fixed": 8.412524998188019,
+      "adaptive": 6.67769497632986,
+      "relative_drop": 0.20621989500558102,
+      "meets_threshold": true
+    },
+    {
+      "loop": "BC-3",
+      "fixed": 11.64128702878952,
+      "adaptive": 6.629515349865017,
+      "relative_drop": 0.43051697518754817,
+      "meets_threshold": true
+    }
+  ]
+}

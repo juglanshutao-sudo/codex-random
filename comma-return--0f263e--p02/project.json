@@ -1,0 +1,16 @@
+{
+  "title": "逗差归航",
+  "project_id": "20261202-0f263ef70aef-P02",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "F",
+  "status": "V1 冻结，待独立评审",
+  "version": "V1",
+  "summary": "在九组转调回路中，用可验证的音分下界测量保持共同音和归调时的可达纯律误差。",
+  "core_mechanism": "时序音高差分约束、负环下界与同约束最优固定音律比较",
+  "keywords": ["纯律", "转调", "差分约束", "逗差", "最坏误差"],
+  "run": "python -B compass.py solve examples/pump.json --budget 8 --mode adaptive",
+  "demo": "evidence/frontier.png",
+  "review": "reviews/",
+  "author": "/root/p02",
+  "evidence": ["protocol.md", "evidence/primary.json", "evidence/frontier.csv", "evidence/example.json", "evidence/verification.json"]
+}

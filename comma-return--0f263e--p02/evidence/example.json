@@ -1,0 +1,532 @@
+{
+  "loop": "AC-2",
+  "chords": [
+    "C",
+    "Am",
+    "Dm",
+    "G",
+    "Em",
+    "Am",
+    "D",
+    "Bm",
+    "G",
+    "Em",
+    "C"
+  ],
+  "fixed": {
+    "mode": "fixed",
+    "root_budget_cents": 8,
+    "metrics": {
+      "worst_cents": 8.412524998188019,
+      "rms_cents": 6.256289526150765,
+      "max_root_cents": 8.0,
+      "max_common_jump_cents": 0.0,
+      "max_return_cents": 0.0
+    },
+    "lower_bound_cents": 8.412524955497531,
+    "optimality_gap_cents": 4.2690487589425175e-08,
+    "note_table": [
+      {
+        "chord": "C",
+        "notes": [
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          }
+        ]
+      },
+      {
+        "chord": "Am",
+        "notes": [
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.228762002364533
+          },
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          }
+        ]
+      },
+      {
+        "chord": "Dm",
+        "notes": [
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -0.77123799763541
+          },
+          {
+            "pc": "F",
+            "node": 5,
+            "offset_cents": 6.457524004729123
+          },
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.228762002364533
+          }
+        ]
+      },
+      {
+        "chord": "G",
+        "notes": [
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          },
+          {
+            "pc": "B",
+            "node": 6,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -0.77123799763541
+          }
+        ]
+      },
+      {
+        "chord": "Em",
+        "notes": [
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          },
+          {
+            "pc": "B",
+            "node": 6,
+            "offset_cents": -8.0
+          }
+        ]
+      },
+      {
+        "chord": "Am",
+        "notes": [
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.228762002364533
+          },
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          }
+        ]
+      },
+      {
+        "chord": "D",
+        "notes": [
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -0.77123799763541
+          },
+          {
+            "pc": "F#",
+            "node": 7,
+            "offset_cents": -14.457524004729123
+          },
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.228762002364533
+          }
+        ]
+      },
+      {
+        "chord": "Bm",
+        "notes": [
+          {
+            "pc": "B",
+            "node": 6,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -0.77123799763541
+          },
+          {
+            "pc": "F#",
+            "node": 7,
+            "offset_cents": -14.457524004729123
+          }
+        ]
+      },
+      {
+        "chord": "G",
+        "notes": [
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          },
+          {
+            "pc": "B",
+            "node": 6,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -0.77123799763541
+          }
+        ]
+      },
+      {
+        "chord": "Em",
+        "notes": [
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          },
+          {
+            "pc": "B",
+            "node": 6,
+            "offset_cents": -8.0
+          }
+        ]
+      },
+      {
+        "chord": "C",
+        "notes": [
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -5.273761136977157
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 5.686286135165176
+          }
+        ]
+      }
+    ],
+    "lower_bound_cycle": [
+      {
+        "u": 3,
+        "v": 4,
+        "base": -1.955000865387433,
+        "stretch": 1,
+        "reason": "3:Dm D-A lower"
+      },
+      {
+        "u": 4,
+        "v": 6,
+        "base": -15.641287000552609,
+        "stretch": 1,
+        "reason": "4:G B-D lower"
+      },
+      {
+        "u": 6,
+        "v": 0,
+        "base": 8,
+        "stretch": 0,
+        "reason": "8:Bm root lower"
+      },
+      {
+        "u": 0,
+        "v": 3,
+        "base": -15.641287000552552,
+        "stretch": 1,
+        "reason": "2:Am A-C lower"
+      }
+    ]
+  },
+  "adaptive": {
+    "mode": "adaptive",
+    "root_budget_cents": 8,
+    "metrics": {
+      "worst_cents": 7.641287028789577,
+      "rms_cents": 5.904941137668978,
+      "max_root_cents": 8.0,
+      "max_common_jump_cents": 0.0,
+      "max_return_cents": 0.0
+    },
+    "lower_bound_cents": 7.641287000552552,
+    "optimality_gap_cents": 2.8237025162525242e-08,
+    "note_table": [
+      {
+        "chord": "C",
+        "notes": [
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -6.044999106375656
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 2.313713780123976
+          }
+        ]
+      },
+      {
+        "chord": "Am",
+        "notes": [
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.999999971763032
+          },
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -6.044999106375656
+          }
+        ]
+      },
+      {
+        "chord": "Dm",
+        "notes": [
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -5.686286191639056
+          },
+          {
+            "pc": "F",
+            "node": 5,
+            "offset_cents": 2.313713780123976
+          },
+          {
+            "pc": "A",
+            "node": 3,
+            "offset_cents": -7.999999971763032
+          }
+        ]
+      },
+      {
+        "chord": "G",
+        "notes": [
+          {
+            "pc": "G",
+            "node": 6,
+            "offset_cents": -2.823696831910638e-08
+          },
+          {
+            "pc": "B",
+            "node": 7,
+            "offset_cents": -13.686286163402144
+          },
+          {
+            "pc": "D",
+            "node": 4,
+            "offset_cents": -5.686286191639056
+          }
+        ]
+      },
+      {
+        "chord": "Em",
+        "notes": [
+          {
+            "pc": "E",
+            "node": 8,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "G",
+            "node": 6,
+            "offset_cents": -2.823696831910638e-08
+          },
+          {
+            "pc": "B",
+            "node": 7,
+            "offset_cents": -13.686286163402144
+          }
+        ]
+      },
+      {
+        "chord": "Am",
+        "notes": [
+          {
+            "pc": "A",
+            "node": 9,
+            "offset_cents": -5.686286191639056
+          },
+          {
+            "pc": "C",
+            "node": 10,
+            "offset_cents": 2.313713780123976
+          },
+          {
+            "pc": "E",
+            "node": 8,
+            "offset_cents": -8.0
+          }
+        ]
+      },
+      {
+        "chord": "D",
+        "notes": [
+          {
+            "pc": "D",
+            "node": 11,
+            "offset_cents": -2.823696831910638e-08
+          },
+          {
+            "pc": "F#",
+            "node": 12,
+            "offset_cents": -13.686286163402144
+          },
+          {
+            "pc": "A",
+            "node": 9,
+            "offset_cents": -5.686286191639056
+          }
+        ]
+      },
+      {
+        "chord": "Bm",
+        "notes": [
+          {
+            "pc": "B",
+            "node": 13,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "D",
+            "node": 11,
+            "offset_cents": -2.823696831910638e-08
+          },
+          {
+            "pc": "F#",
+            "node": 12,
+            "offset_cents": -13.686286163402144
+          }
+        ]
+      },
+      {
+        "chord": "G",
+        "notes": [
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 2.313713780123976
+          },
+          {
+            "pc": "B",
+            "node": 13,
+            "offset_cents": -8.0
+          },
+          {
+            "pc": "D",
+            "node": 11,
+            "offset_cents": -2.823696831910638e-08
+          }
+        ]
+      },
+      {
+        "chord": "Em",
+        "notes": [
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -6.044999106375656
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 2.313713780123976
+          },
+          {
+            "pc": "B",
+            "node": 13,
+            "offset_cents": -8.0
+          }
+        ]
+      },
+      {
+        "chord": "C",
+        "notes": [
+          {
+            "pc": "C",
+            "node": 0,
+            "offset_cents": 0.0
+          },
+          {
+            "pc": "E",
+            "node": 1,
+            "offset_cents": -6.044999106375656
+          },
+          {
+            "pc": "G",
+            "node": 2,
+            "offset_cents": 2.313713780123976
+          }
+        ]
+      }
+    ],
+    "lower_bound_cycle": [
+      {
+        "u": 3,
+        "v": 0,
+        "base": 8,
+        "stretch": 0,
+        "reason": "2:Am root lower"
+      },
+      {
+        "u": 0,
+        "v": 3,
+        "base": -15.641287000552552,
+        "stretch": 1,
+        "reason": "2:Am A-C lower"
+      }
+    ]
+  }
+}
