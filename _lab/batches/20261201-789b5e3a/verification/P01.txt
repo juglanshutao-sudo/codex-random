@@ -1,0 +1,15 @@
+Shared holdout: 114 temperatures. Stress: 1000 ppm.
+layout (°C)          model   RMSE (°C)  nominal max  joint corner max
+-20,40,100           beta      1.5087       2.0664           2.1205
+-20,40,100           sh        0.0084       0.0229           0.0936
+0,40,80              beta      0.6328       1.0754           1.1482
+0,40,80              sh        0.0091       0.0323           0.1668
+30,40,50             beta      0.8423       1.8830           2.0918
+30,40,50             sh        0.0482       0.1318           1.9971
+Reopened 684 point records, 42 fits and 24 regional results; checked anchor equations and holdout metrics.
+Reopened 684 point records, 42 fits and 24 regional results; checked anchor equations and holdout metrics.
+Shared holdout: 118 temperatures. Stress: 0.0 ppm.
+layout (°C)          model   RMSE (°C)  nominal max  joint corner max
+0,25,50              beta      1.0833       3.1152           3.1152
+0,25,50              sh        0.0066       0.0177           0.0177
+Zero-noise, duplicate-anchor, nonfinite-amplitude and overwrite checks passed.
