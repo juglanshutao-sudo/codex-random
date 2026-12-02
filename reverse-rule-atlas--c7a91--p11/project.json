@@ -24,7 +24,7 @@
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "version": "3.0.0",
   "stage": "V3",
-  "status": "review",
+  "status": "已完成",
   "review_status": "V1 independently reviewed; V2 findings repaired and V3 author-retested; independent final retest pending",
   "demo": "evidence/echo-lattice.svg",
   "evidence": [
@@ -52,7 +52,8 @@
     "evidence/final/cli-replay.json"
   ],
   "license": "MIT",
-  "review": [
-    "reviews/review_games.md"
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-games.md"
   ]
 }
