@@ -1,6 +1,3 @@
-import contextlib
-import hashlib
-import io
 import json
 from pathlib import Path
 import tempfile
@@ -43,7 +40,7 @@ class EditionTest(unittest.TestCase):
         red,blue=[[[255,0,0,255]]],[[[0,0,255,0]]]
         spec,_=self.recipe([red,blue],[0,1],size=[3,1])
         im,_=a.composite(spec,self.folder)
-        self.assertEqual(list(im.getdata()),[(255,0,0,255),(255,0,0,128),(0,0,0,0)])
+        self.assertEqual([tuple(px) for px in np.asarray(im)[0]],[(255,0,0,255),(255,0,0,128),(0,0,0,0)])
 
     def test_pixel_interpolation_clamped_drift(self):
         frame=[[[0,0,0],[255,255,255]]]
@@ -82,6 +79,53 @@ class EditionTest(unittest.TestCase):
         self.assertFalse((self.folder/"broken").exists())
         with self.assertRaisesRegex(ValueError,"already exists"):
             a.export(recipe,one)
+
+    def test_shutter_integrates_irregular_ramp(self):
+        # With one bright frame at t=1, the triangular pulse has area 2 seconds.
+        frames=[np.full((1,3,3),n,dtype="uint8") for n in (0,255,0)]
+        spec,recipe=self.recipe(frames,[11,12,15],shutter_s=8)
+        im,_=a.composite(spec,self.folder)
+        self.assertEqual(list(np.asarray(im)[0,:,0]),[188,188,188])
+        q=a.probe(recipe,0,0)
+        self.assertEqual(q["window_s"],[11,15])
+        np.testing.assert_allclose([f["weight"] for f in q["frames"]],[.125,.5,.375])
+        with self.assertRaisesRegex(ValueError,"pixel"):
+            a.probe(recipe,3,0)
+
+    def test_integrated_basis_against_piecewise_quadrature(self):
+        rng=np.random.default_rng(41239)
+        for frame_count in (3,8,31):
+            clock=np.r_[0,np.cumsum(rng.uniform(.013,1,size=frame_count-1))]
+            values=rng.random(frame_count)
+            centers=np.r_[rng.random(35),0,1]
+            for width in (.037,.5,3,20):
+                got=np.zeros(len(centers))
+                mass=np.zeros(len(centers))
+                for i,(idx,left,right) in enumerate(a.exposure_intervals(centers,clock,width)):
+                    self.assertTrue(np.all(left>=0) and np.all(right>=0))
+                    mass[idx]+=left+right
+                    got[idx]+=left*values[i]+right*values[i+1]
+                expected=[]
+                for t in centers*clock[-1]:
+                    lo,hi=max(0,t-width/2), min(clock[-1],t+width/2)
+                    cuts=np.r_[lo,clock[(clock>lo)&(clock<hi)],hi]
+                    expected.append(np.trapezoid(np.interp(cuts,clock,values),cuts)/(hi-lo))
+                np.testing.assert_allclose(got,expected,atol=2e-14,rtol=2e-14)
+                np.testing.assert_allclose(mass,np.ones_like(mass),atol=2e-14,rtol=2e-14)
+
+    def test_large_origin_time_key_carries_distinct_tick_text(self):
+        from unittest.mock import patch
+        from PIL import ImageDraw
+        spec,_=self.recipe([[[[1,2,3]]]]*2,[100000000,100000008])
+        labels=[]
+        draw_text=ImageDraw.ImageDraw.text
+        def record(draw,xy,txt,*args,**kwargs):
+            labels.append(txt)
+            return draw_text(draw,xy,txt,*args,**kwargs)
+        with patch.object(ImageDraw.ImageDraw,"text",record):
+            a.atlas_map(np.array([[0.,1.]]),spec)
+        self.assertTrue({"0 s","2 s","4 s","6 s","8 s"}<=set(labels))
+        self.assertIn("Elapsed seconds from 100000000.0 s",labels)
 
     def test_bad_clock_and_curve(self):
         spec,_=self.recipe([[[[1,2,3]]]]*2,[0,1])
