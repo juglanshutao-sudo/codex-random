@@ -1,0 +1,14 @@
+{
+  "task_id": "789b-v4-p08-repair",
+  "revision": 1,
+  "mode": "deepen_existing",
+  "batch_id": "20261201-789b5e3a",
+  "project_scope": "P08",
+  "target": "/root/p08",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "acceptance": "把当前轮到走方的简单劫上下文带入变化对照，保留坐标差与旧字段；#4/#8、逆向、停着、导出重开、异常和多局隔离，独立核验。无效字符集名称应仅诊断所属对局。",
+  "write_scope": "仅 branch-goban--789b--p08；不改共享索引",
+  "dispatch": "待派",
+  "auth": "V4 原批次群发 r1 / 20261201-789b5e3a",
+  "integration_owner": "原批次主会话；全局索引为仓库 Dot 单写者范围"
+}
