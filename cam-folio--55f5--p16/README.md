@@ -45,6 +45,8 @@ METU 课件例 8.3 用中点速度和中点半径估计最大压力角。对于�
 
 预先确定 4 种运动律、3 个升程与初始节曲线半径比、3 个升程转角，共 36 组。用独立表达式和一维搜索计算参照峰值，再以整段 2049 点网格核查。在升程比至少 0.5 的 24 组中，14 组的中点低估达到 0.5°，另 10 组未达到。128 等分的最大绝对误差为 0.001693°。结果只覆盖这些运动律和参数。镜像回程的绝对压力角按相反相位与升程相同，停歇值为零。原始表保留每组的中点估计、8/32/128 网格、参照峰值、相位和误差。[冻结方案](docs/protocol.md) · [144 行原始结果](evidence/study/measurements.csv) · [判据结果](evidence/study/decisions.json)
 
+研究的完整周期检查使用与导出相同的采样器，逐一运行 36 套升、停、回、停运动表；每套比较 129 对镜像点。22,272 行中，停歇压力角均为零，升回程反向相加的最大残差为 3.55 × 10⁻¹⁴°。每种设计的四段行数、镜像、闭合及峰值对照均可查阅。[整周核查表](evidence/study/full_cycles.csv)
+
 ## 使用依据与参考差距
 
 - 2008 年，Hoorfar、Najjaran 和 Cleghorn 报告了机构课程上使用 CamDesign 的过程。研究者用表格、图形和欠切示例帮助学生读出运动段的问题，并讨论修改尺寸。Cam Folio 把接头两侧和局部曲率写入可复算表格，当前主要差距是从动件类型、交互动画及自动调整几何尺寸的能力。[ASEE 教学论文](https://peer.asee.org/a-teaching-tool-for-design-and-analysis-of-cam-and-follower-mechanisms.pdf)
@@ -61,6 +63,6 @@ python3 -B -m unittest discover -s tests -v
 python3 -B study.py --out build/study
 ```
 
-将生成的两个研究数据文件与 `evidence/study/` 同名文件比较。可选图表重绘使用 Matplotlib 3.10 及 `python3 -B plot_study.py`。数值验证涵盖法向正交、等距、等半径解析解、尖点与凹曲率、运动律导数、转速缩放、接头单侧值、SVG 坐标和毫米比例、输入错误与退出码。[阶段记录](docs/iterations.md)
+将生成的三个研究数据文件与 `evidence/study/` 同名文件比较。可选图表重绘使用 Matplotlib 3.10 及 `python3 -B plot_study.py`。数值验证涵盖法向正交、等距、等半径解析解、尖点与凹曲率、运动律导数、转速缩放、接头单侧值、SVG 坐标和毫米比例、输入错误与退出码。[阶段记录](docs/iterations.md)
 
 项目设计与实现由 Cam Folio 项目负责人（本批次 P16）完成。源代码、两个示例运动表、研究方案、合成测试、原始数表和图均为本项目原创，采用 MIT 许可。引用资料用于核对定义与案例，未收录第三方图表或程序。[许可](LICENSE)

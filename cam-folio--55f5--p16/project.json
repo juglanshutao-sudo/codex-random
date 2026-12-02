@@ -8,6 +8,6 @@
   "project_id": "20261201-55f5acddbf-P16",
   "entry": "README.md",
   "run": "python3 -B camfolio.py examples/index-wheel.json --out build/index-wheel",
-  "evidence": ["docs/protocol.md", "docs/iterations.md", "evidence/v0.json", "evidence/v1-tests.txt", "evidence/index-wheel-report.json", "evidence/short-stroke-report.json", "evidence/study/measurements.csv", "evidence/study/decisions.json", "evidence/study/pressure-study.png"],
-  "facts": {"laws_including_dwell": 5, "original_designs": 2, "study_cells": 36, "study_rows": 144, "high_lift_cases_above_half_degree": 14, "high_lift_cases": 24, "grid128_worst_abs_error_deg": 0.001692736429461661, "published_case_midpoint_deg": 25.522834353551847, "published_case_peak_deg": 26.10928650179757}
+  "evidence": ["docs/protocol.md", "docs/iterations.md", "evidence/v0.json", "evidence/v2-checks.json", "evidence/study/full_cycles.csv", "evidence/v1-tests.txt", "evidence/index-wheel-report.json", "evidence/short-stroke-report.json", "evidence/study/measurements.csv", "evidence/study/decisions.json", "evidence/study/pressure-study.png"],
+  "facts": {"laws_including_dwell": 5, "original_designs": 2, "study_cells": 36, "full_cycle_rows": 22272, "mirrored_pairs": 4644, "study_rows": 144, "high_lift_cases_above_half_degree": 14, "high_lift_cases": 24, "grid128_worst_abs_error_deg": 0.001692736429461661, "published_case_midpoint_deg": 25.522834353551847, "published_case_peak_deg": 26.10928650179757}
 }

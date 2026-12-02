@@ -23,7 +23,9 @@ def sample(spec, step):
             u = k / n
             angle = segment.start_deg + u * segment.span_deg
             s, v, a, j = segment.evaluate(u)
-            c = contact(math.radians(angle), spec.base + spec.roller + s, v, a, spec.roller)
+            surface_radius = spec.base + s
+            c = contact(math.radians(angle), surface_radius + spec.roller, v, a,
+                        spec.roller, surface_radius=surface_radius)
             rows.append(dict(segment=i, law=segment.law, angle_deg=angle,
                              side="right" if k == 0 else "left" if k == n else "interior",
                              lift_mm=s, ds_mm_per_rad=v, d2s_mm_per_rad2=a, d3s_mm_per_rad3=j,

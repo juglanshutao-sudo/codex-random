@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from camfolio import sample, summarize
 from geometry import contact
 from motion import Segment, read_design, design
-from study import run
+from study import run, full_cycle
 from v0_probe import run as normal_probe
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +119,25 @@ class CamTests(unittest.TestCase):
             for key in ("lift_mm","cam_x_mm","cam_y_mm"):
                 self.assertAlmostEqual(float(rows[0][key]),float(rows[-1][key]))
             self.assertEqual(subprocess.run(argv,capture_output=True).returncode,2)
+
+    def test_full_registered_cycles(self):
+        rows, _ = run()
+        cycles = [full_cycle(r["law"],r["ratio"],r["span_deg"],r["pressure_deg"])
+                  for r in rows if r["method"]=="grid_128"]
+        self.assertEqual(len(cycles), 36)
+        self.assertEqual(sum(c["rise_rows"] for c in cycles), 4644)
+        self.assertEqual(sum(c["total_rows"] for c in cycles), 22272)
+        self.assertEqual(max(c["dwell_max_abs_pressure_deg"] for c in cycles),0)
+
+    def test_dwell_threshold(self):
+        for base,expected in ((1e-6,True),(1.00000001e-6,False)):
+            spec = design(dict(name="threshold",base_radius_mm=base,roller_radius_mm=1e6,
+                               rpm=1,pressure_limit_deg=90,
+                               segments=[dict(law="dwell",span_deg=360,end_mm=0)]))
+            for r in sample(spec,30):
+                self.assertEqual(r["offset_factor"],base/(1e6+base))
+                self.assertAlmostEqual(math.hypot(r["cam_x_mm"],r["cam_y_mm"]),base,delta=1e-20)
+                self.assertEqual(r["local_offset_risk"],expected)
 
     def test_registered_experiment(self):
         rows, decisions = run()

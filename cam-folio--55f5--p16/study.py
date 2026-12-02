@@ -5,7 +5,8 @@ import json
 import math
 from pathlib import Path
 
-from motion import Segment
+from camfolio import sample
+from motion import Segment, design
 
 
 def reference_angle(law, phase, height, prime, span):
@@ -54,6 +55,33 @@ def estimate(law, h, prime, span, n):
     return max(candidates)
 
 
+def full_cycle(law, ratio, span, grid_peak):
+    """Execute the registered mirrored cycle through the ordinary design sampler."""
+    h = 40*ratio
+    dwell_span = 180-span
+    legs = [(law,span,h), ("dwell",dwell_span,h), (law,span,0), ("dwell",dwell_span,0)]
+    spec = design(dict(name="Study cycle", base_radius_mm=35, roller_radius_mm=5, rpm=1,
+                       pressure_limit_deg=90, segments=[
+                           dict(law=k, span_deg=b, end_mm=y) for k,b,y in legs]))
+    rows = sample(spec, span / 128)
+    rise, high, back, low = [[r for r in rows if r["segment"] == i] for i in range(1,5)]
+    assert len(rise) == len(back) == 129
+    mirror = max(abs(a["pressure_deg"] + b["pressure_deg"]) for a,b in zip(rise,reversed(back)))
+    dwell = max(abs(r["pressure_deg"]) for r in high+low)
+    cycle_peak = max(abs(r["pressure_deg"]) for r in rows)
+    grid_diff = abs(cycle_peak - grid_peak)
+    closure = math.hypot(rows[0]["cam_x_mm"]-rows[-1]["cam_x_mm"],
+                         rows[0]["cam_y_mm"]-rows[-1]["cam_y_mm"])
+    if mirror > 1e-10 or dwell != 0 or closure > 1e-10 or grid_diff > 1e-10:
+        raise ValueError(f"full cycle mismatch in {(law,ratio,span)}")
+    return dict(law=law, ratio=ratio, rise_span_deg=span, each_dwell_span_deg=dwell_span,
+                step_deg=span/128, rise_rows=len(rise), high_dwell_rows=len(high),
+                return_rows=len(back), low_dwell_rows=len(low), total_rows=len(rows),
+                mirror_max_abs_sum_deg=mirror, dwell_max_abs_pressure_deg=dwell,
+                full_cycle_peak_deg=cycle_peak, diff_from_grid128_deg=grid_diff,
+                contact_closure_mm=closure)
+
+
 def run():
     rows, midpoint_hits = [], 0
     fine_error = 0.
@@ -88,6 +116,12 @@ if __name__ == "__main__":
     args = cli.parse_args()
     rows, decisions = run()
     args.out.mkdir(parents=True,exist_ok=False)
+    cycles = [full_cycle(r["law"], r["ratio"], r["span_deg"], r["pressure_deg"])
+              for r in rows if r["method"] == "grid_128"]
+    with (args.out/"full_cycles.csv").open("w",newline="",encoding="utf-8") as f:
+        writer = csv.DictWriter(f,fieldnames=cycles[0])
+        writer.writeheader()
+        writer.writerows(cycles)
     with (args.out/"measurements.csv").open("w",newline="",encoding="utf-8") as f:
         writer = csv.DictWriter(f,fieldnames=rows[0])
         writer.writeheader()
