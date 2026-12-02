@@ -1,6 +1,8 @@
 """Exercise normal browser entry points in Chromium. Requires Python Playwright."""
 import argparse
 import json
+import os
+import shutil
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +19,8 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url='http://127.0.0.1:'+str(server.server_port)+'/index.html'
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser_path = os.environ.get('CHROMIUM') or shutil.which('chromium') or shutil.which('google-chrome')
+    browser = pw.chromium.launch(executable_path=browser_path, args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':1366,'height':980})
     errors=[]
     page.on('pageerror',lambda err:errors.append(str(err)))

@@ -1,4 +1,6 @@
 """Render both schematic prints with Chromium and measure continuity at stitch lines."""
+import os
+from shutil import which
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
@@ -35,7 +37,8 @@ JS=r"""async ([key,change])=>{
  physical_scale_denominator:view[2]/scaledWidth};
 }"""
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    executable = os.environ.get("CHROMIUM") or which("chromium") or which("google-chrome")
+    browser = p.chromium.launch(executable_path=executable, args=["--no-sandbox"])
     page=browser.new_page()
     for name in ['planner.js','marks.js','proof.js']:
         page.add_script_tag(content=(HERE/name).read_text())

@@ -1,15 +1,21 @@
 """Independent worktable flow from an editable job through printed ticket and SVG."""
 import json
 import mimetypes
+import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
+
+# None selects the browser installed by Playwright.
+chromium = os.environ.get("CHROMIUM") or shutil.which("chromium") or shutil.which("google-chrome")
+
 root=Path(__file__).resolve().parents[4]/'curtain-match--f9ea--p15'
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
-    b=p.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox"])
+    b=p.chromium.launch(executable_path=chromium,args=["--no-sandbox"])
     pg=b.new_page(viewport=dict(width=390,height=844))
     def serve(route):
         f=root/(Path(urlsplit(route.request.url).path).name or 'index.html')

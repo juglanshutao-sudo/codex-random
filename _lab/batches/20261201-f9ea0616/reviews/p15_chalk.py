@@ -1,6 +1,8 @@
 """Independent signed-offset/stock oracle and print-to-PDF metrology of downloaded SVG."""
 import json
 import mimetypes
+import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -8,6 +10,10 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import fitz
 from playwright.sync_api import sync_playwright
+
+# None selects the browser installed by Playwright.
+chromium = os.environ.get("CHROMIUM") or shutil.which("chromium") or shutil.which("google-chrome")
+
 
 ROOT=Path(__file__).resolve().parents[4]/'curtain-match--f9ea--p15'
 base=json.loads((ROOT/'examples/studio.json').read_text())
@@ -36,7 +42,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 actual.append((v['kind'],v['panel'],v.get('difference',v.get('amount'))))
         assert sorted(expected)==sorted(actual),(starts,expected,actual)
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+        browser=pw.chromium.launch(executable_path=chromium,args=['--no-sandbox'])
         pg=browser.new_page(viewport={'width':390,'height':844})
         def serve(route):
             name=Path(urlsplit(route.request.url).path).name or 'index.html'

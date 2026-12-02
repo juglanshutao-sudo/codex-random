@@ -49,6 +49,6 @@ sha256sum -c evidence/v3.sha256
 
 双段小局枚举两次航行，枚举每段所有目的港、付得起的购货量、符合资格的交契/不交契与抵港清仓，含 431 种终局（5 胜、426 负）。此子局排除候潮及带余货再出港，完整游戏的策略范围更大。[原始结果](evidence/two-passage.json)
 
-浏览器测试使用 Python Playwright、系统 Chromium 和回环 HTTP 服务；截图为桌面 1366×980 与手机模拟 390×844。检查涵盖实际下载的 CSV/JSON、刷新恢复、无效存档、逐项复播、胜负与移动端交货。未在实体手机上测试。所有地理、经济数据及地图绘图均为原创虚构内容。规则在 [exchange.js](exchange.js)，地图在 [chart.js](chart.js)，交互在 [app.js](app.js)。
+浏览器测试使用 Python Playwright 和回环 HTTP 服务。可用 `CHROMIUM` 指定浏览器可执行文件；未指定时依次寻找 PATH 中的 `chromium` 和 `google-chrome`，然后使用通过 `python3 -m playwright install chromium` 安装的 Playwright 浏览器。截图为桌面 1366×980 与手机模拟 390×844。检查涵盖实际下载的 CSV/JSON、刷新恢复、无效存档、逐项复播、胜负与移动端交货。未在实体手机上测试。所有地理、经济数据及地图绘图均为原创虚构内容。规则在 [exchange.js](exchange.js)，地图在 [chart.js](chart.js)，交互在 [app.js](app.js)。
 
 项目号 `20261201-f9ea0616-P14`，目录 `brine-exchange--f9ea--p14`，负责人 `/root/p14`。[目标、三项实际参照与四种设计方向](design.md) · [独立盲审、功能与 V3 复验](../_lab/batches/20261201-f9ea0616/reviews/P14-review.md)

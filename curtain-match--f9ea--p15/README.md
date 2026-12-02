@@ -46,4 +46,8 @@ node test.js
 
 设卷首相位为 I，上折边 A，花回 R，成品左边的目标相位为 F。上裁口 S 必须满足 (I + S + A) mod R = F；相邻目标增加一幅的落差，再模 R。对每个已裁面板子集记录最早完成的卷上位置。从任何更早卷位出发，下一幅的最早可行起点只会相同或提前，所以每个子集只需一条最早完成路径。回溯得到最短耗卷顺序，复杂度 O(n × 2ⁿ)，固定首幅花位、同一卷、所有整幅同向。相位计算按每毫米 400 个整数刻度，支持 0.01 mm 输入和精确的半／四分之一花回。数值分辨率只为避免边界舍入。
 
+## 浏览器验证
+
+安装 Python Playwright 后，运行 `python3 browser_check.py` 验证操作与导出，运行 `python3 proof_check.py` 验证比例及接缝。两项检查优先使用环境变量 `CHROMIUM` 指定的可执行文件，再依次查找 PATH 中的 `chromium` 和 `google-chrome`，最后使用 Playwright 管理的 Chromium（可用 `python3 -m playwright install chromium` 安装）。操作检查会在运行脚本所在项目的 `evidence/` 下生成截图和 PDF。保留原始验收记录时，请在项目副本里运行。
+
 [工作室参照与立项目标](DESIGN.md) · [迭代和验收证据](EVIDENCE.md) · [独立复验记录](../_lab/batches/20261201-f9ea0616/reviews/P15-review.md)

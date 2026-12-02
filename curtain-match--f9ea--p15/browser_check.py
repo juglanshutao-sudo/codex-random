@@ -1,4 +1,6 @@
 """Acceptance flow and rendered evidence. Run from this directory. Requires Playwright & Chromium."""
+import os
+from shutil import which
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json, mimetypes
@@ -7,7 +9,8 @@ from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent
 E=HERE/'evidence'
 with sync_playwright() as api, TemporaryDirectory() as tmp:
-    browser=api.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    executable = os.environ.get("CHROMIUM") or which("chromium") or which("google-chrome")
+    browser = api.chromium.launch(executable_path=executable, args=["--no-sandbox"])
     page=browser.new_page(viewport=dict(width=1280,height=940))
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
