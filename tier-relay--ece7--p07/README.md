@@ -55,3 +55,5 @@ python -B -m unittest -v
 ~~~
 
 公开的 pympi EAF 3.0 测试档包含 8,778 条注释。复核列出 2,823 条直接定时、3,990 条继承定时和 1,965 条未取得完整时段的注释。样例、公开档校验、阶段记录与验收边界见 [迭代记录](ITERATIONS.md) 和 [公共样例统计](evidence/public-sample.json)。负责人为本批次 P07。独立审查状态见 [项目登记](project.json)。
+
+使用 `--format quality` 可按层列出受影响的注释数、各问题的次数与第一条可核对的源行、标注 ID、时间槽及父引用链。过滤层及严格退出规则与原始导出相同。公开示例的 8,778 行中有 1,965 行带诊断。[公开样本分层核查](evidence/public-quality.json) · [原创断链样例](examples/quality.json)

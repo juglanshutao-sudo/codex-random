@@ -183,6 +183,21 @@ def export_rows(path, wanted=(), sort="source"):
 
 
 def write_rows(stream, rows, fmt):
+    if fmt == "quality":
+        by_tier = {}
+        for row in rows:
+            tier = by_tier.setdefault(row["tier"], {"rows":0, "affected":0, "issues":{}})
+            tier["rows"] += 1
+            tier["affected"] += bool(row["issues"])
+            for issue in row["issues"]:
+                summary = tier["issues"].setdefault(issue, {"rows":0, "first":None})
+                summary["rows"] += 1
+                if summary["first"] is None:
+                    summary["first"] = {key:row[key] for key in ("source_row","id","begin_slot","end_slot","chain")}
+        json.dump({"rows":len(rows),"affected":sum(bool(r["issues"]) for r in rows),
+                   "tiers":by_tier}, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+        return
     if fmt == "json":
         json.dump(rows, stream, indent=2, ensure_ascii=False)
         stream.write("\n")
@@ -200,7 +215,7 @@ def write_rows(stream, rows, fmt):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("eaf", type=Path, help="source EAF file")
-    parser.add_argument("--format", choices=("tsv", "json"), default="tsv")
+    parser.add_argument("--format", choices=("tsv", "json", "quality"), default="tsv")
     parser.add_argument("--tier", action="append", default=[], help="exact tier name (repeatable)")
     parser.add_argument("--sort", choices=("source", "time"), default="source")
     parser.add_argument("-o", "--output", type=Path, help="atomically replace this output file")
