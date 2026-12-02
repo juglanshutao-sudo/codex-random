@@ -34,6 +34,7 @@ class Expr:
 def read_form(source):
     if len(source.encode("utf-8")) > MAX_SOURCE:
         raise SourceError("source exceeds 128 KiB")
+    source = source.replace("\r\n", "\n").replace("\r", "\n")
     roots, stack = [], []
     line = column = 1
     for token in TOKEN.finditer(source):

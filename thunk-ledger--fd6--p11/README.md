@@ -73,3 +73,10 @@ The slot's P11 owner implemented the parser, explicit machine, CLI and fixtures 
 - SICP explains delayed arguments as expressions paired with environments and discusses memoizing their forced values. The diamond exercises that choice using one grammar and observable probes. [SICP §4.2.2](https://sicp.sourceacademy.org/chapters/4.2.2.html)
 - Racket documents promises, re-entrant force and a nonmemoizing promise. This language has one shared diagnostic for re-entry across its two teaching strategies. Its language and error semantics are defined above. [Racket delayed evaluation](https://docs.racket-lang.org/reference/Delayed_Evaluation.html)
 - Breitner's mechanized development gives a formal treatment of Launchbury-style heap semantics and adequacy. Here lexical capture and heap updates are checked using concrete programs and generated finite cases. [Archive of Formal Proofs](https://isa-afp.org/entries/Launchbury.html)
+
+### Compare work at a source binding
+
+`python3 thunk.py examples/diamond.tl --profile --trace-limit 0` groups all dynamic cells with the same binder name and source location. This exposes repeated work in recursive calls even when the event trace has been discarded. The leaf starts once under sharing and four times under call-by-name. The table orders binders by extra starts observed in the call-by-name run. Check each run’s termination status before interpreting the differences, since a fuel-limited count describes a prefix. The JSON form includes allocations, forces, starts and cache hits for each strategy. [Recorded profile](evidence/binder-profile.txt)
+
+- **V2.** Independent review found that a comment followed by a CR-only newline swallowed the next expression. The reader now handles LF, CRLF and CR consistently for files, stdin and inline sources, preserving line/column locations.
+- **V3.** The batch lead implemented cross-strategy binder profiling using full machine counters and added regression coverage for trace-free attribution and newline handling. All 13 tests pass.

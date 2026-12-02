@@ -49,6 +49,26 @@ def show(run, events):
             print(f"  {run['omitted_events']} more events omitted")
 
 
+def binding_profile(runs):
+    """Aggregate complete cell counters by lexical binder across dynamic calls."""
+    rows = {}
+    for run in runs:
+        for cell in run["cells"]:
+            key = (tuple(cell["site"]), cell["name"])
+            if key not in rows:
+                row = {"site": cell["site"], "binder": cell["name"]}
+                for strategy in ("need", "name"):
+                    row[strategy] = dict(cells=0, forces=0, evaluations=0, hits=0)
+                rows[key] = row
+            totals = rows[key][run["strategy"]]
+            totals["cells"] += 1
+            for field in ("forces", "evaluations", "hits"):
+                totals[field] += cell[field]
+    for row in rows.values():
+        row["extra_name_evaluations"] = row["name"]["evaluations"] - row["need"]["evaluations"]
+    return sorted(rows.values(), key=lambda row: (-row["extra_name_evaluations"], row["site"], row["binder"]))
+
+
 def bounded(maximum):
     def number(arg):
         value = int(arg)
@@ -79,7 +99,10 @@ def main():
     parser.add_argument("--trace-limit", type=bounded(100000), default=2000, help="retained event prefix per run (0–100000)")
     parser.add_argument("--trace", action="store_true", help="show individual events in text mode")
     parser.add_argument("--json", action="store_true", help="emit structured results, cells and trace")
+    parser.add_argument("--profile", action="store_true", help="compare full binder-level work for both strategies")
     args = parser.parse_args()
+    if args.profile and args.strategy != "both":
+        parser.error("--profile requires --strategy both")
     try:
         source = args.expr if args.expr is not None else read_source(args.source)
         root = parse(source)
@@ -92,11 +115,20 @@ def main():
         return 2
     modes = ("need", "name") if args.strategy == "both" else (args.strategy,)
     runs = [Machine(mode, args.budget, args.trace_limit).run(root) for mode in modes]
+    profile = binding_profile(runs) if args.profile else None
     if args.json:
-        print(json.dumps(dict(schema=1, source=source, runs=runs), indent=2))
+        output = dict(schema=1, source=source, runs=runs)
+        if profile is not None:
+            output["profile"] = profile
+        print(json.dumps(output, indent=2))
     else:
         for run in runs:
             show(run, args.trace)
+        if profile is not None:
+            print("  binder@line:col   need starts / name starts   extra name starts")
+            for row in profile:
+                binder = f"{row['binder']}@{position(row['site'])}"
+                print(f"  {binder:<18} {row['need']['evaluations']:6} / {row['name']['evaluations']:<6} {row['extra_name_evaluations']:+d}")
     return int(any(run["error"] for run in runs))
 
 
