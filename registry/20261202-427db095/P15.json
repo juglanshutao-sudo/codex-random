@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P15",
+  "slot": "P15",
+  "owner": "batch 20261202-427db095 / P15",
+  "claim_event_id": "20261202-427db095-P15-1",
+  "transaction_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "attempt_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "claim_sequence": 1315,
+  "based_on_coordination_commit": "194526e53adc78a515f522990687815f3ee9b729",
+  "purpose": "让抽象代数学习者从一份群表示亲手构造子群的陪集，看到额外关系怎样强迫两行合并。",
+  "main_user_action": "装入 triangle.pres，逐次查看定义和重合，在生成的陪集图上输入一个词，再更换子群比较表的大小。",
+  "core_mechanism": "以生成元、逆元和关系词驱动 Todd–Coxeter 枚举，定义新行、扫描关系词并合并重合行，压缩成可查询的右陪集表和带标签的 Schreier 图。",
+  "inputs_outputs": "群关系和子群生成词 → 陪集表 JSON、生成元箭头图 DOT、定义/合并记录和逐字遍历。S₃=<s,t | s²,t³,(st)²> 对 H=<s> 得 3 行；对平凡子群得 6 行。",
+  "distinct_from_related_projects": [
+    "《Tile Quotient》给定具体几何作用并求轨道代表；本题从关系表示和子群推导未知的作用表。",
+    "《改写歧路》寻找词改写规则的重叠；本题扫描关系词回到原行，并沿重合队列合并陪集。"
+  ],
+  "project_path": "coset-press--427db095--p15",
+  "work_branch": "lab/20261202-427db095",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:45.244125+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core probe and reference comparison",
+  "category": "G"
+}

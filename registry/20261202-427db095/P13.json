@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P13",
+  "slot": "P13",
+  "owner": "batch 20261202-427db095 / P13",
+  "claim_event_id": "20261202-427db095-P13-1",
+  "transaction_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "attempt_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "claim_sequence": 1313,
+  "based_on_coordination_commit": "194526e53adc78a515f522990687815f3ee9b729",
+  "purpose": "让语言课学生查看一段带条件跳转的源程序如何变成一串无显式跳转的分数，定位源轨迹和编译产物第一次分歧。",
+  "main_user_action": "编辑搬运程序，把初值从 A=3、B=1 换成 A=0，编译后单步，重放两个分支并比较。",
+  "core_mechanism": "将增一、减一后分支和停机的双计数器指令编译成有序 FRACTRAN 分数表。数据质数的指数编码寄存器，互异控制质数和临时跳转质数保护标签、自环及零分支；另以纯整数除法执行生成的表。",
+  "inputs_outputs": "带标签的 .ctr 文本和初值 → 可重新装入的分数表、质数符号表、源代码行与整数状态的对齐轨迹。示例 transfer.ctr 应输出 (0,4)。",
+  "distinct_from_related_projects": [
+    "《跳距铸字机》松弛相对跳转，《质数信使》用除尽性和分数优先级编码条件跳转。",
+    "《Unspool VM》记录可撤销栈执行，本题交叉验证源与目的两种机器的语义。"
+  ],
+  "project_path": "fraction-courier--427db095--p13",
+  "work_branch": "lab/20261202-427db095",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:45.243731+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core probe and reference comparison",
+  "category": "G"
+}

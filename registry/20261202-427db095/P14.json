@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P14",
+  "slot": "P14",
+  "owner": "batch 20261202-427db095 / P14",
+  "claim_event_id": "20261202-427db095-P14-1",
+  "transaction_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "attempt_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "claim_sequence": 1314,
+  "based_on_coordination_commit": "194526e53adc78a515f522990687815f3ee9b729",
+  "purpose": "让玩家亲手打出一盘有先后手差异的剪枝游戏，从每一刀后坠落的枝和局值读出策略。",
+  "main_user_action": "开 half-step.grove，选择蓝方先走，剪掉 BRB 的顶端，输入保存的红方应手后重放，再交换先手。",
+  "core_mechanism": "双人轮流切自己颜色的边，删除失去地面支撑的部分；以左右可选局面的最简二进有理数求有限红蓝小图的值，用值的符号为连局和断开分量选着。",
+  "inputs_outputs": "带边编号、颜色和一个地面顶点的小图 JSON＋行动命令 → 字符图、坠落边清单、精确局值、策略提示、可续玩的存档。BRB 与 RB 两茎从下往上读，初值 3/4−1/2=1/4，切掉 BRB 顶蓝后归零。",
+  "distinct_from_related_projects": [
+    "《断钉棋》两方可走同一类着法，各段用 Grundy 异或。此题双方只能剪各自颜色，分量局值按有符号二进分数相加。",
+    "《封路棋》用路径或阻挡影响走法，此题由地面连通及悬枝坠落决定局面。"
+  ],
+  "project_path": "dyadic-grove--427db095--p14",
+  "work_branch": "lab/20261202-427db095",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:45.243921+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core probe and reference comparison",
+  "category": "B"
+}

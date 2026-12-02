@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P16",
+  "slot": "P16",
+  "owner": "batch 20261202-427db095 / P16",
+  "claim_event_id": "20261202-427db095-P16-1",
+  "transaction_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "attempt_id": "316bbe69-cd04-41bf-acdd-8ca763037f8f",
+  "claim_sequence": 1316,
+  "based_on_coordination_commit": "194526e53adc78a515f522990687815f3ee9b729",
+  "purpose": "让计算机体系结构学习者查明一条指令为何仍在等待，以及几条写同一寄存器的指令能否并行。",
+  "main_user_action": "重放 same-register.asm，在冲突的一拍查看各保留站等待的生产者；改变乘法延迟、总线宽度，再逐拍对比同一程序。",
+  "core_mechanism": "用生产者标签、保留站、定长算术单元和公共数据总线模拟无访存直线整数指令的乱序执行；一拍一个阶段快照，仲裁选择最老的就绪结果广播。",
+  "inputs_outputs": "小型 ADD/SUB/MUL 指令文件、寄存器初值和延迟配置 → 周期表、寄存器标签、广播流与最终值。示例慢乘写 R1，消费者先捕获它的标签，后续快加也写 R1；最终寄存器应保留快加值。",
+  "distinct_from_related_projects": [
+    "《Unspool VM》逐条解释并撤销既成指令，本题关键是多条指令同时在途及多个生产者竞争结果总线。",
+    "《同刻排队实验》分析到达及服务排队，本题以数据依赖标签唤醒消费者并保证程序等价。"
+  ],
+  "project_path": "tagged-broadcast--427db095--p16",
+  "work_branch": "lab/20261202-427db095",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:45.244337+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core probe and reference comparison",
+  "category": "G"
+}
