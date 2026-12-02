@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-7f42d6a9-P01",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P01",
+  "name": "Photon Stop",
+  "category": "F",
+  "purpose": "低光成像研究者",
+  "main_user_action": "扫描去卷积停止轮数",
+  "core_mechanism": "计数二项抽稀、盲留出泊松偏差和 Richardson–Lucy 迭代，在失配模糊核下比较停点",
+  "inputs_outputs": "计数图与 PSF → 成对风险、停止轮次与失败条件",
+  "distinct_from_related_projects": [
+    "与透物室投影重建不同，问题是噪声下的停止规则"
+  ],
+  "title": "光子停表 · Photon Stop",
+  "owner_task": "/root/p01",
+  "path": "photon-stop--7f42--p01",
+  "technical_form": "Python / NumPy / SciPy",
+  "status": "待独立复验",
+  "version": "9580ca95ecbb",
+  "source_commit": "9580ca95ecbbea14958a8a00cf356567782d260e",
+  "entrypoint": "photon.py",
+  "run": "python photon.py demo --family line --photons 0.5 --true-sigma 1.5 --factor 1.2 --seed 20 --partition holdout --out out/line",
+  "demo": "README.md",
+  "evidence": [
+    "evidence/main/summary.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1"
+}

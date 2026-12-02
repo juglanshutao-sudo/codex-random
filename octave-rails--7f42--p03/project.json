@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-7f42d6a9-P03",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P03",
+  "name": "Octave Rails",
+  "category": "F",
+  "purpose": "音律声学研究者",
+  "main_user_action": "改变钢弦刚度与泛音权重，观察八度应拉宽多少",
+  "core_mechanism": "用非谐性部分频率模型比较十二平均律、二对一与多泛音拍频折衷，留出泛音对测试泛化",
+  "inputs_outputs": "刚度、音高和分音强度 → 音分偏移、每秒拍频和失效边界",
+  "distinct_from_related_projects": [
+    "与从音频识别音高和学和弦不同，研究钢琴八度调律误差"
+  ],
+  "title": "八度轨 · Octave Rails",
+  "owner_task": "/root/p03",
+  "path": "octave-rails--7f42--p03",
+  "technical_form": "Python",
+  "status": "待独立复验",
+  "version": "a87aae0a27fa",
+  "source_commit": "a87aae0a27fa7e8cd24b5438beccb0d5c158c184",
+  "entrypoint": "octave.py",
+  "run": "python octave.py case --pairs pairs.csv",
+  "demo": "evidence/pair-4.wav",
+  "evidence": [
+    "evidence/summary.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1"
+}
