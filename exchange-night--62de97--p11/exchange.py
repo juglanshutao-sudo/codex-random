@@ -93,13 +93,22 @@ class Shift:
         return (not self.settled(call) and call.arrival <= self.clock < call.due
                 and (not call.parent or call.parent in self.done))
 
+    def obstruction(self, call, line, length):
+        end = self.clock + length
+        reasons = []
+        if line in self.busy:
+            reasons.append(f"占用至 :{self.busy[line][1]:02d}")
+        if line == self.test_line and self.clock < self.test_end and self.test_start < end:
+            reasons.append(f"与 :{self.test_start:02d}–:{self.test_end:02d} 检修冲突")
+        if end > call.due:
+            reasons.append(f"到达 :{end:02d} 已过期限")
+        return "、".join(reasons)
+
     def choices(self):
         for call in self.calls.values():
             if self.available(call):
                 for line, length in call.routes:
-                    overlaps_test = (line == self.test_line and self.clock < self.test_end
-                                     and self.test_start < self.clock + length)
-                    if line not in self.busy and not overlaps_test and self.clock + length <= call.due:
+                    if not self.obstruction(call, line, length):
                         yield (call.code, line)
 
     def settle(self):
@@ -148,9 +157,14 @@ class Shift:
             return "\n".join(rows)
         for call in self.calls.values():
             if self.available(call):
-                opts = " / ".join(f"{l} {n}分" for l,n in call.routes)
+                options = []
+                for line, duration in call.routes:
+                    reason = self.obstruction(call, line, duration)
+                    label = f"{line} 占线 {duration} 分钟"
+                    options.append(f"{label}（{reason}）" if reason else label)
+                opts = " / ".join(options)
                 onward = [c.name for c in self.calls.values() if c.parent==call.code]
-                rows.append(f"[{call.code}] {call.message}  截止 :{call.due:02d}，{opts}；{call.value}分"
+                rows.append(f"[{call.code}] {call.message}  截止 :{call.due:02d}，{opts}；送达得 {call.value} 分"
                             + (f"，送达后转来 {'、'.join(onward)}" if onward else ""))
         rows.append("可接 " + ("  ".join(f"{c}/{l}" for c,l in self.choices()) or "暂无，等待下一分钟"))
         return "\n".join(rows)
@@ -174,6 +188,32 @@ def policy(game, style):
             return (c not in {"1","4","6","7","8"}, job.due, duration, c, line)
         return (job.due, duration, c, line)
     return "/".join(min(moves,key=priority))
+
+
+def comparison(game, minute, replacement):
+    """Change one decision, retain later recorded actions when legal, otherwise wait."""
+    if game.clock != END:
+        raise ValueError("交班后可复盘；请先完成整班。")
+    if not 0 <= minute < END:
+        raise ValueError("分钟须为 0 到 11。")
+    alternate = Shift(game.story, game.seed)
+    substitutions = []
+    for tick, action in enumerate(game.actions):
+        if tick == minute:
+            action = replacement
+        elif tick > minute and action != "wait" and tuple(action.split("/")) not in alternate.choices():
+            substitutions.append((tick, action))
+            action = "wait"
+        alternate.step(action)
+    def labels(codes):
+        return "、".join(f"{c} {game.calls[c].name}" for c in sorted(codes)) or "无"
+    lines = [f"反事实复盘 · 02:{minute:02d} 将 {game.actions[minute]} 改成 {replacement}",
+             "后续保留原操作，因分流失效的接线改成等待；两种班表及来话种子相同。",
+             f"总分 {game.score} → {alternate.score}；新增送达：{labels(alternate.done-game.done)}",
+             f"失去送达：{labels(game.done-alternate.done)}",
+             "被迫等待：" + ("、".join(f":{tick:02d} {action}" for tick, action in substitutions) or "无"),
+             "可重演操作：" + " ".join(alternate.actions), "对照交班簿", *alternate.journal]
+    return "\n".join(lines)
 
 
 def save(game, path):
@@ -208,11 +248,17 @@ def main():
     ap.add_argument("--seed",type=int,default=7)
     ap.add_argument("--load",type=Path)
     ap.add_argument("--demo",choices=["relay","deadline"])
+    ap.add_argument("--compare", nargs=2, metavar=("MINUTE", "ACTION"),
+                    help="复演已完成的 --load 存档或 --demo 班次，改变指定分钟的操作")
     a = ap.parse_args()
+    if a.compare and not (a.load or a.demo):
+        ap.error("--compare 需要已完成的 --load 存档或 --demo 班次")
     try:
         g = load(a.load) if a.load else Shift(a.story,a.seed)
     except (ValueError,OSError) as e:
         ap.exit(2,f"读档失败：{e}\n")
+    if a.compare and not a.demo and g.clock != END:
+        ap.error("请提供已完成的班次存档")
     print(SCRIPTS[g.story][0][1])
     print("输入 来电号/线路 接线（如 1/A），wait 值守一分钟，log 查交班簿，save 路径 保存，quit 离开。")
     print(g.board())
@@ -238,6 +284,33 @@ def main():
         except (ValueError,OSError) as e:
             print("未推进：",e)
     print("交班簿\n"+"\n".join(g.journal))
+    if a.compare:
+        try:
+            action = a.compare[1].upper() if "/" in a.compare[1] else a.compare[1]
+            print(comparison(g, int(a.compare[0]), action))
+        except ValueError as exc:
+            ap.exit(2, f"复盘失败：{exc}\n")
+        return
+    if a.demo:
+        return
+    print("交班后可输入 compare 分钟 来电号/线路（或 wait），save 路径 保存，quit 离开。")
+    while True:
+        try:
+            words = shlex.split(input("交班> ").strip())
+            if words == ["quit"]:
+                return
+            if len(words) == 2 and words[0] == "save":
+                save(g, Path(words[1]))
+                print("已存档。")
+            elif len(words) == 3 and words[0] == "compare":
+                action = words[2].upper() if "/" in words[2] else words[2]
+                print(comparison(g, int(words[1]), action))
+            else:
+                print("使用 compare 分钟 操作、save 路径或 quit。")
+        except EOFError:
+            return
+        except (ValueError, OSError) as exc:
+            print("复盘或保存失败：", exc)
 
 
 if __name__ == "__main__":

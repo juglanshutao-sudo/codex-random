@@ -40,3 +40,20 @@ V1 实现排名、反排名、均衡分片、数据库初始化与事务分页�
 python -B -m unittest -v
 python -B demo.py
 ```
+
+## 多人交付与跨片核查
+
+V2 在新建数据库中记录分片编号、总片数及有序母集身份。未传标签时，母集定义为整数位置 0 到 n−1；如标签有实际含义，创建每个分片时传同一份 `--universe labels.json`。文件应是 n 个互异字符串组成的有序 JSON 数组。身份取规范化 JSON 字节的 SHA-256，重排标签会导致不匹配；程序不会改写字符串的 Unicode 表示。旧版工作文件仍可续跑和导出，也可以整套核对实际序号覆盖。其数据库缺少分片编号及外部标签身份，出现重合的空片时无法确定归属，会明确报错。
+
+V3 可在验收过程中将多片结果按序号流式拼接到**新** JSONL。输入文件可任意排序。核查会拒绝遗漏、重复、排序语义或划分参数不一致、未完成与损坏的数据。除区间连续性外，还逐行检查序号和位置组合的实际排名。每次只保持一片的只读事务，按行写到目标同目录的临时文件；所有检查通过后才安装结果。给出 `--part-range FIRST STOP` 可直接核验、导出半开分片编号区间，之前各片无需到场。完整验收包括零长度分片。检查成本随提供的实际行数及每次排名的成本增长。
+
+以下示例从多个工作进程收回以 `p0.sqlite` 等命名的文件。可用最后一条命令自动创建完整样本、复演和比对。
+
+```sh
+python atlas.py verify p*.sqlite --universe labels.json
+python atlas.py gather tail.jsonl p4.sqlite p5.sqlite p6.sqlite --part-range 4 7
+python -B verify_delivery.py
+python -B -m unittest -v
+```
+
+实测 9 选 3 的 7 片，共收到 84 行，漏交末片时诊断给出片号 6。仅提供第 4 至 6 片时得到序号 48–83 的 36 行，结果逐行与 itertools 枚举相符。测试还向最后一行注入合法但排名错误的组合，确认报告出错且目标文件不存在。[完整交付演示](evidence/combined-demo.txt) · [九项测试](evidence/tests-v3.txt)

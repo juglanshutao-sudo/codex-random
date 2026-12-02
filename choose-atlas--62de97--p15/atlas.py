@@ -1,5 +1,6 @@
 """Lexicographic k-combinations and transactional resumable shard enumeration."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -72,14 +73,29 @@ def shard(size, parts, part):
     return start, start + q + (part < r)
 
 
-def init(path, n, k, parts, part):
+def universe_id(path, n):
+    if path is None:
+        return "integer-positions"
+    labels = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(labels, list) or len(labels) != n or not all(isinstance(x, str) for x in labels):
+        raise ValueError("universe must contain one string label per position")
+    if len(set(labels)) != n:
+        raise ValueError("universe labels must be unique")
+    canonical = json.dumps(labels, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return "sha256:" + hashlib.sha256(canonical).hexdigest()
+
+
+def init(path, n, k, parts, part, universe=None):
     lo, hi = shard(total(n, k), parts, part)
+    identity = universe_id(universe, n)
     path = Path(path)
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".choose-") as temp:
         db = sqlite3.connect(temp.name)
         try:
             with db:
                 db.execute("CREATE TABLE job (id INTEGER PRIMARY KEY CHECK(id=1), ordering TEXT, n TEXT, k TEXT, lo TEXT, hi TEXT, cursor TEXT)")
+                db.execute("CREATE TABLE partition (part TEXT, parts TEXT, universe TEXT)")
+                db.execute("INSERT INTO partition VALUES(?,?,?)",(str(part),str(parts),identity))
                 db.execute("CREATE TABLE output (seq INTEGER PRIMARY KEY, rank TEXT UNIQUE, items TEXT)")
                 db.execute("INSERT INTO job VALUES(1,?,?,?,?,?,?)",
                            (ORDER, *map(str,(n,k,lo,hi,lo))))
@@ -127,6 +143,105 @@ def step(db, limit):
         return status((n,k,lo,hi,stop))
 
 
+def header(db):
+    n, k, lo, hi, cursor = state(db)
+    if cursor != hi:
+        raise ValueError(f"incomplete shard: next {cursor}, stop {hi}")
+    modern = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='partition'").fetchone()
+    if modern:
+        records = db.execute("SELECT part, parts, universe FROM partition LIMIT 2").fetchall()
+        if len(records) != 1:
+            raise ValueError("expected one partition descriptor")
+        part, parts = map(int, records[0][:2])
+        identity = records[0][2]
+        if (lo, hi) != shard(total(n, k), parts, part):
+            raise ValueError("partition bounds do not match job range")
+    else:
+        part, parts, identity = None, None, "legacy-positions"
+    return n, k, lo, hi, part, parts, identity
+
+
+def inspect_partition(path):
+    db = connect(path, readonly=True)
+    try:
+        db.execute("BEGIN")
+        return header(db)
+    finally:
+        db.close()
+
+
+def collect(paths, output=None, part_range=None, universe=None):
+    if not paths:
+        raise ValueError("supply at least one shard")
+    descriptors = []
+    for path in paths:
+        try:
+            descriptors.append((inspect_partition(path), path))
+        except (sqlite3.Error, ValueError) as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+    n, k, _, _, _, parts, identity = descriptors[0][0]
+    if any((h[0], h[1], h[5], h[6]) != (n, k, parts, identity) for h, _ in descriptors):
+        raise ValueError("inconsistent n/k, partition count, format or ordered universe")
+    if universe is not None and identity != universe_id(universe, n):
+        raise ValueError("ordered universe differs from requested labels")
+    if parts is None:
+        if part_range:
+            raise ValueError("legacy partitions have no part indices; full rank coverage only")
+        descriptors.sort(key=lambda row: (row[0][2], row[0][3]))
+        if len({(h[2],h[3]) for h,_ in descriptors}) != len(descriptors):
+            raise ValueError("duplicate legacy ranges; empty part identities unavailable")
+        lo, hi = 0, total(n,k)
+    else:
+        first, stop = (0, parts) if part_range is None else part_range
+        if not 0 <= first < stop <= parts:
+            raise ValueError("part range must be a nonempty half-open interval within the plan")
+        descriptors.sort(key=lambda row: row[0][4])
+        for index, (h, _) in enumerate(descriptors, first):
+            if h[4] != index or index >= stop:
+                raise ValueError(f"expected unique part {index} in [{first},{stop}), found {h[4]}")
+        if len(descriptors) != stop-first:
+            raise ValueError(f"missing part {first+len(descriptors)}")
+        lo = shard(total(n,k),parts,first)[0]
+        hi = shard(total(n,k),parts,stop-1)[1]
+
+    def validate_rows(stream):
+        next_rank = lo
+        for expected, path in descriptors:
+            db = connect(path, readonly=True)
+            try:
+                db.execute("BEGIN")
+                if header(db) != expected or expected[2] != next_rank:
+                    raise ValueError(f"{path}: changed header, overlap or uncovered ranks at {next_rank}")
+                for label, encoded in db.execute("SELECT rank,items FROM output ORDER BY seq"):
+                    items = json.loads(encoded)
+                    if not isinstance(items, list) or label != str(next_rank) or next_rank >= expected[3]:
+                        raise ValueError(f"{path}: unexpected row at rank {next_rank}")
+                    if rank(n,k,items) != next_rank:
+                        raise ValueError(f"{path}: positions disagree with rank {next_rank}")
+                    if stream is not None:
+                        stream.write(json.dumps(dict(rank=label,items=items),separators=(",",":"))+"\n")
+                    next_rank += 1
+                if next_rank != expected[3]:
+                    raise ValueError(f"{path}: missing row at rank {next_rank}")
+            finally:
+                db.close()
+        if next_rank != hi:
+            raise ValueError(f"missing final ranks [{next_rank},{hi})")
+
+    if output is None:
+        validate_rows(None)
+    else:
+        target = Path(output)
+        if target.exists():
+            raise ValueError("output already exists")
+        with tempfile.NamedTemporaryFile(mode="w", encoding="ascii", dir=target.parent) as stream:
+            validate_rows(stream)
+            stream.flush()
+            os.link(stream.name,target)
+    return dict(order=ORDER, n=n, k=k, universe=identity, shards=len(paths),
+                start=str(lo), stop=str(hi), rows=str(hi-lo))
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cmds=cli.add_subparsers(dest="cmd", required=True)
@@ -143,6 +258,14 @@ def main():
             p.add_argument("part",type=int)
         if name=="init":
             p.add_argument("db")
+            p.add_argument("--universe", type=Path, help="ordered JSON list of unique string labels")
+    for name in ("verify", "gather"):
+        p=cmds.add_parser(name)
+        if name=="gather":
+            p.add_argument("output",type=Path,help="new JSONL file")
+        p.add_argument("dbs",nargs="+",type=Path)
+        p.add_argument("--part-range",nargs=2,type=int,metavar=("FIRST","STOP"))
+        p.add_argument("--universe",type=Path,help="check expected ordered labels")
     for name in ("step","status","export"):
         p=cmds.add_parser(name)
         p.add_argument("db")
@@ -160,8 +283,10 @@ def main():
             lo,hi=shard(total(a.n,a.k),a.parts,a.part)
             result=dict(start=str(lo),stop=str(hi))
         elif a.cmd=="init":
-            init(a.db,a.n,a.k,a.parts,a.part)
+            init(a.db,a.n,a.k,a.parts,a.part,a.universe)
             result=dict(created=a.db,order=ORDER)
+        elif a.cmd in ("verify","gather"):
+            result=collect(a.dbs,getattr(a,"output",None),a.part_range,a.universe)
         else:
             db=connect(a.db,readonly=a.cmd!="step")
             try:
