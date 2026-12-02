@@ -13,10 +13,10 @@
     "几何",
     "周长"
   ],
-  "status": "awaiting_review",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python span_foundry.py examples/repaint.json",
-  "review": "V1 独立评审通过核心流程，格式文案与性能问题已在 V2/V3 修订并由作者验证，待独立复验",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/repaint.result.json",
     "examples/toggle.json",
@@ -33,5 +33,7 @@
     "evidence/v3-tests.txt",
     "evidence/v3-benchmark.jsonl",
     "evidence/v3-cairo.json"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "a99617cf31737df08b8ddb3a27680f92fb8f9228"
 }

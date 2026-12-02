@@ -93,3 +93,5 @@ P12 属于 G 类基础系统，负责人为批次 20261201-ece7f16465 的 P12 �
 - **Alfred Reich 的 qualreas**。2026-12-01 阅读 README 中约束网络、传播与 singleton labeling 用法，2026-12-02 复查其 temporal example 的 interval/point 混合输入及 MIT License。对标可保存网络和闭包，区别在于本工具直接导出可复验的整数端点。qualreas 允许载入其他关系代数，本工具专注线性时段。比较基于文档示例。[文档](https://github.com/alreich/qualreas#an-example-of-temporal-reasoning) · [许可](https://github.com/alreich/qualreas/blob/master/LICENSE)
 
 Python 源码、播出情境、端点词测试字典及四区间反例夹具由本项目编写；示例属于合成数据。参照文档仅用于理解语义，发行目录未打包第三方源码、图表或数据。实际工具为 Python 标准库、命令行、文档下载及 Superpowers 的测试驱动与交付前验证流程。各轮变化和待审状态见[迭代记录](ITERATIONS.md)。
+
+[独立审查、受审版本与复现记录](REVIEW.md)

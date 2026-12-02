@@ -404,7 +404,36 @@
       "owner": "/root/p12",
       "research": false,
       "demand": false,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "28223175b7609884deb6100c74c6a529ef777ae0",
+      "reviews": [
+        {
+          "file": "reviews/intervals.md",
+          "agent": "/root/review_intervals",
+          "revision": "28223175b7609884deb6100c74c6a529ef777ae0"
+        }
+      ],
+      "evidence": [
+        "evidence/v0.txt",
+        "evidence/tests.txt",
+        "evidence/broadcast.json",
+        "evidence/checked.json",
+        "evidence/conflict.json",
+        "evidence/pc-trap.json",
+        "evidence/benchmark.json",
+        "ITERATIONS.md",
+        "evidence/v2-code.sha256",
+        "evidence/v2-tests.txt",
+        "evidence/v3-tests.txt",
+        "evidence/v3-exact-check.json",
+        "evidence/v3-local-check.json",
+        "evidence/v3-tampering.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P13": {
       "title": "纸牌钉板",
@@ -448,7 +477,37 @@
       "owner": "/root/p14",
       "research": false,
       "demand": false,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "a99617cf31737df08b8ddb3a27680f92fb8f9228",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "a99617cf31737df08b8ddb3a27680f92fb8f9228"
+        }
+      ],
+      "evidence": [
+        "examples/repaint.result.json",
+        "examples/toggle.json",
+        "examples/toggle.result.json",
+        "evidence/capture.json",
+        "evidence/v0.jsonl",
+        "evidence/v1-tests.txt",
+        "evidence/v1-benchmark.jsonl",
+        "evidence/references.md",
+        "evidence/history.md",
+        "examples/scanlines.json",
+        "examples/scanlines.result.json",
+        "evidence/v2-tests.txt",
+        "evidence/v3-tests.txt",
+        "evidence/v3-benchmark.jsonl",
+        "evidence/v3-cairo.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P15": {
       "title": "阶上字",
@@ -492,7 +551,38 @@
       "owner": "/root/p16",
       "research": false,
       "demand": true,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "196609c84ba40e44e847d2708cdde5a1071b272f",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "196609c84ba40e44e847d2708cdde5a1071b272f"
+        }
+      ],
+      "evidence": [
+        "examples/river-register.ged",
+        "examples/same-day.ged",
+        "evidence/demo.txt",
+        "evidence/person.txt",
+        "evidence/demo.json",
+        "evidence/test.txt",
+        "evidence/v0.txt",
+        "REFERENCES.md",
+        "DEVELOPMENT.md",
+        "evidence/v2-tests.txt",
+        "evidence/v2-official.json",
+        "evidence/v2-fork.txt",
+        "examples/forked-birth.ged",
+        "evidence/v3-fork.txt",
+        "evidence/v3-fork.json",
+        "evidence/v3-tests.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     }
   }
 }

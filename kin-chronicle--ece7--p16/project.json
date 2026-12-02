@@ -12,10 +12,10 @@
     "区间传播",
     "来源追溯"
   ],
-  "status": "awaiting_independent_retest",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python -B chronicle.py examples/river-register.ged",
-  "review": "V1 独立评审提出字符、引文与备选日期问题；V2/V3 已修订并自测，待独立复验。",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/river-register.ged",
     "examples/same-day.ged",
@@ -33,5 +33,7 @@
     "evidence/v3-fork.txt",
     "evidence/v3-fork.json",
     "evidence/v3-tests.txt"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "196609c84ba40e44e847d2708cdde5a1071b272f"
 }

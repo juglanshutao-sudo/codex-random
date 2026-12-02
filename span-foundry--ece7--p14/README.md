@@ -56,3 +56,5 @@ CLI 省略输入或写 `-` 时从标准输入读取。默认写标准输出，`-
 关键难点是一次扫过多个共边事件、扣除带孔区域时计算完整边长，以及稀疏远坐标与复杂嵌套的稳定规范化。验收包括四项运算的逐格独立真值、重开结果、损坏输入时保护已有文件、60 位数量级稀疏坐标、真实渲染帧的改动覆盖。开发使用 Python、unittest 与 Pillow。源程序、样例和测试均为本项目原创。参考资料只作阅读和链接，未复制其代码或图像。核心无第三方运行时依赖，示范采集依赖使用 HPND 许可的 Pillow。可选的原生对照脚本调用系统 Pycairo 和 Cairo，三方程序均不随本项目分发。
 
 [原始条带样例](examples/scanlines.json) · [Cairo 300 项对照](evidence/v3-cairo.json) · [需求依据、三项参照与差距](evidence/references.md) · [迭代记录](evidence/history.md) · [测试输出](evidence/v1-tests.txt) · [项目状态](project.json)
+
+[独立审查、受审版本与复现记录](REVIEW.md)
