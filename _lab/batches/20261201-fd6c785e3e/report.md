@@ -7,7 +7,7 @@
 | 槽位 | 作品和核心机制 | 类别 | 最近经核对的阶段 | 已冻结版本 |
 |---|---|---|---|---|
 | P01 | [rate-reversal](../../../rate-reversal--fd6--p01/README.md) · Kitagawa 对称分解和缺失分层率盒约束的精确可达上下界 | F | 修正已冻结，独立复验中 | [b55843b5](https://github.com/juglanshutao-sudo/codex-random/commit/b55843b55abef95b03f8e62804f9a6ee6e69ef24) |
-| P02 | [stopping-ledger](../../../stopping-ledger--fd6--p02/README.md) · 反演 beta 混合似然比置信序列，以吸收路径递推核查首次越界概率 | F | 完整流程已冻结，审查中 | [ee04a34a](https://github.com/juglanshutao-sudo/codex-random/commit/ee04a34a5d023331b5e5100fb7f14188477d2da3) |
+| P02 | [stopping-ledger](../../../stopping-ledger--fd6--p02/README.md) · 反演 beta 混合似然比置信序列，以吸收路径递推核查首次越界概率 | F | 修正已冻结，独立复验中 | [e0eec6ed](https://github.com/juglanshutao-sudo/codex-random/commit/e0eec6edcc622797c7c46d592d7b1d21101f9415) |
 | P03 | [counter-eclipse](../../../counter-eclipse--fd6--p03/README.md) · 与等总观测时长的单次曝光比较，使用衰减曝光消除通量反演双分支并以逐事件模拟核查 | F | 完整流程已冻结，审查中 | [05044ed6](https://github.com/juglanshutao-sudo/codex-random/commit/05044ed6088875280851b77d40713e2e2d67d918) |
 | P04 | [disparity-horizon](../../../disparity-horizon--fd6--p04/README.md) · 对正视差置信集作倒数反演，同 delta 近似在量化及高斯扰动下对照 | F | 完整流程已冻结，审查中 | [a8e2655a](https://github.com/juglanshutao-sudo/codex-random/commit/a8e2655a8bd484c382f37da04db739c529f6b275) |
 | P05 | [blorb-atlas](../../../blorb-atlas--fd6--p05/README.md) · 把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面 | C | 完整流程已冻结，审查中 | [f952d5c5](https://github.com/juglanshutao-sudo/codex-random/commit/f952d5c5e4426ce93c1877b512c4465b4f2a59a4) |
