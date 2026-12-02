@@ -17,13 +17,14 @@ def run(raw, code=0):
 
 
 class IndexTest(unittest.TestCase):
-    def test_real_producer_and_mutated_fixture(self):
-        for name in ('poppler.ps', 'marked.ps'):
+    def test_shipped_pages_and_mutated_fixture(self):
+        for name in ('plates.ps', 'marked.ps'):
             raw = (ROOT / 'examples' / name).read_bytes()
             r = run(raw)
             self.assertEqual(r['declared_pages'], 3)
             self.assertEqual([p['start'] for p in r['pages']],
-                             [raw.index(f'%%Page: {n} {n}\n'.encode()) for n in range(1, 4)])
+                             [raw.index(f'%%Page: {name} {n}\n'.encode())
+                              for n, name in enumerate(('cover', 'proof', 'final'), 1)])
             self.assertEqual([p['end'] for p in r['pages']], [r['pages'][1]['start'], r['pages'][2]['start'], raw.rindex(b'%%Trailer')])
             self.assertEqual(len(r['blocks']), 2 if name == 'marked.ps' else 0)
 

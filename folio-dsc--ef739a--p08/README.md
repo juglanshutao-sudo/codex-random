@@ -1,6 +1,6 @@
 # 印页边界 · Folio DSC
 
-为档案与制印人员定位 PostScript 的物理页。输入一个 DSC 文件，输出每页在原文件的半开字节区间、原样标签、声明序号和带偏移的异常。示例有六行以 `%%Page:` 开头，只有三行属于外文档。第二页从字节 11871 开始，第三页从 12404 开始。[示例输入](examples/marked.ps) · [实测报告](evidence/demo.txt)
+为档案与制印人员定位 PostScript 的物理页。输入一个 DSC 文件，输出每页在原文件的半开字节区间、原样标签、声明序号和带偏移的异常。示例有六行以 `%%Page:` 开头，只有三行属于外文档。这份 511 字节的套准图版中，第二页 proof 从字节 434 开始，第三页 final 从 459 开始。[示例输入](examples/marked.ps) · [实测报告](evidence/demo.txt)
 
 ## 运行
 
@@ -9,7 +9,7 @@
 ```sh
 python3 folio_dsc.py examples/marked.ps
 python3 folio_dsc.py examples/marked.ps --json > index.json
-python3 folio_dsc.py --json - < examples/poppler.ps
+python3 folio_dsc.py --json - < examples/plates.ps
 python3 -B -m unittest -v
 ```
 
@@ -32,9 +32,9 @@ python3 -c 'import json, pathlib; p=json.load(open("index.json"))["pages"][1]; b
 
 V0 先由 Ghostscript 10.05.1 写三页 PDF，pdfinfo 独立确认页数，再由 Poppler 25.03.0 生成 PS。增加嵌套、字节与行块后，逐行查找会得到六页。[探针与重建命令](evidence/probe.py) · [基准输出](evidence/v0.txt)
 
-V1 用真实 CLI 测定原文偏移、嵌套及数据边界、三种换行、后置页数、截断、未闭合和零页输入。七项测试全部通过。[测试输出](evidence/v1-tests.txt) · [完整示例 JSON](evidence/demo.json)
+V1 用真实 CLI 测定原文偏移、嵌套及数据边界、三种换行、后置页数、截断、未闭合和零页输入。七项测试全部通过。[测试输出](evidence/v1-tests.txt) · [当前自写样例 JSON](evidence/demo.json)
 
-装有 gs、pdfinfo 和 pdftops 时，可运行 `python3 evidence/probe.py` 从原始三页图形重新生成两个实例。日常查看随附实例仅需 Python。
+历史 V0、V1、V2、V3 测试和独立评审所用的转换件分别为 12,796、13,001 字节，内含带 Glyph & Cog 声明的 xpdf 过程集。当前随附样例由项目手写。装有 gs、pdfinfo、pdftops 时，运行 `python3 -B evidence/probe.py` 可在临时目录重建两个历史转换件，随后独立核验页标、三页摘要和哈希。查看随附样例仅需 Python。[生成器源码与许可](RESEARCH.md#随附样例与外部生成器的归因) · [随附与外部样例对照](evidence/producer-recheck.txt) · [本次八项回归](evidence/distribution-tests.txt)
 
 V2 复现了独立评审提交的嵌套文档反例。遇到没有配对开标记的 EndData 或 EndBinary 时，现在先检查块结构，再跳过内层页面信息。回归测试核对两种错误的准确字节偏移，复查原有嵌套合法数据块。[评审记录](../_lab/batches/20261202-ef739a/reviews/P08/p15.md) · [测试](evidence/v2-tests.txt)
 

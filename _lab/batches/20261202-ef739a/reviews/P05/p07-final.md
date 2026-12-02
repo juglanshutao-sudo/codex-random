@@ -38,3 +38,11 @@
 - 用修正版再次复验上文三种语音归属例、实体文字 SRT 重开、radio 新工作表的两个裁决和全部七种失败情境、含 BOM 源的重新绑定，以及三帧现场样本的时间和来源行号。结果与上文相同。比对 radio 随附工作表时比较输入绑定和实际裁决；新版生成的工作表允许添加解释字段。
 
 **结论。** 两项 V1 缺陷及追加发现的关联裁决问题均已在标示 SHA 的最终实现闭环。结论适用于文本快照、来源追踪和导出复核；没有使用音频推断真实的发言起点。
+
+## 最终源码的旧工作表兼容性
+
+从提交 `e731dcbb20a1e37205ad0a956c680d6462e16b47` 用 `git archive` 提取最终项目。实际执行 `rollup.py` 的 SHA-256 为 `8a7816af7fe65c74f7a63bed176499e827b18f0b136c2e296c90e3a0b9d98435`，测试文件为 `13e14fdcb3e92e96f9f2848e9881391e927b4bfd4461311dd57d1290a414a042`。
+
+以同一短中帧输入（摘要 `66a6ac7f…410760e`）在原 V3 程序 `c4890187…71f691` 上执行 `python3 rollup.py short.vtt -f review`，为第 2 帧填写 repeat，再在旧版运行 `python3 rollup.py short.vtt --decisions old-step1.json -f review`。这样实际获得了缺少 `generated_with` 的旧格式工作表，其中第 3 帧尚待裁决。填写第 3 帧 hold 后存档，文件 SHA-256 为 `a9fa83b9c95319d0c680d3d60ee693bb767c9cbc7b0d14fb9a1b8f63c7da0a43`。最终版执行 `python3 rollup.py short.vtt --decisions approved-legacy.json --require-reviewed -f audit` 退出 0，得到 Aya、Bo 两次发言，三帧 ID 为 1、2、2，第二、第三帧裁决均保留。
+
+同一最终源码通过 13 项单测及上文全部独立 CLI 检查，涵盖两方向关联裁决、矛盾 hold、无效与过期工作表、BOM 重新绑定、跨行说话人、SRT 实体往返和原始三帧现场样本。本次复验未发现新的缺陷。

@@ -1,62 +1,62 @@
 {
   "schema": "folio-dsc/1",
-  "bytes": 13001,
+  "bytes": 511,
   "complete": true,
   "declared_pages": 3,
   "declarations": {
     "header": {
       "value": "(atend)",
-      "offset": 216
+      "offset": 50
     },
     "trailer": {
       "value": 3,
-      "offset": 12951
+      "offset": 494
     }
   },
-  "trailer": 12941,
-  "eof": 12995,
+  "trailer": 484,
+  "eof": 505,
   "pages": [
     {
       "physical": 1,
-      "label": "1",
+      "label": "cover",
       "ordinal": 1,
-      "start": 11152,
-      "end": 11871,
-      "sha256": "28c8db442949ce99b8be51cbf189023c93e6dc53a59a8049fcf7202bcb95b537"
+      "start": 221,
+      "end": 434,
+      "sha256": "a33a40f8dbc0fe684ce55b0177b38f7d754585d634e32bb68a6466b76b1090b5"
     },
     {
       "physical": 2,
-      "label": "2",
+      "label": "proof",
       "ordinal": 2,
-      "start": 11871,
-      "end": 12404,
-      "sha256": "484d1ec60bf2ef34f58296f6b087c4b4aebbc37d94a2e105781714de6d8f9b21"
+      "start": 434,
+      "end": 459,
+      "sha256": "30bf6611792744520056e6813941704499455bbcdcff4517b611559208ab2675"
     },
     {
       "physical": 3,
-      "label": "3",
+      "label": "final",
       "ordinal": 3,
-      "start": 12404,
-      "end": 12941,
-      "sha256": "9e7245dbc6c180fff1f015b2f344acfdf25fb009c882a847977cfcb4fe27692b"
+      "start": 459,
+      "end": 484,
+      "sha256": "56ac53ad814007648bc0f0ac05cd252537f4842aa9193969f8d8db8526e71798"
     }
   ],
   "blocks": [
     {
       "kind": "BeginBinary",
-      "start": 11757,
-      "payload_start": 11775,
-      "payload_end": 11800,
-      "end": 11812,
+      "start": 320,
+      "payload_start": 338,
+      "payload_end": 363,
+      "end": 375,
       "count": 25,
       "unit": "bytes"
     },
     {
       "kind": "BeginData",
-      "start": 11812,
-      "payload_start": 11839,
-      "payload_end": 11861,
-      "end": 11871,
+      "start": 375,
+      "payload_start": 402,
+      "payload_end": 424,
+      "end": 434,
       "count": 1,
       "unit": "lines"
     }
