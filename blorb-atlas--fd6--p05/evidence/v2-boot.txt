@@ -1,0 +1,4 @@
+complete good package 3a85454b648fe8e604711489efcac74cb1aba696a1250b7519bd096cb4d7a17c chunks [(12, 'RIdx', 76), (96, 'ANNO', 9), (114, 'ZCOD', 1168), (1290, 'Rect', 8), (1306, 'PNG ', 238), (1552, 'FORM', 5646), (7206, 'TEXT', 31), (7246, 'Fspc', 4)] index [(b'Exec', 0, 114), (b'Pict', 3, 1290), (b'Pict', 9, 1290), (b'Pict', 7, 1306), (b'Snd ', 3, 1552), (b'Data', 1, 7206)] AIFF {'codec_name': 'pcm_s16be', 'sample_rate': '8000', 'channels': 1, 'duration': '0.350000'}
+single nonzero Exec exit/status/diagnostics 1 resolved [{'code': 'exec_number', 'offset': 28, 'message': 'Portable story entry point is Exec 0', 'severity': 'warning'}, {'code': 'missing_exec_zero', 'offset': 28, 'message': 'Executable resources require a portable entry point at Exec 0', 'severity': 'error'}]
+upstream list/index byte match 9ebc588b5606f8db33da549d0764c8322bc56f321a7da6a15d54d18c58ce1850
+interpreter both endings confirmed

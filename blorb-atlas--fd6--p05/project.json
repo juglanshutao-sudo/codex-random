@@ -5,7 +5,7 @@
   "name": "blorb-atlas",
   "category": "C",
   "core_mechanism": "把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面",
-  "version": "1.0",
+  "version": "1.2",
   "run": "python3 atlas.py --help",
   "demo": "python3 atlas.py examples/tide-bell.zblorb --lookup Snd 3",
   "status": "in_review"

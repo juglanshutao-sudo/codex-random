@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from atlas import Atlas
@@ -115,6 +116,25 @@ class TestAtlas(unittest.TestCase):
         a = inspect(replace(data, 24, rows[-12:] + rows[:-12]))
         self.assertEqual(a.issues, [])
         self.assertEqual(a.keys["Snd ", 3][0]["target"], 1552)
+
+    def test_executable_entrypoint_and_sidecar(self):
+        with tempfile.TemporaryDirectory() as location:
+            path = Path(location) / "renumbered.zblorb"
+            path.write_bytes(word(CLEAN.read_bytes(), 28, 1))
+            for options in [[], ["--lookup", "Exec", "1"], ["--lookup", "Exec", "0"]]:
+                result = cli(path, *options, "--json")
+                self.assertEqual(result.returncode, 1)
+                report = json.loads(result.stdout)
+                self.assertIn(("missing_exec_zero", 28),
+                              [(d["code"], d["offset"]) for d in report["issues"]])
+            # Empty RIdx in a resources-only sidecar is legal.
+            path.write_bytes(bytes.fromhex("46 4f 52 4d 00000010 49465253 52496478 00000004 00000000"))
+            self.assertEqual(cli(path).returncode, 0)
+        # A secondary version retains its own physical lookup and a portability warning.
+        extra = replace(word(self.tiny, 44, 82), 36, b"Exec")
+        a = inspect(extra)
+        self.assertEqual([i["severity"] for i in a.issues], ["warning"])
+        self.assertEqual(a.report(("Exec", 3))["lookup"]["status"], "resolved")
 
     def test_vignette_reproducible_and_cli(self):
         self.assertEqual(package(), (CLEAN.read_bytes(), BROKEN.read_bytes()))

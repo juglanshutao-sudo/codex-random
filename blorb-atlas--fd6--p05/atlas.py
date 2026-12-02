@@ -4,10 +4,13 @@ import argparse
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import asdict, dataclass
+import hashlib
 import json
+import os
 from pathlib import Path
 import struct
 import sys
+from tempfile import NamedTemporaryFile
 
 
 TYPES = {
@@ -173,6 +176,11 @@ class Atlas:
             self.keys[(row["usage"], number)].append(row)
             if row["region"] == "chunk_start":
                 shared[target].add((row["usage"], number))
+        if ("Exec", 0) not in self.keys:
+            executable = next((row for row in self.resources if row["usage"] == "Exec"), None)
+            if executable:
+                self.issue("missing_exec_zero", executable["row_at"] + 4,
+                           "Executable resources require a portable entry point at Exec 0")
         for (usage, number), rows in self.keys.items():
             if len(rows) > 1:
                 for row in rows:
@@ -243,6 +251,55 @@ class Atlas:
         return result
 
 
+def result_code(report):
+    if any(item["severity"] == "error" for item in report["issues"]):
+        return 1
+    if "lookup" in report and report["lookup"]["status"] != "resolved":
+        return 3
+    return 0
+
+
+def file_state(source):
+    st = os.fstat(source.fileno())
+    return st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
+def export_resource(source, state, row, destination):
+    """Publish a complete native resource without overwriting another file."""
+    if os.path.lexists(destination):
+        raise FileExistsError(f"Destination already exists: {destination}")
+    c = row["chunk"]
+    includes_header = c["kind"] == "FORM" and c["subtype"] == "AIFF"
+    start = c["header"] if includes_header else c["payload_start"]
+    end = c["payload_end"]
+    digest = hashlib.sha256()
+    source.seek(start)
+    temp_path = None
+    try:
+        with NamedTemporaryFile(dir=destination.parent, prefix=".blorb-atlas-", delete=False) as temp:
+            temp_path = Path(temp.name)
+            remaining = end - start
+            while remaining:
+                block = source.read(min(remaining, 1024 * 1024))
+                if not block:
+                    raise OSError("Input ended during resource export")
+                temp.write(block)
+                digest.update(block)
+                remaining -= len(block)
+            temp.flush()
+            os.fsync(temp.fileno())
+        if file_state(source) != state:
+            raise OSError("Input changed during inspection or export")
+        # The hard link atomically publishes complete data; EEXIST also closes the race
+        # between checking an unused name above and a concurrent writer claiming it.
+        os.link(temp_path, destination)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+    return dict(status="written", path=str(destination), start=start, end=end,
+                bytes=end-start, includes_chunk_header=includes_header, sha256=digest.hexdigest())
+
+
 def text_report(report):
     print(f"Blorb Atlas | {report['bytes']} bytes | FORM end {report['form_end']}")
     for c in report.get("chunks", []):
@@ -266,6 +323,13 @@ def text_report(report):
         c = report["cover"]
         print(f"  Fspc @{c['header']} -> Pict {c.get('number', '?')} -> "
               f"rows {c.get('rows', [])} -> header {c.get('target', '?')}  {c['status']}")
+    if "export" in report:
+        exported = report["export"]
+        if exported["status"] == "written":
+            print(f"  Exported [{exported['start']}, {exported['end']}) to {ascii(exported['path'])}")
+            print(f"  SHA-256 {exported['sha256']}")
+        else:
+            print(f"  Export withheld: {exported['reason']}")
     for item in report["issues"]:
         print(f"  {item['severity'].upper()} {item['code']} @{item['offset']}  {item['message']}")
 
@@ -276,7 +340,11 @@ def main(argv=None):
     parser.add_argument("--lookup", nargs=2, metavar=("USAGE", "NUMBER"),
                         help="trace one Glk resource key, e.g. --lookup Snd 3")
     parser.add_argument("--json", action="store_true", help="write structured JSON to stdout")
+    parser.add_argument("--export", type=Path, metavar="NEW_FILE",
+                        help="save the resolved --lookup resource and report its SHA-256")
     args = parser.parse_args(argv)
+    if args.export is not None and not args.lookup:
+        parser.error("--export requires --lookup USAGE NUMBER")
     key = None
     if args.lookup:
         usage, value = args.lookup
@@ -291,19 +359,23 @@ def main(argv=None):
         key = (usage.ljust(4), number)
     try:
         with args.package.open("rb") as source:
+            state = file_state(source) if args.export is not None else None
             report = Atlas(source).report(key)
+            status = result_code(report)
+            if args.export is not None:
+                if status:
+                    reason = "package errors" if status == 1 else report["lookup"]["status"]
+                    report["export"] = dict(status="withheld", reason=reason)
+                else:
+                    row = report["lookup"]["rows"][0]
+                    report["export"] = export_resource(source, state, row, args.export)
     except OSError as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     if args.json:
         print(json.dumps(report, ensure_ascii=True, indent=2))
     else:
         text_report(report)
-    errors = any(item["severity"] == "error" for item in report["issues"])
-    if errors:
-        return 1
-    if key and report["lookup"]["status"] != "resolved":
-        return 3
-    return 0
+    return status
 
 
 if __name__ == "__main__":
