@@ -1,0 +1,74 @@
+{
+  "experiment": "synthetic deletion from real copies",
+  "changed": [
+    {
+      "station": "USW00014732",
+      "removed": "202402PRCP",
+      "original_line": 6,
+      "original_row_sha256": "5f3f984efa75ca0a66ad53a1faab010435c287c42492d8b3bf4157b03916dc65"
+    },
+    {
+      "station": "USW00094728",
+      "removed": "202402PRCP",
+      "original_line": 6,
+      "original_row_sha256": "0c131c25e1a492fd2028a5d596c1e0ccb292b54994e34f2bd6bec223e583a024"
+    }
+  ],
+  "events": [
+    {
+      "element": "PRCP",
+      "start": "2024-02-01",
+      "end": "2024-02-29",
+      "days": 29,
+      "duration_kind": "lower_bound",
+      "left_boundary": "observed_break",
+      "right_boundary": "window_edge",
+      "segments": [
+        {
+          "start": "2024-02-01",
+          "end": "2024-02-29",
+          "days": 29,
+          "count": 2,
+          "members": [
+            "USW00014732",
+            "USW00094728"
+          ],
+          "gap_ids": [
+            "USW00014732.PRCP.2024-02-01",
+            "USW00094728.PRCP.2024-02-01"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "USW00014732.PRCP.2024-02-01",
+      "station": "USW00014732",
+      "element": "PRCP",
+      "start": "2024-02-01",
+      "end": "2024-02-29",
+      "days": "29",
+      "left_censored": "0",
+      "right_censored": "1",
+      "duration_kind": "lower_bound",
+      "sentinel_days": "0",
+      "quality_flag_days": "0",
+      "missing_row_days": "29"
+    },
+    {
+      "id": "USW00094728.PRCP.2024-02-01",
+      "station": "USW00094728",
+      "element": "PRCP",
+      "start": "2024-02-01",
+      "end": "2024-02-29",
+      "days": "29",
+      "left_censored": "0",
+      "right_censored": "1",
+      "duration_kind": "lower_bound",
+      "sentinel_days": "0",
+      "quality_flag_days": "0",
+      "missing_row_days": "29"
+    }
+  ]
+}
