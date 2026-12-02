@@ -1,0 +1,69 @@
+{
+  "project_id": "20261202-d5305138-P14",
+  "batch_id": "20261202-d5305138",
+  "slot": "P14",
+  "title": "纸偶动作谱 · Pinjoint Score",
+  "category": "D",
+  "core_mechanism": "Readable task-space animation scores evaluated by constrained planar CCD/two-link IK, explicit root/contact priority and rigid cutout rendering with exact recipe replay",
+  "path": "pinjoint-score--d5305138--p14",
+  "owner": "/root/p14",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "python3 -m pinjoint render examples/wave.json --out my-wave",
+  "demo": "outputs/wave/animation.mp4",
+  "preview": "outputs/wave/contact-sheet.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "source": "Synfig Basic Bone Tutorial",
+      "url": "https://wiki.synfig.org/Doc:Basic_Bone_Tutorial",
+      "observed": "Official cutout workflow separates rigid arm parts, aligns rotation pivots and links parts to bones",
+      "inference": "A readable score with fixed pivots and end-goal authoring can support the same animation task without rendering code",
+      "read_date": "2026-12-02"
+    },
+    {
+      "source": "Blender IK Constraint Manual",
+      "url": "https://docs.blender.org/manual/en/4.2/animation/constraints/tracking/ik_solver.html",
+      "observed": "Official IK workflow exposes targets, pole targets, chain length and stretching",
+      "inference": "Goal, constraint, contact priority and unresolved residual should remain explicit authoring concepts",
+      "read_date": "2026-12-02"
+    }
+  ],
+  "reference_urls": [
+    "https://docs.blender.org/manual/en/4.2/animation/constraints/tracking/ik_solver.html",
+    "https://andreasaristidou.com/publications/papers/FABRIK.pdf",
+    "https://wiki.synfig.org/Doc:Basic_Bone_Tutorial",
+    "https://wiki.synfig.org/Skeleton_Layer",
+    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html"
+  ],
+  "keywords": [
+    "cutout animation",
+    "CCD",
+    "inverse kinematics",
+    "foot locking",
+    "JSON score",
+    "SVG",
+    "MP4",
+    "creative tool"
+  ],
+  "evidence": [
+    "evidence/v0-naive-contact.txt",
+    "evidence/tests-v1.txt",
+    "evidence/workflow-v1.json",
+    "evidence/build-results.json"
+  ],
+  "iteration_state": {
+    "V0": "executed",
+    "V1": "implemented",
+    "V2": "pending independent review",
+    "V3": "planned substantive composition workflow"
+  },
+  "references": [
+    "https://docs.blender.org/manual/en/4.2/animation/constraints/tracking/ik_solver.html",
+    "https://andreasaristidou.com/publications/papers/FABRIK.pdf",
+    "https://wiki.synfig.org/Doc:Basic_Bone_Tutorial",
+    "https://wiki.synfig.org/Skeleton_Layer",
+    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html"
+  ]
+}

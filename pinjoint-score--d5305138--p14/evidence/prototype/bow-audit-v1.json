@@ -1,0 +1,26 @@
+{
+  "frame_count": 120,
+  "chain_samples": 480,
+  "checks": {
+    "fixed_bone_lengths": true,
+    "joint_angle_limits": true,
+    "honest_residuals": true,
+    "contact_lock": true,
+    "frame_continuity": true
+  },
+  "passed": true,
+  "max_bone_length_error": 3.3306690738754696e-16,
+  "max_angle_violation_degrees": 2.842170943040401e-14,
+  "max_contact_error": 6.269627593800408e-16,
+  "max_residual_report_error": 3.469446951953614e-18,
+  "max_joint_step": 0.06138110589057119,
+  "step_threshold": 0.18,
+  "worst_joint_step": {
+    "time": 3.9583333333333335,
+    "chain": "left_arm",
+    "joint": 1
+  },
+  "max_root_correction": 0.0,
+  "unresolved_chain_samples": 36,
+  "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+}

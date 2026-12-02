@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import re
 from pathlib import Path
 
 SCHEMA = "pinjoint-score/v1"
@@ -48,6 +49,9 @@ def _keys(keys, label, duration, dimensions):
 def validate(score):
     if not isinstance(score, dict) or score.get("schema") != SCHEMA:
         raise ScoreError(f"schema must be {SCHEMA!r}")
+    for field in ("title", "author"):
+        if field in score and not isinstance(score[field], str):
+            raise ScoreError(f"{field}: expected text")
     duration = number(score.get("duration"), "duration")
     fps = number(score.get("fps"), "fps")
     if not 0 < duration <= 3600:
@@ -62,6 +66,12 @@ def validate(score):
     for name, c in rig["chains"].items():
         if not isinstance(name, str) or not name or not isinstance(c, dict):
             raise ScoreError("chain names must be nonempty strings with object values")
+        number(c.get("depth", 0), f"{name}.depth")
+        if not isinstance(c.get("color", "near"), str):
+            raise ScoreError(f"{name}.color: expected a palette role or #RRGGBB")
+        col = c.get("color", "near")
+        if col.startswith("#") and not re.fullmatch(r"#[0-9a-fA-F]{6}", col):
+            raise ScoreError(f"{name}.color: invalid #RRGGBB color")
         vector(c.get("anchor"), f"{name}.anchor")
         lengths = c.get("lengths")
         if not isinstance(lengths, list) or not 1 <= len(lengths) <= 20:
@@ -114,6 +124,14 @@ def validate(score):
     stage = score.get("stage", {})
     if not isinstance(stage, dict):
         raise ScoreError("stage: expected an object")
+    if "subtitle" in stage and not isinstance(stage["subtitle"], str):
+        raise ScoreError("stage.subtitle: expected text")
+    if "show_title" in stage and not isinstance(stage["show_title"], bool):
+        raise ScoreError("stage.show_title: expected true or false")
+    if not isinstance(stage.get("props", []), list):
+        raise ScoreError("stage.props: expected a list")
+    if not isinstance(score.get("cues", []), list):
+        raise ScoreError("cues: expected a list")
     bounds = vector(stage.get("bounds", [-2.7, -0.4, 2.7, 3.7]), "stage.bounds", 4)
     if bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
         raise ScoreError("stage.bounds: require xmin < xmax and ymin < ymax")
@@ -131,6 +149,9 @@ def validate(score):
     for i, prop in enumerate(stage.get("props", [])):
         if not isinstance(prop, dict) or prop.get("shape") not in {"circle", "diamond", "box"}:
             raise ScoreError(f"stage.props[{i}]: shape must be circle, diamond or box")
+        col = prop.get("color", "accent")
+        if not isinstance(col, str) or (col.startswith("#") and not re.fullmatch(r"#[0-9a-fA-F]{6}", col)):
+            raise ScoreError(f"stage.props[{i}].color: expected palette role or #RRGGBB")
         vector(prop.get("position"), f"stage.props[{i}].position")
         if number(prop.get("size", 0.2), f"stage.props[{i}].size") <= 0:
             raise ScoreError("prop.size must be positive")

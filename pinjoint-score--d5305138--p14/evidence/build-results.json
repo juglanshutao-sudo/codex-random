@@ -1,0 +1,209 @@
+{
+  "wave": {
+    "frames": 120,
+    "audit": {
+      "frame_count": 120,
+      "chain_samples": 480,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 2.7755575615628914e-16,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 0.0,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 5.757191532588119e-16,
+      "max_residual_report_error": 0.0,
+      "max_joint_step": 0.061494126206404834,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 0.5833333333333334,
+        "chain": "right_arm",
+        "joint": 2
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    },
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1000,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "5.000000",
+          "nb_read_frames": "120"
+        }
+      ]
+    },
+    "gif": {
+      "frames": 120,
+      "duration_ms": 5000,
+      "size": [
+        800,
+        576
+      ]
+    }
+  },
+  "bow": {
+    "frames": 120,
+    "audit": {
+      "frame_count": 120,
+      "chain_samples": 480,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 3.3306690738754696e-16,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 4.577566798522237e-16,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 6.269627593800408e-16,
+      "max_residual_report_error": 0.0,
+      "max_joint_step": 0.04182444711110926,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 4.333333333333333,
+        "chain": "left_arm",
+        "joint": 2
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    },
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1000,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "5.000000",
+          "nb_read_frames": "120"
+        }
+      ]
+    },
+    "gif": {
+      "frames": 120,
+      "duration_ms": 5000,
+      "size": [
+        800,
+        576
+      ]
+    }
+  },
+  "step": {
+    "frames": 144,
+    "audit": {
+      "frame_count": 144,
+      "chain_samples": 576,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 3.3306690738754696e-16,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 4.577566798522237e-16,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 7.164218939837045e-16,
+      "max_residual_report_error": 0.0,
+      "max_joint_step": 0.0573802397998238,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 3.0416666666666665,
+        "chain": "right_leg",
+        "joint": 1
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    },
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1000,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "6.000000",
+          "nb_read_frames": "144"
+        }
+      ]
+    },
+    "gif": {
+      "frames": 144,
+      "duration_ms": 6000,
+      "size": [
+        800,
+        576
+      ]
+    }
+  },
+  "unreachable": {
+    "audit": {
+      "frame_count": 120,
+      "chain_samples": 480,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": false
+      },
+      "passed": false,
+      "max_bone_length_error": 2.7755575615628914e-16,
+      "max_angle_violation_degrees": 6.217248937900877e-14,
+      "max_anchor_error": 0.0,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 5.757191532588119e-16,
+      "max_residual_report_error": 4.440892098500626e-16,
+      "max_joint_step": 0.20573385822106074,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 2.9583333333333335,
+        "chain": "right_arm",
+        "joint": 1
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 25,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    },
+    "peak_residual": 2.598214524233963,
+    "expected": "target residual remains visible; lengths, angles and contacts stay rigid"
+  }
+}

@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -19,13 +21,14 @@ def prepare(base, target, inline_limit=200000, shared=False):
     if shared:
         paths += ['README.md', '_lab/catalog/README.md', '_lab/catalog/projects.json']
     changed = git('diff', '--no-renames', '--name-only', '-z', base, target, '--', *paths)
-    entries, pending = [], []
+    entries, pending, index_rows = [], [], []
     for path in changed.decode().split('\0'):
         if not path:
             continue
         line = git('ls-tree', '-z', target, '--', path)
         if not line:
             entries.append({'path': path, 'sha': None})
+            index_rows.append('0 ' + '0' * 40 + '\t' + path)
             continue
         metadata, _ = line.rstrip(b'\0').split(b'\t', 1)
         mode, kind, sha = metadata.decode().split()
@@ -43,9 +46,17 @@ def prepare(base, target, inline_limit=200000, shared=False):
             pending.append({**row, 'sha': sha, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
         else:
             entries.append({**row, 'content': text})
+            index_rows.append(f'{mode} {sha}\t{path}')
+    with tempfile.TemporaryDirectory(prefix='d530-transfer-') as temporary:
+        environment = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary) / 'index'))
+        subprocess.run(['git', 'read-tree', base], cwd=ROOT, env=environment, check=True)
+        if index_rows:
+            subprocess.run(['git', 'update-index', '-z', '--index-info'], cwd=ROOT, env=environment,
+                           input=('\0'.join(index_rows) + '\0').encode(), check=True)
+        inline_tree = subprocess.check_output(['git', 'write-tree'], cwd=ROOT, env=environment).decode().strip()
     return {'base_commit': base, 'base_tree': git('rev-parse', base + '^{tree}').decode().strip(),
             'target_commit': target, 'target_tree': git('rev-parse', target + '^{tree}').decode().strip(),
-            'entries': entries, 'pending_blobs': pending}
+            'inline_tree': inline_tree, 'entries': entries, 'pending_blobs': pending}
 
 
 def main():

@@ -19,3 +19,7 @@ You are an independent reviewer, not an implementer. Your assignment specifies s
 `docs/reviews/<review-id>.json`: project_id, reviewer (actual task path), role, reviewed_commit, reviewed_tree, implementation_participation=false, verdict, commands array with actual outcomes, findings array with stable ids/severity/status/evidence, report path, reproduction/evidence paths.
 
 Return a concise summary of conclusions, paths, and blockers. If root sends fixed findings for retest, independently rerun the triggering input on the corrected pinned version. Do not replace historical reports; append a recheck section and preserve original findings. New source changes invalidate affected old evidence; docs-only changes do not require rerunning unchanged mechanisms.
+
+## Current source binding
+
+Run `python _lab/batches/20261202-d5305138/source_manifest.py REVIEWED_COMMIT PROJECT_DIRECTORY --summary` from the repository root. Include `source_sha256` as `reviewed_source_sha256` alongside exact Git commit and project tree. Bookkeeping and review reports are excluded to avoid self-reference. Final review must bind the restored/current code, not unverified pre-recovery reports.

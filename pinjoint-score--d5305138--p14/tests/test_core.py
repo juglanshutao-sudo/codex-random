@@ -79,5 +79,10 @@ class CoreSemantics(unittest.TestCase):
         s = make_template()
         s["contacts"].append(dict(s["contacts"][0]))
         with self.assertRaisesRegex(ScoreError,"overlapping"): validate(s)
+        for field in ("title", "cues"):
+            s = make_template(); s[field] = None
+            with self.assertRaises(ScoreError): validate(s)
+        s = make_template(); s["stage"]["props"] = None
+        with self.assertRaises(ScoreError): validate(s)
 
 if __name__ == "__main__": unittest.main(verbosity=2)

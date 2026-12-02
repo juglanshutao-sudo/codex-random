@@ -1,0 +1,25 @@
+{
+  "kind": "verified development checkpoints, not final delivery",
+  "checkpoints": [
+    {
+      "local_commit": "d69d2058231d55f4a2e7a39efa340c7617097b83",
+      "remote_commit": "06e2f982bd2ac5d1f4e19798a98997923869a902",
+      "tree": "626c32ac67dddde828fccbdd4bb74ccc2efcdf92",
+      "scope": "recovery record and P10/P14/P16 V0 source"
+    },
+    {
+      "local_commit": "e5aa3087c563d160e43674c7859f74d98a89e357",
+      "remote_commit": "232e67ba12b7fb8f5b0200c71c3e47723c502b0f",
+      "tree": "1e15e6fb32976b26929d7f327804924d0ad1d171",
+      "scope": "first runnable P10/P14/P16 source cores"
+    },
+    {
+      "local_commit": "4264309f2da5f0c8f6e0184d4f8e7c3f46f61a8f",
+      "remote_commit": "0545b0ff603b65e28c4e79260b7530c7e068ed30",
+      "tree": "a4434982cb6ed391240cb5d794fca8eaafea1f89",
+      "scope": "frozen 72-second fluid score before master render"
+    }
+  ],
+  "coordination_recovery_commit": "54a9c143fb6e1a9331f63058ea22c4161d2e9e26",
+  "readback_verified": true
+}

@@ -1,0 +1,67 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.0.0",
+  "title": "01 / A greeting through the window",
+  "settings": {
+    "start": 0.0,
+    "end": 5.0,
+    "fps": 24,
+    "formats": [
+      "gif",
+      "mp4",
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 4.958333333333333,
+  "frame_count": 120,
+  "encoded_duration": 5.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88",
+  "audit_passed": true,
+  "files": {
+    "animation.gif": {
+      "bytes": 2749395,
+      "sha256": "a1dc9e56e3dbb0a123ee7adbfd1c7f1ca5f0aa2aad2860e8e70796ad99ad5880"
+    },
+    "animation.mp4": {
+      "bytes": 174851,
+      "sha256": "593c49f554535079da8600d2a9f5139f911eaf6761a40ff4de67d231fdb57745"
+    },
+    "audit.json": {
+      "bytes": 1023,
+      "sha256": "666a4a1268be14161de283d0e89243a8611c73c4b52d116bd2a6fe846c84fce3"
+    },
+    "contact-sheet.png": {
+      "bytes": 123383,
+      "sha256": "b308c2fed5825f38810cf6b8b4be62aab55743ab4f726d0ef670eb3309204407"
+    },
+    "diagnostics.csv": {
+      "bytes": 67396,
+      "sha256": "45e667d1ebfaf254e5283f6f84aaa7e157ebf744208fabbd7736b8c58c51981d"
+    },
+    "poses.json": {
+      "bytes": 251306,
+      "sha256": "09b6a779e2554bda302706827dee7e8e675e2bf5f9f043ccf8a73d56609fb92a"
+    },
+    "recipe.json": {
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    "representative.svg": {
+      "bytes": 39255,
+      "sha256": "257b5b7c95d8b5248dd757b78b463da50aead6af2c5021a92dab9f269d0fdea1"
+    },
+    "svg-frames.zip": {
+      "bytes": 754886,
+      "sha256": "007bc303c67395e45cb3e40c3864a52b15a4f855d1e180075ba4a9528f7dceb8"
+    },
+    "video-probe.json": {
+      "bytes": 238,
+      "sha256": "5c55adb1eefb0994806e8906f659b56e4f0c52636d97d7fa7989c22d8e60d1fb"
+    }
+  }
+}
