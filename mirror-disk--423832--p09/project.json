@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "project_path": "mirror-disk--423832--p09",
+  "title": "Mirror Disk",
+  "category": "A",
+  "purpose": "访客在双曲圆盘绘制一个纹样并追踪镜像轨道",
+  "main_user_action": "访客在双曲圆盘绘制一个纹样并追踪镜像轨道",
+  "core_mechanism": "在测地线反射中传播不对称母题，按双曲群层数剪裁",
+  "inputs_outputs": "母题与镜面参数 → 圆盘及矢量版画",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "66a4bdf7a54123abe44b40a5cbdabf2c5219133f",
+  "verified_files": {
+    "LICENSE": "b1e89d49eef40306acea1b34cf70ee1e3c1903b4e9f134da9d559d8891355d33",
+    "demo/hand-drawn.svg": "130b83d31d8c24bdd490a5ff331b1fb63a1472a15210f8abe85919cc3e5c917b",
+    "demo/indigo-shoal.svg": "f9a9c0dbad7af117f1f6fc4a95cd1da886a876dddbb3d50eb7f38c0fb564878c",
+    "evidence/final-desktop.png": "583a82e2cfb1ca2d1be53c81c04619a33f54e3ee7b0e50951602923eb1cf8a12",
+    "evidence/final-editor.png": "a61bd2528dd46aac0d0a3f20bd4f18c6d74f1bfd77111c63e6f18765ea647ebc",
+    "evidence/final-phone.png": "ac0d23e8fd21f327b2e085101c47355f122173cf8fdd25f75b1a71738d10d815",
+    "evidence/final-trace.png": "5981eb2c5a94296cb9ac5b4ea64c5f995d128fa2d38cc18e3ab9328543bc3fdc",
+    "evidence/final.txt": "3591f0b914908739114a26cf9cf4c9e7ad6fb72036f194901be12c27e1d76182",
+    "evidence/v0.txt": "a2b676487ec9f1eb9834a6d511d630c454fc3d80e257f5c80acad1caa14ce951",
+    "evidence/v1-desktop.png": "42e049cc9f0ca4dd06bfc5e5481b16aa332b4e67d5fe437a56200dbea29b943e",
+    "evidence/v1-editor.png": "371d5fc4f8aee920263f5a311f1569e56fbade4f1ab5fe7a217755d61a469586",
+    "evidence/v1-phone.png": "d4fbb5b9f94ddd49f25e81dda83068e51c06b3e57e58df7c2ed76400a8612a4d",
+    "evidence/v1.txt": "a8a2bb6971a132f65e31824749050ef41ccb54491c5d94ef0f261e756c541da6",
+    "geometry.js": "689db147d205839350ebc52130c469ef38d2589ed464a4360488e4c595a8afed",
+    "index.html": "0a50e2680010cd6ca7148d8f60661bc86da7e1c8f45ebd5941559603c11d4eae",
+    "motif.js": "2eda2b05336e8d1ff44c24a16d967529833d32343256385955a4ea70fe8d6967",
+    "studio.js": "6b9ba927493ad3280f2632960962f3f40d30bab4443b7cefb2937e892c76b24f",
+    "style.css": "3a993db658c22ae4276cbdcafb8da38c305e44056f3dcd9f8877d520f883a573",
+    "tests/browser.py": "c73d922eb6b73fb97a7d0683d1dbe94f35a57d99509056b49f22164edb487365",
+    "tests/geometry.cjs": "248c1fbcf9644d8370b7e98350506f233f01c066a3d2521bb72c1dee55a9734f"
+  },
+  "demo": "index.html",
+  "run": "在 Chromium 或 Firefox 打开 index.html",
+  "review": "REVIEW.md",
+  "test_command": [
+    "bash",
+    "-ec",
+    "node tests/geometry.cjs && python -B tests/browser.py"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p12",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P09-functional.md"
+    }
+  ],
+  "demand_evidence": null
+}

@@ -1,0 +1,12 @@
+# Iterations
+
+| Stage | Question and observed result |
+| --- | --- |
+| V0 | An irregular three-frame clock at 0.25 s gave an intensity of 0.828571429, matching its analytic target. Uniform frame-index interpolation gave 0.4. See [pilot](evidence/v0.py) and [raw result](evidence/v0.txt). |
+| V1 | Frozen at 19a36e74. From a 57-frame original flying-fish sequence, three parameterized surfaces produced three actual finished prints and accompanying maps. Seven tests covered color, edge geometry, nonuniform intervals and replay. [Original test output](evidence/v1-tests.txt) |
+| V2 | External blind review found that exported keys could lose their pairing and requested location-specific readings. The keys now print the edition title, field profile and three located sample times. Independent functional review found duplicate tick labels for an eight-second recording starting at 100000000 s. The key detects a precision collision and displays elapsed seconds with the original absolute origin. The regression test captures the actual tick strings passed to Pillow. |
+| V3 | Added exact finite shutter integration and pixel-level frame weights. A shutter spanning the sampled triangle at elapsed 0, 1, 4 s yields 50% linear brightness and weights 1/8, 1/2, 3/8. Across 444 clock/window/position combinations an independent scalar trapezoid oracle checked weighted intensity, nonnegative contributions and unit mass with absolute and relative tolerances 2e-14. The fourth print preserves broad motion traces, while its probe identifies all five frames contributing at its center. [Tests](evidence/v3-tests.txt) · [Edition](evidence/veil/plate.png) · [Pixel](evidence/probe.json) |
+
+The two independent review records are [blind image feedback](../_lab/batches/20261201-423832b170/reviews/P15-blind.md) and [functional assessment](../_lab/batches/20261201-423832b170/reviews/P15-functional.md). Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0 produced the [export checksums](evidence/replay.txt). All four recipes were rendered twice into new directories and compared byte for byte, including all keys, unsigned 16-bit maps and RGBA plates.
+
+The time map quantizes the center to the nearest 1/65535 of total duration. Numeric probe output uses the floating-point recipe coordinates. Source frames are assumed sRGB. In widely spaced frames, a fish crossing many pixels leaves separate imprints. Linear blending and finite shutters model the recorded frames; resolving motion between them would require extra captures or motion estimation.

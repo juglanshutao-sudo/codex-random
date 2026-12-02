@@ -1,0 +1,7 @@
+# P16 independent visual review
+
+Reviewer /root/p15 viewed the 1280-pixel desktop opening and endgame PNGs and the 390-pixel mobile opening before reading project implementation or tests. Experience goal supplied by the author was a two-person slide-and-seal game with legible emerging territory.
+
+The coral lighthouse and tide arrow have distinct colors and symbols. A visible dot on every destination and the B3 instruction make the initial move easy to locate at either width. On the desktop, the chart and instructions can be read together. On the phone the complete chart fits across the page, and the turn and phase appear directly beneath it. The sea and land contours communicate the board boundary even where the square grid crosses the shore.
+
+In the endgame the territory legend assigns hatching to shared cells, but the underlying contour engraving is dense enough that the diagonal hatch on D5 is easy to miss at normal size. The last-seal circle surrounds a wave symbol; the same wave appears at another sealed square. The chart footer still explains only legal slides while these extra marks are present. Clarify shared territory and the last seal with an immediately readable mark or local legend. The new-game button shows an empty box after its text in both layouts, suggesting an unavailable glyph. The three supplied images all show Slide; an in-progress Seal capture would let a reviewer check the transition and its targets.

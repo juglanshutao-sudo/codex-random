@@ -1077,6 +1077,21 @@
     "path": "buffer-bin--62de97--p01"
   },
   {
+    "title": "Burning Graph",
+    "summary": "无向多重图消稳、Dhar 燃烧判据和小图矩阵树计数交叉验证",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "burning-graph--423832--p13/project.json",
+    "source_sha256": "458c9e87864ed5e1f7902b6b39c7b96e19f8ada2aeab20be66c39e34e9f2f173",
+    "project_id": "20261201-423832b170-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/bridge.json",
+    "run": "python burning.py examples/bridge.json --count",
+    "batch_id": "20261201-423832b170",
+    "path": "burning-graph--423832--p13"
+  },
+  {
     "title": "Burr Field",
     "summary": "以固定种子叠加不同角度的摇刀齿痕，用灰度蒙版或笔路磨低齿高；对归档样张裁片验哈希，按像素测量提亮范围。",
     "category": "A",
@@ -1785,6 +1800,21 @@
     "path": "chord-notary--c345--p14"
   },
   {
+    "title": "Chord Voxel",
+    "summary": "逐边界累计弦长，对照定步长中点与逐盒独立真值",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "chord-voxel--423832--p02/project.json",
+    "source_sha256": "1337afa91d11aed34177c4b8d0a971c17e2ce19d82a5834c8e07680fe9ea5535",
+    "project_id": "20261201-423832b170-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/example.json",
+    "run": "python chord.py trace examples/sheet.json --samples 2",
+    "batch_id": "20261201-423832b170",
+    "path": "chord-voxel--423832--p02"
+  },
+  {
     "title": "引文核对簿",
     "summary": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
     "category": "C",
@@ -2022,6 +2052,21 @@
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
     "path": "comb-score--8e47ad13--p10"
+  },
+  {
+    "title": "Combinator Lantern",
+    "summary": "SKI 归约路径、最左最外与最左最内策略、预算化轨迹",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "combinator-lantern--423832--p12/project.json",
+    "source_sha256": "d2dd9369b5da311e246de9ba42a3e4380653c8803f97c23a5955f30356eae40d",
+    "project_id": "20261201-423832b170-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python lantern.py compare 'K a (S I I (S I I))'",
+    "batch_id": "20261201-423832b170",
+    "path": "combinator-lantern--423832--p12"
   },
   {
     "title": "逗差格",
@@ -2288,6 +2333,21 @@
     "demo": "evidence/bottlenecks.json",
     "batch_id": "20261201-b7f31",
     "path": "coupon-cabinet--b7f31--p02"
+  },
+  {
+    "title": "Coupon Observatory",
+    "summary": "单例概率质量估计与已知支持集基线配对对照",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "coupon-observatory--423832--p04/project.json",
+    "source_sha256": "0a51182de6276f06624bfcdd71880f22fb94a894272e8cc5f007594feff3cd44",
+    "project_id": "20261201-423832b170-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/risk.png",
+    "run": "python observatory.py replay --family head80 --size 32 --rep 0 --symbols",
+    "batch_id": "20261201-423832b170",
+    "path": "coupon-observatory--423832--p04"
   },
   {
     "title": "Course Crate · SCORM 课程发布前检查",
@@ -4077,6 +4137,29 @@
     "path": "footfall-press--6e0609a3--p14"
   },
   {
+    "title": "Fork Map",
+    "summary": "解码描述符表及条目区间，发现重叠、截断和缺失数据文件并散列",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "fork-map--423832--p05/project.json",
+    "source_sha256": "0e536c41b9270382d826d87e100e887ccc9117fd8c54b44133941d2e579d7ea2",
+    "project_id": "20261201-423832b170-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/intake.json",
+    "run": "python forkmap.py scan examples/folio-intake.zip --hash-data",
+    "batch_id": "20261201-423832b170",
+    "keywords": [
+      "AppleDouble",
+      "digital preservation",
+      "resource fork",
+      "ZIP",
+      "SHA-256",
+      "archival intake"
+    ],
+    "path": "fork-map--423832--p05"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -5522,6 +5605,21 @@
     "path": "invoice-rails--f9ea--p07"
   },
   {
+    "title": "Island After",
+    "summary": "滑行一枚棋子后封锁一格，可达组件分裂形成领地",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "island-after--423832--p16/project.json",
+    "source_sha256": "469b97ca68fab05d03968c73a0459c7b2dff1d60b219cdf9f9079fea741662d6",
+    "project_id": "20261201-423832b170-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "offline.html",
+    "run": "离线打开 offline.html；也可在目录运行 python -m http.server 3000 后访问 http://localhost:3000",
+    "batch_id": "20261201-423832b170",
+    "path": "island-after--423832--p16"
+  },
+  {
     "title": "Issue Clock",
     "summary": "在多周期单发射模型上计算依赖就绪与操作延时，精确小图调度及逐周期重放校验",
     "category": "G",
@@ -5555,6 +5653,30 @@
       "稀有事件"
     ],
     "path": "jam-memory--7f42--p02"
+  },
+  {
+    "title": "JATS Thread",
+    "summary": "以 rid 的 IDREFS 建有向图并核对目标类型、重复 ID 和多目标引用",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "jats-thread--423832--p07/project.json",
+    "source_sha256": "ca8eb762b50ea9c9f59158cd24bbbcc9e3266627b565cab3c25f1e056ec950db",
+    "project_id": "20261201-423832b170-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/galley.xml",
+    "run": "python jats_thread.py examples/galley.xml --links",
+    "batch_id": "20261201-423832b170",
+    "keywords": [
+      "JATS",
+      "XML",
+      "journal production",
+      "xref",
+      "IDREFS",
+      "PMC",
+      "XPath"
+    ],
+    "path": "jats-thread--423832--p07"
   },
   {
     "title": "Join Quota",
@@ -5613,6 +5735,21 @@
       "回放"
     ],
     "path": "jug-calendar--f9ea--p12"
+  },
+  {
+    "title": "Kayles Stage",
+    "summary": "拆列后的 Sprague–Grundy 异或及可回放的最优回应",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "kayles-stage--423832--p10/project.json",
+    "source_sha256": "34f29af090b15fe53c8a69e643a9ac577d59a67f336adae24438f291829bf29a",
+    "project_id": "20261201-423832b170-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "在现代浏览器打开 index.html",
+    "batch_id": "20261201-423832b170",
+    "path": "kayles-stage--423832--p10"
   },
   {
     "title": "Kepler-18 · 恒星的三种节拍",
@@ -6846,6 +6983,21 @@
       "印样"
     ],
     "path": "mirror-chamber--7e91ac--p10"
+  },
+  {
+    "title": "Mirror Disk",
+    "summary": "在测地线反射中传播不对称母题，按双曲群层数剪裁",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "mirror-disk--423832--p09/project.json",
+    "source_sha256": "ab5ef2e7045de145bdcd46f7e041a128c648110a781820c293663f405290d8ee",
+    "project_id": "20261201-423832b170-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "在 Chromium 或 Firefox 打开 index.html",
+    "batch_id": "20261201-423832b170",
+    "path": "mirror-disk--423832--p09"
   },
   {
     "title": "Mirror Folio",
@@ -11152,6 +11304,36 @@
     "path": "rendezvous-rings--993475da--p02"
   },
   {
+    "title": "Renewal Window",
+    "summary": "对照整段样本、按可见位置逆加权及暴露/事件估计，并检验不可识别尾部",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "renewal-window--423832--p01/project.json",
+    "source_sha256": "a65182d8f957882e4bca45105160c07150eb0c1cdc470c34bc62db6f21e55547",
+    "project_id": "20261201-423832b170-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/discrimination.json",
+    "run": "python renewal.py detect",
+    "batch_id": "20261201-423832b170",
+    "path": "renewal-window--423832--p01"
+  },
+  {
+    "title": "Rental Horizon",
+    "summary": "离散随机停止分布、极小极大对偶与自适应反例",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "rental-horizon--423832--p03/project.json",
+    "source_sha256": "6e0b8a2e592bd4fb4d72b13e13f9d967f16c0812b99ebbe1879410e0d164ae2b",
+    "project_id": "20261201-423832b170-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python rental.py inspect --buy 4 --horizon 2",
+    "batch_id": "20261201-423832b170",
+    "path": "rental-horizon--423832--p03"
+  },
+  {
     "title": "回算预算 · Replay Budget",
     "summary": "按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较",
     "category": "F",
@@ -11238,6 +11420,28 @@
     "run": "python3 -B restart.py case examples/bimodal.csv --deadline 12 --cost 8",
     "batch_id": "20261201-60acf055",
     "path": "restart-horizon--60acf055--p02"
+  },
+  {
+    "title": "Retrograde Room",
+    "summary": "分数时值、逆序与延迟叠置，导出可试听的多轨 MIDI 和逐事件对位表",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "retrograde-room--423832--p14/project.json",
+    "source_sha256": "bbeaf6247e1d066221bb8b39ac9512a9e42493447c3c088859fdbd2ff886836b",
+    "project_id": "20261201-423832b170-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/mix.wav",
+    "run": "python room.py inspect examples/threading-water.canon",
+    "batch_id": "20261201-423832b170",
+    "keywords": [
+      "卡农",
+      "counterpoint",
+      "逆行",
+      "MIDI",
+      "分数节拍"
+    ],
+    "path": "retrograde-room--423832--p14"
   },
   {
     "title": "重试采石场",
@@ -12044,6 +12248,21 @@
     "path": "seed-court--d389ba24--p10"
   },
   {
+    "title": "Seed Home",
+    "summary": "精确播种、停仓与接力规则，状态记忆求解、关卡及重播",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "seed-home--423832--p11/project.json",
+    "source_sha256": "2ba6cc8e1acc30793d3a0f6d032885b70b8cd40584f9af1551cfb53ba2b6d3bc",
+    "project_id": "20261201-423832b170-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "在现代浏览器打开 index.html",
+    "batch_id": "20261201-423832b170",
+    "path": "seed-home--423832--p11"
+  },
+  {
     "title": "掩模交件单",
     "summary": "从每个 RGB 三元组还原整数 segment ID，按 ID 汇总像素数和外接框，再与逐图 segments_info、类别和 void 口径联查。",
     "category": "C",
@@ -12728,6 +12947,28 @@
     "path": "slit-album--789b--p14"
   },
   {
+    "title": "Slit Almanac",
+    "summary": "二维时间切片映射与空间插值，从原始运动帧生成时空剖面",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "slit-almanac--423832--p15/project.json",
+    "source_sha256": "4624a0f7019f5778b8a0f39270c5071861fa9ad04d499b626a83c5be49e65157",
+    "project_id": "20261201-423832b170-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/veil/plate.png",
+    "run": "python almanac.py render examples/veil.json new-edition",
+    "batch_id": "20261201-423832b170",
+    "keywords": [
+      "时间切片",
+      "生成版画",
+      "非均匀帧率",
+      "快门积分",
+      "时间地图"
+    ],
+    "path": "slit-almanac--423832--p15"
+  },
+  {
     "title": "狭缝舞谱",
     "summary": "在源时间和狭缝两端之间分段插值，逐行反查像素并记录各列映射",
     "category": "A",
@@ -12868,6 +13109,21 @@
     "run": "python span_micrometer.py inspect examples/pinion.json examples/readings.csv",
     "batch_id": "20261201-228c491e5f",
     "path": "span-micrometer--228c491e5f--p15"
+  },
+  {
+    "title": "Sparse Image Map",
+    "summary": "流式解释 RAW、FILL、DONT_CARE 与 CRC32 分块，按逻辑块查询来源，明确未定义介质内容",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "sparse-image-map--423832--p08/project.json",
+    "source_sha256": "0e0f29097d0a9be6d5a2aa4aa53ea482047b88756add10286442cd26ca6c7cbe",
+    "project_id": "20261201-423832b170-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python sparsemap.py verify examples/checked.simg --json",
+    "batch_id": "20261201-423832b170",
+    "path": "sparse-image-map--423832--p08"
   },
   {
     "title": "Specimen Radius",
@@ -15840,5 +16096,20 @@
       "可达性"
     ],
     "path": "zone-clock--d389ba24--p13"
+  },
+  {
+    "title": "Zone Transition Lens",
+    "summary": "对每个地方时反解 UTC 候选，依日志顺序传播可行路径，区分唯一、歧义和无解并给见证",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "zone-transition-lens--423832--p06/project.json",
+    "source_sha256": "26d8ef303cedcc030f7d3f61254684fa26595d891e35775af99e92be6a24068c",
+    "project_id": "20261201-423832b170-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/rollback.txt",
+    "run": "python demo.py",
+    "batch_id": "20261201-423832b170",
+    "path": "zone-transition-lens--423832--p06"
   }
 ]

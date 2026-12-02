@@ -1,0 +1,9 @@
+{
+  "grid": {"shape": [4, 2, 1], "origin": [-1, 0, 0], "spacing": [1, 2, 1],
+           "density": [0, 7, 0, 0, 0, 7, 0, 0]},
+  "rays": [
+    {"id": "through-sheet", "start": [-2, 1, 0.5], "end": [4, 1, 0.5]},
+    {"id": "corner", "start": [-1, 0, 0.5], "end": [3, 4, 0.5]},
+    {"id": "outside", "start": [5, 1, 0.5], "end": [6, 1, 0.5]}
+  ]
+}
