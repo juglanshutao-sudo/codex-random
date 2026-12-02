@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import tempfile
 from pathlib import Path
 
 FINGERS = range(1, 6)
@@ -65,7 +66,12 @@ def contour(notes):
 def audit(train, test):
     ids = {row[0] for row in train}
     shapes = {contour(row[2]) for row in train}
-    for rid, _, notes, _ in test:
+    annotations = {}
+    for rid, hand, notes, labels in test:
+        key = (hand, notes, labels)
+        if key in annotations:
+            raise ValueError(f"留出参考重复：{rid} 与 {annotations[key]} 的手别、音高和指法相同")
+        annotations[key] = rid
         if rid in ids or contour(notes) in shapes:
             raise ValueError(f"训练/留出泄漏：{rid} 的 ID 或整体音程轮廓重复")
 
@@ -173,6 +179,36 @@ def greedy(model, notes, hand):
     return fingers
 
 
+def passage_agreement(rows):
+    """Count each (hand, exact pitches) once, even with several reference paths."""
+    by_melody = {}
+    for row in rows:
+        by_melody.setdefault((row["hand"], row["notes"]), []).append(row)
+    methods = ("viterbi", "greedy", "modal")
+    names = ("mean_reference_matches", "best_whole_reference_matches", "any_reference_matches")
+    totals = {method: dict.fromkeys(names, 0) for method in methods}
+    groups = []
+    for (hand, notes), refs in by_melody.items():
+        labels_at = [set(column) for column in zip(*(r["reference"] for r in refs))]
+        scores = {}
+        for method in methods:
+            hits = [ref["correct"][method] for ref in refs]
+            path = refs[0]["prediction"][method]
+            values = {
+                "mean_reference_matches": sum(hits)/len(hits),
+                "best_whole_reference_matches": max(hits),
+                "any_reference_matches": sum(f in valid for f, valid in zip(path, labels_at)),
+            }
+            scores[method] = values
+            for name, value in values.items():
+                totals[method][name] += value
+        groups.append({"hand": hand, "notes": notes, "reference_ids": [r["id"] for r in refs],
+                       "disputed_positions_1based": [i for i, labels in enumerate(labels_at, 1) if len(labels)>1],
+                       "methods": scores})
+    return {"distinct_passages": len(groups), "distinct_notes": sum(len(g["notes"]) for g in groups),
+            "reference_rows": len(rows), "methods": totals, "groups": groups}
+
+
 def evaluate(train, test):
     audit(train, test)
     model = fit(train)
@@ -197,7 +233,8 @@ def evaluate(train, test):
                              for m in ("viterbi", "greedy", "modal")},
             "free_position_correct": {m: sum(r["free_position_correct"][m] for r in rows)
                                       for m in ("viterbi", "one_pin")},
-            "pins_satisfied": sum(r["pin_satisfied"] for r in rows), "raw": rows}
+            "pins_satisfied": sum(r["pin_satisfied"] for r in rows),
+            "passage_agreement": passage_agreement(rows), "raw": rows}
 
 
 def fingerprint(path):
@@ -209,4 +246,14 @@ def write_json(value, path=None):
     if path is None:
         print(content, end="")
     else:
-        Path(path).write_text(content, encoding="utf-8")
+        destination = Path(path).resolve()
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                             prefix=".piano-", delete=False) as stream:
+                tmp = Path(stream.name)
+                stream.write(content)
+            tmp.replace(destination)
+        finally:
+            if tmp is not None:
+                tmp.unlink(missing_ok=True)

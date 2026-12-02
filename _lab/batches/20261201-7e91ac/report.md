@@ -14,16 +14,16 @@
 | P06 | [Format Triage · 格式验证分诊台](../../../format-triage--7e91ac--p06/README.md) | 实用软件 | 解析 XML 验证状态及消息层级，按一致签名归并并可追溯原文件 | [实测](../../../format-triage--7e91ac--p06/evidence/demo/review-queue.csv) | [1 人](../../../format-triage--7e91ac--p06/reviews/README.md) |
 | P07 | [Gradient Card · 扩散梯度采集核对卡](../../../gradient-card--7e91ac--p07/README.md) | 实用软件 | 联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号 | [实测](../../../gradient-card--7e91ac--p07/evidence/protocol-mismatch.txt) | [1 人](../../../gradient-card--7e91ac--p07/reviews/README.md) |
 | P08 | [Hydrometer Book｜发酵比重记录簿](../../../hydrometer-book--7e91ac--p08/README.md) | 实用软件 | 以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度 | [实测](../../../hydrometer-book--7e91ac--p08/evidence/curves.png) | [1 人](../../../hydrometer-book--7e91ac--p08/reviews/README.md) |
-| P09 | 进行中 | | | | |
+| P09 | [盐议会 · Salt Parliament](../../../salt-parliament--7e91ac--p09/README.md) | 游戏 | 跨回合在提税、储备、配给与派系承诺间配置资源，含结局与可验证行动回放 | [实测](../../../salt-parliament--7e91ac--p09/index.html) | [1 人](../../../salt-parliament--7e91ac--p09/reviews/README.md) |
 | P10 | [河口守望 · The Estuary](../../../mirror-chamber--7e91ac--p10/README.md) | 视觉艺术 | 追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样 | [实测](../../../mirror-chamber--7e91ac--p10/evidence/estuary/edition.png) | [1 人](../../../mirror-chamber--7e91ac--p10/reviews/README.md) |
 | P11 | [Boolean Cofactor · 给等值比较器排变量](../../../boolean-cofactor--7e91ac--p11/README.md) | 基础系统 | 以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举 | [实测](../../../boolean-cofactor--7e91ac--p11/evidence/fixed.json) | [1 人](../../../boolean-cofactor--7e91ac--p11/reviews/README.md) |
-| P12 | 进行中 | | | | |
+| P12 | [Harp Passage · 竖琴排练踏板谱](../../../harp-passage--7e91ac--p12/README.md) | 创作工具 | 按七组踏板位置与等音拼写搜索和弦可演奏状态，优化相邻变换并输出踏板图 | [实测](../../../harp-passage--7e91ac--p12/evidence/quay.txt) | [1 人](../../../harp-passage--7e91ac--p12/reviews/README.md) |
 | P13 | 进行中 | | | | |
 | P14 | [Tile Quotient · 环面彩砖对称分类器](../../../tile-quotient--7e91ac--p14/README.md) | 基础系统 | 枚举二面体与环面平移作用求稳定子、轨道代表和等价映射证书 | [实测](../../../tile-quotient--7e91ac--p14/evidence/count-3x3.json) | [1 人](../../../tile-quotient--7e91ac--p14/reviews/README.md) |
 | P15 | 进行中 | | | | |
 | P16 | 进行中 | | | | |
 
-具备项目验收记录的槽位 11/16，探索 4 项，有需求依据 4 项。
+具备项目验收记录的槽位 13/16，探索 4 项，有需求依据 4 项。
 角色按项目区分。主智能体协调登记、派单、冻结版本与集成。每项的负责人、评审者、检查范围和局限均收录于项目目录。
 
 ## 从哪里开始
