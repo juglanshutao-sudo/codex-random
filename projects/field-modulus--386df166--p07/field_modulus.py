@@ -11,8 +11,11 @@ import math
 from pathlib import Path
 import re
 import sys
+import tempfile
+import shutil
+from contextlib import nullcontext
 
-FIELDS = ("line", "station", "date", "time", "reported", "x_nt", "y_nt", "z_nt",
+FIELDS = ("line", "block", "station", "date", "time", "reported", "x_nt", "y_nt", "z_nt",
           "vector_nt", "reported_f_nt", "reported_g_nt", "difference_nt",
           "method", "quality", "indicators")
 HEADERS = ("Format", "IAGA CODE", "Reported", "Data Type")
@@ -21,11 +24,11 @@ FILL = {r"99999(?:[.]9*0*)?": "missing", r"88888(?:[.]8*0*)?": "unobserved"}
 
 
 def value(token):
-    for pattern, reason in FILL.items():
-        if re.fullmatch(pattern, token):
-            return None, reason
     if not re.fullmatch(r"[-+]?[0-9]{1,6}(?:[.][0-9]{1,3})?", token):
         raise ValueError(f"invalid field value {token!r}")
+    for pattern, reason in FILL.items():
+        if re.fullmatch(pattern, token.removeprefix("+")):
+            return None, reason
     return Decimal(token), None
 
 
@@ -84,7 +87,7 @@ def validate_time(day, clock, doy):
         raise ValueError(f"invalid time {clock}")
 
 
-def audit(tokens, code, layout, line, provenance, tolerance):
+def audit(tokens, code, layout, line, block, provenance, tolerance):
     if len(tokens) != 7:
         raise ValueError("expected date, time, day of year and four components")
     day, clock, doy, *numbers = tokens
@@ -120,25 +123,32 @@ def audit(tokens, code, layout, line, provenance, tolerance):
             quality = "provenance_unknown" if method == "f_unknown" else "dependent"
         else:
             quality = "exceeds" if exceeds_limit(raw, tolerance) else "within"
-    return dict(zip(FIELDS, (line, code, day, clock, layout, x, y, z, magnitude,
+    return dict(zip(FIELDS, (line, block, code, day, clock, layout, x, y, z, magnitude,
                              raw.get("F"), raw.get("G"), diff, method, quality, "|".join(notes))))
 
 
 def rows(lines, provenance, tolerance):
     headers = {}
     active = None
+    block_no = 0
     count = 0
     for n, line in enumerate(lines, 1):
         line = line.strip().removesuffix("|").strip()
         if not line or line.startswith("#"):
             continue
         try:
-            if line.startswith("DATE "):
+            if active and re.match(r"Format(?:\s|$)", line, re.I):
+                if not count:
+                    raise ValueError("previous data block is empty")
+                headers, active, count = {}, None, 0
+            tokens = line.split()
+            if tokens[0] == "DATE":
                 if active:
-                    raise ValueError("unexpected second data header")
-                active = schema(headers, line.split())
+                    raise ValueError("unexpected second data header without Format")
+                active = schema(headers, tokens)
+                block_no += 1
             elif active:
-                yield audit(line.split(), *active, n, provenance, tolerance)
+                yield audit(tokens, *active, n, block_no, provenance, tolerance)
                 count += 1
             else:
                 if re.match(r"[0-9]", line):
@@ -155,6 +165,38 @@ def rows(lines, provenance, tolerance):
         raise ValueError("missing data header or empty data block")
 
 
+def write_report(stream, provenance, tolerance, destination):
+    # Stage output so a bad row in a later block cannot publish a partial CSV.
+    quality = Counter()
+    blocks = []
+    with tempfile.SpooledTemporaryFile(max_size=1 << 20, mode="w+", newline="",
+                                       encoding="utf-8") as spool:
+        writer = csv.DictWriter(spool, fieldnames=FIELDS, lineterminator="\n")
+        writer.writeheader()
+        for row in rows(stream, provenance, tolerance):
+            if row["block"] > len(blocks):
+                blocks.append({"block": row["block"], "station": row["station"],
+                               "reported": row["reported"], "rows": 0, "quality": Counter(),
+                               "peak_assessed": None})
+            item = blocks[-1]
+            item["rows"] += 1
+            status = row["quality"]
+            item["quality"][status] += 1
+            quality[status] += 1
+            if status in {"within", "exceeds"}:
+                delta = float(row["difference_nt"])
+                peak = item["peak_assessed"]
+                if peak is None or abs(delta) > abs(peak["difference_nt"]):
+                    item["peak_assessed"] = {"line": row["line"], "difference_nt": delta,
+                                             "date": row["date"], "time": row["time"]}
+            writer.writerow({k: f"{v:.6f}" if isinstance(v, (float, Decimal)) else v
+                             for k, v in row.items()})
+        spool.seek(0)
+        shutil.copyfileobj(spool, destination)
+    return {"rows": sum(quality.values()), "tolerance_nt": str(tolerance),
+            "quality": quality, "blocks": blocks}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", help="IAGA-2002 text path or - for stdin")
@@ -164,17 +206,11 @@ def main(argv=None):
                    help="absolute diagnostic threshold in nT (default 1)")
     args = p.parse_args(argv)
     try:
-        if args.file == "-":
-            output = list(rows(sys.stdin, args.f_source, args.tolerance))
-        else:
-            with Path(args.file).open(encoding="utf-8-sig") as stream:
-                output = list(rows(stream, args.f_source, args.tolerance))
-        writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, lineterminator="\n")
-        writer.writeheader()
-        for row in output:
-            writer.writerow({k: f"{v:.6f}" if isinstance(v, (float, Decimal)) else v for k, v in row.items()})
-        print(json.dumps({"rows": len(output), "tolerance_nt": str(args.tolerance),
-                          "quality": Counter(r["quality"] for r in output)}, sort_keys=True), file=sys.stderr)
+        source = (nullcontext(sys.stdin) if args.file == "-" else
+                  Path(args.file).open(encoding="utf-8-sig"))
+        with source as stream:
+            summary = write_report(stream, args.f_source, args.tolerance, sys.stdout)
+        print(json.dumps(summary, sort_keys=True), file=sys.stderr)
     except (ValueError, OSError) as exc:
         print(f"field-modulus: {exc}", file=sys.stderr)
         return 2

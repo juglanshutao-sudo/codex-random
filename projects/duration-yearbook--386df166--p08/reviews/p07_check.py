@@ -70,3 +70,31 @@ with tempfile.TemporaryDirectory() as work:
         else:
             result = process.stderr.strip().splitlines()[-1]
         print("token", token, "status", process.returncode, "result", result)
+
+if len(sys.argv) == 1:
+    measured = json.loads(subprocess.check_output([sys.executable, str(cli), str(SOURCE),
+                                                   "--threshold", "100"], text=True))
+    ct = measured["threshold_exceedance"][0]
+    days = sum(value >= 100 for value in pooled)
+    equal = pooled.count(100)
+    assert (ct["period"]["at_least_days"], ct["period"]["equal_days"]) == (days, equal)
+    rates = []
+    for y, a in full.items():
+        head = sum(v >= 100 for v in a)
+        assert ct["annual"][str(y)]["at_least_days"] == head
+        rates.append(Fraction(100 * head, len(a)))
+    assert abs(Fraction(ct["typical_percent"]) - statistics.median(rates)) < Fraction(1, 2_000_000)
+    print("threshold 100", days, equal, len(pooled), "percent median", ct["typical_percent"])
+    start = date(2023, 10, 1)
+    text = "station,unit,date,flow\n" + "".join(
+        f"T,m3/s,{start + timedelta(days=i)},{(-1,0,2)[i % 3]}\n" for i in range(366))
+    with tempfile.TemporaryDirectory() as folder:
+        signedfile = Path(folder) / "signed.csv"
+        signedfile.write_text(text)
+        run = subprocess.run([sys.executable, str(cli), str(signedfile), "--signed",
+                              "--threshold=-1,0,1"], capture_output=True, text=True, check=True)
+    obj = json.loads(run.stdout)
+    check = [(t["period"]["at_least_days"], t["period"]["equal_days"])
+             for t in obj["threshold_exceedance"]]
+    assert check == [(366,122),(244,122),(122,0)] and obj["ledger"][0]["negative_days"] == 122
+    print("signed leap WY negative days", obj["ledger"][0]["negative_days"], "counts", check)

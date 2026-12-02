@@ -67,3 +67,28 @@ class Closure(unittest.TestCase):
         self.assertEqual((rows[0]["x_nt"], rows[0]["vector_nt"]), ("", "5.000000"))
         self.assertEqual(rows[1]["reported_f_nt"], "88888.810000")
         self.assertEqual(rows[1]["y_nt"], "3.000000")
+
+    def test_schema_switches_and_peak(self):
+        first = block("HDZF", ["300 5400 400 499.9"])
+        second = block("XYZG", ["180 240 400 -3.5", "0 0 99999.00 -50000"]).replace("TST", "ABC")
+        rows, summary = report(first + second, "--f-source", "independent")
+        self.assertEqual([(r["block"], r["station"], r["reported"]) for r in rows],
+                         [("1", "TST", "HDZF"), ("2", "ABC", "XYZG"), ("2", "ABC", "XYZG")])
+        self.assertEqual(summary["blocks"][1]["peak_assessed"]["difference_nt"], -3.5)
+        self.assertEqual(summary["blocks"][1]["quality"], {"exceeds": 1, "unavailable": 1})
+        self.assertEqual(rows[2]["reported_g_nt"], "-50000.000000")
+        unknown, summary = report(first)
+        self.assertEqual(unknown[0]["quality"], "provenance_unknown")
+        self.assertIsNone(summary["blocks"][0]["peak_assessed"])
+
+    def test_bad_later_block_is_atomic(self):
+        first = block("XYZF", ["3 4 0 5"])
+        for bad in (HEADER, HEADER.replace("TSTZ", "TSTX"), first.replace("IAGA CODE", "OtherCode")):
+            result = invoke(first + bad)
+            self.assertEqual((result.returncode, result.stdout), (2, ""))
+
+    def test_sentinel_spelling(self):
+        rows, _ = report(block("XYZF", ["+99999.90 88888.88 88888.81 99999.91"]))
+        self.assertEqual(rows[0]["indicators"], "X=missing|Y=unobserved")
+        self.assertEqual(rows[0]["z_nt"], "88888.810000")
+        self.assertEqual(invoke(block("XYZF", ["99999. 0 0 3"])).returncode, 2)

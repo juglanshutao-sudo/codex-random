@@ -31,3 +31,14 @@ assert rows[0]["quality"] == "dependent"
 run("Decimal threshold ties",header +
     "2024-02-29 00:00:00.000 060 0 300 400 499.900\n2024-02-29 00:01:00.000 060 0 300 400 499.899\n",["--f-source","independent","--tolerance","0.1"])
 run("WDC concatenated block",ctl + sample)
+
+if "--v3" in sys.argv:
+    result, rows = run("Malformed second block",ctl + sample.replace("KAKY","KAKX",1))
+    assert result.returncode == 2 and result.stdout == ""
+    _, rows = run("Two layouts revisited",ctl + sample)
+    assert [(r['block'],r['station'],r['reported']) for r in rows] == [('1','TST','DHZF')]*4 + [('2','KAK','XYZF')]*2
+    gh = header.replace("DHZF","DHZG").replace("TSTF","TSTG")
+    result, rows = run("Reported G and encoded missing vector",
+          gh + "2024-02-29 00:01:00.000 060 0 300 400 -0.50\n2024-02-29 00:02:00.000 060 0 99999.00 400 -500.50\n")
+    assert result.returncode == 0 and rows[0]["quality"] == "within"
+    assert rows[1]["reported_g_nt"] == "-500.500000" and rows[1]["difference_nt"] == "" and rows[1]["quality"] == "unavailable"
