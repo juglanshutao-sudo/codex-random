@@ -11,7 +11,7 @@
   "inputs_outputs": "Geometry and append trace → recovered records, cut-point matrix and replayable failing states.",
   "project_path": "flash-ledger--4e0021--p13",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V2",
   "keywords": [
     "NOR flash",
     "power-cut replay",
@@ -30,7 +30,10 @@
     "evidence/first-failure.bin",
     "evidence/first-failure.json",
     "evidence/remount.json",
-    "evidence/tests.txt"
+    "evidence/tests.txt",
+    "evidence/v2-tests.txt"
   ],
-  "review": []
+  "review": [
+    "reviews/independent.md"
+  ]
 }

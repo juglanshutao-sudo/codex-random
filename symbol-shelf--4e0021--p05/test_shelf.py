@@ -50,6 +50,13 @@ class ShelfTests(unittest.TestCase):
         result = self.cli("verify", "--shelf", str(root), code=1)
         self.assertEqual({e["issue"] for e in result["issues"]}, {"checksum_mismatch","unlisted_file"})
 
+    def test_verify_requires_release_fingerprint(self):
+        build(self.root, "a")
+        manifest = self.pack(["a/meter.debug"])
+        del manifest["entries"][0]["binary_sha256"]
+        (self.root / "shelf/manifest.json").write_text(json.dumps(manifest))
+        self.assertIn("invalid release fingerprint", self.cli("verify", "--shelf", "shelf", code=2))
+
     def test_correct_and_changed_crc_with_same_build_id(self):
         addr = build(self.root, "a")
         good = self.root / "a/meter.debug"

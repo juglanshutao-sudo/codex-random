@@ -108,6 +108,27 @@ class JournalTests(unittest.TestCase):
                             ("sweep", EXAMPLE, "--output", EXAMPLE)):
                 self.assertEqual(cli(*invalid).returncode, 2)
 
+    def test_export_preserves_input_alias_and_prior_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            trace = root / "input.json"
+            trace.write_bytes(EXAMPLE.read_bytes())
+            alias = root / "alias.bin"
+            alias.hardlink_to(trace)
+            for command in (("replay", "--append", "1", "--cut", "0", "--image"),
+                            ("sweep", "--output")):
+                result = subprocess.run([sys.executable, CLI, command[0], trace,
+                                         *command[1:], alias], capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(trace.read_bytes(), EXAMPLE.read_bytes())
+                self.assertTrue(trace.samefile(alias))
+            image = root / "prior.bin"
+            image.write_bytes(b"previously exported image")
+            invalid = subprocess.run([sys.executable, CLI, "replay", trace, "--append", "1",
+                                      "--cut", "10000", "--image", image], capture_output=True)
+            self.assertEqual(invalid.returncode, 2)
+            self.assertEqual(image.read_bytes(), b"previously exported image")
+
     def test_payload_validation(self):
         g = Geometry(2, 2, 1, 4)
         for invalid in (None, "é" * 10):

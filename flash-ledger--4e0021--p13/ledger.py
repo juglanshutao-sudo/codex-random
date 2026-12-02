@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Qualify a simulated circular NOR journal, recreate a power cut or decode its image."""
 import argparse
+from contextlib import contextmanager
 from collections import Counter
 import csv
 from dataclasses import dataclass
@@ -79,34 +80,39 @@ def summary_print(value):
     print(json.dumps(value, ensure_ascii=False, indent=2))
 
 
+@contextmanager
+def staged_output(destination, mode, **options):
+    with tempfile.NamedTemporaryFile(mode=mode, delete=False, dir=destination.parent,
+                                     prefix=".ledger-", **options) as handle:
+        temporary = Path(handle.name)
+        try:
+            yield handle
+            handle.close()
+            temporary.replace(destination)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
 def sweep(g, events, args):
     counts = Counter()
     failures = Counter()
     first = None
     media = Nor(g)
-    # Publish the CSV only after the complete sweep and close it before replacing.
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", delete=False,
-                                     prefix=".ledger-", dir=args.output.parent) as handle:
-        temp = Path(handle.name)
-        try:
-            writer = csv.DictWriter(handle, FIELDS, lineterminator="\n")
-            writer.writeheader()
-            for append in range(1, len(events) + 1):
-                for cut in cuts(media, events, append, args.adapter):
-                    row = cut.row
-                    counts[row["operation"]] += 1
-                    if not row["ok"]:
-                        failures[row["operation"]] += 1
-                        if first is None:
-                            first = cut
-                    cells = row.copy()
-                    for key in WINDOWS:
-                        cells[key] = json.dumps(row[key], ensure_ascii=False, separators=(",", ":"))
-                    writer.writerow(cells)
-            handle.close()
-            temp.replace(args.output)
-        finally:
-            temp.unlink(missing_ok=True)
+    with staged_output(args.output, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, FIELDS, lineterminator="\n")
+        writer.writeheader()
+        for append in range(1, len(events) + 1):
+            for cut in cuts(media, events, append, args.adapter):
+                row = cut.row
+                counts[row["operation"]] += 1
+                if not row["ok"]:
+                    failures[row["operation"]] += 1
+                    if first is None:
+                        first = cut
+                cells = row.copy()
+                for key in WINDOWS:
+                    cells[key] = json.dumps(row[key], ensure_ascii=False, separators=(",", ":"))
+                writer.writerow(cells)
     summary_print(dict(adapter=args.adapter, geometry=vars(g), events=len(events),
                        rows=sum(counts.values()), violations=sum(failures.values()),
                        by_operation=dict(counts), violations_by_operation=dict(failures),
@@ -124,7 +130,8 @@ def replay(g, events, args):
     for cut in cuts(media, events, args.append, args.adapter):
         if cut.row["cut"] == args.cut:
             if args.image:
-                args.image.write_bytes(cut.image)
+                with staged_output(args.image, "wb") as handle:
+                    handle.write(cut.image)
             summary_print(dict(**cut.row, sha256=hashlib.sha256(cut.image).hexdigest()))
             return int(not cut.row["ok"])
     raise ValueError(f"append {args.append} has cut indices 0..{cut.row['cut']}")
@@ -153,7 +160,7 @@ def main(argv=None):
         g, events = load_trace(args.trace)
         for field in ("output", "image"):
             path = getattr(args, field, None)
-            if args.command != "recover" and path and path.resolve() == args.trace.resolve():
+            if args.command != "recover" and path and path.exists() and path.samefile(args.trace):
                 raise ValueError("destination points to the input trace")
         if args.command == "sweep":
             return sweep(g, events, args)

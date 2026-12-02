@@ -163,6 +163,9 @@ def verify(args):
     for row in entries:
         if not isinstance(row, dict) or row.get("status") != "matched":
             raise ValueError("manifest contains an incomplete entry")
+        release_sha = row.get("binary_sha256")
+        if not isinstance(release_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", release_sha):
+            raise ValueError("invalid release fingerprint")
         sha = row["debug_sha256"]
         build_id = row["build_id"]
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
