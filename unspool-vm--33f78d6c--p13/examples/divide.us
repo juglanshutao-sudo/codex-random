@@ -1,0 +1,6 @@
+# Input 0 faults on DIV; both operands remain visible.
+PUSH 18
+READ
+DIV
+EMIT
+HALT

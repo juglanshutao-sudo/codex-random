@@ -1,0 +1,13 @@
+# Count down on the VM's output tape. Enter 3 for the tutorial.
+        READ
+        STORE left
+loop:   LOAD left
+        JZ done
+        LOAD left
+        EMIT
+        LOAD left
+        PUSH 1
+        SUB
+        STORE left
+        JMP loop
+done:   HALT
