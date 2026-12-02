@@ -1,0 +1,316 @@
+{
+  "model": "gaussian-fwhm",
+  "reflectance_scale_factor": 1000.0,
+  "source_bands": [
+    {
+      "index": 1,
+      "name": "1",
+      "center_nm": 480.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 2,
+      "name": "2",
+      "center_nm": 490.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 3,
+      "name": "3",
+      "center_nm": 500.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 4,
+      "name": "4",
+      "center_nm": 510.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 5,
+      "name": "5",
+      "center_nm": 520.0,
+      "fwhm_nm": 10.0,
+      "good": false
+    },
+    {
+      "index": 6,
+      "name": "6",
+      "center_nm": 530.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    }
+  ],
+  "spectra": [
+    {
+      "row": 1,
+      "name": "样本 A",
+      "bands": [
+        {
+          "band": "蓝绿窗口",
+          "center_nm": 495.0,
+          "fwhm_nm": 20.0,
+          "value": 0.285,
+          "status": "full",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "sources": [
+            {
+              "source_band": 2,
+              "interval_nm": [
+                485.0,
+                495.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": 0.21,
+              "excluded": null,
+              "weight": 0.5,
+              "contribution": 0.105
+            },
+            {
+              "source_band": 3,
+              "interval_nm": [
+                495.0,
+                505.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": 0.36,
+              "excluded": null,
+              "weight": 0.5,
+              "contribution": 0.18
+            }
+          ]
+        },
+        {
+          "band": "右肩",
+          "center_nm": 515.0,
+          "fwhm_nm": 20.0,
+          "value": 0.51,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.5
+          },
+          "sources": [
+            {
+              "source_band": 4,
+              "interval_nm": [
+                505.0,
+                515.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": 0.51,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.51
+            },
+            {
+              "source_band": 5,
+              "interval_nm": [
+                515.0,
+                525.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "坏带窗口",
+          "center_nm": 520.0,
+          "fwhm_nm": 8.0,
+          "value": null,
+          "status": "no_valid_data",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "sources": [
+            {
+              "source_band": 5,
+              "interval_nm": [
+                516.0,
+                524.0
+              ],
+              "gaussian_mass": 0.760968108550488,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "区间以外",
+          "center_nm": 750.0,
+          "fwhm_nm": 20.0,
+          "value": null,
+          "status": "no_overlap",
+          "nominal": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "valid": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "sources": []
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "name": "样本 B",
+      "bands": [
+        {
+          "band": "蓝绿窗口",
+          "center_nm": 495.0,
+          "fwhm_nm": 20.0,
+          "value": 0.42,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.5
+          },
+          "sources": [
+            {
+              "source_band": 2,
+              "interval_nm": [
+                485.0,
+                495.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": 0.42,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.42
+            },
+            {
+              "source_band": 3,
+              "interval_nm": [
+                495.0,
+                505.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": null,
+              "excluded": "missing_value",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "右肩",
+          "center_nm": 515.0,
+          "fwhm_nm": 20.0,
+          "value": 0.3,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.5
+          },
+          "sources": [
+            {
+              "source_band": 4,
+              "interval_nm": [
+                505.0,
+                515.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": 0.3,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.3
+            },
+            {
+              "source_band": 5,
+              "interval_nm": [
+                515.0,
+                525.0
+              ],
+              "gaussian_mass": 0.380484054275244,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "坏带窗口",
+          "center_nm": 520.0,
+          "fwhm_nm": 8.0,
+          "value": null,
+          "status": "no_valid_data",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "sources": [
+            {
+              "source_band": 5,
+              "interval_nm": [
+                516.0,
+                524.0
+              ],
+              "gaussian_mass": 0.760968108550488,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "区间以外",
+          "center_nm": 750.0,
+          "fwhm_nm": 20.0,
+          "value": null,
+          "status": "no_overlap",
+          "nominal": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "valid": {
+            "length_fraction": 0.0,
+            "response_fraction": 0.0
+          },
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
