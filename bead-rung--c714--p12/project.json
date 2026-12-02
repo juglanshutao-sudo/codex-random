@@ -12,7 +12,7 @@
     "three-angle cylinder projection"
   ],
   "entrypoint": "bead_rung.py",
-  "status": "V3 implemented, independent review pending",
+  "status": "V2 review correction and V3 implemented, independent recheck pending",
   "purpose": "Compile an outside-view rope motif into a checkable needle-order worksheet and recover its chart from that order.",
   "demo": "examples/tideglass/sheet.pdf",
   "evidence": [
@@ -23,6 +23,9 @@
     "docs/evidence/v3-paper-proof.txt",
     "docs/evidence/v3-audit.txt",
     "docs/evidence/v3-tests.txt",
-    "examples/tideglass/faces.svg"
+    "examples/tideglass/faces.svg",
+    "docs/evidence/v2-labels-after.txt",
+    "docs/evidence/v2-layout.png",
+    "docs/evidence/v2-tests.txt"
   ]
 }
