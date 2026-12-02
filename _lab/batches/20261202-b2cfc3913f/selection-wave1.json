@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "bragg-breadth",
+    "title": "衍射峰宽的双重来历",
+    "category": "F",
+    "goal": "用可控粉末衍射峰宽实验证明或推翻固定反射数下扩大角度基线能稳定分离相干晶畴尺寸与微应变的假设。",
+    "action": "选择材料的已知模拟尺寸、微应变、六条峰的角度跨度及标样宽度误差，重放成对噪声试验，查看反演误差和失败峰表。",
+    "mechanism": "在各向同性 Cauchy 峰宽模型下生成以 2θ 弧度表示的积分宽度。用同角度模拟标样线性扣除仪器宽度，按 β cosθ=Kλ/D+4ε sinθ 联合反演；对照不扣仪器和固定零应变的单峰估计，并隔离共同标样偏移。",
+    "io": "波长、形状因子、两组等峰数角度、真值、重复数和样本/标样宽度噪声 → 每次的斜率截距、晶畴与应变误差、不可物理解的分母计数及角度扫描表。",
+    "distinct": "复核 arc-design--3bac--p01、fringe-wash--c1d9afb7--p01 和 span-micrometer--228c491e5f--p15。三者分别研究圆弧触测、薄膜强度带宽平均和齿形公法线。这里分离 X 射线谱线的两种展宽，显式建模标样共同偏差。目录及登记的 Williamson / 微应变 / 衍射 / 晶粒尺寸检索无直接项目。",
+    "hard": [
+      "观测宽度与标样相减后可能为负，拟合的截距也可接近零；分别计数并以无效率和有效样本误差共同判读。",
+      "扩大角度范围会改变自变量跨度和变换后的噪声，两种采样方案须共享原始宽度扰动并保留误差传播。"
+    ],
+    "unknown": "扩大角度覆盖在哪些应变和标样系统误差下同时改善尺寸与应变，何时精度收益被共同偏移遮住？",
+    "test": "固定种子与配对试次，在窄角/广角和独立/共同标样误差下报告中位绝对误差、90%分位与失效率。无噪声多峰恢复两个真值；零应变手算单峰、重复角退化和负校正宽度单独复核。",
+    "needs": "Python 标准库，公开公式，自建注明单位的理想 Cauchy 峰表。NIST 文献仅说明校准标准的用途，不把标样合成值标为实测。",
+    "value": "材料测量人员能看到追加高角峰何时值得，以及仪器标准误差多大时尺寸估计丧失可解释性。",
+    "refs": [
+      "Williamson & Hall, X-ray line broadening from filed aluminium and wolfram (1953) https://doi.org/10.1016/0001-6160(53)90006-6",
+      "NIST, Certification of Standard Reference Material 660c for powder diffraction https://www.nist.gov/publications/certification-standard-reference-material-660c-powder-diffraction",
+      "Understanding the instrumental profile of synchrotron radiation X-ray powder diffraction beamlines, IUCr (2017) https://journals.iucr.org/s/issues/2017/03/00/ie5175/index.html"
+    ],
+    "slot": "P01",
+    "path": "bragg-breadth--b2cf--p01",
+    "owner": "/root/p01",
+    "project_id": "20261202-b2cfc3913f-P01"
+  },
+  {
+    "slug": "pps-circuit",
+    "title": "抽样框顺序与消失的单位对",
+    "category": "F",
+    "goal": "检验固定一阶包含概率后，仅重新排列清册能否让系统 PPS 总量估计的设计方差和不可共同入样单位对大幅改变。",
+    "action": "提交小型单位清册、规模和观测量，指定样本数，比较按规模、按目标与交错排列，并检查造成极端方差的随机起点。",
+    "mechanism": "把正整数规模接到一条线段，限制单位长度≤步长 T/n。将累计边界对步长取模，划分均匀随机起点的精确有理区间；合并相同样本后计算 Horvitz–Thompson 总量、设计方差及每对单位的联合包含概率。",
+    "io": "带唯一 ID、整数规模与有限总体值的表，抽样数和顺序 → 起点分区、样本概率质量、各序方差、零联合包含概率清单、同边际极端序见证。",
+    "distinct": "strata-draw--33f78d6c--p04 研究有先导成本的分层均值估计，strata-orchard--68f0cdf3--p02 比较拉丁超立方积分。这里按单位规模布置单一起点的系统抽样，在有限总体上恢复整个联合包含矩阵。目录与登记的 PPS / 系统抽样 / 包含概率检索无同机制项目。",
+    "hard": [
+      "起点恰逢区间边界、规模相等或等于步长时须采用一致的半开区间并保持固定样本数。",
+      "零二阶包含概率使通用样本内方差估计遇阻，但总体已知的设计方差仍可由起点求出，两个量要分开报告。"
+    ],
+    "unknown": "同规模清册中，哪些顺序使方差最大或最小？不同零联合单位对所占比例能否解释差异，还是由观测量与样本结构决定？",
+    "test": "小清册遍历全部排列（固定首项消除循环等价），对比指定顺序与可达范围；用缩放整数票室逐起点独立复算区间法。验证 Σπ_i=n、每行 Σ(j≠i)π_ij=(n−1)π_i、HT 期望等于真总量、y 正比规模时方差为零。",
+    "needs": "Python 标准库 Fraction、itertools；公开抽样理论，自建 4–7 单位有理反例，精确遍历限小 n。",
+    "value": "抽样设计者能在已有清册上说明排序为何改变抽样风险，并查到一种排序产生的具体盲区。",
+    "refs": [
+      "Horvitz & Thompson, A Generalization of Sampling Without Replacement from a Finite Universe (1952) https://doi.org/10.1080/01621459.1952.10483446",
+      "Statistics Canada, discussion of zero pairwise inclusion probabilities and non-measurable designs https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11831/section1-eng.htm",
+      "Van Berkel & Vondenhoff, Exact and approximation formulas for second-order inclusion probabilities in randomized systematic sampling (2026) https://www150.statcan.gc.ca/n1/pub/12-001-x/2026001/article/00003-eng.htm"
+    ],
+    "slot": "P02",
+    "path": "pps-circuit--b2cf--p02",
+    "owner": "/root/p02",
+    "project_id": "20261202-b2cfc3913f-P02"
+  },
+  {
+    "slug": "dilation-period",
+    "title": "三角形分母与消失的拟周期",
+    "category": "F",
+    "goal": "寻找有理三角形的顶点分母何时高估格点计数的最小拟周期，并测量已知塌缩例在离散顶点扰动下的稳定性。",
+    "action": "选取公分母和顶点坐标，沿顶点网格做一格 perturbation，查看每种形状的分母、真实最小周期、余类多项式和内点验证。",
+    "mechanism": "对每次整数伸缩用有理边作逐行整数扫描计数；按实际顶点最简分母的最小公倍数 D 分组，每余类用三点精确恢复关于伸缩倍数的二次多项式。枚举 D 的因子，逐系数验证最小周期及排除更小因子的证据。",
+    "io": "有理数三角形或 McAllister–Woods 家族参数 D，以及扰动坐标集合 → 边界/内点计数、每余类系数、最小周期、塌缩分布和失效扰动。",
+    "distinct": "复核 winding-census--4e0021--p04 和 area-origin--ece7--p02。前者积分自交路径的缠绕带，后者分析面积求和误差；这里计整数伸缩下的格点数并证明何时减少余类数。目录及登记检索 Ehrhart / 拟多项式 / 格点多边形无同机制项目。",
+    "hard": [
+      "共享顶点、水平边、严格内点和反向顶点顺序需一致处理，逐点叉积枚举独立复查小实例。",
+      "比较余类多项式必须换算到同一自变量 t；三点充分性依赖二维 Ehrhart 定理与可证的 D 周期上界，退化三角形另行处理。"
+    ],
+    "unknown": "在限定 D 与逐坐标一格扰动内，有多少例完全或部分塌缩？哪些看似相近的三角形实际恢复满周期？",
+    "test": "复现论文三角形 (0,0),(D,0),(1,(D−1)/D) 的满分母和周期 1；用 (0,0),(1,0),(0,1/D) 作满周期对照。每余类至少留出两个正倍数，独立暴力核对小三角形，负倍数多项式按互反定理与真内点数比较。",
+    "needs": "Python 标准库 Fraction、gcd、lcm；自建小分母网格，精确算术；无外部数据。",
+    "value": "离散几何学习者能够由一张点计数表推到可验证的最小周期，并查看只移动一个顶点时哪个系数发生变化。",
+    "refs": [
+      "McAllister & Woods, The Minimum Period of the Ehrhart Quasi-polynomial of a Rational Polytope https://arxiv.org/abs/math/0310255",
+      "Woods, Computing the Period of an Ehrhart Quasi-Polynomial https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r34",
+      "Sam & Woods, A Finite Calculus Approach to Ehrhart Polynomials https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r68"
+    ],
+    "slot": "P03",
+    "path": "dilation-period--b2cf--p03",
+    "owner": "/root/p03",
+    "project_id": "20261202-b2cfc3913f-P03"
+  },
+  {
+    "slug": "agreement-margins",
+    "title": "同意率相同的两组标注",
+    "category": "F",
+    "goal": "计算在标签数与原始同意数固定后，Cohen κ 和 Gwet AC1 的全部可达界，寻找两个系数把同一对标注批次相反排序的最小整数证据。",
+    "action": "指定二元分类的样本量、达成同意的数量、两位评分者阳性数的可选范围，检查边界表和发生排序逆转的成对列联表。",
+    "mechanism": "把固定一致总数与不一致总数各分配到两个格，枚举所有 2×2 表；按各自边际计算 κ 的机会同意，按合并标签比例计算 AC1 的机会同意，精确比较有理系数。对调评分者和同时翻转标签可将表归成等价类。",
+    "io": "N、同意数、可选阳性边际范围 → 可行表数、κ/AC1 上下界与达到界的表、未定义计数、两指标对同意率平局给出的相反偏好证据。",
+    "distinct": "projects/panel-rank-weighting--3b56c536--p01 枚举组别加权的共识名次，rate-reversal--fd6--p01 分解分层率差；本项目固定的是二分类双评分者的原始同意数，枚举边际对机会校正的影响。目录及登记的 Cohen/Gwet/κ/观察者一致性检索无同机制项目。",
+    "hard": [
+      "全样本落同一类时 κ 的分母为零；须以未定义状态保留该列联表，不能参与数值极值。",
+      "寻找相反排序需剔除对称重复与数值并列；对大 N 可按系数排序扫前缀极值，另用小 N 的有序表对穷举复验。"
+    ],
+    "unknown": "至少需要多少个样本才会出现两系数的严格反序？加上两人的阳性数接近的条件后，系数范围还会有多大？",
+    "test": "按 N 从小到大搜索首个双指标严格反向对；所有表数应等于 (同意数+1)(不同意数+1)，评分者换位与同时换标签后两个系数保持不变。对选中整数表展开为逐项标注独立复算，报告界值、平局与不可定义计数。",
+    "needs": "Python 标准库 Fraction、合成二元标注表与公开定义。只评价观察者间一致性，输入无需参考真值。",
+    "value": "标注负责人在比较两批质量报告时可检查高同意率条件下的边际效应，直接取回导致结论逆转的数据表。",
+    "refs": [
+      "Cohen, A Coefficient of Agreement for Nominal Scales (1960) https://doi.org/10.1177/001316446002000104",
+      "Gwet, Computing inter-rater reliability and its variance in the presence of high agreement (2008) https://doi.org/10.1348/000711006X126600",
+      "Cicchetti & Feinstein, High agreement but low kappa II (1990) https://doi.org/10.1016/0895-4356(90)90159-M"
+    ],
+    "slot": "P04",
+    "path": "agreement-margins--b2cf--p04",
+    "owner": "/root/p04",
+    "project_id": "20261202-b2cfc3913f-P04"
+  }
+]
