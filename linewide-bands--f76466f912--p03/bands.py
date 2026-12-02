@@ -1,0 +1,152 @@
+"""Continuous-domain coverage of two simple linear regression confidence bands."""
+from dataclasses import dataclass
+import math
+
+import numpy as np
+from scipy.stats import f, t
+
+
+@dataclass
+class Design:
+    x: np.ndarray
+    center: float
+    scale: float
+    z: np.ndarray
+
+    @classmethod
+    def build(cls, values):
+        x = np.asarray(values, dtype=float)
+        if x.ndim != 1 or x.size < 3 or not np.isfinite(x).all():
+            raise ValueError("design requires at least three finite numbers")
+        center = float(x.mean())
+        scale = float(np.linalg.norm(x-center)/math.sqrt(x.size))
+        if not math.isfinite(scale) or scale == 0:
+            raise ValueError("design must have finite positive spread")
+        return cls(x, center, scale, (x-center)/scale)
+
+    def standardize(self, x):
+        return (x-self.center)/self.scale
+
+
+def values_for(n, layout):
+    if not 3 <= n <= 100000:
+        raise ValueError("sample size must be between 3 and 100000")
+    x = np.linspace(-1, 1, n)
+    if layout == "leverage":
+        x[-1] = 5
+    return x
+
+
+def critical(n, level):
+    if not 0 < level < 1:
+        raise ValueError("level must lie strictly between zero and one")
+    df = n-2
+    return {"t": float(t.isf((1-level)/2, df)),
+            "WH": float(np.sqrt(2*f.isf(1-level, 2, df)))}
+
+
+def projection(a, b, z):
+    angle = np.arctan(z)
+    return np.abs(a*np.cos(angle)+b*np.sin(angle))
+
+
+def interval_score(a, b, lo, hi):
+    if not np.isfinite([lo, hi]).all() or hi < lo:
+        raise ValueError("interval endpoints must be finite and ordered")
+    endpoints = np.maximum(projection(a, b, lo), projection(a, b, hi))
+    # The interior maximizing direction is parallel to (a,b).
+    # modulo pi identifies opposite directions for absolute projection.
+    theta = np.arctan2(b, a)
+    theta = np.where(theta > np.pi/2, theta-np.pi, theta)
+    theta = np.where(theta < -np.pi/2, theta+np.pi, theta)
+    inside = (np.arctan(lo) <= theta) & (theta <= np.arctan(hi))
+    return np.where(inside, np.hypot(a,b), endpoints)
+
+
+def draw(rng, size, d, law):
+    if law == "gaussian":
+        return rng.normal(size=(size,d.x.size))
+    if law == "student3":
+        return rng.standard_t(3, size=(size,d.x.size))/np.sqrt(3)
+    if law == "hetero":
+        return rng.normal(size=(size,d.x.size))*(.5+1.5*np.abs(d.z))
+    raise ValueError("unknown error law")
+
+
+def fit(d, error):
+    # Regress the response minus the known true mean in simulations.
+    n = d.x.size
+    centered = error.mean(axis=1)
+    slope = (error*d.z).mean(axis=1)
+    resid = error-centered[:,None]-slope[:,None]*d.z
+    s = np.sqrt(np.einsum("ij,ij->i", resid, resid)/(n-2))
+    if np.any(s <= 0) or not np.isfinite(s).all():
+        raise ValueError("residual standard deviation must be finite and positive")
+    return centered*np.sqrt(n)/s, slope*np.sqrt(n)/s, s
+
+
+def generate(d, law, seed, repetitions):
+    if not 2 <= repetitions <= 2000000:
+        raise ValueError("use between 2 and 2000000 repetitions")
+    rng = np.random.default_rng(seed)
+    chunks = []
+    first = None
+    # Bound the number of error variates resident at once.
+    batch = max(1,min(1024,1000000//d.x.size))
+    for offset in range(0, repetitions, batch):
+        err = draw(rng,min(batch,repetitions-offset),d,law)
+        if first is None:
+            first = 1.5-.75*d.x+err[0]
+        chunks.append(np.column_stack(fit(d,err)))
+    return np.vstack(chunks), first
+
+
+def domain_scores(raw, z_point, intervals):
+    a, b = raw[:,0], raw[:,1]
+    yield "point", projection(a,b,z_point)
+    for name, bounds in intervals:
+        yield name, interval_score(a,b,*bounds)
+    yield "line", np.hypot(a,b)
+
+
+def summarize(d, raw, level, law, z_point, intervals):
+    c = critical(d.x.size,level)
+    if not np.isfinite(z_point):
+        raise ValueError("point must be finite")
+    rows = []
+    for name, score in domain_scores(raw,z_point,intervals):
+        pass_t = score <= c["t"]
+        pass_wh = score <= c["WH"]
+        diff = pass_wh.astype(int)-pass_t
+        row = {"domain":name, "reps":len(score)}
+        for method, event in [("t",pass_t),("WH",pass_wh)]:
+            rate = event.mean()
+            row[method+"_hits"] = int(event.sum())
+            row[method+"_rate"] = float(rate)
+            row[method+"_mcse"] = float(np.sqrt(rate*(1-rate)/len(score)))
+            if law == "gaussian" and name == "line":
+                row[method+"_exact"] = float(f.cdf(c[method]**2/2,2,d.x.size-2))
+            if law == "gaussian" and name == "point":
+                row[method+"_exact"] = float(1-2*t.sf(c[method],d.x.size-2))
+        row.update(wh_only=int((diff==1).sum()), t_only=int((diff==-1).sum()),
+                   gain=float(diff.mean()), paired_se=float(diff.std(ddof=1)/np.sqrt(len(diff))))
+        rows.append(row)
+    se_at_point = float(raw[:,2].mean()*np.hypot(1,z_point)/np.sqrt(d.x.size))
+    return {"critical":c, "width_ratio":c["WH"]/c["t"],
+            "mean_full_width_at_point":{m:2*k*se_at_point for m,k in c.items()},
+            "domains":rows}
+
+
+def example(d, y, raw_row, level, xs):
+    a,b,s = raw_row
+    n = len(y)
+    c = critical(n,level)
+    out = []
+    for x in xs:
+        z = d.standardize(x)
+        truth = 1.5-.75*x
+        fitted = truth+s*(a+b*z)/np.sqrt(n)
+        se = s*np.hypot(1,z)/np.sqrt(n)
+        out.append({"x":x,"mean":truth,"fit":fitted,
+                    **{m:[fitted-k*se,fitted+k*se] for m,k in c.items()}})
+    return {"x":d.x.tolist(),"y":y.tolist(),"s":float(s),"estimates":out}
