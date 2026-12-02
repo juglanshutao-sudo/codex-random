@@ -54,3 +54,5 @@
 界面在桌面和模拟手机视口运行。字体经 Linux 字体栈与 PDF 软件检验。声音诗经解码、播放器输出及双语字幕画面检查，人耳可懂度尚无测评。织单可打印并已重新栅格化，尚无实物织机试样。四项探索的结论受制于各自的有限模型和预设条件。
 
 从表中打开任意项目 README，可按所列环境重建示例并运行验算；评审页保留失败输入、修正及复验记录。前六项先进入 [main 的首次整合提交](https://github.com/juglanshutao-sudo/codex-random/commit/2d1452371f1d59b7e9bbacdb149d135b35ef72df)。共同登记保留全部槽位的 [远端状态与进度证据](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-7f42d6a9)。
+
+[独立批次抽查：逐项启动命令、实际结果、368 处本地引用及抽查边界](batch-audit.md)
