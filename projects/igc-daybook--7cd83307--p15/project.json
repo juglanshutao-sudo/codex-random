@@ -1,6 +1,6 @@
 {
   "id": "20261201-7cd83307-P15",
-  "status": "V3-ready-for-independent-retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0.0",
   "title": "Thermal Daybook",
   "category": "C",
@@ -20,5 +20,13 @@
   "reviews": [
     "reviews/independent-v1.md"
   ],
-  "run": "python3 daybook.py samples/midnight.igc"
+  "run": "python3 daybook.py samples/midnight.igc",
+  "project_id": "20261201-7cd83307-P15",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/igc-daybook--7cd83307--p15",
+  "core_mechanism": "Separate valid and invalid B fixes, reconstruct midnight rollover, compare pressure and GPS altitude and produce a time-indexed flight audit.",
+  "review": "reviews/README.md",
+  "validated_commit": "615ebeac82eb7a9bc72252a497f7f2afb4a74883",
+  "owner": "/root/p15",
+  "demo": "evidence/recorded-check.json"
 }
