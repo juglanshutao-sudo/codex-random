@@ -51,6 +51,35 @@
     }
     return route;
   }
+  const pathCounts = new Map();
+  function chart(state, signs) {
+    const key = signs.join(','), distance = distances(signs);
+    if (!distance.has(state)) return null;
+    let counts = pathCounts.get(key);
+    if (!counts) {
+      counts = new Map([[goal(signs.length+1),1]]);
+      // Distance entries are inserted by BFS layer. All shortest successors of
+      // a state already have their counts when its own layer is visited.
+      for (const [layout,depth] of distance) {
+        if (!depth) continue;
+        let total = 0;
+        signs.forEach((sign,p)=>{
+          const child = turn(layout,p,sign);
+          if (distance.get(child) === depth-1) total += counts.get(child);
+        });
+        counts.set(layout,total);
+      }
+      pathCounts.set(key,counts);
+    }
+    return {
+      distance:distance.get(state),
+      count:counts.get(state),
+      options:signs.map((sign,p)=>{
+        const next = turn(state,p,sign);
+        return {port:p, distance:distance.get(next), count:counts.get(next)};
+      })
+    };
+  }
   function boardAfter(level, moves) {
     return moves.reduce((state, p) => turn(state, p, level.signs[p]), level.start);
   }
@@ -63,5 +92,5 @@
     }
     return true;
   }
-  return {goal, ring, turn, distances, solution, boardAfter, validRun};
+  return {goal, ring, turn, distances, solution, chart, boardAfter, validRun};
 });

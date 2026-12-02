@@ -11,7 +11,7 @@
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 28 20'); svg.setAttribute('aria-hidden','true');
     const path = document.createElementNS(svg.namespaceURI,'path');
-    path.setAttribute('d','M5 15a9 9 0 1 1 17-5 M23 4l-1 7-6-3');
+    path.setAttribute('d','M4 16a10 10 0 1 1 20-5 M25 4l-1 9-8-4');
     if (sign < 0) path.setAttribute('transform','translate(28 0) scale(-1 1)');
     svg.append(path);return svg;
   }
@@ -24,28 +24,80 @@
   };
   const progress = {berth:0, runs:{}, best:{}};
   let memoryOnly = false;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && num(saved.berth)) {
-      progress.berth = saved.berth;
-      levels.forEach((level, i) => {
-        if (E.validRun(level,saved.runs?.[i])) progress.runs[i] = saved.runs[i];
-        if (E.validRun(level,saved.best?.[i]) && E.boardAfter(level,saved.best[i]) === E.goal(level.signs.length + 1))
-          progress.best[i] = saved.best[i];
-      });
+  const store = 'hinge-harbor.v2.';
+  const runKey = i => store+'run.'+i;
+  const bestKey = (i,len) => store+'best.'+i+'.'+len;
+  function read(storage,name) {
+    try { return JSON.parse(window[storage].getItem(name)); }
+    catch { return null; }
+  }
+  function write(storage,name,value) {
+    try { window[storage].setItem(name,JSON.stringify(value)); }
+    catch { memoryOnly = true; }
+  }
+  function rememberBest(i,run) {
+    const l = levels[i];
+    if (!E.validRun(l,run) || E.boardAfter(l,run) !== E.goal(l.signs.length+1)) return;
+    const prior = progress.best[i];
+    if (prior && prior.length <= run.length) return;
+    progress.best[i] = [...run];
+    // Each length owns a separate slot. A slower win from another tab cannot erase a faster one.
+    write('localStorage',bestKey(i,run.length),run);
+  }
+  function refreshBerth(i) {
+    const l = levels[i], current = read('localStorage',runKey(i));
+    if (E.validRun(l,current)) progress.runs[i] = current;
+    for (let len=l.par;len<=l.limit;len++) {
+      const candidate = read('localStorage',bestKey(i,len));
+      if (candidate?.length === len) rememberBest(i,candidate);
     }
-  } catch { /* A blocked store or obsolete JSON falls back to a new session. */ }
+    rememberBest(i,progress.runs[i]);
+  }
+  const legacy = read('localStorage',key);
+  if (legacy && num(legacy.berth)) {
+    levels.forEach((l,i)=>{
+      const old = legacy.runs?.[i];
+      if (E.validRun(l,old) && !E.validRun(l,read('localStorage',runKey(i)))) {
+        progress.runs[i] = old; write('localStorage',runKey(i),old);
+      }
+      rememberBest(i,legacy.best?.[i]);
+      rememberBest(i,old);
+    });
+    write('localStorage',store+'berth',legacy.berth);
+    write('sessionStorage',store+'berth',legacy.berth);
+    if (!memoryOnly) { try { localStorage.removeItem(key); } catch {} }
+  }
+  const lastTab = read('sessionStorage',store+'berth'), lastVisit = read('localStorage',store+'berth');
+  progress.berth = num(lastTab) ? lastTab : num(lastVisit) ? lastVisit : 0;
+  write('sessionStorage',store+'berth',progress.berth);
+  levels.forEach((_,i)=>refreshBerth(i));
   const level = () => levels[progress.berth];
   const moves = () => progress.runs[progress.berth] ??= [];
   let helpPort = null, notice = '', replayStep = null;
-  function persist() {
-    try { localStorage.setItem(key, JSON.stringify(progress)); }
-    catch { memoryOnly = true; }
+  function persistRun() { write('localStorage',runKey(progress.berth),moves()); }
+  function checkPosition() {
+    if (memoryOnly) return true;
+    const i = progress.berth, current = read('localStorage',runKey(i));
+    if (!E.validRun(level(),current) || JSON.stringify(current) === JSON.stringify(moves())) return true;
+    progress.runs[i] = current; helpPort=null; notice='This berth changed in another tab. Check its new position.';
+    render(); return false;
   }
+  window.addEventListener('storage',event=>{
+    if (!event.key?.startsWith(store) || event.key === store+'berth') return;
+    const parts = event.key.slice(store.length).split('.');
+    const i = Number(parts[1]);
+    if (!num(i)) return;
+    refreshBerth(i);
+    if (i === progress.berth) {
+      if (replayStep !== null) replayStep = Math.min(replayStep,progress.best[i].length);
+      helpPort=null; notice='This berth was updated in another tab.'; render();
+    }
+  });
   function setBerth(i) {
     progress.berth = i; replayStep = null; helpPort = null; notice = '';
     if ($('dialog').open) $('dialog').close();
-    persist(); render();
+    refreshBerth(i);
+    write('localStorage',store+'berth',i); write('sessionStorage',store+'berth',i); render();
   }
   const button = (caption, action) => {
     const el = make('button', '', caption);
@@ -59,19 +111,17 @@
   }
   function advance(p) {
     const l = level(), run = moves(), finish = E.goal(l.signs.length + 1);
-    if (replayStep !== null || run.length >= l.limit || E.boardAfter(l,run) === finish) return;
+    if (replayStep !== null || !checkPosition() || run.length >= l.limit || E.boardAfter(l,run) === finish) return;
     run.push(p); helpPort = null; notice = '';
-    if (E.boardAfter(l,run) === finish && (!progress.best[progress.berth] || run.length < progress.best[progress.berth].length))
-      progress.best[progress.berth] = [...run];
-    persist(); render(true);
+    rememberBest(progress.berth,run); persistRun(); render(true);
   }
   function undo() {
-    if (replayStep !== null || !moves().length) return;
-    moves().pop(); helpPort = null; notice = 'Last turn undone.'; persist(); render(true);
+    if (replayStep !== null || !checkPosition() || !moves().length) return;
+    moves().pop(); helpPort = null; notice = 'Last turn undone.'; persistRun(); render(true);
   }
   function restart() {
-    if (replayStep !== null || !moves().length) return;
-    progress.runs[progress.berth] = []; helpPort = null; notice = 'Berth restarted.'; persist(); render();
+    if (replayStep !== null || !checkPosition() || !moves().length) return;
+    progress.runs[progress.berth] = []; helpPort = null; notice = 'Berth restarted.'; persistRun(); render();
   }
   function hint() {
     const l = level(), route = E.solution(E.boardAfter(l,moves()),l.signs);
@@ -101,7 +151,7 @@
       control.style.setProperty('--x',((p+1)*100/w)+'%');
       control.setAttribute('aria-label','Turn hinge '+letters[p]+' '+dir(sign));
       control.title = letters[p]+' · '+dir(sign); control.disabled = done;
-      control.append(directionIcon(sign),make('span','letter',letters[p]));
+      control.append(directionIcon(sign),make('span','letter',letters[p]+' '+(sign>0?'CW':'CCW')));
       control.addEventListener('pointerenter',()=>highlight(p));
       control.addEventListener('pointerleave',()=>highlight(null));
       control.addEventListener('focus',()=>highlight(p));
@@ -128,6 +178,7 @@
     $('matched').textContent = [...state].filter((v,i)=>Number(v) === i+1).length+'/'+state.length+' IN PLACE';
     $('instruction').textContent = replayStep !== null ? 'Step through the saved turn record.' : solved ? 'All cargo is in place.' : spent ? 'Undo or restart to try again.' : 'Press a hinge to turn four crates.';
     drawBoard(l,state,solved || spent || replayStep !== null,animated);
+    $('plan').disabled = solved || spent || replayStep !== null;
     const target = $('target'); target.style.setProperty('--w',w); target.replaceChildren();
     for (const n of E.goal(w)) target.append(make('span','sample tone-'+n,n));
     const history = $('history'); history.replaceChildren();
@@ -169,6 +220,59 @@
     });
     body.append(list);
   }
+  function planRoute() {
+    const i = progress.berth, l = level(), w = l.signs.length + 1;
+    let base = [...moves()], draft = [], note = '';
+    const panel = openDialog('Chart a route');
+    function show(focus) {
+      const whole = [...base,...draft], state = E.boardAfter(l,whole);
+      const budget = l.limit-whole.length, chart = E.chart(state,l.signs);
+      panel.replaceChildren(make('h2','','Chart a route'));
+      const lead = make('p','plan-lead',note || 'Try a hinge. Each option shows the shortest finish after that turn.');
+      lead.setAttribute('role','status'); panel.append(lead);
+      const summary = make('div','plan-summary');
+      const mini = make('div','target plan-grid');
+      mini.style.setProperty('--w',w);mini.setAttribute('aria-label','Planned cargo arrangement');
+      for (const v of state) mini.append(make('span','sample tone-'+v,v));
+      const metric = make('div','plan-metric');
+      metric.append(make('b','',chart.distance+' to dock'),make('small','',chart.distance ? chart.count+' shortest '+(chart.count===1?'route':'routes') : 'Cargo in order'));
+      summary.append(mini,metric);panel.append(summary);
+      const turns = make('div','plan-path',draft.length ? 'Charted: '+draft.map(p=>letters[p]).join(' → ') : 'No turns charted');
+      panel.append(turns);
+      if (chart.distance && budget) {
+        const options = make('div','plan-options');
+        for (const op of chart.options) {
+          const remaining = budget-1-op.distance;
+          const action = button('',()=>{draft.push(op.port);note='';show('plan-'+op.port);});
+          action.id = 'plan-'+op.port;
+          action.append(make('strong','',letters[op.port]+' '+(l.signs[op.port]===1?'CW':'CCW')),
+            make('span','',op.distance ? op.distance+' more '+(op.distance===1?'turn':'turns') : 'Docks cargo'),
+            make('small','',remaining<0 ? 'Over limit by '+(-remaining) : remaining===0?'At the limit':remaining+' to spare'));
+          options.append(action);
+        }
+        panel.append(options);
+      } else panel.append(make('p','',chart.distance ? 'No turns remain in this chart.' : 'This chart docks every crate.'));
+      const foot = make('div','plan-actions');
+      const back = button('Back one',()=>{draft.pop();note='';show('plan-back');});
+      back.id = 'plan-back';back.disabled = !draft.length;
+      const apply = button('Apply charted turns',()=>{
+        if (!checkPosition() || i !== progress.berth || JSON.stringify(moves()) !== JSON.stringify(base)) {
+          base=[...moves()];draft=[];note='This berth changed. Chart a route from the updated position.';show();return;
+        }
+        $('dialog').close();
+        for (const p of draft) advance(p);
+        if (draft.length) $('hint').focus({preventScroll:true});
+      });
+      apply.id='plan-apply';apply.disabled=!draft.length;
+      foot.append(back,apply); panel.append(foot);
+      if (focus) {
+        const next = document.getElementById(focus);
+        (next && !next.disabled ? next : back.disabled ? $('close') : back).focus({preventScroll:true});
+      }
+    }
+    show();
+  }
+  $('plan').onclick = planRoute;
   $('campaign').onclick = list;
   $('help').onclick = () => {
     const body = openDialog('Field guide');
@@ -186,5 +290,5 @@
     if (k.length === 1 && p >= 0 && p < level().signs.length) { event.preventDefault(); advance(p); }
     if (k === 'Z') { event.preventDefault(); undo(); }
   });
-  persist(); render();
+  render();
 })();
