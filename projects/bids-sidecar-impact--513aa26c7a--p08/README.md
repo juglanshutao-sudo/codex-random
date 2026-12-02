@@ -1,0 +1,55 @@
+# 侧车溯源簿
+
+研究数据管理员准备修改一份共享 BOLD JSON 时，可以用本工具核对每个采集实际会读到什么值、值来自哪份文件，以及哪些采集有下层覆盖。命令只读取元数据和文件名，所有更改先在内存中演练。
+
+## 演示
+
+需要 Python 3.9 或更高版本及标准库。在本项目目录运行下列命令。提案文件包含目标 sidecar 修改后的**完整 JSON 对象**，目标路径相对于 raw 根目录。输出目录应为尚未存在的路径。
+
+```sh
+python3 -B impact.py examples/raw task-rest_bold.json examples/proposal.json --key RepetitionTime --out /tmp/bids-preview-first
+python3 -m json.tool /tmp/bids-preview-first/impact.json
+```
+
+| 采集 | 修改前 → 修改后（秒） | 原因 |
+|---|---|---|
+| acq-default | 1 → 2 | 直接从根层读取 RepetitionTime |
+| acq-longtr | 3 → 3 | 根层变化被 func 下的本地 sidecar 覆盖 |
+
+去掉 `--key` 可核对所有顶层键。两份采集的 EchoTime 均为 0.04 秒。去掉 `--out` 可仅在终端阅读。已有的完整样例可直接打开 [CSV](evidence/v1/example/impact.csv) 和 [JSON](evidence/v1/example/impact.json)。
+
+## 读报告
+
+CSV 每行对应一份采集与一个键，两列 chain_json 的最后一项给出生效来源和有效值。空数组表示该键不存在，链中出现 value 为 null 表示该键明确存在。JSON 还保存输入 sidecar 的完整解析对象和原文件 SHA-256、提案及其 SHA-256、逐采集候选分组、编辑键与分类计数。所有来源字段均为相对路径。
+
+| outcome | 判据 |
+|---|---|
+| value_changed | 生效值改变，或该键出现、消失 |
+| source_only | 生效值相同，最终来源改变 |
+| protected | 该键在目标文件发生编辑，生效值和来源均被下层覆盖保护 |
+| unchanged | 目标适用，该键的值和来源保持一致 |
+| out_of_scope | 目标对该采集不适用 |
+| ambiguous | 同一目录有多个适用 JSON，保留候选分组并停止推断整份采集 |
+
+扫描汇总优先显示歧义、值变化、仅来源变化、覆盖保护。按键模式仅按所选键汇总；JSON 的 edited_keys 始终列出整个提案的改动。歧义行的两版键链留空，原件和提案仍可在 JSON 中回查。退出码 0 表示已算出结论，1 表示结果含歧义，2 表示输入或导出失败。
+
+## 范围与依据
+
+采用 BIDS 1.11.2 规则 2、4、5。对每个 raw BOLD，先查祖先目录和当前目录中 suffix 为 bold、文件名实体键值均匹配的 JSON，再从根向下对顶层键求覆盖链。嵌套对象整体替换。原理示例中的共享 TR 与局部 TR 例外构成本工具的需求依据，也给出可手工核对的预期。[BIDS 规范及例 1](https://bids-specification.readthedocs.io/en/v1.11.2/common-principles.html#the-inheritance-principle)
+
+BIDS Validator 说明了从数据文件回溯祖先并合并 sidecar 的机制；PyBIDS 的 BIDSLayout.get_metadata 提供解析后的元数据。本工具针对保存前的单文件替换，成对导出修改前后的来源链，并列出同层冲突。[Validator 原理说明](https://bids-validator.readthedocs.io/en/stable/validation-model/inheritance-principle.html) · [PyBIDS 接口](https://bids-standard.github.io/pybids/generated/bids.layout.BIDSLayout.html)
+
+- 支持 `sub-*/[ses-*/]func/*_bold.nii[.gz]` 和从该目录至根的适用 JSON。要求根目录含 dataset_description.json，影像可为空占位文件。忽略衍生目录、其他 datatype 和其他 suffix。文件名实体按字面值匹配。该程序聚焦继承规则，不执行完整 BIDS schema 验证。
+- 仅处理实际目录与常规文件，遇到候选符号链接文件会报告错误。不遍历符号链接目录。建议在静态 raw 树上运行；多文件读取不是数据库快照。UTF-8 JSON 中重复键、非有限数或顶层非对象会产生错误。小数使用 Python 双精度，适用于通常的 BIDS 参数精度。
+- 测试数据采用规范例 1 的 BOLD 文件名、目录关系及参数，所有影像为空，新增用例为临时生成的合成数据。三个参考资料只作行为依据，未打包其软件或文档。运行仅需自有或已获读取权限的数据。本项目不含患者记录，未在真实采集设备或临床数据集验证。
+- 与已有像素窗函数和切片几何项目的差别在于，本项目直接处理继承路径和键值，不分析影像内容。
+
+## 验证与版本
+
+```sh
+python3 -B evidence/v0/check.py
+python3 -B verify.py
+sha256sum -c evidence/v1/sha256.txt
+```
+
+[开发记录](HISTORY.md)列出 V0、V1 的检查命令及剩余工作。[测试原始输出](evidence/v1/tests.txt)给出各项 CLI 回归的实际结果。

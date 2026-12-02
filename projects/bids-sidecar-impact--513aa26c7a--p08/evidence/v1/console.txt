@@ -1,0 +1,9 @@
+TARGET task-rest_bold.json | KEY (all)
+value_changed	sub-01/func/sub-01_task-rest_acq-default_bold.nii.gz
+  EchoTime unchanged [{"source": "task-rest_bold.json", "value": 0.04}] -> [{"source": "task-rest_bold.json", "value": 0.04}]
+  RepetitionTime value_changed [{"source": "task-rest_bold.json", "value": 1.0}] -> [{"source": "task-rest_bold.json", "value": 2.0}]
+protected	sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz
+  EchoTime unchanged [{"source": "task-rest_bold.json", "value": 0.04}] -> [{"source": "task-rest_bold.json", "value": 0.04}]
+  RepetitionTime protected [{"source": "task-rest_bold.json", "value": 1.0}, {"source": "sub-01/func/sub-01_task-rest_acq-longtr_bold.json", "value": 3.0}] -> [{"source": "task-rest_bold.json", "value": 2.0}, {"source": "sub-01/func/sub-01_task-rest_acq-longtr_bold.json", "value": 3.0}]
+COUNTS {"protected": 1, "value_changed": 1}
+EXPORT evidence/v1/example
