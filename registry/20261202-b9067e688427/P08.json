@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "面团水温校准簿",
+  "category": "C",
+  "claim_event_id": "20261202-b9067e688427-P08-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1199,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "面包师从同一搅拌工艺的历史实测批次推算摩擦因子，确定下一锅的用水温度。",
+  "main_user_action": "记录上一批环境、面粉、水、预发酵种及出缸面温，按搅拌工艺选择样本，再指定目标出缸温度。",
+  "core_mechanism": "用三因素或四因素经验式反演每个历史批次的摩擦因子；按同一工艺分组，汇总样本范围与中位数，回代计算下一锅的目标水温和样本范围对应的水温区间。",
+  "inputs_outputs": "同工艺历史温度、测量单位、直揉/含预发酵种、目标面温 → 每次反算结果、目标水温及基于历史变化的区间。",
+  "distinct_from_related_projects": [
+    "mix-ticket 由烘焙百分比计算配方重量，oven-tide 是烘烤排程游戏；本项目用实测出缸温度校准搅拌设备与工艺。"
+  ],
+  "project_path": "mixwater-log--b9067e--p08",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

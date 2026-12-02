@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "退信签书",
+  "category": "A",
+  "claim_event_id": "20261202-b9067e688427-P12-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1203,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "读一组来自已停业投递站的原创诗信，循一次翻检读出寄件人、收件人和退信员对同一封信的三种记忆。",
+  "main_user_action": "任选三个印在扉页上的问题之一，掷骰沿街区、门牌和邮戳索引翻页，读到诗信后用信尾回邮戳再走一次反向索引。",
+  "core_mechanism": "原创签书将骰值映射到不同的巡投次序；每条去程让读者先得到一个叙述者的短诗，回邮戳则引到另一位的异文和同一物件的矛盾线索，末页合成一封空白退件的成因。",
+  "inputs_outputs": "问题、骰值与回邮戳 → 可手翻的编号诗信书、两张互相回应的原创诗页以及读径。",
+  "distinct_from_related_projects": [
+    "镜句小谱 mirror-verse 靠回文词序和镜像对读。本作采用可在纸面逐项沿查的签书索引，去程与回邮戳串起不同人写的信，回程文本承接首次抽中的具体物件。"
+  ],
+  "project_path": "postmark-lots--b9067e--p12",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

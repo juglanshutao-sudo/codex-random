@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "桥脚下的第五枚章",
+  "category": "B",
+  "claim_event_id": "20261202-b9067e688427-P10-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1201,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "在一份虚构的废盐场地图中循线索找出四个藏章点，拼出未公开的第五个藏点。",
+  "main_user_action": "从步道线索辨认同形地标、沿来向解读左右并在现场盖章，最后将四枚章按套准角叠印后实地回查。",
+  "core_mechanism": "步道图包含方向相反的同名桥和只从一侧可见的标记。玩家需用地标和行进方向消歧，四个藏点给出互补的印纹遮片，合印后出现第五处位置的辨认图。",
+  "inputs_outputs": "虚构步道图、双向地标描述、玩家行进及印章朝向 → 走访记录、四色印谱、可验证的终点和完整答案册。",
+  "distinct_from_related_projects": [
+    "ForkLeg 与 control-splits 已覆盖定向赛的打卡次序、计时与分段。本作以可逆读的地标线索逐站推理，最后叠印所得图像指认隐藏目标。"
+  ],
+  "project_path": "waymark-impressions--b9067e--p10",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

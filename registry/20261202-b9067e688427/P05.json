@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "作者贡献回签簿",
+  "category": "C",
+  "claim_event_id": "20261202-b9067e688427-P05-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1196,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "通讯作者在投稿前逐人确认贡献角色，并交付与确认记录一致的作者贡献声明。",
+  "main_user_action": "给每位贡献者勾选 CRediT 角色，记录确认，再修改一项分配以查看哪些人需要重新核对。",
+  "core_mechanism": "维护以本地稳定身份为键的贡献者–角色多对多表，对每个人的角色集合保存确认快照。比较当前分配与快照，生成新增、移除角色差异及可交付声明。",
+  "inputs_outputs": "本地名单、14 角色分配和确认事件 → 逐人复核单、待确认名单、按人或按角色组织的投稿文本。",
+  "distinct_from_related_projects": [
+    "目录及登记中的 orcid-roll 从 Crossref 推断同一人并核对标识。本选题使用研究团队给出的身份和角色分配，解决投稿前变更及回签问题。"
+  ],
+  "project_path": "role-proof--b9067e--p05",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

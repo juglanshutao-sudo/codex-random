@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "下一门的引球",
+  "category": "B",
+  "claim_event_id": "20261202-b9067e688427-P09-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1200,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "槌球策略玩家在有限球场上打出一杆连续过门的四球局，并为下一门留下接应球。",
+  "main_user_action": "选定碰哪颗活球、把两球分送到哪格，以及何时过门或结束本回合；在逐关减弱的初始球位优势下挑战通关。",
+  "core_mechanism": "把协会槌球化为离散场地的残局：同门期间每个目标只能借球一次，贴球击球同时改变两球站位，过正确方向的门刷新活球资格，续击机会不可累积。",
+  "inputs_outputs": "四球坐标、门向和一连串击球选择 → 场地图、活死球标记、过门记录、续击回放和关卡结果。",
+  "distinct_from_related_projects": [
+    "冰壶末局 button-ice 让玩家瞄准并靠离圆心的距离得分。本作不模拟碰撞积分，而以同一次击球给两球安排下一门的接应位，续击资格随过门更新。"
+  ],
+  "project_path": "pioneer-lawn--b9067e--p09",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

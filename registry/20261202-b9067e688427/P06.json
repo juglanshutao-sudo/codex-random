@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "花样保留加减针单",
+  "category": "D",
+  "claim_event_id": "20261202-b9067e688427-P06-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1197,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "针织者在一行内均匀加减针，同时保持已有的麻花花样列及两端边针完整。",
+  "main_user_action": "标出不能移动或消耗的针位，指定操作类型和目标针数，得到可逐步跟织的本行说明。",
+  "core_mechanism": "在原行针位上枚举操作锚点，按加针方法区分插入间隙或消耗一针，减针占用相邻两针；约束避免花样和边针，用最小偏离均匀锚点的解生成逐段说明和新旧针位映射。",
+  "inputs_outputs": "本行活针数、目标针数、保留区间、M1/kfb/k2tog → 一行针法说明、各操作原针位、耗针与成针验算或无解条件。",
+  "distinct_from_related_projects": [
+    "gauge-shaper 跨多行在衣片边缘按密度塑形，stitch-grammar 校核已有针谱；本题从本行目标和行内保留花样位置生成合法的新针法。"
+  ],
+  "project_path": "motif-shaping--b9067e--p06",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

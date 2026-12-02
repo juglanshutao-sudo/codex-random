@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "投袋赛回合判分簿",
+  "category": "C",
+  "claim_event_id": "20261202-b9067e688427-P07-claim",
+  "transaction_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "attempt_id": "05581ac0-9692-47de-a336-ba8acd56dce2",
+  "claim_sequence": 1198,
+  "based_on_coordination_commit": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+  "purpose": "社区投袋赛记分员在清板前核对双方四袋的最终落位，解决分数或下一回合开投权争议。",
+  "main_user_action": "每局末录入双方袋子最终落点，封存回合；有异议时修正指定回合并查看重算后的净分和开投队。",
+  "core_mechanism": "按终局袋位计算双方原始分，抵消相同分量，仅给单方加净分。平局传递已有开投权，首个到达或超过 21 的完整回合截断后续回合。",
+  "inputs_outputs": "先投队、逐回合每队四袋的洞内／板上／无分记录及修订 → 原始分、抵消值、累计赛分、开投权和胜方。",
+  "distinct_from_related_projects": [
+    "历史 tenth-frame 追踪保龄球后续投球奖金。投袋赛以双方同回合最终袋位相抵并传递开投权，修订可能改变比赛结束回合。"
+  ],
+  "project_path": "board-cancel--b9067e--p07",
+  "work_branch": "batch/20261202-b9067e688427",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:37:26.723254+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}
