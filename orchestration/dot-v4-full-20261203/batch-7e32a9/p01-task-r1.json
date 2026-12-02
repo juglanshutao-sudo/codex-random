@@ -1,0 +1,15 @@
+{
+  "task_id": "dot-v4-7e32a9-p01-safe-reproduce",
+  "revision": 1,
+  "mode": "deepen_existing",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P01",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "preceding_task": "dot-v4-7e32a9-p01-audit",
+  "target": "Original P01 author in the original batch thread",
+  "mapping_basis": "Original batch task record and original P01 authorship in this thread",
+  "scope": "Only original P01 project in an isolated candidate. No shared index edits.",
+  "evidence": "New independent reproduction at pinned main: original unit tests and all output bytes match. A rerun to an existing directory silently overwrites preexisting summary and trial artifacts.",
+  "acceptance": "Reject preexisting named artifacts before computing and preserve them. Preserve default output bytes in a clean destination. Enable documented isolated reproduction of fresh seed 672101..672132 if verified numerically, without rewriting historical evidence.",
+  "dispatch": "pending"
+}
