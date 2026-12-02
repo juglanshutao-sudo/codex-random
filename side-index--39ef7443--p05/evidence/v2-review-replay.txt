@@ -1,0 +1,5 @@
+two unique inferred sides 0 [('q1', [{'side': 'A', 'access': '00:28:00'}]), ('q2', [{'side': 'B', 'access': '00:30:24'}])]
+CR field roundtrip 2 'line one\rline two' expected two rows with embedded CR
+witness A 00:01:00 columns id,title,synopsis,index_source,local,side,side_source,access,access_id,record_type,candidate_status,candidate_count,fixed_entry,fixed_side,manifest_sha256,index_sha256
+witness B 00:31:23 columns id,title,synopsis,index_source,local,side,side_source,access,access_id,record_type,candidate_status,candidate_count,fixed_entry,fixed_side,manifest_sha256,index_sha256
+first-row contradiction 1 ['矛盾 | 第一处前缀断在 k（probe card），面内起点 00:30:23', '首张卡片即无法落在清单上。请对照原卡核对读数、面号与转录日志中的保留时长。']

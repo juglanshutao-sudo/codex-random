@@ -51,3 +51,26 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 - [V0 冻结假设与通过条件](versions/v0/PLAN.md)，[900 个穷举案例的探查结果](versions/v0/result.jsonl)。
 - V1 加入毫秒解析、清单/索引校验、来源、可定位子集的 CSV 迁移以及完整轨迹导出。以 750 个独立随机小例穷举所有序列，逐行对照候选并核验每条见证；无解例核验首个不可达前缀。[原始测试记录](evidence/v1-tests.txt) · [运行结果](evidence/v1-check.txt) · [矛盾复现](evidence/v1-contradiction.txt)。
 - [需求观察、三项参照和使用边界](RESEARCH.md)。本工具输出供人复核的 CSV/JSON，未验证 OHMS、Aviary 或 Omeka 导入。本机完整运行环境见 [runtime.txt](evidence/runtime.txt)。
+
+### 携带见证交接给另一位编目员
+
+V2 起见证 CSV 的每行以 `record_type=hypothetical_witness` 标识整条假设轨迹。`fixed_entry` 与 `fixed_side` 记录所选条件；`candidate_status` 与 `candidate_count` 是固定条件之前该行的全局状态；两个 SHA-256 绑定原清单及索引。可按 `candidate_status=ambiguous` 查看仍需核听的位置。[独立审查意见](docs/reviews/V1.md) · [V2 修正及复测](versions/v2/CHANGES.md)
+
+## 优先拿哪几张卡回查
+
+```sh
+python3 side_index.py check examples/loc-ryj4339.json examples/loc-synthetic-cards.csv --out loc-check
+```
+
+第 11 张卡首次无法接续。取出 **C09 至 C11** 就能重现断裂：4:00、3:00、2:00 连续两次回绕，但只有两面。C09 之前八张卡均可先收起。继续查余下卡片，C13 的 30:23 恰在最长一面的结束点，C15 的 30:24 则越过最长面尾，各自一张就能复现矛盾。两面时长来自美国国会图书馆 RYJ 4339 目录；卡片和拼接全为模拟。[完整复核结果](examples/loc-review/review.json) · [来源与适用范围](RESEARCH.md)
+
+`review.json` 的 `conflict.intervals.first_prefix_core` 给出首次断裂所需的最短末段，`shortest_windows` 列出整份索引中并列最短的所有独立矛盾段。每段的行号是去掉 CSV 表头后的**条目序号**，两端均包含。取出任一段，在原清单上单独运行依然矛盾；这些段给出要一起核对的凭据，无法判断是谁抄错。修正转录后，重新检查整份索引。
+
+诊断对每个条目、每个面维护「落在该面时最早能从哪张卡开始」。去除可行轨迹前面的卡片仍可行，因而比最早可行起点再早一张，就是以当前行结尾的最短失败段。上下两行的面序前缀最小值足以更新状态。对 N 张卡和 S 个面，额外扫描耗时 O(N × S)，工作数组 O(S)；如需返回 K 个并列区间，另占 O(K)。终端列出前三段，JSON 保留全部。
+
+在本机 Python 3.12.14 的末卡越界样本中，1,200 张、8 面的单次扫描中位数为 **2.36 ms**，从每张卡重新搜索为 **106.88 ms**。10,000 张、32 面的单次扫描为 **74.18 ms**。这些计时仅覆盖区间诊断，排除了读盘和结果序列化。600 个随机小例另对照全部子段、全部有序面号轨迹，查验最短区间与所有并列项。[复跑脚本](benchmarks/intervals.py) · [三次实测原值](evidence/v3-scale.jsonl) · [V0—V3 迭代记录](docs/iterations.md)
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 benchmarks/intervals.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+```

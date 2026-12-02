@@ -71,7 +71,31 @@
           "different_anchor"
         ]
       }
-    ]
+    ],
+    "intervals": {
+      "first_failed_prefix_count": 6,
+      "first_prefix_core": {
+        "from_id": "R04",
+        "to_id": "R06",
+        "card_count": 3,
+        "from_source": "索引卡 1 背面第 2 行",
+        "to_source": "索引卡 2 第 2 行",
+        "from_row": 4,
+        "to_row": 6
+      },
+      "minimum_card_count": 3,
+      "shortest_windows": [
+        {
+          "from_id": "R04",
+          "to_id": "R06",
+          "card_count": 3,
+          "from_source": "索引卡 1 背面第 2 行",
+          "to_source": "索引卡 2 第 2 行",
+          "from_row": 4,
+          "to_row": 6
+        }
+      ]
+    }
   },
   "entries": []
 }

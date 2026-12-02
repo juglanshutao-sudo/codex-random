@@ -1,0 +1,28 @@
+test_embedded_cr_and_lf_roundtrip_as_bytes (test_exports.HandoffTests.test_embedded_cr_and_lf_roundtrip_as_bytes) ... ok
+test_endpoint_reports_physical_evidence (test_exports.HandoffTests.test_endpoint_reports_physical_evidence) ... FAIL
+test_witness_identifies_itself_and_fixed_condition (test_exports.HandoffTests.test_witness_identifies_itself_and_fixed_condition) ... ERROR
+
+======================================================================
+ERROR: test_witness_identifies_itself_and_fixed_condition (test_exports.HandoffTests.test_witness_identifies_itself_and_fixed_condition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/side-index--39ef7443--p05/tests/test_exports.py", line 22, in test_witness_identifies_itself_and_fixed_condition
+    self.assertTrue(all(r["record_type"] == "hypothetical_witness" for r in rows))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/20261202-39ef7443/side-index--39ef7443--p05/tests/test_exports.py", line 22, in <genexpr>
+    self.assertTrue(all(r["record_type"] == "hypothetical_witness" for r in rows))
+                        ~^^^^^^^^^^^^^^^
+KeyError: 'record_type'
+
+======================================================================
+FAIL: test_endpoint_reports_physical_evidence (test_exports.HandoffTests.test_endpoint_reports_physical_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/side-index--39ef7443--p05/tests/test_exports.py", line 36, in test_endpoint_reports_physical_evidence
+    self.assertNotIn("None", summary)
+AssertionError: 'None' unexpectedly found in '矛盾 | 第一处前缀断在 x（card seven）\n上一行 None 可达面：—\n本行各面：1A outside_retained_side | 1B outside_retained_side | 2A outside_retained_side | 2B outside_retained_side\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.197s
+
+FAILED (failures=1, errors=1)

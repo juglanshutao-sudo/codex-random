@@ -1,0 +1,84 @@
+{
+  "schema": "side-index.review/1",
+  "access_id": "RYJ4339-duration-study-synthetic-concatenation",
+  "inputs": {
+    "manifest_sha256": "8df0a98848cac3751158d763823fdd8a302fb84132e31d5c45945b8bcad77b1d",
+    "index_sha256": "6c10992c81134981dd61366cf182260b6dc52d1448bca3e33c99910e3ea4ba9e"
+  },
+  "status": "contradiction",
+  "sides": [
+    {
+      "id": "A",
+      "duration": "00:30:23",
+      "start": "00:00:00",
+      "source": "Library of Congress, Don Yoder collection, RYJ 4339, side A, finding aid p. 35: https://findingaids.loc.gov/exist_collections/ead3pdf/afc/2013/af013004.pdf#page=35"
+    },
+    {
+      "id": "B",
+      "duration": "00:17:40",
+      "start": "00:30:23",
+      "source": "Library of Congress, Don Yoder collection, RYJ 4339, side B, finding aid p. 35: https://findingaids.loc.gov/exist_collections/ead3pdf/afc/2013/af013004.pdf#page=35"
+    }
+  ],
+  "input_entries": 15,
+  "resolved": 0,
+  "ambiguous": null,
+  "conflict": {
+    "entry": "C11",
+    "source": "合成卡第 11 行",
+    "local": "00:02:00",
+    "anchor": null,
+    "previous_entry": "C10",
+    "previous_reachable_sides": [
+      "B"
+    ],
+    "side_checks": [
+      {
+        "side": "A",
+        "reasons": [
+          "side_order_or_clock_reset"
+        ]
+      },
+      {
+        "side": "B",
+        "reasons": [
+          "side_order_or_clock_reset"
+        ]
+      }
+    ],
+    "intervals": {
+      "first_failed_prefix_count": 11,
+      "first_prefix_core": {
+        "from_id": "C09",
+        "to_id": "C11",
+        "card_count": 3,
+        "from_source": "合成卡第 9 行",
+        "to_source": "合成卡第 11 行",
+        "from_row": 9,
+        "to_row": 11
+      },
+      "minimum_card_count": 1,
+      "shortest_windows": [
+        {
+          "from_id": "C13",
+          "to_id": "C13",
+          "card_count": 1,
+          "from_source": "合成卡第 13 行",
+          "to_source": "合成卡第 13 行",
+          "from_row": 13,
+          "to_row": 13
+        },
+        {
+          "from_id": "C15",
+          "to_id": "C15",
+          "card_count": 1,
+          "from_source": "合成卡第 15 行",
+          "to_source": "合成卡第 15 行",
+          "from_row": 15,
+          "to_row": 15
+        }
+      ]
+    }
+  },
+  "entries": []
+}

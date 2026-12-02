@@ -15,3 +15,9 @@
 |[Omeka S，OHMS Embed](https://omeka.org/s/docs/user-manual/modules/ohmsembed/)|发布时关联媒体与从 OHMS 导出的 XML。|每套结果绑定访问录音标识与源文件指纹，留下导入前复核依据。工具不发布录音，也不生成 OHMS XML。|
 
 机制上的相邻工作是按已知切点平移提示。本任务在换面位置未知时用全局顺序恢复面号，一个可行的完整轨迹只证明某种解释存在。
+
+## 校准样本的来源
+
+美国国会图书馆 American Folklife Center 的 Don Yoder 馆藏目录第 35 页，1976-04-11 的 RYJ 4339 记一盒录音带，A 面 00:30:23、B 面 00:17:40。[馆藏目录，第 35 页](https://findingaids.loc.gov/exist_collections/ead3pdf/afc/2013/af013004.pdf#page=35)
+
+[时长清单](examples/loc-ryj4339.json)只移录两个目录时长。15 张[测试卡](examples/loc-synthetic-cards.csv)全部合成，卡片 ID、读数、面号和拼接方式均为实验设定；目录时长没有经过访问音频测量，样本不描述这场实际访谈的段落或内容。
