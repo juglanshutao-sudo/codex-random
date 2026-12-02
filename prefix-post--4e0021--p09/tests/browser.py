@@ -16,7 +16,17 @@ with sync_playwright() as p:
         ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=(w<500),accept_downloads=True)
         page=ctx.new_page();errors=[];page.on('pageerror',lambda exc:errors.append(str(exc)));page.goto(f'http://127.0.0.1:{server.server_port}/index.html')
         page.locator('#guide').click();assert 'public' in page.locator('#modalBody').inner_text();page.keyboard.press('Escape')
-        page.get_by_role('radio',name='Branch & hold').check();assert 'hold' in page.locator('#quote').inner_text()
+        page.locator('[data-order="3"]').click()
+        page.locator('#route').select_option('0')
+        page.locator('#compare').click()
+        expect(page.locator('.forecastTable')).to_contain_text('Lead change')
+        assert page.locator('.forecastTable .totals td').all_inner_texts()==['+9','+12']
+        assert 'improves the projected lead by 3' in page.locator('#modalBody').inner_text()
+        page.screenshot(path=str(ROOT/'evidence'/f'{label}-forecast.png'))
+        page.locator('[data-service="branch"]').click()
+        assert page.locator('#send').evaluate('e=>e===document.activeElement')
+        assert page.locator('#score0').inner_text()=='0' and 'hold 01' in page.locator('#quote').inner_text()
+        assert page.get_by_role('radio',name='Branch & hold').is_checked()
         page.screenshot(path=str(ROOT/'evidence'/f'{label}.png'),full_page=True)
         page.locator('#send').click();assert page.locator('#ledger li').count()==2
         before=page.locator('#ledger').inner_text();page.reload();assert before==page.locator('#ledger').inner_text()

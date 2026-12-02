@@ -218,6 +218,26 @@
     }
     return best;
   }
+  // Project the two service choices with the office's actual rival policy, then
+  // the issuing clerk's most profitable immediate return. Stop at office close.
+  function compareServices(state, orderId, code) {
+    const options = legal(state).filter(
+      (move) => move.id === orderId && move.code === code,
+    );
+    if (!options.length) return [];
+    const issuer = seat(state);
+    return options.map((move) => {
+      let projected = apply(state, move);
+      if (!ended(projected)) projected = apply(projected, choose(projected));
+      if (!ended(projected)) projected = apply(projected, choose(projected, 1));
+      return {
+        mode: move.mode,
+        shifts: projected.log.slice(state.tick),
+        leadChange:
+          differential(projected, issuer) - differential(state, issuer),
+      };
+    });
+  }
   function restore(record) {
     if (
       !record ||
@@ -259,6 +279,7 @@
     receipt,
     apply,
     choose,
+    compareServices,
     restore,
     pack,
   };

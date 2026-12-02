@@ -11,7 +11,7 @@
   "inputs_outputs": "Player actions, rival and seeded dispatch deck → playable campaign, result and replay.",
   "project_path": "prefix-post--4e0021--p09",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "strategy game",
     "prefix code",
@@ -29,8 +29,19 @@
     "evidence/desktop.png",
     "evidence/mobile.png",
     "evidence/desktop-replay.png",
-    "evidence/mobile-replay.png"
+    "evidence/mobile-replay.png",
+    "evidence/v1-review-reproduction.txt",
+    "evidence/v2-review-retest.txt",
+    "evidence/forecast.txt",
+    "evidence/seat-pairs.csv",
+    "evidence/seat-study.txt",
+    "evidence/desktop-forecast.png",
+    "evidence/mobile-forecast.png"
   ],
-  "review": [],
-  "entry": "index.html"
+  "review": [
+    "reviews/independent.md",
+    "reviews/integration.md"
+  ],
+  "entry": "index.html",
+  "name": "Prefix Post"
 }

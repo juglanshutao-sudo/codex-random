@@ -36,7 +36,7 @@ $("close").onclick = () => $("modal").close();
 $("guide").onclick = () =>
   modal(
     "Rules of the Post",
-    `<p>Win the three-office tour by earning more postage than the rival in total. You always open an office. Each shift gives its clerk one action, then play passes.</p><ul><li>Choose a live dispatch. West requires an address starting with 0, East starts with 1, and Any accepts either.</li><li><b>Direct</b> mails a whole terminal. Its address and all possible descendants leave the market. Earnings equal the listed fee minus traffic multiplied by the final address length.</li><li><b>Branch &amp; hold</b> mails the 0 child. Its 1 sibling stays yours through your next turn, then returns to the common circuit if unused. You pay one extra bit per message.</li><li><b>Pass</b> advances the clock, releases the next bulletin and may expire an old one. A dispatch marked “Last chance” expires before you can act again.</li><li>An office closes at its shift limit or when the last route is mailed. Unused reserves score zero. The complete arrival schedule is public to both clerks.</li></ul><p>Undo restores your preceding decision and the rival’s reply. Save edition exports a portable replay. Open edition accepts a saved campaign. Replay turns lets you inspect each position without changing play.</p>`,
+    `<p>Win the three-office tour by earning more postage than the rival in total. You always open an office. Each shift gives its clerk one action, then play passes.</p><ul><li>Choose a live dispatch. West requires an address starting with 0, East starts with 1, and Any accepts either.</li><li><b>Direct</b> mails a whole terminal. Its address and all possible descendants leave the market. Earnings equal the listed fee minus traffic multiplied by the final address length.</li><li><b>Branch &amp; hold</b> mails the 0 child. Its 1 sibling stays yours through your next turn, then returns to the common circuit if unused. You pay one extra bit per message.</li><li><b>Pass</b> advances the clock, releases the next bulletin and may expire an old one. A dispatch marked “Last chance” expires before you can act again.</li><li>An office closes at its shift limit or when the last route is mailed. Unused reserves score zero. The complete arrival schedule is public to both clerks.</li></ul><p>Undo restores your preceding decision and the rival’s reply. Save edition exports a portable replay. Open edition accepts a saved campaign. Replay turns lets you inspect each position without changing play.</p><details><summary>How much does the starting seat matter?</summary><p>With 40 seeds, three offices and three pairs of deterministic policies switching seats, the opener won 465 of 720 games, drew 22, and lost 233. That measures these policies on these decks. Both seats have winning positions. <a href="evidence/seat-pairs.csv" download>Download the paired results</a>.</p></details>`,
   );
 function district(d) {
   return d === "0" ? "West · 0" : d === "1" ? "East · 1" : "Any district";
@@ -109,7 +109,9 @@ function refresh() {
   const orders = Post.openOrders(s);
   if (!orders.some((o) => o.id === orderId)) orderId = orders[0]?.id;
   $("cards").innerHTML = "";
-  $("orderCount").textContent = over ? "Closed" : `Shift ${s.tick + 1}/${office.turns} · ${orders.length} open`;
+  $("orderCount").textContent = over
+    ? "Closed"
+    : `Shift ${s.tick + 1}/${office.turns} · ${orders.length} open`;
   for (const o of over ? [] : orders) {
     const b = document.createElement("button");
     b.className = "order " + (o.id === orderId ? "active" : "");
@@ -151,6 +153,7 @@ function refresh() {
   });
   const chosen = available.find((a) => a.mode === service);
   $("send").disabled = !chosen;
+  $("compare").hidden = available.length < 2;
   if (chosen) {
     const r = Post.receipt(s, chosen),
       o = s.deck[orderId - 1];
@@ -253,6 +256,49 @@ document.querySelectorAll("input[name=mode]").forEach(
       refresh();
     }),
 );
+
+function signed(value) {
+  return value > 0 ? `+${value}` : String(value);
+}
+function forecastCell(state, entry) {
+  if (!entry) return "<small>Office closed</small>";
+  if (entry.action.mode === "pass") return "Pass · 0";
+  const order = state.deck[entry.action.id - 1];
+  return `<strong>+${entry.profit}</strong> · ${order.name} <small>#${order.id} → ${entry.code}</small>`;
+}
+$("compare").onclick = () => {
+  const state = current();
+  const [direct, branch] = Post.compareServices(state, orderId, route);
+  if (!direct || !branch) return;
+  const loss = direct.shifts[0].profit - branch.shifts[0].profit;
+  const gain = branch.leadChange - direct.leadChange;
+  const outcome =
+    gain === 0
+      ? "Both lines leave the same lead."
+      : `${gain > 0 ? "Holding" : "Direct service"} improves the projected lead by ${Math.abs(gain)}.`;
+  const rows = ["Your dispatch", rival(state), "Your return"]
+    .map(
+      (who, index) =>
+        `<tr><th scope="row">${who}</th><td>${forecastCell(state, direct.shifts[index])}</td><td>${forecastCell(state, branch.shifts[index])}</td></tr>`,
+    )
+    .join("");
+  const parcel = state.deck[orderId - 1];
+  modal(
+    "Return forecast",
+    `<p class="eyebrow">Shift ${state.tick + 1} / ${parcel.name} #${orderId} / terminal ${route}</p><p>Holding costs ${loss} postage now and reserves <b>${route}1</b>. ${outcome}</p><table class="forecastTable"><thead><tr><th scope="col">Shift</th><th scope="col">Direct</th><th scope="col">Branch &amp; hold</th></tr></thead><tbody>${rows}<tr class="totals"><th scope="row">Lead change</th><td>${signed(direct.leadChange)}</td><td>${signed(branch.leadChange)}</td></tr></tbody></table><p>${rival(state)} uses the office policy. Your projected return takes the largest immediate fee after transmission costs. The comparison stops after three shifts or at office close.</p><div class="forecastActions"><button data-service="direct">Use direct</button><button data-service="branch">Use branch &amp; hold</button></div>`,
+  );
+  $("modalBody")
+    .querySelectorAll("[data-service]")
+    .forEach((button) => {
+      button.onclick = () => {
+        service = button.dataset.service;
+        $("modal").close();
+        refresh();
+        $("send").focus();
+      };
+    });
+};
+
 $("send").onclick = () => run({ id: orderId, code: route, mode: service });
 $("pass").onclick = () => run({ mode: "pass" });
 $("undo").onclick = () => {
@@ -346,7 +392,9 @@ $("review").onclick = () => {
 const compactLayout = matchMedia("(max-width: 740px)");
 function arrangeWorkbench() {
   const workbench = document.querySelector(".workbench");
-  const first = workbench.querySelector(compactLayout.matches ? ".orders" : ".map");
+  const first = workbench.querySelector(
+    compactLayout.matches ? ".orders" : ".map",
+  );
   if (workbench.firstElementChild !== first) workbench.prepend(first);
 }
 arrangeWorkbench();
@@ -356,8 +404,12 @@ compactLayout.addEventListener("change", () => {
   const focusedOrder = focused.dataset.order;
   arrangeWorkbench();
   refresh();
-  const control = focusedRoute ? document.querySelector(`[data-route="${focusedRoute}"]`) : focusedOrder ? document.querySelector(`[data-order="${focusedOrder}"]`) : focused;
-  if (control?.isConnected) control.focus({preventScroll: true});
+  const control = focusedRoute
+    ? document.querySelector(`[data-route="${focusedRoute}"]`)
+    : focusedOrder
+      ? document.querySelector(`[data-order="${focusedOrder}"]`)
+      : focused;
+  if (control?.isConnected) control.focus({ preventScroll: true });
 });
 refresh();
 announce(

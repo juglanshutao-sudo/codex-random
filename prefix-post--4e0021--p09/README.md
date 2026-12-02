@@ -29,4 +29,26 @@ The game, graphics, bulletin names, layout, and scenario design were created for
 | `node tests/model.cjs` | 36 seeded campaigns, 816 positions, immutable actions, prefix capacity, district rules, exact score reconstruction, save/replay, reserve expiration, illegal imports, all-pass draw, and two-ply decisions against independent exhaustive lookahead. [Result](evidence/model.txt) |
 | `python3 tests/browser.py` | Real pointer and form interactions at desktop 1280×900 and touch-enabled 390×844 in Chromium. Both completed a three-office tour, undid moves, reloaded autosave, rejected a bad import, exported and imported an edition, and scrubbed a replay. Requires Playwright for Python, `/usr/bin/chromium` and loopback. [Result](evidence/browser.txt) · [Mobile](evidence/mobile.png) · [Replay](evidence/desktop-replay.png) |
 
-V1 model opponents are deterministic finite-horizon policies. A tour can end in just a few shifts if both sides consume entire districts. The tests exercise machine policies and an automated browser. Human playtesting has not yet established difficulty or first-move balance. A useful next test is to compare the same opening after exchanging seats and isolate positions where holding a return address changes the best reply. Independent review is pending.
+## 回邮路线何时值得保留？
+
+在默认种子 `BRACKEN-17` 的第一班选择 **Quay manifest #3** 和地址 `0`，打开 **Compare both services**。直发立得 18 邮资。分支只得 14，却把西区 `01` 留到自己下一班。Mara 在两条线上都用 `10` 赚取 21。直发后自己的最高即时收益是 12，留线后却能把 **Beacon oil** 发往 `01`，收入 19。三班的净领先变化从 +9 升至 +12。点击 **Use branch & hold** 只会选中方案，按 **Dispatch** 才正式出票。
+
+预测用实际对手策略走一步，然后为玩家选择下班的最高即时收益。提前关局会缩短预测长度。若还有后续班次，表中收益只描述这段明确的走法。任何当前订单与地址符合两种服务条件时都可比较。 [桌面预测](evidence/desktop-forecast.png) · [手机预测](evidence/mobile-forecast.png) · [逐班复算](evidence/forecast.txt)
+
+## 先手影响
+
+选取固定种子 `SEAT-00` 至 `SEAT-39`，在三个邮局让不同搜索深度的对手用完全相同的订单各换座一次。每对策略产生 120 组换座、240 局。CSV 中两列比分均从策略 A 的角度记录，汇总时后手 A 的分差反号才是先手分差。
+
+| 比较的搜索深度 | 先手胜 | 平 | 后手胜 | 先手平均分差 |
+|---|---:|---:|---:|---:|
+| 1 与 2 班 | 170 | 6 | 64 | +7.44 |
+| 1 与 3 班 | 148 | 8 | 84 | +9.30 |
+| 2 与 3 班 | 147 | 8 | 85 | +9.29 |
+
+在这 720 局中先手赢了 465 局。玩家开局拥有真实的先手优势，在本组牌面与策略下可以测出。人类难度与长期最优策略仍未测量。种子是一组可复现的样本，三种策略都采用同一种评分和确定性的平局选择。 [360 组换座原始数据](evidence/seat-pairs.csv) · [汇总](evidence/seat-study.txt)
+
+## Review and reproduction
+
+V0 inspected the prefix capacity invariant. V1 delivered the seeded three-office tour with independent model and browser replay checks. Two reviewers examined the frozen V1. V2 reproduced the four findings, including a valid seed widening a 320px page to 487px. It wraps the full seed, places the actual panel nodes in reading order at each breakpoint, gives each SVG route a continuous pointer target and shows current shift and remaining player turns at the dispatch cards. The owner reran all four reproductions at 1280, 390 and 320px, including the final actionable shift and undo. [Independent review](reviews/independent.md) · [Integration review](reviews/integration.md) · [Before](evidence/v1-review-reproduction.txt) · [After](evidence/v2-review-retest.txt)
+
+V3 added the live return forecast and paired seat experiment. Re-run `node tests/forecast.cjs` for the worked tactical choice and terminal boundaries, `node tests/seat-study.cjs` to independently regenerate and compare the raw CSV, and `python3 tests/review_ui.py` for the V2 regression checks. The browser tour also chooses both candidate lines for comparison and adopts the hold through the forecast dialog. A short office can end when both clerks consume all the available routes. Human playtesting remains outstanding.
