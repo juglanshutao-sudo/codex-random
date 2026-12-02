@@ -9,6 +9,8 @@ import statistics
 import sys
 import tempfile
 
+from pressure_bounds import pressure_assessment
+
 
 def fields(obj, required, optional=(), where=""):
     if not isinstance(obj, dict):
@@ -44,7 +46,12 @@ def stats(values):
 
 def reduce_run(data):
     fields(data, ("name", "fill_first", "pressure_unit", "standard_cm3", "mass_g", "cycles"),
-           ("check_cm3",), "实验")
+           ("check_cm3", "reading_error_bound"), "实验")
+    bound = data.get("reading_error_bound")
+    if "reading_error_bound" in data:
+        bound = number(bound, "reading_error_bound")
+        if bound < 0:
+            raise ValueError("reading_error_bound 必须大于等于零")
     name = label(data["name"], "name")
     unit = label(data["pressure_unit"], "pressure_unit")
     direction = data["fill_first"]
@@ -76,7 +83,7 @@ def reduce_run(data):
         ratio = rise / drop if direction == "sample" else drop / rise
         number(ratio, run_id + " 自由容积比", positive=True)
         groups[kind].append(ratio)
-        ledger.append({**row, "free_to_reference_ratio": ratio})
+        ledger.append({**row, "id": run_id, "kind": kind, "free_to_reference_ratio": ratio})
 
     for kind in ("blank", "standard", "sample"):
         if not groups[kind]:
@@ -108,6 +115,7 @@ def reduce_run(data):
                 check_volumes.append(volume)
     result = {
         "schema": "helium-cup/1", "name": name, "fill_first": direction,
+        "pressure_assessment": pressure_assessment(ledger, direction, standard, mass, check, bound),
         "pressure_unit": unit, "mass_g": mass, "standard_cm3": standard,
         "calibration": {"blank_ratio": blanks, "standard_ratio": standards, "ratio_gap": gap,
                         "reference_cm3": reference, "empty_sample_cell_cm3": cell},
@@ -144,19 +152,41 @@ def save_new(path, payload):
             temp.unlink(missing_ok=True)
 
 
+def print_summary(result):
+    a = result["pressure_assessment"]
+    print(f"{result['name']} · 压力误差界判定 {a['status']}", file=sys.stderr)
+    if a["status"] == "bounded":
+        low, high = a["mass_over_mean_volume_g_cm3_range"]
+        print(f"质量 / 平均体积的密度界 [{low:.9g}, {high:.9g}] g/cm³", file=sys.stderr)
+    if "check" in result:
+        bias = result["check"]["mean_error_cm3"]
+        comparison = a.get("check_comparison", "未取得可比较区间")
+        print(f"独立检验球平均偏差 {bias:+.9g} cm³ · {comparison}", file=sys.stderr)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="用双腔等温循环计算骨架体积、密度和重复性。")
     parser.add_argument("run", type=Path, help="一个样品及其空白、标样的 JSON")
     parser.add_argument("-o", "--output", type=Path, help="保存为新 JSON 文件，默认输出到标准输出")
+    parser.add_argument("--reading-error", type=float, help="每个压力读数最大绝对误差，与压力同单位。覆盖输入文件所设误差界。")
+    parser.add_argument("--summary", action="store_true", help="另向标准错误显示误差界和独立检验球核对结果")
     args = parser.parse_args(argv)
     try:
         data = json.loads(args.run.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+        if args.reading_error is not None and isinstance(data, dict):
+            data["reading_error_bound"] = args.reading_error
         result = reduce_run(data)
         payload = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
         if args.output:
             save_new(args.output, payload)
         else:
             sys.stdout.write(payload)
+        if args.summary:
+            print_summary(result)
+        assessment = result["pressure_assessment"]
+        if assessment["status"] == "indeterminate":
+            print(f"helium-cup: 声明误差界内不可判定（{assessment['reason']}），点估计仅供追溯", file=sys.stderr)
+            return 3
         return 0
     except (ValueError, OSError, ArithmeticError) as err:
         print(f"helium-cup: {err}", file=sys.stderr)

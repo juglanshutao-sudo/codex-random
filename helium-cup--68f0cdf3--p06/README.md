@@ -45,6 +45,25 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
 
 重复算例为人造的解析夹具。三次体积为 9.9、10.0、10.1 cm³，平均 10.0，样本标准差 0.1，RSD 为 1%。失效算例把标样读数写成了空白读数，两腔体积因此无法标定。[重复算例账本](evidence/repeats-report.json) · [错误输出](evidence/invalid.txt) · [测试实录](evidence/tests.txt)
 
+## 压力分辨率能支持这次标定吗？
+
+在 JSON 内设 `reading_error_bound`，或用 `--reading-error` 临时覆盖。此数为**每个压力读数的最大绝对误差**。例如，整数计数若只考虑四舍五入量化，可选择 0.5 计数。只有校准记录能支撑的假设才能用于自己的样品。加上 `--summary` 可在标准错误看到密度界与独立检验球的平均偏差，完整账本仍可导出。
+
+```sh
+python3 helium_cup.py examples/published.json --reading-error 0.5 --summary -o bounded.json
+python3 helium_cup.py examples/one-count.json --summary -o unresolved.json
+```
+
+第一份记录的质量除以平均体积落在 **[2.63608, 2.73889] g/cm³**。独立球平均偏差为 **+0.001814 cm³**，误差区间包含零。若假设压力读数无误差，则球的偏差超出该模型。第二份输入改自公开记录，空白与标样的平衡读数分别为 875 和 876。±0.5 计数已使标定差区间包含零，无法从读数辨识有限的参考腔体积。程序保存带有 `indeterminate` 结论的审计报告并返回 **3**。其中的名义密度 0.031326 g/cm³ 仅供追溯。[有界结果](evidence/published-bounded.json) · [不可判定账本](evidence/one-count-report.json) · [多分辨率对照](evidence/sensitivity.tsv)
+
+| `pressure_assessment.status` | 如何解读 |
+| --- | --- |
+| `not_assessed` | 沿用旧格式，仅有名义量和重复性。没有声明读数界。 |
+| `bounded` | 在所给读数范围和固定质量、标准体积等假设下，得到有限且物理可行的体积及密度区间。检验球是否匹配需另读 `check_comparison`。 |
+| `indeterminate` | 误差范围可颠倒压力次序、使校准差到达零，或无法证明置换体积为正。原因和能计算的部分保留在账本。 |
+
+`--reading-error 0` 表示压力读数视作精确。区间计算允许每次压力读数分别在 ±误差界内变化，将同一标定同时用于所有样品循环。其覆盖对象是读数误差；重复测量标准差、 质量、标样体积、温度、气体吸附或系统漂移引入的影响需单独考虑。检验球已知体积落在区间只代表与这一压力误差模型相容。
+
 ## 从账本复核计算
 
 设 `r = 样品腔自由气相体积 / 参考腔体积`。样品腔先加压时，`r = (equilibrium − base)/(high − equilibrium)`。参考腔先加压时取此比值的倒数。两个压力差保留各次循环的实测低压基线。
@@ -57,4 +76,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
 
 ## 设计、来源与状态
 
-项目号 P06，批次 20261201-68f0cdf3，负责人 P06 项目代理。需求、参照及差距见 [立项与来源](docs/design.md)，轮次、环境及待审项见 [迭代记录](docs/history.md)。本目录的原创程序、说明与合成夹具使用 [MIT 许可证](LICENSE)。公开实验仅录入注明出处的数值事实。运行工具为 Python、unittest 和标准库；作者验证按 Superpowers 的 verification-before-completion 指引执行。
+项目号 P06，批次 20261201-68f0cdf3，负责人 P06 项目代理。需求、参照及差距见 [立项与来源](docs/design.md)，轮次、环境及待审项见 [迭代记录](docs/history.md) 和 [独立评审](REVIEW.md)。本目录的原创程序、说明与合成夹具使用 [MIT 许可证](LICENSE)。公开实验仅录入注明出处的数值事实。运行工具为 Python、unittest 和标准库；作者验证按 Superpowers 的 verification-before-completion 指引执行。
