@@ -87,3 +87,5 @@ python grid_report.py new_grid/summary.json
 负责人 /root/p01。项目号 20261202-c7a91-P01，类别 F。数据、程序、图表均由本项目生成，采用 [MIT 许可证](LICENSE)；参照论文的权利归原作者。逐阶段证据与尚待审查内容见 [阶段记录](docs/stages.md)。
 
 三项独立 V1 审查分别覆盖[文献与推断](reviews/review_literature.md)、[方法与实现](reviews/review_method.md)及[复现与反例](reviews/review_replay.md)。修订后的 V3 已提交独立复测。
+
+[最终独立复验与首轮问题记录](reviews/README.md)
