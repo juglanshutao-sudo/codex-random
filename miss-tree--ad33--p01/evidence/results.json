@@ -1,0 +1,449 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "counts_by_n": [
+    2,
+    8,
+    32,
+    128,
+    512
+  ],
+  "total_cases": 682,
+  "uniform_growth_32_to_64": {
+    "full_candidates": 7.647058823529412,
+    "knuth_candidates": 4.0
+  },
+  "root_switch_sweep": [
+    {
+      "misses": 0,
+      "root": 1,
+      "cost": 5,
+      "total_weight": 3,
+      "hit_only_tree_cost": 5
+    },
+    {
+      "misses": 1,
+      "root": 0,
+      "cost": 7,
+      "total_weight": 4,
+      "hit_only_tree_cost": 7
+    },
+    {
+      "misses": 2,
+      "root": 0,
+      "cost": 8,
+      "total_weight": 5,
+      "hit_only_tree_cost": 9
+    },
+    {
+      "misses": 3,
+      "root": 0,
+      "cost": 9,
+      "total_weight": 6,
+      "hit_only_tree_cost": 11
+    },
+    {
+      "misses": 4,
+      "root": 0,
+      "cost": 10,
+      "total_weight": 7,
+      "hit_only_tree_cost": 13
+    },
+    {
+      "misses": 5,
+      "root": 0,
+      "cost": 11,
+      "total_weight": 8,
+      "hit_only_tree_cost": 15
+    },
+    {
+      "misses": 6,
+      "root": 0,
+      "cost": 12,
+      "total_weight": 9,
+      "hit_only_tree_cost": 17
+    },
+    {
+      "misses": 7,
+      "root": 0,
+      "cost": 13,
+      "total_weight": 10,
+      "hit_only_tree_cost": 19
+    },
+    {
+      "misses": 8,
+      "root": 0,
+      "cost": 14,
+      "total_weight": 11,
+      "hit_only_tree_cost": 21
+    },
+    {
+      "misses": 9,
+      "root": 0,
+      "cost": 15,
+      "total_weight": 12,
+      "hit_only_tree_cost": 23
+    },
+    {
+      "misses": 10,
+      "root": 0,
+      "cost": 16,
+      "total_weight": 13,
+      "hit_only_tree_cost": 25
+    }
+  ],
+  "bench": [
+    {
+      "n": 1,
+      "family": "uniform",
+      "cost": 3,
+      "full_candidates": 1,
+      "knuth_candidates": 1,
+      "median_ns": {
+        "full": 1165.9453125,
+        "knuth": 1196.2265625
+      }
+    },
+    {
+      "n": 1,
+      "family": "hot_hit",
+      "cost": 12,
+      "full_candidates": 1,
+      "knuth_candidates": 1,
+      "median_ns": {
+        "full": 1196.6953125,
+        "knuth": 1243.0078125
+      }
+    },
+    {
+      "n": 1,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 1,
+      "knuth_candidates": 1,
+      "median_ns": {
+        "full": 1422.0234375,
+        "knuth": 1304.03125
+      }
+    },
+    {
+      "n": 1,
+      "family": "left_gap",
+      "cost": 11,
+      "full_candidates": 1,
+      "knuth_candidates": 1,
+      "median_ns": {
+        "full": 1190.7421875,
+        "knuth": 1215.0
+      }
+    },
+    {
+      "n": 2,
+      "family": "uniform",
+      "cost": 8,
+      "full_candidates": 4,
+      "knuth_candidates": 4,
+      "median_ns": {
+        "full": 1801.09375,
+        "knuth": 2129.875
+      }
+    },
+    {
+      "n": 2,
+      "family": "hot_hit",
+      "cost": 27,
+      "full_candidates": 4,
+      "knuth_candidates": 4,
+      "median_ns": {
+        "full": 1830.203125,
+        "knuth": 1846.015625
+      }
+    },
+    {
+      "n": 2,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 4,
+      "knuth_candidates": 4,
+      "median_ns": {
+        "full": 1796.40625,
+        "knuth": 1841.3125
+      }
+    },
+    {
+      "n": 2,
+      "family": "left_gap",
+      "cost": 23,
+      "full_candidates": 4,
+      "knuth_candidates": 4,
+      "median_ns": {
+        "full": 1805.953125,
+        "knuth": 1866.828125
+      }
+    },
+    {
+      "n": 4,
+      "family": "uniform",
+      "cost": 20,
+      "full_candidates": 20,
+      "knuth_candidates": 16,
+      "median_ns": {
+        "full": 4146.46875,
+        "knuth": 4267.5625
+      }
+    },
+    {
+      "n": 4,
+      "family": "hot_hit",
+      "cost": 59,
+      "full_candidates": 20,
+      "knuth_candidates": 15,
+      "median_ns": {
+        "full": 3961.8125,
+        "knuth": 4022.1875
+      }
+    },
+    {
+      "n": 4,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 20,
+      "knuth_candidates": 16,
+      "median_ns": {
+        "full": 4057.875,
+        "knuth": 4150.1875
+      }
+    },
+    {
+      "n": 4,
+      "family": "left_gap",
+      "cost": 49,
+      "full_candidates": 20,
+      "knuth_candidates": 17,
+      "median_ns": {
+        "full": 4847.15625,
+        "knuth": 4143.9375
+      }
+    },
+    {
+      "n": 8,
+      "family": "uniform",
+      "cost": 50,
+      "full_candidates": 120,
+      "knuth_candidates": 64,
+      "median_ns": {
+        "full": 13541.3125,
+        "knuth": 11925.75
+      }
+    },
+    {
+      "n": 8,
+      "family": "hot_hit",
+      "cost": 129,
+      "full_candidates": 120,
+      "knuth_candidates": 57,
+      "median_ns": {
+        "full": 13212.0625,
+        "knuth": 11930.8125
+      }
+    },
+    {
+      "n": 8,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 120,
+      "knuth_candidates": 64,
+      "median_ns": {
+        "full": 13268.375,
+        "knuth": 11825.0
+      }
+    },
+    {
+      "n": 8,
+      "family": "left_gap",
+      "cost": 105,
+      "full_candidates": 120,
+      "knuth_candidates": 72,
+      "median_ns": {
+        "full": 13027.4375,
+        "knuth": 12007.75
+      }
+    },
+    {
+      "n": 16,
+      "family": "uniform",
+      "cost": 124,
+      "full_candidates": 816,
+      "knuth_candidates": 256,
+      "median_ns": {
+        "full": 63800.625,
+        "knuth": 41043.25
+      }
+    },
+    {
+      "n": 16,
+      "family": "hot_hit",
+      "cost": 283,
+      "full_candidates": 816,
+      "knuth_candidates": 225,
+      "median_ns": {
+        "full": 63035.75,
+        "knuth": 45678.75
+      }
+    },
+    {
+      "n": 16,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 816,
+      "knuth_candidates": 256,
+      "median_ns": {
+        "full": 59894.875,
+        "knuth": 42982.25
+      }
+    },
+    {
+      "n": 16,
+      "family": "left_gap",
+      "cost": 225,
+      "full_candidates": 816,
+      "knuth_candidates": 298,
+      "median_ns": {
+        "full": 62648.875,
+        "knuth": 43429.25
+      }
+    },
+    {
+      "n": 32,
+      "family": "uniform",
+      "cost": 302,
+      "full_candidates": 5984,
+      "knuth_candidates": 1024,
+      "median_ns": {
+        "full": 377165.5,
+        "knuth": 165802.75
+      }
+    },
+    {
+      "n": 32,
+      "family": "hot_hit",
+      "cost": 621,
+      "full_candidates": 5984,
+      "knuth_candidates": 897,
+      "median_ns": {
+        "full": 405404.75,
+        "knuth": 166158.25
+      }
+    },
+    {
+      "n": 32,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 5984,
+      "knuth_candidates": 1024,
+      "median_ns": {
+        "full": 378825.25,
+        "knuth": 157438.0
+      }
+    },
+    {
+      "n": 32,
+      "family": "left_gap",
+      "cost": 481,
+      "full_candidates": 5984,
+      "knuth_candidates": 1214,
+      "median_ns": {
+        "full": 371784.75,
+        "knuth": 175499.5
+      }
+    },
+    {
+      "n": 64,
+      "family": "uniform",
+      "cost": 720,
+      "full_candidates": 45760,
+      "knuth_candidates": 4096,
+      "median_ns": {
+        "full": 3036275.5,
+        "knuth": 676395.5
+      }
+    },
+    {
+      "n": 64,
+      "family": "hot_hit",
+      "cost": 1359,
+      "full_candidates": 45760,
+      "knuth_candidates": 3585,
+      "median_ns": {
+        "full": 2896674.0,
+        "knuth": 752463.0
+      }
+    },
+    {
+      "n": 64,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 45760,
+      "knuth_candidates": 4096,
+      "median_ns": {
+        "full": 2509962.5,
+        "knuth": 649720.5
+      }
+    },
+    {
+      "n": 64,
+      "family": "left_gap",
+      "cost": 1025,
+      "full_candidates": 45760,
+      "knuth_candidates": 4902,
+      "median_ns": {
+        "full": 2462862.5,
+        "knuth": 709139.0
+      }
+    },
+    {
+      "n": 128,
+      "family": "uniform",
+      "cost": 1682,
+      "full_candidates": 357760,
+      "knuth_candidates": 16384,
+      "median_ns": {
+        "full": 22479717.0,
+        "knuth": 2739492.0
+      }
+    },
+    {
+      "n": 128,
+      "family": "hot_hit",
+      "cost": 2961,
+      "full_candidates": 357760,
+      "knuth_candidates": 14337,
+      "median_ns": {
+        "full": 22141919.0,
+        "knuth": 2948572.0
+      }
+    },
+    {
+      "n": 128,
+      "family": "zero",
+      "cost": 0,
+      "full_candidates": 357760,
+      "knuth_candidates": 16384,
+      "median_ns": {
+        "full": 17105269.0,
+        "knuth": 2600597.0
+      }
+    },
+    {
+      "n": 128,
+      "family": "left_gap",
+      "cost": 2177,
+      "full_candidates": 357760,
+      "knuth_candidates": 19702,
+      "median_ns": {
+        "full": 25837824.0,
+        "knuth": 3037432.0
+      }
+    }
+  ]
+}

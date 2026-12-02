@@ -1,0 +1,286 @@
+[
+  {
+    "hit": [
+      1,
+      1,
+      1
+    ],
+    "gap": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidates": [
+      {
+        "tree": [
+          0,
+          null,
+          [
+            1,
+            null,
+            [
+              2,
+              null,
+              null
+            ]
+          ]
+        ],
+        "comparisons": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "cost": 6
+      },
+      {
+        "tree": [
+          0,
+          null,
+          [
+            2,
+            [
+              1,
+              null,
+              null
+            ],
+            null
+          ]
+        ],
+        "comparisons": [
+          1,
+          1,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "cost": 6
+      },
+      {
+        "tree": [
+          1,
+          [
+            0,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null
+          ]
+        ],
+        "comparisons": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "cost": 5
+      },
+      {
+        "tree": [
+          2,
+          [
+            0,
+            null,
+            [
+              1,
+              null,
+              null
+            ]
+          ],
+          null
+        ],
+        "comparisons": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1
+        ],
+        "cost": 6
+      },
+      {
+        "tree": [
+          2,
+          [
+            1,
+            [
+              0,
+              null,
+              null
+            ],
+            null
+          ],
+          null
+        ],
+        "comparisons": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "cost": 6
+      }
+    ],
+    "best_root": 1,
+    "cost": 5
+  },
+  {
+    "hit": [
+      1,
+      1,
+      1
+    ],
+    "gap": [
+      10,
+      0,
+      0,
+      0
+    ],
+    "candidates": [
+      {
+        "tree": [
+          0,
+          null,
+          [
+            1,
+            null,
+            [
+              2,
+              null,
+              null
+            ]
+          ]
+        ],
+        "comparisons": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "cost": 16
+      },
+      {
+        "tree": [
+          0,
+          null,
+          [
+            2,
+            [
+              1,
+              null,
+              null
+            ],
+            null
+          ]
+        ],
+        "comparisons": [
+          1,
+          1,
+          3,
+          3,
+          3,
+          2,
+          2
+        ],
+        "cost": 16
+      },
+      {
+        "tree": [
+          1,
+          [
+            0,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null
+          ]
+        ],
+        "comparisons": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "cost": 25
+      },
+      {
+        "tree": [
+          2,
+          [
+            0,
+            null,
+            [
+              1,
+              null,
+              null
+            ]
+          ],
+          null
+        ],
+        "comparisons": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1
+        ],
+        "cost": 26
+      },
+      {
+        "tree": [
+          2,
+          [
+            1,
+            [
+              0,
+              null,
+              null
+            ],
+            null
+          ],
+          null
+        ],
+        "comparisons": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "cost": 36
+      }
+    ],
+    "best_root": 0,
+    "cost": 16
+  }
+]
