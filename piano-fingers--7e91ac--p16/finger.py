@@ -57,6 +57,14 @@ def suggest(args):
     print("概率来自本模型；钉点的 100% 表示人工约束。")
 
 
+def protect_inputs(output, sources):
+    if output is None:
+        return
+    for source in sources:
+        if output.resolve() == source.resolve() or (output.exists() and source.exists() and output.samefile(source)):
+            raise ValueError(f"输出与输入文件重合：{source}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -78,11 +86,13 @@ def main():
         if args.action == "suggest":
             suggest(args)
         elif args.action == "train":
+            protect_inputs(args.output, [args.train])
             rows = piano.load_rows(args.train)
             model = piano.fit(rows)
             model["training_sha256"] = piano.fingerprint(args.train)
             piano.write_json(model, args.output)
         else:
+            protect_inputs(args.output, [args.train, args.test])
             out = piano.evaluate(piano.load_rows(args.train), piano.load_rows(args.test))
             out.update({"training_sha256": piano.fingerprint(args.train), "test_sha256": piano.fingerprint(args.test)})
             piano.write_json(out, args.output)
