@@ -26,7 +26,11 @@ def point(node, x, y):
 
 
 def polygon(element):
-    return np.array([list(map(float, v.split(","))) for v in element.get("points").split()])
+    points = np.array([list(map(float, v.split(","))) for v in element.get("points").split()])
+    # PDF exporters need an explicit closing segment. Geometry routines close the ring themselves.
+    if len(points) > 1 and np.array_equal(points[0], points[-1]):
+        return points[:-1]
+    return points
 
 
 def as_pdf(data):

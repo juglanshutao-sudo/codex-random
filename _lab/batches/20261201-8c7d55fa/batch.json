@@ -9,14 +9,38 @@
       "category": "F",
       "owner": "/root/p01",
       "path": "projects/lens-contact--8c7d55fa--p01",
-      "status": "in_review",
+      "status": "accepted",
       "research": true,
       "demand": null,
       "evidence": [
-        "results/summary.json"
+        "results/summary.json",
+        "results/sweep.csv"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P02",
@@ -25,11 +49,37 @@
       "category": "F",
       "owner": "/root/p02",
       "path": "projects/saddle-gap--8c7d55fa--p02",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/primary.json",
+        "evidence/full.csv"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P03",
@@ -38,11 +88,37 @@
       "category": "G",
       "owner": "/root/p03",
       "path": "projects/edit-witness--8c7d55fa--p03",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "results/summary.json",
+        "results/registered_cases.json"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1"
     },
     {
       "slot": "P04",
@@ -51,11 +127,37 @@
       "category": "F",
       "owner": "/root/p04",
       "path": "projects/tile-light--8c7d55fa--p04",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/conditions.csv",
+        "evidence/tile-light.png"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P05",
@@ -64,11 +166,23 @@
       "category": "C",
       "owner": "/root/p05",
       "path": "projects/frame-hold--8c7d55fa--p05",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "DESIGN.md",
+      "evidence": [
+        "evidence/shot014.txt",
+        "evidence/contracts.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P06",
@@ -77,14 +191,24 @@
       "category": "C",
       "owner": "/root/p06",
       "path": "projects/ods-slice--8c7d55fa--p06",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "docs/research.md",
       "evidence": [
-        "evidence/v3-tests.txt"
+        "evidence/v3-tests.txt",
+        "evidence/dispatch.jsonl"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P07",
@@ -93,11 +217,23 @@
       "category": "C",
       "owner": "/root/p07",
       "path": "projects/side-break--8c7d55fa--p07",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "study/research.md",
+      "evidence": [
+        "evidence/recording-sheet.txt",
+        "evidence/wav-short.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P08",
@@ -106,11 +242,23 @@
       "category": "D",
       "owner": "/root/p08",
       "path": "projects/plot-route--8c7d55fa--p08",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "study/RESEARCH.md",
+      "evidence": [
+        "evidence/postcard-audit.txt",
+        "evidence/postcard-proof.png"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074"
     },
     {
       "slot": "P09",
@@ -119,14 +267,32 @@
       "category": "B",
       "owner": "/root/p09",
       "path": "projects/lift-docket--8c7d55fa--p09",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
       "demand": null,
       "evidence": [
-        "evidence/browser.json"
+        "evidence/browser.json",
+        "evidence/mobile.png",
+        "evidence/oracle.json"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "e4c034b19b70ae9d65f9ea1cfb846d9127fef4bc",
+          "report": "reviews/functional.md",
+          "result": "pass"
+        },
+        {
+          "role": "visual",
+          "agent": "/root/visual_review",
+          "commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0"
     },
     {
       "slot": "P10",
@@ -135,14 +301,31 @@
       "category": "A",
       "owner": "/root/p10",
       "path": "projects/carbon-echo--8c7d55fa--p10",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
       "demand": null,
       "evidence": [
-        "evidence/browser-results.json"
+        "evidence/browser-results.json",
+        "evidence/pressure-layer-4.png"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "e4c034b19b70ae9d65f9ea1cfb846d9127fef4bc",
+          "report": "reviews/functional.md",
+          "result": "pass"
+        },
+        {
+          "role": "visual",
+          "agent": "/root/visual_review",
+          "commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0"
     },
     {
       "slot": "P11",
@@ -151,14 +334,24 @@
       "category": "D",
       "owner": "/root/p11",
       "path": "projects/volvelle-desk--8c7d55fa--p11",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "docs/references.md",
       "evidence": [
+        "evidence/printed-edges.txt",
         "sample/proof.csv"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_method",
+          "commit": "e632d264ea42e10b4f56e29158a1fa95f95b5939",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "e632d264ea42e10b4f56e29158a1fa95f95b5939"
     },
     {
       "slot": "P12",
@@ -167,14 +360,24 @@
       "category": "E",
       "owner": "/root/p12",
       "path": "projects/motion-states--8c7d55fa--p12",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "SOURCES.md",
       "evidence": [
-        "evidence/study/aggregate.json"
+        "evidence/study/aggregate.json",
+        "evidence/v3/summary.json"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_method",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P13",
@@ -183,11 +386,23 @@
       "category": "G",
       "owner": "/root/p13",
       "path": "projects/null-calculus--8c7d55fa--p13",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "evidence/sources.md",
+      "evidence": [
+        "evidence/validation.md",
+        "evidence/billing-report.json"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074"
     },
     {
       "slot": "P14",
@@ -196,11 +411,23 @@
       "category": "A",
       "owner": "/root/p14",
       "path": "projects/avalanche-score--8c7d55fa--p14",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/verification.json",
+        "edition/atlas.png"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1"
     },
     {
       "slot": "P15",
@@ -209,11 +436,23 @@
       "category": "G",
       "owner": "/root/p15",
       "path": "projects/match-dual--8c7d55fa--p15",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/v3-oracles.json",
+        "evidence/demo.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "e9556f5107fe6e1e42e80bc0852c9b7a3adf050f",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "e9556f5107fe6e1e42e80bc0852c9b7a3adf050f"
     },
     {
       "slot": "P16",
@@ -222,11 +461,27 @@
       "category": "F",
       "owner": "/root/p16",
       "path": "projects/slack-span--8c7d55fa--p16",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "docs/sources.md",
+      "evidence": [
+        "evidence/final-sheet/summary.json",
+        "evidence/final-sheet/profile.png",
+        "evidence/final-sheet/marks.csv",
+        "evidence/final-sheet/supports.csv",
+        "evidence/v3-oracle.csv",
+        "docs/validation.md"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "06f7f1b9123bf64f8c4e5b24d2f5dfdc93c1b8b9",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "06f7f1b9123bf64f8c4e5b24d2f5dfdc93c1b8b9"
     }
   ]
 }

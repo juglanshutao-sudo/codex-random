@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P07",
+  "title": "磁带翻面单",
+  "category": "C",
+  "core_mechanism": "保持曲序和不可拆曲组，在不同面长与间隙下寻找可行分界并报告最均衡余量或超时见证",
+  "path": "projects/side-break--8c7d55fa--p07",
+  "purpose": "磁带合辑制作者根据每面时长编排分面并保留曲序",
+  "owner": "/root/p07",
+  "status": "已通过独立验收",
+  "version": "1.1.0",
+  "run": "python3 sidebreak.py examples/night-ferry.json --all",
+  "demo": "evidence/recording-sheet.txt",
+  "review": "reviews/README.md"
+}

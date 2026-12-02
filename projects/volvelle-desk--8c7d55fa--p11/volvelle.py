@@ -13,7 +13,7 @@ import fitz
 import numpy as np
 
 from layout import build_pages
-from proof import as_pdf, export_pdf, pix, preview, save_report, verify
+from proof import as_pdf, export_pdf, layer, pix, polygon, preview, save_report, verify
 
 BOUNDS = {"wheel_radius_mm": (72,89), "pivot_diameter_mm": (1.5,5),
           "window_fraction": (.45,.98), "alignment_deg": (0,5),
@@ -120,12 +120,31 @@ def require_pass(rows):
         raise ValueError(f"档位 {', '.join(bad)} 未通过遮挡或公差校验，请调整版型或文本。")
 
 
+def check_printed_aperture(page, face_path):
+    """Check for cut ink on the actual PDF, independently of SVG raster equivalence."""
+    face = ET.parse(face_path).getroot()
+    vertices = polygon(layer(face, "aperture"))
+    density = 8  # pixels per mm
+    scale = density * 25.4 / 72
+    bitmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
+    rgb = np.frombuffer(bitmap.samples, dtype=np.uint8).reshape(bitmap.height, bitmap.width, 3)
+    for number, (start, end) in enumerate(zip(vertices, np.roll(vertices, -1, axis=0)), 1):
+        for fraction in (.15, .32, .5, .68, .85):
+            x, y = np.rint(density * (start + fraction * (end - start))).astype(int)
+            local = rgb[y-2:y+3, x-2:x+3].astype(float)
+            red, green = local[:, :, 0], local[:, :, 1]
+            if not np.any((red > 1.7 * green) & (red < 210) & (green < 120)):
+                raise ValueError(f"PDF 读数窗第 {number} 边缺少印刷剪线")
+
+
 def inspect_pdf(folder):
     with fitz.open(folder / "print.pdf") as pdf:
         if len(pdf)!=2:
             raise ValueError("印刷 PDF 页数应为 2")
         for i,part in enumerate(("face","wheel")):
             page = pdf[i]
+            if part == "face":
+                check_printed_aperture(page, folder / "face.svg")
             mm = np.array([page.rect.width,page.rect.height])*25.4/72
             if not np.allclose(mm,[210,297],atol=.02):
                 raise ValueError("印刷 PDF 不是 A4 原寸")

@@ -1,0 +1,71 @@
+{
+  "format": "plot-route/1",
+  "title": "换笔前该停在哪一侧",
+  "page_mm": [
+    200,
+    140
+  ],
+  "start_mm": [
+    6,
+    5
+  ],
+  "finish_mm": null,
+  "layers": [
+    {
+      "id": "body",
+      "color": "#17394a",
+      "width_mm": 0.4,
+      "strokes": [
+        {
+          "id": "left",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "locked": true
+        },
+        {
+          "id": "right",
+          "points": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "accent",
+      "color": "#17394a",
+      "width_mm": 0.4,
+      "strokes": [
+        {
+          "id": "mark",
+          "points": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "locked": true
+        }
+      ]
+    }
+  ]
+}

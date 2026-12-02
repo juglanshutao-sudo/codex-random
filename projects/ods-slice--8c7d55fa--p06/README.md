@@ -18,3 +18,5 @@ python -m unittest discover -s tests -v
 ## 逐行对账
 
 大型迁移任务可使用 `--format jsonl`，把每个单元格连同表名与地址输出为一个 JSON 对象。下游可以一行一行核对。解析和格式验证先完成，避免无效表或坏范围产生半份正常报告；输出阶段逐格序列化。V3 的测试逐项比较两种输出，对同一窗口的 20 个地址得到完全相同的内容。[逐行样本](evidence/dispatch.jsonl) · [11 项回归](evidence/v3-tests.txt)
+
+[独立评审、问题处理与复验](reviews/README.md)

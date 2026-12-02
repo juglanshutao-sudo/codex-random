@@ -1,0 +1,31 @@
+test_catenary (unittest.loader._FailedTest.test_catenary) ... ERROR
+test_demo_outputs_and_safe_retry (test_delivery.DeliveryTests.test_demo_outputs_and_safe_retry) ... FAIL
+
+======================================================================
+ERROR: test_catenary (unittest.loader._FailedTest.test_catenary)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_catenary
+Traceback (most recent call last):
+  File "<python-prefix>/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-prefix>/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "tests/test_catenary.py", line 4, in <module>
+    from catenary import Span, solve
+ModuleNotFoundError: No module named 'catenary'
+
+
+======================================================================
+FAIL: test_demo_outputs_and_safe_retry (test_delivery.DeliveryTests.test_demo_outputs_and_safe_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_delivery.py", line 19, in test_demo_outputs_and_safe_retry
+    self.assertEqual(done.returncode, 0, done.stderr)
+AssertionError: 2 != 0 : <python-prefix>/bin/python: can't open file 'slack_span.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+FAILED (failures=1, errors=1)

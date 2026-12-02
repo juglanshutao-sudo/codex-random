@@ -1,0 +1,7 @@
+{
+  "title": "工资单复核：只比较已计算的本期工时",
+  "domains": {"hours": [null, -1, 0, 40, 41]},
+  "assume": "hours >= 0",
+  "left": "hours BETWEEN 0 AND 40",
+  "right": "hours IS NOT NULL AND hours <= 40"
+}

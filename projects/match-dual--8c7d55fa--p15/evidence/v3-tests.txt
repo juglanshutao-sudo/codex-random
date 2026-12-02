@@ -1,0 +1,20 @@
+test_checker_accepts_an_alternate_optimum (test_audit_view.AuditView.test_checker_accepts_an_alternate_optimum) ... ok
+test_explains_exact_hall_obstruction (test_audit_view.AuditView.test_explains_exact_hall_obstruction) ... ok
+test_explains_real_assignments_and_prices (test_audit_view.AuditView.test_explains_real_assignments_and_prices) ... ok
+test_explanation_requires_full_verification (test_audit_view.AuditView.test_explanation_requires_full_verification) ... ok
+test_rectangular_false_optimum_even_with_equal_claimed_objectives (test_audit_view.AuditView.test_rectangular_false_optimum_even_with_equal_claimed_objectives) ... ok
+test_unused_resource_negative_creates_duality_gap (test_audit_view.AuditView.test_unused_resource_negative_creates_duality_gap) ... ok
+test_bad_input_rejected (test_cli.CommandLine.test_bad_input_rejected) ... ok
+test_proof_rejections_exit_nonzero (test_cli.CommandLine.test_proof_rejections_exit_nonzero) ... ok
+test_verifier_as_single_file_and_stdin (test_cli.CommandLine.test_verifier_as_single_file_and_stdin) ... ok
+test_displacement_negative_forbidden_rectangular (test_core.Core.test_displacement_negative_forbidden_rectangular) ... ok
+test_empty_and_tall (test_core.Core.test_empty_and_tall) ... ok
+test_infeasible_subset_amid_spare_resources (test_core.Core.test_infeasible_subset_amid_spare_resources) ... ok
+test_large_integer_precision (test_core.Core.test_large_integer_precision) ... ok
+test_reject_invalid_hall_witness (test_core.Core.test_reject_invalid_hall_witness) ... ok
+test_tampering_and_shape (test_core.Core.test_tampering_and_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.682s
+
+OK

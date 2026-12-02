@@ -45,3 +45,5 @@ python tests/browser.py
 - [固定班表](shifts.json) · [调度规则及预告](engine.mjs) · [剧院场景原创绘图](rooms.mjs)
 
 四层画面为本项目的 Canvas 几何绘制，全部场景、人物名称、班表、程序及文字由本项目制作。系统字体通过 CSS 调用，未打包字体、音乐或第三方图像。三个参考作品的内容及商标归相应权利人。Chromium 和 Playwright 仅作测试工具，未随成品分发。此目录未另行指定开放源码许可证。
+
+[独立评审、问题处理与复验](reviews/README.md)

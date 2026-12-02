@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "exhaustive_alphabet": "abc",
+  "exhaustive_max_length": 3,
+  "panels": {
+    "alphabet": "abcd",
+    "query_min_length": 3,
+    "query_max_length": 5,
+    "seeds": [109, 211, 307, 401],
+    "paired_queries_per_seed": 25,
+    "panel_size": 8,
+    "regimes": ["uniform", "compound"]
+  }
+}

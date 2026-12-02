@@ -25,3 +25,7 @@ python tests/regressions.py
 ```
 
 负责人按实际制表和纸艺工作坊的使用情境选择两盘结构。背景及同类工具比较见[设计目标](docs/design.md)与[三项参照](docs/references.md)。样刊条目和制图程序由本批制作。
+
+独立评审在实际 PDF 中发现窗框底边缺失。现已显式闭合该边，并在 `check` 中检查成品 PDF 四边的剪线墨色。另以 Poppler 在 254 dpi 渲染，每边取五处样点，旧样刊底边 0/5，新样刊四边均为 5/5。安装 Poppler 后可运行 `python tests/printed_edges.py sample` 独立复查。[成品剪线实测](evidence/printed-edges.txt)
+
+[独立评审、问题处理与复验](reviews/README.md)
