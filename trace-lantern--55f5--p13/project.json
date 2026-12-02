@@ -7,13 +7,27 @@
   "project_id": "20261201-55f5acddbf-P13",
   "owner": "/root/p13",
   "project_path": "trace-lantern--55f5--p13",
-  "version": "V1",
-  "status": "awaiting-independent-review",
+  "version": "V3",
+  "status": "candidate for independent retest",
   "summary": "检查有限事件记录的时序约束，定位触发点和守卫断裂位置。",
   "main_user_action": "提供公式和事件 JSON，读取逐位置真值和可重放的子式证明。",
   "mechanism": "共享子式反向求值，记录最早见证或阻断，按区间展开证明依赖",
   "entry": "lantern.py",
   "run": "python3 -B lantern.py 'G (request -> F ack)' examples/retry.json --proof",
-  "evidence": ["evidence/protocol.md", "evidence/v0.json", "evidence/v1.json", "evidence/retry.txt", "STAGES.md"],
-  "facts": {"oracle_formulas": 136, "exhaustive_traces": 340, "direct_comparisons": 170272, "proof_replays": 4896, "mismatches": 0, "cli_tests_and_unit_cases": 7}
+  "evidence": [
+    "evidence/protocol.md",
+    "evidence/v0.json",
+    "evidence/v1.json",
+    "evidence/retry.txt",
+    "STAGES.md",
+    "evidence/v3-interleaved.json"
+  ],
+  "facts": {
+    "oracle_formulas": 136,
+    "exhaustive_traces": 340,
+    "direct_comparisons": 170272,
+    "proof_replays": 4896,
+    "mismatches": 0,
+    "cli_tests_and_unit_cases": 7
+  }
 }

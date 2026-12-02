@@ -48,7 +48,7 @@ printf '%s\n' '[{"label":"shutdown","holds":[]}]' | python3 -B lantern.py 'X tru
 | --- | --- | --- |
 | [De Giacomo 与 Vardi，IJCAI 2013](https://ijcai.org/proceedings/2013/132) | 基于有限词的 LTLf 定义给出了强 next、until 与末位语义。直接量词定义用于独立测试预言机。 | 论文同时研究 LDLf 和可满足性。本工具只在给定记录上评价未来时 LTLf 子集。 |
 | [Spot，有限语义教程](https://spot.lre.epita.fr/tut12.html) | 教程演示将有限行为嵌入带 alive 的无限词，再作自动机转换；文中有限语义的强 next 写作 X[!]。本项目的 X 固定取强语义。 | 本项目不能输出通用识别自动机，也不直接读取 Spot 全部语法。它保存具体记录中各子式的真值以便解释。 |
-| [LogScope，NASA Tech Brief，2012](https://ntrs.nasa.gov/citations/20120013237) | 从测试结束后的日志检查要求。示例和退出码围绕这一操作设计。 | LogScope 可处理数据参数；本工具输入为布尔命题。多个请求 ID 的关联要在生成输入时处理。 |
+| [LogScope，NASA Tech Brief，2012](https://ntrs.nasa.gov/citations/20120013237) | 从测试结束后的日志检查要求。示例和退出码围绕这一操作设计。 | LogScope 可处理数据参数；本工具输入为布尔命题。V3 可按请求 ID 把交错日志分开核查；更一般的数据谓词仍需在输入端构造。 |
 
 ## 设计与验证
 
@@ -63,3 +63,9 @@ python3 -B verify.py
 V0 先固定了[端点实验](evidence/protocol.md)。V1 的 `verify.py` 由独立表示的公式直接枚举区间，比较 136 个公式、340 条短轨迹上的 170,272 个起点判断。它还重放 4,896 份证明，将全部未被原子叶子约束的 p/q 观测取反后重新按定义求值。全部一致。有限穷举范围是 1 至 4 个事件，重放范围是 1 至 2 个事件。[V0 数据](evidence/v0.json) · [V1 数据](evidence/v1.json) · [阶段记录](STAGES.md)
 
 设计与实现归属本批次 P13 的 Trace Lantern 项目负责人。解析器、求值器、实验脚本与示例均为本项目原创。参考作品仅作语义和工作流程依据。项目代码、文档与合成样例采用 [MIT 许可证](LICENSE)。
+
+## 交错会话的复核
+
+运行 `python3 partition.py "G (request -> F ack)" examples/interleaved.json --proof --json`。若混在一起看，b 的确认会让 a 看似也收到了确认。按 key 分别检查，a 失败、b 通过。每个局部事件保留原日志的索引，证明中的 source_focus 可以直接定位原行；局部区间请通过 source_indices 映射。每组起止都按完整有限会话处理，输入仅凭给出的 key 归并，日志截断会影响结论。此示例含一个失败组，正常退出码为 1。
+
+[双会话的实际证明](evidence/v3-interleaved.json)
