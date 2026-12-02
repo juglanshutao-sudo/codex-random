@@ -35,6 +35,20 @@ diff -qr /tmp/vernier-19 /tmp/vernier-19-copy
 
 支持主尺节距 0.5–20 mm，2–50 个副尺格，1–250 个主尺格的行程。完整含边界支持段的主尺须放入 165 mm。容差支持 0 到一个主尺节距。十进制或分数输入每部分最多 12 位。模型使用 Python Fraction。纸模可查几何，不提供实体设备的准确度、打印机实测或置信区间。
 
+## 两张纸的缩放差会改变读数吗？
+
+`calibrate` 从**有编号的吻合对**和印出的横向 50 mm 核对线，反算副尺零线相对于主尺零线的真实长度区间。若两尺来自同一张纸且假定横向均匀缩放，只需提供一次核对线实测长度。若来自分别打印的两张纸，则各测一次。`--gauge-error` 是各次核对线测量误差的绝对上界，`--tolerance` 是肉眼判为重合时允许的物理间距，两者单位均为毫米。20 mm 纵线用于检查输出方向与纵向比例，不参与水平方向的反演。模型未包含纸张局部伸缩、裁边偏斜或零线错位。
+
+```sh
+python3 -B vernier.py calibrate examples/lesson.json --mark 6:9 --mark 7:10 --main-gauge 50 --slider-gauge 50.5
+python3 -B vernier.py calibrate examples/lesson.json --mark 6:9 --mark 7:10 --main-gauge 50 --gauge-error 0.1
+python3 -B examples/print_study.py
+```
+
+第一条命令模拟主尺按 100%、副尺按 101% 输出。沿用 ±0.25 mm 的目测阈值，两对刻线一起约束出 [17.935, 17.98] mm。把副尺的核对线改为 49.5 mm 后，共同可行区间为空。第二条假定两尺共用同一倍率，输出 [18.213, 18.25] mm。若把两个 50 mm 核对线分开测并分别允许 ±0.1 mm，区间变为 [18.087, 18.277] mm。[顺逆游标的 16 组模拟结果](examples/print-study.csv)
+
+设两张纸的横向倍率为 a、b，真实位移为 x。每对观测要求 |x + v·b − mp·a| ≤ t，同时要求 0 ≤ x ≤ 行程·a。程序消去 b，对 (a,x) 多边形做闭半平面裁剪，共用一张纸时另加 b = a。结果的 `endpoint_witnesses` 给出实现上下界的具体倍率。空区间表示给定测量与所有观测不能同时成立。全部算式使用精确分数，表中数据均为模拟测量。
+
 ## 教学需求与参考
 
 - Fairfield University 的实验讲义要求学生先由零线判断主尺，再找吻合的副尺线，并建议用模拟器自测。图 3 的 9.15 mm 是本项目独立样例之一。借用其分步读数顺序，补充非唯一情况下的区间。讲义图像与模拟器均未收录。[Fairfield 实验讲义](https://angelabi.github.io/GenPhysLaboratory/verniercaliper/)

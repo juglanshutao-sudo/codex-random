@@ -1,0 +1,9 @@
+# P02 independent reproduction and counterexample review
+
+Reviewer `/root/research_review_a` did not implement P02. Tested frozen commit `c9974e566c040c02a31146221d267238686bf001` with CPython 3.12.14 on Linux. The project itself uses the standard library. The separate `research_a_probe.py` uses NumPy 2.3.5 and SciPy 1.17.0.
+
+I ran `python -B bench.py study --out <fresh directory>`, `python -B phase.py --out <fresh csv>` and `python -B -m unittest -q`. Eight tests passed. The five study outputs and the separately regenerated grid-phase CSV matched the supplied artifacts byte-for-byte.
+
+I independently programmed the discrete experiment without importing the author's package. My integrator evolves a NumPy enthalpy vector using second differences, a reflected temperature at the hot ghost cell, an insulated far ghost cell and a clipped liquid fraction. NumPy interpolation locates the half-liquid front. SciPy Brent's method evaluates the exact sharp similarity root. For the 162 registered rows, all numerical front lengths (half and volume) and sharp reference lengths agreed to 2.78e-16 or better. Reclassification recovered 15 worsening half-front cases and 16 worsening volume cases among 108 comparisons each. Independent simulations at all 195 exploration points reproduced the 33/65, 7/65 and 0/65 worsening counts, with up to 5.56e-17 disagreement in absolute-error change.
+
+At Ste 3, t=0.01, dx=1/32, widths .025 and .0125 gave half-front errors .000880061 and .002309235 at Fo .25. Halving Fo gave .001056662 and .002500693. Doubling domain length at fixed dx preserved each result to the printed digits. This is an actual counterexample to the registered universal monotonicity statement. Its frequency on a specified deterministic grid is descriptive. No claim of continuum monotonicity failure or material-specific experimental validation follows. No unresolved reproducibility finding.

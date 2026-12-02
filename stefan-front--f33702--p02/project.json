@@ -8,12 +8,25 @@
   "mechanism": "一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差",
   "path": "stefan-front--f33702--p02",
   "owner": "/root/p02",
-  "status": "in_review",
+  "status": "reviewed",
   "run": "python bench.py case --out /tmp/stefan-f33702-demo",
   "verify": "python -m unittest -v",
   "demo": "data/summary.json",
   "research": true,
   "demand": false,
   "docs": "docs/stages.md",
-  "core_mechanism": "一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差"
+  "core_mechanism": "一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "c9974e566c040c02a31146221d267238686bf001",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p01",
+    "p03",
+    "research_a"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": false,
+    "research": true
+  }
 }
