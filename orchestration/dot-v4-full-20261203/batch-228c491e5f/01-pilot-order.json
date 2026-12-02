@@ -1,0 +1,31 @@
+{
+  "parent": "dot-v4-full-20261203",
+  "inbound": "V4 原批次群发 r1",
+  "task_id": "228c491e5f-r1-p10-audit",
+  "revision": 1,
+  "batch_id": "20261201-228c491e5f",
+  "mode": "audit_existing",
+  "target": "new independent auditor r1_folio",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "write_scope": "Only /workspace/dot-r1-control/work/pilot-audit",
+  "acceptance": "Reopen a rehearsal on mobile/desktop and inspect persistence, selection and recovery with realistic operations. Report reproducible user-impact gaps and a bounded independent test; no implementation.",
+  "project_id": "20261201-228c491e5f-P10",
+  "path": "blocking-folio--228c491e5f--p10",
+  "mapping": "Original coordinator received this user order in the same thread that delivered main af5929037a1f04ea8a85d0ecf225604c48b35b05. Original project owner /root/p10 was a child of this thread; separate historic cloud conversations are not assumed accessible.",
+  "inventory": {
+    "indexed": 1183,
+    "owned_project_roots_matching_last_release": 16,
+    "candidates": [
+      "P10 archive and touch selection",
+      "P12 book reading and calibration",
+      "P16 finite arithmetic"
+    ]
+  },
+  "checks": "Read v4 0–16, Appendix E; rule blob f11e837d9fef9dd9def34dc42ee5a403ffd4e49f. Checked canonical orchestration at c2015f5ec5946b28329e24804c0ac44e1f07eb1d, latest central r3, no overlapping named project order. Parent remains the global index writer.",
+  "states": {
+    "dispatch": "intent",
+    "development": "original V4",
+    "review": "pending independent audit",
+    "save": "previous release verified on main"
+  }
+}
