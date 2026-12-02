@@ -57,6 +57,7 @@ def main(argv=None):
     parser.add_argument('--step',type=int,default=200,help='candidate spacing from 5000 m (default 200 m)')
     parser.add_argument('--max-gap',type=int,default=1000,help='largest interpolation span (default 1000 m)')
     parser.add_argument('--at',type=int,metavar='M',help='add independent audit of candidate height, in metres')
+    parser.add_argument('--include-knots',action='store_true',help='test all native measured heights alongside the regular grid')
     parser.add_argument('--trace',action='store_true',help='include each tested candidate in JSONL')
     parser.add_argument('--levels',action='store_true',help='include every input level and processing flag in JSONL')
     parser.add_argument('--format',choices=('tsv','jsonl'),default='tsv')
@@ -72,7 +73,8 @@ def main(argv=None):
         if args.output and args.output.exists() and args.input.samefile(args.output):
             parser.error('input and output must be distinct files')
         with open_station(args.input) as stream, destination(args.output) as output:
-            writer = csv.DictWriter(output,fieldnames=COLUMNS,delimiter='\t',lineterminator='\n')
+            columns = COLUMNS + (['candidate_basis'] if args.include_knots else [])
+            writer = csv.DictWriter(output,fieldnames=columns,delimiter='\t',lineterminator='\n')
             if args.format == 'tsv':
                 writer.writeheader()
             matched = 0
@@ -82,13 +84,16 @@ def main(argv=None):
                 hour = header['nominal_hour_utc']
                 if args.hour is not None and args.hour != (99 if hour is None else hour):
                     continue
-                report = analyze(header,levels,args.step,args.max_gap,args.at,args.trace)
+                report = analyze(header,levels,args.step,args.max_gap,args.at,args.trace,args.include_knots)
                 if args.levels:
                     report['levels'] = [row.record() for row in levels]
                 if args.format == 'jsonl':
                     print(json.dumps(report,ensure_ascii=False,separators=(',',':')),file=output)
                 else:
-                    writer.writerow(small_row(report))
+                    row = small_row(report)
+                    if args.include_knots:
+                        row['candidate_basis'] = report['candidate_basis']
+                    writer.writerow(row)
                 matched += 1
             if not matched:
                 raise ValueError('no soundings match the requested date/hour')

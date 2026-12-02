@@ -88,15 +88,22 @@ class Profile:
         end = base + WINDOW
         max_lapse = float('-inf')
         witness = None
+        first_barrier = None
+        first_upper = j
         while j < n:
             stop = self.broken_edge(j-1,j)
-            if stop:
-                break
+            if stop and first_barrier is None:
+                first_barrier = stop
             height = min(self.z[j],end)
             is_knot = height == self.z[j]
+            if stop and (not is_knot or self.t[j] is None):
+                if height == end:
+                    break
+                j += 1
+                continue
             upper_temp = self.t[j] if is_knot else self.interpolate(height,j-1,j)
             lapse = 1000*(temp-upper_temp)/(height-base)
-            if state['local_lapse_c_per_km'] is None:
+            if j == first_upper and stop is None:
                 state['local_lapse_c_per_km'] = lapse
                 if lapse > LIMIT + TOL:
                     state.update(status='rejected',reason='local_lapse')
@@ -113,6 +120,8 @@ class Profile:
             height, indices = witness
             state['witness'] = {'height_m':height, 'lapse_c_per_km':max_lapse,
                                 'rows':self.records(indices)}
+        if first_barrier is not None:
+            return blocked(*first_barrier)
         if state['endpoint_lapse_c_per_km'] is not None:
             if state['status'] != 'rejected':
                 state.update(status='passed',reason='full_window')
@@ -122,7 +131,7 @@ class Profile:
         return blocked(*stop)
 
 
-def analyze(header, rows, step, max_gap, at=None, trace=False):
+def analyze(header, rows, step, max_gap, at=None, trace=False, include_knots=False):
     profile = Profile(rows,max_gap)
     report = dict(header)
     reported = [r.record() for r in rows if r.subtype == 2]
@@ -133,7 +142,11 @@ def analyze(header, rows, step, max_gap, at=None, trace=False):
     first_unknown = None
     passed = None
     last_rejected = None
-    for h in range(FLOOR,CEILING+1,step):
+    candidates = range(FLOOR, CEILING + 1, step)
+    if include_knots:
+        candidates = sorted(set(candidates).union(h for h in profile.z if FLOOR <= h <= CEILING))
+        report['candidate_basis'] = 'regular_grid_and_native_heights'
+    for h in candidates:
         candidate = profile.evaluate(h)
         count[candidate['reason']] += 1
         if trace:

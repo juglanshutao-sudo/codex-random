@@ -56,6 +56,21 @@ class SoundingTests(unittest.TestCase):
         r=self.analyze(packet([(5000,0),(5500,-40)]),'--at',5000)
         self.assertEqual((r['probe']['status'],r['probe']['reason']),('rejected','local_lapse'))
 
+    def test_native_counterexample_after_gap(self):
+        r = self.analyze(packet([(5000,-100),(5100,-100),(6500,-200),(7000,-190)]), '--at', 5000)
+        self.assertEqual(r['probe']['status'], 'rejected')
+        self.assertEqual(r['probe']['barrier']['kind'], 'gap')
+        self.assertEqual(r['probe']['witness']['height_m'], 6500)
+        self.assertAlmostEqual(r['probe']['witness']['lapse_c_per_km'], 20/3)
+
+    def test_knots_include_reported_level_without_using_marker(self):
+        body = SAMPLE.read_text()
+        a = self.analyze(body, '--include-knots')
+        b = self.analyze(body.replace('22  5212','20  5212'), '--include-knots')
+        self.assertEqual(a['lowest_passing_m'], b['lowest_passing_m'])
+        self.assertLessEqual(a['lowest_passing_m'], 14764)
+        self.assertEqual(a['candidate_basis'], 'regular_grid_and_native_heights')
+
     def test_gap_hides_earlier_candidate(self):
         r=self.analyze(packet([(5000,0),(5500,0),(7000,0),(7500,0),(8000,0),(8500,0),(9000,0)]),
                        '--at',5000)
