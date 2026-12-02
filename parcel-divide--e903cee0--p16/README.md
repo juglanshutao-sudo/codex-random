@@ -6,7 +6,7 @@ Draw a straight boundary through an illustrated orchard, then watch the mill tak
 
 ## Play
 
-From this directory run `python3 -m http.server 8000 --bind 127.0.0.1`, then open **http://127.0.0.1:8000/**. The browser game has no build step, package dependencies, account, remote requests or external fonts. Modern Chromium was exercised. Keyboard users can Tab between controls and use Enter or Space. Escape closes the rules and orchard menu.
+From this directory run `python3 -m http.server 8766 --bind 127.0.0.1`, then open **http://127.0.0.1:8766/**. The browser game has no build step, package dependencies, account, remote requests or external fonts. Modern Chromium was exercised. Keyboard users can Tab between controls and use Enter or Space. Escape closes the rules and orchard menu.
 
 Select **Vertical** or **Horizontal**, then move the line with **− / +** or tap the active field near a seam. A and B show their values to you. When the mill cuts, select a parcel and bank it. The chooser owns every tree on that side and becomes the next cutter of the land left over. After the last cut, or if only one tree remains, the last cutter banks the remainder. Meet your contract target. Each player scores using their own tariff, so the mill's total is informative and the difference between totals does not determine victory.
 
