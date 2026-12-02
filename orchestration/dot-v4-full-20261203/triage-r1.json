@@ -1,0 +1,38 @@
+{
+  "task_id": "dot-v4-full-20261203",
+  "revision": 1,
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "results": {
+    "run": "58/58 README first-use paths and corresponding tracked entry pages/scripts. No missing selected prerequisite; index-only omissions.",
+    "demo": "All 7 are batch 20261202-7e32a9. 7/7 have remotely read tracked examples; index-only omissions."
+  },
+  "demo_pointers": {
+    "P01": "evidence/summary.json",
+    "P02": "evidence/hand.json",
+    "P04": "evidence/baseline.json",
+    "P05": "evidence/example.json",
+    "P09": "evidence/merge.json",
+    "P13": "evidence/synthetic.json",
+    "P14": "evidence/cli.txt"
+  },
+  "wave": [
+    {
+      "task_id": "dot-v4-full-product-smoke-r1",
+      "reviewer_role": "independent",
+      "scope": "Two ordinary use cases: Cutstock Atelier and Calendar Patch. Read exact baseline; reproduce README workflow and safe edge, no changes."
+    },
+    {
+      "task_id": "dot-v4-full-interaction-smoke-r1",
+      "reviewer_role": "independent",
+      "scope": "Ordinary interaction tests for Hex Courier and Slit Orchestra. Read exact baseline;/browser where possible or run safe app/engine tests; no changes."
+    }
+  ],
+  "repair": {
+    "task_id": "dot-v4-atlas-p11-save-01",
+    "revision": 1,
+    "dispatch": "native turn admitted and running; author scope acknowledgement not yet read",
+    "development": "in progress according to native turn, no patch verified",
+    "review": "independent executed JS baseline found lost checkpoint and same-order history",
+    "storage": "no report of delivery yet"
+  }
+}
