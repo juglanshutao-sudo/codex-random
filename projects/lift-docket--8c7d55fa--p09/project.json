@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P09",
+  "title": "最后一部电梯",
+  "slug": "lift-docket",
+  "category": "B",
+  "owner": "/root/p09",
+  "path": "projects/lift-docket--8c7d55fa--p09",
+  "purpose": "在剧院闭场前调度一部两座电梯，兑现三幕乘客合约。",
+  "main_user_action": "核对预约与乘梯期限，选择接客顺序、移动或候梯，在记录中重排路线。",
+  "core_mechanism": "一个动作推进一分钟。候梯和乘梯时限、载客容量与并车路线共同决定得分及结局。",
+  "technology": [
+    "HTML",
+    "CSS",
+    "JavaScript modules",
+    "Canvas 2D"
+  ],
+  "keywords": [
+    "调度谜题",
+    "回合制",
+    "班表重放",
+    "资源约束"
+  ],
+  "status": "已通过独立验收",
+  "version": "1.1.0",
+  "run": "python -m http.server 8099 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/finale.png",
+    "evidence/browser.json",
+    "evidence/oracle.json",
+    "evidence/engine.txt"
+  ]
+}

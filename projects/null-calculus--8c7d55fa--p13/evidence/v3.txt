@@ -1,0 +1,9 @@
+工资单复核：只比较已计算的本期工时
+已检查声明域全部 5 行
+前置 WHERE hours >= 0：保留 3 行，FALSE 滤除 1 行，UNKNOWN 滤除 1 行
+表达式：等价（0 行差异）
+WHERE 选行：等价（0 行差异）
+真值组合计数（左 → 右）
+  FALSE → FALSE：1
+  TRUE → TRUE：2
+SQLite 3.53.1 已核对 5 行的表达式及实际 WHERE 选行

@@ -1,0 +1,439 @@
+{
+  "revision": "b5712310a72d0535c6342d5c80131c508a2b0757",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "projects": [
+    {
+      "slot": "P01",
+      "project": "projects/lens-contact--8c7d55fa--p01",
+      "tree": "5a792b58e9bb7213a7e5fef672c0f61fecf4c0cf",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 97,
+          "stderr_sha256": "48df3a5a7ed838d6b788d89c8b0a281fd4c68de893d44212b4338d1dc17222e4"
+        },
+        {
+          "command": "python study.py case --ratio 1/2 --k 44",
+          "exit": 0,
+          "stdout_bytes": 1130,
+          "stdout_sha256": "f9957f1d514ef05f025a3fdf8830db021ae05297805cbf0a6a8903a7070bb70b",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "project": "projects/saddle-gap--8c7d55fa--p02",
+      "tree": "3c23147476aff0a318f73307eef1f365351c694c",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "7368e4726e82222591235745070d57fb7fb5bf97199dc5e0fecfab673c1881fc"
+        },
+        {
+          "command": "python reproduce.py verified",
+          "exit": 0,
+          "stdout_bytes": 381,
+          "stdout_sha256": "0548bd3e04d06b61253a10531e73e908e2cae25684f0833c3c9dcdfeabf36e8b",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python saddle.py case",
+          "exit": 0,
+          "stdout_bytes": 635,
+          "stdout_sha256": "65b443bea01839126ecdba8a70f7fe7a0e22a85e57211a0b2052eaf8124f8f75",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "project": "projects/edit-witness--8c7d55fa--p03",
+      "tree": "4bcf808d1f199effc1a69af865be7b17027b87c2",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 97,
+          "stderr_sha256": "8a3ad21accd44d912290c67000186394c7ff67423e559895b4151b38d2ab133c"
+        },
+        {
+          "command": "python witness.py --input examples/reversal.json --oracle",
+          "exit": 0,
+          "stdout_bytes": 787,
+          "stdout_sha256": "3b3aab2aebdca11fe8943d285288f9d79d09154bb01367578881df906282b646",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "project": "projects/tile-light--8c7d55fa--p04",
+      "tree": "0af75e8b83c05ccd8c70d3b4ee26efeb1727f9a2",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "0cb7b72a8d98366d64d71ebf14b7f233072dc22803ee07df890a6e67913e5863"
+        },
+        {
+          "command": "python run_study.py --out verified",
+          "exit": 0,
+          "stdout_bytes": 70,
+          "stdout_sha256": "ce05c67f98372d9be3d1162b1197bb7220557faaa6aa4fd7a9f177959e093a5d",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "project": "projects/frame-hold--8c7d55fa--p05",
+      "tree": "cc5ce0418d16433be39b5c5dcdf69ae6c33d475f",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "c6448f9d20721e0b1cf4de62f9e2963c4f22457e52f7c3b9415e621cfa7b6607"
+        },
+        {
+          "command": "python prove_shot.py",
+          "exit": 0,
+          "stdout_bytes": 1136,
+          "stdout_sha256": "3954188b6b9a189d35aa878e2d831be0352de1f0529c255d98b4ee334df16b83",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python framehold.py verify examples/review",
+          "exit": 0,
+          "stdout_bytes": 61,
+          "stdout_sha256": "1413445210c0f8da71302ed48a5a794fba1c65288b468c68664fb259618a87c7",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "project": "projects/ods-slice--8c7d55fa--p06",
+      "tree": "e060355f1143fc317b06faa4f15c504749da01c6",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "df805b57c48a9c08bd7f0286447d5426363a34e74b6e4a1496c4f359f93e042a"
+        },
+        {
+          "command": "python ods_slice.py slice examples/dispatch.ods --sheet Shipments --range B1:F4 --format jsonl",
+          "exit": 0,
+          "stdout_bytes": 2203,
+          "stdout_sha256": "822c385e04b8f690010455d45383a089bdd2fcc342df21970d9d4acd072fe0a9",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "project": "projects/side-break--8c7d55fa--p07",
+      "tree": "97b447fb3cdad5ccf48ab11896de5c89804758a7",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "186211ed50b0db3e7af461e11a1266e191f5f7266338d89fda1dce9a36f0f853"
+        },
+        {
+          "command": "python sidebreak.py examples/night-ferry.json --all",
+          "exit": 0,
+          "stdout_bytes": 1353,
+          "stdout_sha256": "57cccb620711562556f41527352f0a1573a68548d0df023be1a458e10f656633",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "project": "projects/plot-route--8c7d55fa--p08",
+      "tree": "240cb7814e5a0f3da10aa0f2d6beafe95bd9bafa",
+      "checks": [
+        {
+          "command": "python -m unittest -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 97,
+          "stderr_sha256": "e91185fd654b56a3bc716d61f24adbdd3eeb5db2b515006a16eda83c7a62fef5"
+        },
+        {
+          "command": "python plotroute.py audit examples/postcard.json examples/postcard-output",
+          "exit": 0,
+          "stdout_bytes": 204,
+          "stdout_sha256": "438708c9f44c26bc6b012e7adf94a602291ead1c64f5f34f9794849f34345f56",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "project": "projects/lift-docket--8c7d55fa--p09",
+      "tree": "4fadf95b88c7a21f905aa92bfef0f0dbaaea9489",
+      "checks": [
+        {
+          "command": "node tests/engine.test.mjs",
+          "exit": 0,
+          "stdout_bytes": 697,
+          "stdout_sha256": "485d03469abbec7121f52810f1017dde199d75f70d5c4aaff6bfb4dbf4e66257",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "stdout_bytes": 809,
+          "stdout_sha256": "ff79608dd390ef429b247b4a86ac934d3666075a7bea2c157fdba273759e9868",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "project": "projects/carbon-echo--8c7d55fa--p10",
+      "tree": "5c02c51cdb8e3d8763181e057a4f7deb7d6627c1",
+      "checks": [
+        {
+          "command": "node tests/engine.mjs",
+          "exit": 0,
+          "stdout_bytes": 144,
+          "stdout_sha256": "13371005ddfbcecdb52ae4f2d4be5198225402540cb3543ffb44fbb2af9b0002",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python tests/browser.py --out verified",
+          "exit": 0,
+          "stdout_bytes": 1998,
+          "stdout_sha256": "09c10b19f4a286ad1041f2902fcd69b4c0788f9ceb36ceafb01356ae94753928",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python tests/reprint.py",
+          "exit": 0,
+          "stdout_bytes": 296,
+          "stdout_sha256": "89fbed0ca620b6eccd97fbb0703bda051592f5875ea049f96d8d7a0741201bf0",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "project": "projects/volvelle-desk--8c7d55fa--p11",
+      "tree": "40581a265224ab15973363059b773ddcebe83df0",
+      "checks": [
+        {
+          "command": "python tests/flow.py",
+          "exit": 0,
+          "stdout_bytes": 1878,
+          "stdout_sha256": "bc597d517e5399777943c326800f29813f791155d00c9e72d9c0f7305eb4282b",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python volvelle.py check sample",
+          "exit": 0,
+          "stdout_bytes": 2695,
+          "stdout_sha256": "06a1a2ff6e6e8b83331b1819c290998318a07cc7b4069cd334dbf16b67fc64d8",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python tests/printed_edges.py sample",
+          "exit": 0,
+          "stdout_bytes": 128,
+          "stdout_sha256": "6c92c23a24e9b2ea76f2ef231feafb1a675406461c94481b9ab7e7fa9ab5122e",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "project": "projects/motion-states--8c7d55fa--p12",
+      "tree": "dccf168b717d65602f5c5594ea71cb38bba98545",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 97,
+          "stdout_sha256": "1fef482b7fe7dae53932be54a89e1bc9e1c007b15d9bb4e32f032207747c841f",
+          "stderr_bytes": 97,
+          "stderr_sha256": "73ae2fbc2112aa62cc1162ac2efd81bd0211428ff03886a46e2401a0ef3b8612"
+        },
+        {
+          "command": "python demo.py verified",
+          "exit": 0,
+          "stdout_bytes": 405,
+          "stdout_sha256": "e6b3501b3b4eb53ab20df0eb8c786572ca6ead28c28beb17cd2d2019abe00546",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "project": "projects/null-calculus--8c7d55fa--p13",
+      "tree": "2573b34ef841c7eb8a912a6c363804d23d82e8c5",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 97,
+          "stderr_sha256": "80ac7398767b6beb653eb756d8d07e68817553c8563e72996c5051a4dab1d54a"
+        },
+        {
+          "command": "python tests/domain_study.py",
+          "exit": 0,
+          "stdout_bytes": 486,
+          "stdout_sha256": "862bafe71668e77f39c7e50b77833b25a4bdbd4335ebf202a25fa885319ff78f",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python nullcheck.py examples/billing.json --sqlite --json",
+          "exit": 0,
+          "stdout_bytes": 3270,
+          "stdout_sha256": "8467e4a5b0b1bee05e7afcf30fba1f96b551c002e1cf47d420a76542bb1c4c5d",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "project": "projects/avalanche-score--8c7d55fa--p14",
+      "tree": "f1500909ba1a08569096760345774e55c2a4e0ff",
+      "checks": [
+        {
+          "command": "python -m unittest -q tests",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 97,
+          "stderr_sha256": "632daa67a51819e82d196654bb56a321ec30022a1075acd4f1e93d1f608b1f26"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "stdout_bytes": 1133,
+          "stdout_sha256": "54621e826013164455520884a0d576c8cdb83baf739a4fafb80a02483d8733ff",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python compare.py",
+          "exit": 0,
+          "stdout_bytes": 1034,
+          "stdout_sha256": "2cedec4abb4b6d65271a3d8d26e5302990654c5232ac9d616dfed2e0c0bb3eb4",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "project": "projects/match-dual--8c7d55fa--p15",
+      "tree": "44c9e40c68c6374825baf08b3f5e2baa90668b89",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "1a9c6df78189a774b4de11c7d0d9633e69bea10c52898c5b12db19b6d6fcab3c"
+        },
+        {
+          "command": "python audit.py --scipy",
+          "exit": 0,
+          "stdout_bytes": 1065,
+          "stdout_sha256": "4e4ab019d9585bc7bcfe183ed90cd47fc103dc3c302b8271e649945676ef9192",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "bash demo.sh",
+          "exit": 0,
+          "stdout_bytes": 1367,
+          "stdout_sha256": "315b555b5479a0a859f10adaead90d99a9521241e047398526e209a8a362431b",
+          "stderr_bytes": 92,
+          "stderr_sha256": "080d7f8e37947b2c2b6a2a84412528dc82bb71318cb601aaf9f06318a61e4f9d"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "project": "projects/slack-span--8c7d55fa--p16",
+      "tree": "7c890c5b8fa048dc4580e92684798b1cc4210a5c",
+      "checks": [
+        {
+          "command": "python -m unittest discover -s tests -q",
+          "exit": 0,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 98,
+          "stderr_sha256": "cbf4c58bf25fe72073bfdd46b0990594be67b37d20c4a65eb2fdfbc98256e328"
+        },
+        {
+          "command": "python slack_span.py examples/teaching-rig.json",
+          "exit": 0,
+          "stdout_bytes": 381,
+          "stdout_sha256": "06191c07739fad26523acc9043ccdd01f3310ff0228f8bae966f6e59925f2c67",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "python verify_oracle.py",
+          "exit": 0,
+          "stdout_bytes": 827,
+          "stdout_sha256": "9ab6f5f38a0dfcfacc37eeff59d168625577590e773177e83bda71d62bd383cd",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

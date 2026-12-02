@@ -1,0 +1,13 @@
+test_every_path (test_oracle.ExhaustiveOracle.test_every_path) ... ok
+test_independent_starts_do_not_invent_cross_shift_transitions (test_pipeline.Estimation.test_independent_starts_do_not_invent_cross_shift_transitions) ... ok
+test_invalid_data_and_model (test_pipeline.Estimation.test_invalid_data_and_model) ... ok
+test_long_sequence_and_terminal_singleton (test_pipeline.Estimation.test_long_sequence_and_terminal_singleton) ... ok
+test_calibrated_ranks_ties_length_and_model (test_pipeline.ReviewFlow.test_calibrated_ranks_ties_length_and_model) ... ok
+test_review_identity_and_closed_interval (test_pipeline.ReviewFlow.test_review_identity_and_closed_interval) ... ok
+test_sequence_contract_and_files (test_pipeline.ReviewFlow.test_sequence_contract_and_files) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.113s
+
+OK
+32-path oracle: abs(ll error)=8.9e-16, max posterior error=1.1e-16, max pair-count error=8.9e-16

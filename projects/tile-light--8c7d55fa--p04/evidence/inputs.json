@@ -1,0 +1,228 @@
+{
+  "data_version": 1,
+  "shape": [
+    65,
+    93,
+    3
+  ],
+  "dtype": "uint8",
+  "seed_algorithm": "PCG64",
+  "blocks": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "palettes": {
+    "gray8": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        48,
+        48,
+        48
+      ],
+      [
+        96,
+        96,
+        96
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        160,
+        160,
+        160
+      ],
+      [
+        188,
+        188,
+        188
+      ],
+      [
+        224,
+        224,
+        224
+      ],
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    "studio12": [
+      [
+        17,
+        22,
+        41
+      ],
+      [
+        40,
+        51,
+        77
+      ],
+      [
+        39,
+        67,
+        72
+      ],
+      [
+        65,
+        135,
+        121
+      ],
+      [
+        140,
+        181,
+        158
+      ],
+      [
+        225,
+        207,
+        164
+      ],
+      [
+        245,
+        234,
+        206
+      ],
+      [
+        245,
+        170,
+        98
+      ],
+      [
+        207,
+        101,
+        87
+      ],
+      [
+        131,
+        70,
+        99
+      ],
+      [
+        95,
+        115,
+        152
+      ],
+      [
+        156,
+        166,
+        181
+      ]
+    ],
+    "cube8": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        255,
+        0
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        255,
+        0,
+        255
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        255,
+        255,
+        255
+      ]
+    ]
+  },
+  "source_sha256_uint8_c_order": {
+    "2/flat": "ab8e52bc0b4679efb66d75a54c20042910315ae788db68b5c646cb7490eb7a0b",
+    "2/checker": "cb22c2e8b131e0b0072d00aa6195cb6504b153fad6aafd6b978e3686501d6bd3",
+    "2/horizon": "eb698cdc89147a3d3f80ba44b8dc03a79e1b1838a54f57cbdbd2c491e2401c7f",
+    "2/ramp": "7eabd1e0104598556f89063cb31f0d73baa0deb0a9d0b377d3637f03006a786b",
+    "2/woven": "e2e0c39cff9c3db1714dfbd3e4fb6ff2bce207953aecf740f4fcbe165d9936b1",
+    "2/swatches-17": "b07648dc561f8da52970a1d89b302229701490651a34bfb9eee2d707a2bdec2a",
+    "2/swatches-41": "6a7b100d4f7a8f1f2bf27c9baa464e27fb0c018f5ea78cea1ade345fe1e99d32",
+    "2/swatches-73": "87281d0b623d69964991c4e65f2f4b4c58682dbc8768f62522276f7d5a36c532",
+    "2/edge-0": "cdf9f5eaa44b1b3b35dbd70a706766bfb432c63c9d91251d53681bc71cc7bbac",
+    "2/edge-1": "da8115f14f300151d8c5541802ff48ddfc2fc744d2160712af7a522ea7f6da8c",
+    "4/flat": "ab8e52bc0b4679efb66d75a54c20042910315ae788db68b5c646cb7490eb7a0b",
+    "4/checker": "cb22c2e8b131e0b0072d00aa6195cb6504b153fad6aafd6b978e3686501d6bd3",
+    "4/horizon": "eb698cdc89147a3d3f80ba44b8dc03a79e1b1838a54f57cbdbd2c491e2401c7f",
+    "4/ramp": "7eabd1e0104598556f89063cb31f0d73baa0deb0a9d0b377d3637f03006a786b",
+    "4/woven": "e2e0c39cff9c3db1714dfbd3e4fb6ff2bce207953aecf740f4fcbe165d9936b1",
+    "4/swatches-17": "b07648dc561f8da52970a1d89b302229701490651a34bfb9eee2d707a2bdec2a",
+    "4/swatches-41": "6a7b100d4f7a8f1f2bf27c9baa464e27fb0c018f5ea78cea1ade345fe1e99d32",
+    "4/swatches-73": "87281d0b623d69964991c4e65f2f4b4c58682dbc8768f62522276f7d5a36c532",
+    "4/edge-0": "065b47f18b351d4fc1efadcc16e0006d5bcc63547a95d4a01353a4364a5fb592",
+    "4/edge-1": "57be6239add3a8fc1c69ee2f59703b2e9b459cc40765ca8bd5e80b33d6512b20",
+    "4/edge-2": "cdf9f5eaa44b1b3b35dbd70a706766bfb432c63c9d91251d53681bc71cc7bbac",
+    "4/edge-3": "da8115f14f300151d8c5541802ff48ddfc2fc744d2160712af7a522ea7f6da8c",
+    "8/flat": "ab8e52bc0b4679efb66d75a54c20042910315ae788db68b5c646cb7490eb7a0b",
+    "8/checker": "cb22c2e8b131e0b0072d00aa6195cb6504b153fad6aafd6b978e3686501d6bd3",
+    "8/horizon": "eb698cdc89147a3d3f80ba44b8dc03a79e1b1838a54f57cbdbd2c491e2401c7f",
+    "8/ramp": "7eabd1e0104598556f89063cb31f0d73baa0deb0a9d0b377d3637f03006a786b",
+    "8/woven": "e2e0c39cff9c3db1714dfbd3e4fb6ff2bce207953aecf740f4fcbe165d9936b1",
+    "8/swatches-17": "b07648dc561f8da52970a1d89b302229701490651a34bfb9eee2d707a2bdec2a",
+    "8/swatches-41": "6a7b100d4f7a8f1f2bf27c9baa464e27fb0c018f5ea78cea1ade345fe1e99d32",
+    "8/swatches-73": "87281d0b623d69964991c4e65f2f4b4c58682dbc8768f62522276f7d5a36c532",
+    "8/edge-0": "bbb81725a87a085aabb6d146644f8c41f054d468f5cc29f06b890a47c67a4d79",
+    "8/edge-1": "2807a32929c4a4987a119aa690f60eb7a566774c878e459eb0b396db7870ce24",
+    "8/edge-2": "2f46ad6239d0b0445cb153f741b18197d0ca635c377ef36182f7918f7f1824ca",
+    "8/edge-3": "eaac90f536a896680356d58ee0325df8b02850e87473df27b9dbfc84130a0bad",
+    "8/edge-4": "065b47f18b351d4fc1efadcc16e0006d5bcc63547a95d4a01353a4364a5fb592",
+    "8/edge-5": "57be6239add3a8fc1c69ee2f59703b2e9b459cc40765ca8bd5e80b33d6512b20",
+    "8/edge-6": "cdf9f5eaa44b1b3b35dbd70a706766bfb432c63c9d91251d53681bc71cc7bbac",
+    "8/edge-7": "da8115f14f300151d8c5541802ff48ddfc2fc744d2160712af7a522ea7f6da8c",
+    "16/flat": "ab8e52bc0b4679efb66d75a54c20042910315ae788db68b5c646cb7490eb7a0b",
+    "16/checker": "cb22c2e8b131e0b0072d00aa6195cb6504b153fad6aafd6b978e3686501d6bd3",
+    "16/horizon": "eb698cdc89147a3d3f80ba44b8dc03a79e1b1838a54f57cbdbd2c491e2401c7f",
+    "16/ramp": "7eabd1e0104598556f89063cb31f0d73baa0deb0a9d0b377d3637f03006a786b",
+    "16/woven": "e2e0c39cff9c3db1714dfbd3e4fb6ff2bce207953aecf740f4fcbe165d9936b1",
+    "16/swatches-17": "b07648dc561f8da52970a1d89b302229701490651a34bfb9eee2d707a2bdec2a",
+    "16/swatches-41": "6a7b100d4f7a8f1f2bf27c9baa464e27fb0c018f5ea78cea1ade345fe1e99d32",
+    "16/swatches-73": "87281d0b623d69964991c4e65f2f4b4c58682dbc8768f62522276f7d5a36c532",
+    "16/edge-0": "e96e66c4fc8d824b1bb4b556aef445330291ef775a61b077164b92bd987824ff",
+    "16/edge-1": "d963e778fe11e3464d6111c714b681dd846b3d661dc2ad80f92ebfc27bd51d64",
+    "16/edge-2": "98f7928fec9ea4dfa80a4c9af55573272208fdab877b3e4e0e822b0311e06ad4",
+    "16/edge-3": "fbdcadaff79135d5424c73bc478e3ec2cb2ac1cdb9122610b429af04e4062cd1",
+    "16/edge-4": "915e7a55b2527d81b204ca7c40a7d0eb266508ffe46affbaa3676bd595b7232d",
+    "16/edge-5": "bdf3aba251a2542f110859afe0f2c5723558437457d956a547d5e515b9a8992e",
+    "16/edge-6": "5b80ffa765bea90536212f77a7df55aa0d86a2c88e3da3e78ae6962f2ae77877",
+    "16/edge-7": "14a4dcb884f7ffb957633a9a3496f591550197362fd74b2ab19d75a90e49d59e",
+    "16/edge-8": "bbb81725a87a085aabb6d146644f8c41f054d468f5cc29f06b890a47c67a4d79",
+    "16/edge-9": "2807a32929c4a4987a119aa690f60eb7a566774c878e459eb0b396db7870ce24",
+    "16/edge-10": "2f46ad6239d0b0445cb153f741b18197d0ca635c377ef36182f7918f7f1824ca",
+    "16/edge-11": "eaac90f536a896680356d58ee0325df8b02850e87473df27b9dbfc84130a0bad",
+    "16/edge-12": "065b47f18b351d4fc1efadcc16e0006d5bcc63547a95d4a01353a4364a5fb592",
+    "16/edge-13": "57be6239add3a8fc1c69ee2f59703b2e9b459cc40765ca8bd5e80b33d6512b20",
+    "16/edge-14": "cdf9f5eaa44b1b3b35dbd70a706766bfb432c63c9d91251d53681bc71cc7bbac",
+    "16/edge-15": "da8115f14f300151d8c5541802ff48ddfc2fc744d2160712af7a522ea7f6da8c"
+  }
+}

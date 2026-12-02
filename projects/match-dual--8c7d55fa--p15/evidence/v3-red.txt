@@ -1,0 +1,31 @@
+test_checker_accepts_an_alternate_optimum (test_audit_view.AuditView.test_checker_accepts_an_alternate_optimum) ... ok
+test_explains_exact_hall_obstruction (test_audit_view.AuditView.test_explains_exact_hall_obstruction) ... FAIL
+test_explains_real_assignments_and_prices (test_audit_view.AuditView.test_explains_real_assignments_and_prices) ... FAIL
+test_explanation_requires_full_verification (test_audit_view.AuditView.test_explanation_requires_full_verification) ... ok
+test_rectangular_false_optimum_even_with_equal_claimed_objectives (test_audit_view.AuditView.test_rectangular_false_optimum_even_with_equal_claimed_objectives) ... ok
+test_unused_resource_negative_creates_duality_gap (test_audit_view.AuditView.test_unused_resource_negative_creates_duality_gap) ... ok
+
+======================================================================
+FAIL: test_explains_exact_hall_obstruction (test_audit_view.AuditView.test_explains_exact_hall_obstruction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_audit_view.py", line 21, in test_explains_exact_hall_obstruction
+    self.assertEqual(review.returncode, 0, review.stderr)
+AssertionError: 2 != 0 : usage: verify.py [-h] instance certificate
+verify.py: error: unrecognized arguments: --explain
+
+
+======================================================================
+FAIL: test_explains_real_assignments_and_prices (test_audit_view.AuditView.test_explains_real_assignments_and_prices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_audit_view.py", line 14, in test_explains_real_assignments_and_prices
+    self.assertEqual(review.returncode, 0, review.stderr)
+AssertionError: 2 != 0 : usage: verify.py [-h] instance certificate
+verify.py: error: unrecognized arguments: --explain
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.076s
+
+FAILED (failures=2)

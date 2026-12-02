@@ -1,0 +1,22 @@
+Shipments  B1:F4
+ADDRESS  STATE       STORED VALUE / FORMULA
+B1       covered     from A1
+C1       covered     from A1
+D1       blank       
+E1       blank       
+F1       missing     
+B2       cell        string "Cases"
+C2       cell        string "Per case"
+D2       cell        string "Total"
+E2       cell        string "Received"
+F2       missing     
+B3       cell        float "3"
+C3       cell        float "12"
+D3       cell        float "36" of:=[.B3]*[.C3] [cache present]
+E3       cell        boolean "false"
+F3       missing     
+B4       cell        float "0"
+C4       cell        float "12"
+D4       cell        float "0" of:=[.B4]*[.C4] [cache present]
+E4       blank       
+F4       missing     

@@ -1,0 +1,158 @@
+{
+  "title": "对账：去掉合同币种比较后的空值补偿",
+  "domains": {
+    "booked": [
+      null,
+      "CNY",
+      "USD"
+    ],
+    "invoiced": [
+      null,
+      "CNY",
+      "USD"
+    ]
+  },
+  "predicates": {
+    "left": "booked IS DISTINCT FROM invoiced",
+    "right": "booked <> invoiced"
+  },
+  "domain_rows": 9,
+  "examined_rows": 9,
+  "context": {
+    "predicate": null,
+    "false": 0,
+    "unknown": 0,
+    "true": 9
+  },
+  "expression": {
+    "equivalent": false,
+    "difference_rows": 5,
+    "witness": {
+      "index": 1,
+      "row": {
+        "booked": null,
+        "invoiced": null
+      },
+      "left": "FALSE",
+      "right": "UNKNOWN",
+      "left_kept": false,
+      "right_kept": false,
+      "traces": {
+        "left": {
+          "text": "booked IS DISTINCT FROM invoiced",
+          "op": "IS DISTINCT FROM",
+          "value": "FALSE",
+          "children": [
+            {
+              "text": "booked",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            },
+            {
+              "text": "invoiced",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            }
+          ]
+        },
+        "right": {
+          "text": "booked <> invoiced",
+          "op": "<>",
+          "value": "UNKNOWN",
+          "children": [
+            {
+              "text": "booked",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            },
+            {
+              "text": "invoiced",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "where": {
+    "equivalent": false,
+    "difference_rows": 4,
+    "witness": {
+      "index": 2,
+      "row": {
+        "booked": null,
+        "invoiced": "CNY"
+      },
+      "left": "TRUE",
+      "right": "UNKNOWN",
+      "left_kept": true,
+      "right_kept": false,
+      "traces": {
+        "left": {
+          "text": "booked IS DISTINCT FROM invoiced",
+          "op": "IS DISTINCT FROM",
+          "value": "TRUE",
+          "children": [
+            {
+              "text": "booked",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            },
+            {
+              "text": "invoiced",
+              "op": "COLUMN",
+              "value": "CNY",
+              "children": []
+            }
+          ]
+        },
+        "right": {
+          "text": "booked <> invoiced",
+          "op": "<>",
+          "value": "UNKNOWN",
+          "children": [
+            {
+              "text": "booked",
+              "op": "COLUMN",
+              "value": null,
+              "children": []
+            },
+            {
+              "text": "invoiced",
+              "op": "COLUMN",
+              "value": "CNY",
+              "children": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "joint_counts": {
+    "FALSE": {
+      "FALSE": 2,
+      "UNKNOWN": 1,
+      "TRUE": 0
+    },
+    "UNKNOWN": {
+      "FALSE": 0,
+      "UNKNOWN": 0,
+      "TRUE": 0
+    },
+    "TRUE": {
+      "FALSE": 0,
+      "UNKNOWN": 4,
+      "TRUE": 2
+    }
+  },
+  "sqlite": {
+    "version": "3.53.1",
+    "checked_rows": 9
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "engine": "156.0.8078.79",
+  "playwright": "1.62.0",
+  "pillow": "13.0.0",
+  "dimensions": [
+    960,
+    560
+  ],
+  "pressure_bands": [
+    0.1,
+    0.36,
+    0.6,
+    1
+  ],
+  "alpha_mass_by_layer_and_pressure": [
+    [
+      70146,
+      180901,
+      337737,
+      642492
+    ],
+    [
+      0,
+      56675,
+      138155,
+      385193
+    ],
+    [
+      0,
+      0,
+      58984,
+      225118
+    ],
+    [
+      0,
+      0,
+      0,
+      146522
+    ]
+  ],
+  "measured_horizontal_shift_px": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "touch_pressure_samples": [
+    [
+      320,
+      280,
+      0.83
+    ],
+    [
+      412.665,
+      280,
+      0.83
+    ],
+    [
+      474.442,
+      280,
+      0.83
+    ]
+  ],
+  "pen_pressure_samples": [
+    0.23,
+    0.75,
+    0.5
+  ],
+  "png_sha256": [
+    "adf8f02f717622aac98f9e084374493f08454dd15bde5c4d7a37eb628500f1b9",
+    "18c2a57bc520fd590d8462778ab15e1e4da2d4dd8050fc3e0aaf48e0206f3590",
+    "7c507ab5774ed0c7d1f2ab2de0b5cb28fc3de879203aeb7939673a2ebff80beb",
+    "840ea5eca3e3471e9a1e9e6e056704c0496bfe9037dfbf1c69a4e7d686362690"
+  ],
+  "byte_identical_after": [
+    "complete replay",
+    "undo/redo",
+    "reload",
+    "JSON reopen"
+  ],
+  "checked": [
+    "empty export",
+    "bad import",
+    "four selective layer deposits",
+    "keyboard middle layer",
+    "demo restore",
+    "mobile overflow"
+  ],
+  "browser_errors": []
+}

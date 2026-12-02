@@ -1,0 +1,60 @@
+{
+  "format": "framehold/1",
+  "pattern": "sh014_v03.beauty.%04d.png",
+  "range": [
+    1001,
+    1008
+  ],
+  "hold": true,
+  "remaps": {
+    "1003": 1004
+  },
+  "sources": {
+    "1001": "14f23b60e139ff93980ec7cf54fec51975e96cd9fa48c761e6bd40529ddd4621",
+    "1004": "7ea477542b2f35688c9cb19c10eed846ea6285bf382cc0406aa347f4dd087080",
+    "1007": "ee050a88c463fd32a595f1327182dd136058563f69a4c012b96609b3ee3f2b6c",
+    "1008": "ee0859dd2841706400ea81dab040e3ec8e895808fa14d323eec4f6eb880ee2b6"
+  },
+  "frames": [
+    {
+      "frame": 1001,
+      "operation": "copy",
+      "source": 1001
+    },
+    {
+      "frame": 1002,
+      "operation": "hold",
+      "source": 1001
+    },
+    {
+      "frame": 1003,
+      "operation": "remap",
+      "source": 1004
+    },
+    {
+      "frame": 1004,
+      "operation": "copy",
+      "source": 1004
+    },
+    {
+      "frame": 1005,
+      "operation": "hold",
+      "source": 1004
+    },
+    {
+      "frame": 1006,
+      "operation": "hold",
+      "source": 1004
+    },
+    {
+      "frame": 1007,
+      "operation": "copy",
+      "source": 1007
+    },
+    {
+      "frame": 1008,
+      "operation": "copy",
+      "source": 1008
+    }
+  ]
+}
