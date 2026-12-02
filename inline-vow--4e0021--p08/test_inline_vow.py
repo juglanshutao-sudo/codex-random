@@ -86,6 +86,43 @@ class AuditTests(unittest.TestCase):
         first = locked('a', 'firstNo')
         self.assertEqual(one(first, first.replace(' canReorder="firstNo"', ''))['status'], 'clear')
 
+    def test_isolated_endpoint_crossing_permissions(self):
+        for kind in ('sc', 'ec'):
+            for span_permission in ('yes','no'):
+                for endpoint_permission in ('yes','no'):
+                    with self.subTest(kind=kind, span=span_permission, endpoint=endpoint_permission):
+                        opening = f'<pc id="p" canOverlap="{span_permission}">'
+                        orphan = f'<{kind} id="k" isolated="yes" canOverlap="{endpoint_permission}"/>'
+                        src = opening + 'Word</pc>' + orphan
+                        self.assertEqual(one(src, src)['status'], 'clear')
+                        result = one(src, opening + 'Mot' + orphan + '</pc>')
+                        if span_permission == endpoint_permission == 'yes':
+                            self.assertEqual(result['status'], 'clear')
+                        else:
+                            d = result['diagnostics'][0]
+                            self.assertEqual((d['rule'], d['side'], d['segment'], d['code']),
+                                             ('OVERLAP', 'target', 's', 'k'))
+
+    def test_migrated_end_in_different_representation_and_target_order(self):
+        op='<sc id="r" canOverlap="no" canDelete="no"/>'
+        cl='<ec startRef="r" canOverlap="no" canDelete="no"/>'
+        src=f'{op}A'; target='<pc id="r" canDelete="no">B</pc>'
+        raw=document(src,target).decode().replace('<target>', '<target order="2">')
+        tail=f'<segment id="rest"><source>B{cl}</source><target order="1">A</target></segment>'
+        result=audit(raw.replace('</unit>',tail+'</unit>').encode())['units'][0]
+        self.assertEqual(result['status'], 'review')
+        d=result['diagnostics'][0]
+        self.assertEqual((d['rule'],d['segment'],d['code']), ('SEGMENT_LINEAGE','s','r'))
+        self.assertIn('rest',d['detail'])
+        self.assertEqual(result['lineage'][1]['source'], 'rest')
+
+    def test_copy_cycle_evidence(self):
+        for trg, ids in [('<ph id="x" copyOf="x"/>', ['x']),
+                         ('<ph id="x" copyOf="y"/><ph id="y" copyOf="x"/>', ['x','y'])]:
+            result=one('',trg)
+            self.assertEqual(result['status'], 'violation')
+            self.assertEqual([d['code'] for d in result['diagnostics'] if d['rule']=='COPY_CYCLE'], ids)
+
     def test_copy_ambiguity_and_constraints(self):
         for s,t,rule in [
             ('<ph id="a"/>','<ph id="a"/><ph id="new"/>','ADDED_CODE'),
@@ -99,6 +136,29 @@ class AuditTests(unittest.TestCase):
             ('<mrk id="m">x</mrk>','','INLINE_OUTSIDE_PROFILE')]:
             with self.subTest(rule=rule):
                 self.assertEqual(one(s,t)['diagnostics'][0]['rule'],rule)
+
+    def test_original_data_lineage(self):
+        units = audit((HERE/'examples/data-lineage.xlf').read_bytes())['units']
+        self.assertEqual([u['status'] for u in units], ['clear','review','review'])
+        additions = [row for row in units[0]['lineage'] if row['id'] in ('w2','status')]
+        self.assertEqual([(r['action'],r.get('base'),r['role']) for r in additions],
+                         [('permitted-data-reuse','weight','open'),('permitted-data-reuse','weight','close'),
+                          ('new-data', None, 'placeholder')])
+        d = units[1]['diagnostics'][0]
+        self.assertEqual((d['rule'],d['candidates'][0]['id'],d['candidates'][0]['can_copy']),
+                         ('DATA_REUSE_RESTRICTED','crate','no'))
+        d = units[2]['diagnostics'][0]
+        self.assertEqual((d['rule'],d['data_refs']), ('DATA_REUSE_AMBIGUOUS',['var']))
+        self.assertEqual([(c['id'],c['can_copy']) for c in d['candidates']], [('from','no'),('to','yes')])
+
+    def test_data_signature_keeps_both_ends_and_kind(self):
+        data='<originalData><data id="x">X</data><data id="y">Y</data><data id="z">Z</data></originalData>'
+        src = '<pc id="a" dataRefStart="x" dataRefEnd="y"/><pc id="b" dataRefStart="y" dataRefEnd="z"/>'
+        for extra in ('<pc id="c" dataRefStart="x" dataRefEnd="z"/>', '<ph id="c" dataRef="x"/>'):
+            raw = document(src, src+extra).replace(b'<segment',data.encode()+b'<segment',1)
+            u = audit(raw)['units'][0]
+            self.assertEqual(u['status'], 'review')
+            self.assertEqual(u['diagnostics'][0]['rule'], 'DATA_REUSE_UNRESOLVED')
 
     def test_example_cli_and_input_errors(self):
         args = [sys.executable, str(HERE/'inline_vow.py')]

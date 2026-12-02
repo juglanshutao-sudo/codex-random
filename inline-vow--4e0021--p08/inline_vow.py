@@ -1,6 +1,6 @@
 """Audit source-anchored XLIFF 2.0 code identities, permissions and order."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
@@ -119,6 +119,11 @@ def validate_stream(events, side):
         if e.role == 'open':
             active[e.id] = e
             starts[e.id] = i
+        elif e.role.startswith('isolated-'):
+            for other in active.values():
+                if other.overlap == 'no' or e.overlap == 'no':
+                    stop('OVERLAP', e.segment, side, e.id,
+                         f'Isolated endpoint inside {other.id} would cross a protected span.')
         elif e.role == 'close':
             start = active.pop(e.id, None)
             if start is None:
@@ -153,12 +158,77 @@ def locked_sequences(events, side):
         yield group
 
 
+def copy_cycles(target_index):
+    """Find actual cycles among explicit copy links of matching event kinds."""
+    finished = set()
+    cycles = set()
+    for key in target_index:
+        if key in finished:
+            continue
+        trail = []
+        steps = {}
+        while key in target_index and key not in finished:
+            if key in steps:
+                cycles.update(trail[steps[key]:])
+                break
+            steps[key] = len(trail)
+            trail.append(key)
+            event = target_index[key]
+            if event.copy_of is None:
+                break
+            key = (event.role, event.copy_of)
+        finished.update(trail)
+    return cycles
+
+
+def data_additions(source, target):
+    """Compare complete logical-code signatures using references scoped to this unit."""
+    def by_identity(events):
+        grouped = defaultdict(list)
+        for event in events:
+            grouped[event.id].append(event)
+        return grouped
+
+    candidates = defaultdict(list)
+    known_refs = set()
+    original_ids = set()
+    for name, events in by_identity(source).items():
+        original_ids.add(name)
+        signature = tuple((e.role, e.data_ref) for e in events)
+        known_refs.update(e.data_ref for e in events if e.data_ref is not None)
+        if all(e.data_ref is not None for e in events):
+            candidates[signature].append(dict(id=name, can_copy=events[0].can_copy,
+                                              segments=[e.segment for e in events]))
+    answers = {}
+    for name, events in by_identity(target).items():
+        if name in original_ids or any(e.copy_of is not None for e in events):
+            continue
+        refs = [e.data_ref for e in events]
+        if not any(ref is not None for ref in refs):
+            continue
+        signature = tuple((e.role, e.data_ref) for e in events)
+        bases = candidates.get(signature, [])
+        if len(bases) > 1:
+            action = 'DATA_REUSE_AMBIGUOUS'
+        elif bases:
+            action = 'permitted-data-reuse' if bases[0]['can_copy'] == 'yes' else 'DATA_REUSE_RESTRICTED'
+        elif all(ref is not None and ref not in known_refs for ref in refs):
+            action = 'new-data'
+        else:
+            action = 'DATA_REUSE_UNRESOLVED'
+        answers[name] = (action, refs, bases)
+    return answers
+
+
 def compare(unit, source, target, src, trg):
     diagnostics, lineage = unit['diagnostics'], unit['lineage']
     def note(level, rule, e, side, detail):
         diagnostics.append(dict(level=level, rule=rule, segment=e.segment, side=side,
                                 code=e.id, detail=detail))
 
+    data_matches = data_additions(source, target)
+    reported_data = set()
+    cyclic = copy_cycles(trg)
     source_ids = {e.id for e in source}
     for e in source:
         if e.copy_of is not None:
@@ -176,7 +246,7 @@ def compare(unit, source, target, src, trg):
         s = src.get(e.key)
         if s is not None:
             lineage.append(dict(action='retained', role=e.role, id=e.id, source=s.segment, target=e.segment))
-            if s.segment != e.segment and e.role != 'close':
+            if s.segment != e.segment:
                 note('review', 'SEGMENT_LINEAGE', e, 'target', f'Source ID belongs to another part, {s.segment!r}.')
             if (s.can_copy, s.can_delete) != (e.can_copy, e.can_delete) or (
                     e.reorder != s.reorder and not (s.key in singletons and e.reorder == 'yes')):
@@ -190,6 +260,8 @@ def compare(unit, source, target, src, trg):
                 note('review', 'OVERLAP_HINT_CHANGED', e, 'target', 'Effective overlap permission changed.')
         elif e.id in source_ids:
             note('error', 'CODE_KIND', e, 'target', 'Source identity has a different logical code kind.')
+        elif e.key in cyclic:
+            note('error', 'COPY_CYCLE', e, 'target', 'Copy lineage forms a cycle without a base.')
         elif e.copy_of is not None:
             base = src.get((e.role, e.copy_of))
             if base is None:
@@ -202,6 +274,24 @@ def compare(unit, source, target, src, trg):
             else:
                 lineage.append(dict(action='permitted-copy', role=e.role, id=e.id, base=base.id,
                                     source=base.segment, target=e.segment))
+        elif e.id in data_matches:
+            action, refs, bases = data_matches[e.id]
+            if action in ('permitted-data-reuse', 'new-data'):
+                row = dict(action=action, role=e.role, id=e.id, target=e.segment, data_ref=e.data_ref)
+                if bases:
+                    row.update(base=bases[0]['id'], source=src[e.role, bases[0]['id']].segment)
+                lineage.append(row)
+            elif e.id not in reported_data:
+                explanations = {
+                    'DATA_REUSE_RESTRICTED': 'Sole matching source code forbids copying.',
+                    'DATA_REUSE_AMBIGUOUS': 'Several source codes have this exact role/reference sequence.',
+                    'DATA_REUSE_UNRESOLVED': 'Partial or mixed references do not identify a complete source code.',
+                }
+                labels = ', '.join(f"{c['id']} (canCopy={c['can_copy']})" for c in bases)
+                detail = explanations[action] + ((' Candidates: ' + labels) if labels else '')
+                note('review', action, e, 'target', detail)
+                diagnostics[-1].update(data_refs=refs, candidates=bases)
+                reported_data.add(e.id)
         else:
             note('review', 'ADDED_CODE', e, 'target', 'New target code without an explicit source lineage.')
 
@@ -308,7 +398,7 @@ def audit(raw):
         if not seen:
             raise ValueError(f'File {fid!r} has no auditable units.')
     totals = Counter(u['status'] for u in units)
-    return dict(profile='xliff-2.0-source-anchored/v1', units=units,
+    return dict(profile='xliff-2.0-source-anchored/v3', units=units,
                 summary={key: totals[key] for key in ('clear', 'review', 'violation')})
 
 

@@ -11,7 +11,7 @@
   "inputs_outputs": "XLIFF 2 source/target bilingual documents → auditable reintegration-readiness report and edge-case examples.",
   "project_path": "inline-vow--4e0021--p08",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "XLIFF 2.0",
     "localization QA",
@@ -25,8 +25,15 @@
     "evidence/v0.txt",
     "evidence/handoff.json",
     "evidence/attention.txt",
-    "evidence/tests.txt"
+    "evidence/tests.txt",
+    "evidence/v2-replay.json",
+    "evidence/v2-tests.txt",
+    "examples/data-lineage.xlf",
+    "evidence/data-lineage.json",
+    "evidence/v3-tests.txt"
   ],
-  "review": [],
+  "review": [
+    "reviews/independent.md"
+  ],
   "name": "Inline Vow"
 }

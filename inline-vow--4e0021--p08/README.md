@@ -39,11 +39,11 @@ python -m unittest -v
 | ph、pc、sc/ec、跨片段及 isolated 端点 | 按逻辑事件与文档位置核对；检查配对、身份冲突与不允许的交叉，支持 pc 与 sc/ec 等价表示 |
 | 原文禁止删除、禁止复制；无原始数据的直接 copyOf | 报告 REQUIRED_MISSING、COPY_FORBIDDEN 或许可操作；原始数据指针必须在所属单元中存在 |
 | firstNo 后接 no 的连续 ph 组 | 组可整体移动。缺失和逆序分别报告；组中插入其他代码时转人工核对。跨度上的非重排组暂列 review |
-| 新增且缺少明确复制来源、源端已含 copyOf、链式复制、不明确的片段迁移、编辑提示或原始数据引用变化 | 列为 review，并指出触发原因 |
+| 未能判定来源的新增代码、源端已含 copyOf、间接复制链、片段迁移、编辑提示或原始数据引用变化 | 列为 review，并指出触发原因 |
 | 缺译、受注释或扩展影响的行内元素、行内扩展属性、子流 | 列为 review。可用模块元数据与外部 skeleton 不参与判定 |
 | 普通显示文字、disp/equiv、语言质量、原始格式重建、完整 XML Schema 约束 | 不在核对范围；上游格式校验与实际回写仍有独立作用 |
 
-数据文件限制为 16 MiB，XML 深度上限为 128，不接受 DTD。sc/ec 的 canOverlap 默认 yes，pc 默认 no。表示转换时，若这项有效许可改变，即使本次未发生交叉，也标为待核。每个代码的位置由来源单元内的身份与角色给出；单位间及文件间不合并。第一版中，多个新代码共享 dataRef 时无法仅凭新 ID 确定其原型，因此将没有明确 copyOf 的新增代码交给审核人员。
+数据文件限制为 16 MiB，XML 深度上限为 128，不接受 DTD。sc/ec 的 canOverlap 默认 yes，pc 默认 no。表示转换时，若这项有效许可改变，即使本次未发生交叉，也标为待核。每个代码的位置由来源单元内的身份与角色给出；单位间及文件间不合并。跨片段的跨度可通过检查；若某个开端或闭端移至另一个片段，报告同时给出原位置和译文位置。孤立端点位于另一个跨度内时，双方必须都允许交叉。
 
 ## 实录与复验
 
@@ -51,4 +51,29 @@ python -m unittest -v
 
 V1 加入源与译文的完整命令行处理、片段排序、重排组、复制与缺失判断、逐单元报告。正常示例的四个单元通过，问题示例含四个违规单元与一个缺译单元。10 个测试覆盖 24 种四代码排列、等价表示、允许及禁止的交叉、重复 ID、片段乱序及损坏的输入；用 CPython 3.12.14 运行。[正常报告](evidence/handoff.json) · [问题报告](evidence/attention.txt) · [测试实录](evidence/tests.txt)
 
-下一次需比较附带 originalData 的新代码。唯一匹配和多个相同数据引用的候选需要各自保留可追溯的证据；目前统一转人工处理。所有脚本、样本、生成报告均为原创，按 [MIT 许可证](LICENSE) 分发。Python 运行时由使用者提供。
+V1 留下的问题是附带 originalData 的新增代码如何归因，V3 的处理与复验见下。所有脚本、样本、生成报告均为原创，按 [MIT 许可证](LICENSE) 分发。Python 运行时由使用者提供。
+
+## V2 · 独立评审后的修正
+
+评审核实 V1 在两种输入上误报 clear。现已修正：孤立开端或闭端落入禁止交叉的跨度会给出 OVERLAP；译文把闭端挪至另一片段会给出 SEGMENT_LINEAGE，供交接人员检查覆盖范围。相同位置的正常跨片段匹配继续通过。新的显式 copyOf 自引用或闭环给出 COPY_CYCLE。复跑评审样本后，上述三种输入的退出码均为 1。13 个测试通过，涵盖两种孤立端点的八种许可组合、表示转换和目标片段排序。[独立评审原文](reviews/independent.md) · [V2 样本复跑](evidence/v2-replay.json) · [V2 测试](evidence/v2-tests.txt)
+
+## V3 · 找出复用原始数据的候选
+
+OASIS §4.7.2.4.1 说明已有原始数据的复制代码应复用其 dataRef。工具在同一单元中比对整个逻辑代码的角色与原始数据 ID。pc 与 sc/ec 可互相匹配；起止数据必须成对匹配，不能将两个原型各取一端。数据内容相同但引用 ID 不同，不足以断定二者为复制关系。
+
+| 已知证据 | 输出与判断 |
+| --- | --- |
+| 所有端点均与一个许可复制的源代码引用相同 | permitted-data-reuse，记录候选原型、双边片段和数据 ID |
+| 唯一候选禁止复制 | DATA_REUSE_RESTRICTED，要求审核人员检查该新增用途 |
+| 多个候选共享完全相同的引用 | DATA_REUSE_AMBIGUOUS，列出全部候选、片段及各自的 canCopy |
+| 新代码全部引用源事件未使用的数据 | new-data，能确认所用引用均为新增 |
+| 端点引用部分缺失、混用来源或角色不一致 | DATA_REUSE_UNRESOLVED，交给人工判断 |
+
+这些结果描述可观察到的数据复用关系。仅凭存档无法还原创作历史，因此受限的间接复用会标为 review；具有明确 copyOf 且违背许可的复制会标为 violation。示例中一单元通过，两单元待核。15 个测试通过，包括完整引用、未知来源、共享候选、混配端点和跨表示核对。
+
+```sh
+python -B inline_vow.py examples/data-lineage.xlf
+python -B inline_vow.py examples/data-lineage.xlf --json
+```
+
+[演示输入](examples/data-lineage.xlf) · [可重读的 JSON](evidence/data-lineage.json) · [V3 测试实录](evidence/v3-tests.txt)
