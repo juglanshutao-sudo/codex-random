@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 from datetime import date
 
 MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+PHYSICAL_END = re.compile(r"\r\n|[\r\n]")
+BANNED = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ud800-\udfff\ufffe\uffff]")
 LINE = re.compile(r"([0-9]{1,3}) (?:(@[^@\s]+@) )?([A-Za-z0-9_][\w.:-]*)(?: (.*))?")
 
 
@@ -21,13 +23,19 @@ class Row:
         return [row for row in self.children if row.tag == tag]
 
 
+    def text_parts(self):
+        rows = [self, *self.sub("CONT")]
+        values = [r.value[1:] if r.value.startswith("@@") else r.value for r in rows]
+        return "\n".join(values), [r.line for r in rows]
+
+
 def read_records(text):
     roots, stack = [], []
-    for number, raw in enumerate(text.removeprefix("\ufeff").splitlines(), 1):
-        if not raw.strip():
+    for number, raw in enumerate(PHYSICAL_END.split(text.removeprefix("\ufeff")), 1):
+        if not raw:
             continue
-        match = LINE.fullmatch(raw.rstrip())
-        if not match or any(ord(c) < 32 for c in raw):
+        match = LINE.fullmatch(raw)
+        if not match or BANNED.search(raw):
             raise ValueError(f"L{number} 无法解析 GEDCOM 行或含控制字符")
         level, xref, tag, value = match.groups()
         depth = int(level)
@@ -84,9 +92,14 @@ def ordinal(day):
 
 
 def citations(rows):
-    return [{"line": source.line, "source": source.value,
-             "pages": [p.value for p in source.sub("PAGE")]}
-            for row in rows for source in row.sub("SOUR")]
+    found = []
+    for row in rows:
+        for source in row.sub("SOUR"):
+            pages = [p.text_parts() for p in source.sub("PAGE")]
+            found.append({"line": source.line, "source": source.value,
+                          "pages": [text for text, _ in pages],
+                          "page_lines": [lines for _, lines in pages]})
+    return found
 
 
 def observations(person, tag, note):
@@ -104,7 +117,7 @@ def observations(person, tag, note):
                 lo, hi, kind = None, None, "unrecognized-event-assertion"
             evidence = {"event_line": event.line, "date_line": row.line, "raw": row.value,
                         "sources": citations([event, row])}
-            phrases = [p.value for p in row.sub("PHRASE")]
+            phrases = [p.text_parts()[0] for p in row.sub("PHRASE")]
             if phrases:
                 evidence["phrases"] = phrases
             claims.append((lo, hi, evidence))

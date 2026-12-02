@@ -24,7 +24,7 @@ def audit(text):
         if person.tag != "INDI":
             continue
         names = person.sub("NAME")
-        people[key] = names[0].value if names else key
+        people[key] = names[0].text_parts()[0] if names else key
         for tag in ("BIRT", "DEAT"):
             node = key + "." + tag
             lo, hi, claims = observations(person, tag, note)
@@ -132,7 +132,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         text = (sys.stdin.buffer.read().decode("utf-8-sig") if args.input == "-"
-                else Path(args.input).read_text(encoding="utf-8-sig"))
+                else Path(args.input).read_bytes().decode("utf-8-sig"))
         result = audit(text)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
