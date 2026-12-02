@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盐滩勘探 · Salt Survey</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="mast"><div class="wordmark"><span class="mark" aria-hidden="true">≋</span><span>盐野调查所 <small>SALT SURVEY OFFICE</small></span></div><nav><button id="rules">勘探规则</button><button id="settings">航记与设置</button></nav></header>
+<section class="intro"><div><div class="kicker">FIELD OPERATIONS <b>/</b> SOLO EXPEDITION</div><h1>盐滩勘探<span>Salt Survey</span></h1><p id="mission"></p></div>
+<div class="score"><span>累计封存</span><strong id="score"></strong><small id="quota"></small></div></section>
+<div class="districtTitle"><strong id="shift"></strong><span id="lock"></span></div>
+<div id="regions" class="regions" aria-label="选择勘探区"></div>
+<section class="board" id="board">
+<figure><div class="figurehead"><div class="kicker">GEOLOGICAL SECTION</div><span id="plateId"></span></div><div class="figtitle"><h2 id="site"></h2><span id="siteEn"></span></div><canvas id="plate" aria-label="所选地区地层示意剖面" role="img"></canvas><figcaption><span>剖面示意</span><span class="scale">┠━━━━┨</span><span>非比例</span></figcaption></figure>
+<section class="control"><div class="riskhead"><div><div class="kicker">BAG ASSAY</div><h2>下一抽塌陷率</h2></div><b id="risk"></b></div>
+<div id="bagbar" class="bagbar" aria-hidden="true"></div><div id="bagdetail" class="bagdetail"></div>
+<div class="load"><span>本班待封存</span><strong id="load"></strong></div>
+<div class="choices"><button id="draw" class="primary">取样一枚 <span>↗</span></button><button id="bank"></button></div>
+<button class="sieve" id="sieve"></button><div class="hint" id="sieveHint"></div>
+</section></section>
+<section id="end" hidden></section>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+<details id="log"><summary>勘探记录 <span id="entries"></span></summary><ol id="history"></ol></details>
+<footer><span>SALT SURVEY / FIELD LEDGER</span><span id="stamp"></span></footer>
+</main>
+<dialog id="dialog"><div class="dialogtop"><h2 id="dlgTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
+<script src="game.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>

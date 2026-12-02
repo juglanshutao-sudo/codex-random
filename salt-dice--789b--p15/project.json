@@ -1,0 +1,15 @@
+{
+  "title": "盐滩勘探 · Salt Survey",
+  "project_id": "20261201-789b5e3a-P15",
+  "slot": "P15",
+  "category": "B",
+  "mechanism": "三个持续无放回样袋，条件风险、跨班筛料和主动封存",
+  "purpose": "完成一趟盐滩合同，比较地区与持仓风险，导出和复盘止盈决策",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "awaiting_review",
+  "evidence": "evidence/iterations.md",
+  "owner": "/root/p15"
+}
