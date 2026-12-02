@@ -50,3 +50,20 @@ export function decode(code){
   if(match[2]!=='-')for(const digit of match[2])state=commit(state,Number(digit)-1);
   return state;
 }
+
+// Count legal continuations of one chosen next move, preserving the live state.
+export function rehearse(state,move){
+  const after=commit(state,move),goal=levels[state.level].goal;
+  let wins=0,paths=0;
+  function visit(s){
+    if(s.log.length===goal.length){
+      paths++;
+      if(s.log.every((ballot,i)=>ballot.pass===(goal[i]==='Y')))wins++;
+      return;
+    }
+    visit(commit(s,-1));
+    if(s.left)for(let seat=0;seat<s.seats.length;seat++)visit(commit(s,seat));
+  }
+  visit(after);
+  return {ballot:after.log.at(-1),tomorrow:after.log.length<goal.length?forecast(after):null,wins,paths,left:after.left};
+}

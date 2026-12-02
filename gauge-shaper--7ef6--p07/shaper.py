@@ -49,6 +49,8 @@ def plan(spec):
     if not 1 <= rows <= 100000:
         raise ValueError("rounded section must have 1..100000 rows")
     first, last = [number(k, 0, True) for k in ("first_plain", "last_plain")]
+    if max(first, last) > rows:
+        raise ValueError("each reserved plain-row count must fit the section")
     slots = [r for r in range(first + 1, rows - last + 1)
              if legal == "all" or r % 2 == (legal == "odd")]
 
@@ -92,7 +94,19 @@ def plan(spec):
             why = f"No direction-compatible endpoint pair differs by a multiple of {stride} stitches"
         else:
             why = f"At least {min_events} shaping rows required; only {len(slots)} eligible"
-        return dict(status="infeasible", reason=why, endpoint_bounds=[[a,b],[c,d]], repeat=repeat,
+        repair = {}
+        if min_events is not None:
+            spacing = 1 if legal == "all" else 2
+            first_slot = first + 1
+            if legal != "all" and first_slot % 2 != (legal == "odd"):
+                first_slot += 1
+            required_rows = first_slot + (min_events - 1) * spacing + last
+            new_height = required_rows / rg
+            repair = dict(extra_eligible_rows=min_events-len(slots), extra_section_rows=required_rows-rows,
+                          suggested_rows=required_rows, suggested_height=str(new_height), unit=unit,
+                          within_input_limits=required_rows <= 100000 and new_height <= 100000)
+        return dict(repair=repair, status="infeasible", reason=why, endpoint_bounds=[[a,b],[c,d]], repeat=repeat,
+                    endpoint_bounds_unit="total stitches including borders", border=border,
                     event_step=step, eligible=len(slots), rows=rows)
     s, e = best[-2:]
     events = abs(e-s)//step
@@ -100,15 +114,21 @@ def plan(spec):
     delta = step if e>s else -step
     count = s
     sheet = []
+    peak = abs(s/sg - start)
+    peak_row = 0
     for row in range(1, rows+1):
         op = "work in pattern"
         if row in active:
             count += delta
             op = ("increase" if delta>0 else "decrease") + f" {amount} at " + (
                 "each edge" if edge=="both" else edge+" edge")
+        ideal_width = start + (end-start) * Fraction(row, rows)
+        deviation = abs(count/sg - ideal_width)
+        if deviation > peak:
+            peak, peak_row = deviation, row
         sheet.append(dict(row=row, face="RS" if row%2 else "WS", action=op, stitches=count))
     assert count == e
-    return dict(status="ready", unit=unit, cast_on=s, finish=e, actual_start=str(s/sg),
+    return dict(max_contour_error=str(peak), max_error_row=peak_row, status="ready", unit=unit, cast_on=s, finish=e, actual_start=str(s/sg),
                 actual_end=str(e/sg), actual_height=str(rows/rg), start_error=str(s/sg-start),
                 end_error=str(e/sg-end), events=events, eligible=len(slots), worksheet=sheet)
 
@@ -126,11 +146,19 @@ def main():
         print(json.dumps(result, indent=2))
     elif result["status"] == "infeasible":
         print("Infeasible:", result["reason"])
+        print("Cast-on and finish bounds:", result["endpoint_bounds"], result["endpoint_bounds_unit"])
+        print(f"Border {result['border']}, repeat {result['repeat']}, change per event {result['event_step']} stitches.")
+        print(f"{result['eligible']} eligible of {result['rows']} rows.")
+        if r := result["repair"]:
+            print(f"Need {r['extra_eligible_rows']} extra eligible rows. Extend by {r['extra_section_rows']} rows to {r['suggested_height']} {r['unit']}.")
+            if not r["within_input_limits"]:
+                print("Required extension exceeds supported input range.")
     else:
         print(f"Cast on {result['cast_on']} stitches. Finish with {result['finish']}.")
         print("Blocked panel (width → width × height):",
               *(f"{float(Fraction(result[k])):.3f}" for k in ("actual_start","actual_end","actual_height")),result["unit"])
         print("Signed width errors:",result["start_error"],result["end_error"],result["unit"])
+        print(f"Maximum width error from requested taper: {result['max_contour_error']} {result['unit']} at row {result['max_error_row']}.")
         for r in result["worksheet"]:
             print(f"[ ] {r['row']:4} {r['face']}  {r['action']:<29} {r['stitches']:4} sts")
     return int(result["status"] == "infeasible")

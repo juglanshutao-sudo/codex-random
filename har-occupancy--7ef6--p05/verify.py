@@ -1,4 +1,5 @@
 """Run deterministic offline checks from any working directory."""
+from fractions import Fraction
 import json
 import subprocess
 import sys
@@ -27,6 +28,10 @@ def verify():
         assert sum(d["histogram"].values()) == d["metrics"]["span"]
         assert sum(int(k)*v for k,v in d["histogram"].items()) == d["metrics"]["cumulative_request"]
         assert d["metrics"]["busy"] + d["metrics"]["idle"] == d["metrics"]["span"]
+    delta = observed["candidate_minus_baseline"]
+    assert sum(delta["span_components"].values()) == delta["metrics"]["span"]
+    assert delta["phase_coverage"]["wait"]["complete_delta"] == -3954000
+    assert delta["phase_coverage"]["blocked"]["complete_delta"] is None
     assert observed["candidate"]["peak"] > observed["baseline"]["peak"]
     print("PASS frozen browser HAR text/JSON, four requests per run, conservation and observed peak increase")
     with TemporaryDirectory() as td:
@@ -38,6 +43,17 @@ def verify():
             path.write_text(json.dumps({"log":log}))
         def check(*args, status=0):
             return run("clockhar.py","compare",str(path),str(path),*args,status=status)
+        cases = ["0.0000004999999999999999999999999999999", "0.0000005",
+                 "0.000000500000000000000000000000000001", "0.00000149999999999999999999999999",
+                 "0.0000015", "0.00000150000000000000000000000001", "0.0000025",
+                 "999999999999999999.99999850000000000000000001", "1e-2000"]
+        for token in cases:
+            path.write_text('{"log":{"version":"1.2","entries":[{"startedDateTime":"2026-01-01T00:00:00Z",'
+                            '"time":' + token + ',"timings":{"wait":' + token + '}}]}}')
+            out = json.loads(check("--strict","--json"))["baseline"]
+            expected = round(Fraction(token) * 1000000)
+            assert out["metrics"]["span"] == out["phases"]["wait"]["sum"] == expected
+        print("PASS 9 exact Fraction boundary comparisons through CLI interval and phase paths")
         common = {"startedDateTime":"2021-01-05T00:00:00.000000001Z","time":10,
                   "request":{"url":"PRIVATE"},"timings":{"connect":5,"ssl":3,"send":0,"receive":-1,"wait":"PRIVATE"}}
         starts = [common, {**common,"startedDateTime":"2021-01-05T01:00:00.005000001+01:00"}]
@@ -68,6 +84,14 @@ def verify():
         path.unlink()
         check(status=2)
         print("PASS malformed and missing files, timestamps, shape errors and opaque diagnostics")
+        save([{**common,"pageref":"a","timings":{"wait":1}}, {**common,"pageref":"a","timings":{}},
+              {**common,"pageref":"b","timings":{"wait":2}}])
+        delta = json.loads(check("--baseline-page","1","--candidate-page","2","--json"))["candidate_minus_baseline"]
+        assert delta["known_phase_sums"]["wait"] == 1000000
+        assert delta["phase_coverage"]["wait"] == dict(baseline_known=1, baseline_selected=2,
+                candidate_known=1,candidate_selected=1,complete=False,complete_delta=None)
+    assert run("paired.py") == (HERE/"evidence/paired.txt").read_text()
+    print("PASS unequal phase coverage and two-clock attribution replay")
     print("PASS all verification")
 
 if __name__ == "__main__":

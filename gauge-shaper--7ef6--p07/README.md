@@ -21,13 +21,13 @@ python probe.py
 python verify.py
 ```
 
-Exit codes 0 (worksheet), 1 (infeasible within declared constraints), 2 (input error). JSON preserves exact lengths as fractions. Text rounds displayed dimensions to three decimals. The cm example yields 20→26 stitches over 24 rows, finishing 1.5 cm below target. A 20→32 finish gives the same total error; the smaller finish wins the tie. The parity example forces 20→29 with paired increases, which cannot give a nine-stitch change. The capacity example allows only one shaping row for six required increases. Consider changing the specified tolerance, row restrictions, height or shaping method and rerun.
+Exit codes 0 (worksheet), 1 (infeasible within declared constraints), 2 (input error). JSON preserves exact lengths as fractions. Text rounds displayed dimensions to three decimals. The cm example yields 20→26 stitches over 24 rows, finishing 1.5 cm below target. A 20→32 finish gives the same total error; the smaller finish wins the tie. Each reserved end must individually fit the section. Overlapping end reserves are permitted and leave every row plain. The parity example forces 20→29 with paired increases, which cannot give a nine-stitch change. The capacity example allows only one shaping row for six required increases. Consider changing the specified tolerance, row restrictions, height or shaping method and rerun.
 
 ## Why the schedule exists
 
 Round height × row gauge to the nearest row, half up. Find the inclusive endpoint bounds in the tolerance window for each motif lattice. For each cast-on, reachable finishes must differ by a multiple of both the repeat and the event step. Intersect this arithmetic progression with the direction of taper and the number of legal rows times the event step. Equality is allowed for a small taper within tolerance. For each start, only the two candidates bracketing ideal finish (clamped to the interval) can minimize absolute finish error. Minimize combined absolute width error, then worst width error, start error, cast-on and finish in order. Ineligible pairs are excluded before ranking. At most 100,001 cast-ons, 100,000 rows and numeric field values up to 100,000 are supported.
 
-For N legal rows and K actions, use zero-based indices floor((i+½)N/K), i=0…K−1. These are distinct and adjacent gaps differ by at most one eligible slot. Empty schedules skip this calculation. Replay from cast-on to finish with signed increments. Insufficient row capacity, incompatible endpoint residues/direction and empty motif windows yield distinct certificates. Bounds in a certificate are inclusive motif counts at either end of each window, with reversed bounds denoting an empty window.
+For N legal rows and K actions, use zero-based indices floor((i+½)N/K), i=0…K−1. These are distinct and adjacent gaps differ by at most one eligible slot. Empty schedules skip this calculation. Replay from cast-on to finish with signed increments. Insufficient row capacity, incompatible endpoint residues/direction and empty motif windows yield distinct certificates. Bounds in a certificate are inclusive total stitch counts (including borders) at either end of each window, with reversed bounds denoting an empty window.
 
 ## Need and references
 
@@ -42,3 +42,12 @@ Reference sites retain their respective rights. No external pattern, source code
 ## Development evidence
 
 V0 conjecture and risk list in evidence/V0.md, original replay in probe.py and raw results in evidence/v0.txt. V1 adds rational width selection, row constraints, end-to-end CLI, certificates, original examples and replay verification. See evidence/ for deterministic outputs and the verification run. Remaining issue: synthetic count validation cannot establish garment fit.
+
+
+### V2 and V3 · 2026-12-02
+
+The [independent V1 review](reviews/v1-practice.md) reproduced an overlong reserve returning a worksheet and an ambiguous certificate unit. V2 rejects each reserve longer than the section; the union of valid reserves may cover the whole panel. Both certificate formats identify the bounds as total stitches including borders. See evidence/v2.txt for the reserve regression and text certificate.
+
+V3 computes the smallest height extension for a row-capacity failure. It keeps both reserved ends, parity, width tolerance and edge technique. Locate the first eligible row after the leading reserve, advance to the last needed event in steps of one or two, then append the trailing reserve. In the capacity fixture, change height from 2 cm to the exact suggested fraction in evidence/capacity.json and rerun. A size exceeding the input range is flagged. Width and parity failures have no height repair. Successful plans report the maximum absolute error against the straight line joining the **requested** widths, measured at cast-on (row 0) and after every row; ties report the earliest row. The scheduler spaces events across eligible rows; it does not explicitly optimize this contour statistic.
+
+Run python verify.py for the V1 comparisons, V2 reserve regressions and V3 checks of all intermediate section lengths, suggested height re-entry, and independently reconstructed contour deviations. Remaining limitation: row-end positions approximate a continuous fabric contour.

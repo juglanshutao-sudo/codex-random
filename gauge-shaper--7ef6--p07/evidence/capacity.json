@@ -1,4 +1,12 @@
 {
+  "repair": {
+    "extra_eligible_rows": 5,
+    "extra_section_rows": 9,
+    "suggested_rows": 15,
+    "suggested_height": "5",
+    "unit": "cm",
+    "within_input_limits": true
+  },
   "status": "infeasible",
   "reason": "At least 6 shaping rows required; only 1 eligible",
   "endpoint_bounds": [
@@ -12,6 +20,8 @@
     ]
   ],
   "repeat": 3,
+  "endpoint_bounds_unit": "total stitches including borders",
+  "border": 2,
   "event_step": 2,
   "eligible": 1,
   "rows": 6

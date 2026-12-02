@@ -35,7 +35,13 @@ def timestamp(value):
 def nanos(value):
     if type(value) not in (int, Decimal) or value < 0 or value > 10**18:
         raise ValueError("invalid milliseconds")
-    return int((Decimal(value) * 1000000).to_integral_value())
+    number = Decimal(value)
+    if number < Decimal("0.0000005"):
+        return 0
+    # Moving the decimal point in the tuple cannot round significant digits.
+    sign, digits, exponent = number.as_tuple()
+    scaled = Decimal((sign, digits, exponent + 6))
+    return int(scaled.to_integral_value(rounding="ROUND_HALF_EVEN"))
 
 
 def invalid_constant(_):
@@ -136,7 +142,18 @@ def compare(a, b):
     for p in PHASES:
         before, after = a["phases"][p]["sum"], b["phases"][p]["sum"]
         delta["known_phase_sums"][p] = after-before if None not in (before, after) else None
-    return dict(schema=1, duration_unit="ns", baseline=a, candidate=b, candidate_minus_baseline=delta)
+    coverage = {}
+    for p in PHASES:
+        left, right = a["phases"][p]["known"], b["phases"][p]["known"]
+        complete = left == a["selected"] and right == b["selected"]
+        coverage[p] = dict(baseline_known=left, baseline_selected=a["selected"],
+                           candidate_known=right, candidate_selected=b["selected"],
+                           complete=complete, complete_delta=delta["known_phase_sums"][p] if complete else None)
+    change = delta["metrics"]
+    delta["span_components"] = dict(idle=change["idle"], request_work=change["cumulative_request"],
+                                    concurrency_credit=-change["excess_concurrent_work"])
+    delta["phase_coverage"] = coverage
+    return dict(schema=2, duration_unit="ns", baseline=a, candidate=b, candidate_minus_baseline=delta)
 
 
 def ms(value):
@@ -157,6 +174,14 @@ def report(result):
     print("\nCumulative measured phases | SSL is included in connect")
     for p in PHASES:
         row(p, a["phases"][p]["sum"], b["phases"][p]["sum"], d["known_phase_sums"][p])
+    print("\nArithmetic contributions to span change (ms)")
+    for key, value in d["span_components"].items():
+        print(f"  {key}: {ms(value)}")
+    print("\nPhase coverage (measured/selected in baseline and candidate)")
+    for p, c in d["phase_coverage"].items():
+        label = "complete" if c["complete"] else "partial or unavailable"
+        print(f"  {p}: {c['baseline_known']}/{c['baseline_selected']} vs "
+              f"{c['candidate_known']}/{c['candidate_selected']} | {label}")
     for label, side in (("Baseline", a), ("Candidate", b)):
         print(f"\n{label} page {side['page_number']}: {side['used']}/{side['selected']} usable; "
               f"{side['zero_duration']} zero-length; peak {side['peak']}")

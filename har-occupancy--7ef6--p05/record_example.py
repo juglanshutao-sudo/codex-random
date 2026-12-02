@@ -1,6 +1,8 @@
 """Re-record the original, in-memory demo page in Chromium. No remote server."""
 import argparse
 import asyncio
+import json
+from datetime import datetime, timedelta, timezone
 import shutil
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -26,7 +28,22 @@ async def record(browser, output, name, operation):
     page = await context.new_page()
     await page.goto("https://sample.invalid/")
     await page.wait_for_function('document.title === "Done"')
+    # Read the browser Performance Timeline for these very same requests.
+    timings = await page.evaluate("""() => ({
+        origin: performance.timeOrigin,
+        entries: [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]
+          .filter(e => e.entryType === 'navigation' || e.initiatorType === 'fetch')
+          .map(e => ({start: e.startTime, duration: e.duration}))
+    })""")
     await context.close()
+    entries = []
+    for event in timings["entries"]:
+        stamp = datetime.fromtimestamp(timings["origin"] / 1000, timezone.utc)
+        stamp += timedelta(milliseconds=event["start"])
+        entries.append(dict(startedDateTime=stamp.isoformat(), time=event["duration"]))
+    log = dict(version="1.2", creator=dict(name="Overlap Clock Performance Timeline projection", version="1"),
+               entries=entries)
+    (output / f"{name}-timeline.har").write_text(json.dumps({"log":log}, indent=2) + "\n")
 
 
 async def main(output):

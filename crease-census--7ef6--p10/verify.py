@@ -7,6 +7,8 @@ import sys
 import tempfile
 from pathlib import Path
 from census import InputError, analyze
+from verify_plateau import balanced, run as check_plateaus
+from verify_precision import run as check_precision
 
 ROOT=Path(__file__).resolve().parent
 def sample(name):
@@ -62,7 +64,7 @@ def run():
         expected=set()
         for bits in itertools.product('MV',repeat=6):
             if bits.count('M') not in (2,4): continue
-            if all(bits[j]!=bits[(j+1)%6] or angles[j]>=min(angles[j-1],angles[(j+1)%6]) for j in range(6)):
+            if balanced(angles,bits):
                 expected.add(''.join(bits))
         assert set(analyze(dict(sectors_deg=angles),cap=128)['candidates'])==expected
     print('Oracle: 50 seeded six-sector fans × 64 full assignments; exact sets match.')
@@ -93,3 +95,5 @@ def run():
 
 if __name__=='__main__':
     run()
+    check_precision()
+    check_plateaus()

@@ -1,13 +1,35 @@
 {
-  "id":"20261201-7ef6eccb27-P10",
-  "name":"Crease Census · 折痕顶点诊断",
-  "category":"D",
-  "use":"Diagnose local planar fold contradictions and export candidate crease assignments.",
-  "mechanism":"Angular tests, Maekawa count propagation, strict-minimum opposite signs and bounded shared-edge search.",
-  "status":"in_review",
-  "version":"V1",
-  "keywords":["origami","FOLD","Maekawa","Kawasaki","constraint solver"],
-  "run":"python census.py examples/pair-conflict.fold",
-  "evidence":["evidence/v0-plan.md","evidence/v0.txt","evidence/v1.txt","evidence/conflict.json","evidence/pair.txt"],
-  "demo":["examples/pair.fold","examples/pair-conflict.fold","examples/minimum.json"]
+  "id": "20261201-7ef6eccb27-P10",
+  "name": "Crease Census · 折痕顶点诊断",
+  "category": "D",
+  "use": "Diagnose local planar fold contradictions and export candidate crease assignments.",
+  "mechanism": "Exact decimal topology, cyclic Kawasaki and Hull minimum-run tests, Maekawa and shared-edge cardinality propagation with bounded enumeration.",
+  "status": "in_review",
+  "version": "V3",
+  "keywords": [
+    "origami",
+    "FOLD",
+    "Maekawa",
+    "Kawasaki",
+    "constraint solver"
+  ],
+  "run": "python census.py examples/pair-conflict.fold",
+  "evidence": [
+    "evidence/v0-plan.md",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/conflict.json",
+    "evidence/pair.txt",
+    "evidence/v2.txt",
+    "evidence/v3-before.json",
+    "evidence/v3-witness.json",
+    "evidence/v3-release.txt"
+  ],
+  "demo": [
+    "examples/pair.fold",
+    "examples/pair-conflict.fold",
+    "examples/minimum.json",
+    "examples/microunits.fold",
+    "examples/plateau.json"
+  ]
 }

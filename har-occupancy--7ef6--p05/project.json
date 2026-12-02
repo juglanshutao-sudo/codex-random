@@ -5,9 +5,30 @@
   "use": "Compare two offline HAR page groups to quantify request overlap, idle gaps and elapsed change.",
   "mechanism": "Aggregate simultaneous half-open request boundary changes; integrate active concurrency into an exact integer histogram; report known phase totals with coverage.",
   "status": "in_review",
-  "version": "V1",
-  "keywords": ["HAR 1.2", "web performance", "concurrency", "occupancy", "CLI"],
+  "version": "V3",
+  "keywords": [
+    "HAR 1.2",
+    "web performance",
+    "concurrency",
+    "occupancy",
+    "CLI"
+  ],
   "run": "python clockhar.py compare examples/sequential.har examples/parallel.har",
-  "evidence": ["evidence/V0.md", "evidence/v0.txt", "evidence/v1.txt", "evidence/browser.txt", "evidence/browser.json"],
-  "demo": ["examples/sequential.har", "examples/parallel.har", "record_example.py"]
+  "evidence": [
+    "evidence/V0.md",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/browser.txt",
+    "evidence/browser.json",
+    "evidence/revisions.md",
+    "evidence/v2.txt",
+    "evidence/paired.txt",
+    "evidence/v3.txt"
+  ],
+  "demo": [
+    "examples/sequential.har",
+    "examples/parallel.har",
+    "record_example.py",
+    "paired.py"
+  ]
 }

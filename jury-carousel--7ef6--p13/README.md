@@ -18,7 +18,7 @@ python -m http.server 8000 --bind 127.0.0.1
 4. **Reveal ballot** seals the displayed arrangement and charges one exchange if the seats changed. Open the next act. Past ballots remain available in Programme notes.
 5. Read the closing notice. Play another programme, inspect the fifteen votes, or reopen this one in **Replay desk**.
 
-Tab moves between controls. Enter or Space activates the focused button. Escape closes a dialog. Portraits have named buttons and written vote labels. Reduced-motion preference removes the portrait hover transition. On a narrow screen, scroll below the ring to reach the exchange controls.
+Tab moves between controls. Enter or Space activates the focused button. Escape closes a dialog. Portraits have named buttons and written vote labels. Reduced-motion preference removes the portrait hover transition. The mobile layout groups the ring, five named votes, exchange controls and reveal button within the opening 390 × 844 viewport.
 
 ## How the jury decides
 
@@ -34,7 +34,7 @@ In Second Company, load `JC1.2.001` and `JC1.2.010` in turn. Both leave seats in
 | Second Company | Stage, stage, shelve | 2 | `JC1.2.101` |
 | Curtain Call | Shelve, stage, shelve | 3 | `JC1.3.222` |
 
-The code grammar is `JC1.<programme>.<moves>`. The final field is a dash for an untouched programme or up to three digits. Digit 0 holds the ring. Digits 1–5 swap that clockwise seat with its clockwise neighbour, including the wraparound from seat 5 to 1. Every sealed ballot updates the URL fragment. Reloading or opening a code reconstructs the last reveal, including all earlier receipts. An unsealed rehearsal is transient. Copy the code to another copy of the game or use **Copy link** when both players can reach the same server. Invalid or over-budget codes display an error.
+The code grammar is `JC1.<programme>.<moves>`. The final field is a dash for an untouched programme or up to three digits. Digit 0 holds the ring. Digits 1–5 swap that clockwise seat with its clockwise neighbour, including the wraparound from seat 5 to 1. Every sealed ballot updates the URL fragment. Reloading or opening a code reconstructs the last reveal, including all earlier receipts. Switching between programmes in the same page keeps the selected juror, draft exchange and act. Refreshing discards unsealed rehearsals. Copy the code to another copy of the game or use **Copy link** when both players can reach the same server. Invalid or over-budget codes display an error.
 
 ## Verification and stage evidence
 
@@ -58,6 +58,16 @@ python tools/playthrough.py --capture
 ```
 
 The visual pass compared four directions, then used an illustrated playbill. The first desktop capture showed the vote forecast and exchange controls running together. The narrow masthead split the title across lines. The revised ticket separates those controls with a rule, gives the title its own line on phones and displays the active mandate on the ring. The revised captures were inspected at 1360 × 960 and 390 × 844. The phone opening image is full page. [Design notebook](evidence/design.md) · [Desktop exchange](evidence/desktop-exchange.png) · [Phone opening](evidence/mobile.png) · [Phone exchange](evidence/mobile-exchange.png)
+
+## V2 and V3 review follow-up · 2026-12-02
+
+**V2.** The independent visual and functional reviews measured the first mobile reveal button at y=1008 px on a 390 × 844 viewport. Juror labels were hard to read, the tally chips were anonymous and switching programmes lost a draft. The mobile masthead, jury circle and ballot now use less vertical space. Every forecast chip pairs a name with the written vote, portrait vote labels are 11 px, and the inspector still exposes all three numerical contributions. Returning through the programme selector restores the unsealed rehearsal during the current page session. The browser checks the whole reveal button fits in the initial viewport and switches programmes with a draft open. [V2 phone viewport](evidence/v2-phone.png)
+
+**V3.** Open **Read ahead** beside the holding or preview message. Select an adjacent pair to compare that proposal against a hold. The table shows this ballot and the next act if both branches hold their resulting seats in that next act. The juror notes show whose neighbour or memory would change and the resulting vote in each branch. A separate count enumerates *every legal continuation* within the real remaining budget, including future exchanges. The count distinguishes move histories, even when two histories reach the same seating. It measures how many endings meet the full mandate, including sealed acts. In the final act the comparison contains a single row.
+
+For an example, open Opening Night at the beginning. Holding leaves one winning continuation among eleven legal endings. Rehearsing Etta ↔ Ada spends the one exchange and stages the first production, violating its mandate. Choose **Use this preview** to bring the pair back to the live ballot, or close to keep your draft. Only **Reveal ballot** spends the exchange. [Desktop comparison](evidence/desktop-read-ahead.png) · [Phone comparison](evidence/phone-read-ahead.png) · [Final phone viewport](evidence/v3-phone.png)
+
+The V3 verification compares all 424 legal non-empty move prefixes against an independent Python vote oracle. It compares winning and total continuation counts and checks that the input state stays unchanged. Real desktop and phone interactions switch counterfactuals, dismiss and adopt them, inspect the last-act comparison and finish each of the three campaigns. The tests cover the shipped English interface on Chromium. New-player strategy discovery and physical assistive technology remain unmeasured. [Branch results](evidence/v3-branches.json)
 
 ## Comparators and provenance
 

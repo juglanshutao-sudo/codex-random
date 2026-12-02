@@ -1,8 +1,32 @@
 {
-  "id":"20261201-7ef6eccb27-P13","name":"旋席剧场 · Jury Carousel","category":"B",
-  "use":"Guide a festival theatre jury through three public ballots.",
-  "mechanism":"Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
-  "status":"in_review","version":"V1","keywords":["strategy puzzle","directed ring","theatre","simultaneous vote","replay"],
-  "run":"python -m http.server 8000 --bind 127.0.0.1",
-  "demo":"index.html","evidence":["evidence/v0.json","evidence/v1-engine.json","evidence/v1-browser.json","evidence/desktop.png","evidence/mobile.png","evidence/desktop-exchange.png","evidence/mobile-exchange.png"]
+  "id": "20261201-7ef6eccb27-P13",
+  "name": "旋席剧场 · Jury Carousel",
+  "category": "B",
+  "use": "Guide a festival theatre jury through three public ballots.",
+  "mechanism": "Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
+  "status": "in_review",
+  "version": "V3",
+  "keywords": [
+    "strategy puzzle",
+    "directed ring",
+    "theatre",
+    "simultaneous vote",
+    "replay"
+  ],
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-engine.json",
+    "evidence/v1-browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/desktop-exchange.png",
+    "evidence/mobile-exchange.png",
+    "evidence/v2-phone.png",
+    "evidence/v3-phone.png",
+    "evidence/desktop-read-ahead.png",
+    "evidence/phone-read-ahead.png",
+    "evidence/v3-branches.json"
+  ]
 }

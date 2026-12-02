@@ -52,3 +52,5 @@ for name,code,ext in [("sleeve",0,"txt"),("decrease",0,"txt"),("capacity",1,"jso
     assert p.returncode==code and p.stdout==Path(f"evidence/{name}.{ext}").read_text()
 assert subprocess.run([sys.executable,"shaper.py","absent"],capture_output=True).returncode==2
 print(count,"independent endpoint and replay cases passed; equivalent units, fixtures and CLI exits passed")
+for script in ("check_reserves.py","check_repair.py"):
+    subprocess.run([sys.executable,script],check=True)

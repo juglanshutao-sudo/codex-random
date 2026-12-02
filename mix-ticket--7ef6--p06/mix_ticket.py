@@ -92,27 +92,39 @@ def build(recipe, pieces, piece_g, increment):
         stage_rows.append((stage, "Water", "water", flour*water_pct/100))
     stage_rows.extend(("final", k, "addition", flour*pct/100) for k, pct in extras.items())
     quotas = [row[3] / step for row in stage_rows]
-    units = [int(x) for x in quotas]
+    units = [max(int(x), int(x > 0)) for x in quotas]
     batch_units = int(target/step + F(1, 2))
     if not batch_units:
         raise ValueError("batch rounds to zero scale units; select a finer increment")
-    rank = sorted(range(len(units)), key=lambda i: quotas[i]-units[i], reverse=True)
+    minimum = sum(units)
+    if minimum > batch_units:
+        raise ValueError(f"recipe cannot be weighed on this scale: {batch_units} units available; "
+                         f"the positive rows and quota floors require at least {minimum} units "
+                         f"({exact(minimum*step)} g at these quotas). Use a finer scale.")
+    if batch_units < pieces:
+        raise ValueError(f"cannot divide {batch_units} scale units into {pieces} positive pieces; use a finer scale")
+    eligible = [i for i, q in enumerate(quotas) if units[i] < q]
+    rank = sorted(eligible, key=lambda i: quotas[i]-units[i], reverse=True)
     for i in rank[:batch_units-sum(units)]:
         units[i] += 1
     rows = []
     actual = {"flour": F(0), "water": F(0)}
     pref_mass = F(0)
+    pref_water = F(0)
+    pref_flour = F(0)
     warnings = []
     for (stage, ingredient, kind, ideal), count in zip(stage_rows, units):
         if not ideal:
             continue
         mass = count * step
-        if not count:
-            warnings.append(f"{stage}: {ingredient} rounds to zero; use a finer scale to include it.")
         if kind in actual:
             actual[kind] += mass
         if stage == "preferment":
             pref_mass += mass
+            if kind == "flour":
+                pref_flour += mass
+            elif kind == "water":
+                pref_water += mass
         rows.append(dict(stage=stage, ingredient=ingredient, kind=kind, units=count,
                          weigh_g=exact(mass), ideal_g=exact(ideal), delta_g=exact(mass-ideal)))
     if not actual["flour"]:
@@ -122,9 +134,16 @@ def build(recipe, pieces, piece_g, increment):
         warnings.append("Requested batch is off the scale grid. Ticket uses the nearest batch weight (half up).")
     if (mass/pieces/step).denominator != 1:
         warnings.append("Equal pieces of the realized mean weight cannot all be weighed on this scale.")
+    lower, heavier_count = divmod(batch_units, pieces)
+    division = [dict(count=pieces-heavier_count, piece_g=exact(lower*step))]
+    if heavier_count:
+        division.append(dict(count=heavier_count, piece_g=exact((lower+1)*step)))
     return dict(name=title, pieces=pieces, piece_g=exact(piece), scale_g=exact(step),
                 target_g=exact(target), actual_g=exact(mass), residual_g=exact(mass-target),
-                realized_piece_mean_g=exact(mass/pieces), transfer_g=exact(pref_mass),
+                realized_piece_mean_g=exact(mass/pieces), division=division,
+                minimum_row_units=minimum, row_absolute_error_g=exact(sum(abs(n-q)*step for n,q in zip(units,quotas))),
+                preferment_water_pct=exact(pref_h) if pref_flour else None,
+                realized_preferment_water_pct=exact(100*pref_water/pref_flour) if pref_flour else None, transfer_g=exact(pref_mass),
                 final_additions_g=exact(mass-pref_mass), water_pct=exact(hydration),
                 realized_water_pct=exact(100*actual["water"]/actual["flour"]), rows=rows, warnings=warnings)
 
@@ -140,12 +159,18 @@ def render(ticket, stage):
             if row["stage"] == part:
                 lines.append(f"[ ] {row['weigh_g']:>9} g   {row['ingredient']}    (rounding Δ {float(F(row['delta_g'])):+.3f} g)")
         if part == "preferment":
+            if t["realized_preferment_water_pct"] is not None:
+                realized = float(F(t["realized_preferment_water_pct"]))
+                lines.append(f"Build hydration {realized:.3f}%  |  formula {t['preferment_water_pct']}%")
             lines.append(f"Complete build: {t['transfer_g']} g. Credit any seed flour/water against these lines.")
         else:
             lines.extend([f"Fresh additions: {t['final_additions_g']} g",
                           f"[ ] Transfer complete preferment once: {t['transfer_g']} g"])
+            division = " + ".join(f"{group['count']} × {group['piece_g']} g" for group in t["division"])
+            lines.append(f"Divide: {division}")
     lines += ["", f"Batch {t['actual_g']} g  |  target {t['target_g']} g  |  difference {t['residual_g']} g",
               f"Realized hydration {float(F(t['realized_water_pct'])):.3f}%  |  formula {t['water_pct']}%"]
+    lines.append(f"Sum of absolute line errors: {float(F(t['row_absolute_error_g'])):.3f} g")
     return "\n".join(lines + [f"CHECK: {w}" for w in t["warnings"]])
 
 

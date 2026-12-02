@@ -5,6 +5,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
+from worksheet_check import check_worksheet
 from probe import run
 from warp import build, DEFAULT, NS
 
@@ -26,7 +27,7 @@ def verify():
     assert {f['face'] for f in floating['floats'] if f['yarn']=='warp'}=={'front'}
     assert {f['face'] for f in floating['floats'] if f['yarn']=='weft'}=={'back'}
     assert all(f['length'] is None for f in floating['floats'])
-    n=0
+    n=worksheet_cells=witnesses=bundles=0
     with TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         for src in sorted((ROOT/'examples').glob('*.json')):
@@ -43,6 +44,10 @@ def verify():
             expected={(x,len(s['treadling'])-p-1):(s['warp'] if shaft in s['tieup'][t-1] else s['weft'])
                       for x,shaft in enumerate(d['threading']) for p,t in enumerate(s['treadling'])}
             assert observed==expected and len(rects)==len(expected)
+            count, found=check_worksheet(out/"loom.svg",s,d)
+            worksheet_cells+=count
+            witnesses+=found
+            bundles+=1
             n+=len(rects)
         cli('name','A',tmp/'single')
         cli('name','B',tmp/'single',ok=False)
@@ -51,7 +56,7 @@ def verify():
             try:build(dict(DEFAULT,phrase='A')|{key:value})
             except ValueError:pass
             else:raise AssertionError(key)
-    return dict(**result,oracles=['plain','2/2 twill','unbound'],svg_cells=n,byte_identical_reopened_bundles=2)
+    return dict(**result,oracles=['plain','2/2 twill','unbound'],svg_cells=n,byte_identical_reopened_bundles=bundles,worksheet_cells=worksheet_cells,printed_periodic_witnesses=witnesses)
 
 if __name__=='__main__':
     print(json.dumps(verify(),indent=2))

@@ -82,3 +82,20 @@ export function overlaps(mesh,tree){
   }
   return pairs;
 }
+
+// Enumerate every neighbor that removes endpoint overlap in one legal exchange.
+// Stable edge order breaks ties between sheets of equal root-aligned bounding area.
+export function clearExchanges(mesh,tree){
+  const solutions=[];
+  for(const edge of mesh.edges){
+    if(tree.includes(edge.id))continue;
+    for(const release of path(mesh,tree,edge.a,edge.b)){
+      const candidate=[...tree.filter(id=>id!==release),edge.id];
+      if(overlaps(mesh,candidate).length)continue;
+      const panels=pose(mesh,candidate,1),points=panels.flat();
+      const span=k=>Math.max(...points.map(p=>p[k]))-Math.min(...points.map(p=>p[k]));
+      solutions.push({join:edge.id,release,tree:candidate,panels,boxArea:span(0)*span(1)});
+    }
+  }
+  return solutions.sort((a,b)=>a.boxArea-b.boxArea);
+}

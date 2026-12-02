@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "duration_unit": "ns",
   "baseline": {
     "page_number": 1,
@@ -171,6 +171,69 @@
       "wait": -3954000,
       "receive": -552000,
       "ssl": null
+    },
+    "span_components": {
+      "idle": -13339000,
+      "request_work": -4506000,
+      "concurrency_credit": -219040000
+    },
+    "phase_coverage": {
+      "blocked": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "dns": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "connect": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "send": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": 0
+      },
+      "wait": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": -3954000
+      },
+      "receive": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": -552000
+      },
+      "ssl": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      }
     }
   }
 }

@@ -64,4 +64,38 @@ export function draw(stage,mesh,state,join,release) {
       svg('text',{x,y:y+.5,'text-anchor':'middle','dominant-baseline':'middle',fill:'#5c3926','font-family':'Georgia,serif','font-size':r*1.35,'pointer-events':'none'},g).textContent=letters[face];
     }
   }
+  // Identify the proposed cut and hinge even if a pigmented panel hides them.
+  const layer=svg('g',{'pointer-events':'none','aria-hidden':'true'},stage);
+  const tags=[];
+  for(const [id,label,ink] of [[join,'+','#075c5e'],[release,'−','#7d311e']]){
+    const edge=mesh.edges.find(e=>e.id===id);
+    if(!edge)continue;
+    const copies=[edge.a,edge.b].map(face=>edge.ends.map(v=>panels[face][mesh.faces[face].indexOf(v)]));
+    const [a,b]=copies.sort((a,b)=>b[0][2]+b[1][2]-a[0][2]-a[1][2])[0];
+    const line='M'+a.slice(0,2).join(' ')+'L'+b.slice(0,2).join(' ');
+    svg('path',{d:line,stroke:'#fff1cd','stroke-width':4.6},layer);
+    svg('path',{d:line,stroke:ink,'stroke-width':2.7,'stroke-dasharray':id===join?'6 3':'none'},layer);
+    const [x,y]=mix(a,b,.5);
+    const tx=Math.max(28,Math.min(width-28,x+(id===join?-22:22)));
+    let ty=Math.max(36,Math.min(height-42,y+(id===join?-14:14)));
+    if(tags.some(t=>Math.abs(tx-t.x)<50&&Math.abs(ty-t.y)<21))ty+=24;
+    tags.push({x:tx,y:ty});
+    svg('path',{d:'M'+x+' '+y+'L'+tx+' '+ty,stroke:ink,'stroke-width':1.4},layer);
+    svg('rect',{x:tx-21,y:ty-9,width:42,height:18,rx:3,fill:ink,stroke:'#fff1cd','stroke-width':.9},layer);
+    svg('text',{x:tx,y:ty+3.5,'text-anchor':'middle',fill:'#fff4d8','font-family':'monospace','font-size':11},layer).textContent=label+' '+panelName(edge.a)+panelName(edge.b);
+  }
+
+}
+
+export function drawPlan(stage,panels){
+  stage.replaceChildren();
+  const points=panels.flat();
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const scale=Math.min(94/(x1-x0),64/(y1-y0));
+  stage.setAttribute('viewBox','0 0 104 74');
+  panels.forEach((panel,i)=>{
+    const xy=panel.map(([x,y])=>[(x-(x0+x1)/2)*scale+52,((y0+y1)/2-y)*scale+37]);
+    svg('polygon',{points:xy.map(p=>p.join(',')).join(' '),fill:pigments[i][0],stroke:'#654330','stroke-width':.8},stage);
+  });
 }

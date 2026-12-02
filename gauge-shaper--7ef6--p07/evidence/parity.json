@@ -1,4 +1,5 @@
 {
+  "repair": {},
   "status": "infeasible",
   "reason": "No direction-compatible endpoint pair differs by a multiple of 6 stitches",
   "endpoint_bounds": [
@@ -12,6 +13,8 @@
     ]
   ],
   "repeat": 3,
+  "endpoint_bounds_unit": "total stitches including borders",
+  "border": 2,
   "event_step": 2,
   "eligible": 10,
   "rows": 24

@@ -7,6 +7,7 @@ import re
 import sys
 import unicodedata
 from xml.etree import ElementTree as ET
+from worksheet import sheet
 from core import crossings, floats, repair
 
 NS = 'http://www.w3.org/2000/svg'
@@ -73,7 +74,21 @@ def plate(s,d):
     label(40,48,'W A R P   L E T T E R',17)
     label(760,48,'FOUR-SHAFT  /  STUDY',13,**{'text-anchor':'end'})
     rect(svg,40,62,720,2,'#233d36')
-    label(40,119,s['phrase'],min(46,1100/max(1,len(s['phrase']))),**{'font-family':'DejaVu Serif, serif'})
+    # Reserve three baselines. Budget wide capitals and compatibility
+    # ligatures conservatively, including when a CJK fallback font is used.
+    lines = ['']
+    units = 0
+    for ch in s['phrase']:
+        cost = max(1, len(unicodedata.normalize('NFKD', ch)))
+        if units + cost > 25 and lines[-1]:
+            lines.append('')
+            units = 0
+        lines[-1] += ch
+        units += cost
+    font = min(46 if len(s['phrase']) <= 12 else 23, 70 / len(lines))
+    for i, line in enumerate(lines):
+        y = 110 + (i - (len(lines) - 1) / 2) * font
+        label(40,y,line,font,id=f'name-line-{i}',**{'font-family':'DejaVu Serif, serif','xml:space':'preserve'})
     grid=d['drawdown']
     rows,cols=len(grid),len(grid[0])
     count=s['repeats']
@@ -127,6 +142,7 @@ def export(s,folder):
     for name,data in [('recipe.json',s),('draft.json',d)]:
         (folder/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (folder/'plate.svg').write_bytes(plate(s,d))
+    (folder/'loom.svg').write_bytes(sheet(s,d))
     (folder/'instructions.txt').write_text(instructions(s,d),encoding='utf-8')
 
 

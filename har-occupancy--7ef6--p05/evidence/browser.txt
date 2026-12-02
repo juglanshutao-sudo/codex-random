@@ -22,6 +22,20 @@ wait                                 331.021           327.067            -3.954
 receive                                8.149             7.597            -0.552
 ssl                                      n/a               n/a               n/a
 
+Arithmetic contributions to span change (ms)
+  idle: -13.339
+  request_work: -4.506
+  concurrency_credit: -219.04
+
+Phase coverage (measured/selected in baseline and candidate)
+  blocked: 0/4 vs 0/4 | partial or unavailable
+  dns: 0/4 vs 0/4 | partial or unavailable
+  connect: 0/4 vs 0/4 | partial or unavailable
+  send: 4/4 vs 4/4 | complete
+  wait: 4/4 vs 4/4 | complete
+  receive: 4/4 vs 4/4 | complete
+  ssl: 0/4 vs 0/4 | partial or unavailable
+
 Baseline page 1: 4/4 usable; 0 zero-length; peak 1
   blocked: measured 0/4, missing 4, unavailable 0, invalid 0
   dns: measured 0/4, missing 0, unavailable 4, invalid 0

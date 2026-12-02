@@ -1,5 +1,5 @@
-import {solids,defaultTree,path,overlaps} from './geometry.mjs';
-import {draw,edgeName,panelName} from './render.mjs';
+import {solids,defaultTree,path,overlaps,clearExchanges} from './geometry.mjs';
+import {draw,drawPlan,edgeName,panelName} from './render.mjs';
 import {checkPose,parseScore,serialize} from './score.mjs';
 const el=id=>document.getElementById(id),mesh=()=>solids[state.solid];
 const initial={solid:'cube',tree:defaultTree,opening:38,yaw:-57,pitch:33};
@@ -10,14 +10,26 @@ function options(select,values,chosen){
   select.replaceChildren(...values.map(v=>new Option(edgeName(v),v)));
   select.value=values.includes(chosen)?chosen:values[0];return select.value;
 }
+let plan=null;
+function showPlan(){
+  const choice=plan?.choices[plan.index];
+  el('alternatives').hidden=!cache.hits.length;
+  el('plan').hidden=!choice;
+  el('suggest').textContent=choice?'Next clear exchange':'Find a clear exchange';
+  if(!choice)return;
+  drawPlan(el('plan-art'),choice.panels);
+  el('plan-note').textContent='Option '+(plan.index+1)+' of '+plan.choices.length+' · clear at 100%. Use Exchange hinges to apply.';
+}
 function updateSeams(){
   join=options(el('join'),mesh().edges.map(e=>e.id).filter(id=>!state.tree.includes(id)),join);
   const edge=mesh().edges.find(e=>e.id===join);
   release=options(el('release'),path(mesh(),state.tree,edge.a,edge.b),release);
   const hash=state.solid+state.tree.join('.');
-  if(cache?.hash!==hash)cache={hash,hits:overlaps(mesh(),state.tree)};
+  if(cache?.hash!==hash){cache={hash,hits:overlaps(mesh(),state.tree)};plan=null;}
+  if(plan&&(join!==plan.choices[plan.index].join||release!==plan.choices[plan.index].release))plan=null;
+  showPlan();
   const hits=cache.hits;
-  el('net').textContent=hits.length?'Flat overlap · '+hits.map(e=>panelName(e.a)+'/'+panelName(e.b)).join(', '):'Flat net · no panel overlap';
+  el('net').textContent=hits.length?'At 100% · overlap · '+hits.map(e=>panelName(e.a)+'/'+panelName(e.b)).join(', ') :'At 100% · no panel overlap';
   el('net').classList.toggle('warn',!!hits.length);
 }
 function render(){
@@ -35,10 +47,22 @@ function updateCues(){
   }
   el('remove').disabled=!cues.length;el('play').disabled=cues.length<2;el('capture').disabled=cues.length>=16;
 }
-for(const k of Object.keys(solids))el(k).onclick=()=>{stop();state={...state,solid:k,tree:[...defaultTree]};join=release=null;render();msg('Loaded '+el('plate').textContent.toLowerCase()+'.');};
+for(const k of Object.keys(solids))el(k).onclick=()=>{if(state.solid===k)return;stop();state={...state,solid:k,tree:[...defaultTree]};join=release=null;render();msg('Loaded '+el('plate').textContent.toLowerCase()+'.');};
 el('opening').oninput=e=>{stop();state.opening=+e.target.value;render();};
 el('join').onchange=e=>{stop();join=e.target.value;release=null;render();};
 el('release').onchange=e=>{stop();release=e.target.value;render();};
+el('suggest').onclick=()=>{
+  stop();
+  if(!plan){
+    const choices=clearExchanges(mesh(),state.tree);
+    if(!choices.length){msg('No single hinge exchange clears this endpoint.');return;}
+    plan={choices,index:0};
+  }else plan.index=(plan.index+1)%plan.choices.length;
+  const choice=plan.choices[plan.index];
+  join=choice.join;release=choice.release;
+  render();
+  msg('Previewing a clear endpoint. Your current hinge tree is preserved until you exchange hinges.');
+};
 el('swap').onclick=()=>{stop();const added=join,removed=release;state.tree=[...state.tree.filter(id=>id!==release),join];join=removed;release=added;render();msg('Joined '+edgeName(added)+' and released '+edgeName(removed)+'.');};
 const wrap=y=>(y%360+540)%360-180;
 function rotate(dy,dp){stop();state.yaw=wrap(state.yaw+dy);state.pitch=Math.max(-89,Math.min(90,state.pitch+dp));render();}
@@ -84,3 +108,10 @@ el('file').onchange=async e=>{
 };
 new ResizeObserver(()=>draw(el('art'),mesh(),state,join,release)).observe(el('art'));
 render();updateCues();
+
+const narrow=matchMedia('(max-width:760px)');
+function positionCapture(){
+  const controls=document.querySelector(narrow.matches?'.seam-actions':'.scorebuttons');
+  if(narrow.matches)controls.append(el('capture'));else controls.prepend(el('capture'));
+}
+positionCapture();narrow.addEventListener('change',positionCapture);

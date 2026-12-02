@@ -6,7 +6,9 @@ import json
 import math
 import sys
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+from functools import cmp_to_key
 from pathlib import Path
 
 
@@ -20,23 +22,94 @@ def require(ok, message):
 
 
 def number(x):
+    if isinstance(x, Decimal):
+        return (x.is_finite() and x.copy_abs() <= 10**12
+                and len(x.as_tuple().digits) <= 256 and x.as_tuple().exponent >= -256)
     return type(x) in (float, int) and abs(x) <= 1e12 and math.isfinite(x)
 
 
-def vertex(index, edges, sectors, tol):
+def read_document(raw):
+    def invalid(token):
+        raise InputError(f'invalid JSON number {token}')
+    return json.loads(raw, parse_float=Decimal, parse_constant=invalid)
+
+
+def encode_document(value):
+    """Serialize Decimal as a JSON number, preserving its exact base-ten value."""
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, list):
+        return '['+', '.join(encode_document(item) for item in value)+']'
+    if isinstance(value, dict):
+        return '{'+', '.join(json.dumps(key)+': '+encode_document(item) for key,item in value.items())+'}'
+    return json.dumps(value, allow_nan=False)
+
+
+def direction_order(left, right):
+    """Exact CCW order from the positive x-axis; also works for angular signatures."""
+    x,y = left
+    a,b = right
+    lower = y < 0 or (y == 0 and x < 0)
+    other_lower = b < 0 or (b == 0 and a < 0)
+    if lower != other_lower:
+        return 1 if lower else -1
+    det = x*b-y*a
+    return (det < 0)-(det > 0)
+
+
+def sector_signature(ray, following):
+    # The normalized (dot, determinant) represents one directed angle exactly.
+    x,y = ray
+    a,b = following
+    dot,det = x*a+y*b, x*b-y*a
+    scale = max(abs(dot), abs(det))
+    return dot/scale, det/scale
+
+
+def minimum_runs(edges, sectors, exact, tol, from_rays):
+    """Find maximal equal sectors with a strictly higher outside neighbor at each end."""
+    n = len(edges)
+    pairs, plateaus = [], []
+    def higher(j, i):
+        if from_rays:
+            if direction_order(exact[j],exact[i]) <= 0:
+                return False
+            return tol == 0 or sectors[j]-sectors[i] > tol
+        return exact[j]-exact[i] > Fraction(str(tol))
+
+    for start in range(n):
+        prev = (start-1)%n
+        if not higher(prev,start):
+            continue
+        width = 1
+        while width<n and exact[(start+width)%n]==exact[start]:
+            width += 1
+        end = (start+width)%n
+        if not higher(end,start):
+            continue
+        ids = [edges[(start+j)%n] for j in range(width+1)]
+        if width==1:
+            pairs.append(ids)
+        else:
+            targets=sorted({len(ids)//2,(len(ids)+1)//2})
+            plateaus.append(dict(sector_indices=[(start+j)%n for j in range(width)],
+                                 outside_sector_indices=[prev,end],edges=ids,
+                                 angle_deg=sectors[start],mountain_totals=targets))
+    return pairs,plateaus
+
+
+def vertex(index, edges, sectors, tol, exact, from_rays=False):
     n = len(edges)
     a, b = math.fsum(sectors[::2]), math.fsum(sectors[1::2])
+    difference = a-b if from_rays else sum(exact[::2])-sum(exact[1::2])
     failures = []
     if n < 2 or n % 2:
         failures.append(f"active degree {n} must be even and at least two")
-    if n % 2 == 0 and abs(a-b) > tol:
-        failures.append(f"alternating sums differ by {abs(a-b):.8g}° (limit {tol:g}°)")
-    minima = []
-    for i, angle in enumerate(sectors):
-        if angle + tol < min(sectors[i-1], sectors[(i+1) % n]):
-            minima.append([edges[i], edges[(i+1) % n]])
+    if n % 2 == 0 and abs(difference) > Fraction(str(tol)):
+        failures.append(f"alternating sums differ by {abs(float(difference)):.8g}° (limit {tol:g}°)")
+    minima,plateaus=minimum_runs(edges,sectors,exact,tol,from_rays)
     return dict(vertex=index, edges_ccw=edges, sectors_deg=sectors, alternating_sums_deg=[a,b],
-                alternating_difference_deg=a-b, opposite_pairs=minima, failures=failures)
+                alternating_difference_deg=float(difference), opposite_pairs=minima, minimum_plateaus=plateaus, failures=failures)
 
 
 def labels(raw, n, allowed):
@@ -50,9 +123,7 @@ def cross(p, q, r):
     return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
 
 
-def topology(coords, edge_list, signs):
-    # Exact predicates on decimal spellings of the imported Python numbers.
-    points = [tuple(Fraction(str(x)) for x in p) for p in coords]
+def topology(points, edge_list, signs):
     boxes = [(min(points[u][0],points[v][0]),max(points[u][0],points[v][0]),
               min(points[u][1],points[v][1]),max(points[u][1],points[v][1])) for u,v in edge_list]
     for i,(u,v) in enumerate(edge_list):
@@ -101,9 +172,10 @@ def parse(doc,tol):
         sectors = doc['sectors_deg']
         require(isinstance(sectors,list) and 2<=len(sectors)<=128 and
                 all(number(s) and 0<s<360 for s in sectors),'expected 2–128 positive finite sectors below 360°')
-        require(abs(math.fsum(sectors)-360)<=1e-8,'sector angles must sum to 360° within 1e-8°')
+        exact = [Fraction(str(s)) for s in sectors]
+        require(abs(sum(exact)-360)<=Fraction('1e-8'),'sector angles must sum to 360° within 1e-8°')
         signs = labels(doc.get('assignments',['U']*len(sectors)),len(sectors),'MVU')
-        return signs, [vertex(0,list(range(len(sectors))),sectors,tol)], [], 'sector'
+        return signs, [vertex(0,list(range(len(sectors))),list(map(float,sectors)),tol,exact)], [], 'sector'
     require(not doc.get('file_frames') and 'frame_parent' not in doc,'select a standalone frame before import')
     classes = doc.get('frame_classes',[])
     require(isinstance(classes,list) and 'foldedForm' not in classes,'expected unfolded planar coordinates')
@@ -117,24 +189,26 @@ def parse(doc,tol):
                 and e[0]!=e[1] for e in edges),'invalid edge endpoint or self-loop')
     require(len({tuple(sorted(e)) for e in edges})==len(edges),'duplicate undirected edge')
     signs=labels(doc.get('edges_assignment'),len(edges),'BMVU')
+    coords = [tuple(Fraction(str(x)) for x in point) for point in coords]
     boundary=topology(coords,edges,signs)
     incident=[[] for _ in coords]
     for e,(u,v) in enumerate(edges):
         for origin,other in [(u,v),(v,u)]:
             x,y=coords[origin]
             a,b=coords[other]
-            incident[origin].append((math.degrees(math.atan2(b-y,a-x))%360,e))
+            incident[origin].append(((a-x,b-y),e))
     vertices=[]
     for i,rays in enumerate(incident):
         require(rays,f'unused vertex {i}')
         if i in boundary:
             continue
-        rays.sort()
-        sectors=[(rays[(k+1)%len(rays)][0]-ang)%360 for k,(ang,e) in enumerate(rays)]
+        rays.sort(key=cmp_to_key(lambda left,right: direction_order(left[0],right[0])))
+        signatures=[sector_signature(ray,rays[(k+1)%len(rays)][0]) for k,(ray,_) in enumerate(rays)]
+        sectors=[math.degrees(math.atan2(float(y),float(x)))%360 for x,y in signatures]
         if len(rays)==1:
             sectors=[360]
         require(all(s>0 for s in sectors),f'vertex {i} has numerically indistinguishable rays')
-        vertices.append(vertex(i,[e for _,e in rays],sectors,tol))
+        vertices.append(vertex(i,[e for _,e in rays],sectors,tol,signatures,from_rays=True))
     return signs,vertices,sorted(boundary),'FOLD'
 
 
@@ -151,18 +225,23 @@ def propagate(state, vertices, trail):
                     state[unknown]='V' if state[known]=='M' else 'M'
                     trail.append(dict(edge=unknown, value=state[unknown], vertex=idx, rule='strict minimum', partner=known))
                     changed=True
-            edges=v['edges_ccw']
-            unknown=[e for e in edges if state[e]=='U']
-            m=sum(state[e]=='M' for e in edges)
-            n=len(edges)
-            targets=[t for t in (n//2-1,n//2+1) if m<=t<=m+len(unknown)]
-            if not targets:
-                return f'vertex {idx}: Maekawa impossible on edges {edges}, M={m}, U={len(unknown)}, degree={n}'
-            if unknown and (max(targets)==m or min(targets)==m+len(unknown)):
-                for e in unknown:
-                    state[e]='V' if max(targets)==m else 'M'
-                    trail.append(dict(edge=e, value=state[e], vertex=idx, rule='Maekawa', feasible_mountain_totals=targets))
-                changed=True
+            degree = len(v['edges_ccw'])
+            constraints = [(p['edges'],p['mountain_totals'],'Hull minimum plateau')
+                           for p in v['minimum_plateaus']]
+            constraints.append((v['edges_ccw'],[degree//2-1,degree//2+1],'Maekawa'))
+            for edges,allowed,rule in constraints:
+                unknown=[e for e in edges if state[e]=='U']
+                m=sum(state[e]=='M' for e in edges)
+                targets=[t for t in allowed if m<=t<=m+len(unknown)]
+                if not targets:
+                    return (f'vertex {idx}: {rule} impossible on edges {edges}, '
+                            f'M={m}, U={len(unknown)}, allowed M totals={allowed}')
+                if unknown and (max(targets)==m or min(targets)==m+len(unknown)):
+                    for e in unknown:
+                        state[e]='V' if max(targets)==m else 'M'
+                        trail.append(dict(edge=e,value=state[e],vertex=idx,rule=rule,
+                                          constraint_edges=edges,feasible_mountain_totals=targets))
+                    changed=True
         if not changed:
             return None
 
@@ -222,6 +301,10 @@ def summary(r):
                       '  CCW sectors (deg)  '+' / '.join(f'{s:.6g}' for s in v['sectors_deg']),
                       f"  alternating sums {v['alternating_sums_deg']}   difference {v['alternating_difference_deg']:.8g}°",
                       f"  strict-minimum opposite pairs {v['opposite_pairs']}"])
+        for plateau in v['minimum_plateaus']:
+            lines.append(f"  minimum plateau {plateau['angle_deg']:.6g}° across sectors "
+                         f"{plateau['sector_indices']}, crease IDs {plateau['edges']}, "
+                         f"allowed M totals {plateau['mountain_totals']}")
         lines.extend('  FAIL  '+f for f in v['failures'])
     if r['first_rejection']:
         rejection=r['first_rejection']
@@ -249,7 +332,7 @@ def main(argv=None):
     try:
         raw=sys.stdin.buffer.read(2_000_001) if args.input=='-' else read_limited(args.input)
         require(len(raw)<=2_000_000,'input exceeds 2 MB')
-        doc=json.loads(raw)
+        doc=read_document(raw)
         r=analyze(doc,args.tol,args.cap,args.nodes)
         if args.export:
             require(0<=args.index<len(r['candidates']),'candidate index unavailable in this report')
@@ -260,12 +343,12 @@ def main(argv=None):
                 # A legacy angle field may be inconsistent after unknown labels are assigned.
                 for key in ('edges_foldAngle','edges_foldAngles'):
                     output.pop(key,None)
-            payload=json.dumps(output,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
+            payload=encode_document(output)+'\n'
             with args.export.open('x',encoding='utf-8') as f:
                 f.write(payload)
         print(json.dumps(r,indent=2,allow_nan=False) if args.json else summary(r))
         return 0
-    except (ValueError,OSError,RecursionError) as exc:
+    except (ValueError,OSError,RecursionError,InvalidOperation) as exc:
         print(f'crease-census: {exc}',file=sys.stderr)
         return 2
 
