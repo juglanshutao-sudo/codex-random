@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1e5"><title>山坡围虎 · Terrace Herd</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="studies.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="mark" viewBox="0 0 48 48"><path d="M3 33 15 13l8 12 8-17 14 25M8 33l9-12 6 10 8-13 8 15M3 39q10-6 21 0t21 0" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="goat" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M18 21C9 18 10 8 17 5c-2 5-1 9 4 13m9 3c9-3 8-13 1-16 2 5 1 9-4 13"/><path d="m18 22-9-2 3 6 6 1m12-5 9-2-3 6-6 1"/><path d="m17 23 2 10 5 6 5-6 2-10-5-4h-4z"/><path d="m21 28 1 .4m5-.4-1 .4m-4 5 2 1 2-1m-4 5 2 5 2-5"/></g></symbol>
+<symbol id="tiger" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M11 17 8 12c-1-5 5-7 10-2l1 2m18 5 3-5c1-5-5-7-10-2l-1 2"/><path d="M12 17q12-13 24 0l2 6-1 8-8 7-5 2-5-2-8-7-1-8z"/><path d="m21 13 3 6 3-6m-14 5 6 4m16-4-6 4m-18 3 6 2m20-2-6 2m-17 4 5-1m15 1-5-1m-7-1 2 2 2-2zm2 2v3m-4 0q2 2 4 0 2 2 4 0m-12-10 3 1m13-1-3 1"/></g></symbol>
+</defs></svg>
+<header><div class="wrap bar"><a class="brand" href="./index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span>Terrace Herd</span></a><nav aria-label="游戏菜单"><button id="newgame">更换棋局</button><button id="rules"><span aria-hidden="true">?</span> 玩法</button></nav></div></header>
+<main class="wrap">
+<section class="headline"><div><div class="eyebrow">BAGH-CHAL <i></i> NEPAL</div><h1>山坡围虎</h1></div><p>二十只山羊，四只山虎。<br>沿着山径围住虎群，或跃过羊阵破围。</p></section>
+<div class="layout">
+<section aria-label="棋盘" class="play">
+<div class="scene"><div class="scene-tag" id="stage-name">自由对弈</div><div id="table" class="table"><svg id="roads" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none"></svg><div id="points" aria-label="二十五个交点"></div></div></div>
+<div class="under"><strong id="board-state" aria-live="polite"></strong><button class="textbtn" id="replay">回看棋谱 <span>↗</span></button></div>
+</section>
+<aside><section class="turn"><div class="eyebrow" id="turn-kicker">CURRENT TURN</div><div class="turn-title"><div><h2 id="who"></h2><p id="actor"></p></div><span id="sigil"></span></div><p id="instruction" aria-live="polite"></p><button id="next-study" hidden>下一局 →</button></section>
+<section class="tally"><h3>棋势</h3><div class="stat"><span>待上场的羊</span><b id="reserve"></b></div><div class="stat"><span>虎已捕羊</span><b id="taken"></b></div><div class="stat"><span>受困的虎</span><b id="trapped"></b></div></section>
+<section class="last"><h3>最近一手</h3><p id="latest"></p></section>
+</aside></div></main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2><button class="close" aria-label="关闭窗口">×</button></div><div id="dialog-content"></div></dialog>
+</body></html>

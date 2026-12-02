@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>Moiré Folio · Optical print workshop</title>
+<link rel="stylesheet" href="folio.css">
+<script defer src="study.js"></script><script defer src="zip.js"></script><script defer src="folio.js"></script>
+</head>
+<body>
+<header><div class="header-inner"><a class="brand" href="./" aria-label="Moiré Folio home"><svg width="49" height="37" viewBox="0 0 49 37" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="17" cy="18" rx="14" ry="14"/><ellipse cx="17" cy="18" rx="10" ry="10"/><ellipse cx="17" cy="18" rx="6" ry="6"/><ellipse cx="31" cy="18" rx="14" ry="14"/><ellipse cx="31" cy="18" rx="10" ry="10"/><ellipse cx="31" cy="18" rx="6" ry="6"/></g></svg><span>Moiré Folio</span></a><span class="descriptor">Optical print workshop</span><button id="archive" class="outline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v13H5zM3 4h18v3H3zm6 7h6"/></svg>Saved proofs <span id="count">0</span></button></div></header>
+<main>
+<section class="workspace" aria-label="Print workspace">
+<div class="art-column">
+<div class="captionline"><span>WORKING PROOF</span><span id="sheet-code"></span></div>
+<div id="art" tabindex="0" role="group" aria-label="Print preview. Drag horizontally or use arrow keys to move the second plate."></div>
+<div class="under-art"><div class="switches" role="group" aria-label="Visible ink layers"><button data-layer="both" aria-pressed="true">Composite</button><button data-layer="a" aria-pressed="false">Plate A</button><button data-layer="b" aria-pressed="false">Plate B</button></div><span class="drag-note">↔ &nbsp; Drag to shift phase</span></div>
+</div>
+<div class="console">
+<div class="captionline"><span>PLATE SETTINGS</span><span id="serial"></span></div>
+<h1 id="study-title">Lunar relay</h1><p id="study-info">Eccentric orbits</p>
+<div class="inkline" id="inks"></div>
+<div class="sliders">
+<div class="slider"><label for="density">Ring count</label><output for="density" id="density-out"></output><input id="density" type="range" min="15" max="28" step="1"></div>
+<div class="slider"><label for="angle">Plate angle</label><output for="angle" id="angle-out"></output><input id="angle" type="range" min="-40" max="40" step="1"></div>
+<div class="slider"><label for="travel">Orbit radius</label><output for="travel" id="travel-out"></output><input id="travel" type="range" min="0" max="65" step="1"></div>
+<div class="slider"><label for="phase">Phase</label><output for="phase" id="phase-out"></output><input id="phase" type="range" min="0" max="359" step="1"></div>
+</div>
+<div class="motion-row"><button id="motion" class="motion"></button><button id="reset" class="text-action">Reset study</button></div>
+<div class="actions"><button class="solid" id="export"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export plates</button><button id="save" class="outline">Save proof</button></div>
+</div>
+</section>
+<section class="studies" aria-labelledby="gallery-heading"><h2 id="gallery-heading">Study index</h2><div id="gallery"></div></section>
+<p id="notice" role="status" aria-live="polite"></p>
+</main>
+<dialog id="save-dialog"><form id="save-form"><div class="dialog-top"><h2>Save a proof</h2><button class="close" type="button" aria-label="Close">×</button></div><p>Keep this exact phase and both plates on this browser.</p><label for="proof-name">Proof name</label><input id="proof-name" maxlength="64" required autocomplete="off"><button class="solid">Save proof</button></form></dialog>
+<dialog id="archive-dialog"><div class="dialog-top"><h2>Saved proofs</h2><button class="close" aria-label="Close">×</button></div><p>Open a proof at its saved phase.</p><div id="proofs"></div></dialog>
+</body></html>
