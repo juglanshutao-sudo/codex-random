@@ -1,0 +1,23 @@
+{
+  "thickness_mm": 1,
+  "truth_mm2_s": 10,
+  "pulse_s": 0.00694,
+  "sample_s": 0.000694,
+  "clock_offset_s": 0,
+  "noise_sd": 0.002,
+  "seed": 19,
+  "estimates": {
+    "onset": {
+      "alpha_mm2_s": 7.916545681301265,
+      "error_pct": -20.834543186987343
+    },
+    "centroid": {
+      "alpha_mm2_s": 9.869941811954307,
+      "error_pct": -1.3005818804569302
+    },
+    "box_fit": {
+      "alpha_mm2_s": 10.00776170551632,
+      "error_pct": 0.07761705516320383
+    }
+  }
+}
