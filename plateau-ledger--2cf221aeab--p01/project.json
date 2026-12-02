@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P01",
+  "slot": "P01",
+  "name": "plateau-ledger",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-2cf221aeab/P01/1",
+  "claim_sequence": 1042,
+  "purpose": "传感器校准研究者",
+  "main_user_action": "比较重复标定噪声下曲线",
+  "core_mechanism": "档位加权PAVA与运行最大和无约束均值留出实验",
+  "inputs_outputs": "重复读数→区块及配对误差",
+  "distinct_from_related_projects": [
+    "排序共识的目标并非有序响应估计"
+  ],
+  "project_path": "plateau-ledger--2cf221aeab--p01",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Plateau Ledger",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/audit.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "45f183ddb5545b16b9b55cb11e393be9cf4aca1a"
+}

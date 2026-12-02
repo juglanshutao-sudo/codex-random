@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P04",
+  "slot": "P04",
+  "name": "thermal-step-atlas",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-2cf221aeab/P04/1",
+  "claim_sequence": 1045,
+  "purpose": "热仿真学习者",
+  "main_user_action": "扫描物理热网络步长",
+  "core_mechanism": "用谱解区分线性稳定、能量守恒与局部正性",
+  "inputs_outputs": "热容导热图及初温→误差、越界与成本",
+  "distinct_from_related_projects": [
+    "不同于物体建模或单曲线可视化"
+  ],
+  "project_path": "thermal-step-atlas--2cf221aeab--p04",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Thermal Step Atlas",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/multiscale.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "1e591674bb06f3ac1c4bd3f814bc1c1e5ff5847d"
+}
