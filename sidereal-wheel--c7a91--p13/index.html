@@ -2,9 +2,11 @@
 <body><header class="mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(38 16 16)"/><path d="M3 20 29 12M14 5l4 22"/></svg><b>恒星转盘</b></div><span class="mast-sub">CELESTIAL INSTRUMENTS</span><a href="#plates">纸样制版 <span aria-hidden="true">↗</span></a></header>
 <main><div class="intro"><div><p class="overline">PLANISPHERE <i></i> OBSERVING DESK</p><h1>纬度星盘<span>.</span></h1></div><p>在同一片天空里，地平线随纬度改变。<br>轻转盘缘，观察恒星升起、过中天与落下。</p></div>
 <div class="desk"><section class="visual" aria-label="实时可转动星盘">
-<div class="chart-meta"><span><i></i> LIVE SKY</span><span id="hemi"></span></div>
+<div class="chart-meta"><span><i></i> <b id="skylabel">LIVE SKY</b></span><span id="hemi"></span></div>
 <svg id="wheel" viewBox="-318 -318 636 636" tabindex="0" role="group" aria-label="恒星转盘，拖动旋转，左右方向键调整十分钟"></svg>
-<div class="chart-foot"><span>↻ 拖动星盘</span><span>← → 每次 10 分钟</span></div></section>
+<p id="empty" hidden>修正观测设置后显示星盘</p>
+<div class="chart-foot"><span>↻ 拖动星盘</span><span>← → 每次 10 分钟</span></div>
+<div id="target-read" class="target-read"><strong id="read-name"></strong><span id="read-pos"></span></div></section>
 <aside class="controls"><div class="panel-title"><p class="overline">OBSERVATION</p><h2>观测设置</h2></div>
 <form id="settings" novalidate><label for="station">观测地点</label><select id="station"><option value="tokyo">东京 · Tokyo</option><option value="london">伦敦 · London</option><option value="cape">开普敦 · Cape Town</option><option value="sydney">悉尼 · Sydney</option><option value="custom">自定坐标</option></select>
 <div class="pair"><label>纬度 (°)<input type="number" id="lat" value="35.68" step="any" inputmode="decimal"></label><label>经度 (°E)<input type="number" id="lon" value="139.69" step="any" inputmode="decimal"></label></div>
@@ -16,6 +18,7 @@
 </aside></div>
 <section class="legend"><span><i class="point"></i> 恒星 · 大小表示亮度</span><span><i class="line"></i> 星群连线</span><span><i class="gold"></i> 理想地平线</span><span class="count" id="count"></span></section>
 <section id="plates" class="plates"><div><p class="overline">PAPER EDITION</p><h2>制作实体转盘</h2><p>按当前纬度生成两张等比 A4 图层。在盘缘将当地恒星时对准遮罩箭头。</p></div><div><button class="secondary" id="print">打印两张纸样 ↗</button><button class="text-btn" id="save">下载独立纸样 HTML ↓</button></div></section>
-<details><summary>如何读盘、装配与核对数据</summary><div class="notes"><p>面朝天空举起图盘。东在图上左侧，方位字标在地平线上。亮窗为地平以上，中心十字是天极。金色圆环标出目标。中天按钮寻找距当前时刻最近一次上中天，目标在当地可能终年不可见。</p><p>地平遮罩按实际纬度绘制，支持南北纬 5° 至 90°。经度东正西负。日期范围 1900–2099。采用 UTC 近似 UT1、J2000 星表自行与平均岁差，忽略大气折射、章动、地形与昼光。</p><p>打印使用 A4、100% 原始大小，并关闭页眉页脚。先量 50 mm 标尺，剪下盘和遮罩。将遮罩中央的天窗挖空，在背面沿原十字位置跨窗贴透明片并转印轴心。也可用透明胶片印整张遮罩。穿纸扣使底盘可转，指针对准盘缘恒星时。纸样标有生成日期、经纬度、时刻及校准读数。</p><p>亮星资料取自 PyEphem 收录的 Hipparcos / IAU 星表。项目附坐标、星等与上游授权。星群连线为本作绘制。<a href="data/PYEPHEM-LICENSE.txt">来源许可证</a></p></div></details>
+<details id="calendar"><summary>用年度换算卡从 UTC 查盘缘刻度</summary><div class="calendar-content"><div><h3 id="cardtitle">年度换算卡</h3><p>在当月首日零点的基数上，每过一天加 3 分 56 秒，再加 UTC 时刻及每小时 10 秒的修正。圈数超过 24 小时即可扣除。第二张纸样附可剪下的卡片。</p><p id="worked" aria-live="off"></p></div><table><caption>各月 1 日 00:00 UTC 的当地恒星时</caption><tbody id="months"></tbody></table></div></details>
+<details><summary>如何读盘、装配与核对数据</summary><div class="notes"><p>面朝天空举起图盘。东在图上左侧，方位字标在地平线上。亮窗为地平以上，中心十字是天极。金色圆环标出目标。中天按钮寻找距当前时刻最近一次上中天，目标在当地可能终年不可见。</p><p>地平遮罩按实际纬度绘制，支持南北纬 5° 至 90°。经度东正西负。日期范围 1900–2099。采用 UTC 近似 UT1、J2000 星表自行与平均岁差，忽略大气折射、章动、地形与昼光。</p><p>打印使用 A4、100% 原始大小，并关闭页眉页脚。先量 50 mm 标尺，剪下盘和遮罩。将遮罩中央的天窗挖空，在背面沿原十字位置跨窗贴透明片并转印轴心。也可用透明胶片印整张遮罩。穿纸扣使底盘可转，指针对准盘缘恒星时。纸样标有生成日期、经纬度、时刻及校准读数。年度换算卡让观测者在所印年份与经度下离线调整盘缘刻度；接近岁末时，星表位置仍冻结在出图日。</p><p>亮星资料取自 PyEphem 收录的 Hipparcos / IAU 星表。项目附坐标、星等与上游授权。星群连线为本作绘制。<a href="data/PYEPHEM-LICENSE.txt">来源许可证</a></p></div></details>
 </main><footer>SIDEREAL WHEEL <span>等距极投影 · 平均恒星时</span></footer>
 <script src="data/catalog.js"></script><script src="sky.js"></script><script src="chart.js"></script><script src="app.js"></script></body></html>

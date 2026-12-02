@@ -12,9 +12,9 @@
   "inputs_outputs": "纬度、时刻与星表→转动星图、地平开窗和可打印叠片",
   "id": "20261202-c7a91-P13",
   "description": "由时间与经度推算当地平均恒星时，双半球极投影和独立球面高度检验连接交互观测与双层纸样。",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "review",
-  "stage": "V1",
+  "stage": "V3",
   "entrypoint": "index.html",
   "run": "python -m http.server 8013 --bind 127.0.0.1",
   "technology": "Offline HTML/CSS/JS and SVG",
@@ -25,7 +25,7 @@
     "输出纸样"
   ],
   "license": "MIT; included PyEphem MIT notice for catalog",
-  "demo": "evidence/v1/cape-print.pdf",
+  "demo": "evidence/v3/cape-print.pdf",
   "evidence": [
     "STAGES.md",
     "evidence/v0/protocol.md",
@@ -38,6 +38,27 @@
     "evidence/v1/cape-print.pdf",
     "evidence/v1/cape-print.html",
     "evidence/v1/environment.txt",
-    "evidence/v1/source-sha256.txt"
-  ]
+    "evidence/v1/source-sha256.txt",
+    "reviews/review_systems.md",
+    "evidence/v2/review-regressions.json",
+    "evidence/v2/source-sha256.txt",
+    "evidence/v3/browser.json",
+    "evidence/v3/geometry.json",
+    "evidence/v3/usno.json",
+    "evidence/v3/year-card.json",
+    "evidence/v3/review-regressions.json",
+    "evidence/v3/desktop.png",
+    "evidence/v3/mobile.png",
+    "evidence/v3/north-horizon-mobile.png",
+    "evidence/v3/south-horizon-mobile.png",
+    "evidence/v3/cape-print.pdf",
+    "evidence/v3/cape-print.html",
+    "evidence/v3/paper-card.png",
+    "evidence/v3/calendar.png",
+    "evidence/v3/source-sha256.txt"
+  ],
+  "review": [
+    "reviews/review_systems.md"
+  ],
+  "review_status": "Pinned V1 reviewed; V2 fixes and V3 annual paper conversion card exercised by author; final independent retest pending."
 }

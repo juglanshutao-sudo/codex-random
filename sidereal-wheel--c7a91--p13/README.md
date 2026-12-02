@@ -4,7 +4,7 @@
 
 **直接体验**　用现代浏览器打开 [index.html](index.html)。受管理的浏览器若限制本地文件，在本目录运行 `python -m http.server 8013 --bind 127.0.0.1`，再访问 `http://127.0.0.1:8013/`。主程序仅使用本地 HTML、CSS、JS 和 SVG，无需安装包、构建、账户或外网。
 
-**已制成的纸样**　[开普敦两页 PDF](evidence/v1/cape-print.pdf) 和[可独立打开的纸样 HTML](evidence/v1/cape-print.html)。[桌面实拍](evidence/v1/desktop.png) · [手机实拍](evidence/v1/mobile.png) · [南半球中天](evidence/v1/cape-transit.png) · [手机操作](evidence/v1/mobile-controls.png)。
+**已制成的纸样**　[开普敦两页 PDF](evidence/v3/cape-print.pdf) 和[可独立打开的纸样 HTML](evidence/v3/cape-print.html)。[桌面实拍](evidence/v3/desktop.png) · [手机实拍](evidence/v3/mobile.png) · [南半球中天](evidence/v3/cape-transit.png) · [手机操作](evidence/v3/mobile-controls.png)。
 
 ## 三分钟观测
 
@@ -13,7 +13,14 @@
 3. 切到开普敦，选择十字架二（Acrux），点“转至目标中天”。程序求距输入时刻最近一次上中天，可越过 UTC 日期边界。上中天的高度可以为负值。极区格外容易看到这一情况。
 4. 点击“打印两张纸样”或下载单文件 HTML。保留 A4、100% 原始大小、关闭页眉页脚。量两页各自的 50 mm 标尺后，沿实线剪下底盘和遮罩，留下遮罩指针。
 5. 裁掉天窗之前，沿遮罩十字复制轴心到透明片。将透明片固定在窗背面，在原十字处打孔。也可以将遮罩打印到透明胶片并盖住窗外区域。把底盘与罩的孔穿在同一纸扣上。转底盘使罩顶箭头对准当地恒星时。外圈每小格为十恒星分钟。纸样使用生成日的平坐标，每组盘与罩应保持同纬度、同投影。
-6. 使用时将图盘举向头顶，转动整套纸样，使纸上所面对的地平方位与实际方向一致。在极点，方位基准随所输入的本初子午方向而定。
+6. 剪下遮罩页底部的年度换算卡，凭该年任意 UTC 日期与时间设置盘缘。先读当月第一日的基数，加 (日期−1)×3 分 56 秒，再加 UTC 钟点和每满约一小时的 10 秒修正（小时数四舍五入）。将结果化入 0 时至 24 时。页面的“用年度换算卡从 UTC 查盘缘刻度”可逐项核对。示例开普敦 2026 年 4 月 15 日 21:38:10 UTC，卡上得到 12:27:54，精算读数为 12:28:04。
+7. 使用时将图盘举向头顶，转动整套纸样，使纸上所面对的地平方位与实际方向一致。在极点，方位基准随所输入的本初子午方向而定。
+
+## 纸样核验与手机读数
+
+独立评审在 V1 实测出南纬、西经标注有歧义，以及输入无效后沿用上一目标的高度。新版使用绝对值与实际半球字母；地点或 UTC 无效立即暂停星盘、清空读数和锁定目标选择，修正后重新计算。手机在图下方单独显示目标名、高度与自真北顺时针的方位角；天顶、天底方位不定时显示“方位未定义”。地平附近的两个实际示例为北半球参宿四 80.9°、南半球天狼星 110.2°。[独立意见](reviews/review_systems.md) · [新版回归](evidence/v3/review-regressions.json)
+
+年度卡的基数四舍五入到分钟。将纸样生成器真正写入 SVG 的 12 个月值重新读出，按卡片算式对五个年份的每天、每天八个 UTC 时刻核对 USNO。合计 14,616 例，最大差 50.74 恒星秒。该数值是这些样本中的最大值，刻盘本身的刻度间隔为十恒星分钟。卡片仅适用于其印刷年份与经度。[纸样预览（PDF 栅格化）](evidence/v3/paper-card.png) · [查表算例](evidence/v3/calendar.png) · [核对数据](evidence/v3/year-card.json)
 
 ## 模型与视觉约定
 
@@ -27,7 +34,7 @@ sin h = sin φ sin δ + cos φ cos δ cos H
 
 地平角 h=0，从正北起以方位角 A 遍历一周，求 δ=asin(cos φ cos A)、H=atan2(−sin A,−sin φ cos A)，得到 720 点闭环。裁剪星图用这个多边形；右侧高度和计数直接使用独立的球面高度公式。北盘的星空随恒星时增大逆时针旋转，南盘顺时针旋转。与这两种旋向对应的实体盘时标在空间上反向排列。
 
-星表的 J2000.0 坐标先以直角坐标切向自行传播，再用 IAU 1976 岁差旋到生成日期的平均赤道和春分点。平均恒星时采用儒略日多项式，并加入东经/15。纸盘在出图日冻结星表，以 LST=0 绘底图，靠旋转读取其他时刻。几何真值与 PDF 实际测量见 [V0 原始结果](evidence/v0/geometry.json)、[USNO 公式核对](evidence/v1/usno.json)及[端到端记录](evidence/v1/browser.json)。
+星表的 J2000.0 坐标先以直角坐标切向自行传播，再用 IAU 1976 岁差旋到生成日期的平均赤道和春分点。平均恒星时采用儒略日多项式，并加入东经/15。纸盘在出图日冻结星表，以 LST=0 绘底图，靠旋转读取其他时刻。几何真值与 PDF 实际测量见 [V0 原始结果](evidence/v0/geometry.json)、[USNO 公式核对](evidence/v3/usno.json)及[端到端记录](evidence/v3/browser.json)。
 
 ## 适用范围
 
@@ -39,7 +46,7 @@ sin h = sin φ sin δ + cos φ cos δ cos H
 
 | 参照物 | 实际观察 | 本作的选择与边界 |
 |---|---|---|
-| [Lawrence Hall of Science · Star Wheels](https://lawrencehallofscience.org/activities/star-wheels/) | 公开南北半球、多语言的免费课堂户外活动，建议先定日期时间再对准地平。 | 选择能在浏览器立即换纬度的教具并提供纸样；目前科学坐标读数以 UTC 和当地恒星时为准。 |
+| [Lawrence Hall of Science · Star Wheels](https://lawrencehallofscience.org/activities/star-wheels/) | 公开南北半球、多语言的免费课堂户外活动，建议先定日期时间再对准地平。 | 选择能在浏览器立即换纬度的教具并提供纸样；第二页附同一经度全年的 UTC 换算卡，可在打印后单独查时。 |
 | [Dominic Ford · Cardboard planisphere](https://github.com/dcf21/planisphere) | 发布可制作纸板的程序，按 5° 纬度批量生成；靠近赤道时因天极靠近地平而限制适用区。 | 按输入纬度实时生成，纸样由一对明确的圆心、比例和时标配准。低纬限制设为 5°，接受图面拉伸。 |
 | [US Naval Observatory · Approximate Sidereal Time](https://aa.usno.navy.mil/faq/GAST) | 区分平均与视恒星时，明确东经换小时的符号，给出独立按 UT1 午夜拆分的算法。 | 采用平均恒星时，与参考公式在 1900/2000/2026/2099 的夹具上复算。两个输入时标作同样近似后比较，不能据此推断外场测量精度。 |
 
@@ -53,7 +60,9 @@ sin h = sin φ sin δ + cos φ cos δ cos H
 python tools/catalog.py
 node tools/geometry.cjs
 node tools/reference.cjs
+node tools/year_card.cjs
 python tools/browser_check.py --out reproduced
+python tools/review_check.py --out reproduced
 ```
 
-脚本在本机临时端口启动静态服务。最后一条会进行真实的键盘、拖动、触屏、错误输入、导出、打印窗口和 PDF 量测并生成截图。浏览器自带打印 UI 和 PDF 时间戳随平台变化，复核以几何值、交互行为与主要画面为准。代码和原创制图用 [MIT](LICENSE)；PyEphem 表及通知见 [上游许可](data/PYEPHEM-LICENSE.txt)。
+脚本在本机临时端口启动静态服务。浏览器检查会进行真实的键盘、拖动、触屏、错误输入、导出、打印窗口和 PDF 量测并生成截图。浏览器自带打印 UI 和 PDF 时间戳随平台变化，复核以几何值、交互行为与主要画面为准。代码和原创制图用 [MIT](LICENSE)；PyEphem 表及通知见 [上游许可](data/PYEPHEM-LICENSE.txt)。

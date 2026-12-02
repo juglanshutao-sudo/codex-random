@@ -13,9 +13,28 @@
     const t = days / 36525;
     return wrap((280.46061837 + 360.98564736629 * days + 0.000387933*t*t - t*t*t/38710000 + lon)/15, 24);
   }
+  function paperYear(year,longitude) {
+    return Array.from({length:12}, (_,month)=>wrap(Math.round(
+      sidereal(Date.UTC(year,month,1),longitude)*60
+    ),1440));
+  }
+  function paperSetting(ms,monthBases) {
+    const date=new Date(ms), base=monthBases[date.getUTCMonth()];
+    const dayOffset=date.getUTCDate()-1;
+    const utcSeconds=date.getUTCHours()*3600+date.getUTCMinutes()*60+date.getUTCSeconds();
+    const hourCorrection=Math.round(utcSeconds/3600)*10;
+    const seconds=wrap(base*60+dayOffset*236+utcSeconds+hourCorrection,86400);
+    return {base,dayOffset,utcSeconds,hourCorrection,seconds};
+  }
   function angleHours(h) { return wrap(h + 12, 24) - 12; }
   function altitude(lat, dec, ha) {
     return asind(sind(lat)*sind(dec) + cosd(lat)*cosd(dec)*cosd(ha*15));
+  }
+  function azimuth(lat, dec, ha) {
+    const east = -cosd(dec)*sind(ha*15);
+    const north = sind(dec)*cosd(lat) - cosd(dec)*cosd(ha*15)*sind(lat);
+    if (Math.hypot(east,north)<1e-8) return null;
+    return wrap(Math.atan2(east,north)/rad,360);
   }
   function project(lat, dec, ha) {
     const hemisphere = Math.sign(lat);
@@ -48,7 +67,7 @@
     const C = sind(theta)*cosd(d)*cosd(a+zeta) + cosd(theta)*sind(d);
     return {...star, ra:wrap((Math.atan2(A,B)/rad + zz)/15,24), dec:asind(C)};
   }
-  const api = {validLatitude, sidereal, angleHours, altitude, project, horizon, onHorizon, epochStar, wrap};
+  const api = {validLatitude, sidereal, paperYear, paperSetting, angleHours, altitude, azimuth, project, horizon, onHorizon, epochStar, wrap};
   if (typeof module !== 'undefined') module.exports=api;
   root.Sky = api;
 })(globalThis);

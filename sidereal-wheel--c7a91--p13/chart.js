@@ -19,7 +19,7 @@
  function compass(lat,ink,print){
    return ['N','E','S','W'].map((s,i)=>{
     const p=scaled(Sky.onHorizon(lat,i*90)),r=Math.hypot(...p),k=1+(print?8:11)/r;
-    return txt(p[0]*k,p[1]*k+3,s,textStyle(print?8:11,ink)+' font-weight="bold"');
+    return txt(p[0]*k,p[1]*k+3,s,textStyle(print?8:11,ink)+' class="compass-label" font-weight="bold"');
    }).join('');
  }
  function rim(lat,lst,print){
@@ -27,7 +27,7 @@
    for(let i=0;i<144;i++){
      const a=sgn*(i/6-lst)*15,major=(i%6===0);
      out+=line(at(a,major?269:274),at(a,280),'stroke="'+(major?color:soft)+'" stroke-width="'+(major?1.15:0.65)+'"');
-     if(major) {const [x,y]=at(a,289);out+=txt(x,y+3,String(i/6).padStart(2,'0'),textStyle(9,color));}
+     if(major) {const [x,y]=at(a,289);out+=txt(x,y+3,String(i/6).padStart(2,'0'),textStyle(9,color)+' class="hour-label"');}
    }
    return out;
  }
@@ -88,19 +88,36 @@
     rim(lat,lst,false)+'<g color="#f6be64">'+pointer()+'</g>';
  }
  function clock(lst){const sec=Sky.wrap(Math.round(lst*3600),86400);return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(v=>String(v).padStart(2,'0')).join(':');}
+ function minutesText(minutes) {
+   return [Math.floor(minutes/60),minutes%60].map(v=>String(v).padStart(2,'0')).join(':');
+ }
+ function yearCard(state) {
+   const year=new Date(state.ms).getUTCFullYear(), bases=Sky.paperYear(year,state.lon);
+   const t=(x,y,s,size=3)=>txt(x,y,s,textStyle(size,'#192928','start'));
+   const months='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+   return '<rect x="14" y="222" width="182" height="42" fill="none" stroke="#7e837a" stroke-width=".3" stroke-dasharray="2 1"/>'+
+     t(17,227,'KEEP THIS CARD  /  '+year+'  /  '+Math.abs(state.lon).toFixed(3)+' deg '+(state.lon<0?'W':'E')+'  /  LMST AT 00:00 UTC ON THE FIRST OF EACH MONTH',2.9)+
+     bases.map((m,i)=>t(18+(i%4)*44,233+Math.floor(i/4)*5.3,months[i]+'   '+minutesText(m),3.5)).join('')+
+     t(17,250,'1   Start with the month entry. Add 3 min 56 s for each day after the first.',3.1)+
+     t(17,255,'2   Add the UTC clock time, then 10 s per elapsed UTC hour (round the hours to nearest).',3.1)+
+     t(17,260,'3   Wrap at 24 h. Align this result to the mask pointer. Rim ticks = 10 sidereal minutes.',3.1);
+ }
  function plateSVG(state,mask){
    const {lat,lst,ms,lon}=state,h=horizonPath(lat);
-   const version='UTC '+new Date(ms).toISOString().replace('T',' ').slice(0,19)+'   |   '+lat.toFixed(3)+' deg N / '+lon.toFixed(3)+' deg E   |   LMST '+clock(lst);
+   const version='UTC '+new Date(ms).toISOString().replace('T',' ').slice(0,19)+'   |   '+Math.abs(lat).toFixed(3)+' deg '+(lat<0?'S':'N')+' / '+Math.abs(lon).toFixed(3)+' deg '+(lon<0?'W':'E')+'   |   LMST '+clock(lst);
    const art = mask?'<path fill-rule="evenodd" fill="#e0e0d9" d="M-262 0a262 262 0 1 0 524 0a262 262 0 1 0 -524 0Z '+h+'"/>'+circle(0,0,262,'fill="none" stroke="#222" stroke-width="1.2"')+'<path d="'+h+'" fill="none" stroke="#111" stroke-width="1.5"/>'+compass(lat,'#171d1e',true)+line([-4,-259],[0,-275],'stroke="#242424"')+line([0,-275],[4,-259],'stroke="#242424"')+pivot('#000'):
      circle(0,0,298,'fill="white" stroke="#111" stroke-width="1.3"')+circle(0,0,R,'fill="none" stroke="#888" stroke-width=".8"')+'<defs><clipPath id="inkdisk"><circle r="'+R+'"/></clipPath></defs><g clip-path="url(#inkdisk)">'+grid(lat,0,true)+field({...state,lst:0},true)+'</g>'+rim(lat,0,true)+pivot('#000');
-   const desc=mask?['Cut the outside including the index tip and remove the inner sky window.','Keep the pivot by transferring its cross onto clear film spanning the opening.','Fasten both layers at their crosses. Rotate the disk to put LMST at the tip.']:['Cut the outer disk. Poke a small hole at the polar cross, not the sky-window centre.','Put the mask from the same edition on top. At the moment above, set the pointer to '+clock(lst)+'.','Rim divisions = 10 sidereal minutes. The disk uses mean positions for the printed date.'];
+   const desc=['Cut the outer disk and the mask outline, preserving the index tip. Cut out the sky window.',
+     'Transfer the polar cross to clear film spanning the window. Fasten both crosses with a paper pin.',
+     'For the UTC stamp above, align '+clock(lst)+' on the rim to the tip. Keep the year card for other dates.',
+     'Rim = 10 sidereal minutes per tick. The disk uses mean positions for the printed date.'];
    const t=(x,y,s,size=3.3)=>txt(x,y,s,textStyle(size,'#202926','start'));
    return '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-label="'+(mask?'Horizon mask':'Star disk')+'">'+
-     t(15,18,'SIDEREAL WHEEL  /  PAPER EDITION',3.2)+t(15,31,mask?'02   HORIZON MASK':'01   STAR DISK',7)+t(15,40,version,2.8)+
+     t(15,18,'SIDEREAL WHEEL  /  PAPER EDITION',3.2)+t(15,31,mask?'02   HORIZON MASK':'01   STAR DISK',7)+t(15,40,version,2.8)+(mask?t(15,46,'Transfer the pivot to clear film before cutting the sky window. Keep the separate year card below.',2.85):'')+
      '<g data-pivot="105,137" data-unit-mm="0.295" transform="translate(105 137) scale(.295)">'+art+'</g>'+
-     desc.map((s,i)=>t(15,237+7*i,s,3.1)).join('')+
+     (mask?yearCard(state):desc.map((s,i)=>t(15,233+6*i,s,3.1)).join(''))+
      '<path d="M15 270v-3m0 1.5h50m0-1.5v3" stroke="#111" stroke-width=".35"/>'+t(69,269.7,'50 mm at 100% / A4',3.1)+t(15,283,'Hipparcos / IAU via PyEphem (MIT). North is labelled N, east E. Ideal geometric horizon.',2.8)+'</svg>';
  }
  function printHTML(state){return '<!doctype html><html lang="en"><meta charset="utf-8"><title>Sidereal wheel · print edition</title><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dadbd4}svg{display:block;background:white;margin:0 auto}svg+svg{break-before:page}@media print{body{background:white}svg{margin:0}}</style>'+plateSVG(state,false)+plateSVG(state,true)+'<!-- Data source: Hipparcos / IAU, PyEphem blob 0f02ab85331107a79917832d9f12862a13e91c41. '+root.CATALOG_LICENSE+' -->'+'</html>';}
- root.Chart={screen,printHTML,plateSVG,names,clock};
+ root.Chart={screen,printHTML,plateSVG,names,clock,minutesText};
 })(globalThis);

@@ -8,7 +8,7 @@ import json
 import math
 import re
 from datetime import datetime
-import fitz
+from pdf_measure import measure
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,28 +83,20 @@ with sync_playwright() as pw:
     export.set_content((out/"cape-print.html").read_text())
     pivots=export.locator("g[data-pivot]").evaluate_all("(groups)=>groups.map(g=>[g.dataset.pivot,g.dataset.unitMm])")
     assert pivots==[["105,137","0.295"]]*2
+    assert export.get_by_text("APR",exact=False).count()>0
     export.pdf(path=out/"cape-print.pdf",prefer_css_page_size=True,print_background=True)
+    import fitz
     pdf=fitz.open(out/"cape-print.pdf")
-    assert len(pdf)==2
-    measurements=[]
-    for p in pdf:
-        # Use actual PDF vector strokes, not source metadata, to find registration marks.
-        target=(105*72/25.4,137*72/25.4)
-        crosses=[];bars=[]
-        for path in p.get_drawings():
-            for item in path["items"]:
-                if item[0]!="l": continue
-                a,b=item[1],item[2]
-                mx,my=(a.x+b.x)/2,(a.y+b.y)/2
-                if abs(mx-target[0])<1 and abs(my-target[1])<1 and abs(math.dist(a,b)-2.95*72/25.4)<.2:
-                    crosses.append((mx,my))
-                if abs(my-268.5*72/25.4)<1 and abs(math.dist(a,b)-50*72/25.4)<1:
-                    bars.append(math.dist(a,b)*25.4/72)
-        assert len(crosses)>=2 and len(bars)==1,(crosses,bars)
-        measurements.append({"widthMm":p.rect.width*25.4/72,"heightMm":p.rect.height*25.4/72,"pivotMm":[v*25.4/72 for v in crosses[0]],"calibrationBarMm":bars[0]})
-    offset=math.dist(measurements[0]["pivotMm"],measurements[1]["pivotMm"])
-    assert offset<.02 and all(abs(m["calibrationBarMm"]-50)<.1 for m in measurements)
-    event["pdf"]={"pages":measurements,"pivotOffsetMm":offset}
+    mask=pdf[1]
+    assert all(term in mask.get_text() for term in ["KEEP THIS CARD","JAN","DEC","Wrap at 24 h"])
+    mask.get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False).save(out/"paper-card.png")
+    for block in mask.get_text("blocks"):
+        assert block[0]>=20 and block[2]<mask.rect.width-14
+    page.locator("#calendar summary").click()
+    page.locator("#calendar").scroll_into_view_if_needed()
+    page.locator("#calendar").screenshot(path=out/"calendar.png")
+    event["workedExample"]=page.locator("#worked").inner_text()
+    event["pdf"]=measure(out/"cape-print.pdf")
     mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
     mobile.goto(url)
     mobile.evaluate("document.fonts.ready")

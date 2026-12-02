@@ -7,7 +7,7 @@ const utcField=el('utc'),wheel=el('wheel');
 function utcText(ms){return new Date(ms).toISOString().slice(0,19);}
 function numberField(id){const input=el(id);return input.value.trim()===''?NaN:input.valueAsNumber;}
 function message(s){el('error').hidden=!s;el('error').textContent=s;}
-function setButtons(valid){for(const id of ['transit','back','fwd','print','save'])el(id).disabled=!valid;}
+function setButtons(valid){for(const id of ['target','transit','back','fwd','print','save'])el(id).disabled=!valid;}
 function update(){
  const lat=numberField('lat'),lon=numberField('lon'),ms=Date.parse(utcField.value+'Z');
  let problem='';
@@ -15,19 +15,46 @@ function update(){
  else if(!Number.isFinite(lon)||Math.abs(lon)>180)problem='请输入 −180° 至 +180° 之间的经度。';
  else if(!Number.isFinite(ms)||ms<first||ms>last)problem='请输入 1900 至 2099 年的完整 UTC 日期和时刻。';
  setButtons(!problem);message(problem);
- if(problem){state=null;wheel.setAttribute('aria-disabled','true');return;}
- wheel.removeAttribute('aria-disabled');
+ wheel.parentElement.classList.toggle('paused',Boolean(problem));
+ if(problem){
+   state=null;drag=null;
+   wheel.setAttribute('aria-disabled','true');wheel.setAttribute('tabindex','-1');
+   wheel.replaceChildren();
+   for(const id of ['hemi','vis','count','read-name','read-pos']) el(id).textContent='';
+   for(const id of ['lst','alt']) el(id).textContent='—';
+   el('cardtitle').textContent='年度换算卡';
+   el('months').replaceChildren();el('worked').textContent='请先修正观测设置。';
+   el('skylabel').textContent='PAUSED';el('empty').hidden=false;
+   return;
+ }
+ wheel.removeAttribute('aria-disabled');wheel.setAttribute('tabindex','0');
+ el('skylabel').textContent='LIVE SKY';el('empty').hidden=true;
  const lst=Sky.sidereal(ms,lon),stars=STARS.map(s=>Sky.epochStar(s,ms)),target=el('target').value;
  state={lat,lon,ms,lst,stars,target};
  wheel.innerHTML=Chart.screen(state);
+ renderCalendar(state);
  const star=stars.find(s=>s.name===target),alt=Sky.altitude(lat,star.dec,lst-star.ra);
  const [h,m,s]=Chart.clock(lst).split(':');
  el('lst').textContent=h+'ʰ '+m+'ᵐ '+s+'ˢ';
  el('alt').textContent=(alt>=0?'+':'−')+Math.abs(alt).toFixed(1)+'°';
  el('vis').textContent=alt>=0?'高度 · 地平以上':'高度 · 地平以下';
+ const bearing=Sky.azimuth(lat,star.dec,lst-star.ra);
+ el('read-name').textContent=(Chart.names[star.name]||'目标')+' · '+star.name;
+ el('read-pos').textContent='高度 '+el('alt').textContent+' / '+(bearing===null?'方位未定义':'方位 '+bearing.toFixed(1)+'°');
  const count=stars.filter(s=>Sky.altitude(lat,s.dec,lst-s.ra)>=0).length;
  el('count').textContent='地平以上 '+count+' / '+stars.length+' 星';
  el('hemi').textContent=(lat>0?'NORTHERN':'SOUTHERN')+'  /  '+Math.abs(lat).toFixed(2)+'° '+(lat>0?'N':'S');
+}
+function renderCalendar({ms,lon}) {
+ const date=new Date(ms),year=date.getUTCFullYear(),month=date.getUTCMonth();
+ const bases=Sky.paperYear(year,lon),setting=Sky.paperSetting(ms,bases);
+ el('cardtitle').textContent=year+' 年 · '+Math.abs(lon).toFixed(2)+'° '+(lon<0?'W':'E');
+ const rows=[];
+ for(let start=0;start<12;start+=4){
+   rows.push('<tr>'+bases.slice(start,start+4).map((b,i)=>'<th>'+(start+i+1)+'月</th><td>'+Chart.minutesText(b)+'</td>').join('')+'</tr>');
+ }
+ el('months').innerHTML=rows.join('');
+ el('worked').textContent=(month+1)+' 月 '+date.getUTCDate()+' 日：基数 '+Chart.minutesText(setting.base)+'，加 '+setting.dayOffset+' × 3 分 56 秒、UTC '+utcText(ms).slice(11)+' 和 '+setting.hourCorrection+' 秒，得到盘缘 '+Chart.clock(setting.seconds/3600)+'。';
 }
 function changeTime(ms){
  const rounded=Math.round(ms/1000)*1000;

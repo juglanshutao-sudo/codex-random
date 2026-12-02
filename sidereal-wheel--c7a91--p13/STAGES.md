@@ -24,3 +24,17 @@
 实际操作执行 `python tools/browser_check.py --out evidence/v1`。在开普敦对齐 Acrux 后时角余差 −0.3622 秒；顺时针拖动四分之一圈推进 21,541 UTC 秒。东京的键盘步进为 600 秒，手机触控把老人星推进中天。无效经纬度阻止出图。PDF 共两页，实际矢量轴心均约为 (104.99824, 136.99965) mm，中心差 0 mm。两个 50 mm 标尺都量得 49.99916 mm。测量与观测日见 [原始浏览器结果](evidence/v1/browser.json)。细线和小型标字的触屏可读性及实体装配仍待独立反馈。
 
 `node tools/reference.cjs` 按 USNO 午夜拆分公式对照，输出 [usno.json](evidence/v1/usno.json)。作者打开桌面与两个手机画面，确认首屏完整盘面、下一屏设置以及按钮可见；印刷验证针对浏览器输出 PDF。在作者核验结束时，独立复核尚未计入该阶段。
+
+## V2 · 纠正旧读数与纸样方位
+
+独立作者以 V1 提交 `06e5b2b1de30e5ba76cb23dc890d99848278daeb` 运行并记录了两处实质错误与一个小屏查星建议。[签署评审](reviews/review_systems.md)。将所有依赖地点与 UTC 的视图统一切为“暂停”，清空星图和高度，禁用目标选择与出图，修正后再生成。纸样两页改用实际方位字母与绝对角度。增加按屏幕字号排版的目标名、高度和方位栏，并放大手机主方位与时标字。
+
+V2 实际运行 `python tools/review_check.py --out evidence/v2`。纬度 0、经度 181、UTC 为空三个输入均让旧图与读数消失，不能继续选星，修正后恢复。分别见北纬东经、南纬西经的四张 PDF 方位头；两组盘罩轴心偏差各 0 mm，50 mm 标尺各为 49.99916 mm。两半球中天和升起边缘均核对了独立读数，手机地平处的目标方位为 80.9° 和 110.2°。[V2 原始记录](evidence/v2/review-regressions.json) · [北半球](evidence/v2/north-horizon-mobile.png) · [南半球](evidence/v2/south-horizon-mobile.png) · [V2 实现指纹](evidence/v2/source-sha256.txt)。
+
+## V3 · 脱离浏览器按日期调盘
+
+对照 Lawrence Hall of Science 的纸星轮“定日期及时间”步骤，V1 纸样只能复现一个印刷时刻，或要求使用者另外取得当地恒星时。V3 将年度卡排在遮罩页的空白处，留虚线剪切边。逐月印该经度 UTC 月初零点的基数和三步换算规则。浏览器给出对应该输入日期的实际演算，可与精算读数核对。两张 A4 保持各自完整的装配说明、轴心和比例。
+
+`node tools/year_card.cjs` 从真正生成的 SVG 取出月基数，独立解读印在卡上的算式，与 USNO 的另一恒星时公式核对。1900、2000、2024、2025、2099 年共 14,616 例，覆盖闰日、年末、当地恒星时跨零、经度 ±180°、小时取整前后，样本最大差 50.74 秒。[原始数据](evidence/v3/year-card.json)。
+
+再次运行几何、USNO、V1 交互流程与 V2 全部回归。检查 320 px 视口的全年表、四个边界纬度与支持年的首末 UTC；末端再增一小时被阻止。390 px 设备可触控选星并读数。真实浏览器保存独立 HTML 后重新打印，共两页。读取 PDF 矢量与实际栅格图，月表、刻度、两页轴心、方位、标尺和文字边界均通过。[交互、打印结果](evidence/v3/browser.json) · [边界与回归](evidence/v3/review-regressions.json) · [纸样检查图](evidence/v3/paper-card.png) · [可用的最终纸样](evidence/v3/cape-print.pdf) · [源码指纹](evidence/v3/source-sha256.txt)。本阶段未开展实体打印、观星或课堂实测。
