@@ -16,11 +16,11 @@ class RunResult:
 
 
 class Simulation:
-    def __init__(self, payload, config, script=None, replay=None):
+    def __init__(self, payload, config, script=None, replay=None, selector=None):
         config.check_payload(payload)
         self.cfg = config
         self.payload_bytes = len(payload)
-        self.plan = ChannelPlan(config, script, replay)
+        self.plan = ChannelPlan(config, script, replay, selector)
         self.now = self.serial = self.processed = 0
         self.queue = []
         self.events = []
@@ -124,5 +124,5 @@ class Simulation:
         }
 
 
-def simulate(payload, config, script=None, replay=None):
-    return Simulation(payload, config, script, replay).run()
+def simulate(payload, config, script=None, replay=None, selector=None):
+    return Simulation(payload, config, script, replay, selector).run()

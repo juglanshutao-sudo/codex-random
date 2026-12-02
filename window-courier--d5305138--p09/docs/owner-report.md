@@ -1,121 +1,205 @@
-# P09 recovered V1 owner report — ready for fresh independent review
+# P09 V3 owner report — ready for a freshly pinned independent final review
 
-Project `20261202-d5305138-P09`; owner `/root/p09`; category G; date 2026-12-02.
-Current freeze **recovered-v1-1.0.1**, status **implemented_pending_review**.
-The owner has performed no Git operations, shared-index changes or delegation.
+Project `20261202-d5305138-P09`; owner `/root/p09`; category **G**;
+version **1.1.0**, owner freeze **v3-1.1.0**, date 2026-12-02.
+Status: **implemented_pending_review**. No Git, shared-index edits, changes to
+another project, delegation or author self-approval were performed.
 
-## Restoration and binding
+## Outcome and review boundary
 
-The original unpushed 1.0.0 tree was lost when the execution environment was
-replaced. This implementation was restored from the owner's retained actual
-code/tool history. It is not asserted to be byte-identical: formatting/version
-changed and two small input checks were tightened. Old log text was not reused
-as evidence. A complete versioned inventory, including lost historical pre-fix
-outputs that have deliberately not been fabricated, is in delivery-manifest.md.
+V3 implements an executable fault-witness reducer with fixed real source bytes,
+complete Config binding and exact failure identity. Five new CLI commands
+export, edit, reopen/execute, reduce and verify persistent witnesses. Every
+candidate actually executes the finite-wire protocol. Whole network copy plans
+follow exact wire bytes and their occurrence; they are never silently assigned
+to a different packet when deletion changes transmission numbering.
 
-New owner source manifest: `evidence/recovery/source-manifest.json`, **28 files**.
-Source SHA-256 under its stated mapping method:
-`55973e1970577b1ddc7d15bc4ef0baeb1b86ccfc27a165e688ab7b7f18a441d5`.
-It excludes mutable metadata/review/report/evidence files and thus has no hash
-cycle. Root's canonical commit/tree/source digest may use a different defined
-inventory; the root binding is the independent review target. No SHA from the
-lost version is claimed to bind this source.
+Completed output claims only **1-minimal in the stated single-intervention
+removal neighborhood**. All final deletion neighbors must have known non-target
+results. Simulation/reduction/verification budget stops remain unknown. The
+certificate verifier reexecutes the original and every claimed candidate,
+checks actual wire/event/output/stat fingerprints, and audits final coverage.
 
-## Complete recovered functionality
+This is ready for root to pin and send to original reviewer
+`/root/review_systems`. Historical V1 pass is preserved in that reviewer's own
+systems-v1 files, whose current evidence status is unable_to_verify because
+raw review logs were actually lost. That history does not approve V3. No V4
+finding/fix/recheck has occurred or been invented.
 
-Dependency-free runtime and CLI with simulate/replay/verify/inspect/render;
-actual byte-file transfer through independent sender/receiver state machines;
-per-frame timers, selective ACK processing, gaps/duplicates/corruption/TTL;
-FIN and repeat ACK after closure; multiple seq wraps; explicit finite epoch
-capacity precheck; bounded incomplete runs; full delayed-copy drain; portable
-run bundles and exact reexecution; independent original-byte/delivery oracle.
+## Source binding and preserved history
 
-Wire is 12-byte header plus payload plus 4-byte CRC: magic/version/kind, uint32
-epoch, uint16 seq, uint16 payload length. Config restricts effective identity
-bits. No source index, tx ID or attempt is sent. Receiver.receive accepts only
-raw bytes and has no source bytes/length/hash or channel IDs. Local source
-indexes stay in Sender; observer IDs stay in the log/channel.
+Owner selected-source manifest: `evidence/v3/source-manifest.json`, **43 files**.
+SHA-256 under its explicit sorted-JSON mapping method:
+`cc39fae274e6cab41c45a6b9ce800e3bb35792800cbc61a3f6c383235a8fe4fa`.
 
-Recovery hardening changes are narrow: replay facts now require matching types
-as well as values, so True cannot stand in for tx=1; payload input must be a
-regular file. Existing tests exercise both. Fault-witness reduction has **not**
-been implemented or miscounted as V3.
+It includes production package, tests, scripts, V0/V3 experiments, actual binary
+and fault fixtures, package metadata/license and frozen technical documents.
+It excludes mutable README/project/owner/iteration/delivery records, independent
+reviews, histories, generated evidence and manifests/caches. No recursive
+binding exists. Root's canonical inventory/commit/tree/source digest is separate
+and has not been fabricated here. `artifact-manifest.json` inventories the
+versioned source/evidence deliverables without mutable review bookkeeping.
 
-## Actual current-environment commands and results
+The original unpushed1.0.0 loss and fully reexecuted recovery1.0.1 remain in
+`evidence/recovery/` and delivery-manifest.md. The previous owner report is
+preserved unchanged at `docs/history/owner-recovered-v1-1.0.1.md`. Original V1
+unsafe DATA/ACK files remain intact. V1 reviewed historical canonical digest
+43482603f8c00feb61078d661a02f343809bf3848edbbc04765e66fd3147771e
+binds that old94-file target only, not this V3.
 
-All commands run from this project directory, Python3.12.16, Linux x86_64.
-Every shell invocation used bash with login=false. Full new evidence is under
-`evidence/recovery/`.
+## What changed and why
 
-| Actual command / operation | Current observed result |
+`witness.py` adds a self-contained JSON carrying actual source bytes, original
+manifest/complete decisions, exact target predicate, clean policy and editable
+selection. Export first strictly reexecutes the original, then proves that all
+wire guards enabled reproduce all decisions/events/bytes/stats. Editing changes
+selection only. A named original tx is an intervention ID, never a candidate
+matching key. Unmatched guards are reported and have no effect.
+
+`reduction.py` performs deterministic complement deletion, cached selected-set
+evaluations and a final single-deletion audit, restarting after any accepted
+removal. `reduction_verify.py` separately reexecutes recorded experiments and
+checks the final claim without rerunning the search strategy. It verifies
+source/Config/predicate bindings, exact candidate results, saved best bundle and
+one-neighbor-per-retained-intervention coverage. A hash-consistent fabricated
+claim does not substitute for execution.
+
+`faults.py` and `simulation.py` gain only an optional channel selector, mutually
+exclusive with ordinary scripts/strict replay. **protocol.py, wire.py, config.py,
+oracle.py and bundle.py remain unchanged.** Receiver.receive still gets only
+raw bytes and no source length/hash, tx ID, attempt or absolute frame index.
+The explicit uint32 epoch/uint16 seq wire, CRC, FIN/duplicate final ACK recovery,
+nonreused finite epoch capacity precheck, TTL and full delayed-copy drain remain.
+
+Target failures distinguish byte substitution, length shortfall and length
+excess, and additionally bind complete recovered hash/length and first differing
+position/bytes. A different substitution cannot replace the original substitution.
+A short incomplete prefix cannot stand in for a completed shortfall. Timing may
+change while the exact completed erroneous bytes remain fixed.
+
+## Actual red, green and independent small oracle
+
+Before production work, `experiments/v3_tx_retarget.py` actually removed an early
+DATA duplicate while retaining an original tx4 loss. Originally tx4 was DATA;
+after the edit tx4 was ACK. The same-wire assertion failed with actual exit1.
+`evidence/v3/tx-retarget-red.txt` preserves stderr. The green test shows the new
+guard follows the intended same DATA to candidate tx3.
+
+`scripts/audit_reducer.py` imports **no product module**. It independently encodes
+and checks wire/CRC with struct/zlib, implements finite receiver frontier and
+sender window using a sorted-list event model, and exhaustively enumerates
+small intervention subsets. Each subset also executes a fresh real CLI process;
+all its raw wire decisions, recovered bytes and reconstructed delivery stream
+must equal the independently computed result. This author-written independent
+oracle is not a substitute for independent human/agent review.
+
+| Final exhaustive case | Actual subsets | Independently observed outcomes | Reduction |
+|---|---:|---|---|
+| DATA substitution,6 interventions |64|32 correct,32 exact target|6 to1,7 reducer runs,1-minimal|
+| ACK shortfall,6 interventions |64|48 correct,16 exact target|6 to2,12 runs,1-minimal|
+| ACK with max-time50,2 interventions |4|2 correct,1 target,1 unknown|2 retained,5 runs,unknown|
+
+The bounded neighbor recovers the source bytes but cannot drain old timers by
+its immutable time limit. It remains unknown and cannot establish minimality.
+The small-instance global-minimum report is null when any subset is unknown;
+production never claims global minimum even for fully enumerated small cases.
+
+A useful actual result: original DATA's delayed-current-packet intervention is
+unnecessary. With that delay removed, the old duplicate still wins same-tick
+event ordering and produces the identical wrong byte at offset4. ACK requires
+both stale ACK and current DATA loss; its exact output is0001020308050a0b,
+including buffered05, not a generic eight-byte suffix.
+
+## Commands, retained evidence and observed results
+
+All shells used bash/login=false. Python3.12.16, Linux x86_64. These are new
+executions on1.1.0; old logs were not copied to impersonate current execution.
+
+| Actual command or operation | Result and retained evidence |
 |---|---|
-| `python3 experiments/v0_serial_alias.py` executed through subprocess before restoring production | Expected actual exit1. Exact byte assertion failed: expected000102030405060708, observed000102030405060700. Raw stdout/stderr in v0-red.txt. |
-| `python3 -m unittest discover -s tests -v` | **21 passed**, retained run0.889s. Includes real CLI subprocess/file reopen/replay, wire known answer, source separation boundary, TTL, FIN, budgets and both stale packet classes. |
-| `python3 scripts/run_matrix.py` | **288/288 passed**, retained run1.908088s. Full rows and trace hashes in matrix.csv; no discarded failing conditions. |
-| `python3 scripts/make_examples.py` | Actual recreation of513-byte all-values payload and12-byte alias input. |
-| `python3 scripts/reproduce_demo.py --output evidence/recovery/demo` | **12 real CLI commands**, all expected exits met. Success/failure/protected DATA and ACK witnesses retained; exact replay reexecutes successful and failing transfers. |
-| `python3 scripts/render_preview.py evidence/recovery/demo/mixed evidence/recovery/demo/preview.png --limit 12` | Actual PNG generated from new events, then opened with view_image. Readable lanes/ticks/crossings/loss endpoints; self-review, not browser screenshot. SVG also generated by actual CLI. |
-| `python3 -m pip install --no-deps --no-build-isolation --target out/install-check .` | Actual1.0.1 wheel build/install succeeded. Raw package-install.txt retained. |
-| Installed console entry and import from temporary cwd outside source | Version1.0.1; imported file points to install target, not source. A further actual256-byte file transfer from that cwd succeeded. package-smoke.txt retains outputs. |
-| Original primary sources reopened and relevant sections reread | RFC2018 sender/receiver/reneging, author Kurose/Ross SR buffering/re-ACK, ns-3 SACK scoreboard and validation. References and licensing recorded; no ns-3 execution claimed. |
+| `python3 experiments/v3_tx_retarget.py` |Expected exit1, wrong-wire falsification; tx-retarget-red.txt|
+| `python3 -m unittest discover -s tests -v` |35/35 pass, retained3.090s; unittest.txt. Original21 preserved,14 new semantic/CLI tests.|
+| `python3 scripts/run_matrix.py --output evidence/v3/matrix` |288/288 pass,2.789618s; complete matrix rows and new1.1.0 summary.|
+| `python3 scripts/audit_reducer.py --output evidence/v3/exhaustive-final` |132 actual subsets,147 CLI processes, all independent wire/output comparisons agree; summary/commands/subset rows and source/best bundles.|
+| `python3 scripts/reproduce_reduction.py --output evidence/v3/workflow` |34 new CLI processes: export/edit/save/reopen/run/replay/reduce/fresh verify/inspect/render and invalid/budget/tamper cases; raw transcript/JSON records.|
+| `python3 scripts/reproduce_demo.py --output evidence/v3/legacy` |12 actual original workflow commands on1.1.0;513-byte/eight-wrap exact success, unsafe DATA/ACK, protected controls, exact successful/failing replay.|
+| `python3 scripts/render_reduction.py evidence/v3/workflow/reduced evidence/v3/workflow/reduction-preview.png` |Generated actual-byte/guard comparison PNG and actually opened it; final labels/payload hex fully visible. SVG exports also retained.|
+| `python3 -m pip install --no-deps --no-build-isolation --no-cache-dir --target out/v3-install .` |Built/installed1.1.0, wheel build succeeded; raw package-install.txt.|
+| Installed console plus import check in isolated `out/v3-installed-cwd` |11 actual subprocesses; __file__ under installation target, source root absent from explicit PYTHONPATH;311-byte impaired transfer, strict replay and installed edit/run/reduce/verify. package-smoke.txt/.json and installed-workflow bundles retained.|
 
-Main saved example:513 bytes exact,8 seq wraps,3 retransmissions,2 losses,
-3 extra copies,1 invalid CRC packet,1 expired copy. Sender complete189tick,
-receiver complete184tick, channel quiescent189tick, stale-timer drain ends204.
-
-Stale DATA: unsafe mode reports protocol_complete=true but substitutes byte0
-for byte4 in a12-byte output; exact original-byte oracle fails. Epoch mode
-rejects the old packet and completes at28tick. Stale ACK: unsafe mode reports
-completion with only8/12bytes and first mismatch4; epoch mode restores all12
-at44tick after one retransmission. Both failing modes replay exactly and still
-return exit3. These are real negative observations, not fabricated mock success.
-
-Matrix: chunks17/64, seq bits2/3/4, windows1/half-space, seeds0..7,
-clean/impaired/aggressive-RTO profiles. Per-profile96/96 passes; retransmission
-totals0/3376/15875. Matrix CSV SHA-256:
+Final matrix CSV SHA-256:
 `bdb4fe746b5c41a636039dd2b2730e00d2cd1cedb3b8800398f6493c951728bf`.
-This data digest matches historical deterministic results, but it was produced
-by a new executed run; new source and frozen-protocol digests differ. See actual
-matrix-summary.json for software_version1.0.1 and environment/timing.
+Same deterministic rows as V1 do not mean reused execution: new version/timing
+summary and invocation are retained. This is a correctness stress matrix, not
+a fair paired RTO-performance study. Tick is simulated time, not real bandwidth.
 
-## Review entry points and file inventory
+The CLI evidence rejects altered source/config/error binding, a wrong DATA
+whose CRC and outer binding were recomputed, forged executed fingerprints,
+missing final-neighbor coverage and unknown relabeled as minimal. It explicitly
+keeps zero/one/two-run and insufficient verifier budget as unknown. A clean
+edited selection yields not_target; ordinary byte verify succeeds while
+witness-run correctly does not claim reproducing the bound failure. Existing
+outputs survive rejected collisions.
 
-- README.md: complete CLI workflow, schema, assumptions and current measurements.
-- docs/design.md, experiment-protocol.md, protocol-notes.md: frozen design,
-  falsifiable experiment and bounded reasoning.
-- docs/references.md: actual reading, attribution and evidence/inference separation.
-- window_courier/: actual production package; oracle.py deliberately has no
-  protocol or simulator import.
-- tests/:21 tests; scripts/:four reproducible evidence/fixture/render scripts.
-- examples/:two real byte fixtures and mixed/DATA-alias/ACK-alias fault scripts.
-- evidence/recovery/demo/:mixed, replayed, alias-negative/alias-replayed/
-  alias-protected, ack-negative/ack-replayed/ack-protected bundles, raw transcript,
-  summary, SVG and PNG. Each bundle has input/recovered/events/decisions/manifest/
-  verification files.
-- evidence/recovery/:new V0 failure, core smoke, full tests, matrix, installation,
-  environment and source manifest.
-- docs/delivery-manifest.md: complete old-to-recovered versioned inventory.
-- docs/iterations.md and docs/reviews/README.md: honest pendingV2/proposedV3 state.
+## Honest development records
 
-## Assumptions, limitations and remaining work
+The first new tests had one author expectation error about the ACK negative.
+Existing V1 bytes/events showed retained buffered05; the expected test bytes
+were corrected. Raw failed run remains first-reducer-tests.txt. This was not a
+product fix or a manufactured successful baseline.
 
-Fresh isolated session with an empty channel, synchronized starting address and
-matching endpoint configuration. Epoch is visibly finite and never reused; no
-indefinite b-bit-only or cross-session guarantee. Delay==L and L+1 are separately
-tested. CRC32 handles the modeled single-bit fault, not adversarial forgery.
-All-loss and resource bounds produce explicit incomplete outcomes. max_events
-limits processed events, not a universal memory bound. Fixed per-frame RTO,
-irrevocable single-frame ACK, <=16MiB in-memory input, no bandwidth/congestion/
-real socket/hardware/platform/browser verification beyond the stated environment.
-Three primary comparisons were actually read, plus original RFC1982. This is
-known-method foundation software, research=false; no novelty or market claim.
+`evidence/v3/demo/` retains the first genuine34-command workflow. Its summary
+misnamed the witness binding hash as source_sha256, and the first preview had a
+clipped label. Both are documented there. Final workflow was actually rerun in
+`workflow/`; its correct field is witness_binding_sha256 and final PNG was
+opened. The earlier exhaustive run remains in `exhaustive/`; its too-broad
+minimum-size label was refined and the entire audit rerun in exhaustive-final.
+None of these pre-freeze author corrections is counted as independent V4 review.
 
-**V2 remains pending fresh independent review of recovered1.0.1.** Root should
-freeze and assign a reviewer, then return concrete findings to this owner.
+## Files and reviewer entry points
 
-**V3 candidate, not implemented:** fault witness reducer preserving the same
-failure class and correct wire-decision correspondence while reducing irrelevant
-fault choices. Tx-indexed choices cannot be silently applied to a changed packet
-after schedule edits. A verified finite1-minimal witness under explicit
-candidate deletions is a valid claim; global minimum is not. An independent
-schedule auditor is an alternative if review reveals a more consequential gap.
+- README: complete10-command CLI, precise exits, examples and current findings.
+- docs/reducer-design.md, reducer-experiment-protocol.md, reducer-guide.md:
+  frozen risk/design/evaluation, predicate, guard, budgets and artifact contract.
+- docs/references.md: actual primary reading and licensing, now also author PDF
+  II.C/III.A–C for three-state tests and minimality; no novel-method claim.
+- tests/test_reducer.py: guarded green, exact error types, budgets, certificate
+  tamper, immutable binding and separate-process end-to-end behavior.
+- evidence/v3/exhaustive-final: independent small reference-model predictions
+  versus actual executions. Non-best ephemeral full bundles are checked then
+  discarded; raw CLI outputs plus exact bytes/wire/event hashes remain per subset.
+- evidence/v3/workflow: review-ready original/best/edited/replayed artifacts,
+  honest unknown and intentionally forged negatives, exact command transcript.
+- evidence/v3/legacy and recovery: current and historical original functionality.
+- docs/iterations.md and delivery-manifest.md: actual staged/versioned history.
+- docs/reviews/systems-v1.md/.json: unchanged original reviewer's historical
+  pass/current unable_to_verify. reviews/README.md explains new review targets.
+
+## Limits and remaining work
+
+The original protocol remains one fresh isolated session, matching endpoint
+configuration, empty starting channel and nonreused finite epochs. Epoch+seq
+capacity includes FIN and rejects overflow before sending. It is not an
+indefinite finite-seq-only or cross-session safety guarantee. TTL==L arrives;
+L+1 expires. CRC models integrity under bit flips, not authentication.
+
+The reducer searches only deletion of whole original copy vectors to one clean
+copy at delay_min. Source, Config and individual copy values stay fixed.
+Identical raw ACK strings in unsafe mode remain observationally indistinguishable
+except by occurrence; no hidden generation correspondence is claimed. Input
+and SHA bindings are integrity checks, not signatures; retain an external
+original witness/source anchor. All hash-consistent artifacts being replaced
+coherently constitute a different experiment, not something internal hashes can
+authenticate.
+
+Source limit16MiB, baseline100000 decisions,1024 interventions, max-runs0–10000.
+Candidate results are cached in memory. Counts/ticks bound declared simulation
+work, not total memory/wall-clock; very large traces plus many candidates are
+costly. Fixed RTO, no congestion/bandwidth/real sockets/hardware/browser tests.
+The independent reference oracle is deliberately small (<=64-byte source,
+seq_bits<=4); exhaustive small results do not prove arbitrary cases.
+
+**Next required action:** root freezes the new canonical source and returns it
+to `/root/review_systems` for fresh independent final review. If concrete findings
+arrive, this original owner implements fixes and preserves an actual V4 recheck
+chain. No approval, Git commit/push or overall batch completion is asserted here.

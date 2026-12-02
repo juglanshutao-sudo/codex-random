@@ -1,0 +1,86 @@
+{
+  "active_phase": "complete",
+  "allowances": {
+    "max_nodes": 50000,
+    "max_seconds": 120.0,
+    "max_states": 100000,
+    "max_work": 5000000
+  },
+  "checksum_scope": "accidental damage detection; no authentication against deliberately resealed search history",
+  "finished": true,
+  "loaded_file_sha256": "c7eba0d0dbc56336380dc4e15c5c3cad1b66a9cdeaeb37fb39b31eaa10591af4",
+  "mode": "analysis",
+  "problem": {
+    "max_depth": 40,
+    "max_group": 3,
+    "radius": 6
+  },
+  "reason": "certificate_found",
+  "recipe_hash": "ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf",
+  "runtime": {
+    "checkpoint_loads": 4,
+    "geometry_rebuilds": 5,
+    "parent_edges_validated": 6412,
+    "policy_states_validated": 1197,
+    "setup_seconds": 0.21224807200269424
+  },
+  "search_seconds": 1.7160778309971647,
+  "search_work_units": 108190,
+  "status": "solved",
+  "tasks": [
+    {
+      "active_expansion": true,
+      "discovered": 5996,
+      "discovery_digest_sha256": "8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77",
+      "expanded": 1172,
+      "frontier": 4823,
+      "kind": "full_disassembly",
+      "parent_digest_sha256": "d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3",
+      "pending_admission": false,
+      "reason": "certificate_found",
+      "status": "solved",
+      "work": {
+        "admissions": 5995,
+        "blocked": 50019,
+        "candidate_queries": 100537,
+        "depth_clips": 0,
+        "duplicates": 44523,
+        "expanded": 1172,
+        "group_queries": 92196,
+        "radius_clips": 0,
+        "ray_queries": 8341,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 107704
+      }
+    },
+    {
+      "active_expansion": true,
+      "discovered": 28,
+      "discovery_digest_sha256": "734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40",
+      "expanded": 6,
+      "frontier": 21,
+      "kind": "first_release",
+      "parent_digest_sha256": "a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da",
+      "pending_admission": false,
+      "reason": "certificate_found",
+      "status": "solved",
+      "work": {
+        "admissions": 27,
+        "blocked": 382,
+        "candidate_queries": 453,
+        "depth_clips": 0,
+        "duplicates": 44,
+        "expanded": 6,
+        "group_queries": 420,
+        "radius_clips": 0,
+        "ray_queries": 33,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 486
+      }
+    }
+  ],
+  "title": "Workshop restart / 40 mm study",
+  "version": "1.1.0"
+}

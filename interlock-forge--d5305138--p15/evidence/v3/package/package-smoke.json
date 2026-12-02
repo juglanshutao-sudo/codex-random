@@ -1,0 +1,662 @@
+{
+  "design_results": [
+    {
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 1,
+        "minimum_level": 1,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -5,
+            "kind": "remove",
+            "pieces": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "group_preparations": 0,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 0,
+        "recursive_prefix_depth": 1,
+        "removal_order": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "preset": "apprentice",
+      "search_tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 6,
+          "discovery_digest_sha256": "790f023d33eab85daf30831d0bf74e5952fb8640d4136ffbb14d753bbca933ef",
+          "expanded": 3,
+          "frontier": 2,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "6d31a3b84e3348cd7918faed2b382faf72438dd12c5c93fde4602f4e7621f157",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 5,
+            "blocked": 25,
+            "candidate_queries": 31,
+            "depth_clips": 0,
+            "duplicates": 1,
+            "expanded": 3,
+            "group_queries": 12,
+            "radius_clips": 0,
+            "ray_queries": 19,
+            "strict_checks": 1,
+            "strict_rejections": 0,
+            "units": 39
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 2,
+          "discovery_digest_sha256": "9b6748d060372aebfa81e66641f29bb10fb8ee61195d9a3c93c058f549063917",
+          "expanded": 1,
+          "frontier": 0,
+          "kind": "first_release",
+          "parent_digest_sha256": "dd507acb0e85dbe88450e0ad0833d6fa29443356f1f958de11719b80d7352345",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 1,
+            "blocked": 5,
+            "candidate_queries": 6,
+            "depth_clips": 0,
+            "duplicates": 0,
+            "expanded": 1,
+            "group_queries": 0,
+            "radius_clips": 0,
+            "ray_queries": 6,
+            "strict_checks": 1,
+            "strict_rejections": 0,
+            "units": 8
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 12280,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76",
+        "removal_order": [
+          "A",
+          "B",
+          "D"
+        ],
+        "removed_count": 3,
+        "substeps_checked_including_reverse": 24,
+        "valid": true
+      },
+      "work_units": 47
+    },
+    {
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 2,
+        "minimum_level": 2,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "x",
+            "distance": 4,
+            "kind": "remove",
+            "pieces": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "group_preparations": 1,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 1,
+        "recursive_prefix_depth": 0,
+        "removal_order": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "preset": "paired-slide",
+      "search_tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 287,
+          "discovery_digest_sha256": "d69757f1a135244e7ed396b904d1eb3d48da12454fca13ad61a9356f8e640d6e",
+          "expanded": 47,
+          "frontier": 239,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "d8a691a59f6159edda46f08487ce1dc7ce2443718cef970fec374acdd8b78f89",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 286,
+            "blocked": 2386,
+            "candidate_queries": 3655,
+            "depth_clips": 0,
+            "duplicates": 983,
+            "expanded": 47,
+            "group_queries": 3264,
+            "radius_clips": 0,
+            "ray_queries": 391,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 3988
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 3,
+          "discovery_digest_sha256": "d59d8964559135595dc1c290b601cd7b0a5b8a76934431826c00ea6dd42bcf18",
+          "expanded": 2,
+          "frontier": 0,
+          "kind": "first_release",
+          "parent_digest_sha256": "68a61722e27fb193aa48699f73b47f73caa255ffb8b8d7baa3a6617b9d37c9cf",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 2,
+            "blocked": 88,
+            "candidate_queries": 91,
+            "depth_clips": 0,
+            "duplicates": 1,
+            "expanded": 2,
+            "group_queries": 84,
+            "radius_clips": 0,
+            "ray_queries": 7,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 95
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 13816,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+        "removal_order": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "removed_count": 4,
+        "substeps_checked_including_reverse": 32,
+        "valid": true
+      },
+      "work_units": 4083
+    },
+    {
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 6,
+        "minimum_level": 3,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "y",
+            "distance": 5,
+            "kind": "remove",
+            "pieces": [
+              "B"
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "group_preparations": 2,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 2,
+        "recursive_prefix_depth": 0,
+        "removal_order": [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "preset": "changed-key",
+      "search_tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 5996,
+          "discovery_digest_sha256": "8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77",
+          "expanded": 1172,
+          "frontier": 4823,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 5995,
+            "blocked": 50019,
+            "candidate_queries": 100537,
+            "depth_clips": 0,
+            "duplicates": 44523,
+            "expanded": 1172,
+            "group_queries": 92196,
+            "radius_clips": 0,
+            "ray_queries": 8341,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 107704
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 28,
+          "discovery_digest_sha256": "734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40",
+          "expanded": 6,
+          "frontier": 21,
+          "kind": "first_release",
+          "parent_digest_sha256": "a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 27,
+            "blocked": 382,
+            "candidate_queries": 453,
+            "depth_clips": 0,
+            "duplicates": 44,
+            "expanded": 6,
+            "group_queries": 420,
+            "radius_clips": 0,
+            "ray_queries": 33,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 486
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 17086,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f",
+        "removal_order": [
+          "B",
+          "A",
+          "C",
+          "D"
+        ],
+        "removed_count": 4,
+        "substeps_checked_including_reverse": 36,
+        "valid": true
+      },
+      "work_units": 108190
+    }
+  ],
+  "fresh_process_per_step": true,
+  "import_location_asserted_inside_install_target": true,
+  "isolated_python_flag": "-I",
+  "no_source_tree_import": true,
+  "result": "passed",
+  "source_members_compared_byte_for_byte": [
+    {
+      "bytes": 78,
+      "path": "interlock_forge/__init__.py",
+      "sha256": "a90f22a7a6b2242b7f3f26a3471d2a9ab705b44ceb9e511532432e97f20bf4e3"
+    },
+    {
+      "bytes": 47,
+      "path": "interlock_forge/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "bytes": 2806,
+      "path": "interlock_forge/blender_scene.py",
+      "sha256": "df3ccb2b95d168ebc827e56404515e2a3efe50f9a4db1e179ddc17103405bce7"
+    },
+    {
+      "bytes": 4790,
+      "path": "interlock_forge/checkpoint.py",
+      "sha256": "347cbd6a567452a252d7a6c1cc071eac61d011feb468f398bb5b39ee2ae36274"
+    },
+    {
+      "bytes": 17676,
+      "path": "interlock_forge/cli.py",
+      "sha256": "dd9c79d54cb622fff06670dec81289b2f0b7f2a09051ee0f7901d183ff4859f5"
+    },
+    {
+      "bytes": 4023,
+      "path": "interlock_forge/exporter.py",
+      "sha256": "290efcbfe95bcaef4dcc26e3804249ae0d1b38e9e4fe2f5aab17c68a20bd160f"
+    },
+    {
+      "bytes": 5665,
+      "path": "interlock_forge/mesh.py",
+      "sha256": "8ca2725c3f45c566a3ab0420e36011eba6bc38d71706511863a279a2720b3c07"
+    },
+    {
+      "bytes": 6751,
+      "path": "interlock_forge/model.py",
+      "sha256": "ac9f149b5cf447371dff4beb2f14d63293749dd7a4b03580cf54225653f85356"
+    },
+    {
+      "bytes": 6951,
+      "path": "interlock_forge/presets/apprentice.json",
+      "sha256": "2d6e6a9a6ef9fcc23e7609b819664bf58ade56c3a772035c87cbd7b630f69f80"
+    },
+    {
+      "bytes": 7001,
+      "path": "interlock_forge/presets/changed-key.json",
+      "sha256": "d77bc494e90996698dc8aa6188a8d63217cb71a31a6c132b7f808024cf8734fe"
+    },
+    {
+      "bytes": 7005,
+      "path": "interlock_forge/presets/paired-slide.json",
+      "sha256": "a43a8394a9b59af250120a92e386f32a0c26f6ea2c4f8452bc6feadb9d2e6d11"
+    },
+    {
+      "bytes": 17068,
+      "path": "interlock_forge/render.py",
+      "sha256": "16a72cf374595f364ebc6836bb195d64276f126111e44af7d8df8c3aa5addf85"
+    },
+    {
+      "bytes": 29960,
+      "path": "interlock_forge/search.py",
+      "sha256": "8cfeefe3d918e9f645b1526bfbc92d575fc2107c6e235b5b3a3b34563c1d2882"
+    },
+    {
+      "bytes": 4866,
+      "path": "interlock_forge/solver.py",
+      "sha256": "cae644fca1b42efa433bb011d5a710750d7a0c52ec34ad9bd346d43312de1016"
+    },
+    {
+      "bytes": 5420,
+      "path": "interlock_forge/validator.py",
+      "sha256": "189064007a7f813c192bdb52d58f2fcee74694a343f5f2b2d5f0cd74ac9b00ae"
+    }
+  ],
+  "steps": [
+    {
+      "arguments": [
+        "init",
+        "apprentice.json",
+        "--preset",
+        "apprentice"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created apprentice.json / 9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76"
+    },
+    {
+      "arguments": [
+        "solve",
+        "apprentice.json",
+        "--work",
+        "1",
+        "--checkpoint",
+        "apprentice.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint apprentice.gz\nunknown / work_budget / full_disassembly / expanded 1, discovered 1 / total work 1 / resumable=True\nCertificate: apprentice.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "apprentice.json",
+        "apprentice.gz",
+        "--add-work",
+        "5000000",
+        "--pause-after",
+        "17"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint apprentice.gz\nunknown / manual_pause / full_disassembly / expanded 2, discovered 3 / total work 18 / resumable=True\nCertificate: apprentice.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "apprentice.json",
+        "apprentice.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint apprentice.gz\nsolved / key A / levels 1.1.1 / first minimum 1 (proven=True) / strict recursive prefix 1 / targets=True / expanded 3\nCertificate: apprentice.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "apprentice.json",
+        "apprentice.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 24,\n  \"box_pair_checks\": 12280,\n  \"reassembly_exact\": true,\n  \"removed_count\": 3,\n  \"removal_order\": [\n    \"A\",\n    \"B\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "init",
+        "paired-slide.json",
+        "--preset",
+        "paired-slide"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created paired-slide.json / 6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2"
+    },
+    {
+      "arguments": [
+        "solve",
+        "paired-slide.json",
+        "--work",
+        "1",
+        "--checkpoint",
+        "paired-slide.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint paired-slide.gz\nunknown / work_budget / full_disassembly / expanded 1, discovered 1 / total work 1 / resumable=True\nCertificate: paired-slide.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "paired-slide.json",
+        "paired-slide.gz",
+        "--add-work",
+        "5000000",
+        "--pause-after",
+        "17"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint paired-slide.gz\nunknown / manual_pause / full_disassembly / expanded 1, discovered 1 / total work 18 / resumable=True\nCertificate: paired-slide.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "paired-slide.json",
+        "paired-slide.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint paired-slide.gz\nsolved / key A / levels 2.1.1.1 / first minimum 2 (proven=True) / strict recursive prefix 0 / targets=True / expanded 47\nCertificate: paired-slide.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "paired-slide.json",
+        "paired-slide.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 32,\n  \"box_pair_checks\": 13816,\n  \"reassembly_exact\": true,\n  \"removed_count\": 4,\n  \"removal_order\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "init",
+        "changed-key.json",
+        "--preset",
+        "changed-key"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created changed-key.json / d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f"
+    },
+    {
+      "arguments": [
+        "solve",
+        "changed-key.json",
+        "--work",
+        "1",
+        "--checkpoint",
+        "changed-key.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint changed-key.gz\nunknown / work_budget / full_disassembly / expanded 1, discovered 1 / total work 1 / resumable=True\nCertificate: changed-key.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "changed-key.json",
+        "changed-key.gz",
+        "--add-work",
+        "5000000",
+        "--pause-after",
+        "17"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint changed-key.gz\nunknown / manual_pause / full_disassembly / expanded 1, discovered 1 / total work 18 / resumable=True\nCertificate: changed-key.solution.json"
+    },
+    {
+      "arguments": [
+        "resume",
+        "changed-key.json",
+        "changed-key.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Search ready / analysis / checkpoint changed-key.gz\nsolved / key B / levels 3.1.1.1 / first minimum 3 (proven=True) / strict recursive prefix 0 / targets=True / expanded 1172\nCertificate: changed-key.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "changed-key.json",
+        "changed-key.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 36,\n  \"box_pair_checks\": 17086,\n  \"reassembly_exact\": true,\n  \"removed_count\": 4,\n  \"removal_order\": [\n    \"B\",\n    \"A\",\n    \"C\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "export",
+        "changed-key.json",
+        "--solution",
+        "changed-key.solution.json",
+        "--out-dir",
+        "parts"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Exported 4 closed parts to parts; motion certified=True; gap=0.24 mm"
+    },
+    {
+      "arguments": [
+        "mesh-check",
+        "parts/A.stl"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"watertight\": true,\n  \"surface_components\": 1,\n  \"bad_edges\": 0,\n  \"bad_winding_edges\": 0,\n  \"nonmanifold_vertices\": 0,\n  \"degenerate_triangles\": 0,\n  \"vertices\": 80,\n  \"triangles\": 156,\n  \"volume_mm3\": 16630.260587,\n  \"bounds_mm\": [\n    [\n      12.12,\n      24.120001,\n      0.12\n    ],\n    [\n      47.880001,\n      47.880001,\n      47.880001\n    ]\n  ],\n  \"euler_characteristic\": 2\n}"
+    },
+    {
+      "arguments": [
+        "checkpoint-info",
+        "changed-key.gz"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"version\": \"1.1.0\",\n  \"recipe_hash\": \"d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f\",\n  \"title\": \"03 / Second Key\",\n  \"mode\": \"analysis\",\n  \"problem\": {\n    \"max_depth\": 40,\n    \"radius\": 6,\n    \"max_group\": 3\n  },\n  \"allowances\": {\n    \"max_nodes\": 50000,\n    \"max_states\": 100000,\n    \"max_work\": 5000001,\n    \"max_seconds\": 30\n  },\n  \"status\": \"solved\",\n  \"reason\": \"certificate_found\",\n  \"finished\": true,\n  \"active_phase\": \"complete\",\n  \"search_work_units\": 108190,\n  \"search_seconds\": 1.5506478089992015,\n  \"tasks\": [\n    {\n      \"kind\": \"full_disassembly\",\n      \"status\": \"solved\",\n      \"reason\": \"certificate_found\",\n      \"expanded\": 1172,\n      \"discovered\": 5996,\n      \"frontier\": 4823,\n      \"active_expansion\": true,\n      \"pending_admission\": false,\n      \"work\": {\n        \"admissions\": 5995,\n        \"blocked\": 50019,\n        \"candidate_queries\": 100537,\n        \"depth_clips\": 0,\n        \"duplicates\": 44523,\n        \"expanded\": 1172,\n        \"group_queries\": 92196,\n        \"radius_clips\": 0,\n        \"ray_queries\": 8341,\n        \"strict_checks\": 0,\n        \"strict_rejections\": 0,\n        \"units\": 107704\n      },\n      \"discovery_digest_sha256\": \"8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77\",\n      \"parent_digest_sha256\": \"d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3\"\n    },\n    {\n      \"kind\": \"first_release\",\n      \"status\": \"solved\",\n      \"reason\": \"certificate_found\",\n      \"expanded\": 6,\n      \"discovered\": 28,\n      \"frontier\": 21,\n      \"active_expansion\": true,\n      \"pending_admission\": false,\n      \"work\": {\n        \"admissions\": 27,\n        \"blocked\": 382,\n        \"candidate_queries\": 453,\n        \"depth_clips\": 0,\n        \"duplicates\": 44,\n        \"expanded\": 6,\n        \"group_queries\": 420,\n        \"radius_clips\": 0,\n        \"ray_queries\": 33,\n        \"strict_checks\": 0,\n        \"strict_rejections\": 0,\n        \"units\": 486\n      },\n      \"discovery_digest_sha256\": \"734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40\",\n      \"parent_digest_sha256\": \"a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da\"\n    }\n  ],\n  \"runtime\": {\n    \"checkpoint_loads\": 3,\n    \"geometry_rebuilds\": 4,\n    \"parent_edges_validated\": 6022,\n    \"policy_states_validated\": 1145,\n    \"setup_seconds\": 0.17753670700039947\n  },\n  \"loaded_file_sha256\": \"5dac78c5d1bc94fb5fe9972b2804ade0bd65fe8f3a0a4d22bb48a9ed39fb3f68\",\n  \"checksum_scope\": \"accidental damage detection; no authentication against deliberately resealed search history\"\n}"
+    }
+  ],
+  "version": "1.1.0",
+  "wheel": "evidence/v3/wheel/interlock_forge-1.1.0-py3-none-any.whl",
+  "wheel_sha256": "c38e5127a49c39574c74244e5c4aa8b54ab3812ab3bee3221cd7a5d75038fd47"
+}

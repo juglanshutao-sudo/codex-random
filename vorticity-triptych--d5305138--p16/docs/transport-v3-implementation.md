@@ -1,6 +1,6 @@
 # V3 transport and replay interface
 
-This file describes the implemented comparison; production results are recorded separately after the complete run. The protocol and study JSON were hashed before implementing the transport module or running the main experiment.
+The complete frozen 1728-frame run and final owner inspection are recorded in [V3 results](transport-v3-results.md). Both 72-second movies have been fully decoded; independent recheck is pending. This file describes the implemented comparison. The protocol and study JSON were hashed before implementing the transport module or running the main experiment.
 
 ## Commands
 
@@ -37,3 +37,9 @@ RT0 preserves divergence on the fine subdivision, but its tangential velocity is
 The analytic translation data and actual chart are in `evidence/v3/analytic-translation/`. At 96×48 and 192×96, FCT's measured relative mass defect was zero at recorded float64 precision; MacCormack added 5.0663% and 0.7381%. Relative L1 errors were FCT 0.24865→0.07679 and MacCormack 0.33639→0.10959. Both broadened the known packet and flattened its peak. FCT had a slightly lower peak than MacCormack at both tested resolutions; it was not uniformly sharper. Measured scalar costs were approximately 0.086/0.078 seconds and 0.536/0.518 seconds for FCT/MacCormack in this small diagnostic. These timings do not predict full-resolution turbulent/obstacle cost.
 
 The owner actually opened the diagnostic chart and observed peak flattening and phase/shape error on both schemes. It is a known-solution test with prescribed translation only for that test; the actual art trajectory continues to maintain and evolve its MAC velocity and pressure.
+
+## Delivered checkpoints after cloning
+
+Run `python3 tools/checkpoint_parts.py restore` before opening the six delivered V3 pair checkpoints. Their exact original NPZ bytes are tracked as lossless parts and manifests; raw NPZ are reconstructable local caches. Then run `python3 -m tidal verify-comparison --output outputs/v3`. [Checkpoint transport](checkpoint-transport.md) records root authorship and the actual size-limit reason. The owner rebuilt an actual Git-index-only temporary copy with zero initial raw NPZ, restored all six, strictly loaded all states and fully decoded both movies; see `evidence/v3/tracked-only-verification.json`.
+
+The original producer report and driver completion retain their pre-inspection `pending` fields as raw chronology. Current authorial selection and inspection are recorded separately in `evidence/v3/owner-inspection.json`; independent review remains pending. The nine producer sources still match the render fingerprint. Duplicate segment movies have been pruned after full verification; use a fresh directory for a full rebuild.

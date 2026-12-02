@@ -1,0 +1,69 @@
+{
+  "browser_tested": false,
+  "budget_boundary": {
+    "best_selected": [
+      "d000003",
+      "d000009"
+    ],
+    "global_minimum_claimed": false,
+    "initial_selected": [
+      "d000003",
+      "d000009"
+    ],
+    "max_runs": 100,
+    "neighborhood": "remove-one-whole-intervention-to-clean-v1",
+    "output": "evidence/v3/demo/bounded-reduction",
+    "reason": "unresolved_neighbor",
+    "runs_used": 5,
+    "status": "unknown",
+    "target": {
+      "actual_byte": 8,
+      "expected_byte": 4,
+      "failure_class": "length_shortfall",
+      "first_mismatch": 4,
+      "input_bytes": 12,
+      "predicate": "exact-completed-output-v1",
+      "recovered_bytes": 8,
+      "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+    }
+  },
+  "cli_commands_executed": 34,
+  "edited_reduction": {
+    "best_selected": [
+      "d000001"
+    ],
+    "global_minimum_claimed": false,
+    "initial_selected": [
+      "d000001",
+      "d000004",
+      "d000006",
+      "d000008",
+      "d000009"
+    ],
+    "max_runs": 100,
+    "neighborhood": "remove-one-whole-intervention-to-clean-v1",
+    "output": "evidence/v3/demo/reduced",
+    "reason": null,
+    "runs_used": 7,
+    "status": "one_minimal",
+    "target": {
+      "actual_byte": 0,
+      "expected_byte": 4,
+      "failure_class": "byte_substitution",
+      "first_mismatch": 4,
+      "input_bytes": 12,
+      "predicate": "exact-completed-output-v1",
+      "recovered_bytes": 12,
+      "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+    }
+  },
+  "ok": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "script_sha256": "69faf5a9bb733c6571378f17d0368748dc85bc9b6afbd1dac9facc0d63eca91b",
+  "source_sha256": "695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833",
+  "visual_output": [
+    "original.svg",
+    "reduced.svg"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.1.0",
+  "viewer": "/root/p15",
+  "method": "actual view_image inspection, plus full MP4 decoding and selected-frame extraction",
+  "images": [
+    {
+      "path": "media/apprentice/blender-hero.png",
+      "sha256": "e680ddc628d947266ad179d575c6eb1a19dd5ae80db214a1ff7a409a9cc8cadf",
+      "owner_viewed": true,
+      "observation": "Three-piece merge is visibly continuous; teal key and thin contact seams remain distinct."
+    },
+    {
+      "path": "media/paired-slide/blender-hero.png",
+      "sha256": "8447791527106c5aa376df220031e5057b92c04d4c054e59d48c73b5822a8311",
+      "owner_viewed": true,
+      "observation": "Four-piece seam splits the original A/C merge; full cube and visible contact lines fit the frame."
+    },
+    {
+      "path": "media/changed-key/blender-hero.png",
+      "sha256": "848f84f95d78306a7a3d6aa1ecfb7932a40ed7dba612673b7a1888dcbd99ea1f",
+      "owner_viewed": true,
+      "observation": "Transferred lower voxel changes the bottom band as expected; no cropped solid."
+    },
+    {
+      "path": "evidence/v3/run/custom/media/poster.png",
+      "sha256": "f5dc85e317fd5ba13ec55139d80b749e3779a0e44e6706d219a6805d16af62f5",
+      "owner_viewed": true,
+      "observation": "After actual title-width fix and Blender rerender, full Workshop restart title fits the right column; key B, level 3, 40 mm nominal and .3 mm gap readable."
+    },
+    {
+      "path": "evidence/v3/run/custom/media/assembly-atlas.png",
+      "sha256": "f980790aa2f5e67f4785df1487ac6a22c20a83f29f0c48799ae5fcbe47fe58b2",
+      "owner_viewed": true,
+      "observation": "All six numbered actions and exact return shown; two A+C minus-Z preparations precede B plus-Y extraction."
+    },
+    {
+      "path": "evidence/v3/run/custom/media/piece-catalog.png",
+      "sha256": "b72222acf401c4144658554505f0237a13545b01abb0c83946d5aedad01132cb",
+      "owner_viewed": true,
+      "observation": "Four connected pieces are separate and labeled; 39.70 mm maximum dimensions match .15 mm inset on a 40 mm nominal cube."
+    },
+    {
+      "path": "evidence/v3/run/custom/media/film-contact.png",
+      "sha256": "e7e1e227c8f0a076e9d3722c9625c60d725781a736bed2d5c1ac4320b1beaec9",
+      "owner_viewed": true,
+      "observation": "Six frames actually decoded from MP4 show assembled, pre-release, extracted B, late disassembly, reverse insertion and final return; progress and captions match timeline."
+    }
+  ],
+  "retained_failure": "evidence/v3/visual-failure-poster.png",
+  "fix_log": "evidence/v3/visual-fix-run.txt",
+  "review_scope": "owner visual inspection, not independent approval"
+}

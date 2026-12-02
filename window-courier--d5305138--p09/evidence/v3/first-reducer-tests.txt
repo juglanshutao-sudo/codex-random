@@ -1,0 +1,29 @@
+command: python3 -m unittest discover -s tests -p test_reducer.py -v
+actual_exit: 1
+test_bad_ids_budget_collision_and_external_anchor (test_reducer.ReducerSemanticsTests.test_bad_ids_budget_collision_and_external_anchor) ... ok
+test_certificate_and_saved_bundle_tamper_are_reexecuted (test_reducer.ReducerSemanticsTests.test_certificate_and_saved_bundle_tamper_are_reexecuted) ... ok
+test_edited_initial_selection_may_be_known_non_target (test_reducer.ReducerSemanticsTests.test_edited_initial_selection_may_be_known_non_target) ... ok
+test_export_exact_baseline_and_reduced_wire_replay (test_reducer.ReducerSemanticsTests.test_export_exact_baseline_and_reduced_wire_replay) ... ok
+test_guarded_green_does_not_retarget_data_loss_to_ack (test_reducer.ReducerSemanticsTests.test_guarded_green_does_not_retarget_data_loss_to_ack) ... ok
+test_immutable_input_configuration_and_target_bindings (test_reducer.ReducerSemanticsTests.test_immutable_input_configuration_and_target_bindings) ... ok
+test_passing_and_incomplete_runs_cannot_be_exported_as_failures (test_reducer.ReducerSemanticsTests.test_passing_and_incomplete_runs_cannot_be_exported_as_failures) ... ok
+test_recomputed_hash_cannot_hide_modified_original_wire (test_reducer.ReducerSemanticsTests.test_recomputed_hash_cannot_hide_modified_original_wire) ... ok
+test_same_generic_failure_or_same_class_is_insufficient (test_reducer.ReducerSemanticsTests.test_same_generic_failure_or_same_class_is_insufficient) ... ok
+test_simulation_budget_unknown_prevents_minimality_even_with_equal_bytes (test_reducer.ReducerSemanticsTests.test_simulation_budget_unknown_prevents_minimality_even_with_equal_bytes) ... ok
+test_stale_ack_length_shortfall_is_kept_as_distinct_failure (test_reducer.ReducerSemanticsTests.test_stale_ack_length_shortfall_is_kept_as_distinct_failure) ... FAIL
+test_unknown_certificate_cannot_be_relabeled_minimal (test_reducer.ReducerSemanticsTests.test_unknown_certificate_cannot_be_relabeled_minimal) ... ok
+test_zero_one_two_and_exact_sufficient_search_budgets (test_reducer.ReducerSemanticsTests.test_zero_one_two_and_exact_sufficient_search_budgets) ... ok
+test_complete_separate_process_edit_save_reopen_replay_reduce_verify (test_reducer.WitnessCliTests.test_complete_separate_process_edit_save_reopen_replay_reduce_verify) ... ok
+
+======================================================================
+FAIL: test_stale_ack_length_shortfall_is_kept_as_distinct_failure (test_reducer.ReducerSemanticsTests.test_stale_ack_length_shortfall_is_kept_as_distinct_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/tests/test_reducer.py", line 91, in test_stale_ack_length_shortfall_is_kept_as_distinct_failure
+    self.assertEqual(original.recovered, bytes([0, 1, 2, 3, 8, 9, 10, 11]))
+AssertionError: b'\x00\x01\x02\x03\x08\x05\n\x0b' != b'\x00\x01\x02\x03\x08\t\n\x0b'
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.399s
+
+FAILED (failures=1)

@@ -14,7 +14,7 @@ The actual red run is `python3 -m unittest discover -s tests -p test_checkpoint_
 
 Legacy V1 has no format field and retains numerical version `mac-rk2-bounded-maccormack-1`. It is accepted only with its original exact config keys, original legacy checksum, and freshly validated scheduled gap and boundary invariants. Its arrays are not altered to hide corruption. The returned object uses the new identity; the original legacy identity is exposed in migration metadata and CLI output. Saving creates format 2 in the requested destination. Old source files are not automatically rewritten. Numerical version and checkpoint envelope version are distinct: integrity changes alone do not change the V1 velocity/dye integration.
 
-Current owner status will be updated with green evidence; independent finding remains open until the original reviewer rechecks a fixed source.
+The actual green evidence is recorded below; the independent finding remains open until the original reviewer rechecks the fixed source.
 
 ## Actual owner green evidence
 

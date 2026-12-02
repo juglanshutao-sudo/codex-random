@@ -8,11 +8,11 @@
   "path": "vorticity-triptych--d5305138--p16",
   "owner": "/root/p16",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
-  "run": "python3 -m tidal render --recipe recipes/tidal-seam.json --output outputs/master",
-  "demo": "outputs/master/tidemarks.mp4",
-  "preview": "outputs/master/chapter-contact-sheet.png",
-  "review": "docs/reviews/README.md",
+  "version": "3.0.0",
+  "run": "python3 -m tidal compare-transport --study recipes/transport-study-v3.json --recipe recipes/tidal-seam.json --output outputs/v3",
+  "demo": "outputs/v3/tidemarks-conservative.mp4",
+  "preview": "outputs/v3/conservative-contact-sheet.png",
+  "review": "docs/reviews/creative-v1.md",
   "research": false,
   "demand_evidence": {
     "type": "authorial_art_brief",
@@ -23,11 +23,14 @@
   "references": [
     "https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu",
     "https://github.com/dli/paint",
-    "https://memo.tv/projects/2019/shm/"
+    "https://memo.tv/projects/2019/shm/",
+    "https://data.coaps.fsu.edu/pub/eric/OCP5930/Papers/FCT-JCPv31.pdf",
+    "https://www.cfm.brown.edu/people/sg/SSP1.pdf",
+    "https://www.clawpack.org/pyclaw/evolve/limiters.html"
   ],
   "deliverables": {
     "film": {
-      "path": "outputs/master/tidemarks.mp4",
+      "path": "outputs/v3/tidemarks-conservative.mp4",
       "seconds": 72,
       "width": 1920,
       "height": 1080,
@@ -35,20 +38,33 @@
       "frames": 1728,
       "silent": true
     },
+    "comparison": "outputs/v3/transport-comparison.mp4",
+    "original_v1_film": "outputs/master/tidemarks.mp4",
+    "original_v1_prints": "outputs/master/prints/",
     "prints": [
-      "outputs/master/prints/01-separation.png",
-      "outputs/master/prints/02-exchange.png",
-      "outputs/master/prints/03-afterimage.png"
+      "outputs/v3/prints/01-separation.png",
+      "outputs/v3/prints/02-exchange.png",
+      "outputs/v3/prints/03-afterimage.png"
     ],
-    "contact_sheet": "outputs/master/chapter-contact-sheet.png",
+    "contact_sheet": "outputs/v3/conservative-contact-sheet.png",
+    "matched_prints": "outputs/v3/matched-print-sheet.png",
+    "mass_curve": "outputs/v3/mass-balance.png",
     "recipe": "recipes/tidal-seam.json",
-    "checkpoints": "outputs/master/checkpoints/",
-    "verification": "outputs/master/media-verification.json",
-    "owner_report": "docs/owner-report.md"
+    "study": "recipes/transport-study-v3.json",
+    "checkpoint_parts": "outputs/v3/checkpoints/*.npz.parts.json + *.bin",
+    "checkpoint_cache": "outputs/v3/checkpoints/pair-*.npz; reconstructable, not tracked",
+    "verification": "outputs/v3/verification.json",
+    "owner_report": "docs/owner-report.md",
+    "payload_manifest": "evidence/v3/release-payload.json"
   },
   "limitations": [
-    "Owner inspection and complete decoding are documented; actual video playback and independent aesthetic approval have not occurred.",
-    "4200×2800 print exports use a 320×180 velocity grid and 960×540 dye grid; no native 4K simulation or physical print proof is claimed.",
-    "Bounded MacCormack dye transport is not exactly mass conservative."
-  ]
+    "Owner image inspection and full decoding are documented; no actual video playback, physical print proof or independent final approval is claimed.",
+    "4200x2800 print exports use 320x180 velocity and 960x540 dye; the exported size does not create native 4K simulation detail.",
+    "The controlled V3 pair uses common float64/RT0; V1 dye used float32/bilinear. Shared u/v/p exactly match V1 at all six saved boundaries.",
+    "FCT conserves mass to measured floating-point precision here, but lowers peaks/variation and costs 2.807 times the measured scalar transport wall time in this run.",
+    "The complete V1 edition and independent reviewer materials remain historical bytes."
+  ],
+  "prepare": "python3 tools/checkpoint_parts.py restore",
+  "verify": "python3 -m tidal verify-comparison --output outputs/v3",
+  "review_status": "P16-CR-001 corrected by owner; independent V2/V3 recheck pending"
 }

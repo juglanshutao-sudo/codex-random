@@ -392,7 +392,7 @@ def _verify_row(row, index, nodes, space, problem, policy_cache, checks):
     if space.canonical(mask, state[1]) != state:
         raise CheckpointError('node is not canonical or contains inactive offsets')
     if index == 0:
-        if state != space.start or parent != -1 or action is not None or depth != 0:
+        if state != space.start or type(parent) is not int or parent != -1 or action is not None or depth != 0:
             raise CheckpointError('invalid root node')
         return state
     if type(parent) is not int or not 0 <= parent < index or depth != nodes[parent][4] + 1:
@@ -439,12 +439,12 @@ def restore_payload(body, recipe=None, expected_config=None):
     if not isinstance(problem, dict) or set(problem) != {'max_depth', 'radius', 'max_group'} or not isinstance(limits, dict) or set(limits) != {'max_nodes', 'max_states', 'max_work', 'max_seconds'}:
         raise CheckpointError('invalid problem configuration or resource limits')
     if expected_config is not None:
-        if not isinstance(expected_config, dict) or any(k not in problem or problem[k] != v for k, v in expected_config.items()):
+        if not isinstance(expected_config, dict) or any(k not in problem or type(v) is not int or problem[k] != v for k, v in expected_config.items()):
             raise CheckpointError('checkpoint search configuration mismatch; start a new search')
     # The constructor's geometry/cache work is real load overhead, never added to search counters.
     session = SearchSession(saved_recipe, mode=body.get('mode'), **problem, **limits)
     initial = body.get('initial')
-    if initial != session.initial:
+    if not isinstance(initial, dict) or set(initial) != set(session.initial) or any(type(v) is not int for v in initial.values()) or initial != session.initial:
         raise CheckpointError('initial mobility metadata mismatch')
     rows = body.get('tasks')
     if not isinstance(rows, list) or len(rows) != len(session.tasks):
@@ -472,7 +472,7 @@ def restore_payload(body, recipe=None, expected_config=None):
         if work['admissions'] != len(nodes) - 1 or work['expanded'] > limits['max_nodes'] or work['units'] != work['expanded'] + work['candidate_queries'] + work['admissions'] or work['candidate_queries'] != work['ray_queries'] + work['group_queries']:
             raise CheckpointError('inconsistent accumulated search work')
         expanded = saved.get('expanded_ids')
-        if expanded != list(range(work['expanded'])) or len(expanded) > len(nodes):
+        if not isinstance(expanded, list) or any(type(v) is not int for v in expanded) or expanded != list(range(work['expanded'])) or len(expanded) > len(nodes):
             raise CheckpointError('invalid expansion order')
         status = saved.get('status'); found = saved.get('found')
         if status not in ('running', 'solved', 'exhausted'):
@@ -486,7 +486,7 @@ def restore_payload(body, recipe=None, expected_config=None):
             raise CheckpointError('unmarked terminal node')
         queue = saved.get('queue')
         expected_queue = [i for i in range(len(nodes)) if i >= work['expanded'] and i != found]
-        if queue != expected_queue:
+        if not isinstance(queue, list) or any(type(v) is not int for v in queue) or queue != expected_queue:
             raise CheckpointError('frontier missing, duplicated or out of FIFO order')
         current = saved.get('current')
         if current is not None:
@@ -498,7 +498,9 @@ def restore_payload(body, recipe=None, expected_config=None):
             if node not in policy_cache:
                 policy_cache[node] = _policy(session.space, state); checks['policy_states_validated'] += 1
             required, strict, accepted = policy_cache[node]
-            if not accepted or current['required'] != required or type(current['strict']) is not bool or current['strict'] != strict or current['candidates'] != _schedule(session.space, state, problem['max_group'], required, strict):
+            candidates = current['candidates']
+            integer_schedule = isinstance(candidates, list) and all(isinstance(c, list) and len(c) == 3 and all(type(v) is int for v in c) for c in candidates)
+            if not accepted or current['required'] is not None and type(current['required']) is not int or current['required'] != required or type(current['strict']) is not bool or current['strict'] != strict or not integer_schedule or candidates != _schedule(session.space, state, problem['max_group'], required, strict):
                 raise CheckpointError('active expansion policy/candidate schedule mismatch')
             _integer(current['cursor'], 'candidate cursor')
             if current['cursor'] > len(current['candidates']) or current['cursor'] > work['candidate_queries']:

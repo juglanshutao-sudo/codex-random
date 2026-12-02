@@ -1,6 +1,6 @@
 # 配方、轨迹与制造数据约定
 
-版本：Interlock Forge 1.0.1。模型 schema 1 与软件版本分别管理；当前不承诺跨未来搜索器版本恢复未完成前沿。
+版本：Interlock Forge 1.1.0。模型 schema 1 与软件版本分别管理。1.1.0 支持同内容/版本/问题配置的前沿恢复，格式版本与范围见 [checkpoint-format.md](checkpoint-format.md)；不承诺跨未来搜索器版本迁移。
 
 ## 配方
 
@@ -20,7 +20,7 @@ JSON 写入使用同目录临时文件、flush/fsync 与原子替换；验证失
 
 单位预移动边可移动任何允许大小的非空真子集；方向为 ±X/±Y/±Z，每次距离 1。单件抽出边检查该方向无限射线上是否有整格碰撞，随后选择越过其余件包围盒分离平面的有限距离，计为一次抽出。最后一件仍给出 +2 的可逆离场动作，保证统一的完整轨迹约定。
 
-默认边界：展开 50000 节点、发现 100000 状态、40 层、相对坐标半径 6、每次搜索 30 秒、群组最多 n−1 件。有限界内未获得证书总是 `unknown`；理由可能为 `node_budget/state_budget/time_budget/frontier_exhausted`，剪枝计数单列。`frontier_exhausted` 不等同于现实运动空间中的无解。状态硬上限在加入 parents/queue 之前检查。
+默认边界：每任务开始展开 50000 节点、发现 100000 状态、40 层、相对坐标半径 6、会话累计 30 秒/5000000 原子工作、群组最多 n−1 件。完整与首抽 BFS 顺序执行；未完成所需分析总是 `unknown`。理由包括 `node_budget/state_budget/work_budget/time_budget/manual_pause/interrupt_pause/frontier_exhausted`，剪枝计数单列。资源耗尽/暂停可以保存续跑；固定图确已耗尽时完成但仍为 unknown，不等同于现实运动空间中的无解。状态硬上限在加入 visited/queue 之前检查，已查询的 pending 子节点会保留。
 
 完整解的 `metrics.level_profile` 来自这条总动作最短路径；首抽最短值来自另一次 BFS。只有首抽搜索在解之前没有遇到深度/半径剪枝时，才标 `minimum_proven`。该结论仍限定在声明的动作类型、群组大小与目标下。`targets_met` 表达原搜索器分析结果，独立轨迹验证证明合法可逆路径；最短性另以独立 occupancy oracle 对发布设计复验。
 

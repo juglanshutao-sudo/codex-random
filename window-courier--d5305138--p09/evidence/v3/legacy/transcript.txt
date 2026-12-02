@@ -1,0 +1,75 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/payload.bin -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed --faults examples/mixed-faults.json --seq-bits 2 --window 2 --chunk-size 16 --seed 7 --json
+{"oracle": {"bytes_equal": true, "delivery_event_count": 33, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 513, "recovered_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "source_bytes": 513, "source_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "trace_bytes_equal": true}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed", "stats": {"ack_transmissions": 36, "completion_tick": 189, "data_transmissions": 36, "delivered_frames": 33, "duplicate_copies": 3, "duplicate_data": 2, "expired_copies": 1, "fin_transmissions": 1, "goodput_bytes_per_tick": 2.7142857142857144, "ignored_acks": 2, "input_bytes": 513, "invalid_packets": 1, "last_tick": 204, "log_events": 446, "losses": 2, "max_receiver_buffer": 2, "out_of_order": 10, "peak_event_queue": 13, "processed_events": 111, "protocol_complete": true, "quiescence_tick": 189, "receiver_complete_tick": 184, "recovered_bytes": 513, "rejected_data": 0, "retransmissions": 3, "sequence_wraps": 8, "termination": "drained", "timeouts": 3, "wire_bytes_sent": 1729}}
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed --source examples/payload.bin --json
+{"bytes_equal": true, "delivery_event_count": 33, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 513, "recovered_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "source_bytes": 513, "source_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "trace_bytes_equal": true}
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier replay /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/replayed --json
+{"oracle": {"bytes_equal": true, "delivery_event_count": 33, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 513, "recovered_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "source_bytes": 513, "source_sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9", "trace_bytes_equal": true}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/replayed", "replay_identical": true, "stats": {"ack_transmissions": 36, "completion_tick": 189, "data_transmissions": 36, "delivered_frames": 33, "duplicate_copies": 3, "duplicate_data": 2, "expired_copies": 1, "fin_transmissions": 1, "goodput_bytes_per_tick": 2.7142857142857144, "ignored_acks": 2, "input_bytes": 513, "invalid_packets": 1, "last_tick": 204, "log_events": 446, "losses": 2, "max_receiver_buffer": 2, "out_of_order": 10, "peak_event_queue": 13, "processed_events": 111, "protocol_complete": true, "quiescence_tick": 189, "receiver_complete_tick": 184, "recovered_bytes": 513, "rejected_data": 0, "retransmissions": 3, "sequence_wraps": 8, "termination": "drained", "timeouts": 3, "wire_bytes_sent": 1729}}
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier inspect /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed --event timeout --limit 10
+   TICK     ID  EVENT                 WIRE / DETAILS
+     25     22  timeout               DATA e0:s0
+     59     60  timeout               DATA e0:s2
+     91     86  timeout               DATA e1:s0
+Displayed 3 of 446 events; full ledger: /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed/events.jsonl
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier render /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/mixed -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/timeline.svg --limit 12
+Wrote observed-event SVG: /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/timeline.svg
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-negative --identity seq-only --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 50 --faults examples/wrap-alias.json --json
+{"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-negative", "stats": {"ack_transmissions": 14, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 1, "duplicate_data": 1, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 62, "log_events": 168, "losses": 0, "max_receiver_buffer": 1, "out_of_order": 0, "peak_event_queue": 16, "processed_events": 41, "protocol_complete": true, "quiescence_tick": 20, "receiver_complete_tick": 13, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 444}}
+
+
+exit=3 expected=3
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-negative --source examples/alias.bin --json
+{"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}
+
+
+exit=3 expected=3
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier replay /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-negative -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-replayed --json
+{"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-replayed", "replay_identical": true, "stats": {"ack_transmissions": 14, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 1, "duplicate_data": 1, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 62, "log_events": 168, "losses": 0, "max_receiver_buffer": 1, "out_of_order": 0, "peak_event_queue": 16, "processed_events": 41, "protocol_complete": true, "quiescence_tick": 20, "receiver_complete_tick": 13, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 444}}
+
+
+exit=3 expected=3
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-protected --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 50 --faults examples/wrap-alias.json --json
+{"oracle": {"bytes_equal": true, "delivery_event_count": 12, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 12, "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": true}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/alias-protected", "stats": {"ack_transmissions": 13, "completion_tick": 28, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 1, "duplicate_data": 0, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.42857142857142855, "ignored_acks": 0, "input_bytes": 12, "invalid_packets": 0, "last_tick": 76, "log_events": 164, "losses": 0, "max_receiver_buffer": 2, "out_of_order": 1, "peak_event_queue": 15, "processed_events": 40, "protocol_complete": true, "quiescence_tick": 28, "receiver_complete_tick": 27, "recovered_bytes": 12, "rejected_data": 1, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 428}}
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-negative --identity seq-only --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 30 --max-time 500 --faults examples/ack-alias.json --json
+{"oracle": {"bytes_equal": false, "delivery_event_count": 8, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-negative", "stats": {"ack_transmissions": 12, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 8, "duplicate_copies": 1, "duplicate_data": 3, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 0, "input_bytes": 12, "invalid_packets": 0, "last_tick": 42, "log_events": 150, "losses": 1, "max_receiver_buffer": 2, "out_of_order": 1, "peak_event_queue": 15, "processed_events": 38, "protocol_complete": true, "quiescence_tick": 14, "receiver_complete_tick": 13, "recovered_bytes": 8, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 2, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 412}}
+
+
+exit=3 expected=3
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-protected --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 30 --max-time 500 --faults examples/ack-alias.json --json
+{"oracle": {"bytes_equal": true, "delivery_event_count": 12, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 12, "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": true}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-protected", "stats": {"ack_transmissions": 13, "completion_tick": 44, "data_transmissions": 13, "delivered_frames": 12, "duplicate_copies": 1, "duplicate_data": 0, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.2727272727272727, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 72, "log_events": 168, "losses": 1, "max_receiver_buffer": 2, "out_of_order": 1, "peak_event_queue": 10, "processed_events": 41, "protocol_complete": true, "quiescence_tick": 44, "receiver_complete_tick": 43, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 1, "sequence_wraps": 3, "termination": "drained", "timeouts": 1, "wire_bytes_sent": 445}}
+
+
+exit=0 expected=0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier replay /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-negative -o /workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-replayed --json
+{"oracle": {"bytes_equal": false, "delivery_event_count": 8, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/legacy/ack-replayed", "replay_identical": true, "stats": {"ack_transmissions": 12, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 8, "duplicate_copies": 1, "duplicate_data": 3, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 0, "input_bytes": 12, "invalid_packets": 0, "last_tick": 42, "log_events": 150, "losses": 1, "max_receiver_buffer": 2, "out_of_order": 1, "peak_event_queue": 15, "processed_events": 38, "protocol_complete": true, "quiescence_tick": 14, "receiver_complete_tick": 13, "recovered_bytes": 8, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 2, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 412}}
+
+
+exit=3 expected=3

@@ -1,4 +1,4 @@
-"""Bind the actual current source, recipes, evidence and deliverables by SHA-256."""
+"""Historical V1 manifest generator; V3 uses current_manifest.py instead."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,6 +8,8 @@ from interlock_forge import __version__
 from interlock_forge.model import load_recipe,write_json
 
 def main():
+    if __version__!='1.0.1' or (ROOT/'evidence/source-manifest.json').exists():
+        raise SystemExit('V1 source-manifest.json is a historical freeze and will not be overwritten. Use: python3 scripts/current_manifest.py create')
     source=[ROOT/name for name in ('README.md','LICENSE','pyproject.toml','project.json','.gitignore')]
     for folder,suffixes in (('interlock_forge',{'.py','.json'}),('tests',{'.py'}),('scripts',{'.py','.cpp'}),('docs',{'.md'})):
         source.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in suffixes)

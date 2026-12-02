@@ -4,26 +4,65 @@
   "slot": "P09",
   "title": "Window Courier · 有序信使",
   "category": "G",
-  "core_mechanism": "有限seq与显式有限epoch的Selective Repeat实际字节传输，故障注入、精确wire决策重放、独立端到端oracle及陈旧DATA/ACK跨回绕反例",
+  "core_mechanism": "有限 epoch/seq Selective Repeat 实际字节传输、精确 wire 重播和独立 oracle；绑定输入/配置/精确错误的可重开故障见证缩减，明确 unknown 与单删除邻域 1-minimal",
   "path": "window-courier--d5305138--p09",
   "owner": "/root/p09",
   "status": "implemented_pending_review",
-  "version": "1.0.1",
-  "freeze_label": "recovered-v1-1.0.1",
+  "version": "1.1.0",
+  "freeze_label": "v3-1.1.0",
   "run": "python3 -m window_courier simulate examples/payload.bin --output out/demo --faults examples/mixed-faults.json --seq-bits 2 --window 2 --chunk-size 16 --seed 7",
-  "demo": "evidence/recovery/demo/preview.png",
+  "demo": "evidence/v3/workflow/reduction-preview.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
-    {"url": "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/problem.php?c=3&q=11&s=4", "observed": "作者练习直接讨论SR乱序缓存和重复确认", "inference": "实际字节与可反驳故障见证有教学价值；没有虚构访谈或采用率"},
-    {"url": "https://www2.nsnam.org/docs/release/3.44/models/html/tcp.html", "observed": "官方模型分别验证丢包、RTO、字节和关闭", "inference": "可重放和独立核验符合明确协议调试流程"}
+    {
+      "url": "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/problem.php?c=3&q=11&s=4",
+      "observed": "作者练习直接讨论SR乱序缓存和重复确认",
+      "inference": "实际字节与可反驳故障见证有教学价值；没有虚构访谈或采用率"
+    },
+    {
+      "url": "https://www2.nsnam.org/docs/release/3.44/models/html/tcp.html",
+      "observed": "官方模型分别验证丢包、RTO、字节和关闭",
+      "inference": "可重放和独立核验符合明确协议调试流程"
+    },
+    {
+      "url": "https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf",
+      "observed": "原作者论文明确讨论缩减失败输入、三态判定和局部最小性；本项目实际旧 DATA/ACK 反例可供复查",
+      "inference": "固定实验和错误身份的可执行缩减流程帮助定位无关网络干预；不声称用户采用率或新的缩减算法"
+    }
   ],
   "references": [
     "https://www.rfc-editor.org/rfc/rfc2018",
     "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/problem.php?c=3&q=11&s=4",
     "https://www2.nsnam.org/docs/release/3.44/models/html/tcp.html",
-    "https://www.rfc-editor.org/rfc/rfc1982.txt"
+    "https://www.rfc-editor.org/rfc/rfc1982.txt",
+    "https://www.st.cs.uni-saarland.de/publications/files/zeller-tse-2002.pdf"
   ],
-  "keywords": ["selective-repeat", "finite-sequence", "epoch", "ARQ", "replay", "independent-oracle", "protocol-simulation"],
-  "verification": {"environment": "replaced environment, freshly executed", "unittest_passed": 21, "matrix_passed": 288, "matrix_total": 288, "cli_demo_commands": 12, "independent_review": "pending", "browser_tested": false}
+  "keywords": [
+    "selective-repeat",
+    "finite-sequence",
+    "epoch",
+    "ARQ",
+    "replay",
+    "independent-oracle",
+    "protocol-simulation",
+    "fault-witness-reduction",
+    "one-minimal",
+    "bounded-verification"
+  ],
+  "verification": {
+    "environment": "2026-12-02 current runtime; all listed V3 evidence actually executed",
+    "unittest_passed": 35,
+    "legacy_matrix_passed": 288,
+    "legacy_matrix_total": 288,
+    "independent_small_model_subsets": 132,
+    "independent_small_model_cli_commands": 147,
+    "witness_workflow_cli_commands": 34,
+    "legacy_demo_cli_commands": 12,
+    "installed_workflow_subprocesses": 11,
+    "independent_review": "pending fresh final review; historical V1 pass/raw evidence lost",
+    "browser_tested": false,
+    "owner_source_sha256": "cc39fae274e6cab41c45a6b9ce800e3bb35792800cbc61a3f6c383235a8fe4fa",
+    "owner_source_files": 43
+  }
 }

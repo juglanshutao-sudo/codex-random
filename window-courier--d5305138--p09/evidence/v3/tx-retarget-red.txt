@@ -1,0 +1,16 @@
+command: python3 experiments/v3_tx_retarget.py
+expected_exit: 1
+actual_exit: 1
+
+STDOUT
+original tx=4 kind=DATA wire=574301010000000000010001621027f005
+edited   tx=4 kind=ACK wire=574301030000000000010000ab1137ce
+
+STDERR
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/experiments/v3_tx_retarget.py", line 25, in <module>
+    experiment()
+  File "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/experiments/v3_tx_retarget.py", line 21, in experiment
+    assert before["wire_hex"] == after["wire_hex"], "same tx number no longer identifies the same packet"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: same tx number no longer identifies the same packet

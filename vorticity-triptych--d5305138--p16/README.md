@@ -2,102 +2,121 @@
 
 A silent 72-second computational film and a three-print edition. Two mineral colours learn to share a current: **separation → exchange → afterimage**.
 
-**V1 complete and media-verified; independent review pending.** This is a category A artwork, not a scientific novelty claim. All fluid state and original artwork are generated locally from the included score. The project does not require a browser, network service, account or API key.
+**V3 is implemented, fully rendered and owner-verified; independent recheck is pending.** The original V1 edition remains intact. V2 repairs the independently observed checkpoint-aperture defect. V3 adds genuine conservative pigment transport, a complete matched film and an independent mass ledger. This is an original artwork and a transparent material comparison, without a numerical novelty claim.
 
 ## Experience the work
 
-- [Full film — 72 s, 1920×1080, 24 fps, silent](outputs/master/tidemarks.mp4)
-- [Cross-chapter contact sheet](outputs/master/chapter-contact-sheet.png)
-- [Three-print edition preview](outputs/master/print-triptych-preview.png)
-- [Print I · Separation](outputs/master/prints/01-separation.png)
-- [Print II · Exchange](outputs/master/prints/02-exchange.png)
-- [Print III · Afterimage](outputs/master/prints/03-afterimage.png)
+| Edition | Film | Images |
+| --- | --- | --- |
+| Preferred V3 material | [Conservative film, 72 seconds](outputs/v3/tidemarks-conservative.mp4) | [Three prints](outputs/v3/conservative-print-preview.png) · [Encoded contact sheet](outputs/v3/conservative-contact-sheet.png) |
+| Same-flow comparison | [MacCormack / FCT, 72 seconds](outputs/v3/transport-comparison.mp4) | [Matched 20/42/63-second plates](outputs/v3/matched-print-sheet.png) · [Mass curve](outputs/v3/mass-balance.png) |
+| Original V1, preserved | [Original film, 72 seconds](outputs/master/tidemarks.mp4) | [Original prints](outputs/master/print-triptych-preview.png) · [Original contact sheet](outputs/master/chapter-contact-sheet.png) |
 
-Each print is 4200×2800 pixels with 300 dpi metadata (35.56×23.71 cm at that nominal density). The artwork plate is exported at 3840×2160 pixels within a quiet paper margin. The numerical dye grid is 960×540 and the velocity grid 320×180: a large export is not a claim of native 4K simulation detail or a physically inspected print proof.
+The new print files are [I · Separation](outputs/v3/prints/01-separation.png), [II · Exchange](outputs/v3/prints/02-exchange.png), and [III · Afterimage](outputs/v3/prints/03-afterimage.png). Each is 4200×2800 pixels with nominal 300 dpi metadata, including a 3840×2160 artwork plate within paper margins. The numerical grids are 320×180 for velocity and 960×540 for dye. Export size does not imply native 4K simulation detail or a physical print proof.
 
-The first movement places blue-green and iron-ochre on opposite sides of an impermeable vertical gate. Eight opening events start at 24 seconds. Continued rotation makes the colours exchange position and fold into one band. Dye injection ends at 43 seconds, external forcing at 45; the final movement carries only their shared momentum and pigment.
+The gate initially separates blue-green and iron-ochre. Eight opening events begin at 24 seconds. Continued rotation brings the colours into a shared band and exchanges their positions. Dye injection ends at 43 seconds, external forcing at 45; the final movement carries their remaining momentum and pigment. The V3 owner prefers its calmer late contour while accepting softer internal lines. The [results and actual image observations](docs/transport-v3-results.md) preserve that tradeoff.
 
-## Run from a clean checkout
+## First run from a clean checkout
 
-Requires Python 3.11+ (tested on 3.12.16), NumPy, SciPy, Pillow, and FFmpeg/ffprobe with `libx264`. Noto Serif CJK is required for the Chinese captions; DejaVu Sans is used for secondary labels. Install these fonts for matching typography. Latin fallback is available, but it is not a guarantee of CJK glyph coverage.
+Requires Python 3.11+ (tested with 3.12.16), NumPy, SciPy, Pillow, Matplotlib, and FFmpeg/ffprobe with `libx264`. Install Noto Serif CJK and DejaVu Sans for the recorded captions. A fallback font is available but does not promise Chinese glyph coverage. No browser, online service, API key or account is needed.
 
 ```bash
 cd vorticity-triptych--d5305138--p16
 python3 -m pip install -r requirements.txt
+python3 tools/checkpoint_parts.py restore
+python3 -m tidal verify-comparison --output outputs/v3
 python3 -m unittest discover -s tests -v
-python3 -m tidal probe
-python3 -m tidal render --recipe recipes/tidal-seam.json --output outputs/master
-python3 -m tidal verify-media --output outputs/master
+python3 tools/release_manifest.py verify
 ```
 
-Rendering now closes six independently decodable 12-second segments and atomically saves a state at each boundary. Repeating the same render command reuses checksum-matching segments. In runtimes with execution limits, use `--segment-budget 2` and repeat until the command reports all 1728 frames; this budgets computation without shortening the final movie. An exact existing boundary state can be supplied through `--recover-state PATH`. A completed movie with a matching checksum is reused; for an independent full rebuild select a new output directory such as `outputs/scratch/rebuild`. See [the recovery record](docs/render-recovery.md). After successful full-media verification, duplicate segment MP4 files were removed from this edition; their original reports, traces and all six numerical checkpoints remain. The final movie is unchanged. A rebuild into a new directory regenerates the segments.
+**The restore command is required before using the delivered V3 checkpoints.** The repository stores all six exact NPZ byte streams as 18 lossless parts and six manifests. Raw `pair-*.npz` files are reconstructable local caches. This avoids the observed 16 MiB upload request limit without recompressing or changing an array. Restore verifies every part and whole-file hash and refuses conflicting existing files. See [checkpoint transport](docs/checkpoint-transport.md).
 
-For a lighter **complete 72-second** render, add `--preview`. It uses a 128×72 velocity field, 256×144 dye and 960×540 video. It retains the score and duration; numerical resolution changes the detailed trajectories, so it is an explicit preview rather than a byte-identical master.
+The verification command counts and fully decodes both complete movies, checks prints and 3456 ledger rows, and regenerates encoded-frame previews. It does not replay the film in a player. The owner also [tested a temporary copy reconstructed solely from actual Git-index blobs](evidence/v3/tracked-only-verification.json): it began with zero raw pair NPZ files, restored all six, strictly loaded their states and ran the complete media check.
+
+## Rebuild the entire comparison
+
+```bash
+python3 -m tidal compare-transport \
+  --study recipes/transport-study-v3.json \
+  --recipe recipes/tidal-seam.json \
+  --output outputs/scratch/rebuild-v3 \
+  --segment-budget 1
+```
+
+Repeat the identical command until all **1728 frames** finish. A budget closes one genuine 12-second segment of each movie and returns `render_pending`; it does not create a shortened final work. Each closed segment has a checksum-bound pair checkpoint and completion record. On runtimes with short execution sessions, keep the active foreground session and its session ID. The recorded [driver handoff and recovery history](docs/v3-render-handoff.md) explains the actual environment behavior.
+
+Without `--segment-budget`, the command runs the complete trajectory. A matching finished output is reused after movie hash checks. The delivered edition prunes duplicate segment MP4 files after verifying the two final movies; all segment JSON/CSV/logs and full state bytes remain. Rebuild in a **fresh output directory** to regenerate segments. Do not overwrite historical `outputs/master` with the current implementation.
+
+For a lighter complete original-style preview, preserving the 72-second score at reduced resolution:
 
 ```bash
 python3 -m tidal render --preview --output outputs/scratch/preview
-python3 -m tidal directions --output outputs/directions
-python3 -m tidal make-score --seed 1139 --output recipes/tidal-seam.json
+python3 -m tidal transport-probe --output outputs/scratch/analytic-translation
 ```
 
-`python3 -m tidal --help` lists all commands. Invalid recipe schemas, negative resume lengths, missing inputs and incompatible checkpoints fail visibly with a nonzero status.
+## Save, reopen and edit
 
-## Edit the composition
+The pair checkpoint contains shared horizontal/vertical velocity and pressure, both full dye arrays, exact score/study, frame, gate state, cumulative source/sink ledger, work counters, timings and the chained flow identity. It is a complete state, not a seed-only restart.
 
-The JSON score is the complete authorial input: seed, chapter intervals, emitter positions/orbits/rates, force envelopes, gate apertures and material parameters. An emitter deposits one of two passive concentrations. A force adds acceleration to the current velocity; it never specifies a desired image or replaces the evolved velocity field. Changing a force or aperture genuinely changes the fluid evolution.
+```bash
+python3 tools/checkpoint_parts.py restore
+python3 -m tidal resume-pair \
+  --checkpoint outputs/v3/checkpoints/pair-0576.npz \
+  --frames 24 \
+  --output outputs/scratch/resumed-pair-0600.npz
+```
 
-The seed controls the reproducible phase offset and fixed paper texture. The default score is an original authored composition, not a randomly selected “good seed.” [Four spatial studies](outputs/directions/four-directions.png) and a [timing comparison](evidence/timing-study/comparison.png) document the actual selection. Their images are rendered numerical studies, not browser screenshots.
-
-## Resume a real state
-
-Chapter checkpoints contain full horizontal and vertical velocity, pressure, both dye fields, frame index, aperture state, numerical version, recipe/configuration, and checksums. They are not screenshots or seed-only restart markers.
+For the preserved original scalar method:
 
 ```bash
 python3 -m tidal resume \
   --checkpoint outputs/master/checkpoints/frame-0576.npz \
   --frames 24 \
-  --output outputs/scratch/resumed-0600.npz
+  --output outputs/scratch/resumed-original-0600.npz
 ```
 
-The output prints the resulting state hash. Tests compare uninterrupted and resumed state arrays, including a checkpoint just before the gate changes from two disconnected fluid components into one. Replay is measured byte-for-byte in the recorded environment. Different numerical-library versions or processor implementations are not promised to yield identical floating-point bytes.
+Frame N is the state after N steps: its active gate event is determined at step N−1. New format `tidal-checkpoint-2` binds geometry, score, numerical configuration and all array bytes. Legitimate old V1 and V2 envelopes migrate explicitly; a damaged aperture is rejected rather than corrected silently. [V2 evidence](docs/checkpoint-v2.md) includes a real full-resolution 576→864 replay equal to the original arrays.
 
-A checkpoint at frame N represents the state after N steps; its caption time is N/24 seconds. The film contains 1728 such end-of-step states. The first displayed state is 1/24 second and the last is 72 seconds; encoded duration is exactly 72 seconds.
+Copy `recipes/transport-study-v3.json`, edit `nx`, `ny`, `dye_scale` or `transport_cfl`, and select a new output directory. Both methods receive the same resolution and time settings. To change emitters, force envelopes, material parameters or gate timing, copy the scene recipe and update the copied study's `score_sha256` with `tidal.score.score_hash`. The score mismatch check prevents an edited composition from being mislabeled the frozen experiment. [Implementation and parameter instructions](docs/transport-v3-implementation.md) include the public commands; a real edited-study CLI run is recorded in [evidence](evidence/v3/edited-study-cli-result.json).
 
-## What is actually simulated
+Physical array replay is byte-exact in the recorded numerical environment. Measured wall-clock timings vary, so the complete pair envelope includes timing observations separately from `physical_sha256`. Different numerical-library versions or processors are not promised identical floating-point bytes.
 
-The solver stores velocity on a MAC staggered grid, pressure at cell centres, and passive dye on a finer grid. Each substep:
+## What is simulated and what changed
 
-1. Backtraces the velocity through itself with RK2 semi-Lagrangian advection.
-2. Applies explicit viscosity and scheduled external forces with drag.
-3. Zeros closed faces, solves the component-wise gauged pressure Poisson system, and subtracts the matching pressure gradient.
-4. Transports dye with a bounded MacCormack correction, adds scheduled pigment and applies declared scalar decay.
+The MAC solver evolves velocity through itself with RK2 semi-Lagrangian advection, explicit viscosity, external forces and drag. It zeroes solid faces, solves a component-wise gauged pressure Poisson system and subtracts the matching gradient. Box walls and the gate have zero normal flux; tangential slip is allowed. Opening the abstract gate adds empty fluid cells without a rigid-body displacement model.
 
-Impermeable box walls and obstacles have zero normal flux. Tangential slip is allowed. The gate changes its grid mask at declared frames; newly exposed cells start empty. This is an abstract opening, without rigid-body motion or displaced-fluid momentum. The model has no free surface, 3D volume, chemical pigment transport or calibrated real-world viscosity. Semi-Lagrangian dye transport is not exactly mass conservative.
+V3 advances this flow once and supplies the same face arrays, fine-grid reconstruction, source arrays and model timesteps to two scalar methods:
 
-The render maps the two concentrations to optical absorption on warm paper. Fixed grain and gradient-derived edge/relief effects are artistic display operations. They do not feed back into the solver and do not stand in for simulated velocity.
+- **Control:** existing bounded MacCormack backtrace/correction.
+- **Treatment:** finite-volume shared face fluxes, MC-limited reconstruction, multidimensional gain/loss flux correction and SSP RK2. Extra scalar substeps enforce the outgoing-sum CFL limit of 0.8. There is no mass renormalization or transport clipping.
 
-## Evidence and status
+Both V3 dyes are float64 and use the same normal-linear, tangential-constant RT0 reconstruction. Original V1 dye used float32 and bilinear tangential interpolation. The V3 control is therefore an algorithm comparison with common precision/interpolation, not byte-identical V1 dye. Shared u/v/p do match original V1 at all six saved boundaries.
 
-Measured master: 72.000000 s, 1920×1080, 24 fps, 1728 decoded frames, 7,760,914 bytes, and no audio stream. FFmpeg decoded every frame with `-xerror`, exit 0 and empty error output. Seven semantic tests pass. Master projected divergence L∞ peaks at 1.318117490156645e-11; closed-face normal velocity remains zero in every recorded frame. See the raw reports below for the scope and commands.
+Sources and prescribed decay are applied once per shared flow substep. Source saturation and geometry removal have separate sink accounts; both are zero in the frozen primary run. Expected mass is advanced from the initial zero state and declared source/sink recurrence, never reset to measured mass. RT0 tangential discontinuities, finite scalar resolution and limiter diffusion remain visible limitations. Optical absorption, fixed paper grain and relief are display operations, not replacement fluid dynamics.
 
-- [Frozen design and V0 protocol](docs/design.md)
-- [Seven semantic tests and actual output](evidence/v0-core-tests.txt)
-- [Full-duration V0 numerical probe](evidence/v0-probe.json)
-- [Master simulation trace, one row per frame](outputs/master/simulation.csv)
-- [Master render report](outputs/master/render-report.json)
-- [ffprobe and complete decode evidence](outputs/master/media-verification.json)
-- [Primary-source reading record](docs/sources.md)
-- [Visual and timing decisions](docs/visual-decisions.md)
-- [Iteration history](docs/iterations.md)
-- [Independent review status](docs/reviews/README.md)
-- [Owner report and actual visual inspection](docs/owner-report.md)
-- [Delivery manifest and SHA-256 hashes](evidence/artifact-manifest.json)
-- [Retained and excluded artifacts](evidence/artifact-retention.json)
+## Measured outcome
 
-Numerical checks establish their stated properties only. A full decode establishes that all encoded frames are decodable, not that an observer played the film or approved its art. The owner inspects actual extracted frames and print files; independent artistic review remains a separate gate.
+| Complete 72-second comparison | MacCormack control | Conservative FCT |
+| --- | ---: | ---: |
+| Maximum absolute total mass residual / cumulative deposited mass | 0.0451426（4.5143%） | 5.0242×10⁻¹⁵ |
+| Final signed mass residual | +0.0072465355 | −3.1225×10⁻¹⁶ |
+| Final measured scalar mass | 0.0809018562 | 0.0736553207 |
+| Transport wall time, this run | 600.09 s | 1684.59 s |
+| Scalar subcycles | 2021 | 5300 |
 
-## References and authorship
+Both received total deposited mass 0.1680064396; the expected final mass after prescribed decay was 0.0736553207. The 4.5143% denominator is **cumulative deposited mass**, not final remaining mass. This control accumulated a net numerical addition. FCT cost 2.807× the measured scalar transport wall time and lowered several peak/variation measures. Conservation does not establish greater sharpness or universal visual superiority. [Full results](docs/transport-v3-results.md), [raw ledger](outputs/v3/mass-ledger.csv), [render report](outputs/v3/comparison-report.json), and [verification](outputs/v3/verification.json) expose the details.
 
-[Mark J. Harris, GPU Gems 38](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu) informed the fluid pipeline; [David Li, Fluid Paint](https://github.com/dli/paint) informed the continuity of local pigment gestures; [Memo Akten, Simple Harmonic Motion](https://memo.tv/projects/2019/shm/) informed the development of repeated motifs over time. The linked [reading record](docs/sources.md) distinguishes text/source reading from unperformed interactive visits or video playback. No external image, music, video or solver source is bundled.
+Both final movies are 1920×1080, 24 fps, 72.000000 seconds, 1728 decoded frames and silent. Each full decode exited 0 with no error output. Seventeen semantic tests pass in the [final run](evidence/v3/all-tests-final.txt). At the once-per-second fine-grid probes, the observed divergence maximum is 1.13443×10⁻¹¹; outgoing-sum scalar CFL reaches 0.79982795. The ledger separately records projected coarse-grid divergence every displayed frame. Numerical checks establish those properties; encoded-frame inspection establishes only the viewed images. Real-time viewing and independent aesthetic judgment remain separate.
 
-Original solver implementation, score, artwork and documentation: this project, 2026. Third-party dependencies retain their own licenses: NumPy and SciPy (BSD), Pillow (HPND-style), FFmpeg (build-dependent LGPL/GPL), and installed fonts (their respective licenses).
+## Evidence, authorship and review
+
+- [Frozen original design](docs/design.md), [four different visual directions](outputs/directions/four-directions.png), [actual timing selection](docs/visual-decisions.md).
+- [Frozen V3 protocol and primary numerical reading](docs/transport-v3-protocol.md), [protocol freeze record](evidence/v3/protocol-freeze.json).
+- [V2 real red/green and migration](docs/checkpoint-v2.md), [paired CLI replay](evidence/v3/public-pair-replay.json), [final history/source invariants](evidence/v3/final-invariants.json).
+- [Actual owner image inspection](evidence/v3/owner-inspection.json), [owner report](docs/owner-report.md), [iteration history](docs/iterations.md).
+- [Original independent review](docs/reviews/creative-v1.md): **P16-CR-001 remains corrected by owner / pending independent recheck.** The owner has not edited or closed the finding.
+- [Stable V3 payload manifest](evidence/v3/release-payload.json), [scope](docs/manifest-scope.md), [retention record](evidence/v3/artifact-retention.json). The old `evidence/artifact-manifest.json` is explicitly a historical V1 snapshot. Mutable bookkeeping and reviewer documents are excluded from the V3 payload; the publisher's final Git tree binds the complete repository version.
+
+Original references actually read: [Mark J. Harris, GPU Gems 38](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu), [David Li, Fluid Paint source](https://github.com/dli/paint), and [Memo Akten, Simple Harmonic Motion](https://memo.tv/projects/2019/shm/). The [reading record](docs/sources.md) distinguishes text/source reading from unperformed interaction or playback. V3 adds primary Zalesak, Gottlieb/Shu and official Clawpack references in its frozen protocol. No outside images, video, music, paper figures or solver source are bundled.
+
+Original implementation, score and artwork: this project, 2026. Checkpoint transport packaging and its eight-case verification were contributed by the root agent and accepted through actual owner restoration checks; that is environment adaptation, not a new numerical result. Dependencies and fonts retain their own licenses.

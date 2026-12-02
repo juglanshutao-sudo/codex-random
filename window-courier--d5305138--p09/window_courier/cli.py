@@ -9,7 +9,10 @@ from .config import Config, CourierError
 from .faults import ReplayError
 from .oracle import verify_directory
 from .render import timeline
+from .reduction import reduce_witness
+from .reduction_verify import verify_reduction
 from .simulation import simulate
+from .witness import edit_witness, execute, export_witness, parse_witness, replay_original, write_json_new
 
 
 def parser():
@@ -47,7 +50,26 @@ def parser():
     render.add_argument("bundle", type=Path)
     render.add_argument("--output", "-o", type=Path, required=True, help="new .svg file")
     render.add_argument("--limit", type=int, default=30, help="1..120 first transmissions")
-    for item in (run, replay, verify, inspect, render):
+    export = sub.add_parser("witness-export", help="export a bound completed-byte-failure witness and wire guards")
+    export.add_argument("bundle", type=Path)
+    export.add_argument("--output", "-o", required=True, type=Path, help="new portable witness JSON")
+    edit = sub.add_parser("witness-edit", help="save a selection edit; immutable input/config/failure remain bound")
+    edit.add_argument("witness", type=Path)
+    edit.add_argument("--output", "-o", required=True, type=Path, help="new edited witness JSON")
+    edit.add_argument("--disable", action="append", default=[], metavar="ID", help="remove whole intervention, repeatable")
+    edit.add_argument("--enable", action="append", default=[], metavar="ID", help="restore whole intervention, repeatable")
+    witness_run = sub.add_parser("witness-run", help="reopen, validate original and execute edited wire-guarded witness")
+    witness_run.add_argument("witness", type=Path)
+    witness_run.add_argument("--output", "-o", required=True, type=Path, help="new ordinary replayable run bundle")
+    reduce = sub.add_parser("reduce", help="delete interventions while preserving exact failure; bounded local certificate")
+    reduce.add_argument("witness", type=Path)
+    reduce.add_argument("--output", "-o", required=True, type=Path, help="new directory containing original, best and certificate")
+    reduce.add_argument("--max-runs", type=int, default=100, help="0..10000 actual simulations, including baseline; unknown on exhaustion")
+    audit = sub.add_parser("verify-reduction", help="reexecute certificate wire decisions and final single-deletion neighbors")
+    audit.add_argument("reduction", type=Path)
+    audit.add_argument("--witness", type=Path, help="optional independently retained original/edited witness anchor")
+    audit.add_argument("--max-runs", type=int, default=100, help="verification's own simulation budget, 0..10000")
+    for item in (run, replay, verify, inspect, render, export, edit, witness_run, reduce, audit):
         item.add_argument("--json", action="store_true", help="machine-readable stdout")
     return root
 
@@ -79,6 +101,72 @@ def _human(report, stats, output=None, replay=False):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        if args.command in {"witness-export", "witness-edit", "witness-run", "reduce"}:
+            if args.output.exists() or args.output.is_symlink():
+                raise CourierError(f"output already exists: {args.output}; choose a fresh path")
+        if args.command == "witness-export":
+            spec, catalog = export_witness(args.bundle)
+            write_json_new(args.output, spec)
+            value = {"output": str(args.output), "binding_sha256": spec["binding_sha256"],
+                     "target": spec["target"], "selected": spec["selected"], "catalog": catalog}
+            if args.json:
+                print(json.dumps(value, sort_keys=True))
+            else:
+                print(f"Saved bound witness: {args.output}")
+                print(f"Failure: {spec['target']['failure_class']} at byte {spec['target']['first_mismatch']}")
+                print(f"Interventions: {len(catalog)}; remove one complete copy vector to restore one clean copy")
+                for row in catalog:
+                    print(f"  {row['id']}  {row['kind']} e{row['epoch']}:s{row['seq']}  wire occurrence {row['wire_nth']}  copies={row['copies']}")
+            return 0
+        if args.command == "witness-edit":
+            if not args.disable and not args.enable:
+                raise CourierError("witness-edit requires at least one --disable or --enable")
+            spec = edit_witness(read_json(args.witness), args.disable, args.enable)
+            write_json_new(args.output, spec)
+            value = {"output": str(args.output), "selected": spec["selected"],
+                     "binding_sha256": spec["binding_sha256"], "execution_performed": False}
+            print(json.dumps(value, sort_keys=True) if args.json else
+                  f"Saved {args.output}; {len(spec['selected'])} interventions enabled. Reopen with witness-run to execute.")
+            return 0
+        if args.command == "witness-run":
+            witness = parse_witness(read_json(args.witness))
+            replay_original(witness)
+            result, record = execute(witness)
+            write_bundle(args.output, witness.payload, result)
+            write_json_new(args.output / "witness-observation.json", record)
+            outcome = record["observation"]["outcome"]
+            value = {"output": str(args.output), "simulations_executed": 2, **record}
+            if args.json:
+                print(json.dumps(value, sort_keys=True))
+            else:
+                print(f"Witness: {outcome}; {len(record['matches'])}/{len(record['selected'])} guards matched")
+                print(f"Failure binding: {witness.spec['target']['failure_class']} / {witness.spec['target']['recovered_sha256']}")
+                print(f"Saved replayable bundle: {args.output}")
+            return 0 if outcome == "target_failure" else 5 if outcome == "unknown" else 3
+        if args.command == "reduce":
+            cert = reduce_witness(read_json(args.witness), args.output, args.max_runs)
+            value = {key: cert[key] for key in ("status", "reason", "runs_used", "max_runs", "initial_selected",
+                     "best_selected", "target", "neighborhood", "global_minimum_claimed")}
+            value["output"] = str(args.output)
+            if args.json:
+                print(json.dumps(value, sort_keys=True))
+            else:
+                retained = len(cert["best_selected"]) if cert["best_selected"] is not None else "unverified"
+                print(f"Reduction: {cert['status']}; {retained}/{len(cert['initial_selected'])} interventions retained")
+                print(f"Actual simulations: {cert['runs_used']}/{cert['max_runs']}; reason: {cert['reason']}")
+                print("Claim scope: removal of one whole intervention; global minimum is not claimed")
+                print(f"Certificate and original/best bundles: {args.output}")
+            return 0 if cert["status"] == "one_minimal" else 5 if cert["status"] == "unknown" else 3
+        if args.command == "verify-reduction":
+            value = verify_reduction(args.reduction, args.max_runs, args.witness)
+            if args.json:
+                print(json.dumps(value, sort_keys=True))
+            else:
+                print(f"Certificate: {value['status']}; integrity verified: {value['integrity_verified']}")
+                print(f"1-minimal verified: {value['one_minimal_verified']}; fresh simulations: {value['runs_executed']}")
+                if value["reason"]:
+                    print(f"Reason: {value['reason']}")
+            return 0 if value["status"] == "one_minimal" else 5 if value["status"] == "unknown" else 3
         if args.command == "simulate":
             if args.output.exists():
                 raise CourierError(f"output already exists: {args.output}; choose a fresh directory")

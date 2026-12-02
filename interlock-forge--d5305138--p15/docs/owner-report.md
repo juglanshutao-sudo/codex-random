@@ -1,89 +1,120 @@
-# P15 恢复版 V1 owner report
+# Owner report — 拆榫工坊 V3 / 1.1.0
 
-## 状态与结论
+## 交付结论与身份
 
-**Interlock Forge 1.0.1 已完成原高级 V1 的恢复，待独立 V2 创作/制造审查。** 项目仍为 `20261202-d5305138-P15`，目录 `interlock-forge--d5305138--p15/`，owner `/root/p15`，claim1138，类别 D。全部修改限定在本目录；未操作 Git、修改共享索引或派生代理。远端保存由根代理负责，本文不提供未经确认的提交号。
+同一项目 `20261202-d5305138-P15`，类别 D，目录 `interlock-forge--d5305138--p15`，owner `/root/p15`，claim 1138。当前 **1.1.0 已实现可跨进程恢复的完整群组 BFS，待新的独立全量复验**。本 owner 未操作 Git、未修改共享索引/登记、未派生代理，也未改动独立评审者的 `creative-v1.md/.json`。
 
-首次执行环境丢失，原未推送目录随之消失。本次先恢复设计契约与红测，然后重建源代码、真实重跑确定性生成器、冻结三套坐标、重算证书和网格、实际调用 OpenSCAD/Blender/FFmpeg，并重新构建和隔离安装软件包。所有当前成功日志都有本次实际运行来源；旧 hash 与测试数量只是恢复线索。本次重新计算的几何指纹恰好恢复为原三份值。
+V3 解决了 V1 搜索一遇预算或进程中断就从头计算的问题。现在保存完整状态表/visited、FIFO、父链、深度、已展开顺序、当前有序候选游标、已查询未入队的 pending 子节点、完整/首抽两个任务、累计资源与真实工作。它没有把最终解另存为“恢复”，也没有把预算耗尽改名为无解。
 
-创作流程已贯通：`init / import / inspect / edit / revise / solve / compare / validate / export / mesh-check / render`。编辑支持增删/转移体素、创建/重命名零件、颜色、制造参数和目标；不合法事务保持原文件。配方、动作、媒体和制造清单内容绑定，能保存并重新打开。
+三套原设计的数学语义、面连通件、单件与群组轴向运动、首抽/顺序/严格递归目标、独立连续扫掠/精确逆装配及整件侵蚀制造保留。新 CLI 实际创建、编辑自定义拼图，经过三次保存暂停，跨新进程恢复到完整最短路径，随后实际制造和离线渲染。交付仍是数字制造验证，不声称实体打印。
 
-## 当前数字结果
+## 先行设计、来源与独立性
 
-| 作品 | 首抽件 / 最短级别 | 完整层级 | 严格递归前缀 | 展开 / 发现状态 | 往返子步 | 闭合零件 |
-|---|---|---|---:|---:|---:|---:|
-| Apprentice Loop | A / 1 | 1.1.1 | 1 | 3 / 6 | 24 | 3 |
-| Paired Descent | A / 2 | 2.1.1.1 | 0 | 47 / 287 | 32 | 4 |
-| Second Key | B / 3 | 3.1.1.1 | 0 | 1172 / 5996 | 36 | 4 |
+实现核心前冻结了 [design-v3.md](design-v3.md)，包含状态契约、主动/信号暂停、累计工作、版本/内容绑定、固定空间边界、损坏拒绝、重复恢复、检查点体积与验证矩阵。三项风险探针先真实红再绿，见 `evidence/v3/core-red.txt`、`core-first-run.txt`。
 
-这些是默认边界下本次实际运行值，见 `evidence/recovery-verification.json`。全部完整路径经过独立连续扫掠和精确反放，合计11件制造网格均闭合、单表面分量、正体积且通过 binary STL 往返。
+原先实际阅读的 BurrTools、Aaron Siegel/Puzzlecad、Song/Fu/Cohen-Or《Recursive Interlocking Puzzles》三组一手参照保留在 [references.md](references.md)。V3 又实际阅读 BurrTools 0.6.0 的中断保存/版本/修改后恢复说明、Python 3.12 官方 gzip 与 signal 文档。它们支持工作流与实现选择；没有复制其源码、拼图、图片或保存格式。
 
-三套是不同首抽拆解级别，**不等同于三个不同的严格递归深度**。后两套初始没有单件可动方向，必须群组预移，因而严格前缀报告0。保留这一区别比用“递归”泛指所有拆解序列更准确。`first_key` 只约束本次选择的拆解首件；不承诺它是全局物理唯一首件。
+V3 的独立图 oracle 是 `tests/graph_oracle.py`，只导入 collections/itertools。它用显式体素集合、自己的规范化和 FIFO、逐整数子步射线，不调用生产 BFS/Space/差集碰撞表。人工小状态图以及发布设计的首抽/群组完整图使用该 oracle 交叉检查。连续轨迹验证器本来就不导入生产碰撞谓词，仍逐单位连续扫掠并反向恢复所有件。
 
-Paired Descent 首次移动 A+C −Z1，随后 A +X4。Second Key 转移 `(0,0,0)` D→C，A+C 连续 −Z1两次，随后 B +Y5。显式占据集合独立 BFS 分别复核首抽 A1、A2、B3和B3；将 Paired Descent 限为单件移动时只访问初态1个状态、无后继。
+## 核心行为与资源含义
 
-## 实际命令与证据
+搜索顺序固定：节点 FIFO；单件按 ID/方向枚举射线抽出；再按组大小、字典序和方向枚举真子群单位预移。原子工作分成“开始节点 / 查询候选 / 准入状态”，确保状态预算阻止准入时保存已经查询的子节点。增加预算只继续未完成工作。
 
-以下命令均从项目根目录执行。红测的非零退出是预期证据，其余成功命令已实际完成。
+完整拆解和最短首抽是两个顺序任务。一个已完成、另一个未完成时整体仍 unknown；任务明细保留已找到的路径状态。固定深度/半径/组大小的图耗尽仍为 unknown，资源增加不会偷偷放宽已经剪枝的图。改变内容、目标、问题配置或版本需要新搜索。
 
-| 命令 | 本次结果 | 文件 |
-|---|---|---|
-| `python3 -m unittest tests.test_core_risks -v`（生产模块恢复前） | ModuleNotFoundError 红测 | `evidence/recovery-v0-red.txt` |
-| 同上（核心恢复后） | 3项通过 | `evidence/recovery-v0-core.txt` |
-| `g++ -std=c++17 -O2 scripts/explore_partitions.cpp -o build/explore-partitions`；`build/explore-partitions 4 4 200000` | 实际扫描到零基trial54567；候选10来自48619 | `scripts/explore_partitions.cpp`、`evidence/recovery-candidate-scan.txt`、16份候选JSON |
-| `python3 scripts/build_examples.py --out-dir examples --install-presets` | 三配方和完整解重新生成；hash与历史线索吻合 | `examples/*.json`、`interlock_forge/presets/`、`evidence/recovery-design-results.json` |
-| `python3 -m unittest discover -v` | 首次完整25项6.244s；最终源代码25项5.953s，均通过 | `evidence/recovery-tests.txt`、`evidence/recovery-tests-final.txt` |
-| `python3 scripts/verify_evidence.py` | 三套重新求解/验证/导出，独立oracle、边界与OpenSCAD往返通过 | `evidence/recovery-verification.json`、`independent-oracle.json`、`search-boundaries.json`、`scad-roundtrip.json` |
-| `python3 -m interlock_forge render examples/paired-slide.json --solution examples/paired-slide.solution.json --out-dir media/paired-slide --video --blender` | Blender实体 + 图册/目录/分解图/海报 + 200帧MP4 | `evidence/recovery-render-paired-slide.txt`、`media/paired-slide/` |
-| 同样的changed-key命令，带`--video --blender` | 第二次群组预移/B首抽，232帧MP4 | `evidence/recovery-render-changed-key.txt`、`media/changed-key/` |
-| 同样的apprentice命令，仅`--blender` | 3件入门完整静态图组与Blender实体 | `evidence/recovery-render-apprentice.txt`、`media/apprentice/` |
-| `python3 scripts/inspect_media.py` | 两部最终MP4各解码6个关键帧，实际看图 | `evidence/video-inspection.json`、`media/*/film-contact.png` |
-| `python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir evidence/wheel .` | 构建1.0.1 wheel，37410字节 | `evidence/recovery-wheel-build.txt`、`evidence/wheel/interlock_forge-1.0.1-py3-none-any.whl` |
-| `python3 scripts/package_smoke.py` | 隔离安装路径断言、三随包设计solve/validate、export/mesh-check、state cap均通过；包成员与源码逐字节相同 | `evidence/package-smoke.json`、`recovery-wheel-install.txt` |
-| `python3 scripts/reproduce.py --out-dir build/reproduce-check` | 文档提供的复验入口实际完成测试、三套求解/验证/导出 | `evidence/recovery-reproduce.txt`、`reproduction-results.json`、`reproduction-tests.txt` |
+| 项目 | 当前实现 |
+|---|---|
+| 软件/引擎/格式 | 1.1.0 / integer-axial-fifo-2 / checkpoint format 1 |
+| 内容绑定 | 规范配方 fingerprint，含几何、标题/颜色、制造、目标 |
+| 可增加额度 | 每任务 nodes/states，会话累计 work/主动搜索秒数 |
+| 主动暂停 | `--pause-after N`；0 可冻结初态；保留节点内部游标 |
+| 信号暂停 | 在 `Search ready` 后实际支持 SIGINT/SIGTERM，标志触发原子边界保存 |
+| 终态重复恢复 | 不执行新的 BFS 单位，不增加主动搜索时间 |
+| 保存策略 | canonical JSON + SHA-256 + gzip mtime=0/无文件名；同目录临时写、fsync、原子替换 |
+| 竞争/分支 | 独占写锁、输入文件 SHA compare-and-swap；过期写者另存分支 |
+| 恢复成本 | geometry_rebuilds、checkpoint_loads、父边/策略校验和 setup_seconds 单列 |
 
-OpenSCAD 的具体实际命令：
+`units = expanded + candidate_queries + admissions`。恢复开销不是零；没有将其混进新 BFS 工作或抹掉。strict_checks 是策略调用次数，不能当作其底层所有碰撞指令的计数。墙钟、压缩耗时、报告/验证耗时不要求与连续运行相等。精确字段、锁/信号边界和完整性范围见 [checkpoint-format.md](checkpoint-format.md)。
+
+## 实际新运行：图、路径与层级
+
+命令：
 
 ```bash
-openscad --export-format binstl -o evidence/scad-roundtrip-A.stl examples/exports/paired-slide/A.scad
+python3 -m unittest discover -v
+python3 scripts/reproduce_v3.py --out-dir evidence/v3/run --render --blender --video
+python3 scripts/verify_current_artifacts.py
 ```
 
-回读A件为156三角面、80焊接顶点、Euler=2、0坏边/坏绕向/非流形顶点、1表面分量，体积16630.260587 mm³。与直接STL的边界和体积完全一致；记录的是OpenSCAD真实解析/导出，不是未执行的SCAD脚本。
+当前完整套件为 **49 项**，包含原 25 项建模/制造/动作风险测试。第一次完整接入全部通过于 `evidence/v3/integration-green.txt`（29.544 秒）；最终源代码回归实际 49/49 通过、28.683 秒，另存 `evidence/v3/tests-final.txt`。时间是该环境观测值，不是性能比较。
 
-实际环境版本见 `evidence/runtime.json`：Python3.12.16、g++14.2.0、NumPy2.3.5、Pillow13.0.0、Blender4.3.2、OpenSCAD2021.01、FFmpeg7.1.5。核心无第三方Python依赖；渲染为可选依赖。
+| 原设计 | 首抽 / 完整层级 / 严格前缀 | 完整 BFS 展开/发现 | 完整任务 查询/入队/工作 | 首抽任务工作 | 会话总工作 |
+|---|---|---:|---:|---:|---:|
+| Apprentice Loop | A，1 / 1.1.1 / 1 | 3 / 6 | 31 / 5 / 39 | 8 | 47 |
+| Paired Descent | A，2 / 2.1.1.1 / 0 | 47 / 287 | 3655 / 286 / 3988 | 95 | 4083 |
+| Second Key | B，3 / 3.1.1.1 / 0 | 1172 / 5996 | 100537 / 5995 / 107704 | 486 | 108190 |
 
-## 关键实现边界
+全部与 V1 动作序列相同。以 0、1、2、17、997、5000、50000、200000 单位切分并逐次保存/加载后，每套的完整数学状态逐项等于连续运行；发现顺序摘要、父链摘要和每个任务的工作字段一致。其逻辑状态 SHA、切点、运行开销、独立 oracle 结果和轨迹证书保存在 [search-matrix.json](../evidence/v3/run/search-matrix.json)。
 
-搜索枚举全部允许的真子群组，对共同行进取商；展开数和发现状态数分开硬限制。首件/顺序/严格直接关键件前缀是真实搜索条件。没有获得完整证书时结果始终是unknown。最短首抽独立求得，不通过补无用预移达到级别。完整路径总动作数最短与后续单阶段最短性没有混称。
+两个群组作品初态没有单件可动方向；Paired Descent 先联动 A+C 沿 −Z 一次，Second Key 两次后抽 B。首抽目标是作者的约束，不是全局唯一关键件的证明。三套是首抽级别 1/2/3，严格递归前缀仍 1/0/0，未混称为论文意义的三种严格递归深度。
 
-验证器不调用生产搜索的差集碰撞表；以每个单位子步连续扫掠盒检查活动件之间正体积交叠，并独立验证分离平面、顺序、严格群组条件、完整拆解和反放。25项中包含端点无碰撞但中途穿透、删除群组中的C、伪造严格递归、错首件、未充分移除、陈旧配方、缺末步等反例。
+三条完整证书均独立连续扫掠和逆装配通过，分别实际检查 24/32/36 个往返子步，最终所有件偏移精确回零。人工两/三件小图、入门完整图、群组完整图、三套首抽图的独立 cell-set oracle 与生产发现顺序和最短动作吻合。第二关键件完整大图的分段/连续比较涵盖全部 5996 个发现状态；没有声称对所有任意输入完成形式化证明。
 
-制造按整件L∞侵蚀构造，内部共享面保留桥。解析两体素长方体和L形体积检查独立于网格实现；额外测试缺失面与两个独立闭合表面，避免仅看总三角面数或无向边计数。数字制造的默认12mm格距、0.12mm单面内退、0.24mm双面名义间隙均在清单和目录中明示。
+## 真正的新进程创作路线
 
-当前审计保守要求单一表面分量，带封闭内腔造成多层表面的合法实体也会被拒绝；它不是一般任意三角汤自交求解器。正交生成流程与碰撞/路径证明限定于理想体素。没有旋转、斜向/非整数转向、摩擦/变形、实际打印、支撑规划或装配手感验收。
+[commands.json](../evidence/v3/run/commands.json) 记录逐条实际 argv、退出码、日志和时长。每条 CLI 启动新的 Python 解释器：
 
-## 视觉与创作证据
+1. init paired-slide；revise 为 B 首抽、最小首抽级别 3、标题 Workshop restart / 40 mm study。
+2. edit `(0,0,0)` 从 D 转 C，pitch=10 mm、inset=.15 mm，改 B 色为 `#126f73`；每件仍面连通。
+3. states=1 搜索，43 工作单位后得到 `unknown/state_budget`，pending 为已合法查询的子节点。
+4. 新进程 resume 增加 99999 状态，仅做一次 pending 准入，44 单位主动暂停；原预算快照保留。
+5. 再新进程执行 5000 单位，5044 单位时保存节点内部游标。
+6. 再新进程恢复，108190 单位完成；独立 validate 通过，目标满足，完整路径 3.1.1.1。
+7. 单独连续 solve 的搜索任务/发现/父链摘要和工作全部相同；完成快照再次 resume 没有新 BFS 工作。
+8. checkpoint-info 不改输入；不同 radius、编辑后的公差、输入检查点与结果路径别名均拒绝，不改原快照。
+9. export 新 4 件 STL/SCAD，实际 OpenSCAD roundtrip，再真实 Blender、图册、影片与完整解码。
 
-已实际打开三套海报、三套动作图册、群组设计零件目录/分解图及两部最终MP4的contact sheet。统一相机保留两次预移后C的下探区域，关键件A/B与图例对应，反放回到初始装配。详细逐文件观察见 `docs/visual-review.md`。这是作者自查；根代理仍须分派独立创作/制造观察。
+配方 [recipe.json](../evidence/v3/run/custom/recipe.json) 指纹 `ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf`；结果与阶段状态见 [custom-route.json](../evidence/v3/run/custom-route.json)。新名义外形 40 mm，最大制造外尺寸 39.70 mm，双面名义间隙 0.30 mm。
 
-两部影片为1100×760、12fps、H.264/yuv420p、无音轨，时长16.666667秒与19.333333秒。影片每帧为真实网格的离线渲染；Blender实体为真实Cycles CPU输出。没有声称浏览器截图、实物照片或全帧人工观察。
+真实 SIGINT/SIGTERM 分别在新进程已做 1659/1139 单位时送入，均在节点内部有序保存，后续新进程恢复到 108190 单位的相同图和路径。记录在 [signal-pauses.json](../evidence/v3/run/signal-pauses.json)。具体切点取决于调度，复验应断言发生真实工作后暂停及最终一致，不能要求这些信号切点字节重现。
 
-调研的三项一手主参照及实际阅读范围在 `docs/references.md`；没有复制上游代码/模型/图像。来源支持的是创作者建模、验证和制造工作流的需求推断，不是市场调研。三套几何来自本项目确定性生成器和明确编辑，不是下载来的展示样例。
+## 制造与实际看图
 
-## 文件入口与当前指纹
+[fabrication.json](../evidence/v3/run/fabrication.json) 保存对原 11 件及新 4 件实际 STL 的独立重焊拓扑审计。15 件均闭合、单一表面连通、正体积；新 4 件使用整件 L∞ 侵蚀，内部共享面连接桥保留。新 A 件 OpenSCAD 2021.01 实际从 SCAD 输出 binary STL，体积 **9438.970289 mm³**，与直接 STL 体积差 **0**，边界一致。STL float32 往返公差仍在各 manifest 中明确记录。
 
-主要软件文件：`model.py` 配方/原子编辑，`solver.py` BFS/级别，`validator.py` 独立扫掠/复装，`mesh.py` 整件侵蚀/拓扑，`exporter.py` 审计制造包，`cli.py` 完整命令，`render.py`/`blender_scene.py` 图像与影片。预设在包内，仓库不是运行必要依赖；实际安装烟测已验证。
+新展示使用同一实际侵蚀网格：Blender 4.3.2 Cycles CPU hero；NumPy Z-buffer 图册、零件尺寸目录、分解图；FFmpeg 7.1.5 编码 1100×760、12 fps、无音轨 H.264。影片 **232 帧、19.333333 秒**，完整 decode 退出 0；实际从成片解码 0/43/61/97/162/231 帧并看六格 contact，确认两次组预移、B 抽出、后续拆解、反向插入和精确回装。
 
-| 配方 | 本次重新计算的 SHA-256 |
+看新海报发现长标题被裁切。失败图片保留 `evidence/v3/visual-failure-poster.png`；给 serial 标题加上与其他文字相同的宽度限制，真实重渲染静态输出并再次查看，标题完整可读。静态重画保留已核验电影及其 timeline，没有将静态重画冒称再次编码影片。图册、尺寸目录、成片 contact 也已实际查看，见 [visual-review-v3.md](visual-review-v3.md) 与 [visual-check.json](../evidence/v3/visual-check.json)。
+
+V3 还实际完整解码了两部保留 V1 影片（200/232 帧），并逐张查看三张第二恢复 hero；这些当前读取记录在 [current-artifact-check.json](../evidence/v3/current-artifact-check.json)。不声称原 V1 独立 reviewer 的丢失 raw 已被这些作者检查替代。
+
+## 保留的失败、边界与修复
+
+| 证据 | 真实发现及结果 |
 |---|---|
-| apprentice | `9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76` |
-| paired-slide | `6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2` |
-| changed-key | `d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f` |
+| `matrix-first-run.txt` | 16 新矩阵首跑 15 通过，bool==int 类型漏检失败；精确类型修复 |
+| `root-parent-red.txt` / `type-boundary-green.txt` | 根父索引 -1.0 被误接受的反例；修复后 5 项边界通过 |
+| `cli-alias-red.txt` | 分支时结果 JSON 可覆盖输入 checkpoint；已在创建分支前拒绝路径别名 |
+| `core-red.txt` / `core-first-run.txt` | 新恢复模块实现前的三项真实 red、实现后的 green |
+| `run/budget-boundaries.json` | work=0、nodes=0、states=1、真实极小时间、depth=1、radius=0、max_group=1 均 unknown |
+| `visual-failure-poster.png` | 自定义长标题实际溢出；宽度适配后重渲染看图修复 |
 
-当前wheel SHA-256为 `8cd2f6a754639c8faf8d46228b72dfb952be0dd97d7e99b3c0982953aaaf7435`。`evidence/source-manifest.json` 汇总当前源码/文档/配方/媒体/STL/wheel内容指纹；源目标的Git身份由根代理后续绑定，不在本报告中编造。
+损坏 gzip、截断、错误 checksum、错误格式/引擎/软件版本、内容/配置变化、重复状态、错父链、队列缺失、坏游标、非有限数及计数不守恒均有实际反例。重复恢复分支结果一致，陈旧 writer 被拒绝；已完成快照恢复无新增搜索工作。原 V1 的穿越中间碰撞、错误关键件、非完整离场、假严格互锁、断开件制造等反例和原 25 项测试保留。
 
-## V2 与实质 V3 建议
+## 安装、冻结与恢复事实
 
-V2尚未独立审查，不写通过结论。优先检查：首抽与严格递归语义、群组必要性、最短值作用范围、制造连接与公差、完整改作流程、影片与轨迹一致性。
+1.1.0 wheel 位于 `evidence/v3/wheel/`；构建日志 `evidence/v3/wheel-build.txt`。`scripts/package_smoke_v3.py` 使用 `python -I`、独立安装目标、源目录之外的工作路径，断言 import 位于安装目录，逐字节比较全部随包 Python/预设文件，再从包内三预设执行 work=1→增加预算→pause17→新进程完成→独立 validate；另做 export、mesh-check、checkpoint-info。实际结果保存 `evidence/v3/package/package-smoke.json`。旧 1.0.1 wheel 和安装日志仍是历史产物，没有覆盖。
 
-V3建议实现内容/搜索器版本绑定的可恢复BFS，保存frontier、parents、计数与空间/目标边界，让unknown预算耗尽后可以增量续跑。必须验证多批切分与连续运行得到相同路径/结论，拒绝陈旧、损坏或不兼容checkpoint，并以现有独立validator复验最终轨迹。V3尚未实现；将按独立复验事实调整优先级。
+本次保存 **38 份**完整 gzip checkpoint，最大 **54,191 字节**；全部在最终加载逻辑下重新读取并验证不改输入。固定 gzip 时间戳使同一冻结 payload 可重复保存；不同真实执行的时间/恢复成本不同，不声称不同运行有同一压缩 SHA。没有为了 11 MiB 单文件上传建议裁掉节点。
+
+原 `evidence/source-manifest.json` 保持 SHA `ec9f9bc2e79e8ab6e6a15e31fa3c681df8196cf84fe53c08d8ca1c7dfa6e8b74`，语义为历史 1.0.1 交接冻结。第二次恢复 28 项重新得到原 SHA；三 hero 新图 SHA 与旧不同，事实记录为 `evidence/v3/recovery2-artifacts.json`。原海报是旧组合产物，不声称嵌入了新 hero。当前 [current-manifest.json](../evidence/current-manifest.json) 分别列稳定源码与当前实际产物摘要，保留三图旧/新 SHA 与恢复来源。
+
+稳定摘要排除 README、project 状态、owner/iterations、reviewer 报告、清单自身与它自己的验证报告，避免 status/review/owner 的循环依赖。文档和状态仍交付，但它们不决定稳定源码摘要。`scripts/current_manifest.py verify` 检查清单 inventory、每个字节摘要和旧清单未改；它只证明本地文件绑定，不是独立评审或发布签名。Git/远端保存由根代理负责，本 owner 不冒称已经推送。
+
+## 限制与独立复验交接
+
+运动模型仍是有限整数轴向平移；不含旋转、斜向/非整数转向、弹性、摩擦和制造间隙产生的额外运动。2–8 件、编辑/制造最多 4096 体素、求解最多 256 体素。层级最短性限定在声明动作/目标/组大小与搜索范围内。网格审计针对本工具生成的正交边界，不是任意三角汤的通用全局自交证明。空腔导致多边界分量时保守拒绝。
+
+checkpoint SHA 检测意外损坏，不认证发布者。知道格式并重封 checksum 的攻击者仍可能伪造缺失搜索历史；父边检查不重放所有曾被拒候选。只恢复可信来源的本工具快照。信号有序暂停在 ready 之后、原子边界处理；SIGKILL/断电/初始化未完成不保证落盘进度。本地锁与原子 replace 不承诺分布式文件系统一致性或断电目录项持久性；真实加载/保存也有额外成本。
+
+待 root 冻结本目录后交原 creative reviewer 独立重做：固定图最短性与未知语义、节点内部 pending 恢复、独立 oracle 分离、坏快照/旧 writer、真实新进程 author→resume→validate、整件侵蚀/连续碰撞/逆装配、安装包与当前媒体。当前状态保持 **pending**。本报告是作者证据与边界声明，不自行签署独立通过。

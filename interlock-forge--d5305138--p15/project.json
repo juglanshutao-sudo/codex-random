@@ -4,14 +4,14 @@
   "slot": "P15",
   "title": "拆榫工坊 / Interlock Forge",
   "category": "D",
-  "core_mechanism": "编辑面连通体素拼件，对群组轴向平移做有界配置空间 BFS，以指定关键件、拆解层级和严格递归前缀目标输出独立可逆轨迹及闭合制造网格",
+  "core_mechanism": "编辑面连通体素拼件，以版本/内容绑定的完整搜索前沿跨进程恢复群组轴向BFS，保留关键件/层级/严格前缀，输出独立可逆轨迹与闭合制造网格",
   "path": "interlock-forge--d5305138--p15",
   "owner": "/root/p15",
   "claim": 1138,
   "status": "implemented_pending_review",
-  "version": "1.0.1",
-  "run": "python3 -m interlock_forge inspect examples/paired-slide.json --slices",
-  "demo": "media/paired-slide/poster.png",
+  "version": "1.1.0",
+  "run": "python3 scripts/reproduce_v3.py --out-dir reproduced-v3 --render --blender --video",
+  "demo": "evidence/v3/run/custom/media/poster.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
@@ -35,7 +35,19 @@
     "https://www.cse.cuhk.edu.hk/~cwfu/papers/recurpuzzle/download/paper.lowres.pdf",
     "https://doi.org/10.1145/2366145.2366147"
   ],
-  "keywords": ["voxel puzzle", "group motion", "bounded BFS", "continuous sweep", "STL", "OpenSCAD", "Blender", "creator workflow"],
+  "keywords": [
+    "voxel puzzle",
+    "group motion",
+    "bounded BFS",
+    "continuous sweep",
+    "STL",
+    "OpenSCAD",
+    "Blender",
+    "creator workflow",
+    "resumable search",
+    "checkpoint",
+    "deterministic FIFO"
+  ],
   "media": {
     "poster": "media/paired-slide/poster.png",
     "group_atlas": "media/paired-slide/assembly-atlas.png",
@@ -43,7 +55,11 @@
     "piece_catalog": "media/paired-slide/piece-catalog.png",
     "group_film": "media/paired-slide/assembly.mp4",
     "changed_key_film": "media/changed-key/assembly.mp4",
-    "decoded_contact": "media/changed-key/film-contact.png"
+    "decoded_contact": "media/changed-key/film-contact.png",
+    "v3_poster": "evidence/v3/run/custom/media/poster.png",
+    "v3_atlas": "evidence/v3/run/custom/media/assembly-atlas.png",
+    "v3_film": "evidence/v3/run/custom/media/assembly.mp4",
+    "v3_contact": "evidence/v3/run/custom/media/film-contact.png"
   },
   "verification": [
     "evidence/recovery-v0-red.txt",
@@ -55,15 +71,26 @@
     "evidence/scad-roundtrip.json",
     "evidence/video-inspection.json",
     "evidence/package-smoke.json",
-    "evidence/source-manifest.json"
+    "evidence/source-manifest.json",
+    "evidence/v3/integration-green.txt",
+    "evidence/v3/run/search-matrix.json",
+    "evidence/v3/run/budget-boundaries.json",
+    "evidence/v3/run/custom-route.json",
+    "evidence/v3/run/signal-pauses.json",
+    "evidence/v3/run/fabrication.json",
+    "evidence/v3/run/video-inspection.json",
+    "evidence/v3/current-artifact-check.json",
+    "evidence/v3/package/package-smoke.json",
+    "evidence/current-manifest.json",
+    "evidence/v3/tests-final.txt"
   ],
   "physical_print_tested": false,
   "browser_tested": false,
   "stages": {
     "V0": "actual recovery red test, three core green probes and deterministic candidate regeneration completed",
-    "V1": "complete recovered creator workflow, 25 tests, 11 audited parts, real renders and isolated wheel smoke completed",
-    "V2": "pending independent creation/manufacturing review",
-    "V3": "planned substantive content/version-bound resumable BFS; scope to follow independent findings"
+    "V1": "historical recovered 1.0.1 complete creator workflow; original 25-test evidence retained",
+    "V2": "historical independent creative pass; raw review evidence lost in second environment loss; reviewer report honestly current unable_to_verify",
+    "V3": "implemented 1.1.0 content/version-bound resumable FIFO with atomic cursor/pending state, cumulative work, real signal pauses and new creator/manufacturing/media route; pending independent full revalidation"
   },
-  "recovery": "Original unpublished V1 directory was lost when the execution environment was replaced. This same-owner 1.0.1 recovery reran generation, testing, export, rendering, encoding and installation. Original recipe hashes were reproduced by current execution, not accepted as inherited proof."
+  "recovery": "Two environment losses. First recovery 1.0.1 actually regenerated original source/designs/outputs. Second recovery restored source and 28 missing artifacts byte-identically; three Blender heroes are fresh actual rerenders with distinct hashes. Original source-manifest remains historical; current-manifest binds current stable source and artifacts without review/owner/status cycles."
 }

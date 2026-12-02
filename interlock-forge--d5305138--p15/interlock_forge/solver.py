@@ -1,8 +1,5 @@
-"""Bounded axial configuration BFS; bounded misses are always unknown."""
-from collections import deque
+"""Axial configuration geometry and public search entry points."""
 from itertools import combinations
-import math
-import time
 from .model import DIRS,validate_recipe
 
 class Space:
@@ -77,64 +74,14 @@ def _describe(s,moves):
     return {'removal_order':order,'level_profile':levels,'preparation_unit_moves':units,'group_preparations':groups,'recursive_prefix_depth':prefix,
             'level_definition':'unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds'}
 
-def solve(recipe,max_nodes=50000,max_depth=40,radius=6,max_group=None,max_seconds=30,max_states=100000,first_only=False):
-    if any(type(v) is not int or v<0 for v in (max_nodes,max_depth,radius)):raise ValueError('nodes, depth and radius must be nonnegative integers')
-    if type(max_states) is not int or max_states<1:raise ValueError('max_states must be a positive integer')
-    if not math.isfinite(max_seconds) or max_seconds<=0:raise ValueError('max_seconds must be finite and positive')
-    s=Space(recipe);max_group=s.n-1 if max_group is None else max_group
-    if type(max_group) is not int or not 1<=max_group<=s.n-1:raise ValueError('max_group must be in 1..piece_count-1')
-    t0=time.monotonic();queue=deque([(s.start,0)]);parents={s.start:None};expanded=0;clipped={'depth':0,'radius':0};reason='frontier_exhausted'
-    goal=s.r['goals'];order=goal.get('removal_order',[]);first=goal.get('first_key');initial=s.mobility(s.start,max_group)
-    common={'schema':1,'recipe_hash':s.r['fingerprint'],'solver':'integer-axial-bfs-v1.0.1','bounds':{'max_nodes':max_nodes,'max_states':max_states,'max_depth':max_depth,'radius':radius,'max_group':max_group,'max_seconds':max_seconds},
-            'initial_single_moves':sum(len(g)==1 for g,d in initial),'initial_group_moves':sum(len(g)>1 for g,d in initial),'motion_model':'integer axial translations, no rotation; extracted parts set aside'}
-    found=None;capped=False
-    while queue:
-        if expanded>=max_nodes:reason='node_budget';break
-        if time.monotonic()-t0>=max_seconds:reason='time_budget';break
-        state,depth=queue.popleft();expanded+=1;mask,offs=state
-        if depth>=max_depth:clipped['depth']+=1;continue
-        stage=s.n-mask.bit_count();required=order[stage] if stage<len(order) else first if stage==0 else None
-        strict=stage<goal.get('recursive_depth',0)
-        if strict:
-            key=s.recursive_key(state)
-            if key is None or required is not None and key!=required:continue
-            required=key
-        for i in range(s.n):
-            if not mask>>i&1 or required and s.ids[i]!=required:continue
-            for d in DIRS:
-                dist=s.ray(state,i,d)
-                if dist is None:continue
-                axis=next(k for k in range(3) if d[k]);action={'kind':'remove','pieces':[s.ids[i]],'axis':'xyz'[axis],'distance':dist*d[axis]}
-                nxt=s.canonical(mask&~(1<<i),offs)
-                if nxt not in parents:
-                    if len(parents)>=max_states:reason='state_budget';capped=True;break
-                    parents[nxt]=(state,action)
-                    if first_only or not nxt[0]:found=nxt;break
-                    queue.append((nxt,depth+1))
-            if found is not None or capped:break
-        if found is not None or capped:break
-        if strict:continue
-        for group in s.groups(mask,max_group):
-            for d in DIRS:
-                if not s.legal(state,group,d):continue
-                nxt=s.advance(state,group,d)
-                if any(abs(x)>radius for i,o in enumerate(nxt[1]) if mask>>i&1 for x in o):clipped['radius']+=1;continue
-                if nxt in parents:continue
-                if len(parents)>=max_states:reason='state_budget';capped=True;break
-                axis=next(k for k in range(3) if d[k]);parents[nxt]=(state,{'kind':'prepare','pieces':[s.ids[i] for i in group],'axis':'xyz'[axis],'distance':d[axis]});queue.append((nxt,depth+1))
-            if capped:break
-        if capped:break
-    result={**common,'status':'solved' if found is not None else 'unknown','reason':'certificate_found' if found is not None else reason,'expanded':expanded,'discovered':len(parents),'frontier':len(queue),'clipped':clipped,'elapsed_seconds':round(time.monotonic()-t0,6),'moves':_path(parents,found) if found is not None else []}
-    if found is not None:
-        result['metrics']=_describe(s,result['moves']);result['partial']=first_only
-        result['targets']={'first_key':first,'removal_order':order,'min_first_level':goal.get('min_first_level',0),'recursive_depth':goal.get('recursive_depth',0)};result['targets_met']=None
-    return result
+def solve(recipe,max_nodes=50000,max_depth=40,radius=6,max_group=None,max_seconds=30,max_states=100000,first_only=False,max_work=5000000):
+    """Compatibility API; the same resumable engine runs a single search task."""
+    from .search import SearchSession
+    return SearchSession(recipe,mode='first' if first_only else 'full',max_nodes=max_nodes,
+                         max_depth=max_depth,radius=radius,max_group=max_group,
+                         max_seconds=max_seconds,max_states=max_states,max_work=max_work).run()
 
 def analyse(recipe,**limits):
-    full=solve(recipe,**limits);first=solve(recipe,first_only=True,**limits)
-    full['first_release']={k:first[k] for k in ('status','expanded','reason','clipped')}
-    fr=full['first_release'];fr['minimum_level']=len(first['moves']) if first['status']=='solved' else None;fr['witness']=first['moves'];fr['minimum_proven']=first['status']=='solved' and not any(first['clipped'].values())
-    fr['scope']='declared integer axial move set/group-size bound; unrestricted spatial minimum only when minimum_proven is true'
-    if full['status']=='solved':
-        g=recipe['goals'];full['targets_met']=fr['minimum_level'] is not None and (g.get('min_first_level',0)==0 or fr['minimum_proven'] and fr['minimum_level']>=g.get('min_first_level',0)) and full['metrics']['recursive_prefix_depth']>=g.get('recursive_depth',0)
-    return full
+    """Complete disassembly and minimum-first-release analysis, in that order."""
+    from .search import SearchSession
+    return SearchSession(recipe,mode='analysis',**limits).run()

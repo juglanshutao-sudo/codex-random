@@ -1,0 +1,450 @@
+[
+  {
+    "checkpoint": "boundaries/0.checkpoint.gz",
+    "finished": false,
+    "limits": {
+      "max_work": 0
+    },
+    "reason": "work_budget",
+    "resumable": true,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "work_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "work_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      }
+    ],
+    "work_units": 0
+  },
+  {
+    "checkpoint": "boundaries/1.checkpoint.gz",
+    "finished": false,
+    "limits": {
+      "max_nodes": 0
+    },
+    "reason": "node_budget",
+    "resumable": true,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "node_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "node_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      }
+    ],
+    "work_units": 0
+  },
+  {
+    "checkpoint": "boundaries/2.checkpoint.gz",
+    "finished": false,
+    "limits": {
+      "max_states": 1
+    },
+    "reason": "state_budget",
+    "resumable": true,
+    "tasks": [
+      {
+        "active_expansion": true,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 1,
+        "frontier": 0,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": true,
+        "reason": "state_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 41,
+          "candidate_queries": 42,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 1,
+          "group_queries": 36,
+          "radius_clips": 0,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 43
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "state_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      }
+    ],
+    "work_units": 43
+  },
+  {
+    "checkpoint": "boundaries/3.checkpoint.gz",
+    "finished": false,
+    "limits": {
+      "max_seconds": 1e-12
+    },
+    "reason": "time_budget",
+    "resumable": true,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "time_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 0,
+        "frontier": 1,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "time_budget",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 0,
+          "candidate_queries": 0,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 0,
+          "group_queries": 0,
+          "radius_clips": 0,
+          "ray_queries": 0,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 0
+        }
+      }
+    ],
+    "work_units": 0
+  },
+  {
+    "checkpoint": "boundaries/4.checkpoint.gz",
+    "finished": true,
+    "limits": {
+      "max_depth": 1
+    },
+    "reason": "frontier_exhausted",
+    "resumable": false,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 2,
+        "discovery_digest_sha256": "28a1dae7ee918db0195a92736cb1917d3b45a5fa5380767e675703ef2f78a45c",
+        "expanded": 2,
+        "frontier": 0,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "72f0350457b529aee8151710164050ca7665d4e0665776ad7d0711e2f92ab7c4",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 1,
+          "blocked": 88,
+          "candidate_queries": 90,
+          "depth_clips": 1,
+          "duplicates": 1,
+          "expanded": 2,
+          "group_queries": 84,
+          "radius_clips": 0,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 93
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 2,
+        "discovery_digest_sha256": "28a1dae7ee918db0195a92736cb1917d3b45a5fa5380767e675703ef2f78a45c",
+        "expanded": 2,
+        "frontier": 0,
+        "kind": "first_release",
+        "parent_digest_sha256": "72f0350457b529aee8151710164050ca7665d4e0665776ad7d0711e2f92ab7c4",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 1,
+          "blocked": 88,
+          "candidate_queries": 90,
+          "depth_clips": 1,
+          "duplicates": 1,
+          "expanded": 2,
+          "group_queries": 84,
+          "radius_clips": 0,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 93
+        }
+      }
+    ],
+    "work_units": 186
+  },
+  {
+    "checkpoint": "boundaries/5.checkpoint.gz",
+    "finished": true,
+    "limits": {
+      "radius": 0
+    },
+    "reason": "frontier_exhausted",
+    "resumable": false,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 1,
+        "frontier": 0,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 88,
+          "candidate_queries": 90,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 1,
+          "group_queries": 84,
+          "radius_clips": 2,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 91
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 1,
+        "frontier": 0,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 88,
+          "candidate_queries": 90,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 1,
+          "group_queries": 84,
+          "radius_clips": 2,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 91
+        }
+      }
+    ],
+    "work_units": 182
+  },
+  {
+    "checkpoint": "boundaries/6.checkpoint.gz",
+    "finished": true,
+    "limits": {
+      "max_group": 1
+    },
+    "reason": "frontier_exhausted",
+    "resumable": false,
+    "tasks": [
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 1,
+        "frontier": 0,
+        "kind": "full_disassembly",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 30,
+          "candidate_queries": 30,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 1,
+          "group_queries": 24,
+          "radius_clips": 0,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 31
+        }
+      },
+      {
+        "active_expansion": false,
+        "discovered": 1,
+        "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+        "expanded": 1,
+        "frontier": 0,
+        "kind": "first_release",
+        "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+        "pending_admission": false,
+        "reason": "frontier_exhausted",
+        "status": "unknown",
+        "work": {
+          "admissions": 0,
+          "blocked": 30,
+          "candidate_queries": 30,
+          "depth_clips": 0,
+          "duplicates": 0,
+          "expanded": 1,
+          "group_queries": 24,
+          "radius_clips": 0,
+          "ray_queries": 6,
+          "strict_checks": 0,
+          "strict_rejections": 0,
+          "units": 31
+        }
+      }
+    ],
+    "work_units": 62
+  }
+]

@@ -1,0 +1,262 @@
+{
+  "coordinate_system": "STLs retain assembly coordinates; print-plate.scad translates each part to the bed",
+  "manufacturing_method": "exact whole-piece L-infinity erosion; shared face bridges preserved",
+  "motion_certified": true,
+  "nominal_interface_gap_mm": 0.3,
+  "nominal_pitch_mm": 10.0,
+  "parts": [
+    {
+      "colour": "#d59837",
+      "id": "A",
+      "logical_voxels": 10,
+      "mesh": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            10.15,
+            20.15,
+            0.15
+          ],
+          [
+            39.85,
+            39.85,
+            39.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 156,
+        "vertices": 80,
+        "volume_mm3": 9438.973,
+        "watertight": true
+      },
+      "scad": "A.scad",
+      "serialized_stl_audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            10.15,
+            20.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 156,
+        "vertices": 80,
+        "volume_mm3": 9438.970289,
+        "watertight": true
+      },
+      "size_mm": [
+        29.7,
+        19.7,
+        39.7
+      ],
+      "stl": "A.stl",
+      "stl_sha256": "b647315d55bdc48dc2f57bedccd0a2605fce341579891a997d50c8c3a8d52100"
+    },
+    {
+      "colour": "#126f73",
+      "id": "B",
+      "logical_voxels": 8,
+      "mesh": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            20.15,
+            0.15,
+            20.15
+          ],
+          [
+            39.85,
+            29.85,
+            39.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 7556.3,
+        "watertight": true
+      },
+      "scad": "B.scad",
+      "serialized_stl_audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            20.15,
+            0.15,
+            20.15
+          ],
+          [
+            39.849998,
+            29.85,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 7556.298654,
+        "watertight": true
+      },
+      "size_mm": [
+        19.7,
+        29.7,
+        19.7
+      ],
+      "stl": "B.stl",
+      "stl_sha256": "c7335ab8bef19a8dc20460451107c7a25eec1a4bc988e95644ebf52c038b9974"
+    },
+    {
+      "colour": "#c55b45",
+      "id": "C",
+      "logical_voxels": 17,
+      "mesh": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.85,
+            39.85,
+            19.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 252,
+        "vertices": 128,
+        "volume_mm3": 16258.973,
+        "watertight": true
+      },
+      "scad": "C.scad",
+      "serialized_stl_audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            19.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 252,
+        "vertices": 128,
+        "volume_mm3": 16258.971848,
+        "watertight": true
+      },
+      "size_mm": [
+        39.7,
+        39.7,
+        19.7
+      ],
+      "stl": "C.stl",
+      "stl_sha256": "1816d7ba2dae41f102267db2bdd870aadd777c3cab49cf4e55ec76aacf76f66d"
+    },
+    {
+      "colour": "#526784",
+      "id": "D",
+      "logical_voxels": 29,
+      "mesh": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.85,
+            39.85,
+            39.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 444,
+        "vertices": 224,
+        "volume_mm3": 27753.473,
+        "watertight": true
+      },
+      "scad": "D.scad",
+      "serialized_stl_audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 444,
+        "vertices": 224,
+        "volume_mm3": 27753.468919,
+        "watertight": true
+      },
+      "size_mm": [
+        39.7,
+        39.7,
+        39.7
+      ],
+      "stl": "D.stl",
+      "stl_sha256": "27ae839a011f0497e7d7095ea52d40807aa1c460e0b45c2ad256add0848591ed"
+    }
+  ],
+  "per_surface_inset_mm": 0.15,
+  "physical_status": "digitally verified only; no physical print or fit test",
+  "recipe_hash": "ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf",
+  "schema": 1,
+  "software_version": "1.1.0",
+  "stl_precision": "binary float32; independent serialized topology, volume and bounds audit",
+  "targets_met": true,
+  "title": "Workshop restart / 40 mm study",
+  "units": "mm"
+}

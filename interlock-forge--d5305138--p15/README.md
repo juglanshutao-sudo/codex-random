@@ -6,7 +6,9 @@
 
 ![Paired Descent](media/paired-slide/poster.png)
 
-当前版本 **1.0.1，V1 已实现，待独立 V2 审查**。首次执行环境丢失后，本目录依据保留的设计和确定性生成器重建。这里的测试、网格、OpenSCAD/Blender 输出和影片均在恢复环境重新生成。旧日志没有作为当前证据使用。它是数字制造验证工具；尚未打印或测试实物配合。
+当前版本 **1.1.0，V3 可恢复搜索已实现，待新的独立复验**。现在能在节点内部暂停，保存完整 FIFO、visited、父链、群组候选游标和已花费工作，在另一个进程增加预算继续。三套原设计的分段搜索与连续搜索得到完全相同的发现顺序、父链、最短动作和工作计数。
+
+项目经历两次环境恢复：1.0.1 的原独立审查确曾通过，但该次原始复验日志丢失，评审者保留了诚实的历史摘要。第二次恢复的 28 项产物逐字节重建，三张 Blender hero 是新的真实重渲染。旧 `evidence/source-manifest.json` 保持历史冻结；当前文件使用 [current-manifest.json](evidence/current-manifest.json)，没有沿用三张旧图的 SHA。V3 的新运行位于 [evidence/v3/run](evidence/v3/run/summary.json)。本项目仅做数字制造验证；尚未打印或测试实物配合。
 
 ## 快速开始
 
@@ -34,7 +36,28 @@ python3 -m pip install '.[render]'
 python3 -m interlock_forge render work/puzzle.json --solution work/puzzle.solution.json --out-dir work/media --blender --video
 ```
 
-本次实际调用的是 NumPy 2.3.5、Pillow 13.0.0、Blender 4.3.2、OpenSCAD 2021.01 和 FFmpeg 7.1.5。精确环境在 [runtime.json](evidence/runtime.json)。没有浏览器界面，也没有浏览器验收记录。
+V3 实际调用 Python 3.12.16、Blender 4.3.2、OpenSCAD 2021.01 和 FFmpeg 7.1.5；精确环境在 [runtime.json](evidence/v3/run/runtime.json)。没有浏览器界面，也没有浏览器验收记录。
+
+## 保存暂停的搜索，再增加预算
+
+以下命令对同一份配方跨进程续跑。状态预算为 1 时，合法子节点已经算出但尚未入队；它会保存在检查点中。随后增加状态额度，只执行一个原子工作便主动暂停，再继续至完成。
+
+```bash
+python3 -m interlock_forge init work/resumable.json --preset changed-key
+python3 -m interlock_forge solve work/resumable.json --states 1 --checkpoint work/search.gz
+python3 -m interlock_forge checkpoint-info work/search.gz
+python3 -m interlock_forge resume work/resumable.json work/search.gz --add-states 99999 --pause-after 1
+python3 -m interlock_forge resume work/resumable.json work/search.gz --add-seconds 30
+python3 -m interlock_forge validate work/resumable.json work/resumable.solution.json
+```
+
+`--checkpoint-out work/branch.gz` 保留原快照、另存分支。`--add-nodes`、`--add-states`、`--add-work`、`--add-seconds` 增加累计额度；已有工作不会重算或归零。`--pause-after N` 按本次额外工作数暂停，0 可保存初态。带检查点运行在显示 `Search ready` 后，可用 Ctrl+C/SIGINT 或 SIGTERM 请求有序暂停。信号 handler 只设标志，保存发生在原子操作边界；SIGKILL、断电、初始化阶段不在这项承诺内。
+
+配方内容、目标、深度、半径、组大小及软件/引擎版本改变时，旧快照会被拒绝。重复加载同一快照允许确定性分支；后来保存的过期实例不能覆盖已经前进的文件。checksum 用来检测意外损坏，不是身份认证，也不承诺识别恶意改写后重算 checksum 的伪造搜索历史。格式、锁文件、预算、加载开销和完整性边界见 [checkpoint-format.md](docs/checkpoint-format.md)。
+
+V3 的实际新创作样例把 paired-slide 的一个体素从 D 转到 C，改成 B 首抽、10 mm 格距、0.15 mm 单面内退。它依次在 **43、44、5,044** 个累计工作单位保存，最终以 **108,190** 单位完成，两次联动预移后抽出 B。每条 CLI 都在新进程执行；新的 4 件 STL、OpenSCAD 往返、图册和 232 帧影片保存在 [custom](evidence/v3/run/custom/recipe.json)。
+
+![可恢复搜索后的 40 mm 新设计](evidence/v3/run/custom/media/poster.png)
 
 ## 三套原创研究作品
 
@@ -88,7 +111,9 @@ python3 -m interlock_forge init work/blank.json --size 4 --pieces 4
 | 结果 | 含义 |
 |---|---|
 | `solved` | 找到完整动作证书；CLI 还会独立验证后才保存成功结果 |
-| `unknown` | 本次预算、位移/深度/群组限制或目标约束内没有取得完整证书；不推出全局无解 |
+| `unknown` | 本次预算、位移/深度/群组限制或目标约束内没有完成所需分析；不推出全局无解 |
+| `finished: false, resumable: true` | 资源耗尽或主动暂停，完整前沿仍可增加额度继续 |
+| `finished: true, resumable: false` 且 unknown | 固定搜索图前沿确已耗尽；增加资源不改变图，修改问题须重新搜索 |
 | `targets_met: false` | 有合法拆解，但创作者的最短首抽级别等目标未满足 |
 | `minimum_proven: true` | 在声明的整数轴向动作、目标和群组大小内，首抽 BFS 在未遇到半径/深度剪枝时先找到该最短级别 |
 | `recursive_prefix_depth` | 从初态开始、每次仍至少有三件时，连续满足严格直接关键件条件的拆解段数 |
@@ -103,7 +128,9 @@ python3 -m interlock_forge solve work/puzzle.json --states 1
 python3 -m interlock_forge solve work/puzzle.json --max-group 1
 ```
 
-节点和已发现状态都有硬预算；时间在状态扩展间检查。`analyse` 分别运行完整拆解和首抽搜索，因此 `--seconds` 是每次搜索的时间预算。当前 V1 不保存未完成的 BFS 前沿；可恢复搜索是待审查后深化的 V3 候选。
+节点和已发现状态的硬预算分别作用于完整与首抽两个任务；`--work` 和 `--seconds` 是整个会话的累计额度。V3 顺序执行完整拆解、最短首抽两项任务。完整路径已找到而首抽尚未完成时，整体仍显示 unknown，任务表保留已找到结果。时间在原子工作之间检查；单次原子操作可能越过时间边界。初始化、恢复验证和压缩保存有独立开销记录。正常保存 unknown 的 CLI 退出码为 0，自动化应检查结果 JSON。
+
+一次工作单位是开始节点、查询一个候选或入队一个新状态。发现表、父链、FIFO 与工作计数必须在分段/连续运行间相同；实际秒数及恢复开销不要求相同。首抽最短性的空间/动作范围不因保存功能扩大。
 
 支持 2–8 件，编辑/制造最多 4096 个体素，求解最多 256 个体素，坐标范围 −64…64。旋转、斜向运动、非整数转向位置、弹性、摩擦和制造后额外间隙运动均不在证明范围内。完整尺寸边界和数据格式见 [format.md](docs/format.md)。
 
@@ -125,7 +152,7 @@ python3 -m interlock_forge solve work/puzzle.json --max-group 1
 
 每个导出目录含单件 STL、单件 SCAD、`assembly.scad`、`print-plate.scad`、完整配方、动作证书、验证报告与 manifest。`--geometry-only` 允许仅输出几何，同时明确标为未经动作认证。默认导出要求完整解，拒绝未知、部分或陈旧证书。
 
-本次共 **11 个零件**通过上述审计。OpenSCAD 实际执行 `SCAD → binary STL` 后，Paired Descent 的 A 件仍为一个封闭流形，体积 **16630.260587 mm³**，与直接导出的 STL 相同。日志及结构化结果见 [scad-roundtrip.json](evidence/scad-roundtrip.json)。这证明的是数字几何一致性；适用材料、打印方向、悬垂、收缩和实际间隙仍需制作验证。
+V1 的 **11 个零件**及其数字证据保留。V3 从实际序列化 STL 重新审计这 11 件，并新增 **4 件** 10 mm 格距模型，共 **15 件**闭合、单一表面连通、正体积。新的 A 件由 OpenSCAD 实际执行 `SCAD → binary STL` 后体积 **9438.970289 mm³**，与直接 STL 的边界及体积一致；见 [fabrication.json](evidence/v3/run/fabrication.json)。旧 12 mm A 件体积 16630.260587 mm³ 的历史证据仍在 [scad-roundtrip.json](evidence/scad-roundtrip.json)。这些是数字几何一致性证据；适用材料、打印方向、悬垂、收缩和实际间隙仍需制作验证。
 
 ## 已生成的媒体
 
@@ -138,6 +165,8 @@ python3 -m interlock_forge solve work/puzzle.json --max-group 1
 | 正反装配影片，200 帧 / 16.667 秒 | [Paired Descent MP4](media/paired-slide/assembly.mp4) |
 | 正反装配影片，232 帧 / 19.333 秒 | [Second Key MP4](media/changed-key/assembly.mp4) |
 | 最终 MP4 解码复核 | [Paired contact sheet](media/paired-slide/film-contact.png) / [Second Key contact sheet](media/changed-key/film-contact.png) |
+| V3 新设计图册与尺寸 | [Workshop atlas](evidence/v3/run/custom/media/assembly-atlas.png) / [Workshop catalog](evidence/v3/run/custom/media/piece-catalog.png) |
+| V3 新正反影片，232 帧 / 19.333 秒 | [Workshop MP4](evidence/v3/run/custom/media/assembly.mp4) / [完整解码与关键帧](evidence/v3/run/custom/media/film-contact.png) |
 
 影片为 1100×760、12 fps、H.264、无音轨。几何来自实际侵蚀网格，运动来自已验证的轨迹；视觉插值只沿认证过的直线段改变速度。分解概览是展示摆放，动作证明以编号图册/轨迹为准。海报使用真实 Blender Cycles CPU 渲染；图册与影片使用自有 NumPy 三角面 Z-buffer。它们是离线图形输出，不是照片或浏览器截图。静态图册可替代动画阅读。
 
@@ -147,9 +176,15 @@ python3 -m interlock_forge solve work/puzzle.json --max-group 1
 python3 -m unittest discover -v
 python3 scripts/reproduce.py --out-dir reproduced
 python3 scripts/reproduce.py --out-dir reproduced-media --render --video --blender
+python3 scripts/reproduce_v3.py --out-dir reproduced-v3 --render --video --blender
+python3 scripts/current_manifest.py verify
 ```
 
-`reproduce.py` 要求空目录，运行测试，重新求解、验证、制造全部设计，并可重建媒体。恢复时实际 **25 项测试通过**，涵盖独立 oracle、扫掠/反放、严格前缀、预算、解析体积、表面拓扑、STL 往返及原子编辑的端到端流程，见 [recovery-tests.txt](evidence/recovery-tests.txt)。
+`reproduce.py` 要求空目录，运行测试，重新求解、验证、制造全部设计，并可重建媒体。`reproduce_v3.py` 要求全新目录，真实执行分段/连续矩阵、独立小图 oracle、新进程编辑/恢复路线、SIGINT/SIGTERM、OpenSCAD 与可选媒体。已有 V3 输出不会被脚本覆盖。
+
+当前完整套件 **49 项通过**，保留了原 25 项数学/制造验证，又增加恢复语义和独立状态图检查，见 [integration-green.txt](evidence/v3/integration-green.txt)。独立新 oracle [graph_oracle.py](tests/graph_oracle.py) 不导入生产 BFS/Space/碰撞表；它使用显式体素集合，核对人工小图、入门完整图、群组完整图和首抽 1/2/3 图的全部发现顺序及动作。分段矩阵另外核对三套完整大图的状态、父链、工作计数与独立连续扫掠/反放，见 [search-matrix.json](evidence/v3/run/search-matrix.json)。
+
+检查点是无损、固定 gzip 时间戳的 canonical JSON。实跑保存 38 份快照，最大 54,191 字节；同一冻结 payload 重复保存字节一致，但不同执行的实际时钟/加载统计不同，不承诺不同运行的 gzip SHA 相同。新图、源代码、当前证据与历史清单的关系见 [current-manifest.json](evidence/current-manifest.json)；审查报告、owner 报告和状态 metadata 排除在稳定源码摘要之外，避免互相引用形成循环。
 
 三套冻结配方已经随包附带，无需再次做候选扫描。若要重走创作来源：
 
@@ -162,7 +197,7 @@ python3 scripts/build_examples.py --out-dir rebuilt-examples
 
 原生成器使用种子 15012026，区域生长确保每件面连通，按初始单件/群组可动性筛选。在本次 g++14.2 运行中，零基 trial 54567 达到停止条件，使用的候选是 trial 48619 的 `candidate-4-group-10.json`。这里的序号不代表搜索复杂度基准，也不表示每个候选都有完整解。生成器输出和冻结候选均在 evidence；不同 C++ 标准库的随机分布实现可能产生不同候选序列，以随附 JSON 为跨环境复验依据。
 
-完整当前命令和证据见 [owner-report.md](docs/owner-report.md)，设计/数据约定分别见 [design.md](docs/design.md) 和 [format.md](docs/format.md)。尚未完成的独立 V2 审查与 V3 深化列在 [iterations.md](docs/iterations.md)。
+完整当前命令和证据见 [owner-report.md](docs/owner-report.md)，原设计/数据约定分别见 [design.md](docs/design.md) 和 [format.md](docs/format.md)，V3 先行冻结的风险/验证矩阵见 [design-v3.md](docs/design-v3.md)。历史独立初审、两次恢复与当前待复验状态列在 [iterations.md](docs/iterations.md)。作者验证不能替代新的独立审查。
 
 ## 参照与许可
 

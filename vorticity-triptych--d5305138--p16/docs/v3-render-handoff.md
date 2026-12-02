@@ -1,4 +1,4 @@
-# P16 V3 durable render handoff — media not yet complete
+# P16 V3 durable render handoff — historical record
 
 Owner `/root/p16`; project `vorticity-triptych--d5305138--p16`. This handoff exists to free the agent slot once root has started a foreground native session to continue the authorized complete experiment. It does not approve the artwork or close P16-CR-001. The original V1 72-second edition and all original checkpoints remain unchanged.
 
@@ -49,3 +49,7 @@ The driver finishes concat and invokes the real media verifier if needed. It che
 ## Root-owned session actually started
 
 Root reported and actually polled its foreground native session **66439**, started at **2026-12-02 11:30:10 UTC**. Its log is `evidence/v3/root-driver-01.log`. Current driver run is `20261202T113010Z-3`, starting from 576 durable frames; its first remaining segment log is `evidence/v3/driver-runs/20261202T113010Z-3/segment-03.log`. The project owner does not attempt to poll another agent's session ID. Root owns monitoring and will follow up this same owner after real completion. No second driver should be launched while that session is running.
+
+## Actual completion and owner followup
+
+The root foreground driver completed with exit 0 at **2026-12-02 12:06:24 UTC**, producing all 1728 frames and two fully verified 72-second movies. Its raw `driver-completion.json` retains the state at driver completion, before owner inspection. The owner subsequently opened all final required images and full prints, recorded the visual choice separately, restored all six original-byte checkpoint packages and completed a true Git-index-only copy test with no preexisting raw NPZ. Both movies were fully decoded again in that isolated copy. Final results and limitations are in `docs/transport-v3-results.md` and `docs/owner-report.md`; the original reviewer alone may close P16-CR-001. No further render or driver is running or required for this edition.

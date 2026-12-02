@@ -1,0 +1,26 @@
+{
+  "schema": "window-courier-faults-v1",
+  "rules": [
+    {
+      "label": "retain old ACK into next sequence cycle",
+      "match": {
+        "tx": 3
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 5
+        }
+      ]
+    },
+    {
+      "label": "lose genuine next-cycle DATA",
+      "match": {
+        "tx": 9
+      },
+      "copies": []
+    }
+  ]
+}

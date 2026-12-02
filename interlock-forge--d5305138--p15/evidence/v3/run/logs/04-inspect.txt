@@ -1,0 +1,34 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-m", "interlock_forge", "inspect", "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/recipe.json", "--slices"]
+Workshop restart / 40 mm study / revision 3
+64 voxels / lattice [4, 4, 4] / nominal mm [40.0, 40.0, 40.0]
+Goals: {"first_key": "B", "min_first_level": 3}
+Manufacturing: {"inset_mm": 0.15, "method": "whole-piece orthogonal erosion", "pitch_mm": 10.0, "units": "mm"}
+Fingerprint: ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf
+  A: 10 voxels / #d59837
+  B: 8 voxels / #126f73
+  C: 17 voxels / #c55b45
+  D: 29 voxels / #526784
+
+Z=0 (X increases right, Y increases upward)
+D C C A
+D C C A
+D C C C
+C C C C
+
+Z=1 (X increases right, Y increases upward)
+D D A A
+D C C C
+D C C C
+D D D D
+
+Z=2 (X increases right, Y increases upward)
+D D A A
+D A A B
+D D B B
+D D B B
+
+Z=3 (X increases right, Y increases upward)
+D D A A
+D D B B
+D D B D
+D D D D

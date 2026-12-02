@@ -51,8 +51,11 @@ def validate_script(script):
 
 
 class ChannelPlan:
-    def __init__(self, config, script=None, replay=None):
+    def __init__(self, config, script=None, replay=None, selector=None):
         self.cfg = config
+        if selector is not None and (script is not None or replay is not None):
+            raise CourierError("a guarded selector cannot be combined with script or replay")
+        self.selector = selector
         self.rules = validate_script(script)
         if replay is not None and not isinstance(replay, list):
             raise ReplayError("replay decisions must be an array")
@@ -83,6 +86,10 @@ class ChannelPlan:
             except CourierError as exc:
                 raise ReplayError(f"invalid replay copy at tx={tx}: {exc}") from exc
             entry = deepcopy(entry)
+        elif self.selector is not None:
+            copies, label = self.selector(raw, facts)
+            validate_copies(copies)
+            entry = dict(facts, copies=deepcopy(copies), rule=label)
         else:
             matching = next(((i, rule) for i, rule in enumerate(self.rules)
                              if all(facts[name] == value for name, value in rule["match"].items())), None)

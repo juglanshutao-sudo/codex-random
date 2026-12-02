@@ -1,0 +1,149 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o evidence/v3/workflow/original --identity seq-only --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 50 --faults examples/reducer-data-noisy.json --json
+expected_exit=3 actual_exit=3
+{"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "evidence/v3/workflow/original", "stats": {"ack_transmissions": 14, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 5, "duplicate_data": 1, "expired_copies": 4, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 103, "log_events": 172, "losses": 0, "max_receiver_buffer": 1, "out_of_order": 0, "peak_event_queue": 20, "processed_events": 45, "protocol_complete": true, "quiescence_tick": 103, "receiver_complete_tick": 13, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 444}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-export evidence/v3/workflow/original -o evidence/v3/workflow/original-witness.json --json
+expected_exit=0 actual_exit=0
+{"binding_sha256": "695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833", "catalog": [{"copies": [{"delay": 1}, {"delay": 5}], "epoch": 0, "id": "d000001", "kind": "DATA", "origin_tx": 1, "seq": 0, "wire_hex": "574301010000000000000001000b279714", "wire_nth": 1}, {"copies": [{"delay": 1}, {"delay": 101}], "epoch": 0, "id": "d000002", "kind": "DATA", "origin_tx": 2, "seq": 1, "wire_hex": "57430101000000000001000101c49cc0e7", "wire_nth": 1}, {"copies": [{"delay": 1}, {"delay": 101}], "epoch": 0, "id": "d000004", "kind": "ACK", "origin_tx": 4, "seq": 1, "wire_hex": "574301030000000000010000ab1137ce", "wire_nth": 1}, {"copies": [{"delay": 1}, {"delay": 101}], "epoch": 0, "id": "d000006", "kind": "DATA", "origin_tx": 6, "seq": 3, "wire_hex": "57430101000000000003000103809b6940", "wire_nth": 1}, {"copies": [{"delay": 1}, {"delay": 101}], "epoch": 0, "id": "d000008", "kind": "ACK", "origin_tx": 8, "seq": 3, "wire_hex": "574301030000000000030000a895e3a0", "wire_nth": 1}, {"copies": [{"delay": 15}], "epoch": 0, "id": "d000009", "kind": "DATA", "origin_tx": 9, "seq": 0, "wire_hex": "574301010000000000000001040c4a530d", "wire_nth": 1}], "output": "evidence/v3/workflow/original-witness.json", "selected": ["d000001", "d000002", "d000004", "d000006", "d000008", "d000009"], "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-edit evidence/v3/workflow/original-witness.json -o evidence/v3/workflow/edited-witness.json --disable d000002 --json
+expected_exit=0 actual_exit=0
+{"binding_sha256": "695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833", "execution_performed": false, "output": "evidence/v3/workflow/edited-witness.json", "selected": ["d000001", "d000004", "d000006", "d000008", "d000009"]}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/edited-run --json
+expected_exit=0 actual_exit=0
+{"fingerprint": {"files": {"decisions.json": "88f8739a26c2be7942c3123e91e6bd54f8ce14c524f70eec4a22d8216ae50957", "events.jsonl": "5b1c617de4e27d3d0f0e48565f358d25879acd905cc74d3887e0927d137087a9", "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "recovered.bin": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}, "stats_sha256": "cfeeada13030e9676b3819803d88dfa8a6f726a2a3e3e335df36f42a6f9e5897"}, "matches": [{"id": "d000001", "tx": 1, "wire_nth": 1}, {"id": "d000004", "tx": 4, "wire_nth": 1}, {"id": "d000006", "tx": 6, "wire_nth": 1}, {"id": "d000008", "tx": 8, "wire_nth": 1}, {"id": "d000009", "tx": 9, "wire_nth": 1}], "observation": {"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "outcome": "target_failure", "protocol_complete": true, "reason": null, "signature": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}, "termination": "drained"}, "output": "evidence/v3/workflow/edited-run", "selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "simulations_executed": 2, "unmatched": []}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier replay evidence/v3/workflow/edited-run -o evidence/v3/workflow/edited-replay --json
+expected_exit=3 actual_exit=3
+{"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "evidence/v3/workflow/edited-replay", "replay_identical": true, "stats": {"ack_transmissions": 14, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 4, "duplicate_data": 1, "expired_copies": 3, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 103, "log_events": 171, "losses": 0, "max_receiver_buffer": 1, "out_of_order": 0, "peak_event_queue": 19, "processed_events": 44, "protocol_complete": true, "quiescence_tick": 103, "receiver_complete_tick": 13, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 444}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify evidence/v3/workflow/edited-run --source examples/alias.bin --json
+expected_exit=3 actual_exit=3
+{"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/reduced --max-runs 100 --json
+expected_exit=0 actual_exit=0
+{"best_selected": ["d000001"], "global_minimum_claimed": false, "initial_selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/reduced", "reason": null, "runs_used": 7, "status": "one_minimal", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/reduced --witness evidence/v3/workflow/edited-witness.json --json
+expected_exit=0 actual_exit=0
+{"certificate_status": "one_minimal", "global_minimum_claimed": false, "integrity_verified": true, "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "one_minimal_verified": true, "reason": null, "retained_interventions": 1, "runs_executed": 7, "status": "one_minimal", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}, "verified_evaluations": 7}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier inspect evidence/v3/workflow/reduced/best --event deliver --limit 12
+expected_exit=0 actual_exit=0
+   TICK     ID  EVENT                 WIRE / DETAILS
+      1     10  deliver               DATA e0:s0 offset=0 bytes=1
+      1     16  deliver               DATA e0:s1 offset=1 bytes=1
+      3     32  deliver               DATA e0:s2 offset=2 bytes=1
+      3     38  deliver               DATA e0:s3 offset=3 bytes=1
+      5     55  deliver               DATA e0:s0 offset=4 bytes=1
+      5     65  deliver               DATA e0:s1 offset=5 bytes=1
+      7     83  deliver               DATA e0:s2 offset=6 bytes=1
+      7     89  deliver               DATA e0:s3 offset=7 bytes=1
+      9    106  deliver               DATA e0:s0 offset=8 bytes=1
+      9    112  deliver               DATA e0:s1 offset=9 bytes=1
+     11    128  deliver               DATA e0:s2 offset=10 bytes=1
+     11    134  deliver               DATA e0:s3 offset=11 bytes=1
+Displayed 12 of 168 events; full ledger: evidence/v3/workflow/reduced/best/events.jsonl
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier render evidence/v3/workflow/original -o evidence/v3/workflow/original.svg --limit 14
+expected_exit=0 actual_exit=0
+Wrote observed-event SVG: evidence/v3/workflow/original.svg
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier render evidence/v3/workflow/reduced/best -o evidence/v3/workflow/reduced.svg --limit 14
+expected_exit=0 actual_exit=0
+Wrote observed-event SVG: evidence/v3/workflow/reduced.svg
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier replay evidence/v3/workflow/reduced/best -o evidence/v3/workflow/best-replay --json
+expected_exit=3 actual_exit=3
+{"oracle": {"bytes_equal": false, "delivery_event_count": 12, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "evidence/v3/workflow/best-replay", "replay_identical": true, "stats": {"ack_transmissions": 14, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 12, "duplicate_copies": 1, "duplicate_data": 1, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 1, "input_bytes": 12, "invalid_packets": 0, "last_tick": 62, "log_events": 168, "losses": 0, "max_receiver_buffer": 1, "out_of_order": 0, "peak_event_queue": 15, "processed_events": 41, "protocol_complete": true, "quiescence_tick": 14, "receiver_complete_tick": 13, "recovered_bytes": 12, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 3, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 444}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/budget-0 --max-runs 0 --json
+expected_exit=5 actual_exit=5
+{"best_selected": null, "global_minimum_claimed": false, "initial_selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "max_runs": 0, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/budget-0", "reason": "reducer_run_budget", "runs_used": 0, "status": "unknown", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/budget-1 --max-runs 1 --json
+expected_exit=5 actual_exit=5
+{"best_selected": null, "global_minimum_claimed": false, "initial_selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "max_runs": 1, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/budget-1", "reason": "reducer_run_budget", "runs_used": 1, "status": "unknown", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/budget-2 --max-runs 2 --json
+expected_exit=5 actual_exit=5
+{"best_selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "global_minimum_claimed": false, "initial_selected": ["d000001", "d000004", "d000006", "d000008", "d000009"], "max_runs": 2, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/budget-2", "reason": "reducer_run_budget", "runs_used": 2, "status": "unknown", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/reduced --max-runs 1 --json
+expected_exit=5 actual_exit=5
+{"certificate_status": "one_minimal", "integrity_verified": false, "max_runs": 1, "one_minimal_verified": false, "reason": "verification_run_budget", "runs_executed": 1, "status": "unknown", "verified_evaluations": 1}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/reduced --max-runs 0 --json
+expected_exit=5 actual_exit=5
+{"certificate_status": "one_minimal", "integrity_verified": false, "max_runs": 0, "one_minimal_verified": false, "reason": "verification_run_budget", "runs_executed": 0, "status": "unknown", "verified_evaluations": 0}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-edit evidence/v3/workflow/original-witness.json -o evidence/v3/workflow/clean-witness.json --disable d000001 --disable d000002 --disable d000004 --disable d000006 --disable d000008 --disable d000009 --json
+expected_exit=0 actual_exit=0
+{"binding_sha256": "695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833", "execution_performed": false, "output": "evidence/v3/workflow/clean-witness.json", "selected": []}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/clean-witness.json -o evidence/v3/workflow/clean-run --json
+expected_exit=3 actual_exit=3
+{"fingerprint": {"files": {"decisions.json": "f348341f1dd0ed45844186407fbb8f824582207420f492bbd46f129b79c87c5d", "events.jsonl": "a0eac978d644bb010d5c86f61d3612c4faf403f16bea96987e96f78e1b26552b", "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "recovered.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"}, "stats_sha256": "5d663070a6c7a31b0a14f04080a8d567ab1ea8f7299e40c89f6ffe9e49976f53"}, "matches": [], "observation": {"oracle": {"bytes_equal": true, "delivery_event_count": 12, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 12, "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": true}, "outcome": "pass", "protocol_complete": true, "reason": null, "signature": null, "termination": "drained"}, "output": "evidence/v3/workflow/clean-run", "selected": [], "simulations_executed": 2, "unmatched": []}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify evidence/v3/workflow/clean-run --source examples/alias.bin --json
+expected_exit=0 actual_exit=0
+{"bytes_equal": true, "delivery_event_count": 12, "errors": [], "first_mismatch": null, "ok": true, "recovered_bytes": 12, "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": true}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/clean-witness.json -o evidence/v3/workflow/not-target --json
+expected_exit=3 actual_exit=3
+{"best_selected": null, "global_minimum_claimed": false, "initial_selected": [], "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/not-target", "reason": "initial_selection_does_not_reproduce_bound_failure", "runs_used": 2, "status": "not_target", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/not-target --json
+expected_exit=3 actual_exit=3
+{"certificate_status": "not_target", "global_minimum_claimed": false, "integrity_verified": true, "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "one_minimal_verified": false, "reason": "initial_selection_does_not_reproduce_bound_failure", "retained_interventions": null, "runs_executed": 2, "status": "not_target", "target": {"actual_byte": 0, "expected_byte": 4, "failure_class": "byte_substitution", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 12, "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"}, "verified_evaluations": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/tampered-input.json -o evidence/v3/workflow/rejected-input --json
+expected_exit=2 actual_exit=2
+{"error": "witness input hash mismatch", "exit_code": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/tampered-config.json -o evidence/v3/workflow/rejected-config --json
+expected_exit=2 actual_exit=2
+{"error": "witness immutable binding mismatch; only selected may be edited", "exit_code": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/tampered-target.json -o evidence/v3/workflow/rejected-target --json
+expected_exit=2 actual_exit=2
+{"error": "witness immutable binding mismatch; only selected may be edited", "exit_code": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-run evidence/v3/workflow/tampered-wire.json -o evidence/v3/workflow/rejected-wire --json
+expected_exit=4 actual_exit=4
+{"error": "replay diverged at tx=1 field=wire_hex", "exit_code": 4}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/edited-witness.json -o evidence/v3/workflow/reduced --json
+expected_exit=2 actual_exit=2
+{"error": "output already exists: evidence/v3/workflow/reduced; choose a fresh path", "exit_code": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-edit evidence/v3/workflow/original-witness.json -o evidence/v3/workflow/edited-witness.json --disable d000001 --json
+expected_exit=2 actual_exit=2
+{"error": "output already exists: evidence/v3/workflow/edited-witness.json; choose a fresh path", "exit_code": 2}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/forged-reduction --json
+expected_exit=4 actual_exit=4
+{"error": "reduction certificate: fresh wire execution/observation differs at run 2", "exit_code": 4}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier simulate examples/alias.bin -o evidence/v3/workflow/bounded-ack --identity seq-only --seq-bits 2 --window 2 --chunk-size 1 --delay-max 1 --timeout 30 --max-time 50 --faults examples/ack-alias.json --json
+expected_exit=3 actual_exit=3
+{"oracle": {"bytes_equal": false, "delivery_event_count": 8, "errors": ["recovered bytes differ from original at offset 4", "delivery stream differs from original at offset 4"], "first_mismatch": 4, "ok": false, "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836", "source_bytes": 12, "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2", "trace_bytes_equal": false}, "output": "evidence/v3/workflow/bounded-ack", "stats": {"ack_transmissions": 12, "completion_tick": 14, "data_transmissions": 12, "delivered_frames": 8, "duplicate_copies": 1, "duplicate_data": 3, "expired_copies": 0, "fin_transmissions": 1, "goodput_bytes_per_tick": 0.8571428571428571, "ignored_acks": 0, "input_bytes": 12, "invalid_packets": 0, "last_tick": 42, "log_events": 150, "losses": 1, "max_receiver_buffer": 2, "out_of_order": 1, "peak_event_queue": 15, "processed_events": 38, "protocol_complete": true, "quiescence_tick": 14, "receiver_complete_tick": 13, "recovered_bytes": 8, "rejected_data": 0, "retransmissions": 0, "sequence_wraps": 2, "termination": "drained", "timeouts": 0, "wire_bytes_sent": 412}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier witness-export evidence/v3/workflow/bounded-ack -o evidence/v3/workflow/bounded-witness.json --json
+expected_exit=0 actual_exit=0
+{"binding_sha256": "f8121eb25ab022870097ac673b4b3336b1c37d50a180cc7852ad71f0a4f417f9", "catalog": [{"copies": [{"delay": 1}, {"delay": 5}], "epoch": 0, "id": "d000003", "kind": "ACK", "origin_tx": 3, "seq": 0, "wire_hex": "574301030000000000000000aad35df9", "wire_nth": 1}, {"copies": [], "epoch": 0, "id": "d000009", "kind": "DATA", "origin_tx": 9, "seq": 0, "wire_hex": "574301010000000000000001040c4a530d", "wire_nth": 1}], "output": "evidence/v3/workflow/bounded-witness.json", "selected": ["d000003", "d000009"], "target": {"actual_byte": 8, "expected_byte": 4, "failure_class": "length_shortfall", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier reduce evidence/v3/workflow/bounded-witness.json -o evidence/v3/workflow/bounded-reduction --json
+expected_exit=5 actual_exit=5
+{"best_selected": ["d000003", "d000009"], "global_minimum_claimed": false, "initial_selected": ["d000003", "d000009"], "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "output": "evidence/v3/workflow/bounded-reduction", "reason": "unresolved_neighbor", "runs_used": 5, "status": "unknown", "target": {"actual_byte": 8, "expected_byte": 4, "failure_class": "length_shortfall", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"}}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/bounded-reduction --json
+expected_exit=5 actual_exit=5
+{"certificate_status": "unknown", "global_minimum_claimed": false, "integrity_verified": true, "max_runs": 100, "neighborhood": "remove-one-whole-intervention-to-clean-v1", "one_minimal_verified": false, "reason": "unresolved_neighbor", "retained_interventions": 2, "runs_executed": 5, "status": "unknown", "target": {"actual_byte": 8, "expected_byte": 4, "failure_class": "length_shortfall", "first_mismatch": 4, "input_bytes": 12, "predicate": "exact-completed-output-v1", "recovered_bytes": 8, "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"}, "verified_evaluations": 5}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m window_courier verify-reduction evidence/v3/workflow/forged-minimality --json
+expected_exit=4 actual_exit=4
+{"error": "reduction certificate: unknown or failing neighbor cannot support 1-minimality", "exit_code": 4}
+

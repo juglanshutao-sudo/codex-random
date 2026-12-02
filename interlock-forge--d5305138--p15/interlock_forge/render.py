@@ -122,7 +122,7 @@ def poster(renderer,solution,path,hero=None):
     if hero:
         picture=Image.open(hero).convert('RGB');picture.thumbnail((930,770));im.paste(picture,(55+(930-picture.width)//2,170+(770-picture.height)//2))
     else:im.paste(renderer.draw(930,770,span=renderer.extent*1.82),(55,170))
-    title=r['title'].split(' / ',1);serial=title[0] if len(title)==2 else 'STUDY';name=title[-1];_text(draw,(1020,155),serial,94,bold=True);_text(draw,(1020,285),name,40,bold=True,max_width=515);_text(draw,(1020,350),'A verified route through the solid.',22,fill=MUTED,max_width=515)
+    title=r['title'].split(' / ',1);serial=title[0] if len(title)==2 else 'STUDY';name=title[-1];_text(draw,(1020,155),serial,94,bold=True,max_width=515);_text(draw,(1020,285),name,40,bold=True,max_width=515);_text(draw,(1020,350),'A verified route through the solid.',22,fill=MUTED,max_width=515)
     metrics=solution['metrics'];fr=solution['first_release'];m=r['manufacturing'];entries=[('FIRST KEY',metrics['removal_order'][0]),('FIRST RELEASE',f"level {fr['minimum_level']}"),('PATH LEVELS',' . '.join(map(str,metrics['level_profile']))),('CONNECTED PARTS',str(len(r['pieces']))),('NOMINAL CUBE',f"{renderer.extent*m['pitch_mm']:g} mm")]
     for i,(label,value) in enumerate(entries):
         y=421+i*62;_text(draw,(1020,y),label,15,fill=MUTED,bold=True);_text(draw,(1275,y-5),value,27,bold=True,max_width=250)

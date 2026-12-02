@@ -28,3 +28,9 @@ python3 tools/checkpoint_parts.py restore --output-directory restored-checkpoint
 完成新的分段后，作者可对已经关闭的完整检查点执行 `pack`。不要对正在写入的文件打包。清单和分片是完整交付内容，恢复工具只依赖 Python 标准库；运行实验仍使用原有 NumPy/SciPy 依赖。
 
 这项包装是传输环境适配，不计作数值方法或 V3 科研改进。实验来源绑定、原始状态哈希和原始分段记录保持不变。实际恢复与故障验证保存在 `evidence/v3/checkpoint-transport-verification.json`。
+
+## 最终验收范围与贡献
+
+包装工具和八种故障用例由 root 作者提供，原文件未被 P16 作者修改。最终六份状态（288、576、864、1152、1440、1728）共 18 片，均在真实临时目录重组后与原 NPZ 整文件、各字段 dtype/shape/array bytes 一致。八种缺片、字节损坏、重排、路径越界、错误全文件哈希、布尔大小、已有异物和符号链接输入均 exit 2；现有外来字节不变且不发布残缺目标。这是 root/owner 自验，不是独立 reviewer 的复测。
+
+P16 作者另外运行 `python3 tools/verify_tracked_checkout.py`，通过只读 `git ls-files --stage` 与 `git cat-file --batch` 从实际 Git 索引 blob 建立临时目录。初始没有 raw pair NPZ，恢复全部六份后逐一核对报告哈希、严格加载配对包络及物理状态，再与原 V1 u/v/p 比较，最后实际运行 `verify-comparison` 全解码两片。真实输出在 `evidence/v3/tracked-only-verification.json` 及相邻 stdout/stderr。这个测试不依赖原工作区已有的 raw 缓存，也不声称核实了当时尚未发布的远端提交。
