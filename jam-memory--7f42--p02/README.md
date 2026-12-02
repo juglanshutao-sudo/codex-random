@@ -74,3 +74,5 @@ cmp noise-reproduction/noise-trials.csv.gz controls/noise-trials.csv.gz
 为此在两个原定环长各增跑 4,096 个新种子，保持车数、截止步、窗口、两种更新规则和共享随机场不变。在 256 格条件下，28 个种子的规则对比大于 0.005，单个对比最高 0.288，均值 0.0012945。128 格条件下没有种子超过 0.005。把逐种子场当作独立随机实现，每个规则对比都有确定上界 1.25。分别用 Hoeffding 不等式对越线率取单侧上界，两环长以 Bonferroni 分配总错误率 0.05，得到均值上界 0.03142 和 0.03994。它们支持原实验在这两个指定条件下对 0.05 的判断。这次检查属于评审触发的补充实验，保留了原假设、判据及原始结果。
 
 运行 `python3 rare.py --out rare-reproduction`。每行包含可以复算规则对比的四个整数位移。[逐种子结果](evidence/rare/tail.csv) · [上界与计算参数](evidence/rare/summary.json)
+
+[独立审查、发现的问题与复验](reviews/README.md)

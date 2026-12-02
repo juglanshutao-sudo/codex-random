@@ -60,3 +60,5 @@ python audit.py out/reflected
 - [阶段记录](docs/stages.md)。负责人为批次 20261201-7f42d6a9 的 P01 项目负责人。核心数值计算使用 Python、NumPy 和 SciPy，图像与曲线使用 Matplotlib。实现由本项目编写，未复制参照项目源码和图片。仓库中的项目文件适用仓库权利人声明；第三方依赖保留各自的许可证。
 
 在原始计数归档中，键 `holdout_line_0.5_counts` 和 `holdout_line_0.5_fit` 是 32×48×48 整数阵列，首轴即 CSV 中从零开始的样本号。相减可得验证计数。分区、族、光量组成其他键。完整候选表中的 `sensor_nll` 为每像素平均 Poisson 负对数似然（省略与候选无关的阶乘项），排名与该观测的 Poisson 偏差相同。`line_contrast` 是沿线芯与侧带的 Michelson 对比度。与历史图像投影重建和 PNG 编码项目相比，本项目关注光子噪声下的调参风险和核错配。
+
+[独立审查、发现的问题与复验](reviews/README.md)

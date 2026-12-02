@@ -52,3 +52,5 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 ```
 
 数据重建可运行 `python examples/make_captures.py 新目录`。验收包括跨分钟、两机交错、缺张、重复、无序同刻、编号与不同子秒精度、错误输入后的报告保护，及整数容差边界的时间差。[阶段记录](evidence/stages.md)
+
+[独立审查、发现的问题与复验](reviews/README.md)

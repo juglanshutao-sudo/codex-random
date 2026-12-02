@@ -67,3 +67,5 @@ diff evidence/summary.json reproduced/summary.json
 3. Giordano 的图 1、2 对照高低音区的实测分音强度，其整琴实验使用实测谱和感知模型。这里以两种可控衰减率拆解振幅效应，真实低音谱中的不规则峰谷超出该模型。[Explaining the Railsback stretch](https://doi.org/10.1121/1.4931439)
 
 负责人为本批次 P03。代码、合成输入、运行输出及图均为本项目生成。参考论文仅通过链接引用，采用作者或出版方各自的使用条款。项目未另行授予独立开源许可证。工具为 Python 标准库（PSF）、Matplotlib（Matplotlib 许可证）、可选的 NumPy/SciPy（BSD）和文献检索。版本、检验和审查入口见[阶段记录](STAGES.md)。
+
+[独立审查、发现的问题与复验](reviews/README.md)

@@ -15,9 +15,9 @@
   "owner_task": "/root/p05",
   "path": "take-roll--7f42--p05",
   "technical_form": "Python CLI",
-  "status": "待独立复验",
-  "version": "9580ca95ecbb",
-  "source_commit": "9580ca95ecbbea14958a8a00cf356567782d260e",
+  "status": "研发与独立复验通过",
+  "version": "2b2e51fe0de5",
+  "source_commit": "2b2e51fe0de57c4a7e241f453fa7fd253eacadc7",
   "entrypoint": "take_roll.py",
   "run": "python take_roll.py \"examples/day/Unit A\" report",
   "demo": "examples/report/clips.csv",
@@ -25,5 +25,9 @@
     "evidence/v3-tests.txt"
   ],
   "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
-  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1"
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_literature"
+  ]
 }

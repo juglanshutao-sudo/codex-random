@@ -15,9 +15,9 @@
   "owner_task": "/root/p02",
   "path": "jam-memory--7f42--p02",
   "technical_form": "Python + C99",
-  "status": "待独立复验",
-  "version": "0a1124581816",
-  "source_commit": "0a11245818165429c182687d71901cd033eea46a",
+  "status": "研发与独立复验通过",
+  "version": "cfbba80aebba",
+  "source_commit": "cfbba80aebbadf8b4d26b8a24d95bbc4bca2dd4d",
   "entrypoint": "study.py",
   "run": "python study.py --config experiment.json --out out/main",
   "demo": "results/memory.png",
@@ -25,5 +25,11 @@
     "results/result.json"
   ],
   "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
-  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1"
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_literature",
+    "/root/review_methods",
+    "/root/review_replication"
+  ]
 }

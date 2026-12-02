@@ -49,3 +49,5 @@ ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration_t
 测试从磁盘生成声音文件，调用 CLI，再用 CSV 解析器重新打开输出；ffprobe 为可选的独立技术参数对照。样例生成器只接受新的目录。[阶段记录](evidence/stages.md)列出实现变化、验收证据和剩余检查。
 
 负责人为 20261201-7f42d6a9/P05/lead。项目目录 `take-roll--7f42--p05`。原创 Python 代码、样例声音与生成的示例报告采用 [MIT 许可](LICENSE)。外部链接仅用于设计、需求与技术对照，未随包再分发手册或第三方录音。
+
+[独立审查、发现的问题与复验](reviews/README.md)

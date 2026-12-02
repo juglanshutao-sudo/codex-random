@@ -47,3 +47,5 @@ python tests/check_population.py
 ```
 
 参阅[推导与积分方法](evidence/population.md)、[逐频总体期望](results/population.csv)、[总体根的括区](results/population-crossings.json)、[反例与实测校验](evidence/v3-validation.txt)及[各阶段记录](evidence/stages.md)。
+
+[独立审查、发现的问题与复验](reviews/README.md)
