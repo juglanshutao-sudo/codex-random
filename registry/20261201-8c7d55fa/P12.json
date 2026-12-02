@@ -21,14 +21,14 @@
   ],
   "project_path": "projects/motion-states--8c7d55fa--p12",
   "work_branch": "lab/20261201-8c7d55fa",
-  "status": "in_development",
-  "last_material_progress_at": "2026-12-01T18:22:13.775586+00:00",
+  "status": "reviewed_on_work_branch",
+  "last_material_progress_at": "2026-12-02T02:22:55.924219+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "32 路径枚举和前后向结果相符；正在验证训练、模型保存与解码。",
+  "blocker_or_next_action": "独立审查回执在项目 reviews/；已保存工作分支，整合见 PR #6。",
   "risks": [
     "状态标签可交换",
     "方差塌缩"
   ],
   "validation": "冻结种子、独立序列及保存模型再解码",
-  "evidence_commit": "961aaaf92ad02743bd949a356d1c997cc280e7a8"
+  "evidence_commit": "46c4c65bcc76ab60f96a97c6c07e54f45fd67415"
 }

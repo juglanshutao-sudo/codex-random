@@ -21,13 +21,14 @@
   ],
   "project_path": "projects/tile-light--8c7d55fa--p04",
   "work_branch": "lab/20261201-8c7d55fa",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:18:07.827179+00:00",
+  "status": "independent_review",
+  "last_material_progress_at": "2026-12-02T02:22:55.923205+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "blocker_or_next_action": "实现与验证证据已保存本批工作分支；进行独立评审或待复验，见 PR #6。",
   "risks": [
     "指标循环",
     "边缘相位混淆"
   ],
-  "validation": "棋盘、常值及偏移边缘的解析预期"
+  "validation": "棋盘、常值及偏移边缘的解析预期",
+  "evidence_commit": "46c4c65bcc76ab60f96a97c6c07e54f45fd67415"
 }

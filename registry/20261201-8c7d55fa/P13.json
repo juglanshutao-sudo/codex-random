@@ -21,13 +21,14 @@
   ],
   "project_path": "projects/null-calculus--8c7d55fa--p13",
   "work_branch": "lab/20261201-8c7d55fa",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:18:07.829304+00:00",
+  "status": "independent_review",
+  "last_material_progress_at": "2026-12-02T02:22:55.924382+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "blocker_or_next_action": "实现与验证证据已保存本批工作分支；进行独立评审或待复验，见 PR #6。",
   "risks": [
     "三值逻辑优先级",
     "穷举域界限"
   ],
-  "validation": "SQLite 小域交叉比对及经典 NULL 反例"
+  "validation": "SQLite 小域交叉比对及经典 NULL 反例",
+  "evidence_commit": "46c4c65bcc76ab60f96a97c6c07e54f45fd67415"
 }
