@@ -109,6 +109,21 @@ class CommandTests(unittest.TestCase):
                     self.assertEqual(proc.returncode, 0, proc.stderr)
                     self.assertEqual(json.loads(proc.stdout.decode("utf-8"))["pairs"], [["松","竹"]])
 
+    def test_help_and_diagnostics_are_utf8(self):
+        for codec in ("ascii", "cp1252"):
+            env = dict(os.environ, PYTHONIOENCODING=codec)
+            for args in [[], ["solve"], ["audit"], ["verify"], ["census"], ["verify-census"]]:
+                with self.subTest(codec=codec, args=args):
+                    proc = subprocess.run([sys.executable, "roomrotor.py", *args, "--help"],
+                                          cwd=ROOT, env=env, capture_output=True)
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    self.assertEqual(proc.stderr, b"")
+                    self.assertIn("偏好表" if args else "稳定搭档", proc.stdout.decode("utf-8"))
+            error = subprocess.run([sys.executable, "roomrotor.py", "solve", "不存在.json"],
+                                   cwd=ROOT, env=env, capture_output=True)
+            self.assertEqual(error.returncode, 2)
+            self.assertIn("不存在.json", error.stderr.decode("utf-8"))
+
     def test_audit_and_error_channels(self):
         result = cli("audit", "examples/two-rotations.json", "examples/candidate.json")
         self.assertFalse(json.loads(result.stdout)["stable"])

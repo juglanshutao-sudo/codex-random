@@ -33,3 +33,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_roomrotor.CommandTests.
 `PYTHONDONTWRITEBYTECODE=1 python3 compare_proofs.py` 对相同输入并行比较两种证明格式的语义覆盖和紧凑 UTF-8 体积；指标不含磁盘缩进。原始结果见 [proof-comparison.json](evidence/proof-comparison.json)。八人无解种子 36 的 12 步规约为 858 字节，新清单在全部 105 种分组上给出反例并通过独立复核，占 7,652 字节。八人有解种子 0 发现两个稳定分组，V1 只需给出其中一个。十人种子 42 独立复核了 945 种分组，其中一个稳定。十二人将有 10,395 份，此模式公开限定为十人；普通轨迹求解仍可用于更大组。
 
 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -v` 共通过 14 项测试。新测试覆盖四人全体输入的 3,888 项分组、十人上界、十二人拒绝路径、篡改单项或覆盖数和 CLI 往返。用 `python3 roomrotor.py verify-census examples/no-solution.json evidence/no-solution.census.json` 复核随附演示，结果为 105 组、0 个稳定解。
+
+## V3 复验补正 · 中文帮助输出
+
+2026-12-02。评审在 V3 固定提交 `5b6526fe4031c8d761fff9cfbc9808d2123a3868` 确认五个 JSON 命令可在 ASCII / CP1252 环境使用，但 `PYTHONIOENCODING=cp1252 python3 roomrotor.py solve --help` 仍因 argparse 编码中文抛出 UnicodeEncodeError（退出 1）。在解析命令前显式配置标准输出和标准错误的 UTF-8 文本编码，帮助和正常 JSON 共用此输出路径，诊断保留中文文件名。保留前一版固定回执与证据。
+
+`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -v` 全部 15 项通过。新增测试在两种编码下分别启动顶层及五个子命令的帮助，12 次均返回 0、标准错误为空且 UTF-8 中文内容完整；另有两次中文缺失文件诊断均返回 2、UTF-8 路径完整。原有四组中文 JSON 输入输出回归也通过。

@@ -29,6 +29,9 @@ def read(path):
 
 
 def main():
+    # argparse can emit help or diagnostics before command dispatch.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description="求稳定搭档配对、查阻塞对、复核消除证书")
     cmds = parser.add_subparsers(dest="action", required=True)
     for name, doc, extra in [
@@ -58,8 +61,7 @@ def main():
             report = check_census(prefs, read(args.certificate))
         else:
             report = verify(prefs, read(args.certificate))
-        output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-        sys.stdout.buffer.write(output.encode("utf-8"))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     except (ValueError, OSError, RecursionError) as exc:
         print(f"RoomRotor 错误：{exc}", file=sys.stderr)
         return 2
