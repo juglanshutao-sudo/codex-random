@@ -1,6 +1,7 @@
 """Binding Proof. A configurable Pratt parser and minimum grouping printer."""
 import argparse
 from itertools import combinations
+from optimal import minimum
 import json
 import re
 import sys
@@ -56,6 +57,8 @@ class Grammar:
         yield None, pos
 
     def parse(self, source):
+        if not isinstance(source, str):
+            raise ValueError('source must be a string')
         tokens = iter(self.lex(source))
         tok, pos = next(tokens)
         def take():
@@ -148,17 +151,28 @@ def witnesses(g, t, text):
 
 
 def report(payload):
+    if not isinstance(payload, dict) or 'table' not in payload:
+        raise ValueError('request must be an object containing table')
     g = Grammar(payload['table'])
     if ('ast' in payload) == ('source' in payload):
         raise ValueError('supply exactly one of ast or source')
     t = g.tree(payload['ast']) if 'ast' in payload else g.parse(payload['source'])
-    text, trials = exhaustive(g, t)
+    text, states = minimum(g, t)
     parsed = g.parse(text)
     if parsed != t:
         raise AssertionError('round-trip mismatch')
     proof = witnesses(g, t, text)
     return {'expression': text, 'minimum_pairs': len(proof), 'ast': t, 'reparsed': parsed,
-            'round_trip': True, 'witnesses': proof, 'candidate_parses': trials}
+            'round_trip': True, 'witnesses': proof, 'optimization_states': states}
+
+
+def unique_object(entries):
+    result = {}
+    for name, value in entries:
+        if name in result:
+            raise ValueError(f'duplicate JSON key {name!r}')
+        result[name] = value
+    return result
 
 
 def main():
@@ -167,7 +181,7 @@ def main():
     arg = ap.parse_args()
     try:
         text = sys.stdin.read() if arg.file == '-' else Path(arg.file).read_text(encoding='utf-8')
-        print(json.dumps(report(json.loads(text)), indent=2))
+        print(json.dumps(report(json.loads(text, object_pairs_hook=unique_object)), indent=2))
     except (KeyError, ValueError, TypeError, OSError, RecursionError) as exc:
         ap.exit(2, f'binding: {exc}\n')
 

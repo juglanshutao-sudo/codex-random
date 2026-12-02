@@ -1,0 +1,51 @@
+{
+  "seed": 11841,
+  "random_tables": 120,
+  "exact_comparisons": 960,
+  "pair_deletion_checks": 1423,
+  "cpython_cases": 9,
+  "scaling": [
+    {
+      "operators": 8,
+      "minimum_pairs": 7,
+      "dp_states": 17,
+      "dp_seconds": 5.6e-05,
+      "enumerated_candidates": 128,
+      "enumeration_seconds": 0.0054
+    },
+    {
+      "operators": 11,
+      "minimum_pairs": 10,
+      "dp_states": 23,
+      "dp_seconds": 5.8e-05,
+      "enumerated_candidates": 1024,
+      "enumeration_seconds": 0.040011
+    },
+    {
+      "operators": 14,
+      "minimum_pairs": 13,
+      "dp_states": 29,
+      "dp_seconds": 0.000124,
+      "enumerated_candidates": 8192,
+      "enumeration_seconds": 0.450576
+    },
+    {
+      "operators": 32,
+      "minimum_pairs": 31,
+      "dp_states": 65,
+      "dp_seconds": 0.000247
+    },
+    {
+      "operators": 64,
+      "minimum_pairs": 63,
+      "dp_states": 129,
+      "dp_seconds": 0.000826
+    },
+    {
+      "operators": 120,
+      "minimum_pairs": 119,
+      "dp_states": 241,
+      "dp_seconds": 0.001421
+    }
+  ]
+}
