@@ -2,6 +2,7 @@
 """Trace tab-separated Humdrum spines across simultaneous path records."""
 import argparse
 import json
+import io
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -121,6 +122,9 @@ class Trace:
                         raise ScoreError(number, c, "missing ! in local comment")
             else:
                 kind = "data"
+                for c, tok in enumerate(tokens, 1):
+                    if tok.startswith(("*", "!")):
+                        raise ScoreError(number, c, "interpretation or comment field in data record")
             self.rows.append(dict(line=number, kind=kind, tokens=tokens, nodes=before, after=self.current))
         if self.current:
             raise ScoreError(number + 1, None, "end of input with unterminated spines")
@@ -137,6 +141,46 @@ class Trace:
                     if root in roots:
                         yield f"{row['line']}\t{c}\t{n}\t{','.join(map(str, roots))}\t{tok}"
 
+    def why(self, line, column):
+        """Return only the ancestor subgraph for one physical input field."""
+        if not 1 <= line <= len(self.rows):
+            raise ValueError(f"line {line} is outside the score")
+        row = self.rows[line - 1]
+        if row["kind"] == "global":
+            raise ScoreError(line, None, "global record has no spine fields")
+        if not 1 <= column <= len(row["nodes"]):
+            raise ScoreError(line, column, "column is outside this record")
+        target = row["nodes"][column - 1]
+        family = set()
+        pending = [target]
+        while pending:
+            n = pending.pop()
+            if n not in family:
+                family.add(n)
+                pending.extend(self.nodes[n].parents)
+        events = []
+        for n in sorted(family):
+            node = self.nodes[n]
+            event_line, first = node.birth
+            record = self.rows[event_line - 1]
+            inputs = []
+            for offset in range(max(1, len(node.parents))):
+                index = first - 1 + offset
+                inputs.append({"column": index + 1, "token": record["tokens"][index]})
+            events.append({**asdict(node), "input_fields": inputs})
+        moves = []
+        for prior in self.rows[:line - 1]:
+            if prior["kind"] != "path":
+                continue
+            after = {n: i for i, n in enumerate(prior["after"], 1) if n in family}
+            for i, n in enumerate(prior["nodes"], 1):
+                if n in after and after[n] != i:
+                    moves.append({"line": prior["line"], "node": n, "from": i,
+                                  "to": after[n], "operator": prior["tokens"][i - 1]})
+        return {"field": {"line": line, "column": column, "token": row["tokens"][column-1],
+                          "node": target, "roots": self.nodes[target].roots},
+                "events": events, "moves": moves}
+
     def json(self):
         return {"nodes": [asdict(n) for n in self.nodes.values()], "rows": self.rows}
 
@@ -149,15 +193,21 @@ def main():
     extract = commands.add_parser("extract", help="write matching physical data fields as TSV")
     extract.add_argument("score", help="UTF-8 Humdrum file or - for stdin")
     extract.add_argument("--root", type=int, required=True, help="1-based root number")
+    why = commands.add_parser("why", help="trace one physical field back through all ancestor branches")
+    why.add_argument("score", help="UTF-8 Humdrum file or - for stdin")
+    why.add_argument("line", type=int, help="1-based physical line")
+    why.add_argument("column", type=int, help="1-based tab-delimited field")
     args = cli.parse_args()
     try:
         if args.score == "-":
-            score = Trace().read(sys.stdin)
+            score = Trace().read(io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig"))
         else:
             with Path(args.score).open(encoding="utf-8-sig") as records:
                 score = Trace().read(records)
         if args.command == "trace":
             print(json.dumps(score.json(), ensure_ascii=False))
+        elif args.command == "why":
+            print(json.dumps(score.why(args.line, args.column), ensure_ascii=False, indent=2))
         else:
             for line in score.extract(args.root):
                 print(line)
