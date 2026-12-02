@@ -1,6 +1,6 @@
 """Gaussian-prior Bradley–Terry fit using damped Newton and dense Cholesky."""
 import math
-from collections import Counter
+from collections import Counter, deque
 from itertools import combinations
 
 PRECISION = 1.0
@@ -71,11 +71,16 @@ def fit(n, counts):
     raise ValueError("Model fit did not converge")
 
 
-def components(n, counts):
+def neighbors_for(n, counts):
     neighbors = [set() for _ in range(n)]
     for i, j in counts:
         neighbors[i].add(j)
         neighbors[j].add(i)
+    return neighbors
+
+
+def components(n, counts):
+    neighbors = neighbors_for(n, counts)
     groups = []
     visited = set()
     for i in range(n):
@@ -122,10 +127,64 @@ def first_cycle(graph):
     return []
 
 
-def analyze(items, votes):
+def observations(items, votes):
     ids = [item["id"] for item in items]
     index = {v: i for i, v in enumerate(ids)}
     counts = Counter((index[v["winner"]], index[v["loser"]]) for v in votes)
+    return ids, index, counts
+
+
+def gap_variance(cov, i, j):
+    return cov[i][i] + cov[j][j] - 2 * cov[i][j]
+
+
+def contrast(items, active, a, b):
+    """Compute a two-candidate contrast and show a shortest chain of recorded comparisons."""
+    ids, index, counts = observations(items, active)
+    if a == b:
+        raise ValueError("choose two different candidates")
+    if a not in index or b not in index:
+        raise ValueError("unknown candidate ID")
+    i, j = index[a], index[b]
+    adjacent = neighbors_for(len(ids), counts)
+    previous = {i: None}
+    queue = deque([i])
+    while queue and j not in previous:
+        start = queue.popleft()
+        for end in sorted(adjacent[start]):
+            if end not in previous:
+                previous[end] = start
+                queue.append(end)
+    report = dict(a=a, b=b, label_a=items[i]["label"], label_b=items[j]["label"],
+                  a_wins=counts[i, j], b_wins=counts[j, i], basis="disconnected",
+                  route=[], difference=None, difference_sd=None, interval95=None, p_higher=None)
+    if j not in previous:
+        return report
+
+    path = [j]
+    while path[-1] != i:
+        path.append(previous[path[-1]])
+    path.reverse()
+    by_pair = {}
+    for v in active:
+        by_pair.setdefault(frozenset((v["winner"], v["loser"])), []).append(v)
+    for x, y in zip(path, path[1:]):
+        pair = frozenset((ids[x], ids[y]))
+        report["route"].append(dict(a=ids[x], b=ids[y], a_wins=counts[x, y], b_wins=counts[y, x],
+                                    votes=[{k: v[k] for k in ("id", "winner", "loser", "note")}
+                                           for v in by_pair[pair]]))
+    scores, cov, _, _ = fit(len(ids), counts)
+    delta = scores[i] - scores[j]
+    sd = math.sqrt(gap_variance(cov, i, j))
+    report.update(basis="direct" if len(path) == 2 else "indirect",
+                  difference=delta, difference_sd=sd,
+                  interval95=[delta - 1.96*sd, delta + 1.96*sd],
+                  p_higher=0.5*math.erfc(-delta / (math.sqrt(2)*sd)))
+    return report
+
+
+def analyze(items, votes):
+    ids, _, counts = observations(items, votes)
     n = len(ids)
     scores, cov, iterations, residual = fit(n, counts)
     groups = components(n, counts)
@@ -148,7 +207,7 @@ def analyze(items, votes):
             graph[i].append(j)
         if reverse > forward:
             graph[j].append(i)
-        variance = cov[i][i] + cov[j][j] - 2 * cov[i][j]
+        variance = gap_variance(cov, i, j)
         p = sigmoid(scores[i] - scores[j])
         gain = 0.5 * math.log1p(p * (1 - p) * variance)
         bridge = membership[i] != membership[j]

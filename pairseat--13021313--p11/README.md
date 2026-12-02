@@ -20,6 +20,7 @@ python3 pairseat.py --db my-wall.db choose
 python3 pairseat.py --db my-wall.db suggest
 python3 pairseat.py --db my-wall.db vote park house --note "The crowded bank introduces the theme immediately."
 python3 pairseat.py --db my-wall.db rank
+python3 pairseat.py --db my-wall.db contrast diner park
 python3 pairseat.py --db my-wall.db undo --note "Reconsider after checking the object file."
 python3 pairseat.py --db my-wall.db export --out my-wall-audit.json
 ```
@@ -35,12 +36,21 @@ Supply a UTF-8 CSV with headers `id,label` or `id,label,detail`. Provide 2–100
 - **Split judgments** show direct counts in both directions. A **majority cycle** traces a closed path of pairwise majorities, including cycles longer than three. `export` contains the count for every observed pair and the full event trail. A cycle can coexist with a fitted total order.
 - **Next pair** prioritizes connecting evidence groups and then reducing uncertainty in the score vector. The `suggest` command prints the selection reason and the score-difference SD. The `choose` prompt keeps the estimated winner hidden when you judge a pair.
 
+## Inspect a decision between two works
+
+Run `contrast A B` for any two candidate IDs. It prints their active win counts, the fitted score difference, its approximate 95% interval and the approximate posterior probability that A is stronger than B on your criterion. This last quantity estimates uncertainty about the ordering. Win probability in a single future judgment answers a different question.
+
+In the archived example *Nighthawks* leads *A Sunday on La Grande Jatte—1884* by 0.420 log-strength units. The interval runs from −1.661 to +2.500 and the approximate ordering probability is 65.4%. The record preserves the original rationale for vote #1. *Nighthawks* and *Untitled #92* have no direct vote. Their report shows one shortest chain through *La Grande Jatte*, with active votes #1 and #6. When the works belong to separate groups, the report asks for a linking judgment and leaves the difference unestimated.
+
+Use `contrast A B --json` for the complete active journal entries on the displayed path. The terminal shows at most three entries per link. A path establishes how the candidates are connected. The model uses the judgments in their entire connected group, including any opposing votes. [Example reports](evidence/v3-workflow.txt)
+
 [Method, workflow and sources](METHOD.md) · [Stage evidence](STAGES.md)
 
 ## Verify locally
 
 ```sh
 python3 -B evidence/probe.py
+python3 -B evidence/contrast_check.py
 python3 -B -m unittest discover -s tests -v
 python3 -B samples/replay.py
 ```

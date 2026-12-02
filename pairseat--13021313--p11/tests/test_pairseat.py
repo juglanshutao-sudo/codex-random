@@ -126,6 +126,43 @@ class CLITests(unittest.TestCase):
             self.assertNotIn("Traceback", message)
             self.assertEqual(self.db.read_bytes(), before)
 
+    def test_contrast_connectivity_and_source_votes(self):
+        self.invoke("vote", "diner", "park", "--note", "Opens with distance")
+        self.invoke("vote", "park", "house", "--note", "Group portrait")
+        before = self.audit()
+        direct = json.loads(self.invoke("contrast", "park", "diner", "--json"))
+        self.assertEqual([direct["a_wins"], direct["b_wins"]], [0, 1])
+        self.assertEqual(direct["route"][0]["votes"][0]["note"], "Opens with distance")
+        indirect = json.loads(self.invoke("contrast", "diner", "house", "--json"))
+        self.assertEqual(indirect["basis"], "indirect")
+        self.assertEqual([x["votes"][0]["id"] for x in indirect["route"]], [1, 2])
+        self.assertIn("zero lies within", self.invoke("contrast", "diner", "house"))
+        reverse = json.loads(self.invoke("contrast", "house", "diner", "--json"))
+        self.assertAlmostEqual(indirect["difference"], -reverse["difference"])
+        self.assertAlmostEqual(indirect["p_higher"] + reverse["p_higher"], 1.0)
+        cross = json.loads(self.invoke("contrast", "house", "still", "--json"))
+        self.assertEqual(cross["basis"], "disconnected")
+        self.assertIsNone(cross["p_higher"])
+        self.assertEqual(cross["route"], [])
+        self.invoke("contrast", "diner", "diner", ok=False)
+        self.invoke("contrast", "diner", "typo", ok=False)
+        self.assertEqual(self.audit(), before)
+        self.invoke("undo", "2")
+        after = json.loads(self.invoke("contrast", "diner", "house", "--json"))
+        self.assertEqual(after["basis"], "disconnected")
+        self.assertEqual(after["route"], [])
+
+    def test_contrast_uses_gap_covariance(self):
+        for winner, loser in [("park", "house")] * 3 + [("house", "park")]:
+            self.invoke("vote", winner, loser)
+        r = json.loads(self.invoke("contrast", "park", "house", "--json"))
+        self.assertAlmostEqual(r["difference"], 0.683623839, places=8)
+        p = 1 / (1 + math.exp(-0.683623839))
+        expected_sd = math.sqrt(2 / (1 + 8*p*(1-p)))
+        self.assertAlmostEqual(r["difference_sd"], expected_sd, places=8)
+        self.assertAlmostEqual(r["interval95"][0], 0.683623839 - 1.96*expected_sd, places=8)
+        self.assertAlmostEqual(r["p_higher"], 0.5*math.erfc(-0.683623839 / (math.sqrt(2)*expected_sd)), places=8)
+
     def test_bad_input_creates_no_database(self):
         bad = self.db.parent/"bad.csv"
         self.db = self.db.parent/"bad.db"

@@ -7,7 +7,7 @@ import sqlite3
 import sys
 from contextlib import closing
 
-from model import PRECISION, analyze
+from model import PRECISION, analyze, contrast
 from store import connect, create, snapshot, undo, vote
 
 
@@ -20,6 +20,10 @@ def parser():
     init.add_argument("--question", required=True, help="the same curatorial criterion for every pair")
     sub.add_parser("rank", help="show ranking, uncertainty and disagreements")
     sub.add_parser("suggest", help="explain the next recommended pair")
+    pair = sub.add_parser("contrast", help="inspect the score gap and judgment trail between any two candidates")
+    pair.add_argument("a")
+    pair.add_argument("b")
+    pair.add_argument("--json", action="store_true", help="emit all active votes behind the example path")
     manual = sub.add_parser("vote", help="record a comparison using candidate IDs")
     manual.add_argument("winner")
     manual.add_argument("loser")
@@ -49,7 +53,33 @@ def show_rank(session, result):
         print(f"Split judgments: {d['a']} vs {d['b']} — {d['a_wins']} / {d['b_wins']} wins.")
     if result["majority_cycle"]:
         print("Majority cycle (each beats the next): " + " > ".join(result["majority_cycle"]))
-    print("Use 'choose' for the next judgment or 'export' for the evidence.")
+    print("Use 'contrast A B' to inspect a gap, 'choose' to judge again, or 'export' for the full audit.")
+
+
+def show_contrast(r):
+    a, b = r["a"], r["b"]
+    print(r["question"])
+    print(f"{a} ({r['label_a']}) versus {b} ({r['label_b']})")
+    print(f"Direct active judgments: {r['a_wins']} for {a}, {r['b_wins']} for {b}.")
+    if r["basis"] == "disconnected":
+        print("Separate comparison groups. A judgment linking the groups is needed to read this gap.")
+        return
+    lo, hi = r["interval95"]
+    print(f"Fitted log-strength gap ({a} minus {b}): {r['difference']:+.3f}, "
+          f"approx. 95% interval [{lo:+.3f}, {hi:+.3f}].")
+    if lo <= 0 <= hi:
+        print("Either ordering remains plausible: zero lies within the interval.")
+    else:
+        print(f"The interval favors {a if lo > 0 else b} under the fitted model.")
+    print(f"Approx. posterior probability that {a} has greater strength: {r['p_higher']:.1%}.")
+    print("One observed path through the comparison graph. The fit uses the whole connected group.")
+    for edge in r["route"]:
+        print(f"  {edge['a']} — {edge['b']}  ({edge['a_wins']} / {edge['b_wins']} wins)")
+        for v in edge["votes"][:3]:
+            reason = f"  {v['note']}" if v["note"] else ""
+            print(f"    #{v['id']} {v['winner']} > {v['loser']}{reason}")
+        if len(edge["votes"]) > 3:
+            print(f"    {len(edge['votes'])-3} more active judgments in --json.")
 
 
 def next_pair(items, session, result, explain):
@@ -81,6 +111,14 @@ def run(args):
             print(f"Undid judgment #{undo(db, args.id, args.note)}. The journal retains both events.")
             return
         session, items, events, active = snapshot(db)
+        if args.command == "contrast":
+            report = contrast(items, active, args.a, args.b)
+            report["question"] = session["question"]
+            if args.json:
+                print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+            else:
+                show_contrast(report)
+            return
         result = analyze(items, active)
         if args.command == "rank":
             show_rank(session, result)

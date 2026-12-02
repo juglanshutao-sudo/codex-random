@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return subprocess.run([*cmd, *args], input=stdin, text=True, capture_output=True, check=True).stdout
 
     print(run("init", str(ROOT/"samples/catalog.csv"), "--question", expected["session"]["question"]), end="")
+    print(run("contrast", "diner", "still"), end="")
     for event in expected["events"]:
         if event["kind"] == "undo":
             message = run("undo", str(event["target"]), "--note", event["note"])
@@ -27,6 +28,8 @@ with tempfile.TemporaryDirectory() as tmp:
         print(message, end="")
     print(run("rank"), end="")
     print(run("suggest"), end="")
+    print(run("contrast", "diner", "park"), end="")
+    print(run("contrast", "diner", "still"), end="")
     result = json.loads(run("export"))
     assert result["active_vote_ids"] == expected["active_vote_ids"]
     assert result["analysis"] == expected["analysis"]
