@@ -1,0 +1,68 @@
+P13 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ node tests/core.cjs
+{
+  "rampCenterForwardReverse": [
+    17192,
+    16790
+  ],
+  "directionFirstPass": [
+    9085271,
+    9060922
+  ],
+  "light": 3053260,
+  "heavy": 15129533,
+  "demoSha256": "314f6c93db43fc84b3737954956a940e71422bd413bbcf5ecd6b39657cd3796b",
+  "replay": "identical",
+  "strokes": 34
+}
+
+exit 0
+
+$ node tests/contact.cjs
+{
+  "flatCenter": [
+    333,
+    665
+  ],
+  "profiles": [
+    {
+      "pressure": 250,
+      "uphillForward": 0.03531400156837574,
+      "uphillReverse": 0.02251799974673169,
+      "downhillForward": 0.021366372374293684,
+      "downhillReverse": 0.033480979539314615
+    },
+    {
+      "pressure": 600,
+      "uphillForward": 0.13590114670763,
+      "uphillReverse": 0.08967250835510099,
+      "downhillForward": 0.08568670036910424,
+      "downhillReverse": 0.12984269161954962
+    },
+    {
+      "pressure": 900,
+      "uphillForward": 0.27587856650141285,
+      "uphillReverse": 0.18973490045061298,
+      "downhillForward": 0.18248542948809338,
+      "downhillReverse": 0.2655455386856093
+    }
+  ]
+}
+
+exit 0
+
+$ python tests/browser.py
+{
+  "browser": "Chromium 156.0.8078.79",
+  "desktop": "1440×900",
+  "mobile": "390×844",
+  "sampleRGBA": "367b439d8c4d14845d2cbe403f19b1f34581bc145c719b4b608ec3daf3265689",
+  "crossViewportRecipeRGBA": "9ad20f56c32755d9d38977d8f105ca177573473d0a02413bc742d49b75324999",
+  "exportPixels": "matches 800×520 working area inside 800×616 captioned PNG",
+  "touch": "CDP touch contact/move/release passed",
+  "seedControl": "2631 new sheet, original recovered byte-for-byte; -1 rejected",
+  "pageErrors": []
+}
+
+exit 0

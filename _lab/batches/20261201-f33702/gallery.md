@@ -118,13 +118,13 @@ V3 · 独立复验 · 项目树 `b2015f8fa454`
 
 ## P10 · [Mileage Intervals](../../../mileage-intervals--f33702--p10/)
 
-AI 工作流应用 · 审查中
+AI 工作流应用 · 独立复验通过
 
 教师用真实汽车资料训练连续油效回归并检验预测区间的时间迁移。训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计。
 
-V3 · 项目树 `56cd83a41fd9`
+V3 · 独立复验 · 项目树 `5d65517a4c08`
 
-[运行说明](../../../mileage-intervals--f33702--p10/README.md) · [演示](../../../mileage-intervals--f33702--p10/evidence/audit.txt) · [验证材料](../../../mileage-intervals--f33702--p10/evidence) · 审查记录待补 · [迭代记录](../../../mileage-intervals--f33702--p10/docs/stages.md) · [项目元数据](../../../mileage-intervals--f33702--p10/project.json)
+[运行说明](../../../mileage-intervals--f33702--p10/README.md) · [演示](../../../mileage-intervals--f33702--p10/evidence/audit.txt) · [验证材料](../../../mileage-intervals--f33702--p10/evidence) · [审查](../../../mileage-intervals--f33702--p10/docs/reviews/README.md) · [迭代记录](../../../mileage-intervals--f33702--p10/docs/stages.md) · [项目元数据](../../../mileage-intervals--f33702--p10/project.json)
 
 在项目目录运行 <code>python -B mileage.py predict evidence/model.json examples/citroen.json</code>
 

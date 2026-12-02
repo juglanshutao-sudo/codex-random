@@ -1,0 +1,20 @@
+P09 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest discover -s tests -v
+test_backtrack_and_small_brute_force (test_inventory_search.Search.test_backtrack_and_small_brute_force) ... ok
+test_containment_closure_and_actual_size_on_disk (test_packet.Packet.test_containment_closure_and_actual_size_on_disk) ... ok
+test_frontdoor_rejects_and_preserves_packet (test_packet.Packet.test_frontdoor_rejects_and_preserves_packet) ... ok
+test_inventory_witness_from_edges_instead_of_debit (test_packet.Packet.test_inventory_witness_from_edges_instead_of_debit) ... ok
+test_malformed_units_and_identity (test_packet.Packet.test_malformed_units_and_identity) ... ok
+test_published_AAW_card (test_packet.Packet.test_published_AAW_card) ... ok
+test_rectangular_one_piece_threshold_and_species (test_packet.Packet.test_rectangular_one_piece_threshold_and_species) ... ok
+test_exact_decimal_board_trims (test_print.PhysicalOutput.test_exact_decimal_board_trims) ... ok
+test_pdf_cli_and_limits (test_print.PhysicalOutput.test_pdf_cli_and_limits) ... ok
+test_tiles_and_vector_offsets (test_print.PhysicalOutput.test_tiles_and_vector_offsets) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.643s
+
+OK
+
+exit 0

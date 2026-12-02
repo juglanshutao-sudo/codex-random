@@ -1,0 +1,19 @@
+P04 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python -m unittest -v
+test_all_rows_and_odd_symmetry (test_bench.KeplerTests.test_all_rows_and_odd_symmetry) ... ok
+test_exact_special_cases_and_domain (test_bench.KeplerTests.test_exact_special_cases_and_domain) ... ok
+test_failure_is_visible (test_bench.KeplerTests.test_failure_is_visible) ... ok
+test_oracle_resolves_sub_ulp_root_corrections (test_bench.KeplerTests.test_oracle_resolves_sub_ulp_root_corrections) ... ok
+test_reference_residual_and_precision_sensitivity (test_bench.KeplerTests.test_reference_residual_and_precision_sensitivity) ... ok
+test_reviewed_wrong_sign_is_auditable (test_bench.KeplerTests.test_reviewed_wrong_sign_is_auditable) ... ok
+test_saved_study_and_cli (test_bench.KeplerTests.test_saved_study_and_cli) ... ok
+test_seed_and_stable_small_angle (test_bench.KeplerTests.test_seed_and_stable_small_angle) ... ok
+test_sharper_bracket_and_subnormal (test_bench.KeplerTests.test_sharper_bracket_and_subnormal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.891s
+
+OK
+
+exit 0
