@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-fd6c785e3e-P07",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "剪辑版本间的字幕重定时 · Anchor Retime",
+  "name": "anchor-retime",
+  "category": "D",
+  "core_mechanism": "Piecewise monotone rational time mapping of WebVTT cue boundaries and inline word timestamps with byte-preserving edits and a per-band audit.",
+  "version": "1.0",
+  "run": "python3 retime.py check examples/river.vtt examples/landmarks.csv --details",
+  "demo": "evidence/river-release.vtt",
+  "status": "in_review",
+  "tests": "python3 -m unittest -v",
+  "iterations": "ITERATIONS.md"
+}
