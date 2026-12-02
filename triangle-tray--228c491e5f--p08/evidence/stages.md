@@ -12,3 +12,18 @@
 python3 -B -m unittest discover -s tests -v
 python3 -B examples/demo.py /tmp/triangle-new-demo
 ~~~
+
+## V2 · 已回无效纸卡和分台保密
+
+独立交付评审用同盘双勾纸卡，证实 V1 只能拒收其转录，留空又会计作未回。评审还在 300 人的厨房打印件发现续页缺少原料键和“仅工作人员”。负责人先以两项失败测试复现，再修改 CSV 点收、报告与打印表头。新模板接受原始勾选、明确的 INVALID 状态和必填原因，封存时保留原始字节，台账按纸卡区分双勾、已回空白、缺席、未回。兼容 V1 两列合法输入；预封存核对继续只报告点收，不揭示得分。13 人回归样本含 5 份有效（4 对）、2 份无效、1 人缺席及 5 张未回，单侧概率 11/243。样品键与场次标记放入自动重复的打印表头；用实际 Chromium A4 布局验证 300 人产生的 14 页全部包含标记与两款长名称，盘号依序完整。[修复前重现](v2-red.txt) · [修复后 9 项测试](v2-tests.txt) · [实际 PDF 逐页核对](v2-print.txt) · [对应源码摘要](v2-source.sha256)
+
+## V3 · 摆盘时直接剪贴杯签
+
+V1/V2 的准备单要求工作人员照抄每个三位码到杯上，一场 300 人最多需抄 900 次。新增 A4 可裁杯签，每盘三签，每签保留完整卡号、左中右杯位和盲码，可在发盘前逐杯匹配。杯签渲染器与评审卡共用仅含公开字段的输入。使用同一数据库重印杯签逐字节一致。实测 300 人产生 34 页，逐页从 PDF 提取文字，核对 900 个码的顺序和各自卡号，并抽看首张打印栅格。厨房纸 14 页重复密钥的修订也在同次最高人数测试复核。打印实验采用本机 Chromium 与 A4 PDF，尚无实体打印、粘贴、真人品评或错贴率测量。[现行生产源码摘要](v3-source.sha256) · [功能缺口复现](v3-red.txt) · [10 项测试](v3-tests.txt) · [300 人实印核查](v3-print.txt) · [首张杯签](cup-labels-preview.png) · [16 人封存演示](v3-demo.txt) · [演示原始答卷和逐卡台账压缩包](v3-session/staff-only.zip)
+
+印刷验收脚本另须 Python Playwright、Chromium 和 Poppler（命令 pdftotext）。预览图片可选生成，需 pdftoppm。
+
+~~~sh
+python3 -B evidence/verify_print.py --labels
+python3 -B examples/demo.py new-synthetic-session
+~~~

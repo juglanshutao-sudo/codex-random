@@ -46,6 +46,31 @@ def blind_cards(cards):
     return page("三杯盲评 · 评审卡","".join('<section class="sheet">'+"".join(tickets[i:i+2])+'</section>' for i in range(0,len(tickets),2)))
 
 
+def cup_labels(cards):
+    """Nine tray rows per A4 sheet. All detachable pieces are safe on a blind cup."""
+    style = """<style>
+    .label-sheet{break-inside:avoid;margin-bottom:2rem}.label-sheet+.label-sheet{break-before:page}
+    .label-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed #566963}
+    .label-row:last-child{border-bottom:1px dashed #566963}
+    .cup{height:23mm;border-left:1px dashed #566963;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .cup:last-child{border-right:1px dashed #566963}.cup small{font:12px monospace;letter-spacing:.06em}.cup b{font-size:26px;line-height:1.3}
+    @media print{.label-sheet{margin:0}.label-sheet p{font-size:12px}}
+    </style>"""
+    sheets = []
+    for i in range(0,len(cards),9):
+        group = cards[i:i+9]
+        header = f'<div class="head"><h2>三杯盲评 · 杯签</h2><small>第 {i//9+1} / {(len(cards)+8)//9} 页</small></div>'
+        rows = []
+        for c in group:
+            pieces = ''.join(f'<div class="cup"><small>{c.id}</small><b>{pos} {code}</b></div>'
+                             for pos,code in zip("左中右",c.codes))
+            rows.append(f'<div class="label-row">{pieces}</div>')
+        sheets.append('<section class="label-sheet">'+header+
+                      '<p>沿虚线剪开，每杯一签。贴杯后，按同一盘卡号和左、中、右杯位逐一复核。</p>'+
+                      ''.join(rows)+'</section>')
+    return page("三杯盲评 · 杯签",style+''.join(sheets))
+
+
 def csv_text(header, rows):
     f=io.StringIO(newline="")
     w=csv.writer(f,lineterminator="\n")
@@ -64,16 +89,18 @@ def preparation(plan):
     for t in trays:
         cells="".join(f'<td><b>{code}</b>　{letter}</td>' for code,letter in zip(t["codes"],t["order"]))
         rows.append(f'<tr><td>{t["card"]}</td>{cells}<td>□</td></tr>')
-    return page("三杯盲评 · 厨房专用",head+'<p>按同一行从左至右摆盘，盲码朝向评审。核对后仅交出该盘与对应评审卡。</p>'+key+
+    repeated = '<tr><th colspan="5">'+head+key+'</th></tr>'
+    return page("三杯盲评 · 厨房专用",'<p>按同一行从左至右摆盘，盲码朝向评审。核对后仅交出该盘与对应评审卡。</p>'+
                 f'<p class="meta">{len(trays)} 盘　·　预登记 α = {plan["alpha"]}</p><p class="meta">{stats}</p>'+
-                '<table><thead><tr><th>卡号</th><th>左　码 / 样</th><th>中　码 / 样</th><th>右　码 / 样</th><th>复核</th></tr></thead><tbody>'+
+                '<table><thead>'+repeated+'<tr><th>卡号</th><th>左　码 / 样</th><th>中　码 / 样</th><th>右　码 / 样</th><th>复核</th></tr></thead><tbody>'+
                 "".join(rows)+'</tbody></table>')
 
 
 def print_files(plan):
     cards=[Card(t["card"],tuple(t["codes"])) for t in plan["trays"]]
     output = {"panel/all-cards.html":blind_cards(cards), "staff/preparation.html":preparation(plan),
-              "staff/responses-template.csv":csv_text(("card","choice"),((c.id,"") for c in cards)),
+              "staff/cup-labels.html":cup_labels(cards),
+              "staff/responses-template.csv":csv_text(("card","choice","status","reason"),((c.id,"","","") for c in cards)),
               "staff/preparation.csv":csv_text(("card","order","code1","code2","code3"),
                                                ((t["card"],t["order"],*t["codes"]) for t in plan["trays"]))}
     for c in cards:
@@ -98,7 +125,7 @@ def report_text(report):
     r=report
     lines=["三杯盲评 · 封存报告",f'场次 {r["session"]}　封存 {r["sealed"]}',
            f'样品 A　{r["samples"]["A"]}　样品 B　{r["samples"]["B"]}',
-           f'应邀 {r["invited"]}　有效 {r["valid"]}　确认缺席 {r["absent"]}　未收回 {r["missing"]}　答对 {r["correct"]}',
+           f'应邀 {r["invited"]}　交回 {r["returned"]}（有效 {r["valid"]}、已回无效 {r["invalid"]}）　确认缺席 {r["absent"]}　未收回 {r["missing"]}　答对 {r["correct"]}',
            f'独立单次三角差异检验。机会答对率 1/3，预登记 α = {r["alpha"]}。']
     if r["valid"]:
         k=r["critical_correct"]
@@ -121,7 +148,7 @@ def archive(path, closed_session):
                   "session/plan.json":json.dumps(plan,ensure_ascii=False,indent=2),
                   "input/original.csv":raw, "results/report.txt":report_text(report),
                   "results/report.json":json.dumps(report,ensure_ascii=False,indent=2),
-                  "results/ledger.csv":csv_text(("card","order","odd_code","choice","outcome"),ledger)})
+                  "results/ledger.csv":csv_text(("card","order","odd_code","choice","outcome","reason"),ledger)})
     with new_file(path) as temp, ZipFile(temp,"w",ZIP_DEFLATED) as z:
         for name,data in files.items():
             z.writestr(name,data)

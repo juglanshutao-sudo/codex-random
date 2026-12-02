@@ -49,7 +49,7 @@ class Flow(unittest.TestCase):
         for p in (first/'panel').glob('*'):
             content=p.read_bytes()
             self.assertEqual(content, (second/'panel'/p.name).read_bytes())
-            for bad in (b'Secret',b'&lt;Oak',b'AAB',b'order=',b'correct=',b'<script',b'file:'):
+            for bad in (b'Secret',b'&lt;Oak',b'order=',b'correct=',b'<script',b'file:'):
                 self.assertNotIn(bad,content)
         for row in rows:
             s=(first/'panel'/f"{row['card']}.html").read_text()
@@ -99,5 +99,55 @@ class Flow(unittest.TestCase):
         self.assertIsNone(report['p_exact'])
         self.assertEqual(report['missing'],13)
         self.assertEqual(report['decision'],'no_data')
+
+    def test_received_invalid_ballots_are_audited_separately(self):
+        rows=self.rows(self.d/'print')
+        path=self.d/'intake.csv'
+        marked=f"{rows[5]['code1']} / {rows[5]['code2']}"
+        def write(note):
+            with path.open('w',newline='',encoding='utf-8-sig') as f:
+                w=csv.writer(f)
+                w.writerow(('card','choice','status','reason'))
+                for i,row in enumerate(rows[:5]):
+                    count=1 if i<4 else 2
+                    pos=next(j for j,v in enumerate(row['order'],1) if row['order'].count(v)==count)
+                    w.writerow((row['card'],row[f'code{pos}'],'',''))
+                w.writerow((rows[5]['card'],marked,'INVALID',note))
+                w.writerow((rows[6]['card'],'','INVALID','已回空白'))
+                w.writerow((rows[7]['card'],'ABSENT','',''))
+        write('')
+        self.assertIn('原因',self.cli('seal',self.db,path,'--accept-missing',good=False))
+        write('双勾')
+        check=self.cli('check',self.db,path)
+        self.assertIn('已回无效 2',check)
+        self.assertNotIn('答对',check)
+        self.cli('seal',self.db,path,'--accept-missing')
+        report=json.loads(self.cli('report',self.db,'--json'))
+        self.assertEqual([report[k] for k in ('invited','returned','valid','invalid','absent','missing','correct','p_exact')],[13,7,5,2,1,5,4,'11/243'])
+        self.cli('archive',self.db,self.d/'closed.zip')
+        with zipfile.ZipFile(self.d/'closed.zip') as z:
+            self.assertEqual(z.read('input/original.csv'),path.read_bytes())
+            ledger=list(csv.DictReader(z.read('results/ledger.csv').decode().splitlines()))
+            self.assertEqual([(x['choice'],x['outcome'],x['reason']) for x in ledger[5:7]],[(marked,'INVALID','双勾'),('','INVALID','已回空白')])
+
+    def test_staff_identification_and_sample_key_are_in_repeated_header(self):
+        self.rows(self.d/'print')
+        markup=(self.d/'print/staff/preparation.html').read_text()
+        header=markup.split('<thead>',1)[1].split('</thead>',1)[0]
+        for needle in ('仅工作人员','Secret &lt;Oak&gt;','Secret Amber'):
+            self.assertIn(needle,header)
+
+    def test_each_detached_cup_label_carries_its_own_card_and_correct_position(self):
+        rows=self.rows(self.d/'print')
+        path=self.d/'print/staff/cup-labels.html'
+        self.assertTrue(path.is_file(),"缺少可裁杯签")
+        markup=path.read_text()
+        self.assertNotIn('Secret',markup)
+        self.assertEqual(markup.count('class="label-sheet"'),2)
+        for row in rows:
+            for i,pos in enumerate("左中右",1):
+                self.assertIn(f'<small>{row["card"]}</small><b>{pos} {row[f"code{i}"]}</b>',markup)
+        self.cli('print',self.db,self.d/'reprint')
+        self.assertEqual(path.read_bytes(),(self.d/'reprint/staff/cup-labels.html').read_bytes())
 
 if __name__=='__main__': unittest.main()

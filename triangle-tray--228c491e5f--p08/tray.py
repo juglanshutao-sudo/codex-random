@@ -24,7 +24,7 @@ def main():
     for cmd,label in (("check","查重、查错及点收，显示缺席与未收回卡号"),("seal","锁定整份回收 CSV")):
         q=sub.add_parser(cmd,help=label)
         q.add_argument("session")
-        q.add_argument("csv",help="完整 CSV 快照，表头 card,choice")
+        q.add_argument("csv",help="完整 CSV 快照，表头 card,choice,status,reason（兼容原两列）")
         if cmd=="seal":
             q.add_argument("--accept-missing",action="store_true",help="已核对仍未收回的卡，将其排除于有效人数")
     q=sub.add_parser("report",help="查看封存统计")
@@ -45,8 +45,8 @@ def main():
         elif args.command in ("check","seal"):
             seal=args.command=="seal"
             counts=session.check_or_seal(args.session,args.csv,seal,getattr(args,"accept_missing",False))
-            print(f'有效 {counts["valid"]}；确认缺席 {len(counts["absent"])}；未收回 {len(counts["missing"])}。')
-            for key,label in (("absent","缺席"),("missing","未收回")):
+            print(f'有效 {counts["valid"]}；已回无效 {len(counts["invalid"])}；确认缺席 {len(counts["absent"])}；未收回 {len(counts["missing"])}。')
+            for key,label in (("invalid","已回无效"),("absent","缺席"),("missing","未收回")):
                 if counts[key]: print(label+"　"+", ".join(counts[key]))
             if seal: print("场次已封存。使用 report 查阅结果。")
         elif args.command=="report":

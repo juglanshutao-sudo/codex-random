@@ -1,4 +1,4 @@
-"""Real CLI run with thirteen paper returns from fourteen synthetic assessors."""
+"""Real CLI run with fourteen paper returns from sixteen synthetic assessors."""
 import argparse
 import csv
 import json
@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 root=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser(description="合成流程演练：14 名评审，12 份有效答案、1 人缺席、1 张未回")
+p=argparse.ArgumentParser(description="合成流程演练：16 名评审，12 份有效、2 张无效、1 人缺席、1 张未回")
 p.add_argument("directory",type=Path,help="新建演练目录")
 p.add_argument("--correct",type=int,choices=range(13),default=8)
 args=p.parse_args()
@@ -23,18 +23,21 @@ def run(*words):
     return result.stdout
 
 
-run("prepare",db,"--a","柑橘试制 17","--b","柑橘试制 18","--people",14)
+run("prepare",db,"--a","柑橘试制 17","--b","柑橘试制 18","--people",16)
 run("print",db,d/"print")
 with (d/"print/staff/preparation.csv").open(encoding="utf-8") as f:
     trays=list(csv.DictReader(f))
 with (d/"answers.csv").open("w",newline="",encoding="utf-8") as f:
     w=csv.writer(f)
-    w.writerow(("card","choice"))
+    w.writerow(("card","choice","status","reason"))
     for i,t in enumerate(trays[:12]):
         count=1 if i<args.correct else 2
         pos=next(j for j,s in enumerate(t["order"],1) if t["order"].count(s)==count)
-        w.writerow((t["card"],t[f"code{pos}"]))
-    w.writerow((trays[12]["card"],"ABSENT"))
+        w.writerow((t["card"],t[f"code{pos}"],"",""))
+    double = trays[12]
+    w.writerow((double["card"],double["code1"]+"/"+double["code2"],"INVALID","双勾"))
+    w.writerow((trays[13]["card"],"","INVALID","已回空白"))
+    w.writerow((trays[14]["card"],"ABSENT","",""))
 run("check",db,d/"answers.csv")
 run("seal",db,d/"answers.csv","--accept-missing")
 summary=run("report",db)

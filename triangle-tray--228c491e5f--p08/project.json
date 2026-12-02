@@ -11,8 +11,8 @@
   "owner_agent": "/root/p08",
   "title": "三杯盲评",
   "name": "三杯盲评 · Triangle Tray",
-  "status": "待独立评审",
-  "version": "V1",
+  "status": "V3 作者验证通过，待独立复验",
+  "version": "V3",
   "exploratory": false,
   "demand_driven": true,
   "main_user_action": "为两批饮品制作平衡盲盘、收回答案并封存独立差异检验。",
@@ -24,11 +24,13 @@
   ],
   "entry": "tray.py",
   "run": "python3 examples/demo.py citrus-demo",
-  "demo": "evidence/v1-session/print/panel/all-cards.html",
+  "demo": "evidence/v3-session/print/panel/all-cards.html",
   "evidence": [
     "evidence/stages.md",
-    "evidence/v1-tests.txt",
-    "evidence/v1-session/report.txt",
-    "evidence/v1-session/staff-only.zip"
+    "evidence/v3-tests.txt",
+    "evidence/v3-print.txt",
+    "evidence/v3-session/report.txt",
+    "evidence/v3-session/staff-only.zip",
+    "evidence/cup-labels-preview.png"
   ]
 }
