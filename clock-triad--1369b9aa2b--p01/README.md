@@ -1,0 +1,36 @@
+# 三钟归因台
+
+如果实验室只有三台振荡器，测得 A−B、B−C、C−A，能把抖动分回每一台吗？这个离线实验用已知绝对真值的模拟数据，检验三角帽估计的收益与失效条件。频率残差用同一归一化单位，方差用该单位的平方，平方损失用四次方。
+
+## 运行
+
+需要 Python 3.9 或更高，仅用标准库。在本目录运行：
+
+```sh
+python -B run.py examples/bench.json
+python -B run.py examples/bench.json --json --raw trials.csv > result.json
+python -B v0/check.py
+python -B -m unittest -v
+```
+
+第一条命令并列打印目标钟 A 的配对比较；完整 JSON 包含三个钟的结果及相同观测的两世界证书。CSV 的一行是一种情景、一个记录长度、一次模拟中的一个钟。修改配置的 sigma（3 个独立噪声标准差）、scenarios（命名的 3 个共模载荷）、seed、lengths 和 repeats 可重复不同实验。重复运行同一配置和 Python 版本得到相同记录。
+
+## 读结果
+
+长度 96 时，在默认 160 次配对模拟中，独立噪声条件下，三角帽相对于把 A−B 全部方差归给 A 的基线，将均方误差降低 8.80（95% 模拟区间 8.22 至 9.37）。当 A、C 同受载荷 3 的扰动，帽估计低估 A 的噪声，均方误差增加 67.05（63.71 至 70.39）。两项预登记预测均获支持。在载荷 [1.5,3,0] 条件下，A 的真实方差 3.25、期望帽估计 −1.25，160 次中 159 次出现负估计。完全同模时即使全是正估计，差分仍看不见共有噪声。[预登记](PREREG.md) · [运行输出](evidence/demo.txt) · [逐次原始估计](evidence/trials.csv) · [完整报告](evidence/report.json)
+
+## 方法与可证伪条件
+
+取各钟为独立分量 σᵢεᵢ 加同一因子 λᵢz；四种驱动在每一时刻各自独立、服从标准正态，时刻之间独立。每条记录使用 n−1 分母。若 Vᵢⱼ 为成对差分的样本方差，目标 A 的帽估计是 (V_AB + V_CA − V_BC)/2，另两个钟循环置换。对照钟依次为 B、C、A。
+
+这个逆解亦等于 A−B 与 A−C 的样本协方差。记两者的总体方差为 p、q，协方差为 h。帽估计的高斯方差为 (pq+h²)/(n−1)，而 A−B 基线的方差为 2p²/(n−1)。两者分别加上相对真实方差的偏差平方，给出解析 MSE。配对损失差的标准误取逐试次差值的样本标准差除以重复次数的平方根。结果中的区间估计的是模拟均值；工程置信区间还需要仪器噪声、漂移及同步误差模型。独立、小样本和相关三种原因可以产生不同的负值比例；一次负值无法唯一诊断原因。
+
+精确证书将长度 8 的同一序列逐项加到三个钟上。与原钟正交的附加分量使绝对样本方差从 8/7 变为 40/7，三条差分的每一项均相同。完整输入值和两套绝对读数见 [V0 证书](evidence/v0.json)。
+
+## 参照与来源
+
+- Riley 的《Handbook of Frequency Stability Analysis》印本第 93–95 页给出同时配对、参考噪声修正与负估计的限制。这里采用固定采样间隔的白频率噪声与普通样本方差，没有推广到色噪声或多 τ Allan 稳定度曲线。[NIST SP 1065](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf)
+- Tavella 与 Premoli 讨论相关频标、负估计及协方差矩阵非唯一性。本实验用显式共同驱动控制协方差，真值仅用于评分；从差分推断任意完整协方差矩阵超出可识别范围。[NASA NTRS 原文](https://ntrs.nasa.gov/citations/19920024130)
+- AllanTools 的 three_cornered_hat_phase 文档列出三对观测、独立假设和按钟反演公式。这里保留带符号的方差，读数来自模拟，未对接其实测相位文件。[AllanTools 函数说明](https://allantools.readthedocs.io/en/latest/functions.html#allantools.three_cornered_hat_phase)
+
+所有代码、配置与算例为本项目原创。实验记录由上述命令生成，未包含第三方数据或软件；遵循仓库适用许可。迭代与回归记录见 [实验记录](ITERATIONS.md)。
