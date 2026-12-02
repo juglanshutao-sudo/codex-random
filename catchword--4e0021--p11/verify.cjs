@@ -40,4 +40,23 @@ for(const c of cases){
  for(const i of pair)assert.ok(engine.candidates(c.sheets.length,[c.clues[i]]).some(o=>!engine.fits(claim,o)));
  const supported=engine.candidates(c.sheets.length,pair.map(i=>c.clues[i]));
  console.log("  Only sufficient pair: "+pair.map(i=>c.clues[i].title).join(" + ")+"; "+supported.length+" possible assemblies, all support "+c.witnesses[witness].name+". Both individual observations admit the rival.");
+  // Each listed pair combines a physical mark and the textual reference.
+  // Independent leaf-permutation oracle counts appear in evidence/citations.txt.
+  const splits = {
+    bell:{"0,2":[0,4],"1,2":[1,3]},
+    salt:{"0,1":[7,1],"1,2":[4,0]},
+    blue:{"0,3":[32,16],"1,3":[14,2],"2,3":[0,24]}
+  };
+  for (const [ids,counts] of Object.entries(splits[c.id])) {
+    const cited=ids.split(",").map(Number);
+    const results=engine.compareReadings(c,cited,c.start);
+    assert.deepEqual(results.map(r=>r.count),counts);
+    results.forEach(({count,order},w)=>{
+      if(count===0){assert.equal(order,null);return;}
+      assert.ok(cited.every(i=>engine.fits(c.clues[i],order)));
+      assert.ok(engine.fits(c.witnesses[w].claim,order));
+    });
+    console.log("  Witness comparison "+ids+": "+counts.join(" / "));
+  }
+
 }

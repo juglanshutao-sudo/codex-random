@@ -7,3 +7,5 @@
 @media(max-width:365px){.page{padding:9px}.passage{font-size:15px}.deskfoot{align-items:flex-start}.intro h1{font-size:34px}.desk-btn{font-size:12px;padding:5px}.tools button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pageid{text-transform:none}
+
+.alternative{border-top:1px solid var(--rule);padding:9px 0}.alternative h3{margin:0}.alternative summary{cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:3px}.alternative details p{font-family:var(--serif);font-size:17px}.example-order{background:#e8e6d7;padding:9px 12px;display:flex;flex-wrap:wrap;gap:6px}.example-note{color:var(--muted);font-style:italic}

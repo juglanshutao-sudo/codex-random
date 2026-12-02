@@ -33,7 +33,23 @@
     const orders = candidates(c.sheets.length, rules);
     return orders.length > 0 && orders.every(order => fits(c.witnesses[witness].claim,order));
   }
-  const api = {leaves, boards, fits, candidates, supports};
+  // Preserve a representative binding for each compatible witness. When
+  // several work, keep as much of the player's current leaf order as possible.
+  function compareReadings(c, cited, board) {
+    const rules = cited.map(i => c.clues[i]);
+    const admissible = candidates(c.sheets.length, rules);
+    const current = leaves(board);
+    return c.witnesses.map(w => {
+      const compatible = admissible.filter(order => fits(w.claim, order));
+      let best = null, distance = Infinity;
+      for (const order of compatible) {
+        const difference = order.filter((id, i) => id !== current[i]).length;
+        if (difference < distance) { best = order; distance = difference; }
+      }
+      return {count:compatible.length, order:best};
+    });
+  }
+  const api = {leaves, boards, fits, candidates, supports, compareReadings};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CatchwordEngine = api;
 })(globalThis);

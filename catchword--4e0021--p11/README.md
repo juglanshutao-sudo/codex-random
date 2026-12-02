@@ -50,7 +50,7 @@ The V0 [feasibility probe](evidence/v0.txt) removed each of three observations i
 
 The browser test runs its own loopback server and writes to the evidence directory. Verified with Chromium 156.0.8078.79 and Python Playwright 1.62.0. Node.js 24.22.3 runs the verifier, Python 3.12.14 can serve the UI. Neither is a runtime dependency of the static game itself. [Mobile session](evidence/mobile.png) · [Filed finding](evidence/filed.png) · [Workflow record](evidence/browser.txt)
 
-On initial desktop inspection, uppercase styling made the shelf labels α/β appear as A/B on the pages while the tray used Greek lowercase. I retained the shelf-label case in the page headers, reran the browser workflow and inspected the resulting desktop and 390-pixel touch layouts. The narrow layout keeps the leaves paired and places the nesting controls below them. An independent review is pending.
+On initial desktop inspection, uppercase styling made the shelf labels α/β appear as A/B on the pages while the tray used Greek lowercase. I retained the shelf-label case in the page headers, reran the browser workflow and inspected the resulting desktop and 390-pixel touch layouts. The narrow layout keeps the leaves paired and places the nesting controls below them. The independent [V1 playtest and accessibility review](reviews/independent.md) also completed a different dossier at 320px and exported and reopened its finding.
 
 All 40 leaf-side passages, witnesses, endings, case data, source code and generated screenshots are original to this project, released with the [MIT license](LICENSE). Font shapes are supplied by the user's local browser fonts. The optional test driver uses [Playwright (Apache-2.0)](https://github.com/microsoft/playwright-python/blob/main/LICENSE) and a local Chromium installation with its [distributed licenses](https://www.chromium.org/chromium-projects/). No package install is needed to play.
 
@@ -59,3 +59,11 @@ V3 comparison opportunity: when a citation pair permits both witnesses, the inte
 ## V2 · 读屏对话框名称
 
 Independent review of the frozen game found that Field guide and Casebook opened unnamed dialogs in Chromium’s accessibility tree. Every dialog now takes its accessible name from its visible heading. The browser test locates the guide by “Working with a gathering” and the casebook by “Your casebook”, including after importing a saved file. The original game only labeled the controls that opened these dialogs.
+
+## V3 · 两种装订，两份证词
+
+Choose one material clue and one textual clue and press **Compare citations**. The comparison counts the bindings consistent with each witness. Expand either account to inspect a concrete order, the positions of the two disputed passages and any uncited observations it contradicts. Ties between possible examples use the order retaining the most leaves at the player's current positions. Closing comparison returns to the original table.
+
+In dossier I the catchword and the Refrain allow four bindings. In one the Charge precedes the Remission; three reverse those passages. The F ii signature and the Refrain also allow four bindings, but all four support Nan. The evidence can settle the dispute before it settles every leaf. The reader can investigate this distinction even before filing a reconstruction.
+
+`python tests/citations.py` independently enumerates all 720, 720 and 40,320 flat leaf permutations. It filters for conjugate positions, tests signatures and actual printed opening words, then counts the compatible witnesses for every material/text pair. [Seven comparison results](evidence/citations.txt) · [Interactive comparison](evidence/comparison.png)
