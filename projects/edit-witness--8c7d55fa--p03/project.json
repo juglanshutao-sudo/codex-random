@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P03",
+  "title": "换位证词",
+  "category": "G",
+  "core_mechanism": "受限编辑与非受限 Damerau 距离交叉比较，显式编辑图广搜为独立裁判",
+  "path": "projects/edit-witness--8c7d55fa--p03",
+  "purpose": "核对转录错误是否改变候选词的距离排名",
+  "owner": "/root/p03",
+  "status": "ready_for_review",
+  "version": "V3-author",
+  "run": "python3 -B witness.py --input examples/transcript.json --oracle",
+  "demo": "results/registered_cases.json",
+  "review": null
+}

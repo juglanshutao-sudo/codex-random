@@ -1,0 +1,131 @@
+{
+  "motifs": [
+    {
+      "query": "ab",
+      "candidate": "bca",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "ab",
+        "ba",
+        "bca"
+      ],
+      "oracle_agrees": true
+    },
+    {
+      "query": "ac",
+      "candidate": "cba",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "ac",
+        "ca",
+        "cba"
+      ],
+      "oracle_agrees": true
+    },
+    {
+      "query": "ba",
+      "candidate": "acb",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "ba",
+        "ab",
+        "acb"
+      ],
+      "oracle_agrees": true
+    },
+    {
+      "query": "bc",
+      "candidate": "cab",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "bc",
+        "cb",
+        "cab"
+      ],
+      "oracle_agrees": true
+    },
+    {
+      "query": "ca",
+      "candidate": "abc",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "ca",
+        "ac",
+        "abc"
+      ],
+      "oracle_agrees": true
+    },
+    {
+      "query": "cb",
+      "candidate": "bac",
+      "osa": 3,
+      "dl": 2,
+      "gap": 1,
+      "oracle_path": [
+        "cb",
+        "bc",
+        "bac"
+      ],
+      "oracle_agrees": true
+    }
+  ],
+  "reversal": {
+    "query": "ca####fe",
+    "candidates": [
+      {
+        "candidate": "abc####edf",
+        "osa": 6,
+        "dl": 4,
+        "gap": 2,
+        "oracle_path": [
+          "ca####fe",
+          "ac####fe",
+          "abc####fe",
+          "abc####ef",
+          "abc####edf"
+        ],
+        "oracle_agrees": true
+      },
+      {
+        "candidate": "xxxxx#fe",
+        "osa": 5,
+        "dl": 5,
+        "gap": 0,
+        "oracle_path": [
+          "ca####fe",
+          "ca##x#fe",
+          "ca#xx#fe",
+          "caxxx#fe",
+          "cxxxx#fe",
+          "xxxxx#fe"
+        ],
+        "oracle_agrees": true
+      }
+    ],
+    "winners": {
+      "osa": [
+        "xxxxx#fe"
+      ],
+      "dl": [
+        "abc####edf"
+      ]
+    },
+    "pairs": [
+      {
+        "left": "abc####edf",
+        "right": "xxxxx#fe",
+        "change": "strict_reversal"
+      }
+    ]
+  }
+}
