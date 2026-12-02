@@ -1,4 +1,23 @@
 {
+  "P02": {
+    "code_commit": "ca8fadb5c87ba8ca0083b4b150d51165528a71fc",
+    "code_sha256": {
+      "compact.py": "ff03af41fdc216310732b570cce76c5d3911e9e86b613853766e1980f8fdc558",
+      "followup.py": "894e9851bb9577efb1baf8ae0650cd9cd723e1ad3dc3c30479ff1fa0d97e0d72",
+      "run.py": "cea0e043cd76d2e293c4216169ea9d491a51f28a9c2497d4091fa1acf09f91eb"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P02-literature.md",
+      "/root/catalog": "reviews/P02-methods.md",
+      "/root": "reviews/P02-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/v2/paired.csv",
+      "REVIEW.md"
+    ]
+  },
   "P04": {
     "code_commit": "9cbd2b0277f59d4d02e14d0b0b4e095740379908",
     "code_sha256": {
@@ -85,6 +104,24 @@
       "REVIEW.md"
     ]
   },
+  "P09": {
+    "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
+    "code_sha256": {
+      "edge.py": "b47482a9f2e6e78e7d11f811024a0131aa20fa6d94986d4932de3b46623867fd",
+      "plates.py": "85d6c90b381a27885576e613e3bb4b185d2c9b2665c2012738af0a75b4ec3035",
+      "proof.py": "b8d2716279f6f5fe4a6509c4d4a353b6712fb50ae3cbbe4ee4c02aa311e19e6d",
+      "verify.py": "885e459444e876164a7976abfbe562aad93b807f3975dbbba34d84fe2a62b4b9"
+    },
+    "reviewers": {
+      "/root/p10": "reviews/P09-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "demo/workshop.pdf",
+      "REVIEW.md"
+    ]
+  },
   "P11": {
     "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
     "code_sha256": {
@@ -130,6 +167,30 @@
     },
     "reviewers": {
       "/root/p13": "reviews/P14-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "index.html",
+      "REVIEW.md"
+    ]
+  },
+  "P15": {
+    "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
+    "code_sha256": {
+      "app.js": "f7e7694614d24bc600d803b235a2884e588b3dbb6664f267c636a88d8b40691c",
+      "browser_check.py": "e56de3a792aede04598c41be201344d98e5dcca508c2f80b563a058c416e02eb",
+      "cut.js": "a2a533d24a052b46aa5775ae410771c3b8e5ca304b9adefe71e974f410d98c95",
+      "index.html": "a67f46e226ff05248aaf8e2bd692c7aa48a83356bf6dd76d14794e6942382e92",
+      "marks.js": "7f587bdebdc53010fe03f0faf948c631da27069c7903cff0ce7d6f5b619dd605",
+      "planner.js": "8327be94cebd2dfbf8f06a975a51beffaf8387146888bc617d0c907b312a395c",
+      "proof.js": "677a6b1aa0ccf99a95885f2c52c120da45d66198727b59c6dfc514484ac1dca5",
+      "proof_check.py": "ed7c1b102559bb273b4b22e4c7c7ce80948d8b47c91a5c4e1cba184783444506",
+      "style.css": "95dccd45b09348adb71e32fa2423e467b392576eab3c0deea8b50fbbf981a5b6",
+      "test.js": "e4ba354df41f2220d03a507a6b715e75e7ff1d9bb947dbb21b1ccd5e80e424a7"
+    },
+    "reviewers": {
+      "/root/p16": "reviews/P15-review.md"
     },
     "exploratory": false,
     "demand": false,

@@ -9,13 +9,20 @@
   "purpose": "为窗帘制作人从有固定花位和长度的布卷排出整幅裁剪顺序，在下刀前复核粉线与接缝。",
   "main_user_action": "输入卷长、折边、花回、起始相位和接缝落差，导出裁剪票并回算实际粉线。",
   "core_mechanism": "整数周期相位上的子集动态规划，结合实测裁口坐标的独立接缝与布卷重建。",
-  "keywords": ["帘幅", "半落对花", "裁剪", "布卷", "印花相位", "动态规划"],
+  "keywords": [
+    "帘幅",
+    "半落对花",
+    "裁剪",
+    "布卷",
+    "印花相位",
+    "动态规划"
+  ],
   "artifact": "index.html",
   "demo": "index.html",
   "screenshot": "evidence/desktop.png",
   "version": "V3",
-  "status": "V3-review",
+  "status": "已通过独立复验",
   "run": "node cut.js examples/studio.json",
   "evidence": "EVIDENCE.md",
-  "review": "../_lab/batches/20261201-f9ea0616/reviews/P15-review.md"
+  "review": "REVIEW.md"
 }
