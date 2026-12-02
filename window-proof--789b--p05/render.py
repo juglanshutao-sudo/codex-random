@@ -1,7 +1,9 @@
 """Trace a synthetic DICOM's 8-bit grayscale display transfer."""
 import argparse
 import csv
+from fractions import Fraction
 from hashlib import sha256
+from math import lcm
 from io import BytesIO
 import json
 from pathlib import Path
@@ -67,7 +69,7 @@ def decode(payload):
 def choose(ds, args):
     centers, widths = numbers(ds, "WindowCenter"), numbers(ds, "WindowWidth")
     if args.window is not None:
-        c, w = args.window
+        c, w = map(float, args.window)
         source = "override"
     else:
         idx = args.preset if args.preset is not None else 0
@@ -109,6 +111,37 @@ def modality_values(stored, slope, intercept):
     return result
 
 
+def stored_lut(ds, domain, fn, c, w, tokens, invert):
+    """Map each possible stored word once; linear windows have rational boundaries."""
+    if fn == "SIGMOID":
+        values = modality_values(domain, float(ds.get("RescaleSlope", 1)), float(ds.get("RescaleIntercept", 0)))
+        return quantize(window(values, c, w, fn), invert)
+    center, width = (Fraction(str(x)) for x in tokens)
+    slope = Fraction(str(ds.get("RescaleSlope", 1)))
+    intercept = Fraction(str(ds.get("RescaleIntercept", 0)))
+    if fn == "LINEAR":
+        center -= Fraction(1, 2)
+        width -= 1
+    if not width:
+        return np.fromiter((255 * ((int(x)*slope + intercept > center) != invert) for x in domain),
+                           dtype=np.uint8, count=len(domain))
+    gain = slope / width
+    offset = (intercept - center) / width + Fraction(1, 2)
+    if invert:
+        gain, offset = -gain, 1 - offset
+    den = lcm(gain.denominator, offset.denominator)
+    g, b = int(gain * den), int(offset * den)
+    return np.fromiter((min(255, max(0, (510*(g*int(x) + b) + den) // (2*den))) for x in domain),
+                       dtype=np.uint8, count=len(domain))
+
+
+def preset_tokens(ds, index):
+    def value(name):
+        v = ds.get(name)
+        return v[index] if isinstance(v, MultiValue) else v
+    return value("WindowCenter"), value("WindowWidth")
+
+
 def generate(payload, args, out):
     ds, words, stored, slope, intercept = decode(payload)
     c, w, fn, source = choose(ds, args)
@@ -116,7 +149,25 @@ def generate(payload, args, out):
     modality = modality_values(stored, slope, intercept)
     unit = window(modality, c, w, fn)
     invert = ds.PhotometricInterpretation == "MONOCHROME1"
-    pixels = quantize(unit, invert)
+    low = -(1 << (ds.BitsStored - 1)) if ds.PixelRepresentation else 0
+    high = low + (1 << ds.BitsStored) - 1
+    domain = np.arange(low, high + 1)
+    selected = args.window if args.window is not None else preset_tokens(ds, args.preset or 0)
+    lut = stored_lut(ds, domain, fn, c, w, selected, invert)
+    pixels = lut[stored - low]
+    if args.compare_preset is not None:
+        idx = args.compare_preset
+        if idx < 0 or idx >= min(len(numbers(ds, "WindowCenter")), len(numbers(ds, "WindowWidth"))):
+            raise ValueError("comparison preset index outside available paired windows")
+        tokens = preset_tokens(ds, idx)
+        center2, width2 = map(float, tokens)
+        window(np.array([0.]), center2, width2, fn)
+        other = stored_lut(ds, domain, fn, center2, width2, tokens, invert)
+        counts = np.bincount((stored - low).ravel(), minlength=len(domain))
+        write_csv(out / "comparison.csv", ("stored", "pixel_count", "selected", "alternative", "delta"),
+                  ((int(domain[k]), int(counts[k]), int(lut[k]), int(other[k]), int(other[k])-int(lut[k]))
+                   for k in np.flatnonzero(counts)))
+
     Image.fromarray(pixels).save(out / "image.png")
 
     pad = ds.get("PixelPaddingValue")
@@ -137,7 +188,7 @@ def generate(payload, args, out):
     ramp = np.rint(np.linspace(low, high, min(257, high-low+1))).astype(np.int32)
     ramp_mod = modality_values(ramp, slope, intercept)
     ramp_unit = window(ramp_mod, c, w, fn)
-    gray = quantize(ramp_unit, invert)
+    gray = lut[ramp - low]
     write_csv(out / "ramp.csv", ("stored", "modality", "voi_unit", "gray8"),
               zip(ramp, ramp_mod, ramp_unit, gray))
     Image.fromarray(np.tile(gray, (32, 1))).save(out / "ramp.png")
@@ -146,7 +197,7 @@ def generate(payload, args, out):
                   transfer_syntax=str(ds.file_meta.TransferSyntaxUID), shape=[ds.Rows, ds.Columns],
                   allocated=ds.BitsAllocated, stored_bits=ds.BitsStored, signed=bool(ds.PixelRepresentation),
                   rescale=[slope, intercept], photometric=ds.PhotometricInterpretation,
-                  center=c, width=w, function=fn, window_source=source,
+                  comparison_preset=args.compare_preset, center=c, width=w, function=fn, window_source=source,
                   presets=list(map(list, zip(numbers(ds, "WindowCenter"), numbers(ds, "WindowWidth")))),
                   has_alternative_voi_lut="VOILUTSequence" in ds,
                   pad_bounds=None if pad is None else [int(pad), int(pad_end)],
@@ -163,7 +214,8 @@ def main():
     ap.add_argument("output", type=Path, help="new output directory (refuses existing destinations)")
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--preset", type=int, help="zero-based paired window index (default 0)")
-    group.add_argument("--window", type=float, nargs=2, metavar=("CENTER", "WIDTH"))
+    group.add_argument("--window", type=str, nargs=2, metavar=("CENTER", "WIDTH"))
+    ap.add_argument("--compare-preset", type=int, help="export pixel counts and gray changes against another stored preset")
     ap.add_argument("--function", choices=["LINEAR", "LINEAR_EXACT", "SIGMOID"])
     ap.add_argument("--at", action="append", metavar="X,Y", help="trace a pixel, repeatable")
     args = ap.parse_args()

@@ -95,6 +95,23 @@ def verify():
         odd.WindowCenter, odd.WindowWidth = -128, 256
         odd.file_meta.TransferSyntaxUID = ImplicitVRLittleEndian
         compare(tmp, "odd_unsigned_negative_slope", odd, 0)
+        tied = phantom()
+        tied.Rows, tied.Columns = 1, 2
+        tied.PixelData = bytes.fromhex("fe0ffe0f")
+        tied.RescaleSlope, tied.RescaleIntercept = 1, 0
+        for polarity, answers in (("MONOCHROME1", (212, 213, 213)), ("MONOCHROME2", (43, 43, 42))):
+            tied.PhotometricInterpretation = polarity
+            tie_source = tmp / "tie.dcm"
+            tie_source.write_bytes(serialize(tied))
+            for i, (center, answer) in enumerate(zip(("-0.500000000001", "-0.5", "-0.499999999999"), answers)):
+                target = tmp / f"{polarity}-{i}"
+                run("render", tie_source, target, "--window", center, "4", "--compare-preset", 0)
+                with Image.open(target / "image.png") as im:
+                    assert im.getpixel((0, 0)) == answer
+                ledger = rows(target / "comparison.csv")
+                assert len(ledger) == 1 and int(ledger[0]["pixel_count"]) == 2
+                assert int(ledger[0]["selected"]) == answer
+        print("Half-gray boundary and both adjacent decimals: six reopened PNGs and comparison ledgers passed.")
         cases = [
             (["--preset", "-1"], "preset index"),
             (["--window", "0", "0.5"], "LINEAR requires"),

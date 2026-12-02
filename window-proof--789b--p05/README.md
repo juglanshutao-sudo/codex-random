@@ -48,3 +48,9 @@ bash verify.sh
 一次命令重新生成样本、启动多个真正的 CLI 子进程，重开 PNG/CSV/JSON，逐像素与 pydicom 的解码、模态和 VOI 实现比对，检查越界、错误文件及已有输出保护。输入与程序源码分别以哈希绑定；V1 的测试环境和原始输出见 [运行记录](evidence/v1-run.txt)，试验过程与当前限制见 [迭代记录](evidence/iterations.md)。验收目标是支持域内精确量化、错误有解释、产物可重开。软件与样本由 P05 负责人 /root/p05 创建，源码和自制样本按 [MIT](LICENSE) 提供；参考文档仅作链接。运行库 pydicom 使用 MIT、NumPy 使用 BSD-3-Clause、Pillow 使用 MIT-CMU，各自版权随其分发包保留。
 
 目录 `window-proof--789b--p05`。独立评审由批次另行组织。
+
+## 对比两个预设的实际影响
+
+`bash run.sh render examples/phantom.dcm compare --preset 0 --compare-preset 2` 会把每种实际出现的存储码、像素数、两次灰度和有符号差值导出为 comparison.csv。两次映射保持同一窗函数、模态与极性，可按像素数加权检查变暗或变亮的区域。[样本差异表](evidence/v3/comparison.csv)
+
+线性窗按十进制参数建立精确的有理仿射映射，最多计算 65,536 个码位，用整数在极性变换后执行半值向上取整。SIGMOID 使用浮点指数。新增测试分别重开两个极性在半灰阶两侧和正中的实际 PNG。[验证记录](evidence/v3/verify.txt)
