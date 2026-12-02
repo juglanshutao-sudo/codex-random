@@ -125,22 +125,27 @@
     s.panels=s.panels.map((_,j)=>({...M.blankPanel(i), seam:j<2?[0,1,3][i]:0}));
     return s;
   }
-  function print(s,procession=false){
-    const W=procession?1120:420,H=procession?648:594;
-    const docs=procession?moments.map((_,i)=>demo(i)):[s];
+  function print(s,procession=false,workshop=null){
+    const group=Boolean(procession || workshop);
+    const docs=workshop || (procession?moments.map((_,i)=>demo(i)):[s]);
+    if(!docs.length || docs.length>3)throw Error('A broadside needs one to three drawings.');
+    const W=group?docs.length*360+40:420,H=group?648:594;
+    const title=workshop?'The Workshop Procession':(procession?'The Tide Table Procession':s.name);
     const mono='font-family="monospace" letter-spacing="1.4"';
-    let content='<title>'+escape(procession?'The Tide Table Procession':s.name)+'</title><rect width="100%" height="100%" fill="'+cream+'"/><g fill="'+ink+'" font-family="Georgia,serif">';
+    let content='<title>'+escape(title)+'</title><rect width="100%" height="100%" fill="'+cream+'"/><g fill="'+ink+'" font-family="Georgia,serif">';
     content+=txt(24,26,10,'PORT OF MASKS   /   HARBOUR PRINT ROOM',mono)+l('M24 36H'+(W-24),ink,1.4);
-    if(procession) content+=txt(24,78,37,'The Tide Table Procession');
+    if(group)content+=txt(24,78,docs.length===1?27:37,title);
     docs.forEach((d,i)=>{
-      const x=procession?20+i*360:30, y=procession?94:46;
+      const x=group?20+i*360:30,y=group?94:46;
       content+='<g transform="translate('+x+' '+y+')">'+figure(d,'proof'+i+'f')+'</g>';
-      const fitted=!procession && [...d.name].length>16 ? ' textLength="335" lengthAdjust="spacingAndGlyphs"' : '';
-      content+=txt(x+180,y+501,procession?22:23,d.name,'text-anchor="middle"'+fitted);
-      if(procession)content+=txt(x+180,y+523,10,moments[i].time+'  /  QUAYSIDE','text-anchor="middle" '+mono);
+      const fitted=[...d.name].length>16?' textLength="335" lengthAdjust="spacingAndGlyphs"':'';
+      content+=txt(x+180,y+501,group?22:23,d.name,'text-anchor="middle"'+fitted);
+      if(group)content+=txt(x+180,y+523,10,workshop?'PLACE '+(i+1)+'  /  '+docs.length:moments[i].time+'  /  QUAYSIDE','text-anchor="middle" '+mono);
     });
-    content+=l('M24 '+(H-29)+'H'+(W-24),ink,1.2)+txt(24,H-12,9,procession?'TIDE TABLE   /   ORIGINAL PROCESSION':'THREE HANDS   /   ONE SHEET',mono)+'</g>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+(procession?'297mm':'210mm')+'" height="'+(procession?'171.84mm':'297mm')+'" viewBox="0 0 '+W+' '+H+'">'+content+'</svg>';
+    const imprint=workshop?'WORKSHOP EDITION   /   HARBOUR PROCESSION':procession?'TIDE TABLE   /   ORIGINAL PROCESSION':'THREE HANDS   /   ONE SHEET';
+    content+=l('M24 '+(H-29)+'H'+(W-24),ink,1.2)+txt(24,H-12,9,imprint,mono)+'</g>';
+    const scale=group?Math.min(297/W,210/H):0.5;
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+Number((W*scale).toFixed(2))+'mm" height="'+Number((H*scale).toFixed(2))+'mm" viewBox="0 0 '+W+' '+H+'">'+content+'</svg>';
   }
   const api={ink,red,sea,cream,titles,moments,band,marks,figure,escape,print,demo};
   if(typeof module==='object' && module.exports)module.exports=api; else scope.PortArt=api;

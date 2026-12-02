@@ -9,7 +9,9 @@
 </div></header>
 <main id="app"></main>
 <footer><div><span>PORT OF MASKS</span><span id="saveStatus" role="status"></span></div><div id="fileActions"><button data-do="save">Save drawing file</button><button data-do="import">Open drawing file</button></div></footer>
+<input id="wallAddFile" type="file" accept=".json,application/json" multiple hidden>
+<input id="wallOpenFile" type="file" accept=".json,application/json" hidden>
 <input id="file" type="file" accept=".json,application/json" hidden>
 <p id="notice" role="status" aria-live="polite"></p>
-<script src="model.js"></script><script src="art.js"></script><script src="room.js"></script>
+<script src="model.js"></script><script src="art.js"></script><script src="wall.js"></script><script src="room.js"></script>
 </html>

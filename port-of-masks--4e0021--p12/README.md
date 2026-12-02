@@ -53,3 +53,18 @@ The application uses native SVG, localStorage, Blob downloads and pointer events
 ### V2 · independent feedback
 
 An outside reviewer typed “Salt Ribbon” and reloaded the revealed edition before the name field lost focus. V1 recovered the old title. The proof and autosave now follow committed input immediately, including composition-end events. An empty draft uses “Harbour visitor” on the proof; typing a multiword name preserves interior spaces. The two pin positions now have outlined direction marks against dark ink and bare paper. The desktop and phone browser relays include the exact rename-and-reload reproduction.
+
+### V3 · build a workshop exhibition
+
+在作品展开后，选 **Hang on workshop wall** 把这位角色加入展墙。也可从 **The procession → Workshop wall** 导入其他画桌已经展开的作品。选中角色后用 **Move earlier / Move later** 调整队伍，再用 **Export workshop SVG** 导出本次工作坊自己的巡游版画。
+
+V1 displayed the three authored performers and exported each new visitor alone. The workshop wall now produces a separate, user-curated edition from one, two or three completed relays. **Add finished drawings** validates the entire batch before applying it. A sealed fold cannot enter a wall through a mixed import or a wall file. Moving or removing a print changes this arrangement only. The wall autosaves separately from the active drawing. **Save wall file** preserves the order and all participant marks for transport to another browser. The broadside adapts its physical format to its number of performers, within 297 × 210 mm.
+
+The new test builds three different masks on the drawing table at each viewport, rejects a mixed finished/sealed import and a forged wall, reorders the exhibition, reloads it, exports all three layout sizes, opens the wall JSON in a clean browser profile and compares the resulting SVG byte-for-byte. It also renders the print independently using Inkscape.
+
+```sh
+node tests/model.cjs
+python3 tests/workshop.py
+```
+
+[Portable workshop wall](evidence/workshop-wall.json) · [Workshop print](evidence/workshop.svg) · [Independent print render](evidence/workshop-render.png) · [Desktop](evidence/workshop-1280.png) · [Phone](evidence/workshop-390.png) · [Workshop checks](evidence/workshop.txt)

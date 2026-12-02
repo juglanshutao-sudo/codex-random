@@ -6,6 +6,14 @@
   const inks=['Lampblack','Vermilion','Verdigris'],seams=['Narrow','Broad','Lean left','Lean right'];
   let doc=M.fresh(), gallery=false,act=0,ink=0,width=1,undos=[],stroke=null,cursor=[180,80],storageProblem='',timer;
   try{const saved=localStorage.getItem(key);if(saved)doc=M.restore(saved);}catch{storageProblem='Autosave unavailable or unreadable';}
+  const W=PortWall, wallKey='port-of-masks.workshop.v1';
+  let wall=W.empty(),section='original',selected=0,wallError='';
+  try{const stored=localStorage.getItem(wallKey);if(stored)wall=W.read(stored);}catch{wallError='Could not restore the workshop wall';}
+  function saveWall(next){
+    wall=next;
+    try{localStorage.setItem(wallKey,JSON.stringify(wall));wallError='';}
+    catch{wallError='Save the wall file to keep this arrangement';}
+  }
   function notify(msg){clearTimeout(timer);$('#notice').textContent=msg;timer=setTimeout(()=>$('#notice').textContent='',4000);}
   function save(){try{localStorage.setItem(key,JSON.stringify(doc));storageProblem='';}catch{storageProblem='Save a file to keep this drawing';}$('#saveStatus').textContent=storageProblem||'Saved on this device';}
   const buttons=(label,action,cls='secondary')=>'<button class="'+cls+'" data-do="'+action+'">'+label+'</button>';
@@ -17,7 +25,7 @@
     $('#deskNav').setAttribute('aria-current',gallery?'false':'page');$('#galleryNav').setAttribute('aria-current',gallery?'page':'false');
     $('#galleryNav').disabled=doc.stage==='closed';$('#fileActions').hidden=gallery;
     $('#saveStatus').textContent=storageProblem||'Local drawing table';
-    if(gallery){renderGallery();return;}
+    if(gallery){$('#saveStatus').textContent=section==='workshop'?(wallError||'Workshop wall on this device'):'Original procession';renderGallery();return;}
     const v=M.project(doc);
     if(v.stage==='closed'){
       const last=v.index===2;
@@ -72,13 +80,32 @@
     };
   }
   function undo(){const a=undos.pop();if(!a)return;const p=doc.panels[doc.index];if(a.type==='stroke')p.strokes.pop();else p[a.type]=a.before;save();screen();const el=$('[data-do=undo]');(el.disabled?$('#board'):el).focus();}
+  function galleryTabs(){
+    return '<div class="galleryTabs" aria-label="Select exhibition"><button data-do="original" aria-pressed="'+(section==='original')+'">Original cast</button><button data-do="workshop" aria-pressed="'+(section==='workshop')+'">Workshop wall ('+wall.editions.length+')</button></div>';
+  }
+  function renderWall(){
+    const editions=wall.editions;
+    selected=Math.max(0,Math.min(selected,editions.length-1));
+    let html=title('Community exhibition · Workshop wall','Hang the masks','Place up to three completed drawings in procession order, then export the whole sheet.')+galleryTabs();
+    if(editions.length){
+      html+='<div class="pantry wallCards">'+editions.map((d,i)=>'<button class="poster" data-do="pick'+i+'" aria-pressed="'+(selected===i)+'"><svg aria-hidden="true" viewBox="0 0 360 480">'+A.figure(d,'wall'+i+'f')+'</svg><b>'+A.escape(d.name)+'</b><small>PLACE '+(i+1)+' / '+editions.length+'</small></button>').join('')+'</div>';
+      html+='<div class="wallTools"><div><p class="kicker">Selected print</p><h2>'+A.escape(editions[selected].name)+'</h2></div><div class="actions">'+
+        '<button class="secondary" data-do="earlier" '+(selected===0?'disabled':'')+'>Move earlier</button><button class="secondary" data-do="later" '+(selected===editions.length-1?'disabled':'')+'>Move later</button>'+buttons('Remove from wall','remove','plain')+'</div></div>';
+    }else html+='<div class="emptyWall"><h2>The rail is empty.</h2><p>Hang a mask from its reveal screen, or add a finished drawing file from another table.</p></div>';
+    html+='<div class="wallFiles"><div class="actions">'+(editions.length?buttons('Export workshop SVG','wallPrint','primary'):'')+
+      (editions.length<3?buttons('Add finished drawings','addFiles',editions.length?'secondary':'primary'):'')+'</div><div class="actions">'+
+      (editions.length?buttons('Save wall file','wallSave','plain'):'')+buttons('Open wall file','wallOpen','plain')+'</div></div>';
+    room.innerHTML=html;
+  }
   function renderGallery(){
+    if(section==='workshop'){renderWall();return;}
+
     room.innerHTML=title('Original procession · Tide table','Three at the quay','Select a performer for its movement score. Print the three together as a harbour broadside.')+
-      '<div class="pantry">'+A.moments.map((m,i)=>'<button class="poster" data-do="act'+i+'" aria-pressed="'+(act===i)+'"><svg aria-hidden="true" viewBox="50 0 260 480">'+A.figure(A.demo(i),'poster'+i+'f')+'</svg><b>'+m.name+'</b><small>'+m.time+' · QUAYSIDE</small></button>').join('')+'</div><div class="score"><div><div class="kicker">Movement score · '+A.moments[act].time+'</div><p>'+A.moments[act].score+'</p></div><div class="actions">'+buttons('Export procession SVG','lineup','primary')+'</div></div>';
+      galleryTabs()+'<div class="pantry">'+A.moments.map((m,i)=>'<button class="poster" data-do="act'+i+'" aria-pressed="'+(act===i)+'"><svg aria-hidden="true" viewBox="50 0 260 480">'+A.figure(A.demo(i),'poster'+i+'f')+'</svg><b>'+m.name+'</b><small>'+m.time+' · QUAYSIDE</small></button>').join('')+'</div><div class="score"><div><div class="kicker">Movement score · '+A.moments[act].time+'</div><p>'+A.moments[act].score+'</p></div><div class="actions">'+buttons('Export procession SVG','lineup','primary')+'</div></div>';
   }
   function renderReveal(){
     room.innerHTML=title('The unfolded edition','The reveal','Three private folds now share the same paper. Name the figure and take a print home.')+
-      '<section class="proof"><div class="proofPaper">'+A.print(doc)+'</div><div class="revealside"><p class="kicker">Exhibition proof</p><h2>Your harbour visitor</h2><label class="name"><span class="guideLabel">Name on print</span><input id="editionName" maxlength="48" value="'+A.escape(doc.name)+'"></label><div class="actions">'+buttons('Export print SVG','print','primary')+buttons('Save drawing file','save')+'</div><div class="bottom">'+buttons('Start another mask','new','plain')+'</div></div></section>';
+      '<section class="proof"><div class="proofPaper">'+A.print(doc)+'</div><div class="revealside"><p class="kicker">Exhibition proof</p><h2>Your harbour visitor</h2><label class="name"><span class="guideLabel">Name on print</span><input id="editionName" maxlength="48" value="'+A.escape(doc.name)+'"></label><div class="actions">'+buttons('Export print SVG','print','primary')+buttons('Save drawing file','save')+'</div><div class="bottom actions">'+buttons('Hang on workshop wall','hang','secondary')+buttons('Start another mask','new','plain')+'</div></div></section>';
   }
   function download(name,text,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function updateName(finalise=true){
@@ -105,8 +132,25 @@
     if(action==='import'){$('#file').click();return;}
     if(action==='save'){if(doc.stage==='revealed')updateName();download('harbour-edition.json',JSON.stringify(doc),'application/json');return;}
     if(gallery){
+      if(action==='original'||action==='workshop'){section=action;screen();$('[data-do='+action+']').focus();return;}
+      if(section==='workshop'){
+        if(action.startsWith('pick')){selected=Number(action.slice(4));renderWall();$('[data-do=pick'+selected+']').focus();}
+        if(action==='earlier'||action==='later'){const d=action==='earlier'?-1:1;saveWall(W.shift(wall,selected,d));selected+=d;screen();$('[data-do=pick'+selected+']').focus();}
+        if(action==='remove'&&confirm('Remove this print from the wall? The source drawing files are unaffected.')){saveWall({...wall,editions:wall.editions.filter((_,i)=>i!==selected)});screen();}
+        if(action==='wallPrint')download('workshop-procession.svg',A.print(null,false,wall.editions),'image/svg+xml');
+        if(action==='wallSave')download('workshop-wall.json',JSON.stringify(wall),'application/json');
+        if(action==='wallOpen')$('#wallOpenFile').click();
+        if(action==='addFiles')$('#wallAddFile').click();
+        return;
+      }
       if(action==='lineup')download('tide-table-procession.svg',A.print(null,true),'image/svg+xml');
       if(action.startsWith('act')){act=Number(action.slice(3));renderGallery();$('[data-do=act'+act+']').focus();}
+      return;
+    }
+    if(action==='hang'&&doc.stage==='revealed'){
+      updateName();
+      try{saveWall(W.add(wall,[doc]));selected=wall.editions.length-1;section='workshop';gallery=true;screen();$('[data-do=pick'+selected+']').focus();}
+      catch(err){notify(err.message);}
       return;
     }
     if(action==='print'&&doc.stage==='revealed'){updateName();download('harbour-print.svg',A.print(doc),'image/svg+xml');return;}
@@ -117,6 +161,24 @@
     if(action==='undo'){undo();return;}
     if(action.startsWith('ink')){ink=Number(action.slice(3));document.querySelectorAll('.swatch').forEach((s,i)=>s.setAttribute('aria-pressed',i===ink));}
   });
+  $('#wallAddFile').onchange=async e=>{
+    const files=[...e.target.files];e.target.value='';if(!files.length)return;
+    try{
+      if(files.length+wall.editions.length>W.limit)throw Error('One sheet holds three masks.');
+      const docs=[];
+      for(const f of files){if(f.size>3500000)throw Error('A drawing exceeds 3.5 MB.');docs.push(M.restore(await f.text()));}
+      saveWall(W.add(wall,docs));selected=wall.editions.length-1;screen();notify('Finished drawings added.');
+    }catch(err){notify(err.message);}
+  };
+  $('#wallOpenFile').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{
+      if(f.size>11000000)throw Error('Wall file is too large.');
+      const next=W.read(await f.text());
+      if(wall.editions.length&&!confirm('Replace the current workshop wall with this arrangement?'))return;
+      saveWall(next);selected=0;screen();notify('Workshop wall opened.');
+    }catch(err){notify(err.message);}
+  };
   $('#file').onchange=async e=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;
     try{if(f.size>3500000)throw Error('The edition exceeds 3.5 MB.');const next=M.restore(await f.text());
