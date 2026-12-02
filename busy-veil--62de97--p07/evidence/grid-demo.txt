@@ -1,0 +1,7 @@
+python -B busyveil.py examples/grid.ics /tmp/grid.ics --from 20261102T140000Z --until 20261102T180000Z
+Published 2 merged busy interval(s).
+FREEBUSY:20261102T145200Z/20261102T145900Z
+FREEBUSY:20261102T150100Z/20261102T150600Z
+python -B busyveil.py examples/grid.ics /tmp/grid.ics --from 20261102T140000Z --until 20261102T180000Z --grid-minutes 15
+Published 1 merged busy interval(s).
+FREEBUSY:20261102T144500Z/20261102T151500Z

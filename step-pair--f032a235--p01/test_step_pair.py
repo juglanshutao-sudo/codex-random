@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+from gain import EnergyEnvelope
 from model import floquet
 from timepath import cycle, observe, trajectories
 
@@ -15,6 +16,17 @@ HERE = Path(__file__).resolve().parent
 
 
 class Regression(unittest.TestCase):
+    def test_gain_limits_and_periodic_return(self):
+        # For u=w=1, the Verlet single-step angle is π/3; P³ is identity.
+        bounded = EnergyEnvelope.from_steps(Q(1), Q(1))
+        self.assertEqual(bounded.log_gain(0), 0.)
+        self.assertEqual(bounded.log_gain(999999), 0.)
+        self.assertGreater(bounded.log_gain(1), 0.)
+        with self.assertRaises(ValueError):
+            bounded.log_gain(-1)
+        growing = EnergyEnvelope.from_steps(Q(4, 5), Q(19, 10))
+        self.assertTrue(math.isfinite(growing.log_gain(1000000)))
+
     def test_extreme_velocity_scales(self):
         for omega, velocity in [(1e90, 1e-300), (1e-90, -1e300)]:
             with self.subTest(omega=omega, velocity=velocity):
@@ -61,6 +73,8 @@ class Regression(unittest.TestCase):
                                    "--h1", "2/5", "--h2", ".95", "--cycles", "3", "--csv", str(path)],
                                   capture_output=True, text=True, check=True)
             answer = json.loads(proc.stdout)
+            self.assertAlmostEqual(answer["log_max_energy_ratio_at_end"],
+                                   EnergyEnvelope.from_steps(Q(4, 5), Q(19, 10)).log_gain(3))
             self.assertEqual(answer["half_trace_exact"], "-12599/10000")
             self.assertAlmostEqual(answer["log_growth_per_time"], .7062047246068743/1.35)
             with path.open(newline="") as f:

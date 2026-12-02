@@ -1,0 +1,407 @@
+{
+  "documents": [
+    {
+      "id": "GUM_court_insanity",
+      "model": {
+        "f1": 0.935064935064935,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.9230769230769231,
+        "recall": 0.9473684210526315,
+        "tn": 4,
+        "tp": 36
+      },
+      "space_upper": {
+        "f1": 0.9,
+        "fn": 2,
+        "fp": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.9473684210526315,
+        "tn": 1,
+        "tp": 36
+      },
+      "split_all": {
+        "f1": 0.8888888888888888,
+        "fn": 2,
+        "fp": 7,
+        "precision": 0.8372093023255814,
+        "recall": 0.9473684210526315,
+        "tn": 0,
+        "tp": 36
+      }
+    },
+    {
+      "id": "GUM_court_mitigation",
+      "model": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 32
+      },
+      "space_upper": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 32
+      },
+      "split_all": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 32
+      }
+    },
+    {
+      "id": "GUM_news_nasa",
+      "model": {
+        "f1": 0.946236559139785,
+        "fn": 5,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8979591836734694,
+        "tn": 12,
+        "tp": 44
+      },
+      "space_upper": {
+        "f1": 0.8979591836734694,
+        "fn": 5,
+        "fp": 5,
+        "precision": 0.8979591836734694,
+        "recall": 0.8979591836734694,
+        "tn": 7,
+        "tp": 44
+      },
+      "split_all": {
+        "f1": 0.8380952380952381,
+        "fn": 5,
+        "fp": 12,
+        "precision": 0.7857142857142857,
+        "recall": 0.8979591836734694,
+        "tn": 0,
+        "tp": 44
+      }
+    },
+    {
+      "id": "GUM_news_sensitive",
+      "model": {
+        "f1": 0.7407407407407407,
+        "fn": 14,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5882352941176471,
+        "tn": 1,
+        "tp": 20
+      },
+      "space_upper": {
+        "f1": 0.7407407407407407,
+        "fn": 14,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5882352941176471,
+        "tn": 1,
+        "tp": 20
+      },
+      "split_all": {
+        "f1": 0.7272727272727273,
+        "fn": 14,
+        "fp": 1,
+        "precision": 0.9523809523809523,
+        "recall": 0.5882352941176471,
+        "tn": 0,
+        "tp": 20
+      }
+    },
+    {
+      "id": "GUM_speech_austria",
+      "model": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 43
+      },
+      "space_upper": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 43
+      },
+      "split_all": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 43
+      }
+    },
+    {
+      "id": "GUM_speech_newzealand",
+      "model": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 1,
+        "tp": 32
+      },
+      "space_upper": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 1,
+        "tp": 32
+      },
+      "split_all": {
+        "f1": 0.9846153846153847,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.9696969696969697,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 32
+      }
+    }
+  ],
+  "errors": [
+    {
+      "candidate": false,
+      "end": 43,
+      "gold": 1,
+      "id": "GUM_court_insanity",
+      "left": "f Justice, may it please the Court:",
+      "right": " In September 1975 the Petitioner w"
+    },
+    {
+      "candidate": false,
+      "end": 3143,
+      "gold": 1,
+      "id": "GUM_court_insanity",
+      "left": "een incarcerated upon conviction --",
+      "right": " If his initial commitment is not p"
+    },
+    {
+      "candidate": true,
+      "end": 4390,
+      "gold": 0,
+      "id": "GUM_court_insanity",
+      "left": "States Court of Appeals in the D.C.",
+      "right": " Circuit, said there's no rational "
+    },
+    {
+      "candidate": true,
+      "end": 4662,
+      "gold": 0,
+      "id": "GUM_court_insanity",
+      "left": "st the United States and in Wade v.",
+      "right": " Jacobs, in both of those cases the"
+    },
+    {
+      "candidate": true,
+      "end": 5193,
+      "gold": 0,
+      "id": "GUM_court_insanity",
+      "left": "se me. Well, it is true in Lynch v.",
+      "right": " Overholser this Court suggested ce"
+    },
+    {
+      "candidate": false,
+      "end": 98,
+      "gold": 1,
+      "id": "GUM_news_nasa",
+      "left": "nces new homes for retired shuttles",
+      "right": " Wednesday, April 13, 2011 NASA Adm"
+    },
+    {
+      "candidate": false,
+      "end": 124,
+      "gold": 1,
+      "id": "GUM_news_nasa",
+      "left": " shuttles Wednesday, April 13, 2011",
+      "right": " NASA Administrator Charles Bolden "
+    },
+    {
+      "candidate": false,
+      "end": 3278,
+      "gold": 1,
+      "id": "GUM_news_nasa",
+      "left": " Charles Bolden, NASA Administrator",
+      "right": " File image of Space Shuttle Atlant"
+    },
+    {
+      "candidate": false,
+      "end": 4365,
+      "gold": 1,
+      "id": "GUM_news_nasa",
+      "left": "ministration's misguided decision.“",
+      "right": " However, the JSC will recieve pilo"
+    },
+    {
+      "candidate": false,
+      "end": 5968,
+      "gold": 1,
+      "id": "GUM_news_nasa",
+      "left": "John Cornyn, U.S. Senator (R-Texas)",
+      "right": " Other items include various shuttl"
+    },
+    {
+      "candidate": false,
+      "end": 50,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "ian document found on rainy streets",
+      "right": " Friday, August 15, 2008 A sensitiv"
+    },
+    {
+      "candidate": false,
+      "end": 74,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "iny streets Friday, August 15, 2008",
+      "right": " A sensitive Environment Canada doc"
+    },
+    {
+      "candidate": false,
+      "end": 2962,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "he Hells Angels biker gang. Sources",
+      "right": " \"Sensitive government document fou"
+    },
+    {
+      "candidate": false,
+      "end": 3049,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "a street\" — CBC.ca, August 15, 2008",
+      "right": " \"Document found on street not secr"
+    },
+    {
+      "candidate": false,
+      "end": 3135,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "The Canadian Press, August 15, 2008",
+      "right": " \"Environment Canada security repor"
+    },
+    {
+      "candidate": false,
+      "end": 3220,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "et\" — Toronto Star, August 15, 2008",
+      "right": " Peter Zimonjic. \"MP calls for prob"
+    },
+    {
+      "candidate": false,
+      "end": 3314,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "ts\" — Edmonton Sun, August 16, 2008",
+      "right": " Categories: August 15, 2008 Canada"
+    },
+    {
+      "candidate": false,
+      "end": 3326,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "on Sun, August 16, 2008 Categories:",
+      "right": " August 15, 2008 Canada Published N"
+    },
+    {
+      "candidate": false,
+      "end": 3342,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "6, 2008 Categories: August 15, 2008",
+      "right": " Canada Published North America Pol"
+    },
+    {
+      "candidate": false,
+      "end": 3349,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": " Categories: August 15, 2008 Canada",
+      "right": " Published North America Politics a"
+    },
+    {
+      "candidate": false,
+      "end": 3359,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "s: August 15, 2008 Canada Published",
+      "right": " North America Politics and conflic"
+    },
+    {
+      "candidate": false,
+      "end": 3373,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "2008 Canada Published North America",
+      "right": " Politics and conflicts Environment"
+    },
+    {
+      "candidate": false,
+      "end": 3396,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "orth America Politics and conflicts",
+      "right": " Environment Canada Archived"
+    },
+    {
+      "candidate": false,
+      "end": 3415,
+      "gold": 1,
+      "id": "GUM_news_sensitive",
+      "left": "cs and conflicts Environment Canada",
+      "right": " Archived"
+    }
+  ],
+  "overall": {
+    "model": {
+      "f1": 0.9452054794520548,
+      "fn": 21,
+      "fp": 3,
+      "precision": 0.9857142857142858,
+      "recall": 0.9078947368421053,
+      "tn": 18,
+      "tp": 207
+    },
+    "space_upper": {
+      "f1": 0.9282511210762332,
+      "fn": 21,
+      "fp": 11,
+      "precision": 0.9495412844036697,
+      "recall": 0.9078947368421053,
+      "tn": 10,
+      "tp": 207
+    },
+    "split_all": {
+      "f1": 0.9078947368421053,
+      "fn": 21,
+      "fp": 21,
+      "precision": 0.9078947368421053,
+      "recall": 0.9078947368421053,
+      "tn": 0,
+      "tp": 207
+    }
+  }
+}

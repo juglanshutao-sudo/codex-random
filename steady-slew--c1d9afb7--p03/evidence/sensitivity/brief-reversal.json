@@ -1,0 +1,35 @@
+{
+  "case_id": "h5-g92-t120-d0-n7",
+  "tracking_time_s": 5.0,
+  "sample_period_s": 1,
+  "gain_c_per_pct": 0.92,
+  "tau_s": 120,
+  "delay_s": 0,
+  "hold_s": 5,
+  "noise_seed": 7,
+  "controller_metrics": {
+    "plain": {
+      "iae_c_s": 959.0075002535921,
+      "release_s": 52,
+      "settled_s": 303,
+      "travel_pct": 365.1162499999998,
+      "switch_integral_pct": 9.852500000000001
+    },
+    "conditional": {
+      "iae_c_s": 1045.5435996415092,
+      "release_s": 23,
+      "settled_s": 242,
+      "travel_pct": 407.0399999999987,
+      "switch_integral_pct": 0.0
+    },
+    "tracking": {
+      "iae_c_s": 3179.0434846717367,
+      "release_s": 0,
+      "settled_s": 459,
+      "travel_pct": 469.73513365679366,
+      "switch_integral_pct": -110.835278
+    }
+  },
+  "reduction_vs_plain": -2.3149307839939692,
+  "reduction_vs_conditional": -2.0405652004964225
+}

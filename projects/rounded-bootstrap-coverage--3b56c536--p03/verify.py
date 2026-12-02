@@ -92,8 +92,15 @@ def verify_population():
                 values[method].append(prob)
     for method, probabilities in values.items():
         assert abs(math.fsum(probabilities)-population.coverage(n, grid, 0, 1, method, 0)) < 1e-13
+    extreme = Fraction(10)**600
+    assert population.normal_cdf(extreme, Fraction(0), Fraction(1)) == 1
+    assert population.normal_cdf(-extreme, Fraction(0), Fraction(1)) == 0
     g = study.Grid(Fraction(2), Fraction(1,5))
     assert abs(population.coverage(51,g,0,1,"percentile",0)-0.0811319888016) < 1e-12
+    for width, reference in [(6,5.637257056598616e-40),(8,9.156106805797486e-70)]:
+        grid = study.Grid(Fraction(width), Fraction(1,100))
+        observed = population.coverage(51,grid,0,1,"percentile",0)
+        assert math.isclose(observed,reference,rel_tol=2e-11), observed
     # Verify default theory table independently of Monte Carlo draws.
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)/"population.csv"

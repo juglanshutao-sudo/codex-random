@@ -3,11 +3,14 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 from dataclasses import dataclass
+import hashlib
+import json
 import re
 
 LOG = "replica-folio/log-v1"
 STATE = "replica-folio/state-v1"
-VECTOR = "replica-folio/vector-v1"
+LEGACY_VECTOR = "replica-folio/vector-v1"
+VECTOR = "replica-folio/vector-v2"
 ID = tuple[str, int]
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}\Z")
 
@@ -99,13 +102,18 @@ class Replica:
         self.actor = name(actor)
         self._ops = {}
         self._rank = {}
+        self._digest = {}
         self._vv = {}
         self._children = defaultdict(list)
         self._removed = set()
 
     def _integrate(self, op):
         self._rank[op.key] = 1 + max((self._rank[dep] for dep in op.deps), default=0)
-        self._vv[op.key[0]] = op.key[1]
+        actor, seq = op.key
+        previous = self._digest[(actor,seq-1)] if seq > 1 else bytes(32)
+        wire = json.dumps(op.wire(),sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
+        self._digest[op.key] = hashlib.sha256(previous + wire).digest()
+        self._vv[actor] = seq
         if op.char is None:
             self._removed.add(op.ref)
         else:
@@ -130,7 +138,8 @@ class Replica:
         return "".join(ch for _, ch, deleted in self.nodes() if not deleted)
 
     def receipt(self):
-        return {"format": VECTOR, "doc": self.doc, "version": dict(self._vv)}
+        return {"format": VECTOR, "doc": self.doc, "version": dict(self._vv),
+                "prefix": {actor:self._digest[(actor,seq)].hex() for actor,seq in self._vv.items()}}
 
     def pending(self):
         return [{"id": list(key), "waiting_for": [list(dep) for dep in sorted(op.needs() - self._rank.keys())]}
@@ -186,7 +195,23 @@ class Replica:
         return raw[key]
 
     def export(self, since=None):
-        lower = {} if since is None else vector(self._envelope(since, VECTOR, "version"))
+        lower = {}
+        if since is not None:
+            if isinstance(since,dict) and since.get("format") == VECTOR:
+                fields(since, ("format","doc","version","prefix"))
+                if since["doc"] != self.doc:
+                    raise Invalid("wrong document ID")
+                lower = vector(since["version"])
+                fields(since["prefix"],lower)
+                for actor,seq in lower.items():
+                    claimed = since["prefix"][actor]
+                    if not isinstance(claimed,str) or not re.fullmatch(r'[0-9a-f]{64}',claimed):
+                        raise Invalid(f"invalid prefix digest for {actor}/{seq}")
+                    known = self._digest.get((actor,seq))
+                    if known is not None and claimed != known.hex():
+                        raise Invalid(f"conflicting history through {actor}/{seq}; exchange full logs to locate differing IDs")
+            else:
+                lower = vector(self._envelope(since, LEGACY_VECTOR, "version"))
         return {"format": LOG, "doc": self.doc,
                 "ops": [op.wire() for key, op in sorted(self._ops.items())
                         if key[1] > lower.get(key[0], 0)]}
@@ -196,14 +221,32 @@ class Replica:
         incoming = self._envelope(packet, LOG, "ops")
         if not isinstance(incoming, list):
             raise Invalid("ops must be an array")
-        union = self._ops.copy()
+        additions = {}
         for raw in incoming:
             op = Op.read(raw)
-            previous = union.setdefault(op.key, op)
-            if previous != op:
+            old = additions.get(op.key) or self._ops.get(op.key)
+            if old is None:
+                additions[op.key] = op
+            elif old != op:
                 raise Invalid(f"conflicting operation ID {op.key}")
-        if len(union) == len(self._ops):
+        if not additions:
             return
+        # Preflight the whole append before changing state. A topologically
+        # ordered packet cannot affect integrated dependencies retroactively.
+        if len(self._rank) == len(self._ops):
+            available = set()
+            for op in additions.values():
+                if not all(dep in self._rank or dep in available for dep in op.needs()):
+                    break
+                if op.ref and (additions.get(op.ref) or self._ops[op.ref]).char is None:
+                    raise Invalid(f"{op.key} uses a deletion as a character")
+                available.add(op.key)
+            else:
+                self._ops.update(additions)
+                for op in additions.values():
+                    self._integrate(op)
+                return
+        union = self._ops | additions
         # Traverse known dependency edges even for blocked nodes, so a closed
         # cycle is rejected independently of unrelated missing dependencies.
         children = defaultdict(list)
@@ -235,6 +278,16 @@ class Replica:
         if processed < len(union):
             raise Invalid("cyclic causal dependencies")
         self.__dict__.update(candidate.__dict__)
+
+    def receive_many(self, packets):
+        """Merge several log envelopes as one transaction, in any delivery order."""
+        operations = []
+        for packet in packets:
+            ops = self._envelope(packet, LOG, "ops")
+            if not isinstance(ops, list):
+                raise Invalid("ops must be an array")
+            operations.extend(ops)
+        self.receive({"format":LOG,"doc":self.doc,"ops":operations})
 
     def snapshot(self):
         return {"format": STATE, "actor": self.actor, "log": self.export()}

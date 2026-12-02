@@ -77,7 +77,38 @@ const Patch = (() => {
     return runs;
   }
 
-  function propose(current) {
+  // Each movable group in a free interval can be packed flush to its left edge.
+  // Try one representative per remaining capacity at each depth.
+  function repack(runs, need, universe) {
+    const jobs=[...need].sort((a,b)=>b.size-a.size);
+    const capacity=runs.map(r=>r.size), placed=new Map();
+    const demand=jobs.reduce((sum,e)=>sum+e.size,0);
+    const available=capacity.reduce((a,b)=>a+b,0);
+    let visited=0;
+    function search(index) {
+      if(index===jobs.length)return true;
+      if(++visited>20000){
+        throw Error('Search limit in U'+universe+' (20,000 placements). Feasibility remains unknown. Try changing a footprint or moving a record.');
+      }
+      const job=jobs[index],tried=new Set();
+      for(let i=0;i<runs.length;i++){
+        const space=capacity[i];
+        if(space<job.size||tried.has(space))continue;
+        tried.add(space);
+        placed.set(job.id,runs[i].start+runs[i].size-space);
+        capacity[i]-=job.size;
+        if(search(index+1))return true;
+        capacity[i]=space;
+      }
+      return false;
+    }
+    if(demand>available||!search(0)){
+      throw Error('No arrangement fits U'+universe+' while preserving clear addresses. '+demand+' channels requested across '+available+' free channels in '+runs.length+' gaps.');
+    }
+    return placed;
+  }
+
+  function propose(current, retryFragmented=false) {
     validate(current);
     const project = clone(current);
     const moves = [];
@@ -87,7 +118,9 @@ const Patch = (() => {
       const blocked = collisions(board, universe);
       if (blocked.length) {
         const c = blocked[0];
-        throw Error('Fixed overlap in U' + universe + ' at ' + c.start + '–' + c.end + ': ' + c.ids.join(', ') + '. Edit the fixed records first.');
+        const error = Error('Fixed overlap in U' + universe + ' at ' + c.start + '–' + c.end + ': ' + c.ids.join(', ') + '. Edit the fixed records first.');
+        error.recordIds = c.ids;
+        throw error;
       }
       const need = [];
       function occupy(e) {
@@ -97,17 +130,28 @@ const Patch = (() => {
         if (e.start !== null && board.slice(e.start - 1, end(e)).every(cell => !cell.length)) occupy(e);
         else need.push(e);
       }
-      for (const e of need) {
-        const runs = freeRuns(board);
-        const run = runs.find(r => r.size >= e.size);
-        if (!run) {
-          const largest = Math.max(0, ...runs.map(r => r.size));
-          throw Error(e.id + ' needs ' + e.size + ' consecutive channels in U' + universe +
-            '. Largest remaining gap: ' + largest + '. First-fit found no plan; the project is unchanged.');
+      const gaps=freeRuns(board);
+      const remaining=gaps.map(r=>({...r}));
+      let placements=new Map();
+      for(const e of need){
+        const gap=remaining.find(r=>r.size>=e.size);
+        if(!gap){
+          if(retryFragmented){
+            placements=repack(gaps,need,universe);
+            break;
+          }
+          const largest=Math.max(0,...remaining.map(r=>r.size));
+          const error=Error(e.id+' needs '+e.size+' consecutive channels in U'+universe+
+            '. Largest remaining gap: '+largest+'. First-fit found no plan; the project is unchanged.');
+          error.canRetry=true;error.recordIds=[e.id];
+          throw error;
         }
-        moves.push({id: e.id, universe, old: e.start, start: run.start, end: run.start + e.size - 1});
-        e.start = run.start;
-        occupy(e);
+        placements.set(e.id,gap.start);gap.start+=e.size;gap.size-=e.size;
+      }
+      for(const e of need){
+        const start=placements.get(e.id);
+        moves.push({id:e.id,universe,old:e.start,start,end:start+e.size-1});
+        e.start=start;
       }
     }
     return {project, moves};

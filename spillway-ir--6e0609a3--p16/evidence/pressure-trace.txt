@@ -1,0 +1,50 @@
+SSA 54   TARGET 54   SYMBOLIC OK
+K=3  peak=3  touched=[0, 1, 2]  slots=3  LD=6  ST=4  pc_count=19
+
+ point | releases | definitions | live count
+     1 | - | %a@slot0 | 1
+     3 | - | %b@slot1 | 2
+     5 | - | %k@reg0 | 3
+     7 | %k@reg0 | %twice@reg0 | 3
+     9 | - | %diff@slot2 | 4
+    11 | %twice@reg0, %diff@slot2 | %prod@reg0 | 3
+    13 | %a@slot0, %b@slot1 | %mask@slot0 | 2
+    15 | %prod@reg0, %mask@slot0 | %out@reg0 | 1
+    17 | %out@reg0 | - | 0
+
+%a:i8 = arg 0   [1,13) -> slot0
+  000 ARG.i8 r1, 0             reg=[None, 101, None] stack=[None, None, None]
+  001 ST s0, r1                reg=[None, 101, None] stack=[101, None, None]
+
+%b:i8 = arg 1   [3,13) -> slot1
+  002 ARG.i8 r1, 1             reg=[None, 215, None] stack=[101, None, None]
+  003 ST s1, r1                reg=[None, 215, None] stack=[101, 215, None]
+
+%k:i8 = arg 2   [5,7) -> reg0
+  004 ARG.i8 r0, 2             reg=[23, 215, None] stack=[101, 215, None]
+
+%twice:i8 = add %k, %k   [7,11) -> reg0
+  005 ADD.i8 r0, r0, r0        reg=[46, 215, None] stack=[101, 215, None]
+
+%diff:i8 = sub %a, %b   [9,11) -> slot2
+  006 LD r1, s0                reg=[46, 101, None] stack=[101, 215, None]
+  007 LD r2, s1                reg=[46, 101, 215] stack=[101, 215, None]
+  008 SUB.i8 r1, r1, r2        reg=[46, 142, 215] stack=[101, 215, None]
+  009 ST s2, r1                reg=[46, 142, 215] stack=[101, 215, 142]
+
+%prod:i8 = mul %diff, %twice   [11,15) -> reg0
+  010 LD r1, s2                reg=[46, 142, 215] stack=[101, 215, 142]
+  011 MUL.i8 r0, r1, r0        reg=[132, 142, 215] stack=[101, 215, 142]
+
+%mask:i8 = xor %a, %b   [13,15) -> slot0
+  012 LD r1, s0                reg=[132, 101, 215] stack=[101, 215, 142]
+  013 LD r2, s1                reg=[132, 101, 215] stack=[101, 215, 142]
+  014 XOR.i8 r1, r1, r2        reg=[132, 178, 215] stack=[101, 215, 142]
+  015 ST s0, r1                reg=[132, 178, 215] stack=[178, 215, 142]
+
+%out:i8 = add %prod, %mask   [15,17) -> reg0
+  016 LD r1, s0                reg=[132, 178, 215] stack=[178, 215, 142]
+  017 ADD.i8 r0, r0, r1        reg=[54, 178, 215] stack=[178, 215, 142]
+
+ret i8 %out
+  018 RET.i8 r0                reg=[54, 178, 215] stack=[178, 215, 142]

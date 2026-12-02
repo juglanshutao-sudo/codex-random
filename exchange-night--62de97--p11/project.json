@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P11",
+  "slot": "P11",
+  "name": "exchange-night",
+  "category": "B",
+  "purpose": "玩家有限时间内接驳来电并完成多阶段中继",
+  "core_mechanism": "线路排他占用、中继投递期限、消息到达改变后续选择",
+  "inputs_outputs": "接线决策→服务结果和可复盘战局",
+  "project_path": "exchange-night--62de97--p11",
+  "owner": "/root/p11",
+  "claim_sequence": 283,
+  "schema_version": "1.0",
+  "title": "夜间接线员",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "0fee5772764a9f393dc73d7c8b183164b1c349b2",
+  "initial_review_commit": "9bed0fe9093737860ca29c083ca89bc2bb04bb85",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_system",
+  "development_assistants": [
+    "/root/finish_game"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/simpx/simpy",
+    "https://github.com/OpenTTD/OpenTTD",
+    "https://github.com/inkle/ink"
+  ],
+  "run": "python exchange.py --story snow --seed 17",
+  "demo": "evidence/branch.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/branch.txt",
+    "reviews/P11-final.md"
+  ],
+  "finding": "两个剧本。改变第一分钟接线后，同班表从 22 分降至 20 分，交班结果与独立重玩相符。"
+}

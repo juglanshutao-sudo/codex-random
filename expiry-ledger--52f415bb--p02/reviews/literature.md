@@ -7,3 +7,7 @@
 Broekmeulen 与 van Donselaar 的工作已处理货龄、批量和正提前期；相关零售政策文献第 3.1 节明确将预计报损加入订至目标。本项目增加小状态精确动态规划、统一费用口径和终端敏感性；货龄修正思想已有先例。Chao 等第 2 节采用零提前期，正文侧重欠交，第 7 节拓展失销；该理论界不能直接套到本模型。[TU/e](https://research.tue.nl/en/publications/a-heuristic-to-manage-perishable-inventory-with-batch-ordering-po/) · [Chao 等](https://congshi-research.github.io/papers/perishable.pdf) · [EWA 原理与比较](https://www.informatica.vu.lt/journal/INFORMATICA/article/1296/read)
 
 **中等问题 L02，负责人 P02，V1 待复验。** 另建确定性的手算例，寿命 1、上限 1、3 天、两状态需求均为 [1] 且概率 [1]，持续率 0.9，采购 1、持有 0、失销 8、报损 10、无清货收费。运行 `python -B experiment.py case --config <json> --day 1 --ages 0`，并分别查询第 2、3 天。独立最优策略是前两天各订 1 件、最后一天禁订，成本为首日失销 8 加两件采购 2。三种策略在原单位下都给出成本 10，首日订 1。随后仅将四个价格同时乘以 1e−12。除以相同因子后，Bellman 成本仍为 10；两种声称已调优的启发式均选择目标 [0,0]、首日订 0、折算成本 24。固定 1e−10 的数值并列带使 140% 的真实损失被判平。建议按成本尺度或浮点间距判定并列，重复普通、缩小和放大单位的比较。八组主实验使用原单位，主表未受该反例影响。
+
+## V3 独立复验
+
+受审源码提交 `5b44a857599d8a78ab72e3e7a239d98417bef6cf`。工作区差异仅在审查记录，运行文件和数据与冻结版本相同。用此前的确定性三日 JSON，保留需求与库存设定，仅将四种成本分别乘以 1、1e−12、1e9、1e−100；逐个执行 `python -B experiment.py case --config <json> --day 1 --ages 0`。四次都得到首日订 1，两个启发式目标均 [2,2]。三种策略的成本除以倍率都为 10，先前 24 的伪并列失效消失。另独立复跑 `OPENBLAS_NUM_THREADS=1 python -B transfer.py /tmp/review_lit/p02-transfer.csv`，27 条逐项账目与 V3 存档逐字节一致；三个相同设计和运行概率的最优策略超额成本均为零。新分析考察的需求估计错配区别于最初八组门槛。**L02 关闭，V3 在文献、问题与结论审查范围内通过。**

@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
+from plans import make_plan
 
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}\Z")
 MONEY = re.compile(r"(0|[1-9][0-9]{0,17})(?:\.([0-9]+))?\Z", re.ASCII)
@@ -139,23 +140,7 @@ def credit_target(owed, total):
         out[person] += 1
     return out
 
-def settlement(balances):
-    debt = sorted([(p,-v) for p,v in balances.items() if v < 0], key=lambda kv:(-kv[1],kv[0]))
-    credit = sorted([(p,v) for p,v in balances.items() if v > 0], key=lambda kv:(-kv[1],kv[0]))
-    moves = []
-    i = j = 0
-    while i < len(debt):
-        payer, owes = debt[i]
-        payee, due = credit[j]
-        amt = min(owes, due)
-        moves.append({"from":payer,"to":payee,"amount":amt})
-        debt[i] = payer, owes-amt
-        credit[j] = payee, due-amt
-        i += amt == owes
-        j += amt == due
-    return moves
-
-def tally(raw, digest):
+def tally(raw, digest, method="auto"):
     events = normalize(raw)
     balances = dict.fromkeys(sorted(raw["members"]), 0)
     entries, charges, cursors = [], {}, {}
@@ -190,6 +175,7 @@ def tally(raw, digest):
         for p,v in delta.items():
             balances[p] += v
         entries.append(row)
-    return {"format":"settle-sheet/1","source_sha256":digest,"title":raw["title"],
+    moves, info = make_plan(balances, method)
+    return {"format":"settle-sheet/2","source_sha256":digest,"title":raw["title"],
             "currency":raw["currency"],"digits":raw["digits"],"members":raw["members"],
-            "entries":entries,"balances":balances,"transfers":settlement(balances)}
+            "entries":entries,"balances":balances,"transfers":moves,"plan":info}

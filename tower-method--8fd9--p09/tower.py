@@ -43,6 +43,8 @@ class Stroke:
     method: str
     call: str
     mark: str
+    say: str = ""
+    say_place: int = 0
 
 
 def compose(spec):
@@ -55,12 +57,19 @@ def compose(spec):
     methods = {}
     for name, method in spec["methods"].items():
         label(name, "方法名")
-        fields(method, ("pn","calls"), ("pn",), name)
+        fields(method, ("pn","calls","announce"), ("pn",), name)
         calls = method.get("calls", {})
         if not isinstance(calls, dict) or "plain" in calls:
             raise ValueError(f"{name}.calls 须为对象，plain 为保留字")
         try:
             changes = compile_lead(method["pn"], stage)
+            announce_step, announce_place = 0, 0
+            if "announce" in method:
+                announce = method["announce"]
+                fields(announce, ("rows_before","place"), ("rows_before","place"), "announce")
+                before = number(announce["rows_before"], 1, len(changes)-1, "announce.rows_before")
+                announce_step = len(changes) - before
+                announce_place = number(announce["place"], 1, stage, "announce.place")
             endings = {"plain": changes[-1]}
             for call, mark in calls.items():
                 label(call, "call 名")
@@ -69,7 +78,7 @@ def compose(spec):
                 endings[call] = (mark, permutation(mark, stage))
         except ValueError as err:
             raise ValueError(f"方法 {name}：{err}") from err
-        methods[name] = changes, endings
+        methods[name] = changes, endings, announce_step, announce_place
     if not isinstance(spec["touch"], list) or not spec["touch"]:
         raise ValueError("touch 须为非空的 lead 段列表")
     rounds = BELLS[:stage]
@@ -84,7 +93,7 @@ def compose(spec):
         call = label(segment.get("call", "plain"), where + ".call")
         if name not in methods or call not in methods[name][1]:
             raise ValueError(f"{where} 引用了未知方法或 call：{name} / {call}")
-        changes, endings = methods[name]
+        changes, endings, announce_step, announce_place = methods[name]
         repeat = number(segment.get("repeat", 1), 1, MAX_CHANGES, where + ".repeat")
         if len(trace)-1 + len(changes)*repeat > MAX_CHANGES:
             raise ValueError(f"作品超过 {MAX_CHANGES} 变换")
@@ -93,7 +102,9 @@ def compose(spec):
             lead += 1
             for step, (mark, moves) in enumerate(sequence, 1):
                 row = apply(row, moves)
-                trace.append(Stroke(row, lead, step, name, call if step == len(sequence) else "", mark))
+                say = call if step == announce_step and call != "plain" else ""
+                trace.append(Stroke(row, lead, step, name, call if step == len(sequence) else "",
+                                    mark, say, announce_place if say else 0))
             heads.append(dict(lead=lead, change=len(trace)-1, row=row, method=name, call=call))
     closed = row == rounds
     first = {}
@@ -121,7 +132,7 @@ def variable_length(value):
     return bytes(reversed(result))
 
 
-def midi(trace, stage, bpm):
+def midi(trace, stage, bpm, follow=None):
     # 480 ticks per quarter, four equally spaced blows per quarter.
     scale = [0, 2, 4, 5, 7, 9, 11]
     def pitch(bell):
@@ -129,21 +140,55 @@ def midi(trace, stage, bpm):
         return 48 + 12 * (degree // 7) + scale[degree % 7]
     track = bytearray(b"\x00\xff\x51\x03" + round(60_000_000 / bpm).to_bytes(3, "big"))
     track.extend(b"\x00\xc0\x0e")  # General MIDI tubular bells
+    if follow:
+        track.extend(b"\x00\xc1\x09")  # Glockenspiel for the followed bell
     delay = 0
     for i, stroke in enumerate(trace):
         # Row 0 is a backstroke before the first handstroke of the touch.
         if i % 2:
             delay += 120
-        for bell in stroke.row:
+        for place, bell in enumerate(stroke.row, 1):
+            warning = bool(stroke.say) and place == stroke.say_place
+            if warning:
+                cue = stroke.say.encode("utf-8")
+                track.extend(variable_length(delay) + b"\xff\x07" + variable_length(len(cue)) + cue)
+                delay = 0
             note = pitch(bell)
-            track.extend(variable_length(delay) + bytes([0x90, note, 85]))
-            track.extend(bytes([90, 0x80, note, 0]))
+            # In the practice mix one woodblock strike marks the instant to speak.
+            if warning and follow:
+                track.extend(b"\x00\x99\x4c\x59")
+            channel = 1 if bell == follow else 0
+            velocity = 85
+            if follow:
+                velocity = 106 if channel == 1 else 52
+            track.extend(variable_length(delay) + bytes([0x90 | channel, note, velocity]))
+            track.extend(bytes([90, 0x80 | channel, note, 0]))
+            if warning and follow:
+                track.extend(b"\x00\x89\x4c\x00")
             delay = 30
     track.extend(b"\x00\xff\x2f\x00")
     return b"MThd" + struct.pack(">IHHH", 6, 0, 1, 480) + b"MTrk" + struct.pack(">I",len(track)) + track
 
 
-def export(dest, trace, report):
+def practice_sheet(trace, bell):
+    lines = ["change\tstroke\tlead\tmethod\tbell\tplace\tmovement\tstrike_after\tsay\tsay_place\tcall_effect\trow"]
+    last_place = None
+    for i, s in enumerate(trace):
+        place = s.row.index(bell) + 1
+        if last_place is None:
+            movement = "起始"
+        else:
+            movement = {-1:"向前", 0:"留位", 1:"向后"}[place - last_place]
+        predecessor = s.row[place - 2] if place > 1 else "领头"
+        lines.append("\t".join(map(str, (i, "H" if i%2 else "B", s.lead, s.method, bell, place,
+                                         movement, predecessor, s.say, s.say_place or "", s.call, s.row))))
+        last_place = place
+    return "\n".join(lines) + "\n"
+
+
+def export(dest, trace, report, follow=None):
+    if follow is not None and (len(follow) != 1 or follow not in trace[0].row):
+        raise ValueError(f"跟钟须填一个钟号，当前可用 {trace[0].row}")
     if dest.exists() or dest.is_symlink():
         raise ValueError(f"输出目录已存在，请使用新的目录：{dest}")
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -151,10 +196,13 @@ def export(dest, trace, report):
         bundle.mkdir()
         (bundle/"proof.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
         with (bundle/"rows.tsv").open("w", encoding="utf-8", newline="\n") as f:
-            f.write("change\tstroke\tlead\tstep\tmethod\tcall\tpn\trow\n")
+            f.write("change\tstroke\tlead\tstep\tmethod\tcall\tpn\trow\tsay\tsay_place\n")
             for i, s in enumerate(trace):
-                f.write(f"{i}\t{'H' if i%2 else 'B'}\t{s.lead}\t{s.step}\t{s.method}\t{s.call}\t{s.mark}\t{s.row}\n")
+                f.write(f"{i}\t{'H' if i%2 else 'B'}\t{s.lead}\t{s.step}\t{s.method}\t{s.call}\t{s.mark}\t{s.row}\t{s.say}\t{s.say_place or ''}\n")
         (bundle/"touch.mid").write_bytes(midi(trace, report["stage"], report["bpm"]))
+        if follow:
+            (bundle/"practice.tsv").write_text(practice_sheet(trace, follow), encoding="utf-8")
+            (bundle/"practice.mid").write_bytes(midi(trace, report["stage"], report["bpm"], follow))
         bundle.rename(dest)
 
 
@@ -174,6 +222,7 @@ def main(argv=None):
         cmd = commands.add_parser(name, help=desc)
         cmd.add_argument("score", type=Path, help="UTF-8 JSON 编排")
         if name == "render":
+            cmd.add_argument("--follow", metavar="钟号", help="另导出该钟的走位谱与突出其音色的练习 MIDI")
             cmd.add_argument("output", type=Path, help="新建的输出目录，其父目录须已存在")
     args = parser.parse_args(argv)
     try:
@@ -184,7 +233,7 @@ def main(argv=None):
         spec = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
         trace, report = compose(spec)
         if args.command == "render":
-            export(args.output, trace, report)
+            export(args.output, trace, report, args.follow)
             print(f"{report['changes']} 变换 · {report['status']} · {args.output}")
         else:
             print(json.dumps(report, ensure_ascii=False, indent=2))

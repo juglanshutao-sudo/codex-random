@@ -1,0 +1,69 @@
+{
+  "equal-stock": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 1,
+    "complete": true,
+    "objective": [
+      1000,
+      10
+    ]
+  },
+  "greedy-trap": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 65,
+    "complete": true,
+    "objective": [
+      20,
+      2
+    ]
+  },
+  "window-frame": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 71,
+    "complete": true,
+    "objective": [
+      3593,
+      3
+    ]
+  },
+  "equal-usable-different-raw": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 1,
+    "complete": true,
+    "objective": [
+      1008,
+      10
+    ]
+  },
+  "mixed-exact-fill": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 2657,
+    "complete": true,
+    "objective": [
+      626,
+      6
+    ]
+  },
+  "near-end-shortage": {
+    "status": "infeasible",
+    "budget": 100000,
+    "work": 1,
+    "complete": true,
+    "objective": null
+  },
+  "different-capacities": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 37,
+    "complete": true,
+    "objective": [
+      632,
+      6
+    ]
+  }
+}

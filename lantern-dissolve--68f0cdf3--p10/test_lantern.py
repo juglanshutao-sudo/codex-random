@@ -7,13 +7,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout, redirect_stderr
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from lantern import main
-from render import Screen
+from render import Screen, storyboard
 from score import ScoreError, compile_show, defaults, read_show
 
 
@@ -111,6 +112,29 @@ class BoothTests(unittest.TestCase):
         self.assertEqual(self.run_cli("order",path,1,1),2)
         self.assertEqual(before,path.read_bytes())
         self.assertEqual(self.run_cli("build",path,out,"--sheets-only"),2)
+
+    def test_contact_print_names_hold_transition_opening_and_final_black(self):
+        slides = self.show["slides"]
+        slides[0]["fade_ms"] = 0
+        self.show["slides"] = (slides * 4)[:19]
+        self.show["opening_ms"] = 900
+        perf = compile_show(self.show, self.root)
+        labels = []
+        original_text = ImageDraw.ImageDraw.text
+
+        def record(draw, xy, text, **options):
+            labels.append(text)
+            return original_text(draw, xy, text, **options)
+
+        with patch.object(ImageDraw.ImageDraw, "text", record):
+            storyboard(self.show, self.root, perf, self.root)
+        self.assertEqual(labels.count("开场  由全黑起灯  900 ms"), 2)
+        self.assertIn("A01   驻留  1000 ms", labels)
+        self.assertIn("切至 B01   0 ms", labels)
+        self.assertIn("叠化至 A02   1000 ms", labels)
+        self.assertIn("收光至全黑   1000 ms", labels)
+        self.assertIn("末幕收光 00:33.900   /   全黑 00:34.900", labels)
+        self.assertTrue((self.root/"contact-2.jpg").exists())
 
     def test_failed_import_leaves_destination_absent(self):
         out=self.root/"book"

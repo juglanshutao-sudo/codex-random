@@ -1,0 +1,177 @@
+{
+  "expected_volumes": 8,
+  "bval_row_widths": [
+    8
+  ],
+  "bvec_row_widths": [
+    8,
+    8,
+    8
+  ],
+  "policy": {
+    "low_b_max": 50,
+    "norm_tolerance": 0.01,
+    "shell_max_span": 100
+  },
+  "aligned": true,
+  "issues": [
+    {
+      "code": "low_b_vector",
+      "volume": 2,
+      "norm": 0.5
+    },
+    {
+      "code": "weighted_vector",
+      "volume": 5,
+      "norm": 0.5
+    },
+    {
+      "code": "negative_b",
+      "volume": 7,
+      "value": -1.0
+    },
+    {
+      "code": "invalid_number",
+      "volume": 8,
+      "field": "x",
+      "token": "nan"
+    }
+  ],
+  "shells": [
+    {
+      "kind": "low-b",
+      "min_b": 0.0,
+      "max_b": 40.0,
+      "volumes": [
+        1,
+        2
+      ],
+      "count": 2
+    },
+    {
+      "kind": "weighted",
+      "min_b": 995.0,
+      "max_b": 1010.0,
+      "volumes": [
+        3,
+        4
+      ],
+      "count": 2
+    },
+    {
+      "kind": "weighted",
+      "min_b": 2000.0,
+      "max_b": 2050.0,
+      "volumes": [
+        5,
+        6
+      ],
+      "count": 2
+    },
+    {
+      "kind": "weighted",
+      "min_b": 2101.0,
+      "max_b": 2101.0,
+      "volumes": [
+        8
+      ],
+      "count": 1
+    }
+  ],
+  "volumes": [
+    {
+      "volume": 1,
+      "b": 0.0,
+      "vector": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm": 0.0
+    },
+    {
+      "volume": 2,
+      "b": 40.0,
+      "vector": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "norm": 0.5
+    },
+    {
+      "volume": 3,
+      "b": 995.0,
+      "vector": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "norm": 1.0
+    },
+    {
+      "volume": 4,
+      "b": 1010.0,
+      "vector": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "norm": 1.0
+    },
+    {
+      "volume": 5,
+      "b": 2000.0,
+      "vector": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "norm": 0.5
+    },
+    {
+      "volume": 6,
+      "b": 2050.0,
+      "vector": [
+        0.6,
+        0.8,
+        0.0
+      ],
+      "norm": 1.0
+    },
+    {
+      "volume": 7,
+      "b": null,
+      "vector": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "norm": 1.0
+    },
+    {
+      "volume": 8,
+      "b": 2101.0,
+      "vector": [
+        null,
+        0.0,
+        0.0
+      ],
+      "norm": null
+    }
+  ],
+  "sources": {
+    "bval": {
+      "path": "samples/faults/run.bval",
+      "sha256": "e0734aa1321793e0274ae03db6eb2d21f2921e535febfa42e185d3cb28f81bbc"
+    },
+    "bvec": {
+      "path": "samples/faults/run.bvec",
+      "sha256": "2acc7d37de9b7893375f1d6345c00ee83051abe4f73c21434a04981d10bd3643"
+    },
+    "count": {
+      "kind": "declared",
+      "volumes": 8
+    }
+  }
+}

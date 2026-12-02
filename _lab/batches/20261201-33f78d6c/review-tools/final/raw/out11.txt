@@ -1,0 +1,12 @@
+work <RUN>
+holdout {'documents': 42, 'groups': 8, 'proposed': 34, 'correct_proposals': 33, 'forced_top1_accuracy': 0.9047619047619048, 'majority_accuracy': 0.35714285714285715}
+fresh [('job-1', None), ('job-2', None), ('job-3', 'disposition'), ('job-4', None), ('job-5', None)]
+stale Tag Loom: stale review: current revision 1
+signed numeric ticket history [{'revision': 1, 'label': 'disposition', 'reason': 'Checked assigned paper case', 'actor': 'LC', 'stamp': '2026-12-02T02:07:34.441572+00:00'}]
+W11-1 111 110 ['job-4']
+numeric audit recovered in new db
+diagnose after retrain [(0.0, 102, 10, 8), (1.0, 85, 4, 25), (4.0, 50, 0, 60), (1000.0, 0, 0, 110)]
+custom diagnostic {'A': 1, 'B': 1} [{'group': 'C', 'documents': 1, 'missing_labels': ['storage']}] ['3']
+actual V1 db and exported failing JSONL recovered
+feedback desk.sqlite None 0.361441
+feedback next.sqlite digitization 2.269878

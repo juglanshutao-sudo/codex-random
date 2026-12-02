@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听号房 · Selector Chimes</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="desk.js"></script>
+</head>
+<body>
+<header><div class="identity"><i aria-hidden="true">⌁</i> NIGHT EXCHANGE</div><span>离线声音作品 <b>/</b> STEREO</span></header>
+<main>
+<section class="title"><div><div class="eyebrow">ELECTROMECHANICAL STUDIES &nbsp; / &nbsp; N°. 11</div><h1>Selector <em>Chimes</em><small>听号房</small></h1></div><p>拨盘在左，机架在右。<br>让一个三位号码决定这通电话的声音。</p></section>
+<div class="desk">
+<section class="machine">
+<div class="plate"><span><b class="led"></b> 选择器机架</span><span>RACK A &nbsp; / &nbsp; LIVE</span></div>
+<canvas id="rack" width="850" height="305" aria-label="同步机架图，左侧为群选层架和寻线触点，右侧为末级十层十触点。"></canvas>
+<div class="readouts" aria-label="当前选择器状态"><span>群选层 <b id="groupLevel">—</b></span><span>干线 <b id="outlet">—</b></span><span>末级层 <b id="finalLevel">—</b></span><span>触点 <b id="contact">—</b></span></div>
+<div class="machinefoot"><span id="rackInfo">机架待命</span><span>STROWGER STUDY</span></div>
+</section>
+<form id="form" class="patch">
+<div class="plate"><strong>接线单</strong><span>ROUTING SLIP</span></div>
+<div class="dialrow"><label for="number">本地号码<small>LOCAL NUMBER</small></label><input id="number" inputmode="numeric" maxlength="3" value="407" pattern="[0-9]{3}" required autocomplete="off" aria-describedby="hint"></div>
+<div class="ports"><span>该层干线 <small>按键切换占用</small></span><div id="ports"></div></div>
+<div class="fieldrow"><label>末端状态<select id="terminal"><option value="answer">振铃后接通</option><option value="busy">用户占线</option><option value="ring">无人应答</option></select></label><label>音色种子<input id="seed" type="number" min="0" max="999999" step="1" required value="1898"></label></div>
+<button id="apply" class="apply" type="submit">生成此接线单 <span>↗</span></button>
+<span class="sr" id="hint">输入三位数字，0 产生十个脉冲。修改后生成接线单以试听。</span><output id="pending" role="status"></output>
+</form>
+</div>
+<section class="transport"><button id="play" aria-label="播放声景">▶ <span>试听</span></button>
+<div class="now"><small>ON THE LINE</small><strong id="track">407</strong></div>
+<div class="seekbox"><label class="sr" for="seek">定位播放进度</label><input id="seek" type="range" min="0" value="0" step=".001"><div><span id="time">0:00.0</span><span id="duration"></span></div></div>
+<button class="save" id="wav">导出 WAV <span>↓</span></button></section><audio id="audio" preload="auto"></audio>
+<section class="scorebox">
+<div class="scorehead"><div><span class="eyebrow">FRAME-ACCURATE SCORE</span><h2>接点总谱</h2></div><button class="quiet" id="json">保存事件谱 ↓</button></div>
+<div class="monitor"><label for="monitor">声部监听</label><select id="monitor"><option value="-1">完整混音</option><option value="0">独听拨盘接点 · 左</option><option value="1">独听选择臂 · 右</option><option value="2">独听听筒 · 中</option></select><span id="monitorHelp">切换声部可在同一位置比较。</span></div>
+<div class="lanes"><div class="legend"><span><i></i>拨盘接点</span><span><i></i>选择臂</span><span><i></i>听筒</span></div><canvas id="score" width="950" height="110" aria-label="拨盘、选择臂和听筒的三行事件时间谱，点击可跳转。"></canvas></div>
+<div class="detail"><div id="summary"></div><details><summary>逐事件查阅</summary><div class="tablewrap"><table><thead><tr><th>采样帧</th><th>秒</th><th>声部</th><th>动作</th><th>位置</th></tr></thead><tbody id="entries"></tbody></table></div></details></div>
+</section>
+<footer><span>听号房 &nbsp; / &nbsp; 离线合成与回放</span><span>24 kHz &nbsp; · &nbsp; 16-bit PCM &nbsp; · &nbsp; Stereo</span></footer>
+</main>
+</body></html>

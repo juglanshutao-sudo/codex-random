@@ -1,0 +1,16 @@
+period/observed/truth/diagonal/collapsed 100 8 8 0 0
+period/observed/truth/diagonal/collapsed 200 0 8 8 8
+period/observed/truth/diagonal/collapsed 300 -4 8 0 5
+period/observed/truth/diagonal/collapsed 400 0 8 0 4
+capture truth / reference None 8
+2-edge negative remainder {'whole': -1, 'residual_edges': -1}
+independent manual-pair decoder 13 phase 5 156 -1 31
+independent manual-pair decoder 21 phase 5 97 -1 31
+independent manual-pair decoder 34 phase 5 61 -7 16
+diagonal and reversal 0 0 1 30
+diagonal and reversal 2 0 1 32
+exit 2 detentbench: line 4: timestamps must increase strictly
+exit 2 detentbench: use edge-us > 0 and 0 <= 2 * bounce-us < edge-us
+exit 2 usage: detentbench.py [-h] {synth,capture} ...
+detentbench.py: error: each period must be positive and greater than the nonnegative phase-us
+contact rebounds; final control agrees [(10, 1, 1), (12, 0, 1), (14, 1, 1)] 1 1

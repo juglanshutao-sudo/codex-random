@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "conditions": [
+    {
+      "keys": 64,
+      "budget": 2,
+      "trials": 128,
+      "full_feasible": 116,
+      "walk_completions": 37,
+      "bfs_completions": 79,
+      "only_bfs_completes": 44,
+      "only_walk_completes": 2,
+      "completion_difference": 0.328125,
+      "paired_95_percentile": [
+        0.2421875,
+        0.4140625
+      ],
+      "median_bfs_minus_walk_common_probes": 0.0
+    },
+    {
+      "keys": 64,
+      "budget": 8,
+      "trials": 128,
+      "full_feasible": 116,
+      "walk_completions": 107,
+      "bfs_completions": 116,
+      "only_bfs_completes": 9,
+      "only_walk_completes": 0,
+      "completion_difference": 0.0703125,
+      "paired_95_percentile": [
+        0.03125,
+        0.1171875
+      ],
+      "median_bfs_minus_walk_common_probes": -1.0
+    },
+    {
+      "keys": 80,
+      "budget": 2,
+      "trials": 128,
+      "full_feasible": 63,
+      "walk_completions": 1,
+      "bfs_completions": 14,
+      "only_bfs_completes": 14,
+      "only_walk_completes": 1,
+      "completion_difference": 0.1015625,
+      "paired_95_percentile": [
+        0.046875,
+        0.1640625
+      ],
+      "median_bfs_minus_walk_common_probes": 1.0
+    },
+    {
+      "keys": 80,
+      "budget": 8,
+      "trials": 128,
+      "full_feasible": 63,
+      "walk_completions": 38,
+      "bfs_completions": 57,
+      "only_bfs_completes": 23,
+      "only_walk_completes": 4,
+      "completion_difference": 0.1484375,
+      "paired_95_percentile": [
+        0.0703125,
+        0.21875
+      ],
+      "median_bfs_minus_walk_common_probes": -3.0
+    }
+  ],
+  "primary_minimum": 0.05,
+  "primary_threshold_met": true,
+  "mixed_orders": [
+    {
+      "decision": "budget_exhausted_on_feasible_prefix",
+      "first_failed_key": 2,
+      "orders": 1
+    },
+    {
+      "decision": "budget_exhausted_on_feasible_prefix",
+      "first_failed_key": 3,
+      "orders": 3
+    },
+    {
+      "decision": "structurally_impossible_prefix",
+      "first_failed_key": 4,
+      "orders": 26
+    }
+  ]
+}

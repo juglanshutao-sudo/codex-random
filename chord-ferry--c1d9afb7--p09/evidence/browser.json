@@ -1,0 +1,72 @@
+{
+  "browser": "156.0.8078.79",
+  "events": [
+    {
+      "route": "Stillwater",
+      "cost": 6,
+      "cadence": true
+    },
+    {
+      "route": "Lantern Reach",
+      "cost": 12,
+      "cadence": true
+    },
+    {
+      "route": "Tern Narrows",
+      "cost": 14,
+      "cadence": true
+    },
+    {
+      "route": "Bellmouth",
+      "cost": 10,
+      "cadence": true
+    },
+    {
+      "route": "The Long Crossing",
+      "cost": 14,
+      "cadence": true
+    }
+  ],
+  "audio": {
+    "rate": 44100,
+    "peak": 0.24854761362075806,
+    "rms": 0.03613721635224159,
+    "amplitude": [
+      [
+        0.04744515271793048,
+        0.05871070815472627,
+        0.0051367466145379485,
+        0.05998888263338229
+      ],
+      [
+        0.04765108143378821,
+        0.004122734875241405,
+        0.059499590084828136,
+        0.06034694436487298
+      ]
+    ]
+  },
+  "externalRequests": [],
+  "pageErrors": [],
+  "touchViewport": [
+    390,
+    844
+  ],
+  "desktopViewport": [
+    1280,
+    850
+  ],
+  "checked": [
+    "dead end and undo",
+    "illegal Enter",
+    "reload path",
+    "best retained after higher cost",
+    "five completions",
+    "replay audio",
+    "rendered spectrum",
+    "touch",
+    "storage corruption",
+    "guide and route book",
+    "local HTTP only"
+  ]
+}

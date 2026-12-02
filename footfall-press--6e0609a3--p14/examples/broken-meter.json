@@ -1,0 +1,14 @@
+{
+  "title": "Sounding",
+  "grammar": {"echo": [{"symbols": ["pulse", "answer"], "weight": 3}]},
+  "lexicon": {
+    "pulse": [{"text": "a", "stress": "0", "weight": 2}],
+    "answer": [
+      {"text": "chime", "stress": "1", "rhyme": "ime", "weight": 5},
+      {"text": "bell", "stress": "1", "rhyme": "ell", "weight": 11},
+      {"text": "low knell", "stress": "01", "rhyme": "ell", "weight": 7}
+    ],
+    "reply": [{"text": "in time", "stress": "01", "rhyme": "ime", "weight": 2}]
+  },
+  "form": {"scheme": "AA", "lines": [{"root": "echo", "meter": "00"}, {"root": "reply", "meter": "01"}]}
+}

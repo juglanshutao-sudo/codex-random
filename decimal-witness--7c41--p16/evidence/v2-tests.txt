@@ -1,0 +1,17 @@
+test_explicit_null (test_receipt.Receipt.test_explicit_null) ... ok
+test_bad_programs (test_witness.Semantics.test_bad_programs) ... ok
+test_context_change_preserves_operands (test_witness.Semantics.test_context_change_preserves_operands) ... ok
+test_fma_single_round (test_witness.Semantics.test_fma_single_round) ... ok
+test_invalid_and_infinity (test_witness.Semantics.test_invalid_and_infinity) ... ok
+test_negative_zero_and_exact_rounded (test_witness.Semantics.test_negative_zero_and_exact_rounded) ... ok
+test_reference_vectors (test_witness.Semantics.test_reference_vectors) ... ok
+test_replay_and_damaged_receipt (test_witness.Semantics.test_replay_and_damaged_receipt) ... ok
+test_rounding_comparison (test_witness.Semantics.test_rounding_comparison) ... ok
+test_sticky_and_clear (test_witness.Semantics.test_sticky_and_clear) ... ok
+test_subnormal_and_quantize_no_underflow (test_witness.Semantics.test_subnormal_and_quantize_no_underflow) ... ok
+test_trap_transaction (test_witness.Semantics.test_trap_transaction) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.307s
+
+OK

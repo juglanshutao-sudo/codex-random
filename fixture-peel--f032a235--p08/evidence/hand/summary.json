@@ -9,6 +9,27 @@
   "min_transmission": 1e-12,
   "max_condition": 100000000.0,
   "max_residual": 1e-09,
+  "max_noise_gain": null,
+  "input_records": {
+    "measured": {
+      "sha256": "bd5f7059fa16a2e143bdb444d9420fd8e801805132a39b998aafa9d58ecdf049",
+      "first_hz": "1E+9",
+      "last_hz": "2E+9",
+      "points": 2
+    },
+    "left": {
+      "sha256": "b9ba05877aa6ba03cedf7f9b63b6fb135d23dde2b3845524bd3aa620d49ec136",
+      "first_hz": "1.000E+9",
+      "last_hz": "2.000E+9",
+      "points": 2
+    },
+    "right": {
+      "sha256": "4c4e2274768faa13c6f63d5f28454400eb15f717a83f87d0ef231f741b24c577",
+      "first_hz": "1E+9",
+      "last_hz": "2E+9",
+      "points": 2
+    }
+  },
   "inputs": {
     "measured": "examples/hand/measured.s2p",
     "left": "examples/hand/left.s2p",

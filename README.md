@@ -2,9 +2,15 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[批次 20261201-7e91ac 的 16 项成品、运行方法与验证记录](_lab/batches/20261201-7e91ac/report.md)
+
 [批次 20261201-fe49a5ab 的 16 项作品、运行示例和独立复验](_lab/batches/20261201-fe49a5ab/report.md)
 
 [本批 16 项的进度、运行入口与评审依据](_lab/batches/20261201-f33702/gallery.md)
+
+[批次 20261201-62de97：16 项成品、四项实验结果与独立复验](_lab/batches/20261201-62de97/report.md)
+
+[批次 7c41 · 三色缆结、雨落器皿与另外 14 项作品](_lab/batches/20261201-7c41e938/report.md)
 
 ## 主智能体启动入口
 

@@ -1,0 +1,11 @@
+{
+  "name": "分拣带的回流与卡件",
+  "places": ["gate", "line", "jammed", "stopped"],
+  "initial": {"gate": 1},
+  "transitions": [
+    {"id": "feed_line", "take": {"gate": 1}, "put": {"line": 1}},
+    {"id": "feed_jam", "take": {"gate": 1}, "put": {"jammed": 1}},
+    {"id": "recirculate", "take": {"line": 1}, "put": {"line": 1}},
+    {"id": "trip_stop", "take": {"jammed": 1}, "put": {"stopped": 1}}
+  ]
+}

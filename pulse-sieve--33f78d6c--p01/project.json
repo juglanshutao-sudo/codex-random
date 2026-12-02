@@ -18,11 +18,32 @@
     "F",
     "pulse-sieve"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "3565899872cb7901187c07f7810504dc7453df13",
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "dc7f2869fa7c8e3bf46cba581ad5dde088ebc0d7",
   "source": "README.md",
-  "review": null,
-  "evidence": null,
-  "demo": null
+  "review": "reviews/README.md",
+  "evidence": "sensitivity/paired_counts.csv",
+  "demo": "examples/half_day_lattice.csv",
+  "reviewers": [
+    "/root/science_literature",
+    "/root/science_method",
+    "/root/science_repro"
+  ],
+  "run": "python pulse.py examples/half_day_lattice.csv",
+  "references": [
+    "https://ntrs.nasa.gov/citations/19830035792",
+    "https://arxiv.org/abs/0901.2573",
+    "https://doi.org/10.3847/1538-4365/aab766"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "followup.py": "3ee98438e8759f2e1f674b22e95638ef9b8e3563a11216e86407f540b261514c",
+    "plot_example.py": "84f5cf5cf354a0ec4c4042dc8a85210558da02be80aed99866476b1d810b04de",
+    "pulse.py": "30ca3bd2c39ca9c3fe308ae77d942e181524f0c7c5e7719ea17677346ece9062",
+    "study.py": "fb89eb96d4d084b87e48c0b851d25cc11541b4a0521f5d379ebfea738069f6cc",
+    "test_pulse.py": "035cdaa83dcae61cc16d9fd22f69e7f9744ab85fd019ce6d4e4521240ad25567",
+    "v0/probe.py": "7f6821ee2d22f6a38382f449e391086c1a13ef589160409843d00ad9bc96262b"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
 }

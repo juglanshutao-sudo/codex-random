@@ -52,6 +52,7 @@ function selectAddress(target) {
   document.querySelector('#map .selected')?.classList.remove('selected');
   const cell = document.querySelector('[data-channel="' + address + '"]');
   cell.classList.add('selected');
+  $('channel').value = address;
   const owners = board[address - 1];
   $('readout').innerHTML = '<strong>U' + number(universe) + ' / ' + pad(address) + '</strong>' +
     (owners.length ? owners.map(e => esc(e.id) + ' · ' + esc(e.label)).join(' / ') : 'Free channel') +
@@ -95,6 +96,15 @@ function render() {
   $('universe').value = universe;
   $('undo').disabled = !undoStack.length;
   board = Patch.slots(project.entries,universe);
+  const gaps=Patch.freeRuns(board);
+  $('gap-summary').textContent=gaps.length+' free range'+(gaps.length===1?'':'s')+' · longest '+Math.max(0,...gaps.map(g=>g.size))+' ch';
+  $('free-ranges').replaceChildren();
+  for(const gap of gaps){
+    const button=document.createElement('button');button.type='button';
+    button.textContent=range(gap.start,gap.start+gap.size-1)+' · '+gap.size+' ch';
+    button.onclick=()=>{selectAddress(gap.start);$('map').focus();};
+    $('free-ranges').append(button);
+  }
   const free = board.filter(owners => !owners.length).length;
   $('stats').textContent = (512-free) + ' occupied  /  ' + free + ' free  /  512 channels';
   let matrix = '';
@@ -120,14 +130,43 @@ function render() {
   };
   const diag = Patch.inspect(project);
   const ready = !diag.issues.length && !diag.pending.length && project.entries.length > 0;
-  $('handoffStatus').textContent = !project.entries.length ? 'Add the first fixture or reservation to prepare a sheet.' :
-    ready ? 'All universes checked. The field sheet includes fixtures and reservations.' :
-    diag.issues.map(c=>'Overlap U' + c.universe + '/' + range(c.start,c.end) + ' (' + c.ids.join(', ') + ')').concat(
-      diag.pending.length ? ['Pending: ' + diag.pending.join(', ')] : []).join(' · ');
+  const blockers = $('handoffStatus');
+  blockers.replaceChildren();
+  const addIssue = (prefix, id) => {
+    const record = project.entries.find(e => e.id === id);
+    const button = document.createElement('button');
+    button.className = 'locate';
+    button.textContent = prefix + ' · U' + number(record.universe) + ' / ' + id;
+    button.onclick = () => locateRecord(record);
+    blockers.append(button);
+  };
+  for (const c of diag.issues) {
+    const label = document.createElement('span');
+    label.textContent = 'Overlap U' + c.universe + '/' + range(c.start,c.end) + ' ';
+    blockers.append(label);
+    for (const id of c.ids) addIssue('Edit', id);
+  }
+  for (const id of diag.pending) addIssue('Pending', id);
+  if (ready || !project.entries.length) blockers.textContent = ready ?
+    'All universes checked. The field sheet includes fixtures and reservations.' :
+    'Add the first fixture or reservation to prepare a sheet.';
   $('csv').disabled = $('print').disabled = !ready;
   $('preview').disabled = !project.entries.length;
   printView();
 }
+
+function locateRecord(record) {
+  universe = record.universe;
+  address = record.start ?? 1;
+  render();
+  const row = project.entries.filter(e => e.universe === universe).indexOf(record);
+  document.querySelector('[data-record="' + row + '"]').focus();
+  editor(record);
+}
+$('jump').onsubmit = event => {
+  event.preventDefault();
+  selectAddress(Number($('channel').value));
+};
 
 function openDialog(title, body, buttons, submit) {
   $('dialogTitle').textContent = title;
@@ -199,18 +238,32 @@ $('universe').onchange = e => {
     replace(next,'Added universe ' + number(next.universes) + '.',next.universes);
   } else { universe = Number(e.target.value); render(); }
 };
-$('preview').onclick = () => {
+$('preview').onclick=()=>preview(false);
+function preview(retry){
   let proposal;
-  try { proposal = Patch.propose(project); }
-  catch (err) { openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>',cancel,()=>{}); return; }
+  try { proposal = Patch.propose(project,retry); }
+  catch (err) {
+    const ids = err.recordIds || [];
+    const links = ids.map((id, i) => '<button type="button" data-locate="' + i + '">Edit ' + esc(id) + '</button>').join('');
+    const retryButton=err.canRetry?'<button type="button" id="retry" class="primary">Try other gap assignments</button>':'';
+    openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>' + links,cancel+retryButton,()=>{});
+    if($('retry'))$('retry').onclick=()=>{$('dialog').close();preview(true);};
+    for (const button of $('dialogBody').querySelectorAll('[data-locate]')) {
+      button.onclick = () => {
+        $('dialog').close();
+        locateRecord(project.entries.find(e => e.id === ids[Number(button.dataset.locate)]));
+      };
+    }
+    return;
+  }
   const moves = proposal.moves;
   const content = moves.length ? '<p class="note">Fixed addresses and clear existing patches stay in place.</p>' +
     moves.map(m=>'<div class="diff"><b>' + esc(m.id) + ' · U' + number(m.universe) + '</b><span>' +
       (m.old === null?'Pending':pad(m.old)) + ' → ' + range(m.start,m.end) + '</span></div>').join('') :
     '<p>All records already have clear addresses.</p>';
-  openDialog('Allocation preview',content,cancel + (moves.length ? confirmButton('Apply ' + moves.length + (moves.length===1?' change':' changes')):''),
+  openDialog(retry?'Recovered allocation':'Allocation preview',content,cancel + (moves.length ? confirmButton('Apply ' + moves.length + (moves.length===1?' change':' changes')):''),
     ()=>{ if (moves.length) replace(proposal.project,'Applied ' + moves.length + ' address changes.'); $('dialog').close(); });
-};
+}
 $('undo').onclick = () => {
   if (!undoStack.length) return;
   project = undoStack.pop(); universe = Math.min(universe,project.universes);

@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "model": "finite_eye_ideal_cylindrical_sidewall",
   "source_name": "nautilus.png",
   "source_sha256": "2b1c221118459898f2f7505ea391d4f274fdff969194e9dd970aaac738a1f6ac",
@@ -38,6 +38,11 @@
   },
   "visible_fraction": 1.0,
   "visible_rgb_mean_absolute_error_0_255": 0.48156138399391135,
+  "worst_visible_tile_mae_0_255": 1.586834733893557,
+  "worst_tile_xy_8x8": [
+    7,
+    7
+  ],
   "cross_check": {
     "rays": 783,
     "recovered": 783,
@@ -74,5 +79,6 @@
       174,
       71
     ]
-  }
+  },
+  "pdf_sha256": "3d1a4b0f0b682b3aa9b0321ca259c507ebb6d530efd8115775bad3ccad7ad67a"
 }

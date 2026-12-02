@@ -15,12 +15,34 @@
   "owner": "/root/p11",
   "claim_sequence": 107,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "b889cbc6819b355b277a078bddc9ff87f0fe251a"
+  "references": [
+    "https://whitney.org/media/12825",
+    "https://natureofcode.com/random/",
+    "https://www.w3.org/TR/SVG2/pservers.html"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P11/visual_review.md",
+  "evidence": [
+    "night-facades--8fd9--p11/evidence/v3/household.svg",
+    "night-facades--8fd9--p11/evidence/v2/registration.json",
+    "night-facades--8fd9--p11/evidence/v3/journal.json"
+  ],
+  "v1_commit": "b889cbc6819b355b277a078bddc9ff87f0fe251a",
+  "verified_code_commit": "8a83841dd152a8f064e3804ff900eecf4796584b",
+  "run": "python3 -m http.server 8011 --bind 127.0.0.1",
+  "demo": "index.html",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P11/visual_review.md"
+  ],
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "comparison_document": "README.md",
+  "preview": "evidence/v3/household-print.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/v3/household.svg"
 }

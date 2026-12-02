@@ -1,0 +1,101 @@
+{
+  "source_sha256": "fd139242fa89ccb4d23cc3777209b7b1fffd06848be0aa13f8f79dfc7a17ffda",
+  "model_sha256": "59acd29b0f99809dc9ab5b9643aed5cfd3cffdf209ec8a8cca95969420474a89",
+  "proof_sha256": "8cead85425936305f943bb17140a393a2fdd9fdfa6651a88b8cbb9fe5dec1c52",
+  "proposal_sha256": "490826ef2d6e6eec9cf07dcd243311a130e71e9bfb43e3ddd7f52ca1cfdc80f8",
+  "decisions": [
+    {
+      "glyph": "q",
+      "action": "recommended"
+    },
+    {
+      "glyph": "F",
+      "action": "recommended"
+    },
+    {
+      "glyph": "J",
+      "action": "correct",
+      "xy": [
+        137,
+        714
+      ]
+    }
+  ],
+  "checks": {
+    "q": {
+      "codepoint": "U+0071",
+      "reopened": [
+        292,
+        546
+      ],
+      "placed": [
+        292,
+        546
+      ],
+      "shaped": [
+        {
+          "gid": 3,
+          "advance": 615,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": -51,
+          "dy": 10
+        }
+      ]
+    },
+    "F": {
+      "codepoint": "U+0046",
+      "reopened": [
+        296,
+        714
+      ],
+      "placed": [
+        296,
+        714
+      ],
+      "shaped": [
+        {
+          "gid": 1,
+          "advance": 519,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": 49,
+          "dy": 178
+        }
+      ]
+    },
+    "J": {
+      "codepoint": "U+004A",
+      "reopened": [
+        137,
+        714
+      ],
+      "placed": [
+        137,
+        714
+      ],
+      "shaped": [
+        {
+          "gid": 2,
+          "advance": 273,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": 136,
+          "dy": 178
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Departure · late evening",
+  "duration_ms": 7000,
+  "step_ms": 500,
+  "patch": {
+    "gangway.dimmer": {"address": 7, "initial": 180},
+    "sky.blue": {"address": 42, "initial": 0},
+    "departure.sign": {"address": 313, "initial": 0}
+  },
+  "scenes": {
+    "leave": {"gangway.dimmer": 0, "sky.blue": 240, "departure.sign": 200}
+  },
+  "cues": [
+    {
+      "id": "LX12", "at_ms": 0, "fade_ms": 2000, "scene": "leave",
+      "call": "Last passenger steps on deck",
+      "timing": {
+        "sky.blue": {"delay_ms": 3000, "fade_ms": 4000},
+        "departure.sign": {"delay_ms": 1000, "fade_ms": 0}
+      }
+    }
+  ]
+}

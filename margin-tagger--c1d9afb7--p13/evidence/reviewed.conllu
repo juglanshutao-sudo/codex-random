@@ -1,0 +1,27 @@
+# margin-tagger-1 model=22ec46ff0b322e458a4150f468570a50a7e2164ab793f8bfd70bcf65c2fdc117 source=1aeaf6c5fc941b2c8da98445f94486b148d248e14d7fdfee2bfd103334a48b95
+# sent_id = sheet-1
+# text = show flights to zephyra on monday
+1	show	_	VERB	_	_	_	_	_	SuggestedUPOS=VERB|Review=Accepted
+2	flights	_	NOUN	_	_	_	_	_	SuggestedUPOS=NOUN|Review=Accepted
+3	to	_	ADP	_	_	_	_	_	SuggestedUPOS=ADP|Review=Accepted
+4	zephyra	_	PROPN	_	_	_	_	_	SuggestedUPOS=PROPN|Review=Accepted
+5	on	_	ADP	_	_	_	_	_	SuggestedUPOS=ADP|Review=Accepted
+6	monday	_	NOUN	_	_	_	_	_	SuggestedUPOS=NOUN|Review=Accepted
+
+# sent_id = sheet-2
+# text = can i book a hovercraft from boston
+1	can	_	AUX	_	_	_	_	_	SuggestedUPOS=AUX|Review=Accepted
+2	i	_	PRON	_	_	_	_	_	SuggestedUPOS=PRON|Review=Accepted
+3	book	_	VERB	_	_	_	_	_	SuggestedUPOS=VERB|Review=Accepted
+4	a	_	DET	_	_	_	_	_	SuggestedUPOS=DET|Review=Accepted
+5	hovercraft	_	NOUN	_	_	_	_	_	SuggestedUPOS=NOUN|Review=Accepted
+6	from	_	ADP	_	_	_	_	_	SuggestedUPOS=ADP|Review=Accepted
+7	boston	_	PROPN	_	_	_	_	_	SuggestedUPOS=PROPN|Review=Accepted
+
+# sent_id = sheet-3
+# text = can i book online
+1	can	_	AUX	_	_	_	_	_	SuggestedUPOS=AUX|Review=Accepted
+2	i	_	PRON	_	_	_	_	_	SuggestedUPOS=PRON|Review=Accepted
+3	book	_	VERB	_	_	_	_	_	SuggestedUPOS=VERB|Review=Accepted
+4	online	_	ADV	_	_	_	_	_	SuggestedUPOS=NUM|Review=Corrected
+

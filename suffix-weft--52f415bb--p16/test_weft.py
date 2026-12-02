@@ -12,6 +12,7 @@ from formats import check_table, read_json
 from probe import binary_triples, shortest_seen
 from solver import BudgetExceeded, solve
 from weft import main
+from replay import replay
 
 ROOT = Path(__file__).resolve().parent
 
@@ -87,6 +88,57 @@ class WeftTests(unittest.TestCase):
         swapped["0"], swapped["1"] = table["1"], table["0"]
         with self.assertRaises(ValueError):
             verify(swapped, proof)
+
+    def test_named_violations_on_genuine_but_longer_collision_and_missing_seed(self):
+        cases = [
+            ("fado", "forged-longer",
+             ["'b' → 'ab'", "'C'='bab'", "目标势 9", "允许上界 7", "来源势 5", "新增长度 2"]),
+            ("delayed", "forged-closure",
+             ["起点 → '1'", "'一'='0'", "'二'='01'", "在闭包外", "在集合内且非空"]),
+        ]
+        for specimen, forged, fragments in cases:
+            table = check_table(read_json(ROOT / f"examples/{specimen}.json"))
+            proof = read_json(ROOT / f"examples/{forged}.json")
+            if specimen == "fado":
+                self.assertEqual(len(proof["stream"]), 9)
+                for parts in proof["parses"]:
+                    self.assertEqual("".join(table[k] for k in parts), proof["stream"])
+            with self.assertRaises(ValueError) as ctx:
+                verify(table, proof)
+            for text in fragments:
+                self.assertIn(text, str(ctx.exception))
+
+    def test_collision_and_cycle_replay(self):
+        for case, marks in [
+            ("fado", ['左余 "b"', '右余 "ba"', '累计 4', '累计 5', '累计 7', '余串为空']),
+            ("shuttle-loop", ['右余 "1"', '左余 "11"', '第 1 步', '2 条后继边']),
+        ]:
+            table = check_table(read_json(ROOT / f"examples/{case}.json"))
+            proof = read_json(ROOT / f"evidence/{case}-proof.json")
+            verify(table, proof)
+            result = "\n".join(replay(table, proof))
+            self.assertIn("左解析", result)
+            self.assertIn("右解析", result)
+            for mark in marks:
+                self.assertIn(mark, result)
+        for words in ([], [""], ["字","字"], ["x","y"], ["z","za","zaa"]):
+            table = named(words)
+            proof, _ = solve(table)
+            verify(table, proof)
+            result = list(replay(table, proof))
+            self.assertIn("终点互核", result[-1])
+
+    def test_replay_every_bounded_oracle_codebook(self):
+        for words in binary_triples():
+            table = named(words)
+            proof, _ = solve(table)
+            verify(table, proof)
+            steps = list(replay(table, proof))
+            self.assertIn("终点互核", steps[-1], words)
+            if proof["verdict"] == "ambiguous":
+                self.assertIn(str(len(proof["stream"]))+" 码点", steps[-1])
+            else:
+                self.assertIn(str(len(proof["closed_residuals"]))+" 个非空余串", steps[-1])
 
     def test_budget_and_input(self):
         with self.assertRaises(BudgetExceeded):

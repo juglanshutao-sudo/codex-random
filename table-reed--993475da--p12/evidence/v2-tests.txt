@@ -1,0 +1,17 @@
+test_downsize_discards_high_and_nyquist_quadrature_with_report (test_import_geometry.ImportGeometry.test_downsize_discards_high_and_nyquist_quadrature_with_report) ... ok
+test_odd_last_bin_survives_and_target_can_upsample (test_import_geometry.ImportGeometry.test_odd_last_bin_survives_and_target_can_upsample) ... ok
+test_source_nyquist_becomes_ordinary_cosine (test_import_geometry.ImportGeometry.test_source_nyquist_becomes_ordinary_cosine) ... ok
+test_truncated_source_that_looks_like_complete_cycles_is_rejected (test_import_geometry.ImportGeometry.test_truncated_source_that_looks_like_complete_cycles_is_rejected) ... ok
+test_corrupt_individual_frame_stops_scan (test_table_reed.Workshop.test_corrupt_individual_frame_stops_scan) ... ok
+test_phase_never_retriggers_at_morph_keys (test_table_reed.Workshop.test_phase_never_retriggers_at_morph_keys) ... ok
+test_prune_fold_and_exact_nyquist (test_table_reed.Workshop.test_prune_fold_and_exact_nyquist) ... ok
+test_public_roundtrip_and_no_overwrite (test_table_reed.Workshop.test_public_roundtrip_and_no_overwrite) ... ok
+test_shared_headroom_silence_and_dc_nyquist (test_table_reed.Workshop.test_shared_headroom_silence_and_dc_nyquist) ... ok
+test_signed_phase_morph_and_single_cycle_seam (test_table_reed.Workshop.test_signed_phase_morph_and_single_cycle_seam) ... ok
+test_unmarked_float_input_requires_size_and_whole_cycles (test_table_reed.Workshop.test_unmarked_float_input_requires_size_and_whole_cycles) ... ok
+test_validation_of_ambiguous_inputs (test_table_reed.Workshop.test_validation_of_ambiguous_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.879s
+
+OK

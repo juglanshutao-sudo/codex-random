@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "category": "C",
+  "core_mechanism": "Bowditch 按边长分摊坐标闭合差，重建站点和闭合报告",
+  "purpose": "测量学习者与现场资料整理者复算闭合导线",
+  "main_user_action": "录入水平距离及方位并追溯每条边的改正",
+  "inputs_outputs": "边表 → 改正量、坐标、精度和导出",
+  "project_path": "traverse-book--6e0609a3--p08",
+  "title": "Traverse Book · 导线平差工作底稿",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "0756f248850763f04b56b7e5257739d0738264eb",
+  "independent_reviewers": [
+    "/root/review_tools"
+  ],
+  "run": "python3 traverse.py verify demo/willis-report",
+  "demo": "demo/willis-report/legs.csv",
+  "evidence": [
+    "docs/v1.md",
+    "examples/willis.csv",
+    "docs/v2-v3-tests.txt"
+  ],
+  "reviewed_commit": "e1a55e932f25af8de3b48268f3877397b5736b38",
+  "review": "docs/reviews/README.md",
+  "demand_evidence": "https://help.fieldsystems.trimble.com/trimble-access/latest/en/cogo-traverse.htm"
+}

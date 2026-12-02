@@ -33,6 +33,26 @@ def qname(tag):
     return uri.lstrip("{"), local
 
 
+def status_attributes(case, tags, conflicts):
+    """GoogleTest completed includes both passing and failing executions."""
+    attrs = {key: case.attrib[key] for key in ("status", "result") if key in case.attrib}
+    status = attrs.get("status", "").lower()
+    result = attrs.get("result", "").lower()
+    unrun = {"notrun", "disabled", "suppressed", "skipped"}
+    if "status" in attrs and status not in unrun | {"run"}:
+        conflicts.append(f"unknown status: {attrs['status']}")
+    if "result" in attrs and result not in unrun | {"completed"}:
+        conflicts.append(f"unknown result: {attrs['result']}")
+    skipped = status in unrun or result in unrun
+    if (status in unrun and result == "completed") or (status == "run" and result in unrun - {"skipped"}):
+        conflicts.append("status and result disagree on execution")
+    if skipped and any(tag != "skipped" for tag in tags):
+        conflicts.append("unexecuted or skipped attributes with failure evidence")
+    if result == "completed" and "skipped" in tags:
+        conflicts.append("completed result with skipped marker")
+    return attrs, skipped
+
+
 def evidence(case):
     """Only infer successful final retry from the explicit Surefire family."""
     namespace = qname(case.tag)[0]
@@ -47,7 +67,12 @@ def evidence(case):
         markers.append({"tag": tag, "message": child.get("message", "")[:300],
                         "type": child.get("type", "")[:160]})
     tags = [m["tag"] for m in markers]
+    attrs, skipped = status_attributes(case, tags, conflicts)
     base = [t for t in tags if t in FAILED]
+    # GoogleTest writes one failure element per failed assertion in a completed test.
+    if (attrs.get("status") == "run" and attrs.get("result") == "completed"
+            and base and all(tag == "failure" for tag in tags)):
+        base = ["failure"]
     flaky = [RECOVERED[t] for t in tags if t in RECOVERED]
     reruns = [EXHAUSTED[t] for t in tags if t in EXHAUSTED]
     if not case.get("name", "").strip():
@@ -58,7 +83,7 @@ def evidence(case):
         conflicts.append("contradictory retry or failure markers")
     if conflicts:
         attempts = []
-    elif "skipped" in tags:
+    elif skipped or "skipped" in tags:
         attempts = ["skipped"]
     elif flaky:
         attempts = flaky + ["pass"]
@@ -66,7 +91,10 @@ def evidence(case):
         attempts = base + reruns
     else:
         attempts = ["pass"]
-    return {"attempts": attempts, "markers": markers, "conflicts": conflicts}
+    row = {"attempts": attempts, "markers": markers, "conflicts": conflicts}
+    if attrs:
+        row["attributes"] = attrs
+    return row
 
 
 def records(path, scope, source):
@@ -220,7 +248,12 @@ def render(data):
     return "\n".join(lines) + "\n"
 
 
-def safe_write(path, contents, inputs):
+def write_json(stream, data):
+    json.dump(data, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+
+
+def safe_write(path, data, inputs):
     dest = path.resolve()
     if dest in inputs:
         raise ValueError(f"output would overwrite input: {path}")
@@ -228,7 +261,7 @@ def safe_write(path, contents, inputs):
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=dest.parent, delete=False) as f:
             temp = Path(f.name)
-            f.write(contents)
+            write_json(f, data)
         os.replace(temp, dest)
     finally:
         if temp:
@@ -251,11 +284,10 @@ def main(argv=None):
             limits[key] = int(raw)
         data, inputs = analyze(args.manifest, limits)
         if args.json:
-            contents = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
             if str(args.json) == "-":
-                sys.stdout.write(contents)
+                write_json(sys.stdout, data)
             else:
-                safe_write(args.json, contents, inputs)
+                safe_write(args.json, data, inputs)
         if str(args.json) != "-":
             sys.stdout.write(render(data))
         return int(bool(data["gate"]["violations"]))

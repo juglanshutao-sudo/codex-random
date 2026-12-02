@@ -1,8 +1,49 @@
 {
   "name": "Pendulum Clock",
-  "category": "Research / numerical simulation",
+  "category": "F",
   "description": "A reproducible force-budget experiment on energy drift and timing accuracy in a nonlinear pendulum.",
   "mechanism": "Counts force evaluations across three fixed-step integrators and checks measured crossings against the elliptic period.",
   "entrypoint": "study.py",
-  "status": "V3 awaiting independent retest"
+  "status": "已完成 · 独立终验通过",
+  "project_id": "20261201-993475da-P01",
+  "batch_id": "20261201-993475da",
+  "slot": "P01",
+  "path": "pendulum-clock--993475da--p01",
+  "owner": "/root/p01",
+  "core_mechanism": "保辛 Euler、速度 Verlet 与 RK4 比较能量漂移及相位，分析分界轨道附近的误差",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "demo": "evidence/clock-errors.png",
+  "run": "python phase_study.py --out output/phase",
+  "assurance": {
+    "exploratory": true,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "literature",
+        "agent": "/root/research_sources",
+        "report": "reviews/literature.md",
+        "revision": "b25c329ce73e232588da6c917bc2e6280ada8a94"
+      },
+      {
+        "role": "methods",
+        "agent": "/root/research_methods",
+        "report": "reviews/methods.md",
+        "revision": "b25c329ce73e232588da6c917bc2e6280ada8a94"
+      },
+      {
+        "role": "replication",
+        "agent": "/root/research_reproduce",
+        "report": "reviews/replication.md",
+        "revision": "b25c329ce73e232588da6c917bc2e6280ada8a94"
+      }
+    ],
+    "verification": [
+      "evidence/phase/summary.json",
+      "evidence/clock-errors.png"
+    ],
+    "final_code_commit": "b25c329ce73e232588da6c917bc2e6280ada8a94"
+  }
 }

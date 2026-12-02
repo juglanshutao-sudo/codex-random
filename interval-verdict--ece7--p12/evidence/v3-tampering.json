@@ -1,0 +1,62 @@
+[
+  {
+    "case": "valid local proof",
+    "exit": 0,
+    "response": {
+      "valid": true,
+      "reason": "empty_relation",
+      "trace_steps": 5,
+      "contradictory_leaves": 0
+    }
+  },
+  {
+    "case": "valid exact proof",
+    "exit": 0,
+    "response": {
+      "valid": true,
+      "reason": "exhausted",
+      "trace_steps": 6,
+      "contradictory_leaves": 19
+    }
+  },
+  {
+    "case": "dropped local source",
+    "exit": 1,
+    "response": {
+      "valid": false,
+      "error": "step 4: wrong sources"
+    }
+  },
+  {
+    "case": "missing child, matching altered node count",
+    "exit": 1,
+    "response": {
+      "valid": false,
+      "error": "node 34: branches do not cover each atom exactly once"
+    }
+  },
+  {
+    "case": "root replaced with feasible leaf",
+    "exit": 1,
+    "response": {
+      "valid": false,
+      "error": "leaf 0: endpoint constraints admit a model"
+    }
+  },
+  {
+    "case": "authentic incomplete report",
+    "exit": 1,
+    "response": {
+      "valid": false,
+      "error": "report does not claim a proved unsatisfiable conclusion"
+    }
+  },
+  {
+    "case": "old proof with c23 removed",
+    "exit": 1,
+    "response": {
+      "valid": false,
+      "error": "step 5: unknown constraint"
+    }
+  }
+]

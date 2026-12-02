@@ -9,7 +9,7 @@
   "purpose": "统计研究者检验小样本分层风险差区间",
   "core_mechanism": "对分层二项实验比较收缩区间与非收缩方法的覆盖率和宽度",
   "inputs_outputs": "计数与概率网格 → 区间、逐条件覆盖率、宽度、反例",
-  "status": "V3 已保存，待终验",
+  "status": "已通过独立终验",
   "version": "V3",
   "verified_code_versions": {
     "V1": "df0325424d398ad86dbf53ddc365d0de1ba775d1",
@@ -18,7 +18,7 @@
   },
   "owner": "/root/p04",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "run": "python3 bench.py examples/lines.csv",
+  "demo": "results/coverage.png",
   "research": true
 }

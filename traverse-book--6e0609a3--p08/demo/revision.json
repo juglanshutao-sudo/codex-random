@@ -1,0 +1,170 @@
+{
+  "format": "traverse-revision/1",
+  "unit": "m",
+  "before": {
+    "format": "traverse-book/1",
+    "mode": "loop",
+    "unit": "m",
+    "azimuth_convention": "degrees clockwise from grid north",
+    "start_station": "P1",
+    "start": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "end_station": "P1",
+    "target": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "leg_count": 4,
+    "total_length": "319",
+    "raw_end": {
+      "east": "5001",
+      "north": "1000"
+    },
+    "raw_misclosure": {
+      "east": "1",
+      "north": "0"
+    },
+    "linear_misclosure": "1",
+    "ratio_denominator": "319",
+    "zero_misclosure": false,
+    "minimum_ratio": "1000",
+    "allowed_misclosure": "0.319",
+    "raw_quality": "FAIL",
+    "adjusted_end": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "adjusted_residual": {
+      "east": "-5E-49",
+      "north": "0"
+    }
+  },
+  "after": {
+    "format": "traverse-book/1",
+    "mode": "loop",
+    "unit": "m",
+    "azimuth_convention": "degrees clockwise from grid north",
+    "start_station": "P1",
+    "start": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "end_station": "P1",
+    "target": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "leg_count": 4,
+    "total_length": "320",
+    "raw_end": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "raw_misclosure": {
+      "east": "0",
+      "north": "0"
+    },
+    "linear_misclosure": "0",
+    "ratio_denominator": null,
+    "zero_misclosure": true,
+    "minimum_ratio": "1000",
+    "allowed_misclosure": "0.32",
+    "raw_quality": "PASS",
+    "adjusted_end": {
+      "east": "5000",
+      "north": "1000"
+    },
+    "adjusted_residual": {
+      "east": "0",
+      "north": "0"
+    }
+  },
+  "stations": [
+    {
+      "from": "P1",
+      "to": "P2",
+      "changed_observation": false,
+      "before_observation": [
+        "90",
+        "100"
+      ],
+      "after_observation": [
+        "90",
+        "100"
+      ],
+      "raw_shift": {
+        "east": "0",
+        "north": "0"
+      },
+      "adjusted_shift": {
+        "east": "0.3134796238245",
+        "north": "0"
+      }
+    },
+    {
+      "from": "P2",
+      "to": "P3",
+      "changed_observation": false,
+      "before_observation": [
+        "0",
+        "60"
+      ],
+      "after_observation": [
+        "0",
+        "60"
+      ],
+      "raw_shift": {
+        "east": "0",
+        "north": "0"
+      },
+      "adjusted_shift": {
+        "east": "0.5015673981191",
+        "north": "0"
+      }
+    },
+    {
+      "from": "P3",
+      "to": "P4",
+      "changed_observation": true,
+      "before_observation": [
+        "270",
+        "99"
+      ],
+      "after_observation": [
+        "270",
+        "100"
+      ],
+      "raw_shift": {
+        "east": "-1",
+        "north": "0"
+      },
+      "adjusted_shift": {
+        "east": "-0.1880877742947",
+        "north": "0"
+      }
+    },
+    {
+      "from": "P4",
+      "to": "P1",
+      "changed_observation": false,
+      "before_observation": [
+        "180",
+        "60"
+      ],
+      "after_observation": [
+        "180",
+        "60"
+      ],
+      "raw_shift": {
+        "east": "-1",
+        "north": "0"
+      },
+      "adjusted_shift": {
+        "east": "0",
+        "north": "0"
+      }
+    }
+  ]
+}

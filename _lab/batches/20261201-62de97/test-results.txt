@@ -1,0 +1,234 @@
+
+P01 · 缓冲装箱  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_bad_inputs_and_controls (test_packing.PackingTests.test_bad_inputs_and_controls) ... ok
+test_exact_and_feasible (test_packing.PackingTests.test_exact_and_feasible) ... ok
+test_lazy_input (test_packing.PackingTests.test_lazy_input) ... ok
+test_tampering (test_packing.PackingTests.test_tampering) ... ok
+test_ties_tail_and_empty (test_packing.PackingTests.test_ties_tail_and_empty) ... ok
+test_optimum_check_size_limit (test_proofs.ProofTests.test_optimum_check_size_limit) ... ok
+test_optional_exact (test_proofs.ProofTests.test_optional_exact) ... ok
+test_pair_witness (test_proofs.ProofTests.test_pair_witness) ... ok
+test_unpaired_and_half_size (test_proofs.ProofTests.test_unpaired_and_half_size) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.045s
+
+OK
+
+P02 · 等候的代价  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_analytic_counterexample (test_headway.Checks.test_analytic_counterexample) ... ok
+test_atoms_and_quantile (test_headway.Checks.test_atoms_and_quantile) ... ok
+test_formula_and_majorization (test_headway.Checks.test_formula_and_majorization) ... ok
+test_invalid (test_headway.Checks.test_invalid) ... ok
+test_one_bus_period_long_window (test_headway.Checks.test_one_bus_period_long_window) ... ok
+test_wrap_and_departure (test_headway.Checks.test_wrap_and_departure) ... ok
+test_affine_frontier (test_mixture.CohortMix.test_affine_frontier) ... ok
+test_arrival_atoms (test_mixture.CohortMix.test_arrival_atoms) ... ok
+test_flat_change (test_mixture.CohortMix.test_flat_change) ... ok
+test_invalid_total (test_mixture.CohortMix.test_invalid_total) ... ok
+test_mean_neutral_policy_harms_known_share (test_mixture.CohortMix.test_mean_neutral_policy_harms_known_share) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.042s
+
+OK
+
+P03 · 逗差格  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_analytic_oracle (test_grid.TuningTests.test_analytic_oracle) ... ok
+test_controls (test_grid.TuningTests.test_controls) ... ok
+test_interval_factorization_and_product (test_grid.TuningTests.test_interval_factorization_and_product) ... ok
+test_search_certificates (test_grid.TuningTests.test_search_certificates) ... ok
+test_transposition_and_inverse (test_grid.TuningTests.test_transposition_and_inverse) ... ok
+test_user_palette_errors (test_grid.TuningTests.test_user_palette_errors) ... ok
+test_weighting (test_grid.TuningTests.test_weighting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.354s
+
+OK
+
+P04 · 志愿顺位  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_both_objectives_against_all_assignments (test_optimum.TestFlow.test_both_objectives_against_all_assignments) ... ok
+test_forced_chain (test_optimum.TestFlow.test_forced_chain) ... ok
+test_all_three_people_two_slots (test_roster.TestAssignment.test_all_three_people_two_slots) ... ok
+test_empty (test_roster.TestAssignment.test_empty) ... ok
+test_invalid (test_roster.TestAssignment.test_invalid) ... ok
+test_tampering (test_roster.TestAssignment.test_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.082s
+
+OK
+
+P05 · 时区转场审计  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_authoritative_wide_table (test_tzif.Audit.test_authoritative_wide_table) ... ok
+test_clipping_uses_prior_type (test_tzif.Audit.test_clipping_uses_prior_type) ... ok
+test_corruption (test_tzif.Audit.test_corruption) ... ok
+test_coverage (test_tzif.Audit.test_coverage) ... ok
+test_footer_only_cli (test_tzif.Audit.test_footer_only_cli) ... ok
+test_installed_zones (test_tzif.Audit.test_installed_zones) ... ok
+test_portable_fixture (test_tzif.Audit.test_portable_fixture) ... ok
+test_revision (test_tzif.Audit.test_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.063s
+
+OK
+
+P06 · 轨迹分享裁剪器  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_boundary_dateline_and_empty (test_audit.Verification.test_boundary_dateline_and_empty) ... ok
+test_crossing_rejected_and_segment_break_observed (test_audit.Verification.test_crossing_rejected_and_segment_break_observed) ... ok
+test_metadata_in_previously_clean_export (test_audit.Verification.test_metadata_in_previously_clean_export) ... ok
+test_tangent_endpoint_and_projection_outside_arc (test_audit.Verification.test_tangent_endpoint_and_projection_outside_arc) ... ok
+test_verify_actual_bytes_and_private_config (test_audit.Verification.test_verify_actual_bytes_and_private_config) ... ok
+test_antipodal_and_polar (test_trailveil.GeometryTests.test_antipodal_and_polar) ... ok
+test_multiple_overlap_and_order (test_trailveil.GeometryTests.test_multiple_overlap_and_order) ... ok
+test_seeded_sweep (test_trailveil.GeometryTests.test_seeded_sweep) ... ok
+test_sparse_dateline (test_trailveil.GeometryTests.test_sparse_dateline) ... ok
+test_all_hidden_and_source_safety (test_trailveil.PublishTests.test_all_hidden_and_source_safety) ... ok
+test_failure_preserves_previous_result (test_trailveil.PublishTests.test_failure_preserves_previous_result) ... ok
+test_reopen_and_audit (test_trailveil.PublishTests.test_reopen_and_audit) ... ok
+test_single_point_gpx10 (test_trailveil.PublishTests.test_single_point_gpx10) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.164s
+
+OK
+
+P07 · 只发布忙时  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_all_day_spring_transition (test_busyveil.VeilTests.test_all_day_spring_transition) ... ok
+test_bad_cli_preserves_output_and_hides_values (test_busyveil.VeilTests.test_bad_cli_preserves_output_and_hides_values) ... ok
+test_equivalent_duration_and_dst_nominal_day (test_busyveil.VeilTests.test_equivalent_duration_and_dst_nominal_day) ... ok
+test_general_union_against_tick_set (test_busyveil.VeilTests.test_general_union_against_tick_set) ... ok
+test_grid_spans_contain_all_occupied_seconds (test_busyveil.VeilTests.test_grid_spans_contain_all_occupied_seconds) ... ok
+test_local_gap_fold_and_floating (test_busyveil.VeilTests.test_local_gap_fold_and_floating) ... ok
+test_reject_semantics_conflicts (test_busyveil.VeilTests.test_reject_semantics_conflicts) ... ok
+test_reopen_release_strict_shape_and_clipping (test_busyveil.VeilTests.test_reopen_release_strict_shape_and_clipping) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.067s
+
+OK
+
+P08 · 静态库成员架  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_compare_against_original_bytes_and_full_inventory (test_ar_shelf.Archive.test_compare_against_original_bytes_and_full_inventory) ... ok
+test_empty_and_preserve_destination (test_ar_shelf.Archive.test_empty_and_preserve_destination) ... ok
+test_empty_archive_can_be_verified (test_ar_shelf.Archive.test_empty_archive_can_be_verified) ... ok
+test_gnu_offsets_and_metadata (test_ar_shelf.Archive.test_gnu_offsets_and_metadata) ... ok
+test_invalid_before_export (test_ar_shelf.Archive.test_invalid_before_export) ... ok
+test_names_bytes_occurrence_and_safe_bsd_payload (test_ar_shelf.Archive.test_names_bytes_occurrence_and_safe_bsd_payload) ... ok
+test_pick_exact_and_failed_pick_leaves_output_untouched (test_ar_shelf.Archive.test_pick_exact_and_failed_pick_leaves_output_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.625s
+
+OK
+
+P09 · 潮汐档案庭  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_appeal_and_replay (test_court.CourtTest.test_appeal_and_replay) ... ok
+test_corrupt_save (test_court.CourtTest.test_corrupt_save) ... ok
+test_generator (test_court.CourtTest.test_generator) ... ok
+test_wrong_and_insufficient (test_court.CourtTest.test_wrong_and_insufficient) ... ok
+test_closed_gate_and_index (test_review.ReviewTests.test_closed_gate_and_index) ... ok
+test_minimal_proof_and_each_countermodel (test_review.ReviewTests.test_minimal_proof_and_each_countermodel) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.833s
+
+OK
+
+P10 · 地形之声  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_dense_profile_preserves_events_and_separates_audition (test_audition.InputAndAudition.test_dense_profile_preserves_events_and_separates_audition) ... ok
+test_malformed_rows_never_publish (test_audition.InputAndAudition.test_malformed_rows_never_publish) ... ok
+test_export_reopen_and_pan (test_passage.JourneyChecks.test_export_reopen_and_pan) ... ok
+test_hysteresis_and_interpolation (test_passage.JourneyChecks.test_hysteresis_and_interpolation) ... ok
+test_seeds (test_passage.JourneyChecks.test_seeds) ... ok
+test_timecode_and_repeat (test_passage.JourneyChecks.test_timecode_and_repeat) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.806s
+
+OK
+
+P11 · 夜间接线员  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_changed_route_exact_replay (test_debrief.DebriefTest.test_changed_route_exact_replay) ... ok
+test_cli_completion_and_readback (test_debrief.DebriefTest.test_cli_completion_and_readback) ... ok
+test_route_reasons_match_options (test_debrief.DebriefTest.test_route_reasons_match_options) ... ok
+test_completions_and_relay_at_same_minute (test_exchange.ExchangeTests.test_completions_and_relay_at_same_minute) ... ok
+test_endings_and_reservations (test_exchange.ExchangeTests.test_endings_and_reservations) ... ok
+test_invalid_move_is_atomic (test_exchange.ExchangeTests.test_invalid_move_is_atomic) ... ok
+test_save_and_resume (test_exchange.ExchangeTests.test_save_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.158s
+
+OK
+
+P12 · 三方稿本合并  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_boundaries (test_merge.MergeChecks.test_boundaries) ... ok
+test_cli (test_merge.MergeChecks.test_cli) ... ok
+test_equal_insertions_and_choice (test_merge.MergeChecks.test_equal_insertions_and_choice) ... ok
+test_external_merge (test_merge.MergeChecks.test_external_merge) ... ok
+test_line_endings (test_merge.MergeChecks.test_line_endings) ... ok
+test_lossless_clusters (test_merge.MergeChecks.test_lossless_clusters) ... ok
+test_custom_bytes_and_deletion (test_plans.SavedDecisionTest.test_custom_bytes_and_deletion) ... ok
+test_open_draft (test_plans.SavedDecisionTest.test_open_draft) ... ok
+test_reject_unreviewed_fields (test_plans.SavedDecisionTest.test_reject_unreviewed_fields) ... ok
+test_stale_insertion (test_plans.SavedDecisionTest.test_stale_insertion) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.084s
+
+OK
+
+P13 · 归档建议台  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_stress_reuses_default_and_counts_on_same_rows (test_evaluation.FoldDiagnostics.test_stress_reuses_default_and_counts_on_same_rows) ... ok
+test_training_class_only_in_held_group (test_evaluation.FoldDiagnostics.test_training_class_only_in_held_group) ... ok
+test_corrections (test_folder_vote.ClassifierTests.test_corrections) ... ok
+test_groups_and_duplicates (test_folder_vote.ClassifierTests.test_groups_and_duplicates) ... ok
+test_rejected_write_retains_output (test_folder_vote.ClassifierTests.test_rejected_write_retains_output) ... ok
+test_unknown_and_masking (test_folder_vote.ClassifierTests.test_unknown_and_masking) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.100s
+
+OK
+
+P14 · 无声放映  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_bundles (test_foley.Studio.test_bundles) ... ok
+test_errors (test_foley.Studio.test_errors) ... ok
+test_forward_ref (test_foley.Studio.test_forward_ref) ... ok
+test_mix_and_pan (test_foley.Studio.test_mix_and_pan) ... ok
+test_real_scene_recombines (test_stems.Stems.test_real_scene_recombines) ... ok
+test_selection_and_timing_comparison (test_stems.Stems.test_selection_and_timing_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.113s
+
+OK
+last-key.json: 9 stems, 160800 frames, max delta 1 PCM16 LSB
+lost-ticket.json: 6 stems, 89280 frames, max delta 1 PCM16 LSB
+
+P15 · 组合分片册  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_bad_input (test_atlas.Atlas.test_bad_input) ... ok
+test_entire_small_universe (test_atlas.Atlas.test_entire_small_universe) ... ok
+test_large (test_atlas.Atlas.test_large) ... ok
+test_resume_concurrent_and_abort (test_atlas.Atlas.test_resume_concurrent_and_abort) ... ok
+test_shards (test_atlas.Atlas.test_shards) ... ok
+test_full_partial_and_empty (test_collect.Delivery.test_full_partial_and_empty) ... ok
+test_late_error_is_atomic (test_collect.Delivery.test_late_error_is_atomic) ... ok
+test_universe_and_unfinished (test_collect.Delivery.test_universe_and_unfinished) ... ok
+test_v1_jobs (test_collect.Delivery.test_v1_jobs) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.179s
+
+OK
+
+P16 · 回廊信使  node test.js
+1 The Sorting Room UU | RRRRR 5
+2 Return Post UU | RRRRRUU | RRRRRRRRR 9
+3 Two Signatures UULL | DDLL | RRRRRRRR 8
+4 The Last Dispatch UU | DDLL | RRRRRRRUU | RRRRRUDDRRRR 12
+All chapters delivered, all solo routes unreachable, undo and save boundaries passed.
+Validated all 16 project records.

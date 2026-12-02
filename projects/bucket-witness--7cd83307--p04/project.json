@@ -1,0 +1,32 @@
+{
+  "id": "20261201-7cd83307-P04",
+  "title": "Bucket Witness",
+  "category": "G",
+  "version": "3.0.0",
+  "status": "已通过研发与独立复验",
+  "summary": "用可复验的布局和 Hall 缺额区分受限布谷鸟插入的预算早停与固定候选图的结构不可行。",
+  "mechanism": "专用于两选一键的离线二部最大匹配、在线增广路和可回滚的有界踢出，逐图配对测量前缀与完整图。",
+  "entrypoint": "python3 -B witness.py inspect examples/mixed.json --budget 1 --seed 1",
+  "evidence": [
+    "research/protocol.md",
+    "research/references.md",
+    "evidence/v0.json",
+    "evidence/trials.csv",
+    "evidence/load-curves.csv",
+    "evidence/load-curves.svg",
+    "evidence/study.json",
+    "evidence/mixed.json",
+    "research/followup-protocol.md",
+    "evidence/followup/bounded-pairs.csv",
+    "evidence/followup/orders.csv",
+    "evidence/followup/comparison.json"
+  ],
+  "review": "reviews/README.md",
+  "project_id": "20261201-7cd83307-P04",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/bucket-witness--7cd83307--p04",
+  "core_mechanism": "Bipartite matching feasibility oracle versus bounded two-choice kick walks and augmenting path relocation.",
+  "validated_commit": "733f577b026106cd1aed1bac70b830c3c13df46b",
+  "owner": "/root/p04",
+  "demo": "evidence/load-curves.svg"
+}

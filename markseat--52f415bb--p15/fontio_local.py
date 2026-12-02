@@ -4,6 +4,7 @@ import ctypes.util
 import hashlib
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,15 @@ from fontTools.ttLib import TTFont
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def latin_codepoints(font):
+    """Choose the smallest Latin codepoint for each glyph in the effective Unicode cmap."""
+    result = {}
+    for cp, glyph in sorted((font.getBestCmap() or {}).items()):
+        if unicodedata.name(chr(cp), '').startswith('LATIN '):
+            result.setdefault(glyph, cp)
+    return result
 
 
 def coords(value):
@@ -174,7 +184,7 @@ def build_proof(source, info, chosen, folder):
     reopened = mark_table(proof)
     if chosen != reopened['bases']:
         raise ValueError('compiled anchors differ from accepted decisions')
-    reverse = {n:c for c,n in proof.getBestCmap().items()}
+    reverse = latin_codepoints(proof)
     checks = {}
     for g, (x,y) in chosen.items():
         rows = shape(out,chr(reverse[g])+'\u0301')
@@ -183,5 +193,5 @@ def build_proof(source, info, chosen, folder):
         placed = [rows[0]['advance']+rows[1]['dx']+a,rows[1]['dy']+b]
         if placed != [x,y] or rows[1]['advance'] != 0:
             raise ValueError('HarfBuzz disagrees with accepted position for '+g)
-        checks[g] = dict(reopened=[x,y],placed=placed,shaped=rows)
+        checks[g] = dict(codepoint=f'U+{reverse[g]:04X}',reopened=[x,y],placed=placed,shaped=rows)
     return checks

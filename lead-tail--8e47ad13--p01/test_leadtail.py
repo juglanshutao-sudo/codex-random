@@ -8,6 +8,7 @@ from pathlib import Path
 
 from leadtail import compound, moments, normal_stock, paired_histograms, parse, quantile, read_law, run, service
 from spike import service as binomial_service
+from envelope import vertices, witnesses
 
 
 class ExperimentTests(unittest.TestCase):
@@ -47,6 +48,40 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(h["one"],h["two"])
         self.assertEqual(sum(h["one"].values()),123)
         self.assertEqual(h,paired_histograms(self.d, identical, 123, 927))
+
+    def test_median_and_extreme_gaussian_ceiling(self):
+        one_day = read_law([[1,1]])
+        for rows in ([[1,2**54],[2,1]], [[0,10**16],[2,10**16+1]]):
+            self.assertEqual(normal_stock(read_law(rows),one_day,F(1,2)), 2)
+        symmetric = read_law([[0,1],[2,1]])
+        self.assertEqual(normal_stock(symmetric,one_day,F("0.50000000000000001")), 2)
+        self.assertEqual(normal_stock(symmetric,one_day,F("0.49999999999999999")), 1)
+        self.assertEqual(normal_stock(symmetric,one_day,1-F(1,10**30)), 13)
+        self.assertEqual(normal_stock(symmetric,one_day,F(1,10**400)), 0)
+
+    def test_sharp_bounds_have_independent_primal_dual_certificates(self):
+        for ends, robust in [((2,8),21), ((0,12),28)]:
+            days = range(ends[0],ends[1]+1)
+            lower = {}
+            for stock,side,value,atoms,a,b,c in witnesses(self.d,days,F(4),F(4)):
+                law = {int(ds):F(ps) for ds,ps in (s.split("=") for s in atoms.split())}
+                self.assertEqual(sum(law.values()),1)
+                self.assertEqual(moments(law),(4,4))
+                self.assertEqual(binomial_service(law.items(),stock),value)
+                self.assertEqual(a + 4*b + 20*c,value)
+                for day in days:
+                    actual = binomial_service([(day,F(1))],stock)
+                    gap = actual - (a+b*day+c*day**2)
+                    self.assertGreaterEqual(gap if side=="lower" else -gap,0)
+                if side == "lower":
+                    lower[stock] = value
+            self.assertEqual(min(r for r,p in lower.items() if p>=F(95,100)),robust)
+
+    def test_degenerate_moment_supports(self):
+        self.assertEqual(vertices([4],F(4),F(16)), [((4,F(1)),)])
+        self.assertEqual(vertices([2,6],F(4),F(20)), [((2,F(1,2)),(6,F(1,2)))])
+        with self.assertRaises(ValueError):
+            vertices([2,3,4],F(4),F(20))
 
     def test_invalid_input(self):
         for rows in ([],[[1,0]],[[1,-1]],[[1,1],[1,1]],[[True,1]],[[1,1.5]]):

@@ -1,0 +1,41 @@
+{
+  "x": 75.0,
+  "x_hex": "0x1.2c00000000000p+6",
+  "n": 15,
+  "max_margin": 7,
+  "rtol": 1e-12,
+  "atol": 1e-16,
+  "status": "limit-reached",
+  "trace": [
+    {
+      "margin": 0,
+      "top_order": 15,
+      "endpoint": 0.0021016627532708327,
+      "zero_outputs": 0,
+      "rescalings": 0,
+      "worst_order": null,
+      "max_scaled_change": null,
+      "confirmations": 0
+    },
+    {
+      "margin": 4,
+      "top_order": 19,
+      "endpoint": -0.0035853784073105162,
+      "zero_outputs": 0,
+      "rescalings": 0,
+      "worst_order": 0,
+      "max_scaled_change": 1591755994958.4968,
+      "confirmations": 0
+    },
+    {
+      "margin": 7,
+      "top_order": 22,
+      "endpoint": -0.0019065461448409453,
+      "zero_outputs": 0,
+      "rescalings": 0,
+      "worst_order": 11,
+      "max_scaled_change": 1155057238140.2388,
+      "confirmations": 0
+    }
+  ]
+}

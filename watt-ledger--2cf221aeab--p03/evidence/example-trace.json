@@ -1,0 +1,225 @@
+{
+  "hamilton": {
+    "peak_Wh": "3/4",
+    "first_worst": {
+      "period": 3,
+      "account": 1,
+      "allocated": 2,
+      "ideal": "5/4",
+      "signed_error": "3/4"
+    },
+    "totals": [
+      0,
+      2,
+      1
+    ],
+    "trace": [
+      {
+        "period": 1,
+        "award": 2,
+        "allocated": [
+          0,
+          0,
+          1
+        ],
+        "ideal": [
+          "0",
+          "0",
+          "1"
+        ],
+        "signed_errors": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "period": 2,
+        "award": 1,
+        "allocated": [
+          0,
+          1,
+          1
+        ],
+        "ideal": [
+          "0",
+          "1/2",
+          "3/2"
+        ],
+        "signed_errors": [
+          "0",
+          "1/2",
+          "-1/2"
+        ]
+      },
+      {
+        "period": 3,
+        "award": 1,
+        "allocated": [
+          0,
+          2,
+          1
+        ],
+        "ideal": [
+          "1/4",
+          "5/4",
+          "3/2"
+        ],
+        "signed_errors": [
+          "-1/4",
+          "3/4",
+          "-1/2"
+        ]
+      }
+    ]
+  },
+  "debt": {
+    "peak_Wh": "3/4",
+    "first_worst": {
+      "period": 3,
+      "account": 0,
+      "allocated": 1,
+      "ideal": "1/4",
+      "signed_error": "3/4"
+    },
+    "totals": [
+      1,
+      1,
+      1
+    ],
+    "trace": [
+      {
+        "period": 1,
+        "award": 2,
+        "allocated": [
+          0,
+          0,
+          1
+        ],
+        "ideal": [
+          "0",
+          "0",
+          "1"
+        ],
+        "signed_errors": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "period": 2,
+        "award": 1,
+        "allocated": [
+          0,
+          1,
+          1
+        ],
+        "ideal": [
+          "0",
+          "1/2",
+          "3/2"
+        ],
+        "signed_errors": [
+          "0",
+          "1/2",
+          "-1/2"
+        ]
+      },
+      {
+        "period": 3,
+        "award": 0,
+        "allocated": [
+          1,
+          1,
+          1
+        ],
+        "ideal": [
+          "1/4",
+          "5/4",
+          "3/2"
+        ],
+        "signed_errors": [
+          "3/4",
+          "-1/4",
+          "-1/2"
+        ]
+      }
+    ]
+  },
+  "offline": {
+    "peak_Wh": "1/2",
+    "first_worst": {
+      "period": 2,
+      "account": 1,
+      "allocated": 0,
+      "ideal": "1/2",
+      "signed_error": "-1/2"
+    },
+    "totals": [
+      0,
+      1,
+      2
+    ],
+    "trace": [
+      {
+        "period": 1,
+        "award": 2,
+        "allocated": [
+          0,
+          0,
+          1
+        ],
+        "ideal": [
+          "0",
+          "0",
+          "1"
+        ],
+        "signed_errors": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "period": 2,
+        "award": 2,
+        "allocated": [
+          0,
+          0,
+          2
+        ],
+        "ideal": [
+          "0",
+          "1/2",
+          "3/2"
+        ],
+        "signed_errors": [
+          "0",
+          "-1/2",
+          "1/2"
+        ]
+      },
+      {
+        "period": 3,
+        "award": 1,
+        "allocated": [
+          0,
+          1,
+          2
+        ],
+        "ideal": [
+          "1/4",
+          "5/4",
+          "3/2"
+        ],
+        "signed_errors": [
+          "-1/4",
+          "-1/4",
+          "1/2"
+        ]
+      }
+    ],
+    "transitions": 7
+  }
+}

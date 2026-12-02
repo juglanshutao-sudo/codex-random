@@ -1,0 +1,5 @@
+# Independent regeneration
+
+Reviewer /root selected the question and coordinated the batch. /root/p03 implemented the experiment. Exported P03 source frozen at 2035f4d0a8f0782812bf5bfbdd7eb8aa818626c7 (unchanged in f9e01e4f). Linux, Python 3.12.14.
+
+Ran `OPENBLAS_NUM_THREADS=1 python -B shockband.py --output /tmp/shock-replay --paths 384 --seed 130213`, followed by `python -B assess.py /tmp/shock-replay`. Both contrasts.csv and innovations.npy matched the archived files byte for byte. Persistent rise gave coverage +47.80 percentage points [47.04,48.56], score −12.43 [−12.77,−12.09]. A short pulse instead produced an early score penalty +0.45 [0.39,0.51] after returning to the original scale. This reversal shows why the synthetic result cannot be generalized to a universal preference for rolling calibration. The future interval scores depend on shock duration and the supplied known center. Prior-work and methodology reviewers independently investigated the rank benchmark and the control needed for the window-size attribution.

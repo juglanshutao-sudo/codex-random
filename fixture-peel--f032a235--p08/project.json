@@ -9,14 +9,16 @@
   "purpose": "射频实验人员从测量数据中去除两侧已知测试夹具",
   "core_mechanism": "按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT",
   "inputs_outputs": "测量及左右夹具 Touchstone 文件 → DUT 文件、往返残差及失败频点",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已通过独立终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b"
+    "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b",
+    "V2": "f2682cca36e6720d25c011a939b4640d704114a8",
+    "V3": "62390447a2de5d5b5135c5eebf6f709385af9798"
   },
   "owner": "/root/p08",
-  "review": "",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "review": "reviews/README.md",
+  "run": "python3 fixture_peel.py examples/bench/measured.s2p examples/bench/ind.s2p examples/bench/right.s2p --left-outer 1 --right-outer 1 --out recovered",
+  "demo": "evidence/v3-sensitivity.txt",
   "research": false
 }

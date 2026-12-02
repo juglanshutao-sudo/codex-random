@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .mark{height:30px;width:19px;border-radius:4px;transform:rotate(-15deg);background:radial-gradient(circle at 50% 24%,#efe9d7 0 2px,transparent 2.2px),radial-gradient(circle at 31% 62%,#efe9d7 0 2px,transparent 2.2px),radial-gradient(circle at 69% 83%,#efe9d7 0 2px,transparent 2.2px),linear-gradient(transparent 48%,#e7dfc5 48% 51%,transparent 51%),#203d32}
 @media(min-width:951px){.vertical .half{width:33px;height:33px}.horizontal .half{width:30px;height:30px}.slot.burned .domino,.slot.played .domino{width:41px;height:74px}.tile-id{font-size:12px}}
+
+.branches{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.branches th,.branches td{padding:.38em .25em;text-align:right;border-bottom:1px solid #928e81}.branches th:first-child{text-align:left}.branches thead th{font-size:.8em}.slip-foot{flex-wrap:wrap}

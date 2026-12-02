@@ -75,3 +75,5 @@ python3 -B -m unittest -v
 monitor 按输入先后给出固定查看上限与同时上限。在示例中，两步的同时上限分别为 19 和 52。sequential-study 生成 [24 行逐次覆盖与跨度](evidence/sequential.csv) 和 [760 行停抽轨迹](evidence/stopping.csv)。测试另在三个小设计的全部排列上用组合分数直接判断覆盖，并核对动态规划。实验与测试仅需标准库；若要重新绘制上图，另安装 Matplotlib 后运行 `python3 -B figure.py run-local/coverage.png`。[16 项最终测试](evidence/tests-v3.txt)
 
 三份独立 V1 评审分别提出缺口位置反例、精度度量和停抽反例。V2 对应处理前两项，V3 对应最后一项，原评审与复算步骤均可查阅。[文献与假设](../_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_sources.md) · [方法与原始数据](../_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_methods.md) · [复现与反例](../_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_repro.md)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](PROTOCOL.md)。

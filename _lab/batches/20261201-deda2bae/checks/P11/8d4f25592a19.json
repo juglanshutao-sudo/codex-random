@@ -1,0 +1,16 @@
+{
+  "slot": "P11",
+  "stage": "V3",
+  "commit": "8d4f25592a19b2b9db3546e697d42156ff6dd2b1",
+  "tree": "c05768cfc5771a4d2730580183fe5df82af2b817",
+  "executor": "/root",
+  "working_directory": "grain-almanac--deda--p11",
+  "command": [
+    "python",
+    "-B",
+    "evidence/verify_attack.py"
+  ],
+  "exit_code": 0,
+  "output": "CRITICAL: You are using the SDL disk i/o audio driver!\nCRITICAL:  Writing to file [/tmp/tmp_jxc28pj/digital.raw].\n\nCRITICAL: You are using the SDL disk i/o audio driver!\nCRITICAL:  Writing to file [/tmp/tmp_jxc28pj/digital.raw].\n\ncell 1: attack=0.15, envelope peak=45.00ms, PCM energy centroid=86.17ms\ncell 2: attack=0.50, envelope peak=149.98ms, PCM energy centroid=143.74ms\ncell 3: attack=0.85, envelope peak=254.96ms, PCM energy centroid=199.08ms\nmaximum independent model difference (PCM LSB) 0.0\n03-silt event attacks first=0.84937, last=0.13634, checked all 128\nneutral default restored V1 third movement PCM/WAV SHA-256\nattack-study FFplay digital full playback matched 42846 non-silent frames\n03-silt FFplay digital full playback matched 337261 non-silent frames\n",
+  "timestamp_utc": "2026-12-01T18:55:23.891659+00:00"
+}

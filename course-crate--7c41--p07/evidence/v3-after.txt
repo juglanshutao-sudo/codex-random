@@ -1,0 +1,8 @@
+museum-missing: 3 blocked activities, 3 with explicit error paths
+  visitors/item-light: light -> common -> credit | credit/file[1] | Missing 'course/credits/作者.txt'
+  visitors/item-shadow: shadow -> common -> credit | credit/file[1] | Missing 'course/credits/作者.txt'
+  guides/repeat: light -> common -> credit | credit/file[1] | Missing 'course/credits/作者.txt'
+branching: 2 blocked activities, 2 with explicit error paths
+  org/one: A -> M | M/file[1] | Missing 'missing.css'
+  org/two: A -> M | M/file[1] | Missing 'missing.css'
+deep-chain: 1200 resources, 80 activities, 96000 references, 80 verified 1199-edge shortest error paths, 1 distinct diagnostic

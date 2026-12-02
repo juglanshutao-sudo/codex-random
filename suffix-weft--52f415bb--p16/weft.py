@@ -9,6 +9,7 @@ from pathlib import Path
 from checker import verify
 from formats import check_table, read_json
 from solver import BudgetExceeded, solve
+from replay import replay
 
 
 def display(table, proof):
@@ -53,6 +54,9 @@ def main(argv=None):
     check = commands.add_parser("verify", help="重新读取并独立校验证明")
     check.add_argument("table")
     check.add_argument("proof")
+    explain = commands.add_parser("replay", help="校验已保存的证明并逐步回放分段或闭包")
+    explain.add_argument("table")
+    explain.add_argument("proof")
     args = parser.parse_args(argv)
     try:
         table = check_table(read_json(args.table))
@@ -69,7 +73,11 @@ def main(argv=None):
             proof = read_json(args.proof)
             verify(table, proof)
             print("证书通过独立复核。")
-            print(display(table, proof))
+            if args.command == "replay":
+                for step in replay(table, proof):
+                    print(step)
+            else:
+                print(display(table, proof))
     except BudgetExceeded as error:
         print(error, file=sys.stderr)
         return 3

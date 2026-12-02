@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "category": "C",
+  "core_mechanism": "2880 字节布局与一补和 CHECKSUM/DATASUM 验证",
+  "purpose": "天文数据归档者核查 FITS 传输",
+  "main_user_action": "逐 HDU 列出块边界并核验数据及完整 HDU 校验值",
+  "inputs_outputs": "FITS → HDU 清单、校验状态和异常偏移",
+  "project_path": "hdu-ledger--6e0609a3--p06",
+  "title": "HDU Ledger · FITS 传输校验清单",
+  "version": "V4",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "323f4b85a689a0e66989e951986987e6294bbeb2",
+  "independent_reviewers": [
+    "/root/review_studies"
+  ],
+  "run": "python3 hdu_ledger.py examples/night.fits",
+  "demo": "docs/v1.md",
+  "evidence": [
+    "examples/night.fits",
+    "docs/v0.md",
+    "docs/v2-v3.md"
+  ],
+  "reviewed_commit": "3641c40c55cd9c240c978628a686c9447c9f6d4c",
+  "review": "docs/reviews/README.md",
+  "demand_evidence": "https://fits.gsfc.nasa.gov/registry/checksum.html"
+}

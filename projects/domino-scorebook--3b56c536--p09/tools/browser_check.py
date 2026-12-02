@@ -106,6 +106,11 @@ with sync_playwright() as p:
     phone.on("pageerror",lambda err: errors.append(str(err)))
     phone.goto(origin)
     phone.locator("#ch-2").tap()
+    phone.locator("#compare").tap()
+    assert phone.locator(".branches tbody tr").count()==len({(row["moves"][0][0],row["moves"][0][1]) for row in deals["9"]["terminal_histories"]})
+    assert ["E right","D","+1","28","0"] in [row.locator("th,td").all_text_contents() for row in phone.locator(".branches tbody tr").all()]
+    shot(phone,"comparison")
+    phone.locator("#close").tap()
     phone.locator("#tile-E").tap()
     assert phone.locator("#move-R").is_enabled()
     shot(phone,"mobile")

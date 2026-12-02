@@ -1,0 +1,8 @@
+{
+  "frozen_v1":"8d1d831",
+  "browser":"Chromium 156.0.8078.79",
+  "two_tabs": {"steps":"Tab 1 enters Salt Steps and plays A. Tab 2 undoes the last Pilot Wharf move. Reload both tabs.","v1":"Salt Steps lost its run and reopened at turn 0.","v2":"Salt Steps resumed at turn 1; Pilot Wharf resumed separately at turn 1 with replay retained."},
+  "partial_legacy_save":{"input":{"berth":0,"runs":{"0":[1,0]},"best":{}},"v1":"Solved, replay hidden.","v2":"Solved, replay visible; advancing and leaving replay restored the solved run."},
+  "hinges":"Longer arrowheads and explicit CW/CCW labels are visible on the board.",
+  "tests":"node tests/engine.test.js; python3 tests/browser.py"
+}

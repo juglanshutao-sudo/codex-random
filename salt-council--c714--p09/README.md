@@ -42,3 +42,5 @@ The browser test hosts the game on a temporary localhost port and exercises desk
 - [Design alternatives](docs/design.md), [source and rights notes](docs/references.md), [iteration record](docs/iterations.md).
 
 All resource values are fictional game units and outcomes describe the model. Balance enumeration covers six named seeds, and browser verification covers Chromium. No multi-player, server account or real agricultural data is involved.
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

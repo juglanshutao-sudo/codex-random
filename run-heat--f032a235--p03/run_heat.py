@@ -67,6 +67,8 @@ def main():
     p.add_argument("--policy", choices=POLICIES, default="heat")
     p.add_argument("--rows", type=positive, default=64, help="memtable and output file capacity")
     p.add_argument("--grant", type=nonnegative, default=16384, help="input bytes per 128 events")
+    p.add_argument("--bloom-bits", type=int, default=0, metavar="0..32",
+                   help="bits per file key for in-memory Bloom filters (0 disables)")
     p.add_argument("--audit", type=Path, help="save per-query, flush, pick, and merge JSONL")
     e = actions.add_parser("experiment", help="run paired synthetic workloads")
     e.add_argument("--events", type=positive, default=50000)
@@ -88,9 +90,9 @@ def main():
             with atomic_text(args.audit) as f:
                 def emit(row):
                     f.write(json.dumps(row, separators=(",", ":")) + "\n")
-                result = replay(trace, args.policy, args.rows, args.grant, emit)
+                result = replay(trace, args.policy, args.rows, args.grant, emit, bloom_bits=args.bloom_bits)
         else:
-            result = replay(trace, args.policy, args.rows, args.grant)
+            result = replay(trace, args.policy, args.rows, args.grant, bloom_bits=args.bloom_bits)
         print(json.dumps(dict(trace_sha256=digest(trace), **result), indent=2))
     else:
         specs = [(family, seed, args.events) for family in FAMILIES for seed in range(100, 100 + args.seeds)]

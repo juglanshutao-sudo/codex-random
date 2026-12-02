@@ -43,3 +43,7 @@ python3 wal_readmark.py report /tmp/my-readmarks.json
 | [Litestream 的工作原理](https://litestream.io/how-it-works/) | 真实复制系统会持有读事务以协调 WAL 生命周期 | 查阅其设计；测量均来自实际 SQLite，本项目未运行 Litestream 或测量复制延迟 |
 
 P02 负责人为本批次 wal-readmark 项目作者。工具为 Python 标准库 sqlite3、unittest 和本地 SQLite；查阅三份一手文档，未复制其代码或素材。源码、探针与本地合成数据由本项目生成。研究难点是把真正取得的读快照与仅打开的连接分开，以及将已回填进度与文件字节分别观测。独立审查与阶段记录见 [STAGES.md](STAGES.md)。
+
+## 同一页已经回填，为什么还不能缩小文件？
+
+扩展实验用八个独立的新库，交叉比较四种检查点与“取快照后是否再写一次”。读者读完但事务仍持有快照，写端的 busy timeout 为零。若没有后续写入，FULL 返回成功，RESTART 与 TRUNCATE 则返回 busy，此时三者都报告 1/1 帧已回填。若写端追加新版本，PASSIVE 返回成功且仅回填 1/2 帧，其他三种模式均返回 busy。释放读事务后，四种模式都成功，只有 TRUNCATE 当即把文件长度清零。逐格重做可运行 `python3 checkpoint_modes.py`。[八组观测](evidence/modes.json)

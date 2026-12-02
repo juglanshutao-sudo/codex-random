@@ -19,3 +19,8 @@ a.rs=b.ls=0;a.right=21;b.left=20;d.tolerance=1;assert.equal(compare().bad,false)
 delete d.cards[0].lines.ridge;assert.equal(compare().missing,true);
 assert.throws(()=>p.check({...d,width:Infinity}));assert.throws(()=>p.check({...d,cards:[]}));
 console.log('30 directed pairs, 5 failed; '+n+' independent offset-grid comparisons; threshold equality, missing registration and invalid geometry checked.');
+for(const base of [0,72]){
+  const deck=p.sample();deck.layers[1].base=base;
+  deck.cards.push(p.card('新景',deck.layers));
+  assert.equal(p.check(deck).cards.at(-1).lines.shore.mid,base);
+}

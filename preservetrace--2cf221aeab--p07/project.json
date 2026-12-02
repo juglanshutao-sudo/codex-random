@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P07",
+  "slot": "P07",
+  "name": "preservetrace",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-2cf221aeab/P07/1",
+  "claim_sequence": 1048,
+  "purpose": "数字保存员",
+  "main_user_action": "跨记录查询保存对象经历了什么处理",
+  "core_mechanism": "按type+value及源/结果角色解析PREMIS对象、事件与代理的双向关系",
+  "inputs_outputs": "PREMIS或内嵌METS XML→带证据、歧义及未解边的JSON/CSV溯源",
+  "distinct_from_related_projects": [
+    "BagIt检查载荷，EAD描述容器层级，这里追踪保存事件"
+  ],
+  "project_path": "preservetrace--2cf221aeab--p07",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Preservetrace",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/upstream.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "6b9892ac867d2049631114ee971e5d2f04d76691"
+}

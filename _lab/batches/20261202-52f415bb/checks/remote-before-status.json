@@ -1,0 +1,180 @@
+{
+  "batch_id": "20261202-52f415bb",
+  "observed_at_utc": "2026-12-02T02:19:18.431433+00:00",
+  "main_observed": "f68b46a22fc0ed7f21e26790b4e94dbff18b3a14",
+  "integration_commit": "f68b46a22fc0ed7f21e26790b4e94dbff18b3a14",
+  "source_branch": "400e163d8763518767173c8893547c7bec4701ca",
+  "coordination_observed": "17cb67d40471969f8546aa2d22f3fb2059a65f92",
+  "project_count": 16,
+  "catalog_matches": 16,
+  "project_trees": [
+    {
+      "slot": "P01",
+      "path": "thermal-twin-design--52f415bb--p01",
+      "code": "604f1e01eac246bd6d2a7416fcac983125da1e08",
+      "tree": "db875374c800377116d4dad19ee189c53630aedd",
+      "demo": "evidence/v1/experiment.svg",
+      "independent_review": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/reproduction.md"
+      ]
+    },
+    {
+      "slot": "P02",
+      "path": "expiry-ledger--52f415bb--p02",
+      "code": "5b44a857599d8a78ab72e3e7a239d98417bef6cf",
+      "tree": "a7e7032103e220629f588155f0bb0358e792053d",
+      "demo": "evidence/cost-gaps.png",
+      "independent_review": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/reproduction.md"
+      ]
+    },
+    {
+      "slot": "P03",
+      "path": "route-repair--52f415bb--p03",
+      "code": "6b66afe5913dcf72d2247a29fe09ab46d0daf74d",
+      "tree": "4e5c14775d5d072e18cf7b3b0c7cd9fdbd16c249",
+      "demo": "evidence/pop-ratios.png",
+      "independent_review": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/reproduction.md"
+      ]
+    },
+    {
+      "slot": "P04",
+      "path": "coastal-rain-ledger--52f415bb--p04",
+      "code": "9c2ea2ddb01747f9024d25e7e9dcc49fa62c2c82",
+      "tree": "c2cbf6c6b99fa3ac9a00e1abd072199914b0001b",
+      "demo": "evidence/coastal-error.png",
+      "independent_review": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/reproduction.md"
+      ]
+    },
+    {
+      "slot": "P05",
+      "path": "bag-delta--52f415bb--p05",
+      "code": "71f75911305e36ee7924cae51aa9337abc1751e8",
+      "tree": "d1e385b2bd6c076df34c6f251a862159783f1e60",
+      "demo": "evidence/v3-report.json",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P06",
+      "path": "stripwright--52f415bb--p06",
+      "code": "4c6c0cc38b80b2e136f0017d8165d51283046e0e",
+      "tree": "9cb40e2c99e36d4b4bef143c4b0bd9f7becd69fa",
+      "demo": "evidence/lantern/pages.pdf",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P07",
+      "path": "cf-seams--52f415bb--p07",
+      "code": "2f473cad17ac9a9f575e5c59f9b402b9795aba4d",
+      "tree": "b51fe2e1ec3a28ff47c4a89ee31ee06914da92f5",
+      "demo": "evidence/air-order.json",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P08",
+      "path": "sliceplane--52f415bb--p08",
+      "code": "4b9a50e0b6307770afeda13e1ca80fe6391f0e65",
+      "tree": "fc9c06c949249d1a0774e04bc34fa6b7fd78f5c4",
+      "demo": "evidence/v3-regular.json",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P09",
+      "path": "reel-reconnect--52f415bb--p09",
+      "code": "87bb5a6a64a805c49857647bbcb0a54de7e4c783",
+      "tree": "c4127b8550a5322de22306bfddd517ceb492d6e9",
+      "demo": "evidence/handoff/receipt.json",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P10",
+      "path": "encore-line--52f415bb--p10",
+      "code": "e8e591e427881433597b18aa0e60e1626f724fb7",
+      "tree": "f3086912eef51a3409148ddf9611ba25a222eab1",
+      "demo": "print/encore-line.pdf",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P11",
+      "path": "myriorama-proof--52f415bb--p11",
+      "code": "cff2307bd95f9984d5f4d1c35155e4fb10b80427",
+      "tree": "553f3c9b5e389efa9232f5bcb989532fbde5685a",
+      "demo": "evidence/revision-1280.png",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P12",
+      "path": "virtual-dispatch-ledger--52f415bb--p12",
+      "code": "e68f09a46df45e8a4c5f8e650f776915fa79e12d",
+      "tree": "00c951a7b8dba7bedad3104b5d7f8397f53fcf6d",
+      "demo": "evidence/v3-trace.json",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P13",
+      "path": "cueweave--52f415bb--p13",
+      "code": "c93bd778b6803d0827d0cf737d8fd2a73ec9a2be",
+      "tree": "5ebdbe9b48dc7d82cd1277de117faea0cbea99be",
+      "demo": "demo/early-late/audition.wav",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P14",
+      "path": "after-backspace--52f415bb--p14",
+      "code": "053728eb8c5b49ffe7892a8875c258e5f893451c",
+      "tree": "82824b8cdd5aafe3312f9d3b50adf8c71581b5f3",
+      "demo": "listening/after-backspace.opus",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P15",
+      "path": "markseat--52f415bb--p15",
+      "code": "b177fe688a8777e3bfed97ac3277917b3dfc8c3f",
+      "tree": "6a0700343023cb3964a2d9163c279c23a5cfee51",
+      "demo": "evidence/v3/review/sheet.svg",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    },
+    {
+      "slot": "P16",
+      "path": "suffix-weft--52f415bb--p16",
+      "code": "b897b1c9f8221bd7b3b770df7522c09fda9fd7e9",
+      "tree": "dfa81c0e9d752d883a2017afb7da41911c6ca2e7",
+      "demo": "evidence/v3-collision.txt",
+      "independent_review": [
+        "reviews/acceptance.md"
+      ]
+    }
+  ]
+}

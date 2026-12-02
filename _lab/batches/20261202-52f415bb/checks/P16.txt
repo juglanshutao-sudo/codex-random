@@ -1,0 +1,34 @@
+Git archive b897b1c9f8221bd7b3b770df7522c09fda9fd7e9 suffix-weft--52f415bb--p16
+$ python -B test_weft.py
+test_bounded_oracle_and_global_proofs (__main__.WeftTests.test_bounded_oracle_and_global_proofs) ... ok
+test_budget_and_input (__main__.WeftTests.test_budget_and_input) ... ok
+test_cli_roundtrip_and_recovery (__main__.WeftTests.test_cli_roundtrip_and_recovery) ... ok
+test_closed_set_and_forged_lower_bound (__main__.WeftTests.test_closed_set_and_forged_lower_bound) ... ok
+test_collision_and_cycle_replay (__main__.WeftTests.test_collision_and_cycle_replay) ... ok
+test_duplicate_words_and_empty_word (__main__.WeftTests.test_duplicate_words_and_empty_word) ... ok
+test_empty_table_unicode_and_single_word (__main__.WeftTests.test_empty_table_unicode_and_single_word) ... ok
+test_external_examples (__main__.WeftTests.test_external_examples) ... ok
+test_named_violations_on_genuine_but_longer_collision_and_missing_seed (__main__.WeftTests.test_named_violations_on_genuine_but_longer_collision_and_missing_seed) ... ok
+test_replay_every_bounded_oracle_codebook (__main__.WeftTests.test_replay_every_bounded_oracle_codebook) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.089s
+
+OK
+
+Exit 0
+$ python -B weft.py replay examples/shuttle-loop.json evidence/shuttle-loop-proof.json
+证书通过独立复核。
+闭包边 起点 → "1"  使用 "短"="0"、"领"="01"，新增长度 2
+闭包边 "1" → "11"  使用 "追"="111"，新增长度 2
+闭包边 "11" → "1"  使用 "追"="111"，新增长度 1
+从初始分歧走到一个可达循环：
+1. 左追加 "短"="0"，右追加 "领"="01"  左余 ""，右余 "1"  左长 1，右长 2，累计 2  ← 入环
+2. 左追加 "追"="111"  左余 "11"，右余 ""  左长 4，右长 2，累计 4
+3. 右追加 "追"="111"  左余 ""，右余 "1"  左长 4，右长 5，累计 5
+左解析 ["短", "追"]  "0" | "111"
+右解析 ["领", "追"]  "01" | "111"
+循环终点互核：余串 "1" 与第 1 步的入环余串相同。短边可沿同一组码字再次追赶。
+闭包终点互核：1 条初始边、2 条后继边均进入已核准的 2 个非空余串之内，两种分段无法对齐。
+
+Exit 0

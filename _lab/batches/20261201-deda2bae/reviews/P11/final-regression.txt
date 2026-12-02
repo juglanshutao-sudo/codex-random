@@ -1,0 +1,17 @@
+second chapter: typo => render: 02-thaw.points[2]: missing ['density'], unexpected ['densitty']
+first chapter: density below range => render: 01-rime.points[3].density (-2) requires 0.5..80
+third chapter: time crossed previous point => render: 03-silt.points[3].at (0.09) must increase from previous value (0.48)
+CRITICAL: You are using the SDL disk i/o audio driver!
+CRITICAL:  Writing to file [/tmp/tmppa7pp2im/digital.raw].
+
+CRITICAL: You are using the SDL disk i/o audio driver!
+CRITICAL:  Writing to file [/tmp/tmppa7pp2im/digital.raw].
+
+cell 1: attack=0.15, envelope peak=45.00ms, PCM energy centroid=86.17ms
+cell 2: attack=0.50, envelope peak=149.98ms, PCM energy centroid=143.74ms
+cell 3: attack=0.85, envelope peak=254.96ms, PCM energy centroid=199.08ms
+maximum independent model difference (PCM LSB) 0.0
+03-silt event attacks first=0.84937, last=0.13634, checked all 128
+neutral default restored V1 third movement PCM/WAV SHA-256
+attack-study FFplay digital full playback matched 42846 non-silent frames
+03-silt FFplay digital full playback matched 337261 non-silent frames

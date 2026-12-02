@@ -1,0 +1,54 @@
+{
+  "compact": {
+    "scale_minus_jitter_mae_mean_ci95": [
+      12.04375,
+      11.8053125,
+      12.291562500000001
+    ],
+    "scale_minus_jitter_regret_mean_ci95": [
+      -1514.175,
+      -1602.925,
+      -1421.2
+    ],
+    "H2_supported": true
+  },
+  "mixture": {
+    "scale_minus_jitter_mae_mean_ci95": [
+      16.0040625,
+      15.286562499999999,
+      16.7203125
+    ],
+    "scale_minus_jitter_regret_mean_ci95": [
+      -1737.375,
+      -1841.5,
+      -1638.0
+    ],
+    "H2_supported": true
+  },
+  "correlated": {
+    "scale_minus_jitter_mae_mean_ci95": [
+      16.023125,
+      15.1384375,
+      16.8715625
+    ],
+    "scale_minus_jitter_regret_mean_ci95": [
+      -7704.05,
+      -8342.725,
+      -7103.15
+    ],
+    "H2_supported": true
+  },
+  "constant-ratio": {
+    "scale_minus_jitter_mae_mean_ci95": [
+      30.258437500000003,
+      29.8128125,
+      30.721562499999997
+    ],
+    "scale_minus_jitter_regret_mean_ci95": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "H2_supported": false
+  }
+}

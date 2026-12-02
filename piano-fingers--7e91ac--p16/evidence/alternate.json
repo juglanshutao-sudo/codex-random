@@ -1,0 +1,336 @@
+{
+  "correct": {
+    "greedy": 11,
+    "modal": 2,
+    "viterbi": 11
+  },
+  "exact_pieces": {
+    "greedy": 0,
+    "modal": 0,
+    "viterbi": 0
+  },
+  "free_position_correct": {
+    "one_pin": 10,
+    "viterbi": 11
+  },
+  "free_positions": 17,
+  "notes": 20,
+  "passage_agreement": {
+    "distinct_notes": 13,
+    "distinct_passages": 2,
+    "groups": [
+      {
+        "disputed_positions_1based": [
+          2,
+          3
+        ],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 3.5
+          },
+          "modal": {
+            "any_reference_matches": 1,
+            "best_whole_reference_matches": 1,
+            "mean_reference_matches": 0.5
+          },
+          "viterbi": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 3.5
+          }
+        },
+        "notes": [
+          60,
+          64,
+          67,
+          67,
+          65,
+          62,
+          60
+        ],
+        "reference_ids": [
+          "repeated-peak-held",
+          "repeated-peak-switch"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 4.0
+          },
+          "modal": {
+            "any_reference_matches": 1,
+            "best_whole_reference_matches": 1,
+            "mean_reference_matches": 1.0
+          },
+          "viterbi": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 4.0
+          }
+        },
+        "notes": [
+          46,
+          46,
+          50,
+          53,
+          51,
+          48
+        ],
+        "reference_ids": [
+          "left-answer"
+        ]
+      }
+    ],
+    "methods": {
+      "greedy": {
+        "any_reference_matches": 8,
+        "best_whole_reference_matches": 8,
+        "mean_reference_matches": 7.5
+      },
+      "modal": {
+        "any_reference_matches": 2,
+        "best_whole_reference_matches": 2,
+        "mean_reference_matches": 1.5
+      },
+      "viterbi": {
+        "any_reference_matches": 8,
+        "best_whole_reference_matches": 8,
+        "mean_reference_matches": 7.5
+      }
+    },
+    "reference_rows": 3
+  },
+  "pieces": 3,
+  "pins_satisfied": 3,
+  "raw": [
+    {
+      "correct": {
+        "greedy": 3,
+        "modal": 1,
+        "one_pin": 5,
+        "viterbi": 3
+      },
+      "free_position_correct": {
+        "one_pin": 4,
+        "viterbi": 3
+      },
+      "hand": "R",
+      "id": "repeated-peak-held",
+      "notes": [
+        60,
+        64,
+        67,
+        67,
+        65,
+        62,
+        60
+      ],
+      "pin_1based": [
+        4,
+        5
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          5,
+          5,
+          4,
+          3,
+          2
+        ],
+        "viterbi": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "reference": [
+        1,
+        3,
+        5,
+        5,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 4,
+        "modal": 0,
+        "one_pin": 3,
+        "viterbi": 4
+      },
+      "free_position_correct": {
+        "one_pin": 2,
+        "viterbi": 4
+      },
+      "hand": "R",
+      "id": "repeated-peak-switch",
+      "notes": [
+        60,
+        64,
+        67,
+        67,
+        65,
+        62,
+        60
+      ],
+      "pin_1based": [
+        4,
+        5
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          5,
+          5,
+          4,
+          3,
+          2
+        ],
+        "viterbi": [
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "reference": [
+        1,
+        2,
+        4,
+        5,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 4,
+        "modal": 1,
+        "one_pin": 5,
+        "viterbi": 4
+      },
+      "free_position_correct": {
+        "one_pin": 4,
+        "viterbi": 4
+      },
+      "hand": "L",
+      "id": "left-answer",
+      "notes": [
+        46,
+        46,
+        50,
+        53,
+        51,
+        48
+      ],
+      "pin_1based": [
+        4,
+        1
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          5,
+          5,
+          3,
+          2,
+          3,
+          4
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          5,
+          5,
+          3,
+          1,
+          2,
+          3
+        ],
+        "viterbi": [
+          5,
+          5,
+          3,
+          2,
+          3,
+          4
+        ]
+      },
+      "reference": [
+        5,
+        5,
+        3,
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "test_sha256": "8d7df352f377996f33efce567befbdad210d990a824284b084ac36a09180f540",
+  "training_sha256": "1521ae452d3b7f0962bc07653881f9cf327fc3965fcd354b1934d0d675056c4e"
+}

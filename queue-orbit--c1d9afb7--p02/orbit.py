@@ -6,7 +6,6 @@ import json
 import math
 import random
 import statistics as st
-import sys
 import tempfile
 from collections import deque
 from dataclasses import dataclass
@@ -140,8 +139,12 @@ def job_rows(jobs):
 
 
 def digest(jobs):
-    return hashlib.sha256(json.dumps(job_rows(jobs), sort_keys=True,
-                         separators=(",", ":")).encode()).hexdigest()
+    # CSV has no separate integer and floating-point time types. Match parsed values.
+    rows = [dict(id=j.id, arrival=float(j.arrival) if j.arrival else 0.0,
+                 cls=j.cls, service=float(j.service))
+            for j in sorted(jobs, key=lambda item: (item.arrival, item.id))]
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def timeline(served, policy):

@@ -1,0 +1,16 @@
+test_concurrent_appends (test_ledger.Commands.test_concurrent_appends) ... ok
+test_history_snapshots_and_invalid_suffix (test_ledger.Commands.test_history_snapshots_and_invalid_suffix) ... ok
+test_invalid_append_transaction (test_ledger.Commands.test_invalid_append_transaction) ... ok
+test_lifecycle_and_failed_batch (test_ledger.Commands.test_lifecycle_and_failed_batch) ... ok
+test_missing_and_invalid_record (test_ledger.Commands.test_missing_and_invalid_record) ... ok
+test_change_frame_length_preserves_later_slots (test_ledger.Rules.test_change_frame_length_preserves_later_slots) ... ok
+test_extremes (test_ledger.Rules.test_extremes) ... ok
+test_final_frame_exhaustive (test_ledger.Rules.test_final_frame_exhaustive) ... ok
+test_rack_identity_on_zero (test_ledger.Rules.test_rack_identity_on_zero) ... ok
+test_usbc_full_card (test_ledger.Rules.test_usbc_full_card) ... ok
+test_usbc_pauses (test_ledger.Rules.test_usbc_pauses) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.631s
+
+OK

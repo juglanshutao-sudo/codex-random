@@ -1,0 +1,20 @@
+{
+  "water": {
+    "file": "submerged.csv",
+    "time_column": "timestamp",
+    "pressure_column": "pressure_kpa",
+    "reference": "submerged_absolute",
+    "unit": "kPa",
+    "site": "USU worked example"
+  },
+  "air": {
+    "file": "barometer.csv",
+    "time_column": "timestamp",
+    "pressure_column": "pressure_kpa",
+    "reference": "station_absolute",
+    "unit": "kPa",
+    "site": "USU worked example"
+  },
+  "density_kg_m3": 1000,
+  "max_gap_s": 0
+}

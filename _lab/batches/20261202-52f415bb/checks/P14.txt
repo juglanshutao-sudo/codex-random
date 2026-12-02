@@ -1,0 +1,27 @@
+Git archive 053728eb8c5b49ffe7892a8875c258e5f893451c after-backspace--52f415bb--p14
+$ python -B verify.py
+PCM24 FLAC round trip maximum absolute error 1.18975549e-07
+Replayed 148 events; two margin bells; six lines, 9 tape entries
+HOLDS, direct minus memory (120 ms per ink stroke, dB): {'H': 56.931, 'O': 6.355, 'L': 3.285, 'D': 27.989, 'S': 6.517}
+Coda, 20 ms envelope correlation (matched, reversed control):
+  last R + carriage: 0.912, -0.305
+  carriage alone: 0.968, 0.083
+48 kHz master SHA256 73909be8916adf040397dfc30027113848894a8487998f9e53af0d45d937212b
+Released Opus decodes to 4608000 stereo frames; SNR vs master 14.67 dB
+Stereo mix recombines from stems; physical bounds, dropout, tail and source lineage verified.
+
+Exit 0
+$ python -B measure_revision.py
+{
+  "version": "V3",
+  "window_ms": 120,
+  "direct_minus_memory_db": {
+    "H": 56.931,
+    "O": 6.355,
+    "L": 3.285,
+    "D": 27.989,
+    "S": 6.517
+  }
+}
+
+Exit 0

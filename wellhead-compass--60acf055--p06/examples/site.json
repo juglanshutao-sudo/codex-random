@@ -1,0 +1,20 @@
+{
+  "water": {
+    "file": "well.csv",
+    "time_column": "logged",
+    "pressure_column": "absolute_kpa",
+    "unit": "kPa",
+    "reference": "submerged_absolute",
+    "site": "Training well A"
+  },
+  "air": {
+    "file": "station.csv",
+    "time_column": "clock",
+    "pressure_column": "station_hpa",
+    "unit": "hPa",
+    "reference": "station_absolute",
+    "site": "Training well A"
+  },
+  "density_kg_m3": 1000,
+  "max_gap_s": 600
+}

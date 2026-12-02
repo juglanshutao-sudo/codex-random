@@ -1,0 +1,9 @@
+# P15 independent final closure
+
+**Verdict — ACCEPT. F1 closed.** Reviewer final_systems retested batch 20261201-2cf221aeab at commit 7420b76da88a394f15007b2a79a7323ebe6b71ec using a fresh private git archive. The earlier F1 report concerned both analysis commands giving free-choice advice after bids had been committed. The public commands now enforce the decision window documented in the README.
+
+I reopened the exact four seed-25 mail files retained from the earlier failing experiment. The precommit file at 28 events returned the correct −10/11 equilibrium and legal pure alternatives for each seat. At 29, 30 and 31 events (one commitment, two commitments and A's open bid), `equilibrium`, `analyze A` and `analyze B` each returned exit 2, empty stdout and the message “decision analysis is available only before the first commitment of a lot”. Each file remained byte-identical. `show` still exposed the pending phase.
+
+On a copy of the 31-event file, I opened B's original valid private order. All three commands immediately succeeded on the new round. The round-nine equilibrium was −6 and the sole pure bid was zero for both players. I then reversed the seat order, committed B followed by A, and opened B first. Again all three commands rejected all three pending phases without changing the file. After opening A the ledger reopened with final scores [12,18], and all three commands correctly reported the campaign was finished.
+
+The public CLI output on the shipped solo seed-25 fixture matched evidence/equilibrium.json byte-for-byte. A fresh `./verify.sh` returned zero, including two completed nine-round campaigns and phase regressions on each final lot. The corrective diff changes dispatch, tests and documentation. The numerical implementation tested independently in the original final review is unchanged. No open finding remains.

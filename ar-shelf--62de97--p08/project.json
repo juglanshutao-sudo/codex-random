@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P08",
+  "slot": "P08",
+  "name": "ar-shelf",
+  "category": "C",
+  "purpose": "构建维护者检查和提取同名静态库成员",
+  "core_mechanism": "解析 ar 名称表、奇数填充和成员顺序，以 occurrence 标识提取",
+  "inputs_outputs": "静态库→带偏移与重复次序的清单和内容",
+  "project_path": "ar-shelf--62de97--p08",
+  "owner": "/root/p08",
+  "claim_sequence": 280,
+  "schema_version": "1.0",
+  "title": "静态库成员架",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "ceaeb2d3ed05b1079e2f0b412a9144acfd26b992",
+  "initial_review_commit": "350a36931a933cca97c5c87dae5c50f0bcf4fbcc",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_util",
+  "development_assistants": [
+    "/root/finish_tools"
+  ],
+  "exploration": false,
+  "demand_evidence": [
+    "https://sourceware.org/binutils/docs/binutils/ar-cmdline.html"
+  ],
+  "references": [
+    "https://sourceware.org/binutils/docs/binutils/ar-cmdline.html",
+    "https://www.llvm.org/docs/CommandGuide/llvm-ar.html",
+    "https://go.dev/src/cmd/pack/doc.go"
+  ],
+  "run": "python demo.py",
+  "demo": "evidence/pick-verify.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/pick-verify.txt",
+    "reviews/P08-final.md"
+  ],
+  "finding": "从同名 entry.o 中定位第二个实例，与 GNU ar xN 字节一致；复检可定位单字节更改。"
+}

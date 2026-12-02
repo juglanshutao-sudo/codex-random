@@ -1,0 +1,61 @@
+{
+  "rows": 8778,
+  "affected": 1965,
+  "tiers": {
+    "text": {
+      "rows": 399,
+      "affected": 0,
+      "issues": {}
+    },
+    "words-timesub": {
+      "rows": 1995,
+      "affected": 1965,
+      "issues": {
+        "end_time_unassigned": {
+          "rows": 1572,
+          "first": {
+            "source_row": 410,
+            "id": "a410",
+            "begin_slot": "ts38",
+            "end_slot": "ts39",
+            "chain": [
+              "a410"
+            ]
+          }
+        },
+        "begin_time_unassigned": {
+          "rows": 1572,
+          "first": {
+            "source_row": 411,
+            "id": "a411",
+            "begin_slot": "ts39",
+            "end_slot": "ts40",
+            "chain": [
+              "a411"
+            ]
+          }
+        }
+      }
+    },
+    "words-symsub": {
+      "rows": 1995,
+      "affected": 0,
+      "issues": {}
+    },
+    "gestures": {
+      "rows": 1197,
+      "affected": 0,
+      "issues": {}
+    },
+    "gest_included": {
+      "rows": 1197,
+      "affected": 0,
+      "issues": {}
+    },
+    "words-pos": {
+      "rows": 1995,
+      "affected": 0,
+      "issues": {}
+    }
+  }
+}

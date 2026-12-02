@@ -1,0 +1,67 @@
+{
+  "capacity": 10,
+  "batch": 4,
+  "items": [
+    4,
+    4,
+    6,
+    6,
+    3,
+    7,
+    8,
+    2
+  ],
+  "bins": 4,
+  "volume_and_large_item_bound": 4,
+  "placements": [
+    {
+      "arrival": 2,
+      "size": 6,
+      "released": 3,
+      "bin": 0
+    },
+    {
+      "arrival": 3,
+      "size": 6,
+      "released": 3,
+      "bin": 1
+    },
+    {
+      "arrival": 0,
+      "size": 4,
+      "released": 3,
+      "bin": 0
+    },
+    {
+      "arrival": 1,
+      "size": 4,
+      "released": 3,
+      "bin": 1
+    },
+    {
+      "arrival": 6,
+      "size": 8,
+      "released": 7,
+      "bin": 2
+    },
+    {
+      "arrival": 5,
+      "size": 7,
+      "released": 7,
+      "bin": 3
+    },
+    {
+      "arrival": 4,
+      "size": 3,
+      "released": 7,
+      "bin": 3
+    },
+    {
+      "arrival": 7,
+      "size": 2,
+      "released": 7,
+      "bin": 2
+    }
+  ],
+  "exact_optimum": 4
+}

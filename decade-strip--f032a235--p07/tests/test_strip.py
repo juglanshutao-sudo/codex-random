@@ -40,6 +40,22 @@ class Records(unittest.TestCase):
         self.assertEqual((c[2002]['source_line'], c[2002]['source_column']), (2,13))
         self.assertEqual((rows[7]['width_mm'], meta['series']['F02']['step_mm']), ('0.999','0.001'))
 
+    def test_unambiguous_hyphen_in_identifier(self):
+        raw = record(980,120,999,core='FOREST1-').encode()
+        meta, rows = decode(raw)
+        self.assertEqual([(r['series'],r['year']) for r in rows],[('FOREST1-',980)])
+        compare(meta,{'FOREST1-':[(980,120)]},encode(meta,{'FOREST1-':[(980,120)]}))
+
+    def test_explicit_column_eight_and_bce_boundary(self):
+        raw=record(1980,7,999,core='FOREST1-').encode()
+        meta,rows=decode(raw,year_layout='four')
+        self.assertEqual(rows[0]['series'],'FOREST1-')
+        self.assertEqual(rows[0]['year'],1980)
+        compare(meta,{'FOREST1-':[(1980,7)]},raw)
+        data={'A':[(y,3) for y in range(-1002,-983)]}
+        meta={'headers':[],'series':{'A':{'stop':999,'step_mm':'0.01'}},'year_layout':'bce'}
+        compare(meta,data,encode(meta,data))
+
     def test_bad_sources(self):
         for raw, reason in [
             (record(1950,10,999,25,999), 'column 19: interior 999'),
@@ -102,6 +118,20 @@ class CLI(unittest.TestCase):
             self.assertIn('output exists',cli('unpack',source,bundle,'--header-lines','1',status=2))
             annual = bundle/'observations.csv'
             text = annual.read_text()
+            for field, new_value in [('source_line','7777'), ('source_column','555'), ('source_token','123456')]:
+                with annual.open() as f: changed=list(csv.DictReader(f))
+                changed[0][field]=new_value
+                with annual.open('w',newline='') as f:
+                    writer=csv.DictWriter(f,FIELDS); writer.writeheader(); writer.writerows(changed)
+                message=cli('verify',bundle,source,status=2)
+                self.assertIn('CSV row 2',message)
+                self.assertIn(field,message)
+                annual.write_text(text)
+            extra='C01,1996,observed,0.10,0.01,,,(new)\n'
+            annual.write_text(text+extra)
+            cli('pack',bundle,work/'extended.rwl')
+            annual.write_text(text+extra.replace('(new)','10'))
+            self.assertIn('source_token',cli('pack',bundle,work/'unverified.rwl',status=2))
             annual.write_text(text.replace('observed,0.17','observed,9.99'))
             self.assertIn('CSV row 2',cli('pack',bundle,out,status=2))
             self.assertFalse(out.exists())

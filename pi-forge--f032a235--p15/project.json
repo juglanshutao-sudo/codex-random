@@ -9,14 +9,16 @@
   "purpose": "工程学习者从变量单位推导并检查无量纲群",
   "core_mechanism": "用精确有理数消元构造量纲矩阵的零空间和可乘方验证证书",
   "inputs_outputs": "变量和基本量纲指数 → 无量纲组、秩和可核对的指数矩阵",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已通过独立终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+    "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2",
+    "V2": "27b335d718c95cc0f1707bc28ed6582b3fa933fc",
+    "V3": "873894791abd994ef0ae6b597f827f41ae821836"
   },
   "owner": "/root/p15",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "run": "python3 -m piforge derive examples/drag.json",
+  "demo": "evidence/drag-transform.json",
   "research": false
 }

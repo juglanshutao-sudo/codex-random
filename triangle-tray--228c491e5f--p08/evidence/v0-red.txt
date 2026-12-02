@@ -1,0 +1,29 @@
+FFF
+======================================================================
+FAIL: test_every_allocated_code_identifies_only_one_cup (test_model.Method.test_every_allocated_code_identifies_only_one_cup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_model.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("method"), "serving and inference module missing")
+AssertionError: unexpectedly None : serving and inference module missing
+
+======================================================================
+FAIL: test_independent_enumeration_of_guessing (test_model.Method.test_independent_enumeration_of_guessing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_model.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("method"), "serving and inference module missing")
+AssertionError: unexpectedly None : serving and inference module missing
+
+======================================================================
+FAIL: test_reject_invalid_statistical_inputs (test_model.Method.test_reject_invalid_statistical_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/triangle-tray--228c491e5f--p08/tests/test_model.py", line 11, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("method"), "serving and inference module missing")
+AssertionError: unexpectedly None : serving and inference module missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

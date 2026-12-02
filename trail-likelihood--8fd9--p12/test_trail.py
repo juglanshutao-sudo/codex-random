@@ -70,6 +70,7 @@ class TrailTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "observations"):
             evaluate(self.data, self.model)
         legacy = {key: value for key, value in self.model.items() if key != "training_observation_hashes"}
+        legacy["format"] = 1
         with self.assertRaisesRegex(ValueError, "observations"):
             evaluate(self.data, legacy)
 

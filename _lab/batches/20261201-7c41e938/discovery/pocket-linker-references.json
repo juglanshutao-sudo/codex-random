@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "llvm/llvm-project",
+    "path": "lld/ELF/Relocations.cpp",
+    "url": "https://github.com/llvm/llvm-project/blob/HEAD/lld/ELF/Relocations.cpp",
+    "blob_sha": "a43ba8b29fa74fa156b3a2749a34dd8bae5aa1f1",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "ELF 源码区分扫描重定位需求与最终写入阶段，使验证和发射可分离。"
+  },
+  {
+    "repo": "rui314/mold",
+    "path": "README.md",
+    "url": "https://github.com/rui314/mold/blob/HEAD/README.md",
+    "blob_sha": "bc1783cde9fd42e467673d6f2f630481016455e5",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 描述多对象合并及性能目标；只对自定对象语义负责。"
+  },
+  {
+    "repo": "wild-linker/wild",
+    "path": "README.md",
+    "url": "https://github.com/wild-linker/wild/blob/HEAD/README.md",
+    "blob_sha": "6443fb8a940866c9b22d74a45f11f5c5b229a537",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 列出架构差异、兼容性、分阶段特性；本项目明示抽象 ISA 的地址空间与补丁宽度。"
+  }
+]

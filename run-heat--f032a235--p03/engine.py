@@ -3,6 +3,8 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, deque
 from dataclasses import dataclass
 
+from bloom import Bloom
+
 WIDTH = 24
 POLICIES = ("roundrobin", "overlap", "cold", "heat")
 
@@ -14,6 +16,7 @@ class Run:
     lo: int
     hi: int
     data: dict
+    bloom: Bloom | None = None
 
     @property
     def size(self):
@@ -21,7 +24,10 @@ class Run:
 
 
 class Store:
-    def __init__(self, rows=64, policy="heat", log=None):
+    def __init__(self, rows=64, policy="heat", log=None, bloom_bits=0):
+        if type(bloom_bits) is not int or not 0 <= bloom_bits <= 32:
+            raise ValueError("bloom_bits must be an integer from 0 to 32")
+        self.bloom_bits = bloom_bits
         self.rows = rows
         self.policy = policy
         self.log = log
@@ -46,6 +52,9 @@ class Store:
             entries = items[i:i + self.rows]
             self.serial += 1
             run = Run(self.serial, self.picks[level], entries[0][0], entries[-1][0], dict(entries))
+            if self.bloom_bits:
+                run.bloom = Bloom(run.data, self.bloom_bits)
+                self.stats["bloom_bytes_built"] += len(run.bloom.bitmap)
             self.levels[level].append(run)
             created.append(run.ident)
         if level:
@@ -67,26 +76,35 @@ class Store:
             self.emit("flush", phase=phase, output=ids, output_bytes=size)
             self.mem.clear()
 
-    def lookup(self, key):
-        if key in self.mem:
-            return self.mem[key], 0
-        best = None
-        probes = 0
+    def candidates(self, key):
         for run in self.levels[0]:
             if run.lo <= key <= run.hi:
-                probes += 1
-                record = run.data.get(key)
-                if record is not None and (best is None or record[0] > best[0]):
-                    best = record
+                yield run
         for level in (1, 2):
             pos = bisect_right(self.starts[level], key) - 1
             if pos >= 0:
                 run = self.levels[level][pos]
                 if key <= run.hi:
-                    probes += 1
-                    record = run.data.get(key)
-                    if record is not None and (best is None or record[0] > best[0]):
-                        best = record
+                    yield run
+
+    def lookup(self, key):
+        if key in self.mem:
+            return self.mem[key], 0
+        best = None
+        probes = 0
+        for run in self.candidates(key):
+            if run.bloom is not None:
+                self.stats["bloom_checks"] += 1
+                if not run.bloom.maybe_contains(key):
+                    self.stats["bloom_negatives"] += 1
+                    continue
+            probes += 1
+            record = run.data.get(key)
+            if run.bloom is not None:
+                outcome = "bloom_false_positives" if record is None else "bloom_true_positives"
+                self.stats[outcome] += 1
+            if record is not None and (best is None or record[0] > best[0]):
+                best = record
         return best, probes
 
     def overlaps(self, level, source):

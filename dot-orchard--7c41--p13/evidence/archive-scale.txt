@@ -1,0 +1,4 @@
+3.12.14 · 2 replicas, 128 live keys on a, 256 named copies, 385 commands
+V1 2,991,188 bytes | V2 30,156 bytes | 99.2x smaller
+CLI tracemalloc peak: detailed 8,339,713 bytes | summary 254,516 bytes
+PASS byte-identical commits across output modes; both schemas reopen to equal logical state

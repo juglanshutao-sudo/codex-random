@@ -28,6 +28,14 @@ def verify():
     selected = [item for item in candidates if item["slot"]]
     ensure(len(selected) == 16 and len(candidates) >= 22, "candidate count")
     people = set()
+    catalogue_file = ROOT / "_lab/catalog/projects.json"
+    catalogue = {}
+    if catalogue_file.is_file():
+        catalogue = {row["path"]: row for row in json.loads(catalogue_file.read_text())}
+    bundle_results = json.loads((HERE / "verification/offline-bundles.json").read_text())
+    for result in bundle_results:
+        archive = ROOT / result["project"] / "offline.zip"
+        ensure(hashlib.sha256(archive.read_bytes()).hexdigest() == result["sha256"], str(archive))
     exploratory = demand = tasks = 0
     for i, item in enumerate(selected, 1):
         slot = f"P{i:02}"
@@ -39,7 +47,23 @@ def verify():
         for key in ("source", "review", "evidence", "demo"):
             project_file(folder, record[key])
         ensure(record["status"] in {"研发通过", "已交付"}, "pending: " + slot)
-        ensure(len(record["references"]) >= 3, "insufficient reference pointers: " + slot)
+        ensure(len(set(record["references"])) >= 3, "insufficient reference pointers: " + slot)
+        if record.get("demand_evidence"):
+            project_file(folder, record["demand_evidence"])
+        if record["status"] == "已交付":
+            receipt = record.get("remote_receipt", "")
+            prefix = "https://github.com/juglanshutao-sudo/codex-random/commit/"
+            ensure(receipt.startswith(prefix), "missing source receipt: " + slot)
+            revision = receipt[len(prefix):]
+            ensure(len(revision) == 40 and all(c in "0123456789abcdef" for c in revision), receipt)
+            for key in ("source", "demo", "evidence", "review"):
+                path = project_file(folder, record[key])
+                at_receipt = subprocess.check_output(["git", "show", f"{revision}:{folder.name}/{record[key]}"], cwd=ROOT)
+                ensure(at_receipt == path.read_bytes(), f"Changed since publication: {path}")
+        if catalogue:
+            entry = catalogue.get(folder.name, {})
+            for key in ("project_id", "status", "demo", "review", "run"):
+                ensure(entry.get(key) == record[key], f"Catalogue mismatch: {slot}.{key}")
         reviewers = set(record["reviewers"])
         ensure(record["owner"] not in reviewers, "self-review: " + slot)
         ensure(len(reviewers) >= (3 if record["research"] else 1), "missing independent review: " + slot)

@@ -20,6 +20,7 @@ from scipy.io.wavfile import WavFileWarning
 PCM = 2**23
 MAX_FRAMES = 256
 MAX_SIZE = 4096
+MAX_INPUT_SIZE = 16384
 
 
 def bounded(value, title, minimum, maximum, integer=False):
@@ -113,7 +114,9 @@ def cycles(coeffs):
 def analyze(samples):
     size = samples.shape[1]
     coeffs = np.fft.rfft(samples, axis=1) * (2 / size)
-    coeffs[:, [0, -1]] /= 2
+    coeffs[:, 0] /= 2
+    if size % 2 == 0:
+        coeffs[:, -1] /= 2
     return coeffs
 
 
@@ -142,12 +145,14 @@ def read_audio(path):
         raise ValueError("wavetable input exceeds 32 MiB")
     try:
         with warnings.catch_warnings():
-            warnings.simplefilter("ignore", WavFileWarning)
+            warnings.simplefilter("error", WavFileWarning)
+            warnings.filterwarnings("ignore", message=r"Chunk \(non-data\) not understood, skipping it\.",
+                                    category=WavFileWarning)
             rate, samples = wavfile.read(path)
-    except (ValueError, EOFError, struct.error, OSError) as exc:
+    except (ValueError, EOFError, struct.error, OSError, WavFileWarning) as exc:
         raise ValueError(f"unreadable WAV {path.name}: {exc}") from exc
-    if samples.ndim != 1 or not 0 < samples.size <= MAX_FRAMES * MAX_SIZE:
-        raise ValueError("expected nonempty mono cycle data (maximum 256 × 4096 samples)")
+    if samples.ndim != 1 or not 0 < samples.size <= MAX_FRAMES * MAX_INPUT_SIZE:
+        raise ValueError("expected nonempty mono cycle data (maximum 256 × 16384 input samples)")
     if samples.dtype == np.uint8:
         x = (samples.astype(float) - 128) / 128
     elif np.issubdtype(samples.dtype, np.signedinteger):
@@ -184,7 +189,7 @@ def cue_size(path, total):
             marks = list(struct.iter_unpack("<II4sIII", body[4:]))
             offsets = [m[-1] for m in marks if m[2:5] == (b"data", 0, 0)]
             if total % count == 0 and offsets == list(range(0, total, total // count)):
-                return frame_size(total // count)
+                return bounded(total // count, "input cycle size", 8, MAX_INPUT_SIZE, True)
             break
     raise ValueError("no regular cycle cue points; specify --size in samples (one full cycle)")
 
@@ -216,12 +221,45 @@ def write_spectrum(path, samples):
                 out.writerow([i, h, f"{abs(c):.10g}", f"{((np.angle(c, deg=True)+270)%360-180):.6f}"])
 
 
-def build(recipe_path, target, count=None):
+def key_error(positions, key_waves, count):
+    """Maximum unscaled cycle RMS over the whole piecewise-linear morph path."""
+    if len(positions) == 1:
+        return 0., 0
+    grid = np.linspace(0, 1, count)
+    if np.all(np.isin(positions, grid)):
+        return 0., 0
+    # The two paths agree at every physical grid point. Between breakpoints
+    # their difference is affine, so an RMS maximum occurs at a source stop.
+    physical = mix_keys(positions, key_waves, grid)
+    difference = mix_keys(grid, physical, positions) - key_waves
+    rms = np.sqrt(np.mean(difference**2, axis=1))
+    idx = int(np.argmax(rms))
+    return float(rms[idx]), idx
+
+
+def choose_grid(positions, key_waves, requested, max_frames, tolerance_db):
+    target_rms = 10**(bounded(tolerance_db, "fit target dBFS", -144, -12)/20)
+    if requested is None:
+        maximum = bounded(max_frames, "frame budget", len(positions), MAX_FRAMES, True)
+        options = range(len(positions), maximum+1)
+    else:
+        options = [bounded(requested, "frame count", min(2,len(positions)), MAX_FRAMES, True)]
+    best = None
+    for count in options:
+        error, key = key_error(positions, key_waves, count)
+        if best is None or error < best[0]:
+            best = (error, count, key)
+        if error <= target_rms:
+            break
+    error, count, key = best
+    return count, {"max_rms": error, "worst_key": key, "target_dbfs": tolerance_db,
+                   "within_target": error <= target_rms}
+
+
+def build(recipe_path, target, count=None, max_frames=MAX_FRAMES, tolerance_db=-72):
     recipe = load(recipe_path)
     positions, keys = recipe_coeffs(recipe)
-    count = len(keys) if count is None else bounded(count, "frame count", 1, MAX_FRAMES, integer=True)
-    if len(keys) > 1 and count < 2:
-        raise ValueError("a multi-key voice needs at least two output frames")
+    count, fit = choose_grid(positions, cycles(keys), count, max_frames, tolerance_db)
     if target.exists():
         raise ValueError(f"bank destination already exists: {target}")
     samples = cycles(mix_keys(positions, keys, np.linspace(0, 1, count)))
@@ -239,14 +277,16 @@ def build(recipe_path, target, count=None):
         write_spectrum(bank / "spectrum.csv", decoded.reshape(samples.shape))
         files = {p: digest(bank / p) for p in ("packed.wav", "recipe.json", "spectrum.csv")}
         dump(bank / "manifest.json", {"format":"table-reed-bank/1", "name":recipe["name"],
-             "size":recipe["size"], "count":count, "common_gain":gain, "sha256":files})
+             "size":recipe["size"], "count":count, "common_gain":gain, "sha256":files, "fit":fit})
         os.rename(bank, target)
-    return f"{target} | {count} frames × {recipe['size']} samples | gain {gain:.6g}"
+    status = "within target" if fit["within_target"] else "outside target"
+    return (f"{target} | {count} frames × {recipe['size']} samples | gain {gain:.6g}"
+            f" | worst key RMS {fit['max_rms']:.8g} FS ({status})")
 
 
 def open_bank(bank):
     info = load(bank / "manifest.json")
-    record(info, "manifest", ["format","name","size","count","common_gain","sha256"])
+    record(info, "manifest", ["format","name","size","count","common_gain","sha256"], ["fit"])
     if info["format"] != "table-reed-bank/1":
         raise ValueError("unknown bank format")
     size = frame_size(info["size"])
@@ -269,19 +309,45 @@ def open_bank(bank):
     positions, coeffs = recipe_coeffs(recipe)
     if recipe["size"] != size or recipe["name"] != info["name"]:
         raise ValueError("recipe and manifest disagree")
+    if "fit" in info:
+        fit = info["fit"]
+        record(fit, "interpolation fit", ["max_rms", "worst_key", "target_dbfs", "within_target"])
+        level = bounded(fit["target_dbfs"], "fit target dBFS", -144, -12)
+        error, key = key_error(positions, cycles(coeffs), count)
+        if (not math.isclose(bounded(fit["max_rms"], "fit RMS error", 0, 1e6), error, abs_tol=1e-12)
+                or fit["worst_key"] != key or fit["within_target"] is not (error <= 10**(level/20))):
+            raise ValueError("saved interpolation fit disagrees with source keyframes")
     expected = cycles(mix_keys(positions, coeffs, np.linspace(0, 1, count))) * gain
     if np.max(abs(expected - data)) > .5001 / PCM:
         raise ValueError("decoded cycles disagree with saved harmonic recipe")
     return info, data
 
 
-def recover(path, output, size, floor_db):
+def recover(path, output, size, floor_db, target_size=None):
     _, samples = read_audio(path)
-    size = cue_size(path, len(samples)) if size is None else frame_size(size)
+    size = cue_size(path, len(samples)) if size is None else bounded(size, "input cycle size", 8, MAX_INPUT_SIZE, True)
     if len(samples) % size or len(samples) // size > MAX_FRAMES:
         raise ValueError(f"{len(samples)} samples must be 1–256 whole cycles of {size}")
-    coeffs = analyze(samples.reshape(-1, size))
+    if target_size is None:
+        target_size = min(MAX_SIZE, max(64, 1 << (size - 1).bit_length()))
+    frame_size(target_size)
+    original = analyze(samples.reshape(-1, size))
+    coeffs = np.zeros((len(original), target_size // 2 + 1), dtype=complex)
+    shared = min(original.shape[1], coeffs.shape[1])
+    coeffs[:, :shared] = original[:, :shared]
+    # At target Nyquist only the cosine component survives sampling.
+    coeffs[:, -1] = coeffs[:, -1].real
     threshold = 10 ** (bounded(floor_db, "noise floor dB", -180, -20) / 20)
+    coeffs[abs(coeffs) < threshold] = 0
+
+    # Compare the ideal resized design back on the source grid, before PCM quantization.
+    lost = original.copy()
+    lost[:, :shared] -= coeffs[:, :shared]
+    loss_power = abs(lost)**2 / 2
+    loss_power[:, 0] *= 2
+    if size % 2 == 0:
+        loss_power[:, -1] *= 2
+    worst_rms = float(np.sqrt(np.max(np.sum(loss_power, axis=1))))
     keys = []
     for i, row in enumerate(coeffs):
         partials = [[h, float(abs(c)), float((np.angle(c, deg=True)+270)%360-180)]
@@ -291,10 +357,11 @@ def recover(path, output, size, floor_db):
             if abs(c) >= threshold:
                 key[name] = float(c.real)
         keys.append(key)
-    recipe = {"format":"table-reed/1", "name":path.stem[:120] or "Imported", "size":size, "keys":keys}
+    recipe = {"format":"table-reed/1", "name":path.stem[:120] or "Imported", "size":target_size, "keys":keys}
     recipe_coeffs(recipe)
     fresh_file(output, lambda p: dump(p, recipe))
-    return f"{output} | {len(keys)} recovered frames | threshold {floor_db:g} dBFS"
+    return (f"{output} | {len(keys)} recovered frames | {size} → {target_size} samples/cycle"
+            f" | threshold {floor_db:g} dBFS | max omitted RMS {worst_rms:.8g} FS")
 
 
 def oscillate(data, hz, seconds, rate, start, finish, fade_ms):
@@ -339,7 +406,12 @@ def run():
     bake = commands.add_parser("build", help="bake evenly spaced single cycles and a cue-marked packed WAV")
     bake.add_argument("recipe", type=Path)
     bake.add_argument("bank", type=Path, help="new bank directory")
-    bake.add_argument("--frames", type=int, help="output cycles, default is the number of keys")
+    frame_options = bake.add_mutually_exclusive_group()
+    frame_options.add_argument("--frames", type=int, help="bake an exact physical frame count")
+    frame_options.add_argument("--max-frames", type=int, default=MAX_FRAMES,
+                               help="automatic grid budget, from the number of keys through 256")
+    bake.add_argument("--tolerance-db", type=float, default=-72,
+                      help="target maximum interpolation RMS in dBFS before common gain (default -72)")
     audit = commands.add_parser("audit", help="reopen and compare frames, packed WAV, hashes and recipe")
     audit.add_argument("bank", type=Path)
     render = commands.add_parser("scan", help="audition a bank as a pitched WAV")
@@ -355,12 +427,13 @@ def run():
     imp.add_argument("wav", type=Path)
     imp.add_argument("output", type=Path)
     imp.add_argument("--size", type=int, help="samples per cycle, required for unmarked WAVs")
+    imp.add_argument("--target-size", type=int, help="destination cycle size, power of two from 64 to 4096")
     imp.add_argument("--floor-db", type=float, default=-120, help="discard partials below this dBFS peak")
     a = parser.parse_args()
     if a.cmd == "build":
-        return build(a.recipe, a.bank, a.frames)
+        return build(a.recipe, a.bank, a.frames, a.max_frames, a.tolerance_db)
     if a.cmd == "import-wave":
-        return recover(a.wav, a.output, a.size, a.floor_db)
+        return recover(a.wav, a.output, a.size, a.floor_db, a.target_size)
     info, data = open_bank(a.bank)
     if a.cmd == "audit":
         return f"{info['name']} | verified {info['count']} frames × {info['size']} samples | packed peak {np.max(abs(data)):.6f}"

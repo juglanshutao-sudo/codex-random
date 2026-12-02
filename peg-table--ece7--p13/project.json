@@ -1,0 +1,37 @@
+{
+  "project_id": "20261201-ece7f16465-P13",
+  "title": "纸牌钉板",
+  "category": "B",
+  "purpose": "单人玩家从四列公开牌顶选择下一张以累积钉板分",
+  "main_user_action": "看列顶和次牌预告，选择列以规划凑点、对子和顺子的出牌顺序",
+  "core_mechanism": "限和 31 的连续出牌，按末尾点级顺序计分，四列揭牌形成残局计划",
+  "keywords": [
+    "单人纸牌",
+    "cribbage",
+    "pegging",
+    "四列残局",
+    "确定性回放"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python3 -m http.server 8013 --bind 127.0.0.1（在本目录运行，然后访问 http://localhost:8013/）",
+  "review": "REVIEW.md",
+  "evidence": [
+    "examples/v0.mjs",
+    "evidence/v0.json",
+    "evidence/engine.txt",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "examples/table-0317.json",
+    "examples/end-08.json",
+    "DEVELOPMENT.md",
+    "evidence/blocked.png",
+    "evidence/mobile-win.png",
+    "evidence/comparison.png",
+    "evidence/comparison-mobile.png"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "a60ea197573db8d832d1707e539276f430f7f617",
+  "demo": "evidence/comparison.png"
+}

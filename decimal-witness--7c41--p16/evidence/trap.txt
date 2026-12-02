@@ -1,0 +1,11 @@
+  1  context prec=3                   
+     raised —  | sticky —
+  2  balance = load -0.00             -0.00  q=1E-2
+     raised —  | sticky —
+  3  old = div 1 7                    0.143  q=1E-3
+     raised Inexact,Rounded  | sticky Inexact,Rounded
+  4  trap +Inexact                    
+     raised —  | sticky Inexact,Rounded
+  5  balance = div 2 3                TRAP Inexact (destination unchanged)
+     raised Inexact,Rounded  | sticky Inexact,Rounded
+status trapped

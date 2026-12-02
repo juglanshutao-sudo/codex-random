@@ -1,0 +1,5 @@
+Frozen baseline 65f3072. The independent source review and reproducibility review both observed the incorrect 4/3 leave-one-out estimate. A new test failed on the frozen implementation with actual 1.3333333333333335 vs expected 1.2222222222222223 for a dominant income. The correction recomputes deletion of the largest observation on the survivors' own scale when those values were subnormal in full-sample units.
+python3 -B -m unittest -q test_core: 6 tests passed.
+python3 -B study.py sample 1e-300 2e-300 1e300: jackknife=1.2222222222222223.
+python3 -B study.py run --out <new-directory>: all 216,000 draws regenerated. cmp reported identical replicates.npz, risk.csv, support.csv, paired.csv and run.json.
+README now distinguishes registered point decisions from conservative interval classification in study.py.

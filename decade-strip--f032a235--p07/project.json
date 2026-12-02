@@ -9,14 +9,16 @@
   "purpose": "树轮资料员把图森十年分行测量表转为可核对的逐年表并复原",
   "core_mechanism": "识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码",
   "inputs_outputs": "Tucson RWL → 年度环宽、单位、来源及可复读 RWL",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已通过独立终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+    "V2": "907bc0455cc5d148865d25765c250ae5674026a7",
+    "V3": "c16aa898a3554ab4c99e877b7297912625253283"
   },
   "owner": "/root/p07",
-  "review": "",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "review": "reviews/README.md",
+  "run": "python3 decade_strip.py unpack samples/TP_BELE.rwl ledger",
+  "demo": "artifacts/v3-bce.txt",
   "research": false
 }

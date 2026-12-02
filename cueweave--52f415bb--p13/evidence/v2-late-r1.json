@@ -1,0 +1,52 @@
+{
+  "request": 1,
+  "issued": "11/4",
+  "target": "approach",
+  "outcome": "entered",
+  "plans": [
+    {
+      "source": "platform",
+      "target": "approach",
+      "source_enter": "0",
+      "evaluated": "11/4",
+      "pickup": "3/2",
+      "first_gate": "4",
+      "latest_request_for_first_gate": "5/2",
+      "shortfall": "1/4",
+      "start": "13/2",
+      "enter": "8",
+      "latency": "21/4"
+    }
+  ],
+  "events": [
+    {
+      "at": "11/4",
+      "kind": "request",
+      "request": 1,
+      "target": "approach"
+    },
+    {
+      "at": "11/4",
+      "kind": "plan",
+      "request": 1,
+      "source": "platform",
+      "target": "approach",
+      "start": "13/2",
+      "enter": "8",
+      "latency": "21/4",
+      "gate": "0"
+    },
+    {
+      "at": "13/2",
+      "kind": "lock",
+      "request": 1,
+      "target": "approach"
+    },
+    {
+      "at": "8",
+      "kind": "enter",
+      "request": 1,
+      "section": "approach"
+    }
+  ]
+}

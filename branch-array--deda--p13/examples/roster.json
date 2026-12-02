@@ -1,0 +1,6 @@
+[
+  {"op":"init","id":"day","values":[2,2,2,2,1,2,2,2]},
+  {"op":"edit","id":"desk","parent":"day","changes":[[1,5],[2,5],[3,7],[6,4]]},
+  {"op":"edit","id":"floor","parent":"day","changes":[[1,4],[2,6],[6,4],[7,8]]},
+  {"op":"merge","id":"final","base":"day","left":"desk","right":"floor","resolve":[[1,5],[2,6]]}
+]

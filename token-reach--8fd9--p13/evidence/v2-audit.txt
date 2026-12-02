@@ -1,0 +1,23 @@
+replay --shortest => 0 
+已证最短  ·  2 步
+    0  初始  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    1  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    2  b_get_y  →  a_idle=0 b_idle=0 a_wait=1 b_wait=1 x_free=0 y_free=0
+
+replay --shortest --max-states 1 => 3 
+路径与终态合法；最短性未知（审计状态上限 1）
+
+replay => 0 
+重放通过（路径与终态）  ·  4 步
+    0  初始  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    1  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    2  a_finish  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    3  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    4  b_get_y  →  a_idle=0 b_idle=0 a_wait=1 b_wait=1 x_free=0 y_free=0
+
+replay --shortest => 2 
+路径与终态合法；找到更短见证 2 步
+    0  初始  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    1  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    2  b_get_y  →  a_idle=0 b_idle=0 a_wait=1 b_wait=1 x_free=0 y_free=0
+

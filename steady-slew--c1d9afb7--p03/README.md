@@ -45,3 +45,24 @@ python3 bench.py trace h30-g92-t120-d0-n7 replay/brief.csv
 ## 适用范围
 
 固定的长驻留命题在声明范围内获得支持。64 个单元包含共享工况和种子，不能把它们当成 64 个独立实物样本。一次固定跟踪时间的结论不能推广到所有调参。线性模型省略辐射散热、双热源耦合、执行器速率限制与传感器偏置。实验没有驱动或测量真实设备。复现材料包括[测试记录](evidence/tests.txt)、[阶段记录](docs/stages.md)和 [MIT 许可证](LICENSE)。
+
+## 跟踪时间取多少秒？
+
+新增的探索实验在 7 种驻留时长、9 种反算跟踪时间、2 种延迟以及原有热参数和测量条件间做了 **2,016 次配对比较**。命令行输入的 `--tracking-time-s` 是反算时间常数，单位秒。数值越大，给定限幅差值对当拍积分状态的修正越小。命令接受有限且至少为 1 的数值。在 1 s 采样下，饱和跟踪项的离散系数为 `1 − 1/Tt`，使用此范围可以避免这一项独自交替变号。
+
+```sh
+python3 tracking.py case h420-g92-t175-d16-clean --tracking-time-s 100000
+python3 tracking.py case h5-g92-t120-d0-n7 --tracking-time-s 5
+python3 tracking.py cases
+python3 tracking.py study replay/sensitivity
+```
+
+同一组 64 个长驻留工况，把跟踪时间从 45 s 增至 100000 s 后，达到 20% 改善的工况从 64 个降至 **0 个**。36 个工况的恢复 IAE 与普通 PI 完全相等，中位改善为 0，最大改善只有 0.500%。第一条命令中的热回路在相同条件下分别用 385 s（普通 PI）、382 s（慢跟踪）和 0 s（条件积分）离开上限。[慢跟踪个案](evidence/slow-tracking.json)
+
+短脉冲也暴露了跟踪过快的代价。第二条命令里，设定值只保持 5 s 就撤回，Tt = 5 s 已把切换时的积分状态推到 −110.84 个占空比百分点。恢复 IAE 从普通 PI 的 959.01 增至 3179.04 °C·s，高了 231.5%。对于持续 30 s 的不可达目标，Tt = 15 s 在全部 32 个条件下均使 IAE 上升，持续 60 s 时在全部 32 个条件下均有改善。实验测得两个驻留时长上的符号反转，尚未定位每种工况的转折时刻。[短脉冲反例](evidence/sensitivity/brief-reversal.json) · [全部配对数据](evidence/sensitivity/pairs.csv)
+
+![四组温控条件的误差改善热图，行为不可达目标驻留时长，列为反算时间；棕色为误差增大](evidence/sensitivity/map.png)
+
+图内数字是相对普通 PI 的 IAE 降幅，按最接近的整数百分比显示。每个无噪声格含 4 个物理条件，有噪声格含同样 4 个条件各 3 个种子。以 30 s 驻留、45 s 跟踪为例，0 秒延迟的干净/有噪声组中位改善分别为 0.96% / 0.80%，16 秒延迟下为 20.77% / 20.69%。同一驻留改用 `Kp/Ki ≈ 114.29 s` 后，四组中位数落在 62.42% 至 62.48% 之间。在上限饱和期间，更新式的误差系数为 `Ki − Kp/Tt`。当 `Tt = Kp/Ki` 时误差项相消，积分只按 `I ← I + (50 − I)/Tt` 靠近上限；这个等式解释了该整定在饱和段对测量误差的反应。离开饱和后，温度和 IAE 仍取决于热惯性及延迟。可调参数没有在实机上寻优。查看分层表可区分图上四舍五入的 0 和精确持平。[分层表](evidence/sensitivity/strata.csv) · [实验设计](docs/sensitivity-design.md)
+
+`tracking.py study` 的输出可与上述两份 CSV 逐字节比对。安装 Matplotlib 3.10.8 后运行 `python3 plot_sensitivity.py` 可从分层数据重绘热图。研究问题与文献、独立闭环重算、独立复现与反例分别有可追溯的审查记录。[文献评审](../_lab/batches/20261201-c1d9afb7/reviews/literature-v1.md) · [方法评审](../_lab/batches/20261201-c1d9afb7/reviews/method-v1.md) · [复现评审](../_lab/batches/20261201-c1d9afb7/reviews/reproduce-v1.md)

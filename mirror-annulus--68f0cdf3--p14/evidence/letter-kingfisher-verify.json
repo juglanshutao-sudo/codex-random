@@ -1,0 +1,88 @@
+{
+  "verdict": "pass",
+  "pdf_size_mm": [
+    279.4,
+    215.89999999999998
+  ],
+  "calibration_marks": {
+    "center_xy_mm": [
+      130.00001606411402,
+      56.99998762342665
+    ],
+    "diameter_xy_mm": [
+      48.00000940958658,
+      47.9999986436632
+    ],
+    "ruler_length_mm": 20.00000661214196,
+    "ring_ink_fraction": 0.4930555555555556,
+    "ruler_ink_fraction": 1.0
+  },
+  "limits": {
+    "max_mae": 12.0,
+    "max_tile_mae": 45.0,
+    "min_visible": 0.0
+  },
+  "raster_dpi": 180,
+  "raster_pixels": [
+    1980,
+    1530
+  ],
+  "pdf_sha256": "474b05f4ac45d4998d362ce98767bbb8bbfcd8a39ab58fdf093cd6ef11dd699d",
+  "pdf_identity": "matched",
+  "proof_pixels": [
+    551,
+    620
+  ],
+  "camera_samples": {
+    "visible": 341608,
+    "miss_mirror": 0,
+    "below_base": 12,
+    "above_rim": 0,
+    "miss_ground": 0,
+    "outside_print_area": 0
+  },
+  "visible_fraction": 0.9999648732509806,
+  "visible_rgb_mean_absolute_error_0_255": 0.9969477685924608,
+  "worst_visible_tile_mae_0_255": 3.582689529552164,
+  "worst_tile_xy_8x8": [
+    0,
+    7
+  ],
+  "cross_check": {
+    "rays": 783,
+    "recovered": 783,
+    "max_screen_residual_mm": 1.7087429094237174e-07
+  },
+  "mask_rgb": {
+    "visible": [
+      246,
+      245,
+      233
+    ],
+    "miss_mirror": [
+      37,
+      55,
+      72
+    ],
+    "below_base": [
+      66,
+      110,
+      120
+    ],
+    "above_rim": [
+      176,
+      90,
+      60
+    ],
+    "miss_ground": [
+      112,
+      84,
+      124
+    ],
+    "outside_print_area": [
+      230,
+      174,
+      71
+    ]
+  }
+}

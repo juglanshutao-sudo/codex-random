@@ -1,0 +1,36 @@
+{
+  "intervals": [
+    "采集",
+    "合成",
+    "校对",
+    "播出"
+  ],
+  "constraints": [
+    {
+      "id": "handoff",
+      "left": "采集",
+      "right": "合成",
+      "allow": [
+        "meets"
+      ]
+    },
+    {
+      "id": "release",
+      "left": "合成",
+      "right": "播出",
+      "allow": [
+        "before",
+        "meets"
+      ]
+    },
+    {
+      "id": "parallel",
+      "left": "校对",
+      "right": "合成",
+      "allow": [
+        "overlaps",
+        "during"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Git archive c93bd778b6803d0827d0cf737d8fd2a73ec9a2be cueweave--52f415bb--p13
+$ python -B -m unittest -v
+test_last_possible_request_keeps_pickup (test_cueweave.ExitTests.test_last_possible_request_keeps_pickup) ... ok
+test_exact_pickup_start_can_be_cancelled (test_cueweave.RehearsalTests.test_exact_pickup_start_can_be_cancelled) ... ok
+test_half_open_end_keeps_partial_pickup (test_cueweave.RehearsalTests.test_half_open_end_keeps_partial_pickup) ... ok
+test_locked_pickup_defers_then_restarts_local_clock (test_cueweave.RehearsalTests.test_locked_pickup_defers_then_restarts_local_clock) ... ok
+test_same_beat_last_request_precedes_unlocked_transition (test_cueweave.RehearsalTests.test_same_beat_last_request_precedes_unlocked_transition) ... ok
+test_saved_bundle_reopens_and_bad_input_does_not_publish (test_cueweave.RehearsalTests.test_saved_bundle_reopens_and_bad_input_does_not_publish) ... ok
+test_sound_and_silence_align_to_note_sheet (test_cueweave.RehearsalTests.test_sound_and_silence_align_to_note_sheet) ... ok
+test_identical_audio_and_structural_duration_change (test_rehearsal.CompareTests.test_identical_audio_and_structural_duration_change) ... ok
+test_later_chord_can_change_gain_before_any_note_edit (test_rehearsal.CompareTests.test_later_chord_can_change_gain_before_any_note_edit) ... ok
+test_stereo_channels_equal_sources_and_first_edit_has_note_witness (test_rehearsal.CompareTests.test_stereo_channels_equal_sources_and_first_edit_has_note_witness) ... ok
+test_quarter_beat_slip_explains_skipped_gate (test_rehearsal.EditingTests.test_quarter_beat_slip_explains_skipped_gate) ... ok
+test_replacement_missing_route_and_horizon (test_rehearsal.EditingTests.test_replacement_missing_route_and_horizon) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.438s
+
+OK
+
+Exit 0
+$ python -B verify_edits.py
+A reopened from saved early export
+Unrendered request edit refused: True
+B R1 deadline 5/2 shortfall 1/4 entry 8
+C one pickup gain edit; decision bytes identical; first/last changed frame: 52001 55997
+B/C changed samples: 3992 of 128000 in expected half-open interval [52000,56000)
+C reopened: six files identical; B/C left and right source PCM both exact
+A/B listening pair and JSON exactly match published example
+
+Exit 0

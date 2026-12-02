@@ -1,0 +1,6 @@
+source	source_row	tier	participant	id	value	kind	parent_id	previous_id	sibling_rank	group_size	chain	root_id	root_tier	begin_slot	end_slot	begin	end	unit	timing	issues
+harbor.eaf	1	话语	讲述者	u1	潮水退了。	ALIGNABLE_ANNOTATION					"[""u1""]"	u1	话语	ts1	ts2	1250	3120	milliseconds	direct	[]
+harbor.eaf	3	词		w1	潮水	REF_ANNOTATION	u1		1	2	"[""w1"",""u1""]"	u1	话语	ts1	ts2	1250	3120	milliseconds	inherited	[]
+harbor.eaf	2	词		w2	退了	REF_ANNOTATION	u1	w1	2	2	"[""w2"",""u1""]"	u1	话语	ts1	ts2	1250	3120	milliseconds	inherited	[]
+harbor.eaf	4	词义		g1	tide	REF_ANNOTATION	w1		1	1	"[""g1"",""w1"",""u1""]"	u1	话语	ts1	ts2	1250	3120	milliseconds	inherited	[]
+harbor.eaf	5	词义		g2	"recede	PFV"	REF_ANNOTATION	w2		1	1	"[""g2"",""w2"",""u1""]"	u1	话语	ts1	ts2	1250	3120	milliseconds	inherited	[]

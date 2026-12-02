@@ -49,7 +49,9 @@ def evaluate(output, model_path, root):
         if estimate is not None and abs(estimate) > 6 and "range_limit" not in reasons:
             reasons.append("range_limit")
         row.update(reasons=reasons, learned_deg=None if estimate is None else round(estimate, 4),
-                   coarse_deg=None if vector is None else vector[0])
+                   coarse_deg=None if vector is None else vector[0],
+                   centroid_deg=None if vector is None else float(vector[1]),
+                   parabola_deg=None if vector is None else float(vector[2]))
         records.append(row)
     def err(key, rows):
         return metrics([r[key] - r["truth_deg"] for r in rows if r[key] is not None])
@@ -58,6 +60,8 @@ def evaluate(output, model_path, root):
               "test_layouts": list(layouts), "seed_range": [start, start + count - 1],
               "total": len(records), "suggested": len(accepted),
               "zero_correction": metrics([r["truth_deg"] for r in records]),
+              "unfitted_centroid": err("centroid_deg", records),
+              "unfitted_parabola": err("parabola_deg", records),
               "v0_coarse": err("coarse_deg", records), "v1_learned_all_estimable": err("learned_deg", records),
               "v1_suggested": err("learned_deg", accepted),
               "by_layout": {k: err("learned_deg", [r for r in records if r["layout"] == k]) for k in layouts},

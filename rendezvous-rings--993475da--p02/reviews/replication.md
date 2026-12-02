@@ -82,3 +82,34 @@ for seed in range(20,151):
         break
 PY
 ```
+
+## V3 独立复验
+
+任务 `/root/research_reproduce` 于 2026-12-01 从提交 `da9b2bf9ba58c5511c855b5f01e40237f9d892c0` 的 24 个已核对 Git blob 的文件建立独立临时目录，用 CPython 3.12.14、Matplotlib 3.10.8 执行以下命令。
+
+```sh
+python -m unittest discover -s tests -v
+python experiment.py --config configs/study.json --out output/study
+diff -r evidence/study output/study
+python experiment.py --config configs/interior.json --out output/interior
+cp evidence/capacity.png output/capacity-saved.png
+python evidence/plot_capacity.py
+cmp output/capacity-saved.png evidence/capacity.png
+sha256sum output/study/*
+```
+
+11 项测试通过。完整研究的四个文件、容量图均逐字重现。新版 240 行观测表的 SHA-256 为 `42a3fb819a826a88c8c9b7d941ee10936b8f10ea49838795bed7cb21ac7b2487`。从逐节点键数和热点所在节点重新计算各节点实际需求，遍历 1/64 间隔的合法份额并加入可行区间端点。共 13,163 项直接负载核对均与区间判定一致。四键反例返回闭区间 [5/12, 7/12]。
+
+```sh
+python - <<'PY'
+import json
+from fractions import Fraction
+from pathlib import Path
+cfg={'seeds':[11,14],'virtual_nodes':[128],'cases':[{'name':'concentrated','nodes':16,'keys':4096,'hot_share':str(Fraction(2**60-1,2**60))}]}
+Path('output/concentrated.json').write_text(json.dumps(cfg))
+PY
+python experiment.py --config output/concentrated.json --out output/concentrated
+rg 'reversed the ranking|\| 11 \||\| 14 \|' output/concentrated/report.md
+```
+
+**结论**。容量区间与原始负载相符。上文 V1 发现的严格反转误判已关闭。对原检查的分母 2⁶⁰ 与种子 11、14，新报告保留两个带符号的精确差值，分别为 +304/4721213561365038366720、−400/4721213561365038366720，正确报告两种子中一次严格反转。

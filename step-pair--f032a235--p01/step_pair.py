@@ -6,6 +6,7 @@ import math
 import re
 from fractions import Fraction
 
+from gain import EnergyEnvelope
 from model import floquet
 from timepath import observe, trajectories
 
@@ -43,6 +44,7 @@ def main():
     u, w = args.omega*args.h1, args.omega*args.h2
     try:
         half, label, growth, rho = floquet(u, w)
+        log_gain = EnergyEnvelope.from_steps(u, w).log_gain(args.cycles)
         frequency = float(args.omega)
         period = float(args.h1 + args.h2)
         if not math.isfinite(2*max(float(args.h1), float(args.h2))*args.cycles):
@@ -62,7 +64,8 @@ def main():
     print(json.dumps({"u":str(u), "w":str(w), "half_trace_exact":str(half),
                       "class":label, "spectral_radius":rho, "log_growth_per_cycle":growth,
                       "log_growth_per_time":growth/period, "cycles":args.cycles,
-                      "log_frobenius_observed":obs[args.cycles][0]}, indent=2))
+                      "log_frobenius_observed":obs[args.cycles][0],
+                      "log_max_energy_ratio_at_end":log_gain}, indent=2))
 
 
 if __name__ == "__main__":

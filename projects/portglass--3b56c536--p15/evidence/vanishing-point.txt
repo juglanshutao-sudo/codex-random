@@ -1,0 +1,14 @@
+Vanishing point · equivalent mode
+       01  02
+08  |  A?  B? | 03
+07  |  C?  D? | 04
+       06  05
+16 layouts; 12 exit patterns.
+Try 01; at worst 9 layouts across 4 exits.
+01 ↔ 08; 9 left.
+Try 02; at worst 6 layouts across 3 exits.
+02 ↔ 03; 6 left.
+Try 04; at worst 5 layouts across 2 exits.
+04 ↔ 05; 5 left.
+Optical ambiguity: 5 layouts share all port responses.
+Solved: equivalent layout accepted.

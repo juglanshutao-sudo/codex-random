@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "basho/riak_dt",
+    "path": "src/riak_dt_orswot.erl",
+    "url": "https://github.com/basho/riak_dt/blob/HEAD/src/riak_dt_orswot.erl",
+    "blob_sha": "970e399e9d636444474932ce29f6ca47042c9437",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "Erlang 源码定义共享版本向量与 birth dot 及并发 add-wins。"
+  },
+  {
+    "repo": "rust-crdt/rust-crdt",
+    "path": "src/orswot.rs",
+    "url": "https://github.com/rust-crdt/rust-crdt/blob/HEAD/src/orswot.rs",
+    "blob_sha": "2e26b9592b029b7f835346543aaea6562f23e4e7",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "Rust 源码区分 op 与 state、幂等与因果传递要求，防止将任意乱序操作错误当成安全。"
+  },
+  {
+    "repo": "automerge/automerge",
+    "path": "README.md",
+    "url": "https://github.com/automerge/automerge/blob/HEAD/README.md",
+    "blob_sha": "afffbf5a5854d5e34269c272ff3ef015b19b71fe",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 定义 local-first、持久化及 sync protocol；本项目只实现离线全状态交换。"
+  }
+]

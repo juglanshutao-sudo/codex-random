@@ -1,0 +1,4 @@
+open exit 0 rescue True entries 1 binding None stderr 
+{'status': 'open', 'consistent_orders': 12}
+sealed exit 0 rescue True entries 3 binding ADBC stderr 
+{'status': 'certified', 'binding': 'ADBC', 'original': 'ADBC', 'consistent_orders': 1, 'minimum_entry_numbers': [1, 2, 3], 'first_conflict': None, 'alternative': None}

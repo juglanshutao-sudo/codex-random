@@ -1,0 +1,6 @@
+{"origin":"open","events":["open","proof","press","archive","courier"],"constraints":[
+  {"id":"proof-slot","from":"open","to":"proof","min":2,"max":8},
+  {"id":"plate-change","from":"proof","to":"press","min":3,"max":5},
+  {"id":"print-cutoff","from":"open","to":"press","min":null,"max":9},
+  {"id":"file-later","from":"press","to":"archive","min":1,"max":null}
+]}

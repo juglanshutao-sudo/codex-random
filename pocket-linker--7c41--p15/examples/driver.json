@@ -1,0 +1,16 @@
+{
+  "object": "driver",
+  "sections": [
+    {"name": ".text", "align": 4, "hex": "a1 00 00 b2 00 c3 00 00"},
+    {"name": ".rodata", "align": 4, "hex": "54 00"}
+  ],
+  "symbols": [
+    {"name": "start", "binding": "strong", "section": ".text", "offset": 0},
+    {"name": "cell", "binding": "local", "section": ".rodata", "offset": 1}
+  ],
+  "relocations": [
+    {"section": ".text", "offset": 1, "type": "ABS16", "symbol": "handler", "addend": 1},
+    {"section": ".text", "offset": 4, "type": "PC8", "symbol": "flag"},
+    {"section": ".text", "offset": 6, "type": "ABS16", "symbol": "cell"}
+  ]
+}
