@@ -1,0 +1,24 @@
+STOCK LEDGER    OPTIMAL    units: mm
+Full-width kerf 3   |   search 76/100000 work units
+
+rack-A   raw 1830   reserve trims L 8 / R 6
+  part                  start        end    next start   separation
+  stile                     8        908           911   saw
+  stile                   911       1811          1814   saw
+  Remaining tail 10 mm
+
+rack-B   raw 1210   reserve trims L 4 / R 0
+  part                  start        end    next start   separation
+  rail                      4        554           557   saw
+  stop                    557        857           860   saw
+  stop                    860       1160          1163   saw
+  Remaining tail 47 mm
+
+offcut-D   raw 553   reserve trims L 0 / R 0
+  part                  start        end    next start   separation
+  rail                      0        550           553   saw
+  Remaining tail 0 mm
+
+Drawn 3593 = finished 3500 + sawdust 27 + trim scrap 9 + remnants 57
+Boards 3   |   saw passes 9   |   yield 97.412%
+Untouched: rack-C

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from certificate import make_certificate, verify
-from stock import load_json, read_job, search
+from stock import Board, homogeneous_capacity, load_json, read_job, search
 
 ROOT = Path(__file__).resolve().parent
 
@@ -135,6 +135,77 @@ class Planner(unittest.TestCase):
             data["search"] = None
             path.write_text(json.dumps(data))
             self.assertNotIn("Traceback", cli("verify", job, path).stderr)
+
+class Revision(unittest.TestCase):
+    def test_archived_v1_certificate_replays(self):
+        data = load_json((ROOT/"examples/window-frame.json").read_text())
+        cert = load_json((ROOT/"evidence/v1/frame-plan.json").read_text())
+        self.assertEqual(verify(read_job(data), cert), "optimal")
+
+    def test_equivalent_boards_can_have_different_trim_origins(self):
+        data = job_data([105,105,100], [(48,2)], 3)
+        data["stock"][0]["left_trim"] = 5
+        data["stock"][1]["right_trim"] = 5
+        job, cert = solution(data)
+        self.assertEqual((cert["totals"]["drawn"], cert["totals"]["boards"]), oracle(job))
+        self.assertEqual(len(set(b["id"] for b in cert["boards"])), 2)
+        for b in cert["boards"]:
+            self.assertEqual(b["cuts"][0]["start"], b["left_trim"])
+
+    def test_archived_v2_certificate_replays(self):
+        job = read_job(load_json((ROOT/"examples/window-frame.json").read_text()))
+        cert = load_json((ROOT/"evidence/v2/frame-plan.json").read_text())
+        self.assertEqual(verify(job, cert), "optimal")
+
+    def test_homogeneous_slots_upper_bound_for_mixed_parts(self):
+        # Removing other sizes can only free space for a full final pass.
+        for usable, kerf in itertools.product(range(1, 15), range(4)):
+            board = Board("A", usable, 0, 0)
+            for count in range(1, 5):
+                for sizes in itertools.combinations_with_replacement(range(1, 6), count):
+                    gap = usable - sum(sizes) - (count - 1)*kerf
+                    if gap == 0 or gap >= kerf:
+                        for size in set(sizes):
+                            self.assertLessEqual(sizes.count(size), homogeneous_capacity(board, size, kerf))
+
+    def test_cover_bound_preserves_exact_mixed_fill(self):
+        # A 48 and a 49 fit although two 48s cannot leave a full last kerf.
+        data = job_data([100], [(48,1),(49,1)], 3)
+        job, cert = solution(data)
+        self.assertEqual(cert["search"]["status"], "optimal")
+        self.assertEqual(oracle(job), (100,1))
+
+    def test_capacity_bound_on_review_cases(self):
+        from studies.benchmarks import cases
+        for name, expected in (("equal-stock", (1000,10)), ("near-end-shortage", None),
+                               ("equal-usable-different-raw", (1008,10))):
+            job, cert = solution(cases()[name])
+            self.assertEqual(cert["search"]["work"], 1)
+            self.assertEqual(cert["search"]["status"], "optimal" if expected else "infeasible")
+            if expected:
+                self.assertEqual((cert["totals"]["drawn"], cert["totals"]["boards"]), expected)
+
+    def test_tiny_mixed_inventories_against_oracle(self):
+        rng = random.Random(39127)
+        for trial in range(400):
+            kerf = rng.randrange(4)
+            choices = []
+            for _ in range(rng.randint(1,3)):
+                usable = rng.randint(2,13)
+                left = rng.choice((0,kerf,kerf+1))
+                right = rng.choice((0,kerf,kerf+1))
+                choices.append((usable + left + right,left,right))
+            boards = rng.choices(choices,k=rng.randint(1,4))
+            data = job_data([b[0] for b in boards],
+                            [(rng.randint(1,7), rng.randint(1,2)) for _ in range(rng.randint(1,3))], kerf)
+            for row, (_,left,right) in zip(data["stock"],boards):
+                row.update(left_trim=left,right_trim=right)
+            job, cert = solution(data)
+            want = oracle(job)
+            totals = cert["totals"]
+            self.assertEqual(None if totals is None else (totals["drawn"], totals["boards"]), want,
+                             msg=f"seed 39127 trial {trial}: {data}")
+            self.assertEqual(cert["search"]["status"], "optimal" if want else "infeasible")
 
 
 if __name__ == "__main__":

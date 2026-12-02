@@ -126,7 +126,44 @@ class BudgetReached(Exception):
 MAX_BUDGET = 2_000_000
 
 
-def search(job, limit):
+def homogeneous_capacity(board, length, kerf):
+    """Maximum copies of this exact length on this board under the end rule."""
+    copies = (board.usable + kerf) // (length + kerf)
+    if copies:
+        between = copies * length + (copies - 1) * kerf
+        if 0 < board.usable - between < kerf:
+            copies -= 1
+    return copies
+
+
+def coverage_tables(job):
+    """Suffix 0/1 knapsack relaxation, one exact length class at a time.
+
+    Table[s][i][q] is the cheapest objective for enough homogeneous slots of
+    length s to cover q pieces using boards i onward. None means impossible.
+    """
+    demands = {}
+    for _, length, count in job.parts:
+        demands[length] = demands.get(length, 0) + count
+    tables = {}
+    for length, count in demands.items():
+        rows = [[(0, 0)] + [None] * count]
+        for board in reversed(job.boards):
+            previous = rows[-1]
+            slots = homogeneous_capacity(board, length, job.kerf)
+            row = previous.copy()
+            for need in range(1, count + 1):
+                rest = previous[max(0, need - slots)]
+                if slots and rest is not None:
+                    candidate = (board.length + rest[0], 1 + rest[1])
+                    if row[need] is None or candidate < row[need]:
+                        row[need] = candidate
+            rows.append(row)
+        tables[length] = rows[::-1]
+    return tables
+
+
+def search(job, limit, version=3):
     integer(limit, 0, MAX_BUDGET, "budget")
     best = greedy(job)
     def score(plan):
@@ -140,6 +177,9 @@ def search(job, limit):
     for i in reversed(range(len(job.boards))):
         capacity[i] = capacity[i+1] + job.boards[i].usable
     chosen = []
+    tables = coverage_tables(job) if version >= 3 and limit and wanted else {}
+    # Label identity stays in the certificate; equal sizes share a capacity bound.
+    size_groups = {size: [p for p, n in enumerate(sizes) if n == size] for size in tables}
 
     def charge():
         nonlocal explored
@@ -157,7 +197,16 @@ def search(job, limit):
             return
         if index == len(job.boards) or missing > capacity[index]:
             return
-        if bound is not None and (used + missing, len(chosen) + 1) >= bound:
+        lower = (missing, 1)
+        for size, labels in size_groups.items():
+            quantity = sum(wanted[p] for p in labels)
+            cover = tables[size][index][quantity]
+            if cover is None:
+                return
+            # All size classes can share boards. Taking their maximum is safe;
+            # adding their independent minima would count shared boards twice.
+            lower = max(lower, cover)
+        if bound is not None and (used + lower[0], len(chosen) + lower[1]) >= bound:
             return
         board = job.boards[index]
         row = []
@@ -182,7 +231,16 @@ def search(job, limit):
 
         if bound is None or used + board.length <= bound[0]:
             patterns(0, board.usable, 0)
-        visit(index + 1, missing, used)
+        # If this one stays on the rack, any plan using an equivalent later stick
+        # can be relabeled to use this one instead. Keep the used IDs as a prefix.
+        next_index = index + 1
+        if version >= 2:
+            while next_index < len(job.boards):
+                other = job.boards[next_index]
+                if (other.length, other.usable) != (board.length, board.usable):
+                    break
+                next_index += 1
+        visit(next_index, missing, used)
 
     # Empty demand is solved by the zero-board construction, independently of budget.
     done = True

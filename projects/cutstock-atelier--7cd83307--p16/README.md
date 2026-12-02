@@ -30,7 +30,7 @@ The explicit end rule matters. Two 50 mm pieces on a 103 mm board at 3 mm kerf u
 
 The objective is to minimize **raw length drawn from the rack**, then the **number of boards drawn**. A named stick contributes its entire raw length once, even if it goes back with a long remnant. Yield is finished length divided by drawn length. Shops that value large reusable tails differently may prefer a different objective.
 
-The search starts with a best-fit descending placement. It enumerates part-count patterns for each finite board and also explores leaving it untouched. Parts are enumerated in a fixed order because each pattern's feasibility depends only on its total lengths and count. A branch ends if remaining capacity cannot cover demand, or if even perfect packing cannot improve the incumbent. A work unit is one board-state or pattern-prefix visit. `--budget` accepts 0–2,000,000, default 100,000. The greedy pass precedes this budget.
+The search starts with a best-fit descending placement. It enumerates part-count patterns for each finite board and also explores leaving it untouched. Parts are enumerated in a fixed order because each pattern's feasibility depends only on its total lengths and count. A branch ends if remaining capacity cannot cover demand, or if even perfect packing cannot improve the incumbent. A work unit is one board-state or pattern-prefix visit. `--budget` accepts 0–2,000,000, default 100,000. The greedy pass and finite per-size capacity tables precede this budget. The solver uses only a prefix of equivalent boards and bounds each remaining size against the actual stock still available. The [seven-order comparison](docs/search-study.md) shows the costs and proof outcomes.
 
 | Status | Meaning |
 |---|---|
@@ -41,6 +41,6 @@ The search starts with a best-fit descending placement. It enumerates part-count
 
 The planner writes a JSON result and exits 0 for each of these four outcomes. Input and verification errors exit 2. Inspect `search.status` for planning decisions. Use `--budget 0` on the two end examples to see `feasible` and `unknown`. With sufficient budget the sliver case is `infeasible`.
 
-The verifier binds the result to the input fingerprint, replays each piece against the original board and requested label, validates every quantity and reconciles material to the last tick. It also reproduces the deterministic search and checks its recorded work, status and objective. Verification cost can approach solving cost. Supply `--replay-limit N` to decline certificates claiming an excessive work allowance. The JSON certificate identifies the search implementation through format version 1; keep the matching source revision for future audits.
+The verifier binds the result to the input fingerprint, replays each piece against the original board and requested label, validates every quantity and reconciles material to the last tick. It also reproduces the deterministic search and checks its recorded work, status and objective. Verification cost can approach solving cost. Supply `--replay-limit N` to decline certificates claiming an excessive work allowance. Certificate format 3 identifies the current search. This release also replays formats 1 and 2 with their original search rules.
 
 [Workflow evidence and references](docs/references.md) · [Iterations, checks and remaining limitations](docs/history.md)

@@ -2,13 +2,28 @@
   "id": "20261201-7cd83307-P16",
   "title": "Stock Ledger",
   "category": "C",
-  "status": "v1-ready-for-review",
-  "version": "1.0.0",
+  "status": "v3-awaiting-independent-retest",
+  "version": "3.0.0",
   "summary": "Plan and audit finished-part quantities against a finite rack of measured linear stock.",
   "mechanism": "Inventory-bounded pattern enumeration, branch-and-bound objective, explicit end separation, deterministic proof replay and per-board material reconciliation.",
   "entrypoint": "python ledger.py plan examples/window-frame.json",
-  "evidence": ["evidence/v0-end-probe.json", "evidence/frame-plan.json", "evidence/frame-sheet.txt", "evidence/v1-tests.txt", "evidence/v1.sha256"],
-  "review": [],
+  "evidence": [
+    "evidence/v0-end-probe.json",
+    "evidence/frame-plan.json",
+    "evidence/frame-sheet.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "evidence/v2.sha256",
+    "evidence/v1/work.json",
+    "evidence/v2/work.json",
+    "evidence/v3/work.json",
+    "evidence/v3/tests.txt",
+    "evidence/v3.sha256",
+    "docs/search-study.md"
+  ],
+  "review": [
+    "reviews/p07-v1.md"
+  ],
   "references": "docs/references.md",
   "history": "docs/history.md"
 }

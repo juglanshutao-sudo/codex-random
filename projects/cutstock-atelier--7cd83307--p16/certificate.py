@@ -2,7 +2,8 @@
 from collections import Counter
 from stock import MAX_BUDGET, canonical, fields, integer, search
 
-FORMAT = "stock-ledger/1"
+FORMAT = "stock-ledger/3"
+SEARCH_VERSIONS = {"stock-ledger/1": 1, "stock-ledger/2": 2, FORMAT: 3}
 
 
 def totals(boards, job):
@@ -47,8 +48,10 @@ def verify(job, cert, replay=True, replay_limit=MAX_BUDGET):
     def require(condition, message):
         if not condition:
             raise ValueError(message)
-    require((cert["format"], cert["job_sha256"], cert["unit"]) == (FORMAT, job.digest, job.unit),
-            "certificate format, job fingerprint or unit disagrees")
+    require(type(cert["format"]) is str and cert["format"] in SEARCH_VERSIONS,
+            "unknown stock-ledger certificate format")
+    require((cert["job_sha256"], cert["unit"]) == (job.digest, job.unit),
+            "certificate job fingerprint or unit disagrees")
     report = cert["search"]
     fields(report, "status budget work complete", "search")
     limit = integer(report["budget"], 0, MAX_BUDGET, "search budget")
@@ -98,7 +101,7 @@ def verify(job, cert, replay=True, replay_limit=MAX_BUDGET):
                 "material does not balance")
     if replay:
         require(limit <= replay_limit, "declared search budget exceeds verifier replay limit")
-        plan, actual = search(job, limit)
+        plan, actual = search(job, limit, version=SEARCH_VERSIONS[cert["format"]])
         require(canonical(actual) == canonical(report), "replayed search disagrees with proof status or work")
         if has_plan:
             cost = (sum(job.boards[i].length for i, _ in plan), len(plan))
