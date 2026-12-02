@@ -130,6 +130,9 @@ def measure(path):
         direction = step or meta["STOP"] - meta["STRT"]
         previous = first = None
         count = 0
+        grid_indices = set()
+        span = (meta["STOP"] - meta["STRT"]) / step if step else None
+        on_grid = span is not None and span >= 0 and span == span.to_integral_value()
 
         def close(column):
             run = open_runs.pop(column, None)
@@ -148,6 +151,10 @@ def measure(path):
             count += 1
             if sample.depth == meta["NULL"]:
                 raise LogError(f"line {sample.lines[0]}: NULL index cannot locate a sample")
+            if on_grid:
+                pos = (sample.depth - meta["STRT"]) / step
+                if 0 <= pos <= span and pos == pos.to_integral_value():
+                    grid_indices.add(int(pos))
             if first is None:
                 first = sample
                 if sample.depth != meta["STRT"]:
@@ -182,7 +189,21 @@ def measure(path):
         for col in list(open_runs):
             close(col)
         intervals.sort(key=lambda r: (r["column"], r["first_record_line"]))
-        return dict(source=path.name, sha256=digest.hexdigest(), wrapped=wrapped,
+        coverage = {"available": on_grid, "absent_ranges": []}
+        if on_grid:
+            last_index = int(span)
+            start = 0
+            for seen_index in [*sorted(grid_indices), last_index + 1]:
+                if seen_index > start:
+                    coverage["absent_ranges"].append({
+                        "start_depth": text_decimal(meta["STRT"] + start * step),
+                        "end_depth": text_decimal(meta["STRT"] + (seen_index - 1) * step),
+                        "samples": seen_index - start,
+                    })
+                start = seen_index + 1
+            coverage.update(expected=last_index + 1, observed=len(grid_indices),
+                            absent=last_index + 1 - len(grid_indices))
+        return dict(grid_coverage=coverage, source=path.name, sha256=digest.hexdigest(), wrapped=wrapped,
                     declared={k: text_decimal(v) for k, v in meta.items()},
                     depth_unit=unit, first_depth=text_decimal(first.depth), last_depth=text_decimal(previous.depth),
                     samples=count, curves=[dict(**asdict(c), null_samples=missing[i]) for i, c in enumerate(curves)],
@@ -205,13 +226,15 @@ def export(report, output):
         (bundle / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         write_csv(bundle / "missing.csv", INTERVAL_FIELDS, report["intervals"])
         write_csv(bundle / "diagnostics.csv", ISSUE_FIELDS, report["issues"])
+        write_csv(bundle / "absent-depths.csv", ("start_depth", "end_depth", "samples"),
+                  report["grid_coverage"]["absent_ranges"])
         bundle.rename(output)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("las", type=Path)
-    p.add_argument("--out", type=Path, help="write JSON and two CSV tables into a new directory")
+    p.add_argument("--out", type=Path, help="write audit JSON and CSV tables into a new directory")
     p.add_argument("--fail-on-findings", action="store_true", help="exit 1 when any NULL reading or depth finding is present")
     p.add_argument("--json", action="store_true", help="print the complete machine-readable report")
     args = p.parse_args(argv)
@@ -230,6 +253,12 @@ def main(argv=None):
               f"declared STEP {report['declared']['STEP']}  WRAP {'YES' if report['wrapped'] else 'NO'}")
         print(f"{report['null_readings']} NULL readings in {len(report['intervals'])} runs. "
               f"{len(report['issues'])} depth findings.")
+        coverage = report["grid_coverage"]
+        if coverage["available"]:
+            print(f"Declared grid: {coverage['observed']}/{coverage['expected']} depth positions present; "
+                  f"{coverage['absent']} absent across the complete file.")
+        else:
+            print("Declared grid coverage unavailable (variable step or incompatible endpoints).")
         for row in report["issues"][:8]:
             print(f"  line {row['line']}  {row['code']}  observed {row['observed']} / declared {row['declared']} {row['depth_unit']}")
         for row in report["intervals"][:8]:

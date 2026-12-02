@@ -33,6 +33,17 @@ class Audit(unittest.TestCase):
         self.assertEqual(c2["curve_unit"], "IN")
         self.assertEqual(report["issues"][0]["skipped_steps"], 1)
 
+    def test_reordered_grid_distinguishes_local_jump_from_absent_depth(self):
+        header = EXAMPLE.read_text().split("~A")[0].replace("STOP.FT 104", "STOP.FT 101.5")
+        r = self.custom(header + "~A\n100 1 2\n101 3 4\n100.5 5 6\n101.5 7 8\n")
+        self.assertEqual([i["code"] for i in r["issues"]], ["depth_gap", "reversed_depth", "depth_gap"])
+        self.assertEqual(r["grid_coverage"], {"available": True, "expected": 4,
+                         "observed": 4, "absent": 0, "absent_ranges": []})
+        self.assertEqual(measure(EXAMPLE)["grid_coverage"]["absent_ranges"],
+                         [{"start_depth": "101.5", "end_depth": "101.5", "samples": 1}])
+        self.assertEqual(measure(UPSTREAM)["grid_coverage"]["absent_ranges"],
+                         [{"start_depth": "909.75", "end_depth": "909.5", "samples": 3}])
+
     def test_real_wrapped_file(self):
         r = measure(UPSTREAM)
         self.assertEqual((r["samples"], r["first_depth"], r["last_depth"]), (2, "910", "909.875"))
