@@ -22,5 +22,10 @@
   "run": "python almanac.py sweep --out /tmp/impact-results",
   "checks": [
     "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P02-method.md",
+    "reviews/P02-question.md",
+    "reviews/P02-repro.md"
   ]
 }

@@ -22,5 +22,8 @@
   "run": "python -m http.server 8765",
   "checks": [
     "node tests/engine.test.mjs"
+  ],
+  "review_files": [
+    "reviews/P05-independent.md"
   ]
 }

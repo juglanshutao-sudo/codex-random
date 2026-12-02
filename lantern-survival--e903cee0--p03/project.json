@@ -22,5 +22,10 @@
   "run": "python survival.py examples/tied.csv --horizon 5",
   "checks": [
     "python -B -m unittest -v"
+  ],
+  "review_files": [
+    "reviews/P03-method.md",
+    "reviews/P03-question.md",
+    "reviews/P03-repro.md"
   ]
 }

@@ -17,10 +17,16 @@
   "claim_sequence": 212,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "ef00d8a0540330fea3f0b0dc578cb7c3be72561a",
+  "final_code_commit": "8934c9bffb8bebbbf4ffd8ea6090985884b87bd1",
   "demo": "results/witnesses.svg",
   "evidence": "results/raw.csv",
   "run": "python study.py --help",
   "checks": [
     "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P04-method.md",
+    "reviews/P04-question.md",
+    "reviews/P04-repro.md"
   ]
 }

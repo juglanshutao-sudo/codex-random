@@ -25,5 +25,8 @@
   "checks": [
     "python -B -m unittest discover -s tests -v",
     "python checks/v0.py"
+  ],
+  "review_files": [
+    "reviews/P09-independent.md"
   ]
 }

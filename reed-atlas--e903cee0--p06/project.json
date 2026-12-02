@@ -23,5 +23,8 @@
   "run": "python reed_atlas.py compile examples/estuary.abc practice",
   "checks": [
     "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P06-independent.md"
   ]
 }

@@ -25,5 +25,8 @@
   "checks": [
     "python -B -m unittest discover -s tests -v",
     "python demo.py"
+  ],
+  "review_files": [
+    "reviews/P10-independent.md"
   ]
 }

@@ -6,7 +6,11 @@
 
 - [Bell Orchard](../../bell-orchard--e903cee0--p05/README.md) （独立审查中） 从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules. [体验](../../bell-orchard--e903cee0--p05/index.html) [验证](../../bell-orchard--e903cee0--p05/evidence/v1-desktop.png)
 
-## 实用软件（2）
+## 实用软件（4）
+
+- [Axis Cabinet](../../axis-cabinet--e903cee0--p08/README.md) （独立审查中） 读出可变字体的轴、命名实例与坐标。Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records. [体验](../../axis-cabinet--e903cee0--p08/examples/inspect.txt) [验证](../../axis-cabinet--e903cee0--p08/evidence/fonttools.json)
+
+- [Cue Loom](../../cue-loom--e903cee0--p07/README.md) （独立审查中） 按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics. [体验](../../cue-loom--e903cee0--p07/evidence/final-cut.srt) [验证](../../cue-loom--e903cee0--p07/evidence/ffprobe.json)
 
 - [Lumen Rake](../../lumen-rake--e903cee0--p09/README.md) （独立审查中） 从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications. [体验](../../lumen-rake--e903cee0--p09/evidence/gallery-ledger.json) [验证](../../lumen-rake--e903cee0--p09/evidence/ledalite-comparison.json)
 
@@ -15,6 +19,10 @@
 ## 创作工具（1）
 
 - [Reed Atlas](../../reed-atlas--e903cee0--p06/README.md) （独立审查中） 把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI. [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [验证](../../reed-atlas--e903cee0--p06/evidence/estuary.ogg)
+
+## AI 工作流（1）
+
+- [Cycle Cast](../../cycle-cast--e903cee0--p11/README.md) （独立审查中） 在时间留出集检验自行车需求预测。Regularized autoregressive count forecast with cyclical calendar features, recursive multi-step inference and chronological holdout against seasonal persistence. [体验](../../cycle-cast--e903cee0--p11/evidence/forecast-audit.png) [验证](../../cycle-cast--e903cee0--p11/evidence/backtest/summary.json)
 
 ## 工程与科研（3）
 
@@ -26,7 +34,7 @@
 
 ## 基础系统（1）
 
-- [Bloom Orchard](../../bloom-orchard--e903cee0--p01/README.md) （独立审查中） 位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing. [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv) [验证](../../bloom-orchard--e903cee0--p01/evidence/trials.csv)
+- [Bloom Orchard](../../bloom-orchard--e903cee0--p01/README.md) （研发及独立复验通过） 位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing. [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv) [验证](../../bloom-orchard--e903cee0--p01/evidence/trials.csv)
 
 ## 历史作品（63）
 
