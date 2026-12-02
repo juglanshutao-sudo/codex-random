@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P05",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "岩芯取样回溯簿",
+  "category": "C",
+  "core_mechanism": "以不可变孔芯段内坐标为锚，分割跨接缝区间并标出缺段、重叠和归属改变",
+  "purpose": "海洋岩芯馆员查明拼接深度表修订影响哪些既存实体样品",
+  "main_user_action": "导入两版拼接映射和样品区间，逐件核对",
+  "inputs_outputs": "两版尺度表与样品→带物理出处的迁移/复核清单",
+  "nearest_difference": "SPLAT 用当前拼接法选样；本题审计已经取走的样品在尺度修订前后的位置",
+  "owner": "/root/p05",
+  "status": "V1 已冻结，待独立审查",
+  "version": "V1",
+  "entry": "recall.py",
+  "demo": "examples/u1488/case",
+  "evidence": "evidence/demo/manifest.json",
+  "verify": "python3 -B -m unittest discover -v -s tests"
+}

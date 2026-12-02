@@ -1,0 +1,73 @@
+﻿"Table T2. Revised splice interval table, Site U1488.",,,,,,,,,,,,,,,,
+https://doi.org/10.14379/iodp.proc.363.205.2021,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+"CSF = core depth below seafloor, mbsf = meters below seafloor. MS = magnetic susceptibility, GRA = gamma ray attenuation bulk density, PWL = P-wave velocity, L* = luminosity, NGR = natural gamma radiation, XRF = X-ray fluorescence. Status column indicates how a tie point was changed: ""Shipboard - verified"" was verified using the XRF data but not changed, ""Shipboard - adjusted"" indicates small (~1 cm) changes to the interval and CSF of the original shipboard tie point to account for the rounding of the shipboard cumulative core offsets to the nearest centimeter, ""Revised"" indicates splice tie points that were revised to accommodate changes to the composite depth scale. The Comments column specifies which tie point was changed.",,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Site,Hole,Core,Core type,Top of revised splice interval,,,,Bottom of revised splice interval,,,,Splice type,Data used for tie point,Other data needed to verify tie,Status,Comment
+,,,,Section,Offset (cm),Depth (mbsf),Depth CCSF (m),Section,Offset (cm),Depth (mbsf),Depth CCSF (m),,,,,
+U1488,C,1,H,1,0,0,0,5,36,6.36,6.36,ANCHOR,MS,verified by XRF,Shipboard - verified,
+U1488,B,2,H,2,105,3.45,6.36,5,61,7.51,10.42,Tie,XRF,,Revised,C-1 to B-2 tie revised; Bottom B-2 interval and CSF adjusted by 1 cm
+U1488,C,2,H,1,76,8.06,10.42,7,41,16.03,18.39,Tie,MS,verified by XRF,Shipboard - verified,
+U1488,B,3,H,3,71,14.11,18.39,5,58,16.98,21.26,Tie,MS,verified by XRF,Shipboard - verified,
+U1488,C,3,H,1,109,17.89,21.26,7,10,25.9,29.27,Tie,XRF,,Revised,B-2 to C-3 tie revised
+U1488,B,4,H,3,124,24.14,29.27,5,77,26.67,31.8,Tie,MS,verified by XRF,Shipboard - adjusted,Top and bottom B-4 interval and CSF adjusted by 1 cm
+U1488,C,4,H,1,81,27.11,31.8,7,25,35.42,40.11,Tie,MS,verified by XRF,Shipboard - adjusted,Top and bottom C-4 interval and CSF adjusted by 1 cm
+U1488,B,5,H,4,23,34.13,40.11,5,31,35.71,41.69,Tie,MS,verified by XRF,Shipboard - verified,
+U1488,C,5,H,1,57,36.37,41.69,7,8,44.88,50.2,Tie,MS,verified by XRF,Shipboard - adjusted,Top C-5 interval and CSF adjusted by 1 cm
+U1488,B,6,H,4,91,44.31,50.2,5,135,46.25,52.14,Tie,MS,verified by XRF,Shipboard - adjusted,Top B-6 interval and CSF adjusted by 1 cm
+U1488,C,6,H,1,83,46.13,52.14,6,150,54.3,60.31,Tie,PWL,MS; verified by XRF,Shipboard - verified,
+U1488,B,7,H,4,67,53.57,60.31,6,61,56.51,63.25,Tie,MS,verified by XRF,Shipboard - verified,
+U1488,C,7,H,2,82,57.12,63.25,7,11,63.91,70.04,Tie,MS,verified by XRF,Shipboard - verified,
+U1488,B,8,H,3,83,61.67,70.04,5,144,65.28,73.65,Tie,XRF,,Revised,C-7 to B-8 tie revised; Bottom B-8 interval and CSF adjusted by 1 cm
+U1488,C,8,H,2,31,66.11,73.65,6,121,73.01,80.55,Tie,MS,verified by XRF,Shipboard - adjusted,Bottom C-8 interval and CSF adjusted by 1 cm
+U1488,B,9,H,4,42,72.32,80.55,5,144,74.84,83.07,Tie,MS,verified by XRF,Shipboard - adjusted,Top B-9 interval and CSF adjusted by 1 cm
+U1488,C,9,H,1,93,74.73,83.07,7,15,82.95,91.29,Tie,XRF,,Revised,B-9 to C-9 and C-9 to B-10 ties revised
+U1488,B,10,H,4,82,82.22,91.29,6,65,85.05,94.12,Tie,XRF,,Revised,C-9 to B-10 and B-10 to C-10 ties revised
+U1488,C,10,H,1,129,84.59,94.12,6,112,91.92,101.45,Tie,XRF,,Revised,B-10 to C-10 and C-10 to B-11 ties revised
+U1488,B,11,H,4,89,91.79,101.45,6,122,95.12,104.78,Tie,XRF,,Revised,C-10 to B-11 tie revised
+U1488,C,11,H,2,37,94.67,104.78,6,34,100.64,110.75,Tie,MS,verified by XRF,Shipboard - adjusted,Bottom C-11 interval and CSF adjusted by 1 cm
+U1488,B,12,H,4,36,100.76,110.75,6,58,103.48,113.47,Tie,MS,"GRA,PWL; verified by XRF",Shipboard - verified,
+U1488,C,12,H,1,41,102.71,113.47,6,99,110.79,121.55,Tie,XRF,,Revised,B-12 to C-12 tie revised
+U1488,B,13,H,4,140,111.3,121.55,6,30,113.2,123.45,Tie,GRA,PWL; verified by XRF,Shipboard - verified,
+U1488,C,13,H,1,64,112.44,123.45,6,11,119.41,130.42,Tie,XRF,,Revised,B-13 to C-13 tie revised
+U1488,B,14,H,4,48,119.88,130.42,6,119,123.59,134.13,Tie,XRF,,Revised,Removed A-14 from splice; New tie from B-14 to C-14
+U1488,C,14,H,1,69,121.99,134.13,6,95,129.75,141.89,Tie,XRF,,Revised,Removed A-14 from splice; New tie from B-14 to C-14
+U1488,B,15,H,4,130,130.2,141.89,6,82,132.72,144.41,Tie,GRA,GRA; verified by XRF,Shipboard - verified,
+U1488,C,15,H,1,108,131.88,144.41,6,126,139.56,152.09,Tie,GRA,PWL; verified by XRF,Shipboard - adjusted,Bottom C-15 interval and CSF adjusted by 1 cm
+U1488,B,16,H,4,108,139.48,152.09,6,12,141.52,154.13,Tie,PWL,verified by XRF,Shipboard - adjusted,Top B-16 interval and CSF adjusted by 1 cm
+U1488,C,16,H,1,76,141.06,154.13,7,9,149.39,162.46,Tie,XRF,,Revised,B-16 to C-16 tie revised
+U1488,B,17,H,4,121,149.11,162.46,7,7,152.28,165.63,Tie,PWL,verified by XRF,Shipboard - adjusted,Bottom B-17 interval and CSF adjusted by 1 cm
+U1488,A,17,H,3,60,152,165.63,4,107,153.97,167.6,Tie,PWL,verified by XRF,Shipboard - verified,
+U1488,B,18,H,1,73,153.63,167.6,7,9,161.99,175.96,Tie,XRF,,Revised,A-17 to B-18 tie revised
+U1488,A,18,H,3,116,162.06,175.96,5,27,164.17,178.07,Tie,PWL,NGR; verified by XRF,Shipboard - verified,
+U1488,B,19,H,1,104,163.44,178.07,7,9,171.49,186.12,Tie,PWL,NGR; verified by XRF,Shipboard - adjusted,Top B-19 interval and CSF adjusted by 1 cm
+U1488,A,19,H,3,104,171.44,186.12,4,135,173.25,187.93,Tie,PWL,NGR; verified by XRF,Shipboard - verified,
+U1488,B,20,H,1,50,172.4,187.93,7,29,181.19,196.72,Tie,PWL,NGR; verified by XRF,Shipboard - verified,
+U1488,A,20,H,3,146,181.36,196.72,5,38,183.28,198.64,Tie,GRA,"PWL,NGR; verified by XRF",Shipboard - verified,
+U1488,B,21,H,1,92,182.32,198.64,7,24,190.64,206.96,Tie,XRF,,Revised,A-20 to B-21 and B-21 to A-21 ties revised
+U1488,A,21,H,3,141,190.81,206.96,4,116,192.06,208.21,Tie,XRF,,Revised,B-21 to A-21 tie revised
+U1488,B,22,H,1,55,191.45,208.21,6,119,199.59,216.35,Tie,GRA,verified by XRF,Shipboard - adjusted,Top B-22 interval and CSF adjusted by 1 cm
+U1488,A,22,H,3,106,199.96,216.35,5,80,202.7,219.09,Tie,GRA,verified by XRF,Shipboard - verified,
+U1488,B,23,H,1,114,201.54,219.09,7,29,209.69,227.24,Tie,XRF,,Revised,A-22 to B-23 and B-23 to A-23 tie revised
+U1488,A,23,H,4,24,210.14,227.24,5,95,212.35,229.45,Tie,XRF,,Revised,B-23 to A-23 tie revised
+U1488,B,24,H,1,103,210.93,229.45,6,133,218.73,237.25,Tie,PWL,NGR; verified by XRF,Shipboard - verified,
+U1488,A,24,H,4,12,219.52,237.25,5,75,221.65,239.38,Tie,GRA,NGR; verified by XRF,Shipboard - verified,
+U1488,B,25,H,1,78,220.18,239.38,6,84,227.74,246.94,Tie,PWL,"NGR,GRA; verified by XRF",Shipboard - adjusted,Top B-25 interval and CSF adjusted by 1 cm
+U1488,A,25,H,3,110,228.5,246.94,5,14,230.54,248.98,Tie,PWL,"NGR,GRA; verified by XRF",Shipboard - adjusted,Top A-25 interval and CSF adjusted by 1 cm
+U1488,B,26,H,1,68,229.58,248.98,6,148,237.88,257.28,Tie,L*,GRA; verified by XRF,Shipboard - verified,
+U1488,A,26,H,4,20,238.6,257.28,6,14,241.54,260.22,Tie,XRF,,Revised,B-26 to A-26 and A-26 to B-27 ties revised
+U1488,B,27,H,2,40,240.3,260.22,5,43,244.83,264.75,Tie,XRF,,Revised,A-26 to B-27 tie revised
+U1488,A,27,H,2,38,245.28,264.75,6,89,251.79,271.26,Tie,GRA,verified by XRF,Shipboard - verified,
+U1488,B,28,H,2,83,250.23,271.26,4,115,253.55,274.58,Tie,XRF,,Revised,A-27 to B-28 tie revised
+U1488,A,28,H,1,127,254.17,274.58,5,28,259.18,279.59,Tie,GRA,"L*,PWL,NGR; verified by XRF",Shipboard - adjusted,Top and bottom A-28 interval and CSF adjusted by 1 cm
+U1488,B,29,H,1,80,258.2,279.59,5,1,263.41,284.8,Tie,GRA,"L*,PWL,NGR; verified by XRF",Shipboard - adjusted,Bottom B-29 interval and CSF adjusted by 1 cm
+U1488,A,29,H,1,143,263.83,284.8,6,82,270.7,291.67,Tie,GRA,"L*,PWL,NGR; verified by XRF",Shipboard - verified,
+U1488,B,30,H,2,115,269.55,291.67,4,97,272.37,294.49,Tie,XRF,,Revised,A-29 to B-30 tie revised; Bottom B-30 interval and CSF adjusted by 1 cm
+U1488,A,30,H,1,93,272.83,294.49,5,17,278.07,299.73,Tie,GRA,"L*,PWL; verified by XRF",Shipboard - verified,
+U1488,B,31,H,1,85,277.25,299.73,4,138,282.28,304.76,Tie,GRA,MS; verified by XRF,Revised,A-30 to B-31 and B-31 to A-31 ties revised
+U1488,A,31,H,1,111,282.51,304.76,6,128,290.18,312.43,Tie,XRF,,Revised,B-31 to A-31 tie revised
+U1488,B,32,H,3,10,289,312.43,4,137,291.77,315.2,Tie,GRA,MS; verified by XRF,Shipboard - adjusted,Bottom B-32 interval and CSF adjusted by 1 cm
+U1488,A,32,H,1,86,291.76,315.2,6,136,299.76,323.2,Tie,XRF,,Revised,"A-32 to B-33 tie revised: ambiguous tie, difficult to align even with XRF;"
+U1488,B,33,H,3,56,298.96,323.2,7,69,305.09,329.33,Tie,XRF,,Revised,"A-32 to B-33 tie revised: ambiguous tie, difficult to align even with XRF;"
+U1488,A,34,F,1,1,305.11,329.89,4,56,309.76,334.54,Append,XRF,,Revised,Appended 30 cm lower
+U1488,A,35,F,1,1,309.81,334.98,4,52,314.52,339.69,Append,XRF,,Revised,Appended 30 cm lower
