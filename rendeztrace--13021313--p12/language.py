@@ -37,3 +37,8 @@ def parse(text):
     if not processes:
         raise ValueError("expected at least one process declaration")
     return Program(tuple(processes), tuple(processes.values()))
+
+
+def terminal_certificate(digest, outcome, events, pc):
+    return {"format": "rendeztrace-witness-1", "program": digest, "outcome": outcome,
+            "events": events, "pc": list(pc)}

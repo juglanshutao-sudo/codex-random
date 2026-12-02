@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+from fork import find_fork
 from language import parse
 from replay import replay
 from search import explore, heads
@@ -29,16 +30,47 @@ def describe(program, certificate, verified=False):
         print(f"  blocked: {name} at action {index} ({operation})")
 
 
+def event_text(event):
+    return f"{event['send']} -> {event['receive']} on {event['channel']}"
+
+
+def show_fork(program, graph, as_json):
+    result = find_fork(graph)
+    fork = result["fork"]
+    if as_json:
+        print(json.dumps(result, indent=2))
+    elif fork is None:
+        print("unknown within state limit" if result["status"] == "unknown"
+              else "no rendezvous choice forces opposite outcomes")
+    else:
+        print(f"{result['search']} | counter order: {', '.join(program.names)}")
+        print(f"shared prefix ({len(fork['prefix'])} events):")
+        for step, event in enumerate(fork["prefix"], 1):
+            print(f"  {step}. {event_text(event)}")
+        print(f"choice at pc={fork['pc']}")
+        for outcome, cert in fork["branches"].items():
+            suffix = replay(program, cert)[len(fork["prefix"]):]
+            step, event, _ = suffix[0]
+            print(f"  {event_text(event)} forces {outcome} (event {step})")
+            for step, event, _ in suffix[1:]:
+                print(f"    {step}. {event_text(event)}")
+            for name, index, op in heads(program, cert["pc"]):
+                print(f"    blocked: {name} at action {index} ({op})")
+    return {"found": 0, "absent": 1, "unknown": 3}[result["status"]]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Explore finite zero-buffer channel protocols.")
     commands = parser.add_subparsers(dest="command", required=True)
     analyze = commands.add_parser("analyze", help="inspect reachable outcomes")
     analyze.add_argument("--json", action="store_true", help="emit the labeled state graph and witnesses")
+    fork = commands.add_parser("fork", help="locate the earliest choice forcing opposite terminal outcomes")
+    fork.add_argument("--json", action="store_true", help="emit shared prefix and replayable branch certificates")
     witness = commands.add_parser("witness", help="emit one shortest terminal certificate as JSON")
     check = commands.add_parser("replay", help="verify a certificate against its source")
-    for command in (analyze, witness, check):
+    for command in (analyze, witness, fork, check):
         command.add_argument("script", type=Path)
-    for command in (analyze, witness):
+    for command in (analyze, witness, fork):
         command.add_argument("--limit", type=int, default=10000, help="maximum stored states (default 10000)")
     witness.add_argument("outcome", choices=("deadlock", "complete"))
     check.add_argument("certificate", type=Path)
@@ -50,6 +82,8 @@ def main(argv=None):
             describe(program, certificate, verified=True)
             return 0
         report = explore(program, args.limit)
+        if args.command == "fork":
+            return show_fork(program, report, args.json)
         truncated = report["search"] == "truncated"
         if args.command == "witness":
             certificate = report["witnesses"][args.outcome]

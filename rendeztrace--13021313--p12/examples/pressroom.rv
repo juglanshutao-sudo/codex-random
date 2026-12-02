@@ -1,0 +1,8 @@
+# The editor must open the edition before dispatch. A clock handoff can occur
+# at any time, so a choice of runnable event need not settle the outcome.
+Editor:   !open
+Dispatch: ?open !job ?ready !job
+Worker:   ?job !ready
+Display:  ?job
+Clock:    !tick
+Recorder: ?tick

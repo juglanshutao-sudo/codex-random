@@ -1,6 +1,8 @@
 """Breadth-first exploration of the product of local process positions."""
 from collections import defaultdict, deque
 
+from language import terminal_certificate
+
 
 def transitions(program, state):
     receivers = defaultdict(list)
@@ -26,6 +28,7 @@ def transitions(program, state):
 def explore(program, limit=10000):
     if type(limit) is not int or limit < 1:
         raise ValueError("state limit must be a positive integer")
+    digest = program.digest()
     start = (0,) * len(program.names)
     finish = tuple(map(len, program.code))
     known = {start: 0}
@@ -60,9 +63,8 @@ def explore(program, limit=10000):
             while parents[cursor] is not None:
                 cursor, event = parents[cursor]
                 events.append(event)
-            terminals[status] = {"format": "rendeztrace-witness-1", "program": program.digest(),
-                                 "outcome": status, "events": events[::-1], "pc": list(state)}
-    return {"search": "truncated" if omitted else "exhaustive", "limit": limit,
+            terminals[status] = terminal_certificate(digest, status, events[::-1], state)
+    return {"program": digest, "search": "truncated" if omitted else "exhaustive", "limit": limit,
             "processes": list(program.names), "nodes": nodes, "edges": edges,
             "omitted_edges": omitted, "witnesses": terminals}
 
