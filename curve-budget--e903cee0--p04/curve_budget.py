@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -128,8 +129,17 @@ class Series:
                 # not erase an otherwise exactly representable residual.
                 left = (self.x[b] - self.x[i]) / span
                 right = (self.x[i] - self.x[a]) / span
-                residuals.append(math.fsum((left * (self.y[i] - self.y[a]),
-                                            right * (self.y[i] - self.y[b]))))
+                term_a = left * (self.y[i] - self.y[a])
+                term_b = right * (self.y[i] - self.y[b])
+                residual = math.fsum((term_a, term_b))
+                # If both terms cancel to within their rounding error, retain
+                # the exact binary64 coordinates for the determinant.
+                magnitude = max(abs(term_a), abs(term_b))
+                if magnitude and abs(residual) <= 8 * math.ulp(magnitude):
+                    xa, xi, xb = map(Fraction, (self.x[a], self.x[i], self.x[b]))
+                    ya, yi, yb = map(Fraction, (self.y[a], self.y[i], self.y[b]))
+                    residual = float(((xb-xi)*(yi-ya) + (xi-xa)*(yi-yb)) / (xb-xa))
+                residuals.append(residual)
         scale = max(map(abs, residuals), default=0.0)
         rmse = 0.0
         if scale:
