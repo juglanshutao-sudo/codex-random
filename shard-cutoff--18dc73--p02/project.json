@@ -20,8 +20,8 @@
     "research"
   ],
   "project_path": "shard-cutoff--18dc73--p02",
-  "version": "3.0",
-  "status": "V3 implemented and author-verified, independent retest pending",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
   "exploratory": true,
   "demo": "evidence/demo.json",
   "run": "python -B study.py /tmp/shardcut-study && python -B supplement.py /tmp/shardcut-supplement",
@@ -42,5 +42,12 @@
     "evidence/supplement/summary.csv",
     "evidence/v3-check.txt",
     "evidence/v3.sha256"
-  ]
+  ],
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review-sources.md",
+    "docs/review-method.md",
+    "docs/review-repro.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

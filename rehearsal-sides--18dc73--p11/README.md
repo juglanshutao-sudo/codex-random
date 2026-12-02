@@ -63,3 +63,7 @@ python3 evidence/verify_print.py reproduced-print
 ## 设计依据与进展
 
 需求、参照、选择原因和局限见[立项记录](research.md)。源码分为 `sides.py`（读取、解析、抽取和写出）与 `sheet.py`（屏幕和打印模板）。样稿为项目原创。负责人为 P11，批次 20261202-18dc73。[阶段记录](stages.md)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

@@ -58,3 +58,7 @@ python3 -B tools/strategytest.py --out /tmp/last-rim-strategy
 当前交付三章固定残局、单人执指定颜色、电脑精确应对。深搜限定于题内最多七个空格。触屏在浏览器模拟环境验证。复盘中的数值展示双方最佳应对的最终分差，已走比赛的终局可通过棋谱逐手核对。在保留离线能力的前提下，从外部导入棋谱、跨设备同步与长局人机尚未实现。
 
 [体验依据、三个参照和四种设计结构](registration.md) · [阶段变化、验证结果与差距](evidence/stages.md)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

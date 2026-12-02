@@ -47,3 +47,7 @@ python evidence/check_layout.py
 复核脚本从 SVG 回读每张纸片，比较尺寸、槽壁、槽底、闭合线与毫米位置，再以打印轮廓重做扫掠。另将一处槽恢复为实体，检查能否捕捉碰撞。已保存[实测输出](evidence/checks.txt)、[PDF 页框检验](evidence/pdf.txt)、[鱼形印版页面渲染](evidence/fish-sheet.png)和[立项参照与阶段记录](evidence/research.md)。
 
 [默认 12 mm 钟梨定位页](evidence/pear-placement.png) · [13 mm 变体定位页](evidence/pear-13mm-placement.png) · [鱼形 A01 编号与标高线局部](evidence/fish-retained-id.png) · [导出后实测距离](evidence/layout.txt)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

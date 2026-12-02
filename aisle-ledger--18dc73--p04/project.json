@@ -7,7 +7,7 @@
   "run": "python aisle.py evidence/experiment/worst-order.json",
   "demo": "evidence/detours.json",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "owner": "/root/p04",
   "claim_sequence": 917,
   "registration_commit": "f316340",
@@ -16,5 +16,13 @@
   "raw_results": "evidence/experiment/raw.jsonl",
   "reproduce": "python experiment.py reproduced",
   "test": "python -m unittest -v",
-  "review": "docs/review-method.md"
+  "review": "docs/retest.md",
+  "slot": "P04",
+  "project_path": "aisle-ledger--18dc73--p04",
+  "initial_reviews": [
+    "docs/review-sources.md",
+    "docs/review-method.md",
+    "docs/review-repro.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

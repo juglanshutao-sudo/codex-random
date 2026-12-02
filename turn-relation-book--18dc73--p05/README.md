@@ -57,3 +57,7 @@ python -B -m unittest -v
 - V2 修复自行车专用的单向时段标签导致机动车入口消失的问题。原先三岔口只剩 4 行，修复后恢复 9 行，两条关系均保留。机动车专属和一般单向条件的对照仍各为 4 行。[修正前](evidence/v1-scope-before.txt) · [修正后](evidence/v2-scope-after.txt) · [独立评审](docs/review.md)
 - V3 增加关系级别的逐方向检查以及私人小客车例外核算。在同一温哥华快照上，现在能定位两条适用的禁止掉头关系 7003929、7784241；其余两行维持 unopposed。涉及私有道路的另九条限制留有方向诊断。17 项测试均已通过。[当前完整报告](evidence/pender-granville-v3.json) · [测试](evidence/v3-tests.txt) · [修改与限制](docs/revisions.md)
 - 样本下载和脱敏投影使用 OSM API、curl 与 Python ElementTree。真实数据 © OpenStreetMap contributors，使用 ODbL 1.0。[来源、许可及快照校验](examples/SOURCES.md)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

@@ -8,7 +8,7 @@
   "title": "最后一圈",
   "category": "B",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "purpose": "为喜欢短局策略的棋手提供可复盘、可核查的原创残局。",
   "main_user_action": "选落点，预测翻转方向，走完残局，再从失误回合重试。",
   "core_mechanism": "八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。",
@@ -38,5 +38,10 @@
     "棋谱",
     "精确搜索"
   ],
-  "review": "docs/review.md"
+  "review": "docs/retest.md",
+  "project_path": "last-rim--18dc73--p09",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

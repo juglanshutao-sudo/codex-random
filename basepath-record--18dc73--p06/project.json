@@ -23,7 +23,7 @@
   "demo": "evidence/scoring-trails.csv",
   "test": "python -B verify.py",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "evidence": [
     "evidence/v0.txt",
     "evidence/v1-sha256.txt",
@@ -33,5 +33,10 @@
     "evidence/stages.md"
   ],
   "project_id": "20261202-18dc73-P06",
-  "review": "docs/review.md"
+  "review": "docs/retest.md",
+  "project_path": "basepath-record--18dc73--p06",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

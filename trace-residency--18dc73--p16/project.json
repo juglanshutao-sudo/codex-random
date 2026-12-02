@@ -14,7 +14,7 @@
   "demo": "evidence/simulator-pair-v3.txt",
   "project_path": "trace-residency--18dc73--p16",
   "version": "V3",
-  "status": "V3 implemented and regression-verified",
+  "status": "已完成 · 独立复验通过",
   "evidence": [
     "samples/turnaround.v",
     "samples/turnaround.vcd",
@@ -33,5 +33,10 @@
     "evidence/icarus-v3.csv",
     "evidence/ghdl-v3.csv",
     "evidence/simulator-pair-v3.txt"
-  ]
+  ],
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

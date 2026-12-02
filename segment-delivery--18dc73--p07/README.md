@@ -42,3 +42,7 @@ python -m unittest discover -s tests -v
 **V2** 拒绝有重复字段的 JSON，按实际交付文件名清点额外 PNG，并在成功摘要前检查 CSV 刷写结果。修复前 3 项定向测试全部失败，修正后 8 项测试通过。[复验](evidence/v2-tests.txt)
 
 **V3** 实现逐图交接摘要和可回查坐标，增加从明细核对摘要的 CLI 回归，共 9 项测试通过。[结果](evidence/v3-tests.txt)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

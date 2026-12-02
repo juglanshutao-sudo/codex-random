@@ -58,3 +58,7 @@ curl -fLO https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-
 python tools/verify_series.py 3D tubhiswt-3D.zip
 python tools/verify_series.py 4D tubhiswt-4D.zip
 ```
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

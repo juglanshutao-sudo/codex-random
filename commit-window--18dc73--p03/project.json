@@ -31,8 +31,16 @@
     "results/requests.csv.gz"
   ],
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "iterations": "ITERATIONS.md",
-  "review": "docs/review-repro.md",
-  "batch_id": "20261202-18dc73"
+  "review": "docs/retest.md",
+  "batch_id": "20261202-18dc73",
+  "slot": "P03",
+  "project_path": "commit-window--18dc73--p03",
+  "initial_reviews": [
+    "docs/review-sources.md",
+    "docs/review-method.md",
+    "docs/review-repro.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

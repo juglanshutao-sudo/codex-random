@@ -1,0 +1,253 @@
+{
+  "source_commit": "3dddacea59eec359a9f0da2efa09f333642c896e",
+  "method": "git archive of the sixteen tracked project directories, extracted into an empty temporary directory. Commands run inside each project.",
+  "python": "3.12.14",
+  "architecture": "x86_64",
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "PyMuPDF": "1.26.6",
+    "playwright": "1.62.0"
+  },
+  "records": [
+    {
+      "slot": "P01",
+      "directory": "countergap-ledger--18dc73--p01",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 10 tests in 0.242s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "directory": "shard-cutoff--18dc73--p02",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 3 tests in 0.265s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "directory": "commit-window--18dc73--p03",
+      "checks": [
+        {
+          "command": "python -B check.py",
+          "exit_code": 0,
+          "summary": "72 policies × trace × cost cells, 7934 batches, 18432 confirmations; H1: 17 witnesses, H2: 6 reversals\nAudited 72 cells, 18432 confirmations, two manual traces; all 9 regenerated artifacts byte-identical."
+        },
+        {
+          "command": "python -B check_output.py",
+          "exit_code": 0,
+          "summary": "Source preserved, complete retry identical, failed publication leaves old contents intact."
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "directory": "aisle-ledger--18dc73--p04",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 5 tests in 0.118s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "directory": "turn-relation-book--18dc73--p05",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 17 tests in 0.401s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "directory": "basepath-record--18dc73--p06",
+      "checks": [
+        {
+          "command": "python -B verify.py",
+          "exit_code": 0,
+          "summary": "plays, including every runner ID before/after, every out and all 6 runs.\ntest_cannot_pass_a_runner_who_holds (__main__.Boundaries.test_cannot_pass_a_runner_who_holds) ... ok\ntest_collision_and_error_dont_mutate_original_snapshot (__main__.Boundaries.test_collision_and_error_dont_mutate_original_snapshot) ... ok\ntest_cut_new_half_multigame_and_open_end (__main__.Boundaries.test_cut_new_half_multigame_and_open_end) ... ok\ntest_physical_source_line_after_multiline_comment (__main__.Boundaries.test_physical_source_line_after_multiline_comment) ... ok\ntest_pr_and_placed_runner_identity (__main__.Boundaries.test_pr_and_placed_runner_identity) ... ok\ntest_safe_extra_base_and_two_outs (__main__.Boundaries.test_safe_extra_base_and_two_outs) ... ok\ntest_scoring_trails_keep_pitch_runner_identity_and_source (__main__.Boundaries.test_scoring_trails_keep_pitch_runner_identity_and_source) ... ok\ntest_simultaneous_double_uses_original_runners (__main__.Boundaries.test_simultaneous_double_uses_original_runners) ... ok\ntest_third_out_and_run_together_requires_review (__main__.Boundaries.test_third_out_and_run_together_requires_review) ... ok\ntest_walk_with_gap (__main__.Boundaries.test_walk_with_gap) ... ok\ntest_all_published_play_states (__main__.OfficialGame.test_all_published_play_states) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.045s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "directory": "segment-delivery--18dc73--p07",
+      "checks": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 9 tests in 0.874s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "directory": "climate-flagbook--18dc73--p08",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 6 tests in 0.659s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "directory": "last-rim--18dc73--p09",
+      "checks": [
+        {
+          "command": "python -B tools/check.py",
+          "exit_code": 0,
+          "summary": "{\n  \"status\": \"passed\",\n  \"independentlyMatchedStates\": 1495,\n  \"opening\": [\n    \"D3\",\n    \"C4\",\n    \"F5\",\n    \"E6\"\n  ],\n  \"legalOpeningPaths\": 3,\n  \"eightRayCapture\": 8,\n  \"earlyTerminalDifferential\": 63,\n  \"invalidMove\": \"Illegal move\",\n  \"rootBranches\": [\n    4,\n    4,\n    5\n  ]\n}"
+        },
+        {
+          "command": "python -B tools/reviewtest.py --out release/review",
+          "exit_code": 0,
+          "summary": "[{\"guessed\": [2], \"initialNotice\": \"本机存档无法读取，已打开初始残局。\", \"followingFeedback\": \"上手 A1 · 实际 东、东南、南 · 翻 8 枚\", \"restored\": \"东\", \"missingExtra\": \"东南、南 / 无\", \"flipSquares\": [\"B1\", \"C1\", \"D1\", \"A2\", \"B2\", \"A3\", \"A4\", \"A5\"]}, {\"guessed\": [0, 2], \"initialNotice\": \"本机存档无法读取，已打开初始残局。\", \"followingFeedback\": \"上手 A1 · 实际 东、东南、南 · 翻 8 枚\", \"restored\": \"北、东\", \"missingExtra\": \"东南、南 / 北\", \"flipSquares\": [\"B1\", \"C1\", \"D1\", \"A2\", \"B2\", \"A3\", \"A4\", \"A5\"]}, {\"guessed\": [2, 3, 4], \"initialNotice\": \"本机存档无法读取，已打开初始残局。\", \"followingFeedback\": \"上手 A1 · 预测命中 · 翻 8 枚\", \"restored\": \"东、东南、南\", \"missingExtra\": \"无 / 无\", \"flipSquares\": [\"B1\", \"C1\", \"D1\", \"A2\", \"B2\", \"A3\", \"A4\", \"A5\"]}]"
+        },
+        {
+          "command": "python -B tools/strategytest.py --out release/strategy",
+          "exit_code": 0,
+          "summary": "Compared two full lines, replayed the mistake and retried in 5 viewports. Page errors: []"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "directory": "sliceform-theatre--18dc73--p10",
+      "checks": [
+        {
+          "command": "python -B verify.py",
+          "exit_code": 0,
+          "summary": "pear: 12 closed, in-bounds contours | 31 joints matched to four printed corners each | 35 orthogonal sweeps clear\nfish: 12 closed, in-bounds contours | 27 joints matched to four printed corners each | 27 orthogonal sweeps clear\nridge: 14 closed, in-bounds contours | 45 joints matched to four printed corners each | 45 orthogonal sweeps clear\nremoved moving slot: obstruction [('A03', 'B04', 43.2239)]\nrejected: spacing leaves too little paper between slots or exceeds 40 mm\nrejected: A needs at least 3 stations; decrease spacing or increase width\nrejected: parameters must be finite\nrejected: A01/B01: narrow edge bridge; adjust spacing\nellipse hand checks within 0.01 mm; variant: 12 parts, 35 pairs"
+        },
+        {
+          "command": "python -B evidence/check_pdf.py",
+          "exit_code": 0,
+          "summary": "fish: 3 vector PDF pages, 210.000 x 297.000 mm; each page rasterised\npear: 4 vector PDF pages, 210.000 x 297.000 mm; each page rasterised\nridge: 4 vector PDF pages, 210.000 x 297.000 mm; each page rasterised"
+        },
+        {
+          "command": "python -B evidence/check_layout.py",
+          "exit_code": 0,
+          "summary": "pear: 12 parts, 35 pairs, 4 A4 pages -> /tmp/tmp4o4yut_v/pear-13mm\nfish: 3 labelled A stations, 12 mm PDF pitch; minimum ID/mark 8.351 mm, mark/cut 4.391 mm, ID/cut 3.480 mm\npear: 5 labelled A stations, 12 mm PDF pitch; minimum ID/mark 8.467 mm, mark/cut 4.330 mm, ID/cut 3.480 mm\nridge: 5 labelled A stations, 12 mm PDF pitch; minimum ID/mark 8.360 mm, mark/cut 1.500 mm, ID/cut 1.874 mm\npear-13mm: 5 labelled A stations, 13 mm PDF pitch; minimum ID/mark 9.354 mm, mark/cut 4.745 mm, ID/cut 3.895 mm\npear-13mm: 12 closed, in-bounds contours | 35 joints matched to four printed corners each | 35 orthogonal sweeps clear"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "directory": "rehearsal-sides--18dc73--p11",
+      "checks": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 10 tests in 0.182s\n\nOK"
+        },
+        {
+          "command": "python -B evidence/verify_print.py release-print",
+          "exit_code": 0,
+          "summary": "{\"long\": [{\"page\": 1, \"beats\": [\"01\", \"05\"], \"count\": 5}, {\"page\": 2, \"beats\": [\"06\", \"12\"], \"count\": 7}, {\"page\": 3, \"beats\": [\"13\", \"19\"], \"count\": 7}, {\"page\": 4, \"beats\": [\"20\", \"26\"], \"count\": 7}, {\"page\": 5, \"beats\": [\"27\", \"33\"], \"count\": 7}, {\"page\": 6, \"beats\": [\"34\", \"40\"], \"count\": 7}], \"dual\": [{\"page\": 1, \"left_count\": 4}, {\"page\": 2, \"left_count\": 6}, {\"page\": 3, \"left_count\": 8}, {\"page\": 4, \"left_count\": 10}, {\"page\": 5, \"left_count\": 10}, {\"page\": 6, \"left_count\": 2}], \"chromium\": \"156.0.8078.79\"}"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "directory": "plane-docket--18dc73--p12",
+      "checks": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 17 tests in 0.216s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "directory": "uncovered-case--18dc73--p13",
+      "checks": [
+        {
+          "command": "python -B verify.py",
+          "exit_code": 0,
+          "summary": "small differential: 4369 ordered matrices, 6 ground values, 16 patterns\nnested differential: 300 ordered matrices, 19 ground values, seed 359\nwide type: 2^72 possible values, catch-all proved exhaustive in 77 work units\nCLI: trace capped, missing witness replayed, cycle rejected, budget undecided, wildcard replay rejected"
+        },
+        {
+          "command": "python -B verify_review.py",
+          "exit_code": 0,
+          "summary": "52 values, 80 CLI matrices, seed 711319: {'fresh': 116, 'partial': 82, 'incomplete': 18, 'redundant': 350, 'exhaustive': 62}\n548 row explanations checked against the source terms and independent oracle"
+        },
+        {
+          "command": "python -B verify_cover.py",
+          "exit_code": 0,
+          "summary": "52-value oracle, 548 arm queries: {'reachable': 198, 'covered': 350}, largest returned core = 2 rows\n2^72 possible inputs: both covering halves required, two witnesses replayed; 730 units\nR/G/B/catchall: earlier irredundant triple retained; the later catchall alone would also suffice\njoint cover [2,3] proven at 42 units; all smaller positive budgets return undecided"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "directory": "patch-by-ear--18dc73--p14",
+      "checks": [
+        {
+          "command": "python -B verify.py",
+          "exit_code": 0,
+          "summary": "660 unique preset triples with disjoint train/calibration/test membership.\nAll three held-out MAEs improve on the training median; coverage exceeds 90%.\nPCM target → saved controls → byte-identical reconstruction; edit changes samples. Cold match 97.8 ms.\nFive counterexample files abstain with reasons and no usable preset.\nMalformed input and output collision rejected. A/B WAV is 1.8 seconds.\nPASS"
+        },
+        {
+          "command": "python -B noise_study.py",
+          "exit_code": 0,
+          "csv_rows": 288,
+          "sha256": "f48bdffd68f7064385cea8567ebcd78c62f6fad5e9ab015727cdd728c17dd43d",
+          "archived_csv_matches": true
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "directory": "litho-lamp--18dc73--p15",
+      "checks": [
+        {
+          "command": "python -B tools/test_cli.py",
+          "exit_code": 0,
+          "summary": "test_16bit_p5_and_references (__main__.CliTests.test_16bit_p5_and_references) ... ok\ntest_bad_inputs (__main__.CliTests.test_bad_inputs) ... ok\ntest_binary_whitespace_is_a_pixel (__main__.CliTests.test_binary_whitespace_is_a_pixel) ... ok\ntest_flat_and_increasing_profiles_fail_atomically (__main__.CliTests.test_flat_and_increasing_profiles_fail_atomically) ... ok\ntest_layer_rounding_and_clipped_dark (__main__.CliTests.test_layer_rounding_and_clipped_dark) ... ok\ntest_meter_normalization (__main__.CliTests.test_meter_normalization) ... ok\ntest_plateau_exact_and_adjacent (__main__.CliTests.test_plateau_exact_and_adjacent) ... ok\ntest_registered_clip_map (__main__.CliTests.test_registered_clip_map) ... ok\ntest_retry_preserves_plate (__main__.CliTests.test_retry_preserves_plate) ... ok\ntest_three_step_geometry_and_clips (__main__.CliTests.test_three_step_geometry_and_clips) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.764s\n\nOK"
+        },
+        {
+          "command": "python -B tools/check_clipping.py",
+          "exit_code": 0,
+          "summary": "clipped_dark: 1977 identical coordinates and report count\nin_range: 11416 identical coordinates and report count\nclipped_bright: 1202 identical coordinates and report count\npredicted grey 79: 78 in-range targets at the same endpoint grey\npredicted grey 230: 32 in-range targets at the same endpoint grey"
+        },
+        {
+          "command": "python -B evidence/endpoint-probe.py",
+          "exit_code": 0,
+          "summary": "review       step=0   range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]\nreview       step=0.1 range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]\nreview       step=0.2 range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]\nnear-outside step=0   range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]\nnear-outside step=0.1 range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]\nnear-outside step=0.2 range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]\noff-grid     step=0.5 range=[0.4, 0.65] counts=[1, 1, 2] expected=[1, 1, 2]"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "directory": "trace-residency--18dc73--p16",
+      "checks": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "exit_code": 0,
+          "summary": "----------------------------------------------------------------------\nRan 9 tests in 0.209s\n\nOK"
+        },
+        {
+          "command": "python -B tools/compare_simulators.py",
+          "exit_code": 0,
+          "summary": "Icarus 1ns/tick and GHDL 1fs/tick: 55 physical windows; 220 bit windows; 1100 state durations agree with both HDL schedules."
+        }
+      ]
+    }
+  ]
+}

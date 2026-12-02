@@ -70,3 +70,7 @@ python tools/proof_sheet.py
 [项目参照](registration.md) · [实际阶段与差距](evidence/stages.md) · [独立网格检查](evidence/mesh-inspection.json) · [CLI 测试](evidence/cli-tests.txt) · [端点与非整层回归](evidence/v2-endpoint-fix.txt) · [裁切图逐点回读](evidence/v3-map.txt) · [模型渲染](evidence/studio.png) · [从 STL 恢复的预测图](evidence/stl-readback.png)
 
 标定片源文件为 [OpenSCAD 脚本](examples/staircase.scad)。需要改阶数或厚度时可直接编辑其参数，再导出 STL 并使用对应的实测数据。夜鹭的[矢量原稿](examples/night-heron.svg)与[直接可用的 PGM](examples/night-heron.pgm)均已附带。
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

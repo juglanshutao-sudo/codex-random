@@ -46,3 +46,7 @@ python3 -B -m unittest -v
 在 `flagbook.py` 命令中增加 `--presumed-zero-sensitivity`，可为降水同时导出另一种覆盖口径：在 screened 基础上把标为 P 的推定零视为未观测。州立学院 1984 年 2 月有 8 个这样的日值；去除后仍观测到 127.1 mm，但仅覆盖 21/29 天，不再给完整月值。全站 1,697 个降水月中，489 个月的覆盖天数变化，478 个原本完整的月变为不完整。两种口径共享原始记录。[逐月结果](evidence/presumed-zero-study.json) · [六项测试](evidence/v3-tests.txt)
 
 V2 将评审使用的来源行复核流程实现为可重建切片的命令，拒绝不匹配的整站文件。V3 增加可选的降水敏感性口径并重跑整站；默认导出与 V1 四份文件保持字节一致。评审原版的逐行核对可在审查记录复现。[评审](docs/review.md)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

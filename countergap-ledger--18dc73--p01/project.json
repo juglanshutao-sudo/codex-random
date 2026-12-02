@@ -20,7 +20,7 @@
   "demo": "evidence/example.csv",
   "run": "python ledger.py data/anchors.csv --training data/training.csv --max-per-hour 90",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "exploratory": true,
   "evidence": [
     "evidence/01-research.md",
@@ -28,5 +28,12 @@
     "evidence/example.csv",
     "evidence/synthetic.json"
   ],
-  "review": "docs/review-sources.md"
+  "review": "docs/retest.md",
+  "project_path": "countergap-ledger--18dc73--p01",
+  "initial_reviews": [
+    "docs/review-sources.md",
+    "docs/review-method.md",
+    "docs/review-repro.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

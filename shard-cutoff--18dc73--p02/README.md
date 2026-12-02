@@ -73,3 +73,7 @@ CSV 包含表头 `shard,score,id`，每个列名必须唯一，各行宽度须�
 Elastic 的分片排序与跳过说明了已有系统为何依靠最大值；本实验给出可重播的固定页载荷和粗界反例。Fagin 等研究跨属性汇总的阈值判断；本实验每条数据只属于一个分片，不使用其解决对象属性汇总的假设。PostgreSQL 的 ORDER BY/LIMIT 说明有序访问能提前产生前 n 行，与本实验的惰性归并基线形成参照。三份参照均以文献和工程文档为依据，本次仅实测本项目代码。[Elastic](https://www.elastic.co/blog/optimizing-sort-queries-in-elasticsearch-for-faster-results) · [Fagin 等](https://arxiv.org/abs/cs/0204046) · [PostgreSQL 18](https://www.postgresql.org/docs/18/indexes-ordering.html)
 
 负责人为 P02。阶段变更、评审问题与复验记录见[阶段记录](docs/stages.md)。
+
+## 交付与复验
+
+[来源评审](docs/review-sources.md) · [方法评审](docs/review-method.md) · [复现评审](docs/review-repro.md) · [修正后的独立复验](docs/retest.md)

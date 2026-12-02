@@ -23,7 +23,7 @@
   "run": "python verify.py",
   "demo": "demo/listen-A-then-B.wav",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "evidence": [
     "evidence/metrics.json",
     "evidence/splits.csv",
@@ -33,5 +33,9 @@
     "evidence/verification.txt",
     "evidence/noise-sweep.csv"
   ],
-  "review": "docs/review.md"
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

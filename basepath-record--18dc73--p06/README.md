@@ -36,3 +36,7 @@ python -B verify.py
 运行 `python basepath.py examples/DET198404100.EVA --scoring-csv --strict`。每行是已确认得分的一步，按比赛、半局、最终得分人和得分原行组合。首分的 Bell 在原档第 52 行上一垒、第 53 行进二垒，第 54 行回本垒。代跑接续原跑者路径，加赛安置跑者以安置行开始。对已经截断的半局，只导出截断前可确认的得分。[完整得分路径](evidence/scoring-trails.csv)
 
 独立评审发现滞留于二垒的跑者可被一垒跑者超越，以及含换行的 CSV 注释会使后续原行偏移。两个问题的回归和新增得分链用例已纳入 `verify.py`。[评审](docs/review.md) · [十一项检查](evidence/tests-v3.txt)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

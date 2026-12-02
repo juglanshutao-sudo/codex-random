@@ -57,3 +57,7 @@ sh tools/regenerate-pair.sh
 前三条命令仅需 Python。最后一条用 PATH 中的 `iverilog`、`vvp`、`ghdl` 在临时目录重建两份原始波形并核对。对同一个 [1,10 ns) 窗口，两份结果的最低位均为 2 ns 低、3 ns 高、3 ns 争用、1 ns 悬空，U 为零。两种源格式分别使用 [1,10) 刻和 [1000000,10000000) 刻；源定位、时标与事件序号保留原生坐标。[Icarus 报告](evidence/icarus-v3.csv) · [GHDL 报告](evidence/ghdl-v3.csv)
 
 `--unit` 控制 summary 和 spans 的物理时长列，接受 s、ms、us、ns、ps、fs。十进制换算使用整数精确运算，非对齐端点会返回 2。例如 GHDL 的 [0.000001ns, 2fs) 时长精确为 0.000001 ns；1ns/刻的 Icarus 波形无法定位这个端点。未给 `--unit` 时仍沿用原始物理单位。测试按 HDL 驱动表核对两份波形共 55 个非空整纳秒窗口、220 个位窗口及 1100 项物理时长。大文件记录保留的内存开销与 V1 相同。[模拟器实测](evidence/simulator-pair-v3.txt) · [九项回归](evidence/test-v3.txt)
+
+## 交付与复验
+
+[初评](docs/review.md) · [修正后的独立复验](docs/retest.md)

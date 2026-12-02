@@ -22,10 +22,10 @@
   ],
   "project_path": "segment-delivery--18dc73--p07",
   "work_branch": "lab/20261202-18dc73",
-  "status": "pending independent retest",
-  "last_material_progress_at": "2026-12-01T18:44:38.833164+00:00",
-  "verified_commit": "da0ce4efa",
-  "progress_evidence": "evidence/v0.txt",
+  "status": "已完成 · 独立复验通过",
+  "last_material_progress_at": "2026-12-02T02:06:30Z",
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e",
+  "progress_evidence": "docs/retest.md",
   "version": "V3",
   "technology": [
     "Python 3.10+",
@@ -54,5 +54,9 @@
     "仅核对文件一致性"
   ],
   "demo": "evidence/broken-images.csv",
-  "review": "docs/review.md"
+  "review": "docs/retest.md",
+  "title": "掩模交件单",
+  "initial_reviews": [
+    "docs/review.md"
+  ]
 }

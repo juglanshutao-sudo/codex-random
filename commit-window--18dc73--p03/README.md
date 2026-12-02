@@ -52,3 +52,7 @@ python -B commit_window.py data/hand.csv --policy deadline --capacity 4 \
 复现评审后，追加 `python -B endpoint_study.py`。保持策略、设备成本、记录周期和到达规律，把请求数从 249 扫到 264，分别重算 72 个格点。在 255、256、257 项时，同时减少同步及 p99 的格点为 15、17、7，排序逆转为 9、6、6。只增加一项就足以改变末批填充与尾部分位数，16 种长度中仍均可找到双改善与逆序实例。[原始计数](results/endpoints.csv)
 
 自定义报告在同一文件系统中一次发布三个文件。空目标可用，三个报告字节完全相同的重复命令可重试。目标已有其他内容时，命令保留原件并退出 2。运行 `python -B check_output.py` 可重现原始输入与输出同名、失败后保护及重复发布场景。[复验输出](evidence/output-retest.txt)
+
+## 交付与复验
+
+[来源评审](docs/review-sources.md) · [方法评审](docs/review-method.md) · [复现评审](docs/review-repro.md) · [修正后的独立复验](docs/retest.md)

@@ -61,3 +61,7 @@ python taxi_study.py nyc_taxi.csv
 导入器在计算前校验完整 SHA-256、连续性与切分。提案预先选定了观测源、六周与训练/留出划分；具体噪声、遮挡步长与随机种子在实现时确定。本工具借鉴既有的按期内指标比例分摊原理，另外处理整数守恒、容量饱和与逐时可行锐界。[观测结果](evidence/taxi-holdout.json) · [IMF 时间分解](https://www.elibrary.imf.org/view/book/9781475589870/ch006.xml)
 
 **V2** 在 2f69d93 修正跨文件表读数不一致和整点解析截断，修复前出现四个失败断言，修正后九项测试通过。**V3** 将预先选择的真实数据纳入可复现 CLI 与逐次结果，补上合成研究向观测序列的验证。历史日型在峰时迁移与平坦反例上的劣势继续保留。[回归结果](evidence/tests-v2.txt)
+
+## 交付与复验
+
+[来源评审](docs/review-sources.md) · [方法评审](docs/review-method.md) · [复现评审](docs/review-repro.md) · [修正后的独立复验](docs/retest.md)

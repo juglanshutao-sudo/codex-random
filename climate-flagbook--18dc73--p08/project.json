@@ -9,7 +9,7 @@
   "path": "climate-flagbook--18dc73--p08",
   "category": "C",
   "version": "V3",
-  "status": "pending independent retest",
+  "status": "已完成 · 独立复验通过",
   "purpose": "核查气候站日值质控如何影响月降水量及月平均最高、最低气温。",
   "main_user_action": "输入单站 GHCN-Daily .dly，重开逐日、双口径月表与排除清单，按源行追溯日期。",
   "core_mechanism": "逐个解码定宽月记录中的日槽及三个旗标，以公历月为分母，对照保留全部非缺测值和剔除质量标记后的统计，分列迹量和推定零。",
@@ -32,5 +32,10 @@
     "evidence/test-run.txt",
     "evidence/v1-sha256.txt"
   ],
-  "review": "docs/review.md"
+  "review": "docs/retest.md",
+  "project_path": "climate-flagbook--18dc73--p08",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

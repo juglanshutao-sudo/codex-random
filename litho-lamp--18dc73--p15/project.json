@@ -7,7 +7,7 @@
   "run": "python src/litho.py examples/night-heron.pgm examples/illustrative.csv my-plate --width-mm 78 --z-step-mm 0.1",
   "demo": "demo/proof.jpg",
   "version": "V3",
-  "status": "ready for independent re-review",
+  "status": "已完成 · 独立复验通过",
   "owner": "/root/p15",
   "registration_commit": "f316340",
   "source_evidence": "registration.md",
@@ -17,5 +17,13 @@
   "validation": "evidence/mesh-inspection.json",
   "physical_status": "Synthetic illustration curve; no physical print or photometric measurement.",
   "clipping_map": "demo/heron/clipping.png",
-  "revision_evidence": "evidence/stages.md"
+  "revision_evidence": "evidence/stages.md",
+  "independent_retest": "docs/retest.md",
+  "slot": "P15",
+  "project_path": "litho-lamp--18dc73--p15",
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

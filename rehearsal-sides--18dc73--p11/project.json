@@ -9,10 +9,16 @@
   "demo": "demo/sides.pdf",
   "test": "python3 -m unittest discover -s tests -v",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "已完成 · 独立复验通过",
   "source_evidence": "research.md",
   "claim_sequence": 924,
   "registration_commit": "f316340",
-  "review": "docs/review.md",
-  "print_evidence": "evidence/v3/audit.json"
+  "review": "docs/retest.md",
+  "print_evidence": "evidence/v3/audit.json",
+  "slot": "P11",
+  "project_path": "rehearsal-sides--18dc73--p11",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }

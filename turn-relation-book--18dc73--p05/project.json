@@ -16,8 +16,8 @@
   ],
   "run": "python turnbook.py examples/york-stoke.osm 270186",
   "demo": "evidence/v3-relation-7784241.txt",
-  "version": "3.0.0",
-  "status": "v3_verified_by_owner",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
   "verification": "python -B -m unittest -v",
   "evidence": [
     "registration.md",
@@ -33,5 +33,10 @@
     "evidence/v3-tests.txt"
   ],
   "technology": "Python 3.10+ standard-library CLI",
-  "demand_evidence": "https://community.openstreetmap.org/t/is-it-ok-to-have-multiple-only-turn-restrictions-from-the-same-way/147356"
+  "demand_evidence": "https://community.openstreetmap.org/t/is-it-ok-to-have-multiple-only-turn-restrictions-from-the-same-way/147356",
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
 }
