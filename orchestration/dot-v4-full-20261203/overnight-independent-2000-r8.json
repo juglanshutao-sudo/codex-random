@@ -1,0 +1,64 @@
+{
+  "scope": "Original fixed roster. Independent representative results; not original-owner completion.",
+  "baseline_pins": {
+    "b_c": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+    "wick_sliceform": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+    "course_trace": "991f86260edd8eef744fc55a9da8bb21613a309f"
+  },
+  "rows": [
+    {
+      "batch": "20261201-43268cd3",
+      "project": "Wick Press P16",
+      "state": "baseline-defect-candidate-not-recovered",
+      "finding": "V8 actual app and engine reproduced reopen: import seed 1729, advance to frame 1, close/reopen loads live seed 42 instead; same input reimport resets frame 0; live game, draft and storage unchanged. Fixture has four turns, distribution total 256, no exact/one near at bucket 44. Keyboard focus was not independently tested. Audit branch only; no revised code recovered."
+    },
+    {
+      "batch": "20261201-13021313",
+      "project": "Brassbluff",
+      "state": "independent-pass-owner-not-completed",
+      "finding": "V8 actual save/reload/challenge/debrief handlers; pinned clue `Two fives.` and reveal [3,3] supersede inaccurate old review labels. Exact posterior 0.13194444444444448 to 1/36; one inspect saved, three hidden, challenge restored, second seal disabled. Mock DOM/storage, not Chromium."
+    },
+    {
+      "batch": "20261201-68f0cdf3",
+      "project": "Salt Cairn",
+      "state": "independent-pass-owner-not-completed",
+      "finding": "V8 actual handlers: FIELD-06 [2,4,6], Snow inventory 6 and checkpoint score 13 after first order; reboot restores. Pinned completed sample score 140, 8/8, 32 actions; preview preserves save until confirm, replay leaves 439-byte exact record unchanged, reboot restores. No real browser."
+    },
+    {
+      "batch": "20261201-7c41e938",
+      "project": "Course Crate P07",
+      "state": "baseline-evidence-candidate-not-recovered",
+      "finding": "Independent in-memory Python: three museum activities ready on stock package, then blocked along light/shadow→common→credit for missing fixture; remote remains external. Neutral mixed probe returned ready/blocked/external, exact missing shortest path s→u. Not the r2 fixture; revised commit unavailable."
+    },
+    {
+      "batch": "20261202-18dc73",
+      "project": "Sliceform Theatre P10",
+      "state": "baseline-evidence-candidate-not-recovered",
+      "finding": "Independent in-memory source SVG/CSV geometry for pear/fish/ridge: A01 nearest viewer, 12 mm pitch, B01 at left, calibration vector 50 mm; 12/12/14 slices and 103 slots, width 0.54 mm, gap 0.08 mm. Exact revised commit unreadable from GitHub; no B05 blind test, candidate render, or print validation."
+    },
+    {
+      "batch": "20261201-b19e74a3",
+      "project": "Bitter Rectangle",
+      "state": "independent-pass-owner-not-completed",
+      "finding": "Actual pinned V8 engine/proof and app handlers: D3 leads 5/5/3, 43 opening proof nodes, final [1]; Explore→D3→Back→close preserves board/history/save/badges. Mock DOM and synchronous solver transport, not Chromium."
+    },
+    {
+      "batch": "20261201-a91b87",
+      "project": "Cairn Courier",
+      "state": "independent-pass-owner-not-completed",
+      "finding": "Exact winning-journey engine replay: 8 actions, won turn 10 / energy 4 / rations 1 / score 379; same final delivery at turn 15 wins with 354, turn 16 is late with 300. No real browser."
+    },
+    {
+      "batch": "20261201-423832b170",
+      "project": "Island After",
+      "state": "independent-pass-owner-not-completed",
+      "finding": "Exact record 22 moves, 23 states; debrief 15/19/20, played {to:14,seal:15}, alternate {to:16,seal:14} score delta +1002 and five-turn Coral witness. Actual app handlers under DOM/canvas shims imported, previewed, closed and returned to 22/22 Tide wins; save unchanged. No real browser."
+    },
+    {
+      "batch": "20261201-7f42d6a9",
+      "project": "Trace Breaks P07",
+      "state": "baseline-defect-candidate-not-recovered",
+      "finding": "Independent in-memory Python: at 49 s/200 m either-mode Garmin P32 11 s/274.38 m and P33 8 s/207.91 m; both-mode zero. Split reopens [31,73] points with unchanged ordered attributes; all seven distinct comments/PIs preserved in synthetic XML. Baseline rounds timestamps 1e-19 seconds apart to same value, with zero candidates at zero-second threshold. Candidate unavailable."
+    }
+  ]
+}
