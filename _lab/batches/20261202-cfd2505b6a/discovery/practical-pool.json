@@ -1,0 +1,137 @@
+{
+  "batch": "20261202-cfd2505b6a",
+  "owner": "/root",
+  "research_date_utc": "2026-12-02",
+  "comparison_scope": ["claims/registry/**/*.json", "src/_lab/catalog/projects.json", "src/_lab/catalog/legacy-v3.json", "src/_lab/catalog/history-36bfbe0.json"],
+  "discarded": {"topic":"换钟法曲谱验真","collision":"20261202-8fd9f3ac07-P09 钟楼谱局已覆盖 place notation、相邻换位与重复行证明。"},
+  "items": [
+    {
+      "slot":"P05","name":"八格字仓","slug":"glyph-shift","category":"创作工具",
+      "purpose":"桌面装置作者需要在一块 16×2 字符液晶上播放会轮换的图标。手工重定义字模槽，可能同时改变别处仍在用的同一代码。",
+      "main_user_action":"将多帧字符格及 5×8 图标交给编译器，检查首个超容量画面，重放实际槽写入后核对屏幕。",
+      "core_mechanism":"将相同的位图归一化，按帧保留驻留图标，从未被新帧依赖的槽中按未来使用时间择换。重写活跃槽之前先清理旧引用；用彼此独立的 CGRAM 和 DDRAM 模拟器回放每条指令，输出逐帧实像。",
+      "inputs_outputs":"帧长、屏幕字符格、8 行整数字模 JSON → LOAD/CELL/WAIT 指令流、缓存命中计数、逐帧点阵预览及错误位置。",
+      "scope":"5×8 模式、标准空格和显式自定义图标。缓存分配的目标是减少重加载；不得承诺刷新时零闪烁。标清命令与硬件驱动映射。",
+      "acceptance":["一帧 8 个独立字模可显示，第 9 个给出帧号与全部冲突图标。","两个名称映射同一字模只占一槽；跨帧静止单元不被重定义误改。","独立指令解释器逐格还原请求帧；给出与每帧全量重载的计数比较。"],
+      "search_terms":["CGRAM","DDRAM","HD44780","字符液晶","八个自定义字模","custom glyph cache"],
+      "related":["bdf-kerntable（20261201-8e47ad13-P05）解释静态字体度量与 lig_kern 指令；本作对动画帧调度硬件自定义字模 RAM。"],
+      "sources":[
+        {"title":"Hitachi HD44780U 技术手册，第 13 页","url":"https://www.pololu.com/file/0J72/HD44780.pdf#page=13","observation":"5×8 字模模式有 8 个可改写图案，DDRAM 写入字符代码来显示 CGRAM 中的图案。","design_use":"定义硬容量与两个不同存储空间。"},
+        {"title":"Arduino LiquidCrystal API","url":"https://github.com/arduino-libraries/LiquidCrystal/blob/master/docs/api.md","observation":"createChar(num,data) 定义 0–7 槽，write 发送字符字节。","design_use":"指令输出可以直接映射为字模载入与字符变更。"},
+        {"title":"Adafruit CircuitPython CharLCD API","url":"https://docs.circuitpython.org/projects/charlcd/en/stable/api.html","observation":"create_char 接收 8 字节行图案，示例通过字符码显示已创建的字符。","design_use":"指定可序列化的行字节输入及回放规则。"}
+      ]
+    },
+    {
+      "slot":"P06","name":"逆温剖面簿","slug":"inversion-log","category":"科学数据工具",
+      "purpose":"大气科学教学者面对历史探空文件需要分辨观测支持的逆温层与缺测造成的表观升温，并核对哪层从地表开始。",
+      "main_user_action":"输入一站或多个时次 IGRA 固宽记录，选取最小升温、层厚与最大允许间隙，导出每层的观测证据。",
+      "core_mechanism":"按探空头的 NUMLEV 消费固宽分层记录，区分有压层、仅高空风层、近地面标记及缺测原因，按有效连续的高度温度差分聚合升温层，输出行号、上下界、厚度、温差及中断原因。",
+      "inputs_outputs":"IGRA v2.2 原始站点文本或 gzip ＋层筛选参数 → 分时次逆温表、数据缺口清单及高度—温度剖面。",
+      "scope":"参考门槛需可调。质量符号 A/B 表示通过不同检验层级，空白也不能一概判坏，-8888 与 -9999 要区分。不得把本项目局部增温结果标成 NOAA 官方近地逆温顶产品。",
+      "acceptance":["温度样例含地面和高空两层，中间一个不降不升点按书面规则处理；没有地面标志时不得仅凭最低观测高认定为地面。","缺温、缺高、过大高度间隔、非升序异常都分段，并保留来源行而非跨缝拼接。","两个时次独立计算，头声明条数异常返回清晰诊断；输出相同厚度、温升可手算。"],
+      "search_terms":["IGRA","radiosonde","temperature inversion","逆温","探空","位势高度"],
+      "related":["EPW Gaps（20261201-6f39c2-P08）对建筑气象的逐时水平序列检查缺测；本项目在每个探空的垂直截面识别有原始层证据的逆温段。"],
+      "sources":[
+        {"title":"NOAA NCEI Integrated Global Radiosonde Archive","url":"https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive","observation":"NOAA 说明不同站点和年代的垂直分辨率有差异，使用场景包括研究大气垂直结构。","design_use":"输出实际分层、最大层间距与分段依据。"},
+        {"title":"NOAA IGRA v2.2 Product Description Supplement §3.1.4 与 §4.3.4.8","url":"https://www.ncei.noaa.gov/pub/data/igra/igra2-product-description-supplement.pdf#page=91","observation":"原始资料区分压强层与非压强层。官方近地逆温顶指标使用最高温所在层，并对 5 km 内的取样密度设要求。","design_use":"分别处理记录类别、明确本作测量每个局部逆温，不冒充官方派生指标。"},
+        {"title":"NOAA IGRA Sounding Data Format（格式原文镜像）","url":"https://github.com/f2re/igra_to_csv/blob/master/igra2-data-format.txt","observation":"每次有一个头和 NUMLEV 条记录；层类型标识地表，GPH、TEMP、质量旗和两种缺测标记位于不同定宽字段。","design_use":"实现严格列切片，保留不同缺测原因。"}
+      ]
+    },
+    {
+      "slot":"P07","name":"钢网开口簿","slug":"paste-aperture","category":"制造文件工具",
+      "purpose":"电路板制作者在发送焊膏层后，需要知道所选钢网厚度下哪些小开口可能难以释放焊膏，且找到具体坐标。",
+      "main_user_action":"将 Gerber 焊膏层和多个候选厚度导入，定位不满足指定面积比、宽厚比或间距的开口，回看生产坐标。",
+      "core_mechanism":"解析 Gerber FS、MO、ADD、孔径选择及 D03 模态坐标，统一实际单位，按 C/R/O 形状精算开口面积、周长与宽度；按 A/(P·t) 和 w/t 在相同布图上比较多种厚度。若做桥宽，可用形状间真距离。",
+      "inputs_outputs":"正极性、无旋转且由圆形/矩形/腰圆标准孔径 flash 构成的焊膏层 ＋ 筛选参数 → 坐标问题表、厚度对照、按物理比例显示的标记图。",
+      "scope":"不支持的宏、区域、clear polarity、孔径内孔或绘线必须显式报出，不能静默把文件当作通过；筛选门槛可由用户配置。",
+      "acceptance":["同一布局的英寸与毫米编码归一化一致；省略一轴时坐标正确继承。","0.4 mm 直径圆、0.10 mm 厚时面积比为 1.0，厚度加倍时该比减半。","圆、矩形、腰圆以及不支持宏的坏例各有证据；阈值恰好相等的判定写清。"],
+      "search_terms":["Gerber","aperture","钢网","焊膏","结膏","焊盘","stencil release"],
+      "related":["Drill Register（20261202-7e32a9-P06）叠合 KiCad 的孔与槽位置；本作读取 Gerber 焊膏开口几何，计算其与物理板厚的关联。"],
+      "sources":[
+        {"title":"Ucamco Gerber Layer Format Specification","url":"https://www.ucamco.com/files/downloads/file_en/456/gerber-layer-format-specification-revision-2024-05_en.pdf#page=148","observation":"规范示例有单位、坐标格式、标准孔径和 D03 flash；焊膏图层开口与下方铜层的对象职能分开。","design_use":"以 Gerber flash 几何作为检查对象。"},
+        {"title":"Eurocircuits Solder Paste Data Preparation","url":"https://www.eurocircuits.com/technical-guidelines/assembly-manufacturing-technology/solder-paste-data-preparation/","observation":"该生产商按钢网厚度、开口宽度和开口面积决定焊膏释放，列出宽厚比与面积比约束。","design_use":"为厚度比较与问题坐标生成直接提供需求。"},
+        {"title":"Indium Corporation Powder Choice and Stencil Design Guidelines","url":"https://www.indium.com/wp-content/uploads/2025/03/Powder-Choice-and-Stencil-Design-Guidelines-APPNOTE-97742-A4-R4-1.pdf#page=2","observation":"将面积比定义为开口表面积除以孔壁面积，并记录常用 0.66 的指导值及更小比值的制程影响。","design_use":"实现可配置比值门槛；结果描述为制程筛选。"}
+      ]
+    },
+    {
+      "slot":"P08","name":"书末索引校样","slug":"index-proof","category":"出版工具",
+      "purpose":"书籍编辑需要在交付印厂前发现读者跳转到空条目、原地绕圈或没有新增页码的交叉引用，标准排序器的成功退出无法证明引用有用。",
+      "main_user_action":"把 LaTeX 运行产生的 .idx 提交校对，按页码或索引标题回看异常及产生异常的源行。",
+      "core_mechanism":"用引号转义和花括号深度解析 MakeIndex 的层级、排序键、显示词、范围与 see/seealso。把罗马页码与正文数字页分域合并成区间，为 see 构建有向图并报告盲引用及无定位页的循环，比较 seealso 目标的页集增量。",
+      "inputs_outputs":"MakeIndex .idx → 带源行号的诊断、分页域保留的校样和可机读引用关系。",
+      "scope":"明确支持的 MakeIndex 默认语法及自定义封装/宏的处理。避免调用 TeX 执行输入。",
+      "acceptance":["含 !、@、| 转义与嵌套括号的样例不得拆错；无匹配的开闭范围显示两个上下文。","交引用链 A→B→C 可抵达页码时通过；盲跳转与无出口循环给出完整路径。","罗马 iv 与正文 4 保持分离；seealso 完全没有新定位页时精准提示。"],
+      "search_terms":["makeindex","book index","blind reference","索引条目","书末索引",".idx","页码交叉引用"],
+      "related":["Script Link（20261201-heliograph-4e0021-P07）在一条 MARC 记录中按 $6 连接原书写系统字段；本作跨书末条目检查读者是否真正可到达有意义的定位页。"],
+      "sources":[
+        {"title":"MakeIndex: An Index Processor for LaTeX","url":"https://mirrors.ibiblio.org/pub/mirrors/CTAN/indexing/makeindex/doc/makeindex.pdf","observation":"标题排序字符串与印刷文字可分离，细微空格会形成视觉相同的独立索引项，读取与输出阶段错误的位置也不同。","design_use":"保存原始键、显示键和输入行号。"},
+        {"title":"American Society for Indexing, Best Practices for Indexing §6.10","url":"https://asindexing.org/wp-content/uploads/2014/04/ASI-BestPracticesIndexing2015-linked-updated-copyright-v3-02-26-16.pdf#page=25","observation":"列出盲交叉引用及两个没有定位页的词条彼此循环的实例。","design_use":"实现目标存在性与无定位出口的循环验证。"},
+        {"title":"Society of Indexers, Cross-references and Double Entries","url":"https://www.indexers.org.uk/wp-content/uploads/2020/07/Test-D-index-grades-criteria-and-errors-to-avoid-July-2025.pdf#page=4","observation":"列出的反例包括 see also 目标只给出起点已经覆盖的页码，或数个目标重复同一批页。","design_use":"以区间集差量辨认冗余 see also。"}
+      ]
+    },
+    {
+      "slot":"P09","name":"偏心管展开台","slug":"offset-gore","category":"工艺制图工具",
+      "purpose":"通风钣金放样员遇到两端平行、中心偏移的圆形大小头时，各条母线长度随圆周位置改变。手工量取真长再逐片作图易把角点累积到错误的接缝。",
+      "main_user_action":"给出上下口直径、高度、中心偏移与接缝角，打印拼接样板并用边长、周长误差验算还原的模型。",
+      "core_mechanism":"对实际非零偏心的两圈等角离散；把相邻环线及母线/对角线构成的三维三角带，沿选定接缝展开，用二圆交点按共享边的有向侧依次安放。显示有标号的两条缝边、拼接方向、上下口与毫米标尺，并给出边长保距、缝对应和分段近似误差。",
+      "inputs_outputs":"两口直径、轴向高度、非零偏心向量、段数、缝位与搭边宽 → 毫米 SVG 样板、真长 CSV、两端周长误差与缝边配对证明。",
+      "scope":"如选多面体近似，边用弦长、以双圆真周长减边长和显示缩短，增加分段改善；不要声称既对实际圆弧精确又对所有离散边保持全等。给定一边竖直的 offset=R-r 实例优先。搭边与理论合缝线须独立标注。",
+      "acceptance":["直径 300/150、高 200、偏心 75 mm 的例子，最近母线为 200，最远为 250 mm；缩放不改变形状比例。","程序从导出的二维顶点独立检查每个三角形的三条边，且首末缝边一一匹配；两条展开缝不应物理重合。","将 12 段改为 48 段，圆周弦长总误差应缩小；换缝位旋转编号，导出标尺与搭边仍可量。"],
+      "search_terms":["eccentric reducer","offset cone","frustum","锥台","圆台","异径管","三角展开","True-length","flat pattern"],
+      "related":["Taper Atelier（20261201-af1d1e5384-P11）将同心纸灯罩的各段回转圆台解析成圆环扇形、圆柱解析成矩形。本作快照至少含一个非零偏心并使用逐三角形真长保距与双缝对应证明，设计输入、算法与验收均有别。"],
+      "sources":[
+        {"title":"Ruthen Systems, Eccentric Reducer Layout by Hand","url":"https://ruthensystems.com/guides/eccentric-reducer-layout","observation":"以 300/150、偏心 75、高 200 的齐边大小头示范。讨论按顶点或两端间三角展开放样，以及弦代弧造成的周长误差。","design_use":"提供可独立手算的非零偏心基准与近似误差验收。"},
+        {"title":"Static Equipment Academy, Eccentric Cone Layout Calculator","url":"https://staticequipmentacademy.com/free-resources/eccentric-cone-calculator/","observation":"输入大小端直径、偏心、高度后生成真长和弦长表、钢板大小及按比例展开图，并可导出 CSV。","design_use":"选取制作者要拿走的可量样板及每条母线实长。"},
+        {"title":"BCcampus, Pattern Development: Sheet Metal Level 1","url":"https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/923/3/Pattern-Development-Sheet-Metal-Level-1-1628880253.html","observation":"职业教材要求从图面读取真长，将展开外边与口部周长对应，并编号等分线。","design_use":"明确标记边号及毫米校验尺，对比多面体与圆口周长。"}
+      ]
+    },
+    {
+      "slot":"P10","name":"四程货车卡","slug":"waybill-desk","category":"模型铁路运营工具",
+      "purpose":"模型铁路俱乐部每次运行结束要把实际交付的车卡翻到下一程；未能入线或留置装卸的车辆必须保持原程，否则下班车组会拿错运单。",
+      "main_user_action":"把现有车辆、每车四程运单、作业站序和支线容量录入；生成当班取送清单，按实际完成的送达回执结班，再开下一班。",
+      "core_mechanism":"维护标有业主、车号、现址与当前运单面号的持久状态；按站序先下车再分配上车，并核算股道容量、车种、列车长度与卸车时机。将发送与到站完成区分，在结班时仅对真正送达者翻一次面，持久去重回执。",
+      "inputs_outputs":"车册、四程循环运单、车站路线与各股道有效容量 JSON，加本班实际交付记录 → 分站取送车清单、拒派及原因、可续开的下班状态和车卡。",
+      "scope":"表明每车每班最多转一程的规则；使用原子状态写入或 SQLite 事务。未完成车保持可正确续行，重复结班不应再翻卡。",
+      "acceptance":["第一班产生 pickup/set-out 并检查途中任一段的列长和两端股道长度；没有容量的一车保留在起点并给出原因。","部分确认：已送达车翻至下一面，延迟车不变；断开进程重新打开时，下一班从该状态恢复。","第 4 程交付后才循环至第 1 程；重复使用同一确认事件、相同班号不会再翻。"],
+      "search_terms":["waybill","switch list","switchlist","车卡","运单","编组","铁路模型","调车","四程"],
+      "related":["night-switchyard、night-yard、north-siding、shunting-puzzle-press 的成品分别让玩家按货单排列车厢、完成三股道编组、在线长限制下编组或分享指定编组题码。本作是俱乐部跨班交接工具，核心数据为车号绑定的四面运单、完成回执与下一班持久位置，不模拟玩家逐步操纵道岔。","固定启运成本下库存调拨（20261202-bcb7c28963-P02）优化站际货量和启运费，不处理具名车辆与运单面号。"],
+      "sources":[
+        {"title":"JMRI OperationsPro, What does OperationsPro do?","url":"https://www.jmri.org/help/en/manual/JMRI_OPS_UsersGuide/Ops_Start.shtml","observation":"清单按站列出取车与放车。作业约束可含地点接收的车种、货物、股道空间和区段列车长度。","design_use":"选取真实输入、站序及容量约束，用车号输出可交班清单。"},
+        {"title":"Gateway NMRA, Designing Model Railroad Operations","url":"https://www.gatewaynmra.org/1999/designing-model-railroad-operations/","observation":"一车一卡，运单有四面任务，每次仅一面可见，含发到城镇、产业与货物；无运单时车卡还可给出空车返回地址。","design_use":"将车辆身份与当前运单面分开建模。"},
+        {"title":"Operations SIG, Operations Primer — Car Cards","url":"https://www.opsig.org/Resources/Primer_CarCards","observation":"真实操作者询问如何在第四程后循环运单、第二程空车回送及如何将抽出的运单重新投入下班使用。","design_use":"验收跨班空重转换、四程回卷及交班回执。"}
+      ]
+    },
+    {
+      "slot":"B1","name":"焙程对照簿","slug":"roast-interval","category":"工艺数据工具",
+      "purpose":"咖啡烘焙师比较复烘批次时，单点平移对不齐后段，相似温度曲线还可能掩盖某个阶段多花的时间。",
+      "main_user_action":"选择两批兼容 CSV、温度单位与投豆/转黄/一爆/下豆事件，在每个阶段比较实际时长和同阶段温差。",
+      "core_mechanism":"解析以约定列表示的事件与不等时采样，转换为物理温度后按相邻事件建立分段线性时间映射。只在两边有效交集插值，积分温差绝对值，保留原始时长、观测覆盖率及长间隙。",
+      "inputs_outputs":"两批样点 CSV、事件 CSV 与列映射 → 阶段实秒差、共同覆盖比例、分段差值 CSV、带原时轴标记的 SVG 对照图。",
+      "scope":"列输入可以定义兼容格式，不宣称支持未测试的每种 Artisan 文件。真时间和归一化阶段时间同时输出，避免过度解释传感器曲线。",
+      "acceptance":["相同形状但一阶段用时加倍：对齐后温差为零而时长差仍显现。","华氏与摄氏相同曲线规约后一致。","缺事件与长传感器空窗有明确提示；积分不跨越长空窗。"],
+      "search_terms":["烘豆","焙度","roast profile","Artisan","咖啡","烘焙曲线"],
+      "related":["EPW Gaps（20261201-6f39c2-P08）核查月度气象缺失；本作给复烘工艺人员输出按真实阶段标记对齐的批次温差。"],
+      "sources":[
+        {"title":"Artisan Documentation, Background","url":"https://docs.artisan.tools/desktop/roasting/background/","observation":"可加载背景烘焙并以投豆等事件对齐；显示背景事件可协助复烘。","design_use":"保留单事件基准并展示分阶段对齐。"},
+        {"title":"Artisan Roast Comparator","url":"https://artisan.tools/blog/2020-05-26-roast-comparator/","observation":"开发者描述在复烘比较中加入多个批次、选择曲线及更换对齐事件。","design_use":"选择对同规格豆批的同一温度通道进行离线比较。"},
+        {"title":"Cropster Roast Compare Report","url":"https://help.cropster.com/3290522","observation":"对照报告含曲线、注释与批次信息，可以关联处理事件。","design_use":"在数值表外保留原事件与时间注记，方便人工回查。"}
+      ]
+    },
+    {
+      "slot":"B2","name":"燕尾分规尺","slug":"tail-dividers","category":"工艺制图工具",
+      "purpose":"制作抽屉的木工需要在两板厚度与工具刃宽限定下选择燕尾间距，并把尾板的形状传到针板；盲目等分易产生凿刀无法清理的窄槽。",
+      "main_user_action":"录入板宽、板厚、边半榫、斜度与最小刃宽，列出可行榫数、可用分规步距并打印成对的贴样。",
+      "core_mechanism":"由交界面总宽守恒、端部半榫宽度、斜比与贯穿深度同时求每个截面最窄宽度，枚举满足限制的齿数，用同一组互补边界生成镜像针板与尾板。明确内面、外面、垃圾面与标尺。",
+      "inputs_outputs":"板料与凿宽 JSON 或命令行 → 可行分规步距表、互补两板 SVG、逐项净宽与纸面校准线。",
+      "scope":"限定直角贯穿燕尾并正确解释半榫是仅单侧斜切，可由木工独立指定宽度。",
+      "acceptance":["对每个候选榫数核对边宽总和为板宽、贯穿两面无负宽且最窄处适合指定刃宽。","示例包含无解窄板与两块板厚不同的联合校样，拒绝原因能定位窄槽。","纸样附实际长度校准线、配合编号和两面明确朝向，可重建互补几何。"],
+      "search_terms":["dovetail","燕尾榫","榫卯","分规","榫板","半榫"],
+      "related":["Taper Atelier（20261201-af1d1e5384-P11）展开回转曲面；本作在两块平板上求有限间距和互补齿形。"],
+      "sources":[
+        {"title":"Woodcraft, Demystifying Hand-Cut Dovetails","url":"https://www.woodcraft.com/blogs/cabinetry-furniture-making/demystifying-hand-cut-dovetails","observation":"从边半榫出发用分规跨步，每一步宽度相当于一尾一针，对边的多出量是针宽。","design_use":"报告分规步距，并按可量的实际边距复核。"},
+        {"title":"Fine Woodworking, Hand Dovetails","url":"https://www.finewoodworking.com/fwnpdffree/011002028.pdf#page=2","observation":"边半榫表示只有一侧带斜角，不要求等于中间榫宽的一半，并应注意尾部最窄截面。","design_use":"独立允许指定边宽，并对两端面的最窄截面施加限制。"},
+        {"title":"Woodcraft, Dovetail Anatomy 101","url":"https://www.woodcraft.com/blogs/magazine/dovetail-anatomy-101","observation":"抽屉可在边上安排半榫，手工划线可自由选择燕尾角度与外观方向；文中标有 pin socket 和 tail socket。","design_use":"双面输出应清楚标记针板、尾板及可见面。"}
+      ]
+    }
+  ]
+}

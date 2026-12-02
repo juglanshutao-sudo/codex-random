@@ -1,0 +1,314 @@
+{
+  "batch": "20261202-cfd2505b6a",
+  "scope": "创作研究。P12 转由实用方向供应燕尾榫，本表对六项机制和两项备份均提供研究，保留并发弃选轨迹。",
+  "candidates": [
+    {
+      "slot": "P11",
+      "slug": "witness-lantern",
+      "name": "错字家谱",
+      "category": "手稿推理游戏",
+      "purpose": "让读者在亲手比较证据的过程中区分共同祖传的误写与同一处独立改动。",
+      "action": "调查一份关门前的夜班记事和多个抄本，逐处比对异文、标共同创新、连亲本关系、指定跨支借抄的范围，提交案卷并查看反例。",
+      "mechanism": "给定明示的候选祖本/见证、时间先后和少数允许的传抄事件；玩家依据共同讹误与借抄段边界缩小相容谱系，允许并列解释。用各见证的一段相同错字支持假设，另一段给出推翻它的读法。",
+      "inputs_outputs": "手稿、异文位点、时间和事件假设 → 可接回原文的证据卡、谱系、借抄范围与判词。",
+      "value": "比较接近编辑日常的抄本证据，同时给推理游戏真正的反证和结案。",
+      "difficulty": "单纯用相同字形投票会把平行误写或无信息的古读当作共有创新；跨支污染会让全篇一棵树错误。",
+      "uncertainty": "同样可以解释证据的树可能多于一棵；合法模型集和隐藏真值须独立处理。",
+      "verify": "逐案枚举允许的拓扑和借抄范围，验所有候选生成的异文表；分别测无借抄、一段污染、可识别平行误写、证据不足。接纳等价叙事；至少一条错误谱系应有玩家可点的矛盾位点。",
+      "neighbors": [
+        "20261202-a9f31e-P07 Variant Folio 读取并列表示的 TEI lemma、reading、witness。此案从读法反推传播，并独立判别污染。",
+        "20261202-bcb7c28963-P16 比较已给定无根树的分裂；此案从文字与时间线造树。"
+      ],
+      "references": [
+        [
+          "Stemmaweb 的项目说明",
+          "https://stemmaweb.net/stemmaweb/about",
+          "阅读异文与谱系的表示方式。"
+        ],
+        [
+          "Andrews 与同事用 Stemmaweb 研究人工传本",
+          "https://academic.oup.com/dsh/article-abstract/31/3/523/2340337",
+          "有已知传播史的人工传本可检验推理。"
+        ],
+        [
+          "Camps 等，Open Stemmata",
+          "https://eadh2021.culintec.de/CAMPS_Jean_Baptiste__em_Open_Stemmata__em___A_Digital_Collec.html",
+          "参照学界实际收集的文本谱系及其结构变化。"
+        ]
+      ]
+    },
+    {
+      "slot": "P13",
+      "slug": "third-underwater",
+      "name": "第三部在水下",
+      "category": "电子室内乐作品",
+      "purpose": "让听众先记住两个高声部，再听见可追踪的第三条低音乐句。",
+      "action": "先听完整作品，再在三乐章中的主题段切换独立干声、乘积与合奏；乐谱标明第三声部何时出现、反转、独留。",
+      "mechanism": "编写两条连续相位的单音线 x、y，在代表性的稳定音段内做四象限乘积。两正弦的乘积含差频及和频，预先谱写低音走向后配反推的上方音程。包络、休止与声道摆位作为曲式材料。",
+      "inputs_outputs": "两条音高、力度和时值表 → 原创立体声母带、独立干声与双边带、逐段两音高/和差表及乐章索引。",
+      "value": "旋律是听觉结果，作品同时有演奏版和可听的结构拆解版。",
+      "difficulty": "两正弦须用中段稳定帧校准。高次谐波、瞬态、重复归一化、接近直流及超出 Nyquist 均会误导频谱验证。",
+      "uncertainty": "播放设备对低频的响应差，低音主题应放在常见扬声器可辨的频域；清楚区别电子乘积与人耳自生结合音。",
+      "verify": "用独立 DFT 在至少三个完整稳定窗核验 |f1-f2| 与 f1+f2；交叉验证 WAV 长度/峰值/剪切、相位与别名边界；用耳机及单声道听完整起承转合。",
+      "neighbors": [
+        "20261201-7f42d6a9-P03 Octave Rails 通过比对泛音拍频调律；这里的第三声部取自真正写入音频的乘积侧带。",
+        "20261201-891262b57f-P09 互补击拍 hocket，与此音色机制和构成方式独立。"
+      ],
+      "references": [
+        [
+          "Newton Armstrong 的 MANTRA 演出还原",
+          "https://www.staff.city.ac.uk/newton.armstrong.1/mantra/main.html",
+          "电子乐器的输入、滤波和调制音控制如何进入真实演奏。"
+        ],
+        [
+          "IRCAM 的 Mixtur 作品记录",
+          "https://resources.ircam.fr/en/work/mixtur",
+          "乐队与正弦发生器、环形调制器作为整体作品的配器参照。"
+        ],
+        [
+          "Csound FLOSS Manual，Amplitude and Ring Modulation",
+          "https://files.csound-tutorial.net/floss_manual/Release04/Cs_FM_04_ScrapBook/c-amplitude-and-ringmodulation.html",
+          "核查载波、边带、直流偏置与调制波形的区别。"
+        ]
+      ]
+    },
+    {
+      "slot": "P14",
+      "slug": "one-receipt",
+      "name": "只交一次",
+      "category": "语言与证明系统",
+      "purpose": "让交换、借用、交付等程序的作者给出可验的一次性资源使用证据。",
+      "action": "写资源声明和证明项，检查完整交接或引入双花反例，定位失败的资源名与子证明。",
+      "mechanism": "小型直觉主义线性片段，包含原子、张量、单位与线性蕴含。张量引入分割线性上下文，线性闭包消耗一次，持久声明单独列出。目标定理和显式证明项交给小内核，无须自动定理搜索。",
+      "inputs_outputs": "带有线性与持久声明的原程序/证明项 → 规范化推导树、命名资源消耗证据或带源位置的错误。",
+      "value": "清晰的资源责任可以给教学、工作流 DSL 和证明可视化共用。",
+      "difficulty": "同类型的两个物件须按绑定身份区分；分支共享、遗弃与遮蔽会制造虚假成功。",
+      "uncertainty": "张量交换导致多种合法划分；应按资源名字验证提供的证书，无须将某一种树序当唯一真解。",
+      "verify": "跨子树重复用、未用完、线性函数重复调用、单位与交换、两同类型对象、持久声明复用、篡改证书逐条复验；与流网标识计数机刻意区分。",
+      "neighbors": [
+        "20261202-8fd9f3ac07-P13 变迁可达簿重放 Petri 网并 BFS 可达标识；此处为张量、蕴含和上下文分割的组合证明。",
+        "20261201-f032a235-P13 trace-alignment 对齐工作流网与日志。"
+      ],
+      "references": [
+        [
+          "Jean-Yves Girard，Linear logic",
+          "https://doi.org/10.1016/0304-3975(87)90045-4",
+          "连接词及结构规则的理论起点。"
+        ],
+        [
+          "Cervesato、Hodas 与 Pfenning，Efficient Resource Management for Linear Logic Proof Search",
+          "https://www.cs.cmu.edu/~fp/papers/erm97.pdf",
+          "线性资源分配和检查的实现难点。"
+        ],
+        [
+          "Chris Martens，Ceptre",
+          "https://www.cs.cmu.edu/~cmartens/ceptre.pdf",
+          "观察线性逻辑如何对应交互世界中的具体状态与资源。"
+        ]
+      ]
+    },
+    {
+      "slot": "P15",
+      "slug": "one-vowel-voices",
+      "name": "五扇门的元音",
+      "category": "原创限制写作与可打印诗章",
+      "purpose": "让读者把同一公共场所的五个角色连为一件发生过的事，并能查到字母限制怎样缩窄他们的叙述。",
+      "action": "按 A/E/I/O/U 顺序听读五组原作；在印刷版或电子版按角色重读，中文编者说明给出人物关系、各段转折与书写规则。",
+      "mechanism": "五份英文正文各只能使用一个目标元音字母，辅音共享；明确 Y、缩写、标号、连字符与单词校勘方式。五个职业角色从停车员、铃手到码头伙计等共享时刻取景。让事件通过人物动作相互传递，严格区划标题和编者说明。",
+      "inputs_outputs": "五段互相作证的原创英语＋明示的正字法约束 → 完整五声部读本、中文版情节导读、逐词字母审计与原文位置。",
+      "value": "可独立欣赏的作品，同时以字母级证据展示形式约束如何改变叙事角度。",
+      "difficulty": "尤其 U 与 I 部分容易变成孤词清单或省略到不能阅读。诗行须有可懂的动作、主体、联络点和结尾，明确写作中的文字母与实际音素之别。",
+      "uncertainty": "不使用 Y 最清楚。若使用拟声词、专名或古词，须让读者能从上下文理解，避免藉专名凑句。",
+      "verify": "用第二个逐字扫描器检查正文所用字母，证明所有部分确实含目标元音并拒绝其它元音与 Y，输出行词位置；人为注入外来元音确保检测。让陌生读者在看译注前复述事件，审阅 U 声部语法与语意。",
+      "neighbors": [
+        "20261201-6f39c2-P12 字脊诗摺把供词按动态规划重组成脊并逐对禁用字母；本作从零写五个声部，每段从头至尾只许同一种元音字母。",
+        "20261202-386df166-P11 Returning Words 为占先六节回词作品，放弃原设想。"
+      ],
+      "references": [
+        [
+          "Oulipo，Monovocalisme",
+          "https://oulipo.net/contraintes/monovocalisme",
+          "明确单元音文字约束及其与禁字写作的关系。"
+        ],
+        [
+          "The Missouri Review 与 Christian Bök 的访谈",
+          "https://missourireview.com/a-conversation-with-christian-bok/",
+          "从 Eunoia 的作者理解约束怎样塑造用词和叙事选择。"
+        ],
+        [
+          "Perec 的 La Disparition 与 Les Revenentes 比较研究",
+          "https://journals.phil.muni.cz/erb/article/view/26061",
+          "观察禁用同一字母和仅用同一元音如何改变成篇作品的时间与空间感。"
+        ]
+      ]
+    },
+    {
+      "slot": "P16",
+      "slug": "ferry-soundlaws",
+      "name": "改口的渡船",
+      "category": "历史音系推理游戏",
+      "purpose": "让玩家从形式相同却演变分叉的词察觉规则顺序，以及语料不足时的不可判定性。",
+      "action": "走访虚构的两岸，把共同祖语词和两套现代词抄入词簿，排列带环境的音变卡，选择能区分假说的询词并预测封存词，逐关结案。",
+      "mechanism": "每条音变一次同步应用于当步音位序列，后续规则读取上步结果。选择会产生/消除环境的规则对；用有限候选集合枚举校核可区分和不可区分的顺序。",
+      "inputs_outputs": "原创音位词、岸别、观测表和候选规则 → 派生链、区别假说的词或等价见证、隐藏词抄本与案件结局。",
+      "value": "把有序重写的因果结构化成可反驳的听写/文字谜，训练选择信息充分的问题。",
+      "difficulty": "容易把字符串替换次序错误地当成音变，需明定多字符音素、词界、同步更新与跨规则喂给。",
+      "uncertainty": "有限训练词可能使两套顺序完全相容；揭示新词后才可淘汰，也应接纳真正等价的排列。",
+      "verify": "留出不同词根，不用同词异写作独立测试；枚举规则排列，证明每个可判关的区分词产生不同形式，加一关应当返回‘目前无法判断’。",
+      "neighbors": [
+        "20261201-b7f31-P15 phoneme-post 从拼写样本学字母音素的加权对齐；本作在已明示离散音位和环境中推断历史规则先后。"
+      ],
+      "references": [
+        [
+          "MIT 24.961，Ordered Rules",
+          "https://ocw.mit.edu/courses/24-961-introduction-to-phonology-fall-2014/f1c444fd28b681ab688292ab7b806881_MIT24_961F14_Lecture3.pdf",
+          "真实方言课例说明 feeding、counterfeeding 与规则次序。"
+        ],
+        [
+          "Mark Rosenfelder，SCA² 手册",
+          "https://www.zompist.com/scahelp.html",
+          "带环境的音变记法及中间结果的可检查性。"
+        ],
+        [
+          "Penn Linguistics 001，Language Change and Historical Reconstruction",
+          "https://babel.ling.upenn.edu/courses/Fall_2005/ling001/language_change.html",
+          "同源词、规则对应与祖语重建的教学基准。"
+        ]
+      ]
+    },
+    {
+      "slot": "备用",
+      "slug": "context-before-spade",
+      "name": "切口之下",
+      "category": "空间取证游戏",
+      "purpose": "体验挖方中空间材料一旦取走就只能靠记录追溯的决策。",
+      "action": "每回合查看剖面、标边界或揭除已暴露的回填。预算内保留可据以判定修路、开沟和回填先后的现场证据，再作现场叙事。",
+      "mechanism": "空间占格、层面可达性和逐事件侵蚀叠置产生只读/可移除边界。错误揭除会失去独有的截切面，必须决定先摄影哪一格。",
+      "inputs_outputs": "原创分期地层和动作 → 暴露图、带现场空间索引的证据、可证明或不可确定的事件先后与结局。",
+      "value": "把实地记录决策作为游戏操作。",
+      "difficulty": "真实剖面中切口和回填是不同事件，不能以深度直接代替年代。",
+      "uncertainty": "照片可能不足以唯一判案，结案要容许有理由的部分次序。",
+      "verify": "用独立构成记录反推每个暴露关系；破坏证据、侧向相邻、完全无接触等三组例子，核查输赢与结案报告。",
+      "neighbors": [
+        "20261201-60acf055-P08 Strata Witness 从外部提供的关系表检查矛盾、传递约简；本案由空间取证动作及被移除材质决定可知事实。",
+        "20261201-fe49a5ab-P10 合成沉积、侵蚀与断层剖面，本作核心是限次现场行动及结案。"
+      ],
+      "references": [
+        [
+          "Edward Harris，Principles of Archaeological Stratigraphy",
+          "https://harrismatrix.com/about-the-book/",
+          "地层学事件及关系的来源。"
+        ],
+        [
+          "Historic England Excavation Recording Manual",
+          "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018/",
+          "负界面、层位和剖面记录的基本操作。"
+        ],
+        [
+          "Di Franco 等，3D Virtual Dig",
+          "https://intarch.ac.uk/journal/issue32/4/3.html",
+          "虚拟揭除与空间取证作为操作经验。"
+        ]
+      ]
+    },
+    {
+      "slot": "备用",
+      "slug": "three-at-the-thumb",
+      "name": "拇指下的三条街",
+      "category": "可打印魔术书",
+      "purpose": "使同一部实体书从三个拇指位置翻出互相矛盾再互补的故事。",
+      "action": "装订三层错位切口的薄册，将拇指移到边沿三个刻位快速翻动，看摊主、孩子和巡夜人分别经历同一条街的雨。",
+      "mechanism": "交错排列三组重复节奏的叶片，按高度开阶梯式指槽，拇指压在不同区段会抓住不同叶组。纸页堆叠和翻动次序共同决定每次翻到哪一面。",
+      "inputs_outputs": "原创三序列、页序、纸厚及槽高 → 双面印张、切装指引、三个物理翻动序列和数字读本。",
+      "value": "读者靠同一本书的边缘做三次可重演的视角选择。",
+      "difficulty": "背印翻转、空白背面和页序错一个就会使翻出的序列串台。",
+      "uncertainty": "不同纸张厚度和手指位置影响容错，应标实体模型与数字验证的区别。",
+      "verify": "将印张双面重建为实体页序；分别模拟三种指位接触到的叶片，验证只显示对应故事并至少有一个对齐失误反例。",
+      "neighbors": [
+        "20261201-f9ea0616-P09 书口阶梯画从开扇页边的颜料产生图像；本作用指槽选择离散页片，呈现完整的页帧。",
+        "foldroom 拼版与剪折形成八页小书，不索引三种翻动序列。"
+      ],
+      "references": [
+        [
+          "The Met，Blow Book (Magic Book)",
+          "https://www.metmuseum.org/art/collection/search/350109",
+          "馆藏魔术翻书实例。"
+        ],
+        [
+          "The Met，The Transforming Book",
+          "https://www.metmuseum.org/perspectives/library-blow-book",
+          "考察翻动控制、指位和工艺如何改变面前画面。"
+        ],
+        [
+          "University of London，Ambigué Magique",
+          "https://www.london.ac.uk/news-events/news/senate-house-library-acquires-ambigue-magique-rare-magicians-blow-book-1775",
+          "1775 年有明确来源的魔术翻书，可供视觉节奏研究。"
+        ]
+      ]
+    }
+  ],
+  "discarded": [
+    {
+      "name": "过廊看海",
+      "reason": "最新占题 20261202-4e21931763-P12 末班车从书里开过同样采用多层遮挡、视锥与折距。",
+      "sources": [
+        [
+          "Science Museum Group 三孔纸窥景",
+          "https://collection.sciencemuseumgroup.org.uk/objects/co66668/a-perspective-view-of-the-thames-and-the-thames-tunnel-history-of-the-thames-tunnel"
+        ],
+        [
+          "Smithsonian 五层纸景",
+          "https://library.si.edu/donate/adopt-a-book/le-tunnel-der-tunnel-tunnel-views"
+        ],
+        [
+          "V&A，Paper peepshows",
+          "https://www.vam.ac.uk/articles/paper-peepshows"
+        ]
+      ]
+    },
+    {
+      "name": "第七个行尾",
+      "reason": "六节六行终词置换及三行收束已经登记为 20261202-386df166-P11 Returning Words。",
+      "sources": [
+        [
+          "Academy of American Poets 规则",
+          "https://poets.org/glossary/sestina"
+        ],
+        [
+          "Elizabeth Bishop，Sestina",
+          "https://www.brinkerhoffpoetry.org/poems/sestina"
+        ],
+        [
+          "Ezra Pound，Sestina: Altaforte",
+          "https://www.poetryfoundation.org/poems/53967/sestina-altaforte"
+        ]
+      ]
+    },
+    {
+      "name": "红线先落海",
+      "reason": "总负责人核到最新远端已占同一红蓝剪枝机制，P12 改派实用方向的燕尾榫。",
+      "sources": [
+        [
+          "UFG 游戏规则与例局",
+          "https://jogoseeducacao.ime.ufg.br/p/2126-hackenbush"
+        ],
+        [
+          "Demaine 与 Hearn 的游戏算法综述",
+          "https://erikdemaine.org/papers/AlgGameTheory_GONC3/paper.pdf"
+        ],
+        [
+          "CMU 档案 Combinatorial Games",
+          "https://iiif.library.cmu.edu/file/Traub_box00016_fld00009_bdl0001_doc0001/Traub_box00016_fld00009_bdl0001_doc0001.pdf"
+        ]
+      ]
+    },
+    {
+      "name": "借一口气",
+      "reason": "20261201-891262b57f-P09 已有 hocket 互补拍点作品。"
+    },
+    {
+      "name": "同一页的两盏灯",
+      "reason": "20261202-a83f6b-P11 Filter Folio 已有标定双滤镜与逐像素双图编码。"
+    }
+  ]
+}

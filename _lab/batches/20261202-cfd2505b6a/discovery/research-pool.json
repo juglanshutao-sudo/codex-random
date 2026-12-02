@@ -1,0 +1,86 @@
+{
+  "batch": "20261202-cfd2505b6a",
+  "scope": "候选研究问题；已针对全量 catalog 的摘要和协调 registry 的 purpose、action、mechanism 搜近邻。未下载项目树。",
+  "primary": [
+    {
+      "slug": "panel-odds",
+      "title": "谁的签最少",
+      "audience_action": "公民大会组织者修改名额、交叉属性配额及实际票册页数，复核每人的精确边际概率。",
+      "question": "合格委员会一律等概率时，最少得到机会的人会损失多少？有限印刷票册的整数限制如何改变损失？",
+      "mechanism": "枚举满足名额与交叉配额的委员会，把 B 张等概率票分配给合格委员会，最大化最少入选次数。用相同输入比较全体合格委员会均匀抽取、给票数四舍五入后二次修补及精确整数最优。预算范围必显式限制，数学理由为多重组合数而非志愿者总数。",
+      "controls": "同一可行集比较各个体边际、最差边际、对称分组和票册支持大小。B 个数逐级加一与倍增分别测量，切勿预设逐级单调。可选按同一票册抽样检验置信区间，主结论基于精确计数。",
+      "counterexample": "四人 A,C 属东区，B,D 属西区，每区一席。C,D 是新人，每届至多一名新人。合格对 AB、AD、CB 均匀抽取使 C 和 D 各 1/3。两张票分别写 AD、CB 则人人 1/2，恰达总席位/总人数上界。三张票取任何分配最少至多 1/3，扩一张纸反而变差。另测完全无法入选的志愿者、无可行委员会、完全对称池。",
+      "verification": "小输入枚举委员会有序票串作独立 oracle，另用组合穷举和有理数验证每张票、每个计数及所有边际之和等于席位数；不可入选与约束无解须分开。",
+      "nearby": ["projects/mass-round--cedar9ac7--p02 对一个配额向量做系统舍入，未计算跨委员会分布","seat-paradox--6e2fc8--p04 固定选区人口，追踪新增席位后的反常失席","seat-forge--55f5--p04 考察志愿表与匹配机制，参与人的偏好有意义；这里全由配额与分布决定"],
+      "references": [
+        ["Flanigan 等，Fair algorithms for selecting citizens’ assemblies","https://doi.org/10.1038/s41586-021-03788-6","个体代表机会应按委员会分布定义；其连续权重算法是问题背景，本项目的固定票数改变可行域。"],
+        ["作者实验与复现库","https://github.com/pgoelz/citizensassemblies-replication","借鉴逐个候选人审计概率、公布可运行的复现实例。"],
+        ["Sortition Foundation，Algorithm Walk Through","https://sortitionfoundation.github.io/sortition-algorithms/walkthrough/","借鉴先构建符合配额的委员会再求分布的分工；将有限票册目标与 Leximin 清晰区分。"]
+      ]
+    },
+    {
+      "slug": "spindle-nulls",
+      "title": "三探头的盲瓣",
+      "audience_action": "精密测量研究者改变三个探头夹角、工件叶瓣阶数和探头噪声，检查哪些形状会被测量系统消掉。",
+      "question": "消掉两轴主轴跳动后，哪些工件谐波同时消失？按目标频带最大化最弱传递增益能否降低留出信号重建误差？",
+      "mechanism": "合成三条径向观测 y_j(theta)=r(theta+phi_j)+x(theta)cos(phi_j)+y(theta)sin(phi_j)。取 cos、sin 两列的实左零空间权 w（归一化到单位二范数），消掉任意两轴跳动。逐阶计算 H_k=sum_j w_j exp(i k phi_j) 及幅相补偿；标识零增益和近零增益。对有界候选角度扫描，与等间隔三探头、直接单探头及选定偏置布局比较。",
+      "controls": "等角、异角，零噪声、预先列明的噪声种子及小安装偏差；选角只使用预设频带，使用独立随机相位/振幅测留出误差。保持可恢复频带误差和被拒绝的谐波数均可见。",
+      "counterexample": "0、120、240 度的等角探头能完整传递三阶与六阶，完全消去二阶；第一阶在任何布局都与平移不可区分。对同一零增益谐波构造两个观测不可区分的“形状+跳动”分解。不要以零填补盲阶当测量成功。",
+      "verification": "单谐波解析传递、人工平移抵消、噪声放大约为 1/|H|、至少一组近盲阶；小矩阵的独立最小二乘检验可识别性。DFT 峰值或投影用明确的单边幅值归一化。",
+      "nearby": ["stage-ruler--7c41--p08 做显微尺轴向标定，无角度谐波零空间","drift-null--b19e--p01 做时间差分消频率漂移，无多探头位姿与工件分解","spindle-atlas 用动画帧和镜面制造视错觉，仅名称相邻"],
+      "references": [
+        ["Study on Error Separation of Three-Probe Method","https://www.mdpi.com/2073-8994/14/5/866","由频域传递函数定义受抑制谐波。"],
+        ["Uncertainty evaluation and reduction in three-probe roundness profile measurement","https://www.sciencedirect.com/science/article/pii/S0141635920310011","用传递函数讨论测量不确定度传播，而不是给一个来自固定信号的误差分数。"],
+        ["Robust optimization of multi-probe roundness measurement probe angles","https://www.sciencedirect.com/science/article/pii/S0263224120306849","选择安装角度时将角度扰动及近零放大纳入敏感性实验。"]
+      ]
+    },
+    {
+      "slug": "leash-grid",
+      "title": "轨迹的最短牵绳",
+      "audience_action": "轨迹研究者控制顶点抽样、折返和停留次数，对比同一路径的相似度判断与瓶颈见证。",
+      "question": "点集距离会漏掉多少方向回折？保留顺序的离散 Fréchet 又会因重采样引入多大误差？",
+      "mechanism": "矩阵内用局部平方距离做 min-max 单调耦合动态规划，复原最优路径和瓶颈格。第二条判定算法在候选阈值下做可达集搜索，以前一档不可达、当前档可达证明最优。与顶点集对称 Hausdorff、同弧长同步匹配比较。角点形状与运行方向都保留。",
+      "controls": "同一组折线生成有标签的正负配对，逐次只改重复采样、非均匀加点、内部反走三个因素；统计阈值误判、峰值与路径，区分离散距离及解析已知的连续特例。",
+      "counterexample": "直线上顶点序列 0,1,2,3 与 0,2,1,3 有相同端点与点集。顶点集 Hausdorff=0，离散 Fréchet=1。0,2 与 0,1,2 描绘同向同线段，连续距离为零而离散 Fréchet=1。重复同一点应保持离散距离不变。",
+      "verification": "小于五个顶点的对枚举全部 Delannoy 耦合独立验最短瓶颈；重放步长与起终点，前一阈值的可达集不能包含终格。整数平方距离比较可完全避免相等阈值的浮点问题。",
+      "nearby": ["tempo-ribbon--68f0cdf3--p04 以 DTW 累计代价辨认两传感器的时间偏移，本项研究几何最大间距及顶点采样偏差","gesture-folio--003c--p08 训练手势类别，此项不训练分类器","press-trace--fadabdc2--p13 优化两演员同时刻最近距离，此项允许各自等候并比较最坏间距"],
+      "references": [
+        ["Eiter & Mannila，Computing Discrete Fréchet Distance","https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf","使用单调耦合、离散/连续关系和最长边误差尺度。"],
+        ["Shapely，frechet_distance","https://shapely.readthedocs.io/en/2.0.2/reference/shapely.frechet_distance.html","现成几何工具的 densify 参数提供实际的采样对照。"],
+        ["CurveSimilarities，dfd 和 dfd_idxs","https://curvesimilarities.readthedocs.io/en/latest/","可交叉核对瓶颈位置及离散距离；其 DTW 累加目标与此处的最大值目标不同。"]
+      ]
+    },
+    {
+      "slug": "dominant-ledger",
+      "title": "两种资源，一张排程表",
+      "audience_action": "集群调度研究者调节任务的 CPU/内存需求比例及整任务粒度，观察公平指标和工作量如何交换。",
+      "question": "从可分资源到整任务时，逐步选择最低主导资源份额的策略离连续理想及整数可达边界有多远？提高公平是否总能增加任务数？",
+      "mechanism": "明确为单个逻辑资源池，按最大相对 CPU/内存份额分配给当前份额最小且可容纳任务的租户。使用精确分数；枚举可行整数任务数向量，取按升序排列主导份额的词典序最优及任务总数最优，同时解饱和且各租户需求比例不变的连续 DRF 参照。记录两个资源余量、平局次序和每一步归属。",
+      "controls": "与按任务数轮流分配、按 CPU 单资源以及吞吐量预言机做配对比较。保持总容量与需求比例，把单任务切细并增加等比例任务，跨粒度比较须以原任务等价工作量归一化。单资源同构实例作负对照。",
+      "counterexample": "容量 (12,12)，A 任务 (6,1)，B 任务 (1,1)，持续有任务。主导份额均衡的 A×1、B×6 共七件，两份额皆 1/2，另有五个内存单位闲置；全给 B 可做十二件而 A 得零。另加互补需求和对称平局，分别控制公平、碎片与稳定性。",
+      "verification": "用有理数检验累计需求与容量，独立整数格枚举公平/吞吐边界；交换租户命名检测决胜顺序敏感度，排除业务上无需求和单任务从始不能容纳的混淆项。",
+      "nearby": ["projects/packet-fair--7cd83307--p01 只比较单链路字节信用","byte-turn--ece7--p03 在一个传输资源上测轮转与欠额轮转时延","freefield--3bac--p03 考察一维内存地址区段分裂合并，无多维资源或租户份额"],
+      "references": [
+        ["Ghodsi 等，Dominant Resource Fairness","https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types","给出主导份额、任务需求和共享资源模型。"],
+        ["Apache Hadoop，DominantResourceCalculator","https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-common/apidocs/org/apache/hadoop/yarn/util/resource/DominantResourceCalculator.html","实际资源比较器以最大相对资源份额比较多维请求。"],
+        ["Grandl 等，Multi-resource Packing for Cluster Schedulers","https://www.microsoft.com/en-us/research/publication/multi-resource-packing-for-cluster-schedulers/","资源留闲与公平可以分开评估；本项目只检验单池粒度，不冒称实现分布式放置。"]
+      ]
+    }
+  ],
+  "reserves": [
+    {
+      "slug":"phase-timetable","title":"环线钟面","question":"不增加单段车程，调整哪个跨周期衔接可使整张周期表变得可行？",
+      "mechanism":"PESP 整数模周期事件相位与绕圈数；固定根事件为零消去全局平移。比较线性单周期检查、逐边局部检查和全局模约束求解，报告可行绕圈或导致无解的边集。小图枚举相位提供独立 oracle，要求显式限定整数时间。",
+      "counterexample":"周期十，A→B、B→C 各固定四，C→A 固定二，有解 (0,4,8)，线性处理误报冲突；末边改三后各边均具备局部允许值，但整圈十一不能被十整除。对共享边的多环再做独立小图对照。",
+      "nearby":["timewitness--13021313--p16 处理无模差分约束；本项核心是周期展开选择与全局回路相容。","transfer-clock--c345--p07 只复核给定计划换乘余量。"],
+      "references":[["PESPlib","https://timpasslib.aalto.fi/pesplib.html","周期排班实例、解的可行性检查器。"],["Separation of cycle inequalities in periodic timetabling","https://www.sciencedirect.com/science/article/pii/S1572528619300313","周期差和周期圈约束。"],["Forward and Line-Based Cycle Bases for Periodic Timetabling","https://link.springer.com/article/10.1007/s43069-023-00229-0","活动网络与循环基的工程语义。"]]
+    },
+    {
+      "slug":"fare-hold","title":"该留几张座","question":"低价顾客先到且高价需求已知时该保留几席？需求预测的尾部分布偏离会在何处反转收益优势？",
+      "mechanism":"确定容量和保证充分的低价需求后，按高价需求离散分布的边际尾概率决定 Littlewood 保护水平；与先到先得、保护均值、逐一保护量的精确期望收益 oracle 比较。另设可观测历史标志影响后期需求的情形，分条件与边际模型分别评估。",
+      "counterexample":"容量二，低价四、高价十。确定性高价需求一和 50% 为零、50% 为二的情形均值同为一。在低价客足够时，前者最佳保护一，后者最佳保护二。保护量错误造成的收益差可直接手算。",
+      "nearby":["stockout-lens--6e2fc8--p02 研究库存删失损失，而本项优化两类抵达先后的收入决策","seat-forge--55f5--p04 的席位按个人偏好分配，与按需求尾部作库存控制机制不同。"],
+      "references":[["Littlewood，Forecasting and control of passenger bookings","https://cir.nii.ac.jp/crid/1361981470148379136","两档订座控制原始工作重刊书目。"],["Approximation of sell-out probability to estimate expected marginal value of capacity","https://www.sciencedirect.com/science/article/pii/S0360835220306124","用售罄尾概率表述边际容量价值。"],["Bertsimas & de Boer，Simulation-Based Booking Limits","https://web.mit.edu/dbertsim/OldFiles/www/papers/Revenue%20Management/Simulation-Based%20Booking%20Limits%20for%20Airline%20Revenue%20Management.pdf","保护量与需求波动、预期收益之间的实验评估。"]]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "slot": "P04",
+  "slug": "integer-dominance",
+  "title": "两种资源的一席",
+  "category": "F",
+  "purpose": "检验多资源公平调度在任务不可拆分时的损失",
+  "action": "选择容量、任务规格与到达假设，与小例枚举最优比较",
+  "mechanism": "按 dominant share 的离散调度对照整数公平前沿，分离碎片、平局与利用率",
+  "io": "资源向量→可行分配、主导份额、碎片及反例",
+  "difference": "watt-ledger 是单资源时间前缀误差，本题是共同消耗两维资源的作业"
+}
