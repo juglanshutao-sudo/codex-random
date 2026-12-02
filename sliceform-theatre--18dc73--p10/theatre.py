@@ -46,7 +46,9 @@ def export(shape, output, settings, want_pdf):
         report = dict(shape=shape,settings=settings,units='mm',fixed=[p.id for p in aa],
                       descending_order=[p.id for p in bb],slot_pairs=len(joins),paper_pages=count+1,cut_pages=count,placement_guide="placement.svg",
                       orthogonal_pairs_checked=len(aa)*len(bb),sweep='continuous vertical translation; conservative polygon envelopes',
-                      final_collisions=0,digital_only=True)
+                      final_collisions=0,digital_only=True,
+                      b_orientation={'near_end':'towards viewer on A01 side (-y)',
+                                     'printed_face':'right from viewer (+x)', 'slots':'down (-z)'})
         (target/'model.json').write_text(json.dumps(report,indent=2)+'\n')
         target.rename(output)
     return report
