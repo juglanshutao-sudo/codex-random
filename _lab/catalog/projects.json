@@ -632,6 +632,26 @@
     "path": "bottle-flags--8e47ad13--p06"
   },
   {
+    "title": "曝光括号清单 · Bracket Manifest",
+    "summary": "按相机隔离和 EXIF 偏移证据重建包围序列、保留缺帧与同刻歧义",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "bracket-manifest--7f42--p06/project.json",
+    "source_sha256": "f0d2f05c1f2da3d061ca7142e3cd053b08478f942107b787430d5956722fec24",
+    "project_id": "20261201-7f42d6a9-P06",
+    "version": "b32d9d84f2f0",
+    "review": "reviews/README.md",
+    "demo": "evidence/manifest.json",
+    "run": "python bracket_manifest.py examples/captures --pattern=-2,0,2 -o manifest.json",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "EXIF",
+      "HDR",
+      "曝光补偿"
+    ],
+    "path": "bracket-manifest--7f42--p06"
+  },
+  {
     "title": "和声翻页簿",
     "summary": "限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路",
     "category": "D",
@@ -3701,6 +3721,26 @@
     "path": "grain-almanac--fen--p12"
   },
   {
+    "title": "纹理偏角 · Grain Direction",
+    "summary": "正方和各向异性长方分层抖动，使用正弦的解析像素积分量化方向失配",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "grain-direction--7f42--p04/project.json",
+    "source_sha256": "daf9b4eedc36f3eb9061bff7e0fcd767449c074df4869420a3655fea500fbf34",
+    "project_id": "20261201-7f42d6a9-P04",
+    "version": "507882694feb",
+    "review": "reviews/README.md",
+    "demo": "results/holdout.png",
+    "run": "python grain.py run --out out/experiment",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "像素积分",
+      "分层抖动",
+      "各向异性"
+    ],
+    "path": "grain-direction--7f42--p04"
+  },
+  {
     "title": "颗粒标本音乐馆",
     "summary": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
     "category": "A",
@@ -4433,6 +4473,26 @@
     "run": "python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json",
     "batch_id": "20261201-fadabdc2",
     "path": "issue-clock--fadabdc2--p03"
+  },
+  {
+    "title": "车流的记忆 · Jam Memory",
+    "summary": "在周期路上用慢启动和标准同步更新做成对运行，对照相同车数的自由与聚簇初值",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "jam-memory--7f42--p02/project.json",
+    "source_sha256": "3a55001835fe453b7df1cb3483c6939aa3d041f24ae576daf3374865f6f8ff20",
+    "project_id": "20261201-7f42d6a9-P02",
+    "version": "cfbba80aebba",
+    "review": "reviews/README.md",
+    "demo": "results/memory.png",
+    "run": "python study.py --config experiment.json --out out/main",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "交通流",
+      "慢启动",
+      "稀有事件"
+    ],
+    "path": "jam-memory--7f42--p02"
   },
   {
     "title": "Join Quota",
@@ -5853,6 +5913,26 @@
     "path": "note-return--1cb6--p06"
   },
   {
+    "title": "八度轨 · Octave Rails",
+    "summary": "用非谐性部分频率模型比较十二平均律、二对一与多泛音拍频折衷，留出泛音对测试泛化",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "octave-rails--7f42--p03/project.json",
+    "source_sha256": "b8c3a135a610064a89739a1873b63dbcd92a4b9e592b2d259052c9a75fbb2921",
+    "project_id": "20261201-7f42d6a9-P03",
+    "version": "4fcbc20f260c",
+    "review": "reviews/README.md",
+    "demo": "evidence/pair-4.wav",
+    "run": "python octave.py case --pairs pairs.csv",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "钢琴",
+      "拍频",
+      "非谐性"
+    ],
+    "path": "octave-rails--7f42--p03"
+  },
+  {
     "title": "异重印局 · Oddmark",
     "summary": "十二枚铜印里，只有一枚偏重或偏轻。你能决定每一次往两只秤盘里放什么。天平只给出三个答案：左盘下沉、两盘等重、右盘下沉。从 24 种可能走到一份有依据的判定，最多可以称三次。",
     "category": "历史",
@@ -6500,6 +6580,26 @@
     "demo": "evidence/demo.txt",
     "batch_id": "20261201-b7f31",
     "path": "phoneme-post--b7f31--p15"
+  },
+  {
+    "title": "光子停表 · Photon Stop",
+    "summary": "计数二项抽稀、盲留出泊松偏差和 Richardson–Lucy 迭代，在失配模糊核下比较停点",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "photon-stop--7f42--p01/project.json",
+    "source_sha256": "2324bbd9ec96ab5dda0b4a9d2b3aaa8c5a714869af07a1d64ee6bb73a0984f84",
+    "project_id": "20261201-7f42d6a9-P01",
+    "version": "2b2e51fe0de5",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "run": "python photon.py demo --family line --photons 0.5 --true-sigma 1.5 --factor 1.2 --seed 20 --partition holdout --out out/line",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "去卷积",
+      "光子计数",
+      "交叉验证"
+    ],
+    "path": "photon-stop--7f42--p01"
   },
   {
     "title": "无量纲群工坊 · Pi Forge",
@@ -11706,6 +11806,26 @@
       "tag-loom"
     ],
     "path": "tag-loom--33f78d6c--p11"
+  },
+  {
+    "title": "声场交班单 · Take Roll",
+    "summary": "在 RIFF 块中解析 iXML 与 bext，展开多轨元数据并标记冲突和缺项",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "take-roll--7f42--p05/project.json",
+    "source_sha256": "00039186eb353f0f495a399931704a0585f4761db7ec79d4293bd65125845ef9",
+    "project_id": "20261201-7f42d6a9-P05",
+    "version": "2b2e51fe0de5",
+    "review": "reviews/README.md",
+    "demo": "examples/report/clips.csv",
+    "run": "python take_roll.py \"examples/day/Unit A\" report",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "BWF",
+      "iXML",
+      "声道交接"
+    ],
+    "path": "take-roll--7f42--p05"
   },
   {
     "title": "Taper Atelier",
