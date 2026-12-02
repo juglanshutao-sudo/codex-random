@@ -1,0 +1,24 @@
+{
+  "slug": "loop-product",
+  "title": "闭圈乘法",
+  "goal": "代数学学习者按顺序叠放平面配对图，找出消失在接缝中的闭圈，并判定两个生成元词是否在通用参数下等值。",
+  "mechanism": "Temperley–Lieb 基图上下各有 n 个边界点。把上一图底部逐点粘到下一图顶部，沿各连通分量恢复外部配对；每个纯内圈贡献一个形式因子 δ；规范边界配对与 δ 指数共同决定单项乘积。",
+  "io": "宽度、生成元序列或非交叉配对图 → 每步外部连线、内圈、δ 次数、等值结果。n=3 时 e1·e1=δe1，而 e1·e2·e1=e1。两者最终配对相同，闭圈数相差 1。",
+  "difference": [
+    "braid-ferry--c7a91--p16 搜索 Artin 辫词局部改写，knotfolio--fadabdc2--p16 记录交叉处的股线顺序。本题由上下无交叉配对图的粘合和失去外端的分量定义乘法，结果含形式系数。"
+  ],
+  "difficulties": [
+    "边界点按矩形顺时针次序检验非交叉",
+    "对每个中间闭圈提供可复走的边序列"
+  ],
+  "uncertainty": "闭圈计数可以遗漏未连到外端的分量，单核对最终边界配对不能发现这种错。",
+  "verify": "以生成元平方、相邻吸收、远距可交换为恒等式，再枚举小阶 Catalan 个基图，对三图连接的一次性连通分量预言机和分步复合比较，检查单位、结合律和多环。",
+  "needs": "基于可探索规则及教学价值立项。SageMath 的图代数定义与实例提供外部语义参照。https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/diagram_algebras.html",
+  "value": "同一配对给出不同标量，学生可回放具体哪次粘合使圈消失。",
+  "terms": "Temperley|Lieb.algebra|diagram.algebra|环因子|平面配对|闭圈乘法|braid-ferry|knotfolio|辫群",
+  "category": "G",
+  "project_path": "loop-product--9b6d7c--p14",
+  "slot": "P14",
+  "project_id": "20261202-9b6d7c-P14",
+  "owner": "/root/p14"
+}

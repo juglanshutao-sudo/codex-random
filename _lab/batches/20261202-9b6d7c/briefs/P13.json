@@ -1,0 +1,24 @@
+{
+  "slug": "cut-scope",
+  "title": "剪枝的归属",
+  "goal": "逻辑程序学习者在微型 Horn 子句程序中移动一次 cut，逐次枚举答案，查明它清除了哪些回溯候选。",
+  "mechanism": "按源码顺序深度优先 SLD，用变量改名与一阶合一产生新目标；每次谓词调用保存选择点边界，cut 只提交本次调用以来尚可回退的候选。首版限定常量、变量、事实与谓词调用、逗号、cut。",
+  "io": "例如 color(red). color(blue). first(X):-color(X),!. first(other). pick(X):-first(X). pick(gold). 查询 pick(X) 得 red,gold；删掉 cut 后枚举 red,blue,other,gold。输出逐步调用标记、已删除选择点及答案序列。",
+  "difference": [
+    "unify-trace--5abd1a--p12 的产物为项方程替换或冲突；本题的对象是搜索栈、调用边界与查询答案顺序，合一只是一次归结的子步骤。"
+  ],
+  "difficulties": [
+    "变量每次调用须刷新",
+    "内部 cut 不能删掉外层未试子句"
+  ],
+  "uncertainty": "若把 cut 当成清空全栈，嵌套查询会漏掉 gold。递归分支可能消耗步数上限，须有显式截断状态。",
+  "verify": "对嵌套与剪枝后失败的手算程序逐一核对顺序，若可调用 SWI-Prolog，再与 findall 结果比较。无 cut 部分与小型树枚举器逐项核对。",
+  "needs": "SWI-Prolog 对 !/0 给出调用边界及被舍弃选择点的规则。https://www.swi-prolog.org/pldoc/man?predicate=!/0",
+  "value": "提供可核查的回溯候选归属，能说明哪一层保留了后续答案。",
+  "terms": "Prolog|Horn.clause|cut.operator|SLD|回溯剪枝|选择点|unify-trace|一阶项合一",
+  "category": "G",
+  "project_path": "cut-scope--9b6d7c--p13",
+  "slot": "P13",
+  "project_id": "20261202-9b6d7c-P13",
+  "owner": "/root/p13"
+}

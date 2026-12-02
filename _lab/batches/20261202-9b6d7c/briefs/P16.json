@@ -1,0 +1,24 @@
+{
+  "slug": "square-voyages",
+  "title": "方格航线",
+  "goal": "几何学习者改变方格的左右、上下粘合，发射一条有理方向的直线，求它第一次返回起始状态的时间或首次触及顶点的位置。",
+  "mechanism": "两个置换 h、v 指示穿过每张方格的右边、上边去往何处。边事件用有理数比较，反向穿边用逆置换。对 primitive 整数方向，以基环面单位周期的穿边词求起始方格的置换轨道。遇顶点按明确的首触边界结束，并输出角点等价类。",
+  "io": "h、v、有理内部起点、非零整数方向 → 穿边航海日志、周期或顶点首触证书，另给连通分量与亏格。在 h=(1 2)、v=(1 3) 的三方格曲面，方格 1 从 (1/2,1/3) 朝 (1,0) 返回需 2 时间单位，方格 3 同方向为 1；交换子是三循环，连通曲面亏格 2。",
+  "difference": [
+    "hemisphere-topology--60acf055--p16 校验一般面网格的可定向性和亏格；mirror-folio--55f5--p12 从多边形边界反射轨迹制作图像。本题沿方格边平移到另一张方格，位置加方格编号共同决定有理轨道周期。"
+  ],
+  "difficulties": [
+    "约定置换作用顺序、逆向及零方向分量",
+    "同时击中横纵边要报告顶点首触，避免依赖比较顺序"
+  ],
+  "uncertainty": "只看基环面坐标会提前报告返回，忽略方格编号；只看方格编号也可能省略平移量。",
+  "verify": "由逐格有理数事件积分独立复算周期词所得首返时间；再用四角并查集计算顶点数 V，与每分量 χ=V−n 及交换子循环数交叉检查。覆盖单方格环面、三方格示例、反向与顶点首触。",
+  "needs": "基于几何知识和可探索规则立项。surface-dynamics 的 Origami 给出了由右、上两个置换构造方格曲面的正式示例。https://flatsurf.github.io/surface-dynamics/examples/square_tiled_surfaces.html",
+  "value": "把平面上同一位置提升到曲面上时，会落在不同的方格；首返的变化可从航海日志复走。",
+  "terms": "square.tiled|square.voyage|translation.surface|monodromy|origami.surface|方格曲面|平移曲面|亏格|mirror-folio|hemisphere-topology",
+  "category": "F",
+  "project_path": "square-voyages--9b6d7c--p16",
+  "slot": "P16",
+  "project_id": "20261202-9b6d7c-P16",
+  "owner": "/root/p16"
+}

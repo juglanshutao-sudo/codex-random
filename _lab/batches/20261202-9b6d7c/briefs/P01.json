@@ -1,0 +1,42 @@
+{
+  "slug": "coefficient-shadow",
+  "title": "换一个系数域会少见几条环？",
+  "goal": "输入一个整系数胞腔链复形，在多个素数域计算同调，以实例回答有限次模素数观测能找回多少挠信息。",
+  "mechanism": "校验相邻边界矩阵相乘为零。在整数上用小矩阵子式最大公约数求 Smith 不变量，自由秩从有理秩获得；另用 GF(p) 消元求各同调维数，含低一维的 Tor 项逐项对照。",
+  "io": "有符号整数边界矩阵、素数集合 → 整系数同调、各素数域维数、有相同观测的不同群反例及验证结果。",
+  "difference": [
+    "孔隙目录（20261202-7e32a9-P15）对二值像素过滤计算 H0/H1。该题以整系数二维链复形研究有限系数观测的盲点。",
+    "半边验面台（20261201-60acf055-P16）由几何网格判定可定向和亏格，未处理任意整矩阵的挠阶恢复。"
+  ],
+  "difficulties": [
+    "有限域维数同时受当前与上一维整系数挠影响。",
+    "仅观察几个素域会漏掉未选素因子，而且不能区分同一素数的不同幂次。"
+  ],
+  "uncertainty": "给定测试素数集合，能否区分 Z/p、Z/p²，以及未测试素数产生的挠？构造同观测反证并记录最小可用例，而非外推到所有空间。",
+  "verify": "验证射影平面、克莱因瓶和环面，构造 Moore 空间的次数 p 与 p² 的双例；独立小矩阵穷举子式及已知同调。",
+  "needs": "Python 整数运算与小矩阵，公开胞腔边界矩阵。",
+  "value": "研究。解释单一有限域下算出的环计数为何丢失整同调结构。",
+  "terms": "homology|Smith normal form|coefficient.shadow|torsion subgroup|孔隙目录|同调|挠群|挠子|贝蒂数|链复形",
+  "category": "F",
+  "references": [
+    [
+      "Hatcher，Algebraic Topology，目录及例 2.50 摘录",
+      "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+      "射影空间及系数变换的手算基线。"
+    ],
+    [
+      "SageMath，Generic cell complexes，文档示例",
+      "https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html",
+      "比较克莱因瓶等精确示例和符号。"
+    ],
+    [
+      "Laurentiu Maxim，Algebraic Topology，第六章摘录",
+      "https://people.math.wisc.edu/~lmaxim/topbookf.pdf#page=143",
+      "对照 GF(3) 上的克莱因瓶链和模二例。"
+    ]
+  ],
+  "project_path": "coefficient-shadow--9b6d7c--p01",
+  "slot": "P01",
+  "project_id": "20261202-9b6d7c-P01",
+  "owner": "/root/p01"
+}

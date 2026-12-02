@@ -1,0 +1,22 @@
+{
+  "slug": "lapidary-lines",
+  "title": "碑铭逐行释读校样",
+  "goal": "碑铭整理者读取 EpiDoc 的铭文转录，逐行查看刻面可见字与编辑补读，核实缺字、补字和缩写证据。",
+  "mechanism": "解析带 TEI 命名空间的混合内容树，在 lb 和 textpart 处记录定位；将可见文本、保留残痕、缺损、补字和缩写扩展投影到并排的两套视图，保留每处标记所对应的 XML 位置。",
+  "io": "EpiDoc XML → 对齐的逐行 UTF-8 文本校样、残缺与补读 TSV、含行号与元素地址的诊断。",
+  "difference": [
+    "Variant Folio 按手稿见证人投影 lemma/readings；Lacuna Folio 为普通文本做删节印版。本题处理同一铭刻实物的余字、缺损和现代复补，有数量、单位、行界与缩写语义。"
+  ],
+  "difficulties": "混合文本的尾文字、相邻补字跨标记时的括号、连续换行、确定与不确定缺损，以及带现成组合音标的古希腊字形。",
+  "uncertainty": "各出版社的外交式释文惯例有差异。明确列出本工具使用的符号与支持元素，并对遇到的其他编辑标记报出位置。",
+  "verify": "以 EpiDoc 已知缺 3 字、未知数目缺字、现代试补、缩写等公开例子构成原创双语例碑。逐行比对两版，恢复字只入编辑版并关联行号，核实 XML 尾文字和覆盖不了的元素，比较 EpiDoc 样例样式。",
+  "needs": "EpiDoc 指南说明相邻补字跨结构标签时应避免重复括号，且缺字数量、单位、补写确定性均影响转录。缺字示例 https://epidoc.stoa.org/gl/latest/trans-lostcharknown.html 。",
+  "value": "编辑能定位复原依据，并在普通终端逐行核查哪些字尚存、哪些由现代编辑提供。",
+  "terms": "碑铭|铭文|碑刻|碑文|校勘|epidoc|epigraph|leiden|critical.apparatus|diplomatic.transcription|lacuna.folio",
+  "category": "C",
+  "source": "https://epidoc.stoa.org/gl/latest/trans-restored.html",
+  "project_path": "lapidary-lines--9b6d7c--p07",
+  "slot": "P07",
+  "project_id": "20261202-9b6d7c-P07",
+  "owner": "/root/p07"
+}

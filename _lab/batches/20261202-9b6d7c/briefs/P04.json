@@ -1,0 +1,41 @@
+{
+  "slug": "reach-pulse",
+  "title": "洪峰演算中先出现的负流量",
+  "goal": "在给定演算时步和河段参数后，用非负输入检验下游出流是否始终非负，并分开衡量守恒、峰值和负值。",
+  "mechanism": "固定参数 Muskingum 线性蓄泄关系与梯形质量平衡递推。以非负离散脉冲求卷积响应，求系数变号和响应变号；分段线性入流另以连续蓄量方程的解析解区分模型本身与时步误差。",
+  "io": "K、X、Δt、非负事件入流 → 逐步入流、出流、蓄量序列，质量残差，负值反例，脉冲及三角洪峰的峰值与时间偏差。",
+  "difference": [
+    "Rain Order（20261201-e9485e-P03）计算雨峰入渗，库容的代价（20261201-2791e7e3-P02）比较库存释放决策；此题输入上游流量，通过河段蓄泄方程评估下游洪水过程。"
+  ],
+  "difficulties": [
+    "守恒的方案仍能生成负出流；峰值指标会漏掉尾部振荡。",
+    "步长偏小时的负出流可能已经存在于连续输入输出关系；须用独立连续参考区分来源。"
+  ],
+  "uncertainty": "猜想：固定 K>0、0≤X≤1/2 时，待验证带 2KX≤Δt≤2K(1−X) 对所有非负入流和零初态保正；带外用单脉冲寻找负值并给出出现的步号。",
+  "verify": "与 USACE 更新公式、X=0 的线性水库、X=1/2 且 Δt=K 的一步平移、恒流稳态核对。离散脉冲独立卷积、连续分段解析、贮量水量差分别出表。直到衰减阈值再检查质量。",
+  "needs": "Python 标准库；小型合成上游流量或带单位 CSV；文档中的固定参数公式。",
+  "value": "研究。水文教学和模型审核中，帮助解释一个水量平衡通过的数值表为何含有负流量。",
+  "terms": "Muskingum|reach.pulse|flood.routing|channel.routing|Rain Order|马斯京根|马斯金根|马斯金古姆|河道演算|洪水演算|洪水演进|雨峰的先后",
+  "category": "F",
+  "references": [
+    [
+      "USACE HEC-HMS Technical Reference，Muskingum Model，方程章节",
+      "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/channel-flow/muskingum-model",
+      "独立核对加权蓄量和时间离散系数。"
+    ],
+    [
+      "USACE HEC-1 用户手册，河段演算与系数章节摘录",
+      "https://www.hec.usace.army.mil/publications/ComputerProgramDocumentation/HEC-1_UsersManual_%28CPD-1a%29.pdf#page=55",
+      "核对时间间隔条件，保留可复现的越界负脉冲。"
+    ],
+    [
+      "USACE HMS 应用教学，Applying the Muskingum Routing Method，教程正文",
+      "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsguides/applying-reach-routing-methods-within-hec-hms/applying-the-muskingum-routing-method",
+      "检验参数、子河段和洪峰衰减的解释；本题明确固定为单河段。"
+    ]
+  ],
+  "project_path": "reach-pulse--9b6d7c--p04",
+  "slot": "P04",
+  "project_id": "20261202-9b6d7c-P04",
+  "owner": "/root/p04"
+}

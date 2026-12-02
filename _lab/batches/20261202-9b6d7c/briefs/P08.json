@@ -1,0 +1,22 @@
+{
+  "slug": "gauge-revision",
+  "title": "水文站率定换版复算簿",
+  "goal": "水文资料整编员选定测站、换版时间和实测水位序列，定位修订关系表后流量变化的时段与数值。",
+  "mechanism": "读取已展开的离散水位—流量表并匹配原版、修订版的生效区间。以明确标注的格点线性插值处理表内水位，逐时求双版本流量、差幅与最大变化时刻，对表外、不匹配版次及缺测留标。",
+  "io": "原/新率定表、各自生效时间、站点与水位 CSV → 时间对齐的原流量/新流量、差值、依据格点和受影响区间 CSV。",
+  "difference": [
+    "一条断面的流量用垂线深度与多点流速作中断面积分，盐峰流量簿从已知示踪剂质量与电导峰面积反演单次流量。本站整编工具使用已批准率定表和连续水位记录，维护换版生效区间，追溯哪些历史数据需更正及差幅。"
+  ],
+  "difficulties": "时间端点只归入一个版本；单位、曲线适用范围和表格格点要清楚。若表已经过水位偏移修订，必须避免重复应用。",
+  "uncertainty": "USGS 的完整基础率定还会用到对数分段和偏移曲线。此范围只导入已展开的表，插值仅在相邻表行内，所有输出标注该约定。",
+  "verify": "依据 USGS ADAPS 章节 6.4 的示例做离线源表，原/新相同则有效时段差值全为零。对一张有已知差幅的修订表验证表点、插值中点、换版瞬间、越界值和零基线百分比，按手算复核受影响区间。",
+  "needs": "USGS 的水文数据修订指南列出率定曲线更正影响已批准资料后的重算与标记流程，ADAPS 说明给出导出的 expanded rating 表例子 https://pubs.usgs.gov/of/2003/ofr03123/6.4rdb_format.pdf 。",
+  "value": "整编员能用一套水位记录复算两版流量，并沿输出格点和时段复核历史更正。",
+  "terms": "水文站|水位推流|流量关系|率定曲线|水位.流量|stage.discharge|rating.curve|shift.adjusted.rating|streamgag|断面.{0,3}流量|盐峰|wading.section|salt.pulse.discharge",
+  "category": "C",
+  "source": "https://water.usgs.gov/osw/RevisionsGuidance.html",
+  "project_path": "gauge-revision--9b6d7c--p08",
+  "slot": "P08",
+  "project_id": "20261202-9b6d7c-P08",
+  "owner": "/root/p08"
+}

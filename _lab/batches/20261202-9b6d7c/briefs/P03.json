@@ -1,0 +1,42 @@
+{
+  "slug": "last-untouched-card",
+  "title": "洗牌时最后一张没碰过的牌",
+  "goal": "在小牌组上检验，随机抽一张移到顶部时，标记牌数的尾概率究竟怎样界定整副牌与均匀分布的距离。",
+  "mechanism": "置换概率逐步精确推进，与已触碰牌数的出生链独立计算。分开算总变差与分离距离，对比碰过 n−1 张或 n 张牌的停时。",
+  "io": "牌数、步数、初始排列 → 逐步的两种距离、触碰停时尾概率、最难达到的目标排列及最小见证。",
+  "difference": [
+    "缺卡归因（20261201-b7f31-P02）对抽卡缺失情况建模。此题另有一个真实的置换链，以两种不同的混合距离对照可观测停时。",
+    "Catchword（20261201-heliograph-4e0021-P11）处理拼接散乱书叶；此处研究随机过程的混合。"
+  ],
+  "difficulties": [
+    "反向的 top-to-random 与 random-to-top 须明确更新方向。",
+    "全触及、触及 n−1 张的停时尾概率和两种距离有不同含义，不能因上界有效就声称相等。"
+  ],
+  "uncertainty": "猜想均匀抽牌下，触及 n−1 张的停时尾概率等于分离距离，多数步数严格大于总变差。对 n=2…7 的每个承诺步数报告所有例外。",
+  "verify": "小 n 逐序列穷举、转移概率质量及均匀分布不变、反序排列概率；用有理数逐项比较两种距离及两个尾界。",
+  "needs": "Python 标准库 permutations、Fraction 与小规模 n! 状态枚举。",
+  "value": "研究。提供具体可查的例子，说明洗牌已接近均匀的不同判据可能给出不同停止时刻。",
+  "terms": "top.to.random|random.to.top|strong stationary|Tsetlin|shuffle|coupon.cabinet|洗牌|强平稳|置换链|优惠券",
+  "category": "F",
+  "references": [
+    [
+      "Aldous 与 Diaconis，Shuffling Cards and Stopping Times，原论文摘录",
+      "https://www.stat.berkeley.edu/~aldous/Papers/shuffling.pdf",
+      "以停时比较到均匀分布的距离。"
+    ],
+    [
+      "Levin、Peres 与 Wilmer，Markov Chains and Mixing Times，第六章摘录",
+      "https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf#page=91",
+      "对齐强平稳时间、总变差上界和混合的定义。"
+    ],
+    [
+      "Diaconis、Fill、Pitman，Analysis of Top To Random Shuffles，期刊摘要",
+      "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/analysis-of-top-to-random-shuffles/0C81BAAB506D26675FD888836B848713",
+      "比较互逆洗法在均匀目标下的理论性质。"
+    ]
+  ],
+  "project_path": "last-untouched-card--9b6d7c--p03",
+  "slot": "P03",
+  "project_id": "20261202-9b6d7c-P03",
+  "owner": "/root/p03"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "prism-tally",
+  "title": "角规样地测树汇算",
+  "goal": "林业调查员导入逐样点胸径与边界测量记录，复核样木取舍及估计的断面积和株数密度。",
+  "mechanism": "按断面积系数与胸径求临界半径、按水平距离判定边界树；入样木各自按 BAF/树干断面积展开，保留空样点再对林分取平均。",
+  "io": "样点、树种、胸径、水平距离、BAF 表 → 入样判定、逐树展开系数、分树种每英亩株数及林分断面积。",
+  "difference": [
+    "与样条重采样或流场粒子项目不同，实地样木按几何角度以不等概率入样，同一直径条件下可直接复核临界距离。"
+  ],
+  "difficulties": "水平距及坡距须区别、显式记录英制，恰好触界的木须按明示的测量政策解决。",
+  "uncertainty": "林场会选择不同边界政策，样点清单独立输入以确保零木样点不会丢失。",
+  "verify": "复现 Alabama Cooperative Extension 八样点示例，BAF 10、720/8=90 平方英尺/英亩；加大同株胸径、移动边界、插入空点后验证局部变化。",
+  "needs": "合作推广署列出林分调查中的断面积、变半径抽样和林木展开计算示例。",
+  "value": "能对调查卡上每株边界木追溯取舍、密度权重以及其对林分均值的贡献。",
+  "terms": "森林调查|角规|测树|胸径|basal.area.factor|variable.radius.plot|timber.cruis|prism.inventory",
+  "category": "C",
+  "source": "https://www.aces.edu/wp-content/uploads/2022/02/Chapter-15_FOR-2082_021622L-G.pdf",
+  "project_path": "prism-tally--9b6d7c--p06",
+  "slot": "P06",
+  "project_id": "20261202-9b6d7c-P06",
+  "owner": "/root/p06"
+}
