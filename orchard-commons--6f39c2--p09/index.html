@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0dc"><title>四畦果园 · Orchard Commons</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="titleblock"><p class="latin">ORCHARD COMMONS</p><h1>四畦果园</h1><p class="subtitle">给每口井分四格相连的地，圈进一棵授粉树。</p></div><img src="orchard.svg" alt="" class="engraving" width="320" height="116"></header>
+<nav aria-label="选择关卡"><span class="nav-label">地籍图册</span><div id="chapters"></div></nav>
+<div class="spread">
+<section class="plate" aria-labelledby="map-title"><div class="plate-head"><div><span id="plate-code" class="small"></span><h2 id="map-title"></h2></div><p id="size"></p></div>
+<div class="map-mount"><div class="compass" aria-hidden="true">N ↑</div><div class="map-window"><div id="board" role="group" aria-label="地块，方向键移动，回车划区"></div></div></div>
+<div class="plate-foot"><span><i class="key-well"></i>水井</span><span><svg class="mini"><use href="#flower"/></svg>授粉树</span><span id="progress"></span></div>
+</section>
+<aside><div class="aside-head"><span class="small">FIELD REGISTER</span><h2>分畦簿</h2></div>
+<p class="instruction">先选一口井，再点地块划入。再点同色地块可移出。</p>
+<div id="regions" aria-label="选择井区"></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="actions"><button id="undo" type="button">↶ 撤销</button><button id="clear" type="button">重划本图</button><button id="next" type="button" hidden>下一张图 →</button></div>
+<details><summary>划界规则与键盘操作</summary><p>每区含自己的固定水井、四格土地和一棵授粉树。区域须上下左右连通。可以暂时断开或超限，再移动地块修正。</p><p>方向键移动地块焦点，空格或回车划入或移出。数字 1–6 选井，Ctrl / ⌘ + Z 撤销。</p></details>
+</aside></div>
+</main>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="flower" viewBox="0 0 42 42"><g fill="#fff4c4" stroke="#614b35" stroke-width="1.7" stroke-linejoin="round"><path d="M20 18C9 12 15 2 20 10C23 0 32 6 25 16C36 10 41 20 29 23C40 29 32 37 24 28C24 39 13 38 16 27C7 34 2 24 14 21C5 16 8 10 16 15Z"/><circle cx="21.5" cy="21.5" r="4" fill="#d29c3c"/></g></symbol>
+<symbol id="well" viewBox="0 0 42 42"><g stroke="#303f33" stroke-width="1.9" fill="#f4ecd1" stroke-linejoin="round"><path d="M9 22 Q22 16 33 22 L32 31 Q22 37 10 31Z"/><ellipse cx="21" cy="22" rx="12" ry="4"/><path d="M13 21V12 M30 23V12 M8 14L19 5L34 13L31 15L20 10L12 16Z"/><path d="M22 11V21M11 27Q21 32 32 27M18 25V28M25 29V32" fill="none"/></g></symbol>
+</defs></svg>
+<script src="levels.js"></script><script src="engine.js"></script><script src="app.js"></script></body></html>
