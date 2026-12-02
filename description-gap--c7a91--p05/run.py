@@ -27,9 +27,9 @@ def interval_record(span):
     return {'start_ms': span[0], 'end_ms': span[1], 'length_ms': span[1] - span[0]}
 
 
-def compile_plan(duration, lines, protected):
+def compile_plan(duration, lines, protected, required=()):
     gaps = free_gaps(duration, [(c.start, c.end) for c in protected])
-    takes, (weight, count, finish), peak = schedule(lines, gaps)
+    takes, (weight, count, finish), peak = schedule(lines, gaps, required)
     by_line = {t.line: t for t in takes}
     next_index = 0
     missed, recorded = [], []
@@ -57,9 +57,12 @@ def compile_plan(duration, lines, protected):
                        'next_selected': lines[nxt.line].id if nxt else None,
                        'protected_sources': [{'track': c.track, 'ordinal': c.ordinal, 'id': c.id}
                                              for c in protected if c.start < line.end and c.end > line.start]})
-    return {'schema_version': 1, 'duration_ms': duration, 'weight': weight, 'count': count,
+    plan = {'schema_version': 1, 'duration_ms': duration, 'weight': weight, 'count': count,
             'finish_ms': finish, 'peak_frontier': peak, 'gaps_ms': gaps,
             'protected': [asdict(c) for c in protected], 'selected': recorded, 'omitted': missed}
+    if required:
+        plan['required_ids'] = sorted(set(required))
+    return plan
 
 
 REASONS = {'window_too_short': '原画面窗口短于整句录音',
@@ -107,6 +110,7 @@ def main():
     parser = argparse.ArgumentParser(description='将有定长录音的画面描述排入对白和关键音效之间。')
     parser.add_argument('script', type=Path, help='含片长、候选窗口和实测或预算录音时长的 JSON')
     parser.add_argument('--protect', action='append', type=Path, required=True, help='本地时间轴 WebVTT，可重复')
+    parser.add_argument('--require', action='append', default=[], metavar='ID', help='必录脚本条目，可重复；在约束下重新优化其余录音')
     parser.add_argument('--out', type=Path, required=True, help='新建的输出目录')
     args = parser.parse_args()
     try:
@@ -114,7 +118,7 @@ def main():
         cues = []
         for i, path in enumerate(args.protect, 1):
             cues.extend(parse_vtt(path.read_text(encoding='utf-8-sig'), f'{i}:{path.name}', duration))
-        plan = compile_plan(duration, lines, cues)
+        plan = compile_plan(duration, lines, cues, args.require)
         if args.out.exists() or args.out.is_symlink():
             raise ValueError('输出目录已存在，请指定新目录')
         args.out.parent.mkdir(parents=True, exist_ok=True)

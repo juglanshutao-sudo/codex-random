@@ -70,3 +70,13 @@ python run.py my-voice/map.json --protect demo/dialogue.vtt --protect demo/sound
 | W3C WebVTT | 规定时间提示、文本与跨工具交换语法。 | 支持本地时间轴、可选标识、时间行设置、多行文字和 UTF-8 BOM；NOTE、STYLE、REGION 块略过。分段流的时间映射需在导入前转换。导出文字会转义标记字符。[WebVTT](https://www.w3.org/TR/webvtt1/) |
 
 本工具处理给定的标注与录音长度。撰稿人负责描述准确性、优先级、自然停顿、片长和复听；需延长视频、拆句、重录或调节语速时，更新输入后创建新会话。源声音频分析、自动镜头识别与专业配音均需另行制作。原创代码、教学场景、台词及示例排程按 [MIT](LICENSE) 授权。FFmpeg 与 Flite 仅作为可选外部程序调用，本项目未分发其程序或语音模型。
+
+### 保住指定台词，重排其余录音
+
+编辑指定一条必须读出的教学信息时，可重复使用 `--require ID`。排程器保留全部必录条目，并在可行解中依次优化重要度、条数、完工时间。未知 ID 或互不兼容的必录集合会显示错误，输出路径保持可用于更正后重试。
+
+```sh
+python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --require s01 --out my-required-session
+```
+
+[查看包含 s01 的实际录制单](evidence/required/session.txt) · [独立评审及复验记录](reviews/review_tools.md)

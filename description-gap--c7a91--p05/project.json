@@ -15,11 +15,21 @@
   "inputs_outputs": "WebVTT 与有时长的脚本输出为 TSV 录制单、WebVTT 描述轨、纯文本及 JSON 缺口诊断",
   "entrypoint": "run.py",
   "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
-  "version": "1.0.0",
-  "stage": "V1",
+  "version": "3.0.0",
+  "stage": "V3",
   "status": "review",
   "technology": "Python 3.10+ standard library",
   "demo": "evidence/demo/session.txt",
-  "evidence": ["evidence/v0-trials.csv", "evidence/v1-scale.csv", "evidence/demo/plan.json", "evidence/voice/map-description.mp3", "evidence/tests-v1.txt", "docs/stages.md"],
-  "license": "MIT"
+  "evidence": [
+    "evidence/v0-trials.csv",
+    "evidence/v1-scale.csv",
+    "evidence/demo/plan.json",
+    "evidence/voice/map-description.mp3",
+    "evidence/tests-v1.txt",
+    "docs/stages.md",
+    "evidence/tests-v3.txt",
+    "evidence/required/plan.json"
+  ],
+  "license": "MIT",
+  "review": "reviews/review_tools.md"
 }

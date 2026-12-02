@@ -36,7 +36,7 @@ def stamp(ms):
 
 def parse_vtt(content, track, duration):
     content = content.removeprefix('\ufeff').replace('\r\n', '\n').replace('\r', '\n')
-    blocks = re.split(r'\n[ \t]*\n', content.strip('\n'))
+    blocks = re.split(r'\n(?:[ \t]*\n)+', content.strip('\n'))
     header = blocks[0].splitlines()
     if not header or not re.fullmatch(r'WEBVTT(?:[ \t]+.*)?', header[0]) or '-->' in header[0]:
         raise ValueError(f'{track}: 缺少有效 WEBVTT 文件头')
@@ -50,12 +50,16 @@ def parse_vtt(content, track, duration):
         if not rows:
             continue
         if re.match(r'^NOTE(?:$|[ \t])', rows[0]) or rows[0] in ('STYLE', 'REGION'):
+            if any('-->' in row for row in rows):
+                raise ValueError(f'{track}: {rows[0]} 块含意外的时间标记，请检查空行')
             continue
         ordinal = len(cues) + 1
         pos = 0 if '-->' in rows[0] else 1
         match = TIMING.fullmatch(rows[pos]) if len(rows) > pos else None
         if not match:
             raise ValueError(f'{track} 提示 {ordinal}: 无效时间行')
+        if any('-->' in row for row in rows[pos + 1:]):
+            raise ValueError(f'{track} 提示 {ordinal}: 正文含时间标记，请检查提示间的空行')
         start, end = map(millis, match.groups())
         if not 0 <= start < end <= duration:
             raise ValueError(f'{track} 提示 {ordinal}: 时间超出片长或结束早于开始')
