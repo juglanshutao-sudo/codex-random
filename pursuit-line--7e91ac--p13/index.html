@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e31"><title>第三轮 · Pursuit Line</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span> PURSUIT LINE</div><span class="format">场地自行车 · 团队追逐</span></header>
+<main>
+<div class="mast"><div><p class="eyebrow">TEAM PURSUIT &nbsp; / &nbsp; 4 KM</p><h1>第三轮<span>.</span></h1></div><p class="brief">你是四人车队的场边教练。每圈决定谁来领骑、踩多快。<strong>第三位过线的人决定全队成绩。</strong></p></div>
+<div class="layout"><section class="race" aria-label="赛况"><div class="trackhead"><h2>场地实况</h2><span id="league"></span></div>
+<div class="map"><canvas id="track" width="820" height="365" aria-label="250 米椭圆赛道，黄绿色圆点为本队，珊瑚色方块为对手"></canvas></div>
+<div class="mapkey"><span><i class="own"></i> 本队</span><span><i class="opp"></i> 对手</span><span>250 m 木质赛道</span></div>
+<div class="clockrow"><div><label>本队第三轮</label><b id="time">0:00.000</b></div><div><label>对手第三轮</label><b id="rtime">0:00.000</b></div><div><label>同圈时间差</label><b id="gap">齐平</b></div></div>
+<div class="racefoot"><b id="result" role="status"></b><span id="summary"></span></div>
+</section>
+<section class="bench" aria-label="场边指挥"><div class="benchhead"><div class="eyebrow">TEAM RADIO</div><h2 id="bench-title">场边指挥</h2></div>
+<div id="controls">
+<div class="control-title"><b>下一圈配速</b><span id="upcoming"></span></div><div class="paces" role="group" aria-label="配速"><button data-pace="float" type="button">保守</button><button data-pace="tempo" type="button">巡航</button><button data-pace="drive" type="button">强攻</button></div>
+<p class="note" id="pace-note"></p>
+<label class="switch"><input id="rotate" type="checkbox"><span>轮换领骑</span><small id="change"></small></label>
+<button class="primary" id="ride" type="button">骑行一圈 <span>→</span></button></div>
+<div id="finish" hidden><p id="finishtext"></p><button class="primary" id="watch">逐圈回放 →</button></div>
+<div id="review" hidden><label for="scrub">回放进度 <b id="scrubval"></b></label><input id="scrub" type="range" min="0" max="16" value="0"><div class="replaynav"><button id="prev">上一圈</button><button id="next">下一圈</button><button id="back">退出回放</button></div></div>
+<div class="control-title rosterhead"><b>当前队列</b><span>剩余体能</span></div><ol id="roster"></ol>
+</section></div>
+<details id="log"><summary>分圈记录 <span id="count"></span></summary><div class="tablewrap"><table><thead><tr><th>圈</th><th>领骑</th><th>配速</th><th>第三轮</th><th>差值</th><th>掉队</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<footer><label for="course">下场对手</label><select id="course"><option value="club">俱乐部队</option><option value="final">决赛队</option></select><button id="reset">重新开赛</button><button id="saved" hidden>回放上场</button></footer>
+</main><script type="module" src="app.mjs"></script></body></html>
