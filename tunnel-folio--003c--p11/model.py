@@ -153,7 +153,7 @@ def preflight(s, paper):
         eye_x, eye_y = 500 + dx*1000/w, 500
         fx,fy = np.meshgrid(centres(0,1000,256),centres(0,1000,180))
         remaining = inside(fx,fy,layers[0]["hole"])
-        aperture_count = np.count_nonzero(remaining)
+        aperture_count = int(np.count_nonzero(remaining))
         require(aperture_count > 0, "front aperture is smaller than the sightline sampling grid")
         for layer,z in zip(layers[1:],depth[1:]):
             k = (distance+z)/distance
@@ -161,16 +161,17 @@ def preflight(s, paper):
             y = eye_y+(fy-eye_y)*k
             on_card = (x>=0)&(x<=1000)&(y>=0)&(y<=1000)
             remaining &= ~on_card | inside(x,y,layer["hole"])
-        leak = round(100*np.count_nonzero(remaining)/aperture_count,2)
-        if leak > 0:
-            notes.append(f"{label}: {leak}% of sampled aperture rays miss all cards")
+        leaked = int(np.count_nonzero(remaining))
+        leak = 100 * leaked / aperture_count
+        if leaked:
+            notes.append(f"{label}: {leaked}/{aperture_count} aperture rays miss all cards ({leak:.6g}%)")
         targets = []
         for i,layer in enumerate(layers):
             for target in layer["targets"]:
                 x1,y1,x2,y2 = target["box"]
                 x,y = np.meshgrid(centres(x1,x2,31),centres(y1,y2,31))
                 on_paper = ~inside(x,y,layer["hole"])
-                count = np.count_nonzero(on_paper)
+                count = int(np.count_nonzero(on_paper))
                 require(count > 0,f"P{i+1} target {target['name']!r} lies in its cutout")
                 visible = on_paper.copy()
                 for earlier,z in zip(layers[:i],depth[:i]):
@@ -180,11 +181,14 @@ def preflight(s, paper):
                     outside = (u<0)|(u>1000)|(v<0)|(v>1000)
                     # Outside the front card is outside the intended viewing window.
                     visible &= inside(u,v,earlier["hole"]) | (outside if z else False)
-                percent = round(100*np.count_nonzero(visible)/count,2)
-                targets.append(dict(card=i+1,name=target["name"],visible_pct=percent))
-                if percent < 75:
-                    notes.append(f"{label}: P{i+1} {target['name']} {percent}% visible")
-        eyes.append(dict(view=label,eye_offset_mm=dx,light_leak_pct=leak,targets=targets))
+                seen = int(np.count_nonzero(visible))
+                percent = 100 * seen / count
+                targets.append(dict(card=i+1,name=target["name"],visible_samples=seen,
+                                    paper_samples=count,visible_pct=percent))
+                if 4*seen < 3*count:
+                    notes.append(f"{label}: P{i+1} {target['name']} {seen}/{count} samples visible ({percent:.6g}%)")
+        eyes.append(dict(view=label,eye_offset_mm=dx,aperture_rays=aperture_count,
+                         leaked_rays=leaked,light_leak_pct=leak,targets=targets))
     frames=[]
     for i,layer in enumerate(layers[:-1]):
         xs,ys=zip(*layer["hole"])

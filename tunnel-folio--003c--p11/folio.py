@@ -45,7 +45,7 @@ def main(args=None):
         print(f"{scene['title']} | {len(scene['layers'])} cards | 2 rails, each {report['rail_flat_mm']:.2f} mm")
         for view in report["views"]:
             values=", ".join(f"{t['name']} {t['visible_pct']:g}%" for t in view["targets"])
-            print(f"{view['view']:>6}   leak {view['light_leak_pct']:g}%   {values}")
+            print(f"{view['view']:>6}   leak {view['leaked_rays']}/{view['aperture_rays']} ({view['light_leak_pct']:.6g}%)   {values}")
         for warning in report["warnings"]: print("warning:",warning,file=sys.stderr)
         if a.strict and report["warnings"]: return 2
         if a.command=="build":
