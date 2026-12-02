@@ -2,7 +2,7 @@
 """Finite, opaque sRGB theme optimization. Python standard library only."""
 import argparse
 from dataclasses import dataclass
-from decimal import Decimal as D, localcontext
+from decimal import Decimal as D, DecimalException, localcontext
 from functools import lru_cache
 import json
 import math
@@ -45,7 +45,11 @@ def no_duplicates(pairs):
 
 def load_theme(path):
     text = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
-    return parse(json.loads(text, object_pairs_hook=no_duplicates, parse_float=D))
+    try:
+        data = json.loads(text, object_pairs_hook=no_duplicates, parse_float=D)
+    except DecimalException as exc:
+        raise ValueError("JSON number exceeds supported decimal range") from exc
+    return parse(data)
 
 
 @dataclass(frozen=True)
@@ -134,7 +138,7 @@ def cost(t, c):
     return t.weight * sum((a-b) ** 2 for a, b in zip(rgb(t.original), rgb(c)))
 
 
-def search(tokens, edges, first=False):
+def search(tokens, edges, first=False, *, lex_bound=True):
     names = tuple(tokens)
     domains = {n: tokens[n].domain for n in names}
     neighbors = {n: {} for n in names}
@@ -155,6 +159,13 @@ def search(tokens, edges, first=False):
         bound = total + sum(min(costs[n][c] for c in values) for n, values in left.items())
         if best and bound > best[0]:
             return
+        if lex_bound and best and bound == best[0]:
+            # A tie must take a minimum-cost color in every remaining domain.
+            # Their lexicographically first vector bounds every equal-cost completion.
+            optimistic = tuple(picked[n] if n in picked else
+                               min(left[n], key=lambda c: (costs[n][c], c)) for n in names)
+            if optimistic >= best[1]:
+                return
         if not left:
             key = (total, tuple(picked[n] for n in names))
             if best is None or key < best:
@@ -183,12 +194,43 @@ def search(tokens, edges, first=False):
     return (best[0], dict(zip(names, best[1]))), nodes
 
 
+def components(tokens, edges):
+    neighbors = {n: set() for n in tokens}
+    active = [e for e in edges if e.minimum > 1]
+    for e in active:
+        neighbors[e.a].add(e.b)
+        neighbors[e.b].add(e.a)
+    remaining = set(tokens)
+    for start in tokens:
+        if start not in remaining:
+            continue
+        names = {start}
+        todo = [start]
+        while todo:
+            new = neighbors[todo.pop()] - names
+            names.update(new)
+            todo.extend(new)
+        remaining.difference_update(names)
+        yield {n: tokens[n] for n in sorted(names)}, [e for e in active if e.a in names]
+
+
 def solve(tokens, edges):
-    best, nodes = search(tokens, edges)
+    colors = {}
+    total = 0
+    nodes = 0
+    failed = None
+    for group, constraints in components(tokens, edges):
+        best, explored = search(group, constraints)
+        nodes += explored
+        if best is None:
+            failed = group, constraints
+            break
+        total += best[0]
+        colors.update(best[1])
     result = {"scope": "finite-opaque-srgb", "full_graph_nodes": nodes,
               "assignments_in_domain": math.prod(len(t.domain) for t in tokens.values())}
-    if best is not None:
-        total, colors = best
+    if failed is None:
+        colors = {n: colors[n] for n in tokens}
         lines = []
         for e in edges:
             before = contrast(tokens[e.a].original, tokens[e.b].original)
@@ -197,15 +239,15 @@ def solve(tokens, edges):
                           "before": str(before), "after": str(after), "pass": after >= e.minimum})
         return dict(result, status="optimal", cost=total, colors=colors, edges=lines)
     # Removing constraints preserves feasibility. A single deletion pass yields an IIS.
-    core = edges[:]
-    for edge in edges:
+    group, core = failed
+    for edge in core[:]:
         trial = [e for e in core if e != edge]
-        if search(tokens, trial, first=True)[0] is None:
+        if search(group, trial, first=True)[0] is None:
             core = trial
     witnesses = {}
     for edge in core:
-        feasible, _ = search(tokens, [e for e in core if e != edge], first=True)
-        witnesses[edge.id] = feasible[1]
+        feasible, _ = search(group, [e for e in core if e != edge], first=True)
+        witnesses[edge.id] = {n: feasible[1].get(n, t.original) for n, t in tokens.items()}
     return dict(result, status="infeasible", conflict=[e.id for e in core],
                 deletion_witnesses=witnesses)
 

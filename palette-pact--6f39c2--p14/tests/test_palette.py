@@ -91,6 +91,13 @@ class PaletteTests(unittest.TestCase):
         self.assertEqual((p.returncode, p.stdout), (2, ""))
         self.assertIn("duplicate", p.stderr)
 
+    def test_decimal_exponent_error(self):
+        text = json.dumps(fixture("counter.json")).replace("4.5", "1e999999999999999999999", 1)
+        result = cli(text)
+        self.assertEqual((result.returncode, result.stdout), (2, ""))
+        self.assertIn("decimal range", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_exhaustive_random(self):
         palette = ["#000000", "#212123", "#778899", "#ff4433", "#f9fafb"]
         for seed in range(100):

@@ -35,3 +35,15 @@ python3 -B -m unittest discover -s tests -v
 - CSS Color 4 §10.2 描述 sRGB 分段传递函数及 D65 白点，也支持多种其他色彩空间。本工具只实现上述不透明 sRGB 子集，未处理透明叠加、渐变、图像采样、色域映射或网页整体合规判定。[CSS Color 4](https://www.w3.org/TR/css-color-4/#predefined-sRGB)
 
 `evidence/exhaustive.py` 不调用产品搜索或对比度函数，枚举每一完整配色。可运行 `python3 -B evidence/exhaustive.py examples/counter.json examples/odd-cycle.json` 与 `evidence/v0.jsonl` 对照。随机测试用固定种子 0–99 比较成本、解和不可行结论。精确搜索的最坏开销随自由色标数指数增长，大域请先缩减备选色。详见 [迭代记录](ITERATIONS.md)。
+
+## 交付前独立复核
+
+```sh
+python3 -B verify.py examples/counter.json examples/counter.result.json
+python3 -B verify.py examples/odd-cycle.json examples/odd-cycle.result.json
+python3 -B evidence/components.py
+```
+
+`verify.py` 与求解器仅共享输入解释。它重新计算各边原始和修改后的比值（容许 <10⁻⁴² 的末位数值差），验证阈值、颜色域及锁定条件，然后在独立划分的分量上全枚举，比较完整配色的成本和平局顺序。遇到无解报告时仅穷举声称的冲突子图，并验证每份去边见证。输出给出复核的结论与实际枚举组合数；性能计数用于观察，无需信任即可验证结论。默认最多枚举各分量合计 200000 个组合，可用 `--limit N` 调整。退出 0 为证实，2 为输入或证据有误，3 为枚举预算不足。两份交付样例独立复核分别枚举 36、8 种组合。
+
+V3 求解器逐个处理独立的约束分量，相同最低代价分支还按色值字典序做下界比较。对 12 对独立标签，整图 V1 基线遍历 16381 个搜索节点，V3 遍历 48 个；对 12 个标签共用一张锁色纸面的情况，两者分别为 8192 和 26 个。统计量为搜索节点数，实际用时还受域和图结构影响。完整输入生成与基线比较在 [复现实验](evidence/components.py)，原始数据在 [测量记录](evidence/v3-components.jsonl)。
