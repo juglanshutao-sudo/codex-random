@@ -31,7 +31,7 @@ function render() {
   $('board').innerHTML=meta.map(([letter,english,place,art],i)=>{
     const controls=reveal?'<span class="label">本线回执</span><b class="result">'+winner(entry,i)+'</b>':
       '<span class="label">你的脚力</span><div class="step"><button aria-label="减少'+G.routes[i]+'脚力" data-step="-1" data-i="'+i+'">−</button><span class="count"><small>派</small><b id="bid-'+i+'"></b><small>点</small></span><button aria-label="增加'+G.routes[i]+'脚力" data-step="1" data-i="'+i+'">+</button></div>';
-    return '<article class="ticket"><div class="ticket-top"><span class="route-tag">'+letter+' / '+english+'</span><span class="serial">邮路 '+letter+'</span></div><div class="stamp"><img src="art/'+art+'.webp" alt=""></div><div class="info"><div class="title-info"><h3>'+G.routes[i]+'</h3><span class="place">'+place+'</span></div><div class="prize"><strong>'+entry.loads[i]+'</strong><small>件</small></div></div><div class="arrival">'+(reveal?'你 '+entry.bid[i]+' 点 · 对手 '+entry.rival[i]+' 点:'新到 '+entry.fresh[i]+' · 积件 '+entry.carry[i])+'</div><div class="bidline">'+controls+'</div></article>';
+    return '<article class="ticket"><div class="ticket-top"><span class="route-tag">'+letter+' / '+english+'</span><span class="serial">邮路 '+letter+'</span></div><div class="stamp"><img src="art/'+art+'.webp" alt=""></div><div class="info"><div class="title-info"><h3>'+G.routes[i]+'</h3><span class="place">'+place+'</span></div><div class="prize"><strong>'+entry.loads[i]+'</strong><small>件</small></div></div><div class="arrival">'+(reveal?'你 '+entry.bid[i]+' 点 · 对手 '+entry.rival[i]+' 点':'新到 '+entry.fresh[i]+' · 积件 '+entry.carry[i])+'</div><div class="bidline">'+controls+'</div></article>';
   }).join('');
   text('identity','局号 '+log.seed+'　·　朱鹭采用'+G.policies[log.policy][0]);
   if(reveal){
@@ -84,17 +84,28 @@ function exportLog(){
   const blob=new Blob([JSON.stringify(G.report(log),null,2)+'\n'],{type:'application/json'});
   const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download='north-coast-'+log.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function transferForm(h) {
+  const names=[...G.routes,'剩余脚力'];
+  const options=G.transferOptions(h);
+  return '<details class="whatif"><summary>复盘实验 · 移动一点脚力</summary><label>把 1 点从<select id="trial">'+options.map((o,i)=>'<option value="'+i+'">'+names[o.from]+' → '+names[o.to]+'</option>').join('')+'</select></label><p id="forecast" aria-live="polite"></p><p class="hint">固定对手本班派单，仅推算这一班。</p></details>';
+}
+function writeTrial(h) {
+  const opt=G.transferOptions(h)[+$('trial').value];
+  const ends=opt.outcomes.map((v,i)=>v===h.outcomes[i]?null:G.routes[i]+'改为'+(v===1?'青燕送达':v===-1?'朱鹭送达':h.round===6?'封存':'延班')).filter(Boolean);
+  const allocation=opt.bid.join(' / ');
+  text('forecast','试派 '+allocation+' 点：青燕 '+opt.gains[0]+' 件、朱鹭 '+opt.gains[1]+' 件（原为 '+h.gains.join(' / ')+'）。'+(ends.length?ends.join('，'):'三站归属相同')+'。'+(h.round<6?'下班你的上限 '+opt.nextCapacity+' 点。':''));
+}
 function ledger(){
   const hist=state.history;
   if(hist.length) replay=Math.min(Math.max(0,replay),hist.length-1);
   const h=hist[replay];
   let body='<p><b>'+log.seed+' · '+G.policies[log.policy][0]+'</b>　'+(state.done?finishLabel():'已封 '+hist.length+' / 6 班')+'</p>';
   if(h) {
-    body+='<div class="modal-row"><button id="prev" '+(replay===0?'disabled':'')+'>← 前班</button><b>回放 '+(replay+1)+' / '+hist.length+'</b><button id="next" '+(replay===hist.length-1?'disabled':'')+'>后班 →</button></div><table class="receipt"><thead><tr><th>邮路</th><th>待送</th><th>你 / 对手</th><th>结果</th></tr></thead><tbody>'+G.routes.map((name,i)=>'<tr><td>'+name+'</td><td>'+h.loads[i]+'</td><td>'+h.bid[i]+' / '+h.rival[i]+'</td><td>'+winner(h,i)+'</td></tr>').join('')+'</tbody></table><p>班后累计　青燕 '+h.afterScore[0]+' 件 · 朱鹭 '+h.afterScore[1]+' 件</p>';
+    body+='<div class="modal-row"><button id="prev" '+(replay===0?'disabled':'')+'>← 前班</button><b>回放 '+(replay+1)+' / '+hist.length+'</b><button id="next" '+(replay===hist.length-1?'disabled':'')+'>后班 →</button></div><table class="receipt"><thead><tr><th>邮路</th><th>待送</th><th>你 / 对手</th><th>结果</th></tr></thead><tbody>'+G.routes.map((name,i)=>'<tr><td>'+name+'</td><td>'+h.loads[i]+'</td><td>'+h.bid[i]+' / '+h.rival[i]+'</td><td>'+winner(h,i)+'</td></tr>').join('')+'</tbody></table><p>班后累计　青燕 '+h.afterScore[0]+' 件 · 朱鹭 '+h.afterScore[1]+' 件</p>'+transferForm(h);
   }else body+='<p>封单后可在这里逐班查看派单与投递结果。</p>';
   body+='<div class="modal-row"><button id="export">导出战报 JSON</button><button id="again">重玩此局</button></div>';
   show('投递战报',body);
-  if(h){$('prev').onclick=()=>{replay--;ledger();$('prev').disabled?$('next').focus():$('prev').focus();};$('next').onclick=()=>{replay++;ledger();$('next').disabled?$('prev').focus():$('next').focus();};}
+  if(h){$('trial').onchange=()=>writeTrial(h); writeTrial(h); $('prev').onclick=()=>{replay--;ledger();$('prev').disabled?$('next').focus():$('prev').focus();};$('next').onclick=()=>{replay++;ledger();$('next').disabled?$('prev').focus():$('next').focus();};}
   $('export').onclick=exportLog; $('again').onclick=()=>reset(G.record(log.seed,log.policy));
 }
 $('board').onclick=e=>{

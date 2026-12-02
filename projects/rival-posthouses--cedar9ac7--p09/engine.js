@@ -87,11 +87,23 @@
     if(old.done || !validBid(bid,old.desk.capacity[0])) throw Error('派单不在本班运力范围内。');
     return {...log,bids:[...log.bids,[...bid]]};
   }
+  function transferOptions(shift) {
+    const bins=[...shift.bid,shift.capacity[0]-sum(shift.bid)], options=[];
+    for(let from=0;from<bins.length;from++) for(let to=0;to<bins.length;to++) {
+      if(from===to || !bins[from]) continue;
+      const trial=[...bins]; trial[from]--; trial[to]++;
+      const bid=trial.slice(0,3), trialGains=[0,0];
+      const outcomes=bid.map((n,i)=>Math.sign(n-shift.rival[i]));
+      outcomes.forEach((sign,i)=>{if(sign)trialGains[sign>0?0:1]+=shift.loads[i];});
+      options.push({from,to,bid,outcomes,gains:trialGains,nextCapacity:8-fatigue(bid)});
+    }
+    return options;
+  }
   function report(log) {
     const s=state(log);
     return {...log,report:{houses:['青燕邮局','朱鹭邮局'],routes:[...routes],delivered:s.score,awaiting:s.carry,shifts:s.history}};
   }
-  const api={rounds,routes,policies,sum,record,state,validBid,fatigue,submit,report};
+  const api={rounds,routes,policies,sum,record,state,validBid,fatigue,submit,report,transferOptions};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.Posthouses=api;
 })(globalThis);

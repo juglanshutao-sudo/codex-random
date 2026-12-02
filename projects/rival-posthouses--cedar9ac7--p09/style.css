@@ -7,3 +7,5 @@
 .count{display:inline-flex;align-items:baseline;justify-content:center}.count small{display:none}
 @media(max-width:640px){.step button{width:42px;height:44px}.count small{display:inline;font-size:10px;color:var(--route)}.count b{min-width:14px}.step{gap:2px}.ticket{grid-template-columns:minmax(66px,25%) 1fr auto}.arrival{font-size:11px}.bottomline button{padding-block:7px;margin-top:-5px}.result{white-space:nowrap}}
 @media(max-width:360px){.step button{width:39px}.ticket{grid-template-columns:21% 1fr auto}.count small{font-size:9px}.step{gap:1px}}
+.whatif{margin:13px 0;border-block:1px solid var(--rule);padding:7px 0}.whatif summary{cursor:pointer;color:var(--teal);font-weight:700;padding:4px 0}.whatif summary:focus-visible{outline:3px solid #b35629;outline-offset:2px}.whatif label{display:flex;align-items:center;gap:9px;margin:7px 0}.whatif select{background:#fffaf0;max-width:100%;padding:6px 4px;border:1px solid var(--rule)}#forecast{font-size:14px}.whatif .hint{margin:6px 0}
+@media(max-width:640px){.ticket-top{min-height:24px;align-items:start}.prize{top:7px}.step button{-webkit-tap-highlight-color:transparent}}
