@@ -96,6 +96,8 @@ def spectrum(matrix):
 def dual_check(dice, matrix, hist, sides, cap, total):
     if sides >= cap:
         return {"status": "outside-domain", "reason": "requires 0 < sides < cap"}
+    if not dice:
+        return {"status": "empty-domain", "reason": "no feasible die for this face count and pip budget"}
     dual_d = cap - sides
     dual_sum = cap * (cap + 1) // 2 - total
     duals = designs(dual_d, cap, dual_sum, True)
