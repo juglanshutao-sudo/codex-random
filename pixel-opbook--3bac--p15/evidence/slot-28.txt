@@ -1,0 +1,19 @@
+12 × 7 | 4 channels | colorspace 0
+68 bytes = 14 header bytes + 46 payload bytes + 8 end-marker bytes
+23 chunks | 84 pixels | 6 cache evictions
+opcode   chunks    bytes   pixels
+RUN           4        4       65
+INDEX         7        7        7
+DIFF          4        4        4
+LUMA          1        2        1
+RGB           6       24        6
+RGBA          1        5        1
+file bytes	raster pixels	chunk	previous → result (RGBA)	cache
+[19,23)	[65,66)	RGB fe173f61	0a0707ff → 173f61ff	write[28] 
+[24,25)	[67,68)	INDEX 1c	173f62ff → 173f61ff	write[28] read[28] from pixel 65
+[25,29)	[68,69)	RGB fe573f61	173f61ff → 573f61ff	write[28] evicted 173f61ff from pixel 67
+[30,31)	[70,71)	DIFF 69	173f62ff → 173f61ff	write[28] Δrgb=0,0,-1 evicted 573f61ff from pixel 68
+[45,46)	[78,79)	INDEX 1c	00000000 → 173f61ff	write[28] read[28] from pixel 70
+[46,50)	[79,80)	RGB fe573f61	173f61ff → 573f61ff	write[28] evicted 173f61ff from pixel 78
+[50,54)	[80,81)	RGB fe173f61	573f61ff → 173f61ff	write[28] evicted 573f61ff from pixel 79
+[55,59)	[82,83)	RGB fe573f61	173f62ff → 573f61ff	write[28] evicted 173f61ff from pixel 80

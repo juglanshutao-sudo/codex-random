@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "header": {
+    "file_bytes": 588,
+    "profile_bytes": 588,
+    "version": "4.4.0",
+    "device_class": "mntr",
+    "color_space": "RGB ",
+    "pcs": "XYZ ",
+    "tag_count": 11,
+    "profile_id": {
+      "stored": "00000000000000000000000000000000",
+      "status": "unset"
+    }
+  },
+  "tags": [
+    {
+      "index": 0,
+      "signature": "desc",
+      "record_offset": 132,
+      "start": 264,
+      "end": 318,
+      "length": 54,
+      "block": 0
+    },
+    {
+      "index": 1,
+      "signature": "cprt",
+      "record_offset": 144,
+      "start": 320,
+      "end": 396,
+      "length": 76,
+      "block": 1
+    },
+    {
+      "index": 2,
+      "signature": "wtpt",
+      "record_offset": 156,
+      "start": 396,
+      "end": 416,
+      "length": 20,
+      "block": 2
+    },
+    {
+      "index": 3,
+      "signature": "chad",
+      "record_offset": 168,
+      "start": 416,
+      "end": 460,
+      "length": 44,
+      "block": 3
+    },
+    {
+      "index": 4,
+      "signature": "rXYZ",
+      "record_offset": 180,
+      "start": 460,
+      "end": 480,
+      "length": 20,
+      "block": 4
+    },
+    {
+      "index": 5,
+      "signature": "bXYZ",
+      "record_offset": 192,
+      "start": 592,
+      "end": 612,
+      "length": 20,
+      "block": null
+    },
+    {
+      "index": 6,
+      "signature": "gXYZ",
+      "record_offset": 204,
+      "start": 464,
+      "end": 484,
+      "length": 20,
+      "block": 5
+    },
+    {
+      "index": 7,
+      "signature": "rTRC",
+      "record_offset": 216,
+      "start": 520,
+      "end": 552,
+      "length": 32,
+      "block": 6
+    },
+    {
+      "index": 8,
+      "signature": "gTRC",
+      "record_offset": 228,
+      "start": 520,
+      "end": 552,
+      "length": 32,
+      "block": 6
+    },
+    {
+      "index": 9,
+      "signature": "bTRC",
+      "record_offset": 240,
+      "start": 520,
+      "end": 552,
+      "length": 32,
+      "block": 6
+    },
+    {
+      "index": 10,
+      "signature": "chrm",
+      "record_offset": 252,
+      "start": 552,
+      "end": 588,
+      "length": 36,
+      "block": 7
+    }
+  ],
+  "blocks": [
+    {
+      "id": 0,
+      "start": 264,
+      "end": 318,
+      "members": [
+        0
+      ],
+      "type": "mluc",
+      "value": {
+        "count": 1,
+        "previews": [
+          {
+            "locale": "en-US",
+            "text": "sRGB built-in",
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "start": 320,
+      "end": 396,
+      "members": [
+        1
+      ],
+      "type": "mluc",
+      "value": {
+        "count": 1,
+        "previews": [
+          {
+            "locale": "en-US",
+            "text": "No copyright, use freely",
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "start": 396,
+      "end": 416,
+      "members": [
+        2
+      ],
+      "type": "XYZ ",
+      "value": {
+        "triples": 1,
+        "first_xyz": [
+          0.964202880859375,
+          1.0,
+          0.8249053955078125
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "start": 416,
+      "end": 460,
+      "members": [
+        3
+      ],
+      "type": "sf32",
+      "value": {
+        "count": 9,
+        "preview": [
+          1.047882080078125,
+          0.022918701171875,
+          -0.0502166748046875,
+          0.0295867919921875,
+          0.990478515625,
+          -0.0170745849609375,
+          -0.009246826171875,
+          0.01507568359375,
+          0.751678466796875
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "start": 460,
+      "end": 480,
+      "members": [
+        4
+      ],
+      "type": null,
+      "value": null
+    },
+    {
+      "id": 5,
+      "start": 464,
+      "end": 484,
+      "members": [
+        6
+      ],
+      "type": null,
+      "value": null
+    },
+    {
+      "id": 6,
+      "start": 520,
+      "end": 552,
+      "members": [
+        7,
+        8,
+        9
+      ],
+      "type": "para",
+      "value": {
+        "function": 3,
+        "parameters": [
+          2.399993896484375,
+          0.9478607177734375,
+          0.0521392822265625,
+          0.077392578125,
+          0.0404510498046875
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "start": 552,
+      "end": 588,
+      "members": [
+        10
+      ],
+      "type": "chrm",
+      "value": {
+        "channels": 3,
+        "encoding": 0,
+        "first_xy": [
+          [
+            0.6399993896484375,
+            0.3300018310546875
+          ],
+          [
+            0.3000030517578125,
+            0.600006103515625
+          ],
+          [
+            0.149993896484375,
+            0.05999755859375
+          ]
+        ]
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "beyond_profile",
+      "detail": "end 612 exceeds header size 588",
+      "tag": 5
+    },
+    {
+      "code": "beyond_file",
+      "detail": "end 612 exceeds physical size 588",
+      "tag": 5
+    },
+    {
+      "code": "overlap",
+      "detail": "distinct payload ranges intersect",
+      "blocks": [
+        4,
+        5
+      ],
+      "intersection": [
+        464,
+        480
+      ]
+    },
+    {
+      "code": "layout_gap",
+      "detail": "unreferenced bytes beyond required padding",
+      "span": [
+        484,
+        520
+      ]
+    }
+  ]
+}

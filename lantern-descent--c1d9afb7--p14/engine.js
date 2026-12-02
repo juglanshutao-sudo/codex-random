@@ -27,8 +27,8 @@
     return list;
   }
   const normalize = s => String(s ?? '').trim().slice(0, 24).toUpperCase() || 'LIMESTONE';
-  function cave(seed) {
-    seed = normalize(seed);
+  function cave(seed) { return buildCave(normalize(seed)); }
+  function buildCave(seed) {
     const rng = random(seed);
     const nodes = [], edges = [], rows = [];
     const labels = shuffle(names, rng);
@@ -115,14 +115,29 @@
     return n;
   }
   function save(c,s) { return JSON.stringify({version:1,seed:c.seed,actions:s.history}); }
-  function restore(raw) {
+  function decode(raw, keepFrames) {
     try {
+      if (typeof raw!=='string' || raw.length>16384) return null;
       const data=JSON.parse(raw);
-      if (!data || data.version!==1 || typeof data.seed!=='string' || normalize(data.seed)!==data.seed || !Array.isArray(data.actions) || data.actions.length>128) return null;
-      const c=cave(data.seed); let s=start(c);
-      for (const a of data.actions) { const next=act(c,s,a); if (next===s) return null; s=next; }
-      return {c,s};
+      if (!data || data.version!==1 || typeof data.seed!=='string' || !Array.isArray(data.actions) || data.actions.length>128) return null;
+      // V1 truncated input before uppercasing it. A 24-character name can
+      // therefore produce a longer canonical seed (e.g. German sharp S).
+      if (!data.seed || data.seed.length>72 || data.seed!==data.seed.trim().toUpperCase()) return null;
+      const c=buildCave(data.seed); let s=start(c);
+      const frames=keepFrames ? [s] : null;
+      for (const action of data.actions) {
+        const next=act(c,s,action);
+        if (next===s) return null;
+        s=next;
+        if (frames) frames.push(s);
+      }
+      return frames ? {c,s,frames} : {c,s};
     } catch { return null; }
   }
-  return {SPECIMENS,GOAL,OIL,random,normalize,cave,exits,start,known,returnRoute,moveCost,act,save,restore};
+  const restore = raw => decode(raw,false);
+  function readLog(raw) {
+    const log=decode(raw,true);
+    return log && log.s.status!=='active' ? log : null;
+  }
+  return {SPECIMENS,GOAL,OIL,random,normalize,cave,exits,start,known,returnRoute,moveCost,act,save,restore,readLog};
 });

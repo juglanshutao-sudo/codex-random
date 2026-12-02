@@ -26,8 +26,9 @@ def audit(coords, show_pairs=False):
     return result
 
 
-def fixed_length(order, length):
-    """DFS for exactly this endpoint. Bits represent distances incident to any chosen pair."""
+def fixed_length(order, length, collect_all=False):
+    """Return representative rulers and the number of valid prefixes inspected."""
+    answers = []
     nodes = 0
 
     def search(prefix, used):
@@ -35,54 +36,73 @@ def fixed_length(order, length):
         nodes += 1
         remaining = order - 1 - len(prefix)
         if remaining == 0:
-            if order > 2 and prefix[1] >= length - prefix[-1]:
-                return None
-            return [*prefix, length]
-        for x in range(prefix[-1] + 1, length - remaining + 1):
-            new = 1 << (length - x)
+            if order == 2 or prefix[1] < length - prefix[-1]:
+                answers.append([*prefix, length])
+            return
+
+        # Between x and the endpoint lie 'remaining' distinct adjacent gaps.
+        # None can be a distance already formed by the prefix and endpoint.
+        available = ~used & ~1
+        tail_min = 0
+        for _ in range(remaining):
+            smallest_bit = available & -available
+            tail_min += smallest_bit.bit_length() - 1
+            available ^= smallest_bit
+        upper = length - tail_min
+        if len(prefix) > 1:
+            # Final gap exceeds first; reserve one site for each other interior.
+            upper = min(upper, length - prefix[1] - remaining)
+        for x in range(prefix[-1] + 1, upper + 1):
+            endpoint_bit = 1 << (length - x)
+            if endpoint_bit & used:
+                continue
+            new = endpoint_bit
             for mark in prefix:
                 bit = 1 << (x - mark)
-                if bit & new:
+                if bit & (new | used):
                     break
                 new |= bit
             else:
-                if not used & new:
-                    answer = search([*prefix, x], used | new)
-                    if answer is not None:
-                        return answer
-        return None
+                search([*prefix, x], used | new)
+                if answers and not collect_all:
+                    return
 
     if order == 1:
-        return ([0] if length == 0 else None), 1
-    return search([0], 1 << length), nodes
+        return ([[0]] if length == 0 else []), 1
+    search([0], 1 << length)
+    return answers, nodes
 
 
-def solve(order):
-    if not 1 <= order <= 9:
-        raise ValueError("solve expects an order from 1 through 9")
+def solve(order, collect_all=False):
+    if not 1 <= order <= 10:
+        raise ValueError("solve expects an order from 1 through 10")
     trials = []
     # Consecutive power-of-two gaps supply a constructive, finite upper bound.
     for length in range(order * (order - 1) // 2, 1 << (order - 1)):
-        marks, nodes = fixed_length(order, length)
+        rulers, nodes = fixed_length(order, length, collect_all)
         trials.append((length, nodes))
-        if marks is not None:
+        if rulers:
+            if collect_all:
+                return {"format": "golomb-family/1", "order": order,
+                        "length": length, "representatives": rulers}, trials
             return {"format": "golomb-optimum/1", "order": order,
-                    "length": length, "marks": marks}, trials
+                    "length": length, "marks": rulers[0]}, trials
     raise RuntimeError("constructive upper bound exhausted")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    search = commands.add_parser("solve", help="emit a JSON optimum for 1–9 marks")
+    search = commands.add_parser("solve", help="emit a JSON optimum for 1–10 marks")
     search.add_argument("order", type=int)
+    search.add_argument("--all", action="store_true", help="emit every optimum up to reflection")
     check = commands.add_parser("check", help="audit raw integer coordinates")
     check.add_argument("marks", type=int, nargs="+")
     check.add_argument("--pairs", action="store_true", help="include the full distance table for a valid ruler")
     args = parser.parse_args()
     try:
         if args.command == "solve":
-            result, _ = solve(args.order)
+            result, _ = solve(args.order, args.all)
         else:
             result = audit(args.marks, args.pairs)
     except ValueError as err:

@@ -1,0 +1,9 @@
+# Development evidence
+
+| Stage | Goal, change and verification | Residual question |
+| --- | --- | --- |
+| V0 feasibility | Froze the protocol before the pilot (SHA-256 9f20cb862b837c45d8d73a14b6e47e159d9f3307eb4c943bc40d9a84bd43b81b). Ran the [standalone probe](evidence/pilot.py) on two explicit schedules and 32,768 two-customer queues, seed 170. Mean 0.315161 differed from exact 0.314815 by 0.133 MC standard errors. [Pilot output](evidence/pilot.json) | Validate on longer queues and statistically separate the comparison arms. |
+| V1 complete experiment | Built configurable FCFS simulation, four-policy-evaluation replication records, keyed streams, customer replay, inference, and atomic publication to a new results directory. Six tests passed, including 200 event-driven oracle traces with ties and customer-level replay of the four costs. Ran all five planned conditions. [Tests](evidence/v1-tests.txt) · [raw data](evidence/study/raw.csv) | Sample differences needed an independent mean reference for every exponential condition. |
+| V3 reference comparison | Added analytical arrival-epoch propagation for arbitrary finite M/M/c cohorts, including unstable offered loads, and checks with closed forms for two and three customers, the uncongested boundary and simultaneous-arrival limit. Compared eight estimates with exact targets and retained the missed interval. Added condition-by-condition uncertainty figure. All nine tests passed. [Tests](evidence/tests.txt) · [exact comparisons](evidence/oracle.csv) | Analytic recursion covers exponential service. The released ratios quantify finite-cohort statistical efficiency at fixed queue evaluations. |
+
+The preregistration is a locally frozen design posted to the coordinating agent before the pilot. No third-party trial registry was used. The batch reviewer records carry independent assessments and the reviewed revision. This author log reports self-verification.

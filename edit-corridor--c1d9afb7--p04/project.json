@@ -9,10 +9,18 @@
   "purpose": "算法工程师测量给定阈值的字符串距离及工作量",
   "core_mechanism": "对角带动态规划同完整滚动数组 DP 与小规模独立真值比较",
   "inputs_outputs": "字符串与阈值 → 阈内距离、状态数和工作集",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "ea68d69d24d1260d0d6547b1bdd5fb3047200fb9",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "344819fdcb139e161572a0eb5d34e9e276d1438d",
   "run": "python3 corridor.py kitten sitting -k 3 --compare",
-  "demo": "evidence/demo.json",
-  "exploratory": true
+  "demo": "evidence/frontiers.json",
+  "exploratory": true,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "research_conclusion": "在声明范围内获得支持，具体假设、反例及适用边界见 README 与独立复验。"
 }

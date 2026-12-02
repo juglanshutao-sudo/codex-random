@@ -4,13 +4,13 @@
 <body>
 <div class="wrap">
 <header><div class="dept"><span class="strata-mark" aria-hidden="true">≋</span> 岩层勘探站 <span class="en">/ FIELD STATION</span></div>
-<div class="head-tools"><button id="help">玩法</button><button id="change">更换洞区 ↗</button></div></header>
+<div class="head-tools"><button id="help">玩法</button><button id="read-log">读日志</button><button id="change">更换洞区 ↗</button></div></header>
 <main><div class="mast"><div><div class="imprint">地下采样手记 <i></i> FIELD GAME</div><h1>Lantern <em>Descent</em></h1></div>
 <p>带回至少 <strong>3 种矿物</strong>。<br>每次前行，都要留下回程的光。</p></div>
 <div class="spread"><section class="map-card" aria-labelledby="map-title">
 <div class="plate-head"><h2 id="map-title">洞穴剖面</h2><span id="seed-tag"></span></div>
 <div class="map"><canvas id="stone" aria-hidden="true"></canvas><svg viewBox="0 0 740 421" id="routes" role="img" aria-labelledby="mapdesc"><title id="mapdesc">洞穴位置与可通行路线。地图下方提供对应移动按钮。</title></svg></div>
-<div class="legend"><span><i class="dot here"></i> 当前位置</span><span><i class="dot checked"></i> 已勘测</span><span><i class="dot unknown"></i> 未进入</span><span class="map-scale">剖面纵尺 · 米</span></div>
+<div class="legend"><span><i class="dot here" id="position-key"></i><span id="position-legend">当前位置</span></span><span><i class="dot checked"></i> 已勘测</span><span><i class="dot unknown"></i> 未进入</span><span class="map-scale">剖面纵尺 · 米</span></div>
 <div class="routes-head"><h2 id="route-head">通往哪里？</h2><span id="return"></span></div><div id="choices"></div>
 </section>
 <aside aria-label="勘探记录"><div class="ledger-title"><span>探险手记</span><i>Field notes</i></div>
@@ -22,5 +22,5 @@
 </aside></div>
 </main></div>
 <dialog id="sheet"><form method="dialog"><button value="close" class="close" aria-label="关闭">×</button></form><div id="dialog-body"></div></dialog>
-<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script><script src="archive.js"></script>
 </body></html>

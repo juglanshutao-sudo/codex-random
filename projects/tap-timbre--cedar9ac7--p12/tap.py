@@ -31,12 +31,24 @@ def store(db, row, snippet):
                     (row["id"],json.dumps(row),snippet.astype("<f4").tobytes()))
 
 
+def protect_export(path, sources):
+    for source in sources:
+        if path.resolve() == source.resolve() or (path.exists() and source.exists() and path.samefile(source)):
+            raise ValueError("export would overwrite a source recording or the private teaching database")
+
+
 def write_clip(path, x):
     path.parent.mkdir(parents=True,exist_ok=True)
-    wavfile.write(path, SR, np.int16(np.clip(x,-1,1)*32767))
-    rate,y=wavfile.read(path)
-    if rate!=SR or len(y)!=len(x):
-        raise ValueError("failed to verify exported clip")
+    with tempfile.NamedTemporaryFile(suffix=".wav",dir=path.parent,delete=False) as f:
+        tmp=Path(f.name)
+    try:
+        wavfile.write(tmp, SR, np.int16(np.clip(x,-1,1)*32767))
+        rate,y=wavfile.read(tmp)
+        if rate!=SR or len(y)!=len(x):
+            raise ValueError("failed to verify exported clip")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def main():
@@ -59,11 +71,13 @@ def main():
     listen.add_argument("--play",action="store_true",help="play through ffplay")
     args=p.parse_args()
     try:
-        rows=[r for r in corpus() if r["label"] in KNOWN]
+        all_events=corpus()
+        rows=[r for r in all_events if r["label"] in KNOWN]
         local=local_rows(args.state)
         if args.cmd=="listen":
             if not (args.out or args.play):
                 raise ValueError("choose --out or --play")
+            sources=[args.state]
             if args.id.startswith("user-"):
                 if not args.state.exists():
                     raise ValueError("local exemplar not found in this state")
@@ -73,22 +87,24 @@ def main():
                     raise ValueError("unknown local exemplar")
                 snippet=np.frombuffer(result[0],dtype="<f4")
             else:
-                row=next((r for r in rows if r["id"]==args.id),None)
+                row=next((r for r in all_events if r["id"]==args.id),None)
                 if row is None:
                     raise ValueError("unknown corpus exemplar ID")
                 source=args.cache/(row["recording"]+".wav")
                 if not source.is_file():
-                    raise ValueError(f"source audio absent: restore with python corpus.py {args.cache}")
+                    raise ValueError(f"source audio absent: restore with python corpus.py {args.cache} --only {row['recording']}")
+                sources.append(source)
                 snippet=clip(read_wav(source),round(row["anchor"]*SR))
             with tempfile.TemporaryDirectory() as d:
                 path=args.out or Path(d)/"event.wav"
+                protect_export(path,sources)
                 write_clip(path,snippet)
                 if args.play:
                     subprocess.run(["ffplay","-v","error","-nodisp","-autoexit",str(path)],check=True)
                 print(json.dumps({"event":args.id,"duration_s":len(snippet)/SR,"output":str(args.out) if args.out else None}))
             return 0
-        if args.cmd=="predict" and args.clip and args.clip.resolve()==args.wav.resolve():
-            raise ValueError("clip output must differ from source WAV")
+        if args.cmd=="predict" and args.clip:
+            protect_export(args.clip,[args.state,args.wav])
         x=read_wav(args.wav)
         try:
             at,snippet,v=event(x,args.at)

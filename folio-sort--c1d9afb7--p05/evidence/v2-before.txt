@@ -1,0 +1,52 @@
+test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) ... 
+  test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) (tag='001') ... FAIL
+  test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) (tag='003') ... FAIL
+test_orphans_and_missing_codes_have_field_provenance (test_review_findings.ReviewFindings.test_orphans_and_missing_codes_have_field_provenance) ... FAIL
+test_unsupported_encoding_never_reports_findings (test_review_findings.ReviewFindings.test_unsupported_encoding_never_reports_findings) ... FAIL
+
+======================================================================
+FAIL: test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) (tag='001')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_review_findings.py", line 21, in test_nested_control_cannot_match
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) (tag='003')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_review_findings.py", line 21, in test_nested_control_cannot_match
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_orphans_and_missing_codes_have_field_provenance (test_review_findings.ReviewFindings.test_orphans_and_missing_codes_have_field_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_review_findings.py", line 38, in test_orphans_and_missing_codes_have_field_provenance
+    self.assertEqual(actual, [
+AssertionError: Lists differ: [] != [('1:1', 'missing_subfield_code', '245[1]/[196 chars]55')]
+
+Second list contains 4 additional elements.
+First extra element 0:
+('1:1', 'missing_subfield_code', '245[1]/subfield[2]', 'subtitle')
+
+- []
++ [('1:1', 'missing_subfield_code', '245[1]/subfield[2]', 'subtitle'),
++  ('1:1', 'orphan_qualifier', '020[2]$q[1]', 'paper'),
++  ('1:1', 'orphan_qualifier', '020[2]$q[2]', 'v. 1'),
++  ('1:1', 'missing_subfield_code', '020[3]/subfield[1]', '0152038655')]
+
+======================================================================
+FAIL: test_unsupported_encoding_never_reports_findings (test_review_findings.ReviewFindings.test_unsupported_encoding_never_reports_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_review_findings.py", line 52, in test_unsupported_encoding_never_reports_findings
+    self.assertEqual(run.returncode, 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.145s
+
+FAILED (failures=4)

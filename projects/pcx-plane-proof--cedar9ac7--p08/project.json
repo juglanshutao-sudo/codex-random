@@ -9,7 +9,7 @@
   "main_user_action": "数字保存人员核查旧PCX图像是否被正确展开",
   "core_mechanism": "逐扫描行展开RLE后重组平面索引，区分调色板源、行填充与截断，生成带偏移的像素证据",
   "category": "C",
-  "title": "pcx-plane-proof",
+  "title": "PCX Plane Proof · 从像素查回原文件",
   "inputs_outputs": "PCX文件与坐标→无损像素、色表与物理游程来源",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -33,5 +33,12 @@
     "evidence/v3-odd-stride.json",
     "evidence/v3-palette.json"
   ],
-  "verified_tree_commit": "3c8e0f706dab203f0c8e2e60119c31d94e4ddab0"
+  "verified_tree_commit": "3c8e0f706dab203f0c8e2e60119c31d94e4ddab0",
+  "quota": {
+    "research": false,
+    "documented_demand": true
+  },
+  "demand_driven": true,
+  "demand_evidence": "research.md",
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }

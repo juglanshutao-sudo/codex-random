@@ -47,7 +47,10 @@ def compare_ballot(ballot, names, policy):
     require(isinstance(ballot, dict), "expected ballot object")
     use_tiers = "ranks" in ballot
     key = "ranks" if use_tiers else "pairs"
-    fields(ballot, ["weight", key], "ballot")
+    keys = ["weight", key]
+    if not use_tiers and "listed" in ballot:
+        keys.append("listed")
+    fields(ballot, keys, "ballot")
     weight = ballot["weight"]
     require(type(weight) is int and weight > 0, "weight must be a positive integer")
     groups = ballot[key]
@@ -69,6 +72,13 @@ def compare_ballot(ballot, names, policy):
             a, b = [candidate_index(name, names, "pair") for name in pair]
             followers.setdefault(a, set()).add(b)
             listed.update((a, b))
+        if "listed" in ballot:
+            declared = ballot["listed"]
+            require(isinstance(declared, list), "listed must be an array")
+            declared_set = {candidate_index(name, names, "listed") for name in declared}
+            require(len(declared_set) == len(declared), "repeated candidate in listed")
+            require(listed <= declared_set, "listed must include every pair endpoint")
+            listed = declared_set
         for start in listed:
             seen = set()
             pending = list(followers.get(start, ()))
@@ -82,14 +92,14 @@ def compare_ballot(ballot, names, policy):
     if policy == "last":
         omitted = set(names.values()) - listed
         strict.update((a, b) for a in listed for b in omitted)
-    return weight, strict
+    return weight, strict, listed
 
 
 def square(size):
     return [[0] * size for _ in range(size)]
 
 
-def count(profile):
+def layout(profile):
     fields(profile, ["candidates", "unranked", "ballots"], "profile")
     names = profile["candidates"]
     require(isinstance(names, list) and names, "candidates must be a nonempty array")
@@ -100,17 +110,59 @@ def count(profile):
     policy = profile["unranked"]
     require(policy in ("last", "abstain"), "unranked must be last or abstain")
     require(isinstance(profile["ballots"], list), "ballots must be an array")
-    tally = square(len(names))
-    total = 0
+    return index
+
+
+def rows(profile, index):
     for number, ballot in enumerate(profile["ballots"], 1):
         try:
-            weight, strict = compare_ballot(ballot, index, policy)
+            weight, strict, listed = compare_ballot(ballot, index, profile["unranked"])
         except Invalid as error:
             raise Invalid(f"ballot {number}: {error}") from error
+        yield number, ballot, weight, strict, listed
+
+
+def count(profile):
+    index = layout(profile)
+    tally = square(len(index))
+    total = 0
+    for _, _, weight, strict, _ in rows(profile, index):
         total += weight
         for a, b in strict:
             tally[a][b] += weight
     return total, tally
+
+
+def ledger(profile, left, right):
+    index = layout(profile)
+    a, b = candidate_index(left, index, "from"), candidate_index(right, index, "to")
+    require(a != b, "choose two distinct registered candidates")
+    records = []
+    sums = {"forward": 0, "reverse": 0, "none": 0}
+    for number, ballot, weight, strict, listed in rows(profile, index):
+        outcome = "none"
+        if (a, b) in strict:
+            outcome = "forward"
+        elif (b, a) in strict:
+            outcome = "reverse"
+        if a not in listed or b not in listed:
+            if profile["unranked"] == "abstain":
+                basis = "unranked-abstention"
+            elif a not in listed and b not in listed:
+                basis = "unranked-tied-last"
+            else:
+                basis = "listed-over-unranked"
+        elif "ranks" in ballot:
+            basis = "tied-rank" if outcome == "none" else "rank-order"
+        elif outcome == "none":
+            basis = "incomparable"
+        else:
+            pair = [left, right] if outcome == "forward" else [right, left]
+            basis = "stated-pair" if pair in ballot["pairs"] else "transitive-pair"
+        sums[outcome] += weight
+        records.append({"ballot": number, "weight": weight, "direction": outcome, "basis": basis})
+    return {"from": left, "to": right, "unranked": profile["unranked"],
+            "totals": sums, "ballots": records}
 
 
 def majority(tally):
@@ -248,12 +300,19 @@ def main():
     prove.add_argument("profile")
     prove.add_argument("from_name")
     prove.add_argument("to_name")
+    trace = commands.add_parser("ledger", help="trace the contribution of every ballot group to one direct duel")
+    trace.add_argument("profile")
+    trace.add_argument("from_name")
+    trace.add_argument("to_name")
     verify = commands.add_parser("check", help="validate a saved pair certificate against the ballots")
     verify.add_argument("profile")
     verify.add_argument("certificate")
     args = parser.parse_args()
     try:
         profile = read_json(args.profile)
+        if args.cmd == "ledger":
+            print(json.dumps(ledger(profile, args.from_name, args.to_name), ensure_ascii=False, indent=2))
+            return 0
         total, tally = count(profile)
         edges = majority(tally)
         if args.cmd == "check":

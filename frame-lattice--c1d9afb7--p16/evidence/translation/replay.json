@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "python",
+      "benchmark.py"
+    ],
+    "baseline": "evidence/v1/sweep.csv",
+    "bytes": 9857,
+    "sha256": "74f0648ed8bd77cfb0ea5c500795e5b6149568fea65bf2cb13d36d18c0fe3282",
+    "byte_equal": true
+  },
+  {
+    "command": [
+      "python",
+      "panel_benchmark.py"
+    ],
+    "baseline": "evidence/v3/panel-grid.csv",
+    "bytes": 4492,
+    "sha256": "f06d3ee435b4ed18ccef73b7d28ff214c36576a5bdd6f61339a780cf9262a535",
+    "byte_equal": true
+  },
+  {
+    "command": [
+      "python",
+      "lattice.py",
+      "examples/three_joint.json"
+    ],
+    "baseline": "evidence/v1/three-joint.json",
+    "bytes": 3124,
+    "sha256": "cd5d32621e98eba0ef8744ccd8d31a214724b56c92f2cbaa37878fe54b0bc81e",
+    "byte_equal": true
+  },
+  {
+    "command": [
+      "python",
+      "lattice.py",
+      "examples/crossed_panel.json"
+    ],
+    "baseline": "evidence/v3/panel.json",
+    "bytes": 4281,
+    "sha256": "87a4d8ec4eadc373f4ec4b9413b1d14dcb770635741d19aa8ae043f8fe2586b0",
+    "byte_equal": true
+  },
+  {
+    "command": [
+      "python",
+      "lattice.py",
+      "examples/crossed_panel.json",
+      "--work",
+      "east",
+      "west"
+    ],
+    "baseline": "evidence/v3/mutual.json",
+    "bytes": 3179,
+    "sha256": "2e25f27aec4094a96d79c595302867211f9142f5f396f5372764392e0fdbeab9",
+    "byte_equal": true
+  }
+]

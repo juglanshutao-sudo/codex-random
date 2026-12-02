@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P04",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "Paired Queue · 成对排队实验",
+  "name": "Paired Queue",
+  "category": "F",
+  "core_mechanism": "比较两台与三台服务台，测量共用顾客到达和服务抽样对等待差估计方差的影响。",
+  "purpose": "Simulation practitioners measure uncertainty of differences between staffing policies.",
+  "main_user_action": "Estimate a queue-policy difference with coupled versus independent randomness.",
+  "inputs_outputs": "Arrival/service settings and seeds to raw queue costs, variance ratios and intervals.",
+  "path": "paired-queue--3bac--p04",
+  "status": "研发与独立评审通过",
+  "version": "7908993f516569728601acf819a6b6806ee8e62b",
+  "run": "python paired_queue.py run examples/quick.json quick-run",
+  "demo": "evidence/variance-ratio.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P04/README.md",
+  "reviewers": [
+    "/root/science",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "evidence": "5,760 次复现记录。主条件方差比 1.636，95% 区间 1.473—1.805；反例条件下理论方差比为 1。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}

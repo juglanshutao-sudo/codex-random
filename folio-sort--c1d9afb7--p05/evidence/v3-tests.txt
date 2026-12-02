@@ -1,0 +1,20 @@
+test_ambiguous_identity_single_record_and_prefix (test_audit.AuditTests.test_ambiguous_identity_single_record_and_prefix) ... ok
+test_foreign_namespace_dtd_and_incomplete_batch (test_audit.AuditTests.test_foreign_namespace_dtd_and_incomplete_batch) ... ok
+test_human_report_and_exit_policy (test_audit.AuditTests.test_human_report_and_exit_policy) ... ok
+test_matching_is_scoped_and_evidence_is_direct (test_audit.AuditTests.test_matching_is_scoped_and_evidence_is_direct) ... ok
+test_no_duplicate_inputs_and_no_overwrite (test_audit.AuditTests.test_no_duplicate_inputs_and_no_overwrite) ... ok
+test_normalization_and_provenance (test_audit.AuditTests.test_normalization_and_provenance) ... ok
+test_original_library_record (test_audit.AuditTests.test_original_library_record) ... ok
+test_nested_control_cannot_match (test_review_findings.ReviewFindings.test_nested_control_cannot_match) ... ok
+test_orphans_and_missing_codes_have_field_provenance (test_review_findings.ReviewFindings.test_orphans_and_missing_codes_have_field_provenance) ... ok
+test_unsupported_encoding_never_reports_findings (test_review_findings.ReviewFindings.test_unsupported_encoding_never_reports_findings) ... ok
+test_changed_metadata_or_members_reopen_case (test_worksheet.WorksheetTests.test_changed_metadata_or_members_reopen_case) ... ok
+test_decision_survives_input_and_record_reordering (test_worksheet.WorksheetTests.test_decision_survives_input_and_record_reordering) ... ok
+test_edition_field_is_audited_when_presented (test_worksheet.WorksheetTests.test_edition_field_is_audited_when_presented) ... ok
+test_malformed_and_duplicate_decisions_do_not_write_report (test_worksheet.WorksheetTests.test_malformed_and_duplicate_decisions_do_not_write_report) ... ok
+test_removed_cases_and_new_keys_remain_visible (test_worksheet.WorksheetTests.test_removed_cases_and_new_keys_remain_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.589s
+
+OK

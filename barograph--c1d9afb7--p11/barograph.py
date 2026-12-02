@@ -1,5 +1,6 @@
 """Barograph — editable rhythm scores to millimetre-accurate cut sheets."""
 import argparse
+from contextlib import contextmanager
 from dataclasses import dataclass
 from fractions import Fraction
 from html import escape
@@ -10,6 +11,7 @@ import tempfile
 import unicodedata
 from xml.etree.ElementTree import Element, SubElement, tostring
 
+from rehearsal import write_midi, write_wav
 from layout import break_lines, place_measure, profile, widths_for_line
 
 PAPERS = {'a4': (210, 297), 'letter': (215.9, 279.4)}
@@ -115,11 +117,22 @@ class Pages:
     top: float
 
 
+def card_meter(score):
+    return score.meter + (f'  ♩{score.tempo}' if score.tempo else '')
+
+
 def pages_for(score,paper,margin):
     width,height = PAPERS[paper]
     if not math.isfinite(margin) or not 8<=margin<=35:
         raise ValueError("margin must be 8–35 mm")
-    profs = [profile([[(e.tick,e.dot) for e in lane] for lane in bar],score.total)
+    # A physical label gutter is part of each indivisible card's minimum width.
+    cells = max(sum(2 if unicodedata.east_asian_width(c) in ('W','F') else 1
+                    for c in name) for name in score.voices)
+    inset = 5.0 + cells*1.60
+    number_digits = max(2,len(str(len(score.bars))))
+    card_minimum = 6 + number_digits*1.65 + len(card_meter(score))*1.75
+    profs = [profile([[(e.tick,e.dot) for e in lane] for lane in bar],score.total,
+                     inset,card_minimum)
              for bar in score.bars]
     systems = break_lines(profs,width-2*margin)
     top = margin+36
@@ -261,12 +274,14 @@ def render_page(score, pages, index):
             node(bar,'rect',x=x,y=top,width=bw,height=pages.card_height,fill='none',
                  stroke='#a3a4a0',stroke_width=.18,stroke_dasharray='1.15 1.1')
             label(bar,x+1.6,top+4.2,f'{bar_num+1:02}',2.55,MONO,ACCENT,font_weight='bold')
+            label(bar,x+bw-1.6,top+4.2,card_meter(score),2.55,SANS,text_anchor='end')
             positions = place_measure(pages.profiles[bar_num],bw)
             for voice,events in enumerate(score.bars[bar_num]):
                 y = top+13.5+11*voice
-                line(bar,x+1,y,x+bw-1,y,.23,'#586060')
+                line(bar,x+positions[0]-2.0,y,x+bw-1,y,.23,'#586060')
                 line(bar,x+bw-1,y-1.65,x+bw-1,y+1.65,.35)
-                label(bar,x+1.25,y+3.3,str(voice+1),1.85,MONO,'#505857')
+                label(bar,x+1.4,y+.9,score.voices[voice],2.5,MONO,INK,
+                      **{'class':'voice-name','id':f'bar-{bar_num+1}-voice-{voice+1}'})
                 draw_lane(bar,events,positions,x,y,score.group,voice+1)
             x += bw
     y = h-m-3
@@ -299,12 +314,18 @@ def export_file(score,pages,path,page):
                    f'<style>{css}</style><body>' +
                    ''.join(render_page(score,pages,i) for i in range(n)) + '</body></html>')
     else:
-        raise ValueError("choose a .svg sheet or a .html printable booklet")
+        raise ValueError("choose .svg, .html, .mid or .wav output")
+    with atomic_output(path) as stream:
+        stream.write(content.encode('utf-8'))
+
+
+@contextmanager
+def atomic_output(path):
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=path.parent,delete=False) as f:
+        with tempfile.NamedTemporaryFile('wb',dir=path.parent,delete=False) as f:
             temporary = Path(f.name)
-            f.write(content)
+            yield f
         temporary.replace(path)
     finally:
         if temporary is not None:
@@ -314,7 +335,7 @@ def export_file(score,pages,path,page):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('source',type=Path,help='UTF-8 .rhythm source')
-    cli.add_argument('output',type=Path,help='SVG sheet or self-contained printable HTML')
+    cli.add_argument('output',type=Path,help='SVG sheet, printable HTML, rehearsal MIDI (.mid) or stereo WAV')
     cli.add_argument('--paper',choices=PAPERS,default='a4')
     cli.add_argument('--margin',type=float,default=16,metavar='MM')
     cli.add_argument('--page',type=int,help='1-based SVG page selection')
@@ -323,6 +344,15 @@ def main():
         if args.source.resolve()==args.output.resolve():
             raise ValueError("source and output must be different files")
         score = parse_score(args.source.read_text(encoding='utf-8'))
+        suffix = args.output.suffix.lower()
+        if suffix in ('.mid','.wav'):
+            if args.page is not None:
+                raise ValueError("--page applies to printed SVG sheets")
+            with atomic_output(args.output) as stream:
+                writer = write_midi if suffix=='.mid' else write_wav
+                writer(score,stream)
+            print(f"{args.output} · 1 count-in + {len(score.bars)} measures · ♩ = {score.tempo or 96}")
+            return
         pages = pages_for(score,args.paper,args.margin)
         export_file(score,pages,args.output,args.page)
     except (OSError,ValueError) as exc:

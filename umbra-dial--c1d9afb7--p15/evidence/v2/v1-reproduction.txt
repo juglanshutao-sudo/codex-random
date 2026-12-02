@@ -1,0 +1,8 @@
+3.5 {'printed_marks': 49, 'minimum_mm': 0.366, 'under_half_mm': 16, 'step_minutes': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]}
+Traceback (most recent call last):
+  File "/workspace/lab-current/umbra-dial--c1d9afb7--p15/tests/rim.py", line 47, in <module>
+    main()
+  File "/workspace/lab-current/umbra-dial--c1d9afb7--p15/tests/rim.py", line 35, in main
+    assert res["minimum_mm"]>=1.0
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

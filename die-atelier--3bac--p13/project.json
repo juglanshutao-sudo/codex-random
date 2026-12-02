@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P13",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "Die Atelier · 骰面工坊",
+  "name": "Die Atelier",
+  "category": "B",
+  "core_mechanism": "用骰子完成订单并永久更换骰面，当前订单的取舍会改变以后每次掷出的概率。",
+  "purpose": "Solo players redesign die faces over a short contract campaign.",
+  "main_user_action": "Roll, allocate resources and refit faces between contracts.",
+  "inputs_outputs": "Run seed and tactical choices to evolving dice, campaign outcome and replay.",
+  "path": "die-atelier--3bac--p13",
+  "status": "研发与独立评审通过",
+  "version": "8d2771dcb1ce2e2f7bff42b1ab728ad29d57afc0",
+  "run": "python3 -m http.server 8713 --bind 127.0.0.1",
+  "demo": "evidence/refit.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P13/README.md",
+  "reviewers": [
+    "/root/visual"
+  ],
+  "evidence": "浏览器完成五张订单并逐步回放完整决策。同一组 256 个种子中自适应改面策略获得 232 次通关，保持原骰面策略获得 91 次。",
+  "reference_comparison": "DESIGN.md",
+  "exploratory": false,
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "node",
+      "tests/rules.test.mjs"
+    ]
+  ]
+}

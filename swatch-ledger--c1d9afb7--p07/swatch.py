@@ -12,11 +12,12 @@ import statistics
 import sys
 import tempfile
 
+from cgats_chart import ILLUMINANTS, SIGNATURES, read_table
 from colour_difference import delta_e_00
 
 
 REQUIRED = ("patch_id", "L", "a", "b", "illuminant", "observer")
-OPTIONAL_CONDITIONS = ("geometry", "backing", "measurement_mode")
+OPTIONAL_CONDITIONS = ("geometry", "backing", "measurement_mode", "polarization")
 COLUMNS = ("patch_id", "status", "reference_L", "reference_a", "reference_b",
            "measured_L", "measured_a", "measured_b", "delta_L", "delta_a",
            "delta_b", "delta_e_00")
@@ -24,8 +25,18 @@ COLUMNS = ("patch_id", "status", "reference_L", "reference_a", "reference_b",
 
 def load_chart(path):
     raw = path.read_bytes()
-    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    headers = next(rows, [])
+    text = raw.decode("utf-8-sig")
+    first_line = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    if first_line in SIGNATURES:
+        try:
+            headers, records, format_info = read_table(text)
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+    else:
+        csv_rows = csv.reader(io.StringIO(text, newline=""), strict=True)
+        headers = next(csv_rows, [])
+        records = ((csv_rows.line_num, values) for values in csv_rows)
+        format_info = {"format": "CSV"}
     if not set(REQUIRED).issubset(headers):
         raise ValueError(f"{path}: required columns: {', '.join(REQUIRED)}")
     if len(set(headers)) != len(headers) or "" in headers:
@@ -34,10 +45,10 @@ def load_chart(path):
     samples = {}
     first_lines = {}
     conditions = None
-    for values in rows:
+    for line_number, values in records:
         if not values:
             continue
-        where = f"{path}:{rows.line_num}"
+        where = f"{path}:{line_number}"
         if len(values) != len(headers):
             raise ValueError(f"{where}: expected {len(headers)} columns, got {len(values)}")
         row = {key: value.strip() for key, value in zip(headers, values)}
@@ -56,7 +67,7 @@ def load_chart(path):
             raise ValueError(f"{where}: L must be within 0..100 for {patch!r}")
         illum = row["illuminant"].upper()
         observer = row["observer"]
-        if illum not in {"A", "C", "D50", "D55", "D65", "D75", "E", "F2", "F7", "F11"}:
+        if illum not in ILLUMINANTS:
             raise ValueError(f"{where}: unsupported illuminant {illum!r}")
         if observer not in {"2", "10"}:
             raise ValueError(f"{where}: observer must be 2 or 10 degrees")
@@ -70,10 +81,10 @@ def load_chart(path):
             raise ValueError(f"{where}: mixed conditions within chart")
         conditions = current
         samples[patch] = lab
-        first_lines[patch] = rows.line_num
+        first_lines[patch] = line_number
     if not samples:
         raise ValueError(f"{path}: empty chart")
-    source = {"file": path.name, "sha256": hashlib.sha256(raw).hexdigest(), "patch_count": len(samples)}
+    source = {"file": path.name, "sha256": hashlib.sha256(raw).hexdigest(), "patch_count": len(samples), **format_info}
     return samples, conditions, source
 
 
@@ -157,7 +168,7 @@ def main(argv=None):
                   "summary": summary, "patches": rows}
         save(report, args.out)
     except (OSError, ValueError, csv.Error, ArithmeticError) as exc:
-        print(f"QC input/output error (CSV): {exc}", file=sys.stderr)
+        print(f"QC input/output error (CSV/CGATS): {exc}", file=sys.stderr)
         return 2
     print(f"{verdict} | " + " ".join(f"{key}={count}" for key, count in counts.items()))
     print(f"report: {args.out / 'report.json'}")

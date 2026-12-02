@@ -303,7 +303,99 @@ def readable(report):
     return "\n".join(lines) + "\n"
 
 
-def save_scan(source, output):
+def first_difference(expected, observed):
+    """Descend in sorted component order, returning one concrete discrepancy."""
+    left_nodes, right_nodes = expected.nodes, observed["objects"]
+
+    def describe(nodes, key):
+        if key is None:
+            return None
+        node = nodes[key]
+        if node["kind"] == "dir":
+            return {"kind": "dir", "id": key, "entry_count": len(node["entries"])}
+        return {"id": key, **node}
+
+    def descend(path, a, b):
+        if a == b:
+            return None
+        left = describe(left_nodes, a)
+        right = describe(right_nodes, b)
+        if left is None:
+            change = "added"
+        elif right is None:
+            change = "removed"
+        elif left["kind"] != right["kind"]:
+            change = "type_changed"
+        elif left["kind"] == "dir":
+            before = dict(left_nodes[a]["entries"])
+            after = dict(right_nodes[b]["entries"])
+            for name in sorted(before.keys() | after.keys()):
+                if before.get(name) != after.get(name):
+                    return descend(child_path(path, name), before.get(name), after.get(name))
+            raise AssertionError("distinct valid directory hashes with identical entries")
+        else:
+            change = "modified"
+        return {"path": path, "change": change, "expected": left, "observed": right}
+
+    return descend("", expected.root, observed["root"])
+
+
+def verify(snapshot_path, expected_root, tree):
+    report = {"format": "leaf-delta/verification-1"}
+
+    def finish(code, status, **fields):
+        return code, {**report, **fields, "status": status}
+
+    if expected_root is None and tree is None:
+        return finish(2, "invalid_request", detail="supply --root or --tree")
+    if expected_root is not None:
+        if not digest_field(expected_root):
+            return finish(2, "invalid_request", detail="expected 64 lowercase hex digits for --root")
+        report["expected_root"] = expected_root
+    try:
+        snapshot = Snapshot.read(snapshot_path)
+    except OSError as exc:
+        return finish(2, "snapshot_unreadable", detail=str(exc))
+    except (ValueError, RecursionError) as exc:
+        return finish(4, "invalid_snapshot", detail=str(exc))
+    report["snapshot_root"] = snapshot.root
+    if expected_root is not None and snapshot.root != expected_root:
+        return finish(3, "root_mismatch")
+    if tree is not None:
+        try:
+            observed = scan(tree)
+        except (OSError, ValueError, RecursionError) as exc:
+            return finish(5, "scan_failed", detail=str(exc))
+        report["tree_root"] = observed["root"]
+        if observed["root"] != snapshot.root:
+            return finish(1, "tree_changed", first_difference=first_difference(snapshot, observed))
+    return finish(0, "verified")
+
+
+def readable_verification(report):
+    lines = ["Leaf Delta · " + report["status"]]
+    for field in ("expected_root", "snapshot_root", "tree_root"):
+        if field in report:
+            lines.append(f"{field}  {report[field]}")
+    if "detail" in report:
+        lines.append(quoted(report["detail"]))
+    if "first_difference" in report:
+        first = report["first_difference"]
+        lines.append(f"{first['change']}  {quoted(first['path'])}")
+        for side in ("expected", "observed"):
+            node = first[side]
+            if node is None:
+                lines.append(f"{side}  ∅")
+            elif node["kind"] == "file":
+                lines.append(f"{side}  file  {node['bytes']} B  sha256={node['sha256']}")
+            elif node["kind"] == "link":
+                lines.append(f"{side}  link  => {quoted(node['target'])}")
+            else:
+                lines.append(f"{side}  dir  {node['entry_count']} entries  {node['id']}")
+    return "\n".join(lines) + "\n"
+
+
+def save_scan(source, output, replace=False):
     source = Path(source)
     output = Path(output)
     # Replacement happens at the directory entry, even when the final entry is a link.
@@ -319,7 +411,14 @@ def save_scan(source, output):
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temp, output)
+        if replace:
+            os.replace(temp, output)
+        else:
+            # link(2) publishes the complete file and refuses any existing entry atomically.
+            try:
+                os.link(temp, output)
+            except FileExistsError as exc:
+                raise Problem(f"output already exists: {str(output)!r}; use --replace to update it") from exc
     finally:
         if temp is not None:
             Path(temp).unlink(missing_ok=True)
@@ -332,14 +431,25 @@ def main():
     scan_cmd = sub.add_parser("scan", help="scan a directory and atomically write a snapshot")
     scan_cmd.add_argument("source")
     scan_cmd.add_argument("output")
+    scan_cmd.add_argument("--replace", action="store_true",
+                          help="atomically replace the destination entry, including a symlink")
     diff_cmd = sub.add_parser("diff", help="compare two verified snapshots offline")
     diff_cmd.add_argument("old")
     diff_cmd.add_argument("new")
     diff_cmd.add_argument("--json", action="store_true", help="emit structured report")
+    verify_cmd = sub.add_parser("verify", help="check a trusted root or a mounted source tree")
+    verify_cmd.add_argument("snapshot")
+    verify_cmd.add_argument("--root", help="independently retained root object ID")
+    verify_cmd.add_argument("--tree", help="live directory to rescan and diagnose")
+    verify_cmd.add_argument("--json", action="store_true", help="emit structured verification result")
     args = cli.parse_args()
     try:
         if args.command == "scan":
-            print(save_scan(args.source, args.output))
+            print(save_scan(args.source, args.output, args.replace))
+        elif args.command == "verify":
+            code, result = verify(args.snapshot, args.root, args.tree)
+            sys.stdout.write(pretty(result) if args.json else readable_verification(result))
+            return code
         else:
             result = difference(Snapshot.read(args.old), Snapshot.read(args.new))
             sys.stdout.write(pretty(result) if args.json else readable(result))

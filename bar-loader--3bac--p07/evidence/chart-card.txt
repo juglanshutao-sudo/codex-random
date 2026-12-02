@@ -1,0 +1,31 @@
+BAR LOADER  •  kg  •  fewest-plates
+Bar 20   collar 2.5 on each side
+Stacks read from the centre outward. Perform each change on both sides.
+Start   15 | collar
+
+01   56 kg
+     remove collar → add 0.5 → add collar
+     L/R   15 | 0.5 | collar
+     Spare pairs   25×1, 20×1, 15×0, 10×1, 5×1, 2.5×1, 2×1, 1.5×1, 1×1, 0.5×0
+
+02   57 kg
+     remove collar → remove 0.5 → add 1 → add collar
+     L/R   15 | 1 | collar
+     Spare pairs   25×1, 20×1, 15×0, 10×1, 5×1, 2.5×1, 2×1, 1.5×1, 1×0, 0.5×1
+
+03   59 kg
+     remove collar → remove 1 → add 2 → add collar
+     L/R   15 | 2 | collar
+     Spare pairs   25×1, 20×1, 15×0, 10×1, 5×1, 2.5×1, 2×0, 1.5×1, 1×1, 0.5×1
+
+04   60 kg
+     remove collar → remove 2 → add 2.5 → add collar
+     L/R   15 | 2.5 | collar
+     Spare pairs   25×1, 20×1, 15×0, 10×1, 5×1, 2.5×0, 2×1, 1.5×1, 1×1, 0.5×1
+
+05   60 kg
+     keep current load
+     L/R   15 | 2.5 | collar
+     Spare pairs   25×1, 20×1, 15×0, 10×1, 5×1, 2.5×0, 2×1, 1.5×1, 1×1, 0.5×1
+
+7 plate-pair moves (14 individual plates moved)   •   8 collar-pair moves

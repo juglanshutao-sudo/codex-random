@@ -8,15 +8,26 @@
   "directory": "umbra-dial--c1d9afb7--p15",
   "purpose": "供日晷制作者与天文社团按当地纬度生成可印的晷面与晷针",
   "core_mechanism": "时角到水平晷面的投影与同纬度晷针的等比例展开",
-  "inputs_outputs": "有符号纬度、毫米尺寸与纸型 → 带双轴校准尺与剪折说明的 SVG 和 PDF",
+  "inputs_outputs": "纬度与毫米尺寸 → 自适应真太阳时晷面与晷针；民用日期、经度与固定 UTC 偏移 → 观测表和 CSV",
   "technology": "Python CLI / SVG / ReportLab PDF",
-  "keywords": ["水平日晷", "真太阳时", "裁折纸样", "三维投影"],
-  "status": "独立审查中",
-  "version": "V1",
+  "keywords": [
+    "水平日晷",
+    "真太阳时",
+    "裁折纸样",
+    "三维投影"
+  ],
+  "status": "已完成",
+  "version": "V3",
   "run": "python umbra.py --latitude 39.9 --out my-dial",
-  "demo": "examples/oxford/field-plates.pdf",
-  "preview": "evidence/v1/oxford-1.png",
-  "evidence": "evidence/v1/verification.json",
+  "demo": "examples/oxford/observation.pdf",
+  "preview": "evidence/v3/oxford-plate.png",
+  "evidence": "evidence/v3/verification.json",
   "demand_evidence": "docs/research.md",
-  "exploratory": false
+  "exploratory": false,
+  "reviewed_candidate": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
 }

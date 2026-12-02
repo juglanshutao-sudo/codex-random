@@ -1,0 +1,20 @@
+ISO28178
+ORIGINATOR "Fogra, www.fogra.org"
+DESCRIPTOR "FOGRA39"
+CREATED    "December 2006"
+INSTRUMENTATION "D50, 2 degree, geometry 45/0, no polarisation filter, white backing, according to ISO 13655"
+PRINT_CONDITIONS "Offset printing, according to ISO 12647-2:2004/Amd 1, OFCOM, paper type 1 or 2 = coated art, 115 g/m2, tone value increase curves A (CMY) and B (K)"
+NUMBER_OF_FIELDS 11
+BEGIN_DATA_FORMAT
+SAMPLE_ID CMYK_C CMYK_M CMYK_Y CMYK_K XYZ_X XYZ_Y XYZ_Z LAB_L LAB_A LAB_B
+END_DATA_FORMAT
+NUMBER_OF_SETS 7
+BEGIN_DATA
+1        0     0     0     0   84.48   87.62   74.57   95.00    0.00   -2.00
+2        0    10     0     0   77.89   77.75   68.26   90.67    5.90   -3.86
+5        0    40     0     0   58.85   50.57   47.38   76.42   25.78   -6.91
+9        0   100     0     0   33.03   16.79   15.01   48.00   74.00   -3.00
+11      10    10     0     0   69.05   70.36   66.38   87.17    2.62   -8.14
+42      40    55     0     0   28.99   24.69   34.20   56.77   21.28  -23.66
+73     100     0     0     0   15.02   22.93   52.85   55.00  -37.00  -50.00
+END_DATA

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P02",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "Splice Lock · 错位后的前缀码",
+  "name": "Splice Lock",
+  "category": "G",
+  "core_mechanism": "保持信源和每个符号码长不变，改树边标签后观察删去一位要多久重新同步。",
+  "purpose": "Communication researchers inspect how variable-length codes regain true symbol boundaries after a single dropped bit.",
+  "main_user_action": "Compare resynchronization tails across codebooks of identical symbol lengths but different edge labels.",
+  "inputs_outputs": "Prefix code, symbol distribution, bit deletion and streams to boundary lag distributions and witness traces.",
+  "path": "splice-lock--3bac--p02",
+  "status": "研发与独立评审通过",
+  "version": "c3dd09f04f328507b0ab62f1b91bab1c87e6b704",
+  "run": "python3 -B splice.py trace examples/channel.json examples/deletion.json",
+  "demo": "evidence/survival.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P02/README.md",
+  "reviewers": [
+    "/root/science",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "evidence": "2,048 对删除试验中，观察四位后仍未恢复的次数为 52 和 502。另以精确递推核对有限窗尾概率。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}

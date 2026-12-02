@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P13",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "project_path": "projects/ruler-golomb--cedar9ac7--p13",
+  "purpose": "复核任意给定短刻度尺能否实现全部距离唯一",
+  "main_user_action": "复核任意给定短刻度尺能否实现全部距离唯一",
+  "core_mechanism": "位掩码精确搜索 Golomb 尺、长度界与反射归一化",
+  "category": "G",
+  "title": "刻度尺最短性复核",
+  "inputs_outputs": "标记数或自定义刻度→最短尺及碰撞见证",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python verify.py evidence/order10-family.json",
+  "demo": "evidence/order10-family.json",
+  "review": "reviews/p14.md",
+  "reviews": [
+    "reviews/p14.md"
+  ],
+  "evidence": [
+    "evidence/acceptance.py",
+    "evidence/acceptance.txt",
+    "evidence/ambiguous.json",
+    "evidence/final.sha256",
+    "evidence/order10-family-replay.json",
+    "evidence/order10-family.json",
+    "evidence/order5-family.json",
+    "evidence/order9-family-replay.json",
+    "evidence/order9-family.json",
+    "evidence/search_profile.py",
+    "evidence/stages.md",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-collision.json",
+    "evidence/v1-order9.json",
+    "evidence/v1-replay.json",
+    "evidence/v1-search.jsonl",
+    "evidence/v2-rejection.json",
+    "evidence/v2-replay.json",
+    "evidence/v3-search.jsonl"
+  ],
+  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

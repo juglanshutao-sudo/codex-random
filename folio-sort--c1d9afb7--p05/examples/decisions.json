@@ -1,0 +1,109 @@
+{
+  "schema": "folio-sort/worksheet-1",
+  "cases": [
+    {
+      "kind": "control_conflict",
+      "key": [
+        "EXAMPLE",
+        "A-104"
+      ],
+      "fingerprint": "392455c4db3717b521f14415d89ff4982d448efb9900e00d82cb5360fb8e73dd",
+      "members": [
+        {
+          "ref": "2:1",
+          "source": "examples/vendor-staging.xml",
+          "title": "Arithmetic.",
+          "edition": [],
+          "identity": [
+            "EXAMPLE",
+            "A-104"
+          ],
+          "evidence": [
+            {
+              "field": "003[1]",
+              "raw": "EXAMPLE"
+            },
+            {
+              "field": "001[1]",
+              "raw": "A-104"
+            }
+          ]
+        },
+        {
+          "ref": "2:2",
+          "source": "examples/vendor-staging.xml",
+          "title": "A field guide to slate roofs",
+          "edition": [],
+          "identity": [
+            "EXAMPLE",
+            "A-104"
+          ],
+          "evidence": [
+            {
+              "field": "003[1]",
+              "raw": "EXAMPLE"
+            },
+            {
+              "field": "001[1]",
+              "raw": "A-104"
+            }
+          ]
+        }
+      ],
+      "decision": "confirmed",
+      "note": "Contact vendor about A-104."
+    },
+    {
+      "kind": "edition_hint",
+      "key": "9780152038656",
+      "fingerprint": "6402292195cd158fe952f7fff34e92405bb19d6bd699b19db059d974cd78c8dd",
+      "members": [
+        {
+          "ref": "1:1",
+          "source": "examples/sandburg.xml",
+          "title": "Arithmetic /",
+          "edition": [
+            "1st ed."
+          ],
+          "identity": [
+            "DLC",
+            "92005291"
+          ],
+          "evidence": [
+            {
+              "field": "020[1]$a[1]",
+              "raw": "0152038655 :",
+              "status": "usable",
+              "isbn13": "9780152038656",
+              "qualifiers": []
+            }
+          ]
+        },
+        {
+          "ref": "2:1",
+          "source": "examples/vendor-staging.xml",
+          "title": "Arithmetic.",
+          "edition": [],
+          "identity": [
+            "EXAMPLE",
+            "A-104"
+          ],
+          "evidence": [
+            {
+              "field": "020[1]$a[1]",
+              "raw": "978-0-15-203865-6 (cloth)",
+              "status": "usable",
+              "isbn13": "9780152038656",
+              "qualifiers": [
+                "cloth"
+              ]
+            }
+          ]
+        }
+      ],
+      "decision": "dismissed",
+      "note": "Training example: keep both source records."
+    }
+  ],
+  "retired_cases": []
+}

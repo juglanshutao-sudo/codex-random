@@ -9,10 +9,18 @@
   "purpose": "控制工程学习者在过高目标撤销后比较温控恢复",
   "core_mechanism": "含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略",
   "inputs_outputs": "设定值、模型与扰动 → 温度轨迹、恢复误差",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "b9d7cab234bc115a81fb1bb61fe9d0dbe268e9cb",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "3469422846a135309d0978886e00f828c7e91e5e",
   "run": "python3 bench.py demo",
-  "demo": "evidence/recovery.png",
-  "exploratory": true
+  "demo": "evidence/sensitivity/map.png",
+  "exploratory": true,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "research_conclusion": "在声明范围内获得支持，具体假设、反例及适用边界见 README 与独立复验。"
 }

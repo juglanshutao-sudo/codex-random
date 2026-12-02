@@ -1,0 +1,73 @@
+test_component_with_true_and_apparent_zero_modes (test_exact_rank.ExactGeometry.test_component_with_true_and_apparent_zero_modes) ... ERROR
+test_decimal_coordinates_do_not_round_before_exact_check (test_exact_rank.ExactGeometry.test_decimal_coordinates_do_not_round_before_exact_check) ... FAIL
+test_flat_has_one_exact_mode (test_exact_rank.ExactGeometry.test_flat_has_one_exact_mode) ... ERROR
+test_large_unconfirmed_rank_has_no_mechanism_claim (test_exact_rank.ExactGeometry.test_large_unconfirmed_rank_has_no_mechanism_claim) ... FAIL
+test_nonzero_height_has_no_exact_mechanism (test_exact_rank.ExactGeometry.test_nonzero_height_has_no_exact_mechanism) ... FAIL
+test_two_distinct_points_collapse_in_float (test_exact_rank.ExactGeometry.test_two_distinct_points_collapse_in_float) ... FAIL
+
+======================================================================
+ERROR: test_component_with_true_and_apparent_zero_modes (test_exact_rank.ExactGeometry.test_component_with_true_and_apparent_zero_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 45, in test_component_with_true_and_apparent_zero_modes
+    self.assertEqual(part["rank_method"],"exact_rational")
+                     ~~~~^^^^^^^^^^^^^^^
+KeyError: 'rank_method'
+
+======================================================================
+ERROR: test_flat_has_one_exact_mode (test_exact_rank.ExactGeometry.test_flat_has_one_exact_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 25, in test_flat_has_one_exact_mode
+    self.assertEqual(comp["rank_method"],"exact_rational")
+                     ~~~~^^^^^^^^^^^^^^^
+KeyError: 'rank_method'
+
+======================================================================
+FAIL: test_decimal_coordinates_do_not_round_before_exact_check (test_exact_rank.ExactGeometry.test_decimal_coordinates_do_not_round_before_exact_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 33, in test_decimal_coordinates_do_not_round_before_exact_check
+    self.assertEqual(json.loads(p.stderr)["kind"],"ill_conditioned")
+AssertionError: 'mechanism' != 'ill_conditioned'
+- mechanism
++ ill_conditioned
+
+
+======================================================================
+FAIL: test_large_unconfirmed_rank_has_no_mechanism_claim (test_exact_rank.ExactGeometry.test_large_unconfirmed_rank_has_no_mechanism_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 58, in test_large_unconfirmed_rank_has_no_mechanism_claim
+    self.assertEqual(error["kind"],"unresolved_rank")
+AssertionError: 'mechanism' != 'unresolved_rank'
+- mechanism
++ unresolved_rank
+
+
+======================================================================
+FAIL: test_nonzero_height_has_no_exact_mechanism (test_exact_rank.ExactGeometry.test_nonzero_height_has_no_exact_mechanism)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 14, in test_nonzero_height_has_no_exact_mechanism
+    self.assertEqual(error["kind"],"ill_conditioned")
+AssertionError: 'mechanism' != 'ill_conditioned'
+- mechanism
++ ill_conditioned
+
+
+======================================================================
+FAIL: test_two_distinct_points_collapse_in_float (test_exact_rank.ExactGeometry.test_two_distinct_points_collapse_in_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_exact_rank.py", line 38, in test_two_distinct_points_collapse_in_float
+    self.assertEqual(json.loads(p.stderr)["kind"],"coordinate_resolution")
+AssertionError: 'input' != 'coordinate_resolution'
+- input
++ coordinate_resolution
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.591s
+
+FAILED (failures=4, errors=2)

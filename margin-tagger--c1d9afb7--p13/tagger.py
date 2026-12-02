@@ -8,9 +8,11 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import zlib
 
-from engine import UPOS, digest, evaluate, read_corpus, train
-from workflow import apply_sheet, make_sheet, sheet_rows, tokenize
+from model_format import validate_model
+from engine import digest, evaluate, read_corpus, train
+from workflow import apply_sheet, make_sheet, make_priority_sheet, priority_rows, tokenize
 
 
 def write(path, content):
@@ -35,14 +37,21 @@ def read(path):
     return path.read_text(encoding="utf8")
 
 
+def unique_fields(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError(f"duplicate model field {key!r}")
+        value[key] = item
+    return value
+
+
 def load_model(path):
-    model = json.loads(read(path))
-    if not isinstance(model, dict) or model.get("format") != "margin-tagger-1":
-        raise ValueError("unsupported model format")
-    required = {"labels", "weights", "lexicon", "fallback", "training", "train_fingerprints"}
-    if not required <= model.keys() or not model["labels"] or not set(model["labels"]) <= UPOS:
-        raise ValueError("invalid model structure")
-    return model
+    try:
+        model = json.loads(read(path), object_pairs_hook=unique_fields)
+    except (ValueError, RecursionError, zlib.error, gzip.BadGzipFile, EOFError) as exc:
+        raise ValueError(f"invalid model file: {exc}") from exc
+    return validate_model(model)
 
 
 def main(argv=None):
@@ -63,7 +72,10 @@ def main(argv=None):
         if command == "review":
             p.add_argument("sheet", type=Path)
             p.add_argument("--accept-rest", action="store_true", help="explicitly accept blank review cells")
+        if command == "evaluate":
+            p.add_argument("--review-budget", type=int, help="simulate inspection of K low-margin tokens")
         if command == "queue":
+            p.add_argument("--worksheet", action="store_true", help="write an editable priority worksheet")
             p.add_argument("--limit", type=int, default=15)
         p.add_argument("-o", "--output", type=Path)
     args = parser.parse_args(argv)
@@ -83,7 +95,7 @@ def main(argv=None):
         model = load_model(args.model)
         if args.command == "evaluate":
             samples = read_corpus(args.input)
-            result = dict(model_sha256=digest(model), holdout_sha256=digest(samples), **evaluate(model, samples))
+            result = dict(model_sha256=digest(model), holdout_sha256=digest(samples), **evaluate(model, samples, review_budget=args.review_budget))
             output = json.dumps(result, indent=2)+"\n"
         else:
             text = read(args.input)
@@ -91,24 +103,22 @@ def main(argv=None):
                 output = make_sheet(model, text)
             elif args.command == "review":
                 output = apply_sheet(model, text, read(args.sheet), args.accept_rest)
+            elif args.worksheet:
+                output = make_priority_sheet(model, text, args.limit)
             else:
-                if args.limit < 1:
-                    raise ValueError("limit must be positive")
                 sentences = tokenize(text)
-                rows = sorted(sheet_rows(model, sentences), key=lambda row: float(row[6]) if row[6] else float("inf"))
+                rows = priority_rows(model, sentences, args.limit)
                 buffer = io.StringIO(newline="")
                 writer = csv.writer(buffer, delimiter="\t", lineterminator="\n")
                 writer.writerow(("sentence","token","form","suggested","runner_up","margin","vocabulary","context"))
-                for sid, index, word, tag, _, other, gap, vocab, _ in rows[:args.limit]:
-                    context = sentences[int(sid)-1].copy()
-                    context[int(index)-1] = "[" + word + "]"
-                    writer.writerow((sid, index, word, tag, other, gap, vocab, " ".join(context)))
+                for sid, index, word, tag, _, other, gap, vocab, _, context in rows:
+                    writer.writerow((sid, index, word, tag, other, gap, vocab, context))
                 output = buffer.getvalue()
         if args.output:
             write(args.output, output)
         else:
             sys.stdout.write(output)
-    except (OSError, UnicodeError, ValueError, csv.Error, EOFError) as exc:
+    except (OSError, UnicodeError, ValueError, csv.Error, EOFError, zlib.error) as exc:
         parser.exit(2, f"error: {exc}\n")
 
 

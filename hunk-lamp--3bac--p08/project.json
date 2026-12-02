@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P08",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "Hunk Lamp · 改动行覆盖率",
+  "name": "Hunk Lamp",
+  "category": "C",
+  "core_mechanism": "把统一补丁的新侧行号与 LCOV 计数逐块关联，区分未覆盖、未测量和文件缺席。",
+  "purpose": "Maintainers inspect which changed executable lines their coverage run exercised.",
+  "main_user_action": "Join a unified diff to LCOV and examine per-hunk gaps.",
+  "inputs_outputs": "Unified diff and LCOV to annotated changed lines and machine-readable result.",
+  "path": "hunk-lamp--3bac--p08",
+  "status": "研发与独立评审通过",
+  "version": "98a80777f361614cbf2a005d7aba643afcc0a047",
+  "run": "python3 hunk_lamp.py sample/change.patch sample/run.info",
+  "demo": "evidence/sample.txt",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P08/README.md",
+  "reviewers": [
+    "/root/toolsreview"
+  ],
+  "evidence": "真实 coverage.py 跟踪与手工标注对照；7 个改动行，其中 4 行有计数，3 行覆盖。",
+  "reference_comparison": "evidence/development.md",
+  "exploratory": false,
+  "demand_evidence": "evidence/development.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "tests/check.py"
+    ]
+  ]
+}

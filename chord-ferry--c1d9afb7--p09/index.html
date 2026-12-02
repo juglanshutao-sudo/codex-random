@@ -5,8 +5,10 @@
 <main><section class="hero" aria-labelledby="route-name"><div class="route-info"><span id="route-meta" class="meta"></span><h1 id="route-name"></h1><p id="route-summary"></p></div><img src="assets/harbor.png" alt="A paddle steamer passes a striped beacon at sunset." width="710" height="200"></section>
 <div class="itinerary"><span class="meta">Itinerary</span><div id="itinerary"></div></div>
 <div class="work">
-<section class="chart panel" aria-labelledby="chart-name"><div class="panel-top"><h2 id="chart-name">Voice chart</h2><button class="listen" id="listen">♫ &nbsp; Listen</button></div><div id="legend" class="legend"><span>Bass</span><span>Middle</span><span>Top</span></div><div id="chart"></div><div class="meter"><div><span class="meta">Travel left</span> <b id="travel"></b></div><div id="gauge" class="gauge"></div></div></section>
+<section class="chart panel" aria-labelledby="chart-name"><div class="panel-top"><h2 id="chart-name">Voice chart</h2><button class="listen" id="listen" aria-label="Listen to entire route including preview">♫ &nbsp; Listen</button></div><div id="legend" class="legend"><span>Bass</span><span>Middle</span><span>Top</span></div><div id="chart"></div>
+<div class="inspection"><label for="crossing">Hear a crossing</label><select id="crossing" aria-label="Crossing to inspect"></select><div id="voices" aria-label="Audition individual voices"></div></div>
+<div class="meter"><div><span class="meta">Travel left</span> <b id="travel"></b></div><div id="gauge" class="gauge"></div></div></section>
 <section class="panel helm" aria-labelledby="move-title"><div class="meta" id="landing"></div><h2 id="move-title"></h2><p id="rule"></p><div id="choices" role="group" aria-label="Voicing tickets"></div><p id="feedback" role="status" aria-live="polite"></p><button id="sail" class="primary"></button></section>
 </div><footer><div id="save-state">Saved on this device</div><div><button id="undo">↶ &nbsp; Undo</button><button id="restart">Restart route</button></div></footer></main></div>
 <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
-<script src="routes.js"></script><script src="engine.js"></script><script src="audio.js"></script><script src="app.js"></script></body></html>
+<script src="routes.js"></script><script src="engine.js"></script><script src="storage.js"></script><script src="audio.js"></script><script src="app.js"></script></body></html>

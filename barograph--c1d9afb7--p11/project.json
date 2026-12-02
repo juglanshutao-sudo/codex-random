@@ -9,10 +9,16 @@
   "purpose": "排版者制作可裁切的可变宽乐谱小节",
   "core_mechanism": "按节拍权重和换行惩罚动态规划分配行宽",
   "inputs_outputs": "节奏表 → 印刷版面",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "0497647da9517840a3c731915309b5451b1ae443",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "3889d9a06b3e8883030502b516cb1e59d5136eb7",
   "run": "python3 barograph.py examples/relay.rhythm practice.svg",
   "demo": "examples/relay.pdf",
-  "exploratory": false
+  "exploratory": false,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ],
+  "demand_evidence": "docs/design.md"
 }

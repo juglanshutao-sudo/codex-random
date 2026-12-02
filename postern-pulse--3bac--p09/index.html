@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e5"><title>Postern Pulse · Dispatch desk</title><link rel="stylesheet" href="./style.css"><script defer src="./engine.js"></script><script defer src="./art.js"></script><script defer src="./app.js"></script></head><body>
+<header><div class="mast"><a href="#desk" class="brand"><svg viewBox="0 0 52 36" aria-hidden="true"><path fill="currentColor" d="M0 3h38L20 15H9zm4 12h9l4 5H8zm7 9h12l-5 5h-3zm3-18 12 15L48 6l-8 26H20l8-8-4-3L12 6z"/></svg>Postern Pulse</a><nav aria-label="Game navigation"><button id="desklink" class="active">Dispatch desk</button><button id="atlas">Route atlas</button><button id="guide">Field guide</button></nav></div></header>
+<main id="desk">
+<div class="title-row"><div><div id="contract" class="eyebrow"></div><h1 id="title"></h1><p id="tagline"></p></div><div class="postage" id="postage" aria-hidden="true"></div></div>
+<div class="layout">
+<section class="play"><div class="board"><div class="boardhead"><h2>Sorting floor</h2><div class="head-actions"><button id="preview" aria-pressed="false">Preview paths</button><span id="counter"></span></div></div><div id="map"></div><div class="legend"><span><i class="out"></i> Outbound →</span><span><i class="ret"></i> ← Return</span><span><i class="plate"></i> Relay plate</span></div></div>
+<div id="brief" class="brief"></div><div class="console"><fieldset><legend>Dispatch lane</legend><div id="launch" class="choices"></div></fieldset><fieldset><legend>Relay direction</legend><div id="gate" class="choices"></div></fieldset><button id="step" class="primary"></button></div>
+<div id="notice" role="status" aria-live="polite"></div></section>
+<aside class="manifest"><div class="ms-title"><span class="eyebrow">ROUTING ORDER</span><span id="docno"></span></div><h2>Dispatch manifest</h2><div id="metrics"></div><h3>Collection windows</h3><div id="windows"></div><h3>Scheduled returns</h3><div id="incoming"></div><button id="hint" class="textbtn">Read route hint <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button></aside>
+</div>
+<section class="ledger"><div class="ledgerhead"><h2>Pulse ledger</h2><div><button id="replay">Review tape</button><button id="undo">Undo pulse</button><button id="reset">Restart route</button></div></div><div id="log"></div></section>
+</main>
+<dialog id="dialog"><div class="modal-head"><span class="eyebrow">POSTERN PULSE</span><button id="close" aria-label="Close dialog">×</button></div><div id="modal"></div></dialog>
+</body></html>
