@@ -2,7 +2,7 @@
 
 已收录 16 / 16 份项目记录。各项目的状态、版本和运行方式来自其元数据。
 
-[交付报告与优先体验](report.md) · [立项比较与候选池](discovery.md) · [整批实测记录](verification.json)
+[交付报告与优先体验](report.md) · [GitHub 回执](receipt.md) · [立项比较与候选池](discovery.md) · [整批实测记录](verification.json)
 
 ## 视觉与交互作品
 

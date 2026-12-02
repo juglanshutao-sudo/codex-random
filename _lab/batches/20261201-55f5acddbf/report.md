@@ -83,3 +83,5 @@
 从默认分支初始提交 `36bfbe02` 清点 63 份历史项目记录；在 352 个已接纳选题后，本批经普通快进重试占用 353–368 号。研究判断保留原预注册阈值和未通过的假设。26 份审查保留了最初发现与最终复验，版本和源码的对应关系也可由脚本核对。[初始登记](https://github.com/juglanshutao-sudo/codex-random/tree/019a6b1f661f78007c60ed1e27e4188c284744c2/registry/20261201-55f5acddbf) · [立项与备选](discovery.md) · [环境和分工](environment.md) · [全部独立评审](reviews/)
 
 如需复现，可从已核验的提交检出项目，使用逐项 README 和实测记录中的命令；整批重跑会使用临时副本。维护入口列出重建展示和检查版本绑定的方法。[开发阶段提交](progress.md) · [版本与评审清单](releases.json) · [整批实测记录](verification.json) · [重跑脚本](run_checks.py) · [展示与索引维护](MAINTENANCE.md)
+
+[已合入 main 的提交、逐项 GitHub 回读和共享登记回执](receipt.md)

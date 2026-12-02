@@ -1,8 +1,8 @@
 {
   "batch_id": "20261201-55f5acddbf",
-  "started_utc": "2026-12-02T02:21:41.187667+00:00",
-  "source_selection": "16 isolated product runs, with P10 replaced after V4. The other 15 Git trees and all executed commands were verified unchanged at checkout_commit.",
-  "checkout_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+  "started_utc": "2026-12-02T02:28:56.199615+00:00",
+  "source_selection": "committed releases.json code_commit",
+  "checkout_commit": "8176a977659bedc0dbae7e0a921fc34178527f85",
   "binding": "SHA-256 of NUL-separated git ls-tree -r -z entries excluding top-level README.md and project.json",
   "comparisons": {
     "bytes": "exact bytes",
@@ -32,7 +32,7 @@
     {
       "slot": "P01",
       "path": "clock-scatter--55f5--p01",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "b6dbec44326d9898681db06f00b85aa5c6aea4e3",
       "checks": [
         {
           "label": "unit tests",
@@ -42,7 +42,7 @@
           "unit_tests": 17,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 1.487
+          "seconds": 2.302
         },
         {
           "label": "published example workflow",
@@ -51,7 +51,7 @@
           "expected_exit": 0,
           "stdout_bytes": 325,
           "passed": true,
-          "seconds": 0.084
+          "seconds": 0.085
         },
         {
           "label": "raw evidence replay",
@@ -74,7 +74,7 @@
             }
           },
           "passed": true,
-          "seconds": 2.939
+          "seconds": 1.862
         },
         {
           "label": "analytic moments",
@@ -89,7 +89,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.085
+          "seconds": 0.111
         }
       ],
       "tree": "995b15b1364e3b430cd21bafbc46f5147d029ac0",
@@ -99,7 +99,7 @@
     {
       "slot": "P02",
       "path": "turn-witness--55f5--p02",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "54272e27534a07dad7ececbf408fdf831129845b",
       "checks": [
         {
           "label": "unit tests",
@@ -109,7 +109,7 @@
           "unit_tests": 10,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.296
+          "seconds": 0.381
         },
         {
           "label": "published example workflow",
@@ -118,14 +118,14 @@
           "expected_exit": 0,
           "stdout_bytes": 426,
           "passed": true,
-          "seconds": 0.051
+          "seconds": 0.043
         },
         {
           "label": "raw numerical replay",
           "command": "python experiment.py",
           "exit": 0,
           "expected_exit": 0,
-          "stdout_bytes": 11365,
+          "stdout_bytes": 11386,
           "reproduced": {
             "evidence/v1-primary.json": {
               "comparison": "geometry",
@@ -133,14 +133,14 @@
             }
           },
           "passed": true,
-          "seconds": 0.665
+          "seconds": 0.807
         },
         {
           "label": "raw numerical replay",
           "command": "python mixture.py",
           "exit": 0,
           "expected_exit": 0,
-          "stdout_bytes": 18050,
+          "stdout_bytes": 18080,
           "reproduced": {
             "evidence/v2-mixture.json": {
               "comparison": "geometry",
@@ -148,14 +148,14 @@
             }
           },
           "passed": true,
-          "seconds": 0.993
+          "seconds": 0.768
         },
         {
           "label": "raw numerical replay",
           "command": "python scaling.py",
           "exit": 0,
           "expected_exit": 0,
-          "stdout_bytes": 9962,
+          "stdout_bytes": 9982,
           "reproduced": {
             "evidence/v3-scaling.json": {
               "comparison": "geometry",
@@ -163,7 +163,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.68
+          "seconds": 0.941
         }
       ],
       "tree": "c1f8ba4e86e79f8d4ca699e7d1346fd4853915c3",
@@ -183,7 +183,7 @@
           "unit_tests": 11,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 1.649
+          "seconds": 1.206
         },
         {
           "label": "published example workflow",
@@ -192,7 +192,7 @@
           "expected_exit": 0,
           "stdout_bytes": 918,
           "passed": true,
-          "seconds": 0.086
+          "seconds": 0.054
         },
         {
           "label": "raw evidence replay",
@@ -219,7 +219,7 @@
             }
           },
           "passed": true,
-          "seconds": 2.436
+          "seconds": 1.473
         },
         {
           "label": "raw evidence replay",
@@ -242,7 +242,7 @@
             }
           },
           "passed": true,
-          "seconds": 1.476
+          "seconds": 1.899
         }
       ],
       "tree": "ea135aeda73cbaf12818eef89af09d2e01b35c3e",
@@ -252,7 +252,7 @@
     {
       "slot": "P04",
       "path": "seat-forge--55f5--p04",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "cd9dd1654660596c57aee716a8af43d109f03aa3",
       "checks": [
         {
           "label": "unit tests",
@@ -262,7 +262,7 @@
           "unit_tests": 11,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.767
+          "seconds": 0.907
         },
         {
           "label": "published example workflow",
@@ -271,7 +271,7 @@
           "expected_exit": 0,
           "stdout_bytes": 1323,
           "passed": true,
-          "seconds": 0.066
+          "seconds": 0.087
         },
         {
           "label": "raw evidence replay",
@@ -294,7 +294,7 @@
             }
           },
           "passed": true,
-          "seconds": 1.367
+          "seconds": 1.433
         },
         {
           "label": "raw evidence replay",
@@ -317,7 +317,7 @@
             }
           },
           "passed": true,
-          "seconds": 1.387
+          "seconds": 1.158
         }
       ],
       "tree": "87689c10646505e2f34a25d7e0b5508d65dab52c",
@@ -327,7 +327,7 @@
     {
       "slot": "P05",
       "path": "log-stride--55f5--p05",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "93b5281a13d297ec10ce1d1dc149197dae000156",
       "checks": [
         {
           "label": "unit tests",
@@ -337,7 +337,7 @@
           "unit_tests": 11,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.388
+          "seconds": 0.331
         },
         {
           "label": "published example workflow",
@@ -346,7 +346,7 @@
           "expected_exit": 0,
           "stdout_bytes": 550,
           "passed": true,
-          "seconds": 0.064
+          "seconds": 0.084
         }
       ],
       "tree": "249582a38c22982ffdd1cb5c3623d1d05ff14586",
@@ -356,7 +356,7 @@
     {
       "slot": "P06",
       "path": "meter-walk--55f5--p06",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "fc6b68aae029084acef3125a3d9943d780fe92a2",
       "checks": [
         {
           "label": "unit tests",
@@ -366,7 +366,7 @@
           "unit_tests": 15,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.847
+          "seconds": 0.994
         },
         {
           "label": "published example workflow",
@@ -375,7 +375,7 @@
           "expected_exit": 0,
           "stdout_bytes": 1261,
           "passed": true,
-          "seconds": 0.058
+          "seconds": 0.08
         }
       ],
       "tree": "fea238ba8bfeddc32af2631514b8c4d096b6acea",
@@ -385,7 +385,7 @@
     {
       "slot": "P07",
       "path": "ascender-scope--55f5--p07",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "9971634f76bd36255d3e284b3f8377a18f1bfab0",
       "checks": [
         {
           "label": "unit tests",
@@ -395,7 +395,7 @@
           "unit_tests": 12,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.868
+          "seconds": 0.91
         },
         {
           "label": "published example workflow",
@@ -404,7 +404,7 @@
           "expected_exit": 0,
           "stdout_bytes": 555,
           "passed": true,
-          "seconds": 0.712
+          "seconds": 0.685
         }
       ],
       "tree": "e5cd4fb69c184f43847cc6fe9edba6ba25532af1",
@@ -414,7 +414,7 @@
     {
       "slot": "P08",
       "path": "license-fork--55f5--p08",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "59bd4ebc934eca49e6b622adf102b91c23f7eb58",
       "checks": [
         {
           "label": "unit tests",
@@ -424,7 +424,7 @@
           "unit_tests": 19,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 1.304
+          "seconds": 1.126
         },
         {
           "label": "published example workflow",
@@ -433,7 +433,7 @@
           "expected_exit": 0,
           "stdout_bytes": 471,
           "passed": true,
-          "seconds": 0.063
+          "seconds": 0.077
         },
         {
           "label": "public SPDX inventory",
@@ -448,7 +448,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.097
+          "seconds": 0.088
         }
       ],
       "tree": "c802a981234e70354adb95ea2b6bdb0fdb4853cb",
@@ -458,7 +458,7 @@
     {
       "slot": "P09",
       "path": "quarterfall--55f5--p09",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "1c661cd0651b110e8402ecc27e0525726c007726",
       "checks": [
         {
           "label": "engine checks",
@@ -467,7 +467,7 @@
           "expected_exit": 0,
           "stdout_bytes": 85,
           "passed": true,
-          "seconds": 0.064
+          "seconds": 0.065
         },
         {
           "label": "engine checks",
@@ -476,7 +476,7 @@
           "expected_exit": 0,
           "stdout_bytes": 158,
           "passed": true,
-          "seconds": 0.103
+          "seconds": 0.077
         },
         {
           "label": "engine checks",
@@ -485,7 +485,7 @@
           "expected_exit": 0,
           "stdout_bytes": 96,
           "passed": true,
-          "seconds": 0.077
+          "seconds": 0.061
         },
         {
           "label": "Chromium workflow",
@@ -494,7 +494,7 @@
           "expected_exit": 0,
           "stdout_bytes": 145,
           "passed": true,
-          "seconds": 5.719
+          "seconds": 5.248
         },
         {
           "label": "Chromium workflow",
@@ -503,7 +503,7 @@
           "expected_exit": 0,
           "stdout_bytes": 862,
           "passed": true,
-          "seconds": 19.904
+          "seconds": 19.23
         }
       ],
       "tree": "c4ed5fe4030369bda22bc71f34c48600d03f8d8e",
@@ -522,7 +522,7 @@
           "expected_exit": 0,
           "stdout_bytes": 96,
           "passed": true,
-          "seconds": 0.063
+          "seconds": 0.081
         },
         {
           "label": "engine checks",
@@ -531,7 +531,7 @@
           "expected_exit": 0,
           "stdout_bytes": 105,
           "passed": true,
-          "seconds": 0.066
+          "seconds": 0.09
         },
         {
           "label": "engine checks",
@@ -540,7 +540,7 @@
           "expected_exit": 0,
           "stdout_bytes": 119,
           "passed": true,
-          "seconds": 0.097
+          "seconds": 0.075
         },
         {
           "label": "engine checks",
@@ -549,7 +549,7 @@
           "expected_exit": 0,
           "stdout_bytes": 108,
           "passed": true,
-          "seconds": 0.071
+          "seconds": 0.075
         },
         {
           "label": "engine checks",
@@ -558,7 +558,7 @@
           "expected_exit": 0,
           "stdout_bytes": 1008,
           "passed": true,
-          "seconds": 0.073
+          "seconds": 0.055
         },
         {
           "label": "Chromium workflow",
@@ -567,7 +567,7 @@
           "expected_exit": 0,
           "stdout_bytes": 4832,
           "passed": true,
-          "seconds": 9.472
+          "seconds": 12.637
         }
       ],
       "tree": "21f342ba72e3cfcf34cb1f30d77fba706e140079",
@@ -577,7 +577,7 @@
     {
       "slot": "P11",
       "path": "flip-register--55f5--p11",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
       "checks": [
         {
           "label": "engine checks",
@@ -586,7 +586,7 @@
           "expected_exit": 0,
           "stdout_bytes": 191,
           "passed": true,
-          "seconds": 0.063
+          "seconds": 0.072
         },
         {
           "label": "Chromium workflow",
@@ -595,7 +595,7 @@
           "expected_exit": 0,
           "stdout_bytes": 558,
           "passed": true,
-          "seconds": 9.105
+          "seconds": 9.184
         },
         {
           "label": "Chromium workflow",
@@ -604,7 +604,7 @@
           "expected_exit": 0,
           "stdout_bytes": 309,
           "passed": true,
-          "seconds": 2.571
+          "seconds": 3.135
         },
         {
           "label": "Chromium workflow",
@@ -613,7 +613,7 @@
           "expected_exit": 0,
           "stdout_bytes": 720,
           "passed": true,
-          "seconds": 8.995
+          "seconds": 9.035
         }
       ],
       "tree": "70428203c4cde1a78ba4e717e3c2119af44f6155",
@@ -623,7 +623,7 @@
     {
       "slot": "P12",
       "path": "mirror-folio--55f5--p12",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
       "checks": [
         {
           "label": "engine checks",
@@ -632,7 +632,7 @@
           "expected_exit": 0,
           "stdout_bytes": 193,
           "passed": true,
-          "seconds": 0.222
+          "seconds": 0.189
         },
         {
           "label": "engine checks",
@@ -641,7 +641,7 @@
           "expected_exit": 0,
           "stdout_bytes": 115,
           "passed": true,
-          "seconds": 0.051
+          "seconds": 0.038
         },
         {
           "label": "Chromium workflow",
@@ -650,7 +650,7 @@
           "expected_exit": 0,
           "stdout_bytes": 529,
           "passed": true,
-          "seconds": 6.667
+          "seconds": 5.546
         },
         {
           "label": "Chromium workflow",
@@ -659,7 +659,7 @@
           "expected_exit": 0,
           "stdout_bytes": 197,
           "passed": true,
-          "seconds": 3.109
+          "seconds": 3.108
         },
         {
           "label": "Chromium workflow",
@@ -668,7 +668,7 @@
           "expected_exit": 0,
           "stdout_bytes": 817,
           "passed": true,
-          "seconds": 10.375
+          "seconds": 11.027
         }
       ],
       "tree": "dcbe557443e5d2dc67227b1e2eb511c8b7910ece",
@@ -678,7 +678,7 @@
     {
       "slot": "P13",
       "path": "trace-lantern--55f5--p13",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "d09256a8e25e74fcc7b1a4f44d4123454ff70ec6",
       "checks": [
         {
           "label": "unit tests",
@@ -688,7 +688,7 @@
           "unit_tests": 10,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.754
+          "seconds": 0.452
         },
         {
           "label": "published example workflow",
@@ -697,7 +697,7 @@
           "expected_exit": 0,
           "stdout_bytes": 1059,
           "passed": true,
-          "seconds": 0.082
+          "seconds": 0.086
         },
         {
           "label": "trace oracle replay",
@@ -712,7 +712,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.082
+          "seconds": 0.052
         },
         {
           "label": "trace oracle replay",
@@ -727,7 +727,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.646
+          "seconds": 1.289
         }
       ],
       "tree": "46988a496d034cdde025d3ae969441c35b3212fa",
@@ -737,7 +737,7 @@
     {
       "slot": "P14",
       "path": "unit-quill--55f5--p14",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "0cb890b5834f92868a09284c4920873fe0b8c092",
       "checks": [
         {
           "label": "unit tests",
@@ -747,7 +747,7 @@
           "unit_tests": 17,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 0.607
+          "seconds": 0.654
         },
         {
           "label": "published example workflow",
@@ -756,7 +756,7 @@
           "expected_exit": 0,
           "stdout_bytes": 722,
           "passed": true,
-          "seconds": 0.098
+          "seconds": 0.116
         },
         {
           "label": "algebra oracle replay",
@@ -771,7 +771,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.111
+          "seconds": 0.095
         }
       ],
       "tree": "a9cd8b868576d177880677b3777cdb007240f88e",
@@ -781,7 +781,7 @@
     {
       "slot": "P15",
       "path": "cultivar-desk--55f5--p15",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "68388b47a39f4e6377e7541a648d2a11efdaa047",
       "checks": [
         {
           "label": "unit tests",
@@ -791,7 +791,7 @@
           "unit_tests": 5,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 2.486
+          "seconds": 3.434
         },
         {
           "label": "published example workflow",
@@ -800,7 +800,7 @@
           "expected_exit": 0,
           "stdout_bytes": 2250,
           "passed": true,
-          "seconds": 3.657
+          "seconds": 3.698
         }
       ],
       "tree": "3fa307a654aa812254bb876544df6e3e0e8112bf",
@@ -810,7 +810,7 @@
     {
       "slot": "P16",
       "path": "cam-folio--55f5--p16",
-      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "source_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
       "checks": [
         {
           "label": "unit tests",
@@ -820,7 +820,7 @@
           "unit_tests": 18,
           "stdout_bytes": 0,
           "passed": true,
-          "seconds": 1.149
+          "seconds": 1.271
         },
         {
           "label": "published example workflow",
@@ -829,7 +829,7 @@
           "expected_exit": 0,
           "stdout_bytes": 274,
           "passed": true,
-          "seconds": 0.188
+          "seconds": 0.172
         },
         {
           "label": "raw evidence replay",
@@ -852,7 +852,7 @@
             }
           },
           "passed": true,
-          "seconds": 0.479
+          "seconds": 0.541
         }
       ],
       "tree": "e72fca8f236f59d3b6155b933c849a46f3047207",
@@ -863,41 +863,5 @@
   "passed_projects": 16,
   "total_checks": 58,
   "all_16_passed": true,
-  "finished_utc": "2026-12-02T02:24:06.101288+00:00",
-  "runs": [
-    {
-      "checkout_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
-      "runner_sha256": "afc1dcf5120cb11261f49578735b7abbb2144ae61bdc9c63fc2e1cbd13e614e4",
-      "started_utc": "2026-12-02T02:21:41.187667+00:00",
-      "finished_utc": "2026-12-02T02:22:19.023956+00:00",
-      "parallel_projects": 3,
-      "retained_slots": [
-        "P01",
-        "P02",
-        "P03",
-        "P04",
-        "P05",
-        "P06",
-        "P07",
-        "P08",
-        "P09",
-        "P11",
-        "P12",
-        "P13",
-        "P14",
-        "P15",
-        "P16"
-      ]
-    },
-    {
-      "checkout_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
-      "runner_sha256": "439b9fe6fac74aaa897fcac8913af4a9ba51ba5725931329215f4f399e462984",
-      "started_utc": "2026-12-02T02:23:56.105337+00:00",
-      "finished_utc": "2026-12-02T02:24:06.101288+00:00",
-      "parallel_projects": 1,
-      "retained_slots": [
-        "P10"
-      ]
-    }
-  ]
+  "finished_utc": "2026-12-02T02:29:35.890544+00:00"
 }
