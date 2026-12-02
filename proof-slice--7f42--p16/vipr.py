@@ -14,16 +14,33 @@ class Problem(Exception):
 
 class Tokens:
     def __init__(self, stream):
-        self.tokens = ((n, word) for n,line in enumerate(stream, 1)
-                       for word in line.split('%', 1)[0].split())
+        self.tokens = ((n, word) for n,line in enumerate(stream, 1) for word in line.split())
+        self.item = next(self.tokens, None)
         self.line = 1
 
     def take(self):
-        item = next(self.tokens, None)
-        if item is None:
+        if self.item is None:
             self.fail('unexpected end of file')
-        self.line, value = item
+        self.line, value = self.item
+        self.item = next(self.tokens, None)
         return value
+
+    def skip_line(self):
+        number = self.item[0]
+        while self.item and self.item[0] == number:
+            self.take()
+
+    def header_comments(self):
+        while self.item and self.item[1] == '%':
+            self.skip_line()
+
+    def row_comments(self):
+        while self.item and self.item[1].startswith('%'):
+            self.skip_line()
+
+    def derivation_annotation(self):
+        if self.item and self.item[0] == self.line and self.item[1].startswith('%'):
+            self.skip_line()
 
     def fail(self, msg, **kw):
         raise Problem(msg, line=self.line, **kw)
@@ -91,6 +108,7 @@ class Step:
 class Certificate:
     def __init__(self, stream, release=False):
         t = Tokens(stream)
+        t.header_comments()
         t.expect('VER')
         self.version = t.take()
         if self.version not in ('1.0','1.1'):
@@ -142,12 +160,13 @@ class Certificate:
                     self.retired[j] = (self.rows[j].name,self.steps[j].last)
                     self.rows[j] = None
                     del self.steps[j]
-        extra = next(t.tokens,None)
+        extra = t.item
         if extra:
             raise Problem(f'unexpected trailing token {extra[1]!r}',line=extra[0])
         self.verify_goal()
 
     def row(self,t):
+        t.row_comments()
         name = t.take()
         if name in self.labels:
             t.fail(f'duplicate constraint name {name!r}')
@@ -200,6 +219,7 @@ class Certificate:
                 t.fail(f'unsupported derivation rule {rule!r}',status='unsupported')
             t.expect('}')
             last = t.integer(-1)
+            t.derivation_annotation()
             for j in refs:
                 if j in self.retired:
                     raise ValueError(f'premise #{j} was retired at #{self.retired[j][1]}')

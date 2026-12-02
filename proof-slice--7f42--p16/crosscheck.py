@@ -57,6 +57,27 @@ def main():
                 raise RuntimeError(log)
             check(out,0)
         branch=(ROOT/'examples/two-shifts.vipr').read_text()
+        named=work/'percent-names.vipr'
+        named.write_text(branch.replace('shift cost\n','shift hazard%rate\n')
+                         .replace('combined G','basis%a G'))
+        check(named,0)
+        named_slice=work/'percent-names-slice.vipr'
+        code,log=call([sys.executable,ROOT/'proofslice.py','slice',named,'basis%a','-o',named_slice])
+        if code:
+            raise RuntimeError(log)
+        exported=named_slice.read_bytes()
+        if b'shift hazard%rate\n' not in exported or b'\nbasis%a G ' not in exported:
+            raise RuntimeError('export lost a percent-bearing identifier')
+        check(named_slice,0)
+        annotated=work/'annotated-rows.vipr'
+        annotated.write_text(('% additional header\n' + branch)
+                             .replace('early G','% note on model row\nearly G')
+                             .replace('left L','% note on derivation\nleft L')
+                             .replace('{ asm } -1\n','{ asm } -1 % vipr id\n'))
+        check(annotated,0)
+        misplaced=work/'misplaced-comment.vipr'
+        misplaced.write_text(branch.replace('INT 1\n','% arbitrary\nINT 1\n'))
+        check(misplaced,2)
         window=(ROOT/'examples/empty-window.vipr').read_text()
         for name,source,old,new in [
             ('reversed',window,'wholehigh L 0','wholehigh G 0'),

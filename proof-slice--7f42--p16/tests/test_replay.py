@@ -75,3 +75,23 @@ class ExactReplay(unittest.TestCase):
 
     def test_large_forward_reference(self):
         self.both_refuse(BRANCH.replace('lin 1 9 1','lin 1 20 1'),'invalid','outside')
+
+    def test_percent_in_identifiers_survives_export(self):
+        source = BRANCH.replace('shift cost\n', 'shift hazard%rate\n').replace('combined G', 'basis%a G')
+        cert = Certificate(io.StringIO(source))
+        self.assertEqual(cert.names, ['shift', 'hazard%rate'])
+        text, result = render(cert, cert.labels['basis%a'])
+        self.assertEqual(result['target'], 'basis%a')
+        self.assertIn(b'shift hazard%rate\n', text.encode())
+        self.assertIn(b'\nbasis%a G ', text.encode())
+        self.assertEqual(Certificate(io.StringIO(text)).names, cert.names)
+
+    def test_mid_header_comment_refused(self):
+        self.both_refuse(BRANCH.replace('INT 1\n','% arbitrary\nINT 1\n'),'invalid','expected INT')
+
+    def test_annotated_derivations_and_row_comments(self):
+        source = ('% header note\n' + BRANCH
+                  .replace('early G', '% note about the next model row\nearly G')
+                  .replace('left L', '% note about the next step\nleft L')
+                  .replace('{ asm } -1\n', '{ asm } -1 % vipr id\n'))
+        self.assertEqual(Certificate(io.StringIO(source)).count, 8)

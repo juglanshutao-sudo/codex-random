@@ -26,6 +26,7 @@ python3 proofslice.py slice examples/empty-window.vipr '@last' -o /tmp/infeas.vi
 
 ## 支持与诊断
 
+- 变量名与行名内部的百分号原样保留，例如 `hazard%rate`。文件头支持独立的 `%` 注释标记，CON/DER 行边界及 DER 最后使用编号后的行尾支持上游行注释。其他位置按所在区块的语法读词。
 - 全文件核对模型、给出的每一个可行解、有限原始端点的解见证、每一条推导与最后一条推导的结论。方向、系数、上下取整和严格矛盾判断采用有理数；浮点容差为零。
 - `lin` 检查同向组合及支配；`rnd` 要求非零系数均为整数且属于整变量；`asm` 产生局部假设；`uns` 核对两支支配、同一整数表达式的相邻半空间，以及分别解除后的假设集合。输出重新计算引用及最后使用编号。
 - `lin weak`、`lin incomplete` 返回 `incomplete`（3）；请先用 VIPR 完成器处理。`sol` 推导和未知规则返回 `unsupported`（4）。`SOL` 区给出的可行解是另一种语法，已经支持。
@@ -43,7 +44,7 @@ sh build_reference.sh /tmp/proofslice-vipr /tmp/proofslice-build
 python3 crosscheck.py /tmp/proofslice-build/viprchk /tmp/proofslice-vipr/examples > /tmp/proofslice-check.json
 ```
 
-原始对照涵盖两份原创证明、五个上游完成样本及其切片、三处破坏性修改、两份需完成的证书。两个上游文件的推导相同，注释不同。完整报告含输入 SHA-256、参考返回码和原始检查器输出。参考程序遇到已证明的目标可以提前成功，故双实现一致仅适用于列出的文件；内部重放也检查目标之后的行。[逐例运行数据](evidence/crosscheck.json)
+原始对照涵盖两份原创证明、五个上游完成样本及其切片、三处破坏性修改、两份需完成的证书，并检验百分号标识符往返与注释位置。两个上游文件的推导相同，注释不同。完整报告含输入 SHA-256、参考返回码和原始检查器输出。参考程序遇到已证明的目标可以提前成功，故双实现一致仅适用于列出的文件；内部重放也检查目标之后的行。[逐例运行数据](evidence/crosscheck.json)
 
 ## 参照与取舍
 
