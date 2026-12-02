@@ -9,7 +9,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lacuna import decide, evaluate, gaps, propose, review
-from model import Restorer, fit
+from model import Restorer, fit, digest
+import selective
 
 ROOT = Path(__file__).resolve().parent
 
@@ -68,6 +69,56 @@ class RestorationTests(unittest.TestCase):
         result = evaluate(model, "a⟦z⟧b")
         self.assertTrue(result["cases"][0]["unseen_char"])
         self.assertEqual(result["summary"]["two_sided"]["top5"], 0)
+
+    def test_independent_oov_override_and_crlf_regression(self):
+        data = fit("aabb\nabbb\nbaab")
+        session = propose(json.dumps(data), "xyz[[2]]##\r\nfoo[[1]]")
+        corrected, decisions = review(session, ["=🪐月", "?"])
+        self.assertEqual(corrected.encode(), "xyz🪐月##\r\nfoo[[1]]".encode())
+        self.assertEqual([row["action"] for row in decisions["decisions"]], ["manual", "unresolved"])
+        case = evaluate(data, "xy⟦🪐⟧z")["cases"][0]
+        self.assertTrue(case["unseen_char"])
+        for label in ("two_sided", "left_only"):
+            self.assertEqual(case[label]["top5"], ["b", "a"])
+            self.assertIsNone(case[label]["rank"])
+
+    def test_triage_counts_real_seams_and_no_evidence(self):
+        model = Restorer(fit("点灯守塔\n点灯守塔\n点火烧茶"))
+        choices = model.rank("点", "守塔", 1)
+        signal = selective.evidence(model, "点", "守塔", choices)
+        self.assertEqual(signal["left_seam"], {"context": "点", "edge": "灯", "count": 2})
+        self.assertEqual(signal["right_seam"], {"context": "守塔", "edge": "灯", "count": 2})
+        self.assertEqual(selective.disposition(signal, 0)[0], "suggest")
+        self.assertEqual(selective.disposition(signal, 100)[1], "close_candidates")
+        single = Restorer(fit("aa"))
+        signal = selective.evidence(single, "a", "a", single.rank("a", "a", 1))
+        self.assertEqual(selective.disposition(signal, 0)[1], "no_runner_up")
+        choices = model.rank("xxx", "zzz", 1)
+        signal = selective.evidence(model, "xxx", "zzz", choices)
+        self.assertEqual(selective.disposition(signal, 0)[1], "no_observed_seam")
+
+    def test_calibration_policies_and_leakage(self):
+        model_raw = (ROOT / "evidence/model.json").read_text()
+        data = json.loads(model_raw)
+        dev = (ROOT / "demo/calibration.txt").read_text()
+        rows = evaluate(data, dev, collect_signals=True)["cases"]
+        hashes = [digest(r["left"] + r["gold"] + r["right"]) for r in rows]
+        policy = selective.calibrate(rows, digest(model_raw), digest(dev), hashes, .85, 5)
+        for point in policy["curve"]:
+            self.assertEqual(point, selective.metrics(rows, point["threshold"]))
+        self.assertEqual(policy["calibration_metrics"]["suggested"], 9)
+        blocked = selective.calibrate(rows, digest(model_raw), digest(dev), hashes, .85, 99)
+        self.assertIsNone(blocked["threshold"])
+        self.assertIsNone(blocked["calibration_metrics"]["selective_accuracy"])
+        self.assertRaises(ValueError, selective.validate, policy, "another model")
+        self.assertRaises(ValueError, evaluate, data, dev, excluded_lines=hashes)
+        triaged = propose(model_raw, "甲[[2]]乙", policy)
+        self.assertEqual(triaged["gaps"][0]["triage"]["action"], "inspect")
+        final, record = review(triaged, ["=🪐月"])
+        self.assertEqual(final, "甲🪐月乙")
+        self.assertEqual(record["decisions"][0]["triage"], triaged["gaps"][0]["triage"])
+        legacy = propose(model_raw, "甲[[2]]乙")
+        self.assertEqual(review(legacy, ["=🪐月"])[0], final)
 
     def test_public_cli_exports_and_prevents_clobber(self):
         def cli(*args):

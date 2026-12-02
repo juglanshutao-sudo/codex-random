@@ -60,3 +60,29 @@ python -B -m unittest -v
 程序、测试、海湾札记、手稿和留出样例均为本项目原创。没有再分发引文、外部语料、第三方实现或模型。运行时使用 Python 标准库，Python 由 PSF License 许可。此项目没有另附开源授权。
 
 **验证状态**　V0 通过相同左文更换右文的排序翻转探针。V1 已在 Python 3.12.14 作者自测，含七项自动化测试，留出原始排名和实际版次随项目保存。
+
+## 哪些首选值得优先核取
+
+编辑一份长稿时，可以用另一批已知答案估计一个分差门槛。会话按缺口展示「建议核取首选」或「请细查原稿」，同时列出紧邻缺口且确实与候选边字相接的训练片段和次数。两类缺口仍由编辑逐项决定，照常允许手填和留缺。
+
+```sh
+python -B lacuna.py calibrate run/model.json demo/calibration.txt run/policy.json --target-accuracy 0.85 --min-support 5
+python -B lacuna.py evaluate run/model.json demo/heldout.txt run/triage-evaluation.json --policy run/policy.json
+python -B lacuna.py evaluate run/model.json demo/challenge.txt run/triage-challenge.json --policy run/policy.json
+python -B lacuna.py suggest run/model.json demo/manuscript.txt run/triage-session.json --policy run/policy.json
+python -B lacuna.py edit run/triage-session.json run/triage-edition --answers demo/answers.txt
+```
+
+分差取展示的首、次选对数分数之差，除以缺口码点数。入选至少须有次选、至少一侧观察到候选边字与已知上下文的训练接续。左右各查至多三个邻字。校准程序扫描开发集实际出现的每个分差，相等分差一同入选，选择达到目标准确率与最少建议数时覆盖最高的门槛，同覆盖取较小者。无可行门槛时全列为细查。模型文件 SHA-256 必须匹配。评估还排除校准和训练使用过的完整行。阈值从开发集得出，只在其余材料上评价。
+
+| 材料 | 建议数 / 总数 | 建议中的正确 / 错误 | 列为细查 |
+| --- | ---: | ---: | ---: |
+| 24 条开发样本，估计阈值 | 9 / 24 | 8 / 1 | 15 |
+| 原有 16 条独立于校准的留出句 | 8 / 16 | 8 / 0 | 8 |
+| 6 条刻意改写惯例、引入新词的压力样本 | 5 / 6 | 2 / 3 | 1 |
+
+阈值为每字 0.506585。开发集中常见邻字「着」支持句号，导致「礁石泛着⟦紫⟧色」被错误推荐。普通留出集有两个正确首选也被要求细查，其中「见青旗缓行」仅差 0.49959。「敲⟦门板⟧一下」在压力集的分差高达 2.15222；因「木鱼」常与两侧接续，模型仍自信地建议木鱼。局部接续无法辨识上文说明的例外或训练词表之外的答案。三个样本集由同一项目作者编写，且普通样本以短缺口为主。该门槛不能保证新卷宗或更长缺口的准确率。
+
+查看 [阈值选择曲线及24条原始校准记录](evidence/triage-policy.json)、[普通留出逐例结果](evidence/triage-evaluation.json)、[压力样本逐例错误](evidence/triage-challenge.json) 和 [带训练接续证据的编辑记录](evidence/triage-edition/decisions.json)。旧版会话仍能打开，未指定策略的训练、候选与导出格式继续兼容。
+
+**复核记录**　V1 的 [独立评审](reviews/p02.md) 以三个拉丁字母训练行试验了未知字符、CRLF 和人工补入「🪐月」。V2 将该例固化为回归测试。V3 加入按独立开发集估计门槛的编辑流程并在两组留出材料上实测。作者在 Python 3.12.14 运行全部十项测试。

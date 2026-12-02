@@ -12,10 +12,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from rain import Pane, W, H, FPS, COUNT, CUTS, SEED
-from scenery import world
+from scenery import wheel_events, world
 
 SHOTS = ("First light", "The crossing", "Still water")
-BOARD_FRAMES = (18, 95, 189, 64, 156, 241)
+BOARD_FRAMES = (18, 117, 189, 64, 146, 241)
 SAMPLE_RATE = 24000
 
 
@@ -50,7 +50,10 @@ def render(pane):
     shot=int(pane.frame>=CUTS[0])+int(pane.frame>=CUTS[1])
     view=world(shot,pane.frame)
     sharp=np.asarray(view)
+    # Mid-crossing, focus briefly reaches the train before returning to the pane.
     blur=(1.30, 2.65, .80)[shot]
+    if shot == 1:
+        blur=float(np.interp(pane.frame,[72,103,122,149,167,173],[2.65,2.65,.75,.75,2.65,2.65]))
     base=np.array(view.filter(ImageFilter.GaussianBlur(blur)),dtype=np.float32)
     # Residual liquid changes both the sharpness and the rim lighting of its channel.
     wet=Image.fromarray(np.uint8(np.clip(pane.film*3300,0,255))).resize((W,H),Image.Resampling.BILINEAR)
@@ -104,6 +107,18 @@ def soundtrack(pane,path):
         click=np.exp(-u*(95+mass*2))*(np.sin(2*np.pi*(freq*u-2050*u*u))+.16*rng.normal(0,1,n))
         pan=np.clip(x/W,.08,.92)
         audio[start:start+n]+=(click*(.046+.012*mass))[:,None]*np.sqrt([1-pan,pan])
+    # Double-wheel clacks follow the draw positions of three passenger cars.
+    # Each rail joint has its own pan and a short, differently pitched ring.
+    for frame,pan,car in wheel_events():
+        start=round(frame/FPS*rate)
+        n=min(round(.13*rate),len(t)-start)
+        if n<=0: continue
+        u=np.arange(n)/rate
+        thud=np.exp(-42*u)*np.sin(2*np.pi*(138*u-130*u*u))
+        ring=np.exp(-71*u)*np.sin(2*np.pi*(580+210*pan)*u)
+        attack=np.minimum(1,u/.001)
+        pulse=.092*(1-car*.065)*attack*(thud+.48*ring)
+        audio[start:start+n]+=pulse[:,None]*np.sqrt([1-pan,pan])
     # A pair of distant signal-bell partials links the last carriage to the quiet.
     for start,hz in ((6.65,444),(7.24,333)):
         u=np.maximum(t-start,0)

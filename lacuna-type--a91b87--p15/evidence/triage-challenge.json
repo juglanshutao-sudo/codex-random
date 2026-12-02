@@ -1,0 +1,367 @@
+{
+  "training_sha256": "81129abdb13570edf164dc4278e07b8431054d8f1830901fc06113724dbe3a28",
+  "cases_sha256": "171fd88930b16935502a0d18a5021f9fcd65e22ece11ab77d5675f0c8b7be3ec",
+  "summary": {
+    "two_sided": {
+      "top1": 2,
+      "top5": 2,
+      "cases": 6
+    },
+    "left_only": {
+      "top1": 2,
+      "top5": 2,
+      "cases": 6
+    },
+    "selective": {
+      "threshold": 0.506585,
+      "cases": 6,
+      "suggested": 5,
+      "inspect": 1,
+      "correct": 2,
+      "errors": 3,
+      "coverage": 0.83333,
+      "selective_accuracy": 0.4
+    }
+  },
+  "cases": [
+    {
+      "left": "铜铃掉下后他拿木棒敲",
+      "gold": "铜铃",
+      "right": "一下。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "铃，",
+          "苔，"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "木尺",
+          "木箱"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "门上没挂木鱼，他还是敲",
+      "gold": "门板",
+      "right": "一下。",
+      "length": 2,
+      "unseen_char": true,
+      "signal": {
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "铃，",
+          "苔，"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "木尺",
+          "木箱"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "以前是青旗缓行，新规写着见",
+      "gold": "白",
+      "right": "旗缓行。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.8821,
+        "left_seam": {
+          "context": "见",
+          "edge": "青",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗缓行",
+          "edge": "青",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "青",
+          "红",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "红",
+          "青",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 0.8821,
+        "left_seam": {
+          "context": "见",
+          "edge": "青",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗缓行",
+          "edge": "青",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "他不再记船名，特意在这张破页上记",
+      "gold": "水",
+      "right": "位。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 2.91977,
+        "left_seam": {
+          "context": "记",
+          "edge": "水",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "位。",
+          "edge": "水",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "水",
+          "船",
+          "风",
+          "。",
+          "，"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "水",
+          "船",
+          "风",
+          "。",
+          "，"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.91977,
+        "left_seam": {
+          "context": "记",
+          "edge": "水",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "位。",
+          "edge": "水",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "铜铃损坏了，值夜人改敲",
+      "gold": "木鱼",
+      "right": "一下。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "铃，",
+          "苔，"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "木尺",
+          "木箱"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "熄灯前，他把写好的",
+      "gold": "值守札",
+      "right": "搁在桌边。",
+      "length": 3,
+      "unseen_char": true,
+      "signal": {
+        "margin_per_char": 0.00105,
+        "left_seam": {
+          "context": "的",
+          "edge": "水",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "水位。",
+          "水位，",
+          "水位过",
+          "铜铃。",
+          "人也会"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "人也会",
+          "水位过",
+          "水位。",
+          "水位，",
+          "水面，"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.00105,
+        "left_seam": {
+          "context": "的",
+          "edge": "水",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        }
+      }
+    }
+  ],
+  "calibration_sha256": "9d585c4a9dc7a2c0811a28b357c5d8448458521cad0399290c073d96c5002a18",
+  "policy_sha256": "8faac17f2223000724c980ac229627ead580717f6b972e6b1d4d3754672feeab",
+  "model_sha256": "5642ab5e4aaa52452c1b4e94dd4c77e44d3b1c50f0905cb60454d8a0a1b22b3c"
+}

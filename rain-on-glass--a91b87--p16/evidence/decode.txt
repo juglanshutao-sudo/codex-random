@@ -1,18 +1,22 @@
 h264 800x360 24 fps 252 frames, 10.500000 s
 aac 24000 Hz stereo, 10.500000 s
-frame   0, source vs decoded RGB MAE 1.775
-frame  18, source vs decoded RGB MAE 1.748
-frame  64, source vs decoded RGB MAE 1.935
-frame  71, source vs decoded RGB MAE 2.016
-frame  72, source vs decoded RGB MAE 1.517
-frame  95, source vs decoded RGB MAE 1.692
-frame 156, source vs decoded RGB MAE 1.866
-frame 173, source vs decoded RGB MAE 2.045
-frame 174, source vs decoded RGB MAE 2.061
-frame 189, source vs decoded RGB MAE 2.165
-frame 241, source vs decoded RGB MAE 2.187
-frame 251, source vs decoded RGB MAE 2.276
+frame   0, source vs decoded RGB MAE 1.779
+frame  18, source vs decoded RGB MAE 1.760
+frame  64, source vs decoded RGB MAE 1.967
+frame  71, source vs decoded RGB MAE 2.052
+frame  72, source vs decoded RGB MAE 1.527
+frame  95, source vs decoded RGB MAE 1.689
+frame 117, source vs decoded RGB MAE 2.070
+frame 146, source vs decoded RGB MAE 2.301
+frame 156, source vs decoded RGB MAE 2.158
+frame 173, source vs decoded RGB MAE 2.141
+frame 174, source vs decoded RGB MAE 2.094
+frame 189, source vs decoded RGB MAE 2.213
+frame 241, source vs decoded RGB MAE 2.186
+frame 251, source vs decoded RGB MAE 2.254
+carriage median x at frames 117/146: [227.0, 449.0]; travel 222 px
 252 distinct decoded frames, max mass residual 5.15e-13
+12 decoded wheel cues, matched amplitudes 0.050..0.073; off-time median 0.004
 audio 0–3s RMS L/R 0.0127/0.0142
-audio 3–7.25s RMS L/R 0.0460/0.0458
-audio 7.25–10.5s RMS L/R 0.0116/0.0139
+audio 3–7.25s RMS L/R 0.0466/0.0464
+audio 7.25–10.5s RMS L/R 0.0116/0.0141

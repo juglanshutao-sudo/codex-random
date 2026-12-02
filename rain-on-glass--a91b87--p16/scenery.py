@@ -142,6 +142,93 @@ def panorama(shot):
     return im
 
 
+# All car geometry uses panorama coordinates. The axle positions also drive sound.
+CAR_LENGTH = 94
+CAR_PITCH = 99
+CARS = 3
+SPEED = 6.7
+NOSE_START = -8
+
+
+def nose_at(frame):
+    return NOSE_START + SPEED*frame
+
+
+def wheel_events():
+    # Paired bogies crossing two fixed joints. Distances yield the actual timing.
+    events = []
+    for joint, pan in ((741, .35), (904, .69)):
+        for car in range(CARS):
+            for axle in (16, 72):
+                distance = joint + car*CAR_PITCH + axle - NOSE_START
+                events.append((distance/SPEED,pan,car))
+    return sorted(events)
+
+
+@lru_cache(maxsize=1)
+def train():
+    width=CAR_LENGTH+(CARS-1)*CAR_PITCH
+    im=Image.new('RGBA',(width+4,42))
+    d=ImageDraw.Draw(im)
+    for i in range(CARS):
+        x=i*CAR_PITCH
+        # Main body, stepped driver's cab, buffers, trucks, side windows and roof.
+        front=i==CARS-1
+        d.polygon([(x+2,18),(x+6,12),(x+77,12),(x+86,15),(x+93,23),
+                   (x+93,31),(x+89,34),(x+4,34),(x+1,30)],fill=(126,58,48))
+        d.polygon([(x+2,20),(x+7,14),(x+77,14),(x+87,18),(x+91,23),
+                   (x+91,25),(x+3,25)],fill=(214,174,135))
+        d.line((x+4,26,x+91,26),fill=(251,202,148),width=2)
+        d.line((x+4,32,x+89,32),fill=(35,48,55),width=3)
+        d.line((x+7,12,x+75,12), fill=(145,159,150),width=2)
+        for j in range(6):
+            wx=x+7+j*11
+            d.rounded_rectangle((wx,16,wx+7,23),radius=1,fill=(254,204-5*(j%3),126))
+            if (j+i)%3==0:
+                d.ellipse((wx+3,18,wx+5,20),fill=(81,77,73))
+                d.line((wx+4,20,wx+5,23),fill=(81,77,73),width=2)
+        d.rectangle((x+74,17,x+79,29),fill=(82,88,88))
+        d.rectangle((x+75,18,x+78,23),fill=(229,197,153))
+        if front:
+            d.polygon([(x+81,16),(x+85,18),(x+90,22),(x+82,22)],fill=(33,62,74))
+            d.ellipse((x+88,25,x+93,29),fill=(255,234,168))
+        if i==1:
+            d.line([(x+33,11),(x+46,3),(x+57,9),(x+40,12)],fill=(45,53,59),width=2)
+            d.line((x+38,3,x+52,3),fill=(149,145,121),width=2)
+        for wheel in (18,74):
+            d.ellipse((x+wheel-5,31,x+wheel+5,39),fill=(31,42,48))
+            d.ellipse((x+wheel-2,33,x+wheel+2,37),fill=(95,101,98))
+        if i<CARS-1:
+            d.line((x+92,29,x+100,29),fill=(35,43,45),width=3)
+    return im
+
+
+def cars_on_quay(im, left, top, scale, frame):
+    sprite=train()
+    x=round((nose_at(frame)-(sprite.width-5)-left)*scale)
+    y=round((257-top)*scale)
+    carriage=sprite.resize((round(sprite.width*scale),round(sprite.height*scale)), Image.Resampling.LANCZOS)
+    if x >= im.width or x+carriage.width < 0:
+        return
+    # Broken colour under the moving cars follows the same reflected waterline
+    # as the skyline. The mooring basin bends each reflected scanline separately.
+    reflection=np.array(carriage.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+    depth_scale=1/.81
+    waterline=(QUAY-top)*scale
+    water_y=round(waterline+(waterline-y-carriage.height)*depth_scale)
+    reflection=Image.fromarray(reflection).resize((carriage.width,round(carriage.height*depth_scale)),
+                                                   Image.Resampling.BILINEAR)
+    a=np.asarray(reflection)
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]
+    shear=np.rint(3*np.sin(yy*.27+frame*.09)+2*np.sin(yy*.95-frame*.07)).astype(int)
+    refl=a[yy,np.clip(xx+shear,0,a.shape[1]-1)].copy()
+    ripple=.18+.45*(.5+.5*np.sin(yy*.92+frame*.11))**2
+    refl[:,:,3]=np.uint8(refl[:,:,3]*ripple)
+    reflected=Image.fromarray(refl)
+    im.paste(reflected,(x,water_y),reflected)
+    im.paste(carriage,(x,y),carriage)
+
+
 def world(shot, frame):
     plate = panorama(shot)
     # Weather changes the composition at each cut, with a small camera drift.
@@ -153,17 +240,5 @@ def world(shot, frame):
         left,top,width=135-(frame-174)*.18,38,1140
     height=width*360/800
     im=plate.crop((int(left),int(top),int(left+width),int(top+height))).resize((800,360),Image.Resampling.LANCZOS)
-    # A three-car electric train crosses on the same clock as the moving drops.
-    sx=800/width
-    d=ImageDraw.Draw(im)
-    def pt(x,y): return round((x-left)*sx),round((y-top)*sx)
-    lead=-92+frame*5.9
-    for offset in (0,-82,-164):
-        x=lead+offset
-        if x<left-100 or x>left+width+100: continue
-        d.rounded_rectangle((*pt(x,279),*pt(x+78,294)),radius=max(1,round(4*sx)),fill=(67,65,67))
-        d.line((*pt(x+3,280),*pt(x+74,280)),(179,152,119),max(1,round(2*sx)))
-        for w in range(7,74,9):
-            d.rectangle((*pt(x+w,284),*pt(x+w+5,288)),(248,190,115))
-        d.line((*pt(x+2,291),*pt(x+76,291)),(199,114,78),max(1,round(2*sx)))
+    cars_on_quay(im, left, top, 800/width, frame)
     return im
