@@ -1,0 +1,7 @@
+Re-ran: OPENBLAS_NUM_THREADS=1 python study.py --out /tmp/05f-p03/replay
+Re-ran: OPENBLAS_NUM_THREADS=1 python sections.py /tmp/05f-p03/replay/circles.csv --radii 1,3 --edges 0,.25,.5,.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3
+IDENTICAL circles.csv 386aae8aa5464253ea2710598d517db1c2926ed19298fd266a8de60a0a59bce0
+IDENTICAL summary.csv f0aaa27d5cf7bfd0ed59a6d0fdb2c32ceb0714f865edd3ad4b9791c3133755fc
+IDENTICAL replicates.csv f62c36a7a01ac18104f84e033582e7e33906a626e48c3d6c2313fd163138e6a4
+IDENTICAL coarse.json aa4f461a6417221680a45050311e221b7672076a8384a5c73ecfcaf567d8311d
+IDENTICAL fit.json e39af47bab560dc78b78a9d402b25d182efbfcc2a04c63e30c45d499e10b5e50

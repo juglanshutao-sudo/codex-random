@@ -1,0 +1,41 @@
+{
+  "command": "scan",
+  "sizes": [
+    12,
+    24,
+    48
+  ],
+  "scales": [
+    0.15,
+    0.5,
+    1,
+    2
+  ],
+  "fractions": [
+    0.125,
+    0.25,
+    0.45,
+    0.5
+  ],
+  "jitter": 1,
+  "maps": 32,
+  "windows": 512,
+  "seed": 41769,
+  "out": "results",
+  "array_axes": [
+    "group",
+    "model",
+    "boundary",
+    "batch",
+    "center",
+    "radius"
+  ],
+  "model_order": [
+    "uniform",
+    "jitter"
+  ],
+  "boundary_order": [
+    "torus",
+    "clipped"
+  ]
+}
