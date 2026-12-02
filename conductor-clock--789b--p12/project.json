@@ -9,7 +9,7 @@
   "version": "V3",
   "run": "python3 conductor.py export examples/shutter-alley.mid --start '00:59:58;18'",
   "demo": "examples/shutter-reel.mkv",
-  "review": "awaiting_review",
+  "review": "REVIEW.md",
   "evidence": [
     "evidence/v0-drop.txt",
     "evidence/shutter-locate.json",
@@ -24,5 +24,7 @@
     "evidence/v3-run.txt",
     "evidence/v3-source.sha256"
   ],
-  "owner": "/root/p12"
+  "owner": "/root/p12",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "从 tempo map 精确积分 tick 到秒，并输出 29.97 丢帧等制式的 SMPTE 定位表"
 }

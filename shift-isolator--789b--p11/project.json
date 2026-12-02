@@ -9,8 +9,10 @@
   "version": "V3",
   "run": "bash verify.sh",
   "demo": "evidence/v3/cooler-1783.json",
-  "review": "awaiting_review",
+  "review": "REVIEW.md",
   "evidence": "evidence/v3/verification.json",
   "owner": "/root/p11",
-  "project_path": "shift-isolator--789b--p11"
+  "project_path": "shift-isolator--789b--p11",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "训练 Isolation Forest、按期外隔离深度排序，核对分裂路径并与边际 MAD 比较"
 }

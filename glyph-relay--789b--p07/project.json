@@ -9,10 +9,12 @@
   "version": "V3",
   "run": "bash demo.sh /tmp/invitation.audit.json",
   "demo": "evidence/demo.txt",
-  "review": "awaiting_reverification",
+  "review": "REVIEW.md",
   "evidence": "evidence/iterations.md",
   "owner": "/root/p07",
   "verify": "bash verify.sh",
   "shape_demo": "evidence/v3-gsub.json",
-  "source_manifest": "evidence/v3-sha256.txt"
+  "source_manifest": "evidence/v3-sha256.txt",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "读取 cmap 后按字簇约束分配字体并合并连续运行"
 }
