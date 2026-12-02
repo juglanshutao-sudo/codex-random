@@ -21,9 +21,12 @@
   ],
   "project_path": "anchored-phase--d79ca99cb0--p04",
   "work_branch": "batch/20261202-d79ca99cb0",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-02T18:38:47.745682+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-02T18:47:40.976891+00:00",
   "risks": "Disjoint components and cross-time consistency; a feasible label can be nonunique.",
   "validation": "Exhaustive independent small-instance oracle and certificates.",
-  "replaces_claim_event": null
+  "replaces_claim_event": null,
+  "verified_source_commit": "97116dd09eede742da78bb6a97c09d23a8f444c8",
+  "blocker_or_next_action": "V1 author evidence saved; independent checks and subsequent development pending",
+  "progress_based_on": "c3f9c4dc9448d6b50a1e28bf5bfe849b5bb11c7a"
 }
