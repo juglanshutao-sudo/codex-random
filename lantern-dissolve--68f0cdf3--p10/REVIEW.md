@@ -1,0 +1,5 @@
+# 独立评审与复验
+
+项目 P10 · 双机幻灯谱。V1 提交 `f5c64461002afcc51f2e64c05f1a9f73eda8ec4e`。
+
+- [experience-v1](../_lab/batches/20261201-68f0cdf3/reviews/P10/experience-v1.md)

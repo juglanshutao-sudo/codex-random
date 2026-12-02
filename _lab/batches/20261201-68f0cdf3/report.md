@@ -1,25 +1,25 @@
 # 自主研发实验室 · 20261201-68f0cdf3
 
-通过研发及独立复验 **1/16** 项，其中探索研究 **0** 项，有需求证据的项目 **1** 项。远端接纳情况另见保存回执。
+通过研发及独立复验 **3/16** 项，其中探索研究 **0** 项，有需求证据的项目 **3** 项。远端接纳情况另见保存回执。
 
 | 槽位 | 项目 | 类别 | 机制与验证结果 | 研发状态 | 入口 |
 |---|---|---|---|---|---|
 | P01 | 旋树迁徙 | 基础系统 | 三键各查四次的 34,650 种次序中，单旋价格 5/3 时仅 10 种打平。 | 深化版本待复验 | [运行](../../../splay-migration--68f0cdf3--p01/README.md) · [体验](../../../splay-migration--68f0cdf3--p01/evidence/threshold.json) · [评审](../../../splay-migration--68f0cdf3--p01/REVIEW.md) |
-| P02 | 分层果园 | 工程与科研 | 18,432 个配对样本揭示拉丁超立方在纯交互项上的方差反转。 | 独立评审中 | [运行](../../../strata-orchard--68f0cdf3--p02/README.md) · [体验](../../../strata-orchard--68f0cdf3--p02/evidence/variance-ratios.svg) · [评审](../../../strata-orchard--68f0cdf3--p02/REVIEW.md) |
-| P03 | 消去秩册 | 基础系统 | 同一全非零二阶支撑在 F₅ 的 256 种赋值中有 64 种降秩。 | 独立评审中 | [运行](../../../rank-cancellation--68f0cdf3--p03/README.md) · [体验](../../../rank-cancellation--68f0cdf3--p03/evidence/cancel-certificate.json) · [评审](../../../rank-cancellation--68f0cdf3--p03/REVIEW.md) |
-| P04 | 时距带 | 工程与科研 | 在预定轻度漂移组，带宽 8 的 MAE 较线性低 86.12%，使用全窗口 16.93% 的单元。 | 独立评审中 | [运行](../../../tempo-ribbon--68f0cdf3--p04/README.md) · [体验](../../../tempo-ribbon--68f0cdf3--p04/evidence/paths.png) · [评审](../../../tempo-ribbon--68f0cdf3--p04/REVIEW.md) |
-| P05 | 字体点名册 | 实用软件 | 跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位 | 独立评审中 | [运行](../../../font-rollcall--68f0cdf3--p05/README.md) · [体验](../../../font-rollcall--68f0cdf3--p05/evidence/demo.txt) · [评审](../../../font-rollcall--68f0cdf3--p05/REVIEW.md) |
-| P06 | 气容测密账 | 工程与科研 | 理想气体等温双腔体积平衡标定，求样品排气体积、重复测量离散和非物理解诊断 | 独立评审中 | [运行](../../../helium-cup--68f0cdf3--p06/README.md) · [体验](../../../helium-cup--68f0cdf3--p06/evidence/repeats-report.json) · [评审](../../../helium-cup--68f0cdf3--p06/REVIEW.md) |
+| P02 | 分层果园 | 工程与科研 | 18,432 个配对样本揭示拉丁超立方在纯交互项上的方差反转。 | 深化版本待复验 | [运行](../../../strata-orchard--68f0cdf3--p02/README.md) · [体验](../../../strata-orchard--68f0cdf3--p02/evidence/variance-ratios.svg) · [评审](../../../strata-orchard--68f0cdf3--p02/REVIEW.md) |
+| P03 | 消去秩册 | 基础系统 | 同一全非零二阶支撑在 F₅ 的 256 种赋值中有 64 种降秩。 | 深化版本待复验 | [运行](../../../rank-cancellation--68f0cdf3--p03/README.md) · [体验](../../../rank-cancellation--68f0cdf3--p03/evidence/cancel-certificate.json) · [评审](../../../rank-cancellation--68f0cdf3--p03/REVIEW.md) |
+| P04 | 时距带 | 工程与科研 | 在预定轻度漂移组，带宽 8 的 MAE 较线性低 86.12%，使用全窗口 16.93% 的单元。 | 深化版本待复验 | [运行](../../../tempo-ribbon--68f0cdf3--p04/README.md) · [体验](../../../tempo-ribbon--68f0cdf3--p04/evidence/paths.png) · [评审](../../../tempo-ribbon--68f0cdf3--p04/REVIEW.md) |
+| P05 | 字体点名册 | 实用软件 | 14 项测试通过；字节相同的字体与地区样式槽冲突可以分别定位。 | 独立复验通过 | [运行](../../../font-rollcall--68f0cdf3--p05/README.md) · [体验](../../../font-rollcall--68f0cdf3--p05/evidence/demo.txt) · [评审](../../../font-rollcall--68f0cdf3--p05/REVIEW.md) |
+| P06 | 气容测密账 | 工程与科研 | 岩屑名义密度为 2.687590 g/cm³；±0.5 计数下的区间为 2.63608–2.73889。 | 独立复验通过 | [运行](../../../helium-cup--68f0cdf3--p06/README.md) · [体验](../../../helium-cup--68f0cdf3--p06/evidence/repeats-report.json) · [评审](../../../helium-cup--68f0cdf3--p06/REVIEW.md) |
 | P07 | 感光楔账本 | 实用软件 | 21 阶感光样本的区间梯度为 0.519549；合法的相邻曝光解能在旧存档重开后区分。 | 独立复验通过 | [运行](../../../wedge-ledger--68f0cdf3--p07/README.md) · [体验](../../../wedge-ledger--68f0cdf3--p07/evidence/paired/curve.svg) · [评审](../../../wedge-ledger--68f0cdf3--p07/REVIEW.md) |
 | P08 | 重试采石场 | 实用软件 | 解析同项历史与显式重试扩展，区分矛盾与缺失运行 | 独立评审中 | [运行](../../../retry-quarry--68f0cdf3--p08/README.md) · [体验](../../../retry-quarry--68f0cdf3--p08/evidence/demo.txt) · [评审](../../../retry-quarry--68f0cdf3--p08/REVIEW.md) |
 | P09 | 网格折边 | 实用软件 | 边面关联分解边界链、非流形和同向接缝 | 独立评审中 | [运行](../../../mesh-hem--68f0cdf3--p09/README.md) · [体验](../../../mesh-hem--68f0cdf3--p09/examples/collar.obj) · [评审](../../../mesh-hem--68f0cdf3--p09/REVIEW.md) |
-| P10 | 双机幻灯谱 | 创作工具 | 按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加 | 独立评审中 | [运行](../../../lantern-dissolve--68f0cdf3--p10/README.md) · [体验](../../../lantern-dissolve--68f0cdf3--p10/demo/print/projection.mp4) |
-| P11 | 盐场值班 | 游戏 | 用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货 | 已登记 |  |
-| P12 | 天际线题册 | 游戏 | 行候选置换与列约束、唯一解计数及线索最小化 | 独立评审中 | [运行](../../../skyline-folio--68f0cdf3--p12/README.md) · [体验](../../../skyline-folio--68f0cdf3--p12/print/puzzle.pdf) |
+| P10 | 双机幻灯谱 | 创作工具 | 按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加 | 独立评审中 | [运行](../../../lantern-dissolve--68f0cdf3--p10/README.md) · [体验](../../../lantern-dissolve--68f0cdf3--p10/demo/print/projection.mp4) · [评审](../../../lantern-dissolve--68f0cdf3--p10/REVIEW.md) |
+| P11 | 盐场值班 | 游戏 | 用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货 | 独立评审中 | [运行](../../../salt-cairn--68f0cdf3--p11/README.md) · [体验](../../../salt-cairn--68f0cdf3--p11/index.html) |
+| P12 | 天际线题册 | 游戏 | 行候选置换与列约束、唯一解计数及线索最小化 | 独立评审中 | [运行](../../../skyline-folio--68f0cdf3--p12/README.md) · [体验](../../../skyline-folio--68f0cdf3--p12/print/puzzle.pdf) · [评审](../../../skyline-folio--68f0cdf3--p12/REVIEW.md) |
 | P13 | 句法层台 | 基础系统 | CYK 动态规划在共享森林中精确计数，按序号提取不同树 | 独立评审中 | [运行](../../../parse-terrace--68f0cdf3--p13/README.md) · [体验](../../../parse-terrace--68f0cdf3--p13/examples/attachment.json) · [评审](../../../parse-terrace--68f0cdf3--p13/REVIEW.md) |
-| P14 | 圆镜摹印 | 创作工具 | 按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案 | 已登记 |  |
+| P14 | 圆镜摹印 | 创作工具 | 按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案 | 独立评审中 | [运行](../../../mirror-annulus--68f0cdf3--p14/README.md) · [体验](../../../mirror-annulus--68f0cdf3--p14/evidence/kingfisher/plate.pdf) · [评审](../../../mirror-annulus--68f0cdf3--p14/REVIEW.md) |
 | P15 | 字节译判台 | AI 工作流 | 平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估 | 独立评审中 | [运行](../../../codec-verdict--68f0cdf3--p15/README.md) · [体验](../../../codec-verdict--68f0cdf3--p15/examples/archive-note.bin) · [评审](../../../codec-verdict--68f0cdf3--p15/REVIEW.md) |
-| P16 | 正弦规量块组 | 工程与科研 | 在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值 | 已登记 |  |
+| P16 | 正弦规量块组 | 工程与科研 | 在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值 | 独立评审中 | [运行](../../../sine-stack--68f0cdf3--p16/README.md) · [体验](../../../sine-stack--68f0cdf3--p16/examples/bench.json) · [评审](../../../sine-stack--68f0cdf3--p16/REVIEW.md) |
 
 ## 选题、工作分工与保存
 
