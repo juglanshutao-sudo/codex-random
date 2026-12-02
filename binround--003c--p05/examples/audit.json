@@ -1,5 +1,6 @@
 {
   "through": "2026-12-07",
+  "snapshot_id": "4e84bd2597ba148fd577d809409e77ce0700d126574c7c82ed87d0cb0c4b1f8e",
   "inputs_sha256": {
     "bins": "0230c97ffd6c93943a7efd4b5c5e5e80566e4ea46e0f41a71aee7adb2011a831",
     "movements": "426de7eb89055ac4c6506d03350bd985113cf42404ae37cb668f03a1be9fc118"
@@ -25,7 +26,9 @@
       "order_packs": 2,
       "order_issue_units": "48",
       "after_receipt": "39",
-      "above_target": "3"
+      "above_target": "3",
+      "lowest_projected_balance": "-9",
+      "first_negative_close": "2026-12-02"
     },
     {
       "supplier": "Garland, Parts",
@@ -47,7 +50,9 @@
       "order_packs": 4,
       "order_issue_units": "10",
       "after_receipt": "13.5",
-      "above_target": "3.5"
+      "above_target": "3.5",
+      "lowest_projected_balance": "3.5",
+      "first_negative_close": ""
     },
     {
       "supplier": "Garland, Parts",
@@ -69,7 +74,44 @@
       "order_packs": 0,
       "order_issue_units": "0",
       "after_receipt": "5",
-      "above_target": "0"
+      "above_target": "0",
+      "lowest_projected_balance": "5",
+      "first_negative_close": ""
+    }
+  ],
+  "daily_balances": [
+    {
+      "bin": "LATHE",
+      "sku": "M8-NUT",
+      "date": "2026-12-02",
+      "receipts": "0",
+      "reservations": "26",
+      "closing": "-9",
+      "references": [
+        "WO-220/1"
+      ]
+    },
+    {
+      "bin": "PUMP-1",
+      "sku": "GASKET-7",
+      "date": "2026-12-05",
+      "receipts": "5",
+      "reservations": "0",
+      "closing": "9.5",
+      "references": [
+        "PO-120/1"
+      ]
+    },
+    {
+      "bin": "PUMP-1",
+      "sku": "GASKET-7",
+      "date": "2026-12-07",
+      "receipts": "0",
+      "reservations": "6",
+      "closing": "3.5",
+      "references": [
+        "WO-458/1"
+      ]
     }
   ],
   "movements": [

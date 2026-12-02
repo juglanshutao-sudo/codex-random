@@ -1,5 +1,6 @@
 """Plan storeroom replenishment from separate policy and movement CSV snapshots."""
 import argparse
+from collections import defaultdict
 import csv
 from datetime import date
 import hashlib
@@ -110,6 +111,7 @@ def plan(bins_path, moves_path, horizon):
     movement_rows, moves_hash = snapshot(moves_path, MOVE_COLUMNS)
     totals = {key: {"receipt": 0, "reservation": 0} for key in policies}
     audited = {}
+    calendar = {key: defaultdict(lambda: [0, 0, []]) for key in policies}
     for number, row in movement_rows:
         key = row["bin"], row["sku"]
         try:
@@ -123,23 +125,43 @@ def plan(bins_path, moves_path, horizon):
                                        normalized_quantity=units(normalized), disposition=disposition)
             if disposition == "included":
                 totals[key][row["kind"]] += normalized
+                day = calendar[key][row["due"]]
+                day[0 if row["kind"] == "receipt" else 1] += normalized
+                day[2].append(row["ref"])
         except InvalidInput as exc:
             raise InvalidInput(f"{moves_path}:{number}: {exc}") from exc
-    lines = [decide(policy, totals[key]["receipt"], totals[key]["reservation"])
-             for key, policy in policies.items()]
+    lines, balances = [], []
+    for key, policy in policies.items():
+        summary = decide(policy, totals[key]["receipt"], totals[key]["reservation"])
+        balance = lowest = policy.on_hand
+        first_negative = ""
+        for due, (received, reserved, refs) in sorted(calendar[key].items()):
+            balance += received - reserved
+            lowest = min(lowest, balance)
+            if balance < 0 and not first_negative:
+                first_negative = due
+            balances.append(dict(bin=policy.bin, sku=policy.sku, date=due,
+                                 receipts=units(received), reservations=units(reserved),
+                                 closing=units(balance), references=sorted(refs)))
+        summary.update(lowest_projected_balance=units(lowest), first_negative_close=first_negative)
+        lines.append(summary)
     lines.sort(key=lambda row: (row["supplier"], row["bin"], row["sku"]))
-    return {"through": horizon.isoformat(), "inputs_sha256": {"bins": bins_hash, "movements": moves_hash},
-            "lines": lines, "movements": [audited[ref] for ref in sorted(audited)]}
+    source = {"bins": bins_hash, "movements": moves_hash}
+    identity = hashlib.sha256(("binround-v2|" + horizon.isoformat() + "|" +
+                               bins_hash + "|" + moves_hash).encode("ascii")).hexdigest()
+    return {"through": horizon.isoformat(), "snapshot_id": identity, "inputs_sha256": source,
+            "lines": lines, "daily_balances": sorted(balances, key=lambda r: (r["bin"], r["sku"], r["date"])),
+            "movements": [audited[ref] for ref in sorted(audited)]}
 
 
 def encode_report(report, kind):
     if kind == "json":
         return json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=["through", *report["lines"][0]], lineterminator="\n")
+    writer = csv.DictWriter(stream, fieldnames=["through", "snapshot_id", *report["lines"][0]], lineterminator="\n")
     writer.writeheader()
     for row in report["lines"]:
-        writer.writerow(dict(row, through=report["through"]))
+        writer.writerow(dict(row, through=report["through"], snapshot_id=report["snapshot_id"]))
     return stream.getvalue()
 
 
