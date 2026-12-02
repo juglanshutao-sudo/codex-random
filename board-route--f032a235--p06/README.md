@@ -64,3 +64,5 @@ Chromium 156.0.8078.79 offline: 7 boards, 34 slots, PDF pagination, images, keyb
 ## 带着词汇索引找纸上的键
 
 build 同时生成可单独打印的 word-index.html，按词项的 Unicode 顺序排列，同词优先列出较短路径；每条包含目的板、按键次数、可用的发音文本和从首页出发的步骤。先打印横向沟通页，再用“打印词汇索引”纵向打印随册附页。附页独立装订，不会改变沟通页码。示例的 17 个词键分布在两页，逐一从打印 PDF 抽取并复核，每条路径在同一页完整出现。未做实物装订试用。[可印索引](artifacts/daybook/word-index.html) · [示例 PDF](artifacts/verified/word-index.pdf) · [V3 验证](artifacts/v3-verify.txt)
+
+`board_route.py`、两个 HTML 模板、中文教学夹具及其八种图形均为本项目原创。当前仓库未为这些原创文件列出单独的再分发许可。上游 MIT 文本适用于前述 OpenAAC 材料，导入自己的沟通板时，图标、照片和词汇材料沿用其各自授权。
