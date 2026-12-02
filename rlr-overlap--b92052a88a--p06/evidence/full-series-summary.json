@@ -1,0 +1,61 @@
+{
+  "range": [
+    "1854-07",
+    "2025-12"
+  ],
+  "rules": {
+    "max_missing_days": 0,
+    "allow_interpolated": false,
+    "allow_attention": false,
+    "allow_mtl": false
+  },
+  "basis": "longest",
+  "common_months": 1808,
+  "longest": {
+    "start": "1898-01",
+    "end": "1962-10",
+    "months": 778
+  },
+  "stations": {
+    "10": {
+      "file": "10.rlrdata",
+      "sha256": "63d87853285088b1fe5f2cd7192aad263933cb2ae4820d305ea41ed397f3cb53",
+      "coverage": [
+        "1854-07",
+        "2025-12"
+      ],
+      "excluded_months": 23,
+      "reasons": {
+        "absent": 0,
+        "missing_value": 9,
+        "missing_days": 0,
+        "interpolated": 14,
+        "attention": 0,
+        "mtl": 0,
+        "unknown_flag": 0
+      },
+      "baseline_sum_mm": 5403588,
+      "baseline_mean_mm": 6945.485861
+    },
+    "12": {
+      "file": "12.rlrdata",
+      "sha256": "bbe8cf7bb906f1505bb2850e1a63080fe2e501b5e81906e02727c1964ba7981f",
+      "coverage": [
+        "1856-01",
+        "2025-12"
+      ],
+      "excluded_months": 229,
+      "reasons": {
+        "absent": 18,
+        "missing_value": 190,
+        "missing_days": 0,
+        "interpolated": 21,
+        "attention": 0,
+        "mtl": 0,
+        "unknown_flag": 0
+      },
+      "baseline_sum_mm": 5351355,
+      "baseline_mean_mm": 6878.348329
+    }
+  }
+}
