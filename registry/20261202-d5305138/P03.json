@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-d5305138",
+  "project_id": "20261202-d5305138-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "闭链约束台",
+  "category": "F",
+  "claim_event_id": "d5305138-all16-P03",
+  "transaction_id": "d5305138-all16",
+  "attempt_id": "d5305138-all16-safe-6",
+  "claim_sequence": 1126,
+  "based_on_coordination_commit": "656636f64b22df920f434169a64e0ff139d4681a",
+  "purpose": "闭链约束台：笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差",
+  "main_user_action": "配置模型和协议，重现算法比较与失效条件",
+  "core_mechanism": "笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差",
+  "inputs_outputs": "模型与协议→原始轨迹、误差、失败及研究图",
+  "distinct_from_related_projects": [
+    "最新登记机制和历史索引逐项核查；最近邻与实质差异见本批briefs及recon；不靠名称配色避重"
+  ],
+  "project_path": "constraint-rig--d5305138--p03",
+  "work_branch": "lab/20261202-d5305138",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T02:25:56.650Z",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "派发负责人完整开发与独立评审"
+}

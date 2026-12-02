@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-d5305138",
+  "project_id": "20261202-d5305138-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "并发历史证词",
+  "category": "G",
+  "claim_event_id": "d5305138-all16-P12",
+  "transaction_id": "d5305138-all16",
+  "attempt_id": "d5305138-all16-safe-6",
+  "claim_sequence": 1135,
+  "based_on_coordination_commit": "656636f64b22df920f434169a64e0ff139d4681a",
+  "purpose": "并发历史证词：将有调用和响应时间的并发操作按实时偏序约束做线性化搜索，以状态记忆化和合法分区产出顺序证人、反例或unknown",
+  "main_user_action": "用自有输入完成编辑、分析、保存与导出",
+  "core_mechanism": "将有调用和响应时间的并发操作按实时偏序约束做线性化搜索，以状态记忆化和合法分区产出顺序证人、反例或unknown",
+  "inputs_outputs": "输入数据和配置→可保存方案、证据与输出",
+  "distinct_from_related_projects": [
+    "最新登记机制和历史索引逐项核查；最近邻与实质差异见本批briefs及recon；不靠名称配色避重"
+  ],
+  "project_path": "history-witness--d5305138--p12",
+  "work_branch": "lab/20261202-d5305138",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T02:25:56.650Z",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "派发负责人完整开发与独立评审"
+}

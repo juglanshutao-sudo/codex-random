@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-d5305138",
+  "project_id": "20261202-d5305138-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "有序信使",
+  "category": "G",
+  "claim_event_id": "d5305138-all16-P09",
+  "transaction_id": "d5305138-all16",
+  "attempt_id": "d5305138-all16-safe-6",
+  "claim_sequence": 1132,
+  "based_on_coordination_commit": "656636f64b22df920f434169a64e0ff139d4681a",
+  "purpose": "有序信使：有限序号Selective Repeat窗口协议在有损、乱序、复制链路重传与ACK，保持接收去重和连续交付，生成可重放故障见证",
+  "main_user_action": "用自有输入完成编辑、分析、保存与导出",
+  "core_mechanism": "有限序号Selective Repeat窗口协议在有损、乱序、复制链路重传与ACK，保持接收去重和连续交付，生成可重放故障见证",
+  "inputs_outputs": "输入数据和配置→可保存方案、证据与输出",
+  "distinct_from_related_projects": [
+    "最新登记机制和历史索引逐项核查；最近邻与实质差异见本批briefs及recon；不靠名称配色避重"
+  ],
+  "project_path": "window-courier--d5305138--p09",
+  "work_branch": "lab/20261202-d5305138",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T02:25:56.650Z",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "派发负责人完整开发与独立评审"
+}
