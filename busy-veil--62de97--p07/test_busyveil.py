@@ -38,6 +38,37 @@ class VeilTests(unittest.TestCase):
         with self.assertRaises(bv.CalendarError):
             bv.time_value(({},"20260101T000000"),None)
 
+    def test_equivalent_duration_and_dst_nominal_day(self):
+        self.assertEqual(bv.intervals(SAMPLE),bv.intervals(SAMPLE.replace(
+            b"DTEND:20261102T163000Z",b"DURATION:PT90M")))
+        event = {"UID":({}, "test"), "DTSTAMP":({}, "20260101T000000Z"),
+                 "DTSTART":({"TZID": "America/New_York"}, "20260307T120000")}
+        for duration, hours in [("P1D",23),("PT24H",24),("P1DT2H",25),("P1W",167)]:
+            with self.subTest(duration=duration):
+                a,b=bv.event_interval(dict(event,DURATION=({},duration)),set(),None)
+                self.assertEqual((b-a).total_seconds(),hours*3600)
+        event["DTSTART"]=({"VALUE":"DATE"},"20261031")
+        z=bv.zone("America/New_York")
+        a,b=bv.event_interval(dict(event,DURATION=({},"P2D")),set(),z)
+        self.assertEqual((b-a).total_seconds(),49*3600)
+        for bad in ["PT24H","+PT0S","-P1D","P1DT","P1W1D","P"]:
+            with self.assertRaises(bv.CalendarError):
+                bv.event_interval(dict(event,DURATION=({},bad)),set(),z)
+
+    def test_grid_spans_contain_all_occupied_seconds(self):
+        from datetime import timedelta
+        lo,hi=U("20261102T140300Z"), U("20261102T160700Z")
+        spans=[(lo-timedelta(hours=3),lo), # ends at window start
+               (U("20261102T145400Z"),U("20261102T145900Z")),
+               (U("20261102T150100Z"),U("20261102T150400Z")),
+               (U("20261102T155900Z"),hi+timedelta(hours=1))]
+        rounded=bv.clip_union(spans,lo,hi,15)
+        self.assertEqual([(bv.fmt(a),bv.fmt(b)) for a,b in rounded],
+                         [("20261102T144500Z","20261102T151500Z"),
+                          ("20261102T154500Z","20261102T160700Z")])
+        for a,b in bv.clip_union(spans,lo,hi):
+            self.assertTrue(any(ra<=a and b<=rb for ra,rb in rounded))
+
     def test_general_union_against_tick_set(self):
         from datetime import timedelta
         from random import Random

@@ -4,7 +4,7 @@ import struct
 import unittest
 from zoneinfo import ZoneInfo
 
-from tzif import Invalid, describe, load, parse
+from tzif import Invalid, changes, coverage, describe, load, parse, report
 
 FIXTURE = Path(__file__).parent / "examples/Example/Harbour"
 
@@ -53,6 +53,41 @@ class Audit(unittest.TestCase):
         row,=describe(parse(data)[0])
         self.assertEqual(row["epoch"],2**40)
         self.assertIsNone(row["utc"])
+
+    def test_coverage(self):
+        for low, high, expected in [
+                (1,10,"before-explicit-span"), (10,11,"within-explicit-span"),
+                (21,30,"after-explicit-span"), (0,20,"extends-before-first"),
+                (10,None,"extends-after-last"), (None,None,"extends-both-sides"),
+                (19,21,"within-explicit-span"), (19,22,"extends-after-last")]:
+            self.assertEqual(coverage([10,20],low,high),expected)
+        self.assertEqual(coverage([],None,None),"no-explicit-transitions")
+
+    def test_revision(self):
+        lo, hi = 1704067200, 1735689600
+        _, old = report(FIXTURE, lo, hi)
+        _, new = report(FIXTURE.parents[1]/"revision/Example/Harbour", lo, hi)
+        self.assertEqual(list(changes(old, old)), [])
+        diff = list(changes(old,new))
+        self.assertEqual([r["change"] for r in diff],["modified","removed","added"])
+        self.assertEqual(diff[0]["candidate"]["change_seconds"],1200)
+        self.assertEqual(diff[2]["epoch"]-diff[1]["epoch"],600)
+
+    def test_footer_only_cli(self):
+        import subprocess, tempfile, json, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate=Path(tmp)/"changed-footer"
+            data=FIXTURE.read_bytes()
+            self.assertIn(b"HWT-5:45",data)
+            candidate.write_bytes(data.replace(b"HWT-5:45",b"HWT-5:15"))
+            args=[sys.executable, str(FIXTURE.parents[2]/"tzif.py"),str(FIXTURE)]
+            result=subprocess.run(args+["--compare",str(candidate),"--json"],capture_output=True,check=True)
+            report_json=json.loads(result.stdout)
+            self.assertFalse(report_json["byte_identical"])
+            self.assertEqual(report_json["transition_changes"],[])
+            self.assertEqual(report_json["changed_header_or_rules"],["footer"])
+            result=subprocess.run(args+["--from","2200000000"],capture_output=True,check=True)
+            self.assertIn(b"after-explicit-span",result.stdout)
 
     def test_corruption(self):
         fixture=FIXTURE.read_bytes()

@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 UTC = timezone.utc
 STAMP = "%Y%m%dT%H%M%SZ"
-EVENT_FIELDS = {"UID", "DTSTAMP", "DTSTART", "DTEND", "STATUS", "TRANSP"}
+EVENT_FIELDS = {"UID", "DTSTAMP", "DTSTART", "DTEND", "DURATION", "STATUS", "TRANSP"}
 PRIVATE = {"SUMMARY", "DESCRIPTION", "LOCATION", "ORGANIZER", "ATTENDEE", "URL",
            "CLASS", "CATEGORIES", "CONTACT", "COMMENT", "CREATED", "LAST-MODIFIED",
            "SEQUENCE", "PRIORITY", "GEO", "ATTACH", "RESOURCES"}
@@ -78,6 +78,40 @@ def time_value(field, date_zone):
     return local_instant(local, zone(params["TZID"])), None
 
 
+def duration_end(field, start_field, start, day, date_zone):
+    params, value = field
+    match = re.fullmatch(
+        r"\+?P(?:(?P<weeks>[0-9]+)W|(?:(?P<days>[0-9]+)D)?"
+        r"(?:T(?:(?P<hours>[0-9]+)H)?(?:(?P<minutes>[0-9]+)M)?(?:(?P<seconds>[0-9]+)S)?)?)",
+        value.upper(),
+    )
+    if params or not match or value.upper().endswith("T"):
+        raise CalendarError("invalid event duration")
+    # Longer components than this cannot fit Python's year 1..9999 horizon
+    # except with leading zeroes. Reject safely before int conversion.
+    parts = {}
+    for key, digits in match.groupdict().items():
+        digits = (digits or "").lstrip("0")
+        if len(digits) > 12:
+            raise CalendarError("duration exceeds supported range")
+        parts[key] = int(digits or "0")
+    if not any(parts.values()):
+        raise CalendarError("duration must be positive")
+    if day is not None and "T" in value.upper():
+        raise CalendarError("DATE events require nominal day or week duration")
+    days = parts["weeks"] * 7 + parts["days"]
+    if days:
+        tz = UTC
+        if day is not None:
+            tz = date_zone
+        elif "TZID" in start_field[0]:
+            tz = zone(start_field[0]["TZID"])
+        local = start.astimezone(tz).replace(tzinfo=None)
+        start = local_instant(local + timedelta(days=days), tz)
+    # RFC 5545 adds nominal days before exact elapsed hours/minutes/seconds.
+    return start + timedelta(hours=parts["hours"], minutes=parts["minutes"], seconds=parts["seconds"])
+
+
 def event_interval(event, seen, date_zone):
     if not {"UID", "DTSTAMP", "DTSTART"} <= event.keys():
         raise CalendarError("event lacks identity, revision stamp, or start")
@@ -94,7 +128,11 @@ def event_interval(event, seen, date_zone):
     if status not in {"CONFIRMED", "TENTATIVE", "CANCELLED"} or trans not in {"TRANSPARENT", "OPAQUE"}:
         raise CalendarError("unknown status or transparency")
     start, day = time_value(event["DTSTART"], date_zone)
-    if "DTEND" in event:
+    if "DTEND" in event and "DURATION" in event:
+        raise CalendarError("event cannot have both end and duration")
+    if "DURATION" in event:
+        end = duration_end(event["DURATION"], event["DTSTART"], start, day, date_zone)
+    elif "DTEND" in event:
         end, end_day = time_value(event["DTEND"], date_zone)
         if (end_day is None) != (day is None) or end <= start:
             raise CalendarError("invalid event range or mismatched types")
@@ -168,7 +206,7 @@ def intervals(data, date_zone=None):
     return result
 
 
-def clip_union(spans, lo, hi):
+def clip_union(spans, lo, hi, grid_minutes=None):
     if lo >= hi:
         raise CalendarError("publication window must be nonempty")
     merged = []
@@ -176,6 +214,14 @@ def clip_union(spans, lo, hi):
         a, b = max(a, lo), min(b, hi)
         if a >= b:
             continue
+        if grid_minutes:
+            # UTC day-aligned grid. Clip before rounding to ignore events entirely
+            # outside the release window. Saturate both ends to avoid overflow.
+            width = 60 * grid_minutes
+            a_s = (a.hour * 60 + a.minute) * 60 + a.second
+            b_s = (b.hour * 60 + b.minute) * 60 + b.second
+            a -= min(a - lo, timedelta(seconds=a_s % width))
+            b += min(hi - b, timedelta(seconds=(-b_s) % width))
         if merged and a <= merged[-1][1]:
             merged[-1] = (merged[-1][0], max(merged[-1][1], b))
         else:
@@ -195,14 +241,14 @@ def render(merged, lo, hi):
     return ("\r\n".join(lines + ["END:VFREEBUSY","END:VCALENDAR",""])).encode("ascii")
 
 
-def publish(source, output, lo, hi, date_zone=None):
+def publish(source, output, lo, hi, date_zone=None, grid_minutes=None):
     if output.exists() and source.samefile(output):
         raise CalendarError("input and output must differ")
     with source.open("rb") as source_file:
         data = source_file.read(16 * 1024 * 1024 + 1)
     if len(data) > 16 * 1024 * 1024:
         raise CalendarError("input exceeds 16 MiB limit")
-    merged = clip_union(intervals(data, date_zone), lo, hi)
+    merged = clip_union(intervals(data, date_zone), lo, hi, grid_minutes)
     content = render(merged, lo, hi)
     tmp = None
     try:
@@ -223,10 +269,12 @@ def main():
     parser.add_argument("--from", dest="start", required=True, metavar="UTC")
     parser.add_argument("--until", required=True, metavar="UTC")
     parser.add_argument("--date-zone", help="IANA zone for all-day dates")
+    parser.add_argument("--grid-minutes", type=int, choices=(5, 10, 15, 30, 60),
+                        help="round occupied time outward on a UTC grid within the window")
     args = parser.parse_args()
     try:
         count = publish(args.source, args.output, utc_stamp(args.start), utc_stamp(args.until),
-                        zone(args.date_zone) if args.date_zone else None)
+                        zone(args.date_zone) if args.date_zone else None, args.grid_minutes)
     except CalendarError as e:
         parser.exit(2, f"Calendar rejected: {e}\n")
     except OSError:

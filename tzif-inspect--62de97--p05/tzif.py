@@ -132,31 +132,103 @@ def load(path):
     return table, footer, hashlib.sha256(data).hexdigest()
 
 
+def coverage(stamps, low, high):
+    """Relate a half-open integer query to stored boundary instants only."""
+    if not stamps:
+        return "no-explicit-transitions"
+    first, last = stamps[0], stamps[-1]
+    if high is not None and high <= first:
+        return "before-explicit-span"
+    if low is not None and low > last:
+        return "after-explicit-span"
+    before = low is None or low < first
+    after = high is None or high > last + 1
+    if before and after:
+        return "extends-both-sides"
+    if before:
+        return "extends-before-first"
+    if after:
+        return "extends-after-last"
+    return "within-explicit-span"
+
+
+def report(path, low, high):
+    table, footer, digest = load(path)
+    stamps = table["stamps"]
+    metadata = dict(sha256=digest, version=table["version"], footer=footer,
+                    explicit_count=len(stamps), initial_type=table["types"][0],
+                    explicit_first=stamps[0] if stamps else None,
+                    explicit_last=stamps[-1] if stamps else None,
+                    selection=dict(from_inclusive=low, until_exclusive=high,
+                                   coverage=coverage(stamps, low, high)))
+    return metadata, list(describe(table, low, high))
+
+
+def changes(original, candidate):
+    left = {r["epoch"]:r for r in original}
+    right = {r["epoch"]:r for r in candidate}
+    for stamp in sorted(left.keys() | right.keys()):
+        old, new = left.get(stamp), right.get(stamp)
+        if old != new:
+            yield dict(epoch=stamp, change="added" if old is None else
+                       "removed" if new is None else "modified", original=old, candidate=new)
+
+
+def offset_summary(row):
+    if row is None:
+        return "(absent)"
+    def format_type(t):
+        return f"{t['name']} {t['offset']:+d}s dst={int(t['dst'])}"
+    return f"{format_type(row['before'])} -> {format_type(row['after'])}"
+
+
+def print_comparison(a, b, diff):
+    print(f"Original  {a['sha256']}  {a['selection']['coverage']}")
+    print(f"Candidate {b['sha256']}  {b['selection']['coverage']}")
+    for field in ("version", "initial_type", "footer"):
+        if a[field] != b[field]:
+            print(f"File {field}: {a[field]!r} -> {b[field]!r}")
+    print(f"Selected explicit boundary changes: {len(diff)}")
+    for item in diff:
+        print(f"{item['epoch']} {item['change']}: {offset_summary(item['original'])}"
+              f" / {offset_summary(item['candidate'])}")
+    if a["sha256"] != b["sha256"] and not diff:
+        print("File bytes differ; selected explicit boundary records agree.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", help="compiled zoneinfo file")
     parser.add_argument("--from", dest="low", type=bound, help="inclusive epoch or offset-aware ISO time")
     parser.add_argument("--until", dest="high", type=bound, help="exclusive epoch or offset-aware ISO time")
+    parser.add_argument("--compare", metavar="CANDIDATE", help="compare original file to candidate at selected explicit boundaries")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if args.low is not None and args.high is not None and args.low >= args.high:
         parser.error("start must precede end")
     try:
-        table, footer, digest = load(args.file)
+        metadata, rows = report(args.file, args.low, args.high)
+        if args.compare is not None:
+            candidate, candidate_rows = report(args.compare, args.low, args.high)
+            diff = list(changes(rows, candidate_rows))
+            if args.json:
+                print(json.dumps(dict(original=metadata, candidate=candidate,
+                                      byte_identical=metadata["sha256"] == candidate["sha256"],
+                                      changed_header_or_rules=[key for key in ("version", "initial_type", "footer")
+                                                               if metadata[key] != candidate[key]],
+                                      transition_changes=diff), indent=2))
+            else:
+                print_comparison(metadata, candidate, diff)
+            return 0
     except (OSError, Invalid) as exc:
         parser.exit(2, f"tzif: {exc}\n")
-    rows = list(describe(table,args.low,args.high))
-    metadata = dict(sha256=digest, version=table["version"], footer=footer,
-                    explicit_count=len(table["stamps"]), initial_type=table["types"][0],
-                    explicit_first=next(iter(table["stamps"]),None),
-                    explicit_last=table["stamps"][-1] if table["stamps"] else None,
-                    selection=dict(from_inclusive=args.low,until_exclusive=args.high))
     if args.json:
         print(json.dumps({**metadata,"transitions":rows},indent=2))
     else:
-        print(f"TZif v{metadata['version']} | {digest}")
-        print(f"Explicit transitions: {len(rows)} selected of {metadata['explicit_count']}; initial type: {table['types'][0]}")
-        print(f"Footer (unexpanded): {footer!r}")
+        print(f"TZif v{metadata['version']} | {metadata['sha256']}")
+        print(f"Explicit transitions: {len(rows)} selected of {metadata['explicit_count']}; initial type: {metadata['initial_type']}")
+        print(f"Coverage: {metadata['selection']['coverage']}")
+        print(f"Footer (unexpanded): {metadata['footer']!r}")
         for row in rows:
             print(f"{row['utc'] or row['epoch']} UTC  {row['kind']:10} {row['change_seconds']:+7d}s  "
                   f"{row['last_local']} {row['before']['name']} -> {row['first_local']} {row['after']['name']}")

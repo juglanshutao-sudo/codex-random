@@ -1,0 +1,128 @@
+{
+  "original": {
+    "sha256": "52520c51ae25a168f9c7802e94bafaaa84c734949885fa30c528c467441cb08c",
+    "version": 2,
+    "footer": "HWT-5:45",
+    "explicit_count": 6,
+    "initial_type": {
+      "offset": 20700,
+      "dst": false,
+      "name": "HWT"
+    },
+    "explicit_first": 1680380100,
+    "explicit_last": 1759607100,
+    "selection": {
+      "from_inclusive": 1704067200,
+      "until_exclusive": 1735689600,
+      "coverage": "within-explicit-span"
+    }
+  },
+  "candidate": {
+    "sha256": "994b002bffd6150adefdaa89de08221ff7bc1aa8128c5b63d667514d527685dd",
+    "version": 2,
+    "footer": "HWT-5:45",
+    "explicit_count": 6,
+    "initial_type": {
+      "offset": 20700,
+      "dst": false,
+      "name": "HWT"
+    },
+    "explicit_first": 1680380100,
+    "explicit_last": 1759607700,
+    "selection": {
+      "from_inclusive": 1704067200,
+      "until_exclusive": 1735689600,
+      "coverage": "within-explicit-span"
+    }
+  },
+  "byte_identical": false,
+  "changed_header_or_rules": [],
+  "transition_changes": [
+    {
+      "epoch": 1712434500,
+      "change": "modified",
+      "original": {
+        "epoch": 1712434500,
+        "utc": "2024-04-06T20:15:00",
+        "before": {
+          "offset": 20700,
+          "dst": false,
+          "name": "HWT"
+        },
+        "after": {
+          "offset": 22500,
+          "dst": true,
+          "name": "HST"
+        },
+        "last_local": "2024-04-07T01:59:59",
+        "first_local": "2024-04-07T02:30:00",
+        "change_seconds": 1800,
+        "kind": "gap"
+      },
+      "candidate": {
+        "epoch": 1712434500,
+        "utc": "2024-04-06T20:15:00",
+        "before": {
+          "offset": 20700,
+          "dst": false,
+          "name": "HWT"
+        },
+        "after": {
+          "offset": 21900,
+          "dst": true,
+          "name": "HST"
+        },
+        "last_local": "2024-04-07T01:59:59",
+        "first_local": "2024-04-07T02:20:00",
+        "change_seconds": 1200,
+        "kind": "gap"
+      }
+    },
+    {
+      "epoch": 1728157500,
+      "change": "removed",
+      "original": {
+        "epoch": 1728157500,
+        "utc": "2024-10-05T19:45:00",
+        "before": {
+          "offset": 22500,
+          "dst": true,
+          "name": "HST"
+        },
+        "after": {
+          "offset": 20700,
+          "dst": false,
+          "name": "HWT"
+        },
+        "last_local": "2024-10-06T01:59:59",
+        "first_local": "2024-10-06T01:30:00",
+        "change_seconds": -1800,
+        "kind": "fold"
+      },
+      "candidate": null
+    },
+    {
+      "epoch": 1728158100,
+      "change": "added",
+      "original": null,
+      "candidate": {
+        "epoch": 1728158100,
+        "utc": "2024-10-05T19:55:00",
+        "before": {
+          "offset": 21900,
+          "dst": true,
+          "name": "HST"
+        },
+        "after": {
+          "offset": 20700,
+          "dst": false,
+          "name": "HWT"
+        },
+        "last_local": "2024-10-06T01:59:59",
+        "first_local": "2024-10-06T01:40:00",
+        "change_seconds": -1200,
+        "kind": "fold"
+      }
+    }
+  ]
+}

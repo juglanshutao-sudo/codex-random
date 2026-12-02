@@ -1,5 +1,6 @@
 """Share a minimal GPX containing only geometry outside protected circles."""
 import argparse
+import io
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 from geometry import Zone, clip
+from audit import audit
 
 GPX = "http://www.topografix.com/GPX/1/1"
 NAMESPACES = {GPX, "http://www.topografix.com/GPX/1/0"}
@@ -100,19 +102,52 @@ def publish(source, output, zones):
     if not stats["source_points"]:
         raise ValueError("no GPX track points found; routes and waypoints are unsupported")
     ET.indent(target)
-    write_atomic(output, ET.tostring(target, encoding="utf-8", xml_declaration=True) + b"\n")
+    data = ET.tostring(target, encoding="utf-8", xml_declaration=True) + b"\n"
+    audit(io.BytesIO(data), zones)
+    write_atomic(output, data)
     return stats
+
+
+def load_zones(config):
+    with config.open("rb") as stream:
+        data = stream.read(65537)
+    if len(data) > 65536:
+        raise ValueError("zone file exceeds 64 KiB")
+    try:
+        rows = json.loads(data)
+        if not isinstance(rows, list) or not rows:
+            raise ValueError()
+        zones = []
+        for row in rows:
+            if (not isinstance(row, list) or len(row) != 3
+                    or any(type(value) not in (int,float) for value in row)):
+                raise ValueError()
+            zones.append(Zone(*row))
+    except (ValueError, UnicodeError, OverflowError, RecursionError):
+        raise ValueError("invalid zone file; expected an array of [latitude,longitude,radius_m]") from None
+    return zones
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--verify", action="store_true", help="audit an existing published GPX without writing")
     cli.add_argument("source", type=Path)
-    cli.add_argument("output", type=Path)
-    cli.add_argument("--zone", required=True, action="append", nargs=3, type=float,
-                     metavar=("LAT", "LON", "METRES"), help="protected centre and radius; repeat for multiple circles")
+    cli.add_argument("output", type=Path, nargs="?")
+    group = cli.add_mutually_exclusive_group(required=True)
+    group.add_argument("--zone", action="append", nargs=3, type=float, metavar=("LAT","LON","METRES"))
+    group.add_argument("--zones-file", type=Path, help="read a local JSON array of [lat,lon,radius_m] circles")
     args = cli.parse_args()
+    if args.verify == bool(args.output):
+        cli.error("supply an output when publishing and omit it when verifying")
     try:
-        stats = publish(args.source, args.output, [Zone(*z) for z in args.zone])
+        zones = load_zones(args.zones_file) if args.zones_file else [Zone(*z) for z in args.zone]
+        if args.verify:
+            with args.source.open("rb") as stream:
+                stats = audit(stream, zones)
+        else:
+            if args.zones_file and args.output.exists() and args.output.samefile(args.zones_file):
+                raise ValueError("output must differ from the private zones file")
+            stats = publish(args.source, args.output, zones)
     except (ET.ParseError, ValueError) as exc:
         print(f"trailveil: {exc}", file=sys.stderr)
         return 2

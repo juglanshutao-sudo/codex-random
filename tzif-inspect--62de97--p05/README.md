@@ -40,3 +40,20 @@ footer 逐字显示，不作预测，筛选结果为零也可能是给定区间�
 负责人 `/root/p05`，批次 20261201-62de97，P05，类别 C。V0 先验证计数跳过兼容表后确能定位权威头，并用 zoneinfo 证实一个真实半小时回拨。[V0](evidence/v0.txt)
 
 V1 实现本地文件→审计→筛选→JSON/文本。自动测试覆盖跨日跃迁、固定区、半小时夏令时、损坏的输入、切窗边界、权威 64 位时间、每个长度的截断样本。验收以独立标准库和系统工具对照。版本绑定、独立问题和后续改进随批次审查提交记录。原创源代码和样本随仓库提供；运行只需 Python，演示的可选对照工具为系统 zic/zdump。
+
+## V2 · 空窗口的诊断
+
+独立评审在 V1 的 2035 年查询中发现，用户需要自己计算查询与表末的关系。现在文本的 Coverage 行和 JSON 的 selection.coverage 都标记相对显式表的位置。无转场为 no-explicit-transitions。完全在首条之前或末条之后分别为 before-explicit-span、after-explicit-span；位于首末边界之间为 within-explicit-span；跨过一端或两端为 extends-before-first、extends-after-last、extends-both-sides。这些是对存储的整数边界时刻的描述，不解释未来规则，也不保证整个区间适用某个偏移。[2035 示例](evidence/coverage-2035.txt)
+
+## V3 · 核对两个部署
+
+```sh
+python tzif.py examples/Example/Harbour --compare examples/revision/Example/Harbour --from 2024-01-01T00:00Z --until 2025-01-01T00:00Z
+python tzif.py examples/Example/Harbour --compare examples/revision/Example/Harbour --json
+```
+
+以第一个文件为旧部署，在选定窗口按 UTC 秒对齐显式边界。修改统一显示旧、新两侧的偏移、缩写和 DST 状态。边界移动产生一删一增，类型表重排但解析内容相同不会误报。版本、初始类型、footer 分开报告，两边 SHA-256 可发现未改变所选转场的字节差异。返回值 0 表示成功生成诊断，包括发现差异的情况。仅比较所选窗口中的显式边界记录，窗口之前的变化可能影响没有转场的窗口；此报告不判定全时段行为等价。
+
+原创修订样本将夏令时从 30 分钟改为 20 分钟。春季同一时间的跳变大小改变，秋季回拨在 UTC 轴上推后 600 秒。已读回 JSON 并验证三条差异。保存了源码，可用 `zic -d examples/revision examples/revision.zic` 重建。自动测试另覆盖仅 footer 变化、同表自比、无转场及覆盖两端，八项测试通过。[2024 两版对比](evidence/revision.json) · [复验记录](evidence/tests-v3.txt)
+
+当前仍不把 POSIX footer 展开为无限期的推算，不接受闰秒时标。对这两类问题需独立的时标及规则解释器；切换到支持它们的时间换算工具更合适。
