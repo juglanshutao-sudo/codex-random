@@ -9,7 +9,7 @@ from lxml import etree
 
 NS = "{http://www.topografix.com/GPX/1/1}"
 EARTH_RADIUS_M = 6371008.8
-STAMP = re.compile(r"(\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)$")
+STAMP = re.compile(r"(\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)$", re.ASCII)
 
 
 def parse(data):
@@ -53,10 +53,17 @@ def instant(raw):
         hours, minutes = map(int, zone[1:].split(':'))
         if minutes >= 60 or hours > 14 or hours == 14 and minutes:
             return None, "invalid-or-unzoned-time"
+    day_offset = 0
+    if whole[11:13] == "24":
+        if whole[11:] != "24:00:00" or (fraction and any(digit != "0" for digit in fraction[1:])):
+            return None, "invalid-or-unzoned-time"
+        # XSD permits hour 24 only at the exact end of the local calendar day.
+        whole = whole[:11] + "00:00:00"
+        day_offset = 86400
     try:
         moment = datetime.fromisoformat(whole + ("+00:00" if zone == "Z" else zone))
         interval = moment - datetime(1970, 1, 1, tzinfo=timezone.utc)
-        seconds = Decimal(interval.days * 86400 + interval.seconds)
+        seconds = Decimal(interval.days * 86400 + interval.seconds + day_offset)
         return seconds + Decimal(fraction or 0), None
     except ValueError:
         return None, "invalid-or-unzoned-time"

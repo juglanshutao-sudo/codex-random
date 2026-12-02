@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from lxml import etree
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -91,6 +92,38 @@ class TraceTests(unittest.TestCase):
         self.cli('apply',FIELD,'decided','-o','combined.gpx')
         self.cli('apply',FIELD,HERE/'evidence/decisions.json','-o','legacy.gpx')
         self.assertEqual((self.work/'legacy.gpx').read_bytes(),(HERE/'evidence/split.gpx').read_bytes())
+
+    def test_split_preserves_qname_scopes_and_aliases(self):
+        source = HERE/'samples/midnight-scopes.gpx'
+        self.cli('scan',source,'--meters',500,'-o','scan')
+        self.cli('review','scan','--cut','T1.S1.P3','T1.S1.P5','--keep-rest','-o','review')
+        self.cli('apply',source,'review','-o','out.gpx')
+        def readings(path):
+            root = etree.parse(path)
+            rows = []
+            for node in root.iter('{urn:sensor}reading'):
+                value = node.get('{http://www.w3.org/2001/XMLSchema-instance}type')
+                prefix, local = value.split(':')
+                rows.append((node.nsmap, node.nsmap.get(prefix), local, node.text))
+            return rows
+        before, after = readings(source), readings(self.work/'out.gpx')
+        self.assertEqual([r[1] for r in before], ['urn:segment','urn:segment','urn:point'])
+        self.assertEqual(after, before)
+
+    def test_midnight_date_time(self):
+        source = HERE/'samples/midnight-scopes.gpx'
+        self.cli('scan',source,'--seconds',300,'--meters',500,'--match','both','-o','scan')
+        report = self.doc('scan')
+        self.assertEqual(report['warnings'],[])
+        self.assertEqual([(e['id'],e['elapsed_s']) for e in report['candidates']],
+                         [('T1.S1.P3','600'),('T1.S1.P5','-2')])
+        self.assertEqual(report['candidates'][0]['before']['time'],'2025-01-01T24:00:00Z')
+        for stamp, next_day in [('2024-02-29T24:00:00.000+14:00','2024-03-01T00:00:00+14:00'),
+                                ('2025-12-31T24:00:00-08:30','2026-01-01T08:30:00Z')]:
+            self.assertEqual(instant(stamp),instant(next_day))
+        for bad in ['24:00:00.001Z','24:00:01Z','24:06:00Z','24:00:00+14:01','24:00:00',
+                    '24:00:00+01:60','24:00:60Z','24:00:00.Z','25:00:00Z']:
+            self.assertEqual(instant('2025-01-01T'+bad)[1], 'invalid-or-unzoned-time', bad)
 
     def test_reject_damaged_and_unreviewed(self):
         self.cli('scan',FIELD,'-o','a')

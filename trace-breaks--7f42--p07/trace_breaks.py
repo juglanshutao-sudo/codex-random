@@ -3,9 +3,12 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
+from xml.parsers import expat
+from xml.sax.saxutils import escape
 
 from lxml import etree
 from core import NS, analyze, parse
@@ -124,19 +127,50 @@ def verify_review(plan, measured):
     return cuts
 
 
-def split(root, cuts):
+# Match a serialized opening tag, including quoted namespace declarations.
+START_TAG = re.compile(rb"""<([^\s/>]+)(?:[^"'>]|"[^"]*"|'[^']*')*>""")
+
+
+def split_document(root, cuts):
+    """Insert segment boundaries without reparenting or reconciling XML namespaces."""
+    boundaries = {}
+    first_tails = {}
     for ti, track in enumerate(root.findall(NS + "trk"), 1):
         for si, segment in enumerate(track.findall(NS + "trkseg"), 1):
-            target, pi = segment, 0
-            for child in list(segment):
-                if child.tag == NS + "trkpt":
-                    pi += 1
-                    if f"T{ti}.S{si}.P{pi}" in cuts:
-                        following = etree.Element(NS + "trkseg")
-                        target.addnext(following)
-                        target = following
-                if target is not segment:
-                    target.append(child)
+            for pi, point in enumerate(segment.findall(NS + "trkpt"), 1):
+                if f"T{ti}.S{si}.P{pi}" in cuts:
+                    first = segment not in first_tails
+                    if first:
+                        # Keep the original segment's own tail on its first fragment.
+                        first_tails[segment] = escape(segment.tail or "").encode()
+                        segment.tail = None
+                    boundaries[point] = segment, first
+
+    data = etree.tostring(root.getroottree(), encoding="UTF-8", xml_declaration=True)
+    nodes = iter(root.iter("*"))
+    parser = expat.ParserCreate()
+    tags, pieces = {}, []
+    offset = 0
+
+    def start_element(_name, _attrs):
+        nonlocal offset
+        node = next(nodes)
+        position = parser.CurrentByteIndex
+        if node in first_tails:
+            # Copy the actual lexical start tag. Namespace aliases used only in
+            # QName-valued vendor attributes would disappear during a DOM move.
+            tag = START_TAG.match(data, position)
+            tags[node] = (b"</" + tag[1] + b">", tag[0])
+        elif node in boundaries:
+            segment, first = boundaries[node]
+            closing, opening = tags[segment]
+            pieces.extend((data[offset:position], closing, first_tails[segment] if first else b"", opening))
+            offset = position
+
+    parser.StartElementHandler = start_element
+    parser.Parse(data, True)
+    pieces.append(data[offset:])
+    return b"".join(pieces)
 
 
 def apply(args):
@@ -153,8 +187,7 @@ def apply(args):
         raise ValueError("review has an invalid threshold policy") from None
     cuts = verify_review(plan, measured)
     if cuts:
-        split(root, cuts)
-        data = etree.tostring(root.getroottree(), encoding="UTF-8", xml_declaration=True)
+        data = split_document(root, cuts)
     new_file(args.out, data)
     source_segments = sum(len(track["segments"]) for track in measured["tracks"])
     print(f"Exported {args.out} · {len(cuts)} cuts · {source_segments} → {source_segments + len(cuts)} segments")
