@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "op": "heal",
+      "a": "A",
+      "b": "C"
+    },
+    {
+      "op": "arrive",
+      "at": "C",
+      "id": "A:1"
+    },
+    {
+      "op": "arrive",
+      "at": "C",
+      "id": "B:1"
+    },
+    {
+      "op": "arrive",
+      "at": "A",
+      "id": "B:2"
+    },
+    {
+      "op": "arrive",
+      "at": "A",
+      "id": "C:1"
+    },
+    {
+      "op": "arrive",
+      "at": "A",
+      "id": "B:1"
+    },
+    {
+      "op": "arrive",
+      "at": "B",
+      "id": "C:1"
+    }
+  ]
+}

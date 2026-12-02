@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e8"><title>Last Shutter · Table &amp; Pip</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="play.js"></script></head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+<div class="brand"><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i></span> Table <em>&amp;</em> Pip</div>
+<nav aria-label="Game"><button class="plain" id="rules"><span class="circle-icon" aria-hidden="true">?</span> How to play</button><button class="outlined" id="new">New campaign <span aria-hidden="true">→</span></button></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><p class="eyebrow"><span class="line"></span> Solo dice game</p><h1>Last Shutter<span>.</span></h1><p class="intro">Close the numbers. Leave as few points as possible across three rounds.</p></div>
+<div class="hero-mark" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div></div>
+<div class="columns">
+<section aria-label="Game table"><div class="board">
+<div class="board-top"><span class="board-label"><i></i> Playing table</span><span class="board-index" id="round-label"></span></div>
+<div class="rail" id="rail" role="group" aria-label="Number shutters"></div>
+<div class="well"><span class="corner nw"></span><span class="corner ne"></span><span class="corner sw"></span><span class="corner se"></span>
+<div class="arc" aria-hidden="true"></div><div class="roll-area"><div class="dice" id="dice"></div><div class="roll-text"><small id="roll-caption">Roll total</small><strong id="target"></strong></div></div></div>
+<div class="inlay"><span aria-hidden="true">✦</span> Shut the box <span aria-hidden="true">✦</span></div></div>
+<div class="action-row"><div><p class="eyebrow" id="instruction-label"></p><h2 id="instruction"></h2><p id="selection-note"></p></div><button id="action" class="primary"></button></div>
+<section class="ledger"><div class="section-heading"><h2>Round ledger</h2><button id="history" class="link">Review turns <span aria-hidden="true">→</span></button></div><div id="ledger"></div></section>
+</section>
+<aside>
+<section class="scorecard"><div class="score-head"><p class="eyebrow">Campaign</p><span class="ticket-square" aria-hidden="true">✦</span></div><h2>Scorecard</h2><div class="score-total"><strong id="score"></strong><span>points<br>banked</span></div><div id="score-rows"></div><div class="seed">Seed <code id="seed"></code></div></section>
+<section class="strategy"><div class="strategy-label"><span aria-hidden="true">◇</span><p class="eyebrow">Strategy desk</p></div><h2 id="strat-title"></h2><p id="strat-note"></p><button class="link" id="advice">Compare moves <span aria-hidden="true">→</span></button></section>
+</aside></div>
+</main><div id="live" class="sr" role="status" aria-live="polite"></div><p id="storage-note" class="wrap" hidden></p>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="Close dialog" class="dismiss">×</button></div><div id="dialog-body"></div></dialog>
+</body></html>
