@@ -15,7 +15,14 @@ from sklearn.preprocessing import StandardScaler
 
 
 def run(manifest):
-    rows = list(csv.DictReader(open(manifest, encoding="utf8")))
+    manifest = Path(manifest)
+    if manifest.is_dir():
+        with (Path(__file__).resolve().parent / "data/sources.csv").open() as stream:
+            rows = [dict(material=label, wav=str(manifest / (r["id"]+".wav")), url=r["url"])
+                    for r in csv.DictReader(stream) for label in r["page_categories"].split("|")]
+    else:
+        with manifest.open(encoding="utf8") as stream:
+            rows = list(csv.DictReader(stream))
     count = Counter(r["url"] for r in rows)
     features, labels, days = [], [], []
     for row in rows:

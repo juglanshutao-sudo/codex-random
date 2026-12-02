@@ -33,11 +33,27 @@ def train(rows):
     model = ExtraTreesClassifier(n_estimators=112,min_samples_leaf=2,max_features=.65,random_state=41,n_jobs=1)
     model.fit(x,y,sample_weight=weights)
     scale = StandardScaler().fit(x)
-    return model,scale,scale.transform(x)
+    bank = scale.transform(x)
+    # Nearest outside the acquisition date estimates expected cross-session distance.
+    # Each date contributes the same total calibration weight.
+    groups_by_row = np.array([r["group"] for r in rows])
+    calibration = []
+    for day in sorted(set(groups_by_row)):
+        members = groups_by_row == day
+        nearest = cdist(bank[members], bank[~members]).min(axis=1)/np.sqrt(bank.shape[1])
+        calibration.extend((float(distance), 1/len(nearest)) for distance in nearest)
+    calibration.sort()
+    total = sum(weight for _,weight in calibration)
+    acc = 0.
+    for radius,weight in calibration:
+        acc += weight
+        if acc >= .90*total:
+            break
+    return model,scale,bank,radius
 
 
-def classify(fit, rows, query):
-    model,scale,bank = fit
+def classify(fit, rows, query, policy="v3"):
+    model,scale,bank,radius = fit
     query = np.atleast_2d(query)
     probabilities = model.predict_proba(query)
     normalized = scale.transform(query)
@@ -49,10 +65,12 @@ def classify(fit, rows, query):
         confidence = float(pr[best])
         margin = float(pr[best]-pr[runner])
         reasons = []
-        if confidence < .45:
+        if confidence < (.45 if policy=="v1" else .55):
             reasons.append("low vote share")
         if margin < .10:
             reasons.append("small winning margin")
+        if policy=="v3" and float(dist.min()) > radius:
+            reasons.append("outside cross-session reference radius")
         closest = []
         seen = set()
         for j in np.argsort(dist):
@@ -66,12 +84,12 @@ def classify(fit, rows, query):
         winner = str(model.classes_[best])
         out.append({"decision": "unknown" if reasons else winner, "candidate":winner,
                     "votes":{str(c):round(float(p),5) for c,p in zip(model.classes_,pr)},
-                    "margin":round(margin,5),"reasons":reasons,"examples":closest})
+                    "margin":round(margin,5),"reference_radius":round(radius,5),"reasons":reasons,"examples":closest})
     return out
 
 
 def fingerprint(rows):
-    h=hashlib.sha256()
+    h=hashlib.sha256(b"tap-timbre/v3,extra-trees112,leaf2,features0.65,seed41,majority0.55,margin0.1,radius0.90")
     for r in rows:
         h.update(repr((r["id"],r["label"],r["group"],r["v"])).encode())
     return h.hexdigest()[:16]

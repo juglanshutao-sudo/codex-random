@@ -1,0 +1,38 @@
+{
+  "decision": "unknown",
+  "candidate": "ceramic",
+  "votes": {
+    "carpet": 0.19897,
+    "ceramic": 0.44967,
+    "metal": 0.29735,
+    "wood": 0.05401
+  },
+  "margin": 0.15232,
+  "reference_radius": 0.8396,
+  "reasons": [
+    "low vote share",
+    "outside cross-session reference radius"
+  ],
+  "examples": [
+    {
+      "id": "2015-10-02-11-46-40-541@1",
+      "label": "carpet",
+      "seconds": 1.77174,
+      "distance": 3.03935
+    },
+    {
+      "id": "2015-09-12-04-15-35-995@57",
+      "label": "carpet",
+      "seconds": 36.409042,
+      "distance": 3.1246
+    },
+    {
+      "id": "2015-02-16-17-32-18@3",
+      "label": "carpet",
+      "seconds": 6.741969,
+      "distance": 3.20818
+    }
+  ],
+  "anchor_s": 0.084,
+  "model": "25fcb32e495dc54b"
+}
