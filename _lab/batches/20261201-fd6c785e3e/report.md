@@ -6,7 +6,7 @@
 
 | 槽位 | 作品和核心机制 | 类别 | 最近经核对的阶段 | 已冻结版本 |
 |---|---|---|---|---|
-| P01 | [rate-reversal](../../../rate-reversal--fd6--p01/README.md) · Kitagawa 对称分解和缺失分层率盒约束的精确可达上下界 | F | 完整流程已冻结，审查中 | [ee04a34a](https://github.com/juglanshutao-sudo/codex-random/commit/ee04a34a5d023331b5e5100fb7f14188477d2da3) |
+| P01 | [rate-reversal](../../../rate-reversal--fd6--p01/README.md) · Kitagawa 对称分解和缺失分层率盒约束的精确可达上下界 | F | 修正已冻结，独立复验中 | [b55843b5](https://github.com/juglanshutao-sudo/codex-random/commit/b55843b55abef95b03f8e62804f9a6ee6e69ef24) |
 | P02 | [stopping-ledger](../../../stopping-ledger--fd6--p02/README.md) · 反演 beta 混合似然比置信序列，以吸收路径递推核查首次越界概率 | F | 完整流程已冻结，审查中 | [ee04a34a](https://github.com/juglanshutao-sudo/codex-random/commit/ee04a34a5d023331b5e5100fb7f14188477d2da3) |
 | P03 | [counter-eclipse](../../../counter-eclipse--fd6--p03/README.md) · 与等总观测时长的单次曝光比较，使用衰减曝光消除通量反演双分支并以逐事件模拟核查 | F | 完整流程已冻结，审查中 | [05044ed6](https://github.com/juglanshutao-sudo/codex-random/commit/05044ed6088875280851b77d40713e2e2d67d918) |
 | P04 | [disparity-horizon](../../../disparity-horizon--fd6--p04/README.md) · 对正视差置信集作倒数反演，同 delta 近似在量化及高斯扰动下对照 | F | 完整流程已冻结，审查中 | [a8e2655a](https://github.com/juglanshutao-sudo/codex-random/commit/a8e2655a8bd484c382f37da04db739c529f6b275) |
@@ -17,10 +17,10 @@
 | P09 | [four-corners](../../../four-corners--fd6--p09/README.md) · 按可动唱名映射四种音头，交错进入的声部从同一谱面编译为分谱、排练音轨和合唱 | A | 完整流程已冻结，审查中 | [c5da8c5a](https://github.com/juglanshutao-sudo/codex-random/commit/c5da8c5acfc8b6a8d8d66cdf8cfaa092f46c87cf) |
 | P10 | [facet-ledger](../../../facet-ledger--fd6--p10/README.md) · 对初始毛坯逐刀按有向半空间截切，追踪面来源与交点 | D | 完整流程已冻结，审查中 | [ddd25297](https://github.com/juglanshutao-sudo/codex-random/commit/ddd2529743122fb72df07341e69d1fe2b4de6b77) |
 | P11 | [thunk-ledger](../../../thunk-ledger--fd6--p11/README.md) · 带共享堆与更新的延迟求值，追踪强制、回用与黑洞 | G | 完整流程已冻结，审查中 | [68f5cd47](https://github.com/juglanshutao-sudo/codex-random/commit/68f5cd470a12cbacaec5e59a547791fc6885ebca) |
-| P12 | [echo-conservatory](../../../echo-conservatory--fd6--p12/DESIGN.md) · 同时更新两类生物的吸引与排斥，重播指令并求解有限关卡 | B | 已登记 | — |
-| P13 | [spectral-still](../../../spectral-still--fd6--p13/DESIGN.md) · 按相邻 STFT 帧估计瞬时频率，以连续相位推进和重叠相加重合成 | D | 已登记 | — |
+| P12 | [echo-conservatory](../../../echo-conservatory--fd6--p12/README.md) · 同时更新两类生物的吸引与排斥，重播指令并求解有限关卡 | B | 完整流程已冻结，审查中 | [08d29cfe](https://github.com/juglanshutao-sudo/codex-random/commit/08d29cfe92f43b4630db24a2e5574ee7e6c92275) |
+| P13 | [spectral-still](../../../spectral-still--fd6--p13/README.md) · 按相邻 STFT 帧估计瞬时频率，以连续相位推进和重叠相加重合成 | D | 完整流程已冻结，审查中 | [938fbbb2](https://github.com/juglanshutao-sudo/codex-random/commit/938fbbb277c8283345cbd30ae536593d1fad44d6) |
 | P14 | [label-council](../../../label-council--fd6--p14/README.md) · 以金标锚定 Dawid–Skene EM 的人员混淆矩阵，按后验熵回审重训 | E | 完整流程已冻结，审查中 | [709be9df](https://github.com/juglanshutao-sudo/codex-random/commit/709be9dfeb26f10bced79277554ccd71cdf0f05a) |
-| P15 | [night-queue](../../../night-queue--fd6--p15/DESIGN.md) · 保留到达时刻与已耗转角的非支配状态，输出整段曝光的可行证书 | F | 已登记 | — |
-| P16 | [bag-ledger](../../../bag-ledger--fd6--p16/DESIGN.md) · 类型化关系代数递归传播元组重数，解释联结乘积、差和投影累加 | G | 已登记 | — |
+| P15 | [night-queue](../../../night-queue--fd6--p15/README.md) · 保留到达时刻与已耗转角的非支配状态，输出整段曝光的可行证书 | F | 完整流程已冻结，审查中 | [08d29cfe](https://github.com/juglanshutao-sudo/codex-random/commit/08d29cfe92f43b4630db24a2e5574ee7e6c92275) |
+| P16 | [bag-ledger](../../../bag-ledger--fd6--p16/README.md) · 类型化关系代数递归传播元组重数，解释联结乘积、差和投影累加 | G | 完整流程已冻结，审查中 | [ca67202d](https://github.com/juglanshutao-sudo/codex-random/commit/ca67202d3a4b75835313b4537befd5a10e37610c) |
 
 交付计数以独立评审、问题复验、远端保存及统一入口核对为准。最新分支状态可从各项目冻结版本及正式批次清单追溯。
