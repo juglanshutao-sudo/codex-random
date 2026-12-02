@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "测站断档联查",
+  "category": "C",
+  "claim_event_id": "ad33-claim-de2e23798-P08",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1276,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "测站断档联查 · 按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+  "main_user_action": "多站 GHCN 日记录、观察窗，运行并检查连续覆盖和共同缺测清册",
+  "core_mechanism": "按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+  "inputs_outputs": "多站 GHCN 日记录、观察窗→连续覆盖和共同缺测清册",
+  "distinct_from_related_projects": [
+    "climate-flagbook 统计单月质量，这里解释多站跨月同步断档"
+  ],
+  "project_path": "station-silence--ad33--p08",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.001157+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "页框配准",
+  "category": "C",
+  "claim_event_id": "ad33-claim-de2e23798-P07",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1275,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "页框配准 · 将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+  "main_user_action": "ALTO 与几何配准，运行并检查可重开的标注页及裁切诊断",
+  "core_mechanism": "将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+  "inputs_outputs": "ALTO 与几何配准→可重开的标注页及裁切诊断",
+  "distinct_from_related_projects": [
+    "区别于 METS 文章阅读顺序及生成空白画布，显式校验几何变换"
+  ],
+  "project_path": "canvas-register--ad33--p07",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.000816+00:00"
+}

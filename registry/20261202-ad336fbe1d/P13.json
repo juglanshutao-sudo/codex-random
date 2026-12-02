@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "行号间隙",
+  "category": "G",
+  "claim_event_id": "ad33-claim-de2e23798-P13",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1281,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "行号间隙 · 解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+  "main_user_action": "ELF 与链接地址，运行并检查文件行列及区间",
+  "core_mechanism": "解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+  "inputs_outputs": "ELF 与链接地址→文件行列及区间",
+  "distinct_from_related_projects": [
+    "symbol-shelf 处理独立调试文件的标识匹配，不解释行号机"
+  ],
+  "project_path": "line-interval--ad33--p13",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.002578+00:00"
+}

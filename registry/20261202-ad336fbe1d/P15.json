@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "展望符合并镜",
+  "category": "G",
+  "claim_event_id": "ad33-claim-de2e23798-P15",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1283,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "展望符合并镜 · 在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+  "main_user_action": "小文法与 token 流，运行并检查冲突归因、规约轨迹",
+  "core_mechanism": "在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+  "inputs_outputs": "小文法与 token 流→冲突归因、规约轨迹",
+  "distinct_from_related_projects": [
+    "区别于表达式解析器，本作解释合并前后表项归属"
+  ],
+  "project_path": "merge-lookahead--ad33--p15",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.003158+00:00"
+}

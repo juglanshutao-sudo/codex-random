@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "行集交换",
+  "category": "G",
+  "claim_event_id": "ad33-claim-de2e23798-P14",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1282,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "行集交换 · 实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+  "main_user_action": "整数行号与 portable 字节流，运行并检查互操作集合和运算结果",
+  "core_mechanism": "实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+  "inputs_outputs": "整数行号与 portable 字节流→互操作集合和运算结果",
+  "distinct_from_related_projects": [
+    "bitmap-census 用自有格式比较阈值；此处交付标准容器互读和持久集合代数"
+  ],
+  "project_path": "portable-rows--ad33--p14",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.002792+00:00"
+}

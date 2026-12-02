@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "牵绳格径",
+  "category": "F",
+  "claim_event_id": "ad33-claim-de2e23798-P03",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1271,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "牵绳格径 · 比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
+  "main_user_action": "两条离散轨迹，运行并检查配对路径、瓶颈与反例",
+  "core_mechanism": "比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
+  "inputs_outputs": "两条离散轨迹→配对路径、瓶颈与反例",
+  "distinct_from_related_projects": [
+    "区别于同时刻走位最短距离，保持轨迹点序但允许一方停留"
+  ],
+  "project_path": "leash-grid--ad33--p03",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:29.999526+00:00"
+}

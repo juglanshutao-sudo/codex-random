@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "译段标签对针",
+  "category": "C",
+  "claim_event_id": "ad33-claim-de2e23798-P06",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1274,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "译段标签对针 · 逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+  "main_user_action": "TMX，运行并检查可定位的标签配对与修复线索",
+  "core_mechanism": "逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+  "inputs_outputs": "TMX→可定位的标签配对与修复线索",
+  "distinct_from_related_projects": [
+    "tm-concord 以检索为目标，本项验证标记完整性"
+  ],
+  "project_path": "tmx-stitches--ad33--p06",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.000468+00:00"
+}

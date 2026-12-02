@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "构建作业席",
+  "category": "G",
+  "claim_event_id": "ad33-claim-de2e23798-P16",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1284,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "构建作业席 · 接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+  "main_user_action": "任务描述和 make 管道，运行并检查受全局并发约束的执行及事件记录",
+  "core_mechanism": "接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+  "inputs_outputs": "任务描述和 make 管道→受全局并发约束的执行及事件记录",
+  "distinct_from_related_projects": [
+    "不同于独立线程池，和父 make 与兄弟进程共用预算"
+  ],
+  "project_path": "make-seats--ad33--p16",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:30.003482+00:00"
+}

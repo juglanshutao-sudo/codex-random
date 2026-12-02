@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "环均值凭证",
+  "category": "F",
+  "claim_event_id": "ad33-claim-de2e23798-P04",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1272,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "环均值凭证 · 按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+  "main_user_action": "整数有向图，运行并检查有理最优值、边序列、约化成本与基线核对",
+  "core_mechanism": "按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+  "inputs_outputs": "整数有向图→有理最优值、边序列、约化成本与基线核对",
+  "distinct_from_related_projects": [
+    "有别于固定起终点最短路，可机验全图所有环的平均成本下界"
+  ],
+  "project_path": "cycle-wage--ad33--p04",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:29.999808+00:00"
+}

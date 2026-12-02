@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ad336fbe1d",
+  "project_id": "20261202-ad336fbe1d-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "端点余量",
+  "category": "F",
+  "claim_event_id": "ad33-claim-de2e23798-P02",
+  "transaction_id": "ad33-claim-de2e23798",
+  "claim_sequence": 1270,
+  "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+  "purpose": "端点余量 · 以独立的端点余量评估双指数积分，比较舍入后坐标计算及停止准则",
+  "main_user_action": "函数族、网格和预算，运行并检查逐层误差、饱和与停止诊断",
+  "core_mechanism": "以独立的端点余量评估双指数积分，比较舍入后坐标计算及停止准则",
+  "inputs_outputs": "函数族、网格和预算→逐层误差、饱和与停止诊断",
+  "distinct_from_related_projects": [
+    "与一般积分演示不同，直接对照端点消失及错误停止的影响"
+  ],
+  "project_path": "endpoint-ledger--ad33--p02",
+  "work_branch": "lab/20261202-ad336fbe1d",
+  "status": "claimed",
+  "last_material_progress_at": "2026-12-02T18:39:29.999171+00:00"
+}
