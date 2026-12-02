@@ -170,7 +170,7 @@ def build_pages(d, dest):
     top = CY - face_r
     node(face, "polygon", points=f"{CX},{top+.7} {CX-2.6},{top+4} {CX+2.6},{top+4}", fill=RUST, id="pointer")
     pts = [(CX-near*side, CY-near), (CX-far*side, CY-far), (CX+far*side, CY-far), (CX+near*side, CY-near)]
-    node(face, "polygon", id="aperture", points=" ".join(f"{x:.5f},{y:.5f}" for x,y in pts), fill="white", stroke=RUST, stroke_width=.32)
+    node(face, "polygon", id="aperture", points=" ".join(f"{x:.5f},{y:.5f}" for x,y in [*pts, pts[0]]), fill="white", stroke=RUST, stroke_width=.32)
     press.text(face, "剪去", CX, CY-(near+far)/2+1, 3.3, fill=RUST)
     press.text(face, "读数窗   /   READOUT", CX, CY-near+6, 2.65, fill=PINE)
     circle(face, 7.5, fill="none", stroke=PINE, stroke_width=.25)
