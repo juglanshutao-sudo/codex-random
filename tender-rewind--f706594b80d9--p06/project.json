@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P06",
+  "title": "Tender Rewind",
+  "category": "C",
+  "core_mechanism": "Time-ordered OCDS 1.1.5 core release replay with schema-directed identifier and whole-list merging and stable field provenance",
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "run": "python rewind.py history examples/releases/*.json --ocid ocds-213czf-000-00002 --path /tender/value/amount",
+  "demo": "examples/output/estimate-history.csv",
+  "review": null
+}

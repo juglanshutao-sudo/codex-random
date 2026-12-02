@@ -1,0 +1,5 @@
+error: same-instant conflict at /tender/value/amount between 'notice-A' and 'notice-B'; use --ties id to choose release-ID order
+note: same-instant conflict at /tender/value/amount between 'notice-A' and 'notice-B'; using release-ID order
+date,release_id,tag,path,operation,before,after,source,package_uri
+2024-03-01T12:00:00Z,notice-A,"[""tenderUpdate""]",/tender/value/amount,add,null,110,examples/conflict/simultaneous.json#/releases/0,https://example.org/releases/simultaneous
+2024-03-01T14:00:00+02:00,notice-B,"[""tenderUpdate""]",/tender/value/amount,replace,110,120,examples/conflict/simultaneous.json#/releases/1,https://example.org/releases/simultaneous
