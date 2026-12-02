@@ -146,8 +146,9 @@ class Clip:
 
     def xml_value(self, node, tag, field, source, offset, channel=''):
         nodes = node.findall(tag)
-        values = [(element.text or '').strip() for element in nodes]
-        nonempty = set(filter(None, values))
+        values = [element.text or '' for element in nodes]
+        numeric = field in {'file_channel', 'recorder_input', 'track_count', 'clock_HIGH', 'clock_LOW'}
+        nonempty = {v.strip() if numeric else v for v in values if v.strip()}
         if len(nodes) > 1:
             for i, value in enumerate(values, 1):
                 self.trace(field, value, f'{source}/{tag}[{i}]', offset, channel)

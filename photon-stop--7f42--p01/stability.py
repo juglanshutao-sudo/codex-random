@@ -15,6 +15,8 @@ from scenes import FACTORS, FAMILIES, LIGHT, SHAPE, SIGMA
 def run(source, out, splits):
     if splits < 2:
         raise ValueError("at least two splits are needed")
+    if json.loads((source / "summary.json").read_text())["mode"] != "periodic":
+        raise ValueError("split stability requires a periodic-boundary primary experiment")
     with gzip.open(source/"curves.csv.gz", "rt", encoding="utf8") as f:
         original = {}
         for r in csv.DictReader(f):
@@ -68,4 +70,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--splits", type=int, default=5)
     args = parser.parse_args()
-    run(args.main, args.out, args.splits)
+    try:
+        run(args.main, args.out, args.splits)
+    except (ValueError, OSError, KeyError) as exc:
+        parser.error(str(exc))
