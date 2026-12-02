@@ -59,3 +59,5 @@ python check.py
 - **V0** 接通系统 HarfBuzz，核对 AV 第二字的位移与 HH 的零差。[可运行验证](evidence/spike.py) · [输出](evidence/v0.txt)
 - **V1** 增加自选字体、词列表及特性、摘要校验、可重开设置、墨迹轮廓叠印和可检查的 PDF 布局坐标。已打开生成的三页图像检查叠印、分页与尺标。Pillow/RAQM 与当前程序分别通过独立接口调用 HarfBuzz，记录的测量适用于随附样本；还未测试不同轴位置或垂直文排。
 - 原创源码采用 [MIT 许可](LICENSE)。随附未改动的 DejaVu Serif 来自 Debian 的 fonts-dejavu-core 软件包，遵守 Bitstream Vera 的许可条款；DejaVu 修改为公有领域。完整上游版权与发行说明见 [字体许可证](assets/FONT-LICENSE.txt)。引擎与 Python 库为运行依赖。[DejaVu 项目](https://dejavu-fonts.github.io/)
+
+**V2 纸面复核。** 每个 REGISTER 旁都有“ON solid / OFF outline”及实心、空心方块；页眉记录固定 OpenType 特性，超出一行时自动排印完整配置附页。[独立盲审](reviews/visual.md)指出单独传递样张时无法辨认连字开关。新增测试覆盖单特性和 750 个特性的跨页列表。

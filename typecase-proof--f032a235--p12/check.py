@@ -40,6 +40,7 @@ def verify_paper(pdf, report):
             assert abs(page.rect.width - 210 / 25.4 * 72) < .01
             assert abs(page.rect.height - 297 / 25.4 * 72) < .01
             assert "25 mm at 100%" in page.get_text()
+            assert all(v in page.get_text() for v in ("ON solid", "OFF outline", "Defaults"))
             # Independently locate ruler segments among the actual PDF drawing commands.
             horizontal = [q for drawing in page.get_drawings() for q in drawing["items"]
                           if q[0] == "l" and q[1].y == q[2].y and abs(q[1].y - (page.rect.height - 65)) < .01]
@@ -122,6 +123,16 @@ def main():
         command("render", ligas_off, "--out", d / "ligas-off")
         adjusted = read(d / "ligas-off/metrics.json")["samples"][3]
         assert len(adjusted["on"]["glyphs"]) == len(adjusted["off"]["glyphs"]) == len("office AV")
+        with fitz.open(d / "ligas-off/proof.pdf") as pdf:
+            assert all("liga=0" in page.get_text() for page in pdf)
+        many = {f"a{i:03d}": i % 2 for i in range(750)}
+        cfg.write_text(json.dumps(dict(base, features=many, words=["AV"])))
+        command("render", cfg, "--out", d / "many")
+        with fitz.open(d / "many/proof.pdf") as pdf:
+            assert len(pdf) > 2 and "Full list on page 2" in pdf[0].get_text()
+            words = " ".join(p.get_text() for p in pdf).split()
+            assert all(f"{k}={v}" in words for k, v in many.items())
+        print("PASS  overlay keys, fixed liga=0 and complete 750-feature paginated list")
         print("PASS  9 validation cases, output collision and explicit liga=0 in both passes")
 
 
