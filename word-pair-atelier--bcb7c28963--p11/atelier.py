@@ -92,6 +92,7 @@ def main():
     evaluate = cmds.add_parser("score", help="以三列金标 TSV 评分")
     evaluate.add_argument("model")
     evaluate.add_argument("heldout")
+    evaluate.add_argument("--check-train", metavar="TSV", help="另读训练 TSV 核对句数和全部去重指纹")
     lex = cmds.add_parser("lexicon", help="查询某词的训练词汇概率")
     lex.add_argument("model")
     lex.add_argument("word", help="查 NULL 时传入空字符串")
@@ -106,6 +107,11 @@ def main():
         return
     model = load_model(args.model)
     if args.command == "score":
+        if args.check_train:
+            pairs = read_pairs(args.check_train)
+            ids = {digest([s, t]) for s, t in pairs}
+            if len(pairs) != model["sentence_count"] or ids != set(model["train_pair_ids"]):
+                raise ValueError("给定训练语料与模型记载的句数或指纹集合不符")
         show_json(score(model, read_pairs(args.heldout, gold=True)))
         return
     if args.command == "lexicon":
