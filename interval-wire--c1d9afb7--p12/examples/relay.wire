@@ -1,0 +1,17 @@
+# A six-vertex relay test. Labels identify independently removable links.
+vertices 6
+add east 0 1
+add spare 1 0
+add bridge 1 2
+path 0 2
+del east
+path 0 2
+add loop 4 4
+ask 4 4
+del bridge
+path 0 2
+del spare
+add east 2 3
+ask 0 3
+path 2 3
+ask 5 4
