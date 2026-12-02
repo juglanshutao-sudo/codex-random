@@ -1,0 +1,69 @@
+[need]  ok  ·  37/10000 steps
+  result  44
+  cell  binder@line:col          forces  starts  hits  final state
+     0  leaf@2:11                    2       1     1  evaluated
+     1  left@3:11                    1       1     0  evaluated
+     2  right@4:11                   1       1     0  evaluated
+     3  twice@5:11                   1       1     0  evaluated
+     4  x@5:21                       2       1     1  evaluated
+  probes  leaf-work=1
+       1  alloc       2:11  cell=0 name=leaf rhs=(2, 16)
+       1  alloc       3:11  cell=1 name=left rhs=(3, 16)
+       1  alloc       4:11  cell=2 name=right rhs=(4, 17)
+       1  alloc       5:11  cell=3 name=twice rhs=(5, 17)
+       3  force        6:4  cell=3 demand=1 state=suspended
+       5  finish       6:4  active=1 cell=3 demand=1 state=evaluated
+       6  alloc       5:21  cell=4 name=x rhs=(6, 10)
+       8  force       5:26  cell=4 demand=2 state=suspended
+      10  force       6:13  active=2 cell=1 demand=3 state=suspended
+      12  force       3:19  active=3 cell=0 demand=4 state=suspended
+      13  probe       2:16  active=4 label=leaf-work
+      19  finish      3:19  active=4 cell=0 demand=4 state=evaluated
+      23  finish      6:13  active=3 cell=1 demand=3 state=evaluated
+      25  force       6:18  active=2 cell=2 demand=5 state=suspended
+      27  force       4:20  active=5 cell=0 demand=6 state=evaluated
+      27  hit         4:20  active=5 cell=0 demand=6
+      31  finish      6:18  active=5 cell=2 demand=5 state=evaluated
+      33  finish      5:26  active=2 cell=4 demand=2 state=evaluated
+      35  force       5:28  cell=4 demand=7 state=evaluated
+      35  hit         5:28  cell=4 demand=7
+[name]  ok  ·  76/10000 steps
+  result  44
+  cell  binder@line:col          forces  starts  hits  final state
+     0  leaf@2:11                    4       4     0  suspended
+     1  left@3:11                    2       2     0  suspended
+     2  right@4:11                   2       2     0  suspended
+     3  twice@5:11                   1       1     0  suspended
+     4  x@5:21                       2       2     0  suspended
+  probes  leaf-work=4
+       1  alloc       2:11  cell=0 name=leaf rhs=(2, 16)
+       1  alloc       3:11  cell=1 name=left rhs=(3, 16)
+       1  alloc       4:11  cell=2 name=right rhs=(4, 17)
+       1  alloc       5:11  cell=3 name=twice rhs=(5, 17)
+       3  force        6:4  cell=3 demand=1 state=suspended
+       5  finish       6:4  active=1 cell=3 demand=1 state=suspended
+       6  alloc       5:21  cell=4 name=x rhs=(6, 10)
+       8  force       5:26  cell=4 demand=2 state=suspended
+      10  force       6:13  active=2 cell=1 demand=3 state=suspended
+      12  force       3:19  active=3 cell=0 demand=4 state=suspended
+      13  probe       2:16  active=4 label=leaf-work
+      19  finish      3:19  active=4 cell=0 demand=4 state=suspended
+      23  finish      6:13  active=3 cell=1 demand=3 state=suspended
+      25  force       6:18  active=2 cell=2 demand=5 state=suspended
+      27  force       4:20  active=5 cell=0 demand=6 state=suspended
+      28  probe       2:16  active=6 label=leaf-work
+      34  finish      4:20  active=6 cell=0 demand=6 state=suspended
+      38  finish      6:18  active=5 cell=2 demand=5 state=suspended
+      40  finish      5:26  active=2 cell=4 demand=2 state=suspended
+      42  force       5:28  cell=4 demand=7 state=suspended
+      44  force       6:13  active=7 cell=1 demand=8 state=suspended
+      46  force       3:19  active=8 cell=0 demand=9 state=suspended
+      47  probe       2:16  active=9 label=leaf-work
+      53  finish      3:19  active=9 cell=0 demand=9 state=suspended
+      57  finish      6:13  active=8 cell=1 demand=8 state=suspended
+      59  force       6:18  active=7 cell=2 demand=10 state=suspended
+      61  force       4:20  active=10 cell=0 demand=11 state=suspended
+      62  probe       2:16  active=11 label=leaf-work
+      68  finish      4:20  active=11 cell=0 demand=11 state=suspended
+      72  finish      6:18  active=10 cell=2 demand=10 state=suspended
+      74  finish      5:28  active=7 cell=4 demand=7 state=suspended

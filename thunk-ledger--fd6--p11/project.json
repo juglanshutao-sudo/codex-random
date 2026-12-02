@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-fd6c785e3e-P11",
+  "batch_id": "20261201-fd6c785e3e",
+  "name": "Thunk Ledger",
+  "title": "Thunk Ledger",
+  "category": "G",
+  "core_mechanism": "Lexical suspension heap with demand identities, update-in-place call-by-need and a nonmemoizing call-by-name comparator",
+  "version": "V1",
+  "owner": "P11 project agent",
+  "status": "in_review",
+  "run": "python3 thunk.py --help",
+  "demo": "python3 thunk.py examples/diamond.tl --trace",
+  "test": "python3 -m unittest -v",
+  "evidence": "evidence/diamond.json",
+  "license": "MIT"
+}
