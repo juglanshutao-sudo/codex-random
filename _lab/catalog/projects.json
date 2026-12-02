@@ -389,6 +389,26 @@
     "path": "bearoff-club--deda--p09"
   },
   {
+    "title": "钟声伴行",
+    "summary": "按旋律的上下相对位置选择三和弦音，倒影、逆行和移调组成段落，从同一事件表写出 MIDI 和 MusicXML。",
+    "category": "D",
+    "status": "完成",
+    "source": "bell-orbit--d389ba24--p11/project.json",
+    "source_sha256": "9f7808f1607cabf0f65652334d95eeb0def7460e48e68ff8682ea4d05541d7d3",
+    "project_id": "20261201-d389ba24-P11",
+    "version": "V4",
+    "review": "reviews/final.md",
+    "demo": "demo/after-the-threshold.mp4",
+    "run": "python bell.py examples/threshold.json my-first-cut",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "tintinnabuli",
+      "MIDI",
+      "算法作曲"
+    ],
+    "path": "bell-orbit--d389ba24--p11"
+  },
+  {
     "title": "Bell Orchard",
     "summary": "Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules",
     "category": "B",
@@ -642,6 +662,26 @@
       "replay"
     ],
     "path": "brassbluff--13021313--p09"
+  },
+  {
+    "title": "改稿断点",
+    "summary": "在全段最短路径上计入断点增删次数，给定变更预算即可求得最小的行尾余宽平方和。",
+    "category": "F",
+    "status": "完成",
+    "source": "breakwater-type--d389ba24--p04/project.json",
+    "source_sha256": "2fed1ccf550022cded57310566ff1c83df80807588528bda5715ef358ae6081e",
+    "project_id": "20261201-d389ba24-P04",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/fieldnote-frontier.txt",
+    "run": "python frontier.py examples/fieldnote.txt examples/fieldnote-revised.txt --width 32",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "段落排版",
+      "断行",
+      "帕累托前沿"
+    ],
+    "path": "breakwater-type--d389ba24--p04"
   },
   {
     "title": "Brickbill",
@@ -1756,6 +1796,26 @@
     "path": "course-crate--7c41--p07"
   },
   {
+    "title": "地类流转账",
+    "summary": "对齐两期分类栅格，按有效掩膜分四类账。对有观测的地类组合累计像元和面积，留下见证坐标。",
+    "category": "C",
+    "status": "完成",
+    "source": "cover-ledger--d389ba24--p05/project.json",
+    "source_sha256": "b4c261438b441a4246fb705bb98d77e28518d5b47b2a33dd28b0f0d113e7470d",
+    "project_id": "20261201-d389ba24-P05",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/worldcover/transitions.csv",
+    "run": "/usr/bin/python3 cover.py sample/2020.tif sample/2021.tif my-report",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "栅格面积",
+      "地类转移",
+      "掩膜"
+    ],
+    "path": "cover-ledger--d389ba24--p05"
+  },
+  {
     "title": "陨石纪时 · Crater Clock",
     "summary": "按撞击顺序更新带抛射物的高度场",
     "category": "A",
@@ -2267,6 +2327,26 @@
     "path": "disk-vespers--a9e47c31--p10"
   },
   {
+    "title": "来函分拣台",
+    "summary": "对已标注来函训练多项式朴素贝叶斯，拆解前两类分差和词项出处，低置信送审后按版本吸收订正。",
+    "category": "E",
+    "status": "完成",
+    "source": "dispatch-desk--d389ba24--p15/project.json",
+    "source_sha256": "2d3e5a11af38c9d12e2c883c8028f65be81ecd0d39678b944bcfb6ad138cc37b",
+    "project_id": "20261201-d389ba24-P15",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/inbox-predictions.jsonl",
+    "run": "python desk.py train data/train.jsonl model.json && python desk.py predict model.json data/inbox.jsonl queue.jsonl",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "人工复核",
+      "意图分类",
+      "拒识"
+    ],
+    "path": "dispatch-desk--d389ba24--p15"
+  },
+  {
     "title": "分水岭图志 · Divide Atlas",
     "summary": "在同一个地方落两次雨。第一次，水从垭口西侧流进青岚溪。削低垭口，再落一次，蓝线转向东边的赤石河。两次之间移动的只有地形，连落点也留在原处。",
     "category": "历史",
@@ -2683,6 +2763,27 @@
     "path": "faultline-duel--8fd9--p10"
   },
   {
+    "title": "场序见证",
+    "summary": "逐帧解码，按运动量筛选 idet 场序票，再用时间窗和连续帧定位需人工分场回看的位置。",
+    "category": "C",
+    "status": "完成",
+    "source": "field-witness--d389ba24--p06/project.json",
+    "source_sha256": "127ff1783d2eda90a9211fb0af88b23986f87b28f84e1f31c69002654bad128d",
+    "project_id": "20261201-d389ba24-P06",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/v3-markers.csv",
+    "run": "python demo.py demo-run",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "场序",
+      "档案",
+      "质检",
+      "FFmpeg"
+    ],
+    "path": "field-witness--d389ba24--p06"
+  },
+  {
     "title": "Fillfront",
     "summary": "模拟符号 Cholesky 补边与峰值前沿，小图最优次序作对照",
     "category": "G",
@@ -2822,6 +2923,27 @@
     "run": "python floe.py play 17",
     "batch_id": "20261201-2791e7e3",
     "path": "floe-survey--2791--p10"
+  },
+  {
+    "title": "埋深热流反演",
+    "summary": "用有限体积法生成内部温度，在相同噪声下用解析响应核比较最小二乘、截断奇异值和 Tikhonov 热流反演。",
+    "category": "F",
+    "status": "完成",
+    "source": "flux-depth--d389ba24--p02/project.json",
+    "source_sha256": "a8818f32c087544e2ed8f5a03db2bb8cbe4f941b2547b55615ef9a9ceb1180f6",
+    "project_id": "20261201-d389ba24-P02",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/recovery.png",
+    "run": "python experiment.py --out run",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "inverse heat conduction",
+      "TSVD",
+      "Tikhonov",
+      "finite volume"
+    ],
+    "path": "flux-depth--d389ba24--p02"
   },
   {
     "title": "Fog Mixer",
@@ -4926,6 +5048,26 @@
     "path": "lockgarden--8fd9--p15"
   },
   {
+    "title": "失位字",
+    "summary": "从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。",
+    "category": "G",
+    "status": "完成",
+    "source": "lost-bit--d389ba24--p16/project.json",
+    "source_sha256": "38956a4062b395650008869f5028c8bd4d9956df87d68757b155d2b8a894b18c",
+    "project_id": "20261201-d389ba24-P16",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/example.json",
+    "run": "python vt.py verify evidence/example.json --expect 4 0 011",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "VT 码",
+      "单删信道",
+      "校验证书"
+    ],
+    "path": "lost-bit--d389ba24--p16"
+  },
+  {
     "title": "双列观察站 · Lotline",
     "summary": "共享随机输入的离散事件排队，合线对比最短可见队列",
     "category": "F",
@@ -6211,6 +6353,26 @@
       "数字逻辑"
     ],
     "path": "pin-register--4326--p15"
+  },
+  {
+    "title": "断钉棋",
+    "summary": "每次取走一或两枚相邻钉子，将剩余连段的 Grundy 值作异或以生成必胜着、对手反击及可核对证书。",
+    "category": "B",
+    "status": "完成",
+    "source": "pinbreak--d389ba24--p09/project.json",
+    "source_sha256": "f2d51c4a6ec3356dce26c57d5ed3f8d993f55a5d2cebcf0269b2ba6773f0d04b",
+    "project_id": "20261201-d389ba24-P09",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/drill.txt",
+    "run": "python pinbreak.py drill --seed 9",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "Kayles",
+      "组合博弈",
+      "残局训练"
+    ],
+    "path": "pinbreak--d389ba24--p09"
   },
   {
     "title": "Pip Parlor · 骰社",
@@ -8909,6 +9071,26 @@
     "path": "ripple-lantern--a9f31e--p16"
   },
   {
+    "title": "引文异本",
+    "summary": "以 DOI 或题名、作者和年份提议跨库重复项，人工批准后逐字段选择来源，导出前预览间接合并。",
+    "category": "C",
+    "status": "完成",
+    "source": "ris-concord--d389ba24--p08/project.json",
+    "source_sha256": "9da3ab9d3632422861ae2fe51be90560000038a848e92a328a0a919226d141ee",
+    "project_id": "20261201-d389ba24-P08",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/export/merged.ris",
+    "run": "python concord.py preview examples/crossref.ris examples/variant.ris examples/approved.json",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "文献去重",
+      "RIS",
+      "字段出处"
+    ],
+    "path": "ris-concord--d389ba24--p08"
+  },
+  {
     "title": "阶上字 · Riser Type",
     "summary": "用仰角可见域裁剪平行立面，逆投影矢量轮廓；从已写出的模板正向重建设计视点与偏移视点。",
     "category": "D",
@@ -8992,6 +9174,26 @@
     "run": "python3 -B census.py --coeffs=9,-6,1 --left=0 --right=1",
     "batch_id": "20261202-8fd9f3ac07",
     "path": "root-census--8fd9--p04"
+  },
+  {
+    "title": "玑镂车床",
+    "summary": "让有理传动比产生闭合刻线，按曲线误差采样，再为每条封闭线选择起笔顶点以缩短组内抬笔行程。",
+    "category": "A",
+    "status": "完成",
+    "source": "rose-lathe--d389ba24--p12/project.json",
+    "source_sha256": "c4cdfb6d17a88283b1e3966a24194c83fd07ced023cc7675d2dc8f6a1d37c995",
+    "project_id": "20261201-d389ba24-P12",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "prints/two-tides.png",
+    "run": "python lathe.py recipes/two-tides.json pen.svg --bare --pen-order",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "玑镂",
+      "封闭曲线",
+      "绘图仪"
+    ],
+    "path": "rose-lathe--d389ba24--p12"
   },
   {
     "title": "志愿顺位",
@@ -9421,6 +9623,26 @@
     "path": "seam-witness--1cb6--p02"
   },
   {
+    "title": "听位之间",
+    "summary": "在一间房的一个或五个校准听位拟合短 FIR 逆滤波器，按未参与校准的位置比较残差。",
+    "category": "F",
+    "status": "完成",
+    "source": "seatfield--d389ba24--p01/project.json",
+    "source_sha256": "34b3a257135dc6eeb420d8f39eac1b4446b869251b8dbd8498e401714f6b05da",
+    "project_id": "20261201-d389ba24-P01",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/distance.png",
+    "run": "python experiment.py --out replay",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "房间均衡",
+      "FIR",
+      "空间留出"
+    ],
+    "path": "seatfield--d389ba24--p01"
+  },
+  {
     "title": "透物室 · Section Room",
     "summary": "从一个方向照过鹦鹉螺，能量在每条射线上累积，你得到的是一条曲线。把探测器转一个角度再测，曲线会变。透物室把你采到的曲线逐条反投影，让螺壳隔壁、玛瑙条带和莲蓬籽室逐渐显现。",
     "category": "历史",
@@ -9462,6 +9684,26 @@
       "circuit"
     ],
     "path": "seed-circuit--a93e6c--p09"
+  },
+  {
+    "title": "种盘法庭",
+    "summary": "按 Kalah 规则连续播种、捕获及清扫终盘，用限深搜索逐手解释候选变招，浏览器与命令行交换同一棋谱。",
+    "category": "B",
+    "status": "完成",
+    "source": "seed-court--d389ba24--p10/project.json",
+    "source_sha256": "2bdaebc0f59ebf78591556c820ae7cccea7018e3ae005b47a896406532249ad7",
+    "project_id": "20261201-d389ba24-P10",
+    "version": "V4",
+    "review": "reviews/final.md",
+    "demo": "evidence/board-desktop.png",
+    "run": "python court.py play --out match.json",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "Kalah",
+      "播棋",
+      "对局复盘"
+    ],
+    "path": "seed-court--d389ba24--p10"
   },
   {
     "title": "掩模交件单",
@@ -10399,6 +10641,26 @@
     "path": "sqlite-btree-map--a9e47c31--p08"
   },
   {
+    "title": "地址拼片",
+    "summary": "为稀疏绝对地址上的每个字节保留文件和行号，列出冲突，并以独立于记录宽度的地址签名核对重编码。",
+    "category": "C",
+    "status": "完成",
+    "source": "srec-mosaic--d389ba24--p07/project.json",
+    "source_sha256": "5817b8f547c2bcbd0bf4d1ba4eadabfeebf86edaf22ea2ab4cd3f4a25932384d",
+    "project_id": "20261201-d389ba24-P07",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/reframe-proof.txt",
+    "run": "python mosaic.py audit examples/lower.s19 examples/upper.s28",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "Motorola S-record",
+      "稀疏地址",
+      "来源追溯"
+    ],
+    "path": "srec-mosaic--d389ba24--p07"
+  },
+  {
     "title": "稳配证词",
     "summary": "带不完整偏好表的 deferred acceptance、阻塞对验证及两端极值",
     "category": "G",
@@ -10438,6 +10700,26 @@
       "方差贡献"
     ],
     "path": "stack-scope--a27f--p12"
+  },
+  {
+    "title": "栈合同",
+    "summary": "以共享栈尾和一阶类型合一推断无注解词的输入输出，静态检查分支汇合并逐步导出推断轨迹。",
+    "category": "G",
+    "status": "完成",
+    "source": "stack-seal--d389ba24--p14/project.json",
+    "source_sha256": "c1a789543ce98688adaf143ecba70f423894c42043f6e9f286d40ef71c9310a1",
+    "project_id": "20261201-d389ba24-P14",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/choose-trace.json",
+    "run": "python seal.py trace examples/choose.seal",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "行多态",
+      "栈效应",
+      "解释器"
+    ],
+    "path": "stack-seal--d389ba24--p14"
   },
   {
     "title": "Stage Ruler · 显微刻尺量测",
@@ -10818,6 +11100,26 @@
     "run": "python -B sumledger.py inspect nested",
     "batch_id": "20261201-fe49a5ab",
     "path": "sumledger--fe49a5ab--p01"
+  },
+  {
+    "title": "云下采能",
+    "summary": "逐分钟平衡采能、待机、任务和重启耗能，用近期光照低分位及夜间储备决定是否服务。",
+    "category": "F",
+    "status": "完成",
+    "source": "sun-admit--d389ba24--p03/project.json",
+    "source_sha256": "a5106cef8f85f21e34942fc96c790b35385dfd60300feb44d2116bda45597fee",
+    "project_id": "20261201-d389ba24-P03",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/sensitivity-means.csv",
+    "run": "python3 sunadmit.py --weather boulder --ledger ledger.csv",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "能量采集",
+      "因果调度",
+      "SURFRAD"
+    ],
+    "path": "sun-admit--d389ba24--p03"
   },
   {
     "title": "日晷时差 · sun-dial-drift",
@@ -12554,5 +12856,25 @@
       "periodic intervals"
     ],
     "path": "yarn-grade--c792--p05"
+  },
+  {
+    "title": "钟区演算盘",
+    "summary": "用差分界矩阵处理时钟的守卫、归零和时间推进。可达时还原分数时刻，不可达时导出归纳覆盖。",
+    "category": "G",
+    "status": "完成",
+    "source": "zone-clock--d389ba24--p13/project.json",
+    "source_sha256": "e4d9de1214e7bc97826a775c20b0d718b82d702e07999ca3c7fcd659439a6d17",
+    "project_id": "20261201-d389ba24-P13",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/accepted.json",
+    "run": "python zoneclock.py examples/handshake.json too_late --replay evidence/cover.json",
+    "batch_id": "20261201-d389ba24",
+    "keywords": [
+      "时间自动机",
+      "差分界矩阵",
+      "可达性"
+    ],
+    "path": "zone-clock--d389ba24--p13"
   }
 ]
