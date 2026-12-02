@@ -1,4 +1,4 @@
-const { witnesses, exhibits, findings } = Story;
+const { witnesses, exhibits } = Story;
 const $ = (id) => document.getElementById(id);
 const key = "bell-house.ninth.v1";
 const fresh = () => ({ route: [], choice: null, page: "draft" });
@@ -11,20 +11,61 @@ function normalize(file) {
       : file.route.length
         ? ["reply", "draft"]
         : ["draft"];
-  return { ...file, page: pages.includes(file.page) ? file.page : pages[0] };
+  const restored = {
+    route: file.route,
+    choice: file.choice,
+    page: pages.includes(file.page) ? file.page : pages[0],
+  };
+  if (
+    file.origin &&
+    Number.isSafeInteger(file.origin.index) &&
+    file.origin.index >= 0 &&
+    file.origin.index < 4 &&
+    Number.isSafeInteger(file.origin.reading) &&
+    file.origin.reading >= 0
+  ) {
+    restored.origin = {
+      reading: file.origin.reading,
+      index: file.origin.index,
+    };
+  }
+  return restored;
 }
-let state = { active: fresh(), cabinet: [] },
+let state = { active: fresh(), cabinet: [], paused: [] },
   storageNotice = "";
 try {
   const raw = localStorage.getItem(key);
   if (raw) {
     const parsed = JSON.parse(raw);
-    if (!normalize(parsed.active) || !Array.isArray(parsed.cabinet))
-      throw Error();
-    state = {
-      active: normalize(parsed.active),
-      cabinet: parsed.cabinet.map(normalize).filter((f) => f?.choice),
-    };
+    const active = normalize(parsed?.active);
+    const rawCabinet = Array.isArray(parsed?.cabinet) ? parsed.cabinet : [];
+    const rawPaused = Array.isArray(parsed?.paused) ? parsed.paused : [];
+    const cabinet = rawCabinet.map(normalize).filter((file) => file?.choice);
+    const paused = rawPaused.map(normalize).filter(inProgress);
+    state = { active: active || fresh(), cabinet, paused };
+    if (
+      !active ||
+      rawCabinet.length !== cabinet.length ||
+      rawPaused.length !== paused.length ||
+      !Array.isArray(parsed?.cabinet)
+    ) {
+      storageNotice =
+        "Some saved correspondence could not be read. Sealed readings recovered: " +
+        cabinet.length +
+        ".";
+      // Index-based annotations must still point to the right surviving reading.
+      const oldToNew = new Map();
+      let next = 0;
+      rawCabinet.forEach((file, i) => {
+        if (Desk.validFile(file) && file.choice) oldToNew.set(i, next++);
+      });
+      for (const file of [state.active, ...cabinet, ...paused]) {
+        if (!file.origin) continue;
+        if (oldToNew.has(file.origin.reading))
+          file.origin.reading = oldToNew.get(file.origin.reading);
+        else delete file.origin;
+      }
+    }
   }
 } catch {
   storageNotice =
@@ -78,6 +119,12 @@ function exhibit(item) {
     "</p></div></div>"
   );
 }
+function inProgress(file) {
+  return file && !file.choice && file.route.length > 0;
+}
+function preserveActive() {
+  if (inProgress(state.active)) state.paused.push(state.active);
+}
 function draft(i) {
   const item = exhibits[i];
   return (
@@ -86,6 +133,7 @@ function draft(i) {
     item.title +
     "</h2>" +
     exhibit(item) +
+    branchNote(i) +
     '<a href="#addresses" class="skipaction">Choose an address ↓</a><div class="prose">' +
     item.letter.map(p).join("") +
     "</div>" +
@@ -99,11 +147,24 @@ function draft(i) {
             w.name +
             '</strong><span class="addr-role">' +
             w.role +
-            '</span></span><span class="arrow" aria-hidden="true">↗</span>',
+            '</span></span><span class="sendmark">Send<span class="pen-arrow" aria-hidden="true"></span></span>',
           "addr",
         ),
       )
       .join("")
+  );
+}
+function branchNote(index) {
+  const origin = state.active.origin;
+  if (!origin || origin.index !== index) return "";
+  const original = state.cabinet[origin.reading];
+  if (!original || !witnesses[original.route[index]]) return "";
+  return (
+    '<p class="branch-note">Reading ' +
+    (origin.reading + 1) +
+    " sent this original to " +
+    witnesses[original.route[index]].name +
+    ". Choose its address for this reading.</p>"
   );
 }
 function testimony(route, i) {
@@ -143,7 +204,7 @@ function replyPage(f) {
 function filing(f) {
   return (
     eyebrow("Outgoing · Final filing") +
-    "<h2>The ninth envelope</h2><div class='prose'><p>The replies are in. I have the sticky flap under my thumb. Which instruction shall I leave for the person who opens the booth tomorrow?</p></div>" +
+    "<h2>The ninth envelope</h2><div class='prose'><p>The replies are in. I have the sticky flap under my thumb. Which instruction shall I leave for the person who opens the booth at noon today?</p></div>" +
     sig("Ada") +
     "<div class='actionlabel'>Choose the archive’s disposition</div>" +
     Desk.available(f.route)
@@ -239,12 +300,70 @@ function ledger(file) {
       ),
     )
     .join("");
+  if (file.route.length) {
+    const received = Object.entries(witnesses)
+      .map(([who, w]) => {
+        const owned = Desk.holdings(file.route, who);
+        const names = exhibits
+          .filter((e) => owned.includes(e.id))
+          .map((e) => e.short);
+        return (
+          "<div><dt>" +
+          w.name +
+          "</dt><dd>" +
+          (names.join(" · ") || "No originals") +
+          "</dd></div>"
+        );
+      })
+      .join("");
+    content +=
+      '<h3 class="actionlabel">Originals in custody</h3><dl class="custody">' +
+      received +
+      "</dl>";
+  }
   return content;
 }
 let drawerFile = null;
 function showLedger(f) {
   drawerFile = f;
   openDrawer("Correspondence", ledger(f));
+}
+function showReceipt(index) {
+  let controls = button("back-ledger", "Back to correspondence", "secondary");
+  if (drawerFile.choice) {
+    controls += button("branch-" + index, "Try another address");
+  }
+  openDrawer(
+    "Received letter",
+    testimony(drawerFile.route, index) +
+      '<div class="actions">' +
+      controls +
+      "</div>",
+  );
+}
+function branchAt(index) {
+  if (
+    !drawerFile?.choice ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= 4
+  )
+    return;
+  let reading = state.cabinet.indexOf(drawerFile);
+  if (reading < 0)
+    reading = state.cabinet.findLastIndex(
+      (file) =>
+        file.choice === drawerFile.choice &&
+        file.route.join("/") === drawerFile.route.join("/"),
+    );
+  if (reading < 0) return;
+  preserveActive();
+  state.active = {
+    ...fresh(),
+    route: drawerFile.route.slice(0, index),
+    origin: { reading, index },
+  };
+  $("drawer").close();
 }
 function showCabinet() {
   const items = state.cabinet
@@ -261,10 +380,23 @@ function showCabinet() {
     )
     .reverse()
     .join("");
+  const paused = state.paused
+    .map((file, i) =>
+      button(
+        "resume-" + i,
+        '<span><span class="listmeta">Set aside · ' +
+          file.route.length +
+          " / 4 dispatched</span><strong>Resume this reading</strong></span><span>→</span>",
+        "archive-line",
+      ),
+    )
+    .join("");
   openDrawer(
     "File cabinet",
-    (items || "<p class='prose'>Your sealed readings will be kept here.</p>") +
-      "<p class='formnote'>Each completed reading keeps its original addresses, replies and final letter on this browser.</p>",
+    paused +
+      (items ||
+        "<p class='prose'>Your sealed readings will be kept here.</p>") +
+      "<p class='formnote'>Open a sealed reading and select a receipt to try another address from that point. Its original file stays here. An unfinished reading is set aside when you switch.</p>",
   );
 }
 function routeAction(action) {
@@ -304,14 +436,17 @@ function routeAction(action) {
     );
     return;
   } else if (action.startsWith("read-") && drawerFile) {
-    openDrawer(
-      "Received letter",
-      testimony(drawerFile.route, Number(action.slice(5))) +
-        '<div class="actions">' +
-        button("back-ledger", "Back to correspondence", "secondary") +
-        "</div>",
-    );
+    showReceipt(Number(action.slice(5)));
     return;
+  } else if (action.startsWith("branch-")) {
+    branchAt(Number(action.slice(7)));
+  } else if (action.startsWith("resume-")) {
+    const i = Number(action.slice(7));
+    if (!state.paused[i]) return;
+    const [saved] = state.paused.splice(i, 1);
+    preserveActive();
+    state.active = saved;
+    $("drawer").close();
   } else if (action === "back-ledger" && drawerFile) {
     showLedger(drawerFile);
     return;

@@ -30,7 +30,7 @@ const Story = (() => {
       mark: "B · 7½",
       inscription: "Blue stripe. White leader. B in grease pencil.",
       letter: [
-        "When Bell House closed, someone recorded our last supper. The town says the recording was a gift. The kitchen says we only lent the room. On Thursday the listening booth opens, and I need to know what may go through its little speaker.",
+        "When Bell House closed, someone recorded our last supper. The town says the recording was a gift. The kitchen says we only lent the room. On Friday the listening booth opens, and I need to know what may go through its little speaker.",
         "This strip came loose from the tin. I can send each original once. Choose whose hands ought to hold it.",
       ],
       sender: "Ada Pym, custodian",

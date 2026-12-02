@@ -589,3 +589,96 @@ dialog::backdrop {
     font-size: 0.57rem;
   }
 }
+/* Draw the envelope and dispatch arrow in CSS, independent of installed glyphs. */
+.posticon {
+  display: inline-block;
+  position: relative;
+  width: 21px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.posticon::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.sendmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 0.72rem var(--mono);
+  color: #435f4e;
+}
+.pen-arrow {
+  display: inline-block;
+  position: relative;
+  width: 15px;
+  height: 12px;
+}
+.pen-arrow::before {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 5px;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-33deg);
+}
+.pen-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(12deg);
+}
+@media (max-width: 650px) {
+  .posticon {
+    width: 15px;
+    height: 10px;
+  }
+  .posticon::before {
+    width: 9px;
+    height: 9px;
+    left: 1.5px;
+    top: -5.5px;
+  }
+}
+.custody {
+  margin: 0 0 18px;
+}
+.custody div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: 14px;
+  padding: 7px 2px;
+  border-top: 1px solid var(--line);
+}
+.custody dt {
+  font: 1.05rem var(--serif);
+}
+.custody dd {
+  font: 0.78rem/1.4 var(--mono);
+  margin: 0;
+  color: var(--sub);
+}
+.branch-note {
+  padding: 12px 15px;
+  border-left: 3px solid var(--accent);
+  background: #f0e9d9;
+  font:
+    0.87rem/1.5 system-ui,
+    sans-serif;
+}

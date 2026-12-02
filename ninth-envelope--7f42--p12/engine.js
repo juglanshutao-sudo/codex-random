@@ -6,7 +6,9 @@ const Desk = (() => {
     return (
       Array.isArray(route) &&
       route.length <= exhibits.length &&
-      Array.from(route).every((w) => Object.hasOwn(witnesses, w))
+      Array.from(route).every(
+        (w) => typeof w === "string" && Object.hasOwn(witnesses, w),
+      )
     );
   }
   function holdings(route, witness) {
@@ -24,6 +26,7 @@ const Desk = (() => {
     if (
       !validRoute(route) ||
       route.length >= exhibits.length ||
+      typeof recipient !== "string" ||
       !Object.hasOwn(witnesses, recipient)
     )
       throw Error("This dispatch cannot be made.");
