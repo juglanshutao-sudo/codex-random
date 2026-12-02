@@ -11,9 +11,17 @@
   "owner": "/root/p07",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p07.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "adb72699a52fcaa09a87bf50b77fcad44d70161d",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "2f473cad17ac9a9f575e5c59f9b402b9795aba4d",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "adb72699a52fcaa09a87bf50b77fcad44d70161d",
+  "verified_code": "2f473cad17ac9a9f575e5c59f9b402b9795aba4d",
+  "demo": "evidence/air-order.json",
+  "run": "python cf_seams.py --step-seconds 21600 --json air.json examples/air-south.nc examples/air-north.nc",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ]
 }

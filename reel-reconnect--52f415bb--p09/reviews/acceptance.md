@@ -9,3 +9,9 @@
 ## 待复验问题
 
 中等，负责人 P09。为同一匹配素材 `ROLL#3.mov` 各自写出一条 OTIO 可复读的时间线。在原生绝对 POSIX 路径 `/old mount/ROLL#3.mov` 下，扫描得到零组，消息为 `nonlocal or empty URL`。改为等价的 `file:///old%20mount/ROLL%233.mov` 则正常发现唯一可选项。用户文档声明支持原生 POSIX 路径；直接调用 URI 解析会把此合法文件名的井号误判为片段分隔符。建议区分原生绝对路径与 file URI 的语义，保留原生绝对文件名的井号、问号、字面百分号，并复测真正的远程 URL 和转义 file URI。正常样曲通过，此输入问题待修。
+
+## V3 原始路径与交接接收方复验
+
+提交 `87bb5a6a64a805c49857647bbcb0a54de7e4c783` 已核对。复跑 `python -B reviews/acceptance_oracle.py /tmp/reel-v3-review`，原生绝对路径和等价的 file URI 现在都发现 ROLL#3.mov，状态 one-compatible。蓝卡交接仍成功，仍拒绝不完整候选。8 项随附测试通过。上轮路径问题已关闭。
+
+随后执行 `python -B reviews/acceptance_receiver.py /tmp/reel-v3-review`。脚本在这个独立副本中移走原计划和离线工程，再用 CLI 核查已收到的目录。基准回执为 5 个剪辑、2 个已核对媒体、1 个保留离线组。先改变被选蓝卡字节，再单独改写回执中的剪辑位置，最后单独改变时间线文件；三个独立异常都返回 1，分别指明摘要、引用位置、时间线不符。逐一还原后复验返回 0。实际接收方检查及原交接流程通过。

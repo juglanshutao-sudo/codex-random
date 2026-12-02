@@ -1,0 +1,46 @@
+{
+  "tolerance_em": 0.05,
+  "total": {
+    "count": 133,
+    "above_tolerance": 33,
+    "mean_em": 0.03842414691711673,
+    "p90_em": 0.07909943178514355
+  },
+  "review_first": {
+    "count": 73,
+    "above_tolerance": 24,
+    "mean_em": 0.04888000270117861,
+    "p90_em": 0.1084
+  },
+  "lower_priority": {
+    "count": 60,
+    "above_tolerance": 9,
+    "mean_em": 0.02570285571317478,
+    "p90_em": 0.060730447592333696
+  },
+  "always_geometry_mean_em": 0.0357150623380755,
+  "always_model_mean_em": 0.038062781483304,
+  "sensitivity_at_0_08_em": {
+    "tolerance_em": 0.08,
+    "total": {
+      "count": 133,
+      "above_tolerance": 14,
+      "mean_em": 0.03842414691711673,
+      "p90_em": 0.07909943178514355
+    },
+    "review_first": {
+      "count": 73,
+      "above_tolerance": 9,
+      "mean_em": 0.04888000270117861,
+      "p90_em": 0.1084
+    },
+    "lower_priority": {
+      "count": 60,
+      "above_tolerance": 5,
+      "mean_em": 0.02570285571317478,
+      "p90_em": 0.060730447592333696
+    },
+    "always_geometry_mean_em": 0.0357150623380755,
+    "always_model_mean_em": 0.038062781483304
+  }
+}

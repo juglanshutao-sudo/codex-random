@@ -1,0 +1,23 @@
+Git archive 4b9a50e0b6307770afeda13e1ca80fe6391f0e65 sliceplane--52f415bb--p08
+$ ./python-env -m unittest -v test_sliceplane
+test_affine_patient_frame_and_rejection (test_sliceplane.Workflow.test_affine_patient_frame_and_rejection) ... ok
+test_bad_files_do_not_suppress_valid_neighbors (test_sliceplane.Workflow.test_bad_files_do_not_suppress_valid_neighbors) ... ok
+test_coincident_files_and_shifted_gaps (test_sliceplane.Workflow.test_coincident_files_and_shifted_gaps) ... ok
+test_cumulative_subtolerance_shifts_raise_volume_issue (test_sliceplane.Workflow.test_cumulative_subtolerance_shifts_raise_volume_issue) ... ok
+test_existing_input_cannot_be_overwritten (test_sliceplane.Workflow.test_existing_input_cannot_be_overwritten) ... ok
+test_impossible_tolerance_fails_cleanly (test_sliceplane.Workflow.test_impossible_tolerance_fails_cleanly) ... ok
+test_nonparallel_or_in_plane_flip_refuses_common_stack (test_sliceplane.Workflow.test_nonparallel_or_in_plane_flip_refuses_common_stack) ... ok
+test_rigid_rotation_translation_and_mixed_vr (test_sliceplane.Workflow.test_rigid_rotation_translation_and_mixed_vr) ... ok
+test_sagittal_order_is_geometric (test_sliceplane.Workflow.test_sagittal_order_is_geometric) ... ok
+test_separate_reference_frames (test_sliceplane.Workflow.test_separate_reference_frames) ... ok
+test_shape_mismatch_and_repeated_uid_are_preserved (test_sliceplane.Workflow.test_shape_mismatch_and_repeated_uid_are_preserved) ... ok
+test_terminal_lists_the_actionable_review_reasons (test_sliceplane.Workflow.test_terminal_lists_the_actionable_review_reasons) ... ok
+test_tolerance_chain_is_ambiguous (test_sliceplane.Workflow.test_tolerance_chain_is_ambiguous) ... ok
+test_zero_spacing_is_allowed_only_for_corresponding_singleton (test_sliceplane.Workflow.test_zero_spacing_is_allowed_only_for_corresponding_singleton) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.358s
+
+OK
+
+Exit 0

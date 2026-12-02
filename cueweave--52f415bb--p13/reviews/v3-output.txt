@@ -1,0 +1,7 @@
+explain a R1 ('1/3', '1/3', '0', '1', '1/3', '0', '1/3', '1')
+explain b R1 ('107/320', '107/320', '0', '1', '1/3', '1/960', '4/3', '2')
+explain b R2 ('3/2', '2', '2', '2', '5/4', '3/4', '29/12', '19/6')
+request edit, earliest changed frame, samples, total changed 3222 4174 4084 21579
+level edit, half-open score window, measured range, count, first samples (9664, 11812) (9665, 11810) 2125 (-1750, -1809)
+duration edit, original frames, right extension, shared changed 25772 2147 128
+stale rejected, six files replayed

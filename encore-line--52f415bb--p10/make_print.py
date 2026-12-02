@@ -61,7 +61,7 @@ def page(heading,slug,num):
     txt(p,38,105,heading,28)
     line(p,38,795,557,795,DARK)
     txt(p,38,815,'邻声终曲   /   单人纸牌节目册',9,color=GRAY)
-    txt(p,495,815,f'{num:02}  /  05',9,'mono',GRAY)
+    txt(p,495,815,f'{num:02}  /  06',9,'mono',GRAY)
     return p
 
 def lines(p,x,y,items,size=12,leading=21):
@@ -105,7 +105,7 @@ def cover():
     lines(p,38,587,['最后留场者要与节目单一致。首演场还要求指定二人直接交手过一次，',
                      '当场勾选即可。目标全部达成就赢；否则清空标记，重排队列再来。'])
     label(p,38,663,'独立游戏与自由加演')
-    lines(p,38,688,['第 4 页给分层提示，第 5 页给一组完整解答。可分开存放以免剧透。',
+    lines(p,38,688,['第 4 页可复印作逐拍记录。第 5 页为提示，第 6 页为解答，可另放。',
                      '自拟节目时，洗牌随意演完一局，记下独奏者和其中一场直接合奏。',
                      '恢复原始队列，邀请自己再次达成这两项要求。'])
 
@@ -145,8 +145,39 @@ def bills():
             box(p,501,y+42,10,10)
     txt(p,38,783,'节目标明的搭档须亲自相遇。两人曾分别击败同一乐手，不算完成。',10,color=GRAY)
 
+def log_sheet():
+    p=page('逐拍排演记录','REPLAY SHEET',4)
+    txt(p,38,133,'每次演出用一张，和第 3 页节目单一起取用。五人填四拍，八人填七拍。',11)
+    for x,y,title,end in [(38,174,'场次',184),(211,174,'第几次尝试',345),(371,174,'日期',556),
+                          (38,215,'起始队列',314),(338,215,'指定独奏',426),(445,215,'搭档',556)]:
+        txt(p,x,y,title,12,color=DARK)
+        line(p,x+FONTS['zh'].text_length(title,fontsize=12)+8,y+3,end,y+3,GRAY)
+    txt(p,38,263,'按左至右抄下当拍的两位编号。留下者以后用其返场音色。',11)
+    txt(p,38,284,'只有节目单指定的两人直接同台时，才勾最右栏。',11)
+    edges=[38,77,150,213,303,472,557]
+    headers=['拍','所选邻对','留下者','返场音色','合拢后的队列','指定同台']
+    y_top=306
+    box(p,edges[0],y_top,519,35,PALE)
+    for x,title in zip(edges,headers):
+        txt(p,x+8,y_top+23,title,11,color=DARK)
+    for index in range(7):
+        top=341+index*43
+        line(p,38,top,557,top)
+        txt(p,49,top+26,str(index+1),15,'serif')
+        box(p,505,top+15,13,13,stroke=GRAY)
+    for x in edges:
+        line(p,x,y_top+35,x,642,GRAY,.55)
+    line(p,38,642,557,642,GRAY)
+    label(p,38,681,'谢幕核对')
+    txt(p,38,711,'实际独奏',12)
+    line(p,95,715,154,715,GRAY)
+    for x,title in [(183,'搭档已同台'),(300,'本场无指定搭档'),(447,'节目单达成')]:
+        box(p,x,700,12,12,stroke=GRAY)
+        txt(p,x+19,711,title,11)
+    txt(p,38,755,'复演：按起始队列摆牌，逐拍照“所选邻对”重走，再与记录的队列对照。',11)
+
 def hints(reports):
-    p=page('导演提词','HINTS',4)
+    p=page('导演提词','HINTS',5)
     txt(p,38,134,'先遮住右栏。需要第一拍时再揭左栏，仍卡住时看右栏。',11)
     txt(p,98,175,'提示一 · 一种可行的开场',13,color=DARK)
     txt(p,326,175,'提示二 · 承接左栏的第二拍',13,color=DARK)
@@ -160,7 +191,7 @@ def hints(reports):
     txt(p,38,771,'走了其他开场仍有机会。可重排再用提示，或让终端按当前进度给提示。',10,color=GRAY)
 
 def answers(reports):
-    p=page('谢幕记录','SOLUTIONS',5)
+    p=page('谢幕记录','SOLUTIONS',6)
     txt(p,38,134,'每组字母表示从左至右相邻的两人。依次回放，每拍都应只剩一位领奏。',11)
     for i,(bid,b) in enumerate(BILLS.items()):
         y=151+i*76
@@ -174,6 +205,6 @@ def answers(reports):
 
 if __name__=='__main__':
     reports={key:analyze(b) for key,b in BILLS.items()}
-    cover(); deck(); bills(); hints(reports); answers(reports)
+    cover(); deck(); bills(); log_sheet(); hints(reports); answers(reports)
     DOC.set_metadata({'title':'邻声终曲 · Encore Line','author':'Encore Line','subject':'单人纸牌 · 可打印节目册'})
     DOC.save(ROOT/'print'/'encore-line.pdf',garbage=4,deflate=True,no_new_id=True)

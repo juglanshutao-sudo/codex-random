@@ -1,0 +1,286 @@
+{
+  "sample_rate": 16000,
+  "left": {
+    "title": "末班车的三次呼吸",
+    "bpm": 120,
+    "frames": 128000,
+    "gain": 0.47,
+    "wav_sha256": "e1e64d420650d3ac2bd6fd321ee46e067b3b8bf47c0880ad23eefb01e9bdefc5"
+  },
+  "right": {
+    "title": "末班车的三次呼吸",
+    "bpm": 120,
+    "frames": 128000,
+    "gain": 0.47,
+    "wav_sha256": "c41bd344c50b63b0f5bd9afc9628e1bb07ff6c573adae4d3ac13b59ccaccb7ea"
+  },
+  "common_prefix_frames": 20001,
+  "shared_changed_frames": 107951,
+  "left_only_frames": 0,
+  "right_only_frames": 0,
+  "first_pcm_change": {
+    "frame": 20001,
+    "seconds": "20001/16000",
+    "left_sample": 92,
+    "right_sample": 53,
+    "left_notes": [
+      {
+        "at": "5/2",
+        "end": "15/4",
+        "section": "platform",
+        "role": "body",
+        "cycle": "0",
+        "note": "5",
+        "request": "0",
+        "pitch": "76",
+        "voice": "reed",
+        "level": "47"
+      },
+      {
+        "at": "5/2",
+        "end": "3",
+        "section": "approach",
+        "role": "pickup",
+        "cycle": "0",
+        "note": "1",
+        "request": "1",
+        "pitch": "62",
+        "voice": "knock",
+        "level": "64"
+      }
+    ],
+    "right_notes": [
+      {
+        "at": "5/2",
+        "end": "15/4",
+        "section": "platform",
+        "role": "body",
+        "cycle": "0",
+        "note": "5",
+        "request": "0",
+        "pitch": "76",
+        "voice": "reed",
+        "level": "47"
+      }
+    ]
+  },
+  "windows": [
+    {
+      "start_frame": 0,
+      "stop_frame": 20000,
+      "left_marks": [
+        {
+          "beat": "0",
+          "kind": "enter",
+          "section": "platform",
+          "request": 0
+        }
+      ],
+      "right_marks": [
+        {
+          "beat": "0",
+          "kind": "enter",
+          "section": "platform",
+          "request": 0
+        }
+      ],
+      "shared_changed_frames": 0,
+      "first_changed": null,
+      "last_changed": null,
+      "peak_difference": 0,
+      "present": "both"
+    },
+    {
+      "start_frame": 20000,
+      "stop_frame": 32000,
+      "left_marks": [
+        {
+          "beat": "5/2",
+          "kind": "lock",
+          "section": "approach",
+          "request": 1
+        }
+      ],
+      "right_marks": [],
+      "shared_changed_frames": 11987,
+      "first_changed": 20001,
+      "last_changed": 31998,
+      "peak_difference": 13080,
+      "present": "both"
+    },
+    {
+      "start_frame": 32000,
+      "stop_frame": 52000,
+      "left_marks": [
+        {
+          "beat": "4",
+          "kind": "enter",
+          "section": "approach",
+          "request": 1
+        }
+      ],
+      "right_marks": [],
+      "shared_changed_frames": 19997,
+      "first_changed": 32001,
+      "last_changed": 51999,
+      "peak_difference": 24891,
+      "present": "both"
+    },
+    {
+      "start_frame": 52000,
+      "stop_frame": 64000,
+      "left_marks": [],
+      "right_marks": [
+        {
+          "beat": "13/2",
+          "kind": "lock",
+          "section": "approach",
+          "request": 1
+        }
+      ],
+      "shared_changed_frames": 11978,
+      "first_changed": 52000,
+      "last_changed": 63998,
+      "peak_difference": 29429,
+      "present": "both"
+    },
+    {
+      "start_frame": 64000,
+      "stop_frame": 68000,
+      "left_marks": [],
+      "right_marks": [
+        {
+          "beat": "8",
+          "kind": "enter",
+          "section": "approach",
+          "request": 1
+        }
+      ],
+      "shared_changed_frames": 3999,
+      "first_changed": 64001,
+      "last_changed": 67999,
+      "peak_difference": 22644,
+      "present": "both"
+    },
+    {
+      "start_frame": 68000,
+      "stop_frame": 72000,
+      "left_marks": [],
+      "right_marks": [
+        {
+          "beat": "17/2",
+          "kind": "lock",
+          "section": "depart",
+          "request": 2
+        }
+      ],
+      "shared_changed_frames": 3999,
+      "first_changed": 68000,
+      "last_changed": 71998,
+      "peak_difference": 27991,
+      "present": "both"
+    },
+    {
+      "start_frame": 72000,
+      "stop_frame": 76000,
+      "left_marks": [],
+      "right_marks": [
+        {
+          "beat": "9",
+          "kind": "enter",
+          "section": "depart",
+          "request": 2
+        }
+      ],
+      "shared_changed_frames": 3999,
+      "first_changed": 72001,
+      "last_changed": 75999,
+      "peak_difference": 30272,
+      "present": "both"
+    },
+    {
+      "start_frame": 76000,
+      "stop_frame": 80000,
+      "left_marks": [
+        {
+          "beat": "19/2",
+          "kind": "lock",
+          "section": "depart",
+          "request": 2
+        }
+      ],
+      "right_marks": [],
+      "shared_changed_frames": 4000,
+      "first_changed": 76000,
+      "last_changed": 79999,
+      "peak_difference": 33592,
+      "present": "both"
+    },
+    {
+      "start_frame": 80000,
+      "stop_frame": 104000,
+      "left_marks": [
+        {
+          "beat": "10",
+          "kind": "enter",
+          "section": "depart",
+          "request": 2
+        }
+      ],
+      "right_marks": [],
+      "shared_changed_frames": 23998,
+      "first_changed": 80000,
+      "last_changed": 103999,
+      "peak_difference": 30389,
+      "present": "both"
+    },
+    {
+      "start_frame": 104000,
+      "stop_frame": 112000,
+      "left_marks": [],
+      "right_marks": [
+        {
+          "beat": "13",
+          "kind": "lock",
+          "section": "platform",
+          "request": 3
+        },
+        {
+          "beat": "13",
+          "kind": "enter",
+          "section": "platform",
+          "request": 3
+        }
+      ],
+      "shared_changed_frames": 7999,
+      "first_changed": 104000,
+      "last_changed": 111999,
+      "peak_difference": 25973,
+      "present": "both"
+    },
+    {
+      "start_frame": 112000,
+      "stop_frame": 128000,
+      "left_marks": [
+        {
+          "beat": "14",
+          "kind": "lock",
+          "section": "platform",
+          "request": 3
+        },
+        {
+          "beat": "14",
+          "kind": "enter",
+          "section": "platform",
+          "request": 3
+        }
+      ],
+      "right_marks": [],
+      "shared_changed_frames": 15995,
+      "first_changed": 112000,
+      "last_changed": 127998,
+      "peak_difference": 30125,
+      "present": "both"
+    }
+  ]
+}

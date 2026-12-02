@@ -1,0 +1,23 @@
+Git archive 2f473cad17ac9a9f575e5c59f9b402b9795aba4d cf-seams--52f415bb--p07
+$ .venv/bin/python -B -m unittest -v test_budget test_seams
+test_point_only_has_no_inferred_duration (test_budget.Budget.test_point_only_has_no_inferred_duration) ... ok
+test_union_and_excess_differ_for_triple_overlap (test_budget.Budget.test_union_and_excess_differ_for_triple_overlap) ... ok
+test_bad_bounds_and_good_file_partial_result (test_seams.SeamTests.test_bad_bounds_and_good_file_partial_result) ... ok
+test_custom_calendar_and_climatology_require_interpretation (test_seams.SeamTests.test_custom_calendar_and_climatology_require_interpretation) ... ok
+test_explicit_time_name_and_microsecond_precision (test_seams.SeamTests.test_explicit_time_name_and_microsecond_precision) ... ok
+test_incompatible_calendars_and_mixed_bounds (test_seams.SeamTests.test_incompatible_calendars_and_mixed_bounds) ... ok
+test_input_cannot_be_overwritten_by_report (test_seams.SeamTests.test_input_cannot_be_overwritten_by_report) ... ok
+test_irregular_points_and_expected_step (test_seams.SeamTests.test_irregular_points_and_expected_step) ... ok
+test_monotonicity_and_missing_values (test_seams.SeamTests.test_monotonicity_and_missing_values) ... ok
+test_nested_three_sources_gap_and_duplicates (test_seams.SeamTests.test_nested_three_sources_gap_and_duplicates) ... ok
+test_noleap_crosses_february_as_alias (test_seams.SeamTests.test_noleap_crosses_february_as_alias) ... ok
+test_non_gregorian_and_reversed (test_seams.SeamTests.test_non_gregorian_and_reversed) ... ok
+test_normalized_order_and_shared_edges (test_seams.SeamTests.test_normalized_order_and_shared_edges) ... ok
+test_timezone_spelling_and_offset_range (test_seams.SeamTests.test_timezone_spelling_and_offset_range) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.476s
+
+OK
+
+Exit 0

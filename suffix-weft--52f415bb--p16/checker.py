@@ -9,6 +9,25 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def proof_edges(table, states):
+    """Yield (origin, target, source identifiers, added encoded length)."""
+    for (left, x), (right, y) in combinations(table.items(), 2):
+        common = min(len(x), len(y))
+        if x[:common] == y[:common]:
+            yield None, x[common:] or y[common:], (left, right), max(len(x), len(y))
+    for state in sorted(states):
+        for name, word in table.items():
+            matched = min(len(word), len(state))
+            if word[:matched] == state[:matched]:
+                yield state, state[matched:] or word[matched:], (name,), max(0, len(word) - len(state))
+
+
+def edge_name(start, end, names, table):
+    origin = "起点" if start is None else repr(start)
+    symbols = "、".join(f"{name!r}={table[name]!r}" for name in names)
+    return f"边 {origin} → {end!r}，源符号 {symbols}"
+
+
 def verify(table, proof):
     require(isinstance(proof, dict), "证书必须是对象")
     require(proof.get("format") == SCHEMA, "证书版本不匹配")
@@ -25,8 +44,10 @@ def verify(table, proof):
         require(len(states) == len(values) and "" not in states, "余串重复或含空串")
         require("" not in words, "空码字导致歧义")
 
-        def transition(start, end, cost):
-            require(end in states, f"闭包遗漏转移到 {end!r}")
+        def transition(start, end, names, cost):
+            if end not in states:
+                edge = edge_name(start, end, names, table)
+                raise ValueError(f"{edge}。证书主张目标在闭包外；闭包要求此边的目标在集合内且非空。")
 
     elif verdict == "ambiguous":
         require(set(proof) == keys | {"stream", "parses", "lower_than_witness"},
@@ -49,25 +70,20 @@ def verify(table, proof):
         require(length == 0 or "" not in words, "空码字已有更短见证")
         states = set(labels)
 
-        def transition(start, end, cost):
+        def transition(start, end, names, cost):
             start_value = 0 if start is None else labels[start]
-            require(labels.get(end, length) <= start_value + cost,
-                    f"最短长度下界在 {start!r} → {end!r} 处失效")
+            claimed = labels.get(end, length)
+            bound = start_value + cost
+            if claimed > bound:
+                edge = edge_name(start, end, names, table)
+                raise ValueError(f"{edge}。主张目标势 {claimed}，允许上界 {bound}"
+                                 f"（来源势 {start_value} + 新增长度 {cost}）。")
     else:
         raise ValueError("未知结论")
 
     for state in states:
         require(any(len(w) > len(state) and w.endswith(state) for w in words),
                 "含有并非真后缀的状态")
-    # Independently recreate seeds and all outgoing edges that constrain the proof.
-    for x, y in combinations(words, 2):
-        common = min(len(x), len(y))
-        if x[:common] == y[:common]:
-            transition(None, x[common:] or y[common:], max(len(x), len(y)))
-    for state in sorted(states):
-        for word in words:
-            matched = min(len(word), len(state))
-            if word[:matched] == state[:matched]:
-                following = state[matched:] or word[matched:]
-                transition(state, following, max(0, len(word) - len(state)))
+    for start, end, names, cost in proof_edges(table, states):
+        transition(start, end, names, cost)
     return verdict

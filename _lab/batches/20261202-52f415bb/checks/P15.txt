@@ -1,0 +1,151 @@
+Git archive b177fe688a8777e3bfed97ac3277917b3dfc8c3f markseat--52f415bb--p15
+$ python -B -m unittest -v test_markseat
+test_calibrated_demo_roundtrip (test_markseat.MarkTests.test_calibrated_demo_roundtrip) ... ok
+test_calibration_thresholds_and_empty_bin (test_markseat.MarkTests.test_calibration_thresholds_and_empty_bin) ... ok
+test_composite_and_unknown (test_markseat.MarkTests.test_composite_and_unknown) ... ok
+test_cross_font_model_rejected (test_markseat.MarkTests.test_cross_font_model_rejected) ... ok
+test_export_reopens_matches_frozen_font_and_skips_j (test_markseat.MarkTests.test_export_reopens_matches_frozen_font_and_skips_j) ... ok
+test_fea_rejects_bad_coordinates (test_markseat.MarkTests.test_fea_rejects_bad_coordinates) ... ok
+test_latin_and_private_use_alias_workflow (test_markseat.MarkTests.test_latin_and_private_use_alias_workflow) ... ok
+test_real_source_anchor (test_markseat.MarkTests.test_real_source_anchor) ... ok
+test_shape_closure (test_markseat.MarkTests.test_shape_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.726s
+
+OK
+
+Exit 0
+$ python -B alias_check.py
+{
+  "labeled_q_rows": 1,
+  "proposal_codepoint": "U+0071",
+  "proof_mappings": {
+    "U+0071": "q",
+    "U+E123": "q"
+  },
+  "verified": {
+    "codepoint": "U+0071",
+    "reopened": [
+      323,
+      537
+    ],
+    "placed": [
+      323,
+      537
+    ],
+    "shaped": [
+      {
+        "gid": 1,
+        "advance": 615,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "gid": 3,
+        "advance": 0,
+        "dx": -20,
+        "dy": 1
+      }
+    ]
+  },
+  "proof_sha256": "89fbbd041ca1abfd2b61fd2449979b53cfb0bcb1f840bfce7da9e5b922223624"
+}
+
+Exit 0
+$ python -B review_demo.py isolated-output
+{
+  "fit_groups": 179,
+  "calibration_groups": 56,
+  "test_groups": 64,
+  "overlapping_groups": 0,
+  "queue": [
+    "J",
+    "q",
+    "F"
+  ],
+  "flagged_rejection": "this glyph requires an explicit model, geometry or corrected coordinate: J",
+  "donor_J": [
+    137,
+    714
+  ],
+  "verified": {
+    "q": {
+      "codepoint": "U+0071",
+      "reopened": [
+        292,
+        546
+      ],
+      "placed": [
+        292,
+        546
+      ],
+      "shaped": [
+        {
+          "gid": 3,
+          "advance": 615,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": -51,
+          "dy": 10
+        }
+      ]
+    },
+    "F": {
+      "codepoint": "U+0046",
+      "reopened": [
+        296,
+        714
+      ],
+      "placed": [
+        296,
+        714
+      ],
+      "shaped": [
+        {
+          "gid": 1,
+          "advance": 519,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": 49,
+          "dy": 178
+        }
+      ]
+    },
+    "J": {
+      "codepoint": "U+004A",
+      "reopened": [
+        137,
+        714
+      ],
+      "placed": [
+        137,
+        714
+      ],
+      "shaped": [
+        {
+          "gid": 2,
+          "advance": 273,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 5,
+          "advance": 0,
+          "dx": 136,
+          "dy": 178
+        }
+      ]
+    }
+  }
+}
+
+Exit 0
