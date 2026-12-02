@@ -1,0 +1,16 @@
+{
+  "id": "pairflip-ledger--4870ed28--p02",
+  "title": "配对投签簿 · Pairflip Ledger",
+  "category": "F",
+  "owner": "/root/p02",
+  "batch": "20261202-4870ed28",
+  "runtime": "Python >= 3.9, standard library",
+  "entry": "run.py",
+  "demo": "python3 -B run.py inspect examples/observation.json",
+  "commands": {
+    "inspect": "python3 -B run.py inspect examples/observation.json --alpha 1/20",
+    "study": "python3 -B run.py study /tmp/pairflip-results",
+    "test": "python3 -B -m unittest discover -s tests -v"
+  },
+  "evidence": ["evidence/demo.json", "evidence/distribution.csv", "evidence/risk.csv", "evidence/v0.json"]
+}

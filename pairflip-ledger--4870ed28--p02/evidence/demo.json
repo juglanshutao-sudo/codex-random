@@ -1,0 +1,25 @@
+{
+  "pairs": 7,
+  "score": 5,
+  "mean_difference": "5/7",
+  "alpha": "1/20",
+  "true_assignment": "one fair flip per pair",
+  "tests": {
+    "paired": {
+      "extreme_assignments": 16,
+      "reference_assignments": 128,
+      "p": "1/8",
+      "reject": false
+    },
+    "balanced": {
+      "extreme_assignments": 100,
+      "reference_assignments": 3432,
+      "p": "25/858",
+      "reject": true
+    }
+  },
+  "sharp_null_rejection_rates": {
+    "paired_risk": "1/64",
+    "balanced_risk": "1/8"
+  }
+}
