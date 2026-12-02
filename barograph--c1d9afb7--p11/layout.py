@@ -5,6 +5,7 @@ from math import inf, sqrt
 
 @dataclass(frozen=True)
 class Profile:
+    inset: float
     onsets: tuple
     gaps: tuple
     springs: tuple
@@ -15,7 +16,7 @@ class Profile:
 LEFT_INSET = 5.0
 
 
-def profile(lanes, duration):
+def profile(lanes, duration, inset=LEFT_INSET, card_minimum=0):
     # Merge simultaneous events before computing distances for the whole stack.
     dotted = {}
     for lane in lanes:
@@ -28,8 +29,9 @@ def profile(lanes, duration):
         preferred = max(clearance + 1.2, 11 * sqrt((stop - start) / 8))
         gaps.append(clearance)
         springs.append(preferred - clearance)
-    minimum = LEFT_INSET + sum(gaps)
-    return Profile(onsets, tuple(gaps), tuple(springs), minimum, minimum + sum(springs))
+    gaps[-1] += max(0, card_minimum - inset - sum(gaps))
+    minimum = inset + sum(gaps)
+    return Profile(inset, onsets, tuple(gaps), tuple(springs), minimum, minimum + sum(springs))
 
 
 def line_cost(ideal, width, count, last, first):
@@ -78,7 +80,7 @@ def widths_for_line(profiles, available, last):
 
 def place_measure(measure, width):
     stretch = (width - measure.minimum) / sum(measure.springs)
-    xs, x = {}, LEFT_INSET
+    xs, x = {}, measure.inset
     for tick, gap, spring in zip(measure.onsets, measure.gaps, measure.springs):
         xs[tick] = x
         x += gap + stretch*spring
