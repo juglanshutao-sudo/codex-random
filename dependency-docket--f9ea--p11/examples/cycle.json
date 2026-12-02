@@ -1,0 +1,30 @@
+{
+  "calendar": [
+    {
+      "name": "F",
+      "credits": 12
+    }
+  ],
+  "courses": [
+    {
+      "id": "A",
+      "credits": 1,
+      "offered": [
+        "F"
+      ],
+      "requires": [
+        "B"
+      ]
+    },
+    {
+      "id": "B",
+      "credits": 1,
+      "offered": [
+        "F"
+      ],
+      "requires": [
+        "A"
+      ]
+    }
+  ]
+}
