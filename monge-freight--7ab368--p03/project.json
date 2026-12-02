@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P03",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "四格运费实验场",
+  "category": "F",
+  "core_mechanism": "四格交换证据、整数运输精确枚举及构造见证区分固定边际和全体边际",
+  "purpose": "运筹研究者检验局部费用条件对贪心运输的预测力",
+  "main_user_action": "改变边际供需并重放西北角计划与最优运输",
+  "inputs_outputs": "费用矩阵与边际→运输表、代价差和证据",
+  "nearest_difference": "Mass Ruler 比较直方图候选排名；不检查局部费用违反与固定边际失优",
+  "owner": "/root/p03",
+  "status": "V1 已完成，等待独立审查",
+  "version": "V1",
+  "entry": "freight.py",
+  "demo": "examples/tariff.json",
+  "evidence": "evidence/summary.json",
+  "verify": "python3 -B verify.py"
+}

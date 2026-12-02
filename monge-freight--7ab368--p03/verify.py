@@ -1,0 +1,84 @@
+"""Check certificates with elementary arithmetic; replay registered evidence."""
+import csv
+from itertools import product
+import json
+from math import comb
+from pathlib import Path
+from random import Random
+import subprocess
+import sys
+import tempfile
+
+from freight import analyze, parse_case
+
+ROOT = Path(__file__).resolve().parent
+
+
+def cli(*args, code=0):
+    p = subprocess.run([sys.executable, "-B", *map(str, args)], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert p.returncode == code, (p.args, p.stderr)
+    return p
+
+
+def check_certificate(result):
+    case = result["input"]
+    a, b, costs = case["supply"], case["demand"], case["costs"]
+    for key in ("optimum", "northwest"):
+        t = result[key]["table"]
+        assert list(map(sum, t)) == list(a)
+        assert list(map(sum, zip(*t))) == list(b)
+        assert all(type(x) is int and x >= 0 for row in t for x in row)
+        assert sum(t[i][j]*c for i, row in enumerate(costs) for j, c in enumerate(row)) == result[key]["cost"]
+    u, v = result["dual"]["row"], result["dual"]["col"]
+    assert all(u[i]+v[j] <= c for i, row in enumerate(costs) for j, c in enumerate(row))
+    assert sum(x*y for x, y in zip(a, u)) + sum(x*y for x, y in zip(b, v)) == result["optimum"]["cost"] == result["dual"]["value"]
+
+
+def verify():
+    data = json.loads((ROOT / "examples/tariff.json").read_text())
+    for new, gap in (([1, 2, 4], 0), ([2, 2, 3], 2), ([3, 2, 2], 4)):
+        result = json.loads(cli("freight.py", "examples/tariff.json", "--supply", *new).stdout)
+        assert result["gap"] == gap
+        check_certificate(result)
+    for example in ("tariff", "cycle"):
+        output = cli("freight.py", f"examples/{example}.json").stdout
+        assert output == (ROOT / f"evidence/{example}.json").read_text()
+    cycle = json.loads((ROOT / "evidence/cycle.json").read_text())
+    assert cycle["gap"] == 3 and cycle["improving_rectangles"] == []
+    assert "供需总量" in cli("freight.py", "examples/unbalanced.json", code=2).stderr
+    for bad in ({"demand": []}, {"supply": [True, 2, 4]}, {"supply": [-1, 4, 4]},
+                {"costs": [[0], [0], [0]]}, {"demand": [1, 2, 4.0]}, {"unexpected": 1},
+                {"supply": [13], "demand": [13], "costs": [[0]]}):
+        try:
+            parse_case(data | bad)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+    rng = Random(307)
+    for _ in range(100):
+        m, n = rng.randint(1, 4), rng.randint(1, 4)
+        a, b = [0]*m, [0]*n
+        for _ in range(rng.randint(0, 12)):
+            a[rng.randrange(m)] += 1
+            b[rng.randrange(n)] += 1
+        costs = [[rng.randint(-9, 9) for _ in b] for _ in a]
+        result = analyze(*parse_case({"supply": a, "demand": b, "costs": costs}))
+        check_certificate(result)
+    with tempfile.TemporaryDirectory() as out:
+        cli("experiment.py", out)
+        for name in ("summary.json", "sweep.csv"):
+            assert (Path(out)/name).read_bytes() == (ROOT/"evidence"/name).read_bytes(), name
+    with (ROOT/"evidence/sweep.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 7*63*2
+    for r in rows:
+        n = int(r["mass"])
+        expected = comb(n+2, 2)**2 if r["stratum"] == "all" else comb(n-1, 2)**2
+        assert int(r["cases"]) == expected
+    assert cli("evidence/v0_probe.py").stdout == (ROOT/"evidence/v0.json").read_text()
+    print("PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual certificates, full sweep (309141 cases; 882 strata)")
+
+
+if __name__ == "__main__":
+    verify()
