@@ -35,5 +35,10 @@ cmp triangle-sweep.csv evidence/v1/sweep.csv
 python lattice.py examples/three_joint.json > triangle-report.json
 cmp triangle-report.json evidence/v1/three-joint.json
 sha256sum -c evidence/v3/preregistered.sha256
-sha256sum -c evidence/v3/SHA256SUMS
+sha256sum -c evidence/v3/SHA256SUMS  # 在 V3 初版提交 870383fa 中核对该阶段的源码
 ```
+
+
+## V3 后终审修正 · 精确几何秩
+
+批次终审在非零高 10⁻¹⁷ m 的两根斜杆上发现了假机构。P16 对初版重复运行零高和非零高输入后，增加精确秩分流。新增 6 项回归在修正前失败，修正后 19 项测试全部通过。默认模型的三个正常 CLI 报告、原 99 工况与 27 工况实验表分别逐字节复现。与当前源码相符的摘要在 `evidence/post-v3/SHA256SUMS`。[原理、限制与反例](rank-boundary.md) · [回放摘要](../evidence/post-v3/replay.json)

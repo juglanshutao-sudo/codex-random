@@ -4,6 +4,9 @@ import json
 import math
 import sys
 from pathlib import Path
+from decimal import Decimal
+
+from exact_geometry import ExactBudget, nullspace
 
 import numpy as np
 
@@ -38,7 +41,7 @@ def pair(value, where):
 
 
 def number(value, where):
-    if type(value) not in (float, int) or not math.isfinite(value):
+    if type(value) not in (float, int, Decimal) or not math.isfinite(value):
         raise ModelError(f"{where}: expected a finite number")
     return float(value)
 
@@ -77,6 +80,9 @@ def build(data):
         delta = coords[j] - coords[i]
         length = np.hypot(*delta)
         if length == 0:
+            if nodes[ends[0]] != nodes[ends[1]]:
+                raise ModelError(f"{name}: distinct input coordinates collapse at working precision",
+                                 "coordinate_resolution")
             raise ModelError(f"{name}: zero member length")
         area = number(member["A"], name)*area_unit
         modulus = number(member["E"], name)*stress_unit
@@ -137,34 +143,51 @@ def check_components(data, compatibility, fixed, labels):
     members = list(data["members"])
     index = {name:i for i,name in enumerate(nodes)}
     reports = []
-    total_rank = 0
     last_mode = None
     for group, rows in connected_parts(nodes, data["members"]):
         indices = sorted(index[n] for n in group)
         dofs = [2*i+j for i in indices for j in (0,1)]
         free = [i for i in dofs if not fixed[i]]
         block = compatibility[np.ix_(rows,free)]
+        member_names = [members[i] for i in rows]
+        # Only an exact coordinate check may promote a numerically small singular
+        # value to an actual zero-energy motion. Scaling each row by L is rank-preserving.
+        singular = np.linalg.svd(block, compute_uv=False)
+        threshold = singular.max(initial=0)*max(block.shape)*np.finfo(float).eps
+        numerical_rank = int(np.count_nonzero(singular>threshold))
+        rank, method = numerical_rank, "numerical_full_rank"
         modes = []
-        rank = 0
-        if free:
-            # The full right basis of a wide (or empty-row) block includes rigid motions.
-            _, singular, vectors = np.linalg.svd(block, full_matrices=len(free)>len(rows))
-            threshold = singular.max(initial=0)*max(block.shape)*np.finfo(float).eps
-            rank = int(np.count_nonzero(singular>threshold))
-            for vector in vectors[rank:]:
-                vector = vector/max(abs(vector))
-                displacement = {labels[i]:float(x) for i,x in zip(free,vector) if x != 0}
-                modes.append({"displacement":displacement, "max_abs_extension":
-                              float(np.max(np.abs(block @ vector), initial=0.))})
-                last_mode = displacement
-        total_rank += rank
-        reports.append({"nodes":[nodes[i] for i in indices], "members":[members[i] for i in rows],
+        if numerical_rank < len(free):
+            try:
+                rank, basis = nullspace(data["nodes"], member_names, data["members"],
+                                        [labels[i] for i in free])
+            except ExactBudget:
+                rank, method = None, "exact_budget_exceeded"
+            else:
+                method = "exact_rational"
+                for rational_vector in basis:
+                    vector = np.array(rational_vector, dtype=float)
+                    displacement = {labels[i]:float(x) for i,x in zip(free,vector) if x != 0}
+                    # Supply exact coefficients too, including values beyond display precision.
+                    exact = {labels[i]:str(x) for i,x in zip(free,rational_vector) if x}
+                    modes.append({"displacement":displacement,"rational_displacement":exact,
+                                  "max_abs_extension":float(np.max(abs(block @ vector),initial=0.))})
+                    last_mode = displacement
+        reports.append({"nodes":[nodes[i] for i in indices], "members":member_names,
                         "fixed_dofs":[labels[i] for i in dofs if fixed[i]], "free_dofs":len(free),
-                        "rank":rank, "nullity":len(free)-rank, "modes":modes})
+                        "numerical_rank":numerical_rank, "rank_method":method,
+                        "rank":rank, "nullity":None if rank is None else len(free)-rank, "modes":modes})
+    if any(part["rank"] is None for part in reports):
+        raise ModelError("numerical rank loss; exact rank unresolved within diagnostic budget",
+                         "unresolved_rank", components=reports)
+    total_rank = sum(part["rank"] for part in reports)
     if last_mode is not None:
         raise ModelError("free displacement can leave all member lengths unchanged to first order",
                          "mechanism", rank=total_rank, nullity=int(np.count_nonzero(~fixed))-total_rank,
                          mode=last_mode, components=reports)
+    if any(part["rank"] > part["numerical_rank"] for part in reports):
+        raise ModelError("exact coordinate rank exceeds the resolved numerical rank; displacement unavailable",
+                         "ill_conditioned", rank=total_rank, nullity=0, components=reports)
 
 
 def reduced_stiffness(compatibility, weights):
@@ -175,7 +198,7 @@ def reduced_stiffness(compatibility, weights):
     eig = np.linalg.eigvalsh(stiffness)
     ratio = eig[0]/eig[-1]
     if ratio <= columns*np.finfo(float).eps:
-        raise ModelError("stiffness numerically singular despite full geometric rank",
+        raise ModelError("stiffness numerically singular at working precision",
                          "ill_conditioned", min_max_eigen_ratio=float(ratio))
     return stiffness, float(1/ratio)
 
@@ -241,7 +264,7 @@ def main():
     args = parser.parse_args()
     try:
         raw = sys.stdin.read() if args.model == "-" else Path(args.model).read_text(encoding="utf-8")
-        data = json.loads(raw, object_pairs_hook=unique)
+        data = json.loads(raw, object_pairs_hook=unique, parse_float=Decimal)
         with np.errstate(over="raise", invalid="raise", divide="raise"):
             result = solve(data, args.case, args.work)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
