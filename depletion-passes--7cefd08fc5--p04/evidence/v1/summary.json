@@ -1,0 +1,165 @@
+{
+  "declining": {
+    "counts": [
+      12,
+      5,
+      3
+    ],
+    "cap": 100,
+    "best": {
+      "n": 21,
+      "p": 0.5882352941176471,
+      "logLikelihood": -4.221136560451127,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        20,
+        35
+      ]
+    ],
+    "status": "interior"
+  },
+  "reversed": {
+    "counts": [
+      3,
+      5,
+      12
+    ],
+    "cap": 100,
+    "best": {
+      "n": 100,
+      "p": 0.06920415224913495,
+      "logLikelihood": -9.20552071832055,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        34,
+        100
+      ]
+    ],
+    "status": "peak-at-cap"
+  },
+  "field_reference": {
+    "counts": [
+      77,
+      50,
+      37
+    ],
+    "cap": 800,
+    "best": {
+      "n": 238,
+      "p": 0.3215686274509804,
+      "logLikelihood": -8.193949914137448,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        195,
+        370
+      ]
+    ],
+    "status": "interior"
+  },
+  "first_pass_only": {
+    "counts": [
+      7,
+      0,
+      0
+    ],
+    "cap": 40,
+    "best": {
+      "n": 7,
+      "p": 1,
+      "logLikelihood": 0,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        7,
+        7
+      ]
+    ],
+    "status": "interior"
+  },
+  "no_catch": {
+    "counts": [
+      0,
+      0,
+      0
+    ],
+    "cap": 25,
+    "best": null,
+    "ranges": [
+      [
+        0,
+        25
+      ]
+    ],
+    "status": "unidentified"
+  },
+  "rising25": {
+    "counts": [
+      2,
+      5,
+      8
+    ],
+    "cap": 25,
+    "best": {
+      "n": 25,
+      "p": 0.22727272727272727,
+      "logLikelihood": -8.559401864452552,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        18,
+        25
+      ]
+    ],
+    "status": "peak-at-cap"
+  },
+  "rising100": {
+    "counts": [
+      2,
+      5,
+      8
+    ],
+    "cap": 100,
+    "best": {
+      "n": 100,
+      "p": 0.05154639175257732,
+      "logLikelihood": -7.19814641372213,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        22,
+        100
+      ]
+    ],
+    "status": "peak-at-cap"
+  },
+  "rising800": {
+    "counts": [
+      2,
+      5,
+      8
+    ],
+    "cap": 800,
+    "best": {
+      "n": 800,
+      "p": 0.006273525721455458,
+      "logLikelihood": -6.972217486255584,
+      "deviance": 0
+    },
+    "ranges": [
+      [
+        23,
+        800
+      ]
+    ],
+    "status": "peak-at-cap"
+  }
+}
