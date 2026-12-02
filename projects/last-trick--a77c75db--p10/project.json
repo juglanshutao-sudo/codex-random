@@ -13,12 +13,46 @@
   "schema_version": "1.0",
   "name": "最后三墩",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "已登记",
-  "version": null,
+  "status": "已完成",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [],
-  "source_commit": null
+  "references": [
+    "https://www.acbl.org/learn/",
+    "https://raw.githubusercontent.com/dds-bridge/dds/develop/README.md",
+    "https://www.bridgebase.com/tools/hvdoc.html"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/visual",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "先看截图的独立视觉观察",
+      "reviewer": "/root/visual",
+      "report": "reviews/visual.md",
+      "commits": [
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/oracle.txt",
+    "evidence/browser.txt",
+    "evidence/replays.txt",
+    "evidence/review.png"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "verified_tree": "1d96a6e9497f0768768f6c9e34f601520e319b51",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8080 --bind 127.0.0.1  # 在浏览器打开 http://127.0.0.1:8080/",
+  "verified_result": "六道四家明牌桥牌残局，可定位首次失墩并从此前缀重打。独立穷举核对 540 个牌局状态、693 个合法着分值；有将及无将各完成成、败两条路线。",
+  "limitations": "三墩教学残局，完整十三墩、叫牌、复式计分及隐藏信息博弈不在规则内。小屏东西方守家牌偏小。"
 }

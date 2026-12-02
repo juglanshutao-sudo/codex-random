@@ -1,0 +1,62 @@
+[
+  {
+    "case": "inactive quote, linked row",
+    "edit": {
+      "C1": 5
+    },
+    "incremental": 1,
+    "full_roots": 1202,
+    "edges_added": 0,
+    "edges_removed": 0
+  },
+  {
+    "case": "active quote, linked row",
+    "edit": {
+      "B1": 5
+    },
+    "incremental": 3,
+    "full_roots": 1202,
+    "edges_added": 0,
+    "edges_removed": 0
+  },
+  {
+    "case": "switch every row",
+    "edit": {
+      "A1": 1
+    },
+    "incremental": 402,
+    "full_roots": 1202,
+    "edges_added": 400,
+    "edges_removed": 400
+  },
+  {
+    "case": "inactive quote after switch",
+    "edit": {
+      "B1": 7
+    },
+    "incremental": 1,
+    "full_roots": 1202,
+    "edges_added": 0,
+    "edges_removed": 0
+  },
+  {
+    "case": "active quote, unlinked row",
+    "edit": {
+      "C3": 9
+    },
+    "incremental": 2,
+    "full_roots": 1202,
+    "edges_added": 0,
+    "edges_removed": 0
+  },
+  {
+    "case": "repeat same edit",
+    "edit": {
+      "C3": 9
+    },
+    "incremental": 0,
+    "full_roots": 1202,
+    "edges_added": 0,
+    "edges_removed": 0
+  }
+]

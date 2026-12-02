@@ -1,0 +1,42 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "png_bytes": 2708070,
+    "png_dimensions": [
+      3000,
+      2100
+    ],
+    "default_canvas_sha256": "9ba4a717ed923267a5d46fd1d58761104bd83ebd1b2acad83e43d716cedf9b58",
+    "edited_canvas_sha256": "e457b78b608369fb54dbdd62c921f55c06e9212f76b4107fa2acdb59d9cb54a7",
+    "sample_changed": true,
+    "pause_and_resume": true,
+    "pen_up_at_13s": true,
+    "replay_endpoint_identical": true,
+    "scrub_home_end": true,
+    "refresh_and_file_reopen_identical": true,
+    "invalid_file_preserved_score": true,
+    "errors": []
+  },
+  "title_regression": {
+    "clipboard_paste_then_refresh_before_blur": true,
+    "canonical_download_reopen": true,
+    "legacy_local_and_file_migrated_without_parameter_loss": true,
+    "invalid_control_preserved_title": true
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "reduced_motion": true,
+    "touch_and_keyboard_preview_navigation": true,
+    "horizontal_overflow": false,
+    "touch_gate_and_single_plate": true,
+    "file_reopen_and_export": true
+  },
+  "chromium": "156.0.8078.79"
+}

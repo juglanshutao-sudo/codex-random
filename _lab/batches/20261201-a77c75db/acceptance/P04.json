@@ -1,0 +1,83 @@
+{
+  "slot": "P04",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/unseen-mass--a77c75db--p04",
+  "source_tree": "cc3703400e9d59fca2a53d68dfad605a019e68b0",
+  "utc": "2026-12-02T02:01:49+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "matplotlib": "3.10.8"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/unseen-mass--a77c75db--p04",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_binomial_holdout_and_gt_by_exact_enumeration (test_unseen_mass.ExactValidation.test_binomial_holdout_and_gt_by_exact_enumeration) ... ok\ntest_failed_hypothesis_reported (test_unseen_mass.ExactValidation.test_failed_hypothesis_reported) ... ok\ntest_independent_streams_and_fixed_target (test_unseen_mass.ExactValidation.test_independent_streams_and_fixed_target) ... ok\ntest_integer_sampler_boundary (test_unseen_mass.ExactValidation.test_integer_sampler_boundary) ... ok\ntest_oracle_with_duplicate_blocks_and_frozen_holdout (test_unseen_mass.ExactValidation.test_oracle_with_duplicate_blocks_and_frozen_holdout) ... ok\ntest_reject_partial_blocks (test_unseen_mass.ExactValidation.test_reject_partial_blocks) ... ok\ntest_uniform_closed_form (test_unseen_mass.ExactValidation.test_uniform_closed_form) ... ok\ntest_zero_mass_and_all_singletons (test_unseen_mass.ExactValidation.test_zero_mass_and_all_singletons) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.013s\n\nOK"
+    },
+    {
+      "command": "python unseen_mass.py run --out replay",
+      "exit_code": 0,
+      "output": "8192 trials, 64 condition-method rows; 40/40 preregistered checks passed"
+    },
+    {
+      "command": "python sensitivity.py --out replay/sensitivity.csv",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python unseen_mass.py sample > replay/example.txt",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python plot.py replay/conditions.csv replay/errors.png",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "for f in trials.csv conditions.csv decisions.csv sensitivity.csv errors.png example.txt; do cmp \"evidence/$f\" \"replay/$f\" || exit 1; done",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/conditions.csv": {
+      "bytes": 10619,
+      "sha256": "4e730f8cc9d9870ca7d58ca88093cc46625b6920837eb0b938c1f5459ecd84bf"
+    },
+    "replay/decisions.csv": {
+      "bytes": 3092,
+      "sha256": "43ff1c7c2799905f3b26b7186d5ac3b1d5be645a40283728b4ebfde9eb1d7a97"
+    },
+    "replay/errors.png": {
+      "bytes": 149640,
+      "sha256": "5f9e13f899a566bd0805d7921a58d3696e77f7d31d1611e08739b2afa8b7ec1c"
+    },
+    "replay/example.txt": {
+      "bytes": 284,
+      "sha256": "02faf93270adacc9e8e234dd6384da82864685992651fee5b332ed5a427278ce"
+    },
+    "replay/sensitivity.csv": {
+      "bytes": 3611,
+      "sha256": "c41ff0b4e0c3a6c3bf6512ccaf4f691e344126cbeacf0d49692d94c4929bc4e9"
+    },
+    "replay/trials.csv": {
+      "bytes": 416617,
+      "sha256": "12d05540e7e1b6ca27e1f0ef891340d900a0f3303aead23f48fc7fd096b87e00"
+    }
+  },
+  "passed": true
+}

@@ -13,15 +13,46 @@
   "schema_version": "1.0",
   "name": "字幕时码校样",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "待独立审查",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [
-    "verify_demo.py"
+  "demand_evidence": [
+    {
+      "url": "https://www.w3.org/WAI/media/av/captions/#skills-and-tools",
+      "use": "W3C WAI 示范字幕制作者从转录整理、给出发言者、逐条同步到定位的流程。保留样式和备注，可只审阅能从文件确定的时码错误。",
+      "checked": "2026-12-01 UTC"
+    }
   ],
-  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
-  "demo": "verify_demo.py"
+  "references": [
+    "https://www.w3.org/TR/webvtt1/#webvtt-cue-timings",
+    "https://github.com/w3c/webvtt.js#api",
+    "https://webvtt-py.readthedocs.io/en/latest/usage.html",
+    "https://www.ffmpeg.org/ffmpeg-formats.html#webvtt"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/media_tools_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "72152d20bef5a329585e90e912ba29567449b69d",
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/demo.txt",
+    "evidence/review.json",
+    "evidence/lane-review.txt",
+    "evidence/iterations.md"
+  ],
+  "source_commit": "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+  "demo": "examples/two-speakers.vtt",
+  "verified_tree": "4f2f03bf1469903a094ed731e70e63f57f6734c6",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "run": "python3 verify_demo.py",
+  "verified_result": "第 9、13 行修复后得到与正确原稿逐字节相同的 203 字节，二次计划为零项。正常双声叠置可按单轨交付要求单独提示。",
+  "limitations": "自动修复仅涉及确定的时间标点，不评估语义和声画同步。NOTE 后接模糊的坏时码需手工判断。"
 }

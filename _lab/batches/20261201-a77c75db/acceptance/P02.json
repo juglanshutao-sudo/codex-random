@@ -1,0 +1,75 @@
+{
+  "slot": "P02",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/heat-compass--a77c75db--p02",
+  "source_tree": "826bf1a55c26eff855fc63e6ff8f22530d7de732",
+  "utc": "2026-12-02T02:01:50+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/heat-compass--a77c75db--p02",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_ambiguous_cosine_superposition_is_rejected (test_heat.HeatTests.test_ambiguous_cosine_superposition_is_rejected) ... ok\ntest_each_method_preserves_random_mean (test_heat.HeatTests.test_each_method_preserves_random_mean) ... ok\ntest_independent_amplification_of_oblique_mode (test_heat.HeatTests.test_independent_amplification_of_oblique_mode) ... ok\ntest_mixed_field_detects_untuned_direction (test_heat.HeatTests.test_mixed_field_detects_untuned_direction) ... ok\ntest_nyquist_growth_at_and_beyond_boundary (test_heat.HeatTests.test_nyquist_growth_at_and_beyond_boundary) ... ok\ntest_one_stencil_step_wraps_both_axes (test_heat.HeatTests.test_one_stencil_step_wraps_both_axes) ... ok\ntest_ratio_and_rotations (test_heat.HeatTests.test_ratio_and_rotations) ... ok\ntest_zero_mode_ratio_and_aliased_mode_rejected (test_heat.HeatTests.test_zero_mode_ratio_and_aliased_mode_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.093s\n\nOK"
+    },
+    {
+      "command": "python heat_compass.py study --output replay",
+      "exit_code": 0,
+      "output": "108 convergence cases, 8 rotation cases, 1458 stability observations"
+    },
+    {
+      "command": "python verify.py replay",
+      "exit_code": 0,
+      "output": "PASS: 108 matched Fourier references, 8 rotation cases, 1458 signed stability records"
+    },
+    {
+      "command": "python v0_symbol.py > replay/v0_symbol.csv",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "for f in convergence.csv equal_radius.csv stability.csv v0_symbol.csv heat-compass.png; do cmp \"results/$f\" \"replay/$f\" || exit 1; done",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/convergence.csv": {
+      "bytes": 15310,
+      "sha256": "242dc8de1f4308613e073d1ebdbf9aa0fa3ca41044baae1c315dd480ccd2e8f3"
+    },
+    "replay/equal_radius.csv": {
+      "bytes": 1245,
+      "sha256": "da64ee4b9418c1e059b76d21d1570636f20ccb64c36012c4901615e28e5de34c"
+    },
+    "replay/heat-compass.png": {
+      "bytes": 146890,
+      "sha256": "536cdd9f18b6991647e90e76d0ed8fa9279dd644983adeef6b8fb29603093dd9"
+    },
+    "replay/stability.csv": {
+      "bytes": 146533,
+      "sha256": "0fd4b77dd925f0410bb3e3eb0d3c11e0ca2b3ebc49747f482680bacfbb5aae7f"
+    },
+    "replay/v0_symbol.csv": {
+      "bytes": 1419,
+      "sha256": "1f18a5d6621eda44ced0671a5d72c4b9fe3c286de7edb30cc72ba5f314a4c788"
+    }
+  },
+  "passed": true
+}

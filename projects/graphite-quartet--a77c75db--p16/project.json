@@ -13,12 +13,38 @@
   "schema_version": "1.0",
   "name": "铅笔四重奏",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "已登记",
-  "version": null,
+  "status": "已完成",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [],
-  "source_commit": null
+  "references": [
+    "https://kronland.fr/wp-content/uploads/2015/05/2014_JEP_Thoret_et_al.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4470513/",
+    "https://www.dramonline.org/albums/alvin-lucier-i-am-sitting-in-a-room/notes"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/sound_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "c3973ec50962205b376071b85d203577923f3ab5",
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d"
+      ]
+    }
+  ],
+  "evidence": [
+    "media/action-score.svg",
+    "media/master.json",
+    "evidence/controls.json",
+    "evidence/verification.txt"
+  ],
+  "source_commit": "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+  "verified_tree": "050dbcd3568670f4f625fcc48db4828b0a477e84",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "demo": "media/graphite-quartet.flac",
+  "run": "ffplay -nodisp -autoexit media/graphite-quartet.flac",
+  "verified_result": "沿 72 道原创笔迹合成 60 秒立体声四章作品，可循动作总谱定位各声部。发行母带冷渲染逐样本一致，12.27 秒全员离纸期间双声道全零。",
+  "limitations": "铅芯和纸纤维是创作模型。发行版完成解码、动态与频谱验证，本次没有人类听众辨认笔势的实验。"
 }

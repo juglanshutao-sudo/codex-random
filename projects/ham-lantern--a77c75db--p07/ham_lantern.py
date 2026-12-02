@@ -21,7 +21,7 @@ COMPONENT = (None, 2, 0, 1)
 MAX_FILE = 64 * 1024 * 1024
 MAX_PIXELS = 16_000_000
 MAX_CHUNKS = 65_536
-DYNAMIC = {b"SHAM", b"PCHG", b"CTBL", b"BEAM", b"PLTP", b"CLUT", b"DCOL", b"DEST"}
+DYNAMIC = {b"SHAM", b"PCHG", b"CTBL", b"BEAM", b"PLTP", b"CLUT", b"DCOL", b"DEST", b"DRNG", b"CCRT"}
 
 
 @dataclass(frozen=True)
@@ -61,6 +61,12 @@ class Image:
             pos = chunk.end + size % 2
             if pos > len(data):
                 raise FormatError(f"{tag!r} data or padding exceeds FORM at byte {chunk.start}")
+            if tag == b"CRNG":
+                if size != 8:
+                    raise FormatError(f"invalid CRNG length at byte {chunk.start - 8}")
+                flags = struct.unpack_from(">H", data, chunk.start + 4)[0]
+                if flags & 1:
+                    raise FormatError(f"active CRNG color cycle outside static HAM6 at byte {chunk.start - 8}")
             if tag in DYNAMIC:
                 raise FormatError(f"unsupported rendering extension {tag!r} at byte {chunk.start - 8}")
             if tag in required:

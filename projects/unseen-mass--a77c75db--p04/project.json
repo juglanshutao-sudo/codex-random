@@ -13,15 +13,62 @@
   "schema_version": "1.0",
   "name": "下一抽的未知量",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "在研",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploration": true,
   "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [
-    "evidence/decisions.csv"
+  "references": [
+    "https://doi.org/10.1093/biomet/40.3-4.237",
+    "https://arxiv.org/abs/1412.8652",
+    "https://jmlr.org/papers/v25/24-0511.html"
   ],
-  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
-  "demo": "evidence/decisions.csv"
+  "reviews": [
+    {
+      "role": "问题与已有工作",
+      "reviewer": "/root/research_sources",
+      "report": "reviews/sources.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "937eae9e46e21786ac92b23424c4ff6a0dcf8802",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "方法与实现",
+      "reviewer": "/root/research_method",
+      "report": "reviews/method.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "937eae9e46e21786ac92b23424c4ff6a0dcf8802",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "复现与反例",
+      "reviewer": "/root/research_reproduce",
+      "report": "reviews/reproduction.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "06de4de48a83f245d071c9edca400411a06b21b3",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/trials.csv",
+    "evidence/conditions.csv",
+    "evidence/decisions.csv",
+    "evidence/sensitivity.csv"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "demo": "evidence/errors.png",
+  "verified_tree": "cc3703400e9d59fca2a53d68dfad605a019e68b0",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "run": "python unseen_mass.py sample --family uniform --n 128 --block 4",
+  "verified_result": "四种 256 类总体共运行 8,192 次，40 项预设判据通过。块长 4 的八个主条件中，按块计数修复了逐行单现数归零造成的误差。",
+  "limitations": "目标是下一次外部独立抽样的未见质量，块边界已知且依赖来自确定性复制。只有一个独立块时，按块修正反而可能更差。",
+  "research_conclusion": "在声明范围内获得支持；推广到任意块数的主张有反例"
 }
