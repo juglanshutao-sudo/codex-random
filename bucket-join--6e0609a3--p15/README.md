@@ -77,3 +77,9 @@ python3 rows.py pairs .build/matches.bin
 - PostgreSQL 执行器的实现说明记录了在扩批没有拆散元组时停止增长的情形。本工具把“无进展”局部限定于该子桶，并以磁盘重放维持记录预算；没有 PostgreSQL 的优化器、多种连接类型或多进程协同。[PostgreSQL hash join 执行器](https://github.com/postgres/postgres/blob/master/src/backend/executor/nodeHashjoin.c)
 
 以上三项据公开说明或源码比对，本项目实际运行的外部基准为 Python 标准库绑定的 SQLite。示例订单、报价与全部测试数据均为本项目构造，无需下载数据。
+
+## V2 评审修复
+
+独立评审在 V1 冻结版发现两个可复现的问题。显式指定临时目录时，程序现在优先使用该参数，仅在省略参数时查询系统默认目录。命名管道在读入部分帧后会以可中断方式等待后续数据，收到 SIGINT 或 SIGTERM 后可在写端仍打开时退出并清理。测试分别覆盖半个帧头、部分正文，检查旧结果及两个目录的残留。SIGKILL 及突然掉电仍无法执行清理。[签署的 V1 评审](evidence/review/P15.md) · [V1 复现实录](evidence/review/P15-v1.log) · [作者重跑评审原脚本](evidence/v2-recheck.txt) · [V2 十项回归](evidence/v2-tests.txt)
+
+评审原脚本可从根目录重跑。它们将实验文件放入 /tmp/6e-review-systems，运行前用 `mkdir -p /tmp/6e-review-systems` 建立该目录，再执行 `python3 evidence/review/check15.py .` 和 `python3 evidence/review/fifo15.py .`。[独立混合键对照](evidence/review/check15.py) · [FIFO 取消脚本](evidence/review/fifo15.py)

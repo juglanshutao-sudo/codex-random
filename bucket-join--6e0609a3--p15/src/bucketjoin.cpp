@@ -6,7 +6,7 @@
 #include <sstream>
 
 struct Config {
-    fs::path left, right, spill = fs::temp_directory_path(), output;
+    fs::path left, right, spill, output;
     U32 budget=1048576, record_max=65536, fanout=8, depth=4;
     bool trace=false;
 };
@@ -31,7 +31,10 @@ Config parse(int argc, char** argv) {
         else if (option=="--record-max") c.record_max=number(value);
         else if (option=="--fanout") c.fanout=number(value);
         else if (option=="--max-depth") c.depth=number(value);
-        else if (option=="--tmp") c.spill=value;
+        else if (option=="--tmp") {
+            if (value.empty()) throw Error("empty temporary path");
+            c.spill=value;
+        }
         else if (option=="--output") {
             if (value.empty()) throw Error("empty output path");
             c.output=value;
@@ -39,6 +42,7 @@ Config parse(int argc, char** argv) {
     }
     if (c.fanout<2 || c.fanout>32 || !c.depth || c.depth>8 || c.budget>(1u<<30))
         throw Error("fanout, max-depth or budget outside supported range");
+    if (c.spill.empty()) c.spill=fs::temp_directory_path();
     return c;
 }
 struct Part { fs::path path; U64 cost=0; };
@@ -82,6 +86,7 @@ class Join {
             U64 row_number=0;
             try {
                 File input(in_path,O_RDONLY);
+                if (initial) input.enable_fifo_cancellation();
                 Writers cache;
                 Row r{};
                 while (read_row(input,arena.scratch(),arena.record_max,r)) {
@@ -175,8 +180,11 @@ int main(int argc, char** argv) {
     try {
         if (argc==2 && std::string(argv[1])=="--help") { std::cout<<help<<'\n'; return 0; }
         std::signal(SIGXFSZ,SIG_IGN);
-        std::signal(SIGINT,[](int){interrupted=1;});
-        std::signal(SIGTERM,[](int){interrupted=1;});
+        struct sigaction handler{};
+        sigemptyset(&handler.sa_mask);
+        handler.sa_handler=[](int){interrupted=1;};
+        if (sigaction(SIGINT,&handler,nullptr)<0 || sigaction(SIGTERM,&handler,nullptr)<0)
+            fail_io("install cancellation handlers");
         auto c=parse(argc,argv);
         TempDir tmp(c.spill);
         Output out(c.output,c.left,c.right);

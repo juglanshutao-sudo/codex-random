@@ -8,6 +8,8 @@
 #include <fcntl.h>
 #include <limits>
 #include <memory>
+#include <poll.h>
+#include <sys/stat.h>
 #include <stdexcept>
 #include <string>
 #include <system_error>
@@ -40,12 +42,25 @@ public:
         int old = fd_; fd_ = -1; --owned_fds;
         if (::close(old) < 0) fail_io("close file");
     }
+    void enable_fifo_cancellation() {
+        struct stat info{};
+        if (::fstat(fd_,&info)<0) fail_io("inspect input");
+        if (!S_ISFIFO(info.st_mode)) return;
+        int flags=::fcntl(fd_,F_GETFL);
+        if (flags<0 || ::fcntl(fd_,F_SETFL,flags|O_NONBLOCK)<0) fail_io("configure FIFO");
+    }
     bool read_exact(Byte* dst, size_t size, bool clean_eof = false) {
         size_t done = 0;
         while (done < size) {
             check_cancel();
             ssize_t n = ::read(fd_, dst + done, size - done);
             if (n < 0 && errno == EINTR) continue;
+            if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                // Bound the check-to-wait race if cancellation arrives just before poll.
+                pollfd descriptor{fd_,POLLIN,0};
+                if (::poll(&descriptor,1,100)<0 && errno!=EINTR) fail_io("poll input");
+                continue;
+            }
             if (n < 0) fail_io("read");
             if (!n) {
                 if (clean_eof && !done) return false;

@@ -5,6 +5,8 @@ import json
 import os
 import random
 import resource
+import signal
+import time
 import sqlite3
 import struct
 import subprocess
@@ -126,6 +128,36 @@ class Check(unittest.TestCase):
                   limit=lambda: resource.setrlimit(resource.RLIMIT_FSIZE,(2048,2048)))
         self.assertEqual(self.output.read_bytes(), b"previous")
         self.assertEqual(sorted(p.name for p in self.base.iterdir()), ["left","pairs","right","spill"])
+
+    def test_explicit_tmp_overrides_invalid_environment(self):
+        self.inputs([("k","left")], [("k","right")])
+        child = subprocess.run([str(EXE), self.left, self.right, "--tmp", self.spill],
+                               capture_output=True, env={**os.environ, "TMPDIR": str(self.base/"absent")})
+        self.assertEqual(child.returncode, 0, child.stderr)
+        self.assertEqual(json.loads(child.stdout)["pairs"], 1)
+        self.assertEqual(list(self.spill.iterdir()), [])
+
+    def test_cancel_incomplete_fifo(self):
+        os.mkfifo(self.left)
+        self.right.touch()
+        self.output.write_bytes(b"prior")
+        for partial in [bytes(2), struct.pack(">I", 90) + b"partial"]:
+            with subprocess.Popen([str(EXE), self.left, self.right, "--tmp", self.spill,
+                                   "--output", self.output], stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as child:
+                with self.left.open("wb", buffering=0) as writer:
+                    writer.write(partial)
+                    time.sleep(.05)
+                    child.send_signal(signal.SIGTERM)
+                    try:
+                        child.wait(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        self.fail("reader still waited for the open FIFO writer")
+                    self.assertNotEqual(child.returncode, 0)
+                    self.assertEqual(self.output.read_bytes(), b"prior")
+                    self.assertEqual(list(self.spill.iterdir()), [])
+                    self.assertFalse(list(self.base.glob(".bucketjoin-output-*")))
 
     def test_wrong_budget_and_source_alias(self):
         self.inputs([(1,"ok")], [])
