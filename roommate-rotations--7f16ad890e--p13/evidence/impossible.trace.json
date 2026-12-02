@@ -1,0 +1,177 @@
+{
+  "format": "roommates-1",
+  "profile": {
+    "A": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "B": [
+      "C",
+      "A",
+      "E",
+      "D",
+      "F"
+    ],
+    "C": [
+      "A",
+      "B",
+      "F",
+      "D",
+      "E"
+    ],
+    "D": [
+      "E",
+      "F",
+      "C",
+      "B",
+      "A"
+    ],
+    "E": [
+      "F",
+      "D",
+      "A",
+      "C",
+      "B"
+    ],
+    "F": [
+      "D",
+      "E",
+      "B",
+      "A",
+      "C"
+    ]
+  },
+  "events": [
+    {
+      "kind": "offer",
+      "sender": "A",
+      "receiver": "B",
+      "displaced": null,
+      "deleted": [
+        [
+          "B",
+          "E"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "F"
+        ]
+      ]
+    },
+    {
+      "kind": "offer",
+      "sender": "B",
+      "receiver": "C",
+      "displaced": null,
+      "deleted": [
+        [
+          "C",
+          "F"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ]
+    },
+    {
+      "kind": "offer",
+      "sender": "C",
+      "receiver": "A",
+      "displaced": null,
+      "deleted": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "E"
+        ],
+        [
+          "A",
+          "F"
+        ]
+      ]
+    },
+    {
+      "kind": "offer",
+      "sender": "D",
+      "receiver": "E",
+      "displaced": null,
+      "deleted": []
+    },
+    {
+      "kind": "offer",
+      "sender": "E",
+      "receiver": "F",
+      "displaced": null,
+      "deleted": []
+    },
+    {
+      "kind": "offer",
+      "sender": "F",
+      "receiver": "D",
+      "displaced": null,
+      "deleted": []
+    },
+    {
+      "kind": "phase1-complete"
+    },
+    {
+      "kind": "rotation",
+      "tail": [],
+      "cycle": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      "deleted": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "result": {
+    "status": "impossible",
+    "phase": 2,
+    "empty": [
+      "A",
+      "B",
+      "C"
+    ]
+  }
+}
