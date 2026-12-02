@@ -31,6 +31,8 @@ def derived_seed(seed, trial, stream):
 
 
 def verified_layout(pairs, layout, complete=False):
+    if not isinstance(layout, list) or any(s is not None and type(s) is not int for s in layout):
+        return False
     slots = [slot for slot in layout if slot is not None]
     return (len(layout) == len(pairs) and len(slots) == len(set(slots)) and
             (not complete or len(slots) == len(pairs)) and
@@ -98,12 +100,20 @@ def matching(pairs):
 
 def verify_matching(pairs, result):
     """Validate a constructive lower bound and disjoint Hall upper bounds."""
-    layout = result["layout"]
+    if (not isinstance(result, dict) or type(result.get("feasible")) is not bool or
+            type(result.get("maximum_placed")) is not int or
+            not isinstance(result.get("hall_obstructions"), list)):
+        return False
+    layout = result.get("layout")
     if not verified_layout(pairs, layout):
         return False
     used_keys, used_slots = set(), set()
     missing = 0
     for obs in result["hall_obstructions"]:
+        if (not isinstance(obs, dict) or type(obs.get("deficit")) is not int or
+                any(not isinstance(obs.get(field), list) or
+                    any(type(item) is not int for item in obs[field]) for field in ("keys", "slots"))):
+            return False
         keys, slots = set(obs["keys"]), set(obs["slots"])
         if (not keys or len(keys) != len(obs["keys"]) or len(slots) != len(obs["slots"]) or
                 any(type(k) is not int or not 0 <= k < len(pairs) for k in keys) or
@@ -165,22 +175,24 @@ def kick_walk(pairs, budget, sides, trace=False):
     return online_result(table, len(pairs), None, probes, moves)
 
 
-def augment(pairs):
-    """Online shortest relocation path. Probe counts are logical slot reads."""
+def augment(pairs, max_evictions=None):
+    """Online shortest relocation path, optionally capped in moved residents."""
     table = {}
     probes = moves = max_depth = 0
     for key, pair in enumerate(pairs):
         previous = {s: None for s in pair}
-        queue = deque(pair)
+        queue = deque((slot, 0) for slot in pair)
         while queue:
-            slot = queue.popleft()
+            slot, search_depth = queue.popleft()
             probes += 1
             if slot not in table:
                 break
+            if max_evictions is not None and search_depth >= max_evictions:
+                continue
             nxt = alternate(pairs[table[slot]], slot)
             if nxt not in previous:
                 previous[nxt] = slot
-                queue.append(nxt)
+                queue.append((nxt, search_depth + 1))
         else:
             result = online_result(table, len(pairs), key, probes, moves)
             result["max_depth"] = max_depth
@@ -212,9 +224,11 @@ def inspect(width, pairs, seed, budget):
     sides = random.Random(seed).choices((0, 1), k=len(pairs))
     exact = matching(pairs)
     bfs = augment(pairs)
+    bounded = augment(pairs, max_evictions=budget)
     walk = kick_walk(pairs, budget, sides, trace=True)
     if (not verify_matching(pairs, exact) or not check_online(pairs, walk) or
-            not check_online(pairs, bfs) or bfs["completed"] != exact["feasible"]):
+            not check_online(pairs, bfs) or not check_online(pairs, bounded) or
+            bounded["max_depth"] > budget or bfs["completed"] != exact["feasible"]):
         raise RuntimeError("matching or online placement validation failed")
     fail = walk["first_failed_key"]
     prefix = None
@@ -227,4 +241,5 @@ def inspect(width, pairs, seed, budget):
              "structurally_impossible_prefix")
     return {"width": width, "keys": len(pairs), "kick_budget": budget, "walk_seed": seed,
             "decision": cause, "full_graph": exact, "walk": walk, "augment": bfs,
+            "bounded_augment": bounded,
             "failed_prefix_oracle": prefix}

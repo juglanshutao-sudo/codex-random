@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from comparison import run_comparison
 from model import inspect, instance
 from study import graph, run
 
@@ -48,6 +49,8 @@ def main():
     sweep.add_argument("--budgets", type=numbers, default=[0, 2, 8, 32])
     sweep.add_argument("--trials", type=positive, default=128)
     sweep.add_argument("--seed", type=int, default=47017)
+    compare = sub.add_parser("compare", help="reproduce bounded BFS and arrival-order comparisons")
+    compare.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "inspect":
@@ -57,6 +60,8 @@ def main():
         elif args.command == "generate":
             pairs = graph(args.graph_seed, args.width, args.keys)
             result = {"width": args.width, "pairs": [[a, b - args.width] for a, b in pairs]}
+        elif args.command == "compare":
+            result = run_comparison(args.out)
         else:
             result = run(args.out, args.width, args.keys, args.budgets, args.trials, args.seed)
         print(json.dumps(result, indent=2, ensure_ascii=False))

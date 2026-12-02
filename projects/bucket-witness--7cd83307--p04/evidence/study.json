@@ -1,5 +1,6 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "run_type": "registered_configuration",
   "width": 64,
   "key_counts": [
     48,
@@ -26,6 +27,7 @@
         0.4609375,
         0.6328125
       ],
+      "interval_status": "estimated",
       "minimum": 0.1,
       "observed_threshold_met": true
     },
@@ -36,6 +38,7 @@
         0.3984375,
         0.5703125
       ],
+      "interval_status": "estimated",
       "minimum": 0.25,
       "observed_threshold_met": true
     }

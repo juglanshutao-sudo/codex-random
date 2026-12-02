@@ -33,7 +33,8 @@ def bootstrap(deltas):
 
 def prediction(deltas, minimum):
     value = sum(deltas) / len(deltas)
-    return {"pairs": len(deltas), "estimate": value, "paired_95_percentile": bootstrap(deltas),
+    return {"pairs": len(deltas), "estimate": value, "paired_95_percentile": bootstrap(deltas) if len(deltas) > 1 else None,
+            "interval_status": "estimated" if len(deltas) > 1 else "insufficient_independent_trials",
             "minimum": minimum, "observed_threshold_met": value >= minimum}
 
 
@@ -85,7 +86,9 @@ def run(out, width, counts, budgets, trials, seed):
             done = sum(r["walk_complete"] for r in group)
             early = sum(r["fail_prefix_feasible"] == 1 for r in group)
             summary.append({"keys": count, "load": count / (2 * width), "budget": budget,
-                            "trials": len(group), "completed": done,
+                            "trials": len(group), "completed": done, "feasible_full": feasible,
+                            "miss_rate_all": (feasible - done) / trials,
+                            "miss_rate_given_feasible": (feasible - done) / feasible if feasible else None,
                             "feasible_full_misses": feasible - done, "impossible_full": trials - feasible,
                             "stopped_on_feasible_prefix": early,
                             "early_stop_then_impossible": early - (feasible - done)})
@@ -99,7 +102,8 @@ def run(out, width, counts, budgets, trials, seed):
         differences = [a["full_feasible"] - b["full_feasible"]
                        for a, b in zip(by_condition[48, budgets[0]], by_condition[80, budgets[0]])]
         hypotheses["H2_structural_increase"] = prediction(differences, 0.25)
-    report = {"schema": 1, "width": width, "key_counts": counts, "budgets": budgets,
+    registered = (width, counts, budgets, trials, seed) == (64, [48, 60, 64, 72, 80], [0, 2, 8, 32], 128, 47017)
+    report = {"schema": 2, "run_type": "registered_configuration" if registered else "custom_configuration", "width": width, "key_counts": counts, "budgets": budgets,
               "trials": trials, "master_seed": seed, "raw_rows": len(rows),
               "certificate_checks": "passed", "hypotheses": hypotheses}
     write_json(out / "study.json", report)
