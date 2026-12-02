@@ -1,0 +1,14 @@
+Exact-score gains (nats/match); positive favors Dixon-Coles.
+regime     baseline NLL    fitted NLL      gain      paired 95% CI        exact E[gain]
+stable        2.882853      2.875274 +0.007579 [+0.006528, +0.008629] +0.007554
+null          2.884115      2.884376 -0.000261 [-0.000646, +0.000124] -0.000249
+reversal      2.881631      2.906597 -0.024966 [-0.027291, -0.022641] -0.023571
+
+Stable history: expected gain when future dependence weakens
+train      break-even rho      gain at -0.16     constrained fits / 40
+   80           -0.159539          +0.000055                  1
+  320           -0.095564          +0.006731                  0
+  960           -0.086611          +0.007301                  0
+ 2400           -0.081139          +0.007554                  0
+
+Registered gates: stable_gain=pass, rho_recovery=pass, null_expectation=pass, reversal_loss=pass, mass_and_marginals=pass

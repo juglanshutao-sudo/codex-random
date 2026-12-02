@@ -1,0 +1,26 @@
+{
+  "cases": 144,
+  "positive_optimal_gain": 144,
+  "oracle_exact_matches": 144,
+  "zero_and_full_budget_controls_each": 72,
+  "greedy_optimal": 121,
+  "loss_at_least_10pct": 16,
+  "median_loss": 0.0,
+  "worst_loss": 0.4841152956027772,
+  "witness": {
+    "shape": "chain",
+    "seed": 7,
+    "cost_mode": "varied",
+    "budget_fraction": "1/4",
+    "budget": 5,
+    "baseline_dci": "24.985127900",
+    "greedy_dci": "34.101725164",
+    "exact_dci": "42.656900654",
+    "oracle_dci": "42.656900654",
+    "greedy_spend": 5,
+    "exact_spend": 5,
+    "greedy_ids": "B1 B3 B5",
+    "exact_ids": "B4 B5",
+    "loss_fraction": "0.484115296"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "budget": 5,
+  "baseline_dci": 24.9851279,
+  "exact": {
+    "ids": [
+      "B4",
+      "B5"
+    ],
+    "spent": 5,
+    "dci": 42.656900654,
+    "gain_points": 17.671772754
+  },
+  "greedy": {
+    "ids": [
+      "B1",
+      "B3",
+      "B5"
+    ],
+    "spent": 5,
+    "dci": 34.101725164,
+    "gain_points": 9.116597264
+  },
+  "greedy_steps": [
+    {
+      "id": "B3",
+      "cost": 2,
+      "marginal_points": 6.870910173,
+      "points_per_cost": 3.435455086
+    },
+    {
+      "id": "B1",
+      "cost": 1,
+      "marginal_points": 1.070791196,
+      "points_per_cost": 1.070791196
+    },
+    {
+      "id": "B5",
+      "cost": 2,
+      "marginal_points": 1.174895895,
+      "points_per_cost": 0.587447948
+    }
+  ],
+  "lost_gain_fraction": 0.484115296,
+  "oracle_dci": 42.656900654
+}
