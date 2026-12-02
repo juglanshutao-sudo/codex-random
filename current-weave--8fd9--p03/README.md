@@ -59,3 +59,5 @@ python -m unittest -v
 [V0 手解](evidence/v0.txt) · [单网络 JSON 报告](evidence/bridge.json) · [实验阶段与版本](STAGES.md)
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P03/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](PROTOCOL.md)。
