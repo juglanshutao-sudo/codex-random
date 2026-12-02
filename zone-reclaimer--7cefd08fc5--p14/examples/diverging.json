@@ -1,0 +1,12 @@
+{
+  "geometry": {"zones": 4, "capacity": 4, "max_open": 1},
+  "ops": [
+    {"op":"write","key":"A","value":"A0"},{"op":"write","key":"B","value":"B0"},
+    {"op":"write","key":"C","value":"C0"},{"op":"write","key":"D","value":"D0"},
+    {"op":"write","key":"E","value":"E0"},{"op":"write","key":"F","value":"F0"},
+    {"op":"write","key":"G","value":"G0"},{"op":"write","key":"H","value":"H0"},
+    {"op":"write","key":"A","value":"A1"},{"op":"write","key":"E","value":"E1"},
+    {"op":"write","key":"F","value":"F1"},{"op":"write","key":"G","value":"G1"},
+    {"op":"clean"},{"op":"read","key":"H"},{"op":"trim","key":"A"},{"op":"read","key":"A"}
+  ]
+}

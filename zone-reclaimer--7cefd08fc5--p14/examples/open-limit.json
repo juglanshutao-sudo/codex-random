@@ -1,0 +1,5 @@
+{"geometry":{"zones":2,"capacity":3,"max_open":1},"ops":[
+  {"op":"write","key":"A","value":10,"zone":0},
+  {"op":"clean","zone":0},{"op":"write","key":"B","value":20,"zone":1},
+  {"op":"close","zone":0},{"op":"clean","zone":0},{"op":"read","key":"A"}
+]}
