@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P12",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "project_path": "projects/tap-timbre--cedar9ac7--p12",
+  "purpose": "标注者教离线分类器区分不同材质敲击录音",
+  "main_user_action": "标注者教离线分类器区分不同材质敲击录音",
+  "core_mechanism": "以短时频带衰减和瞬态包络学习分类器，按录音组留出、拒绝未知并可听取错误后重训",
+  "category": "E",
+  "title": "tap-timbre",
+  "inputs_outputs": "标注单击WAV与待测音频→预测、相似示范、不确定性与训练回执",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python tap.py predict demo/resonator.wav",
+  "demo": "evidence/held-out.png",
+  "review": "reviews/p11.md",
+  "reviews": [
+    "reviews/p11.md"
+  ],
+  "evidence": [
+    "evidence/extraction.txt",
+    "evidence/final.sha256",
+    "evidence/held-out.png",
+    "evidence/plot_results.py",
+    "evidence/v0.json",
+    "evidence/v1-listen.json",
+    "evidence/v1-predict.json",
+    "evidence/v1-teach.json",
+    "evidence/v1.sha256",
+    "evidence/verify.txt"
+  ],
+  "verified_tree_commit": "1c362c7003d0e57e2a1c1b453b585d8f085d0659"
+}
