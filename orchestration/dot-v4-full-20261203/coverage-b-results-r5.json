@@ -1,0 +1,27 @@
+{
+  "task": "coverage-b",
+  "revision": 5,
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "independent": true,
+  "batches": [
+    {
+      "id": "20261201-3b56c536",
+      "representative": "Portglass P15",
+      "tested": "Pinned CLI replay output byte-identical for two shipped transcripts, verified rejected trace-before-probe, actual route 02→12 and reverse pair dedup.",
+      "findings": "index.html native #rules and #reset-dialog have visible H2 but no binding as accessible name; bench.js uses showModal with no runtime name assignment. No independent real browser AX capture.",
+      "work_order": {
+        "task_id": "dot-v4-portglass-dialog-01",
+        "revision": 1,
+        "stage": "ready to verify owner dispatch",
+        "scope": "Projects directory projects/portglass--3b56c536--p15 only, isolated branch lab/v4-portglass-dialog-01; do not alter puzzles, main or global index.",
+        "acceptance": "In real Chromium native accessibility tree assert exact dialog names How to play and Restart this chamber?; confirm Escape/focus return, restart cancel/confirm, and replay checks remain unchanged. If browser cannot run, report as a gate, not as pass. Preserve evidence."
+      }
+    },
+    {
+      "id": "20261201-c7149f02",
+      "representative": "Salt Council P09",
+      "tested": "Engine seven-week decision fork: grain 5→12, coin 7→3, win→loss; original unchanged; affordability gate and malformed scalar-action rejection passed.",
+      "disposition": "No new defect in tested scope. Hex dialog previously fixed on main; no duplicate task."
+    }
+  ]
+}
