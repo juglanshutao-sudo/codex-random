@@ -7,14 +7,13 @@ import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 from chamber import NAMES, camera_rays, mirror_planes, trace
 from scenery import scenery
 
-ORDERS = [(244,222,181),(246,172,82),(223,102,64),(170,69,71),(93,61,81),(49,61,84),(42,84,93),(48,111,108),(98,141,113)]
-PAPER = "#f2e8d0"
-INK = "#20363e"
+from print_layout import PAPER, framed, order_color, order_proof
+from ray_study import select_pixels, study_sheet
 
 def number(v):
     return type(v) in (float,int) and math.isfinite(v)
@@ -82,38 +81,18 @@ def witness(doc,act,slides,width,height,x,y):
             "mirrors":logs[0],"reflection_order":int(depth[0]),"object":NAMES[ids[0]],
             "hit_xyz":[*end[0].tolist(),float(z[0])]}
 
-def font(size):
-    # Pillow embeds its scalable Aileron face; no operating-system font lookup.
-    return ImageFont.load_default(size=size)
-
-def order_color(k):
-    if k<len(ORDERS):
-        return ORDERS[k]
-    return tuple(100+(k*m)%132 for m in (43,61,87))
-
-def framed(art, act, ix, total, order):
-    field=Image.fromarray(art); w,h=field.size
-    margin=max(12,round(w*.037)); cap=max(64,round(w*.135)); foot=max(37,round(w*.067))
-    sheet=Image.new("RGB",(w+2*margin,h+cap+foot),PAPER)
-    draw=ImageDraw.Draw(sheet)
-    label=font(max(10,round(w*.018))); title=font(max(22,round(w*.061)))
-    draw.text((margin,cap*.16),"THE ESTUARY   /   MIRROR THEATRE",fill=INK,font=label)
-    draw.text((margin,cap*.38),act["title"],fill=INK,font=title)
-    draw.text((w+margin,cap*.23),f"PLATE {ix:02d} / {total:02d}",fill=INK,font=label,anchor="ra")
-    sheet.paste(field,(margin,cap))
-    draw.line((margin,cap+h+foot*.31,w+margin,cap+h+foot*.31),fill=INK,width=1)
-    draw.text((margin,cap+h+foot*.40),"SALT MARSH   /   THREE REFLECTING WALLS",fill=INK,font=label)
-    draw.text((w+margin,cap+h+foot*.40),f"ORDERS  0 - {order.max()}",fill=INK,font=label,anchor="ra")
-    return sheet
-
 def export(doc, folder, width):
     height=round(width*.73)
     slides=slides_for(doc)
     report={"width":width,"height":height,"map_key":dict(enumerate(NAMES)),
             "order_map":"unsigned 8-bit grayscale; sample equals completed reflection count","plates":[]}
     views=[]
+    study=None
     for ix,act in enumerate(doc["acts"],1):
         art,obj,order=render(doc,act,slides,width,height)
+        score=int(order.max())
+        if study is None or score>study[0]:
+            study=(score,ix,act,art,obj,order)
         sheet=framed(art,act,ix,len(doc["acts"]),order)
         prefix=f"plate-{ix:02d}"
         sheet.save(folder/f"{prefix}.png")
@@ -121,7 +100,7 @@ def export(doc, folder, width):
         Image.fromarray(obj).save(folder/f"{prefix}-object.png")
         Image.fromarray(order).save(folder/f"{prefix}-order.png")
         colors=np.array([order_color(k) for k in range(256)],dtype=np.uint8)
-        Image.fromarray(colors[order]).save(folder/f"{prefix}-order-proof.png")
+        order_proof(Image.fromarray(colors[order]),np.unique(order),ix).save(folder/f"{prefix}-order-proof.png")
         rays=[]
         for k in np.unique(obj):
             for dep in np.unique(order[obj==k]):
@@ -133,11 +112,18 @@ def export(doc, folder, width):
                  "object_counts":{NAMES[k]:int(np.count_nonzero(obj==k)) for k in np.unique(obj)},
                  "witnesses":rays})
     thumbnail_w=min(440,views[0].width)
-    thumb_h=round(views[0].height*thumbnail_w/views[0].width)
-    overview=Image.new("RGB",(thumbnail_w*len(views),thumb_h))
-    for index,v in enumerate(views):
-        overview.paste(v.resize((thumbnail_w,thumb_h),Image.Resampling.LANCZOS),(index*thumbnail_w,0))
+    thumbs=[v.resize((thumbnail_w,round(v.height*thumbnail_w/v.width)),Image.Resampling.LANCZOS) for v in views]
+    overview=Image.new("RGB",(thumbnail_w*len(views),max(v.height for v in thumbs)),PAPER)
+    for index,v in enumerate(thumbs):
+        overview.paste(v,(index*thumbnail_w,0))
     overview.save(folder/"edition.png")
+    _,ix,act,art,obj,order=study
+    pixels=select_pixels(doc,act,slides,obj,order)
+    pair=[witness(doc,act,slides,width,height,x,y) for x,y in pixels]
+    report["ray_study"]={"plate":ix,"witnesses":pair}
+    if len(pair)==2:
+        report["ray_study"]["stage_hit_distance"]=math.dist(pair[0]["hit_xyz"],pair[1]["hit_xyz"])
+    study_sheet(art,doc,ix,pair).save(folder/"ray-study.png")
     (folder/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 def main():
