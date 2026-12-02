@@ -10,11 +10,32 @@
   "core_mechanism": "Blind alternating illustration with deliberately restricted seam visibility, anchor continuity, local handoff and a curated original mask performance/edition.",
   "inputs_outputs": "Private panel strokes, seam sockets and original sample sequence → unfolded triptych, restorable drawing file and scalable proof.",
   "project_path": "port-of-masks--4e0021--p12",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "exquisite corpse",
+    "shared-device drawing",
+    "relief print",
+    "SVG",
+    "hidden information",
+    "harbour procession"
+  ],
+  "run": "python3 -m http.server 8012 --bind 127.0.0.1 then open /index.html",
+  "demo": "evidence/procession.svg",
+  "evidence": [
+    "charter.md",
+    "evidence/v0.txt",
+    "evidence/model.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/small.png",
+    "evidence/keyboard.png",
+    "evidence/handoff.png",
+    "evidence/desktop-procession.png",
+    "evidence/small-procession.png",
+    "evidence/relay.json",
+    "evidence/relay.svg",
+    "evidence/relay-render.png"
+  ],
   "review": []
 }
