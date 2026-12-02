@@ -27,12 +27,12 @@ def make_score(seed=1139, direction='seam'):
         'apertures': [{'frame': 0, 'gap': 0.0}] +
             [{'frame': 576 + k * 12, 'gap': .065 * (k + 1)} for k in range(8)],
         'forces': [
-            {'kind': 'vortex', 'start': 0, 'end': 28, 'x': .305, 'y': .46,
+            {'kind': 'vortex', 'start': 0, 'end': 24, 'x': .305, 'y': .46,
              'radius': .19, 'strength': .071, 'ramp': 3.0, 'phase': phase},
-            {'kind': 'vortex', 'start': 0, 'end': 28, 'x': .695, 'y': .54,
+            {'kind': 'vortex', 'start': 0, 'end': 24, 'x': .695, 'y': .54,
              'radius': .19, 'strength': .064, 'ramp': 3.0, 'phase': -phase},
-            {'kind': 'vortex', 'start': 23.5, 'end': 50, 'x': .50, 'y': .50,
-             'radius': .26, 'strength': -.080, 'ramp': 6.0, 'phase': .0},
+            {'kind': 'vortex', 'start': 21, 'end': 45, 'x': .50, 'y': .50,
+             'radius': .26, 'strength': .085, 'ramp': 3.0, 'phase': .0},
             {'kind': 'jet', 'start': 24, 'end': 39, 'x': .48, 'y': .43,
              'radius': .16, 'strength': .026, 'angle': -.3, 'ramp': 4.0},
             {'kind': 'jet', 'start': 28, 'end': 43, 'x': .53, 'y': .59,

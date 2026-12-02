@@ -210,9 +210,9 @@ def render_film(recipe, output, config=None, size=(1920,1080), checkpoints=True)
 def verify_media(output):
     output=Path(output)
     movie=output/'tidemarks.mp4'
-    command=['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(movie)]
+    command=['ffprobe','-v','error','-count_frames','-show_format','-show_streams','-of','json',str(movie)]
     probe=json.loads(subprocess.check_output(command,text=True))
-    decode=subprocess.run(['ffmpeg','-v','error','-i',str(movie),'-f','null','-'],capture_output=True,text=True)
+    decode=subprocess.run(['ffmpeg','-xerror','-v','error','-i',str(movie),'-f','null','-'],capture_output=True,text=True)
     images={}
     for p in sorted(output.glob('prints/*.png')):
         with Image.open(p) as im:
@@ -228,6 +228,7 @@ def verify_media(output):
     assert len(video)==1 and not any(s['codec_type']=='audio' for s in streams)
     assert abs(float(probe['format']['duration'])-72)<.05
     assert video[0]['r_frame_rate']=='24/1'
+    assert int(video[0]['nb_read_frames'])==1728
     assert decode.returncode==0 and not decode.stderr.strip()
     assert len(images)==3 and all(x['size']==[4200,2800] for x in images.values())
     (output/'media-verification.json').write_text(json.dumps(result,indent=2)+'\n')

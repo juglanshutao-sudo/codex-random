@@ -15,8 +15,8 @@ NUMERICAL_VERSION = 'mac-rk2-bounded-maccormack-1'
 
 @dataclass(frozen=True)
 class Config:
-    nx: int = 288
-    ny: int = 162
+    nx: int = 320
+    ny: int = 180
     dye_scale: int = 3
     fps: int = 24
     time_scale: float = .38
@@ -262,7 +262,9 @@ class Fluid:
             'dye_min':float(self.dye.min()),'dye_max':float(self.dye.max()),
             'dye_mass':float(self.dye.sum())*(self.h/self.cfg.dye_scale)**2,
             'energy':float((self.u**2).mean()+(self.v**2).mean())*.5,
-            'fluid_components':self.components}
+            'fluid_components':self.components,
+            'blue_right_fraction':float(self.dye[0,:,self.dye.shape[2]//2:].sum()/max(float(self.dye[0].sum()),1e-12)),
+            'ochre_left_fraction':float(self.dye[1,:,:self.dye.shape[2]//2].sum()/max(float(self.dye[1].sum()),1e-12))}
         return self.last_metrics
 
     def state_hash(self):

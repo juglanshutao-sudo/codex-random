@@ -7,7 +7,7 @@ import sys
 import time
 import numpy as np
 from .core import Config, Fluid, NUMERICAL_VERSION
-from .score import make_score, validate_score
+from .score import make_score, validate_score, score_hash
 from .render import direction_studies, render_film, verify_media, plate
 
 
@@ -22,15 +22,17 @@ def probe(output):
     sim.project(.02)
     after=float(np.linalg.norm(sim.divergence()[sim.fluid]))
     full=Fluid(Config(nx=96,ny=54,dye_scale=2),make_score())
-    metrics=[];start=time.monotonic()
+    metrics=[];start=time.monotonic();peak_div=peak_flux=0.0
     for _ in range(1728):
         row=full.step()
+        peak_div=max(peak_div,row['divergence_after_linf'])
+        peak_flux=max(peak_flux,row['closed_face_max'])
         if full.frame%24==0:
             metrics.append(row)
-    report={'protocol':'docs/design.md V0 frozen protocol','numerical_version':NUMERICAL_VERSION,
+    report={'protocol':'docs/design.md V0 frozen protocol','numerical_version':NUMERICAL_VERSION,'score_sha256':score_hash(full.score),
             'projection_l2_before':before,'projection_l2_after':after,'projection_ratio':after/before,
-            'full_trajectory_frames':1728,'peak_divergence_linf':max(r['divergence_after_linf'] for r in metrics),
-            'closed_face_max':max(r['closed_face_max'] for r in metrics),
+            'full_trajectory_frames':1728,'peak_divergence_linf':peak_div,
+            'closed_face_max':peak_flux,
             'all_finite':True,'final_state_sha256':full.state_hash(),
             'wall_seconds':time.monotonic()-start,'per_second':metrics}
     assert after<1e-8 and after/before<1e-8
