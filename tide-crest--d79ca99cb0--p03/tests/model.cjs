@@ -31,3 +31,21 @@ test('秩亏显式返回空且匹配按数量优先再最小化总误差',()=>{
   assert.deepEqual(out.map(q=>[q.truth.t,q.pred.t]),[[0,28],[43,65]])
   assert.equal(matchKind(ts([0,5]),ts([3]))[0].truth.t,5)
 })
+test('临界附近的解析极值与可辨双峰分开',()=>{
+  for (const [b,n] of [[.25,6],[.250001,12],[.25001,12],[.26,12]]) {
+    const r=run({b})
+    assert.equal(r.actual.length,n)
+    const center=r.actual.filter(e=>Math.abs(e.t-3*T)<T/4)
+    assert.deepEqual(center.map(e=>e.kind),n===6?['high']:['high','low','high'])
+    assert.equal(hasDouble(center,3),false)
+    if(n===12) assert.ok(Math.abs(center[0].t-3*T+Math.acos(1/(4*b))*T/(2*Math.PI))<1e-9)
+  }
+})
+test('缺口边缘配对显式区分两侧位置',()=>{
+  const M=require('../model'),p={...M.defaults}
+  const edge=M.gapBounds(p)[0]
+  const score=M.score([{kind:'high',t:edge+3,h:1}],[{kind:'high',t:edge-2,h:1}],p)
+  assert.equal(score.gapTruthMatched,1)
+  assert.equal(score.gapBothInside,0)
+  assert.equal(score.gapPred,0)
+})

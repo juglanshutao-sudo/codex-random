@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(url)
         page.evaluate("document.fonts.ready")
-        assert page.locator("#double").inner_text()=="未辨出双峰"
+        assert page.locator("#double").inner_text()=="漏报双峰"
         page.screenshot(path=root/"evidence"/(tag+".png"))
         method=page.get_by_role("button",name="M₂ + M₄ 回归",exact=True)
         if tag=="mobile":
@@ -28,7 +28,7 @@ with sync_playwright() as p:
         else:
             method.focus()
             page.keyboard.press("Enter")
-        assert page.locator("#double").inner_text()=="辨出双峰"
+        assert page.locator("#double").inner_text()=="正确报双峰"
         page.locator("#ratio").focus()
         page.keyboard.press("ArrowLeft")
         assert page.locator("#ratio").input_value()=="0.31"
@@ -39,13 +39,35 @@ with sync_playwright() as p:
         page.get_by_role("button",name="查看整周期").click()
         page.locator("#cadence").select_option("75")
         assert page.locator("#zoom").get_attribute("aria-pressed")=="false"
+        assert page.locator("#double").inner_text()=="误报双峰"
+        assert page.locator(".fit-line").is_visible()
+        scene_url=page.url
+        page.get_by_role("link",name="实验记录").click()
+        assert page.url==scene_url
+        assert page.locator("#evidence").evaluate("(e)=>e===document.activeElement")
+        page.reload()
+        assert page.locator("#double").inner_text()=="误报双峰"
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         if tag=="desktop": page.screenshot(path=root/"evidence"/"off-model.png")
         page.goto(url+"#b=broken&step=-5&method=nonsense")
         assert page.locator("#ratio").input_value()=="0.32"
         assert page.locator("#cadence").input_value()=="45"
+        page.get_by_role("link",name="操作同观测反例").click()
+        assert page.locator("#classes").inner_text()=="单峰 / 双峰"
+        assert page.locator("#fits").inner_text()=="单峰 / 单峰"
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        page.screenshot(path=root/"evidence"/("paired-"+tag+".png"))
+        slider=page.locator("#pulse")
+        slider.focus()
+        page.keyboard.press("Home")
+        assert page.locator("#classes").inner_text()=="单峰 / 单峰"
+        page.reload()
+        assert slider.input_value()=="0"
+        assert page.locator("#sample-diff").inner_text()=="0 mm"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
-        print(tag,"keyboard/touch, plotted results, restored URL, corrupt URL, no horizontal overflow or JS errors")
+        print(tag,"keyboard/touch, plotted results, restored URL, corrupt URL, evidence navigation preserves false positive, paired pulse changes truth only, no horizontal overflow or JS errors")
         page.close()
     browser.close()
 server.shutdown()

@@ -21,13 +21,18 @@ function update(persist=true) {
   const s=current.methods[method].score, ps=s.pairs
   for (const b of el('method').children) b.setAttribute('aria-pressed',b.dataset.id===method)
   el('ratio-out').value=p.b.toFixed(2)
-  el('status').textContent=Tide.hasDouble(current.actual,3)?'真值 · 双高潮':'真值 · 未达双峰门槛'
-  el('double').textContent=Tide.hasDouble(current.methods[method].events,3)?'辨出双峰':'未辨出双峰'
+  const actualDouble=Tide.hasDouble(current.actual,3), estimatedDouble=Tide.hasDouble(current.methods[method].events,3)
+  const verdict=estimatedDouble ? (actualDouble?'正确报双峰':'误报双峰') : (actualDouble?'漏报双峰':'正确报单峰')
+  el('status').textContent=actualDouble?'真值 · 双高潮':'真值 · 未达双峰门槛'
+  el('verdict').textContent=Tide.names[method]+' · '+verdict
+  el('verdict').classList.toggle('warning',actualDouble!==estimatedDouble)
+  el('double').textContent=verdict
+  document.querySelector('.fit-line').hidden=!current.methods[method].fn
   el('miss').textContent=s.miss+' / '+s.extra
   const mean=fn=>ps.length ? (ps.reduce((a,q)=>a+fn(q),0)/ps.length).toFixed(1) : '—'
   el('mae').innerHTML=mean(q=>Math.abs(q.truth.t-q.pred.t))+' <small>min</small>'
   el('height').innerHTML=mean(q=>1000*Math.abs(q.truth.h-q.pred.h))+' <small>mm</small>'
-  el('interpret').textContent='三周期内共 '+current.actual.length+' 个真值极值，'+Tide.names[method]+' 命中 '+ps.length+' 个。断测时段内有 '+s.gapTruth+' 个真值极值，模型在缺口内给出 '+s.gapPred+' 个极值。'
+  el('interpret').textContent='三周期内共 '+current.actual.length+' 个真值极值，'+Tide.names[method]+' 命中 '+ps.length+' 个。断测时段内有 '+s.gapTruth+' 个真值极值，匹配 '+s.gapTruthMatched+' 个，其中估算时刻也在缺口内的有 '+s.gapBothInside+' 个。'
   el('support').textContent=(p.gap?'阴影为已知断测时段':'全程在线')+' · 原始观测含 6 mm 标准差噪声'
   el('zoom').textContent=zoom?'查看整周期':'放大峰顶';el('zoom').setAttribute('aria-pressed',zoom)
   if (persist) {
@@ -83,4 +88,9 @@ el('zoom').addEventListener('click',()=>{zoom=!zoom;update()})
 restore();update(false)
 new ResizeObserver(draw).observe(el('chart'))
 
-window.addEventListener('hashchange',()=>{restore();update(false)})
+document.querySelector('a[href="#evidence"]').addEventListener('click', event=>{
+  event.preventDefault()
+  el('evidence').focus({preventScroll:true})
+  el('evidence').scrollIntoView()
+})
+window.addEventListener('hashchange',()=>{if(location.hash!=='#evidence'){restore();update(false)}})

@@ -117,17 +117,56 @@
     }
     return false
   }
+  function truthEvents(p) {
+    if (p.anomaly) {
+      // Finite spacing is documented. Refine each sign-changing derivative bracket by bisection.
+      const slope=t=>{
+        const z=t-3*T-76
+        return -W*Math.sin(W*t)+2*p.b*W*Math.sin(2*W*t)-0.23*z/(49*49)*Math.exp(-0.5*(z/49)**2)
+      }
+      const out=[]
+      let a=1.6*T, sa=slope(a)
+      while (a<4.6*T) {
+        const b=Math.min(a+.25,4.6*T), sb=slope(b)
+        if ((sa>0)!==(sb>0)) {
+          let lo=a,hi=b
+          while (hi-lo>1e-8) {
+            const mid=(lo+hi)/2
+            if ((slope(mid)>0)===(sa>0)) lo=mid
+            else hi=mid
+          }
+          const t=(lo+hi)/2
+          out.push({t,h:sea(t,p),kind:sa>0?'high':'low'})
+        }
+        a=b;sa=sb
+      }
+      return out
+    }
+    const out=[]
+    const add=(t,kind)=>out.push({t,kind,h:sea(t,p)})
+    for(const k of [2,3,4]) {
+      if (p.b>0.25) {
+        const tau=Math.acos(1/(4*p.b))/W
+        add(k*T-tau,'high')
+        add(k*T,'low')
+        add(k*T+tau,'high')
+      } else add(k*T,'high')
+      add((k+.5)*T,'low')
+    }
+    return out
+  }
   function score(actual,estimate,p) {
     const pairs=['high','low'].flatMap(k=>matchKind(actual.filter(e=>e.kind===k),estimate.filter(e=>e.kind===k)))
     const wrong=[2,3,4].filter(k=>hasDouble(actual,k)!==hasDouble(estimate,k)).length
     return {pairs, wrong, miss:actual.length-pairs.length, extra:estimate.length-pairs.length,
       gapTruth:actual.filter(e=>inGap(e.t,p)).length,
-      gapHits:pairs.filter(e=>inGap(e.truth.t,p)).length,
+      gapTruthMatched:pairs.filter(e=>inGap(e.truth.t,p)).length,
+      gapBothInside:pairs.filter(e=>inGap(e.truth.t,p) && inGap(e.pred.t,p)).length,
       gapPred:estimate.filter(e=>inGap(e.t,p)).length}
   }
   function run(config={}) {
     const p={...defaults,...config}, rows=samples(p), boundary=p.gap ? gapBounds(p) : null
-    const actual=scored(turns(dense(t=>sea(t,p)),true))
+    const actual=truthEvents(p)
     const methods={}
     for (const id of METHODS) {
       const isFit=id==='m2'||id==='m4', fn=isFit?fit(rows,id==='m2'?1:2):null
@@ -136,7 +175,7 @@
     }
     return {p,rows,actual,methods}
   }
-  const api={T,W,METHODS,names,defaults,sea,gapBounds,inGap,vertex,turns,fit,dense,run,hasDouble,matchKind}
+  const api={T,W,METHODS,names,defaults,sea,gapBounds,inGap,vertex,turns,fit,dense,run,hasDouble,matchKind,score,truthEvents}
   if (typeof module!=='undefined' && module.exports) module.exports=api
   else root.Tide=api
 })(typeof globalThis!=='undefined'?globalThis:this)
