@@ -67,3 +67,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [测试与阶段记录](docs/stages.md) · [格式与用例](examples/lesson.json)
+
+[独立评审、问题与复验](docs/reviews/README.md)
