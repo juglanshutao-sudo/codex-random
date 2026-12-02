@@ -1,0 +1,4 @@
+report,ordinal,uri,module,module_release,format,mime,size,status,action,messages,review_reasons
+examples/accession.xml,1,examples/accession/register.txt,ASCII-hul,1.4.2,ASCII,text/plain; charset=US-ASCII,29,Well-Formed and valid,pass,0,
+examples/accession.xml,2,examples/accession/index-1.txt,ASCII-hul,1.4.2,ASCII,text/plain; charset=US-ASCII,17,Not well-formed,review,1,status_requires_review|message_error
+examples/accession.xml,3,examples/accession/index-2.txt,ASCII-hul,1.4.2,ASCII,text/plain; charset=US-ASCII,17,Not well-formed,review,1,status_requires_review|message_error

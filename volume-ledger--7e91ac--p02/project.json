@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "测定网格变化引起的积分误差",
+  "main_user_action": "测定网格变化引起的积分误差",
+  "core_mechanism": "精确交叠投影与中心插值的质量缺陷对偶证书",
+  "inputs_outputs": "源网格、目标网格、单元均值→权重和最坏反例",
+  "project_path": "volume-ledger--7e91ac--p02",
+  "title": "Volume Ledger · 换网格时，质量去了哪里？",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/cycles.png",
+  "run": "python ledger.py examples/pulse.json",
+  "review": "reviews/README.md",
+  "research": true,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p09",
+    "/root/p10",
+    "/root/p11"
+  ],
+  "reviewed_source": "7b83916d22f6a7e4f4384ae38db2cd382d73b5cd",
+  "verified_source": "27835f86a8662391ea3c4636178a7cc8f8b92ff2"
+}

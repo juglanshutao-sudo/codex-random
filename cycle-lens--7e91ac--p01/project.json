@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "category": "F",
+  "purpose": "研究排队时长估计的覆盖率",
+  "main_user_action": "研究排队时长估计的覆盖率",
+  "core_mechanism": "在完整再生周期上计算比率残差置信区间并与独立顾客区间成对比较",
+  "inputs_outputs": "到达率与周期数→覆盖率、区间宽度与原始试验",
+  "project_path": "cycle-lens--7e91ac--p01",
+  "title": "Cycle Lens · 等待时间的置信区间有多准？",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "coverage.png",
+  "run": "python3 -B -m unittest -v",
+  "review": "reviews/README.md",
+  "research": true,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p07",
+    "/root/p11",
+    "/root/p12"
+  ],
+  "reviewed_source": "5c550be1774db9e5ebc915c8d96f9ffff6a01bcc",
+  "verified_source": "5e568bcdc5485887b4f54054749143ea66e185ab"
+}

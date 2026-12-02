@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "category": "C",
+  "purpose": "摄影资料员归并同一批底片的帧编号与扫描文件",
+  "main_user_action": "摄影资料员归并同一批底片的帧编号与扫描文件",
+  "core_mechanism": "针对逐卷接触表的显式帧号和档名抽取规则，区分半格 A 后缀、重扫版本、重复占位和漏扫，输出逐帧对照清单",
+  "inputs_outputs": "接触表 CSV 和扫描目录→逐帧映射及可核查异常",
+  "project_path": "plate-key--7e91ac--p05",
+  "title": "底片对号 · Plate Key",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/handoff.csv",
+  "run": "python3 plate_key.py demo/contact.csv demo/scans",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": true,
+  "reviewers": [
+    "/root/p10"
+  ],
+  "reviewed_source": "bda85af380ef2cdb8fc21781c84e9264a04cca12",
+  "verified_source": "282ccf956089fc1757c34c86f9b5b30df2d91405"
+}

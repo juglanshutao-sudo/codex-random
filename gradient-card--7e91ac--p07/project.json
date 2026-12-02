@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "扩散成像数据维护者检查配对的梯度表和采集卷数",
+  "main_user_action": "扩散成像数据维护者检查配对的梯度表和采集卷数",
+  "core_mechanism": "联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号",
+  "inputs_outputs": "FSL bval/bvec 与卷数→不一致及壳层分布",
+  "project_path": "gradient-card--7e91ac--p07",
+  "title": "Gradient Card · 扩散梯度采集核对卡",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/protocol-mismatch.txt",
+  "run": "python3 -B gradient_card.py samples/openneuro/run.bval samples/openneuro/run.bvec --volumes 31",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": true,
+  "reviewers": [
+    "/root/p15"
+  ],
+  "reviewed_source": "47bb36dcac9eb5cb79990cbe4579f7226d513ff5",
+  "verified_source": "d9f6bb90e0d405ccde44b16f9f371a7d82cad8ab"
+}

@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "category": "G",
+  "purpose": "学习者检验周期彩砖拼贴的对称性",
+  "main_user_action": "学习者检验周期彩砖拼贴的对称性",
+  "core_mechanism": "枚举二面体与环面平移作用求稳定子、轨道代表和等价映射证书",
+  "inputs_outputs": "矩形彩砖格→对称群元素及规范形式",
+  "project_path": "tile-quotient--7e91ac--p14",
+  "title": "Tile Quotient · 环面彩砖对称分类器",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/count-3x3.json",
+  "run": "python3 -B tile.py compare examples/medallion.tile examples/turned.tile > match.json",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p12"
+  ],
+  "reviewed_source": "091286bf2d82d3ee15037367035533b284c1b682",
+  "verified_source": "6dc207e27ce2f7101f85355a019c9a590a285417"
+}
