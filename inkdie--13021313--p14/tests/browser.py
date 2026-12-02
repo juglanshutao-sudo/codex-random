@@ -7,7 +7,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'evidence/v1'
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'evidence/v3'
 out.mkdir(parents=True, exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -37,10 +37,25 @@ with sync_playwright() as driver:
         for d in 'EW'*6:move(d)
         assert 'Roll limit' in page.locator('#notice').inner_text();click('#undo');assert page.locator('[data-d="E"]').is_enabled()
         click('#reset');click('#cancel');click('#reset');click('#confirm')
+        for d in 'EW':move(d)
+        click('#check');click('#hint')
+        assert 'Roll north' in page.locator('#hint-text').inner_text()
+        assert '6 more rolls' in page.locator('#check-detail').inner_text()
+        capture('-route-check');click('#close')
+        assert page.locator('#rolls').inner_text().startswith('02')
+        for d in 'EW'*4:move(d)
+        click('#check');page.get_by_text('No route from',exact=False).wait_for()
+        assert not page.locator('#hint').count();click('#close')
+        assert page.locator('#rolls').inner_text().startswith('10')
+        click('#reset');click('#confirm')
         for idx,(plate,proof) in enumerate(proofs.items()):
             for d in proof['path']:move(d)
             assert 'Plate complete' in page.locator('#notice').inner_text()
-            if idx==2:capture('-printed')
+            if idx==2:
+                capture('-printed')
+                if label=='mobile':
+                    page.locator('#net').scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/'mobile-faces.png'))
             click('#replay');click('[data-route="optimal"]');click('#watch')
             for d in proof['path']:click('#next')
             assert page.locator('#next').is_disabled()
@@ -51,7 +66,7 @@ with sync_playwright() as driver:
         page.evaluate("localStorage.setItem('inkdie.press.v1','broken')");page.reload()
         assert 'fresh plate' in page.locator('#notice').inner_text()
         assert not errors,errors
-        print(label,width,height,'four optimal paths, proof viewer, reload, broken save, undo, roll limit, reset and library passed')
+        print(label,width,height,'route check, one-step hint, impossible continuation, four optimal paths, proof viewer, reload, broken save, undo, roll limit, reset and library passed')
         ctx.close()
     browser.close()
 server.shutdown()

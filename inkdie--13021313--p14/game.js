@@ -1,12 +1,13 @@
 'use strict';
 const $=id=>document.getElementById(id), storeKey='inkdie.press.v1', pad=n=>String(n).padStart(2,'0');
 const coord=(x,y)=>String.fromCharCode(65+x)+(y+1), names={N:'north',E:'east',S:'south',W:'west'};
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 let book={plate:0,runs:{},best:{}}, message='', storageOK=true, playback=null;
 try{
   const raw=localStorage.getItem(storeKey);
   if(raw){
     const input=JSON.parse(raw);
-    if(!Number.isInteger(input.plate)||!Plates[input.plate]||!input.runs||!input.best)throw Error();
+    if(!record(input)||!Number.isInteger(input.plate)||!Plates[input.plate]||!record(input.runs)||!record(input.best))throw Error();
     for(const l of Plates){
       if(input.runs[l.id]!==undefined)Ink.walk(l,input.runs[l.id]);
       if(input.best[l.id]!==undefined&&Ink.walk(l,input.best[l.id]).printed!==l.goals.length)throw Error();
@@ -26,6 +27,9 @@ function render(){
   const l=level(),route=playback?playback.path.slice(0,playback.cursor):live(), s=Ink.walk(l,route);
   $('edition').textContent='Plate '+pad(book.plate+1)+' / '+pad(Plates.length)+'   ·   '+l.edition;
   $('title').innerHTML=l.name+'<i>.</i>';$('coords').textContent=(playback?'REPLAY':'BLOCK')+' / '+coord(s.x,s.y);
+  const target=l.goals[s.printed];
+  $('goal-strip').textContent=target?'Mark '+pad(s.printed+1)+' · '+coord(target.x,target.y)+' · Face '+target.face+' in '+Ink.colors[target.color]:(s.printed===1?'Impression printed':'All '+s.printed+' impressions printed');
+  $('board').setAttribute('viewBox',matchMedia('(max-width:760px)').matches?'67 7 490 390':'0 0 620 400');
   $('board').innerHTML=PrintBed.draw(l,s);$('count').textContent=s.printed+' / '+l.goals.length;
   $('rolls').innerHTML=pad(route.length)+' <small>/ '+l.limit+'</small>';
   $('down').textContent='Down / '+s.pose[1];
@@ -35,6 +39,7 @@ function render(){
     const [c,r,label]=places[i],ink=s.ink[f-1];return '<div title="'+label+', face '+f+', '+(Ink.colors[ink]||'uninked')+'" aria-label="'+label+', face '+f+', '+(Ink.colors[ink]||'uninked')+'" class="face '+(i===1?'bottom ':'')+(ink!=='.'?'inked':'')+'" style="grid-area:'+r+'/'+c+';--face:'+PrintBed.ink[ink]+'"><b>'+f+'</b><small>'+label+'</small></div>';
   }).join('')+'</div>';
   const finished=s.printed===l.goals.length,limit=route.length===l.limit;
+  $('check').disabled=!!playback||finished;
   $('undo').disabled=!!playback||!route.length;$('reset').disabled=!!playback||!route.length;
   document.querySelectorAll('[data-d]').forEach(b=>b.disabled=!!playback||finished||limit);
   $('save').textContent=storageOK?'Saved on this device':'Storage unavailable';
@@ -57,10 +62,15 @@ function roll(d){
   const tile=l.map[n.y][n.x], g=l.goals[s.printed];
   if(n.printed===l.goals.length){
     if(!book.best[l.id]||route.length<book.best[l.id].length)book.best[l.id]=route;
-  }else if(route.length<l.limit){
+  }else{
     if(n.printed>s.printed)message='Impression '+n.printed+' printed. '+describe(l,n,route);
     else if(Ink.colors[tile])message='Face '+n.pose[1]+' picked up '+Ink.colors[tile].toLowerCase()+'. '+describe(l,n,route);
-    else if(g.x===n.x&&g.y===n.y)message='Face '+n.pose[1]+' landed here. '+describe(l,n,route);
+    else if(g.x===n.x&&g.y===n.y){
+      const face=n.pose[1],actual=Ink.colors[n.ink[face-1]],required=Ink.colors[g.color].toLowerCase();
+      message=face===g.face?'Face '+face+' is '+(actual?actual.toLowerCase():'dry')+'. Ink it in '+required+' and return to '+coord(g.x,g.y)+'.':
+        'Face '+face+' landed '+(actual?'in '+actual.toLowerCase():'dry')+'. This mark needs face '+g.face+' in '+required+' underneath.';
+    }
+    if(route.length===l.limit)message='Roll limit reached. Undo a roll or reset the plate.';
   }
   save();render();
 }
@@ -72,8 +82,34 @@ function library(){
   document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>select(+b.dataset.level));
 }
 $('library').onclick=library;$('close').onclick=closeModal;
-$('help').onclick=()=>dialog('How to play','<h2>Roll to print.</h2><ol><li>Roll one square using the arrows, WASD, direction buttons, or a neighboring tile. North is up.</li><li>A striped ink pad colors whichever numbered face lands on it. A different pad replaces that face’s old ink. Blank tiles leave it alone.</li><li>Land on mark 01 with its required face and ink underneath. Print later marks in order before the roll limit.</li><li>Undo retraces a roll, including its ink. The route viewer can demonstrate the shortest solution without changing your own progress.</li></ol>');
+$('help').onclick=()=>dialog('How to play','<h2>Roll to print.</h2><ol><li>Roll one square using the arrows, WASD, direction buttons, or a neighboring tile. North is up.</li><li>A striped ink pad colors whichever numbered face lands on it. A different pad replaces that face’s old ink. Blank tiles leave it alone.</li><li>Land on mark 01 with its required face and ink underneath. Print later marks in order before the roll limit.</li><li>Undo retraces a roll, including its ink. Check my route tests whether your current position can finish in time. Reveal one next roll if you want a hint. The route viewer can demonstrate a full shortest solution.</li></ol>');
 $('undo').onclick=undo;$('reset').onclick=()=>{dialog('Working route','<h2>Reset this plate?</h2><p>This clears the current route and ink. Your best completed print is kept.</p><button class="primary" id="confirm">Reset plate</button><button class="secondary" id="cancel">Keep playing</button>');$('confirm').onclick=()=>{book.runs[level().id]='';message='';save();closeModal();render();};$('cancel').onclick=closeModal;};
+// Yield between search slices so the proof dialog can be closed at any time.
+let checkToken=0;
+$('modal').addEventListener('close',()=>{checkToken++;});
+$('check').onclick=async()=>{
+  const token=++checkToken,l=level(),route=live(),start=Ink.walk(l,route),remaining=l.limit-route.length;
+  dialog('Route check','<h2>Can it print?</h2><p id="check-detail">Checking continuations within your remaining '+remaining+' rolls…</p>');
+  const iterator=Ink.search(l,start,remaining);
+  let result;
+  do{
+    await new Promise(resolve=>setTimeout(resolve,0));
+    if(token!==checkToken||!$('modal').open)return;
+    result=iterator.next();
+  }while(!result.done);
+  const proof=result.value;
+  if(!proof){
+    $('check-detail').textContent='No route from '+coord(start.x,start.y)+' can finish this plate in the remaining '+remaining+' rolls. Undo to try an earlier position, or reset the plate.';
+    return;
+  }
+  $('check-detail').textContent='From '+coord(start.x,start.y)+', the shortest finish takes '+proof.length+' more roll'+(proof.length===1?'':'s')+'. You have '+remaining+' left.';
+  const reveal=document.createElement('button');reveal.className='primary';reveal.id='hint';reveal.textContent='Reveal next roll';$('content').append(reveal);
+  reveal.onclick=()=>{
+    const d=proof.path[0],next=Ink.step(l,start,d),face=next.pose[1],ink=next.ink[face-1],cell=l.map[next.y][next.x];
+    const effect=next.printed>start.printed?'It prints mark '+pad(next.printed)+'.':Ink.colors[cell]?'The pad inks face '+face+' in '+Ink.colors[cell].toLowerCase()+'.':ink==='.'?'The face stays dry.':'It carries '+Ink.colors[ink].toLowerCase()+'.';
+    const hint=document.createElement('p');hint.id='hint-text';hint.textContent='Roll '+names[d]+' to '+coord(next.x,next.y)+'. Face '+face+' lands underneath. '+effect;reveal.replaceWith(hint);
+  };
+};
 const proofs={};
 $('replay').onclick=()=>{
   const l=level();let chosen=live()?'current':'optimal';
@@ -95,3 +131,5 @@ document.addEventListener('keydown',e=>{
   if(d){e.preventDefault();roll(d);}else if(e.key==='z'){e.preventDefault();undo();}
 });
 save();render();
+
+matchMedia('(max-width:760px)').addEventListener('change',render);

@@ -23,10 +23,10 @@ const PrintBed=(()=>{
         const gx=left+x*cell,gy=top+y*cell,t=cell-2,half=t/2,idx=l.goals.findIndex(g=>g.x===x&&g.y===y);
         svg+='<g class="tile-hit" data-xy="'+x+','+y+'" transform="translate('+gx+' '+gy+')"><rect width="'+t+'" height="'+(t+5)+'" fill="#142f34"/><rect class="tile-top" width="'+t+'" height="'+t+'" fill="'+((x+y)%2?'#e2dcc7':'#e9e3d0')+'"/><g transform="translate('+half+' '+half+')">';
         if(ink[char]){
-          svg+='<rect x="-31" y="-31" width="62" height="62" rx="3" fill="'+ink[char]+'"/><rect x="-29" y="-29" width="58" height="58" fill="url(#carve)"/><circle r="19" fill="'+ink[char]+'" stroke="#f4dcb4"/><circle r="15" fill="none" stroke="#f4dcb4" stroke-width=".8"/><text '+font+' y="4" fill="#fff0d5" font-size="12">'+char.toUpperCase()+'</text>';
+          svg+='<rect x="-31" y="-31" width="62" height="62" rx="3" fill="'+ink[char]+'"/><rect x="-29" y="-29" width="58" height="58" fill="url(#carve)"/><circle r="19" fill="'+ink[char]+'" stroke="#f4dcb4"/><circle r="15" fill="none" stroke="#f4dcb4" stroke-width=".8"/><text '+font+' y="4" fill="#fff0d5" font-size="12">'+Ink.colors[char][0]+'</text>';
         }else if(idx>=0){
           const g=l.goals[idx],color=ink[g.color],done=idx<s.printed;
-          svg+='<rect x="-30" y="-30" width="60" height="60" fill="'+(done?color:'none')+'" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(done?'none':'4 3')+'"/><text x="0" y="8" font-family="Georgia" font-style="italic" font-size="38" text-anchor="middle" fill="'+(done?'#fff3cf':color)+'">'+(done?'✓':String(idx+1).padStart(2,'0'))+'</text><text '+font+' y="23" font-size="8" fill="'+(done?'#fff3cf':color)+'">FACE '+g.face+'</text>';
+          svg+='<rect x="-30" y="-30" width="60" height="60" fill="'+(done?color:'none')+'" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(done?'none':'4 3')+'"/><text x="0" y="2" font-family="Georgia" font-style="italic" font-size="33" text-anchor="middle" fill="'+(done?'#fff3cf':color)+'">'+(done?'✓':String(idx+1).padStart(2,'0'))+'</text><text '+font+' y="24" font-size="19" fill="'+(done?'#fff3cf':color)+'">F'+g.face+'</text>';
         }else svg+='<path d="M-3 0h6m-3-3v6" stroke="#a5a595" stroke-width="1"/>';
         svg+='</g></g>';
       }

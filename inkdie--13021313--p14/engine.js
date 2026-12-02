@@ -30,9 +30,10 @@ const Ink = (() => {
   }
   function key(s){return [s.x,s.y,s.pose.join(''),s.ink,s.printed].join('/');}
   // A FIFO traversal explores every shallower layer before accepting a witness.
-  function solve(level,limit=level.limit){
-    const start=initial(level), nodes=[{s:start,prev:-1,via:'',depth:0}], seen=new Set([key(start)]), widths=[];
+  function* search(level,start,limit){
+    const nodes=[{s:start,prev:-1,via:'',depth:0}], seen=new Set([key(start)]), widths=[];
     for(let i=0;i<nodes.length;i++){
+      if(i && i%512===0)yield i;
       const node=nodes[i], depth=node.depth; widths[depth]=(widths[depth]||0)+1;
       if(node.s.printed===level.goals.length){
         let path='', n=node; while(n.prev>=0){path=n.via+path;n=nodes[n.prev];}
@@ -47,6 +48,12 @@ const Ink = (() => {
     }
     return null;
   }
-  return {initialPose,colors,rotate,initial,step,walk,key,solve};
+  function solve(level,limit=level.limit){
+    const searcher=search(level,initial(level),limit);
+    let result;
+    do {result=searcher.next();} while(!result.done);
+    return result.value;
+  }
+  return {initialPose,colors,rotate,initial,step,walk,key,solve,search};
 })();
 if(typeof module!=='undefined')module.exports=Ink;

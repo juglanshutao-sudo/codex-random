@@ -5,3 +5,14 @@ dialog{border:1px solid var(--black);padding:24px;background:var(--paper);color:
 @media(min-width:1500px){.wrap{max-width:1320px}.intro{padding-top:39px;padding-bottom:32px}#board{max-height:510px}}
 @media(max-width:760px){.wrap{padding:0 16px}.work{grid-template-columns:1fr;gap:4px}.intro{padding:22px 0 17px;align-items:start;display:block}.intro h1{font-size:53px}.lead{font-size:13px;max-width:none;margin:8px 0 0}.lead br{display:none}.lead br:after{content:' '}.bedbar{margin:13px 14px 2px}.bedfoot{margin:2px 0 12px;gap:20px}.controls{gap:13px;padding:9px 0}.dpad button{min-width:41px;height:35px}.tools{gap:4px}.tools button{padding:0 8px}.work aside{display:grid;gap:0 22px;grid-template-columns:1.05fr 1fr}.work aside section{margin-bottom:12px}.work aside .route{grid-column:1/-1}.job{gap:9px;align-items:start}.job h2{font-size:21px}.seal{width:39px;height:47px;font-size:23px}.job p{font-size:11px}.netwrap{grid-template-columns:repeat(4,30px);grid-template-rows:repeat(3,29px);gap:1px;margin-top:12px}.face b{font-size:14px}.face small{font-size:6px}.netnote{font-size:11px}.sectionhead .smallnum{font-size:9px}.sectionhead .micro{font-size:9px;letter-spacing:.7px}header{height:53px}.brand{font-size:22px}.brand img{width:27px;height:27px}nav{gap:14px}nav button{font-size:12px}footer{font-size:9px}#notice{font-size:13px;min-height:42px}}
 @media(max-width:360px){.wrap{padding:0 10px}.intro h1{font-size:45px}.tools button{padding:0 5px}.controls{gap:8px}.work aside{gap:0 10px}}
+
+#goal-strip{text-align:center;color:#f8eed6;font:600 14px/1.35 Arial,sans-serif;margin:0 12px 12px}
+@media(max-width:760px){
+ .work aside{display:block}.job p{font-size:13px}.work aside .order{padding-bottom:7px}
+ .block{display:grid;grid-template-columns:minmax(166px,1fr) 1fr;align-items:center;column-gap:16px}.block .sectionhead{grid-column:1/-1}
+ .netwrap{grid-template-columns:repeat(4,38px);grid-template-rows:repeat(3,36px);gap:2px}
+ .face b{font-size:18px}.face small{font:9.5px/1.35 Arial,sans-serif}.netnote{text-align:left;max-width:150px;font-size:14px}
+ .smallnum,.sectionhead .smallnum,.sectionhead .micro{font-size:11px}.bedfoot{font-size:11px}.job h2{font-size:25px}
+}
+
+.route button+button{border-top:1px solid var(--rule);padding-top:10px}#hint-text{border-left:3px solid var(--red);padding-left:12px}.route button:disabled{opacity:.5}
