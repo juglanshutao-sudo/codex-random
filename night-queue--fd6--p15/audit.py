@@ -49,6 +49,7 @@ def verify(night, plan):
             seconds = math.ceil(leg / night.rate)
             require(seg["end_s"] - now == seconds, "slew duration mismatch")
             now += seconds
+        arrival = now
         if cursor < len(timeline) and isinstance(timeline[cursor], dict) and timeline[cursor].get("kind") == "wait":
             seg = take("wait")
             require(seg.get("for_id") == name, "wait target mismatch")
@@ -59,6 +60,9 @@ def verify(night, plan):
         require(type(idx) is int and 0 <= idx < len(t.windows), "invalid window index")
         lo, hi = t.windows[idx]
         require(lo <= now and end <= hi and end-now == t.exposure, "exposure duration/window mismatch")
+        choices = [(max(arrival, start), index) for index,(start, stop) in enumerate(t.windows)
+                   if max(arrival, start) + t.exposure <= stop]
+        require((now,idx) == min(choices), "noncanonical exposure start or window index")
         now, spent, priority = end, spent + leg, priority + t.priority
         previous, pointing = name, t.pointing
     require(spent <= night.budget, "slew budget exceeded")

@@ -69,3 +69,7 @@ Astroplan's scheduling example accounts for slew and filter transitions and incl
 OR-Tools demonstrates travel-time matrices, waiting and time-window routing. Here every exposure must fit one interval, targets are optional and a separate angular cap constrains travel. [OR-Tools VRPTW](https://developers.google.com/optimization/routing/vrptw)
 
 The implementation, synthetic examples, tests and generated outputs were created for this project using Python and its standard library. The links above are conceptual references. The project carries the [MIT License](LICENSE).
+
+### How late could this order still be run?
+
+`python3 margin.py examples/wrap-night.json evidence/wrap-night.plan.json` replays the certificate, then schedules its exposures backwards from night end. Each reverse step reserves the slew to the already placed successor and chooses the latest legal start across the target's supplied windows. This answers how much lateness the **same route** can absorb if the rest of the night is rescheduled. Margins cannot be added across targets. Disjoint visibility windows can leave infeasible gaps between the reported earliest and latest times. Alder's latest start is second 156, 26 seconds after its planned start. [All five exposures](evidence/margin.json)
