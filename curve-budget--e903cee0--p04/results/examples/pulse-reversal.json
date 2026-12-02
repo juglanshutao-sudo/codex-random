@@ -1,0 +1,74 @@
+{
+  "budget": 5,
+  "family": "pulse",
+  "factor": 1,
+  "phase": 0,
+  "peaks": [
+    31,
+    86,
+    141,
+    196
+  ],
+  "camera": [
+    96,
+    40
+  ],
+  "indices": {
+    "uniform": [
+      0,
+      64,
+      128,
+      192,
+      256
+    ],
+    "extrema": [
+      0,
+      86,
+      141,
+      196,
+      256
+    ],
+    "lttb": [
+      0,
+      31,
+      86,
+      196,
+      256
+    ]
+  },
+  "scores": [
+    {
+      "family": "pulse",
+      "factor": 1,
+      "phase": 0,
+      "budget": 5,
+      "method": "uniform",
+      "events": 4,
+      "retained": 0,
+      "rmse": 0.12475657231036107,
+      "pixel_loss": 0.5223880597014925
+    },
+    {
+      "family": "pulse",
+      "factor": 1,
+      "phase": 0,
+      "budget": 5,
+      "method": "extrema",
+      "events": 4,
+      "retained": 3,
+      "rmse": 0.5719895707751294,
+      "pixel_loss": 0.9785932721712538
+    },
+    {
+      "family": "pulse",
+      "factor": 1,
+      "phase": 0,
+      "budget": 5,
+      "method": "lttb",
+      "events": 4,
+      "retained": 3,
+      "rmse": 0.7857855421745003,
+      "pixel_loss": 0.9810725552050473
+    }
+  ]
+}

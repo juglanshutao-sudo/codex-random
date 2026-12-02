@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P11",
+  "slot": "P11",
+  "name": "Cycle Cast",
+  "summary": "在时间留出集检验自行车需求预测。Regularized autoregressive count forecast with cyclical calendar features, recursive multi-step inference and chronological holdout against seasonal persistence.",
+  "category": "E",
+  "purpose": "Bike-share analysts forecasting hourly rental counts",
+  "main_user_action": "Fit a local calendar and lag model, forecast a specified horizon, inspect errors and reload the fitted model",
+  "core_mechanism": "Regularized autoregressive count forecast with cyclical calendar features, recursive multi-step inference and chronological holdout against seasonal persistence",
+  "inputs_outputs": "Hourly rentals and timestamps to model, predictions and rolling-origin errors",
+  "path": "cycle-cast--e903cee0--p11",
+  "owner": "/root/p11",
+  "status": "独立审查中",
+  "research": false,
+  "claim_sequence": 219,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "4417b7d77dc60f32e0c23df55b02a82da3a4faba",
+  "demo": "evidence/forecast-audit.png",
+  "evidence": "evidence/backtest/summary.json",
+  "demand_evidence": "docs/references.md",
+  "run": "python cyclecast.py forecast evidence/model.json --horizon 6",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P11-independent.md"
+  ]
+}

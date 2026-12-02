@@ -1,0 +1,38 @@
+{
+  "uniform": {
+    "indices": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "apex_retained": false,
+    "rmse": 0.24253562503633297,
+    "pixel_loss": 0.5
+  },
+  "apex": {
+    "indices": [
+      0,
+      3,
+      8,
+      12,
+      16
+    ],
+    "apex_retained": true,
+    "rmse": 0.3213533473549158,
+    "pixel_loss": 0.782051282051282
+  },
+  "bracketed": {
+    "indices": [
+      0,
+      2,
+      3,
+      4,
+      16
+    ],
+    "apex_retained": true,
+    "rmse": 0.0,
+    "pixel_loss": 0.0
+  }
+}

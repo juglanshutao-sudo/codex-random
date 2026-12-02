@@ -50,3 +50,5 @@ python phase.py --out /tmp/stefan-phase.csv
 ```
 
 已附静态结果图。`python plot_phase.py --csv /tmp/stefan-phase.csv --out /tmp/stefan-phase.png` 可用 Matplotlib 3.6+ 重绘。
+
+[独立评审、问题与复验](docs/reviews/README.md)

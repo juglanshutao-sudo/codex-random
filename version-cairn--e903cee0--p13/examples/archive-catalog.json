@@ -1,0 +1,14 @@
+{
+  "transfer-desk": [
+    {"label": "winter", "requires": [{"package": "reader", "allow": ["stereo"]}]}
+  ],
+  "reader": [
+    {"label": "surround", "requires": [{"package": "bridge", "allow": ["wide"]}]},
+    {"label": "stereo", "requires": [{"package": "bridge", "allow": ["narrow"]}]}
+  ],
+  "bridge": [
+    {"label": "wide", "requires": [{"package": "reader", "allow": ["surround"]}]},
+    {"label": "narrow", "requires": [{"package": "reader", "allow": ["stereo"]}]}
+  ],
+  "meter": [{"label": "needle", "requires": []}]
+}

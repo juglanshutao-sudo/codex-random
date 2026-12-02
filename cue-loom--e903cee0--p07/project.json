@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P07",
+  "slot": "P07",
+  "name": "Cue Loom",
+  "summary": "按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics.",
+  "category": "C",
+  "purpose": "Subtitle editors adapting a timed transcript to a different cut",
+  "main_user_action": "Set corresponding time anchors and inspect/export retimed SRT",
+  "core_mechanism": "Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics",
+  "inputs_outputs": "SRT and sync points to timed subtitle and audit",
+  "path": "cue-loom--e903cee0--p07",
+  "owner": "/root/p07",
+  "status": "研发及独立复验通过",
+  "research": false,
+  "claim_sequence": 215,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "649667370e8580eddb757e16bb157ecca00ccf91",
+  "final_code_commit": "ce2d450d6d231c0f5aefe365b1754bf7212ce18e",
+  "demo": "evidence/final-cut.srt",
+  "evidence": "evidence/ffprobe.json",
+  "demand_evidence": "docs/references.md",
+  "run": "python cue_loom.py examples/rough-cut.srt examples/claps.csv --dry-run",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P07-final.md",
+    "reviews/P07-independent.md"
+  ]
+}

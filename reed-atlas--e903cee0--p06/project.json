@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P06",
+  "slot": "P06",
+  "name": "Reed Atlas",
+  "summary": "把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI.",
+  "category": "D",
+  "purpose": "Whistle learners preparing playable rehearsal sheets",
+  "main_user_action": "Compile ABC melody to printable fingering and playable performance",
+  "core_mechanism": "Rational duration parser maps written notes to six-hole patterns and synchronized MIDI",
+  "inputs_outputs": "ABC score to SVG and MIDI",
+  "path": "reed-atlas--e903cee0--p06",
+  "owner": "/root/p06",
+  "status": "独立审查中",
+  "research": false,
+  "claim_sequence": 214,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "3c20eeb884e8e6c16c1709cc9077ffa9717085af",
+  "demo": "examples/estuary/sheet-01.svg",
+  "evidence": "evidence/estuary.ogg",
+  "demand_evidence": "docs/design.md",
+  "run": "python reed_atlas.py compile examples/estuary.abc practice",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ],
+  "review_files": [
+    "reviews/P06-independent.md"
+  ]
+}
