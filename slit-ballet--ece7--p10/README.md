@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 python ballet.py scan works/the-pleated-hour.gif examples/needle.json my-print
 ```
 
-换成自己的素材，只需把第一个参数换成 GIF 或装有 PNG、JPEG 静帧的目录。帧目录按文件名自然排序，pose2 在 pose10 前。所有帧须同尺寸，透明像素合成于黑底。EXIF 方向沿用存储像素，建议预先将摄影素材烘焙为一致方向。动画按解码后的帧序号取样，变帧时 GIF 的长短停顿不会自动转换成时间权重。输出位置须是上级已存在的新文件或新目录，同名作品会得到保留。
+换成自己的素材，只需把第一个参数换成 GIF 或装有 PNG、JPEG 静帧的目录。帧目录按文件名自然排序，pose2 在 pose10 前。所有帧须同尺寸，透明像素合成于黑底。EXIF 方向沿用存储像素，建议预先将摄影素材烘焙为一致方向。默认按解码后的帧序号取样。需要保留停顿长度时可选用下文的实时时钟。输出位置须是上级已存在的新文件或新目录，同名作品会得到保留。
 
 ## 改动作，改扫描
 
@@ -44,10 +44,12 @@ python plate.py works my-contact-print.jpg
 
 独立于生产算法的检查器以有理数推导三张成品的 2,880 个狭缝位置，并用 Pillow 重开 GIF 与 PNG 对比 1,013,760 个 RGB 像素。接触印样左侧的浅线取自旁边成品实际的一列。海报排印优先使用本机 DejaVu Serif/Sans/Mono，缺失时回退至 Pillow 字体，原始 GIF 和三个洗印作品不依赖字体。
 
-本目录由 P10 负责人 /root/p10 实现。V1 已执行作者验证，等待本批次独立审查。[立项与实际阅读的三个参照](REFERENCES.md) · [迭代与验证记录](evidence/iterations.md) · [可复核输出](evidence/v1.txt)
+本目录由 P10 负责人 /root/p10 实现。作者的初版与后续独立复验分别记录在迭代与审查材料中。[立项与实际阅读的三个参照](REFERENCES.md) · [迭代与验证记录](evidence/iterations.md) · [可复核输出](evidence/v1.txt)
 
 舞谱、程序、源舞蹈、三条扫描路径、成片、海报和坐标夹具均为本项目原创。Pillow 使用 HPND 许可，NumPy 使用 BSD-3-Clause 许可，DejaVu 字体含 Bitstream Vera 派生许可；本目录只提供依赖清单，不打包第三方库、字体和参照作品图像。
 
 ### 用实际曝光时间洗印与复核
 
 扫描配方使用 `"time_unit":"elapsed_ms"` 时，读取 GIF 各帧延迟。静态帧序列可给出顺序相同的正整数 durations_ms 数组。时间边界属于下一帧，终点属于最后一帧，支持正扫、倒扫和定格。默认设置按帧号进行，沿用原作的视觉节奏。运行 `python ballet.py verify examples/hold.gif works/hold` 可重放 100/800/100 毫秒的三色样片。11 个采样列分别落在三帧的数量为 1、8、2。verify 同时检查源帧身份、导出列坐标及 PNG。[演示配方与时间记录](works/hold/recipe.json)
+
+旧版回执支持帧号时钟，核对源尺寸、帧数、扫描参数及重放的坐标表和 PNG。该版回执缺少源帧指纹，未被采样的源像素身份只能使用新版回执核验。

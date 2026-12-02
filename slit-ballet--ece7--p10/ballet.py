@@ -84,12 +84,15 @@ def scan(src, score_file, dest):
     durations = None
     if unit == "elapsed_ms":
         durations = score.get("durations_ms")
-        if durations is None and not src.is_dir():
-            durations = []
+        if not src.is_dir():
+            native_durations = []
             with Image.open(src) as gif:
                 for i in range(gif.n_frames):
                     gif.seek(i)
-                    durations.append(gif.info.get("duration"))
+                    native_durations.append(gif.info.get("duration"))
+            if durations is not None and durations != native_durations:
+                raise ValueError("explicit durations differ from source GIF delays")
+            durations = native_durations
         if not isinstance(durations,list) or len(durations) != len(names) or any(
                 type(d) is not int or d <= 0 for d in durations):
             raise ValueError("elapsed_ms needs a positive integer duration for every frame")
@@ -131,6 +134,22 @@ def dance(score_file, dest):
         os.link(tmp.name,dest)
 
 
+def verify_receipt(original, replay):
+    version = original.get("format")
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("unknown edition format")
+    if version == 1:
+        # Old editions recorded geometry and frame-index timing, before source hashes existed.
+        fields = ("source_size", "frame_count", "time_unit", "scan")
+        if replay["time_unit"] != "frame index" or "durations_ms" in replay["scan"]:
+            raise ValueError("legacy editions require frame-index timing")
+        expected = {"format": 1, **{key: replay[key] for key in fields}}
+    else:
+        expected = replay
+    if json.dumps(original, sort_keys=True) != json.dumps(expected, sort_keys=True):
+        raise ValueError("source, exposure settings or edition fingerprint differs")
+
+
 def main():
     parser = argparse.ArgumentParser(description="狭缝舞谱 · 从时序帧中抽取可追溯的时间切片")
     modes = parser.add_subparsers(dest="operation",required=True)
@@ -154,10 +173,7 @@ def main():
                 copy = Path(tmp)/"replay"
                 scan(args.source, score, copy)
                 regenerated = read_score(copy/"recipe.json")
-                if original["format"] not in (1,2):
-                    raise ValueError("unknown edition format")
-                if original["format"] == 2 and original != regenerated:
-                    raise ValueError("source, exposure settings or edition fingerprint differs")
+                verify_receipt(original, regenerated)
                 for name in ("map.csv", "print.png"):
                     if (copy/name).read_bytes() != (args.output/name).read_bytes():
                         raise ValueError(f"replayed {name} differs from edition")
