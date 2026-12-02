@@ -1,0 +1,54 @@
+{
+  "n": 5,
+  "k": 2,
+  "m": 3,
+  "families": 120,
+  "minimum_shadow": 3,
+  "optimal_families": 10,
+  "excess": 1,
+  "selected": 80,
+  "distance_counts": {
+    "1": 80
+  },
+  "worst_distance": 1,
+  "witness": [
+    {
+      "mask": 7,
+      "family": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "shadow_size": 4,
+      "distance": 1
+    },
+    {
+      "mask": 19,
+      "family": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "shadow_size": 3,
+      "distance": 0
+    }
+  ]
+}

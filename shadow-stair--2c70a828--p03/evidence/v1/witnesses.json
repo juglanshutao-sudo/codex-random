@@ -1,0 +1,2157 @@
+[
+  {
+    "n": 5,
+    "k": 2,
+    "m": 0,
+    "families": 1,
+    "minimum_shadow": 0,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 1,
+    "families": 10,
+    "minimum_shadow": 2,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 2,
+    "families": 45,
+    "minimum_shadow": 3,
+    "optimal_families": 30,
+    "excess": 1,
+    "selected": 15,
+    "distance_counts": {
+      "1": 15
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 20,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 1
+      },
+      {
+        "mask": 5,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shadow_size": 3,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 3,
+    "families": 120,
+    "minimum_shadow": 3,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 80,
+    "distance_counts": {
+      "1": 80
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 7,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 1
+      },
+      {
+        "mask": 19,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 3,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 4,
+    "families": 210,
+    "minimum_shadow": 4,
+    "optimal_families": 75,
+    "excess": 1,
+    "selected": 135,
+    "distance_counts": {
+      "1": 135
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 15,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 23,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 5,
+    "families": 252,
+    "minimum_shadow": 4,
+    "optimal_families": 30,
+    "excess": 1,
+    "selected": 222,
+    "distance_counts": {
+      "1": 210,
+      "2": 12
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 220,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 2
+      },
+      {
+        "mask": 94,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 91,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 6,
+    "families": 210,
+    "minimum_shadow": 4,
+    "optimal_families": 5,
+    "excess": 1,
+    "selected": 205,
+    "distance_counts": {
+      "1": 120,
+      "2": 85
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 126,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 2
+      },
+      {
+        "mask": 190,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 183,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 7,
+    "families": 120,
+    "minimum_shadow": 5,
+    "optimal_families": 120,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 8,
+    "families": 45,
+    "minimum_shadow": 5,
+    "optimal_families": 45,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 9,
+    "families": 10,
+    "minimum_shadow": 5,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 2,
+    "m": 10,
+    "families": 1,
+    "minimum_shadow": 5,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 0,
+    "families": 1,
+    "minimum_shadow": 0,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 1,
+    "families": 10,
+    "minimum_shadow": 3,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 2,
+    "families": 45,
+    "minimum_shadow": 5,
+    "optimal_families": 30,
+    "excess": 1,
+    "selected": 15,
+    "distance_counts": {
+      "1": 15
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 12,
+        "family": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 5,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 3,
+    "families": 120,
+    "minimum_shadow": 6,
+    "optimal_families": 20,
+    "excess": 1,
+    "selected": 70,
+    "distance_counts": {
+      "1": 70
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 7,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 7,
+        "distance": 1
+      },
+      {
+        "mask": 11,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 4,
+    "families": 210,
+    "minimum_shadow": 6,
+    "optimal_families": 5,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 5,
+    "families": 252,
+    "minimum_shadow": 8,
+    "optimal_families": 30,
+    "excess": 1,
+    "selected": 150,
+    "distance_counts": {
+      "1": 150
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 31,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "shadow_size": 9,
+        "distance": 1
+      },
+      {
+        "mask": 79,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 8,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 6,
+    "families": 210,
+    "minimum_shadow": 9,
+    "optimal_families": 70,
+    "excess": 1,
+    "selected": 140,
+    "distance_counts": {
+      "1": 140
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 63,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        "shadow_size": 10,
+        "distance": 1
+      },
+      {
+        "mask": 95,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 9,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 7,
+    "families": 120,
+    "minimum_shadow": 9,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 110,
+    "distance_counts": {
+      "1": 110
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 127,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 10,
+        "distance": 1
+      },
+      {
+        "mask": 223,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "shadow_size": 9,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 8,
+    "families": 45,
+    "minimum_shadow": 10,
+    "optimal_families": 45,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 9,
+    "families": 10,
+    "minimum_shadow": 10,
+    "optimal_families": 10,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 5,
+    "k": 3,
+    "m": 10,
+    "families": 1,
+    "minimum_shadow": 10,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 0,
+    "families": 1,
+    "minimum_shadow": 0,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 1,
+    "families": 15,
+    "minimum_shadow": 2,
+    "optimal_families": 15,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 2,
+    "families": 105,
+    "minimum_shadow": 3,
+    "optimal_families": 60,
+    "excess": 1,
+    "selected": 45,
+    "distance_counts": {
+      "1": 45
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 36,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 1
+      },
+      {
+        "mask": 5,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shadow_size": 3,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 3,
+    "families": 455,
+    "minimum_shadow": 3,
+    "optimal_families": 20,
+    "excess": 1,
+    "selected": 240,
+    "distance_counts": {
+      "1": 240
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 7,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 1
+      },
+      {
+        "mask": 35,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 3,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 4,
+    "families": 1365,
+    "minimum_shadow": 4,
+    "optimal_families": 225,
+    "excess": 1,
+    "selected": 810,
+    "distance_counts": {
+      "1": 810
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 15,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 39,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 5,
+    "families": 3003,
+    "minimum_shadow": 4,
+    "optimal_families": 90,
+    "excess": 1,
+    "selected": 1332,
+    "distance_counts": {
+      "1": 1260,
+      "2": 72
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 684,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 2
+      },
+      {
+        "mask": 174,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 171,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 6,
+    "families": 5005,
+    "minimum_shadow": 4,
+    "optimal_families": 15,
+    "excess": 1,
+    "selected": 1230,
+    "distance_counts": {
+      "1": 720,
+      "2": 510
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 238,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 2
+      },
+      {
+        "mask": 622,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 1
+      },
+      {
+        "mask": 615,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 4,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 7,
+    "families": 6435,
+    "minimum_shadow": 5,
+    "optimal_families": 720,
+    "excess": 1,
+    "selected": 5715,
+    "distance_counts": {
+      "1": 4725,
+      "2": 990
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 926,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 2
+      },
+      {
+        "mask": 446,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 443,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 8,
+    "families": 6435,
+    "minimum_shadow": 5,
+    "optimal_families": 270,
+    "excess": 1,
+    "selected": 6165,
+    "distance_counts": {
+      "1": 3360,
+      "2": 2805
+    },
+    "worst_distance": 2,
+    "witness": [
+      {
+        "mask": 510,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 2
+      },
+      {
+        "mask": 766,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 751,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 9,
+    "families": 5005,
+    "minimum_shadow": 5,
+    "optimal_families": 60,
+    "excess": 1,
+    "selected": 4945,
+    "distance_counts": {
+      "1": 1350,
+      "2": 3525,
+      "3": 70
+    },
+    "worst_distance": 3,
+    "witness": [
+      {
+        "mask": 4060,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 3
+      },
+      {
+        "mask": 2044,
+        "family": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 2
+      },
+      {
+        "mask": 1790,
+        "family": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 1775,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 10,
+    "families": 3003,
+    "minimum_shadow": 5,
+    "optimal_families": 6,
+    "excess": 1,
+    "selected": 2997,
+    "distance_counts": {
+      "1": 300,
+      "2": 2160,
+      "3": 537
+    },
+    "worst_distance": 3,
+    "witness": [
+      {
+        "mask": 4061,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 3
+      },
+      {
+        "mask": 6109,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 2
+      },
+      {
+        "mask": 5885,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 5871,
+        "family": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 11,
+    "families": 1365,
+    "minimum_shadow": 6,
+    "optimal_families": 1365,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 12,
+    "families": 455,
+    "minimum_shadow": 6,
+    "optimal_families": 455,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 13,
+    "families": 105,
+    "minimum_shadow": 6,
+    "optimal_families": 105,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 14,
+    "families": 15,
+    "minimum_shadow": 6,
+    "optimal_families": 15,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 2,
+    "m": 15,
+    "families": 1,
+    "minimum_shadow": 6,
+    "optimal_families": 1,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 3,
+    "m": 1,
+    "families": 20,
+    "minimum_shadow": 3,
+    "optimal_families": 20,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  },
+  {
+    "n": 6,
+    "k": 3,
+    "m": 2,
+    "families": 190,
+    "minimum_shadow": 5,
+    "optimal_families": 90,
+    "excess": 1,
+    "selected": 100,
+    "distance_counts": {
+      "1": 100
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 20,
+        "family": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 1
+      },
+      {
+        "mask": 5,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 5,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 3,
+    "m": 3,
+    "families": 1140,
+    "minimum_shadow": 6,
+    "optimal_families": 60,
+    "excess": 1,
+    "selected": 420,
+    "distance_counts": {
+      "1": 420
+    },
+    "worst_distance": 1,
+    "witness": [
+      {
+        "mask": 7,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        "shadow_size": 7,
+        "distance": 1
+      },
+      {
+        "mask": 19,
+        "family": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "shadow_size": 6,
+        "distance": 0
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "k": 3,
+    "m": 4,
+    "families": 4845,
+    "minimum_shadow": 6,
+    "optimal_families": 15,
+    "excess": 1,
+    "selected": 0,
+    "distance_counts": {},
+    "worst_distance": null,
+    "witness": null
+  }
+]
