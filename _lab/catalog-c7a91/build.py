@@ -1,4 +1,4 @@
-"""Build this batch's fallback gallery from one immutable delivery tree."""
+"""Build a versioned gallery of this batch from one immutable delivery tree."""
 import argparse
 import hashlib
 import json
@@ -12,66 +12,35 @@ from urllib.parse import quote, urlsplit
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
 BATCH = "20261202-c7a91"
-RESERVED = {".github", "_lab", "registry"}
 
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
-# Dependency and test fixtures often carry a project.json of their own.
-# Only look outside these implementation directories for independent projects.
-FIXTURE_DIRS = {"fixture", "fixtures", "__fixtures__", "testdata", "test-data",
-                "tests", "test", "__tests__", "node_modules", ".venv", "vendor"}
-
-
-def tree(revision, historical=()):
-    directories = {}
-    all_files = {}
-    for record in git("ls-tree", "-rtz", revision).split(b"\0"):
+def tree(revision):
+    """All registered c7a91 paths have a unique root-level suffix."""
+    folders, blobs = {}, defaultdict(dict)
+    paths = registered_paths(revision)
+    if not paths:
+        return folders, blobs
+    records = git("ls-tree", "-rtz", revision, "--", *paths)
+    for record in records.split(b"\0"):
         if not record:
             continue
         header, raw = record.split(b"\t", 1)
         _, kind, oid = header.decode().split()
-        path = raw.decode()
-        if path.split("/", 1)[0] in RESERVED:
-            continue
-        if kind == "tree":
-            directories[path] = oid
-        elif kind == "blob":
-            all_files[path] = oid
-
-    # Manifests can live below team, language or batch folders. Keep the
-    # original directory paths; identical leaf names are independent projects.
-    projects = {d for d in directories if d + "/project.json" in all_files
-                and not FIXTURE_DIRS.intersection(x.lower() for x in d.split("/"))}
-    projects.update(d for d in historical if d in directories)
-    containers = {p for d in projects for p in ancestors(d)}
-
-    # Legacy and as-yet undocumented projects can live at the root or as the
-    # immediate child of projects/. A grouping directory with project children
-    # is navigation, not a project. Historical entries remain explicit above.
-    for d in directories:
-        parts = d.split("/")
-        is_layout_root = len(parts) == 1 or (len(parts) == 2 and parts[0] == "projects")
-        if is_layout_root and d != "projects" and d not in containers:
-            if not FIXTURE_DIRS.intersection(x.lower() for x in parts):
-                projects.add(d)
-
-    blobs = defaultdict(dict)
-    for path, oid in all_files.items():
-        for parent in ancestors(path):
-            if parent in projects:
-                blobs[parent][path[len(parent) + 1:]] = oid
-                break
-    return {d: directories[d] for d in projects}, blobs
+        folder, sep, path = raw.decode().partition("/")
+        if not sep and kind == "tree":
+            folders[folder] = oid
+        elif sep and kind == "blob":
+            blobs[folder][path] = oid
+    return folders, blobs
 
 
-def ancestors(path):
-    """Containing directories, from nearest to outermost."""
-    while "/" in path:
-        path = path.rsplit("/", 1)[0]
-        yield path
+def registered_paths(revision):
+    paths = git("ls-tree", "--name-only", revision).decode().splitlines()
+    return [p for p in paths if re.fullmatch(r".+--c7a91--p(?:0[1-9]|1[0-6])", p)]
 
 
 def first_text(record, *keys):
@@ -129,12 +98,9 @@ def values(record, keys):
                 yield from values(item, keys)
 
 
-def project(folder, oid, files, cache):
+def project(folder, oid, files):
     readme = next((f for f in files if f.lower() == "readme.md"), "")
     manifest = "project.json" if "project.json" in files else ""
-    old = cache.get(folder, {})
-    if not old or old.get("readme_blob") != files.get(readme):
-        old = {}
     meta = {}
     if manifest:
         try:
@@ -146,11 +112,11 @@ def project(folder, oid, files, cache):
     title = first_text(meta, "name", "title", "project_name", "display_name")
     summary = first_text(meta, "summary", "description", "core_mechanism", "mechanism",
                          "one_liner", "pitch", "purpose", "main_user_action")
-    fallback = old
-    if not old and readme and (not title or not summary):
+    fallback = {}
+    if readme and (not title or not summary):
         fallback = readme_excerpt(git("cat-file", "blob", files[readme]).decode("utf8"), folder)
     category = first_text(meta, "category", "categories", "type", "kind", "discipline")
-    if not meta and not old and not readme:
+    if not meta and not readme:
         category = "待归类目录"
     status = first_text(meta, "status", "state", "delivery_status", "release_status")
     batch = first_text(meta, "batch_id", "batch")
@@ -159,8 +125,8 @@ def project(folder, oid, files, cache):
     record = {
         "directory": folder, "git_tree": oid, "title": title or fallback.get("title", folder),
         "summary": summary or fallback.get("summary", "") or "详见项目目录。",
-        "category": category or old.get("category") or "其他",
-        "status": status or old.get("status") or ("历史收录" if old else "状态未声明"),
+        "category": category or "其他",
+        "status": status or "状态未声明",
         "batch": batch, "sources": {}, "links": {},
     }
     if manifest:
@@ -176,10 +142,10 @@ def project(folder, oid, files, cache):
                 record["links"][key] = target
                 return
     link("run", "run entry entrypoint entry_point download artifact", [
-        old.get("run"), "index.html", "dist/index.html"])
+        "index.html", "dist/index.html"])
     demo_files = [p for p in sorted(files) if re.search(
         r"(?:^|/)(?:preview|demo|desktop|screenshot|示例)[^/]*\.(?:png|webp|gif|mp4|svg|jpg|html)$", p, re.I)]
-    link("demo", "demo preview screenshot screenshots sample", [old.get("demo"), *demo_files])
+    link("demo", "demo preview screenshot screenshots sample", [*demo_files])
     review_files = [p for p in sorted(files) if re.search(
         r"(?:^|/)(?:[^/]*(?<!p)review[^/]*|审查[^/]*|评审[^/]*)\.(?:md|json|txt)$", p, re.I)]
     link("review", "review reviews review_path review_report independent_review", review_files)
@@ -202,13 +168,14 @@ def label(text):
 def gallery(records):
     groups = defaultdict(list)
     for record in records:
-        group = "本批 · " + BATCH if record["batch"] == BATCH else record["category"]
+        group = record["category"]
         groups[group].append(record)
-    lines = ["# 项目浏览 · c7a91 批次备用入口", "",
-             f"共收录 {len(records)} 个目录，其中 {sum(r['batch'] == BATCH for r in records)} 个属于本批。"
-             "阅读每项的使用说明可找到启动命令或离线打开方式。历史收录表示项目已存在于所选交付树中。",
-             "", "[项目索引和内容版本](index.json) · [生成说明](BUILD.md)", ""]
-    for group in sorted(groups, key=lambda g: (not g.startswith("本批 · "), g)):
+    lines = ["# 自主研发实验室 · 批次 " + BATCH, "",
+             f"本索引收录该批次已保存的 {len(records)} 个项目。各条目的版本绑定到项目的 Git 树，"
+             "可从使用说明、演示和审查报告进入。", "",
+             "[仓库统一目录](../catalog/README.md) · [本批交付报告](../batches/" + BATCH +
+             "/report.md) · [机器可读索引](index.json) · [重新生成](BUILD.md)", ""]
+    for group in sorted(groups):
         lines.extend([f"## {label(group)}（{len(groups[group])}）", ""])
         def order(row):
             return first_text(row.get("manifest", {}), "slot"), row["directory"]
@@ -236,9 +203,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="report differences without writing")
     args = parser.parse_args()
     revision = git("rev-parse", "--verify", "--end-of-options", args.ref + "^{tree}").decode().strip()
-    cache = json.loads((OUT / "historical.json").read_text(encoding="utf-8"))
-    folders, blobs = tree(revision, cache)
-    records = [project(d, folders[d], blobs[d], cache) for d in sorted(folders)]
+    folders, blobs = tree(revision)
+    records = [project(d, folders[d], blobs[d]) for d in sorted(folders)]
     digest = hashlib.sha256(json.dumps(folders, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     outputs = {
         "index.json": json.dumps({"schema": 1, "project_tree_digest_sha256": digest, "projects": records},

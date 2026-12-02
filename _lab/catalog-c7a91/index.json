@@ -1,63 +1,40 @@
 {
-  "project_tree_digest_sha256": "ae60d83df6e93a40b09017ce4df919cce2cfc43a61faa6af0b2638e048f2b49e",
+  "project_tree_digest_sha256": "93720ab6e44cd1a89ad3253857d1c9def36653724801490caa1570aa51c12c8b",
   "projects": [
-    {
-      "batch": "",
-      "category": "摄影与图像",
-      "directory": "afterimage-darkroom",
-      "git_tree": "76d6ebfde82dd878d2b139beeabcbde3a90a401a",
-      "links": {
-        "demo": "afterimage-darkroom/preview.webp",
-        "guide": "afterimage-darkroom/README.md",
-        "run": "afterimage-darkroom/dist/Afterimage-Darkroom.zip"
-      },
-      "sources": {
-        "README.md": "b62c5e762d1ff070227383c5b367cd98ca8face2"
-      },
-      "status": "历史收录",
-      "summary": "用曝光、遮光和加光调整黑白相纸，在同一底片上比较不同冲印结果。",
-      "title": "余像暗房 · Afterimage"
-    },
-    {
-      "batch": "",
-      "category": "竞速与规划",
-      "directory": "apex-line",
-      "git_tree": "fa415240fb2c3e8c9abcc354ee50a5a3125c5faf",
-      "links": {
-        "demo": "apex-line/evidence/desktop.png",
-        "guide": "apex-line/README.md",
-        "run": "apex-line/index.html"
-      },
-      "sources": {
-        "README.md": "254f3f19f9587c300793527382bcfd106bdf277e"
-      },
-      "status": "历史收录",
-      "summary": "在八个赛段分配电助力，保留终点电量并挑战最快合格圈速。",
-      "title": "弯心 · 雁岭能量赛"
-    },
     {
       "batch": "20261202-c7a91",
       "category": "F",
       "directory": "asian-control--c7a91--p03",
-      "git_tree": "df79dd8ea0464a2d667ce964f2635dc86cfecf51",
+      "git_tree": "f96efc93c0cb64a4d37b702c440a24444002583b",
       "links": {
+        "demo": "asian-control--c7a91--p03/evidence/bounded/diagnostic.png",
         "evidence": "asian-control--c7a91--p03/evidence/v0-batches.csv",
         "guide": "asian-control--c7a91--p03/README.md",
         "review": "asian-control--c7a91--p03/reviews/review_literature.md",
-        "run": "asian-control--c7a91--p03/study.py"
+        "run": "asian-control--c7a91--p03/bounded_study.py"
       },
       "manifest": {
         "category": "F",
         "core_mechanism": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
-        "description": "用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。",
-        "entrypoint": "study.py",
+        "demo": "evidence/bounded/diagnostic.png",
+        "demo_data": "evidence/bounded/summary.json",
+        "description": "原无界先导方法的总体假设被反例推翻。用新种子对照限幅和固定控制系数的等预算方差与先导成本。",
+        "entrypoint": "bounded_study.py",
         "evidence": [
           "evidence/v0-batches.csv",
           "evidence/study/summary.json",
           "evidence/study/trials.csv",
           "evidence/study/reference.csv",
-          "evidence/study/diagnostic.png"
+          "evidence/study/diagnostic.png",
+          "evidence/bounded/summary.json",
+          "evidence/bounded/trials.csv",
+          "evidence/bounded/reference.csv",
+          "evidence/bounded/reachable-stress.csv",
+          "evidence/bounded/diagnostic.png",
+          "evidence/replay.json",
+          "evidence/tests.txt"
         ],
+        "followup_scope": "post-review exploratory comparison; both revised estimators have finite variance",
         "id": "20261202-c7a91-P03",
         "keywords": [
           "Monte Carlo",
@@ -68,78 +45,110 @@
         "license": "MIT",
         "main_user_action": "重放预登记实验或改变先导预算，检查原始重复、区间及效率。",
         "name": "路径平均的控制变量",
+        "original_population_conclusion": "refuted: unrestricted estimator has infinite second moment and undefined mean in the continuous model",
         "owner": "/root/p03",
         "project_id": "20261202-c7a91-P03",
         "project_path": "asian-control--c7a91--p03",
-        "run": "python -B study.py --out my-study",
+        "run": "python -B bounded_study.py --out my-bounded",
         "slot": "P03",
         "source_sha256": {
-          "asian.py": "c65d64af18257c837e24103375b48516b21bdf49f754b7b03c35d5d711f611ec",
+          "asian.py": "ffb88c04872d9e3481c7e9b0caf65d495d91bb365b3c4d8fd9ac8adcdb8e6cbb",
+          "bounded_study.py": "a6bf0f03904bf0a0e8b6d1cbaf8e58f1ceb215b8bcb822f07935f5fc6f4d34fb",
+          "followup-design.json": "a238af75e62f9bf4737fb088cc4f1200997e91579f75b4b07251464a25b85d99",
           "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2",
-          "study.py": "05c9bd5553df664760313a7463c07abc5d58e380e71f8e44b6d46bf3351c30f2"
+          "study.py": "d5b12506a01ca4957939a87347d74b4b7893d3a33209fdb660518637925e3560",
+          "verify_replay.py": "298c34daa473913593343c2ef3ffde8e8a1489bf44f2ece0cfb689fcc33f2bd4"
         },
         "status": "review",
         "test": "python -B -m unittest -v",
         "type": "research",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "88e34663102da87e65b186a12954a0d52228eef4",
-        "project.json": "a0328f653a8459466a23cc2c5c11d926178499ad"
+        "README.md": "4f7c0f2ab700ee8e1cf1e4fbd0cb7a4284d6a06d",
+        "project.json": "c2527ab4ef92f23a39903144b4c8d959777bc0b3"
       },
       "status": "review",
-      "summary": "用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。",
+      "summary": "原无界先导方法的总体假设被反例推翻。用新种子对照限幅和固定控制系数的等预算方差与先导成本。",
       "title": "路径平均的控制变量"
     },
     {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "chladni-sand-lab",
-      "git_tree": "80425ea27d1e48a719dd82b2abbc18fe0eb80bd7",
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "braid-ferry--c7a91--p16",
+      "git_tree": "033e9e60cb940c00142b3978b8bec72f89b0bd5b",
       "links": {
-        "demo": "chladni-sand-lab/preview.webp",
-        "guide": "chladni-sand-lab/README.md",
-        "run": "chladni-sand-lab/index.html"
+        "demo": "braid-ferry--c7a91--p16/evidence/desktop.png",
+        "evidence": "braid-ferry--c7a91--p16/evidence/v0-words.csv.gz",
+        "guide": "braid-ferry--c7a91--p16/README.md",
+        "run": "braid-ferry--c7a91--p16/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "B",
+        "core_mechanism": "有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。",
+        "description": "四股带符号绳辫的六关限步改写游戏，允许玩家选择交叉、应用合法局部关系及导出逐步证书。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/v0-words.csv.gz",
+          "evidence/v0-enumeration.json",
+          "evidence/campaign-search.json",
+          "evidence/browser-results.json",
+          "evidence/tidal-lock.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/replay.png",
+          "STAGES.md"
+        ],
+        "id": "20261202-c7a91-P16",
+        "inputs_outputs": "带符号词和玩家走法 → 核验的改写历史、最终状态、JSON 证书",
+        "keywords": [
+          "braid group",
+          "Artin presentation",
+          "代数解谜",
+          "证书复播"
+        ],
+        "license": "MIT",
+        "main_user_action": "选择交叉窗口，施用滑动、交换、抵消或插入，在预算内改到目标词。",
+        "name": "辫渡 · Braid Ferry",
+        "owner": "/root/p16",
+        "project_id": "20261202-c7a91-P16",
+        "project_path": "braid-ferry--c7a91--p16",
+        "purpose": "代数解谜玩家与图形群论学习者",
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P16",
+        "status": "review",
+        "technical_form": "静态网页、ES 模块、实时 SVG 与浏览器本地存储",
+        "test": "node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "90f3807bb16b41fa3ca3e565428d5690a7eec3f5"
+        "README.md": "8f494b15f959320a03989ea7b0a01535c07e9b8a",
+        "project.json": "298688003ff56121ad2f42b4519c83af8dff5fb6"
       },
-      "status": "历史收录",
-      "summary": "改变虚拟金属板的驱动频率，观察砂粒向振动节线聚集。",
-      "title": "鸣砂实验台"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "counterpoise",
-      "git_tree": "e3e92c7f264974fdec99e7e6efd1c6ee13e15dea",
-      "links": {
-        "demo": "counterpoise/evidence/workbench.webp",
-        "guide": "counterpoise/README.md",
-        "run": "counterpoise/index.html"
-      },
-      "sources": {
-        "README.md": "d142cdf5082be26943b33b6908d86b9d27a20543"
-      },
-      "status": "历史收录",
-      "summary": "移动悬点或交换吊片，逐级调平悬挂雕塑并导出受力图版。",
-      "title": "悬衡 · Counterpoise"
+      "status": "review",
+      "summary": "四股带符号绳辫的六关限步改写游戏，允许玩家选择交叉、应用合法局部关系及导出逐步证书。",
+      "title": "辫渡 · Braid Ferry"
     },
     {
       "batch": "20261202-c7a91",
       "category": "F",
       "directory": "coverage-shift--c7a91--p02",
-      "git_tree": "90b81821b54d03cf35e11c027fbdbd42327d2947",
+      "git_tree": "51ac84d2be21e457374413aedaf7eda0b41122a3",
       "links": {
+        "demo": "coverage-shift--c7a91--p02/evidence/reference/coverage.png",
         "evidence": "coverage-shift--c7a91--p02/protocol.json",
         "guide": "coverage-shift--c7a91--p02/README.md",
-        "review": "coverage-shift--c7a91--p02/reviews/review_literature.md",
+        "review": "coverage-shift--c7a91--p02/reviews/review_method.md",
         "run": "coverage-shift--c7a91--p02/study.py"
       },
       "manifest": {
         "batch_id": "20261202-c7a91",
         "category": "F",
         "core_mechanism": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
+        "demo": "evidence/reference/coverage.png",
         "description": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
         "entrypoint": "study.py",
         "evidence": [
@@ -149,7 +158,14 @@
           "evidence/study/report.json",
           "evidence/study/coverage.png",
           "evidence/demo/targets.csv",
-          "evidence/tests.txt"
+          "evidence/tests.txt",
+          "evidence/reference-design.json",
+          "evidence/reference/report.json",
+          "evidence/reference/blocks.csv",
+          "evidence/reference/coverage.png",
+          "evidence/tests-v2.txt",
+          "evidence/tests-v3.txt",
+          "evidence/v3-reproduction.txt"
         ],
         "id": "20261202-c7a91-P02",
         "keywords": [
@@ -164,6 +180,12 @@
         "project_path": "coverage-shift--c7a91--p02",
         "purpose": "研究者量化校准迁移对预测区间可靠性的影响",
         "result": "在声明范围内获得支持",
+        "review": "reviews/review_method.md",
+        "reviews": [
+          "reviews/review_literature.md",
+          "reviews/review_method.md",
+          "reviews/review_replay.md"
+        ],
         "run": "python study.py run --out my-study",
         "schema_version": "1.0",
         "slot": "P02",
@@ -174,42 +196,80 @@
           "SciPy",
           "Matplotlib"
         ],
-        "version": "V1"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "2fbd60ab1c8274c19f12358b286a8882b10efa7a",
-        "project.json": "e6cdf5590401f7e55f23b1f57e77e0ff0a0b8198"
+        "README.md": "fa35e90847c8a2ede9a633d3e1d1ca9c0f15d6d6",
+        "project.json": "709a9cda5b3d7e200b0516890643f457a1a3fce2"
       },
       "status": "review",
       "summary": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
       "title": "迁移分布的覆盖率"
     },
     {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "crossing-lines",
-      "git_tree": "260c681aaf376e02ab97a66b48d31a11ae079e41",
+      "batch": "20261202-c7a91",
+      "category": "G",
+      "directory": "cross-slot--c7a91--p15",
+      "git_tree": "13b58bb5538af37dc592d077f5032a2b76128858",
       "links": {
-        "demo": "crossing-lines/morning-shift.webp",
-        "guide": "crossing-lines/README.md",
-        "run": "crossing-lines/index.html"
+        "evidence": "cross-slot--c7a91--p15/evidence/v0-matching.json",
+        "guide": "cross-slot--c7a91--p15/README.md",
+        "run": "cross-slot--c7a91--p15/cross_slot.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "G",
+        "core_mechanism": "双向交叉字母弧一致性固定点、最大二分匹配和交替路径 Hall 见证、可选定额分支搜索。",
+        "description": "为英文填字编辑从格盘与词库提取横竖词槽，逐交点解释删词原因，核对全异分配并导出可复算证据。",
+        "entrypoint": "cross_slot.py",
+        "evidence": [
+          "evidence/v0-matching.json",
+          "evidence/v1-oracle.json",
+          "evidence/v1-tests.txt",
+          "evidence/session.txt",
+          "evidence/session-report.json"
+        ],
+        "id": "20261202-c7a91-P15",
+        "keywords": [
+          "crossword",
+          "arc-consistency",
+          "matching",
+          "Hall witness",
+          "editor"
+        ],
+        "license": "MIT",
+        "main_user_action": "检查槽位、锁定或解锁候选词，追踪冲突、重算并导出报告或修复后的格盘。",
+        "name": "填字交叉审计",
+        "owner": "/root/p15",
+        "project_id": "20261202-c7a91-P15",
+        "project_path": "cross-slot--c7a91--p15",
+        "purpose": "字谜制作者、校对人员在冻结题格前定位词库冲突和未交叉字位。",
+        "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
+        "schema_version": "1.0",
+        "slot": "P15",
+        "stage_log": "STAGES.md",
+        "status": "review",
+        "technical_form": "Python 标准库批处理 CLI 和交互会话",
+        "version": "V1"
       },
       "sources": {
-        "README.md": "10d2a9bf6bbb7536d51d32f7b77723ecfd9e5e13"
+        "README.md": "73ff9bf3a522ad95b7472fc6e8fb25a0fc5d3327",
+        "project.json": "e7a2c06fe1ea6ade3ec585d8ab72daf94838bde3"
       },
-      "status": "历史收录",
-      "summary": "调整列车停站时间，在单线运行图上错开交会并按时收车。",
-      "title": "交会线 · Crossing Lines"
+      "status": "review",
+      "summary": "为英文填字编辑从格盘与词库提取横竖词槽，逐交点解释删词原因，核对全异分配并导出可复算证据。",
+      "title": "填字交叉审计"
     },
     {
       "batch": "20261202-c7a91",
       "category": "C",
       "directory": "cue-parts--c7a91--p07",
-      "git_tree": "3a874ff63bf33aab7f58d2dd47e9db6eac3f30fc",
+      "git_tree": "150ae78d74543c41f5b125476ec3cdf67b62a944",
       "links": {
         "demo": "cue-parts--c7a91--p07/evidence/demo/part.html",
         "evidence": "cue-parts--c7a91--p07/evidence/v0-observation.json",
         "guide": "cue-parts--c7a91--p07/README.md",
+        "review": "cue-parts--c7a91--p07/reviews/review_tools.md",
         "run": "cue-parts--c7a91--p07/cueparts.py"
       },
       "manifest": {
@@ -224,7 +284,9 @@
           "evidence/test-v1.txt",
           "evidence/print-v1.json",
           "evidence/print/part.pdf",
-          "evidence/stages.md"
+          "evidence/stages.md",
+          "evidence/extended/cues.json",
+          "evidence/test-v3.txt"
         ],
         "id": "20261202-c7a91-P07",
         "keywords": [
@@ -241,45 +303,31 @@
         "project_id": "20261202-c7a91-P07",
         "project_path": "cue-parts--c7a91--p07",
         "purpose": "戏剧教师与排练助理制作可分发的演员个人本",
+        "review": "reviews/review_tools.md",
         "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
         "slot": "P07",
+        "stage": "V3",
         "status": "review",
-        "version": "V1"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "7aac42913896c44301d0c7037b43b0908719bb51",
-        "project.json": "9b5935c225df1ad654ff0aeea3ea01178d6d0ce5"
+        "README.md": "a8facbb45d925ac7c67fa3d6bc939bfc8e77e786",
+        "project.json": "cf7a350a7a2b5d861bfa902d08ac603739749a0f"
       },
       "status": "review",
       "summary": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
       "title": "角色排练分本"
     },
     {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "cutback-room",
-      "git_tree": "e541c9031b103b02f47218aae610b681685b6ca7",
-      "links": {
-        "demo": "cutback-room/assets/preview.webp",
-        "guide": "cutback-room/README.md",
-        "run": "cutback-room/cutback-room.zip"
-      },
-      "sources": {
-        "README.md": "529b7e0be1af488d0b6923e1df94706d48bdbd78"
-      },
-      "status": "历史收录",
-      "summary": "用场记还原五格底片的先后顺序，再把录音配回镜头。",
-      "title": "倒片室 · Cutback Room"
-    },
-    {
       "batch": "20261202-c7a91",
       "category": "C",
       "directory": "description-gap--c7a91--p05",
-      "git_tree": "abc67ff979ad02efb3e775c82b83263ba6df3fba",
+      "git_tree": "ad7b92abf8a10aa6c6714dd3d4eedaeed6f15d9e",
       "links": {
         "demo": "description-gap--c7a91--p05/evidence/demo/session.txt",
         "evidence": "description-gap--c7a91--p05/evidence/v0-trials.csv",
         "guide": "description-gap--c7a91--p05/README.md",
+        "review": "description-gap--c7a91--p05/reviews/review_tools.md",
         "run": "description-gap--c7a91--p05/run.py"
       },
       "manifest": {
@@ -295,7 +343,9 @@
           "evidence/demo/plan.json",
           "evidence/voice/map-description.mp3",
           "evidence/tests-v1.txt",
-          "docs/stages.md"
+          "docs/stages.md",
+          "evidence/tests-v3.txt",
+          "evidence/required/plan.json"
         ],
         "id": "20261202-c7a91-P05",
         "inputs_outputs": "WebVTT 与有时长的脚本输出为 TSV 录制单、WebVTT 描述轨、纯文本及 JSON 缺口诊断",
@@ -306,17 +356,18 @@
         "project_id": "20261202-c7a91-P05",
         "project_path": "description-gap--c7a91--p05",
         "purpose": "口述影像录制编辑",
+        "review": "reviews/review_tools.md",
         "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
         "schema_version": "1.0",
         "slot": "P05",
-        "stage": "V1",
+        "stage": "V3",
         "status": "review",
         "technology": "Python 3.10+ standard library",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "d54ab0b4e54ed1246d0edc5292cc80e7f2d70609",
-        "project.json": "018ba6e6f20bc7fb3b0e9a895198f206760fea02"
+        "README.md": "9c259ae8088ac6565d41fb9565f55f640cceeee2",
+        "project.json": "e85390c6fb14971ad1081df649e29d48b85b7ba8"
       },
       "status": "review",
       "summary": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
@@ -389,513 +440,137 @@
       "title": "拟随机积分的坐标次序"
     },
     {
-      "batch": "",
-      "category": "地形与自然观察",
-      "directory": "divide-atlas",
-      "git_tree": "9a5671375e726e165fde7ef9656d8d1c1ba91df6",
+      "batch": "20261202-c7a91",
+      "category": "D",
+      "directory": "metamer-lamp--c7a91--p14",
+      "git_tree": "1abc2431df8cb40e9f34813910d89ab94291f8f6",
       "links": {
-        "demo": "divide-atlas/evidence/capture.webp",
-        "guide": "divide-atlas/README.md",
-        "run": "divide-atlas/index.html"
+        "demo": "metamer-lamp--c7a91--p14/evidence/desktop-match.png",
+        "evidence": "metamer-lamp--c7a91--p14/evidence/browser.json",
+        "guide": "metamer-lamp--c7a91--p14/README.md",
+        "run": "metamer-lamp--c7a91--p14/index.html"
+      },
+      "manifest": {
+        "category": "D",
+        "core_mechanism": "正交投影到参考光 XYZ 映射的零空间，构造物理有界的对称反射谱，并在第二光源下比较 CIE Lab 色差。",
+        "description": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/browser.json",
+          "evidence/default-experiment.json",
+          "evidence/demo-reopen.json",
+          "evidence/demo-spectra.csv",
+          "evidence/design.md",
+          "evidence/desktop-match.png",
+          "evidence/desktop.png",
+          "evidence/independent.json",
+          "evidence/mobile-spectrum.png",
+          "evidence/mobile.png",
+          "evidence/v0.json"
+        ],
+        "id": "20261202-c7a91-P14",
+        "license": "MIT (source); CC BY-SA 4.0 (CIE data and exported spectral CSV)",
+        "main_user_action": "在 D65 与 A 间切换同一组样片，测量色差、探查反射率并导出或恢复实验。",
+        "name": "同色异谱灯箱 · Metamer Lamp",
+        "owner": "/root/p14",
+        "project_id": "20261202-c7a91-P14",
+        "project_path": "metamer-lamp--c7a91--p14",
+        "run": "python -m http.server 8014 --bind 127.0.0.1",
+        "slot": "P14",
+        "status": "review",
+        "test": "node tests/v0.mjs && python tests/independent.py && python tests/browser.py",
+        "type": "offline-browser-workbench",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "532c9eabdc0689dd178745ab86a80d8728456dcf"
+        "README.md": "359ad457a5a6c427c977f09faf7cd353369af41c",
+        "project.json": "e493793e2b88dac4bdc98cd7e66ec9d6207986c5"
       },
-      "status": "历史收录",
-      "summary": "改变垭口高度并从同一点落雨，比较改造前后的汇流路径。",
-      "title": "分水岭图志 · Divide Atlas"
+      "status": "review",
+      "summary": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+      "title": "同色异谱灯箱 · Metamer Lamp"
     },
     {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "drop-score",
-      "git_tree": "0e82eff507dbc0f59d1c7892987c757652faec3f",
+      "batch": "20261202-c7a91",
+      "category": "D",
+      "directory": "notch-cabinet--c7a91--p12",
+      "git_tree": "0388d97aa16378e56c5a4a270698c707db15deee",
       "links": {
-        "demo": "drop-score/evidence/desktop.webp",
-        "guide": "drop-score/README.md",
-        "run": "drop-score/index.html"
+        "demo": "notch-cabinet--c7a91--p12/evidence/demo-plate.svg",
+        "evidence": "notch-cabinet--c7a91--p12/evidence/V0-plan.md",
+        "guide": "notch-cabinet--c7a91--p12/README.md",
+        "review": "notch-cabinet--c7a91--p12/reviews/review_games.md",
+        "run": "notch-cabinet--c7a91--p12/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "D",
+        "core_mechanism": "分别枚举四分之一转与周期位移，在每个尺度独立最小化对称覆盖率 L1 距离，显示两侧见证与逐像素差异。",
+        "description": "编辑成组的二值周期纹理，检查转角、相位与缩印后的最接近样本，并输出有名称的 A4 矢量样签。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/V0-plan.md",
+          "evidence/v0-trials.csv",
+          "evidence/v0-witness.json",
+          "evidence/browser-run.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/inspector.png",
+          "evidence/mobile-editor.png",
+          "evidence/demo.notch.json",
+          "evidence/demo-plate.svg",
+          "STAGES.md"
+        ],
+        "id": "20261202-c7a91-P12",
+        "keywords": [
+          "印刷校样",
+          "黑白纹理",
+          "面积采样",
+          "距离矩阵",
+          "alignment witness",
+          "SVG"
+        ],
+        "license": "MIT",
+        "main_user_action": "在校样张选取样签、修改母格、比较所有样本在不同尺度下的数值并复核具体对齐见证。",
+        "name": "格签收藏柜 · Notch Cabinet",
+        "owner": "/root/p12",
+        "project_id": "20261202-c7a91-P12",
+        "project_path": "notch-cabinet--c7a91--p12",
+        "purpose": "为桌游组件、图例与单色印刷制作重复纹理标签。",
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P12",
+        "status": "review",
+        "technical_form": "无第三方运行依赖的静态 HTML、CSS、JavaScript、原创 SVG",
+        "test": "node tests/core.test.cjs && node tests/model.test.cjs && python3 tests/browser.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "0d5c691342d175f8b845bd97566b3e593272003f"
+        "README.md": "74573bb57569b55c4de5871726eec1efe20f9f27",
+        "project.json": "508224b7398c8936191d2a6b685b120a5147346f"
       },
-      "status": "历史收录",
-      "summary": "布置斜音条，让小球的碰撞次序组成可导出的乐句。",
-      "title": "落音 · Drop Score"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "echo-survey",
-      "git_tree": "f8b118db9f048323614b491650231083502f3144",
-      "links": {
-        "demo": "echo-survey/evidence/desktop.webp",
-        "guide": "echo-survey/README.md",
-        "run": "echo-survey/index.html"
-      },
-      "sources": {
-        "README.md": "929e18d8fb93adba3e6ecd73feea08d1ad2d7881"
-      },
-      "status": "历史收录",
-      "summary": "在不同测点采集回声，把峰值配给墙面并复原房间的尺寸图。",
-      "title": "听尺 · Echo Survey"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "float-ink",
-      "git_tree": "e57e8f05370cb909042d09124d1e6aa97bddd5dc",
-      "links": {
-        "demo": "float-ink/evidence/desktop.png",
-        "guide": "float-ink/README.md",
-        "run": "float-ink/index.html"
-      },
-      "sources": {
-        "README.md": "cbfd937981548d2727dd0e630265b76ee649b421"
-      },
-      "status": "历史收录",
-      "summary": "向水面滴墨，用针和梳子牵引色带，揭成书籍环衬图案。",
-      "title": "浮墨 · Float Ink"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "foldroom",
-      "git_tree": "11529f84f1e6678827b1ef014c7501836f75c061",
-      "links": {
-        "demo": "foldroom/evidence/desktop.webp",
-        "guide": "foldroom/README.md",
-        "run": "foldroom/index.html"
-      },
-      "sources": {
-        "README.md": "df941a0387cc3f3c2c8e0df23042ee30e1a3e53b"
-      },
-      "status": "历史收录",
-      "summary": "编辑八页图文小志，输出一张能剪折成口袋书的 A4 拼版。",
-      "title": "褶页 Foldroom"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "forkbook",
-      "git_tree": "0c5bf7495389d145b9cd7f278bbd2c475864fded",
-      "links": {
-        "demo": "forkbook/evidence/reader.webp",
-        "guide": "forkbook/README.md",
-        "run": "forkbook/index.html"
-      },
-      "sources": {
-        "README.md": "96070df60a163b9f2959cf00a9e20dff7f519375"
-      },
-      "status": "历史收录",
-      "summary": "体验多结局寻鸟故事，改写分支后导出可跳页的纸质读本。",
-      "title": "岔页 · Forkbook"
-    },
-    {
-      "batch": "",
-      "category": "地形与自然观察",
-      "directory": "forkleaf-key",
-      "git_tree": "381ebb76b42dcc29f2575d7234b7461603397284",
-      "links": {
-        "demo": "forkleaf-key/evidence/desktop.png",
-        "guide": "forkleaf-key/README.md",
-        "run": "forkleaf-key/index.html"
-      },
-      "sources": {
-        "README.md": "bac0ff17a282ffaccbfb72145271f02965c286c5"
-      },
-      "status": "历史收录",
-      "summary": "面对总保留最难图版的馆员，用植物特征设计辨认问题。",
-      "title": "枝问 · Forkleaf"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "gravity-post",
-      "git_tree": "05088bde8c87250504e427c9a4c6291c9e4adb47",
-      "links": {
-        "demo": "gravity-post/evidence/desktop.webp",
-        "guide": "gravity-post/README.md",
-        "run": "gravity-post/index.html"
-      },
-      "sources": {
-        "README.md": "0578ff96a6b8963782b89a79940f1c8b7b71e4b1"
-      },
-      "status": "历史收录",
-      "summary": "改变飞越行星时的入射偏距和余速，在两个参考系中比较出站速度。",
-      "title": "借星 · Flyby"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "inverse-weave-lab",
-      "git_tree": "165fc805b4b397ac76cfcf46e8f57846d0de1012",
-      "links": {
-        "demo": "inverse-weave-lab/preview.webp",
-        "guide": "inverse-weave-lab/README.md",
-        "run": "inverse-weave-lab/shuttle-loom.html"
-      },
-      "sources": {
-        "README.md": "519be1ea0211131246c04c5e98c2a8d68c3aadef"
-      },
-      "status": "历史收录",
-      "summary": "画出目标布面，反推出穿综、绑综和踏序并检查综框容量。",
-      "title": "梭间 · 纹样反推工作台"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "kepler-18-observatory",
-      "git_tree": "3bd544203c5f76c49317037be64a0b5c023b8021",
-      "links": {
-        "demo": "kepler-18-observatory/kepler-folds.html",
-        "evidence": "kepler-18-observatory/results.json",
-        "guide": "kepler-18-observatory/README.md",
-        "run": "kepler-18-observatory/kepler-18.html"
-      },
-      "sources": {
-        "README.md": "c3f05fb10d9e171f3cfb8bd52dc77774088849bc"
-      },
-      "status": "历史收录",
-      "summary": "用开普勒光变记录折叠行星周期，复现三颗行星并量出凌星计时变化。",
-      "title": "Kepler-18 · 恒星的三种节拍"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "kiln-profile",
-      "git_tree": "ddf1f379844b5a4c7444548f6bfdcf1618cd6670",
-      "links": {
-        "demo": "kiln-profile/evidence/desktop.webp",
-        "guide": "kiln-profile/README.md",
-        "run": "kiln-profile/index.html"
-      },
-      "sources": {
-        "README.md": "f67521ed224be8a4ae21f3ae53db3f8d7b6aeac8"
-      },
-      "status": "历史收录",
-      "summary": "改变陶罐轮廓，读取给定水量对应的深度并打印等大截面。",
-      "title": "旋坯 · Kiln Profile"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "last-switch",
-      "git_tree": "b575ed232aeca6396d94e5daba9b43ca0b9d3d42",
-      "links": {
-        "demo": "last-switch/preview.webp",
-        "guide": "last-switch/README.md",
-        "run": "last-switch/last-switch.zip"
-      },
-      "sources": {
-        "README.md": "df99e384d09b2fc0ee2e3681353a680b283bb18f"
-      },
-      "status": "历史收录",
-      "summary": "列车进场后按时扳动道岔，让多车依时抵达指定站点。",
-      "title": "末班调度 · Last Switch"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "last-train",
-      "git_tree": "9334b79a11db86dee2428ae39db6da77b94f1297",
-      "links": {
-        "demo": "last-train/preview.webp",
-        "guide": "last-train/README.md",
-        "run": "last-train/last-train.zip"
-      },
-      "sources": {
-        "README.md": "efa2dcb17b7a07623718b4ff188063230f4764bc"
-      },
-      "status": "历史收录",
-      "summary": "发车前设定道岔或安排等候，使迎面行车在同步步进中避开冲突。",
-      "title": "末班调度 · Last Train"
-    },
-    {
-      "batch": "",
-      "category": "竞速与规划",
-      "directory": "late-apex",
-      "git_tree": "c628b2474114f3e42a3bd3137fa5b2c116733f47",
-      "links": {
-        "demo": "late-apex/evidence/desktop.webp",
-        "guide": "late-apex/README.md",
-        "run": "late-apex/late-apex.zip"
-      },
-      "sources": {
-        "README.md": "d6171c4b2f564d4690778e7eee9676166d1014b1"
-      },
-      "status": "历史收录",
-      "summary": "移动弯道控制点，与参考车同步回放，比较路线长度和圈速。",
-      "title": "晚刹 · Late Apex"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "light-post",
-      "git_tree": "20d7debb1daa3db92463e110cb4fa8d7bc88d92e",
-      "links": {
-        "demo": "light-post/route.webp",
-        "guide": "light-post/README.md",
-        "run": "light-post/dist/Light-Post.zip"
-      },
-      "sources": {
-        "README.md": "b8fb516d85b8cab666d39c7f2fb25b23fe5a2f2f"
-      },
-      "status": "历史收录",
-      "summary": "旋转分拣盘上的光学元件，按路单把彩光送到指定位置。",
-      "title": "折光邮局 · Light Post"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "mispick",
-      "git_tree": "adf96163ea2d31834cbcbe222d571811484f862c",
-      "links": {
-        "demo": "mispick/preview.webp",
-        "guide": "mispick/README.md",
-        "run": "mispick/mispick.html"
-      },
-      "sources": {
-        "README.md": "73d0236147707812136827e96cc3c5a61173dd36"
-      },
-      "status": "历史收录",
-      "summary": "比对原样、次品和织机记录，定位并修正造成重复断纹的错误。",
-      "title": "错综 · Mispick"
-    },
-    {
-      "batch": "",
-      "category": "地形与自然观察",
-      "directory": "moth-census",
-      "git_tree": "c25b82fa455c93828df2bb2e176e07fc54e05c6f",
-      "links": {
-        "demo": "moth-census/evidence/desktop.png",
-        "guide": "moth-census/README.md",
-        "run": "moth-census/index.html"
-      },
-      "sources": {
-        "README.md": "14f9e65b9eb5cbea9e48bf72e249997ea4b7c4d1"
-      },
-      "status": "历史收录",
-      "summary": "辨认两夜中重逢的飞蛾，用重访数估算种群并核对模拟真值。",
-      "title": "虫灯夜班 · Moth Census"
-    },
-    {
-      "batch": "",
-      "category": "摄影与图像",
-      "directory": "narrowframe",
-      "git_tree": "d1fd3e73b64711c2883c2ef8f8d5917daa4c9890",
-      "links": {
-        "demo": "narrowframe/evidence/desktop.webp",
-        "guide": "narrowframe/README.md",
-        "run": "narrowframe/index.html"
-      },
-      "sources": {
-        "README.md": "a30bf72c1fcff74af0aed6e3e395cb191a8d0ebe"
-      },
-      "status": "历史收录",
-      "summary": "给照片主体绘制保护区，比较低能量切缝重构和中心裁切结果。",
-      "title": "窄幅 · Narrowframe"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "night-shift-yard",
-      "git_tree": "8127eb2fbc1128f08e00e5c59fbccb8eadbd068a",
-      "links": {
-        "demo": "night-shift-yard/preview.webp",
-        "guide": "night-shift-yard/README.md",
-        "run": "night-shift-yard/night-shift.html"
-      },
-      "sources": {
-        "README.md": "0fafcf097f51a7a7424f267826630712b83edff2"
-      },
-      "status": "历史收录",
-      "summary": "在五张线路图上控制道岔，回拨时钟重试看错的那一步。",
-      "title": "夜班调度室 · Night Shift"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "night-switch",
-      "git_tree": "695e43e1f816dc4a5da4267ca67329d0b3897cf8",
-      "links": {
-        "demo": "night-switch/preview.webp",
-        "guide": "night-switch/README.md",
-        "run": "night-switch/night-switch.zip"
-      },
-      "sources": {
-        "README.md": "eec59629c6c61e4219e6d50d15ec0e6f7f0ad04c"
-      },
-      "status": "历史收录",
-      "summary": "根据夜班列车的到达时间和目的地，分时操作共用的道岔。",
-      "title": "夜班道岔 · Night Switch"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "night-switchyard",
-      "git_tree": "3a5c1168c6609e01d9d760392dab068d2cc4f837",
-      "links": {
-        "demo": "night-switchyard/preview.webp",
-        "guide": "night-switchyard/README.md",
-        "run": "night-switchyard/Night-Switchyard.zip"
-      },
-      "sources": {
-        "README.md": "6ad0bacc99a39332f7b388bcbf4832cb7bed0945"
-      },
-      "status": "历史收录",
-      "summary": "把车厢重排成货单规定的次序，发车后导出调车回放。",
-      "title": "夜班调车场 · Night Switchyard"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "night-yard",
-      "git_tree": "3334a7ca02ce36ae83b0a8250674249a5af17f13",
-      "links": {
-        "demo": "night-yard/assets/preview.webp",
-        "guide": "night-yard/README.md",
-        "run": "night-yard/index.html"
-      },
-      "sources": {
-        "README.md": "8382cbd6f006cddd27a8d886fbe7481bbd8e9b68"
-      },
-      "status": "历史收录",
-      "summary": "在三条容量有限的股道间腾挪货车，按运单次序排到发车线。",
-      "title": "编组夜班 · Night Yard"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "north-siding",
-      "git_tree": "33d3d6701dbfca10ee62668ad01c0a56f7331ac0",
-      "links": {
-        "demo": "north-siding/preview.webp",
-        "guide": "north-siding/README.md",
-        "run": "north-siding/index.html"
-      },
-      "sources": {
-        "README.md": "765a2ffab6adc6fe321cc6a672eeb4c8ded4c6e9"
-      },
-      "status": "历史收录",
-      "summary": "用一台机车和三条尽头线重排八节货车，完成六班货运任务。",
-      "title": "北岔调车场 · North Siding"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "oddmark-inquest",
-      "git_tree": "3e632ef2b0a8340bb0db61a825bbbbc203b7ae7e",
-      "links": {
-        "demo": "oddmark-inquest/evidence/desktop.png",
-        "guide": "oddmark-inquest/README.md",
-        "run": "oddmark-inquest/index.html"
-      },
-      "sources": {
-        "README.md": "0fbb005d1c2f58f735fc14a298b33fc414b51f39"
-      },
-      "status": "历史收录",
-      "summary": "设计三次天平称量，从十二枚铜印中查出异印及轻重。",
-      "title": "异重印局 · Oddmark"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "oddweight-archive",
-      "git_tree": "8a94c130608507c033d00fcc0e8e91b9cf821423",
-      "links": {
-        "demo": "oddweight-archive/evidence/desktop.webp",
-        "guide": "oddweight-archive/README.md",
-        "run": "oddweight-archive/index.html"
-      },
-      "sources": {
-        "README.md": "585caef2e695b4fe97f2683797463d053941d5d6"
-      },
-      "status": "历史收录",
-      "summary": "设计能容忍一行读数丢失的称量谱，导出仍能识别异常的译码表。",
-      "title": "缺行谱 · Lacuna"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "overprint-studio",
-      "git_tree": "750a4971a491bdd2a14586f8532399d4742f7d7a",
-      "links": {
-        "demo": "overprint-studio/preview.webp",
-        "guide": "overprint-studio/README.md",
-        "run": "overprint-studio/dist/Overprint-Studio.zip"
-      },
-      "sources": {
-        "README.md": "aa51102314233393f69369c44763afda7ae6a218"
-      },
-      "status": "历史收录",
-      "summary": "移动或关闭三块色版，比较错版、叠色怎样形成不同的印样。",
-      "title": "叠色印务 · Overprint Studio"
-    },
-    {
-      "batch": "",
-      "category": "动作与关卡",
-      "directory": "paimon-star-cruise",
-      "git_tree": "42672a1945a8468f1bf08dbe3ec46df443be776c",
-      "links": {
-        "demo": "paimon-star-cruise/evidence/simulator-overload.png",
-        "evidence": "paimon-star-cruise/docs/VALIDATION.md",
-        "guide": "paimon-star-cruise/README.md",
-        "run": "paimon-star-cruise/downloads/paimon-star-cruise.zip"
-      },
-      "sources": {
-        "README.md": "d78ca190aa904319dab69436f27cc5874e3336c3"
-      },
-      "status": "模拟器已验，Windows 实机待验",
-      "summary": "在三条航路间移动，切换七种元素触发连锁反应拦截敌人。",
-      "title": "派蒙的星海巡航 · 七元素重建版"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "paper-chime",
-      "git_tree": "e8df6557ec1b7cf0f3123ca71f6c46d5e5f8932d",
-      "links": {
-        "demo": "paper-chime/preview.webp",
-        "guide": "paper-chime/README.md",
-        "run": "paper-chime/Paper-Chime.zip"
-      },
-      "sources": {
-        "README.md": "b6ffd1d8c0ab3d86a6cbd05bf17e97cb64e9b020"
-      },
-      "status": "历史收录",
-      "summary": "对比原段与残缺纸带的音响，推断补丁盖住的音孔。",
-      "title": "回针 · 残谱修复室"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "paper-pianola",
-      "git_tree": "cbe147660eaaf4884a95e83728ce914d51cd6727",
-      "links": {
-        "demo": "paper-pianola/preview.webp",
-        "guide": "paper-pianola/README.md",
-        "run": "paper-pianola/paper-pianola.zip"
-      },
-      "sources": {
-        "README.md": "21958198e895f793a651c255f1c60636ddf51c66"
-      },
-      "status": "历史收录",
-      "summary": "在十五音纸带上逐格打孔，将同时发声的音符排成和弦。",
-      "title": "孔谱工房 · 纸带音乐盒"
+      "status": "review",
+      "summary": "编辑成组的二值周期纹理，检查转角、相位与缩印后的最接近样本，并输出有名称的 A4 矢量样签。",
+      "title": "格签收藏柜 · Notch Cabinet"
     },
     {
       "batch": "20261202-c7a91",
       "category": "C",
       "directory": "phase-watch--c7a91--p08",
-      "git_tree": "4ab4194df37d7505f8f1c83008faafbc673d2834",
+      "git_tree": "c68285ffba4d2df5e70b298e2ec671d05ed05b3a",
       "links": {
+        "demo": "phase-watch--c7a91--p08/evidence/stripe82/phase.svg",
         "evidence": "phase-watch--c7a91--p08/evidence/v0-circle.json",
         "guide": "phase-watch--c7a91--p08/README.md",
+        "review": "phase-watch--c7a91--p08/reviews/review_tools.md",
         "run": "phase-watch--c7a91--p08/phase_watch.py"
       },
       "manifest": {
+        "batch_id": "20261202-c7a91",
         "category": "C",
         "core_mechanism": "有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。",
+        "demo": "evidence/stripe82/phase.svg",
         "description": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
         "entrypoint": "phase_watch.py",
         "evidence": [
@@ -903,7 +578,9 @@
           "evidence/stripe82/phase.svg",
           "evidence/stripe82/coverage.json",
           "evidence/boundaries/coverage.json",
-          "STAGES.md"
+          "STAGES.md",
+          "evidence/tests-v3.txt",
+          "evidence/one-visit.json"
         ],
         "id": "20261202-c7a91-P08",
         "keywords": [
@@ -916,204 +593,102 @@
         "license": "MIT for original software; separately credited observational data",
         "main_user_action": "导入本地 AAVSO Extended、选择目标和波段、指定星历和规划时刻，读取各带缺口并审计源行。",
         "name": "变星观测空档图",
+        "owner": "/root/p08",
         "project_id": "20261202-c7a91-P08",
         "project_path": "phase-watch--c7a91--p08",
         "purpose": "编制观测计划的变星观测者",
+        "review": "reviews/review_tools.md",
         "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
         "schema_version": "1.0",
         "slot": "P08",
+        "stage": "V3",
         "status": "review",
         "technical_form": "离线 Python 标准库 CLI，生成 JSON、TSV 和独立 SVG",
         "test": "python3 -m unittest discover -s tests -v",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "21db6b2563ad5aef7dff687478317fa03e1048c6",
-        "project.json": "f11044366b948b2fc7084204889ca0fa7db86813"
+        "README.md": "a0fc92398e7ecb3d26fe40abc7db25ef0284a25b",
+        "project.json": "d0a0eff0a3cd07e038b2e0ec36236e2f12837b00"
       },
       "status": "review",
       "summary": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
       "title": "变星观测空档图"
     },
     {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "polar-room",
-      "git_tree": "1160550627ba3ae2bba1c92ccaa1fec0c03190eb",
+      "batch": "20261202-c7a91",
+      "category": "A",
+      "directory": "reverse-rule-atlas--c7a91--p11",
+      "git_tree": "bf7d1bdcbfab8593eeebe5ab690dd689f680877d",
       "links": {
-        "demo": "polar-room/evidence/desktop.png",
-        "guide": "polar-room/README.md",
-        "run": "polar-room/index.html"
+        "demo": "reverse-rule-atlas--c7a91--p11/evidence/echo-lattice.svg",
+        "evidence": "reverse-rule-atlas--c7a91--p11/docs/V0-plan.md",
+        "guide": "reverse-rule-atlas--c7a91--p11/README.md",
+        "review": "reverse-rule-atlas--c7a91--p11/reviews/review_games.md",
+        "run": "reverse-rule-atlas--c7a91--p11/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "A",
+        "core_mechanism": "二阶可逆细胞自动机使用异或回代且保存环形边界与分支种子",
+        "demo": "evidence/echo-lattice.svg",
+        "description": "本地浏览器双色版画工作室。改写规则真值表、编辑种子、双向播放并冻结来源，比较一位扰动在历史和未来的传播。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "docs/V0-plan.md",
+          "evidence/v0.json",
+          "evidence/model.txt",
+          "evidence/browser.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/fork-desktop.png",
+          "evidence/example-atlas.json",
+          "evidence/endpoint.json",
+          "evidence/fork-difference.svg",
+          "docs/stages.md"
+        ],
+        "id": "20261202-c7a91-P11",
+        "inputs_outputs": "两行种子、规则、环宽、代号与选格 → 可重开的图谱、独立状态对、双向和差异 SVG 版画",
+        "keywords": [
+          "生成艺术",
+          "可逆细胞自动机",
+          "二阶",
+          "数字版画",
+          "SVG"
+        ],
+        "license": "MIT",
+        "main_user_action": "编辑连续两代种子、演化或倒推、选格分支并导出版画",
+        "name": "逆生图谱 · Reverse Rule Atlas",
+        "owner": "/root/p11",
+        "project_id": "20261202-c7a91-P11",
+        "project_path": "reverse-rule-atlas--c7a91--p11",
+        "purpose": "动态版画体验者、像素艺术创作者与可逆计算学习者",
+        "review_status": "V0/V1 owner tests; independent review pending",
+        "run": "python -m http.server 8000 --bind 127.0.0.1",
+        "slot": "P11",
+        "stage": "V1",
+        "status": "review",
+        "technology": "Browser ES modules, Canvas 2D, SVG; Node.js and Python Playwright for verification",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "fcee1d78077a43776b4f2adfec48504d55aa45e0"
+        "README.md": "b254fa917737a32c80083040db75783c780c3287",
+        "project.json": "b9c815ebc2c5224bd01e7ffa724062df63a8a9be"
       },
-      "status": "历史收录",
-      "summary": "旋转检偏片并移动薄膜贴片，观察干涉色随方向和叠层改变。",
-      "title": "偏光室 · Polar Room"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "prism-post",
-      "git_tree": "7d1518150a0ab1a633cf9200194a38d052d866e9",
-      "links": {
-        "demo": "prism-post/preview.webp",
-        "guide": "prism-post/README.md",
-        "run": "prism-post/prism-post.zip"
-      },
-      "sources": {
-        "README.md": "29c1da88ce2d30e499c2d90ffd9fac6b39655574"
-      },
-      "status": "历史收录",
-      "summary": "调整镜片并拆分彩光，按指定颜色和位置把光线送入邮筒。",
-      "title": "折光邮局 · Prism Post"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "punch-tape",
-      "git_tree": "f303bebcb66772249d18e6d421d62208128bda82",
-      "links": {
-        "demo": "punch-tape/assets/studio-preview.webp",
-        "guide": "punch-tape/README.md",
-        "run": "punch-tape/punch-tape.zip"
-      },
-      "sources": {
-        "README.md": "bf74d0ec1ab171c6178b0b853511aa7ea1c1754e"
-      },
-      "status": "历史收录",
-      "summary": "把 MIDI 改编成十五音纸带并导出可打孔的谱面。",
-      "title": "孔谱 · Punch Tape"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "ridgeline-records",
-      "git_tree": "373a48041c410aa8010629bfa29acb1c4b9ce099",
-      "links": {
-        "demo": "ridgeline-records/preview.webp",
-        "guide": "ridgeline-records/README.md",
-        "run": "ridgeline-records/ridgeline-records.zip"
-      },
-      "sources": {
-        "README.md": "e4cdbff650ae49a5953072cd51d873eb982d0795"
-      },
-      "status": "历史收录",
-      "summary": "选择跨越虚构地形的采样路线，把高度变化演奏成旋律。",
-      "title": "山脊唱片 · Ridgeline Records"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "roomtone-lab",
-      "git_tree": "ab7ca76cae64985eec56996f07c6c758af539c94",
-      "links": {
-        "demo": "roomtone-lab/evidence/desktop.png",
-        "guide": "roomtone-lab/README.md",
-        "run": "roomtone-lab/Roomtone.html"
-      },
-      "sources": {
-        "README.md": "4f4395b3961693daa52c4bb7d4dd9abbf6750db4"
-      },
-      "status": "历史收录",
-      "summary": "拖动声源与听者，比较不同墙材下的反射路径、到达时间和回声。",
-      "title": "Roomtone · 回声测绘室"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "roulette-press",
-      "git_tree": "d11ff9f5c796c017b8c6c09b46ea7e0d76be2deb",
-      "links": {
-        "demo": "roulette-press/evidence/workbench.png",
-        "guide": "roulette-press/README.md",
-        "run": "roulette-press/index.html"
-      },
-      "sources": {
-        "README.md": "06a96fb536b303959f8bc24816b13bc20d28a267"
-      },
-      "status": "历史收录",
-      "summary": "选择齿轮和笔孔，绘制滚圆曲线，叠印多层并输出 SVG。",
-      "title": "回线印务所 · Roulette Press"
-    },
-    {
-      "batch": "",
-      "category": "地形与自然观察",
-      "directory": "sapwood-register",
-      "git_tree": "e15901eb84040fa927eeffd878636b8993881e10",
-      "links": {
-        "demo": "sapwood-register/evidence/desktop.webp",
-        "guide": "sapwood-register/README.md",
-        "run": "sapwood-register/index.html"
-      },
-      "sources": {
-        "README.md": "fc1815c8fb1d89808ba355d8390409fc9751603c"
-      },
-      "status": "历史收录",
-      "summary": "把未知树轮序列对齐参照年表，据共同窄轮确定样木的年份。",
-      "title": "同岁线 · Ring Register"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "section-room",
-      "git_tree": "85d4da09799c0ee36a3869524e05ec37411a9af3",
-      "links": {
-        "demo": "section-room/evidence/workbench.webp",
-        "guide": "section-room/README.md",
-        "run": "section-room/index.html"
-      },
-      "sources": {
-        "README.md": "9abd3a2d139186167518f1dd27a984ba32c8246a"
-      },
-      "status": "历史收录",
-      "summary": "采集标本的多角度投影，以反投影重建内部截面。",
-      "title": "透物室 · Section Room"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "selvedge-loom",
-      "git_tree": "8f9ddff42c46afb5c05a9ca4430e24693cdfd5d7",
-      "links": {
-        "demo": "selvedge-loom/preview.webp",
-        "guide": "selvedge-loom/README.md",
-        "run": "selvedge-loom/selvedge.html"
-      },
-      "sources": {
-        "README.md": "22ed95a0a286151ab554efa1e754f3a01e49683f"
-      },
-      "status": "历史收录",
-      "summary": "修改目标交织点，计算所需综框与踏板数，再导出可织的正反面织谱。",
-      "title": "Selvedge 织样室 · 织谱反推台"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "selvedge-repair",
-      "git_tree": "e937b248b26b44e14ddd6479370fd7b40e8ac360",
-      "links": {
-        "demo": "selvedge-repair/preview.webp",
-        "guide": "selvedge-repair/README.md",
-        "run": "selvedge-repair/selvedge-repair.html"
-      },
-      "sources": {
-        "README.md": "e4cec3436dfbf3bd4a92294100604b72300e64e6"
-      },
-      "status": "历史收录",
-      "summary": "由围巾实物和破损织谱找出错误穿综，恢复旧花纹。",
-      "title": "梭间织样修复所 · Selvedge Repair"
+      "status": "review",
+      "summary": "本地浏览器双色版画工作室。改写规则真值表、编辑种子、双向播放并冻结来源，比较一位扰动在历史和未来的传播。",
+      "title": "逆生图谱 · Reverse Rule Atlas"
     },
     {
       "batch": "20261202-c7a91",
       "category": "C",
       "directory": "service-delta--c7a91--p06",
-      "git_tree": "01bca2622d4991c2af1eb767eea6976a10aa5f86",
+      "git_tree": "3e5db82b7add8f925ed2d9475d5b195353945de9",
       "links": {
         "demo": "service-delta--c7a91--p06/evidence/demo/report.json",
         "evidence": "service-delta--c7a91--p06/evidence/v0.json",
         "guide": "service-delta--c7a91--p06/README.md",
+        "review": "service-delta--c7a91--p06/reviews/review_tools.md",
         "run": "service-delta--c7a91--p06/service_delta.py"
       },
       "manifest": {
@@ -1130,7 +705,9 @@
           "evidence/mbta-audit.json",
           "evidence/mbta-boundaries/report.json",
           "evidence/v1-tests.txt",
-          "docs/stages.md"
+          "docs/stages.md",
+          "evidence/v3-tests.txt",
+          "evidence/origin-comparison.jsonl"
         ],
         "id": "20261202-c7a91-P06",
         "inputs_outputs": "本地 GTFS 目录或 ZIP、含首尾日期区间，输出 CSV 和 JSON 审计表",
@@ -1148,318 +725,153 @@
         "project_id": "20261202-c7a91-P06",
         "project_path": "service-delta--c7a91--p06",
         "purpose": "审查节假日和时刻表改点的公交数据编辑",
+        "review": "reviews/review_tools.md",
         "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
         "schema_version": "1.0",
         "slot": "P06",
-        "stage": "V1",
+        "stage": "V3",
         "status": "review",
         "technology": "Python 3.11+ standard library",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "f50d8d089e343a49f476b738d16e9b58a2153391",
-        "project.json": "292f9c256031beecf27c3c592e2c71fd56a32eb5"
+        "README.md": "4f00c1caca7d26cf45fac2775da708bd42498342",
+        "project.json": "b9b5d909ee43da6741aec1bddb67371c4c79cf61"
       },
       "status": "review",
       "summary": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
       "title": "公交服务日变动账"
     },
     {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "shadowplay-studio",
-      "git_tree": "ce40d5121ebabfb15f04dd3dac833980e6dce862",
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "signal-tricks--c7a91--p09",
+      "git_tree": "c06f9710826d542516645536da978a12a2720efe",
       "links": {
-        "demo": "shadowplay-studio/gale.gif",
-        "guide": "shadowplay-studio/README.md",
-        "run": "shadowplay-studio/dist/Shadowplay.zip"
+        "demo": "signal-tricks--c7a91--p09/evidence/desktop.png",
+        "evidence": "signal-tricks--c7a91--p09/evidence/browser.json",
+        "guide": "signal-tricks--c7a91--p09/README.md",
+        "review": "signal-tricks--c7a91--p09/reviews/review_games.md",
+        "run": "signal-tricks--c7a91--p09/index.html"
+      },
+      "manifest": {
+        "category": "B",
+        "core_mechanism": "枚举固定引牌与公开手牌的合法赢家谱，验证全局最少区分线索并逐墩回放每个关键线索的反例。",
+        "description": "海岸信号站主题的单人跟花残局与最少线索制题器。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/browser.json",
+          "evidence/composer.png",
+          "evidence/desktop.png",
+          "evidence/discovery.jsonl",
+          "evidence/mobile.png",
+          "evidence/v0-enumeration.json",
+          "evidence/witness.png"
+        ],
+        "id": "20261202-c7a91-P09",
+        "keywords": [
+          "trick-taking",
+          "deduction",
+          "minimum distinguishing subset",
+          "counterexample"
+        ],
+        "license": "MIT",
+        "main_user_action": "解局后选择制题目标、删除契约线索，重放证明另一条赢家谱的逐手反例。",
+        "name": "信号墩 · Signal Tricks",
+        "owner": "/root/p09",
+        "project_id": "20261202-c7a91-P09",
+        "project_path": "signal-tricks--c7a91--p09",
+        "run": "python -m http.server 8090 --bind 127.0.0.1",
+        "slot": "P09",
+        "source_sha256": {
+          "art/north-head.png": "f2a3581bc960bf69aa49d0990a50ee20454927d7930349752372b2dd84f580bf",
+          "index.html": "1dcf72abebf689164b9603237a805b660b77da6c2238e84c6faa12e81ddba256",
+          "src/app.mjs": "8ba222ef27d27aef27062ded41f849bd6388dd5ebce54b4be744d110561ac0ab",
+          "src/deals.mjs": "c683617dd89577fea94b7c6983eabf71d6309d01f5a971274e03f3a9307f7b28",
+          "src/solver.mjs": "27b5ff0d5814176b51b19a0ef66de7b8c0a18fde2ca4b3d068e2f64170c28b53",
+          "src/state.mjs": "6f77903689737ae9c947196416c5f5590698563e65d831af185af8944a3b5497",
+          "style.css": "6f4224cb1cf0de2b394d4b76ff87a4fa4d5b8f8eb7625bebd5ca16c99c1f8875"
+        },
+        "status": "review",
+        "test": "node tests/v0.mjs && node tests/records.mjs && python tests/browser.py",
+        "type": "browser-game",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "20a3bbeea7503f490d5d7748c85213a76cb58c70"
+        "README.md": "8efd0058124ee650f97a00f3d4559fd4280852a5",
+        "project.json": "c8d1a72999492dd91d17f373a4c60b3ddddbaa00"
       },
-      "status": "历史收录",
-      "summary": "在时间轴上摆动皮影角色关节，排演并回放借芭蕉扇选段。",
-      "title": "幕间 · 皮影排演室"
+      "status": "review",
+      "summary": "海岸信号站主题的单人跟花残局与最少线索制题器。",
+      "title": "信号墩 · Signal Tricks"
     },
     {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "sherd-room",
-      "git_tree": "bed6ba469c7a59d61880f9eb648605d896f1ee6b",
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "switchyard-loops--c7a91--p10",
+      "git_tree": "3d47fd036a8367e6b7897a1df99c28c15cf689d5",
       "links": {
-        "demo": "sherd-room/preview.webp",
-        "guide": "sherd-room/README.md",
-        "run": "sherd-room/sherd-room.zip"
+        "evidence": "switchyard-loops--c7a91--p10/evidence/v0-summary.json",
+        "guide": "switchyard-loops--c7a91--p10/README.md",
+        "review": "switchyard-loops--c7a91--p10/reviews/review_games.md",
+        "run": "switchyard-loops--c7a91--p10/index.html"
+      },
+      "manifest": {
+        "category": "B",
+        "core_mechanism": "两种片内半边配对与邻格端口连接，分解成边界路径和闭环，枚举合法布局求最近等价解。",
+        "description": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/v0-summary.json",
+          "evidence/v0-states.csv.gz",
+          "evidence/v1-core.txt",
+          "evidence/demo.json",
+          "evidence/v1-browser.json",
+          "evidence/v1-desktop.png",
+          "evidence/v1-mobile.png",
+          "evidence/v1-complete.png",
+          "STAGES.md"
+        ],
+        "id": "20261202-c7a91-P10",
+        "keywords": [
+          "spatial puzzle",
+          "拓扑",
+          "端口配对",
+          "孤立闭环",
+          "最近解提示",
+          "可复玩种子"
+        ],
+        "license": "MIT",
+        "main_user_action": "翻动未锁板块，选端口追线路，以全局配对和孤环计数判赢；重放通关步骤或分享种子。",
+        "name": "端口回环 · Switchyard Loops",
+        "owner": "/root/p10",
+        "project_id": "20261202-c7a91-P10",
+        "project_path": "switchyard-loops--c7a91--p10",
+        "purpose": "喜欢徒手追踪线路和探索等价解的空间逻辑玩家",
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P10",
+        "status": "review",
+        "technical_form": "离线静态 HTML、CSS、ES 模块和原创可交互 SVG，浏览器本地存储",
+        "test": "node tests/spike.mjs && node tests/core.test.mjs && node tests/demo.mjs && python3 tests/browser.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "1.0.0"
       },
       "sources": {
-        "README.md": "b14384be5ce1b44d3d9c98ea93d352c90099b9d8"
+        "README.md": "1dc993abaf3e112ce83978a31d0d4faae7923ca4",
+        "project.json": "94419250431485056c229c7b7ac4141bc6afb886"
       },
-      "status": "历史收录",
-      "summary": "根据陶片纹饰和断口寻找相邻碎片，重新拼出陶器轮廓。",
-      "title": "合器 · The Sherd Room"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "shunt-yard",
-      "git_tree": "3312f46085763590805f7af52464d109065e02f3",
-      "links": {
-        "demo": "shunt-yard/preview.webp",
-        "guide": "shunt-yard/README.md",
-        "run": "shunt-yard/shunt-yard.zip"
-      },
-      "sources": {
-        "README.md": "7b43a07285234edba857cd42fef9fe05ac6d9645"
-      },
-      "status": "历史收录",
-      "summary": "按货单编组并尝试缩短步数，或把自定义调车局面封成离线货票。",
-      "title": "折返货场 · Shunt Yard"
-    },
-    {
-      "batch": "",
-      "category": "铁路与调车",
-      "directory": "shunting-puzzle-press",
-      "git_tree": "b0f7147a4ed7eedf87cec1d7d279e0a6a83f22f6",
-      "links": {
-        "demo": "shunting-puzzle-press/preview.png",
-        "guide": "shunting-puzzle-press/README.md",
-        "run": "shunting-puzzle-press/play.zip"
-      },
-      "sources": {
-        "README.md": "62c0540cf15551b649f81fa17cfa705de98b1b35"
-      },
-      "status": "历史收录",
-      "summary": "在牵出线长度限制下重排货车，或通过题码交换自编班次。",
-      "title": "夜班调车场 · Night Shift Yard"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "shuttle-atlas",
-      "git_tree": "a11ff3657731e5d446dfb8ae0d5c6b81a68ab76e",
-      "links": {
-        "demo": "shuttle-atlas/preview.webp",
-        "guide": "shuttle-atlas/README.md",
-        "run": "shuttle-atlas/shuttle-atlas.html"
-      },
-      "sources": {
-        "README.md": "2fabe3c220a1562926bfaa6a307859a9942835e8"
-      },
-      "status": "历史收录",
-      "summary": "修改四综织物的穿综与踏序，在布面预览中比较花纹变化。",
-      "title": "梭谱 · Shuttle Atlas"
-    },
-    {
-      "batch": "",
-      "category": "纺织与织谱",
-      "directory": "shuttle-loom",
-      "git_tree": "6b4526541310c8bacf9ddaabe4c738e2088fe982",
-      "links": {
-        "demo": "shuttle-loom/preview.webp",
-        "guide": "shuttle-loom/README.md",
-        "run": "shuttle-loom/Shuttle-Works.zip"
-      },
-      "sources": {
-        "README.md": "a94b29ea7e53fffe964ddd54eebc7bd4670a2b8b"
-      },
-      "status": "历史收录",
-      "summary": "对照签样和出厂样，诊断穿综或踏板偏差并修正织造图。",
-      "title": "梭间 · 织物验布室"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "shuttle-score",
-      "git_tree": "40179e87bc2dedc7db8993e064881d3a12002c6e",
-      "links": {
-        "demo": "shuttle-score/preview.webp",
-        "guide": "shuttle-score/README.md",
-        "run": "shuttle-score/Shuttle-Score.zip"
-      },
-      "sources": {
-        "README.md": "bed0056ec88714c7279c4a6af241a0e7a8bf659e"
-      },
-      "status": "历史收录",
-      "summary": "改动织谱格点，用经纬交错生成可试听的音序。",
-      "title": "梭间 · Shuttle Score"
-    },
-    {
-      "batch": "",
-      "category": "声音与乐谱",
-      "directory": "slowpost",
-      "git_tree": "0d31b4fa16674620908331083155feefe7b58ab1",
-      "links": {
-        "demo": "slowpost/preview.webp",
-        "guide": "slowpost/README.md",
-        "run": "slowpost/slowpost.zip"
-      },
-      "sources": {
-        "README.md": "c86787114ea607a0827824c05f5a6fad1cb30439"
-      },
-      "status": "历史收录",
-      "summary": "把照片编码为声音明信片，再从 WAV 音调还原图像。",
-      "title": "慢波邮局 · Slowpost"
-    },
-    {
-      "batch": "",
-      "category": "推理与叙事",
-      "directory": "sounding-isles",
-      "git_tree": "8f5a544d58e5a940d3c4e9b0d0daaeeb5b9c4b80",
-      "links": {
-        "demo": "sounding-isles/cover.webp",
-        "guide": "sounding-isles/README.md",
-        "run": "sounding-isles/盲听群岛.zip"
-      },
-      "sources": {
-        "README.md": "1e733d5e3a8d4ba59b87ac79fc6b3f33f344e872"
-      },
-      "status": "历史收录",
-      "summary": "从两个船位听辨雾号、记录方位，在交点处定位灯塔。",
-      "title": "盲听群岛 · The Sounding Isles"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "spindle-atlas",
-      "git_tree": "1508438b05674babb12640db713f6fb2c2c9d99a",
-      "links": {
-        "demo": "spindle-atlas/evidence/workbench.png",
-        "guide": "spindle-atlas/README.md",
-        "run": "spindle-atlas/index.html"
-      },
-      "sources": {
-        "README.md": "ea4ed3a4f1804adc686d3c63d27a0b3cd0b2b31d"
-      },
-      "status": "历史收录",
-      "summary": "排列十二个动物姿态，调试诡盘视觉动画并输出纸盘。",
-      "title": "转瞬印社 · Spindle Atlas"
-    },
-    {
-      "batch": "",
-      "category": "物理与测量",
-      "directory": "sunset-chaser",
-      "git_tree": "aa46762c0647071f884df9ad943851eabba4d264",
-      "links": {
-        "demo": "sunset-chaser/dusk-air.html",
-        "guide": "sunset-chaser/README.md",
-        "run": "sunset-chaser/dusk-air.html"
-      },
-      "sources": {
-        "README.md": "b3be2c7d45cec67aa48d9f9cc0afca3fa4ae0821"
-      },
-      "status": "历史收录",
-      "summary": "调整飞行纬度、地速和方向，同步比较飞机与地面观测的太阳高度。",
-      "title": "暮航 · 追着日落飞"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "tessera-ledger",
-      "git_tree": "d4cf77c156fa9aa7e2c19e8cccd54fa80f5d9931",
-      "links": {
-        "demo": "tessera-ledger/evidence/workshop.webp",
-        "guide": "tessera-ledger/README.md",
-        "run": "tessera-ledger/tessera-ledger.zip"
-      },
-      "sources": {
-        "README.md": "6785cf3d97d822e0aa964784e89514970cd380bb"
-      },
-      "status": "历史收录",
-      "summary": "将图像转成十色马赛克，按色砖库存重新配色并生成逐格施工图。",
-      "title": "嵌色账簿 · Tessera Ledger"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "threadform",
-      "git_tree": "8353eb0d24f4a97e9b7d02d231a431bfb5892936",
-      "links": {
-        "demo": "threadform/evidence/repair.webp",
-        "guide": "threadform/README.md",
-        "run": "threadform/index.html"
-      },
-      "sources": {
-        "README.md": "9966d241b00d09868af87ce5865321c6bbe709f9"
-      },
-      "status": "历史收录",
-      "summary": "遇到封闭钉位时，保留已绕部分并为受影响的后续步骤修订落钉。",
-      "title": "封钉续绕台 · 弦像"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "threadprint",
-      "git_tree": "5c032d4e98b20575627b2848f5206c5c63b1e77a",
-      "links": {
-        "demo": "threadprint/evidence/desktop.webp",
-        "guide": "threadprint/README.md",
-        "run": "threadprint/index.html"
-      },
-      "sources": {
-        "README.md": "739d585e5123b0595098c48ab9ce3278c8da171c"
-      },
-      "status": "历史收录",
-      "summary": "从底稿求连续绕线路径，回放成像过程并打印等大钉位与步骤。",
-      "title": "引线 · Threadprint"
-    },
-    {
-      "batch": "",
-      "category": "版画与排印",
-      "directory": "tide-press",
-      "git_tree": "b9ec61dc18ed1652aaeefcb9935b562875201f74",
-      "links": {
-        "demo": "tide-press/preview.webp",
-        "guide": "tide-press/README.md",
-        "run": "tide-press/tide-press.html"
-      },
-      "sources": {
-        "README.md": "d811d67cefcd35d3be1f8634afe1c27d60a24b84"
-      },
-      "status": "历史收录",
-      "summary": "移动太阳和波浪母版，调整套色，把海岸景象印成数字木刻。",
-      "title": "潮汐版画室 · Tide Press"
-    },
-    {
-      "batch": "",
-      "category": "地形与自然观察",
-      "directory": "tidepool-key",
-      "git_tree": "a404ef0b35698f052c51e837cdc12465b39261c4",
-      "links": {
-        "demo": "tidepool-key/evidence/desktop.webp",
-        "guide": "tidepool-key/README.md",
-        "run": "tidepool-key/index.html"
-      },
-      "sources": {
-        "README.md": "c65bb6fa8c79d92de8f4d7fd0d4c8842ce921d05"
-      },
-      "status": "历史收录",
-      "summary": "依据可见特征鉴定潮池标本，修改特征后重建并打印二歧检索表。",
-      "title": "潮间检索簿 · Intertidal Key"
-    },
-    {
-      "batch": "",
-      "category": "竞速与规划",
-      "directory": "tidepost",
-      "git_tree": "8b19284cae58ea7500f7aa653b2b5d5398e3203f",
-      "links": {
-        "demo": "tidepost/preview.jpg",
-        "guide": "tidepost/README.md",
-        "run": "tidepost/index.html"
-      },
-      "sources": {
-        "README.md": "ee3d44f18a23513907d34cf9f7c9cc3280ead85c"
-      },
-      "status": "历史收录",
-      "summary": "按潮汐周期选择可通航路线，为群岛投递信件并规划返程。",
-      "title": "潮汐邮局 · Tidepost"
+      "status": "review",
+      "summary": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。",
+      "title": "端口回环 · Switchyard Loops"
     },
     {
       "batch": "20261202-c7a91",
       "category": "F",
       "directory": "trace-budget--c7a91--p01",
-      "git_tree": "4c8d4e95157fd09986994715439d9213f901ed1b",
+      "git_tree": "5ad04aa78f27e5a7dbba1a974467bd881609d588",
       "links": {
-        "demo": "trace-budget--c7a91--p01/evidence/main/crossover.png",
+        "demo": "trace-budget--c7a91--p01/evidence/crossover-grid/crossover.png",
         "evidence": "trace-budget--c7a91--p01/docs/preregistration.json",
         "guide": "trace-budget--c7a91--p01/README.md",
         "review": "trace-budget--c7a91--p01/reviews/review_literature.md",
@@ -1469,7 +881,7 @@
         "batch_id": "20261202-c7a91",
         "category": "F",
         "core_mechanism": "比较随机迹估计与低秩投影残差估计的固定查询代价",
-        "demo": "evidence/main/crossover.png",
+        "demo": "evidence/crossover-grid/crossover.png",
         "description": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
         "entrypoint": "run.py",
         "evidence": [
@@ -1479,7 +891,16 @@
           "evidence/main/crossover.png",
           "evidence/v0-controls.json",
           "evidence/tests-v1.txt",
-          "docs/stages.md"
+          "docs/stages.md",
+          "docs/grid-plan.json",
+          "evidence/v2-runtime.json",
+          "evidence/v2-v1-comparison.txt",
+          "evidence/tests-v3.txt",
+          "evidence/replay-v3.txt",
+          "evidence/crossover-grid/comparison.json",
+          "evidence/crossover-grid/trials.csv",
+          "evidence/crossover-grid/crossover.png",
+          "evidence/v3-sha256.txt"
         ],
         "id": "20261202-c7a91-P01",
         "inputs_outputs": "矩阵隐式算子与查询预算→逐次估计、误差和反例",
@@ -1496,38 +917,27 @@
         "project_id": "20261202-c7a91-P01",
         "project_path": "trace-budget--c7a91--p01",
         "purpose": "数值线性代数研究者",
+        "review": [
+          "reviews/review_literature.md",
+          "reviews/review_method.md",
+          "reviews/review_replay.md"
+        ],
+        "review_status": "V1 independently reviewed; V3 awaiting independent retest",
         "run": "python run.py --out reproduced",
         "slot": "P01",
-        "stage": "V1",
+        "stage": "V3",
         "status": "review",
         "study_id": "trace-spectrum-crossover",
         "technology": "Python / NumPy / Matplotlib",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "sources": {
-        "README.md": "c12abe38e85eda3d239c0846b86bafea21f7b1fa",
-        "project.json": "66f8c7c0ad3aa2ea270c0b6c37e00dd4b53e15c0"
+        "README.md": "a38d7066324af756e21faa2e1608015527ec168b",
+        "project.json": "01dfbae12a24b35fada115091034683401db2b49"
       },
       "status": "review",
       "summary": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
       "title": "迹估计的预算账本"
-    },
-    {
-      "batch": "",
-      "category": "工艺与构造",
-      "directory": "whale-lift",
-      "git_tree": "03528f8284f4d2af898aad8a651cc65845d4f64d",
-      "links": {
-        "demo": "whale-lift/evidence/desktop.png",
-        "guide": "whale-lift/README.md",
-        "run": "whale-lift/index.html"
-      },
-      "sources": {
-        "README.md": "fa463cd17c1aee1d46a4bfb485bd239eccbba311"
-      },
-      "status": "历史收录",
-      "summary": "编辑纸鲸的升程谱，比较目标动作与凸轮实际升程并导出纸样。",
-      "title": "鲸跃机 · Whale Lift"
     }
   ],
   "schema": 1
