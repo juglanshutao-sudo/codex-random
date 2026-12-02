@@ -1,0 +1,24 @@
+p06 geotiff-nodata--a9e47c31--p06
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_alignment_and_projection_guards (test_seam.MergeTest.test_alignment_and_projection_guards) ... ok
+test_alignment_holes_disagreement_and_provenance (test_seam.MergeTest.test_alignment_holes_disagreement_and_provenance) ... ok
+test_destination_nodata_is_distinct_from_source_nodata (test_seam.MergeTest.test_destination_nodata_is_distinct_from_source_nodata) ... ok
+test_export_reopens_for_large_decimals_and_derived_origin (test_seam.MergeTest.test_export_reopens_for_large_decimals_and_derived_origin) ... ok
+test_invalid_input_and_retry (test_seam.MergeTest.test_invalid_input_and_retry) ... ok
+test_malformed_ambiguous_origin (test_seam.MergeTest.test_malformed_ambiguous_origin) ... ok
+test_portable_bundle_verification (test_seam.MergeTest.test_portable_bundle_verification) ... ok
+test_precedence_and_ties (test_seam.MergeTest.test_precedence_and_ties) ... ok
+test_real_terrain (test_seam.MergeTest.test_real_terrain) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.894s
+
+OK
+
+exit 0
+$ python3 -B verify.py examples/first examples/west.asc examples/east.asc
+Verified 4 output files and 2 supplied source files.
+
+exit 0
