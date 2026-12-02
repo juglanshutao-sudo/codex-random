@@ -157,6 +157,39 @@ class Record:
         return {"id": self.rid, "source": self.source, "offset": self.offset}
 
 
+def response_framing(http, size):
+    """Validate the framing that can be established from a standalone HTTP response."""
+    status, *headers = http[:-4].split(b"\r\n")
+    match = re.fullmatch(rb"HTTP/1\.\d ([0-9]{3})(?: [^\r\n]*)?", status)
+    if not match:
+        return "unsupported HTTP status line"
+    code = int(match[1])
+    lengths = set()
+    for line in headers:
+        name, sep, value = line.partition(b":")
+        if not sep or not re.fullmatch(rb"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name):
+            return "malformed or folded HTTP header"
+        if name.lower() == b"transfer-encoding":
+            return "HTTP transfer coding unsupported"
+        if name.lower() == b"content-length":
+            for part in value.split(b","):
+                part = part.strip(b" \t")
+                if not re.fullmatch(rb"[0-9]+", part):
+                    return "invalid HTTP Content-Length"
+                lengths.add(part.lstrip(b"0") or b"0")
+    if len(lengths) > 1:
+        return "conflicting HTTP Content-Length fields"
+    if code < 200 or code == 204:
+        if lengths or size:
+            return "HTTP status forbids a content length or body"
+    elif code == 304:
+        if size:
+            return "HTTP 304 cannot carry a body"
+    elif (code == 205 and size) or (lengths and str(size).encode() not in lengths):
+        return "HTTP Content-Length or status disagrees with stored body length"
+    return ""
+
+
 def scan(path, source):
     with open_archive(path) as stream:
         while True:
@@ -192,10 +225,10 @@ def scan(path, source):
                 if size and f.get("content-type", "").split(";")[0].lower().strip() == "application/http":
                     http = header(stream, remaining=size)
                     checksum.update(http)
-                    if not re.match(rb"HTTP/\d+\.\d+ [0-9]{3}(?: |\r\n)", http):
+                    if not re.match(rb"HTTP/1\.\d [0-9]{3}(?: |\r\n)", http):
                         issue = "unsupported HTTP status line"
-                    if kind == "response" and re.search(rb"(?im)^Transfer-Encoding:", http):
-                        issue = "HTTP transfer coding unsupported"
+                    if kind == "response":
+                        issue = response_framing(http, size - len(http)) or issue
                 elif kind == "response" or size:
                     issue = "expected application/http response"
             if kind == "response" and "warc-truncated" in f:
@@ -260,7 +293,7 @@ def unique(candidates, what):
     return candidates[0]
 
 
-def dependency(index, current):
+def candidates(index, current):
     f = current.fields
     if f.get("warc-profile") not in PROFILES:
         raise Issue("unsupported", "unsupported or missing WARC-Profile")
@@ -270,74 +303,103 @@ def dependency(index, current):
     explicit = f.get("warc-refers-to")
     target = f.get("warc-refers-to-target-uri")
     date = f.get("warc-refers-to-date")
-    if ("warc-refers-to-target-uri" in f) != ("warc-refers-to-date" in f):
+    if (target is None) != (date is None):
         raise Issue("invalid", "incomplete target/date reference")
     try:
         pair = (uri(target), date_key(date)) if target is not None else None
         if explicit is not None:
             dest = unique(index.by_id[record_id(explicit)], "WARC-Refers-To")
-            method = "record-id"
-        elif pair:
+            if pair and (dest.target, dest.date) != pair:
+                raise Issue("conflict", "explicit record ID disagrees with target/date", [dest])
+            return [dest], "record-id"
+        if pair:
             rows = [r for r in index.by_capture[pair] if r.kind in ("response", "revisit")]
-            if rows:
-                # The digest constrains the capture key. Never accept a conflicting singleton.
-                matching = [r for r in rows if r.hashes.get(alg) == value or r.declared == current.declared]
-                if not matching:
-                    raise Issue("conflict", "capture key found but no digest agrees", rows)
-                rows = matching
-            dest = unique(rows, "target/date and digest")
-            method = "target-date-digest"
-        else:
-            rows = [r for r in index.by_digest[current.target, alg, value] if r.date < current.date]
-            dest = unique(rows, "earlier same-target response with matching payload bytes")
-            method = "prior-target-digest"
+            if not rows:
+                raise Issue("missing", "target/date capture")
+            return rows, "target-date-digest"
+        rows = [r for r in index.by_digest[current.target, alg, value] if r.date < current.date]
+        return [unique(rows, "earlier same-target response with matching payload bytes")], "prior-target-digest"
     except ValueError as exc:
         raise Issue("invalid", str(exc)) from exc
-    unique(index.by_id[dest.rid], "duplicate destination ID")
-    if pair and (dest.target, dest.date) != pair:
-        raise Issue("conflict", "explicit record ID disagrees with target/date", [dest])
-    if dest.kind not in ("response", "revisit"):
-        raise Issue("unsupported", "reference is neither a response nor a revisit", [dest])
-    if dest.kind == "response" and dest.hashes.get(alg) != value:
-        raise Issue("conflict", "revisit digest disagrees with origin bytes", [dest])
-    return dest, method
+
+
+def evaluate(index, current):
+    """Yield possible next records; the caller supplies their verified terminal records."""
+    if current.issue:
+        raise Issue("invalid", current.issue, [current])
+    if current.kind != "revisit":
+        return current, None
+    rows, method = candidates(index, current)
+    alg, value = current.declared
+    matches = []
+    origins = {}
+    for dest in rows:
+        if dest.kind not in ("response", "revisit"):
+            raise Issue("unsupported", "reference is neither a response nor a revisit", [dest])
+        # A comparable digest can rule out a tuple candidate without opening its chain.
+        # Different algorithms are incomparable until the terminal bytes are available.
+        if method == "target-date-digest":
+            if dest.kind == "response" and dest.hashes.get(alg) != value:
+                continue
+            if dest.kind == "revisit" and dest.declared and dest.declared[0] == alg and dest.declared[1] != value:
+                continue
+        unique(index.by_id[dest.rid], "duplicate destination ID")
+        original = yield dest
+        if original.hashes.get(alg) == value:
+            matches.append(dest)
+            origins[dest.rid] = original
+    if not matches:
+        raise Issue("conflict", "revisit digest disagrees with terminal payload bytes", rows)
+    dest = unique(matches, "target/date and verified payload digest")
+    return origins[dest.rid], {"from": current.rid, "to": dest.rid, "method": method}
 
 
 def resolve(index, seeds):
+    # A memoized explicit stack resolves candidate dependencies. Speculatively evaluated
+    # candidates become output members only if the selected edge reaches them.
+    memo = {}
     records = {}
     edges = {}
     origins = {}
     errors = []
-    # An iterative walk also handles reference chains longer than the Python recursion limit.
     for seed in sorted(set(seeds)):
-        chain = []
+        stack = []
         active = set()
         try:
-            item = unique(index.by_id[seed], "seed ID")
-            while item.rid not in origins:
-                if item.rid in active:
-                    raise Issue("cycle", "revisit dependency cycle", [item])
-                active.add(item.rid)
-                chain.append(item)
-                if item.issue:
-                    raise Issue("invalid", item.issue, [item])
-                if item.kind != "revisit":
-                    origins[item.rid] = item.rid
+            root = unique(index.by_id[seed], "seed ID")
+            if seed not in memo:
+                stack.append((root, evaluate(index, root)))
+                active.add(seed)
+            answer = None
+            while stack:
+                item, evaluator = stack[-1]
+                try:
+                    child = evaluator.send(answer)
+                except StopIteration as done:
+                    memo[item.rid] = done.value
+                    answer = done.value[0]
+                    active.remove(item.rid)
+                    stack.pop()
+                    continue
+                if child.rid in active:
+                    raise Issue("cycle", "revisit dependency cycle", [child])
+                if child.rid in memo:
+                    answer = memo[child.rid][0]
+                else:
+                    stack.append((child, evaluate(index, child)))
+                    active.add(child.rid)
+                    answer = None
+            current = root
+            while current.rid not in records:
+                original, edge = memo[current.rid]
+                records[current.rid] = current
+                origins[current.rid] = original.rid
+                if not edge:
                     break
-                dest, method = dependency(index, item)
-                edges[item.rid] = {"from": item.rid, "to": dest.rid, "method": method}
-                item = dest
-            origin = origins[item.rid]
-            original = index.by_id[origin][0]
-            for rec in reversed(chain):
-                if rec.kind == "revisit":
-                    alg, value = rec.declared
-                    if original.hashes.get(alg) != value:
-                        raise Issue("conflict", "chain digest disagrees with terminal origin bytes", [rec, original])
-                origins[rec.rid] = origin
-                records[rec.rid] = rec
+                edges[current.rid] = edge
+                current = index.by_id[edge["to"]][0]
         except Issue as exc:
-            errors.append({"seed": seed, "path": [r.rid for r in chain], **exc.data})
+            errors.append({"seed": seed, "path": [r.rid for r, _ in stack], **exc.data})
     return records, edges, origins, errors
 
 
@@ -442,6 +504,35 @@ def verify(bundle):
     return index, records, origins
 
 
+def audit(bundle, seeds_path, paths):
+    """Reconstruct the expected closure from the caller's original collection and IDs."""
+    seeds = read_seeds(seeds_path)
+    original = Index(paths)
+    records, edges, origins, errors = resolve(original, seeds)
+    if errors:
+        return {"status": "unresolved", "errors": errors}
+    _, delivered, _ = verify(bundle)
+    m = json.loads((bundle / "manifest.json").read_bytes())
+    if m["seeds"] != seeds:
+        raise ArchiveError("manifest seeds disagree with independent seed file")
+    if set(records) != set(delivered):
+        raise ArchiveError("delivered IDs disagree with original collection closure")
+    if m["sources"] != original.source_info:
+        raise ArchiveError("source file names, checksums or record counts disagree")
+    if m["edges"] != [edges[k] for k in sorted(edges)]:
+        raise ArchiveError("original collection selected different dependency edges")
+    rows = []
+    for row in m["records"]:
+        rid = row["id"]
+        rec = records[rid]
+        if (row["source"] != rec.source or row["offset"] != rec.offset or row["bytes"] != rec.length
+                or row["record_sha256"] != rec.sha256 or row["origin"] != origins[rid]):
+            raise ArchiveError(f"source provenance disagrees for {rid}")
+        rows.append({**rec.location(), "record_sha256": rec.sha256, "origin": origins[rid]})
+    return {"status": "verified", "seeds": seeds, "archive_sha256": m["archive_sha256"],
+            "source_count": len(original.paths), "verified_records": sorted(rows, key=lambda row: row["id"])}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -451,6 +542,10 @@ def main(argv=None):
     exp.add_argument("--out", required=True, type=Path)
     check = sub.add_parser("verify", help="check member boundaries, record identity and offline resolution")
     check.add_argument("bundle", type=Path)
+    trace = sub.add_parser("audit", help="verify selection and provenance against the original collection")
+    trace.add_argument("bundle", type=Path)
+    trace.add_argument("sources", nargs="+", type=Path)
+    trace.add_argument("--seeds", required=True, type=Path)
     payload = sub.add_parser("payload", help="recover the selected capture's archived HTTP body bytes")
     payload.add_argument("bundle", type=Path)
     payload.add_argument("--id", required=True)
@@ -459,6 +554,10 @@ def main(argv=None):
     try:
         if args.command == "export":
             return export(args.sources, args.seeds, args.out)
+        if args.command == "audit":
+            report = audit(args.bundle, args.seeds, args.sources)
+            print(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True))
+            return 0 if report["status"] == "verified" else 2
         index, records, origins = verify(args.bundle)
         if args.command == "verify":
             print(f"verified {len(records)} records, {sum(r.kind == 'revisit' for r in records.values())} revisits")
@@ -474,6 +573,9 @@ def main(argv=None):
         print(f"{record.body_length} bytes, sha256 {record.hashes['sha256']}")
         return 0
     except (ValueError, KeyError, TypeError, OSError, EOFError, zlib.error) as exc:
+        if args.command == "audit":
+            print(json.dumps({"status": "mismatch", "detail": str(exc)}, ensure_ascii=False, sort_keys=True))
+            return 2
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

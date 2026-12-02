@@ -134,6 +134,84 @@ class BundleTest(unittest.TestCase):
         out, _ = self.run_export([raw], [IDS[0]])
         self.assertEqual(rc.verify(out)[1][IDS[0]].body_length, 1638400)
 
+    def test_cross_algorithm_tuple_uses_terminal_bytes(self):
+        # Outer SHA256 selects a revisit declaring SHA1 among two captures of the same URI/date.
+        binary = b"local\x00data\xff\n"
+        wrong = b"different"
+        tuple_key = {"WARC-Refers-To-Target-URI": URL,
+                     "WARC-Refers-To-Date": "2025-02-04T12:00:00.00000000Z"}
+        outer = revisit(IDS[4], **{**tuple_key, "WARC-Date": "2025-02-05T00:00:00Z",
+                                  "WARC-Payload-Digest": "sha256:" + hashlib.sha256(binary).hexdigest()})
+        def archive(second_body):
+            return (response(IDS[0], binary) + response(IDS[2], second_body)
+                    + revisit(IDS[1], **{"WARC-Refers-To": IDS[0], "WARC-Payload-Digest": digest(binary)})
+                    + revisit(IDS[3], **{"WARC-Refers-To": IDS[2], "WARC-Payload-Digest": digest(second_body)})
+                    + outer)
+        out, m = self.run_export([archive(wrong)], [IDS[4]])
+        self.assertEqual(set(rc.verify(out)[1]), {IDS[0], IDS[1], IDS[4]})
+        self.assertEqual(m["edges"][-1]["to"], IDS[1])
+        err = self.error([archive(binary)], "ambiguous", IDS[4])
+        self.assertEqual({c["id"] for c in err["candidates"]}, {IDS[1], IDS[3]})
+        self.error([archive(wrong).replace(hashlib.sha256(binary).hexdigest().encode(), b"a" * 64)],
+                   "conflict", IDS[4])
+
+    def test_response_framing_and_empty_revisit(self):
+        def capture(protocol, headers, data):
+            http = b"HTTP/1.1 " + protocol + b"\r\n" + headers + b"\r\n" + data
+            return record("response", IDS[0], http, **{"WARC-Payload-Digest": digest(data)})
+        for headers in (b"Content-Length: 99\r\n", b"Content-Length: 1, 2\r\n",
+                        b"Content-Length: +1\r\n", b"Content-Length: 1\r\nContent-Length: 99\r\n"):
+            self.error([capture(b"200 OK", headers, b"x")], "invalid", IDS[0])
+        self.error([capture(b"204 No Content", b"", b"x")], "invalid", IDS[0])
+        self.error([capture(b"304 Not Modified", b"Content-Length: 99\r\n", b"x")],
+                   "invalid", IDS[0])
+        for status, h, data in ((b"200 OK", b"Content-Length: 1, 01\r\n", b"x"),
+                                (b"304 Not Modified", b"Content-Length: 99\r\n", b""),
+                                (b"204 No Content", b"", b"")):
+            out, _ = self.run_export([capture(status, h, data)], [IDS[0]])
+            rc.verify(out)
+        raw = record("revisit", IDS[1], b'', **{"WARC-Profile": "http://netpreserve.org/warc/1.1/revisit/identical-payload-digest",
+                     "WARC-Refers-To": IDS[0], "WARC-Payload-Digest": digest(BODY)})
+        out, _ = self.run_export([response() + raw])
+        self.assertEqual(len(rc.verify(out)[1]), 2)
+
+    def test_origin_audit_rechecks_source_offsets_and_independent_seeds(self):
+        out, m = self.run_export([response() + revisit()])
+        paths = [self.base / "part-0.warc"]
+        seeds = self.base / "seeds"
+        self.assertEqual(rc.audit(out, seeds, paths)["status"], "verified")
+        seeds.write_text(IDS[0] + "\n")
+        with self.assertRaisesRegex(ValueError, "independent seed"):
+            rc.audit(out, seeds, paths)
+        seeds.write_text(IDS[1] + "\n")
+        m["records"][0]["offset"] += 1
+        rc.dump(out / "manifest.json", m)
+        rc.verify(out)  # Standalone verification cannot disprove a plausible source offset.
+        with self.assertRaisesRegex(ValueError, "source provenance"):
+            rc.audit(out, seeds, paths)
+
+    def test_origin_audit_finds_ambiguity_outside_bundle_and_changed_source(self):
+        out, _ = self.run_export([response() + revisit()])
+        path = self.base / "part-0.warc"
+        seeds = self.base / "seeds"
+        path.write_bytes(response() + revisit() + response(IDS[3]))
+        damaged = rc.audit(out, seeds, [path])
+        self.assertEqual(damaged["errors"][0]["code"], "ambiguous")
+        path.write_bytes(response() + revisit() + response(IDS[3], body=b"new"))
+        with self.assertRaisesRegex(ValueError, "source file names, checksums"):
+            rc.audit(out, seeds, [path])
+
+    def test_long_mixed_id_chain_has_no_recursion_limit(self):
+        previous = IDS[0]
+        pieces = [response()]
+        for n in range(1050):
+            rid = f"<urn:example:chain-{n}>"
+            pieces.append(revisit(rid, **{"WARC-Refers-To": previous}))
+            previous = rid
+        out, m = self.run_export([b"".join(pieces)], [previous])
+        self.assertEqual(len(m["records"]), 1051)
+        self.assertEqual(rc.verify(out)[2][previous], IDS[0])
+
     def test_existing_bundle_preserved(self):
         out, _ = self.run_export([response()], [IDS[0]])
         with contextlib.redirect_stderr(io.StringIO()):

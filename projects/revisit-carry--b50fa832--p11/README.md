@@ -69,3 +69,13 @@ python tools/check_heritrix.py /tmp/revisitcarry-iipc --fetch
 - pywb 解释了回放时将 revisit 的头与来源记录的正文结合，以及利用 URI、日期和摘要查找来源。本项目保存这些头，可离线提取正文；真实样本用 warcio 做独立对读，未运行 pywb 浏览器回放。[pywb 查找与回放，项目 GPL-3.0](https://github.com/webrecorder/pywb/wiki/PyWb-Record-Lookup-and-Revisits)
 - warcio 提供流式解析、偏移提取与摘要检查，本项目在 V0 spike 与外部对读中调用它，主程序逐字节复制原始包络。[warcio，Apache-2.0](https://warcio.readthedocs.io/en/latest/)
 - 规范与样本归 IIPC 项目及其来源权利人。原始 fixture 的雨量日志、WARC 记录与生成器专为本项目编写。[WARC 1.1](https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/) · [固定样本修订](https://github.com/iipc/warc-specifications/tree/2410876b6159911d381a5649c07de8c2cc52f23e/specifications/warc-deduplication/samples)
+
+## 与源馆藏对证
+
+接收方只带交付包时使用 `verify`。若原馆藏和独立种子清单仍可取得，可进一步重算依赖闭包，核对每条记录的来源文件、解压偏移、原始长度、摘要和指向的最终原件：
+
+```sh
+python revisitcarry.py audit examples/portable fixtures/a-original.warc fixtures/b-revisits.warc.gz --seeds fixtures/seeds.txt
+```
+
+随附样例由两份文件重建三条记录的依赖链。URI 和日期指向中间 revisit 时，会按外层所要求的算法对最终正文字节校验；中间记录可以使用另一种摘要算法。对带 HTTP Content-Length 的正文，记录内部的有效长度必须一致。该工具支持其文档所列的 HTTP/1.x 独立响应；不支持的传输编码会报告原因。源馆藏版本或独立种子发生变化也会留下可检验的差异。[源馆藏核验](evidence/source-audit.json) · [Heritrix 互操作复测](evidence/v3-heritrix.jsonl)
