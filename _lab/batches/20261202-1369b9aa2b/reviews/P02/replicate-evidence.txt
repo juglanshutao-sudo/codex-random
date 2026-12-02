@@ -1,0 +1,32 @@
+Python 3.12.14
+Linux 6.18.64 x86_64 GNU/Linux
+NumPy 2.3.5
++ python3 -B -m unittest -v
+test_cost_counts (test_rank_measure.RankedMeasurementTests.test_cost_counts) ... ok
+test_finite_ties (test_rank_measure.RankedMeasurementTests.test_finite_ties) ... ok
+test_invalid_and_reproducible (test_rank_measure.RankedMeasurementTests.test_invalid_and_reproducible) ... ok
+test_private_groups (test_rank_measure.RankedMeasurementTests.test_private_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.087s
+
+OK
++ python3 -B study.py replay
++ for f in results.csv */summary.json */estimates.csv.gz
++ :
++ for f in results.csv */summary.json */estimates.csv.gz
++ :
++ for f in results.csv */summary.json */estimates.csv.gz
++ :
++ diff -rq --exclude=freeze.sha256 evidence/v1 replay
+independent theoretical equal-measure ratio 53/80
+primary 24000 0.6673667330218669 0.795525865282181
+expensive 6000 0.6703999521294465 1.322437971485347
+perfect 6000 0.4122880332767732 0.49625734609897326
+random 6000 1.032951352102431 1.2469389391784178
+singleton 6000 1.0214267265815735 1.0214267265815735
+pasture 6000 0.7392755731721586 0.8737320847209227
+price 0.625 RSS measurements 16 discrete ratio exact 0.99375 continuous 0.99375 simulated {'estimate': 0.9749817174996653, 'ci95': [0.9507434217177362, 0.9998379454902138], 'log_se': 0.012844128469619825}
+price 0.626 RSS measurements 12 discrete ratio exact 1.325 continuous 0.99428 simulated {'estimate': 1.2924850605804803, 'ci95': [1.2605212550505882, 1.3252593918035005], 'log_se': 0.012776244330894623}
+offset 0 true variance 1.0 MSE 0.037128749999999995
+offset 10000000000000000 true variance 2.0 MSE 0.0
