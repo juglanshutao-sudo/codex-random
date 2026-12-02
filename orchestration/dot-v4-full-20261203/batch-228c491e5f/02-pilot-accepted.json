@@ -1,0 +1,16 @@
+{
+  "parent": "dot-v4-full-20261203",
+  "inbound": "V4 原批次群发 r1",
+  "task_id": "228c491e5f-r1-p10-audit",
+  "revision": 1,
+  "batch_id": "20261201-228c491e5f",
+  "mode": "audit_existing",
+  "target": "/root/r1_folio",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "write_scope": "read-only implementation; independent evidence",
+  "acceptance": "Original audit criteria, new reviewer",
+  "attempt": "collaboration.spawn_agent returned /root/r1_folio",
+  "ack": "回执 228c491e5f-r1-p10-audit rev1，基线 main dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2。第一动作是核对工单、v4 §9/16 和旧验收，随后在临时回环服务查看真实浏览器截图。",
+  "dispatch": "accepted",
+  "review": "in progress"
+}
