@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "scope": "create_batch",
+  "batch_id": "20261202-d79ca99cb0",
+  "project_id": "20261202-d79ca99cb0-P08",
+  "slot": "P08",
+  "title": "Aperture Stencil",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-d79ca99cb0-P08-01",
+  "claim_sequence": 1247,
+  "transaction_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "attempt_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "based_on_coordination_commit": "32cd6d53a5617be2646c89fa13524a3ee5bfcbd7",
+  "purpose": "Astronomy image analysts check the pixels selected by DS9 region files.",
+  "main_user_action": "Compile include/exclude shapes on an image-coordinate pixel grid and inspect mask editions.",
+  "core_mechanism": "One-based image centers, rotated primitives and global exclusion set algebra.",
+  "inputs_outputs": "DS9 image regions and dimensions → mask and pixel/area audit.",
+  "distinct_from_related_projects": [
+    "Existing interactive art masks do not implement DS9 image-coordinate aperture semantics."
+  ],
+  "project_path": "aperture-stencil--d79ca99cb0--p08",
+  "work_branch": "batch/20261202-d79ca99cb0",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:47.747086+00:00",
+  "risks": "Boundary membership and rotated axes; unsupported frames must fail clearly.",
+  "validation": "Known masks, overlaps and independent reference comparisons.",
+  "replaces_claim_event": null
+}

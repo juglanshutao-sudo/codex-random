@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "scope": "create_batch",
+  "batch_id": "20261202-d79ca99cb0",
+  "project_id": "20261202-d79ca99cb0-P15",
+  "slot": "P15",
+  "title": "Rolling Quill",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-d79ca99cb0-P15-01",
+  "claim_sequence": 1254,
+  "transaction_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "attempt_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "based_on_coordination_commit": "32cd6d53a5617be2646c89fa13524a3ee5bfcbd7",
+  "purpose": "Plotter artists choreograph a pen fixed to a rolling convex polygon.",
+  "main_user_action": "Edit a polygon and pen point, compose rotations onto a baseline and export plotted motion and trace.",
+  "core_mechanism": "Edge-to-edge no-slip pivots switch at contacts and stitch circular arcs into an editable roulette.",
+  "inputs_outputs": "Convex shape, offsets and cycles → traced edition, contact ledger and drawing.",
+  "distinct_from_related_projects": [
+    "Existing spirographs use concentric round gears; this uses polygon support vertices and exact pivot events."
+  ],
+  "project_path": "rolling-quill--d79ca99cb0--p15",
+  "work_branch": "batch/20261202-d79ca99cb0",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:47.748993+00:00",
+  "risks": "Pivot switching and path continuity; degenerate polygons can reverse.",
+  "validation": "No-slip contact and join checks plus rendered sample editions.",
+  "replaces_claim_event": null
+}

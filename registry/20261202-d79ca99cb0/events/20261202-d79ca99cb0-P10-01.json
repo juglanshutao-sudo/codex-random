@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "scope": "create_batch",
+  "batch_id": "20261202-d79ca99cb0",
+  "project_id": "20261202-d79ca99cb0-P10",
+  "slot": "P10",
+  "title": "Crossing Hands",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-d79ca99cb0-P10-01",
+  "claim_sequence": 1249,
+  "transaction_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "attempt_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "based_on_coordination_commit": "32cd6d53a5617be2646c89fa13524a3ee5bfcbd7",
+  "purpose": "Solo puzzle players program paired couriers on a dial.",
+  "main_user_action": "Queue synchronized opposing hand moves; pass carried tokens on crossings and deliver to specified marks.",
+  "core_mechanism": "Discrete synchronized circular motion with ordered crossing-triggered cargo exchange, finite instruction cards and replay.",
+  "inputs_outputs": "Dial levels and action sequence → shipments, score and next puzzle.",
+  "distinct_from_related_projects": [
+    "Clock calculators and auction or trick-taking games do not plan exchange by ordered hand crossings."
+  ],
+  "project_path": "crossing-hands--d79ca99cb0--p10",
+  "work_branch": "batch/20261202-d79ca99cb0",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:47.747709+00:00",
+  "risks": "Simultaneous delivery and crossing resolution; puzzles might allow shortcuts.",
+  "validation": "Exhaustive level solutions and independent browser play.",
+  "replaces_claim_event": null
+}

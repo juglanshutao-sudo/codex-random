@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "scope": "create_batch",
+  "batch_id": "20261202-d79ca99cb0",
+  "project_id": "20261202-d79ca99cb0-P16",
+  "slot": "P16",
+  "title": "Last Words",
+  "category": "D",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-d79ca99cb0-P16-01",
+  "claim_sequence": 1255,
+  "transaction_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "attempt_id": "dbd263f3-f019-4426-b705-00bfc3cec7b8",
+  "based_on_coordination_commit": "32cd6d53a5617be2646c89fa13524a3ee5bfcbd7",
+  "purpose": "Poets compose constrained two-way readings with a fixed sequence of terminal words.",
+  "main_user_action": "Edit a poem, lock terminal words, place stanza breaks, proof its surface reading and extracted poem.",
+  "core_mechanism": "Token-preserving bilingual line endings with traceable locked source tokens, transposition and dual-reading print proofs.",
+  "inputs_outputs": "Source line and draft stanzas → editable score, readable broadside and extracted terminal poem.",
+  "distinct_from_related_projects": [
+    "Previous textual art reorders panels; this joins two authored poems by exact end-word constraints."
+  ],
+  "project_path": "last-words--d79ca99cb0--p16",
+  "work_branch": "batch/20261202-d79ca99cb0",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:47.749185+00:00",
+  "risks": "Punctuation/grapheme segmentation and lossless edit roundtrips; ambiguity across scripts.",
+  "validation": "Reopen a multilingual source and verify both readings and exported page.",
+  "replaces_claim_event": null
+}
