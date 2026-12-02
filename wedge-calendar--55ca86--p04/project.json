@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "轮换日历",
+  "category": "F",
+  "purpose": "试验设计研究者",
+  "main_user_action": "安排分期切换并删除观测，检验干预能否与期间效应区分",
+  "core_mechanism": "阶梯楔形集群时序矩阵投影、残差信息与秩诊断，比较平衡与集中切换",
+  "inputs_outputs": "集群切换表、缺失与相关性→可识别诊断和效率、原始实验数据",
+  "distinct_from_related_projects": [
+    "异于通用调度，输出处理效应与期间混杂的量化结论"
+  ],
+  "project_path": "wedge-calendar--55ca86--p04",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "6e7aa797500a4b8a8f7253a78d6f5643",
+  "claim_event_id": "55ca865826-intake-P04",
+  "claim_sequence": 1323,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1 frozen for review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立审查V1",
+  "run": "python3 wedge.py inspect demo/service.json",
+  "demo": "sh reproduce.sh /tmp/wedge-study",
+  "review": "pending independent review",
+  "version": "V1"
+}

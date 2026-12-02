@@ -1,0 +1,120 @@
+{
+  "observed_cells": 17,
+  "observed_people": 340,
+  "time_rank": 5,
+  "augmented_rank": 6,
+  "mixed_periods": [
+    3,
+    4
+  ],
+  "estimable": true,
+  "information": 21.186716059010855,
+  "se": 0.2172541978951557,
+  "residual_energy_fraction": 0.23767912822200749,
+  "weak_numerical_contrast": false,
+  "mask": "A shutdown",
+  "time_model": "period",
+  "switch": {
+    "A": 2,
+    "B": 3,
+    "C": 4,
+    "D": 5
+  },
+  "minimum_extra_deletions_to_alias": [
+    [
+      "B",
+      3
+    ],
+    [
+      "D",
+      4
+    ]
+  ],
+  "cell_weights": [
+    {
+      "cluster": "A",
+      "period": 1,
+      "weight": 1.3077061058449341e-16
+    },
+    {
+      "cluster": "A",
+      "period": 5,
+      "weight": -1.5286544223645436e-16
+    },
+    {
+      "cluster": "B",
+      "period": 1,
+      "weight": -0.18404907975460122
+    },
+    {
+      "cluster": "B",
+      "period": 2,
+      "weight": -0.1840490797546011
+    },
+    {
+      "cluster": "B",
+      "period": 3,
+      "weight": 0.5
+    },
+    {
+      "cluster": "B",
+      "period": 4,
+      "weight": 0.1579754601226994
+    },
+    {
+      "cluster": "B",
+      "period": 5,
+      "weight": -0.18404907975460139
+    },
+    {
+      "cluster": "C",
+      "period": 1,
+      "weight": 7.606109206285238e-17
+    },
+    {
+      "cluster": "C",
+      "period": 2,
+      "weight": 2.36871479313116e-18
+    },
+    {
+      "cluster": "C",
+      "period": 3,
+      "weight": -0.34202453987730036
+    },
+    {
+      "cluster": "C",
+      "period": 4,
+      "weight": 0.3420245398773005
+    },
+    {
+      "cluster": "C",
+      "period": 5,
+      "weight": -2.6559630394863956e-16
+    },
+    {
+      "cluster": "D",
+      "period": 1,
+      "weight": 0.18404907975460144
+    },
+    {
+      "cluster": "D",
+      "period": 2,
+      "weight": 0.1840490797546012
+    },
+    {
+      "cluster": "D",
+      "period": 3,
+      "weight": -0.15797546012269922
+    },
+    {
+      "cluster": "D",
+      "period": 4,
+      "weight": -0.5000000000000001
+    },
+    {
+      "cluster": "D",
+      "period": 5,
+      "weight": 0.18404907975460097
+    }
+  ]
+}
