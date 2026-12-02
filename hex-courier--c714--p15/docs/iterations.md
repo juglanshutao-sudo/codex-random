@@ -21,3 +21,7 @@ Gap: the initial export could restore a position but offered no turn-by-turn ins
 * Wrote verify.py independently of the JavaScript engine using axial coordinates, three-valued parcel states and sets of equal-depth frontiers. Only authored chart data is shared. `python tests/checker.py` agreed on all six goal depths (7, 8, 15, 14, 26, 17) and every pre-goal frontier size. Altered actions, witness, depth, layer, boolean and fractional counts were rejected. This is a separate implementation by the same author.
 * `node tests/rules.js`, `python tests/checker.py`, `python verify.py demo/saltmere.json` and `python tests/browser.py` passed. Chromium completed all six through chart controls, scrubbing an exported witness at pickup, rejecting altered and malformed files, rewinding a stranded route, and showing six shortest completions. See evidence/rules.txt, independent.txt and browser.txt.
 * Opened the latest desktop, replay and mobile hint captures. The 390×844 hint appears at y=471–491, directly above Wait and Hint. The route view shows the courier at B3, a flooded type 2 shoal, the carried letter and an editable turn slider. The only operation that mutates a saved run during file exchange is opening a verified file. Local progress requires browser storage; route files provide portable saves. Independent retest remains with the reviewer.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `dc18af6fdaba062ec0ce28e42252c3b4bff23cfa`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

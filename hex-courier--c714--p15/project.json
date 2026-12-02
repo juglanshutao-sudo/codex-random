@@ -11,7 +11,7 @@
     "separate axial-coordinate certificate checker"
   ],
   "entrypoint": "index.html",
-  "status": "V3 implemented, independent retest pending",
+  "status": "研发及独立复验通过",
   "purpose": "A six-chart tide-routing campaign for pencil-puzzle players.",
   "demo": "demo/saltmere.json",
   "evidence": [
@@ -25,5 +25,13 @@
     "evidence/replay.png",
     "evidence/mobile-hint.png"
   ],
-  "owner": "/root/p15"
+  "owner": "/root/p15",
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "六角回合图受周期淹没，带取送先后约束及最短通关证书",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "dc18af6fdaba062ec0ce28e42252c3b4bff23cfa",
+  "reviewers": [
+    "/root/courier_review"
+  ],
+  "version": "3.0"
 }

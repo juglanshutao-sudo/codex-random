@@ -26,3 +26,5 @@ Breadth-first search visits position × phase × collected mask × delivered mas
 * [Design and iterations](docs/iterations.md) · [Related work and rights](docs/references.md)
 
 The chart index is an open campaign with six authored maps. Browser-local scores are a convenience for individual players.
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)
