@@ -38,8 +38,8 @@ def read_plate(path):
 def write_plate(path, plate):
     height, width = plate.shape
     with path.open("w", encoding="ascii") as f:
-        f.write(f"P2\n{width} {height}\n255\n")
-        np.savetxt(f, np.rint(plate.clip(0, 1)*255).astype(int), fmt="%d")
+        f.write(f"P2\n{width} {height}\n65535\n")
+        np.savetxt(f, np.rint(plate.clip(0, 1)*65535).astype(int), fmt="%d")
 
 
 def bins_for(rows):
@@ -124,22 +124,52 @@ def proof(path, title, target, measured, step):
     bg = "#f2e9d6"
     ink = "#241e1a"
     red = "#ab422c"
-    canvas = Image.new("RGB", (1040, 706), bg)
+    margin = 44
+    width = 1040
+    title = " ".join(title.split())
+    if not title or len(title) > 240:
+        raise ValueError("use a title of 1–240 printable characters")
+    title_font = ImageFont.load_default(size=40)
+    available = width - 2 * margin
+
+    # Wrap at words when possible, splitting a long unbroken word if necessary.
+    lines = []
+    while title:
+        end = len(title)
+        while title_font.getlength(title[:end]) > available:
+            end -= 1
+        if end < len(title):
+            space = title.rfind(" ", 0, end + 1)
+            if space > 0:
+                end = space
+        lines.append(title[:end])
+        title = title[end:].lstrip()
+    shift = 50 * (len(lines)-1)
+    canvas = Image.new("RGB", (width, 720+shift), bg)
     draw = ImageDraw.Draw(canvas)
     def label(x, y, s, size=20, color=ink):
         draw.text((x, y), s, fill=color, font=ImageFont.load_default(size=size))
-    label(44, 22, title[:44], 40)
-    label(44, 83, f"{target.shape[1]} columns   /   {target.shape[0]} carriers   /   {target.shape[1]*step/RATE:.2f} seconds", 19)
-    error = np.abs(measured-target)
-    scale = 1 if error.max() == 0 else min(10000, max(1, int(0.8/error.max())))
-    for y, values, caption, pigment in [(134,target,"Score",ink),(319,measured,"From WAV",ink),(504,(error*scale),f"Absolute error (x{scale})",red)]:
-        label(44, y, caption, 22, pigment)
-        pixels = (values.clip(0,1)*255).astype("uint8")
-        plate = Image.fromarray(pixels).resize((950,128), Image.Resampling.NEAREST)
-        swatch = Image.new("RGB", plate.size, "#e6dbc4")
-        swatch.paste(pigment, (0,0,*plate.size), plate)
-        canvas.paste(swatch,(44,y+36))
-    label(44,674,"Time increases to the right.    Pitch rises upward.    Dark ink = loud.",16)
+    for i, line in enumerate(lines):
+        draw.text((margin, 22+i*50), line, fill=ink, font=title_font)
+    label(margin, 83+shift, f"{target.shape[1]} columns   /   {target.shape[0]} carriers   /   {target.shape[1]*step/RATE:.2f} seconds", 19)
+    residual = measured-target
+    worst = np.abs(residual).max()
+    scale = 1 if worst == 0 else min(10000, max(1, int(0.8/worst)))
+    for y, values, caption in [(134,target,"Score"),(319,measured,"Saved WAV readback"),(504,residual,f"Readback minus score (x{scale})")]:
+        y += shift
+        label(margin, y, caption, 22)
+        swatch = Image.new("RGB", (950,128), "#e6dbc4")
+        if values is residual:
+            layers = ((values*scale, red), (-values*scale, "#266276"))
+            label(444, y+3, f"Rust: gain    Blue: loss    Peak: {worst:.6f}", 16)
+        else:
+            layers = ((values, ink),)
+        for layer, pigment in layers:
+            pixels = np.rint(layer.clip(0,1)*255).astype("uint8")
+            mask = Image.fromarray(pixels).resize(swatch.size, Image.Resampling.NEAREST)
+            swatch.paste(pigment, (0,0,*swatch.size), mask)
+        canvas.paste(swatch,(margin,y+36))
+    label(margin,674+shift,"Time increases to the right.    Pitch rises upward.    Dark ink = loud.",16)
     canvas.save(path)
 
 
@@ -154,8 +184,19 @@ def render(args):
         (dest/"layout.json").write_text(json.dumps(layout, indent=2)+"\n")
         measured = recover(dest/"edition.wav", layout)
         write_plate(dest/"recovered.pgm", measured)
-        (dest/"metrics.json").write_text(json.dumps(measurements(target, measured), indent=2)+"\n")
-        proof(dest/"proof.png", args.title or args.plate.stem, target, measured, args.step)
+        saved = read_plate(dest/"recovered.pgm")
+        residual = saved - target
+        row, col = np.unravel_index(np.argmax(np.abs(residual)), residual.shape)
+        metrics = {
+            "measured_magnitude": measurements(target, measured),
+            "saved_pgm": measurements(target, saved),
+            "peak_saved_deviation": {"row_from_top": int(row)+1, "column": int(col)+1,
+                                     "hertz": int(bins_for(saved.shape[0])[row]*RATE/WINDOW),
+                                     "seconds": float((col+0.5)*args.step/RATE),
+                                     "signed_difference": float(residual[row, col])},
+        }
+        (dest/"metrics.json").write_text(json.dumps(metrics, indent=2)+"\n")
+        proof(dest/"proof.png", args.title or args.plate.stem, target, saved, args.step)
         os.rename(dest, args.out)
     finally:
         if dest.exists():

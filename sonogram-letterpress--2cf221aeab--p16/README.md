@@ -22,7 +22,9 @@ python3 press.py read my-edition/edition.wav my-edition/layout.json decoded.pgm
 ./verify.sh
 ```
 
-Choose a new output directory and a new decode filename. Open edition.wav in any PCM WAV player. The PNG includes the written score, measurements from reopening the PCM, and an amplified absolute-error layer labeled with the actual multiplier. The proof uses dark **ink** for loud pixels and red ink for larger errors. Read metrics.json for absolute errors without display amplification.
+Choose a new output directory and a new decode filename. Open edition.wav in any PCM WAV player. The PNG includes the written score, measurements from reopening the PCM, and an amplified signed-difference layer labeled with its multiplier and peak. Dark ink means a stronger signal. Rust marks excess signal and blue marks loss. The report lists the largest saved-pixel difference, its sign, frequency and time.
+
+The recovered P2 has maximum 65535. metrics.json distinguishes calibrated magnitudes before display clipping and quantization (measured_magnitude) from the actual saved-file values (saved_pgm). The print uses the saved values. Both sets use normalized intensity units, with 1 = full scale. The first largest difference in row-major order is reported for ties. Titles of up to 240 characters flow across additional lines. Use Latin text with Pillow’s bundled proof typeface.
 
 ## Write a score
 
@@ -42,6 +44,6 @@ Independent reading applies a 256-point periodic Hann window to each column cent
 
 ## Evidence and provenance
 
-[Verification transcript](evidence/verification.txt) · [Stages and environment](STAGES.md) · [Original project brief and sources](DESIGN.md)
+[Verification transcript](evidence/verification.txt) · [SciPy comparison](evidence/scipy-reference.txt) · [Stages and environment](STAGES.md) · [Original project brief and sources](DESIGN.md)
 
 SoX spectrogram, librosa STFT and SciPy ShortTimeFFT provided reference behavior for analysis, window alignment and time-frequency measurement. Our writer uses a known discrete carrier grid, limited score dimensions, and a single print convention. The code, example scores and renders were created for this project; numerical transforms use NumPy (BSD), graphics use Pillow (HPND). No external audio recordings or typefaces were imported.

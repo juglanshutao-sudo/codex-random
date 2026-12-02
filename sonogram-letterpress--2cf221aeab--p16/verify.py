@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 import numpy as np
+from PIL import Image
 from press import read_plate, recover, save_audio, synth, write_plate
 
 
@@ -28,6 +29,28 @@ with tempfile.TemporaryDirectory() as temp:
         invoke("read", edition/"edition.wav", edition/"layout.json", result)
         np.testing.assert_allclose(read_plate(result), read_plate(source), atol=1/255)
         print(name, json.loads((edition/"metrics.json").read_text()))
+    # The faint middle tones survive the PCM master and both persisted PGM paths.
+    faint = root/"faint.pgm"
+    faint.write_text("P2 4 1 65535 0 96 127 220")
+    long_title = "WINDOWS IN WINTER, MOON OVER MOUNTAIN WATER"
+    edition = root/"faint"
+    invoke("render", faint, edition, "--title", long_title)
+    second = root/"second.pgm"
+    invoke("read", edition/"edition.wav", edition/"layout.json", second)
+    saved = read_plate(second)
+    assert (edition/"recovered.pgm").read_bytes() == second.read_bytes()
+    np.testing.assert_allclose(saved*65535, [[0,96,127,220]], atol=1)
+    actual_delta = np.abs(saved-read_plate(faint))
+    metrics = json.loads((edition/"metrics.json").read_text())
+    assert abs(metrics["saved_pgm"]["worst_error"]-actual_delta.max()) < 1e-12
+    assert abs(metrics["saved_pgm"]["normalized_mae"]-actual_delta.mean()) < 1e-12
+    with Image.open(edition/"proof.png") as im:
+        assert im.height == 770
+        for y0 in (22,72):
+            band = np.asarray(im.crop((0,y0,im.width,y0+46)))
+            _, xs = np.where(np.any(band != band[0,0], axis=-1))
+            assert xs.min() >= 44 and xs.max() < im.width-44
+    print("faint readback levels", np.rint(saved*65535).tolist(), "long title: two rows, clear margins")
     single = np.zeros((10, 8))
     single[3, 3] = 1
     checker = np.indices((32, 11)).sum(axis=0)%2
