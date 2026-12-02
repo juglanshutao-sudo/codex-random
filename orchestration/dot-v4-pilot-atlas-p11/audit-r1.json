@@ -1,0 +1,19 @@
+{
+  "task_id": "dot-v4-pilot-atlas-p11-audit",
+  "revision": 1,
+  "mode": "audit_existing",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P11",
+  "path": "flip-service--6e2fc8--p11/",
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "target_role": "independent read-only reviewer",
+  "implementation_write_scope": [],
+  "objective": "Reproduce a concrete player-impacting gap against the V3 baseline and supply a narrow independently testable remedy; check gameplay, replay and accessibility as appropriate. No new project.",
+  "state": {
+    "dispatch": "pending",
+    "development": "unchanged",
+    "review": "pending",
+    "storage": "existing baseline on main"
+  },
+  "scope": "One original ordinary game project; no live private conversation IDs in public records."
+}
