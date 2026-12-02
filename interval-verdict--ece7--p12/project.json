@@ -5,10 +5,31 @@
   "purpose": "系统开发者推演符号时间关系，定位相互冲突的工作流规则。",
   "main_user_action": "提交区间关系集合并读取推导轨迹、冲突或整数端点见证。",
   "core_mechanism": "Allen 十三关系的逆与组合传播，随后用析取分支和端点严格有向图精确检查可满足性。",
-  "keywords": ["Allen 区间代数", "路径一致性", "约束网络", "有限模型", "冲突证据"],
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "keywords": [
+    "Allen 区间代数",
+    "路径一致性",
+    "约束网络",
+    "有限模型",
+    "冲突证据"
+  ],
+  "status": "awaiting_independent_retest",
+  "version": "V3",
   "run": "python -B verdict.py examples/broadcast.json",
-  "review": "作者验证完成，独立审查待执行",
-  "evidence": ["evidence/v0.txt", "evidence/tests.txt", "evidence/broadcast.json", "evidence/checked.json", "evidence/conflict.json", "evidence/pc-trap.json", "evidence/benchmark.json", "ITERATIONS.md"]
+  "review": "V1 独立初审已完成。V2/V3 修复与深化经作者自测，等待独立复验。",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/tests.txt",
+    "evidence/broadcast.json",
+    "evidence/checked.json",
+    "evidence/conflict.json",
+    "evidence/pc-trap.json",
+    "evidence/benchmark.json",
+    "ITERATIONS.md",
+    "evidence/v2-code.sha256",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-exact-check.json",
+    "evidence/v3-local-check.json",
+    "evidence/v3-tampering.json"
+  ]
 }

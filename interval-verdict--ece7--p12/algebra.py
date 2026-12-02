@@ -2,10 +2,8 @@
 from functools import lru_cache
 from itertools import combinations, product
 
-# Canonical order doubles as an inverse map by reversal.
-NAMES = ('before', 'meets', 'overlaps', 'starts', 'during', 'finishes', 'equals',
-         'finished_by', 'contains', 'started_by', 'overlapped_by', 'met_by', 'after')
-ALL = frozenset(NAMES)
+from schema import ALL, NAMES
+
 IDENTITY = frozenset(['equals'])
 INVERSE = dict(zip(NAMES, reversed(NAMES)))
 
