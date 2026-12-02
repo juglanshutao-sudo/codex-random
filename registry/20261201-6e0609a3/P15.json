@@ -20,10 +20,14 @@
   ],
   "project_path": "bucket-join--6e0609a3--p15",
   "work_branch": "batch/20261201-6e0609a3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:10:46.477735+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:18:40.365948+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "dd0e6554 Freeze V3 for P15，正在汇总终版与独立复验。",
+  "blocker_or_next_action": "独立复验完成。默认分支源码、16 个目录与公共索引已从远端逐项核对。",
   "risks": "热点无法再分区、笛卡儿积及临时资源",
-  "validation": "SQLite 等值连接基准、压力及临时文件清理"
+  "validation": "SQLite 等值连接基准、压力及临时文件清理",
+  "reviewed_commit": "dd0e6554692e539888aa06bd97d48eb6eda37068",
+  "delivery_commit": "6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8",
+  "batch_source_commit": "6ebb7d405542c8e2afd46703d9d6360aaada4fcd",
+  "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8/bucket-join--6e0609a3--p15"
 }

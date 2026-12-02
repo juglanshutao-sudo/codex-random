@@ -20,10 +20,14 @@
   ],
   "project_path": "spillway-ir--6e0609a3--p16",
   "work_branch": "batch/20261201-6e0609a3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:10:46.477503+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:18:40.370636+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "bbc76f5f Freeze V3 for P16，独立复验已签署，等待批次整合。",
+  "blocker_or_next_action": "独立复验完成。默认分支源码、16 个目录与公共索引已从远端逐项核对。",
   "risks": "同指令读写边界、全溢出压力",
-  "validation": "随机程序对拍与极少寄存器手算例"
+  "validation": "随机程序对拍与极少寄存器手算例",
+  "reviewed_commit": "bbc76f5f57b41d4771a74fc05bb7e588c84ec4ec",
+  "delivery_commit": "6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8",
+  "batch_source_commit": "6ebb7d405542c8e2afd46703d9d6360aaada4fcd",
+  "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8/spillway-ir--6e0609a3--p16"
 }

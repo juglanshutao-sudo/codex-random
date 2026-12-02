@@ -20,10 +20,14 @@
   ],
   "project_path": "gini-lens--6e0609a3--p02",
   "work_branch": "batch/20261201-6e0609a3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:10:46.477189+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:18:40.311656+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "66fb8178 Freeze V3 for P02，独立复验已签署，等待批次整合。",
+  "blocker_or_next_action": "独立复验完成。默认分支源码、16 个目录与公共索引已从远端逐项核对。",
   "risks": "重尾样本罕见大值、全零退化",
-  "validation": "解析总体 Gini 与小样本枚举"
+  "validation": "解析总体 Gini 与小样本枚举",
+  "reviewed_commit": "66fb8178a282d93e1cb159d1af9ecf187a372d03",
+  "delivery_commit": "6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8",
+  "batch_source_commit": "6ebb7d405542c8e2afd46703d9d6360aaada4fcd",
+  "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/6f5ed1f6040e44c4e1a0c46acf25cff46b9c5ee8/gini-lens--6e0609a3--p02"
 }
