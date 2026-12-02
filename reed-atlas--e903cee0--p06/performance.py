@@ -1,6 +1,7 @@
 """Write a format-0 SMF file using exact integer tick positions."""
 from fractions import Fraction as F
 from math import lcm
+from itertools import chain, repeat
 import struct
 from notation import ScoreError
 
@@ -30,7 +31,7 @@ def midi(score):
     track += bytes((0,255,88,4,beats,unit.bit_length()-1,clock,8))
     track += bytes((0,192,78)) # General MIDI Whistle, zero-based program number.
     pending = 0
-    for n in notes:
+    for n in chain.from_iterable(repeat(notes,score.passes)):
         ticks = int(4*n.duration*ppqn)
         if n.pitch is None:
             pending += ticks
