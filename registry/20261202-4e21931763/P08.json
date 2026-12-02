@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P08",
+  "slot": "P08",
+  "title": "泳池排道簿",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-4e21931763-P08-01",
+  "claim_sequence": 1183,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "俱乐部竞赛秘书将报名成绩分入预赛",
+  "main_user_action": "输入运动员、成绩、池道数与规则，复现编组和道次",
+  "core_mechanism": "循环编组与中心向外道次分配、并列的可复查抽签",
+  "inputs_outputs": "报名表→每组道次表和分配追踪",
+  "distinct_from_related_projects": "其他排班/排名没有游泳预赛的循环编组与中心道次规则",
+  "project_path": "lane-draw--4e21931763--p08",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P07",
+  "slot": "P07",
+  "title": "气密试验归算台",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-4e21931763-P07-01",
+  "claim_sequence": 1182,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "建筑测量人员从压差流量数据得到可复核测试结果",
+  "main_user_action": "导入多点读数、体积和零压资料，逐点检查拟合",
+  "core_mechanism": "幂律拟合、零压修正及参考压差换算，显示残差和可用边界",
+  "inputs_outputs": "试验读数→系数、指数、Q50和ACH50",
+  "distinct_from_related_projects": "现有气流数值作品未处理建筑鼓风门多点试验归算",
+  "project_path": "pressure-fit--4e21931763--p07",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

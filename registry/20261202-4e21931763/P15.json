@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P15",
+  "slot": "P15",
+  "title": "黑白转色谱",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-4e21931763-P15-01",
+  "claim_sequence": 1190,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "读者比较原创黑白转盘各环的明暗时序",
+  "main_user_action": "选择原版、逐相位读谱并打印验证用图版",
+  "core_mechanism": "用不同半径的弧、遮光扇面和相位编码生成三张可裁纸盘，并按角位分析每环脉冲",
+  "inputs_outputs": "黑白图谱和方向 → 可印矢量转盘、逐步明暗谱与作品说明",
+  "distinct_from_related_projects": "已有光学版画依赖空间干涉或镜面变形；此处把圆周序列还原成时间相位谱",
+  "project_path": "inkphase-discs--4e21931763--p15",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

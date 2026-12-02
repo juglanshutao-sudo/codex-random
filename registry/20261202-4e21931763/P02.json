@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P02",
+  "slot": "P02",
+  "title": "只升不降的存储页",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-4e21931763-P02-01",
+  "claim_sequence": 1177,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "研究者量化同一解码表的写寿命",
+  "main_user_action": "选择码表、回放请求并比较策略",
+  "core_mechanism": "单调位可达图上的保底与期望动态规划及贪心",
+  "inputs_outputs": "页模型和写请求→逐次状态、最短失败轨迹与均值",
+  "distinct_from_related_projects": "此前存储项目的索引/持久化与物理单向位调度不同",
+  "project_path": "monotone-page--4e21931763--p02",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

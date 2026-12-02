@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P14",
+  "slot": "P14",
+  "title": "三角通行税",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-4e21931763-P14-01",
+  "claim_sequence": 1189,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "双人策略玩家在三角网格上经营有向得分机会",
+  "main_user_action": "轮流选局部落点和着色/方向并结算三色面",
+  "core_mechanism": "提案方选位置和两色，对手定色；每方一次封印可指定落色，提案方收取新完成三色面的分数",
+  "inputs_outputs": "棋局→得分、可重放棋谱与终局",
+  "distinct_from_related_projects": "Atropos 的首个三色面即负；本作围绕多轮区域计分",
+  "project_path": "triangle-toll--4e21931763--p14",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

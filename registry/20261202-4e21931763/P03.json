@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P03",
+  "slot": "P03",
+  "title": "相步失准以后",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-4e21931763-P03-01",
+  "claim_sequence": 1178,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "光学计量学习者比较相步估计的稳健性",
+  "main_user_action": "设相步误差、谐波和噪声，比较估计相位",
+  "core_mechanism": "多帧相移合成与解调，比较固定和自校正估计的循环误差",
+  "inputs_outputs": "受控相位场→误差曲面和失效区",
+  "distinct_from_related_projects": "Fringe Wash 做薄膜宽带反射率积分，本题逆求多帧相位",
+  "project_path": "fringe-detune--4e21931763--p03",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

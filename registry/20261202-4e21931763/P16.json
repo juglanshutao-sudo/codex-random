@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P16",
+  "slot": "P16",
+  "title": "递降印契",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-4e21931763-P16-01",
+  "claim_sequence": 1191,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "语言研究者判定递归关系能否出具下降证明",
+  "main_user_action": "录入多个函数的大小关系，闭包并复核证书",
+  "core_mechanism": "大小变化图复合与幂等自回路的严格自降条件",
+  "inputs_outputs": "调用关系→证明或不满足判据的循环",
+  "distinct_from_related_projects": "仓库已有有界执行与数值截止验证，未用大小变化原理检查互递归",
+  "project_path": "descent-seal--4e21931763--p16",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}

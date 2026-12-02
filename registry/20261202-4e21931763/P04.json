@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P04",
+  "slot": "P04",
+  "title": "磁鼓的下一扇窗",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-4e21931763-P04-01",
+  "claim_sequence": 1179,
+  "transaction_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "attempt_id": "492143a2d0e94db2ae6eeabb6c437cdb",
+  "based_on_coordination_commit": "1c14c17ee410624d80ab3896ac53a4dfa227663d",
+  "purpose": "研究者实测旋转存储的指令放置代价",
+  "main_user_action": "选择控制流、初始鼓相位和摆放策略并比较运行",
+  "core_mechanism": "在取指/执行延迟与旋转周期下联合安排字位，对照小图最优布局",
+  "inputs_outputs": "程序轨迹及转速约束→布局、空等与反例",
+  "distinct_from_related_projects": "此前实时任务排程无循环地址相位与取指落点",
+  "project_path": "drum-window--4e21931763--p04",
+  "work_branch": "lab/batch-20261202-4e21931763",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:51.644568+00:00",
+  "blocker_or_next_action": "V0 core verification"
+}
