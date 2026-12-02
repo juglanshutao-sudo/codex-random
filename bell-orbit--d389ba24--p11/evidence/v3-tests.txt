@@ -6,13 +6,21 @@ test_retrograde_and_rests (test_bell.BellTest.test_retrograde_and_rests) ... ok
 test_tick_precision (test_bell.BellTest.test_tick_precision) ... ok
 test_accept_xml_ranges_and_escape (test_notation.InterchangeTest.test_accept_xml_ranges_and_escape) ... ok
 test_cross_bar_ties_transpose_and_tuplets (test_notation.InterchangeTest.test_cross_bar_ties_transpose_and_tuplets) ... ok
+test_transposing_registers_in_one_bar (test_notation.InterchangeTest.test_transposing_registers_in_one_bar) ... ok
 test_xml_character_boundaries (test_notation.InterchangeTest.test_xml_character_boundaries) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.672s
+Ran 10 tests in 0.875s
 
 OK
 3 voices, 96 notes, 32 beats
 3 voices, 96 notes, 32 beats
 3 voices, 96 notes, 32 beats
 2 voices, 4 notes, 7 beats
+2 parts, 4 notes match onset, duration and concert pitch
+2 voices, 6 notes, 3 beats
+2 parts, 6 notes match onset, duration and concert pitch
+2 voices, 6 notes, 3 beats
+2 parts, 6 notes match onset, duration and concert pitch
+2 voices, 6 notes, 3 beats
+2 parts, 6 notes match onset, duration and concert pitch

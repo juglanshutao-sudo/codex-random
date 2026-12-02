@@ -1,5 +1,6 @@
 import csv
 import json
+from importlib.util import find_spec
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,5 +60,26 @@ class InterchangeTest(unittest.TestCase):
             measures=part.findall('measure')
             self.assertEqual([sum(int(x.text) for x in m.findall('note/duration')) for m in measures],[1920,1440])
             self.assertEqual([x.get('type') for x in part.findall('.//tie')],['start','stop'])
-            self.assertEqual([int(x.text) for x in part.findall('.//octave-change')],[-1,0])
+            self.assertEqual([int(x.text) for x in part.findall('.//octave-change')],[-1])
             self.assertEqual(part.findtext('.//note/time-modification/actual-notes'),'3')
+
+            if find_spec('music21'):
+                from verify.read_score import check
+                check(out)
+
+    @unittest.skipUnless(find_spec('music21'),'optional external notation reader')
+    def test_transposing_registers_in_one_bar(self):
+        from verify.read_score import check
+        for pattern in ([0,1,0],[1,0,1],[0,110,0]):
+            d=sample()
+            d.update(tonic=11, scale=list(range(12)),triad=[0,4,7])
+            d['motifs']={'a':[[p,1] for p in pattern]}
+            d['sections']=[{'name':'A','motif':'a'}]
+            d['voices']=d['voices'][:2]
+            d['voices'][1].update(range=[0,127],positions=[1])
+            with tempfile.TemporaryDirectory() as tmp:
+                f=Path(tmp)/'in.json'
+                f.write_text(json.dumps(d))
+                out=Path(tmp)/'score'
+                build(f,out)
+                check(out)

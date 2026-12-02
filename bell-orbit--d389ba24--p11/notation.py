@@ -1,4 +1,5 @@
 """MusicXML 4.0 score-partwise output, preserving rests and sounded MIDI pitch."""
+from bisect import bisect_right
 import statistics
 from fractions import Fraction
 import xml.etree.ElementTree as ET
@@ -69,9 +70,29 @@ def musicxml(d,tracks,sections,end,ppq):
     field(field(score,'work'),'work-title',d['title'])
     names=field(score,'part-list')
     bar=4*ppq
+    # Some readers apply only the final transposition in each measure. Keep a
+    # constant written register until it cannot represent the next concert note.
+    # Off-grid switches in extremely wide passages split all parts together.
+    boundaries = set(range(0,end,bar)) | {end}
+    changes = []
+    for notes in tracks:
+        transpose = -1 if min(n[2] for n in notes)<12 else 0
+        registers = {0:transpose}
+        for start,_,pitch,*_ in notes:
+            if transpose == -1 and pitch+12>131:
+                transpose=0
+            elif transpose == 0 and pitch<12:
+                transpose=-1
+            else:
+                continue
+            registers[start]=transpose
+            boundaries.add(start)
+        changes.append(registers)
+    grid=sorted(boundaries)
     marks={}
     for tick,name in sections:
-        marks.setdefault(tick//bar,[]).append((tick%bar,name))
+        pos=grid[bisect_right(grid,tick)-1]
+        marks.setdefault(pos,[]).append((tick-pos,name))
     for index,(voice,notes) in enumerate(zip(d['voices'],tracks),1):
         pid=f'P{index}'
         ident=pid+'-I1'
@@ -83,12 +104,11 @@ def musicxml(d,tracks,sections,end,ppq):
         field(instrument,'midi-program',voice['program']+1)
         part=field(score,'part',id=pid)
         bass=statistics.median(n[2] for n in notes)<60
-        transpose=0
+        registers=changes[index-1]
         measures=[]
-        for pos in range(0,end,bar):
-            k=pos//bar
+        for k,pos in enumerate(grid[:-1]):
             m=field(part,'measure',number=str(k+1))
-            if pos+bar>end:
+            if grid[k+1]-pos<bar:
                 m.set('implicit','yes')
             if k==0:
                 attr=field(m,'attributes')
@@ -99,8 +119,16 @@ def musicxml(d,tracks,sections,end,ppq):
                 clef=field(attr,'clef')
                 field(clef,'sign','F' if bass else 'G')
                 field(clef,'line',4 if bass else 2)
+            if pos in registers and (k or registers[pos]):
+                attr=m.find('attributes')
+                if attr is None:
+                    attr=field(m,'attributes')
+                trans=field(attr,'transpose')
+                field(trans,'diatonic',0)
+                field(trans,'chromatic',0)
+                field(trans,'octave-change',registers[pos])
             if index==1:
-                for offset,name in marks.get(k,[]):
+                for offset,name in marks.get(pos,[]):
                     direction=field(m,'direction',placement='above')
                     field(field(direction,'direction-type'),'rehearsal',name)
                     if offset:
@@ -112,20 +140,13 @@ def musicxml(d,tracks,sections,end,ppq):
                     field(metronome,'per-minute',d['tempo'])
                     field(direction,'sound',tempo=str(d['tempo']))
             measures.append(m)
+        transpose=registers[0]
         for start,stop,pitch in spans(notes,end):
             cursor=start
             while cursor<stop:
-                k=cursor//bar
-                boundary=min(stop,(k+1)*bar)
-                # XML octaves are 0..9. Write sub-C0 notes an octave up for
-                # the player and specify their concert transposition explicitly.
-                if pitch is not None:
-                    wanted=-1 if pitch<12 else 0
-                    if transpose!=wanted:
-                        trans=field(field(measures[k],'attributes'),'transpose')
-                        field(trans,'chromatic',0)
-                        field(trans,'octave-change',wanted)
-                        transpose=wanted
+                k=bisect_right(grid,cursor)-1
+                boundary=min(stop,grid[k+1])
+                transpose=registers.get(grid[k],transpose)
                 write_note(measures[k],pitch,boundary-cursor,ppq,cursor>start,boundary<stop,transpose)
                 cursor=boundary
     ET.indent(score)
