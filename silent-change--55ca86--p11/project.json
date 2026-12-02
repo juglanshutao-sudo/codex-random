@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "静场换景",
+  "category": "B",
+  "purpose": "舞台调度谜题玩家",
+  "main_user_action": "在幕间有限拍数调换双面布景并交出可验证的换景记录",
+  "core_mechanism": "用占位、翻面、通行冲突和同时操作限制求可行换场，产出重放与最短步证据",
+  "inputs_outputs": "场景目标与轨道状态→解谱、失败原因和可印关卡",
+  "distinct_from_related_projects": [
+    "区别于列车编组，双面布景翻转与演员/通行占位决定并行动作"
+  ],
+  "project_path": "silent-change--55ca86--p11",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "077b5c5ffb4e403f8028287026d89a96",
+  "claim_event_id": "55ca865826-intake-P11",
+  "claim_sequence": 1330,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1 ready for independent review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "提交主写者冻结，等待独立评审",
+  "version": "V1",
+  "review": "未独立评审",
+  "run": "打开 index.html 或 python3 -m http.server 8031 --bind 127.0.0.1",
+  "demo": [
+    "demo/lights-up.json",
+    "demo/lights-up-called.pdf",
+    "evidence/v1/desktop.png",
+    "evidence/v1/touch.png"
+  ]
+}

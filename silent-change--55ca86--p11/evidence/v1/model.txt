@@ -1,0 +1,15 @@
+half-turn {"path":[["T","hold"],["flip","hold"],["C","hold"]],"count":4,"layers":[{"beat":1,"states":6,"wins":0},{"beat":2,"states":16,"wins":0},{"beat":3,"states":35,"wins":4}]}
+crossing {"path":[["hold","C"],["hold","T"],["C","P"],["R","L"]],"count":10,"layers":[{"beat":1,"states":5,"wins":0},{"beat":2,"states":12,"wins":0},{"beat":3,"states":27,"wins":0},{"beat":4,"states":44,"wins":10}]}
+lights-up {"path":[["hold","C"],["P","T"],["hold","flip"],["T","C"],["flip","hold"],["C","R"]],"count":2,"layers":[{"beat":1,"states":2,"wins":0},{"beat":2,"states":9,"wins":0},{"beat":3,"states":15,"wins":0},{"beat":4,"states":36,"wins":0},{"beat":5,"states":56,"wins":0},{"beat":6,"states":74,"wins":2}]}
+quiet copper move noise 静默拍。铜组的铜轮会响。绒轮可静推。
+quiet felt roll ok L/0/C/0
+off-pad flip clearance 铜组在左台没有翻面净空。先推到转台。
+quiet lock noise 静默拍。翻面锁扣会响。绒轮可静推。
+actor origin actor 演员这一整拍占用左台。两车都须提前离开并避开该站。
+actor destination actor 演员这一整拍占用左台。两车都须提前离开并避开该站。
+occupied occupied 两车同时占用台心。为其中一组另选站位。
+head-on swap 两车在同一段轨道迎面对穿。绕行或错开一拍。
+following ok T/0/C/0
+non-edge track 铜组只能沿实线推到相邻站位。
+too late deadline 亮灯时限已到。撤回一拍可继续改谱。
+两条六拍谱均已重放。
