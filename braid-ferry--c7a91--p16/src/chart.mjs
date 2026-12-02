@@ -17,7 +17,8 @@ export function chart(word,{mini=false,selected=-1,span=1,interactive=false}={})
   let html='';
   if(!mini){
     for(let i=0;i<4;i++)html+='<line x1="25" y1="'+y(i)+'" x2="'+(W-25)+'" y2="'+y(i)+'" stroke="#78908a" opacity=".25" stroke-dasharray="2 5"/>';
-    if(selected>=0&&word.length)html+='<rect x="'+left(selected)+'" y="9" width="'+(Math.min(span,n-selected)*cw)+'" height="191" rx="7" fill="#82dbc1" fill-opacity=".08" stroke="#76b2a1" stroke-dasharray="3 5" stroke-opacity=".55"/>';
+    if(selected>=0&&span>0&&word.length)html+='<rect class="rewrite-span" data-start="'+selected+'" data-size="'+span+'" x="'+left(selected)+'" y="9" width="'+(Math.min(span,n-selected)*cw)+'" height="191" rx="7" fill="#82dbc1" fill-opacity=".08" stroke="#76b2a1" stroke-dasharray="3 5" stroke-opacity=".55"/>';
+    if(selected>=0&&span===0)html+='<path class="gap-mark" data-gap="'+selected+'" d="M'+left(selected)+' 8v192" stroke="#f2c077" stroke-width="4" stroke-dasharray="5 5"/>';
     for(let i=0;i<=n;i++)html+='<path d="M'+left(i)+' 18v5 M'+left(i)+' 186v5" stroke="#6a8b84"/>';
   }
   const paths=(d,idx,over)=>{
@@ -34,10 +35,10 @@ export function chart(word,{mini=false,selected=-1,span=1,interactive=false}={})
   if(!word.length)for(let i=0;i<4;i++)html+=paths('M'+pad+' '+y(i)+' H'+(W-pad),i,false);
   if(!mini){
     for(let i=0;i<4;i++){
-      html+='<g font-family="monospace" font-size="12" fill="#c4d4c9" text-anchor="middle"><text x="16" y="'+(y(i)+4)+'">'+String.fromCharCode(65+i)+'</text><text x="'+(W-16)+'" y="'+(y(i)+4)+'">'+String.fromCharCode(65+ends[i])+'</text></g>';
+      html+='<g class="endpoint" font-family="monospace" font-size="12" fill="#c4d4c9" text-anchor="middle"><text x="16" y="'+(y(i)+4)+'">'+String.fromCharCode(65+i)+'</text><text x="'+(W-16)+'" y="'+(y(i)+4)+'">'+String.fromCharCode(65+ends[i])+'</text></g>';
       html+='<circle cx="'+pad+'" cy="'+y(i)+'" r="4.7" fill="'+paint[i]+'"/><circle cx="'+(W-pad)+'" cy="'+y(i)+'" r="4.7" fill="'+paint[ends[i]]+'"/>';
     }
     if(interactive)for(let i=0;i<word.length;i++)html+='<rect class="hit" data-slot="'+i+'" x="'+left(i)+'" y="8" width="'+cw+'" height="193" fill="transparent"><title>Crossing '+(i+1)+' · '+notation(word[i])+'</title></rect>';
   }
-  return '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Braid diagram, left to right: '+wordText(word)+'">'+html+'</svg>';
+  return '<svg class="chart-svg" data-origin="'+pad+'" data-cell="'+cw+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Braid diagram, left to right: '+wordText(word)+'">'+html+'</svg>';
 }

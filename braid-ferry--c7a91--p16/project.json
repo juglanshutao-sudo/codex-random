@@ -1,3 +1,54 @@
 {
-  "schema_version":"1.0","batch_id":"20261202-c7a91","id":"20261202-c7a91-P16","project_id":"20261202-c7a91-P16","slot":"P16","name":"辫渡 · Braid Ferry","category":"B","purpose":"代数解谜玩家与图形群论学习者","description":"四股带符号绳辫的六关限步改写游戏，允许玩家选择交叉、应用合法局部关系及导出逐步证书。","main_user_action":"选择交叉窗口，施用滑动、交换、抵消或插入，在预算内改到目标词。","core_mechanism":"有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。","inputs_outputs":"带符号词和玩家走法 → 核验的改写历史、最终状态、JSON 证书","technical_form":"静态网页、ES 模块、实时 SVG 与浏览器本地存储","keywords":["braid group","Artin presentation","代数解谜","证书复播"],"project_path":"braid-ferry--c7a91--p16","entrypoint":"index.html","run":"python3 -m http.server 8080 --bind 127.0.0.1","url":"http://127.0.0.1:8080/","test":"node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py","version":"1.0.0","status":"review","owner":"/root/p16","license":"MIT","evidence":["evidence/v0-words.csv.gz","evidence/v0-enumeration.json","evidence/campaign-search.json","evidence/browser-results.json","evidence/tidal-lock.json","evidence/desktop.png","evidence/mobile.png","evidence/replay.png","STAGES.md"]
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "id": "20261202-c7a91-P16",
+  "project_id": "20261202-c7a91-P16",
+  "slot": "P16",
+  "name": "辫渡 · Braid Ferry",
+  "category": "B",
+  "purpose": "代数解谜玩家与图形群论学习者",
+  "description": "六个原创四股辫词改写关卡及有界习题编辑器，支持逐窗预览、双态复盘和自包含证书。",
+  "main_user_action": "选择交叉窗口，施用滑动、交换、抵消或插入，在预算内改到目标词。",
+  "core_mechanism": "有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。",
+  "inputs_outputs": "带符号词和玩家走法 → 核验的改写历史、最终状态、JSON 证书",
+  "technical_form": "静态网页、ES 模块、实时 SVG 与浏览器本地存储",
+  "keywords": [
+    "braid group",
+    "Artin presentation",
+    "代数解谜",
+    "证书复播"
+  ],
+  "project_path": "braid-ferry--c7a91--p16",
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+  "url": "http://127.0.0.1:8080/",
+  "test": "node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py && node tests/practice.mjs && python3 tests/practice_oracle.py && python3 tests/revision_browser.py",
+  "version": "1.2.0",
+  "status": "review",
+  "owner": "/root/p16",
+  "license": "MIT",
+  "evidence": [
+    "evidence/v0-words.csv.gz",
+    "evidence/v0-enumeration.json",
+    "evidence/campaign-search.json",
+    "evidence/browser-results.json",
+    "evidence/tidal-lock.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/replay.png",
+    "STAGES.md",
+    "reviews/review_systems.md",
+    "evidence/window-focus.png",
+    "evidence/mobile-options.png",
+    "evidence/replay-diff.png",
+    "evidence/practice-proof.json",
+    "evidence/practice-checks.json",
+    "evidence/practice-oracle.json",
+    "evidence/revision-browser.json",
+    "evidence/practice-studio.png",
+    "evidence/practice-verified.png"
+  ],
+  "reviews": [
+    "reviews/review_systems.md"
+  ]
 }

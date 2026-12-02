@@ -75,3 +75,18 @@ python3 tests/browser.py
 | 设计比较与阶段记录 | [设计与验收](STAGES.md) |
 
 证书版本为 braid-ferry/1。level 选择已发布关卡，moves 中的 at 是从零起算的交叉位置，插入时表示空隙；gen 是插入对的首个有符号生成元；states 包含出发状态。导入最大 100 KB。在浏览器禁用本地存储时仍可游玩和导出。证书证明路径满足游戏规则，不能鉴别完成者或比赛用时。静态项目采用 MIT 许可证；代码、线路图、印章和六关编排均为本项目原创，参考页面仅作数学背景。[LICENSE](LICENSE)
+
+## 自拟航段与可携带证书（V3）
+
+在 **Route book → Design a practice passage** 输入出发词、目标词、步数预算、词长上界，并选择能否插入逆对。每次起航前用广度优先搜索求出这套规则下的最短步数。举例填写出发 `2 1 2 -1`、目标 `1 2`、词长 4：预算 1 无解；提高到 3，可先滑动最初三个交叉再抵消新出现的逆对，用 2 步到达。**Resume practice** 可恢复未完成航段。新设定会替换当前自拟航段，六个固定关卡各自保存。
+
+支持四股、生成元 ±1 至 ±3、空词（输入 ∅）、词长上界 2–8、预算 1–7。返回「无路」仅说明给定局部规则与界限内未达目标；超过 12,000 个发现状态会单列「搜索中止」，不作可达性判定。自拟关卡导出 `braid-ferry/practice-1`，完整内嵌两端、步数、词长和插入权限，可在另一台机器重新检查。它证明写明的局部改写路径；不提供无界辫群判等，也不认证作者身份。固定关卡仍使用 `braid-ferry/1`。
+
+```sh
+node tests/practice.mjs
+python3 tests/practice_oracle.py
+node verify.mjs evidence/practice-proof.json
+python3 tests/revision_browser.py
+```
+
+[自拟证书](evidence/practice-proof.json) · [独立 Python BFS 逐例结果](evidence/practice-oracle.json) · [修订版键盘与触屏操作](evidence/revision-browser.json) · [重叠动作预览](evidence/window-focus.png) · [插入前后定位](evidence/replay-diff.png) · [自拟航段编辑器](evidence/practice-studio.png) · [跨浏览器上下文复核](evidence/practice-verified.png) · [独立审查原文](reviews/review_systems.md)

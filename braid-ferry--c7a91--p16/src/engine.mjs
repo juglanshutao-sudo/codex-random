@@ -62,13 +62,39 @@ export function solve(level,start=level.start,limit=level.budget,cap=150000){
   }
   return {path:null,examined:q.length,status:'exhausted'};
 }
+export function parsePracticeWord(text){
+  const trimmed=text.trim().replaceAll('−','-');
+  if(trimmed==='∅'||trimmed==='[]'||trimmed.toLowerCase()==='empty') return [];
+  if(!/^[+-]?[1-3](?:[\s,]+[+-]?[1-3])*$/.test(trimmed)) throw Error('Use signed generators 1, 2, 3 separated by spaces, or ∅ for an empty word.');
+  return trimmed.split(/[\s,]+/).map(Number);
+}
+export function practiceSpec(level){
+  return {start:level.start.slice(),target:level.target.slice(),budget:level.budget,max:level.max,insert:level.insert};
+}
+export function createPractice(spec){
+  if(!spec || !Number.isInteger(spec.budget)||spec.budget<1||spec.budget>7 ||
+     !Number.isInteger(spec.max)||spec.max<2||spec.max>8||typeof spec.insert!=='boolean')
+    throw Error('Choose a move budget of 1–7, a crossing cap of 2–8 and an insertion setting.');
+  const level={id:'practice',name:'Practice passage',region:'Custom waters',strands:4,
+    budget:spec.budget,max:spec.max,insert:spec.insert};
+  if(!validWord(level,spec.start)||!validWord(level,spec.target)) throw Error('Both signed words must fit the crossing cap.');
+  if(same(spec.start,spec.target)) throw Error('Departure and destination must be different words.');
+  level.start=spec.start.slice();level.target=spec.target.slice();
+  const result=solve(level,level.start,level.budget,12000);
+  if(result.status==='cap') throw Error('Search stopped at 12,000 states. Use a smaller crossing cap or disable insertion.');
+  if(result.status==='exhausted') throw Error('No route within these bounds. Try a different budget, cap or insertion setting.');
+  level.par=result.path.length;
+  level.blurb='Reach your authored destination within '+level.budget+' moves. Inverse-pair insertion is '+(level.insert?'open.':'closed.');
+  return level;
+}
 export function makeCert(level,path){
   const states=trace(level,path);
+  if(level.id==='practice')return {format:'braid-ferry/practice-1',spec:practiceSpec(level),states,moves:path};
   return {format:'braid-ferry/1',level:level.id,states,moves:path};
 }
 export function verifyCert(levels,doc){
-  if(!doc || doc.format!=='braid-ferry/1') throw Error('Unrecognized certificate format.');
-  const level=levels.find(l=>l.id===doc.level);
+  if(!doc || !['braid-ferry/1','braid-ferry/practice-1'].includes(doc.format)) throw Error('Unrecognized certificate format.');
+  const level=doc.format==='braid-ferry/practice-1'?createPractice(doc.spec):levels.find(l=>l.id===doc.level&&l.id!=='practice');
   if(!level) throw Error('Unknown crossing.');
   const states=trace(level,doc.moves);
   if(!Array.isArray(doc.states)||doc.states.length!==states.length ||
