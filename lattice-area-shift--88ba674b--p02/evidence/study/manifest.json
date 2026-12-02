@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "seed": 20261202,
+  "repeats": 4096,
+  "numpy": "2.3.5",
+  "generator": "PCG64",
+  "cases": [
+    {
+      "m": 16,
+      "shape": "rect",
+      "width": 0.5,
+      "height": 0.015625,
+      "angle": 0.0
+    },
+    {
+      "m": 16,
+      "shape": "rect",
+      "width": 0.5,
+      "height": 0.015625,
+      "angle": 30.0
+    },
+    {
+      "m": 16,
+      "shape": "disk",
+      "width": 0.36,
+      "height": 0.36,
+      "angle": 0.0
+    },
+    {
+      "m": 32,
+      "shape": "rect",
+      "width": 0.5,
+      "height": 0.0078125,
+      "angle": 0.0
+    },
+    {
+      "m": 32,
+      "shape": "rect",
+      "width": 0.5,
+      "height": 0.0078125,
+      "angle": 30.0
+    },
+    {
+      "m": 32,
+      "shape": "disk",
+      "width": 0.36,
+      "height": 0.36,
+      "angle": 0.0
+    }
+  ]
+}
