@@ -40,6 +40,7 @@ function drawMap() {
   map.innerHTML = '<svg class="edges" aria-hidden="true">'+lines+'</svg>';
   for (const [i,s] of level.sites.entries()) {
     const btn = document.createElement("button");
+    btn.dataset.site = s;
     btn.className = "site" + (tape.moves.at(-1) === s ? " last" : "");
     btn.style.left = pos[s][0]+"%"; btn.style.top = pos[s][1]+"%";
     btn.disabled = state.status !== "playing" || !state.bag[i];
@@ -55,6 +56,9 @@ function drawMap() {
   map.append(sink);
 }
 function render() {
+  const previousFocus = document.activeElement;
+  const focusPanel = previousFocus.closest("#coins, #map");
+  const keepVisible = previousFocus.matches(":focus-visible");
   const k = tape.moves.length, n = level.score.length, done = state.status !== "playing";
   const order = book.indexOf(level);
   el("chapter").textContent = "SCORE "+String(order+1).padStart(2,"0")+" / "+String(book.length).padStart(2,"0");
@@ -71,9 +75,17 @@ function render() {
   }).join("");
   el("music").innerHTML = '<span class="rlabel">拍</span>'+labels+'<span class="rlabel">目标</span>'+notes+'<span class="rlabel">实际</span>'+actual;
   const row = (label, cells) => "<tr><th>"+label+"</th>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
-  el("ledger").innerHTML = row("站",level.sites)+row("当前",state.board)+row("目标",level.goal);
+  const goals = level.goals || [level.goal];
+  const goalRows = goals.map((g,i) => row(goals.length === 1 ? "目标" : "候选 "+(i+1),g));
+  el("ledger").innerHTML = row("站",level.sites)+row("当前",state.board)+goalRows.join("");
   const burn = state.burning;
-  el("gate").textContent = level.burn_gate ? "烧灼门 · "+(burn.recurrent?"全站烧通　":"尚未烧通　")+"S → "+burn.layers.map(x=>x.join("、")).join(" → ") : "终局须逐站吻合";
+  const gatePath = ["S",...burn.layers.map(layer=>layer.join("、"))].join(" → ");
+  const inventory = goals.length > 1
+    ? (state.goal_match ? "库存符合候选 "+state.goal_match : "终局满足任一候选即可")
+    : "终局须逐站吻合";
+  const blocked = burn.blocked.length ? "，未烧 "+burn.blocked.join("、") : "";
+  el("gate").textContent = inventory + (level.burn_gate
+    ? "。烧灼门 · "+(burn.recurrent?"全站烧通　":"尚未烧通　")+gatePath+blocked : "");
   el("result").className = state.status === "won" ? "win" : "";
   el("result").textContent = done ? (state.status === "won"?"通关 · ":"失手 · ")+state.reason : "";
   el("summary").textContent = k ? "第 "+k+" 拍投 "+state.turns.at(-1).site+"，入汇 "+state.turns.at(-1).loss+" 枚。放电顺序："+(state.turns.at(-1).trace.join(" → ")||"无放电")+"。" : "点击站点或下方筹码投一枚。首拍目标为 "+level.score[0]+"。";
@@ -81,6 +93,7 @@ function render() {
   el("coins").replaceChildren();
   level.sites.forEach((site,i)=>{
     const btn = document.createElement("button");
+    btn.dataset.site = site;
     btn.className = "coin"; btn.disabled = done || !state.bag[i];
     btn.innerHTML = "<b>"+site+"</b><span>×"+state.bag[i]+"</span>";
     btn.setAttribute("aria-label","投 "+site+"，余 "+state.bag[i]+" 枚");
@@ -91,6 +104,17 @@ function render() {
   el("next").hidden = state.status !== "won" || order === book.length-1;
   el("lesson").textContent = level.lesson;
   drawMap();
+  if (focusPanel && previousFocus.dataset.site) {
+    const controls = Array.from(focusPanel.querySelectorAll("button"));
+    const start = controls.findIndex(btn => btn.dataset.site === previousFocus.dataset.site);
+    const ordered = controls.slice(start).concat(controls.slice(0,start));
+    const nextControl = ordered.find(btn => !btn.disabled);
+    const terminal = state.status === "lost" ? el("undo") : (el("next").hidden ? el("restart") : el("next"));
+    (nextControl || terminal).focus({preventScroll:!keepVisible});
+  } else if (previousFocus === el("undo") && el("undo").disabled ||
+             previousFocus === el("next") && el("next").hidden) {
+    el("map").querySelector("button:not(:disabled)")?.focus({preventScroll:!keepVisible});
+  }
 }
 function showFrame() {
   const item = state.turns[frame-1], counts = item ? item.board : level.initial;

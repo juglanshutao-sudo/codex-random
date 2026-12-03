@@ -75,6 +75,37 @@ def main():
         page.locator("#restart").click();expect(page.locator("#beat")).to_contain_text("已演 0")
         page.locator("#hint").click();expect(page.locator("#notice")).to_contain_text("可尝试 C")
         logs.append("vigil: mobile 390×844, tap map C → 4 sink chips; AAEDC wins, burn gate passes; reset, hint C; no horizontal overflow")
+        for surface, word, image in ((ctx, "EEED", "gate-loss-desktop.png"),
+                                     (phone, "EEEB", "gate-win-mobile.png")):
+            page=surface.new_page()
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(url)
+            page.locator("#level").select_option("embers")
+            expect(page.locator("#title")).to_have_text("余烬双门")
+            for i,s in enumerate(word,1):
+                pick(s,i)
+            outcome=page.locator("#result").inner_text()
+            gate=page.locator("#gate").inner_text()
+            assert page.locator("#music .actual.hit").count()==4
+            assert page.locator("#ledger tr").count()==4
+            if word=="EEED":
+                assert "库存符合候选 2" in gate and "未烧站：B、C、D、E" in outcome
+                assert "失手" in outcome
+            else:
+                assert "库存符合候选 1" in gate and "全站烧通" in gate and "通关" in outcome
+            page.evaluate("window.scrollTo(0,0)")
+            page.screenshot(path=args.out/image,animations="disabled",full_page=surface==phone)
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator("#tapes summary").click()
+            with page.expect_download() as gate_download:
+                page.locator("#save").click()
+            saved=Path(gate_download.value.path()).read_bytes()
+            page.locator("#restart").click()
+            expect(page.locator("#beat")).to_contain_text("已演 0")
+            page.locator("#file").set_input_files({"name":word+".json","mimeType":"application/json","buffer":saved})
+            expect(page.locator("#result")).to_have_text(outcome)
+            expect(page.locator("#gate")).to_have_text(gate)
+            logs.append(word+" → "+outcome+" "+gate+"；下载后重开、再读入得到相同终局。")
         assert not errors,errors
         results=dict(browser=b.version,viewport_desktop=[1280,900],viewport_mobile=[390,844],seed="none; deterministic fixed levels",actions=logs,page_errors=errors)
         (args.out/"browser.json").write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n")

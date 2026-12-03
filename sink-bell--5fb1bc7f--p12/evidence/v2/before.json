@@ -1,0 +1,62 @@
+{
+  "cli": {
+    "attempts": [
+      {
+        "path": "book.json",
+        "exit": 0,
+        "bytes_preserved": false,
+        "book_reopens": false
+      },
+      {
+        "path": "symlink.json",
+        "exit": 0,
+        "bytes_preserved": false,
+        "book_reopens": false
+      },
+      {
+        "path": "hardlink.json",
+        "exit": 0,
+        "bytes_preserved": false,
+        "book_reopens": false
+      }
+    ],
+    "distinct_export": true
+  },
+  "keyboard": {
+    "coins": [
+      {
+        "turn": 1,
+        "input": "C",
+        "focus": "BODY"
+      },
+      {
+        "turn": 2,
+        "input": "A",
+        "focus": "BODY"
+      },
+      {
+        "turn": 3,
+        "failed": "same Enter did not advance",
+        "focus": "BODY"
+      }
+    ],
+    "map": [
+      {
+        "turn": 1,
+        "input": "C",
+        "focus": "BODY"
+      },
+      {
+        "turn": 2,
+        "input": "A",
+        "focus": "BODY"
+      },
+      {
+        "turn": 3,
+        "failed": "same Enter did not advance",
+        "focus": "BODY"
+      }
+    ],
+    "loss_focus": "BODY"
+  }
+}

@@ -1,5 +1,4 @@
-"""Exhaustive independent reference for the four included scores."""
-import copy
+"""Exhaustive independent reference for the included scores."""
 import itertools
 import json
 import sys
@@ -76,18 +75,30 @@ def main():
                 assert all(0<=c<d for c,d in zip(fifo[0],level.deg))
                 runs+=1;multi+=ref[3];diff+=fifo[3]!=lifo[3]
         wins, melodic, words, same_spectrum = [],0,0,[]
+        inventory_routes, all_routes = [], []
         for word in legal_words(level.sites,level.bag,len(level.score)):
             board, melody = level.initial, []
             for s in word:
                 board, lost, _, _= independent(level,board,s)
                 melody.append(lost)
             words+=1
-            if tuple(melody)==level.score:
+            goal_ok = board in level.goals
+            melody_ok = tuple(melody) == level.score
+            result, _, fires, _ = independent(level,board,sink_neighbors)
+            is_recurrent = result == board and all(f==1 for f in fires)
+            if melody_ok:
                 melodic+=1
-                if board==level.goal and (not level.burn_gate or level.burning(board)["recurrent"]):
-                    wins.append(word)
+                if goal_ok:
+                    if not level.burn_gate or is_recurrent:
+                        wins.append(word)
+                    inventory_routes.append(dict(word=word,board=board,
+                        melody=melody,goal_match=level.goals.index(board)+1,
+                        burn=level.burning(board),status=level.state(list(word))["status"]))
                 else:
                     same_spectrum.append([word,board])
+            if len(level.goals)>1:
+                all_routes.append(dict(word=word,board=board,melody=melody,
+                    melody_ok=melody_ok,stock_ok=goal_ok,recurrent=is_recurrent))
         bwe, prefixes = level.completions([])
         assert sorted(wins)==sorted(bwe) and wins
         assert len(wins)==level.hint([])["count"]
@@ -98,6 +109,28 @@ def main():
                               shortest_length=len(level.score),solutions=wins,
                               explored_prefixes=prefixes,wrong_terminal_example=same_spectrum[:1],
                               sample_turns=level.state(list(wins[0]))["turns"])
+        if len(level.goals)>1:
+            without_gate = Level(dict(level.row,burn_gate=False))
+            ungated, _ = without_gate.completions([])
+            assert sorted(ungated) == sorted(r["word"] for r in inventory_routes)
+            report[level.id].update(gate_off_wins=ungated,inventory_routes=inventory_routes,
+                                    exhaustive_words=all_routes)
+    extra = book["embers"]
+    assert report["embers"]["gate_off_wins"] == ["EEEB","EEED"]
+    assert report["embers"]["solutions"] == ["EEEB"]
+    assert extra.state(list("EEED"))["goal_match"] == 2
+    assert extra.state(list("EEED"))["burning"]["blocked"] == list("BCDE")
+    assert extra.hint(list("EEE"))["next"] == ("B",)
+    assert extra.state(list("EEEB"))["burning"]["layers"] == [[s] for s in "ABCDE"]
+    for value in ([],False,[[1]],[[0,0,0,0,3]],[[0,0,0,0,0]]*2):
+        reject(Level,dict(extra.row,goals=value))
+    reject(Level,dict(extra.row,goal=[0,0,0,0,0]))
+    swapped=Level(dict(extra.row,goals=list(reversed(extra.row["goals"]))))
+    assert swapped.signature == extra.signature
+    changed=Level(dict(extra.row,goals=extra.row["goals"][:1]))
+    reject(load_tape,{extra.id:changed},extra.pack(list("EEE")))
+    legacy=json.loads((ROOT/"examples/counter-three-beats.json").read_text())
+    assert len(load_tape(book,legacy)[1]["turns"]) == 3
     first=next(iter(book.values()))
     assert first.state(["B"])["status"]=="lost"
     reject(first.state,["B","A"]);reject(first.state,["A","A"]);reject(first.state,["Z"])

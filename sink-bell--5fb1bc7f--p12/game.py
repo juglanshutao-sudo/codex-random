@@ -32,7 +32,7 @@ class Level:
     def __init__(self, row):
         check(isinstance(row, dict), "关卡须为对象")
         required = {"id", "title", "subtitle", "lesson", "sites", "edges", "initial",
-                    "goal", "bag", "score", "positions", "sink", "burn_gate"}
+                    "bag", "score", "positions", "sink", "burn_gate"}
         check(required <= row.keys(), "关卡字段不全")
         self.row = row
         for field in ("id", "title", "subtitle", "lesson"):
@@ -63,13 +63,23 @@ class Level:
                 todo.append(v)
         check(len(seen) == len(graph), "每站必须连通汇点")
         self.deg = tuple(map(len, self.neighbors))
-        for field in ("initial", "goal", "bag"):
+        for field in ("initial", "bag"):
             items = row[field]
             check(isinstance(items, list) and len(items) == len(names)
                   and all(type(x) is int and x >= 0 for x in items), f"{field} 长度或数值错误")
             if field != "bag":
                 check(all(x < d for x, d in zip(items, self.deg)), f"{field} 需要稳定局面")
-        self.initial, self.goal, self.bag = (tuple(row[k]) for k in ("initial", "goal", "bag"))
+        self.initial, self.bag = tuple(row["initial"]), tuple(row["bag"])
+        check(("goal" in row) != ("goals" in row), "请使用单一终盘 goal 或候选终盘集 goals")
+        candidates = [row["goal"]] if "goal" in row else row["goals"]
+        check(isinstance(candidates, list) and 1 <= len(candidates) <= 12, "候选终盘应为 1–12 个")
+        for candidate in candidates:
+            check(isinstance(candidate, list) and len(candidate) == len(names)
+                  and all(type(v) is int and 0 <= v < d for v, d in zip(candidate, self.deg)),
+                  "每个候选终盘均须是逐站合法的稳定局面")
+        self.goals = tuple(tuple(c) for c in candidates)
+        check(len(set(self.goals)) == len(self.goals), "候选终盘重复")
+        self.goal = self.goals[0] if len(self.goals) == 1 else None
         score = row["score"]
         check(isinstance(score, list) and 1 <= len(score) <= 9 and
               all(type(x) is int and x >= 0 for x in score), "铃谱长度应为 1–9")
@@ -83,8 +93,10 @@ class Level:
                   and 8 <= pos[0] <= 92 and 12 <= pos[1] <= 84, "坐标越界")
         check(type(row["burn_gate"]) is bool, "烧灼门须为布尔值")
         self.burn_gate = row["burn_gate"]
-        rule_fields = ("sites", "edges", "initial", "goal", "bag", "score", "burn_gate")
-        rule_data = json.dumps([row[k] for k in rule_fields], separators=(",", ":"))
+        # Keep the single-board V1 signature byte-for-byte compatible.
+        goal_rule = row["goal"] if "goal" in row else sorted(self.goals)
+        rule_data = json.dumps([names, row["edges"], self.initial, goal_rule,
+                                self.bag, self.score, self.burn_gate], separators=(",", ":"))
         self.signature = hashlib.sha256(rule_data.encode()).hexdigest()[:20]
 
     def stabilize(self, previous, site, reverse=False):
@@ -120,7 +132,17 @@ class Level:
                 break
             layers.append([self.sites[u] for u in layer])
             remaining.difference_update(layer)
-        return {"recurrent": not remaining, "layers": layers}
+        return {"recurrent": not remaining, "layers": layers,
+                "blocked": [self.sites[i] for i in sorted(remaining)]}
+
+    def terminal_verdict(self, chips):
+        if chips not in self.goals:
+            return "lost", "铃谱正确，终局的站点存量与目标不同。"
+        if self.burn_gate:
+            burn = self.burning(chips)
+            if not burn["recurrent"]:
+                return "lost", "铃谱和终局存量均吻合，烧灼门未通过。未烧站：" + "、".join(burn["blocked"]) + "。"
+        return "won", "每拍与终局均已合谱。"
 
     def state(self, moves):
         check(isinstance(moves, list) and len(moves) <= len(self.score), "投币记录过长或格式不正确")
@@ -137,14 +159,10 @@ class Level:
             if loss != self.score[index]:
                 status, reason = "lost", f"第 {index+1} 拍需 {self.score[index]}，实收 {loss}。"
             elif index + 1 == len(self.score):
-                if chips != self.goal:
-                    status, reason = "lost", "铃谱正确，终局的站点存量与目标不同。"
-                elif self.burn_gate and not self.burning(chips)["recurrent"]:
-                    status, reason = "lost", "终局未通过烧灼门。"
-                else:
-                    status, reason = "won", "每拍与终局均已合谱。"
+                status, reason = self.terminal_verdict(chips)
         return dict(board=chips, bag=bag, turns=turns, status=status, reason=reason,
-                    burning=self.burning(chips), degree=self.deg)
+                    burning=self.burning(chips), degree=self.deg,
+                    goal_match=self.goals.index(chips) + 1 if chips in self.goals else None)
 
     def completions(self, moves):
         """BFS of legal prefixes, including resource and score constraints."""
@@ -170,8 +188,8 @@ class Level:
         @lru_cache(maxsize=None)
         def solve(chips, bag, beat):
             if beat == len(self.score):
-                won = chips == self.goal and (not self.burn_gate or self.burning(chips)["recurrent"])
-                return int(won), ()
+                verdict, _ = self.terminal_verdict(chips)
+                return int(verdict == "won"), ()
             count, choices = 0, []
             for site, stock in enumerate(bag):
                 if not stock:
