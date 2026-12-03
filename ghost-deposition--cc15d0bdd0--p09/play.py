@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from game import Match, PENALTY, WORDS
+from replay import MAX_BYTES, verify_record
 
 ROOT = Path(__file__).parent
 
@@ -115,8 +116,8 @@ class Server(BaseHTTPRequestHandler):
                 self.new("solo")
         elif self.path == "/words":
             self.reply(sorted(WORDS))
-        elif self.path in ("/", "/app.js", "/style.css"):
-            name, mime = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),"/style.css":("style.css","text/css")}[self.path]
+        elif self.path in ("/", "/app.js", "/reader.js", "/style.css"):
+            name, mime = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),"/reader.js":("reader.js","text/javascript"),"/style.css":("style.css","text/css")}[self.path]
             self.send((ROOT/"web"/name).read_bytes(), mime+"; charset=utf-8")
         else:
             self.reply({"error":"Entry unavailable."}, 404)
@@ -126,12 +127,14 @@ class Server(BaseHTTPRequestHandler):
             if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
                 raise ValueError("Send JSON.")
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 2048:
+            if not 0 < size <= (MAX_BYTES if self.path == "/verify" else 2048):
                 raise ValueError("Invalid action size.")
             body = json.loads(self.rfile.read(size))
             if not isinstance(body,dict):
                 raise ValueError("Send an action.")
-            if self.path == "/new":
+            if self.path == "/verify":
+                self.reply(verify_record(body))
+            elif self.path == "/new":
                 self.new(body.get("mode"))
             elif self.path == "/play":
                 m = self.current()
@@ -146,7 +149,7 @@ class Server(BaseHTTPRequestHandler):
                 self.reply(m.view())
             else:
                 self.reply({"error":"Entry unavailable."}, 404)
-        except (ValueError, TypeError) as err:
+        except (ValueError, TypeError, RecursionError) as err:
             self.reply({"error":str(err)}, 400)
 
 
@@ -156,9 +159,18 @@ if __name__ == "__main__":
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--terminal", choices=["solo","duo"])
     choice.add_argument("--demo", action="store_true")
+    choice.add_argument("--verify", type=Path, metavar="RECORD")
     args = parser.parse_args()
     if args.demo:
         print(json.dumps(demo().view(), indent=2))
+    elif args.verify is not None:
+        try:
+            if args.verify.stat().st_size > MAX_BYTES:
+                raise ValueError("The record exceeds the 8 MiB import limit.")
+            record = verify_record(json.loads(args.verify.read_text(encoding="utf-8")))
+            print(f"Verified {len(record['rounds'])} rounds. Penalties {record['score']}.")
+        except (OSError, ValueError, RecursionError) as err:
+            parser.exit(1, f"Record rejected: {err}\n")
     elif args.terminal:
         try:
             terminal(args.terminal == "duo")

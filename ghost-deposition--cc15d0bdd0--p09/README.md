@@ -26,7 +26,7 @@ python3 -B check.py
 1. 在 **Letter** 输入 A–Z 的单个字母。同一手在 **Sealed witness** 输入以新前缀开头的较长拟词，或留空，然后 **Play letter**。字母可以随意加，即使词库没有该前缀也能继续。
 2. 形成词库内的完整单词时立刻罚最后一人。例如 **GAME** 一旦成词，不能再靠更长的拟词脱身。
 3. **Challenge** 打开上一手的密封输入。符合前缀、比前缀长且在词库中的证词使质询者受罚；空证、前缀不符或未收录则罚出字者。事后无法补写。每轮一罚，败者先开下一轮。
-4. **Word index** 可随时按前缀查询全部词条。当前比赛中，公开笔录只有动作和已揭示的质询；整场结束可逐轮展开全部密封证词，点击 **Download record** 取得 JSON。
+4. **Word index** 可随时按前缀查询全部词条。点 **Open match record**，用 **Round** 定位轮次、**Previous action / Next action** 逐手查看、**Jump to a ruling** 跳到指定质询或终词裁决。已完赛记录会公开全部密封证词，点击 **Download record** 取得 JSON。之后在任何新赛桌的笔录中点 **Open a saved match**，即可读回已完赛文件。
 
 **两人体验示例**：Player One 出 G、封存 GHOST，Player Two 出 H、封存 GHOST；交接给 Player One 后点 Challenge，查看 GHOST 正确举证、Player One 获得 G。下一轮 Player One 出 X 并留空，Player Two 质询，即可看到同为质询、责任相反的裁决。
 
@@ -78,3 +78,33 @@ CHROMIUM=/usr/bin/chromium python3 -B evidence/browser_check.py
 - `game.py` 为状态机、电脑策略与按时点脱敏的公开视图，`words.txt` 为裁决词表。
 - `play.py` 为本地 HTTP 服务、终端版、确定性演示入口。浏览器视图位于 `web/`。
 - `check.py` 检查规则边界、隐藏信息、电脑决策与整场复盘，`evidence/` 保存实验脚本、输入、输出、截图和真实操作复验脚本。
+
+## 评审后的版本
+
+**V2 — 质询判罚回到桌面。** 批次的 P04 实跑评审与两份盲看均指出，GH 的按钮没有说明质询谁、谁承担代价；笔录少计一次质询；链接图标在两端显示成方框。现在只在已有上手时显示质询对象、前缀、举证成立与失败的双方责任。每次质询单列为一个公开动作，之后列出获得哪个罚字、举证是否成立。已移除多余的链接图标。输入 G 封 GADGET、H 封 GHOST；在 GH 交接和第一轮质询完毕时，公开接口都没有 GADGET，终局记录才可见。变动前截图存放于 evidence 根目录，新截图与浏览器复验日志见 `evidence/v2/`。
+
+
+**V3 — 从落字回到决定胜负的一手。** 针对 P04 发现的记谱缺口与 Chess.com 实时记谱参照，V3 可按轮、逐个动作或直接跳到某个裁决。选中的动作显示当事双方、当时字串、裁决理由以及动作之后的双方累计罚字。成词轮的最后一个字母就是关键动作，质询轮则在最后一个字母后另记质询。原有 V1 导出可重新打开；故意改写质询人、输家或比分等导致无法按规则重现时，查看器给出错误，允许重新选文件。导入只在本机服务重演，允许读取至多 8 MiB 的完整对局。验证的是规则与记录的一致性，文件没有签名。活动对局仍只在服务进程内存中：浏览器刷新可继续，停服只能重开已导出的完赛笔录。
+
+| 真实双人轮次 | 关键行为 | 罚字累计（Player One / Player Two） |
+|---|---|---|
+| 1 | One 质询 Two 的 GH，GHOST 成立，One 得 G | 1 / 0 |
+| 2 | Two 质询 One 的 X，无证，One 得 H | 2 / 0 |
+| 3 | Two 补 E 形成 GAME，Two 得 G | 2 / 1 |
+| 4 | One 质询 Two 的 Q，QUEEN 成立，One 得 O | 3 / 1 |
+| 5 | One 质询 Two 的 AB，APPLE 前缀不符，Two 得 H | 3 / 2 |
+| 6 | One 质询 Two 的 Z，ZEBRA 成立，One 得 S | 4 / 2 |
+| 7 | Two 质询 One 的 B，BZZZ 未收录，One 得 T，Two 获胜 | 5 / 2 |
+
+桌面与小屏 Chromium 各实际完成上表七轮。均在全新的浏览器会话中打开导出文件，定位 GH、X、GAME 三次裁决，检查首末动作的按钮边界，并检查重开前后原赛桌状态一致。原始逐轮输出见 [V3 浏览器运行记录](evidence/v3/browser-run.txt)，实拍见[桌面逐手回放](evidence/v3/desktop-replay.png)、[小屏逐手回放](evidence/v3/phone-replay.png)，两端赛桌截图及实际下载 JSON 同在该目录。两人是同设备的两个席位，本轮测试由浏览器脚本依次操作两个席位。交接时只返回公开前缀；完赛前任何落字帧均不显示私证，已触发的质询有单独的举证裁决帧。
+
+本目录内执行下列命令复核。浏览器脚本需要正在运行的本地服务；可设置 `GHOST_TEST_OUT` 将新截图放在指定目录。
+
+```sh
+python3 -B check.py
+python3 -B play.py --verify evidence/match.json
+python3 -B play.py --verify evidence/v3/desktop-match.json
+CHROMIUM=/usr/bin/chromium python3 -B evidence/browser_v3.py
+```
+
+V3 的 9 个规则检验同时覆盖旧文件与篡改后的关键字段。源码中 `replay.py` 独立重演归档动作，`web/reader.js` 负责只读导航与文件错误恢复。仍待独立复验；对熟悉英语词表程度不同的玩家，电脑试探频率的体验差异尚未做用户研究。

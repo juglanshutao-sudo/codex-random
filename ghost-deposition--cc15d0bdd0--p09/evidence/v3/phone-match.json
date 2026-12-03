@@ -1,0 +1,181 @@
+{
+  "mode": "duo",
+  "names": [
+    "Player One",
+    "Player Two"
+  ],
+  "turn": 0,
+  "score": [
+    5,
+    2
+  ],
+  "finished": true,
+  "rounds": [
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": "GADGET"
+        },
+        {
+          "player": 1,
+          "prefix": "GH",
+          "proof": "GHOST"
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "proof",
+        "score": [
+          1,
+          0
+        ],
+        "challenger": 0,
+        "proof": "GHOST"
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "X",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          2,
+          0
+        ],
+        "challenger": 1,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": "GAME"
+        },
+        {
+          "player": 1,
+          "prefix": "GA",
+          "proof": "GAME"
+        },
+        {
+          "player": 0,
+          "prefix": "GAM",
+          "proof": "GAME"
+        },
+        {
+          "player": 1,
+          "prefix": "GAME",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "terminal",
+        "score": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "Q",
+          "proof": "QUEEN"
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "proof",
+        "score": [
+          3,
+          1
+        ],
+        "challenger": 0,
+        "proof": "QUEEN"
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "A",
+          "proof": "APPLE"
+        },
+        {
+          "player": 1,
+          "prefix": "AB",
+          "proof": "APPLE"
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          3,
+          2
+        ],
+        "challenger": 0,
+        "proof": "APPLE"
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "Z",
+          "proof": "ZEBRA"
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "proof",
+        "score": [
+          4,
+          2
+        ],
+        "challenger": 0,
+        "proof": "ZEBRA"
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "B",
+          "proof": "BZZZ"
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          5,
+          2
+        ],
+        "challenger": 1,
+        "proof": "BZZZ"
+      }
+    }
+  ],
+  "version": 24,
+  "entries": 2854,
+  "maxword": 9
+}

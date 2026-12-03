@@ -1,8 +1,10 @@
+import copy
 import json
 import random
 import unittest
 from game import Match, WORDS, safe_options
 from play import demo
+from replay import verify_record
 
 
 class Rules(unittest.TestCase):
@@ -79,6 +81,22 @@ class Rules(unittest.TestCase):
             self.assertIn(max(m.score),[5])
             self.assertLessEqual(len(m.rounds),9)
         self.assertEqual(actions,{'challenge','extend','bluff'})
+
+    def test_archived_records_replay_before_opening(self):
+        record = demo().view()
+        self.assertEqual(verify_record(record), record)
+        for key, replacement in [('score',[0,5]),('finished',False),('names',['A','B']),
+                                 ('rounds',[]),('turn',False),('mode','unknown')]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_record({**record,key:replacement})
+        for path, value in [(('result','challenger'),0), (('result','proof'),'GLOOM'),
+                            (('moves',0,'prefix'),'X'), (('moves',0,'proof'),'GADGET')]:
+            altered = copy.deepcopy(record)
+            node = altered['rounds'][0]
+            for key in path[:-1]: node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                verify_record(altered)
 
     def test_house_words(self):
         self.assertEqual(len(WORDS),2854)

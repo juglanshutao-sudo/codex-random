@@ -6,8 +6,8 @@ const round = () => match.rounds.at(-1);
 const fragment = r => r.moves.at(-1)?.prefix || '';
 const format = n => n.toLocaleString('en-US');
 const speaker = () => match.names[match.turn];
-function verdict(r) {
-  const v = r.result, lost = match.names[v.loser], penalty = 'GHOST'[v.score[v.loser]-1];
+function verdict(r, names=match.names) {
+  const v = r.result, lost = names[v.loser], penalty = 'GHOST'[v.score[v.loser]-1];
   let why;
   if (v.reason === 'terminal') why = fragment(r) + ' is a complete house word.';
   else if (v.reason === 'proof') why = v.proof + ' is a house word extending ' + fragment(r) + '. The challenge failed.';
@@ -15,6 +15,16 @@ function verdict(r) {
   else if (!v.proof.startsWith(fragment(r)) || v.proof === fragment(r)) why = v.proof + ' fails to extend ' + fragment(r) + '. The challenge succeeded.';
   else why = v.proof + ' is outside the house index. The challenge succeeded.';
   return lost + (lost === 'You' ? ' take ' : ' takes ') + penalty + '. ' + why;
+}
+function actions(r) {
+  const entries = r.moves.map(m => ({kind:'letter', ...m}));
+  if (r.result && r.result.reason !== 'terminal') {
+    entries.push({kind:'challenge', player:r.result.challenger, target:r.moves.at(-1).player, prefix:fragment(r)});
+  }
+  return entries;
+}
+function moveLabel(a, names) {
+  return a.kind === 'challenge' ? names[a.player] + ' challenged ' + names[a.target] + ' on ' + a.prefix : names[a.player] + ' played ' + a.prefix.at(-1);
 }
 function openDialog(sub,title,html) {
   $('dsub').textContent=sub; $('dtitle').textContent=title; $('dbody').innerHTML=html;
@@ -40,6 +50,8 @@ async function move(action,letter='',proof='') {
   finally { pending=false; }
 }
 function render(focus=false) {
+  $('modeBtn').disabled=false;
+  $('recordBtn').disabled=false;
   const r=round(), prefix=fragment(r);
   $('error').textContent='';
   $('roundLabel').textContent='ROUND '+pad(match.rounds.length);
@@ -49,8 +61,12 @@ function render(focus=false) {
   $('caption').textContent=prefix ? prefix.length+' letter'+(prefix.length===1?'':'s')+' on the table' : 'Empty fragment · play the opening letter.';
   $('scope').textContent=format(match.entries)+' house words · 4–'+match.maxword+' letters';
   $('scores').innerHTML=match.names.map((name,i)=>'<div class="player"><b>'+name+'</b><div class="tiles" aria-label="'+match.score[i]+' of 5 penalties">'+[...'GHOST'].map((l,j)=>'<i aria-hidden="true" class="'+(j<match.score[i]?'hit':'')+'">'+l+'</i>').join('')+'</div></div>').join('');
-  $('moveCount').textContent=r.moves.length+' move'+(r.moves.length===1?'':'s');
-  $('moves').innerHTML=r.moves.length?'<ol class="moves">'+r.moves.map((m,i)=>'<li><span>'+pad(i+1)+' / '+match.names[m.player]+'</span> <strong>'+m.prefix+'</strong></li>').join('')+'</ol>':'<p>Letters appear here as they are played.</p>';
+  const entries = actions(r);
+  $('moveCount').textContent=entries.length+' action'+(entries.length===1?'':'s');
+  $('moves').innerHTML=entries.length?'<ol class="moves">'+entries.map((a,i)=>a.kind==='challenge'
+    ? '<li class="decision"><span>'+pad(i+1)+' / Challenge</span><strong>'+moveLabel(a,match.names)+'</strong></li>'
+    : '<li><span>'+pad(i+1)+' / '+match.names[a.player]+'</span><strong>'+a.prefix+'</strong></li>').join('')+'</ol>':'<p>Letters and challenges appear here as they are played.</p>';
+  if(r.result) $('moves').insertAdjacentHTML('beforeend','<p class="receipt">'+verdict(r)+'</p>');
   $('moves').scrollTop=$('moves').scrollHeight;
   if (r.result) {
     const title=match.finished ? (match.names[1-r.result.loser]+(match.names[1-r.result.loser]==='You'?' win.':' wins.')) : {proof:'Witness accepted.',unsupported:'Challenge upheld.',terminal:'Word completed.'}[r.result.reason];
@@ -61,6 +77,11 @@ function render(focus=false) {
     $('advance').onclick=()=>{covered=false;render(true);};
   } else {
     $('action').innerHTML='<div class="turn">'+(speaker()==='You'?'Your turn':speaker()+'’s turn')+'</div><h3>File a letter.</h3><p>Seal a longer house word starting with the new fragment, or leave the witness blank to bluff.</p><form id="entry" autocomplete="off"><div class="fields"><label class="field" for="letter">Letter<input id="letter" placeholder="A–Z" maxlength="1" autocapitalize="characters" spellcheck="false"></label><label class="field" for="proof">Sealed witness<input id="proof" type="password" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Private word (optional)"></label></div><div class="buttons"><button class="primary">Play letter →</button><button class="alt" type="button" id="challenge" '+(prefix?'':'disabled')+'>Challenge</button></div></form>';
+    if(prefix) {
+      const target = match.names[r.moves.at(-1).player];
+      $('challenge').setAttribute('aria-describedby','challengeHint');
+      $('entry').insertAdjacentHTML('beforeend','<p id="challengeHint"><strong>Challenge '+target+' on '+prefix+'.</strong> If their witness holds, you take a penalty. Otherwise they do.</p>');
+    }
     $('entry').onsubmit=e=>{e.preventDefault();if(!/^[A-Za-z]$/.test($('letter').value)){$('error').textContent='Enter one letter from A to Z.';$('letter').focus();return;}move('letter',$('letter').value,$('proof').value);};
     $('challenge').onclick=()=>move('challenge');
     $('letter').oninput=()=>{$('error').textContent='';};
@@ -77,9 +98,7 @@ $('wordsBtn').onclick=async()=>{
   $('query').oninput=search;search();$('query').focus();
 };
 function record() {
-  const contents=match.rounds.map((r,i)=>'<details class="rec" '+(i===match.rounds.length-1?'open':'')+'><summary>Round '+pad(i+1)+' · '+(r.result?r.result.score.join(' / '):'in play')+'</summary>'+r.moves.map((m,j)=>'<div class="recrow">'+pad(j+1)+' · '+match.names[m.player]+' · <b>'+m.prefix+'</b>'+(match.finished?' · witness '+(m.proof||'∅'):'')+'</div>').join('')+(r.result?'<p>'+verdict(r)+'</p>':'<p>Round in progress.</p>')+'</details>').join('');
-  openDialog('Match record',match.finished?'Final transcript':'Match transcript','<p>'+(match.finished?'Every sealed witness is now open.':'Unchallenged witnesses open at the end of the match.')+'</p>'+contents+(match.finished?'<a id="save" class="save" download="ghost-deposition.json">Download record ↓</a>':''));
-  if(match.finished) {const url=URL.createObjectURL(new Blob([JSON.stringify(match,null,2)],{type:'application/json'}));$('save').href=url;$('dialog').addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});}
+  openRecord(match,false);
 }
 $('recordBtn').onclick=record;
 $('modeBtn').onclick=()=>{openDialog('Match setup','Start a match','<p>'+(match.version?'Starting another match replaces the match on this table.':'Choose your opponent.')+'</p><button class="option" id="solo">Solo · play The Ghost</button><button class="option" id="duo">Two players · pass the device</button>');for(const mode of ['solo','duo']) $(mode).onclick=async()=>{if(pending)return;pending=true;try {match=await request('/new',{mode});covered=false;$('dialog').close();render(true);}catch(e){$('dbody').textContent=e.message;}finally{pending=false;}};};
