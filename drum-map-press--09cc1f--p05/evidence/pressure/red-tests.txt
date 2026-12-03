@@ -1,0 +1,43 @@
+test_adjacent_vs_overlap (__main__.VoiceTests.test_adjacent_vs_overlap) ... ok
+test_csv_and_selection_validation (__main__.VoiceTests.test_csv_and_selection_validation) ... ok
+test_foreign_track_same_channel (__main__.VoiceTests.test_foreign_track_same_channel) ... ok
+test_malformed_pairs_and_missing_map (__main__.VoiceTests.test_malformed_pairs_and_missing_map) ... ok
+test_meter_and_sysex (__main__.VoiceTests.test_meter_and_sysex) ... ok
+test_new_port_other_channel (__main__.VoiceTests.test_new_port_other_channel) ... ok
+test_no_hits_and_repeated_source (__main__.VoiceTests.test_no_hits_and_repeated_source) ... ok
+test_outputs_and_recovery (__main__.VoiceTests.test_outputs_and_recovery) ... ok
+test_poly_pressure_follows_key_without_changing_other_messages (__main__.VoiceTests.test_poly_pressure_follows_key_without_changing_other_messages) ... FAIL
+test_pressure_only_and_unsafe_merge (__main__.VoiceTests.test_pressure_only_and_unsafe_merge) ... FAIL
+test_reject_truncated_bad_lengths_and_smpte (__main__.VoiceTests.test_reject_truncated_bad_lengths_and_smpte) ... ok
+test_running_status_after_sysex_invalid (__main__.VoiceTests.test_running_status_after_sysex_invalid) ... ok
+
+======================================================================
+FAIL: test_poly_pressure_follows_key_without_changing_other_messages (__main__.VoiceTests.test_poly_pressure_follows_key_without_changing_other_messages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-09cc1fc359/drum-map-press--09cc1f--p05/checks/test.py", line 49, in test_poly_pressure_follows_key_without_changing_other_messages
+    self.assertEqual([list(e.data) for e in out[0]], [[44,100],[44,77],[44,23],
+AssertionError: Lists differ: [[44, 100], [42, 77], [42, 23], [42, 88], [51], [44, 0], []] != [[44, 100], [44, 77], [44, 23], [42, 88], [51], [44, 0], []]
+
+First differing element 1:
+[42, 77]
+[44, 77]
+
+- [[44, 100], [42, 77], [42, 23], [42, 88], [51], [44, 0], []]
++ [[44, 100], [44, 77], [44, 23], [42, 88], [51], [44, 0], []]
+
+======================================================================
+FAIL: test_pressure_only_and_unsafe_merge (__main__.VoiceTests.test_pressure_only_and_unsafe_merge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-09cc1fc359/drum-map-press--09cc1f--p05/checks/test.py", line 59, in test_pressure_only_and_unsafe_merge
+    self.assertEqual(report["issues"][0]["kind"], "unmapped")
+AssertionError: 'empty-selection' != 'unmapped'
+- empty-selection
++ unmapped
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.013s
+
+FAILED (failures=2)

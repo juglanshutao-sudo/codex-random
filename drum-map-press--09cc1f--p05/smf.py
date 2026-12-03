@@ -24,6 +24,10 @@ class Event:
         return self.status >> 4 in (8, 9)
 
     @property
+    def keyed(self):
+        return self.note or self.status >> 4 == 10
+
+    @property
     def on(self):
         return self.status >> 4 == 9 and self.data[1] > 0
 

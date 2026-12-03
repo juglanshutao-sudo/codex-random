@@ -35,6 +35,35 @@ def cli(*args):
 
 
 class VoiceTests(unittest.TestCase):
+    def test_poly_pressure_follows_key_without_changing_other_messages(self):
+        data = smf([note(0,42,100), note(4,42,77,0xA9), (5,bytes([42,23])),
+                    note(6,42,88,0xA4), (7,bytes([0xD9,51])),note(9,42,0)],
+                   [note(3,70,39,0xA9)])
+        _, q, tr = parse(data)
+        report, patches = run(q,tr,1,10,{42:44})
+        self.assertEqual(report["issues"], [])
+        new = bytearray(data)
+        for pos, key in patches:
+            new[pos] = key
+        _, _, out = parse(new)
+        self.assertEqual([list(e.data) for e in out[0]], [[44,100],[44,77],[44,23],
+                                                          [42,88],[51],[44,0],[]])
+        self.assertEqual([e.data for e in out[1]], [e.data for e in tr[1]])
+        self.assertEqual(report["keys"][0]["poly_pressure"], 2)
+        identity, patches = run(q,tr,1,10,{42:42})
+        self.assertEqual(identity["status"], "ready")
+        self.assertTrue(all(data[pos] == key for pos,key in patches))
+
+    def test_pressure_only_and_unsafe_merge(self):
+        report = scan(smf([note(5,45,60,0xA9)]))
+        self.assertEqual(report["issues"][0]["kind"], "unmapped")
+        self.assertEqual(report["issues"][0]["events"], 1)
+        report = scan(smf([note(0,42,100),note(5,44,60,0xA9),note(20,42,0)]),
+                      {42:40,44:40})
+        self.assertEqual(report["issues"][0]["kind"], "pressure-cross-key")
+        report = scan(smf([note(0,42,100),note(20,42,0)],[note(5,42,60,0xA9)]))
+        self.assertEqual(report["issues"][0]["kind"], "external-pressure-left-behind")
+
     def test_adjacent_vs_overlap(self):
         for mode, expected in [(dict(), []), (dict(overlap=True), [92]), (dict(reverse=True), [120])]:
             _, q, tr = parse(score(**mode))
