@@ -89,6 +89,22 @@ const Cairn = (() => {
     memo.set(k,value);
     return value;
   }
+  function bestReplies(state,memo=new Map()) {
+    const value=solve(state,memo);
+    return actions(state).filter(move=>solve(step(state,move).state,memo)===value);
+  }
+  // Play the proposed move first, then preserve its exact minimax value at every reply.
+  function variation(state,first,memo=new Map()) {
+    const frames=[];
+    let move=first;
+    do {
+      const result=step(state,move);
+      frames.push({actor:state.turn,move,...result});
+      state=result.state;
+      [move]=bestReplies(state,memo);
+    } while (move!==undefined);
+    return frames;
+  }
   function readReplay(data) {
     if (!data||data.format!=="cairn-drift/1"||!Object.hasOwn(studies,data.study)||!Array.isArray(data.moves)||data.moves.length>40)
       throw Error("棋谱格式或棋局无效");
@@ -98,6 +114,6 @@ const Cairn = (() => {
     }
     return {state,study:data.study,moves:data.moves};
   }
-  return {cells,xy,rays,studies,create,side,goals,actions,paths,step,scores,solve,readReplay};
+  return {cells,xy,rays,studies,create,side,goals,actions,paths,step,scores,solve,bestReplies,variation,readReplay};
 })();
 if (typeof module==="object" && module.exports) module.exports=Cairn;

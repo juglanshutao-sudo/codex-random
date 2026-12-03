@@ -23,6 +23,7 @@ function choose(k) {
   } else if (C.goals(state,k).length) {
     source=k;candidate=null;witness=null;note="";
   } else {
+    candidate=null; witness=null;
     note=!stack ? k+" 是空格。" : k+" · "+stack.map(id=>names[id[0]]).join(" / ")+"（底至顶）。此堆不能作为当前起点。";
   }
   render();
@@ -36,11 +37,7 @@ function pos(k) {
 function points(x,y) {
   return Array.from({length:6},(_,i)=>{const a=Math.PI*(i/3-1/6);return (x+42*Math.cos(a))+","+(y+42*Math.sin(a));}).join(" ");
 }
-function tile(k,preview) {
-  const [x,y]=pos(k), goals=source?C.goals(state,source):[];
-  let stack=state.board[k], dropped=false;
-  if (preview) {stack=preview.state.board[k] || preview.lost[k];dropped=Object.hasOwn(preview.lost,k);}
-  const label=stack?names[C.side(stack)]+"，"+stack.length+" 层"+(stack.some(id=>id[0]==="A")?"，含锚":""):"空格";
+function stoneArt(x,y,stack) {
   let art="";
   if (stack) {
     const side=C.side(stack), fills={W:"#fbf3d5",B:"#345345",A:"#b64d35"}, edges={W:"#a89f7c",B:"#193c30",A:"#813c2a"};
@@ -54,6 +51,14 @@ function tile(k,preview) {
     art+='<text class="number" x="'+x+'" y="'+(y1+6)+'" fill="'+(side==="W"?"#3c4638":"#fff7df")+'">'+stack.length+'</text>';
     if (stack.some(id=>id[0]==="A")) art+='<path class="anchorDiamond" d="M '+(x+15)+' '+(y1-16)+' l 5 5 -5 5 -5 -5 z"/>';
   } else art+='<circle cx="'+x+'" cy="'+(y-1)+'" r="2" fill="#b6bcab"/>';
+  return art;
+}
+function tile(k,preview) {
+  const [x,y]=pos(k), goals=source?C.goals(state,source):[];
+  let stack=state.board[k], dropped=false;
+  if (preview) {stack=preview.state.board[k] || preview.lost[k];dropped=Object.hasOwn(preview.lost,k);}
+  const label=stack?names[C.side(stack)]+"，"+stack.length+" 层"+(stack.some(id=>id[0]==="A")?"，含锚":""):"空格";
+  let art=stoneArt(x,y,stack);
   if (goals.includes(k)) art+='<ellipse class="target" cx="'+x+'" cy="'+(y-3)+'" rx="25" ry="22"/>';
   if (source===k || candidate?.[1]===k) art+='<ellipse class="selected" cx="'+x+'" cy="'+(y-3)+'" rx="28" ry="25"/>';
   if (dropped) art+='<path class="loss" d="M '+(x-19)+' '+(y-21)+' l 38 36 M '+(x+19)+' '+(y-21)+' l -38 36"/>';
@@ -67,10 +72,10 @@ function draw(preview) {
 }
 function countLost(p) {return Object.values(p.lost).reduce((sum,s)=>sum+s.length,0);}
 function signed(n) {return n>0?"+"+n:String(n);}
-function branch(move,label) {
+function branch(move,label,slot) {
   if (!move) return '<div class="branch"><b>'+label+'</b><p>请再选一个不同的落点或起点。</p></div>';
   const p=C.step(state,move), margin=C.solve(p.state,cache), loc=move[1], route=p.paths[loc];
-  return '<div class="branch"><b>'+label+'　'+move.join(" → ")+'</b><p>移除 '+countLost(p)+' 子 · 最优终局白方分差 '+signed(margin)+'</p><span>落点'+(route?'通锚　'+route.join(" → "):'随孤岛消失')+'</span></div>';
+  return '<div class="branch"><b>'+label+'　'+move.join(" → ")+'</b><p>移除 '+countLost(p)+' 子 · 最优终局白方分差 '+signed(margin)+'</p><span>落点'+(route?'通锚　'+route.join(" → "):'随孤岛消失')+'</span><button class="inspect" data-branch="'+slot+'">逐手回放</button></div>';
 }
 function render() {
   const info=C.studies[study], actual=C.scores(state.board), legal=C.actions(state),
@@ -87,17 +92,18 @@ function render() {
   if (preview) {
     const keys=Object.keys(preview.lost).sort(), lost=countLost(preview), routes=Object.keys(preview.paths).sort();
     $("preview").innerHTML='<div class="preview-info"><strong>'+(lost?"将移除 "+lost+" 子":"无棋子消失")+'</strong>'+ (lost?'　'+keys.join(" · "):'')+
-      '<div class="witness"><label for="witness">通锚路径</label><select id="witness">'+routes.map(k=>'<option '+(k===witness?'selected':'')+'>'+k+'</option>').join("")+'</select><span>'+preview.paths[witness].join(" → ")+'</span></div></div>';
+      '<div class="witness"><label for="witness">查看幸存堆</label><select id="witness">'+routes.map(k=>'<option '+(k===witness?'selected':'')+'>'+k+'</option>').join("")+'</select><span>'+preview.paths[witness].join(" → ")+'</span></div></div>';
     $("witness").onchange=e=>{witness=e.target.value;render();$("witness").focus();};
   } else $("preview").replaceChildren();
-  $("play").disabled=end || (!pass&&!candidate);$("play").textContent=pass?"停手换方":"确认落子";
+  $("play").disabled=end || (!pass&&!candidate);$("play").textContent=pass?"停手换方":candidate?"确认 "+candidate.join(" → "):"确认落子";
+  $("analyse").disabled=end || (!pass && !candidate);
   $("pin").disabled=!candidate;$("undo").disabled=!moves.length;$("clear").disabled=!source;
   $("sw").textContent=actual.W;$("sb").textContent=actual.B;
   $("history").textContent=moves.length?moves.map((m,i)=>(i+1)+". "+(m?m.join(" → "):"停手")).join("　 /　 "):"尚未落子";
   $("comparison").hidden=!pinned;
   if (pinned) {
     const different=candidate&&candidate.join()!==pinned.join();
-    $("branches").innerHTML=branch(pinned,"已钉住")+branch(different?candidate:null,"试算");
+    $("branches").innerHTML=branch(pinned,"已钉住","pinned")+branch(different?candidate:null,"试算","candidate");
   }
   draw(preview);
 }
@@ -123,7 +129,7 @@ $("unpin").onclick=()=>{pinned=null;note="";render();};
 $("undo").onclick=()=>{moves.pop();state=C.readReplay({format:"cairn-drift/1",study,moves}).state;resetPreview();render();};
 $("rules").onclick=()=>$("help").showModal();
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-function serialized(){return JSON.stringify({format:"cairn-drift/1",study,moves},null,2);}
+function serialized(replayMoves=moves){return JSON.stringify({format:"cairn-drift/1",study,moves:replayMoves},null,2);}
 $("file").onclick=()=>{$("json").value=serialized();$("filemsg").textContent="";$("replay").showModal();};
 $("load").onclick=()=>{
   try {
@@ -132,8 +138,81 @@ $("load").onclick=()=>{
     study=loaded.study;state=loaded.state;moves=loaded.moves;resetPreview();render();$("replay").close();
   } catch(error) {$("filemsg").textContent="未载入："+error.message;}
 };
-$("download").onclick=()=>{
-  const url=URL.createObjectURL(new Blob([serialized()],{type:"application/json"}));
-  const a=document.createElement("a");a.href=url;a.download=study+"-cairn.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
+function downloadReplay(replayMoves,filename) {
+  const url=URL.createObjectURL(new Blob([serialized(replayMoves)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("download").onclick=()=>downloadReplay(moves,study+"-cairn.json");
 opening("fork");
+
+// Frames are derived from the live position. Only an explicit JSON import changes the hot-seat game.
+let frames=[], frameIndex=0;
+function moveLabel(move) {return move ? move.join(" → ") : "停手";}
+function makeOption(value,label) {
+  const option=document.createElement("option");option.value=String(value);option.textContent=label;return option;
+}
+function showLine(move) {
+  frames=C.variation(state,move,cache);
+  frameIndex=1;
+  $("line-study").textContent=C.studies[study].name+" / 分支 "+moveLabel(move);
+  renderLine();
+  $("analysis").showModal();
+}
+function frameMap(board,frame) {
+  return C.cells.map(k=>{
+    const [x,y]=pos(k);
+    let mark="";
+    if (frame?.move?.includes(k)) {
+      const cls=frame.move[1]===k?"line-hit":"line-born";
+      mark='<ellipse class="'+cls+'" cx="'+x+'" cy="'+(y-3)+'" rx="27" ry="23"/>';
+    }
+    if (frame && Object.hasOwn(frame.lost,k))
+      mark+='<path class="line-gone" d="M '+(x-6)+' '+(y-8)+' l 12 12 M '+(x+6)+' '+(y-8)+' l -12 12"/>';
+    const stack=board[k];
+    return '<g class="cell"><title>'+k+' '+(stack?names[C.side(stack)]+' '+stack.length:'空格')+
+      '</title><polygon class="tile" points="'+points(x,y)+'"/>'+stoneArt(x,y,stack)+mark+
+      '<text class="coord" x="'+x+'" y="'+(y+30)+'">'+k+'</text></g>';
+  }).join("");
+}
+function renderLine() {
+  const frame=frames[frameIndex-1];
+  const viewed=frame?.state || state;
+  const total=C.scores(viewed.board), terminal=viewed.passes===2;
+  const lineMoves=frames.map((f,i)=>makeOption(i+1,(moves.length+i+1)+" · "+names[f.actor]+" "+moveLabel(f.move)));
+  $("line-index").replaceChildren(makeOption(0,"分支起点"),...lineMoves);
+  $("line-index").value=String(frameIndex);
+  $("line-action").textContent=frame?names[frame.actor]+" "+moveLabel(frame.move):"分支起点";
+  if (!frame) $("line-effects").textContent="当前实盘局面。下一步显示选定的首手。";
+  else if (frame.move) {
+    const lost=Object.keys(frame.lost).sort();
+    $("line-effects").textContent=lost.length?"移除 "+countLost(frame)+" 子　"+lost.join(" · "):"棋堆合并，所有棋子仍与锚相连。";
+  } else $("line-effects").textContent=terminal?"双方连续停手，棋局结束。":names[frame.actor]+"没有合法跳跃，本手强制停手。";
+  $("line-w").textContent=total.W;$("line-b").textContent=total.B;
+  $("line-value").textContent=(terminal?"终局白方分差 ":"该分支最优终局白方分差 ")+signed(C.solve(frames[0].state,cache));
+  $("line-board").innerHTML=frameMap(viewed.board,frame);
+  $("line-board").setAttribute("aria-label",$("line-action").textContent+"后的棋面，盐白 "+total.W+"，墨绿 "+total.B);
+  $("previous").disabled=frameIndex===0;$("next").disabled=frameIndex===frames.length;
+  const replies=frame && !terminal ? C.bestReplies(viewed,cache) : [];
+  $("reply-choice").hidden=replies.length<2;
+  if (replies.length>=2) {
+    $("line-reply").replaceChildren(...replies.map(move=>makeOption(JSON.stringify(move),moveLabel(move))));
+    $("line-reply").value=JSON.stringify(frames[frameIndex].move);
+  }
+}
+$("analyse").onclick=()=>showLine(candidate);
+$("branches").onclick=e=>{
+  const slot=e.target.closest("[data-branch]")?.dataset.branch;
+  if (slot) showLine(slot==="pinned"?pinned:candidate);
+};
+$("next").onclick=()=>{if(frameIndex<frames.length){frameIndex++;renderLine();}};
+$("previous").onclick=()=>{if(frameIndex>0){frameIndex--;renderLine();}};
+$("line-index").onchange=e=>{frameIndex=Number(e.target.value);renderLine();};
+$("line-reply").onchange=e=>{
+  const viewed=frames[frameIndex-1].state;
+  frames=frames.slice(0,frameIndex).concat(C.variation(viewed,JSON.parse(e.target.value),cache));
+  frameIndex++;renderLine();
+};
+$("export-line").onclick=()=>{
+  const seen=moves.concat(frames.slice(0,frameIndex).map(frame=>frame.move));
+  downloadReplay(seen,study+"-line-"+seen.length+".json");
+};
