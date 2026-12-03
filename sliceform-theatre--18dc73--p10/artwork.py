@@ -111,12 +111,16 @@ def sheet_art(shape, aa, bb, joins, target, settings):
         y=start_y+19+i*26
         draw.text((42,y),p.id,font=font(17,'mono'),fill=INK,anchor='lm')
         draw.line((305-p.extent*scale,y,305+p.extent*scale,y),fill=PRESETS[shape][5],width=3)
-    draw.text((305,y+24),'VIEWER  /  A01 SIDE',font=font(15,'mono'),fill=MUTED,anchor='mm')
+    # This top view has +y at the top. Each B strip points towards -y (the viewer).
+    near_color = '#704529'
+    draw.line((305,start_y+9,305,y+8),fill=near_color,width=3)
+    draw.polygon([(299,y+7),(311,y+7),(305,y+16)],fill=near_color)
+    draw.text((305,y+33),'NEAR  /  VIEWER  /  A01 SIDE',font=font(15,'mono'),fill=near_color,anchor='mm')
     for k,line in enumerate([f'{settings["spacing"]:g} mm between A centres',
                 'Use the first PDF page at 100% scale.',
-                'Face the printed IDs towards you.',
-                'B01 starts at the left. Support the A plates.',
-                'Lower each orange B plate into its slots.']):
+                'A IDs face you. B IDs face your right.',
+                'Point NEAR (N) arrows towards you.',
+                'B01 goes on the left. Lower B slots down.']):
         draw.text((553,start_y+6+33*k),line,font=font(22,'serif') if k==0 else font(18),fill=INK if k==0 else MUTED)
     for i,p in enumerate(bb):
         x,y = i%columns*350,i//columns*252+grid_y

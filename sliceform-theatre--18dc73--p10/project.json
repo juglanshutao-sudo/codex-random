@@ -4,8 +4,8 @@
   "core_mechanism": "以正交截片切分三种解析实体，在公共交线上生成相向半槽，并以带纸厚的截面扫掠检查连续垂直滑入行程。",
   "run": "python theatre.py pear my-pear --pdf",
   "demo": "evidence/three-portraits.png",
-  "version": "V3",
-  "status": "已完成 · 独立复验通过",
+  "version": "V4",
+  "status": "V4 裁后辨向已通过独立数字复验",
   "project_id": "20261202-18dc73-P10",
   "batch_id": "20261202-18dc73",
   "formats": [
@@ -22,11 +22,18 @@
   "placement_guide": "examples/pear/placement.svg",
   "print_validation": "evidence/layout.txt",
   "revision_evidence": "evidence/research.md",
-  "independent_retest": "docs/retest.md",
   "project_path": "sliceform-theatre--18dc73--p10",
-  "review": "docs/retest.md",
+  "review": "docs/v4-review/p10-final.md",
   "initial_reviews": [
     "docs/review.md"
   ],
-  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+  "prior_verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e",
+  "prior_independent_retest": "docs/retest.md",
+  "revision_baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "revision_order": "18dc73-P10-orientation r1",
+  "orientation_validation": "evidence/v4-orientation.txt",
+  "layout_compatibility": "evidence/v4-layout-compat.txt",
+  "orientation_guide": "docs/orientation-v4.md",
+  "independent_retest": "docs/v4-review/p10-final.md",
+  "verified_commit": "c3ad8789a4a6ee45ee224ebe004df49e3e67bc52"
 }
