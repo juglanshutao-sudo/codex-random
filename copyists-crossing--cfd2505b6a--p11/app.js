@@ -3,8 +3,23 @@ const $ = id => document.getElementById(id);
 const numbers = i => String(i+1).padStart(2,'0');
 const books = Object.keys(W);
 const storageKey = 'copyists-crossing-cfd2505b6a-solved-v1';
-let solved;
-try {const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');solved=new Set(saved.filter(id=>CASES.some(c=>c.id===id)));} catch {solved=new Set();}
+const caseKey = id => 'copyists-crossing-cfd2505b6a-case-v2:' + id;
+const solved = new Set();
+function importProgress() {
+  let legacy = [];
+  try { legacy = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
+  for (const {id} of CASES) {
+    if (Array.isArray(legacy) && legacy.includes(id)) solved.add(id);
+    try { if (localStorage.getItem(caseKey(id)) === '1') solved.add(id); } catch {}
+  }
+}
+importProgress();
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || CASES.some(c=>caseKey(c.id) === event.key)) {
+    importProgress();
+    showProgress();
+  }
+});
 let current, draft, witness, locus, pins;
 let activeCase = 0;
 function showProgress() {
@@ -91,7 +106,8 @@ function submit(){
     $('verdict').innerHTML='<h3>退回校勘 · '+faults.length+' 处相抵</h3><p>按所选谱系推演，以下读法与手稿相抵。点一条回到卷面。</p>'+faults.map(f=>'<button class="verdict-link fault" data-w="'+f.witness+'" data-i="'+f.site+'">'+W[f.witness]+'本 '+numbers(f.site)+' 应作「'+f.expected+'」，实作「'+f.seen+'」 ↗</button>').join('');
     document.querySelectorAll('.fault').forEach(b=>b.onclick=()=>focusEvidence(b.dataset.w,Number(b.dataset.i),true));
   } else {
-    solved.add(current.id);try{localStorage.setItem(storageKey,JSON.stringify([...solved]));}catch{}
+    solved.add(current.id);try{localStorage.setItem(caseKey(current.id),'1');}catch{}
+    importProgress();
     showProgress();
     const valid=solutions(current), other=valid.map(signature).filter(s=>s!==signature(draft));
     const remaining=CASES.findIndex(c=>!solved.has(c.id));

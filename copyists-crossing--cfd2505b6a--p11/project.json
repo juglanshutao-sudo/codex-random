@@ -4,9 +4,16 @@
   "title": "错字家谱",
   "category": "B",
   "core_mechanism": "玩家对齐五份夜班手稿的六处读法，针对两代父本和跨支整叶建立可反证、可并列的传抄假说。",
-  "keywords": ["手稿家谱", "共同讹误", "跨支借抄", "证据推理", "校勘", "有向图"],
-  "status": "V1 已完成自验，待独立审查",
-  "version": "V1",
+  "keywords": [
+    "手稿家谱",
+    "共同讹误",
+    "跨支借抄",
+    "证据推理",
+    "校勘",
+    "有向图"
+  ],
+  "status": "按独立意见修订，待深化与复验",
+  "version": "V2",
   "run": "python -m http.server 8011 --bind 127.0.0.1",
   "demo": "index.html",
   "license": "MIT"
