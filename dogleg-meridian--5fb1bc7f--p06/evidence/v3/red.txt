@@ -1,0 +1,45 @@
+test_analytic_interior_and_inclusive_3d_limit (test_audit.AuditControls.test_analytic_interior_and_inclusive_3d_limit) ... FAIL
+test_each_basis_mismatch_has_name_and_preserves_report (test_audit.AuditControls.test_each_basis_mismatch_has_name_and_preserves_report) ... FAIL
+test_five_published_controls_and_single_east_outlier (test_audit.AuditControls.test_five_published_controls_and_single_east_outlier) ... FAIL
+test_reject_incomplete_control_tables_and_unframed_legacy (test_audit.AuditControls.test_reject_incomplete_control_tables_and_unframed_legacy) ... FAIL
+
+======================================================================
+FAIL: test_analytic_interior_and_inclusive_3d_limit (test_audit.AuditControls.test_analytic_interior_and_inclusive_3d_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_audit.py", line 61, in test_analytic_interior_and_inclusive_3d_limit
+    self.assertEqual(p.returncode,code,p.stderr)
+AssertionError: 2 != 0 : usage: dogleg.py [-h] {stations,query,save,verify-source} ...
+dogleg.py: error: argument mode: invalid choice: 'audit' (choose from stations, query, save, verify-source)
+
+
+======================================================================
+FAIL: test_each_basis_mismatch_has_name_and_preserves_report (test_audit.AuditControls.test_each_basis_mismatch_has_name_and_preserves_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_audit.py", line 49, in test_each_basis_mismatch_has_name_and_preserves_report
+    self.assertIn(k,p.stderr)
+AssertionError: 'length_unit' not found in "usage: dogleg.py [-h] {stations,query,save,verify-source} ...\ndogleg.py: error: argument mode: invalid choice: 'audit' (choose from stations, query, save, verify-source)\n"
+
+======================================================================
+FAIL: test_five_published_controls_and_single_east_outlier (test_audit.AuditControls.test_five_published_controls_and_single_east_outlier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_audit.py", line 25, in test_five_published_controls_and_single_east_outlier
+    self.assertEqual(clean.returncode,0,clean.stderr)
+AssertionError: 2 != 0 : usage: dogleg.py [-h] {stations,query,save,verify-source} ...
+dogleg.py: error: argument mode: invalid choice: 'audit' (choose from stations, query, save, verify-source)
+
+
+======================================================================
+FAIL: test_reject_incomplete_control_tables_and_unframed_legacy (test_audit.AuditControls.test_reject_incomplete_control_tables_and_unframed_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_audit.py", line 78, in test_reject_incomplete_control_tables_and_unframed_legacy
+    self.assertIn("horizontal_datum",p.stderr)
+AssertionError: 'horizontal_datum' not found in "usage: dogleg.py [-h] {stations,query,save,verify-source} ...\ndogleg.py: error: argument mode: invalid choice: 'audit' (choose from stations, query, save, verify-source)\n"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.353s
+
+FAILED (failures=4)

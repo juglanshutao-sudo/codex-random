@@ -10,13 +10,17 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 from trajectory import Survey
 
 COLS = ["md", "inc_deg", "azi_deg"]
 FRAME_FIELDS = {"name","length_unit","north_reference","md_datum","vertical_datum",
                 "tie_north","tie_east","tie_tvd"}
-FORMAT = "dogleg-meridian/1"
+BASIS_FIELDS = ("length_unit","north_reference","horizontal_datum","md_datum","vertical_datum")
+CONTROL_COLS = ["control_id","md","north","east","tvd"]
+FORMAT = "dogleg-meridian/2"
+LEGACY_FORMAT = "dogleg-meridian/1"
 
 
 def finite(value, label):
@@ -31,9 +35,34 @@ def finite(value, label):
     return result
 
 
+def checked_provenance(prov):
+    fields = {"source_url","source_record","attribution","rights","rights_url","fields"}
+    if not isinstance(prov, dict) or prov.keys() != fields:
+        raise ValueError("provenance 必须包含 " + ", ".join(sorted(fields)))
+    for name in ("source_record","attribution","rights"):
+        if not isinstance(prov[name], str) or not prov[name].strip():
+            raise ValueError(f"provenance 缺少 {name}")
+    for name in ("source_url","rights_url"):
+        url = prov[name]
+        if url is None:  # An internal source or unpublished licence may have no public URL.
+            continue
+        if not isinstance(url, str) or urlsplit(url).scheme not in ("http","https") or not urlsplit(url).netloc:
+            raise ValueError(f"provenance 的 {name} 需要 HTTP(S) URL 或 null")
+    origins = prov["fields"]
+    if not isinstance(origins, dict) or origins.keys() != set(COLS):
+        raise ValueError("provenance.fields 需要三个输入字段的来源")
+    if not all(isinstance(v, str) and v.strip() for v in origins.values()):
+        raise ValueError("provenance.fields 的字段来源不能为空")
+
+
 def checked_frame(frame):
-    if not isinstance(frame, dict) or frame.keys() != FRAME_FIELDS:
+    if not isinstance(frame, dict) or frame.keys() - {"provenance","horizontal_datum"} != FRAME_FIELDS:
         raise ValueError("坐标约定字段必须包括 " + ", ".join(sorted(FRAME_FIELDS)))
+    if "horizontal_datum" in frame:
+        if not isinstance(frame["horizontal_datum"], str) or not frame["horizontal_datum"].strip():
+            raise ValueError("horizontal_datum 需声明水平坐标原点和坐标系")
+    if "provenance" in frame:
+        checked_provenance(frame["provenance"])
     for field in ("name","north_reference","length_unit","md_datum","vertical_datum"):
         if not isinstance(frame[field], str) or not frame[field].strip():
             raise ValueError(f"坐标约定缺少 {field}")
@@ -74,7 +103,7 @@ def read_survey(path, frame_path):
         if frame_path:
             raise ValueError("档案已包含坐标约定，请省略 --frame")
         doc = strict_json(content)
-        if not isinstance(doc, dict) or doc.get("format") != FORMAT:
+        if not isinstance(doc, dict) or doc.get("format") not in (FORMAT, LEGACY_FORMAT):
             raise ValueError("不支持的轨迹档案格式")
         data = doc.get("survey")
         if not isinstance(data, dict) or doc.get("sha256") != digest(data):
@@ -94,6 +123,57 @@ def read_survey(path, frame_path):
         data = dict(frame=frame, stations=rows, source_file=path.name,
                     source_sha256=hashlib.sha256(raw).hexdigest())
     return Survey(rows, frame), data
+
+
+def audit_controls(survey, controls_path, basis_path, limit):
+    if limit < 0:
+        raise ValueError("--limit 必须大于或等于零")
+    basis = strict_json(basis_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(basis, dict) or basis.keys() != set(BASIS_FIELDS):
+        raise ValueError("控制点坐标约定需要 " + ", ".join(BASIS_FIELDS))
+    for key in BASIS_FIELDS:
+        if not isinstance(basis[key], str) or not basis[key].strip():
+            raise ValueError(f"控制点坐标约定缺少 {key}")
+        if key not in survey.frame:
+            raise ValueError(f"轨迹缺少 {key}；请核实原表并在 frame 中补充约定")
+        if survey.frame[key] != basis[key]:
+            raise ValueError(f"无法比较 {key}：轨迹 {survey.frame[key]!r}，控制点 {basis[key]!r}")
+    rows = []
+    seen = set()
+    with controls_path.open(encoding="utf-8-sig", newline="") as src:
+        reader = csv.reader(src, strict=True)
+        if next(reader, None) != CONTROL_COLS:
+            raise ValueError("控制点表头应为 " + ",".join(CONTROL_COLS))
+        for fields in reader:
+            if not fields:
+                continue
+            line = f"控制点行 {reader.line_num}"
+            if len(fields) != len(CONTROL_COLS):
+                raise ValueError(f"{line} 需要五列")
+            ident = fields[0].strip()
+            if not ident or ident in seen:
+                raise ValueError(f"{line} 的 control_id 为空或重复：{ident!r}")
+            seen.add(ident)
+            md, *coords = [finite(v,f"{line} 的 {col}") for col,v in zip(CONTROL_COLS[1:],fields[1:])]
+            try:
+                model = survey.at(md)
+            except ValueError as e:
+                raise ValueError(f"{line} {ident}：{e}") from None
+            row = dict(control_id=ident, md=md)
+            row.update({k:model[k] for k in ("kind","from_station","to_station","from_md","to_md","fraction")})
+            for axis, value in zip(("north","east","tvd"), coords):
+                row[f"control_{axis}"] = value
+                row[f"model_{axis}"] = model[axis]
+                row[f"delta_{axis}"] = value - model[axis]
+            distance = math.hypot(row["delta_north"],row["delta_east"],row["delta_tvd"])
+            if not math.isfinite(distance):
+                raise ValueError(f"{line} {ident} 距离超过数值范围")
+            row.update(distance=distance, limit=limit, status="exceeds" if distance>limit else "pass",
+                       survey=survey.frame["name"], **basis)
+            rows.append(row)
+    if not rows:
+        raise ValueError("至少需要一个外部控制点")
+    return rows
 
 
 def export_csv(rows):
@@ -128,16 +208,38 @@ def command():
     parser = argparse.ArgumentParser(description="从测站重建井轨，按测深查 N/E/TVD 和区段弯曲强度")
     modes = parser.add_subparsers(dest="mode", required=True)
     for name, desc in (("stations","导出原始测站坐标"),("query","查询给定 MD，保持输入顺序"),
-                       ("save","保存带来源摘要和坐标约定的自含 JSON")):
+                       ("save","保存带来源摘要和坐标约定的自含 JSON"),
+                       ("audit","按测深比较外部控制点三坐标，逐项报告超限")):
         arg = modes.add_parser(name, description=desc, help=desc)
         arg.add_argument("input", type=Path, help="三列 CSV 或保存的轨迹 JSON")
         if name == "query":
             arg.add_argument("md", nargs="+", help="以原测深单位表示的查询值")
+        if name == "audit":
+            arg.add_argument("--controls", type=Path, required=True, help="控制点 CSV")
+            arg.add_argument("--control-frame", type=Path, required=True, help="控制点坐标约定 JSON")
+            arg.add_argument("--limit", required=True, help="三维距离上限，单位与坐标相同")
         arg.add_argument("--frame", type=Path, help="CSV 必需的坐标约定 JSON")
         arg.add_argument("-o","--output", type=Path, required=name=="save",
                          help="输出文件，默认打印 CSV 到标准输出")
+    check = modes.add_parser("verify-source", help="核对外部 CSV 的原始字节与档案中保存的 SHA-256")
+    check.add_argument("input", type=Path, help="本程序保存的 JSON 档案")
+    check.add_argument("csv", type=Path, help="待核对的原始 CSV")
     args = parser.parse_args()
+    if args.mode == "verify-source":
+        _, data = read_survey(args.input, None)
+        actual = hashlib.sha256(args.csv.read_bytes()).hexdigest()
+        if actual != data.get("source_sha256"):
+            raise ValueError(f"来源 CSV 的 SHA-256 不符：档案 {data.get('source_sha256')}，实际 {actual}")
+        print(f"SHA-256 一致  {actual}  {args.csv.name}")
+        return
     survey, data = read_survey(args.input, args.frame)
+    if args.mode == "audit":
+        limit = finite(args.limit, "--limit")
+        rows = audit_controls(survey, args.controls, args.control_frame, limit)
+        write(args.output, export_csv(rows), (args.input, args.frame, args.controls, args.control_frame))
+        excess = sum(r["status"] == "exceeds" for r in rows)
+        print(f"检查 {len(rows)} 个控制点，超限 {excess} 个", file=sys.stderr)
+        return 3 if excess else 0
     if args.mode == "save":
         content = json.dumps(dict(format=FORMAT, sha256=digest(data), survey=data),
                              ensure_ascii=False, allow_nan=False, indent=2) + "\n"
@@ -149,7 +251,7 @@ def command():
 
 if __name__ == "__main__":
     try:
-        command()
+        sys.exit(command())
     except (ValueError, OSError, csv.Error, RecursionError) as e:
         print(f"错误：{e}", file=sys.stderr)
         sys.exit(2)

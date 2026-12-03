@@ -15,3 +15,7 @@
 | 3580.5 | 3136.382977 | 0.150103 |
 | 3620.3 | 3173.568060 | 0.134568 |
 | 3632.0 | 3184.498981 | 0 |
+
+## V3 控制点
+
+`controls/published.csv` 来自同一 Equinor 表索引 95–99 的 md、east、north、tvd 列。east/north 为真实北向的位移分量。供轨迹输入使用的是该表的格网方位。为在同一局部水平坐标系比较，`controls/prepare.py` 首先减去第 95 行水平坐标，再按起点方位差 α = 301.73° − 300.781928° = 0.948072° 旋转。公式为 Ng = cos(α)·ΔNt − sin(α)·ΔEt，Eg = sin(α)·ΔNt + cos(α)·ΔEt。TVD 沿用公布值。该变换只用于这五站的资料复现。输出 `volve-grid.csv` 为公开坐标的变换结果，另一个 `volve-east-shift.csv` 仅在 F1-97 东坐标人为添加了 0.05 m。两者沿用本页开头列出的 Equinor 署名及许可。[公开井轨五站](https://equinor.github.io/geodetic-engine/dev/examples/notebooks/welltrajectory_examples.html#a-real-well-volve-f-1) · [许可](https://www.equinor.com/content/dam/statoil/documents/what-we-do/Equinor-HRS-Terms-and-conditions-for-licence-to-data-Volve.pdf)
