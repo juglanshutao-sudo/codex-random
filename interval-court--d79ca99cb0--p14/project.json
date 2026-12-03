@@ -8,10 +8,14 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "区间法庭 · Interval Court",
   "core_mechanism": "传播十三种区间关系并在限定规模内求解真实端点模型。",
-  "version": "V1",
-  "status": "V1 可运行，待独立评审",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
-  "run": "python court.py solve examples/closed-trap.json --budget 21",
-  "demo": "evidence/dispatch-solved.json",
-  "verified_source_commit": "2d4871285915862d7bac13dbd82216845066ddec"
+  "run": "python court.py check-core examples/audit-disagreement.json evidence/v3-core.json",
+  "demo": "evidence/v3-core.json",
+  "verified_source_commit": "ad50f4fa9be0f05c160c7ce85a3df3842a2419e3",
+  "review": "REVIEW.md",
+  "research_or_design": "DESIGN.md",
+  "iteration_log": "HISTORY.md",
+  "verification_summary": "对时序关系生成独立可验的矛盾树和冲突行集。七行审计例缩成三行，35 与 36 个节点分开了待定和逐行不可删。"
 }

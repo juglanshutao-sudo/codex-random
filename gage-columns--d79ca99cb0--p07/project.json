@@ -8,10 +8,14 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "水文分栏 · Gage Columns",
   "core_mechanism": "将 USGS RDB 时序列及限定符配对，保留原始表格单元来源。",
-  "version": "V1",
-  "status": "V1 已保存，评审中",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
   "run": "python gage.py inspect examples/chattooga.rdb",
-  "demo": "examples/chattooga.rdb",
-  "verified_source_commit": "f22b747f52925fcfa276d203de4245ef9bc01384"
+  "demo": "evidence/v3-comparison.csv",
+  "verified_source_commit": "c2dcac7c310a914c64c9bc64015d61305e5d6269",
+  "review": "REVIEW.md",
+  "research_or_design": "docs/design.md",
+  "iteration_log": "evidence/rounds.md",
+  "verification_summary": "读入并逐字节恢复 USGS RDB 水文表。比较前后归档时分清站点、记录器、时区、数值及质量限定符，保留歧义候选。"
 }

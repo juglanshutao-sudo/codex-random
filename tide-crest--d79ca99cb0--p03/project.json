@@ -9,10 +9,15 @@
   "title": "潮峰之间 · Tide Crest Resolution",
   "core_mechanism": "比较不规则观测下浅水双高潮的检出率、时刻偏差与缺口预测。",
   "version": "V3",
-  "status": "修正及双潮面反例已保存，待终审",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
   "run": "node inspect.cjs 0.32 45 120 13 0",
   "demo": "index.html",
   "verified_source_commit": "926f61fe4059d7b194e6117829d36f5307f097ed",
-  "preview": "evidence/desktop.png"
+  "preview": "evidence/paired-desktop.png",
+  "review": "REVIEW.md",
+  "research_or_design": "README.md",
+  "iteration_log": "README.md",
+  "verification_summary": "双分潮法少错判 19.44 个百分点，低于 20 点门槛。另构造两条拥有相同 97 个观测值、真实峰数不同的曲线。",
+  "research_result": "假设被反驳"
 }

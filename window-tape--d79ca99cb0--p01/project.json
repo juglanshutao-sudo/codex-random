@@ -8,11 +8,16 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "检查点重放实验台 · WindowTape",
   "core_mechanism": "在固定快照和窗口预算内优化异质微分链的重放，逐段计算实际代价。",
-  "version": "V1",
-  "status": "独立评审提出修正",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
-  "run": "node verify.cjs",
+  "run": "node verify-budget.cjs",
   "demo": "index.html",
-  "verified_source_commit": "97116dd09eede742da78bb6a97c09d23a8f444c8",
-  "preview": "evidence/desktop.png"
+  "verified_source_commit": "cb82c49600e951944046cf9c51414944672af19f",
+  "preview": "evidence/current/desktop.png",
+  "review": "REVIEW.md",
+  "research_or_design": "README.md",
+  "iteration_log": "README.md",
+  "verification_summary": "在 4 个检查点和 4 个窗口槽下，热区节省 39.2%，周期尖峰节省 11.9%。固定总预算后，分配可随负载改变最优解。",
+  "research_result": "假设被反驳"
 }

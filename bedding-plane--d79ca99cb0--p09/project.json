@@ -8,11 +8,15 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "化石层面 · Bedding Plane",
   "core_mechanism": "通过付费探查与不可逆切割，从岩板中完整取出化石。",
-  "version": "V1",
-  "status": "V1 已保存，独立评审中",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
   "run": "python -m http.server 3000",
   "demo": "index.html",
-  "preview": "evidence/v1-desktop.png",
-  "verified_source_commit": "2636c4110f63fddaea21874547653406550b1f43"
+  "preview": "evidence/v3-proven-safe.png",
+  "verified_source_commit": "f7ce7fa68c27d5f13dac16e0b258f14dfe690a34",
+  "review": "REVIEW.md",
+  "research_or_design": "docs/design.md",
+  "iteration_log": "docs/rounds.md",
+  "verification_summary": "在已探明格子上推演切线的最佳和最坏结果。核对 1,135 条实际切线，示例通过探查 D3 把 4,004 种布局收窄到 4 种。"
 }

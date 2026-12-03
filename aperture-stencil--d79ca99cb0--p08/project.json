@@ -8,10 +8,14 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "孔径蒙版 · Aperture Stencil",
   "core_mechanism": "将 DS9 图像坐标的包含与排除形状编译成可检查的像素蒙版。",
-  "version": "V1",
-  "status": "V1 已保存，评审中",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
   "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
   "run": "python stencil.py probe examples/edition 14 10",
-  "demo": "examples/edition/mask.fits",
-  "verified_source_commit": "eeb16b96b50ea8a6b18db794d6251d3d1054754d"
+  "demo": "examples/difference/comparison.json",
+  "verified_source_commit": "3b9a4ca874d09fd053623623ce0f02743089828c",
+  "review": "REVIEW.md",
+  "research_or_design": "docs/design.md",
+  "iteration_log": "docs/rounds.md",
+  "verification_summary": "将图像坐标区域编成 FITS，导出新增和移除的像素。样例共用 86 点、新增 15、移除 7，另用 CFITSIO 读回核对。"
 }
