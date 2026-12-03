@@ -78,3 +78,5 @@ python -B alias_probe.py inspect example-gaps.json 0.1 0.3 --drop 49
 ```
 
 `inspect` 可核查可行日程及自定漏采位置，频率须在主实验的 k/1920 网格上。对示例中的挑选日程，0.1 → 0.3 的 R² 范围为 [0.0214, 0.0277]。所有 28 个有向案例、2,016 条逐相位记录和计算规则可单独重放。[扩展方案](EXPLORATORY.md) · [方向性汇总](alias-demo/summary.csv) · [逐相位证据](alias-demo/phases.csv)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

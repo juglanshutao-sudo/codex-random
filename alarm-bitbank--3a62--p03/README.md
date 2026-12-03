@@ -79,3 +79,5 @@ python -B audit.py examples/pulses.json sweep -8 7
 python -B audit.py examples/pulses.json omit-one
 python -B verify_words.py examples/pulses.json
 ```
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

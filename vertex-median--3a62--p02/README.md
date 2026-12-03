@@ -71,3 +71,5 @@ python -B -m unittest -v
 **终值审计。** `--audit` 以输入的 binary64 坐标与正权重的实际值为精确有理数，独立计算两个候选位置的原目标证书。每个非零距离 d 用整数平方根求上界 U，对该项选取方向 (x−pᵢ)/U，保证位于单位圆内。通过 Cauchy–Schwarz，每一方向给出原距离函数的全局仿射下界；同址样点可在其质量允许范围内抵消合力。把加权仿射函数在输入凸包各顶点取最小值得到全局下界，再把 ΣαᵢU 作为可行代价上界。局部点和世界点可以共享两个下界中的较大值。内部使用有理数进行阈值比较，JSON 的数值界向外舍入。审计结果分别位于 `audit.split` 和 `audit.world`；`own_cut_gap_over_scale` 保留各自支持面的结果。有理数运算的成本随样本数和位数增长，所以仅在请求时审核终值。
 
 [平移实验全部 10 行](evidence/conditioning.csv) · [10¹⁶ 输入精度见证](evidence/input-precision.json) · [10¹⁵ 实际运行](evidence/translated-results.json) · [V1 原始存档](evidence/v1) · [独立评审及修订对应](REVIEW.md)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

@@ -64,3 +64,5 @@ python -B accession.py --ledger ./field.sqlite --sender field-office export FIEL
 - 已接受的任何序号、总数、外部标识不会被矛盾请求覆盖。冲突留置到逐条核定，源目录应另行留存以便复核。内存占用随清单、文件路径和本组收据数增长。校验时读取清单全文，负载以 1 MiB 块流式读取。
 
 [评审与回改](REVIEW.md) · [需求与同类工具](REFERENCES.md) · [迭代记录](ITERATIONS.md) · [V0 数据与假设](evidence/V0.md)。样袋为虚构田野笔记移交，自编 CSV 与文本可直接检查。
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

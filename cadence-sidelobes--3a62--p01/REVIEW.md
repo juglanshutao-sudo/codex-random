@@ -1,6 +1,6 @@
 # V1 独立评审与 V2 勘误
 
-冻结的 V1 为 `8ca6562fc9f51f725756d8fb90431bec6e1b5da0`。三份报告由独立评审人员撰写。以下为项目负责人在 V2 的实际处理，V3 已提交复查。
+冻结的 V1 为 `8ca6562fc9f51f725756d8fb90431bec6e1b5da0`。三份报告由独立评审人员撰写。以下为项目负责人在 V2 的实际处理，V3 的三份复查均已完成。
 
 | 评审 | 指出的问题／建议 | 修改及验证 |
 |---|---|---|
@@ -25,3 +25,5 @@ diff -qr demo checked-primary
 python -B alias_probe.py study --out checked-sensitivity
 diff -qr alias-demo checked-sensitivity
 ```
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

@@ -9,3 +9,5 @@
 | [方法评审](../_lab/batches/20261202-3a62e0c216f4/reviews/method/P02.md) 发现 10¹⁵ 平移时平滑首步为 −0.125，越出凸包。 | 局部首步恢复为 +0.0003577069；区分原生残差不足时的数值停滞，并加上终值有理界。 | `python -B median.py examples/translated.json --audit`；两个平移断言检查整条局部路径与目标单调性；二进制 ULP 及舍入误差可独立复算。 |
 
 V1 原始样本、终值、检查点、摘要和演示输出封存在 evidence/v1。V3 的 evidence 目录上层保存用当前实现重跑的对应证据。探索性平移测量另存 conditioning.csv，没有纳入 V0 的预注册统计。
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

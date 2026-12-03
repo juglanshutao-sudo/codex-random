@@ -54,3 +54,5 @@ python evidence/inspect_take.py demo
 ```sh
 python evidence/memory.py my-memory-study
 ```
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

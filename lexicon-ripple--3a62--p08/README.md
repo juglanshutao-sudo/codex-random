@@ -61,3 +61,5 @@ python -B evidence/v0.py /tmp/ripple-bai/17c0e3d64995713a702d65041663fa498f806a8
 准备导出时，两个元数据文件和各自声明的本地表、书目、模式及外键资源都保留为输入。若目标是其中任何文件或其符号链接、硬链接别名，命令退出 2 并指出路径。另选报告路径即可重试。普通现有报告支持原子替换。[输出保护的 CLI 实测](evidence/output-guard.json)
 
 真实资料的 18 个词形均为 `moved_external_cell`。表格每行记录一个快照的三张源表行号、局部 ID 及外部 ID；共 36 行，可逐条回查。重放程序同时比对这份记录与早期的映射和单元摘录。[白语原表行号](evidence/allenbai-traces.csv) · [评审与回应](REVIEW.md)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

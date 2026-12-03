@@ -8,9 +8,12 @@
   "main_user_action": "听并重演翻转雨声棒的三幕时间谱",
   "inputs_outputs": "倾转时间谱、种子→立体声组曲、碰撞事件/分轨和可编辑动作谱",
   "title": "倒雨三章 · What the Hand Leaves",
-  "status": "V3 awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo/suite.flac",
-  "review": "REVIEW.md",
-  "run": "python tube.py perform score.json my-take"
+  "review": "ACCEPTANCE.md",
+  "run": "python tube.py perform score.json my-take",
+  "tested_commit": "a4a82fe9162ec2e00004251ba4ee75d3150a97ea",
+  "exhibit": "demo/suite.flac",
+  "exhibit_label": "试听三章"
 }

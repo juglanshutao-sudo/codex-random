@@ -68,3 +68,5 @@ python revision_demo.py revision-replay
 `demo.py` 从头绘制原创试样再通过实际入口冻结和补印。两个演示都使用新的输出目录。[独立评审与回应](REVIEW.md) · [验证和迭代记录](ITERATIONS.md) · [来源、对标与使用方式](REFERENCES.md)
 
 ![从补印 PDF 实际渲染的首页](demo/front-preview.png)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)
