@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183d34">
+<title>三角通行税 · Triangle Toll</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="mast">
+      <svg class="crest" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3 51 45H3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m27 12 16 28H11z" fill="currentColor"/><circle cx="27" cy="17" r="5" fill="#db8068"/><path d="m19 28 5 8H14z" fill="#e9bf60"/><path d="M32 28h8v8h-8z" fill="#8faec4"/></svg>
+      <div><span class="latin">TRIANGLE TOLL</span><h1>三角通行税</h1></div>
+    </div>
+    <nav aria-label="对局工具"><button id="rules">玩法</button><button id="new">新开棋局 <span aria-hidden="true">↗</span></button></nav>
+  </header>
+  <div class="table">
+    <section class="field" aria-label="三角棋盘">
+      <div class="fieldtop"><span><i class="lamp"></i><b id="mode">同屏双人</b></span><span id="gridcap"></span></div>
+      <svg id="board" viewBox="0 0 520 426" role="group" aria-label="棋盘，选择一个空心交点"></svg>
+      <div class="fieldbottom"><span class="key"><i class="chip c0">●</i> 朱红</span><span class="key"><i class="chip c1">▲</i> 金黄</span><span class="key"><i class="chip c2">■</i> 靛蓝</span></div>
+    </section>
+    <aside>
+      <div class="scores"><div id="score0"></div><div id="score1"></div></div>
+      <section class="turn" aria-live="polite" aria-atomic="true">
+        <div class="topline"><b id="turnTag"></b><span id="turnCount"></span></div>
+        <h2 id="turnTitle"></h2><p id="instruct"></p><div id="controls"></div>
+      </section>
+      <section class="record"><div class="heading"><h2>落子记录</h2><button id="replay">回放棋谱 →</button></div><div id="history"></div></section>
+    </aside>
+  </div>
+  <footer><span>每个新增三色面归提案方，计 1 分。</span><div><button id="save">导出棋谱</button><button id="open">读入棋谱</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
+  <section class="print-rules"><h2>桌面玩法</h2><p>打印空白开局，每人领取一枚封印标记。轮到提案方时，指出一个空内点并报两色，对手从中选一色。可用实心圆、三角或方块记录朱红、金黄或靛蓝。每局每人可勾掉自己的一枚封印，直接指定颜色。</p><p>每个新出现、三角各有一色的单位面写上提案方 A 或 B，每面收 1 分。交换角色，填满后数各自的面，总分高者赢。</p><p>玩家 A　□ 封印　　得分 ______　　玩家 B　□ 封印　　得分 ______</p></section>
+  <p id="notice" role="status"></p>
+</main>
+<dialog id="dialog"><div class="dhead"><h2 id="dtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dbody"></div></dialog>
+<script src="engine.js"></script><script src="game.js"></script>
+</body></html>

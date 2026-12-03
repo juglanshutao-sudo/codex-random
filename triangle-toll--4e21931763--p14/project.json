@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P14",
+  "title": "三角通行税",
+  "category": "B",
+  "core_mechanism": "提案方选内点提出两色，答方定色；一次性封印可独断。每个新完成的三色单位面归本手提案方。",
+  "status": "V1 ready for independent review",
+  "version": "V1",
+  "keywords": ["Sperner", "斯佩纳", "双人桌游", "博弈树", "封印", "三角网格"],
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "REVIEW.md"
+}
