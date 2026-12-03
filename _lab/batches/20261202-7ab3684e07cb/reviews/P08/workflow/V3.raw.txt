@@ -1,0 +1,13 @@
+Python 3.12.14
+replay exit 0 
+USGS figure depths m: 1.2192 1.95072 UTC boundary O01/O02 affected unchanged
+replay exit 0 
+withdrawing approved tie preserves two native elevations 71.1 72.7
+replay exit 0 
+before two mutually incompatible, same-start prospective warrants: {'status': 'unchanged', 'reason': '', 'later_prospective_entry': 'A4|A5'}
+at disputed start: review new:interval_overlap=A4|A5
+replay exit 0 
+historical revision has a gap: review new:interval_missing later A4
+historical O03 in prospective.csv: True
+with tie groups 7 total 9 unassigned batch {'release': '', 'well': 'W2', 'target_datum': 'SITE-B', 'observations': '1', 'affected': '1', 'unchanged': '0', 'review': '0', 'with_future_warrants': '0', 'max_abs_delta_m': '0.1', 'affected_ids_json': '["O05,补签|复测"]', 'review_ids_json': '[]'}
+without tie groups 7 total 9 unassigned batch {'release': '', 'well': 'W2', 'target_datum': 'SITE-B', 'observations': '1', 'affected': '0', 'unchanged': '0', 'review': '1', 'with_future_warrants': '0', 'max_abs_delta_m': '', 'affected_ids_json': '[]', 'review_ids_json': '["O05,补签|复测"]'}

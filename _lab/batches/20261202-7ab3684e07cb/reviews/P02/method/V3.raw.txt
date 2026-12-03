@@ -1,0 +1,39 @@
+floor 0.0 exit 0 
+floor 1e-80 exit 1 
+floor 1e-155 exit 2 frame_noise: numerical range: inverse squared gain exceeds the binary64 energy range for a covered phase
+floor 1e-180 exit 2 frame_noise: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
+floor 1e-200 exit 2 frame_noise: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
+floor 1e-210 exit 2 frame_noise: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
+shape (27, 18) rect max abs difference 4.440892098500626e-16
+shape (27, 18) hann max abs difference 6.106226635438361e-16
+shape (63, 36) rect max abs difference 1.6653345369377348e-16
+shape (63, 36) hann max abs difference 3.3306690738754696e-16
+shape (15, 12) rect max abs difference 1.1102230246251565e-16
+shape (15, 12) hann max abs difference 1.5543122344752192e-15
+numpy 2.3.5 scipy 1.17.0
+uneven
+{"hann_floors": [0.03], "hops": [6], "length": 7, "samples": 24, "seed": 144, "trials": 2000}
+rc
+0
+window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check
+rect          None    6     0.8864/0.8856       1.0000/1.0000      pass
+hann          0.03    6     1.6777/1.6772       2.9191/2.9191      pass
+
+matrix (28, 24) window rect SVD bound 1.0000000000000004 oracle sphere energy 0.7857142857142858 theory SE 0.0015123232938924881 z -0.9696537205063683
+matrix (28, 24) window hann SVD bound 2.91907414837385 oracle sphere energy 2.8146526839252317 theory SE 0.01483872054974384 z -0.10637038013488932
+0.0
+{"hann_floors": [0.0], "hops": [8], "length": 8, "samples": 8, "seed": 1, "trials": 50}
+rc
+0
+window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check
+rect          None    8     1.0000/1.0000       1.0000/1.0000      pass
+hann           0.0    8  null input at sample 0, coefficient norm 0
+
+independent each coefficient magnitude 0.0 norm via hypot 0.0 reported {'status': 'singular', 'passed': True, 'd_min': 0.0, 'null_coeff_norm': 0.0}
+1e-200
+{"hann_floors": [1e-200], "hops": [8], "length": 8, "samples": 8, "seed": 1, "trials": 50}
+rc
+2
+
+frame_noise: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
+independent each coefficient magnitude 5.7735026918962574e-201 norm via hypot 1.632993161855452e-200 reported None

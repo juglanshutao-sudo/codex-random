@@ -1,0 +1,14 @@
+test_equation_oracle_all_masks (test_loom.Recovery.test_equation_oracle_all_masks) ... ok
+test_input_errors (test_loom.Recovery.test_input_errors) ... ok
+test_observable_certificates_exhaustively (test_loom.Recovery.test_observable_certificates_exhaustively) ... ok
+test_parity_and_zero_are_distinct (test_loom.Recovery.test_parity_and_zero_are_distinct) ... ok
+test_rfc_like_single_burst_and_formula (test_loom.Recovery.test_rfc_like_single_burst_and_formula) ... ok
+test_same_codewords_by_permutation (test_loom.Recovery.test_same_codewords_by_permutation) ... ok
+test_stream_boundary_and_period (test_loom.Recovery.test_stream_boundary_and_period) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.051s
+
+OK
+{"seed": 6015, "byte_decodes_sweep": 17991, "modular_formula_mask_checks": 1701252, "uniform_histogram_per_layout": {"0": 3840, "2": 5760, "3": 480, "4": 546}, "uniform_byte_decodes_three_layouts": 31878}
+Reproduction passed.

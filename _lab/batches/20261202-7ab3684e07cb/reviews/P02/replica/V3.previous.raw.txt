@@ -1,0 +1,25 @@
+H 3 dense SVD white/worst 0.4296539996198842 0.6891405603999335
+H 5 dense SVD white/worst 0.8735612387341251 1.6051043804400131
+H 10 singular, known exact zero column 7
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [0.0], 'trials': 10, 'seed': 3} exit= 0
+window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check
+rect          None    4     1.0000/1.0000       1.0000/1.0000      pass
+hann           0.0    4  null input at sample 0, coefficient norm 0 
+independent hypot applied to returned Ae0: 0.0 max coefficient= 0.0
+returned status, passed: singular True
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [1e-80], 'trials': 10, 'seed': 3} exit= 1
+window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check
+rect          None    4     1.0000/1.0000       1.0000/1.0000      pass
+hann         1e-80    4   30618621784789730550077796638929691931069938071031154175055639349918158100103168.0000/29877900125154140681429813280049898950209555464830919017543977986008436531265536.0000   61237243569579461100155593277859383862139876142062308350111278699836316200206336.0000/61237243569579461100155593277859383862139876142062308350111278699836316200206336.0000    FAIL 
+independent hypot applied to returned Ae0: 1.6329931618554519e-80 max coefficient= 8.164965809277259e-81
+scaled finite SE from same draws: 2.0684584966324968e+158
+returned status, passed: invertible False
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [1e-180], 'trials': 10, 'seed': 3} exit= 2
+ frame_noise: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
+Traceback (most recent call last):
+  File "/workspace/lab-20261202-7ab3684e07cb/_lab/batches/20261202-7ab3684e07cb/reviews/P02/replica/challenge.py", line 44, in <module>
+    A=fn.PeriodicSTFT(4,fn.window(4,f),4)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lab7-freezes/V3/P02/frame_noise.py", line 50, in __init__
+    raise ValueError("numerical range: positive phase energy underflows binary64; "
+ValueError: numerical range: positive phase energy underflows binary64; this is not a zero-coverage certificate
