@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const E = LetterEngine, books = LetterCollection;
 let book = 0, way = 0, marks, cuts, sealed, history = [], highlight = -1, step = 0;
+let edition = null;
 const bookData = () => books[book];
 const face = () => bookData().readings[way];
 const free = () => way === 2;
@@ -77,6 +78,7 @@ function render() {
   grid.replaceChildren();
   Array.from(d.source).forEach((c,i) => {
     const b = el('button','glyph '+(marks[i]?'a':'b')+(i===highlight?' hinted':''),c);
+    if (i===highlight) b.dataset.badge = (i+1)+'→'+(marks[i]?'青':'朱');
     b.setAttribute('aria-label','第 '+(i+1)+' 位 '+c+'，'+sideName(marks[i]?0:1));
     b.setAttribute('aria-pressed',String(marks[i]));
     b.onclick = () => move(i);
@@ -92,7 +94,12 @@ function render() {
     const card = el('article',side?'cardB':'cardA');
     const head = el('div','cardhead');
     head.append(el('h3','',sideName(side)),el('span','',entries.length+' 字位'));
+    if (highlight >= 0 && Number(marks[highlight]) === side) {
+      const arrival = el('span','arrival','待收 '+(highlight+1)+' · '+Array.from(d.source)[highlight]);
+      head.append(arrival);
+    }
     const body = el('div','poem');
+    let ordinal = 0;
     if(!entries.length) body.append(el('span','small','等一个字。'));
     else for(const row of shownRows(entries,side)) {
       if(!row.length) continue;
@@ -100,6 +107,7 @@ function render() {
       if(free()) for (const {text,index} of row) {
         const b = el('button','freechar',text);
         b.dataset.index = String(index);
+        b.dataset.ordinal = String(++ordinal);
         b.setAttribute('aria-label','在第 '+(index+1)+' 位「'+text+'」后'+(cuts.has(index)?'接回':'断行'));
         b.onclick = () => {
           remember(); const joined=cuts.delete(index);
@@ -108,7 +116,11 @@ function render() {
           document.querySelector('.freechar[data-index="'+index+'"]').focus({preventScroll:true});
         };
         p.append(b);
-      } else p.textContent=sideText(row);
+      } else for (const ch of row) {
+        const span = el('span','',ch.text);
+        span.dataset.ordinal = String(++ordinal);
+        p.append(span);
+      }
       body.append(p);
     }
     const clue = el('div','paperclue');
@@ -125,13 +137,55 @@ function render() {
     const exact = !free() && both.every((s,i)=>sideText(s)===(i?face().b:face().a).join(''));
     $('afterword').textContent = free() ? '这份读法由你落笔。两笺的每个字，都能在原稿里找到原位。' :
       exact ? face().note : '两封信都满足题签。你找到了另一种文字读法。';
-    $('play').max=String(marks.length);trace();
-  }
+    const index = E.addressIndex(d.source,sideText(both[0]),sideText(both[1]));
+    const own = index.rank(marks);
+    edition = { index, own, ordinal:own, marks:marks.slice() };
+    $('play').max=String(marks.length);
+    showEdition(own);
+  } else edition = null;
 }
+function showEdition(ordinal) {
+  edition.ordinal = ordinal;
+  edition.marks = edition.index.at(ordinal);
+  const multiple = edition.index.count > 1n;
+  document.querySelector('.editions').hidden = !multiple;
+  $('ordinal').value = String(ordinal);
+  $('mine').disabled = ordinal === edition.own;
+  $('editionCount').textContent = '这两封文字共有 '+edition.index.count+' 种配字。你的稿是第 '+edition.own+' 稿。';
+  const differences = edition.marks.flatMap((red,i) =>
+    red === marks[i] ? [] : [(i+1)+'→'+(red?'朱':'青')]);
+  $('editionStatus').textContent = differences.length
+    ? '复演与下载采用第 '+ordinal+' 稿。与原选法相异的字位：'+differences.join('、')+'。'
+    : '复演与下载采用你的配字。';
+  trace();
+}
+$('editionForm').onsubmit=event=>{
+  event.preventDefault();
+  const value=$('ordinal').value.trim();
+  if(!/^[1-9][0-9]*$/.test(value) || BigInt(value)>edition.index.count){
+    $('editionStatus').textContent='请输入 1 至 '+edition.index.count+' 之间的整数。仍在查看第 '+edition.ordinal+' 稿。';
+    return;
+  }
+  showEdition(BigInt(value));
+};
+$('mine').onclick=()=>showEdition(edition.own);
 function trace() {
+  const selected=edition.marks, chars=Array.from(bookData().source);
   $('play').value=String(step);$('counter').textContent=step+' / '+marks.length;
   const box=$('trace');box.replaceChildren();
-  Array.from(bookData().source).forEach((v,i)=>box.append(el('span',i<step?(marks[i]?'a':'b'):'future',v)));
+  chars.forEach((v,i)=>{
+    const span=el('span',i<step?(selected[i]?'a':'b'):'future',v);
+    if (i+1===step) span.classList.add('current');
+    box.append(span);
+  });
+  document.querySelector('.poem .current')?.classList.remove('current');
+  if(step===0){
+    $('readingPosition').textContent='第 0 位 · 尚未读入双笺。'; return;
+  }
+  const red=selected[step-1];
+  const ordinal=selected.slice(0,step).filter(x=>x===red).length;
+  $('readingPosition').textContent='第 '+step+' 位「'+chars[step-1]+'」 → '+sideName(red?0:1)+'第 '+ordinal+' 字';
+  document.querySelector((red?'.cardA':'.cardB')+' .poem [data-ordinal="'+ordinal+'"]').classList.add('current');
 }
 $('undo').onclick=()=>{
   if(!history.length)return;
@@ -179,8 +233,9 @@ function routes(){
 $('letter').onchange=()=>{book=Number($('letter').value);way=0;routes();loadBoard();};
 $('route').onchange=()=>{way=Number($('route').value);loadBoard();};
 function exportProof() {
-  const d=bookData(), both=sides(), w=760, y0=94, lineH=34;
-  const rows = both.map((s,i)=>shownRows(s,i).filter(r=>r.length)
+  const d=bookData(), both=E.read(d.source,edition.marks), w=760, y0=94, lineH=34;
+  // Line breaks belong to ordinals within each poem; the new source addresses may differ.
+  const rows = sides().map((s,i)=>shownRows(s,i).filter(r=>r.length)
     .flatMap(r=>{const lines=[];for(let p=0;p<r.length;p+=15)lines.push(r.slice(p,p+15));return lines;}));
   const poemsY=y0+Math.ceil(marks.length/17)*34+78;
   const h=poemsY+lineH*Math.max(...rows.map(r=>r.length))+42;
@@ -192,10 +247,13 @@ function exportProof() {
     if(value!==undefined)n.textContent=value;parent.appendChild(n);return n;
   }
   svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('height',h);
-  element('title',{},svg,d.name+' · 双层分色印样');
+  svg.setAttribute('data-edition',String(edition.ordinal));
+  svg.setAttribute('data-edition-count',String(edition.index.count));
+  element('title',{},svg,d.name+' · 第 '+edition.ordinal+' 稿 · 双层分色印样');
   element('desc',{},svg,'字的 data-index 从一计。两层共享原稿坐标，叠合即原信。');
   const colors=['#983c2b','#164940'];
   element('text',{x:28,y:46,'font-size':27,fill:'#263b32'},svg,'余字回信 ／ '+d.name);
+  if(edition.index.count>1n) element('text',{x:520,y:46,'font-size':18,fill:'#263b32'},svg,'配字 '+edition.ordinal+' / '+edition.index.count);
   both.forEach((entries,side)=>{
     const group=element('g',{id:'layer-'+(side?'green':'red'),fill:colors[side],'font-family':'serif','font-size':24});
     entries.forEach(ch=>{
@@ -209,7 +267,7 @@ function exportProof() {
     rows[side].forEach((r,i)=>element('text',{x,y:poemsY+i*lineH,'font-size':20},group,sideText(r)));
   });
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'}));
-  const a=document.createElement('a');a.href=url;a.download=d.name+'-'+(free()?'自由落笔':face().name)+'-分色印样.svg';a.click();
+  const a=document.createElement('a');a.href=url;a.download=d.name+'-'+(free()?'自由落笔':face().name)+(edition.index.count>1n?'-第'+edition.ordinal+'稿':'')+'-分色印样.svg';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 $('save').onclick=exportProof;

@@ -34,23 +34,52 @@ def run_play(page):
 def source(page):
     return ''.join(page.locator('.glyph').all_text_contents())
 
-def overlay(page, keep=False):
+def overlay(page, keep=None):
     with page.expect_download() as event:
         page.locator('#save').click()
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / 'proof.svg'
         event.value.save_as(f)
         if keep and args.screens:
-            (args.screens/'night-proof.svg').write_bytes(f.read_bytes())
+            (args.screens/keep).write_bytes(f.read_bytes())
         xml = ET.parse(f).getroot()
         indexes = [(int(x.attrib['data-index']), x.text) for x in xml.iter() if 'data-index' in x.attrib]
         assert len(set(i for i, _ in indexes)) == len(indexes)
         assert ''.join(v for _,v in sorted(indexes)) == source(page)
+        address_lists, poems = [], []
         for side, group in enumerate(('red','green')):
             layer = next(x for x in xml.iter() if x.attrib.get('id') == 'layer-'+group)
+            address_lists.append([int(x.attrib['data-index']) for x in layer if 'data-index' in x.attrib])
             text = ''.join(x.text for x in layer if 'data-index' in x.attrib)
             assert text == ''.join(page.locator('.poem').nth(side).locator('p').all_text_contents())
-        print('SVG address reconstruction =',len(indexes),'positions in two layers')
+            poems.append([x.text for x in layer if x.tag.endswith('text') and 'data-index' not in x.attrib][1:])
+        print('SVG address reconstruction =',len(indexes),'positions in two layers, edition',xml.attrib['data-edition'],'of',xml.attrib['data-edition-count'])
+        return int(xml.attrib['data-edition']),address_lists,poems
+
+def compare_editions(page, small):
+    mine=int(page.locator('#ordinal').input_value())
+    alt=3-mine
+    original=overlay(page, 'night-proof.svg' if not small else None)
+    physical=page.locator('.glyph').evaluate_all("els=>els.map(e=>e.getAttribute('aria-pressed'))")
+    page.locator('#ordinal').fill('3')
+    page.locator('#editionForm button[type=submit]').click()
+    assert '仍在查看第' in page.locator('#editionStatus').inner_text()
+    page.locator('#ordinal').fill(str(alt))
+    page.locator('#editionForm button[type=submit]').click()
+    assert page.locator('#mine').is_enabled() and '相异' in page.locator('#editionStatus').inner_text()
+    nights=[i+1 for i,x in enumerate(source(page)) if x=='夜']
+    page.locator('#play').fill(str(nights[0]))
+    alternative=overlay(page,'night-alternate.svg' if not small else None)
+    assert mine==original[0] and alt==alternative[0] and original[2]==alternative[2]
+    assert set(original[1][0]) ^ set(alternative[1][0]) == set(nights)
+    assert page.locator('.glyph').evaluate_all("els=>els.map(e=>e.getAttribute('aria-pressed'))") == physical
+    assert str(nights[0]) in page.locator('#readingPosition').inner_text()
+    page.locator('#editionHead').scroll_into_view_if_needed()
+    snapshot(page,'mobile-editions' if small else 'desktop-editions')
+    page.locator('#mine').click()
+    assert page.locator('#ordinal').input_value()==str(mine) and page.locator('#mine').is_disabled()
+    assert overlay(page)==original
+    print('相同双诗，配字号',mine,'→',alt,'→',mine,'; 两个原稿地址 =',nights,'; 原选法及两份 SVG 已核对')
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -82,6 +111,8 @@ with sync_playwright() as pw:
             else: chips.nth(i).click()
         page.locator('#hint').click()
         assert page.locator('.hinted').count()==1
+        assert page.locator('.hinted').get_attribute('data-badge') == '22→朱'
+        assert '22' in page.locator('.cardA .arrival').inner_text()
         page.locator('#title').click()
         page.evaluate('scrollTo(0,0)')
         snapshot(page,'mobile-play' if small else 'desktop-play')
@@ -104,7 +135,7 @@ with sync_playwright() as pw:
                         assert len(nights)==2
                         for k in nights: chips.nth(k).click()
                         page.locator('#check').click();assert page.locator('#proof').is_visible()
-                        overlay(page,keep=True)
+                        compare_editions(page,False)
                     print('solved',page.locator('#title').inner_text(),way+1)
             page.locator('#again').click();assert not page.locator('#proof').is_visible()
             page.locator('#undo').click();assert page.locator('#proof').is_visible()
@@ -122,11 +153,28 @@ with sync_playwright() as pw:
         else:
             run_play(page)
             page.locator('#play').fill('14')
+            assert '第 14 位「寄」 → 青笺第 5 字' == page.locator('#readingPosition').inner_text()
+            assert page.locator('#trace .current').inner_text() == '寄' and page.locator('.cardB .current').inner_text()=='寄'
+            print('visible V2 landmarks: 22→朱,',page.locator('#readingPosition').inner_text(),'; unread color =',page.locator('.trace .future').first.evaluate('e=>getComputedStyle(e).color'))
             snapshot(page,'mobile-proof')
             overlay(page)
             page.locator('#other').tap()
             assert page.locator('#route').input_value()=='1'
             page.locator('#letter').select_option('1')
+            run_play(page);compare_editions(page,True)
+            page.locator('#route').select_option('2')
+            raw=source(page)
+            night=raw.index('夜')
+            chips.nth(night).tap();chips.nth(raw.index('我')).tap()
+            page.locator('.freechar[data-index="'+str(night)+'"]').tap()
+            page.locator('#check').tap()
+            own=int(page.locator('#ordinal').input_value())
+            before=overlay(page)
+            assert before[2][0] == ['把灯夜','我']
+            page.locator('#ordinal').fill(str(3-own));page.locator('#editionForm button[type=submit]').tap()
+            after=overlay(page)
+            assert before[2] == after[2] and before[1] != after[1]
+            print('自由断行在换稿后保留：','／'.join(after[2][0]))
             assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
         ctx.close()
     assert not errors,errors

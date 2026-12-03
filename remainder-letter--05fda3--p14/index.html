@@ -15,13 +15,16 @@
 </section>
 <div class="twins" id="twins"></div>
 <section id="proof" class="proof" hidden><div class="proofhead"><h2>合印存笺</h2><button id="save">下载分色印样</button></div><p id="afterword"></p>
-<div class="replaycontrol"><button id="prev" aria-label="前一字">−</button><label for="play">原稿复演</label><input type="range" id="play" min="0" value="0"><button id="next" aria-label="后一字">＋</button><output id="counter"></output></div><div id="trace" class="trace"></div>
+<div class="replaycontrol"><button id="prev" aria-label="前一字">−</button><label for="play">原稿复演</label><input type="range" id="play" min="0" value="0"><button id="next" aria-label="后一字">＋</button><output id="counter"></output></div><div id="trace" class="trace"></div><output id="readingPosition" class="position"></output>
+<section class="editions" aria-labelledby="editionHead" hidden><h3 id="editionHead">同文异址</h3><p id="editionCount"></p>
+<form id="editionForm"><label for="ordinal">配字号</label><input id="ordinal" type="text" inputmode="numeric" autocomplete="off" size="4" maxlength="40"><button type="submit">查看这稿</button><button id="mine" type="button">回到我的配字</button></form>
+<output id="editionStatus" role="status"></output></section>
 <button id="again" class="plain">从头拆这封信</button><button id="other" class="plain">试另一种读法</button></section>
 </main>
 <dialog id="guide"><button id="close" class="close" aria-label="关闭玩法">×</button><h2>一张纸，两个人</h2>
 <p>从左到右读原稿。点一下，把某个字圈给朱笺；再点一下，字就还给青笺。标点也各占一位。</p>
 <p>在命题读法中，比对两封信下方的「题签」。每个 □ 正好容纳一个字，换行处由题签规定。两边同时吻合就能合印。点「指一字」只提示一次调整。</p>
-<p>在「自由落笔」中，可以点笺上的字，在它后面断行或接回。两边各有至少一个字即可合印。合印后拖动原稿复演滑块，可逐字核对来处。</p>
+<p>在「自由落笔」中，可以点笺上的字，在它后面断行或接回。两边各有至少一个字即可合印。合印后拖动原稿复演滑块，可逐字核对来处。同样的两封信如果有多种地址分配，「同文异址」能按号查看、导出，并随时回到你的选法。</p>
 <p>键盘操作可用方向键在原稿上移动，空格或回车换边。浏览器可用本地存储时会记住每种读法的草稿。</p></dialog>
 <script src="engine.js"></script><script src="letters.js"></script><script src="stamp.js"></script><script src="app.js"></script>
 </body></html>
