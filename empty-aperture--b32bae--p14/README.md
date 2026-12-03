@@ -14,6 +14,21 @@
 
 播放 [8 秒匿名对照 WAV](demo/blind.wav)。A、B、C、D 各响 1.5 秒，中间留半秒落笔。在 [听记卡](demo/listener.tsv) 写下想跟着哼的音、哪两段最像、自己的把握程度，之后运行 `python aperture.py reveal demo` 揭晓。听记可以保留“分不清”，也可用另一个随机种子再试。各段使用每秒十转、统一气门和淡入淡出，稳态电平实测均约 −18.00 dBFS RMS。人的等响感仍随频率而变。
 
+## 挪动一个孔，对听同一口气
+
+先播放 [单孔 A/B 对听](examples/one-tick/pair.wav)。顺序为 **A、B、A、B**，从第 0、2、4、6 秒开始。A 保留第八组三连孔，B 将这组的第三孔顺时针挪半度。留意每圈接近结束时的短音，可记录能否区分两段。再打开 [单孔对位图](examples/one-tick/aperture.svg)：左侧在整圈上标出位置，右侧展开 682 格和 683 格，下方叠绘从这段 WAV 解码的声压，虚线为 B。
+
+```sh
+python aperture.py compare examples/triptych.json my-pair --ring fold --move 8 3 1
+python aperture.py listen my-pair --pair
+python aperture.py compare my-pair reopened-pair
+python aperture.py render my-pair/after.json edited-album
+```
+
+命令里的组号与组内孔号从 **1** 数，最后一个整数是相对当前孔位的位移格数，正值顺时针，每格半度。由零格往回挪一格会跨缝到 719 格；若挪到另一孔上，命令会指出孔轨并保留原版。音频对听固定同一只气门、单声道、初始相位、十转/秒、管口开合时间与增益。完整乐段中的共用变速、声部声像和音色滤波可在重新编谱后听到。
+
+示例两个版本的几何重复时间从 12.5 ms 变为 100 ms，最强谱峰均为 560 Hz。第八组第三孔的峰在每圈 4,800 帧中的位置从第 4,547 帧移到第 4,553 帧（从 0 数）；由于半度对应 6⅔ 帧，表中峰位取实际 PCM 样点。对听目录保存两份可单独演奏的原谱、试听 WAV、图版与 [孔位和测量记录](examples/one-tick/comparison.json)。交出这个目录即可用上面的第三条命令原样重开。
+
 ## 运行和改谱
 
 离线渲染需要 Python 3.12、NumPy 和 SciPy。FFplay 为可选命令行播放器。已测试的库版本列在 [requirements.txt](requirements.txt)。从此项目目录运行以下命令，导出目录应使用新名称。
@@ -33,7 +48,7 @@ python aperture.py reveal my-edition
 4. 需要挪单孔时，用 `"move": [[7,2,1]]` 表示第八组、第三孔顺时针挪一格。组号和孔号从 0 数。`width` 是该轨所有孔的边缘到边缘宽度，单位为半度。每轨 `pan` 从 −1 到 1，`cutoff` 以 Hz 表示音色滤波上限。每组的起点均匀分配在一圈 720 格上，`groups` 必须整除 720。任意非均匀刻法可用单组和显式格位表示。
 5. `motor` 的每对数是“本段拍数、每秒转数”。每两点间转速线性过渡，后一段的起速须接前一段的末速。改变 `bpm` 改变演奏时间，改变转速移动所有孔轨发出的频率。
 
-每次输出包含混音 `triptych.wav`（48 kHz / 双声道 / PCM16）、带角度与孔宽的 `disc.svg`、逐段转速与吹气图 `valves.svg`、逐帧入点 `cues.tsv`、可再编辑的原谱 `score.json`，以及匿名声音 `blind.wav`、个人记录 `listener.tsv` 和答案 `key.tsv`。匿名片段取 `listening` 所列的轨，换 `--seed` 可重排次序。
+每次输出包含混音 `triptych.wav`（48 kHz / 双声道 / PCM16）、带角度与孔宽的 `disc.svg`、逐段转速与吹气图 `valves.svg`、逐帧入点 `cues.tsv`、可再编辑的原谱 `score.json`，以及匿名声音 `blind.wav`、个人记录 `listener.tsv` 和答案 `key.tsv`。匿名片段取 `listening` 所列的轨，换 `--seed` 可重排次序。导出的谱面会保存自选种子，重开同一份导出即可复现顺序与匿名音频。
 
 ## 两个听得见的技术问题
 
@@ -72,3 +87,10 @@ python evidence/verify.py --report my-checks.json --chart my-periods.png
 ```
 
 V0 保存了 [四种孔列的原始结果](evidence/v0-periods.json)。V1 验证会通过命令行和临时目录测试坏谱报错、原位修正、保护已有听记、原谱重开并对比全部八个输出的 SHA-256。它还会核对真实 WAV 的逐段声道电平、气门休止、最早重复与谱峰，读取两张 SVG 并核对 198 枚扇缝。[预设验收口径](evidence/criteria.md) · [阶段记录与试听边界](evidence/stages.md)
+
+V2 修复自选盲听种子的重开及损坏音频的报错。V3 新增单孔比较，复核跨零度挪孔、撤销已挪的孔、两个自选种子的音频/揭晓对应，以及重开后的播放器。查看 [V2 记录](evidence/v2/STAGE.md) 和 [V3 记录](evidence/v3/STAGE.md)，或运行以下命令。
+
+```sh
+python evidence/check_reopen.py
+python evidence/check_pair.py --play
+```
