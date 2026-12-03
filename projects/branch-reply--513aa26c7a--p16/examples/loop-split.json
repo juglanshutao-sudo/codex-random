@@ -1,0 +1,3 @@
+{"states":["idle","north","south","unseen"],"initial":"idle",
+ "transitions":[["idle","open","north"],["idle","open","south"],["north","tick","north"],
+                ["south","tick","south"],["south","tick","south"],["unseen","reset","idle"]]}

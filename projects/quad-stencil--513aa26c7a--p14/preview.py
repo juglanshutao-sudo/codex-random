@@ -1,0 +1,58 @@
+"""Standalone 960 px comparison plate with a common orthographic scale."""
+from math import sqrt
+from xml.sax.saxutils import escape
+
+
+def render(cage, mesh, levels, boundary, filename):
+    # Normalize before projection to keep wide, finite OBJ values printable.
+    magnitude = max(abs(x) for p in cage.points for x in p) or 1.0
+    source = [tuple(a/magnitude for a in pt) for pt in cage.points]
+    refined = [tuple(a/magnitude for a in pt) for pt in mesh.points]
+    spans = [max(a) - min(a) for a in zip(*source)]
+    flat_axis = min(range(3), key=spans.__getitem__)
+    planar = spans[flat_axis] <= max(spans) * 1e-7
+
+    def project(p):
+        x, y, z = p
+        if planar:
+            a, b = ((1, 2), (2, 0), (0, 1))[flat_axis]
+            return (p[a], -p[b], p[flat_axis])
+        u = 0.80*x - 0.60*y
+        forward = 0.60*x + 0.80*y
+        return u, 0.45*forward - sqrt(1-0.45**2)*z, sqrt(1-0.45**2)*forward + 0.45*z
+
+    panels = [[project(pt) for pt in obj] for obj in (source, refined)]
+    values = list(zip(*(panels[0] + panels[1])))
+    mx, my = [(min(v) + max(v))/2 for v in values[:2]]
+    scale = min(350 / max(1e-16, max(values[0]) - min(values[0])),
+                250 / max(1e-16, max(values[1]) - min(values[1])))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="442" viewBox="0 0 960 442">',
+           '<title>Control cage and subdivided surface</title>',
+           '<rect width="960" height="442" fill="#f5f3e9"/>',
+           '<g font-family="DejaVu Sans, sans-serif" fill="#273934">',
+           '<text x="30" y="42" font-size="28" font-weight="bold">Control cage study</text>',
+           f'<text x="930" y="40" text-anchor="end" font-size="15">Level {levels}  ·  {boundary}</text>']
+    for ix, (obj, points, title) in enumerate(zip((cage, mesh), panels, ("Control cage", "Refined surface"))):
+        left = 24 + 466*ix
+        out.extend([f'<rect x="{left}" y="65" width="446" height="326" rx="3" fill="#fbfaf4" stroke="#c6cec4"/>',
+                    f'<text x="{left+16}" y="92" font-weight="bold" font-size="17">{title}</text>',
+                    f'<text x="{left+430}" y="92" text-anchor="end" font-size="13">{len(points)} vertices  ·  {len(obj.faces)} faces</text>'])
+        screen = [(left+223+(u-mx)*scale, 243+(v-my)*scale, d) for u, v, d in points]
+        order = sorted(obj.faces, key=lambda f: sum(points[i][2] for i in f)/len(f))
+        for f in order:
+            xyz = [(source if ix == 0 else refined)[i] for i in f]
+            # Sum oriented area projections (Newell normal) for directional lighting.
+            normal = [sum((p[(k+1)%3]-q[(k+1)%3])*(p[(k+2)%3]+q[(k+2)%3])
+                          for p,q in zip(xyz, xyz[1:]+xyz[:1])) for k in range(3)]
+            norm = sqrt(sum(a*a for a in normal)) or 1
+            light = min(1, abs(sum(a*b for a,b in zip(normal, (0.18,-0.56,0.81))))/norm)
+            base = (190, 163, 115) if ix == 0 else (101, 160, 146)
+            color = "#%02x%02x%02x" % tuple(round(x+(238-x)*0.55*light) for x in base)
+            coords = " ".join(f"{screen[i][0]:.3f},{screen[i][1]:.3f}" for i in f)
+            stroke = "#67583f" if ix == 0 else "#30594f"
+            out.append(f'<polygon points="{coords}" fill="{color}" stroke="{stroke}" stroke-width="{1.5 if ix == 0 else 0.8}" stroke-linejoin="round"/>')
+    shortname = filename if len(filename) < 45 else filename[:41] + "…"
+    out.extend([f'<text x="29" y="421" font-size="14">{escape(shortname)}</text>',
+                '<text x="930" y="421" text-anchor="end" font-size="13">Orthographic projection  ·  shared scale</text>',
+                '</g></svg>'])
+    return "\n".join(out) + "\n"
