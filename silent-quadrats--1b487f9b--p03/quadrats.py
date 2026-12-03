@@ -3,7 +3,6 @@ import argparse
 import csv
 import json
 import math
-import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,7 +21,7 @@ def summarize(histories):
         raise ValueError("没有含有效访问的站点")
     effort = {len(h.replace(".", "")) for h in histories}
     if len(effort) != 1 or 0 in effort:
-        raise ValueError("V1 要求每站有效访问数相同且至少一次；请核查失访（.）和调查设计")
+        raise ValueError("每站有效访问数须相同且至少一次；请核查失访（.）和调查设计")
     return Survey(sum(histories.values()), effort.pop(),
                   sum(n for h,n in histories.items() if "1" in h),
                   sum(n*h.count("1") for h,n in histories.items()))
@@ -95,8 +94,17 @@ def fit(s):
         return dict(status="all_zero_axes", psi=None, p=None, ll=0., ridge="ψ=0 或 p=0")
     if s.k == 1 and s.seen < s.n:
         return dict(status="one_visit_ridge", psi=None, p=None, ll=loglik(s,1,d), ridge=f"ψp={d:.12g}")
+    # At psi=1 the best p is T/(NK). The occupancy constraint is active
+    # iff D/N >= 1 - (1-p)^K there. Integer powers keep an exact equality
+    # distinct from an arbitrarily close interior solution.
+    attempts = s.n*s.k
+    common = math.gcd(attempts, s.hits)
+    denom = attempts // common
+    missed = (attempts - s.hits) // common
     if s.hits == s.k*s.seen:
-        psi, p = d, 1.0
+        psi, p, status = d, 1.0, "boundary"
+    elif (s.n - s.seen) * denom**s.k <= s.n * missed**s.k:
+        psi, p, status = 1.0, s.hits/attempts, "boundary"
     else:
         # Conditional on being detected at least once: E[Y|Y>0] = Kp / q.
         target = s.hits/s.seen
@@ -108,12 +116,8 @@ def fit(s):
             else:
                 high = p
         p = (low+high)/2
-        if ever(p,s.k) < d or s.hits == s.seen:
-            psi,p = 1.,s.hits/(s.n*s.k)
-        else:
-            psi = conditional_psi(s,p)
-    return dict(status=("boundary" if psi == 1 or p == 1 else "interior"),
-                psi=psi,p=p,ll=loglik(s,psi,p),ridge=None)
+        psi, status = conditional_psi(s,p), "interior"
+    return dict(status=status, psi=psi, p=p, ll=loglik(s,psi,p), ridge=None)
 
 
 def fixed_p(s, p):

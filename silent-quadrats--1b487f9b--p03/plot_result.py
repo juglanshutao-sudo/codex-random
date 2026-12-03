@@ -7,7 +7,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.lines import Line2D
 import numpy as np
 
 
@@ -54,7 +53,8 @@ def main():
     ax.legend(frameon=False,ncol=3,loc="lower center",fontsize=9,handlelength=1.5,columnspacing=.6)
     ax.grid(axis="y",alpha=.20)
     ax.spines[["top","right"]].set_visible(False)
-    fig.text(.066,.075,"深色靠近最大值，白线表示比最大值低 1 和 4 个对数单位。金色标出最大值集合。右图每一点均已对占域率取最大值。",fontsize=10,color="#38524b")
+    fig.text(.066,.090,"深色靠近最大值，白线表示比最大值低 1 和 4 个对数单位。金色标出最大值集合。右图每一点均已对占域率取最大值。",fontsize=10,color="#38524b")
+    fig.text(.066,.036,"模型假设：季内占域状态封闭；站点独立；各站各访的探测率相同，给定占域后各访独立，无假阳性。",fontsize=9,color="#38524b")
     fig.savefig(arg.out,dpi=130)
     plt.close(fig)
 

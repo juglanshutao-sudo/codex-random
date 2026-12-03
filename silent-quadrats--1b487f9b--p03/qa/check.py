@@ -53,6 +53,19 @@ near(a["psi"],.4)
 assert a["p"]==1.
 assert fit(summarize({"1":5}))["psi"]==1.
 near(fit(summarize({"0":1,"1":3}))["ll"],math.log(.25)+3*math.log(.75))
+# Exact independence at p=.3 and equal-T neighbors on both sides.
+center = fit(example("exact_boundary"))
+assert center["status"] == "boundary" and center["psi"] == 1.0,center
+near(center["p"],.3)
+inside = fit(summarize({"00":50,"01":20,"10":20,"11":10}))
+assert inside["status"] == "interior" and inside["psi"] < 1
+outside = fit(summarize({"00":48,"01":22,"10":22,"11":8}))
+assert outside["status"] == "boundary" and outside["psi"] == 1
+# A one-station difference in a large artificial census rules out arbitrary tolerances.
+scale = 10**9
+nearby = {"00":49*scale+1,"01":21*scale-1,"10":21*scale-1,"11":9*scale+1}
+assert fit(summarize(nearby))["status"] == "interior"
+print("PASS  评审的精确 ψ=1 等号及相邻内部、外部样本")
 rng=random.Random(672)
 cases=[{"01.":4,"1.0":5,".00":9},{"000":99,"001":1},{"11":4,"10":2},{"0":3},{"111":2,"000":7}]
 for k in (2,3):
