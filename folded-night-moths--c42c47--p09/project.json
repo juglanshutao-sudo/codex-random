@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P09",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "研发完成，独立复验通过",
   "run": "python3 -m http.server 0 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/README.md"
+  "review": "reviews/acceptance.md",
+  "summary": "在纸页上落墨、对折和转印，翻阅六种原创夜蛾，再输出可双面装订的小志。",
+  "verified_code_commit": "b327feec1c15935f992aee2ddd7fd1abb0c87bc5",
+  "reviewers": [
+    "/root/media_review"
+  ],
+  "review_count": 1
 }

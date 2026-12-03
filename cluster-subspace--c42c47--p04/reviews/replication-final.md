@@ -76,3 +76,50 @@ PY
 ```
 
 **复验通过。** 前次已报告的零上界错误修复。两种上界都依赖各自的正分隔和分辨掩码，给定算例覆盖 double 正常数范围与文档声明的测试尺度。归档中的 V2 文件保留历史字段结构。
+
+## V4 共同平移与近重根的独立证书复验 · 通过
+
+冻结提交 `015b7702cc80a990a088e11b5c7aac467adf7a88`。从该提交的 Git 对象另行提取至 `/tmp/c42-v4ind.xxeifds7`，环境同上，所有命令设 `OPENBLAS_NUM_THREADS=1`。 高精度一般矩阵对照使用 mpmath 1.3.0。复跑 `python shift_checks.py --general > shiftv4.json` 和 `cmp shiftv4.json results/v4/shift-checks.json`，27 个块对照与 144 个一般矩阵证据逐字节一致。全部 137 个已分辨平面获得独立证书，135 个跨谱界与 137 个 Ritz 界覆盖 90 位精度参考值。以 `python experiment.py sweep scanv4`、`python scale_checks.py`、`python diagnostics.py` 生成的扫描目录和对应数值 JSON 与 V4 归档一致。
+
+对已存 binary64 矩阵按 2×2 块的半角公式复核，结果如下。
+
+| 正平移 1，设计转角 70° | 高精度真实正弦 | 独立证书 | 发出的跨谱界 | 发出的 Ritz 界 |
+|---|---:|---:|---:|---:|
+| δ=10⁻¹⁴ | .939207660045649729… | .9392076600456499 | .9392094979368827 | 空 |
+| δ=10⁻¹² | .939680269586983941… | .9396802695869841 | .9396802696963086 | 2.7471687529999342 |
+
+再以种子 729401 对两种平移符号、三个二进制单位及五个以基准浮点步长计的谱隙相互组合，每组合生成八个完全三维的扰动。对实际存储的 B 用 110 位 mpmath 单独求解。240 项中 177 项平面通过分辨门限：177 个证书、158 个跨谱界、149 个 Ritz 界的有值项均逐一大于或等于高精度真实正弦，核对不附加浮点容差。几何投影与高精度参考的最大绝对差为 1.3322676295501878e−15。
+
+```sh
+python - <<'PY'
+import numpy as np,mpmath as mp
+from experiment import analyze
+mp.mp.dps=110
+rng=np.random.default_rng(729401)
+keys=('certificate_sin_upper','sin_bound','ritz_sin_bound')
+tall=[0,0,0];resolved=0;largest=0.
+for sign in (-1,1):
+ for units in (-780,11,223):
+  for mult in (16,40,80,192,1024):
+   for j in range(8):
+    offset=np.ldexp(float(sign),units)
+    gap=np.ldexp(float(mult),units-52)
+    ev=[offset,offset+gap,offset+2*gap]
+    g=rng.normal(size=(3,3)); e=gap*.38*(g+g.T)
+    r=analyze({'spectrum':ev,'E':e.tolist()});m=r['metrics']
+    if not m['plane_resolved']: continue
+    resolved+=1
+    # High-precision diagonalization of the stored matrix, subtracting the common offset.
+    B=mp.matrix(r['B']); ident=mp.eye(3)
+    _,v=mp.eigsy((B-mp.mpf(offset)*ident)/mp.mpf(gap))
+    truth=mp.sqrt(v[0,2]**2+v[1,2]**2)
+    largest=max(largest,abs(float(truth)-m['projector_norm']))
+    for i,k in enumerate(keys):
+      if m[k] is not None:
+        assert mp.mpf(m[k])>=truth
+        tall[i]+=1
+print('total',240,'resolved',resolved,'certificate/cross/Ritz',tall,'maxdiff',largest)
+PY
+```
+
+复跑初审 10⁻¹⁸⁰ 与 10⁻²²⁰ 的单位反例，跨谱界现为 .5 与 .5000000000000001；原 500 个一般扰动依然发出 487 个跨谱界。上轮另一组 256×4 个单位试验两类有值界数依然为 976/1,024 和 1,024/1,024，各单位间的相对差实测为零。**V4 已修复共同平移近重根的低估反例，复验通过。** 检验约束实际存储的矩阵，分隔不足会保留空值。

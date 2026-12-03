@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P12",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "研发完成，独立复验通过",
   "run": "python compare.py examples/before.svg examples/after.svg new-comparison",
   "demo": "examples/comparison/index.html",
-  "review": "reviews/product-initial.md"
+  "review": "reviews/acceptance.md",
+  "summary": "检查触图中点符号和线之间的实际毫米距离，在报告和矢量图上定位需要调整的几何对。",
+  "verified_code_commit": "b327feec1c15935f992aee2ddd7fd1abb0c87bc5",
+  "reviewers": [
+    "/root/media_review"
+  ],
+  "review_count": 1
 }
