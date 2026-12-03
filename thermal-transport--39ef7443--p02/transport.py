@@ -77,17 +77,32 @@ def exact(cloud, cost):
     rows = sparse.kron(sparse.eye(n), np.ones((1, m)))
     cols = sparse.kron(np.ones((1, n)), sparse.eye(m))
     cost_scale = cost.max() or 1.
-    ans = linprog((cost/cost_scale).ravel(), A_eq=sparse.vstack([rows, cols]), b_eq=np.r_[a, b],
+    # Make HiGHS absolute feasibility tolerance small in probability units.
+    # Drop the redundant final column equation to avoid a spurious inconsistency.
+    mass_scale = 2.**18
+    rhs = np.r_[a, b[:-1]] * mass_scale
+    constraints = sparse.vstack([rows, cols.tocsr()[:-1]])
+    ans = linprog((cost/cost_scale).ravel(), A_eq=constraints, b_eq=rhs,
                   bounds=(0, None), method='highs',
                   options={'primal_feasibility_tolerance': 1e-10, 'dual_feasibility_tolerance': 1e-10})
     if not ans.success:
         raise RuntimeError(ans.message)
-    plan = ans.x.reshape(n, m)
-    if max(residual(plan, a, b), -plan.min()) > 1e-8:
+    plan = ans.x.reshape(n, m) / mass_scale
+    if max(residual(plan, a, b), -plan.min()) > 1e-12:
         raise RuntimeError('LP failed feasibility audit')
-    if abs(ans.fun - np.r_[a,b] @ ans.eqlin.marginals) > 1e-8:
-        raise RuntimeError('LP failed dual audit')
-    return float((plan*cost).sum())
+    q = rounded(np.maximum(plan, 0.), a, b)
+    upper = float((q * (cost/cost_scale)).sum())
+    lower = dual_lower(cost/cost_scale, a, b, ans.eqlin.marginals[:n])
+    if abs(upper-lower) > 1e-12:
+        raise RuntimeError('LP failed feasible primal/dual audit')
+    return upper*cost_scale
+
+
+def dual_lower(c, a, b, f):
+    # Alternating c-transforms project the potentials into the unregularized dual.
+    g = np.min(c-f[:, None], axis=0)
+    f = np.min(c-g[None, :], axis=1)
+    return max(0., float(a@f+b@g))
 
 
 def residual(p, a, b):
@@ -129,7 +144,7 @@ def stages(method, e):
     return np.geomspace(1., e, 5) if method == 'continuation' and e < 1 else np.array([e])
 
 
-def solve(c, a, b, e, budget, method):
+def solve(c, a, b, e, budget, method, bounds_only=False):
     """Costs and epsilon normalized; budget B permits 2B+2 dense passes per term."""
     if method not in METHODS or not np.isfinite(e) or e <= 0 or budget < 8:
         raise ValueError('invalid solver, epsilon or budget')
@@ -139,7 +154,9 @@ def solve(c, a, b, e, budget, method):
     blocks[-1] += sweeps % len(temps)
     loga, logb = np.log(a), np.log(b)
     f, g = np.zeros_like(a), np.zeros_like(b)
-    passes = zeros = 0
+    passes = 0
+    k = None
+    elapsed = None
     start = perf_counter()
     try:
         with np.errstate(over='raise', divide='raise', invalid='raise', under='ignore'):
@@ -147,14 +164,12 @@ def solve(c, a, b, e, budget, method):
                 passes += 1
                 if method == 'kernel':
                     k = np.exp(-c/t)
-                    zeros = int(np.count_nonzero(k == 0))
-                    v = np.ones_like(b)
+                    v = b.copy()
                     for _ in range(count):
                         passes += 1
                         u = a / (k@v)
                         passes += 1
                         v = b / (k.T@u)
-                    f, g = t*(np.log(u)-loga), t*(np.log(v)-logb)
                 else:
                     k = -c/t
                     for _ in range(count):
@@ -162,18 +177,33 @@ def solve(c, a, b, e, budget, method):
                         g = -t*lse(k + (loga+f/t)[:, None], 0)
                         passes += 2
             passes += 1
-            # Form via potentials so intermediate factors cannot overflow.
-            p = np.exp(loga[:, None]+logb+(f[:, None]+g-c)/e)
-            dual_mass = p.sum()
             if method == 'kernel':
-                # A rounded-to-zero kernel entry remains zero in the direct iterate.
-                # The dual lower bound uses the full exponential, including lost entries.
                 p = (u[:, None]*k)*v
-            elapsed = perf_counter()-start
+            else:
+                p = np.exp(loga[:, None]+logb+(f[:, None]+g-c)/e)
+            elapsed = perf_counter() - start
+            # All subsequent work is diagnostic, including direct-domain dual reconstruction.
+            if bounds_only:
+                if method == 'kernel':
+                    f = e*(np.log(u)-loga)
+                q = rounded(p, a, b)
+                return dict(status='ok', passes=passes, lower=dual_lower(c, a, b, f),
+                            upper=float(np.sum(q*c)), seconds=perf_counter()-start)
+            dual_mass = None
+            if method == 'kernel':
+                f, g = e*(np.log(u)-loga), e*(np.log(v)-logb)
+                dual_mass = np.exp(loga[:, None]+logb+(f[:, None]+g-c)/e).sum()
             metrics = audit(p, f, g, c, a, b, e, dual_mass)
-        return dict(status='ok', passes=passes, zeros=zeros, seconds=elapsed, **metrics)
+        status = 'ok'
     except FloatingPointError:
-        return dict(status='nonfinite', passes=passes, zeros=zeros, seconds=perf_counter()-start)
+        if elapsed is None:
+            elapsed = perf_counter() - start
+            status = 'nonfinite'
+        else:
+            status = 'audit_nonfinite'
+        metrics = {}
+    zeros = int(np.count_nonzero(k == 0)) if method == 'kernel' and k is not None else 0
+    return dict(status=status, passes=passes, zeros=zeros, seconds=elapsed, **metrics)
 
 
 def reference(c, a, b, e):

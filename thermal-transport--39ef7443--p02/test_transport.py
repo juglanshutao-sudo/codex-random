@@ -61,6 +61,21 @@ class TransportTests(unittest.TestCase):
         self.assertEqual((z['status'],z['zeros']),('nonfinite',4))
         self.assertAlmostEqual(solve(c,a,a,.001,8,'log')['feasible_linear'],1.)
 
+    def test_close_masses_lp(self):
+        xy = [[0., 0.], [1., 0.]]
+        for delta in (8e-11, -8e-11):
+            cloud = Clouds(xy,[.5+delta,.5-delta],xy,[.5,.5])
+            expected = abs(cloud.a[0] - .5)
+            self.assertAlmostEqual(exact(cloud, cloud.costs()[0][0]),expected,delta=2e-16)
+
+    def test_common_physical_start(self):
+        z = make_clouds('unequal',2,29)
+        costs, scale = z.costs()
+        cold = [solve(costs[0]/scale,z.a,z.b,.01,32,m) for m in ('kernel','log')]
+        self.assertEqual(cold[0]['zeros'],0)
+        for key in ('raw_linear','feasible_linear','marginal_l1','primal','dual'):
+            self.assertAlmostEqual(cold[0][key],cold[1][key],places=12)
+
     def test_divergence_interval(self):
         from run import rows
         cloud = make_clouds('translation',2,11,8)
