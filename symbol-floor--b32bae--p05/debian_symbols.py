@@ -80,6 +80,7 @@ class Snapshot:
         architecture(arch)
         self.arch = arch
         self.root = filename.resolve().parent
+        self.files = {filename.resolve()}
         self.libs = {}
         self.issues = []
         self.current = None
@@ -100,6 +101,9 @@ class Snapshot:
         if not raw or raw.startswith("#") and not raw.startswith("#include"):
             return
         if "#include" in raw and raw.lstrip().startswith(("(", "#include")):
+            named = re.search(r'#include\s+"([^"]+)"', raw)
+            if named:
+                self.files.add((path.parent / named[1]).resolve())
             match = re.fullmatch(r'#include\s+"([^"]+)"', raw)
             if not match:
                 raise ValueError("unsupported include syntax or tagged include")

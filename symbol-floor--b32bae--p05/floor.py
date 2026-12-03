@@ -6,25 +6,14 @@ import json
 from pathlib import Path
 import re
 import sys
-import tempfile
 
 from debian_symbols import PACKAGE, Snapshot, architecture, compare, diagnostic, version
-from elf_refs import extract
+from elf_refs import extract, package_references
+from exports import publish
 
 
 def load(path):
     return json.loads(path.read_text())
-
-
-def save(path, value):
-    with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False) as f:
-        temp = Path(f.name)
-        try:
-            f.write(value)
-            f.flush()
-            temp.replace(path)
-        finally:
-            temp.unlink(missing_ok=True)
 
 
 def pretty(value):
@@ -124,7 +113,7 @@ def evaluate(snapshot, refs, floors):
             "unresolved": issues, "unresolved_weak": weak}
 
 
-def compare_scenarios(left, right):
+def compare_scenarios(left, right, input_paths=None):
     pair = {"L": left, "R": right}
     report = {"format": "symbol-floor/1", "scenarios": {}, "cells": {}, "actual": {}}
     contexts = {}
@@ -136,9 +125,12 @@ def compare_scenarios(left, right):
         if context is None:
             contexts[env] = context = side
             for s, snap in pair.items():
+                projected = snapshots(snap["source"], sc["architecture"])
+                if input_paths is not None:
+                    input_paths.extend((f"{s} snapshot/include", p) for p in projected.files)
                 for m, manifest in pair.items():
                     key = f"{context}/{s}/{m}"
-                    result = evaluate(snapshots(snap["source"], sc["architecture"]),
+                    result = evaluate(projected,
                                       manifest["refs"], sc["build_floors"])
                     report["cells"][key] = {"context": context, "snapshot": s, "manifest": m, **result}
         report["actual"][side] = f"{context}/{side}/{side}"
@@ -211,6 +203,9 @@ def main():
     ex.add_argument("elf", type=Path)
     ex.add_argument("--label", help="binary identifier (defaults to basename)")
     ex.add_argument("-o", type=Path)
+    ep = cmd.add_parser("extract-package", help="extract all dynamic ELF imports in a package staging tree")
+    ep.add_argument("root", type=Path, help="package directory, e.g. debian/my-package")
+    ep.add_argument("-o", type=Path, help="manifest destination outside the staged package")
     cp = cmd.add_parser("compare", help="replay left and right scenario JSON")
     cp.add_argument("left", type=Path)
     cp.add_argument("right", type=Path)
@@ -223,18 +218,34 @@ def main():
         if args.action == "extract":
             result = pretty(extract(args.elf, args.label or args.elf.name))
             if args.o:
-                save(args.o, result)
+                publish([("-o", args.o, result)], [("elf", args.elf)])
             else:
                 print(result, end="")
+        elif args.action == "extract-package":
+            if args.o and args.o.resolve().is_relative_to(args.root.resolve()):
+                raise ValueError(f"path conflict: -o ({args.o}) is inside package root ({args.root})")
+            refs, objects, inputs = package_references(args.root)
+            result = pretty(refs)
+            if args.o:
+                publish([("-o", args.o, result)], inputs)
+            else:
+                print(result, end="")
+            print(f"{objects} dynamic ELF objects, {len(refs)} imported references", file=sys.stderr)
         elif args.action == "render":
             print(render(load(args.report)), end="")
         else:
-            report = compare_scenarios(scenario(args.left), scenario(args.right))
+            left, right = scenario(args.left), scenario(args.right)
+            inputs = [("left", args.left), ("right", args.right),
+                      ("left manifest", args.left.parent / left["manifest"]),
+                      ("right manifest", args.right.parent / right["manifest"])]
+            report = compare_scenarios(left, right, inputs)
             output = render(report)
+            outputs = []
             if args.json:
-                save(args.json, pretty(report))
+                outputs.append(("--json", args.json, pretty(report)))
             if args.text:
-                save(args.text, output)
+                outputs.append(("--text", args.text, output))
+            publish(outputs, inputs)
             print(output, end="")
             if any(report["cells"][k]["status"] == "partial" for k in report["actual"].values()):
                 return 2

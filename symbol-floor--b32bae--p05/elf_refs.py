@@ -1,5 +1,8 @@
 """Extract version-index-qualified provider evidence from GNU readelf output."""
+from pathlib import Path
+import os
 import re
+import stat
 from debian_symbols import execute
 
 
@@ -40,13 +43,47 @@ def parse(binary, symbols, needs):
     return refs
 
 
-def extract(path, label):
-    outputs = []
-    for option in ("--dyn-syms", "--version-info"):
-        result = execute(["readelf", option, "--wide", "--", str(path)])
-        if result.returncode:
-            raise ValueError(result.stderr.strip())
-        outputs.append(result.stdout)
-    if "'.dynsym'" not in outputs[0]:
-        raise ValueError("no ELF dynamic symbol table found")
-    return parse(label, *outputs)
+def read_table(path, option):
+    result = execute(["readelf", option, "--wide", "--", str(path)])
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or f"readelf failed for {path}")
+    return result.stdout
+
+
+def extract(path, label, skip_static=False):
+    symbols = read_table(path, "--dyn-syms")
+    if "'.dynsym'" not in symbols:
+        if skip_static:
+            return None
+        raise ValueError(f"{label}: no ELF dynamic symbol table found")
+    return parse(label, symbols, read_table(path, "--version-info"))
+
+
+def package_references(root):
+    """Walk an installed package tree in deterministic order; keep installation paths."""
+    if not root.is_dir():
+        raise ValueError(f"package root must be an existing directory: {root}")
+
+    def walk_error(error):
+        raise error
+
+    inputs, refs = [], []
+    objects = 0
+    for folder, dirs, files in os.walk(root, onerror=walk_error, followlinks=False):
+        dirs.sort()
+        for name in sorted(files):
+            path = Path(folder) / name
+            if not stat.S_ISREG(path.lstat().st_mode):
+                continue
+            inputs.append(("package input", path))
+            with path.open("rb") as f:
+                if f.read(4) != b"\x7fELF":
+                    continue
+            label = path.relative_to(root).as_posix()
+            imports = extract(path, label, skip_static=True)
+            if imports is not None:
+                refs.extend(imports)
+                objects += 1
+    if not objects:
+        raise ValueError(f"no ELF dynamic symbol tables in package tree {root}")
+    return refs, objects, inputs

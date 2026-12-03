@@ -117,7 +117,7 @@ class Tests(unittest.TestCase):
         self.assertIn("cycle", snap.issues[0]["detail"])
 
     def test_reopen_and_invalid_inputs(self):
-        base = ["python3", str(ROOT/"floor.py")]
+        base = ["python3", "-B", str(ROOT/"floor.py")]
         path = self.path.with_suffix(".json")
         cp = run([*base, "compare", str(F/"arm64-missing.json"), str(F/"amd64.json"),
                   "--json", str(path)], text=True, capture_output=True)
