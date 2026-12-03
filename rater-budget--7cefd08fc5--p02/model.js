@@ -156,7 +156,11 @@
     const places=fraction.length-exponent;
     if (!digits || places<digits.length) throw Error("Choose a target strictly between 0 and 1.");
     const canonical="0."+digits.padStart(places,"0").replace(/0+$/,"");
-    return {text:canonical,approx:Number(canonical),a:BigInt(digits),b:10n**BigInt(places)};
+    // The input text has already passed both length and exponent validation.
+    // If expansion is too long, retaining that text guarantees a parseable export,
+    // including exponents that would exceed 400 after scientific normalization.
+    const exportText=canonical.length<=256 ? canonical : text;
+    return {text:exportText,approx:Number(text),a:BigInt(digits),b:10n**BigInt(places)};
   }
 
   function crossings(parts, limit, target) {

@@ -45,5 +45,5 @@ console.log("Partial row-split and omitted-column failures isolated; unaffected 
 for(const text of ["1","1.000000000000000001","0e-8","1e-401","0."+"1".repeat(255)])
   assert.throws(()=>study(sample,4,text));
 for(const text of [".99999999999999999999","1e-400","0.8","8e-1"])
-  assert.ok(study(sample,4,text).targetDecimal.startsWith("0."));
+  assert.equal(study(sample,4,study(sample,4,text).targetDecimal).targetDecimal,study(sample,4,text).targetDecimal);
 console.log("Exact decimal domain, length and exponent bounds passed.");

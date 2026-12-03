@@ -87,6 +87,26 @@ with sync_playwright() as p:
                 assert baseline['target']==target and baseline['Phi_min_panel']==expected
         page.locator('#abs').evaluate("el=>el.scrollIntoView({block:'center'})")
         page.screenshot(path=str(out/(name+'-target.png')))
+        for target in ('1e-255','1e-400','0.1e-399','.'+'0'*249+'1e-400'):
+            page.locator('#target').fill(target)
+            page.locator('#form button').click()
+            assert page.locator('#abs').inner_text()=='1'
+            with page.expect_download() as dl:
+                page.locator('#download').click()
+            dl.value.save_as(out/(name+'-roundtrip.csv'))
+            with (out/(name+'-roundtrip.csv')).open() as stream:
+                replay=next(DictReader(stream))['target']
+            assert replay==target and len(replay)<=256
+            page.locator('#target').fill(replay)
+            page.locator('#form button').click()
+            assert page.locator('#abs').inner_text()=='1'
+            assert page.locator('#sensitivityRows tr').first.inner_text().split()[-1]=='1'
+            assert replay in page.locator('#meta').inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth') <= width
+        page.locator('#target').fill('1e-400')
+        page.locator('#form button').click()
+        page.locator('#abs').evaluate("el=>el.scrollIntoView({block:'center'})")
+        page.screenshot(path=str(out/(name+'-roundtrip.png')))
         assert not errors, errors
         print(name, width, height, 'target=.9 => 4 and 23; negative, missing, recovery pass')
         page.close()
