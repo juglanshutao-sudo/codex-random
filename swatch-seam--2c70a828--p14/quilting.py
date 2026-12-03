@@ -123,13 +123,14 @@ def select(src, canvas, x,y, cfg,rng):
     return sx,sy
 
 
-def render(src,cfg,placements=None, straight=False):
+def render(src,cfg,placements=None, straight=False, guide=None, strength=0):
     cfg.check(src)
     xs,ys=cfg.grid()
     b,o=cfg.block,cfg.overlap
     shape = (ys[-1]+b,xs[-1]+b)
     pixels=np.zeros((*shape,3),np.uint8)
     owner=np.full(shape,-1,np.int32)
+    assigned_guide = np.zeros(shape, np.uint8) if guide is not None else None
     rng=random.Random(cfg.seed)
     records=[]
     metrics = dict(cut_ssd=0, straight_ssd_on_same_overlap=0, cut_samples=0,
@@ -148,15 +149,24 @@ def render(src,cfg,placements=None, straight=False):
                     raise ValueError(f"invalid placement {i}")
             patch=src[sy:sy+b,sx:sx+b]
             energy=squared(canvas,patch)
-            keep,cost,n=cut(energy,o,x>0,y>0,straight)
+            objective = energy
+            if guide is not None:
+                old_guide = assigned_guide[y:y+b, x:x+b]
+                incoming_guide = guide[sy:sy+b, sx:sx+b]
+                # A full white pixel costs strength times the worst possible RGB SSD.
+                penalty = np.maximum(old_guide, incoming_guide).astype(np.int64)
+                objective = energy + penalty * (3*255*strength)
+            keep,cost,n=cut(objective,o,x>0,y>0,straight)
             if straight:
                 base,m=cost,n
             else:
-                _,base,m=cut(energy,o,x>0,y>0,True)
+                _,base,m=cut(objective,o,x>0,y>0,True)
             metrics['cut_ssd']+=cost
             metrics['cut_samples']+=n
             metrics['straight_ssd_on_same_overlap']+=base
             metrics['straight_samples_on_same_overlap']+=m
+            if guide is not None:
+                old_guide[keep] = incoming_guide[keep]
             canvas[keep]=patch[keep]
             owner[y:y+b,x:x+b][keep]=i
             records.append([x,y,sx,sy])

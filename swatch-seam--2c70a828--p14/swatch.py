@@ -12,7 +12,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 from quilting import Settings, coordinates, edges, render
-from plates import outline, proof, witness
+from plates import outline, proof, witness, protection_proof
 
 FORMAT='swatch-seam/1'
 
@@ -34,23 +34,47 @@ def digest(data):
     return hashlib.sha256((str(data.shape)+'|').encode()+data.tobytes()).hexdigest()
 
 
-def compute(src,cfg,picks=None):
-    art,owner,picks,metrics=render(src,cfg,picks)
+def guide_edges(owner, mapped):
+    """Undirected cross-block edges that touch a painted output pixel."""
+    total = touched = 0
+    for axis in (0,1):
+        ids=owner.swapaxes(0,axis)
+        vals=mapped.swapaxes(0,axis)
+        cross=ids[1:]!=ids[:-1]
+        touched+=int((cross & ((vals[1:]>0)|(vals[:-1]>0))).sum())
+        total+=int(cross.sum())
+    return {'all_edges':total,'touching_painted':touched}
+
+
+def read_mask(path, src):
+    with Image.open(path) as mask:
+        if mask.mode not in ('L','1') or mask.size!=(src.shape[1],src.shape[0]):
+            raise ValueError('use a grayscale mask matching the source dimensions')
+        return np.array(mask.convert('L'))
+
+
+def compute(src,cfg,picks=None, guide=None, strength=0):
+    art,owner,picks,metrics=render(src,cfg,picks,guide=guide,strength=strength)
     sx,sy=coordinates(owner,picks)
     if owner.min()<0 or not np.array_equal(art,src[sy,sx]):
         raise ValueError("internal provenance mismatch")
     flat,flatowner,_,_=render(src,cfg,picks,True)
     mask,dynamic=edges(art,owner)
     _,straight=edges(flat,flatowner)
+    if guide is not None:
+        metrics['cut_objective']=metrics.pop('cut_ssd')
+        metrics['straight_objective_on_same_overlap']=metrics.pop('straight_ssd_on_same_overlap')
     stats={'same_old_canvas_paths':metrics,'dynamic':dynamic,'straight':straight}
     return art,owner,picks,sx,sy,flat,outline(art,mask),stats
 
 
-def export(target,name,src,cfg,picks=None,expected=None):
+def export(target,name,src,cfg,picks=None,expected=None,guide=None,strength=0):
     if target.exists():
         raise ValueError(f"destination already exists: {target}; choose a fresh directory")
     cfg.check(src)
-    art,owner,picks,sx,sy,flat,marked,stats=compute(src,cfg,picks)
+    if guide is not None and (type(strength) is not int or not 1 <= strength <= 16):
+        raise ValueError("mask strength must be an integer from 1 to 16")
+    art,owner,picks,sx,sy,flat,marked,stats=compute(src,cfg,picks,guide,strength)
     hashes={key:digest(data) for key,data in [('source',src),('texture',art),('straight',flat),
             ('provenance',np.stack((owner,sx,sy)).astype('<i4'))]}
     if expected is not None and expected!=hashes:
@@ -64,6 +88,16 @@ def export(target,name,src,cfg,picks=None,expected=None):
         doc={'format':FORMAT,'title':name,'parameters':asdict(cfg),
              'placement_fields':['output_x','output_y','source_x','source_y'],
              'placements':picks,'hashes':hashes,'metrics':stats}
+        if guide is not None:
+            Image.fromarray(guide).save(tmp/'mask.png')
+            doc['guide']={'strength':strength,'sha256':digest(guide)}
+            # Isolate the mask effect: replay precisely these placements without its penalty.
+            baseline, prior_owner, _, _ = render(src,cfg,picks)
+            prior_x,prior_y=coordinates(prior_owner,picks)
+            stats['protection']={
+                'unguided':guide_edges(prior_owner,guide[prior_y,prior_x]),
+                'guided':guide_edges(owner,guide[sy,sx])}
+            protection_proof(name,src,guide,art,baseline,marked,stats['protection']).save(tmp/'protection.png')
         (tmp/'edition.json').write_text(json.dumps(doc,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         proof(name,src,art,marked,flat,cfg,len(picks),stats).save(tmp/'proof.png')
         tmp.rename(target)
@@ -127,6 +161,11 @@ def main(argv=None):
     new.add_argument('sample',type=Path)
     edit=sub.add_parser('vary',help='change controls in a copy of a saved edition')
     replay=sub.add_parser('replay',help='rebuild and check the saved placement list')
+    protect=sub.add_parser('protect',help='re-cut the exact same placements using a grayscale source mask')
+    protect.add_argument('edition',type=Path)
+    protect.add_argument('mask',type=Path)
+    protect.add_argument('out',type=Path)
+    protect.add_argument('--strength',type=int,default=2)
     probe=sub.add_parser('trace',help='locate one output pixel and its source block')
     for parser in (edit,replay,probe):
         parser.add_argument('edition',type=Path)
@@ -143,6 +182,7 @@ def main(argv=None):
     try:
         if a.cmd=='trace':
             return trace(a)
+        guide,strength=None,0
         if a.cmd=='make':
             cfg=Settings()
             src=rgb(a.sample)
@@ -150,13 +190,21 @@ def main(argv=None):
         else:
             doc,src,cfg=read_edition(a.edition)
             name=doc['title']
+            if a.cmd=='protect':
+                return export(a.out,name,src,cfg,doc['placements'],
+                              guide=read_mask(a.mask,src),strength=a.strength)
+            if 'guide' in doc:
+                guide=read_mask(a.edition/'mask.png',src)
+                strength=doc['guide']['strength']
+                if digest(guide)!=doc['guide']['sha256']:
+                    raise ValueError('guide pixels differ from the recorded mask')
             if a.cmd=='replay':
-                return export(a.out,name,src,cfg,doc['placements'],doc['hashes'])
+                return export(a.out,name,src,cfg,doc['placements'],doc['hashes'],guide,strength)
             name=a.title or name
         for field in asdict(cfg):
             if hasattr(a,field):
                 setattr(cfg,field,getattr(a,field))
-        export(a.out,name,src,cfg)
+        export(a.out,name,src,cfg,guide=guide,strength=strength)
     except (OSError,ValueError,TypeError,KeyError,IndexError) as exc:
         ap.exit(2,f'swatch: {exc}\n')
 

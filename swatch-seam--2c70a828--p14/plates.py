@@ -67,8 +67,8 @@ def proof(name,src,rgb,marked,straight,cfg,n,stats):
                for y in set(range(0,h-side+1,side))|{h-side}
                for x in set(range(0,w-side+1,side))|{w-side}]
     _,x,y=max(positions)
-    panel(sheet,rgb[y:y+side,x:x+side],(42,648,176,176))
-    panel(sheet,straight[y:y+side,x:x+side],(244,648,176,176))
+    match_ticks(sheet,[rgb[y:y+side,x:x+side],straight[y:y+side,x:x+side]],
+               [(42,648,176,176),(244,648,176,176)])
     label(d,(42,836),'Dynamic seam',19)
     label(d,(244,836),'Straight seam',19)
     label(d,(464,652),'Cut comparison',31)
@@ -105,3 +105,53 @@ def witness(src,img,x,y,sx,sy,record,i):
         label(d,(box[0],462),f'{title}  ({a}, {c})',25)
     label(d,(32,514),f'RGB {tuple(int(v) for v in img[y,x])}   /   orange outlines show the placed and sampled block.',18,SUB)
     return sheet
+
+
+def protection_proof(name,src,mask,art,base,marked,stats):
+    """A print folio with the registered mask and a paired unpainted detail."""
+    sheet=Image.new('RGB',(1140,930),PAPER)
+    d=ImageDraw.Draw(sheet)
+    label(d,(42,32),'SWATCH SEAM   /   STENCIL EDITION',18,SUB)
+    label(d,(42,65),'Motif protection',43)
+    d.line((42,132,1098,132),fill=INK,width=2)
+    panel(sheet,art,(42,152,692,410))
+    panel(sheet,src,(780,152,145,145))
+    panel(sheet,mask,(942,152,145,145))
+    label(d,(780,313),'Source',19)
+    label(d,(942,313),'Stencil',19)
+    panel(sheet,marked,(780,360,307,198))
+    label(d,(42,577),'Protected edition',24)
+    label(d,(780,577),'Visible block edges',19)
+    d.line((42,632,1098,632),fill=INK)
+    h,w=art.shape[:2]
+    side=min(64,h,w)
+    diff=np.abs(art.astype(np.int16)-base).sum(axis=2)
+    points=[(int(diff[y:y+side,x:x+side].sum()),x,y)
+            for y in set(range(0,h-side+1,side))|{h-side}
+            for x in set(range(0,w-side+1,side))|{w-side}]
+    _,x,y=max(points)
+    crops=[im[y:y+side,x:x+side] for im in (base,art)]
+    boxes=[(42,670,180,180),(256,670,180,180)]
+    match_ticks(sheet,crops,boxes)
+    label(d,(42,867),'Unguided',19)
+    label(d,(256,867),'Protected',19)
+    label(d,(480,676),'Edges touching a painted motif',28)
+    for row,key in enumerate(('unguided','guided')):
+        metric=stats[key]
+        label(d,(480,734+row*40),f"{key.capitalize()}   {metric['touching_painted']} / {metric['all_edges']}",23)
+    label(d,(480,848),f'Same blocks and crop at ({x}, {y}).',19,SUB)
+    return sheet
+
+
+def match_ticks(sheet,crops,boxes):
+    """Tick the same point of maximum RGB disagreement outside both windows."""
+    diff=np.abs(crops[0].astype(np.int16)-crops[1]).sum(axis=2)
+    y,x=np.unravel_index(int(diff.argmax()),diff.shape)
+    d=ImageDraw.Draw(sheet)
+    for crop,box in zip(crops,boxes):
+        px,py,kx,ky=panel(sheet,crop,box)
+        if diff[y,x]:
+            cx=px+int((x+.5)*kx)
+            cy=py+int((y+.5)*ky)
+            d.line((cx,py-8,cx,py-2),fill=ORANGE,width=3)
+            d.line((px-8,cy,px-2,cy),fill=ORANGE,width=3)
