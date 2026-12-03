@@ -81,6 +81,7 @@ python3 column.py integrate data/malformed-depression.txt --station ZZM00000001 
 
 ## 资料及来源
 
+- Imke Durre, Xungang Yin, Russell S. Vose, Scott Applequist, Jeff Arnfield, Bryant Korzeniewski, and Bruce Hundermark (2016). *Integrated Global Radiosonde Archive (IGRA), Version 2*. NOAA National Centers for Environmental Information. 本项目使用 AQM00091765 站 2026 年度档的 668 次探空，随附 2026-01-01 00 UTC（第 1–303 行）及 2026-05-05 00 UTC（第 70586–70891 行）两次摘录。原始数据首次获取于 2026-12-02 UTC，引用元数据回查于 2026-12-03 UTC。[DOI 10.7289/V5X63K0Q](https://doi.org/10.7289/V5X63K0Q) · [NOAA 引用记录](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00975/html)
 - 观测样本逐字节摘自 NOAA/NCEI IGRA v2.2 公开气象资料，档内 `AQM00091765-data.txt` 第 1–303 行，摘录 SHA-256 为 `e18acb3fd1e7088b9b4f682304d2181a2513b7ae9c9903ff047c6e0d97ee4c9f`。原 ZIP 的 SHA-256 为 `49a9824c37739bc43323ca5b9fdfef5ff6ccd27aca1bce82e5cd489852d014f9`，该年度档会更新。发布机构提供公开获取，观测来源代码为 ncdc-nws 和 ncdc-gts。[NOAA 原档](https://www.ncei.noaa.gov/pub/data/igra/data/data-y2d/AQM00091765-data-beg2026.txt.zip) · [资料集 DOI](https://doi.org/10.7289/V5X63K0Q)
 - 列定义和哨兵值据 NCEI 原始格式，派生产品场景据 NCEI 产品补充说明。[格式规范](https://www.ncei.noaa.gov/pub/data/igra/data/igra2-data-format.txt) · [产品说明](https://www.ncei.noaa.gov/pub/data/igra/igra2-product-description-supplement.pdf)
 - MetPy 是 UCAR/Unidata 的 BSD-3-Clause 软件。合成例复用公开例题的数值，固定列编码和反例为本项目构造。CLI、测试和参考脚本为本项目原创实现，无外部源码打包。[MetPy 例题](https://unidata.github.io/MetPy/latest/api/generated/metpy.calc.precipitable_water.html) · [MetPy 许可](https://github.com/Unidata/MetPy/blob/main/LICENSE)
