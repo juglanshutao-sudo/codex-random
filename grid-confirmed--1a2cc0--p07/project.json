@@ -1,0 +1,12 @@
+{
+  "title": "电台通联方格成绩单",
+  "project_id": "20261202-1a2cc08d37-P07",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "C",
+  "core_mechanism": "按长度解析 ADI，验证边界或四角格，按本台地点、波段、四位格聚合。用原始记录号与输入指纹追踪首联、LoTW 报告和逐格核对的纸卡。",
+  "version": "V1",
+  "status": "V1 已冻结，待独立评审",
+  "run": "python -B run.py list examples/field-day.adi",
+  "demo": "evidence/demo/grids.csv",
+  "review": "../_lab/batches/20261202-1a2cc08d37/reviews/P07/"
+}
