@@ -86,7 +86,7 @@ function render() {
       (!p.roles.length || M.status(p) === "confirmed" ? " disabled" : "") + '>记录回签</button><button class="secondary" id="slip">下载复核单</button><button class="quiet" id="remove">移出名单</button></div>' +
     '<details class="history"><summary>回签历史（' + p.history.length + '）</summary>' + (p.history.length ?
       '<ol>' + p.history.map(e => '<li><b>' + escapeHTML(e.source) + '</b> · ' + escapeHTML(e.at.replace("T"," ").slice(0,16)) +
-        ' UTC<br>' + M.terms(e.roles).join("、") + '</li>').join("") + "</ol>" : "<p>尚未记录回签。</p>") + "</details>";
+        ' UTC · ' + escapeHTML(M.roleVersion(p,e.roles)) + (e.replyVersion ? '（回复编号已核对）' : '') + '<br>' + M.terms(e.roles).join("、") + '</li>').join("") + "</ol>" : "<p>尚未记录回签。</p>") + "</details>";
 }
 function download(name, body, type) {
   const url = URL.createObjectURL(new Blob([body], {type}));
@@ -140,8 +140,9 @@ $("#editor").addEventListener("click",event => {
   if (action === "sign") {
     const p = person();
     form("记录回签", '<p>' + escapeHTML(M.label(p)) + ' 已核对以下角色。请填写收到回复的渠道或记录编号。</p><pre>' +
-      M.terms(p.roles).join("\n") + '</pre>' + field("回签依据","source",160,"例如：12 月 2 日邮件回复"),"保存回签",
-      data => changePerson(current => M.sign(current, data.get("source").trim())));
+      escapeHTML(M.roleVersion(p)) + "\n" + M.terms(p.roles).join("\n") + '</pre>' + field("回签依据","source",160,"例如：12 月 2 日邮件回复") +
+      '<label class="field">回复中的角色版本（选填）<input name="replyVersion" maxlength="36" placeholder="按收到的回复填写"></label>', "保存回签",
+      data => changePerson(current => M.sign(current, data.get("source").trim(), undefined, data.get("replyVersion").trim())));
   }
   if (action === "remove" && confirm("移出 " + M.label(person()) + " 及其本地回签历史？请先备份需要保留的记录。")) {
     try {
@@ -178,24 +179,64 @@ $("#file").onchange = async event => {
   event.target.value = "";
 };
 $("#backup").onclick = () => download("role-proof-workbook.json", JSON.stringify(book,null,2), "application/json");
-$("#export").onclick = () => {
-  const remaining = book.people.filter(p => M.status(p) !== "confirmed");
-  openDialog("贡献声明", '<fieldset><legend>排列方式</legend><label><input type="radio" name="order" value="person" checked> 按作者</label>' +
-    '<label><input type="radio" name="order" value="role"> 按角色</label></fieldset><p id="export-state"></p><pre id="preview"></pre>' +
-    '<div class="panel-actions"><button id="draft">下载草稿</button><button class="primary" id="final">下载投稿文本</button></div>');
-  $("#export-state").textContent = !book.people.length ? "请先添加作者。" : remaining.length ?
-      "仍有 " + remaining.length + " 人待确认。草稿会列出待核对的作者。" : "全部作者已确认当前贡献分配。";
-  const ready = book.people.length > 0 && !remaining.length;
-  $("#final").disabled = !ready;
+// Read the shared version when opening, refreshing or actually exporting.
+function syncForStatement() {
+  if (!localOk) throw new Error("本地版本无法核对。请备份当前页，在可保存的工作簿中重新打开。");
+  const current = localStorage.getItem(KEY);
+  if (current === raw) return false;
+  const next = current === null ? {schema:1,title:"未打开稿件",people:[]} : M.validate(JSON.parse(current));
+  book = next;
+  raw = current;
+  if (!person()) selected = book.people[0]?.id;
+  render();
+  return true;
+}
+function refreshStatement() {
+  const state = {changed:false, ready:false, readable:false};
+  try {
+    state.changed = syncForStatement();
+    state.readable = true;
+  } catch (e) {
+    $("#export-state").textContent = e.message;
+    $("#preview").textContent = "请先恢复可核对的本地版本。";
+    $("#draft").disabled = true;
+    $("#final").disabled = true;
+    $("#evidence").disabled = true;
+    return state;
+  }
+  const count = book.people.filter(p => M.status(p) !== "confirmed").length;
+  state.ready = book.people.length > 0 && count === 0;
+  $("#export-state").textContent = !book.people.length ? "请先添加作者。" : count ?
+    "仍有 " + count + " 人待确认。草稿会列出待核对的作者。" : "全部作者已确认当前贡献分配。";
+  $("#final").disabled = !state.ready;
+  $("#evidence").disabled = !state.ready;
   $("#draft").disabled = !book.people.length;
-  const order = () => $("#dialog input:checked").value;
-  const preview = () => { $("#preview").textContent = M.statement(book,order(),ready); };
-  $("#dialog fieldset").onchange = preview;
-  preview();
-  for (const id of ["draft","final"]) $("#" + id).onclick = () =>
-    download("contributions-" + id + ".txt", M.statement(book,order(),id === "final"), "text/plain;charset=utf-8");
+  $("#preview").textContent = M.statement(book, $("#dialog input:checked").value, state.ready);
+  if (state.changed) $("#dialog-error").textContent = "工作簿已更新。请核对当前预览。";
+  return state;
+}
+$("#export").onclick = () => {
+  openDialog("贡献声明", '<fieldset><legend>排列方式</legend><label><input type="radio" name="order" value="person" checked> 按作者</label>' +
+    '<label><input type="radio" name="order" value="role"> 按角色</label></fieldset><p id="export-state" aria-live="polite"></p><pre id="preview"></pre>' +
+    '<div class="panel-actions"><button id="draft">下载草稿</button><button class="primary" id="final">下载投稿文本</button><button id="evidence">下载回签明细</button></div>');
+  $("#dialog fieldset").onchange = refreshStatement;
+  refreshStatement();
+  for (const id of ["draft","final","evidence"]) $("#" + id).onclick = () => {
+    const state = refreshStatement();
+    if (!state.readable || state.changed || !book.people.length || (id !== "draft" && !state.ready)) return;
+    const order = $("#dialog input:checked").value;
+    if (id === "evidence") {
+      const audit = M.statementEvidence(book, order);
+      download("contributions-evidence.json", JSON.stringify(audit,null,2), "application/json");
+      return;
+    }
+    const content = M.statement(book, order, id === "final");
+    download("contributions-" + id + ".txt", content, "text/plain;charset=utf-8");
+  };
 };
 window.addEventListener("storage", event => {
-  if (event.key === KEY || event.key === null) say("另一页已更改本地工作簿。请刷新后继续。");
+  if (event.key !== KEY && event.key !== null) return;
+  if (dialog.open && $("#export-state")) refreshStatement();
+  else say("另一页已更改本地工作簿。请刷新后继续编辑。");
 });
 render();

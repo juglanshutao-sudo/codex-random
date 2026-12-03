@@ -1,14 +1,20 @@
 {
-  "batch_id":"20261202-b9067e688427",
-  "slot":"P05",
-  "project_id":"role-proof--b9067e--p05",
-  "category":"C",
-  "title":"作者贡献回签簿",
-  "core_mechanism":"稳定作者短标识与 CRediT 角色的多对多分配。逐人比较最近回签快照，按人或按角色输出贡献声明。",
-  "keywords":["CRediT","contributorship","sign-off","offline","作者贡献"],
-  "version":"V1",
-  "status":"awaiting_independent_review",
-  "run":"python -m http.server 8000 --bind 127.0.0.1",
-  "demo":"demo/desktop.png",
-  "review":"LOG.md"
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P05",
+  "project_id": "20261202-b9067e688427-P05",
+  "category": "C",
+  "title": "作者贡献回签簿",
+  "core_mechanism": "稳定作者短标识与 CRediT 角色的多对多分配。逐人比较最近回签快照，按人或按角色输出贡献声明。",
+  "keywords": [
+    "CRediT",
+    "contributorship",
+    "sign-off",
+    "offline",
+    "作者贡献"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_review",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "demo/desktop.png",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P05/README.md"
 }

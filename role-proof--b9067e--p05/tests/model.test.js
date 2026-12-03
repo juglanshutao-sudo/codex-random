@@ -33,3 +33,28 @@ test("empty and malformed workbooks cannot acquire submission status",()=>{
   assert.throws(()=>model.validate({...book,people:[{...p,roles:["unknown"]}]}),/角色/);
   assert.throws(()=>model.validate({...book,people:[{...p,history:[{roles:[],at:"tomorrow",source:""}]}]}));
 });
+test("review replies bind to a contributor and exact role set, including after a restore",()=>{
+  assert.equal(typeof model.roleVersion,"function","role slips need a stable reply reference");
+  const p = {id:"LC-A",name:"林澈",roles:["investigation"],history:[]};
+  const book = {schema:1,title:"潮间带",people:[p]};
+  assert.equal(model.roleVersion(p),"LC-A/CR1-0010");
+  assert.match(model.slip(book,p),/LC-A\/CR1-0010/);
+  assert.match(model.slip(book,p),/回复/);
+  p.roles.push("writing-review-editing");
+  assert.equal(model.roleVersion(p),"LC-A/CR1-2010");
+  assert.throws(()=>model.sign(p,"旧邮件","2026-12-03T09:00:00.000Z","LC-A/CR1-0010"),/不符/);
+  assert.equal(p.history.length,0);
+  model.sign(p,"邮件 #42","2026-12-03T09:01:00.000Z","LC-A/CR1-2010");
+  const audit = model.statementEvidence(book,"role");
+  assert.match(audit.statement,/Investigation: 林澈 \[LC-A\]/);
+  assert.equal(audit.contributors[0].version,"LC-A/CR1-2010");
+  assert.equal(audit.contributors[0].source,"邮件 #42");
+  assert.equal(audit.contributors[0].at,"2026-12-03T09:01:00.000Z");
+  const oldHistory = JSON.stringify(p.history);
+  p.roles.splice(0,1);
+  assert.throws(()=>model.statementEvidence(book,"person"),/确认/);
+  assert.deepEqual(audit.contributors[0].roles,["investigation","writing-review-editing"]);
+  assert.equal(JSON.stringify(p.history),oldHistory);
+  const restored = model.validate(JSON.parse(JSON.stringify(book)));
+  assert.equal(model.roleVersion(restored.people[0],restored.people[0].history[0].roles),"LC-A/CR1-2010");
+});

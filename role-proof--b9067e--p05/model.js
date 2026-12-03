@@ -47,7 +47,11 @@ const RoleProof = (() => {
       used.add(p.id.toUpperCase());
       checkRoles(p.roles);
       if (!Array.isArray(p.history)) invalid("回签记录格式错误");
-      p.history.forEach(checkEvent);
+      for (const event of p.history) {
+        checkEvent(event);
+        if (event.replyVersion !== undefined && event.replyVersion !== roleVersion(p, event.roles))
+          invalid("回签事件的回复版本与快照不符");
+      }
     }
     return book;
   }
@@ -64,9 +68,19 @@ const RoleProof = (() => {
     const delta = diff(person);
     return delta.added.length || delta.removed.length ? "stale" : "confirmed";
   }
-  function sign(person, source, at = new Date().toISOString()) {
+  // CR1 bit positions are permanently bound to the 14 terms in declaration order.
+  // This is a readable set identifier, scoped to the named manuscript and contributor.
+  function roleVersion(person, assigned = person.roles) {
+    const mask = ids.reduce((bits, id, index) => assigned.includes(id) ? bits | (1 << index) : bits, 0);
+    return person.id + "/CR1-" + mask.toString(16).toUpperCase().padStart(4, "0");
+  }
+  function sign(person, source, at = new Date().toISOString(), replyVersion = "") {
     if (!person.roles.length) invalid("请先分配角色");
     const event = {at, source, roles:ids.filter(id => person.roles.includes(id))};
+    if (replyVersion) {
+      if (replyVersion !== roleVersion(person)) invalid("回复版本与当前角色不符，请核对稿件、作者及角色后重新取得回复。");
+      event.replyVersion = replyVersion;
+    }
     checkEvent(event);
     person.history.push(event);
   }
@@ -89,9 +103,23 @@ const RoleProof = (() => {
     }
     return lines.join("\n");
   }
+  function statementEvidence(book, order) {
+    const statementText = statement(book, order, true);
+    return {
+      format:"role-proof/statement-evidence/1",
+      title:book.title,
+      order,
+      statement:statementText,
+      contributors:book.people.map(p => {
+        const last = p.history.at(-1);
+        return {id:p.id, name:p.name, version:roleVersion(p,last.roles), roles:[...last.roles],
+          at:last.at, source:last.source, replyVersion:last.replyVersion || null};
+      })
+    };
+  }
   function slip(book, person) {
     const changes = diff(person);
-    const lines = [book.title, "贡献者复核单", label(person), "当前状态 · " + labels[status(person)], "",
+    const lines = [book.title, "贡献者复核单", label(person), "角色版本 · " + roleVersion(person), "当前状态 · " + labels[status(person)], "",
       "本次核对的角色", ...(terms(person.roles).length ? terms(person.roles) : ["（尚未分配）"])];
     if (person.history.length) {
       const last = person.history.at(-1);
@@ -99,8 +127,10 @@ const RoleProof = (() => {
         "上次角色 · " + terms(last.roles).join(", "), "新增 · " + (terms(changes.added).join(", ") || "无"),
         "移除 · " + (terms(changes.removed).join(", ") || "无"));
     }
+    lines.push("", "请回复通讯作者，注明稿件标题和角色版本 " + roleVersion(person) + "。",
+      "若同意，请写“同意上述角色”；如需修改，请列明要新增或移除的角色。");
     return lines.join("\n");
   }
-  return {roles,labels,validate,diff,status,sign,statement,slip,terms,label};
+  return {roleVersion,statementEvidence,roles,labels,validate,diff,status,sign,statement,slip,terms,label};
 })();
 if (typeof module !== "undefined") module.exports = RoleProof;
