@@ -4,9 +4,16 @@
   "title": "探空逆温簿",
   "category": "C",
   "core_mechanism": "按 IGRA 记录、缺测标志和垂直连续性分段提取升温层",
-  "keywords": ["IGRA 2.2", "探空", "逆温", "位势高度", "原始行", "质量标志"],
-  "status": "v1_ready_for_independent_review",
-  "version": "1.0.0",
+  "keywords": [
+    "IGRA 2.2",
+    "探空",
+    "逆温",
+    "位势高度",
+    "原始行",
+    "质量标志"
+  ],
+  "status": "V2 修正待复验",
+  "version": "V2",
   "run": "python3 sounding.py",
   "demo": "examples/fairbanks-00.svg",
   "stage_log": "STAGES.md"

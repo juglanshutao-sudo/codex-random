@@ -125,5 +125,23 @@ class Check(unittest.TestCase):
         self.assertEqual(run(self.path,"--plot",self.path).returncode,2)
         self.assertEqual(self.path.read_text(),source)
 
+    def test_09_source_identity_and_atomic_plot(self):
+        import os
+        import hashlib
+        self.path.write_bytes(OBS.read_bytes())
+        digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        output = self.path.with_name("old-plot.svg")
+        os.link(self.path, output)
+        self.assertEqual(run(self.path, "--plot", output, "--hour", 0).returncode, 2)
+        self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), digest)
+        output.unlink()
+        output.write_text("previous plot")
+        self.assertEqual(run(self.path, "--plot", output, "--hour", 0, "--plot-top", -900).returncode, 2)
+        self.assertEqual(output.read_text(), "previous plot")
+        self.assertEqual(run(self.path, "--plot", output, "--hour", 0).returncode, 0)
+        self.assertTrue(output.read_text().startswith("<svg"))
+        self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), digest)
+        self.assertFalse(list(output.parent.glob(".sounding-*")))
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

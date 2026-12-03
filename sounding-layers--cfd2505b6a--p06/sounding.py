@@ -214,6 +214,8 @@ def main():
     if args.plot and (args.plot.resolve() == args.file.resolve() or args.plot.suffix.lower() != ".svg"):
         parser.error("--plot 需要独立的 .svg 文件名")
     try:
+        if args.plot and args.plot.exists() and args.plot.samefile(args.file):
+            parser.error("--plot 与输入指向同一个文件")
         with records(args.file) as stream, tempfile.TemporaryFile(mode="w+", encoding="utf-8", newline="") as buffer:
             fields = ["station","date","hour","header_line",*LAYER_FIELDS]
             writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
@@ -242,7 +244,13 @@ def main():
                 buffer.write("\n]\n")
             if args.plot:
                 from plot_profile import write_svg
-                write_svg(args.plot, report, args.plot_top)
+                with tempfile.NamedTemporaryFile(dir=args.plot.parent, prefix=".sounding-", delete=False) as handle:
+                    staged = Path(handle.name)
+                try:
+                    write_svg(staged, report, args.plot_top)
+                    staged.replace(args.plot)
+                finally:
+                    staged.unlink(missing_ok=True)
             buffer.seek(0)
             shutil.copyfileobj(buffer, sys.stdout)
     except (OSError, ValueError, zipfile.BadZipFile, EOFError) as exc:
