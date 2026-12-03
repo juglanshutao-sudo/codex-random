@@ -1,0 +1,15 @@
+test_adobe_all_sides_both_files_and_ruler (__main__.EndToEnd.test_adobe_all_sides_both_files_and_ruler) ... ok
+test_existing_package_preserved (__main__.EndToEnd.test_existing_package_preserved) ... ok
+test_invalid_inputs_no_partial_package (__main__.EndToEnd.test_invalid_inputs_no_partial_package) ... ok
+test_single_sheet (__main__.EndToEnd.test_single_sheet) ... ok
+test_two_signatures_order_blank_and_paper_substitution (__main__.EndToEnd.test_two_signatures_order_blank_and_paper_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.112s
+
+OK
+Adobe: both PDF files, all 16 placements read by Poppler; offsets in pt [0, 0, 4, 4, 8, 8, 12, 12]
+Proof geometry: measured 50 mm line and both mirrored registration ticks on all 8 faces.
+Eight invalid settings refused before publication, including insufficient gutter.
+Single sheet: high-caliper stock gives 0 pt on both faces.
+Two signatures: measured edge 0.85 mm, second cover resets; stock 0.16 -> 0.31 mm.

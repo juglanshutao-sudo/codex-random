@@ -63,3 +63,25 @@ test('unwrapper sees only observations, emits congruent values; path localizes f
     assert.ok(first);assert.notEqual(d.truth[first[1]]-d.truth[first[0]],P.gradient(d.wrapped,...first));
   }
 });
+test('column scan matches vertical accumulation and the independent per-scene anchors',()=>{
+  for(const mask of ['none','split','hole']) {
+    const d=P.scene({mask}),col=P.forest(d,'column'),row=P.forest(d,'scan');
+    assert.deepEqual(col.anchor,row.anchor);
+    if(mask==='none') {
+      for(let i=1;i<d.truth.length;i++) assert.equal(col.parent[i],i<d.width?i-1:i-d.width);
+    }
+    const clean=P.run({mask,amplitude:0},'column');
+    assert.equal(clean.scanScore.wrong,0);
+  }
+});
+test('inspectable witnesses give exact counts with and without a masked separating column',()=>{
+  assert.deepEqual(P.witnesses({amplitude:120,mask:'none'}),{observed:3200,observationsChanged:0,truthsChanged:1600});
+  assert.deepEqual(P.witnesses({amplitude:120,mask:'split'}),{observed:3160,observationsChanged:0,truthsChanged:1560});
+});
+test('phase around masked hole may wind even when no 2x2 cell has a charge',()=>{
+  const ring=[0,1,2,5,8,7,6,3],truth=Array(9).fill(0);
+  ring.forEach((i,k)=>truth[i]=32*k);
+  const d=fixture(3,3,truth,truth.map((_,i)=>i!==4));
+  assert.deepEqual(P.charges(d),[]);
+  assert.equal(ring.reduce((s,v,k)=>s+P.gradient(d.wrapped,v,ring[(k+1)%8]),0),256);
+});

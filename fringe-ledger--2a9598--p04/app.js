@@ -60,6 +60,8 @@ function updateProbe(){
   const {data,scan,quality,scanScore,qualityScore}=result;
   draw('measured');draw('scan',scanScore,scan);draw('quality',qualityScore,quality);
   const active=data.visible[selected];
+  $('quick').textContent='像素 '+ref(selected);
+  $('quickError').textContent=active?'扫描 '+scanScore.error[selected]+' 周 · 质量 '+qualityScore.error[selected]+' 周':'遮挡 · 无观测';
   $('coord').textContent='x, y  '+ref(selected);
   $('reading').textContent=active ? '观测 '+data.wrapped[selected]+' 格 · 测量真值 '+data.truth[selected]+' 格' : '此格被遮挡，无观测值。';
   const row=(name,tree,score)=>{
@@ -92,17 +94,24 @@ for (const id of ['measured','scan','quality']) {
     const r=canvas.getBoundingClientRect(),w=result.data.width,h=result.data.height;
     const x=Math.min(w-1,Math.max(0,Math.floor((e.clientX-r.left)*w/r.width)));
     const y=Math.min(h-1,Math.max(0,Math.floor((e.clientY-r.top)*h/r.height)));
-    selected=y*w+x;updateProbe();
+    selected=y*w+x;$('fine').classList.add('open');updateProbe();
   };
   canvas.onkeydown=e=>{
     const step={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(!step)return;
     e.preventDefault();
-    const [x,y]=coords(selected),{width:w,height:h}=result.data;
-    selected=Math.min(h-1,Math.max(0,y+step[1]))*w+Math.min(w-1,Math.max(0,x+step[0]));
-    updateProbe();
+    move(...step);
   };
 }
+function move(dx,dy) {
+  const [x,y]=coords(selected),{width:w,height:h}=result.data;
+  selected=Math.min(h-1,Math.max(0,y+dy))*w+Math.min(w-1,Math.max(0,x+dx));
+  updateProbe();
+}
+document.querySelectorAll('[data-move]').forEach(button=>{
+  button.onclick=()=>move(...button.dataset.move.split(',').map(Number));
+});
+$('hideFine').onclick=()=>$('fine').classList.remove('open');
 for(const id of ['amp','step','mask'])$(id).oninput=compute;
 $('seed').onchange=()=>{
   if(!$('seed').checkValidity() || !$('seed').value){$('seed').value=seed;}

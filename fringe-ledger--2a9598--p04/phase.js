@@ -60,6 +60,10 @@
   }
   function forest({wrapped, visible, width, height}, policy) {
     const edges = edgesOf(width,height,visible);
+    if (policy === 'column') {
+      // Select all vertical links first, then bridge columns with horizontal links.
+      edges.sort(([a,b],[c,d]) => Number(b-a === 1)-Number(d-c === 1) || a-c || b-d);
+    }
     if (policy === 'quality') {
       const cost = roughness(wrapped,visible,width,height);
       edges.sort(([a,b],[c,d]) => (cost[a]+cost[b])-(cost[c]+cost[d]) || a-c || b-d);
@@ -131,12 +135,23 @@
     }
     return {path,first:null};
   }
-  function run(options) {
+  function witnesses(options) {
+    const a=scene({...options,step:0}), b=scene({...options,step:TURN});
+    let observed=0, observationsChanged=0, truthsChanged=0;
+    for(let i=0;i<a.visible.length;i++) {
+      if (!a.visible[i]) continue;
+      observed++;
+      observationsChanged += a.wrapped[i] !== b.wrapped[i];
+      truthsChanged += a.truth[i] !== b.truth[i];
+    }
+    return {observed,observationsChanged,truthsChanged};
+  }
+  function run(options,baseline='scan') {
     const data=scene(options);
-    const scan=forest(data,'scan'), quality=forest(data,'quality');
+    const scan=forest(data,baseline), quality=forest(data,'quality');
     return {data,scan,quality,scanScore:evaluate(data,scan),qualityScore:evaluate(data,quality),charges:charges(data)};
   }
-  const api = {TURN,wrap,gradient,scene,forest,evaluate,charges,trace,run};
+  const api = {TURN,wrap,gradient,scene,forest,evaluate,charges,trace,witnesses,run};
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
   else root.Phase=api;
 })(globalThis);

@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3e9"><title>交点押步 · Crossing Stakes</title><link rel="stylesheet" href="style.css">
+<header><div class="shell head"><div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 30 17 4l10 17 4-7 8 16H2Zm8-5h18l-6-9-4 5-3-4z" fill="currentColor"/></svg>高地游戏社 <span>ALPINE GAME CLUB</span></div><button id="rulesBtn" class="textButton">ⓘ <b>玩法手册</b></button></div></header>
+<main class="shell"><div class="intro"><div><div class="eyebrow"><span class="line"></span> CROSSING STAKES</div><h1>交点押步<span class="orange">.</span></h1><p>分配四枚骰子，带两队登顶。共用的交点会把滑落传给另一队。</p></div><div class="days" id="days"></div></div>
+<div class="game"><section class="left"><div class="mapCard"><div class="sectionHead"><h2><span class="mapGlyph">⌁</span> 双轨路线图</h2><div class="mapNumber" id="mapNumber"></div></div><div id="board"></div><div class="legend"><span><i class="ridgeLine"></i>脊线 A</span><span><i class="riverLine"></i>溪线 B</span><span>◇ 共享交点</span><span>⚑ 固定锚</span></div></div>
+<section class="logcard"><div class="sectionHead"><h2>行进日志</h2><button id="reviewBtn" class="textButton">决策回放 ↗</button></div><div id="log"></div></section></section>
+<aside><div class="tray"><div class="sectionHead"><h2>投骰台</h2><span id="throwNo"></span></div><div id="play" aria-live="polite"></div></div><div id="progress"></div></aside></div>
+<footer><span>交点押步 · 双轨登山策略游戏</span><button class="textButton" id="resetBtn">⟳　重开 / 换图</button></footer></main>
+<dialog id="dialog"><div id="dialogBody"></div><button id="closeDialog" class="secondary">返回棋盘</button></dialog>
+<script src="engine.js"></script><script src="app.js"></script></html>
