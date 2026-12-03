@@ -1,0 +1,24 @@
+# Both branches point to tail. Its first scalar equals its original address.
+alloc tail 0 0
+write $tail 1 $tail
+alloc left $tail
+alloc right $tail
+alloc diamond $left $right
+bind other $diamond
+drop left
+drop right
+drop tail
+alloc trash 0
+write $trash 0 $trash
+drop trash
+gc
+alias $diamond $other
+alias $diamond.0.0 $other.1.0
+alias $diamond.0.0 $diamond.0.0.1
+read $other.1.0.0
+write $diamond.0.0 0 73
+read $other.1.0.0
+gc
+alloc wrapper $other
+read $wrapper.0.1.0.0
+graph
