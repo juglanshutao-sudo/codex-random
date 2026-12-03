@@ -5,8 +5,18 @@
   "category": "B",
   "core_mechanism": "骰面指定棋子身份。缺号时可选仍在场的上下相邻编号；收掉己棋会重新分配可选骰面。",
   "version": "V3",
-  "status": "ready_for_review",
+  "status": "已通过独立复验",
   "run": "python -m http.server 8009 --bind 127.0.0.1",
   "demo": "examples/variation.json",
-  "review": "reviews/product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+  "independent_review": {
+    "frozen_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+    "reviewers": [
+      {
+        "reviewer": "/root/visual_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
 }

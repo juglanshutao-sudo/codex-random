@@ -65,3 +65,5 @@ python tests/variations_browser.py
 - [桌面](evidence/desktop.png)、[触屏](evidence/mobile.png)、[训练结果](evidence/study.png)、[终局回放](evidence/replay.png)
 
 原作 *EinStein würfelt nicht!* 的设计者为 Ingo Althöfer。本版的棋盘、等高线、棋子、骰面图、课程、示例棋谱及中文文字均为本项目制作。当前为本地双人标准规则版本。当前收录的独立评审对应 V1。V2 与 V3 的作者复测记录列于上方。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

@@ -55,3 +55,5 @@ python3 tests/end_to_end.py
 项目记录含[资料与路线核对](evidence/research.md)、[阶段和验收记录](evidence/stages.md)、[V0 几何实测](evidence/v0-geometry.json)、[浏览器操作与 PDF 测量](evidence/v1-browser-pdf.json)。[独立 V1 产品评审](reviews/product.md) 记录了打印指引缺口。V2/V3 的[浏览器、实际下载与双轴测量](evidence/v3-browser-pdf.json)、[倍率边界检查](evidence/v3-calibration.json)及[纸样实测界面](evidence/calibration-saved.png)可供复核。
 
 纸样在每个 PDF 内嵌简体中文轮廓及 Unicode 映射。字形取自 Noto Sans CJK SC，使用 SIL OFL 1.1；许可证见 [字体许可](fonts/LICENSE-Noto-CJK.txt)。预生成字形已包含在项目里。如须重建，安装 fontTools 后执行 `python3 fonts/make.py /path/to/NotoSansCJK-Regular.ttc`。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

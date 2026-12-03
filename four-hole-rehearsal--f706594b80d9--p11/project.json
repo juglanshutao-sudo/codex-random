@@ -5,8 +5,18 @@
   "category": "D",
   "core_mechanism": "以三维毫米线段连接正反面与书芯，投影可回放四眼穿线。生成自带双轴 50 mm 标尺的等比 A4 纸样，将实测结果换算为可行试印倍率并可本机保存。",
   "version": "V3",
-  "status": "ready_for_review",
+  "status": "已通过独立复验",
   "run": "python3 -m http.server 8111 --bind 127.0.0.1",
   "demo": "evidence/desktop-back.png",
-  "review": "reviews/product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "8ea4ef781431c288b00724507e008cd4b7cd3043",
+  "independent_review": {
+    "frozen_commit": "356f240dfa797dd91933b077dddeef884ccff018",
+    "reviewers": [
+      {
+        "reviewer": "/root/visual_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
 }
