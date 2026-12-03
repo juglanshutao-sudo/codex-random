@@ -41,11 +41,16 @@ def main():
                 raise SystemExit(f"{record['slot']} {message}")
         for entry in ["README.md", record["demo"], record["review"]]:
             require((directory / entry).is_file(), f"missing {entry}")
+        charter = read(directory / "charter.json")
+        require(len(charter.get("refs", [])) >= 3, "fewer than three documented references")
+        require(record["status"] == "已通过独立复验", "acceptance status")
         reviews = record["acceptances"]
         require(len({r["reviewer"] for r in reviews}) >= (3 if record["research"] else 1), "independent reviewer count")
         for review in reviews:
             require(review["reviewer"] != record["owner"] and (directory / review["file"]).is_file(), "reviewer or review path")
             require(review["code"] == record["verified_code"], "review version binding")
+            require(review["code"][:12] in (directory / review["file"]).read_text(encoding="utf-8"),
+                    "review text does not identify the checked revision")
         if args.check_code:
             ref = record["verified_code"]
             differences = subprocess.run(
