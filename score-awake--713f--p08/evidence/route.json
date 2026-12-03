@@ -1,0 +1,100 @@
+{
+  "route": [
+    {
+      "step": 1,
+      "source": 1,
+      "label": "1",
+      "occurrence": 1,
+      "passes": [],
+      "arrival": "起奏"
+    },
+    {
+      "step": 2,
+      "source": 2,
+      "label": "2",
+      "occurrence": 1,
+      "passes": [],
+      "arrival": "顺行"
+    },
+    {
+      "step": 3,
+      "source": 3,
+      "label": "3",
+      "occurrence": 1,
+      "passes": [],
+      "arrival": "顺行"
+    },
+    {
+      "step": 4,
+      "source": 4,
+      "label": "4",
+      "occurrence": 1,
+      "passes": [],
+      "arrival": "顺行"
+    },
+    {
+      "step": 5,
+      "source": 2,
+      "label": "2",
+      "occurrence": 2,
+      "passes": [],
+      "arrival": "D.S. ← #4"
+    },
+    {
+      "step": 6,
+      "source": 3,
+      "label": "3",
+      "occurrence": 2,
+      "passes": [],
+      "arrival": "顺行"
+    },
+    {
+      "step": 7,
+      "source": 5,
+      "label": "5",
+      "occurrence": 1,
+      "passes": [],
+      "arrival": "To Coda ← #3"
+    }
+  ],
+  "measures": [
+    {
+      "source": 1,
+      "label": "1",
+      "steps": [
+        1
+      ]
+    },
+    {
+      "source": 2,
+      "label": "2",
+      "steps": [
+        2,
+        5
+      ]
+    },
+    {
+      "source": 3,
+      "label": "3",
+      "steps": [
+        3,
+        6
+      ]
+    },
+    {
+      "source": 4,
+      "label": "4",
+      "steps": [
+        4
+      ]
+    },
+    {
+      "source": 5,
+      "label": "5",
+      "steps": [
+        7
+      ]
+    }
+  ],
+  "end": "谱尾"
+}
