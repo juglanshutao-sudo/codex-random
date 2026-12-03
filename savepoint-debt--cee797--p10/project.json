@@ -2,7 +2,7 @@
   "title": "保存点外键账",
   "category": "G",
   "core_mechanism": "按行构造父键与子键、在语句末或最外层提交结算约束。用保存点栈重放 ROLLBACK TO / RELEASE；为受限子集区分 NO ACTION 和 RESTRICT 对父记录改删的检查时机，保留失败事务的后续修复能力。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P10",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,11 @@
     "事务修复",
     "RESTRICT",
     "差分验证"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P10/README.md",
+  "verified_source_commit": "7bcc3af8c289c42d771bba3148fa1b4a9b167708",
+  "reviewers": [
+    "/root/flowreview"
+  ],
+  "exploratory": false
 }

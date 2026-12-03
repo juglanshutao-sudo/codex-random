@@ -2,7 +2,7 @@
   "title": "异常分枝簿",
   "category": "G",
   "core_mechanism": "对叶类型按内建异常继承关系切分，保留祖先、原始叶身份和次序。每个处理器只看前序剩余子树，再把原样重抛和未命中的叶按原树结构投影合并，将处理器中新抛的异常独立归集。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P09",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -21,5 +21,11 @@
     "显式重抛",
     "异常上下文",
     "TaskGroup"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P09/README.md",
+  "verified_source_commit": "c68cb7d583548ab5f3fef77edae53fc76fc412c2",
+  "reviewers": [
+    "/root/flowreview"
+  ],
+  "exploratory": false
 }

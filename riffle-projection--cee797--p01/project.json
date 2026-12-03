@@ -2,7 +2,7 @@
   "title": "发完牌还剩多少次序偏差？",
   "category": "F",
   "core_mechanism": "按正向 Gilbert–Shannon–Reeds 模型，在每个标号排列上用逆位置序列的下降点数得到 a=2^k 次序概率。把质量分别投影到牌色串与每手指定颜色的张数，计算相对于均匀标号排列的对应总变差。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P01",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -19,5 +19,13 @@
     "手牌投影",
     "过线反弹",
     "持续达标证书"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P01/README.md",
+  "verified_source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "reviewers": [
+    "/root/theory",
+    "/root/methods",
+    "/root/replicate"
+  ],
+  "exploratory": true
 }

@@ -2,7 +2,7 @@
   "title": "年轮样芯合成年表",
   "category": "C",
   "core_mechanism": "按 Tucson RWL 固定列、系列 ID 和十年行拼接各芯的公历年份，识别宽度精度与终止标记。用每芯有效均值作水平基线，以比值标准化，按年用 Tukey 双权重位置估计合并，同时导出权重、算术平均对照和当年样芯深度。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P05",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -18,5 +18,11 @@
     "均值标准化",
     "可追溯年表",
     "逐芯删除敏感性"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P05/README.md",
+  "verified_source_commit": "bfd98e673375e3211e852eba7ebe8ddc05901eb6",
+  "reviewers": [
+    "/root/fieldreview"
+  ],
+  "exploratory": false
 }

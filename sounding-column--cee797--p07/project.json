@@ -2,7 +2,7 @@
   "title": "探空气压层水汽积分",
   "category": "C",
   "core_mechanism": "逐次解码 IGRA 的压强、温度与露点差，按声明的饱和水汽压公式推算露点水汽压及混合比；裁剪到目标压力边界并按气压对水汽混合比做梯形积分，列出插值来源、被排除层和未覆盖区间。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P07",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,12 @@
     "混合比",
     "气压积分",
     "观测缺测"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P07/README.md",
+  "verified_source_commit": "7bcc3af8c289c42d771bba3148fa1b4a9b167708",
+  "reviewers": [
+    "/root/flowreview"
+  ],
+  "exploratory": false,
+  "packaging_commit": "575ff236590cb48c47a4cc91a3fbb9a7527f4508"
 }

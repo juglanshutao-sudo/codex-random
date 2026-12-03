@@ -2,7 +2,7 @@
   "title": "芽在圈里",
   "category": "B",
   "core_mechanism": "完整普通 Sprouts 的组合走法：面中边界圈记录顶点出现位置与孤立点。取同圈的两个可用角时拆面并分配其余边界分量；异圈则用新边连接边界。自环耗同一顶点两条余命，新点度二。全盘以同一面的可用端点/余命判终局。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P16",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,12 @@
     "纸笔棋",
     "残局",
     "双人对局"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P16/README.md",
+  "verified_source_commit": "d190c62099458a1b3d20584a48b76629ed741d7a",
+  "reviewers": [
+    "/root/artreview"
+  ],
+  "exploratory": false,
+  "preview": "evidence/v3-comparison.png"
 }

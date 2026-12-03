@@ -2,7 +2,7 @@
   "title": "相同的分区边际能支持两种相反的组间差吗？",
   "category": "F",
   "core_mechanism": "逐区以整数界 max(0,A+Y−N)≤x≤min(A,Y) 约束 A 组参与数；求全区加权率差的精确可达端点及各区端点表，再将按区参与率对 A 组占比的生态回归点估计与端点比较。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P04",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -19,5 +19,13 @@
     "生态回归",
     "人口加权回归",
     "发布分区选择"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P04/README.md",
+  "verified_source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "reviewers": [
+    "/root/theory",
+    "/root/methods",
+    "/root/replicate"
+  ],
+  "exploratory": true
 }

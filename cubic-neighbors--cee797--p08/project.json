@@ -2,7 +2,7 @@
   "title": "双相钢邻点取向差",
   "category": "C",
   "core_mechanism": "解析相号、方形网格坐标及 Bunge 欧拉角，把取向转为旋转，在立方晶系 24 个正旋转对称操作下求代表等价类的最小夹角，再按显式四邻域与角阈值对同相有效邻点求均值。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P08",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,12 @@
     "立方对称群",
     "双相钢",
     "ANG"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P08/README.md",
+  "verified_source_commit": "bfd98e673375e3211e852eba7ebe8ddc05901eb6",
+  "reviewers": [
+    "/root/fieldreview"
+  ],
+  "exploratory": false,
+  "preview": "examples/threshold-comparison.png"
 }

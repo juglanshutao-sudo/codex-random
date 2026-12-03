@@ -2,7 +2,7 @@
   "title": "相同度数的二分图，匹配计数估计会差多少？",
   "category": "F",
   "core_mechanism": "用独立随机正负符号替换邻接矩阵的非零项，取整数行列式平方估计永久量；以子集逐行 DP 求精确匹配数。对同阶二正则图扫描交替环数并独立计算矩。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P02",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,13 @@
     "随机符号估计",
     "有限样本误差",
     "整数行列式"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P02/README.md",
+  "verified_source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "reviewers": [
+    "/root/theory",
+    "/root/methods",
+    "/root/replicate"
+  ],
+  "exploratory": true
 }

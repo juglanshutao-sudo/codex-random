@@ -2,7 +2,7 @@
   "title": "棋谱重复局面取证",
   "category": "C",
   "core_mechanism": "按合法着法重放主线，为每个半回合按棋子布局、行棋方、有效易位权和合法吃过路兵可能性构造等价键，登记从初始局面起的出现序号；把已发生三次、拟走后第三次和已发生五次分别定位。",
-  "status": "待独立复验",
+  "status": "独立终审通过",
   "project_id": "20261202-cee797083aff-P06",
   "batch_id": "20261202-cee797083aff",
   "version": "V3",
@@ -17,5 +17,11 @@
     "五次重复",
     "PGN",
     "局面见证"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P06/README.md",
+  "verified_source_commit": "bfd98e673375e3211e852eba7ebe8ddc05901eb6",
+  "reviewers": [
+    "/root/fieldreview"
+  ],
+  "exploratory": false
 }
