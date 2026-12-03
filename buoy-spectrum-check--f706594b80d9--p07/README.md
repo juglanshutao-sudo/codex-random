@@ -21,7 +21,7 @@ python -m unittest -v
 | [summary.json](examples/exact-2005/summary.json) | 阈值、频率范围、匹配数及每个指标的比较分母、平均绝对误差与最大绝对误差 |
 | [energy.svg](examples/exact-2005/energy.svg) | 在可绘制的超差记录里选取绝对波高残差最大的一条。横轴每栏为一个频带，纵轴为该带贡献的方差。无超差时显示说明 |
 
-默认绝对阈值是波高 0.02 m、峰值周期 0.05 s、平均周期 0.10 s；这些是示例审查参数。可用 `--height-m`、`--peak-s`、`--mean-s` 调整。超过阈值才标记超差。运行成功退出 0（包括检测到超差），输入或写出错误退出 2。脚本接收两个 CSV，可按站点同时处理多条记录。具体列名见 [频谱样例](data/ndbc_46042_2005_spectra.csv) 和 [标准产品样例](data/ndbc_46042_2005_stdmet.csv)。
+默认绝对阈值是波高 0.02 m、峰值周期 0.05 s、平均周期 0.10 s；这些是示例审查参数。可用 `--height-m`、`--peak-s`、`--mean-s` 调整。判定时将重算值、发布值和阈值按程序输出的十进制表示精确比较，严格超过阈值才报警。CSV 残差保留浮点相减的原始结果，可见末位舍入。运行成功退出 0（包括检测到超差），输入或写出错误退出 2。脚本接收两个 CSV，可按站点同时处理多条记录。具体列名见 [频谱样例](data/ndbc_46042_2005_spectra.csv) 和 [标准产品样例](data/ndbc_46042_2005_stdmet.csv)。
 
 ## 计算口径与数据契约
 
@@ -40,6 +40,28 @@ python -m unittest -v
 
 2005 年 43 条在三个默认阈值内，两条因 Tm02/APD 分别相差 +0.189 s 和 +0.263 s 被标出。2023 年容差匹配出现 2 次 +40 分钟和 10 次 −20 分钟，一条标准记录被复用。切换容差可以增加匹配数量，也会引入不同采样时段的残差。两种产品源自同一浮标。[2023 逐条结果](examples/offset-2023/observations.csv)
 
+## 同一条标准观测能否复用
+
+逐谱提取最近记录时，默认的 `--strategy nearest` 允许复用。当业务要求每条标准观测最多分配一次，并且两份时序保持先后顺序时，可使用 `ordered`。两种策略都只用站号、时间和有效波浪字段筛选条件，波高与周期的残差不会参与配对。
+
+```sh
+python spectrum.py --strategy ordered --spectra data/ndbc_46042_2023_spectra.csv --bulk data/ndbc_46042_2023_stdmet.csv --time-seconds 2400 --out ordered-output
+python tools/compare_strategies.py
+```
+
+每站独立计算。ordered 首先最大化容差内配对数，再最小化总绝对时间差。如果有多组配对同时达到两个目标，summary.json 中相应站的 `multiple_optimal_pair_sets` 为 true。确定性的选择从最后一对往前比，依次优先较早的频谱时刻、较早的标准时刻。多个同分方案至少有一条分配不同，仅凭这项站级标志无法确定具体受影响行。空配对集只有一种。
+
+- `nearest_candidates_utc` 始终列出谱行的局部最近候选（包含等距时刻），`bulk_utc` 给出当前策略实际选择。ordered 可以选中容差内较远的记录，也可以在全局约束下选定某个等距候选。
+- 有候选但在全局一对一方案中落空的谱行标记 `ONE_TO_ONE_CONFLICT`。完全没有合格候选的谱行标记 `NO_MATCH`。ordered 中所有已配对行的 `uses_of_bulk` 都等于 1。
+- 构造范围内的候选边，再用最长有序链的前缀最优值计算分配。设有 S 个谱时刻、B 条有效标准记录、E 对容差内候选，已排序时配对耗时 O((S+E) log(B+1) + B)，占用 O(E+B+S) 空间。时间容差应依据观测采样窗口设定，过宽会使候选数接近 S×B。
+
+| 同一 2023 切片，40 分钟窗口 | 配对数 / 独立标准条数 | 总绝对时间差 | 波高平均绝对差 | 超差行 |
+|---|---:|---:|---:|---:|
+| 最近邻 | 12 / 11 | 280 分钟 | 0.16812 m | 10 |
+| 有序一对一 | 12 / 12 | 480 分钟 | 0.00234 m | 0 |
+
+有序配对给 12 条谱均选中了 +40 分钟的标准记录，分配的双目标最优解唯一。缩到 20 分钟，两种策略都只匹配 10 条，且 10 条均超差。2005 年同刻验证中，两种方法选出的 45 对完全一致。以上切片显示出采样时序和复用规则的影响，样本外的时间偏移与采样窗口仍需按档案核实。[完整八组比较](evidence/v3-strategies.csv) · [有序配对明细](examples/ordered-2023/observations.csv)
+
 ## 样本与验证
 
 四份源 NetCDF 的 NOAA 提供方、筛选规则、授权与 SHA-256 见[资料与参照](evidence/research.md)、[2005 提取记录](data/extraction2005.json)和[2023 提取记录](data/extraction2023.json)。仅重新提取时需要 SciPy。以下命令访问官方档案，向两个命令添加 `--cache DIR` 可优先读取缓存目录内的原始 .nc 文件。
@@ -50,4 +72,4 @@ python tools/extract2023.py --out rebuilt
 python tools/probe.py
 ```
 
-[V0/V1 阶段记录](evidence/stages.md) · [单元及流程测试](evidence/test-run.txt) · [V0 数值对照](evidence/v0-probe.txt)。独立评审文件在冻结后由评审员写入 reviews/。
+[阶段记录](evidence/stages.md) · [单元及流程测试](evidence/test-run.txt) · [V0 数值对照](evidence/v0-probe.txt)。[独立产品评审](reviews/product.md) · [评审回归和有序配对验证](evidence/v3-tests.txt)。

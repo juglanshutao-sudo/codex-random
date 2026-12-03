@@ -4,9 +4,9 @@
   "title": "Buoy Spectrum Check",
   "category": "C",
   "core_mechanism": "Map NDBC's 47-band grid to the published bandwidths, integrate the typical 46 analysis bands, then audit spectral height and periods against station-specific time-matched standard observations.",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "ready_for_independent_reverification",
   "run": "python spectrum.py --out audit-output",
   "demo": "examples/exact-2005/energy.svg",
-  "review": "reviews/"
+  "review": "reviews/product.md"
 }

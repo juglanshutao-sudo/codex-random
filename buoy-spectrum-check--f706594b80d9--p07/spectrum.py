@@ -4,12 +4,14 @@ from bisect import bisect_left
 from collections import Counter, defaultdict
 import csv
 from datetime import datetime, timezone
+from fractions import Fraction
 import json
 import math
 from pathlib import Path
 import tempfile
 
 from chart import render
+from ordered_match import station_assignments
 
 DATA = Path(__file__).resolve().parent / "data"
 METRICS = (("Hm0_m", "WVHT_m", "dH_m"), ("Tp_s", "DPD_s", "dTp_s"),
@@ -121,31 +123,41 @@ def nearest(times, dt, tolerance):
     return [t for t in candidates if delta <= tolerance and abs((t-dt).total_seconds()) == delta]
 
 
-def reconcile(bands, observations, products, tolerance, thresholds):
+def reconcile(bands, observations, products, tolerance, thresholds, assignments=None):
     times = {station: sorted(records) for station, records in products.items()}
+    limits = [Fraction(str(t)) for t in thresholds]
     rows, plots, usage = [], [], Counter()
     for (station, dt), density in sorted(observations.items()):
         row, issues, energy = moments(bands, density)
         row.update(station=station, spectrum_utc=iso(dt))
-        matched = nearest(times.get(station, []), dt, tolerance)
-        row["nearest_candidates_utc"] = "|".join(map(iso, matched))
-        if len(matched) == 1:
-            stamp = matched[0]
+        candidates = nearest(times.get(station, []), dt, tolerance)
+        row["nearest_candidates_utc"] = "|".join(map(iso, candidates))
+        if assignments is None:
+            stamp = candidates[0] if len(candidates) == 1 else None
+        else:
+            stamp = assignments.get((station, dt))
+        if stamp is not None:
             row.update(bulk_utc=iso(stamp), bulk_minus_spectrum_s=(stamp-dt).total_seconds())
             usage[station, iso(stamp)] += 1
             row.update(products[station][stamp])
         else:
-            issues.append("TIME_TIE" if matched else "NO_MATCH")
+            if assignments is not None and candidates:
+                issues.append("ONE_TO_ONE_CONFLICT")
+            else:
+                issues.append("TIME_TIE" if candidates else "NO_MATCH")
         exceeded = False
-        for (derived, published, diff), threshold in zip(METRICS, thresholds):
+        for (derived, published, diff), threshold in zip(METRICS, limits):
             if row.get(published) is None:
-                if len(matched) == 1:
+                if stamp is not None:
                     issues.append("MISSING_"+published)
                 continue
             if derived not in row:
                 continue
             row[diff] = row[derived] - row[published]
-            if abs(row[diff]) > threshold:
+            # Compare the decimal values reported in the CSV exactly. Keep the
+            # original floating residual for analysis and reproducibility.
+            difference = Fraction(str(row[derived])) - Fraction(str(row[published]))
+            if abs(difference) > threshold:
                 exceeded = True
                 issues.append("OVER_"+diff)
         row["status"] = "exceeds" if exceeded else "incomplete" if issues else "within"
@@ -173,7 +185,11 @@ def audit(args):
     if any(not math.isfinite(x) or x < 0 for x in (*thresholds, args.time_seconds)):
         raise ValueError("thresholds and time tolerance must be finite and nonnegative")
     bands, spectra, met = read_data(args.spectra, args.bulk)
-    rows, chart = reconcile(bands, spectra, met, args.time_seconds, thresholds)
+    assignments = None
+    if args.strategy == "ordered":
+        times = {station: sorted(records) for station, records in met.items()}
+        assignments, station_info = station_assignments(spectra, times, args.time_seconds)
+    rows, chart = reconcile(bands, spectra, met, args.time_seconds, thresholds, assignments)
     summary = {
         "spectra": len(rows), "matched": sum("bulk_utc" in r for r in rows),
         "counts": {k:sum(r["status"] == k for r in rows) for k in ("within", "exceeds", "incomplete")},
@@ -181,6 +197,9 @@ def audit(args):
         "integration_centers_Hz": [bands[0][0], bands[-1][0]], "integration_bandwidth_Hz": math.fsum(b[1] for b in bands),
         "residuals": {}, "plotted": None if chart is None else [chart[1]["station"],chart[1]["spectrum_utc"]]
     }
+    if assignments is not None:
+        summary["matching_strategy"] = "ordered"
+        summary["station_assignments"] = station_info
     for _, _, diff in METRICS:
         errors = [abs(r[diff]) for r in rows if diff in r]
         summary["residuals"][diff] = {"n": len(errors), "mae": math.fsum(errors)/len(errors) if errors else None,
@@ -206,6 +225,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spectra", type=Path, default=DATA/"ndbc_46042_2005_spectra.csv")
     parser.add_argument("--bulk", type=Path, default=DATA/"ndbc_46042_2005_stdmet.csv")
+    parser.add_argument("--strategy", choices=["nearest", "ordered"], default="nearest",
+                        help="row-wise nearest (default) or ordered one-to-one station assignment")
     parser.add_argument("--time-seconds", type=float, default=0, help="inclusive absolute nearest-time tolerance (default 0)")
     parser.add_argument("--height-m", type=float, default=.02, help="absolute Hm0/WVHT tolerance (default 0.02 m)")
     parser.add_argument("--peak-s", type=float, default=.05, help="absolute Tp/DPD tolerance (default 0.05 s)")
