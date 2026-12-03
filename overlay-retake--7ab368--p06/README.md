@@ -27,13 +27,24 @@ python tests/verify.py
 
 - Tobi 的操作手册记录了已有 Media Overlays 再导入以及逐书脊子项目编辑的工作方式。本工具交付跨版本核对和供继续编辑的草稿。[DAISY 操作手册](https://daisy.org/guidance/info-help/guidance-training/daisy-tools/tobi-creating-or-modifying-epub-media-overlays/)
 - 按 EPUB 3.3 第 9 章，为每个部分覆盖的 XHTML 写回 manifest 的 media-overlay 关系，用 par 连接新版文字与原录音 clip，写入各 overlay 及全书总时长。[W3C EPUB 3.3](https://www.w3.org/TR/epub-33/#sec-media-overlays)
-- EPUBCheck 对包体和规范进行一致性验证；本项目另用 ZIP 和另一套 XML 解析器读回草稿，对照新锚点、播放顺序、音频字节及时间字符串。当前环境未运行 EPUBCheck。编辑应在发行前进行听审。[EPUBCheck](https://www.w3.org/publishing/epubcheck/)
+- EPUBCheck 对包体和规范进行一致性验证；本项目另用 ZIP 和另一套 XML 解析器读回草稿，对照新锚点、播放顺序、音频字节及时间字符串。V3 全配音样书已通过 EPUBCheck 5.4.0，0 错误、0 警告。编辑应在发行前进行听审。[EPUBCheck](https://www.w3.org/publishing/epubcheck/)
 
 同类的单书时轴工具和据 WAV 时长编排章节的工具不涉及跨版校订。这里的交付对象是旧声段在新版具体位置的使用依据。需求依据为 DAISY 已公开的编辑交接流程；尚无真实编辑部试用记录。
 
-输入限同一作品、未加密未签名、单 rendition、资源位于包内的 EPUB 3。书脊为 XHTML，旧 SMIL 的每个 par 提供单一文字锚点及完整 MP3/M4A 区间。处理的新版单位为叶级段落、标题、列表项、引文、单元格、说明、定义和预格式块。直接置于 div、混合容器空隙或独立图片中的内容超出此版覆盖。分叉读序、一个 SMIL 引用多文件、嵌套发音模型、实际音频辨词和音频真实长度校验均需外部编辑。旧版 SMIL 时间已在制作时校准是本工具的前提。ZIP 解压后总文件限 512 MiB。
+输入限同一作品、未加密未签名、单 rendition、资源位于包内的 EPUB 3。书脊为 XHTML，旧 SMIL 的每个 par 提供单一文字锚点及完整 MP3/M4A 区间。处理的新版单位为叶级段落、标题、列表项、引文、单元格、说明、定义和预格式块。div 与混合容器中的剩余文本现在单独形成复听锚点；独立图片的口述替代仍须人工补入。分叉读序、一个 SMIL 引用多文件、嵌套发音模型、实际音频辨词和音频真实长度校验均需外部编辑。旧版 SMIL 时间已在制作时校准是本工具的前提。ZIP 解压后总文件限 512 MiB。
 
 ## 复现与材料
 
-`python examples/make_books.py` 用 FFmpeg 的 flite 滤镜按句生成音频，按 PCM 样本数制作 SMIL，最后编码 MP3。仅重新制作夹具需要 FFmpeg 和 flite。项目使用 MIT 许可，示例文字及包文件可按 CC0 使用；英文声音为本地 Flite slt 模型合成。未嵌入外部出版物内容或人声录音。[Flite](https://github.com/festvox/flite) · [许可](LICENSE) · [迭代与试验](ITERATIONS.md)
+`python examples/make_books.py` 用 FFmpeg 的 flite 滤镜按句生成音频，按 PCM 样本数制作 SMIL，最后编码 MP3。新录音导入需要 ffprobe；重新制作夹具需要带 flite 的 FFmpeg。项目使用 MIT 许可，示例文字及包文件可按 CC0 使用；英文声音为本地 Flite slt 模型合成。未嵌入外部出版物内容或人声录音。[Flite](https://github.com/festvox/flite) · [许可](LICENSE) · [迭代与试验](ITERATIONS.md)
 
+
+## 把补录清单交回成书
+
+样书有两个相同提示和四段新词。编辑可以在 `decisions-template.json` 中填入选定旧锚点、新 MP3/AAC-MP4 的相对路径、SHA-256 与时段，或写明应重新录制的原因。每条裁决都绑定两版 EPUB 的指纹，记录在报告的目标段。避免同一旧片段重复分配；目标或指纹失效、选了不在候选内的旧段、音频时段越界都会拒绝产生交付目录。示例四段由 Flite 实际新合成，两个重复提示按样书脚本的旧定位裁决。
+
+```sh
+python retake.py examples/narrated.epub examples/revised.epub finished --decisions examples/editor/decisions.json
+python tools/check_audio.py finished/draft.epub
+```
+
+[完整配音 EPUB](evidence/v3-demo/draft.epub) 含全部 14 个新版定位，10 段采用旧录音（11.685 秒），4 段采用新录音，全书 17.150 秒。导出后逐段重开验证顺序、锚点、音频字节与裁点，并实际用 FFmpeg 解码 14 段。只使用自动建议时仍可产生部分覆盖草稿。独立图像描述、不同朗读者的音色与现场听审留给制作团队。[裁决样本](examples/editor/decisions.json) · [成书报告](evidence/v3-demo/report.json) · [逐段解码](evidence/v3-decoded.txt) · [EPUBCheck 5.4.0](evidence/v3-epubcheck.txt)

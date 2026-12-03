@@ -88,7 +88,7 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
 
 
-def migrate(old_path, new_path, out, mapping=None):
+def migrate(old_path, new_path, out, mapping=None, decisions=None):
     old, new = Book(old_path,True), Book(new_path,False)
     manual = read_json(mapping)
     require(isinstance(manual,dict) and set(manual)<=set(new.chapters) and all(isinstance(s,str) and s in old.chapters for s in manual.values()), "章节映射格式为新版 XHTML 路径到旧版 XHTML 路径")
@@ -109,6 +109,12 @@ def migrate(old_path, new_path, out, mapping=None):
             for r in items:
                 r.update(action="REVIEW",reason="章节对应未确定，可提交章节映射重跑")
         rows.extend(items)
+    for row in rows:
+        row["source"] = row["candidates"][0]["source"] if row["action"] == "REUSE" else None
+    fingerprints = dict(old_sha256=digest(old_path),new_sha256=digest(new_path))
+    if decisions:
+        from decisions import apply
+        apply(old, rows, Path(decisions), fingerprints)
     out=Path(out)
     require(not out.exists(), f"输出目录已存在 {out}；请指定新目录")
     out.parent.mkdir(parents=True,exist_ok=True)
@@ -116,18 +122,31 @@ def migrate(old_path, new_path, out, mapping=None):
         work=Path(temp)/"bundle"
         work.mkdir()
         duration=add_overlays(old,new,rows,work/"draft.epub")
-        accepted={c["source"] for r in rows if r["action"]=="REUSE" for c in r["candidates"]}
+        accepted={r["source"] for r in rows if r["action"]=="REUSE"}
+        voiced = [r for r in rows if r["action"] in ("REUSE","RECORDED")]
+        if voiced:
+            reopened = Book(work/"draft.epub", True)
+            exported = [seg for chapter in reopened.chapters.values() for seg in chapter]
+            require([seg.key for seg in exported] == [r["target"] for r in voiced], "重开后 SMIL 锚点或顺序不符")
+            for seg, row in zip(exported, voiced):
+                clip, requested = seg.clips[0], row["clips"][0]
+                require(reopened.files[clip["audio"]] == old.files[requested["audio"]]
+                        and all(clip[k] == requested[k] for k in ("begin","end")), "重开音频或裁切不符")
+        from book import clock
+        reuse_duration = sum((clock(r["clips"][0]["end"])-clock(r["clips"][0]["begin"])
+                              for r in rows if r["action"]=="REUSE"), 0)
+        (work/"decisions-template.json").write_text(json.dumps({**fingerprints,"decisions":[]}, indent=2)+"\n")
         unused=[{"source":s.key,"text":s.text,"clips":s.clips} for segs in old.chapters.values() for s in segs if s.key not in accepted]
-        report={"format":1,"old_sha256":digest(old_path),"new_sha256":digest(new_path),"chapters":links,
-                "counts":dict(Counter(r["action"] for r in rows)),"reused_seconds":duration,"segments":rows,"unused_old":unused}
+        report={"format":1,**fingerprints,"chapters":links,
+                "counts":dict(Counter(r["action"] for r in rows)),"reused_seconds":str(reuse_duration),"voiced_seconds":duration,"unvoiced_count":len(rows)-len(voiced),"segments":rows,"unused_old":unused}
         (work/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         with (work/"pickup.csv").open("w",newline="",encoding="utf-8-sig") as f:
             writer=csv.writer(f)
-            writer.writerow(["action","new_anchor","new_text","reason","old_anchor","old_text","audio","clip_begin","clip_end"])
+            writer.writerow(["action","new_anchor","new_text","reason","old_anchor","old_text","audio","clip_begin","clip_end","chosen_source","used_audio","used_begin","used_end"])
             for r in rows:
                 for c in r["candidates"] or [{"source":"","text":"","clips":[{}]}]:
                     for clip in c["clips"]:
-                        writer.writerow([r["action"],r["target"],r["text"],r["reason"],c["source"],c["text"],clip.get("audio",""),clip.get("begin",""),clip.get("end","")])
+                        writer.writerow([r["action"],r["target"],r["text"],r["reason"],c["source"],c["text"],clip.get("audio",""),clip.get("begin",""),clip.get("end",""),r.get("source") or "",*((r["clips"] or [{}])[0].get(k,"") for k in ("audio","begin","end"))])
         work.rename(out)
     return report
 
@@ -138,10 +157,11 @@ def main():
     p.add_argument("new",help="新版文字 EPUB")
     p.add_argument("output",help="新的交付目录")
     p.add_argument("--chapters",help="新版 → 旧版 EPUB 内 XHTML 路径 JSON")
+    p.add_argument("--decisions",help="绑定两版指纹的复听裁决或实录时段 JSON")
     args=p.parse_args()
     try:
-        r=migrate(args.old,args.new,args.output,args.chapters)
-    except (ValueError,KeyError,BadZipFile,XMLSyntaxError,OSError,AttributeError,RuntimeError) as e:
+        r=migrate(args.old,args.new,args.output,args.chapters,args.decisions)
+    except (ValueError,KeyError,BadZipFile,XMLSyntaxError,OSError,AttributeError,TypeError,RuntimeError) as e:
         p.exit(2,f"有声书补录单：{e}\n")
     print(json.dumps({"counts":r["counts"],"reused_seconds":r["reused_seconds"],"output":args.output},ensure_ascii=False))
 

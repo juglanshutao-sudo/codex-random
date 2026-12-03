@@ -1,0 +1,492 @@
+{
+  "format": 1,
+  "old_sha256": "8da4b8daaf299c5acd17cc60ceed0ccaca2659616cd281b24110fadd16061e8a",
+  "new_sha256": "1d842e0ee0eec4a45336d121b1e20ba2373047260d21c4b210cbe6ff8f67d6ec",
+  "chapters": {
+    "EPUB/revised-1.xhtml": "EPUB/old-1.xhtml",
+    "EPUB/revised-2.xhtml": "EPUB/old-2.xhtml"
+  },
+  "counts": {
+    "REUSE": 10,
+    "RECORDED": 4
+  },
+  "reused_seconds": "11.685",
+  "voiced_seconds": "17.150",
+  "unvoiced_count": 0,
+  "segments": [
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#heading",
+      "text": "Pier notes",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#title",
+          "text": "Pier notes",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:00",
+              "end": "00:00:00.905"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:00",
+          "end": "00:00:00.905"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#title"
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#retake-segment-2",
+      "text": "Watch the blue flag.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#signal",
+          "text": "Watch the blue flag.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:00.905",
+              "end": "00:00:02.445"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:00.905",
+          "end": "00:00:02.445"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#signal"
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#scale",
+      "text": "The mark is 15 metres high.",
+      "action": "RECORDED",
+      "reason": "样书新读段；时间按合成 PCM 样本计数。",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#scale",
+          "text": "The mark is 1.5 metres high.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:02.445",
+              "end": "00:00:04.825"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "pickup:08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f",
+          "begin": "0s",
+          "end": "1.99s"
+        }
+      ],
+      "source": null,
+      "decision": {
+        "target": "EPUB/revised-1.xhtml#scale",
+        "action": "RECORDED",
+        "file": "pickups.mp3",
+        "begin": "0s",
+        "end": "1.99s",
+        "note": "样书新读段；时间按合成 PCM 样本计数。",
+        "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#bell2",
+      "text": "A bell rings.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#bell",
+          "text": "A bell rings.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:04.825",
+              "end": "00:00:05.98"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:04.825",
+          "end": "00:00:05.98"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#bell"
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#repeat-b",
+      "text": "Listen again.",
+      "action": "REUSE",
+      "reason": "样书编辑按脚本旧定位选定此提示的版本。",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#repeat-a",
+          "text": "Listen again.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:05.98",
+              "end": "00:00:07.05"
+            }
+          ]
+        },
+        {
+          "source": "EPUB/old-1.xhtml#repeat-b",
+          "text": "Listen again.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:07.05",
+              "end": "00:00:08.12"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:07.05",
+          "end": "00:00:08.12"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#repeat-b",
+      "decision": {
+        "target": "EPUB/revised-1.xhtml#repeat-b",
+        "action": "REUSE",
+        "source": "EPUB/old-1.xhtml#repeat-b",
+        "note": "样书编辑按脚本旧定位选定此提示的版本。"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#repeat-a",
+      "text": "Listen again.",
+      "action": "REUSE",
+      "reason": "样书编辑按脚本旧定位选定此提示的版本。",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#repeat-a",
+          "text": "Listen again.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:05.98",
+              "end": "00:00:07.05"
+            }
+          ]
+        },
+        {
+          "source": "EPUB/old-1.xhtml#repeat-b",
+          "text": "Listen again.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:07.05",
+              "end": "00:00:08.12"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:05.98",
+          "end": "00:00:07.05"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#repeat-a",
+      "decision": {
+        "target": "EPUB/revised-1.xhtml#repeat-a",
+        "action": "REUSE",
+        "source": "EPUB/old-1.xhtml#repeat-a",
+        "note": "样书编辑按脚本旧定位选定此提示的版本。"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#fog",
+      "text": "Fog covers the steps.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#fog",
+          "text": "Fog covers the steps.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:08.12",
+              "end": "00:00:09.785"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:08.12",
+          "end": "00:00:09.785"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#fog"
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#turn1",
+      "text": "Turn east.",
+      "action": "RECORDED",
+      "reason": "样书新读段；时间按合成 PCM 样本计数。",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#turn",
+          "text": "Turn east. Walk slowly.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:09.785",
+              "end": "00:00:11.625"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "pickup:08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f",
+          "begin": "1.99s",
+          "end": "2.975s"
+        }
+      ],
+      "source": null,
+      "decision": {
+        "target": "EPUB/revised-1.xhtml#turn1",
+        "action": "RECORDED",
+        "file": "pickups.mp3",
+        "begin": "1.99s",
+        "end": "2.975s",
+        "note": "样书新读段；时间按合成 PCM 样本计数。",
+        "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#turn2",
+      "text": "Walk slowly.",
+      "action": "RECORDED",
+      "reason": "样书新读段；时间按合成 PCM 样本计数。",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#turn",
+          "text": "Turn east. Walk slowly.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:09.785",
+              "end": "00:00:11.625"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "pickup:08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f",
+          "begin": "2.975s",
+          "end": "4.22s"
+        }
+      ],
+      "source": null,
+      "decision": {
+        "target": "EPUB/revised-1.xhtml#turn2",
+        "action": "RECORDED",
+        "file": "pickups.mp3",
+        "begin": "2.975s",
+        "end": "4.22s",
+        "note": "样书新读段；时间按合成 PCM 样本计数。",
+        "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-1.xhtml",
+      "target": "EPUB/revised-1.xhtml#end",
+      "text": "Close the gate.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-1.xhtml#end",
+          "text": "Close the gate.",
+          "clips": [
+            {
+              "audio": "EPUB/track1.mp3",
+              "begin": "00:00:11.625",
+              "end": "00:00:12.675"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:11.625",
+          "end": "00:00:12.675"
+        }
+      ],
+      "source": "EPUB/old-1.xhtml#end"
+    },
+    {
+      "chapter": "EPUB/revised-2.xhtml",
+      "target": "EPUB/revised-2.xhtml#heading",
+      "text": "Cabin notes",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-2.xhtml#title",
+          "text": "Cabin notes",
+          "clips": [
+            {
+              "audio": "EPUB/track2.mp3",
+              "begin": "00:00:00",
+              "end": "00:00:01.125"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track2.mp3",
+          "begin": "00:00:00",
+          "end": "00:00:01.125"
+        }
+      ],
+      "source": "EPUB/old-2.xhtml#title"
+    },
+    {
+      "chapter": "EPUB/revised-2.xhtml",
+      "target": "EPUB/revised-2.xhtml#signal",
+      "text": "Dim the lamp.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-2.xhtml#signal",
+          "text": "Dim the lamp.",
+          "clips": [
+            {
+              "audio": "EPUB/track2.mp3",
+              "begin": "00:00:01.125",
+              "end": "00:00:02.225"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track2.mp3",
+          "begin": "00:00:01.125",
+          "end": "00:00:02.225"
+        }
+      ],
+      "source": "EPUB/old-2.xhtml#signal"
+    },
+    {
+      "chapter": "EPUB/revised-2.xhtml",
+      "target": "EPUB/revised-2.xhtml#new",
+      "text": "Fold the map.",
+      "action": "RECORDED",
+      "reason": "样书新读段；时间按合成 PCM 样本计数。",
+      "candidates": [],
+      "clips": [
+        {
+          "audio": "pickup:08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f",
+          "begin": "4.22s",
+          "end": "5.465s"
+        }
+      ],
+      "source": null,
+      "decision": {
+        "target": "EPUB/revised-2.xhtml#new",
+        "action": "RECORDED",
+        "file": "pickups.mp3",
+        "begin": "4.22s",
+        "end": "5.465s",
+        "note": "样书新读段；时间按合成 PCM 样本计数。",
+        "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+      }
+    },
+    {
+      "chapter": "EPUB/revised-2.xhtml",
+      "target": "EPUB/revised-2.xhtml#done",
+      "text": "Rest here.",
+      "action": "REUSE",
+      "reason": "唯一同文、语言角色一致、顺序一致",
+      "candidates": [
+        {
+          "source": "EPUB/old-2.xhtml#done",
+          "text": "Rest here.",
+          "clips": [
+            {
+              "audio": "EPUB/track2.mp3",
+              "begin": "00:00:02.225",
+              "end": "00:00:03.23"
+            }
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "audio": "EPUB/track2.mp3",
+          "begin": "00:00:02.225",
+          "end": "00:00:03.23"
+        }
+      ],
+      "source": "EPUB/old-2.xhtml#done"
+    }
+  ],
+  "unused_old": [
+    {
+      "source": "EPUB/old-1.xhtml#scale",
+      "text": "The mark is 1.5 metres high.",
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:02.445",
+          "end": "00:00:04.825"
+        }
+      ]
+    },
+    {
+      "source": "EPUB/old-1.xhtml#turn",
+      "text": "Turn east. Walk slowly.",
+      "clips": [
+        {
+          "audio": "EPUB/track1.mp3",
+          "begin": "00:00:09.785",
+          "end": "00:00:11.625"
+        }
+      ]
+    }
+  ]
+}

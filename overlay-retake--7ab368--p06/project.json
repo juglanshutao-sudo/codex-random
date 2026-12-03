@@ -9,10 +9,13 @@
   "inputs_outputs": "两版书与旧时段→可复用关联、歧义、新录清单",
   "nearest_difference": "SMIL Clock 和 Chapterbook 计算时轴，本工具迁移实际文本修订后旧录音资产的使用依据",
   "owner": "/root/p06",
-  "status": "V2 已修复两项独评缺陷",
-  "version": "V2",
+  "status": "V3 候选，待独立复验",
+  "version": "V3",
   "entry": "retake.py",
-  "demo": "evidence/v1-demo/draft.epub",
+  "demo": "evidence/v3-demo/draft.epub",
   "evidence": "ITERATIONS.md",
-  "verify": "PYTHONDONTWRITEBYTECODE=1 python tests/verify.py"
+  "verify": "PYTHONDONTWRITEBYTECODE=1 python tests/verify.py",
+  "run": "python retake.py examples/narrated.epub examples/revised.epub finished --decisions examples/editor/decisions.json",
+  "revision_owner": "/root/exp12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P06/"
 }

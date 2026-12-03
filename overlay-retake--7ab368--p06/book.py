@@ -108,6 +108,37 @@ def segment(e, path, anchor):
     return Segment(path+"#"+anchor, text_of(e), (block, lang, types), sensitive)
 
 
+def draft_segments(body, name, used):
+    """Anchor leaf narration blocks and preserve uncovered mixed XHTML text in reading order."""
+    blocks = {e for e in body.iter() if e.tag in BLOCKS and not any(
+        c.tag in BLOCKS for c in e.iterdescendants())}
+    fragments = set()
+    # Split only uncovered text nodes. Existing inline elements and their attributes stay intact.
+    for text in list(body.xpath(".//text()")):
+        owner = text.getparent()
+        parent = owner.getparent() if text.is_tail else owner
+        if not text.strip() or any(e in blocks or e.tag in (X+"script", X+"style")
+                                    for e in [parent, *parent.iterancestors()]):
+            continue
+        span = E.Element(X+"span")
+        span.text = str(text)
+        if text.is_tail:
+            owner.tail = None
+            owner.addnext(span)
+        else:
+            owner.text = None
+            owner.insert(0, span)
+        fragments.add(span)
+    out = []
+    for node in body.iter():
+        if node in blocks or node in fragments:
+            if text_of(node) or len(node):
+                item = segment(node, name, identifier(node, used, len(out)+1))
+                item.sensitive |= node in fragments
+                out.append(item)
+    return out
+
+
 class Book:
     def __init__(self, path, narrated):
         with ZipFile(path) as z:
@@ -159,8 +190,7 @@ class Book:
                 body = doc.find(X+"body")
                 require(body is not None, f"缺少 XHTML body {name}")
                 used = set(ids)
-                nodes = [e for e in body.iter() if e.tag in BLOCKS and not any(c.tag in BLOCKS for c in e.iterdescendants())]
-                self.chapters[name] = [segment(e, name, identifier(e, used, n)) for n,e in enumerate(nodes,1) if text_of(e) or len(e)]
+                self.chapters[name] = draft_segments(body, name, used)
         require(self.chapters, "空书脊")
         if narrated:
             require(any(self.chapters.values()), "旧版没有可读的 SMIL 音频段")
@@ -221,7 +251,7 @@ def add_overlays(old, new, rows, output):
         E.SubElement(new.metadata,O+"meta",attrs).text=clock_string(value)
 
     for chapter, segments in new.chapters.items():
-        accepted = [r for r in rows if r["chapter"]==chapter and r["action"]=="REUSE"]
+        accepted = [r for r in rows if r["chapter"]==chapter and r["action"] in ("REUSE","RECORDED")]
         files[chapter]=serial(new.xml[chapter])
         if not accepted:
             continue

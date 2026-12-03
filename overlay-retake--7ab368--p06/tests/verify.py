@@ -128,6 +128,41 @@ class Workflow(unittest.TestCase):
                 name, anchor = row["target"].split("#")
                 self.assertIn(anchor, [node.get("id") for node in ET.fromstring(draft.read(name)).iter()])
 
+    def test_complete_edition_and_stale_take(self):
+        plan = BASE/"examples/editor/decisions.json"
+        self.assertEqual(run(OLD,NEW,self.out,"--decisions",plan).returncode,0)
+        report = json.loads((self.out/"report.json").read_text())
+        self.assertEqual((report["unvoiced_count"],report["counts"]), (0,{"REUSE":10,"RECORDED":4}))
+        with ZipFile(self.out/"draft.epub") as z:
+            self.assertIsNone(z.testzip())
+            anchors = [e.get("src") for name in z.namelist() if name.endswith(".smil")
+                       for e in ET.fromstring(z.read(name)).iter(S+"text")]
+            self.assertEqual(["EPUB/"+s for s in anchors], [r["target"] for r in report["segments"]])
+            self.assertIn((plan.parent/"pickups.mp3").read_bytes(),
+                          [z.read(name) for name in z.namelist() if name.endswith(".mp3")])
+        spec = json.loads(plan.read_text())
+        for failure in ("stale", "duplicate", "past-duration", "source-twice"):
+            modified = json.loads(json.dumps(spec))
+            if failure == "stale": modified["new_sha256"] = "0"*64
+            elif failure == "duplicate": modified["decisions"].append(modified["decisions"][0])
+            elif failure == "past-duration": modified["decisions"][-1]["end"]="10000s"
+            else: modified["decisions"][0]["source"]=modified["decisions"][1]["source"]
+            path=self.folder/(failure+".json")
+            path.write_text(json.dumps(modified))
+            (self.folder/"pickups.mp3").write_bytes((plan.parent/"pickups.mp3").read_bytes())
+            self.assertEqual(run(OLD,NEW,self.folder/failure,"--decisions",path).returncode, 2)
+            self.assertFalse((self.folder/failure).exists())
+
+    def test_uncovered_mixed_text_in_reading_order(self):
+        revised = self.folder/"mixed.epub"
+        mutate(NEW,revised,"EPUB/revised-2.xhtml",b'<p id="new">Fold the map.</p>',
+               b'<div>Intro <em>notice</em><p>Fold the map.</p> end.</div>')
+        self.assertEqual(run(OLD,revised,self.out).returncode,0)
+        rows = json.loads((self.out/"report.json").read_text())["segments"]
+        self.assertEqual([r["text"] for r in rows if r["chapter"].endswith("2.xhtml")],
+                         ["Cabin notes","Dim the lamp.","Intro","notice","Fold the map.","end.","Rest here."])
+        self.assertTrue(all(r["action"]=="REVIEW" for r in rows if r["text"] in ("Intro","notice","end.")))
+
     def test_destination_collision_preserves_file(self):
         self.out.mkdir()
         note=self.out/"report.json"
