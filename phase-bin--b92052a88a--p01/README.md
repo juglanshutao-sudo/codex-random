@@ -18,7 +18,7 @@ python3 verify.py
 
 `--shape` 可选 `uniform`、`gaussian` 或 `mixture`。给定物理格宽 Δ 和潜在标准差 σ，填入 `--step Δ/σ`，范围 0.03 至 12。相位在 0 与 1 之间，以格宽为单位；相位 1 周期回到 0。均匀支持区间是 [−√3,√3]。混合由两个等权正态峰构成，单峰标准差 s 通过 `--width` 设置在 [0.02,1]，峰位为 ±√(1−s²)。因此三个总体都有零均值和单位方差。表中方差乘以 σ² 可恢复物理单位。
 
-复制并修改 [批量条件](examples/study.json) 可改变形状、步长和相位格点数量。`phase_intervals` 等于每周期分段数。输出目录必须是新路径。扫参结果同时保存实际使用的 `config.json`、逐条件原始结果 `sweep.csv` 和 `crossings.csv`。从结果中挑一行，以相同步长、相位和峰宽运行 `case` 即能复核其每一格。重复运行可以把已保存的 config.json 作为输入。程序采用 Python 标准库，在 CPython 3.12.14（Python Software Foundation License）上验证，无需安装额外依赖或联网。
+复制并修改 [批量条件](examples/study.json) 可改变形状、步长和相位格点数量。`phase_intervals` 等于每周期分段数。输出目录必须是新路径。扫参结果同时保存实际使用的 `config.json`、逐条件原始结果 `sweep.csv` 和 `crossings.csv`。从结果中挑一行，以相同步长、相位和峰宽运行 `case` 即能复核其每一格。均匀总体还会生成逐个等误差相位 uniform-boundaries.csv 和连续胜区 uniform-regions.csv，两表独立于采样粒度。summary.json 记录每个输出的计算方式与覆盖范围。重复运行可以把已保存的 config.json 作为输入。程序采用 Python 标准库，在 CPython 3.12.14（Python Software Foundation License）上验证，无需安装额外依赖或联网。
 
 ## 怎样判断校正是否有帮助
 
@@ -26,17 +26,17 @@ python3 verify.py
 
 输出字段 `raw_bias`、`corrected_bias` 保留正负号；`abs_bias_gain` 大于零表示校正的绝对误差较小。`error_variance` 和 `x_error_covariance` 允许复算偏差恒等式。`corrected_negative` 会保留物理上无意义的负方差估计，以便识别过度校正。导出的格账中，`x1`、`error1`、`error2`、`x_error` 分别为 X、e、e² 和 Xe 在该格上的无条件积分，已经包含该格的质量权重。
 
-研究协议和阈值在 V0 探查前写入[实验协议](research/protocol.md)。[全量双精度原始结果](evidence/study/sweep.csv)覆盖 3 个总体 × 6 个步长 × 33 个相位，包含每组的重复周期端点。
+[实验协议](research/protocol.md)与精确探查数据共同进入 V0 提交 10f8945e，早于正式扫参。可核查的版本历史只支持这个先后关系。H1 指定了 h=0.5，H2 指定了四个整格的解析对照。H3 在 V0 提出双峰反转的存在性；s=0.12、h=1 和 32 段是在 V1 落定的演示条件。[全量双精度原始结果](evidence/study/sweep.csv)覆盖 3 个总体 × 6 个步长 × 33 个相位，包含每组的重复周期端点。
 
 | 总体与 h | 相位 | 原偏差 | 校正偏差 | 对应的实测现象 |
 |---|---:|---:|---:|---|
 | 标准正态，0.5 | 0 | +0.020833 | < 10⁻¹⁴ | H1 在全部 32 个独立相位成立 |
-| 均匀，√3/2 | 0.5 | −0.0625 | −0.125 | H2，支撑边缘落在格边，误差翻倍 |
-| 同一均匀总体 | 0 | +0.125 | +0.0625 | 仪表移动半格后，校正误差减半 |
+| 均匀，√3/2 | 0.5 | −0.0625 | −0.125 | H2，复现下述文献 §7.2 的 Case 1 |
+| 同一均匀总体 | 0 | +0.125 | +0.0625 | 复现文献 §7.2 的 Case 2 半格端部 |
 | 双峰，1，s = 0.12 | 0 | +0.000015 | −0.083318 | H3，峰中心附近舍入对方差影响很小 |
 | 同一双峰总体 | 0.5 | +0.201982 | +0.118649 | 移动半格使校正占优 |
 
-576 个独立设计点中，校正赢 427 个、原读数赢 149 个；35 个点的校正方差为负。这些计数取决于本实验选定的设计点。以 h = √3/2 的均匀总体为例，[分界表](evidence/study/crossings.csv)在相位 0.34375–0.375 和 0.625–0.65625 发现胜负互换。表中的范围是相邻采样点夹住的区间，两个相同标签的端点之间也可能另有交点。模型假设为无截幅连续信号、无限范围最近格量化、总体参数已知。实际样本方差的不确定性超出此处结论的适用范围。
+576 个独立设计点中，校正赢 427 个、原读数赢 149 个；35 个点的校正方差为负。这些计数取决于本实验选定的设计点。以 h = √3/2 的均匀总体为例，[分界表](evidence/study/crossings.csv)在相位 0.34375–0.375 和 0.625–0.65625 发现胜负互换。这张表只记录相邻采样点夹住的区间。[均匀总体分界明细](evidence/study/uniform-boundaries.csv)将这一组的两个交点定位到 0.3535533905932738 和 0.6464466094067263。正态和混合总体仍可能有同号端点间的隐藏交点。模型假设为无截幅连续信号、无限范围最近格量化、总体参数已知。实际样本方差的不确定性超出此处结论的适用范围。
 
 ## 两项计算难点
 
@@ -48,9 +48,9 @@ python3 verify.py
 
 | 实读参照 | 参照中的能力 | 本项目实现及差距 |
 |---|---|---|
-| [Schneeweiss、Komlos、Ahmad，Symmetric and Asymmetric Rounding](https://epub.ub.uni-muenchen.de/1847/1/paper_479.pdf) | 从连续总体到组距数据的矩关系，并讨论非对称和概率舍入 | 对确定性最近格舍入逐格积分，展示近似的正例与负例。非对称规则和各类末位偏好尚未建模。 |
+| [Schneeweiss、Komlos、Ahmad，Symmetric and Asymmetric Rounding](https://epub.ub.uni-muenchen.de/1847/1/paper_479.pdf) | §7.2（印刷页 19–23）讨论均匀总体的两种端格安排：Case 1 两端均为整格，本实验 φ=0.5，原偏差 −h²/12；Case 2 两端为半格，本实验 φ=0，原偏差 +h²/6 | 上述两例均为文献复现。另行设计的双正态混合相位扫描是本实验对照。非对称规则和各类末位偏好尚未建模。 |
 | [Widrow、Kollár、Liu，Statistical Theory of Quantization](https://isl.stanford.edu/~widrow/papers/j1996statisticaltheory.pdf) | 通过量化定理说明何时均匀独立噪声会给出正确矩 | 直接测二阶矩和依赖项，并给出截尾界。尚无输入特征函数的频域判据。 |
-| [Widrow，A Study of Rough Amplitude Quantization by Means of Nyquist Sampling Theory](https://www-isl.stanford.edu/~widrow/papers/j1956astudy.pdf) | 从采样角度分析粗量化、量化误差及其矩 | 以粗糙格宽和窄峰设计观察方差校正失效。初版的相位交叉仍取决于离散网格密度。 |
+| [Widrow，A Study of Rough Amplitude Quantization by Means of Nyquist Sampling Theory](https://www-isl.stanford.edu/~widrow/papers/j1956astudy.pdf) | 从采样角度分析粗量化、量化误差及其矩 | 以粗糙格宽和窄峰设计观察方差校正失效。均匀总体的连续胜区现可逐段求解。其他两种总体的相位交叉仍取决于离散网格密度。 |
 
 参照仅通过外部链接提供，程序、配置与实验数据为本项目原作。没有复制论文图表或测量数据。
 
@@ -58,3 +58,18 @@ python3 verify.py
 
 - **V0** 先写可反驳的三个假设，再运行 `python3 research/probe.py`。两种仪表相位的有理数结果保存在 [v0-probe.json](evidence/v0-probe.json)。这一探查只覆盖均匀总体。
 - **V1** 将三种总体、协方差分解、可配置扫参、按格导出、截尾界与异常输入纳入同一入口。`python3 verify.py` 重放 594 行结果，含重复相位；验证 54 格的独立密度积分。当前交点以采样区间表达，峰宽、混合权重和舍入方式对应上面给定的模型范围。
+
+- **V2** 根据三份独立 V1 审查，在冻结提交 56949631ef0c2dc276ecfa8d570ecc3e864dd726 上复现稀有格方差消失、文献复现归属及同号网格隐藏交点。改用相对质量最大格的两遍中心矩累加，更新对应截尾界，补入 §7.2 的案例与 V0/V1 参数来源。运行 `python3 research/challenges.py v2` 可重算两项文献控制与罕见格反例。[V2 数值记录](evidence/v2-review-checks.json) · [逐格质量](evidence/v2-rare-cell/cells.csv)
+- **V3** 用均匀端点的换格相位划分每个周期，逐段求出全部误差相等的实根。增加连续相位区间长度，令仅占周期 1.36% 的反向区域可以在粗网格下复现。运行 `python3 research/challenges.py v3` 可以独立对照四根的夹区、640 个闭式方差偏差和 160 个闭式根。[V3 数值记录](evidence/v3-review-checks.json)
+
+## 连续相位与容易漏掉的区间
+
+```sh
+python3 phasebin.py sweep examples/hidden-window.json --out my-windows
+```
+
+这个输入固定 h = 0.64。32 个采样相位都支持校正；在两处很窄的相位区间，保留原方差的绝对偏差更小。四个交点依次为 0.2029327384、0.2097575895、0.7902424105、0.7970672616。两段合计占整个周期的 1.3649702266%。独立的 512 段扫描找到 8 个反向样点；按实际格与支撑区间的交长求方差再二分，四根都与解析输出相差小于 2×10⁻¹³。[采样反转表](evidence/v3-hidden-window/crossings.csv) · [连续分界](evidence/v3-hidden-window/uniform-boundaries.csv) · [胜区及长度](evidence/v3-hidden-window/uniform-regions.csv)
+
+令 K 为观测落入的格号，在相位 φ 下 Q = h(K+φ)。均匀分布的左右两个支撑端点各有一个换格相位。两个相邻换格相位之间，内部各格质量不变，最左和最右格的质量随 φ 线性变化。因此 E(K) 和 E(K²) 是 φ 的一次函数，而等绝对偏差条件 h²[E(K²)−E(K)²]−1−h²/24 = 0 至多是二次方程。程序逐段解根，再用相邻根之间的中点判断胜方。整段落进同一格时方差为零，该段原估计胜出。运算采用 70 位十进制精度，导出相位为双精度；根表的残差在实际导出的相位上重新计算。胜区长度是相位空间的几何比例，应用到随机仪表偏移时还需对偏移的分布作出假设。[分段求根实现](uniform_phase.py)
+
+另一个不同尺度的挑战出现在 h = 5、φ = 0.17、s = 0.075 的双峰总体。−4.15 格只有约 7.99×10⁻¹⁹ 的概率，却使方差严格大于零。V1 的原点二阶矩减去均值平方得到 0。V2 先将格中心平移到质量最大的一格，再累加围绕条件均值的平方偏差，得到 1.9985469253065454×10⁻¹⁷；独立尾积分近似值为 1.998546925306457×10⁻¹⁷，相对偏差 4.43×10⁻¹⁴。标准研究设计中的 427/149 胜负计数和 35 项负校正仍可重放。[稀有格算例](evidence/v2-rare-cell/summary.json)

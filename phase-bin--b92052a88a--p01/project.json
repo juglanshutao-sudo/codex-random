@@ -2,11 +2,17 @@
   "title": "Phase Bin · 仪表取整后，方差应当减去多少？",
   "category": "F",
   "core_mechanism": "分箱截断矩与取整误差协方差分解，检验 Sheppard 方差校正在仪表相位变化时的收益",
-  "keywords": ["Sheppard correction","grouped variance","grid phase","rounding","quantization covariance"],
+  "keywords": [
+    "Sheppard correction",
+    "grouped variance",
+    "grid phase",
+    "rounding",
+    "quantization covariance"
+  ],
   "project_id": "20261202-b92052a88a-P01",
   "batch_id": "20261202-b92052a88a",
-  "status": "in_progress",
-  "version": "V1",
+  "status": "in_review",
+  "version": "V3",
   "run": "python3 phasebin.py case --shape uniform --step 0.8660254037844386 --phase 0.5 --out my-reading",
   "demo": "evidence/study",
   "review": "reviews/README.md"

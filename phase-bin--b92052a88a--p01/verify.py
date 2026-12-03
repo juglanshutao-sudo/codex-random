@@ -79,6 +79,10 @@ def main():
     v0 = json.loads(run(["research/probe.py"]))
     assert v0 == json.loads((ROOT/"evidence/v0-probe.json").read_text())
     assert v0[1]["raw_bias"] == "-1/12" and v0[1]["corrected_bias"] == "-1/6"
+    v2 = json.loads(run(["research/challenges.py","v2"]))
+    assert v2["relative_error"] < 1e-8 and v2["v1_origin_subtraction"] == 0.0
+    v3 = json.loads(run(["research/challenges.py","v3"]))
+    assert len(v3["analytic_phases"]) == 4 and v3["integer_grid_roots_tested"] == 160
     checked = 0
     for sh,h,phase,width in [("gaussian",0.63,0.33,1),("uniform",0.91,0.17,1),
                               ("mixture",0.77,0.35,0.12)]:
@@ -108,15 +112,27 @@ def main():
         tmp = Path(temp)
         output = tmp/"replay"
         run(["phasebin.py","sweep","examples/study.json","--out",str(output)])
-        for f in ("sweep.csv","crossings.csv"):
+        for f in ("sweep.csv","crossings.csv","uniform-regions.csv","uniform-boundaries.csv"):
             compare_tables(output/f,ROOT/"evidence/study"/f)
+        hidden = tmp/"hidden"
+        run(["phasebin.py","sweep","examples/hidden-window.json","--out",str(hidden)])
+        for f in ("sweep.csv","crossings.csv","uniform-regions.csv","uniform-boundaries.csv"):
+            compare_tables(hidden/f, ROOT/"evidence/v3-hidden-window"/f)
+        info=json.loads((hidden/"summary.json").read_text())
+        assert info["crossing_events"] == 0 and info["uniform_boundary_count"] == 4
+        assert "Sampled" in info["crossing_scope"]["gaussian_and_mixture"]
+        one = tmp/"rare"
+        run(["phasebin.py","case","--shape","mixture","--width",".075","--step","5","--phase",".17","--out",str(one)])
+        current = json.loads((one/"summary.json").read_text())["rounded_variance"]
+        assert math.isclose(current, v2["independent_two_bin_value"], rel_tol=1e-8, abs_tol=0)
+        compare_tables(one/"cells.csv",ROOT/"evidence/v2-rare-cell/cells.csv")
         run(["phasebin.py","case","--shape","uniform","--step",str(h),"--phase","0.5","--out",str(tmp/"case")])
         compare_tables(tmp/"case/cells.csv",ROOT/"evidence/aligned/cells.csv")
         for bad in ("nan","0","1000"):
             run(["phasebin.py","case","--shape","uniform","--step",bad,"--out",str(tmp/"bad")],2)
         assert not (tmp/"bad").exists()
         run(["phasebin.py","sweep","examples/study.json","--out",str(output)],2)
-    print(f"PASS — exact V0 controls, {checked} bins x 5 quadrature moments, H1–H3, mirror/period invariance, 594 rows, CLI errors and replay")
+    print(f"PASS — exact V0 controls, {checked} bins x 5 quadrature moments, H1–H3, mirror/period invariance, 594-row replay, rare-bin relative accuracy, 4 hidden roots, 640 analytic biases, 160 analytic roots, CLI errors and replay")
 
 
 if __name__ == "__main__":

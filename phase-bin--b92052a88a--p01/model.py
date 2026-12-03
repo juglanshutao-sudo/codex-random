@@ -63,8 +63,13 @@ def tail_bounds(parts, h):
         c = abs(mu) + h/2
         b1 += weight * (c*p + sd*z1)
         b2 += weight * (c*c*p + 2*c*sd*z1 + sd*sd*z2)
-    # |E Q| = |E e| <= h/2. Compare full and partial central moments.
-    return p, b2 + b1*(h+b1)
+    # The ledger uses its own conditional mean. The full central moment
+    # equals the ledger moment plus the omitted central moment and the
+    # retained mass times the squared displacement of the two means.
+    # |E Q| <= h/2, retained mass >= 1-p.
+    tail_central = b2 + h*b1 + (h/2)**2*p
+    mean_shift = (b1 + p*h/2)**2 / (1-p)
+    return p, tail_central + mean_shift
 
 
 def validate_case(shape, h, phase, width):
@@ -72,7 +77,7 @@ def validate_case(shape, h, phase, width):
         raise ValueError("shape must be gaussian, uniform or mixture")
     for label, value, low, high in [("step", h, 0.03, 12), ("phase", phase, 0, 1),
                                     ("width", width, 0.02, 1)]:
-        if type(value) not in (float, int) or not math.isfinite(value) or not low <= value <= high:
+        if type(value) not in (float, int) or not low <= value <= high or not math.isfinite(value):
             raise ValueError(f"{label} must be a finite number in [{low}, {high}]")
 
 
@@ -96,12 +101,15 @@ def analyze(shape, h, phase, width=0.15):
             cells.append(dict(k=k, left=q-h/2, right=q+h/2, q=q, mass=p,
                               x1=x1, error1=e1, error2=e2, x_error=xe))
     mass = math.fsum(c["mass"] for c in cells)
-    qbar = math.fsum(c["q"]*c["mass"] for c in cells)
-    q2 = math.fsum(c["q"]**2*c["mass"] for c in cells)
+    # Translate the points first. A rare adjacent cell can carry a real
+    # variance far below an ulp of the uncentred second moment.
+    origin = max(cells, key=lambda c: c["mass"])["q"]
+    offsets = [(c["q"]-origin, c["mass"]) for c in cells]
+    mean_offset = math.fsum(x*p for x, p in offsets) / mass
+    raw = math.fsum(p*(x-mean_offset)**2 for x, p in offsets)
     ebar = math.fsum(c["error1"] for c in cells)
     ve = math.fsum(c["error2"] for c in cells) - ebar**2
     cov = math.fsum(c["x_error"] for c in cells)  # E[X]=0
-    raw = q2-qbar*qbar
     corrected = raw-h*h/12
     bias = raw-1
     gain = abs(bias)-abs(corrected-1)

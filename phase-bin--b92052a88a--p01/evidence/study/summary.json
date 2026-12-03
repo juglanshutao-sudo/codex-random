@@ -6,6 +6,13 @@
     "tie": 0
   },
   "crossing_events": 22,
+  "uniform_boundary_count": 14,
+  "crossing_scope": {
+    "crossings.csv": "Sampled transitions and ties for all models. Same-sign endpoints can hide crossings.",
+    "uniform-boundaries.csv": "All equal-bias roots of the uniform model's piecewise quadratics on [0,1), at 70-digit working precision. Phases exported in binary64.",
+    "uniform-regions.csv": "Open-interval winners for the uniform model. Root phases have equal absolute bias. Fractions denote phase lengths.",
+    "gaussian_and_mixture": "Sampled results only; no boundary completeness claim."
+  },
   "negative_corrected": 35,
   "max_absolute_balance_residual": 8.881784197001252e-16
 }

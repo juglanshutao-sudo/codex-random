@@ -21,15 +21,16 @@ def draw(folder, out):
     fig.patch.set_facecolor("#f8f8f2")
     fig.subplots_adjust(top=.72, bottom=.22, left=.08, right=.965, wspace=.20)
     fig.text(.08, .89, "When can a cavity iteration stop?", fontsize=22, weight="bold")
-    fig.text(.08, .81, f"{s['patches']} equal-area patches    /    max transfer row sum {s['q']:.4g}"
+    fig.text(.08, .81, f"{s['patches']} diffuse patches    /    max transfer row sum {s['q']:.4g}"
                        f"    /    absolute target {s['target']:.1e}", color="#50615b")
     for ax, method, title in zip(axes, ["plain", "anderson"], ["Ordinary iteration", "Anderson mixing"]):
         ax.set_facecolor("#f8f8f2")
         tr = [r for r in rows if r["method"] == method]
         x = [int(r["products"]) for r in tr]
+        exact = all(r["error_inf"] for r in tr)
         styles = [("bound_inf", "Residual bound", "#8e9790", ":", 1.6),
                   ("residual_inf", "Residual", "#bc6b39", "--", 1.7),
-                  ("error_inf", "True error", "#14695e", "-", 2.5)]
+                  ("error_inf" if exact else "error_upper", "True error" if exact else "Certified error ceiling", "#14695e", "-", 2.5)]
         for field, label, color, ls, width in styles:
             y = np.array([float(r[field]) for r in tr])
             ax.plot(x, np.where(y>0, y, np.nan), label=label, color=color, ls=ls, lw=width)

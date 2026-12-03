@@ -1,4 +1,4 @@
-"""Steady equal-area diffuse exchange; budgets count evaluated F @ J products."""
+"""Steady closed diffuse exchange; budgets count evaluated F @ J products."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,8 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
+
+from certificate import Certificate, rational
 
 
 def validated(data):
@@ -33,11 +35,18 @@ def validated(data):
         raise ValueError("require F, emission ≥ 0 and 0 ≤ rho < 1")
     if not np.allclose(F.sum(axis=1), 1, rtol=0, atol=1e-12):
         raise ValueError("F rows must sum to one for a closed cavity")
-    if not np.allclose(F, F.T, rtol=0, atol=1e-12):
-        raise ValueError("equal-area reciprocity requires symmetric F")
-    if np.max(rho * F.sum(axis=1)) >= 1:
-        raise ValueError("the entered operator must be an infinity-norm contraction")
-    return F, rho, emission
+    areas = np.asarray(data.get("areas", np.ones(len(F))))
+    if areas.shape != rho.shape or areas.dtype.kind not in "iuf":
+        raise ValueError("areas must contain one positive real number per patch")
+    areas = areas.astype(float)
+    if not np.isfinite(areas).all() or (areas <= 0).any():
+        raise ValueError("each patch area must be positive and finite")
+    # Compare local exchanged powers so small surfaces retain a meaningful test.
+    exchange = areas[:, None] * F
+    if not np.allclose(exchange, exchange.T, rtol=1e-12, atol=0):
+        raise ValueError("reciprocity requires areas[i]*F[i,j] = areas[j]*F[j,i]")
+    return F, rho, emission, areas
+
 
 
 def make_case(coupling=0.1, reflectance=0.995, contrast=0.02, uniform=False):
@@ -53,6 +62,14 @@ def make_case(coupling=0.1, reflectance=0.995, contrast=0.02, uniform=False):
     rho = [reflectance - contrast * scale for scale in (0, .2, .4, .7, .25, .5, 1, .8)]
     emission = [1.] * 8 if uniform else [1., 0., 0., 0., 0., 0., 0., 0.]
     return dict(F=F.tolist(), rho=rho, emission=emission)
+
+
+def sphere_case(ratio, inner_reflectance, outer_reflectance):
+    """Two concentric gray spheres. ratio = A_inner/A_outer = (r/R)^2."""
+    if not 0 < ratio < 1 or not 0 <= inner_reflectance < 1 or not 0 <= outer_reflectance < 1:
+        raise ValueError("require 0 < area ratio < 1 and 0 ≤ reflectances < 1")
+    return dict(F=[[0., 1.], [ratio, 1-ratio]], areas=[ratio, 1.],
+                rho=[inner_reflectance, outer_reflectance], emission=[1., 0.])
 
 
 def mixed_step(history, image, residual, memory):
@@ -89,11 +106,11 @@ class Transfer:
         return self.F @ state
 
 
-def iterate(F, rho, emission, reference, method, budget, memory):
+def iterate(F, rho, emission, areas, proof, method, budget, memory, target):
     x = np.zeros(len(F))
     history = []
     exchange = Transfer(F)
-    q = float(np.max(rho * F.sum(axis=1)))
+    target_exact = rational(target)
     records = []
     while exchange.products < budget:
         irradiation = exchange.apply(x)
@@ -101,9 +118,8 @@ def iterate(F, rho, emission, reference, method, budget, memory):
         residual = image - x
         norm = float(np.max(abs(residual)))
         row = dict(method=method, products=exchange.products,
-                   residual_inf=norm, error_inf=float(np.max(abs(reference-x))),
-                   bound_inf=norm/(1-q),
-                   energy_defect=float(emission.sum() - (1-rho) @ irradiation),
+                   float_residual_inf=norm, **proof.assess(x, target_exact),
+                   energy_defect=float(areas @ (emission - (1-rho)*irradiation)),
                    minimum_J=float(x.min()), J=json.dumps(x.tolist(), separators=(",", ":")))
         if exchange.products == budget:
             step = (x, "budget_end", 0, 0, 0., float(x.min()))
@@ -121,27 +137,28 @@ def run(data, budget, memory, target):
         raise ValueError("budget must be in 1..10000 and memory in 1..32")
     if not math.isfinite(target) or target <= 0:
         raise ValueError("target must be positive and finite")
-    F, rho, emission = validated(data)
-    a = np.eye(len(F)) - rho[:, None] * F
-    reference = np.linalg.solve(a, emission)
-    if not np.isfinite(reference).all():
-        raise ValueError("reference overflow; rescale emission")
+    F, rho, emission, areas = validated(data)
+    proof = Certificate(F, rho, emission)
     traces = []
     methods = {}
     for method in ("plain", "anderson"):
-        rows = iterate(F, rho, emission, reference, method, budget, memory)
-        def first(metric):
-            return next((r["products"] for r in rows if r[metric] <= target), None)
-        methods[method] = dict(first_true=first("error_inf"), first_bound=first("bound_inf"),
-                               first_residual=first("residual_inf"),
-                               final_error=rows[-1]["error_inf"], final_residual=rows[-1]["residual_inf"],
+        rows = iterate(F, rho, emission, areas, proof, method, budget, memory, target)
+        determinate = next((r for r in rows if r["true_decision"] != "miss"), None)
+        first_true = determinate["products"] if determinate and determinate["true_decision"] == "hit" else None
+        status = determinate["true_decision"] if determinate else "budget_exhausted"
+        methods[method] = dict(first_true=first_true, first_true_status=status,
+                               first_certified_hit=next((r["products"] for r in rows if r["true_decision"] == "hit"), None),
+                               first_bound=next((r["products"] for r in rows if r["bound_hit"]), None),
+                               first_residual=next((r["products"] for r in rows if r["residual_hit"]), None),
+                               first_float_residual=next((r["products"] for r in rows if r["float_residual_inf"] <= target), None),
+                               final_error=rows[-1]["error_inf"], final_error_interval=[rows[-1]["error_lower"],rows[-1]["error_upper"]],
+                               final_residual=rows[-1]["residual_inf"],
                                restarts=sum(r["next_step"].startswith("restart") for r in rows),
                                negative_candidates=sum(r["candidate_min"] < 0 for r in rows))
         traces.extend(rows)
     summary = dict(budget=budget, target=target, memory=memory, patches=len(F),
-                   q=float(np.max(rho * F.sum(axis=1))), reference=reference.tolist(),
-                   oracle_residual=float(np.linalg.norm(emission-a @ reference, np.inf)),
-                   condition_inf=float(np.linalg.cond(a, np.inf)), methods=methods)
+                   areas=areas.tolist(), diagnostic_rows=len(traces),
+                   **proof.metadata(), methods=methods)
     return summary, traces
 
 
@@ -175,6 +192,10 @@ def main():
     create.add_argument("--reflectance", type=float, default=.995)
     create.add_argument("--contrast", type=float, default=.02, help="absolute reflectance range")
     create.add_argument("--uniform-source", action="store_true")
+    sphere = sub.add_parser("spheres", help="print a two-sphere analytical view-factor case")
+    sphere.add_argument("--area-ratio", type=float, default=.5, help="inner area / outer area")
+    sphere.add_argument("--inner-reflectance", type=float, default=.5)
+    sphere.add_argument("--outer-reflectance", type=float, default=.75)
     compare = sub.add_parser("run", help="compare both methods from zero")
     compare.add_argument("case", type=Path)
     compare.add_argument("--budget", type=int, default=80)
@@ -187,6 +208,8 @@ def main():
             if args.command == "make":
                 case = make_case(args.coupling, args.reflectance, args.contrast, args.uniform_source)
                 print(json.dumps(case, indent=2))
+            elif args.command == "spheres":
+                print(json.dumps(sphere_case(args.area_ratio, args.inner_reflectance, args.outer_reflectance), indent=2))
             else:
                 case = json.loads(args.case.read_text(encoding="utf-8"))
                 summary = write_run(case, args.budget, args.memory, args.target, args.out)

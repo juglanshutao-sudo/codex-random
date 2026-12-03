@@ -5,9 +5,9 @@ import csv
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from model import analyze, validate_case
+from uniform_phase import solve_uniform
 
 
 def save_json(path, data):
@@ -16,7 +16,7 @@ def save_json(path, data):
 
 def write_csv(path, records, keys=None):
     with path.open("w", newline="", encoding="utf-8") as out:
-        writer = csv.DictWriter(out, fieldnames=keys or list(records[0]))
+        writer = csv.DictWriter(out, fieldnames=keys or list(records[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -47,9 +47,14 @@ def read_config(path):
 
 def sweep(cfg, dest):
     rows, brackets = [], []
+    boundaries, regions = [], []
     n = cfg["phase_intervals"]
     for m in cfg["models"]:
         for h in cfg["steps"]:
+            if m["shape"] == "uniform":
+                roots, intervals = solve_uniform(h)
+                boundaries.extend(dict(step=h, **root) for root in roots)
+                regions.extend(dict(step=h, **interval) for interval in intervals)
             prev = None
             for i in range(n+1):
                 phase = i/n
@@ -66,10 +71,21 @@ def sweep(cfg, dest):
     save_json(dest/"config.json", cfg)
     write_csv(dest/"sweep.csv", rows)
     write_csv(dest/"crossings.csv", brackets, ["shape","peak_sd","step","left","right","event"])
+    write_csv(dest/"uniform-boundaries.csv", boundaries,
+              ["step","phase","before","after","type","score_at_exported_phase"])
+    write_csv(dest/"uniform-regions.csv", regions,
+              ["step","left","right","winner","phase_fraction"])
     counts = {who: sum(r["winner"] == who for r in rows if r["phase"] < 1)
               for who in ("raw","corrected","tie")}
     report = dict(rows=len(rows), wins_excluding_repeat_phase=counts,
-                  crossing_events=len(brackets), negative_corrected=sum(
+                  crossing_events=len(brackets), uniform_boundary_count=len(boundaries),
+                  crossing_scope={
+                      "crossings.csv": "Sampled transitions and ties for all models. Same-sign endpoints can hide crossings.",
+                      "uniform-boundaries.csv": "All equal-bias roots of the uniform model's piecewise quadratics on [0,1), at 70-digit working precision. Phases exported in binary64.",
+                      "uniform-regions.csv": "Open-interval winners for the uniform model. Root phases have equal absolute bias. Fractions denote phase lengths.",
+                      "gaussian_and_mixture": "Sampled results only; no boundary completeness claim."
+                  },
+                  negative_corrected=sum(
                       r["corrected_negative"] for r in rows if r["phase"] < 1),
                   max_absolute_balance_residual=max(abs(r["balance_residual"]) for r in rows))
     save_json(dest/"summary.json", report)
