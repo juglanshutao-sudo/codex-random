@@ -10,12 +10,15 @@ class LimitError(ValueError):
     pass
 
 
-def bounded(values):
-    if any(x.bit_length() > MAX_BITS for x in values):
-        raise LimitError(f"intermediate integer exceeds {MAX_BITS} bits")
+def bounded(values, stats=None):
+    bits = max((x.bit_length() for x in values), default=0)
+    if stats is not None:
+        stats["peak_bits"] = max(stats["peak_bits"], bits)
+    if bits > MAX_BITS:
+        raise LimitError(f"intermediate integer exceeds {MAX_BITS} bits ({bits} observed)")
 
 
-def move(v, op, inverse=False):
+def move(v, op, inverse=False, stats=None):
     """Apply one elementary row operation to a column vector in place."""
     kind, i, *args = op
     if kind.endswith("swap"):
@@ -26,21 +29,23 @@ def move(v, op, inverse=False):
     else:
         j, q = args
         v[i] += (-q if inverse else q) * v[j]
-        bounded([v[i]])
+        bounded([v[i]], stats)
 
 
-def smith(rows, n):
+def smith(rows, n, limit=MAX_OPS, stats=None, light_pivot=False):
     a = [row[:] for row in rows]
     m = len(a)
     ops = []
 
     def record(op):
-        if len(ops) >= MAX_OPS:
-            raise LimitError(f"reduction exceeds {MAX_OPS} operations")
+        if len(ops) >= limit:
+            raise LimitError(f"exhausted remaining operation budget ({limit})")
         ops.append(op)
+        if stats is not None:
+            stats["reduction_operations"] = len(ops)
         if op[0].startswith("col"):
             for row in a:
-                move(row, op)
+                move(row, op, stats=stats)
         else:
             kind, i, *args = op
             if kind == "row_swap":
@@ -51,15 +56,23 @@ def smith(rows, n):
             else:
                 j, q = args
                 a[i] = [x + q*y for x, y in zip(a[i], a[j])]
-                bounded(a[i])
+                bounded(a[i], stats)
 
     diag = []
     for k in range(min(m, n)):
-        candidates = [(abs(a[i][j]), i, j) for i in range(k, m)
-                      for j in range(k, n) if a[i][j]]
+        # A small absolute pivot limits Euclidean remainder size. The third
+        # attempt breaks ties by the product of active row/column L1 norms.
+        # Favoring lighter rows/columns changes the associated basis vectors.
+        row_weight = [1]*m
+        col_weight = [1]*n
+        if light_pivot:
+            row_weight = [sum(abs(x) for x in row[k:]) for row in a]
+            col_weight = [sum(abs(row[j]) for row in a[k:]) for j in range(n)]
+        candidates = [(abs(a[i][j]), row_weight[i]*col_weight[j], i, j)
+                      for i in range(k, m) for j in range(k, n) if a[i][j]]
         if not candidates:
             break
-        _, i, j = min(candidates)
+        _, _, i, j = min(candidates)
         if i != k:
             record(["row_swap", k, i])
         if j != k:
@@ -97,19 +110,19 @@ def smith(rows, n):
     return diag, ops
 
 
-def push_query(q, ops):
+def push_query(q, ops, stats=None):
     out = q[:]
     for op in ops:
         if op[0].startswith("row"):
-            move(out, op)
+            move(out, op, stats=stats)
     return out
 
 
-def lift_generator(i, rank, ops):
+def lift_generator(i, rank, ops, stats=None):
     v = [int(i == j) for j in range(rank)]
     for op in reversed(ops):
         if op[0].startswith("row"):
-            move(v, op, inverse=True)
+            move(v, op, inverse=True, stats=stats)
     return v
 
 
@@ -119,14 +132,15 @@ def element_order(diag, q):
     return lcm(*(d // gcd(d, x) for d, x in zip(diag, q)))
 
 
-def lift_filling(diag, q, order, n, ops):
+def lift_filling(diag, q, order, n, ops, stats=None):
     v = [order*x//d for d, x in zip(diag, q)] + [0]*(n-len(diag))
+    bounded(v, stats)
     # A column addition C_i += t C_j multiplies on the right by I+tE_ji.
     for op in reversed(ops):
         if op[0].startswith("col"):
             if op[0] == "col_add":
                 _, i, j, t = op
-                move(v, ["row_add", j, i, t])
+                move(v, ["row_add", j, i, t], stats=stats)
             else:
-                move(v, op)
+                move(v, op, stats=stats)
     return v

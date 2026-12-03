@@ -4,10 +4,18 @@
   "core_mechanism": "用生成森林构造整数循环基，记录幺模初等行列操作至 Smith 正规形，反推原胞腔生成环和最小正倍数填充并独立重放。",
   "project_id": "20261202-48b7b984-P14",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_recheck",
   "run": "python3 -B chains.py examples/mixed-4-6.json",
   "demo": "evidence/mixed-certificate.json",
-  "review": "evidence/V1.md",
-  "keywords": ["integer homology", "cellular homology", "Smith normal form", "整数同调", "循环基", "扭元", "填充证书"]
+  "review": "evidence/V3.md",
+  "keywords": [
+    "integer homology",
+    "cellular homology",
+    "Smith normal form",
+    "整数同调",
+    "循环基",
+    "扭元",
+    "填充证书"
+  ]
 }
