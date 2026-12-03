@@ -1,13 +1,18 @@
 {
+  "id": "P06",
   "batch_id": "20261202-713f199d",
-  "project_id": "20261202-713f199d-P06",
-  "slot": "P06",
-  "category": "G",
-  "owner": "/root/p06",
-  "project_path": "discriminant-desk--713f--p06",
-  "title": "判别式约化台",
-  "summary": "数论学习者检验两个正定整二元二次型的真等价性",
-  "core_mechanism": "用SL2整数基变换规范约化，回放变换并枚举负判别式的本原约化类",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "name": "Discriminant Desk · 判别式工作台",
+  "directory": "discriminant-desk--713f--p06",
+  "owner": "P06",
+  "version": "V1",
+  "status": "frozen_for_review",
+  "form": "Python 标准库 CLI",
+  "purpose": "二元正定整型真等价约化及本原类枚举",
+  "interaction": "reduce 生成证书，verify 验算，classes 列出代表",
+  "mechanism": "Gauss 约化及 SL(2,Z) 矩阵累积、三点多项式验证、整数有界枚举",
+  "keywords": ["binary-quadratic-forms", "Gauss-reduction", "SL2", "class-number"],
+  "entry": "desk.py",
+  "examples": ["examples/reduction.json", "examples/classes-minus23.json"],
+  "verification": "python3 -B -m unittest discover -v",
+  "evidence": ["evidence/v0.txt", "evidence/v1.txt", "evidence/v1.sha256"]
 }
