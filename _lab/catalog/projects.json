@@ -3034,6 +3034,29 @@
     "path": "cap-inheritance--4870ed28--p08"
   },
   {
+    "title": "等容极限",
+    "summary": "同一浮点输入上比较直接逆流ε–NTU、平衡极限、expm1改写与高精度参照，定位误差地带",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "capacity-limit--713f--p04/project.json",
+    "source_sha256": "cb83a882937e48cd9a45da56c8a0e6088f5b966dcb05b290810ca6655d6e0009",
+    "project_id": "20261202-713f199d-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P04/README.md",
+    "demo": "evidence/capacity.png",
+    "run": "python3 -B capacity.py sweep --out /tmp/capacity-replay",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "换热器",
+      "有效度",
+      "逆流",
+      "浮点相消",
+      "expm1",
+      "NTU"
+    ],
+    "path": "capacity-limit--713f--p04"
+  },
+  {
     "title": "乐队变调双谱夹",
     "summary": "解析 ChordPro 和弦根音、扩展和低音并计算源夹位与新夹位的两个移调，保留歌词锚点",
     "category": "C",
@@ -7118,6 +7141,27 @@
     "path": "discordant-pairs--b9067e--p02"
   },
   {
+    "title": "判别式约化台",
+    "summary": "用SL2整数基变换规范约化，回放变换并枚举负判别式的本原约化类",
+    "category": "G",
+    "status": "V3 已通过独立复验",
+    "source": "discriminant-desk--713f--p06/project.json",
+    "source_sha256": "e5b8a568d5aa2cf6fe0d9018e10108f932e27d71f41ff0725728886c5ba5bd64",
+    "project_id": "20261202-713f199d-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P06/final.md",
+    "demo": "examples/reduction.json",
+    "run": "python3 desk.py reduce 33 139 147",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "binary-quadratic-forms",
+      "Gauss-reduction",
+      "SL2",
+      "class-number"
+    ],
+    "path": "discriminant-desk--713f--p06"
+  },
+  {
     "title": "晚祷窗花 · Disk Vespers",
     "summary": "沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘",
     "category": "A",
@@ -7594,6 +7638,21 @@
       "反射谱"
     ],
     "path": "duct-quarter--5fb1bc7f--p03"
+  },
+  {
+    "title": "双面试印台",
+    "summary": "翻边坐标反射、四角测量拟合与逐卡前后面几何复核",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "duplex-proof--713f--p09/project.json",
+    "source_sha256": "dc424aee13e20e398612396e11baf066b0835e098c00fc65bc0e0cf92491b6cb",
+    "project_id": "20261202-713f199d-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P09/final.md",
+    "demo": "demo/print-long/cards.pdf",
+    "run": "python3 proof.py deck examples/deck.json --edge long --out my-cards",
+    "batch_id": "20261202-713f199d",
+    "path": "duplex-proof--713f--p09"
   },
   {
     "title": "针幕片场",
@@ -9206,6 +9265,27 @@
     "path": "fold-allowance--2a9598--p15"
   },
   {
+    "title": "褶皱罗盘",
+    "summary": "三维旋转逐站点展平，扫描方向张量最大特征值与整站重抽，暴露层面同倾的退化",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "fold-compass--713f--p03/project.json",
+    "source_sha256": "28a916067e9fbc96abd87c38395ec8cdf5c9a74e1fa830ef57f2750e23598c25",
+    "project_id": "20261202-713f199d-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P03/README.md",
+    "demo": "fold-compass.png",
+    "run": "python compass.py experiment --out replay",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "古地磁",
+      "褶皱检验",
+      "磁方向",
+      "站点重抽"
+    ],
+    "path": "fold-compass--713f--p03"
+  },
+  {
     "title": "Foldback Bench 折返音台",
     "summary": "带限窗化核相对线性插值的通带与混叠逐频证伪",
     "category": "F",
@@ -9515,6 +9595,21 @@
     "run": "python3 press.py inspect examples/lock.json",
     "batch_id": "20261201-6e0609a3",
     "path": "footfall-press--6e0609a3--p14"
+  },
+  {
+    "title": "禁模式排列工坊",
+    "summary": "增量插入时裁剪新发生的经典模式，用索引子序列作可独立核验的包含证书",
+    "category": "G",
+    "status": "V3 已通过独立复验",
+    "source": "forbidden-orders--713f--p15/project.json",
+    "source_sha256": "ff3d68c062cb9eb0883bdaa345e7b299270c30c203f046283ece5a60f5ef4233",
+    "project_id": "20261202-713f199d-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P15/final.md",
+    "demo": "evidence/demo.json",
+    "run": "python3 orders.py demo",
+    "batch_id": "20261202-713f199d",
+    "path": "forbidden-orders--713f--p15"
   },
   {
     "title": "歧义见证林",
@@ -10162,6 +10257,21 @@
     "path": "gap-estuary--c714--p01"
   },
   {
+    "title": "隔石跳棋",
+    "summary": "合法开局后同向连跳可中止，带残局推演、可复盘走谱及可重复的对手",
+    "category": "B",
+    "status": "V3 已通过独立复验",
+    "source": "gap-jump--713f--p10/project.json",
+    "source_sha256": "414cadda7cd21754b215b01ea2be19adc51a70ee8151d6f80a4360d095757e6a",
+    "project_id": "20261202-713f199d-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P10/final.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8010 --bind 127.0.0.1",
+    "batch_id": "20261202-713f199d",
+    "path": "gap-jump--713f--p10"
+  },
+  {
     "title": "失温空窗",
     "summary": "保持、线性、形状保持分段曲线求交及同观测异真值下界",
     "category": "F",
@@ -10481,6 +10591,28 @@
       "质量平衡"
     ],
     "path": "glaze-balance--a93e6c--p05"
+  },
+  {
+    "title": "轮廓对位",
+    "summary": "匹配兼容闭合轮廓及循环起点，保留曲线拓扑且将不唯一映射显式呈现",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "glif-correspondence--713f--p07/project.json",
+    "source_sha256": "0fb63c352ac31d39e7bedb525041e323ade68c468cce4b1dcca86c53f5c911bd",
+    "project_id": "20261202-713f199d-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P07/final.md",
+    "demo": "evidence/ambiguity-review.html",
+    "run": "python3 demo.py",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "GLIF",
+      "UFO",
+      "designspace",
+      "字体插值",
+      "轮廓配对"
+    ],
+    "path": "glif-correspondence--713f--p07"
   },
   {
     "title": "Glyph Kiln · 字形印版工作室",
@@ -13011,6 +13143,26 @@
     "path": "ladder-fit--af1d--p08"
   },
   {
+    "title": "一个坏测点",
+    "summary": "以已知理论半变异的平稳剖面配对比较Matheron与Cressie–Hawkins抗异常能力",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "lag-contamination--713f--p02/project.json",
+    "source_sha256": "e13f76f95bee9e184c6c1bacadc532d886bc688c0ad23198ee56cc447bf7bfb8",
+    "project_id": "20261202-713f199d-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P02/README.md",
+    "demo": "evidence/run/curves.png",
+    "run": "python3 -B laglab.py experiment --out results",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "半变异函数",
+      "空间统计",
+      "污染"
+    ],
+    "path": "lag-contamination--713f--p02"
+  },
+  {
     "title": "迟报分流台",
     "summary": "按同一过期观测快照比较全局最短、二选最短和随机分派，共用服务样本与平局优先级",
     "category": "F",
@@ -13218,6 +13370,28 @@
       "数值精度"
     ],
     "path": "laplace-balance--2c70a828--p01"
+  },
+  {
+    "title": "最后一块版",
+    "summary": "不可逆存留掩模、逐层叠印与套印偏移，通过阶段试样展示被后续刻除的色层",
+    "category": "A",
+    "status": "V3 已通过独立复验",
+    "source": "last-block--713f--p16/project.json",
+    "source_sha256": "5bff6d04650dc22395c4c34d78f12454b8d338d939a3b64df84fec4b0352a396",
+    "project_id": "20261202-713f199d-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P16/final.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8016 --bind 127.0.0.1",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "reduction woodcut",
+      "progressive proof",
+      "misregistration",
+      "heron",
+      "减版木刻"
+    ],
+    "path": "last-block--713f--p16"
   },
   {
     "title": "最后一接 · The Last Catch",
@@ -16543,6 +16717,28 @@
     "path": "onix-rights--aab35e--p15"
   },
   {
+    "title": "变格定弦谱台",
+    "summary": "把实音和弦与指距、同弦互斥、跨指位换把代价联立分配并解释可达性",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "open-string-atlas--713f--p13/project.json",
+    "source_sha256": "9afd917c19796255fff9b8b208588c0719f9a214769009a663fe257b71399d57",
+    "project_id": "20261202-713f199d-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P13/final.md",
+    "demo": "examples/folio/index.html",
+    "run": "python3 -B atlas.py examples/crosswind.json --out output",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "小提琴",
+      "变格定弦",
+      "同音双音",
+      "MusicXML",
+      "换把"
+    ],
+    "path": "open-string-atlas--713f--p13"
+  },
+  {
     "title": "音频里程表 · opus-milepost",
     "summary": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
     "category": "C",
@@ -19015,6 +19211,28 @@
       "种子排名"
     ],
     "path": "poule-proof--28a1--p11"
+  },
+  {
+    "title": "粉孔转印图版",
+    "summary": "曲线等弧长刺孔、纸面偏移与粉末扩散叠印，形成逐工序图版三联",
+    "category": "A",
+    "status": "V3 已通过独立复验",
+    "source": "powder-cartoon--713f--p11/project.json",
+    "source_sha256": "2393372567cef7bc1190148fcdd8aeb6d5fcf1f4bad885e612d209840554ad04",
+    "project_id": "20261202-713f199d-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P11/final.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8011 --bind 127.0.0.1",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "pouncing",
+      "spolvero",
+      "arc length",
+      "original moth illustration",
+      "printmaking"
+    ],
+    "path": "powder-cartoon--713f--p11"
   },
   {
     "title": "粉晶对峰台",
@@ -23613,6 +23831,21 @@
     "path": "replygrove--fe49a5ab--p12"
   },
   {
+    "title": "退水步长",
+    "summary": "比较端点梯形与分段常值精确解的段均出流、体积残差、非物理振荡阈值",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "reservoir-step--713f--p01/project.json",
+    "source_sha256": "e08418fceea361046162ac9dba42b42d4a9e7ccaefe5c9155d405ffd2965c634",
+    "project_id": "20261202-713f199d-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P01/README.md",
+    "demo": "evidence/default/hydrograph.svg",
+    "run": "python3 -B reservoir.py --out run",
+    "batch_id": "20261202-713f199d",
+    "path": "reservoir-step--713f--p01"
+  },
+  {
     "title": "残差重启实验",
     "summary": "为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算",
     "category": "F",
@@ -25061,6 +25294,27 @@
     "run": "python -B cli.py examples/invoice.scm --explain 7:16",
     "batch_id": "20261202-1a2cc08d37",
     "path": "scope-spindle--1a2cc0--p14"
+  },
+  {
+    "title": "返始排练路书",
+    "summary": "MusicXML反复栈、房号与D.S./Coda导航状态机，生成双向小节索引和错误见证",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "score-awake--713f--p08/project.json",
+    "source_sha256": "159bf0f08ea1ce26cfac9a889ddda29c71a91640d448dc8050740592b95aba99",
+    "project_id": "20261202-713f199d-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P08/final.md",
+    "demo": "evidence/rehearsal.json",
+    "run": "python3 score_awake.py examples/two-endings.musicxml",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "MusicXML",
+      "volta",
+      "D.S. al Coda",
+      "排练路书"
+    ],
+    "path": "score-awake--713f--p08"
   },
   {
     "title": "Score Cues 排练号索引",
@@ -31023,6 +31277,21 @@
     "path": "traverse-book--6e0609a3--p08"
   },
   {
+    "title": "重测哪一段",
+    "summary": "用测段网络的回路闭合向量与删边证据区分候选错误和无法辨认的桥段",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "traverse-witness--713f--p05/project.json",
+    "source_sha256": "ef7c1361125875d10aaeb9e774db7f3fad5255feacd2bbdc6423faafb181ed82",
+    "project_id": "20261202-713f199d-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P05/final.md",
+    "demo": "evidence/junction-order.md",
+    "run": "python3 witness.py examples/lantern.svx",
+    "batch_id": "20261202-713f199d",
+    "path": "traverse-witness--713f--p05"
+  },
+  {
     "title": "打印盘坐标核对",
     "summary": "复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点",
     "category": "C",
@@ -31431,6 +31700,27 @@
     "path": "turtle-stack--b7f31--p12"
   },
   {
+    "title": "线轴幻盘",
+    "summary": "沿绳轴对正正反图、按旋转相位投影与有限曝光积累，导出真实动画与可剪印盘",
+    "category": "A",
+    "status": "V3 已通过独立复验",
+    "source": "twine-disc--713f--p12/project.json",
+    "source_sha256": "3fc6a620dacc5de41046d45b5214d81e84cdf145442b67cc66efa6935f4c9c9b",
+    "project_id": "20261202-713f199d-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P12/final.md",
+    "demo": "output/tide-post.mp4",
+    "run": "python atelier.py all --out replay",
+    "batch_id": "20261202-713f199d",
+    "keywords": [
+      "幻盘",
+      "纸艺装配",
+      "有限曝光",
+      "旋转投影"
+    ],
+    "path": "twine-disc--713f--p12"
+  },
+  {
     "title": "Twist Domino",
     "summary": "从共享四张牌包逐张选取双端点数，比较反转和有限换轨，末手交叉闭合；对手用极大极小搜索评估可见牌包。",
     "category": "B",
@@ -31716,6 +32006,21 @@
       "证明核验"
     ],
     "path": "unify-trace--5abd1a--p12"
+  },
+  {
+    "title": "整数格换基账本",
+    "summary": "整数行列幺模变换产生Smith标准形与左右变换证书，由证书提取整数解或整除障碍",
+    "category": "G",
+    "status": "V3 已通过独立复验",
+    "source": "unimodular-ledger--713f--p14/project.json",
+    "source_sha256": "574dc702ca5d6c2ce708f389e8831ce009dc94e074846cc0b678283377002bf2",
+    "project_id": "20261202-713f199d-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-713f199d/reviews/P14/final.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 ledger.py demo",
+    "batch_id": "20261202-713f199d",
+    "path": "unimodular-ledger--713f--p14"
   },
   {
     "title": "Unit Forge",
