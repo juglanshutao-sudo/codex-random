@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#efece2"><title>四眼穿书 · Four-Hole Rehearsal</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><span class="brand"><svg width="32" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path d="M3 4h23v21H3zM6 27h23V7" stroke="currentColor" stroke-width="1.7"/><path d="M4 8h5m-5 4h5m-5 5h5m-5 5h5M9 6v18" stroke="currentColor" stroke-width="1.4"/></svg>装帧手帖 <span>Bindery notes</span></span><a class="params-link" href="#settings">书册设置 <span aria-hidden="true">↘</span></a></div></header>
+<main>
+<div class="intro"><div><p class="eng">Four-hole rehearsal</p><h1>四眼穿书</h1><p class="dek">翻面看线，逐针练习四眼装订，再印一张自己的打孔纸样。</p></div><button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载打孔纸样 <small>PDF</small></button></div>
+<div class="workbench">
+<section class="plate" aria-label="双面书册示意">
+<div class="plate-head"><span class="caption" id="plate-label">正面图</span><div class="segmented" aria-label="书面视角"><button id="front" aria-pressed="true">正面</button><button id="back" aria-pressed="false">反面</button></div></div>
+<div id="illustration"></div>
+<div class="plate-foot"><span class="thread-key"><i></i> 已穿线 <i class="dash"></i> 下一针</span><span id="format"></span></div>
+</section>
+<section class="lesson" aria-labelledby="lesson-head">
+<div class="lesson-top"><h2 id="lesson-head">穿线练习</h2><span id="step-count"></span></div>
+<div id="timeline" aria-label="查看针步"></div>
+<div id="lesson-copy" aria-live="polite" aria-atomic="true"><p id="phase"></p><h3 id="instruction"></h3><p id="explain"></p><div id="travel"></div></div>
+<div class="lesson-controls"><button id="prev" aria-label="退回上一针" title="退回上一针">←</button><button id="advance"></button></div>
+<div class="lesson-foot"><label><input id="follow" type="checkbox" checked> 跟随出针面</label><button id="replay">从头重走 ↺</button></div>
+</section>
+</div>
+<section id="settings"><div class="section-head"><h2>书册设置</h2><div class="preset"><button id="a6">A6</button><button id="a5">A5</button></div></div>
+<div class="settings-layout"><fieldset><legend>开本与装订</legend><div id="numbers"></div><div class="side"><span>书脊在正面的</span> <label><input type="radio" name="side" value="left"> 左侧</label><label><input type="radio" name="side" value="right" checked> 右侧</label></div><p id="error" role="alert"></p></fieldset>
+<div class="estimate"><div><span>建议裁线</span><strong id="cut"></strong></div><details><summary>查看用线明细</summary><dl id="lengths"></dl><p>按直角书边和直孔估算，另留 12 cm 给针尾和打结，向上取整到厘米。</p></details></div></div>
+</section>
+<footer>四眼穿书 <span>Four-hole rehearsal</span></footer>
+</main><script src="model.js"></script><script src="guide.js"></script><script src="plate.js"></script><script src="app.js"></script>
+</body></html>
