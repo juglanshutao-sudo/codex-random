@@ -1,14 +1,19 @@
 {
   "title": "同拍回路 · Instant Knot",
   "summary": "修改瞬时反馈方程，比较逐门可构造性与经典二值解，沿依赖追到悬置的反馈分量。",
-  "core_mechanism": "三值最小不动点、逐轮短路理由、活跃依赖强连通分量与独立有界二值穷举。",
+  "core_mechanism": "三值最小不动点、残余二值枚举、活跃强连通分量的闭环见证与有界输入条件分析。",
   "category": "G",
   "project_id": "20261202-f3af00c7-P13",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["同步语义", "顺序无关性", "构造性", "反馈回路"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "同步语义",
+    "顺序无关性",
+    "构造性",
+    "反馈回路"
+  ],
   "demo": "evidence/seed1.txt",
   "run": "python3 knot.py examples/switch.knot -i seed=1",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "V1 独立审查发现 IK-01 / IK-02，V3 待复验。"
 }

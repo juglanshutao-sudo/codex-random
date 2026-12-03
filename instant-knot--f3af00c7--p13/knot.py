@@ -11,6 +11,7 @@ import sys
 MAX_WIRES = 128
 MAX_TOKENS = 100
 MODEL_CAP = 14
+CONDITION_CAP = 6
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 TOK = re.compile(r"\s+|[A-Za-z_][A-Za-z0-9_]*|[01()]")
 OPS = {"and", "or", "not", "input"}
@@ -191,20 +192,22 @@ def classical(expr, assignment):
     return a or classical(expr.args[1], assignment)
 
 
-def enumerate_models(circuit, inputs, cap):
-    """Check full assignments independently of propagation."""
-    wires = list(circuit.equations)
-    if len(wires) > cap:
-        return {"exact": False, "count": None, "witnesses": [], "tested": 0, "cap": cap}
-    count, witnesses = 0, []
-    for bits in product((0, 1), repeat=len(wires)):
-        candidate = dict(zip(wires, bits))
-        assignment = {**inputs, **candidate}
-        if all(candidate[n] == classical(e, assignment) for n, e in circuit.equations.items()):
+def enumerate_models(circuit, state, cap):
+    """Extend the proved bits, then check every equation with ordinary Boolean gates."""
+    residual = [wire for wire in circuit.equations if state[wire] is None]
+    report = {"exact": False, "count": None, "witnesses": [], "tested": 0,
+              "cap": cap, "residual": residual}
+    if len(residual) > cap:
+        return report
+    count = 0
+    for bits in product((0, 1), repeat=len(residual)):
+        assignment = {**state, **dict(zip(residual, bits))}
+        if all(assignment[n] == classical(e, assignment) for n, e in circuit.equations.items()):
             count += 1
             if count <= 3:
-                witnesses.append(candidate)
-    return {"exact": True, "count": count, "witnesses": witnesses, "tested": 2**len(wires), "cap": cap}
+                report["witnesses"].append({n: assignment[n] for n in circuit.equations})
+    report.update(exact=True, count=count, tested=2**len(residual))
+    return report
 
 
 def components(graph):
@@ -253,6 +256,69 @@ def shortest_to(graph, start, targets):
     raise AssertionError("unresolved signal lacks a feedback explanation")
 
 
+def cycle_from(graph, start, group):
+    """Shortest closed walk through this entry within its SCC, using actual edges."""
+    prev, queue = {start: None}, deque([start])
+    while queue:
+        node = queue.popleft()
+        for child in graph[node]:
+            if child == start:
+                path = [start]
+                while node is not None:
+                    path.append(node)
+                    node = prev[node]
+                return list(reversed(path))
+            if child in group and child not in prev:
+                prev[child] = node
+                queue.append(child)
+    raise AssertionError("feedback component has no cycle through its entry")
+
+
+def conditions(circuit):
+    """All maximal partial input assignments on which all completions construct."""
+    names = circuit.inputs
+    if len(names) > CONDITION_CAP:
+        raise CircuitError(f"输入条件分析最多支持 {CONDITION_CAP} 个外部输入")
+    rows = []
+    accepted = set()
+    for bits in product((0, 1), repeat=len(names)):
+        inputs = dict(zip(names, bits))
+        state, _ = propagate(circuit, inputs)
+        unresolved = [n for n in circuit.equations if state[n] is None]
+        rows.append({"inputs": inputs, "unresolved": unresolved})
+        if not unresolved:
+            accepted.add(bits)
+
+    def covers_only_constructive(pattern):
+        choices = [(0, 1) if b is None else (b,) for b in pattern]
+        return all(bits in accepted for bits in product(*choices))
+
+    # Start with the most general patterns. Every true cube contained by a
+    # previously accepted cube is nonmaximal. All other true cubes are maximal.
+    cubes = []
+    patterns = product((None, 0, 1), repeat=len(names))
+    for pattern in sorted(patterns, key=lambda t: sum(b is not None for b in t)):
+        if any(all(x is None or x == y for x, y in zip(cube, pattern)) for cube in cubes):
+            continue
+        if covers_only_constructive(pattern):
+            cubes.append(pattern)
+    return {"inputs": names, "rows": rows, "maximal_constructive_conditions": [
+        {n: b for n, b in zip(names, cube) if b is not None} for cube in cubes]}
+
+
+def render_conditions(result):
+    lines = ["逐输入向量的构造性"]
+    for row in result["rows"]:
+        outcome = "悬置 " + ", ".join(row["unresolved"]) if row["unresolved"] else "可构造"
+        lines.append("  " + show_bits(row["inputs"]) + "  → " + outcome)
+    lines.append("可构造的极大部分条件（列出的条件取并集）")
+    if not result["maximal_constructive_conditions"]:
+        lines.append("  无可构造向量")
+    for cube in result["maximal_constructive_conditions"]:
+        lines.append("  " + (show_bits(cube) if cube else "任意输入"))
+    return "\n".join(lines)
+
+
 def analysis(circuit, inputs, cap=MODEL_CAP):
     if set(inputs) != set(circuit.inputs) or any(b not in (0, 1) for b in inputs.values()):
         raise CircuitError("外部输入必须正好覆盖 " + (", ".join(circuit.inputs) or "空集"))
@@ -262,8 +328,12 @@ def analysis(circuit, inputs, cap=MODEL_CAP):
     graph = {n: sorted(value(e, state)[2]) for n, e in circuit.equations.items() if state[n] is None}
     loops = components(graph)
     loop_nodes = {n for group in loops for n in group}
+    cycles = {}
+    for members in loops:
+        group = set(members)
+        cycles.update({n: cycle_from(graph, n, group) for n in members})
     paths = {n: shortest_to(graph, n, loop_nodes) for n in graph}
-    models = enumerate_models(circuit, inputs, cap)
+    models = enumerate_models(circuit, state, cap)
     if not graph:
         classification = "constructive"
     elif not models["exact"]:
@@ -276,7 +346,8 @@ def analysis(circuit, inputs, cap=MODEL_CAP):
         classification = "multiple"
     return {"inputs": inputs, "classification": classification, "rounds": rounds,
             "values": {n: state[n] for n in circuit.equations}, "blockers": graph,
-            "feedback_components": loops, "paths_to_feedback": paths, "models": models}
+            "feedback_components": loops, "paths_to_feedback": paths,
+            "cycles_by_entry": cycles, "models": models}
 
 
 def show_bits(data):
@@ -292,13 +363,14 @@ def render(result):
     for group in result["feedback_components"]:
         lines.append("反馈分量  " + ", ".join(group))
     for name, path in result["paths_to_feedback"].items():
-        lines.append(f"  {name} 的未决端 {{{', '.join(result['blockers'][name])}}}  到环 " + " → ".join(path))
+        witness = path + result["cycles_by_entry"][path[-1]][1:]
+        lines.append(f"  {name} 的未决端 {{{', '.join(result['blockers'][name])}}}  追至闭环 " + " → ".join(witness))
     m = result["models"]
     if m["exact"]:
         lines.append(f"经典解  {m['count']} 个（检查 {m['tested']} 种赋值，最多展示 3 个解）")
         lines.extend("  " + show_bits(w) for w in m["witnesses"])
     else:
-        lines.append(f"经典穷举  超过 {m['cap']} 条方程的上限，跳过")
+        lines.append(f"经典穷举  尚有 {len(m['residual'])} 根未决线，超过上限 {m['cap']}，跳过")
     return "\n".join(lines)
 
 
@@ -306,7 +378,8 @@ def main():
     cli = argparse.ArgumentParser(description="同拍回路 · 分析一个瞬时布尔方程组")
     cli.add_argument("file", type=Path, help="UTF-8 .knot 文件")
     cli.add_argument("-i", "--input", action="append", metavar="NAME=BIT", default=[], help="为每个输入提供一位")
-    cli.add_argument("--cap", type=int, default=MODEL_CAP, help=f"最多枚举多少条方程，默认 {MODEL_CAP}")
+    cli.add_argument("--cap", type=int, default=MODEL_CAP, help=f"最多枚举多少根未决线，默认 {MODEL_CAP}")
+    cli.add_argument("--conditions", action="store_true", help=f"扫描至多 {CONDITION_CAP} 个输入并提取可构造条件")
     cli.add_argument("--json", action="store_true", help="输出完整机器可读记录")
     args = cli.parse_args()
     try:
@@ -317,10 +390,18 @@ def main():
             if raw not in ("0", "1") or name in bits:
                 raise CircuitError(f"输入位格式无效或重复 {pair!r}")
             bits[name] = int(raw)
-        res = analysis(circ, bits, args.cap)
+        if args.conditions:
+            if bits or args.cap != MODEL_CAP:
+                raise CircuitError("--conditions 扫描全体输入且只判断构造性，请移除 -i 和自定义 --cap")
+            res = conditions(circ)
+        else:
+            res = analysis(circ, bits, args.cap)
     except (OSError, UnicodeError, CircuitError) as exc:
         cli.exit(2, f"错误：{exc}\n")
-    print(json.dumps(res, ensure_ascii=False, indent=2) if args.json else render(res))
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(render_conditions(res) if args.conditions else render(res))
 
 
 if __name__ == "__main__":
