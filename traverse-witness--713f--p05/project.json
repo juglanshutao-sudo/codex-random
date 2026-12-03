@@ -2,12 +2,25 @@
   "batch_id": "20261202-713f199d",
   "project_id": "20261202-713f199d-P05",
   "slot": "P05",
-  "category": "C",
   "owner": "/root/p05",
-  "project_path": "traverse-witness--713f--p05",
-  "title": "重测哪一段",
-  "summary": "洞测整理者定位多闭合环共享测段的可辨识性",
+  "category": "C",
+  "purpose": "洞测整理者定位多闭合环共享测段的可辨识性",
+  "main_user_action": "洞测整理者定位多闭合环共享测段的可辨识性",
   "core_mechanism": "用测段网络的回路闭合向量与删边证据区分候选错误和无法辨认的桥段",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "inputs_outputs": "Survex中心线子集→带源行重测工单",
+  "project_path": "traverse-witness--713f--p05",
+  "title": "重测哪一段 · Traverse Witness",
+  "version": "V1",
+  "status": "端到端实现，待独立审查",
+  "accepted": false,
+  "exploratory": false,
+  "run": "python3 witness.py examples/lantern.svx",
+  "demo": "evidence/field-order.md",
+  "evidence": [
+    "evidence/probe_v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/field-order.json"
+  ],
+  "demand_evidence": "https://www.fountainware.com/compass/Documents/BlunderDetection/Blunder_Detection.htm"
 }
