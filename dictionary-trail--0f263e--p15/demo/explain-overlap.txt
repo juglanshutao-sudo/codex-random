@@ -1,0 +1,15 @@
+root  Display(Pair(Int,Bool))  [ambiguous]
+Policy: strict. Argument positions and premise paths start at 0.
+Heads for class Display:
+  generic: Display(Pair(?a,?b))  matches; ?a = Int, ?b = Bool
+    root.0: Label(?a) => Label(Int)
+    root.1: Label(?b) => Label(Bool)
+  list: Display(List(?x))  rejected; head.0 needs List/1, found Pair/2
+  same: Display(Pair(?x,?x))  rejected; ?x = Int at head.0.0, but head.0.1 contains Bool
+  specific: Display(Pair(Int,?x))  matches; ?x = Bool
+    dictionary leaf
+Head generality (strict resolution still reports overlap):
+  specific is strictly more specific than generic
+Reproduce a branch:
+  python3 trail.py solve examples/generality.json --depth 24 --nodes 512 --select root=generic
+  python3 trail.py solve examples/generality.json --depth 24 --nodes 512 --select root=specific

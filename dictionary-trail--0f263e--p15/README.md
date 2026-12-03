@@ -29,3 +29,18 @@ python3 -m unittest -v
 python3 trail.py solve examples/recursive.json --choices examples/stop.json > /tmp/recursive.proof.json
 python3 trail.py replay examples/recursive.json /tmp/recursive.proof.json
 ```
+
+## 深入检查一个节点
+
+```sh
+python3 trail.py explain examples/generality.json
+python3 trail.py explain examples/generality.json --select root=generic --at root.1
+python3 trail.py solve examples/generality.json --select root=specific > /tmp/display.proof.json
+python3 trail.py explain examples/generality.json --proof /tmp/display.proof.json
+```
+
+第一条把两个匹配头同被排除的实例放在一起。重复变量在 `head.0.0` 绑定为 Int，到了 `head.0.1` 遇到 Bool，因而 same 被排除；另一个头要求 List，却遇到 Pair。generic 需要 Label(Int) 及 Label(Bool)，specific 直接构造字典。按头部包含关系，specific 比 generic 严格具体。默认严格模式仍要求唯一匹配；此关系是教学说明，本工具不解释 GHC 的重叠 pragma。
+
+输出末尾提供可执行的各分支命令。第二条命令显式探索 generic，在第二项前提找到失败的类型构造器比较。第三条保存 specific 的成功字典。最后一条先检查整个证书，再解释对应节点；可附 `--at root.0` 等实际存在的路径。无证书时 `explain` 会基于当前输入生成轨迹，成功展示一个失败节点也退出 0。`solve` 和 `explain` 均支持多次 `--select PATH=INSTANCE`；同一路径只允许给一次。重放已有成功证书时采用证书记录的选择和预算。
+
+[歧义的原始解释](demo/explain-overlap.txt) · [失败前提](demo/explain-missing.txt) · [已验证递归证据定位](demo/explain-proof.txt) · [V3 测试](evidence/v3-tests.txt)

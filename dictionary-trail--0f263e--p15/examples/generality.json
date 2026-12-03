@@ -1,0 +1,10 @@
+{
+  "goal": "Display(Pair(Int,Bool))",
+  "instances": [
+    {"id":"generic","head":"Display(Pair(?a,?b))","requires":["Label(?a)","Label(?b)"]},
+    {"id":"specific","head":"Display(Pair(Int,?x))","requires":[]},
+    {"id":"same","head":"Display(Pair(?x,?x))","requires":[]},
+    {"id":"list","head":"Display(List(?x))","requires":[]},
+    {"id":"integer","head":"Label(Int)","requires":[]}
+  ]
+}

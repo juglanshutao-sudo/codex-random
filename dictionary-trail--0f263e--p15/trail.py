@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 
+from explanation import explain
 from terms import Invalid, TooLarge, NAME, Program, fields, instantiate, parse
 
 
@@ -153,14 +154,36 @@ def replay(program, report):
             "nodes": count, "dictionary": dictionary}
 
 
+def resolution_options(parser):
+    parser.add_argument("program")
+    parser.add_argument("--choices", help="JSON map from overlapping goal paths to chosen instance IDs")
+    parser.add_argument("--select", action="append", default=[], metavar="PATH=INSTANCE",
+                        help="add a path-specific selection; repeat for nested choices")
+    parser.add_argument("--depth", type=int, default=24)
+    parser.add_argument("--nodes", type=int, default=512)
+
+
+def selections(args):
+    choices = load(args.choices) if args.choices else {}
+    validate_choices(choices)
+    for assignment in args.select:
+        path, sep, name = assignment.partition("=")
+        if not sep or path in choices:
+            raise Invalid("expected one unique PATH=INSTANCE per selected path")
+        choices[path] = name
+    validate_choices(choices)
+    return choices
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     build = sub.add_parser("solve", help="construct a proof or diagnose a failed goal")
-    build.add_argument("program")
-    build.add_argument("--choices", help="JSON map from overlapping goal paths to chosen instance IDs")
-    build.add_argument("--depth", type=int, default=24)
-    build.add_argument("--nodes", type=int, default=512)
+    resolution_options(build)
+    inspect = sub.add_parser("explain", help="explain rule matches, instantiations and specificities at a path")
+    resolution_options(inspect)
+    inspect.add_argument("--at", default="root", metavar="PATH")
+    inspect.add_argument("--proof", help="explain a previously saved successful report after independent replay")
     verify = sub.add_parser("replay", help="independently verify a successful solve report")
     verify.add_argument("program")
     verify.add_argument("certificate")
@@ -170,8 +193,19 @@ def main():
         if args.action == "replay":
             data = replay(program, load(args.certificate))
             code = 0
+        elif args.action == "explain":
+            verified = None
+            if args.proof:
+                if args.select or args.choices or args.depth != 24 or args.nodes != 512:
+                    raise Invalid("--proof uses the saved choices and limits")
+                report = load(args.proof)
+                verified = replay(program, report)
+            else:
+                report = solve(program, selections(args), args.depth, args.nodes)
+            print(explain(program, args.program, report, args.at, verified))
+            return 0
         else:
-            data = solve(program, load(args.choices) if args.choices else {}, args.depth, args.nodes)
+            data = solve(program, selections(args), args.depth, args.nodes)
             code = 0 if data["tree"]["status"] == "proved" else 1
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return code
