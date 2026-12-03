@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P15",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P15",
+  "title": "四人两绳的分数舞台",
+  "category": "G",
+  "path": "tangle-fraction-stage--88ba674b--p15",
+  "owner": "/root/p15",
+  "core_mechanism": "从水平初态 0/1 建立有理缠结。右端一次规定方向的换位把 x 变成 x+1，四分之一转把 x 变成 −1/x。规约射影整数对并保存端点和上下交叉的图形历史；由当前分数用欧几里得式步骤编成解缠舞步。",
+  "summary": "从两绳的分数生成盲发指挥卡，让四位持绳者通过旋转与换位回到零态。",
+  "user_action": "对两条绳下达换位和四分之一转口令，合上历史面板，仅凭场上分数生成解缠口令。另一组使用打印舞步卡在真实绳上复演。",
+  "inputs_outputs": "SWAP、ROTATE 串或目标分数 → 标端点的原始绳图、每步最简分数、两套舞步的等价结论和可打印的仅用正向口令的解缠卡。",
+  "status": "独立终验中",
+  "version": "V3",
+  "source_commit": "1a479e779781d933edc96846bff98761cbb86db3",
+  "run": "python -B stage.py solve 1/2",
+  "demo": "examples/dance.pdf",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P15-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P15-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "有理绳结",
+    "Conway",
+    "课堂指挥卡"
+  ]
+}

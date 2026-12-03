@@ -74,3 +74,70 @@ for r in rows:
 print('raw',sum(map(len,groups.values())),'summaries',len(rows))
 PY
 ```
+
+
+## 最终源码 6f0d666 · 方法签核达标
+
+最终源码提交 `6f0d6667a3fde51f58cd6a53553155b63ec7a6de`，项目树 `c1aa67fb0f568e8184da04230e9ec2683c6c1e78`。相对初审的六个变更文件为 README、绘图程序和图像、新增 orientation.py 及两份方向扫描 CSV。原模拟器及归档计数均相同。对 `65ba885c` 比较该项目只新增 project.json。
+
+独立验算用凸多边形裁剪，把平移后的四边形逐边裁进原矩形，再用鞋带公式计算交面积。程序遍历旋转外接圆距离范围中的所有格差。182 行中，m=16、32 的方差比与 CSV 的最大绝对差分别为 1.25×10⁻¹⁴ 和 3.75×10⁻¹⁴。分别运行 `python -B orientation.py --grid 16 --rect .5 .015625` 与 `python -B orientation.py --grid 32 --rect .5 .0078125`，输出与两份 CSV 用 cmp 逐字节比较相同。
+
+45° 时高度 h=1/(4m)。错开对角线一档的法向距离为 1/(√2 m)>h，交面积严格为零。沿对角线只有 J=⌊wm/√2⌋ 档非零；正负位移的交面积合计为 A+2h[Jw−√2J(J+1)/(2m)]，其中 A=wh 含零位移。该合计除以 m² 再减 A² 得平移方差。60 位十进制复算的方差比分别为 **3.7258070083536565** 和 **7.3614939461491105**。同预算 30° 时为 **0.07850828132476713** 和 **0.07595956889764933**。两种格距的 45° 反例都支持结论，预先注册的两种方向与扩展后的逐度扫描在 README 中有清楚说明。
+
+另运行 `python -B run.py study --repeats 2 --seed 3 --out /tmp/methods-final-88ba/short`，接着运行 `python -B figure.py /tmp/methods-final-88ba/short /tmp/methods-final-88ba/short.svg`。SVG 包含真实重复数 2 和四项 undefined。复验范围为预设薄条、两个格距的全部整数角度、短实验的缺失方差比展示。
+
+从对应项目目录执行的独立探针如下。
+
+```sh
+PYTHONPATH=. python -B - <<'PY'
+import csv, math
+from pathlib import Path
+from decimal import Decimal as D,getcontext
+getcontext().prec=60
+
+def cross(a,b):
+    return a[0]*b[1]-a[1]*b[0]
+
+def minus(a,b):
+    return (a[0]-b[0],a[1]-b[1])
+
+def area_intersection(poly,dx,dy):
+    inside=[(x+dx,y+dy) for x,y in poly]
+    for i,corner in enumerate(poly):
+        edge=minus(poly[(i+1)%4],corner)
+        if not inside: return 0
+        updated=[]
+        last=inside[-1];sl=cross(edge,minus(last,corner))
+        for point in inside:
+            sp=cross(edge,minus(point,corner))
+            if (sl<0)!=(sp<0):
+                frac=sl/(sl-sp)
+                updated.append((last[0]+frac*(point[0]-last[0]),last[1]+frac*(point[1]-last[1])))
+            if sp>=0: updated.append(point)
+            last,sl=point,sp
+        inside=updated
+    return 0.5*math.fsum(cross(inside[j-1],p) for j,p in enumerate(inside))
+
+for m in (16,32):
+    rows=list(csv.DictReader(open(f'evidence/orientation-{m}.csv')))
+    assert [float(r['angle_deg']) for r in rows]==list(range(91))
+    w,h=.5,1/(4*m)
+    highest=0
+    for row in rows:
+        a=math.radians(float(row['angle_deg'])); c,s=math.cos(a),math.sin(a)
+        poly=[(x*c-y*s,y*c+x*s) for x,y in [(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]]
+        extent=math.ceil(m*math.hypot(w,h))
+        val=math.fsum(area_intersection(poly,i/m,j/m) for i in range(-extent,extent+1)
+                      for j in range(-extent,extent+1) if i*i+j*j <= extent*extent)
+        var=val/m**2-(w*h)**2
+        iid=w*h*(1-w*h)/m**2
+        ratio=var/iid
+        highest=max(highest,abs(ratio-float(row['ratio'])))
+        assert abs(var-float(row['shift_variance']))<1e-15 and abs(ratio-float(row['ratio']))<1e-12
+    # In the 45-degree geometry only i=j differences can overlap.
+    rt=D(2).sqrt();M=D(m);W=D(1)/2;H=1/(4*M);J=int(W*M/rt);A=W*H
+    rr=(((A+2*H*(J*W-rt*J*(J+1)/(2*M)))/M**2)-A**2)/(A*(1-A)/M**2)
+    assert abs(D(rows[45]['ratio'])-rr)<D('5e-14')
+    print(m,'rows',len(rows),'max abs',highest,'45 exact',float(rr),'30 ratio',rows[30]['ratio'])
+PY
+```

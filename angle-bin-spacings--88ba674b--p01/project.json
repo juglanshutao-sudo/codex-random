@@ -10,7 +10,7 @@
   "summary": "粗刻度让连续零模型误报；对固定校准表可直接计算并列处理的真实误报概率。",
   "user_action": "改变仪器分度与样本数，检查均匀方向被误判为聚集的频率。",
   "inputs_outputs": "样本数、均匀分度、分布、种子 → 两列拒绝率与区间、统计量分布、可重放的误判样本。",
-  "status": "独立终验中",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "source_commit": "77296caf459ff455b81b147a6d1e2ab24b8b637d",
   "run": "python -B lab.py replay evidence/main/case-n48-k8.json",

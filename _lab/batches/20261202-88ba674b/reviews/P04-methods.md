@@ -79,3 +79,78 @@ with localcontext() as c:
 print('shuffles',shuffle_count,'near-contact',got)
 PY
 ```
+
+
+## 最终源码 d176b2f · 方法签核达标
+
+最终源码提交 `d176b2f48d7e8d8f245736652e708f6c8a4e6db8`，项目树 `8803f131c9750728740fdde0200d4f36b26a5a25`。相对初审新增 windows.py、验证脚本和 3 份词查询实例，并修改 README。原有九格首位序列和 1800 份重排统计相同。与仓库整体 `65ba885c` 比较只新增 project.json。
+
+独立算法把每个位置的九条数字界线反向映射到整个起始有效数区间 [1,10)，将所有有理断点排序构造一份完整分割。各段分别在左端点及中点实际乘底数读取整词，两个结果严格相同；随后合并同词的相邻小段。这种先得到整张词表的方法可检出逐词求交意外漏掉区间或纳入错误端点的情况。另以 Decimal 100 位计算每段的对数质量。
+
+取 a=2、3、999、10¹⁸−1，四位词全部 9⁴ 种逐一核对；十二位词核对所有具有正长区间的词，并加入两个指定样例。总计 **26594 个查询**全部核对可能性、端点与开闭规则、概率。四个底数的可现四位词分别有 21、27、36、36 种，可现十二位词有 53、75、108、108 种。每个分割在有理数下恰好覆盖长度 9；非零概率与 100 位独立计算的相对误差低于 5×10⁻¹⁵。底数 1、10、10¹⁸ 另查 9 项常量轨道查询，结果正确。
+
+分别执行 `python -B windows.py 2 WORD --sample data/a2-n10000.json`，将 WORD 换为 124、125、126。三个 JSON 与归档逐项相同；从先前验真的原始数字串按重叠窗口重新计数，9998 个窗口依次得到 970、791、0 次，首次指数分别为 0、7、无。含 0 的数字词、超过 12 位、样本底数不匹配的三个独立 CLI 测试均返回 2。独立核验针对离散首位词和数值端点，没有涉及任意对数阈值的局部本福特性。
+
+从对应项目目录执行的独立探针如下。
+
+```sh
+PYTHONPATH=. python -B - <<'PY'
+from pathlib import Path
+from collections import defaultdict
+from itertools import product,pairwise
+from fractions import Fraction as Q
+from decimal import Decimal as D,localcontext
+from json import load
+from windows import window
+
+def normalize(q):
+    while q<1: q*=10
+    while q>=10: q/=10
+    return q
+
+def partition(a,k):
+    boundaries={Q(1),Q(10)}
+    for i in range(k):
+        mult=Q(10**(len(str(a**i))-1),a**i)
+        boundaries.update(normalize(mult*d) for d in range(1,10))
+    result=defaultdict(list)
+    for l,r in pairwise(sorted(boundaries)):
+        def text(start):
+            digits=''
+            for j in range(k):
+                digits+=str(int(start))
+                start=normalize(start*a)
+            return digits
+        w=text((l+r)/2)
+        assert w==text(l)
+        z=result[w]
+        if z and z[-1][1]==l:
+            z[-1]=(z[-1][0],r)
+        else: z.append((l,r))
+    return result
+checked=0
+for a in (2,3,999,10**18-1):
+    for k in (4,12):
+        ref=partition(a,k)
+        wanted=map(''.join,product('123456789',repeat=k)) if k==4 else sorted(set(ref)|{'9'*k,'123456789123'})
+        for word in wanted:
+            got=window(a,word);spans=ref.get(word,[])
+            assert got['possible']==bool(spans)
+            assert [[str(q) for q in r] for r in spans]==got['intervals_left_closed_right_open']
+            with localcontext() as ctx:
+                ctx.prec=100
+                mass=sum((D(r.numerator*l.denominator)/D(r.denominator*l.numerator)).log10() for l,r in spans)
+                assert abs(D.from_float(got['probability'])-mass)<max(D('1e-90'),D('5e-15')*mass)
+            checked+=1
+        assert sum((r-l for zs in ref.values() for l,r in zs),Q())==9
+        print(a,k,'positive words',len(ref))
+for a in (1,10,10**18):
+    for w in ('1','1'*12,'1'*11+'2'):
+        assert window(a,w)['probability']==float(set(w)=={'1'})
+for w in ('124','125','126'):
+    rec=load(open(f'data/window-{w}.json'));ds=load(open('data/a2-n10000.json'))['digits']
+    matches=[i for i in range(len(ds)-len(w)+1) if ds[i:i+len(w)]==w]
+    assert (len(matches),next(iter(matches),None),len(ds)-len(w)+1)==(rec['sample_hits'],rec['first_exponent'],rec['sample_windows'])
+print('queries checked',checked,'degenerate',9)
+PY
+```

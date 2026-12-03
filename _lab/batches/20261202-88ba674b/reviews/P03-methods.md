@@ -143,3 +143,10 @@ PY
 在 `77296caf459ff455b81b147a6d1e2ab24b8b637d` 重新用 `git diff --exit-code 77296ca -- pattern-race-odds--88ba674b--p03` 核实后，从该工作树复制到独立目录。把上文两份独立探针在新副本内再运行一次，1001 组精确端点、两个已发布时窗与另外 28 个时窗、168 主条件与 104 个额外配对、60000 局输入均通过。8 个单测同时通过。
 
 在副本运行 `python -B study.py /tmp/methods-88ba/final3-output`，对新目录每份文件执行 Python `filecmp.cmp(报告文件, 同名发行文件, shallow=False)`，五份文件全部逐字节一致：pairs.csv 为 6693 B，summary.json 为 1722 B，1/2、1/3、2/3 的三份 gzip 分别为 60777、65727、56864 B。重复运行同一命令返回 2 并提示选择新路径，之后再次逐字节比对仍全部相同。该提交的输出目录修改与研究结果均通过独立复验。
+
+
+## 最终源码 77296ca · 方法签核达标
+
+本轮再次核对 `77296caf459ff455b81b147a6d1e2ab24b8b637d`。运行 `git ls-tree 77296ca -- pattern-race-odds--88ba674b--p03` 得项目树 `33f29cc0bac785de99fcef1e9b08f9c6b52a2516`，与上轮最后签核版本相同。以仓库整体 `65ba885c` 为终点运行 `git diff --name-only 77296ca 65ba885c -- pattern-race-odds--88ba674b--p03`，仅列出新增 project.json，方法实现、研究数据和证据均一致。
+
+本轮抽验 `python -B race.py THT HTT --heads 1/3 --cap 2 --simulate 25 --horizon 2` 得到未决质量 1、之后 A 获胜的质量 7/12、25 局完全截尾的 Wilson 包络 [0.0, 1.0]。完整有理数比较、时窗和 60000 局模拟的数据审计沿用上文同一源码树的记录。

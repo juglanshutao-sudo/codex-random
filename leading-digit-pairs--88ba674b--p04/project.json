@@ -10,7 +10,7 @@
   "summary": "比较幂序列相邻首位与同频重排，反求一个指定首位串的全部起始有效数区间。",
   "user_action": "比较连续整数幂与打乱顺序的同一组首位数字，寻找频数相同却永不相邻的数字对。",
   "inputs_outputs": "底数、起始指数、序列长度、打乱种子 → 9×9 观察频数、旋转交长预测、乘积基线、禁现对及误差。",
-  "status": "独立终验中",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "source_commit": "d176b2f48d7e8d8f245736652e708f6c8a4e6db8",
   "run": "python -B windows.py 2 124 --sample data/a2-n10000.json",

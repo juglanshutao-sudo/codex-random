@@ -127,3 +127,18 @@ for n in (12,48,96):
 print('exact boundary sample sizes',1001)
 PY
 ```
+
+
+## 最终源码 77296ca · 方法签核达标
+
+最终源码提交 `77296caf459ff455b81b147a6d1e2ab24b8b637d`，项目树 `965633500cb4b92a3985c42b121a747ad477d11d`。执行 `git diff --stat 5305211 77296ca -- angle-bin-spacings--88ba674b--p01`，变更限于 README、figure.py 和 evidence/main.png。模拟器、Wilson 区间函数、精确质量算法、归档数组及摘要均沿用上一轮已核验版本。
+
+对最后修改的绘图入口另外运行以下命令，SVG 确实含有 “13 uniform trials”、“23 scores per curve, n = 7” 和 “11 ticks per turn”，三个标签均与输入设计相符。
+
+```sh
+python -B lab.py run --n 7 --k 11 --cal 23 --trials 13 --seed 47 --law uniform --out /tmp/methods-final-88ba/one
+python -B figure.py /tmp/methods-final-88ba/one /tmp/methods-final-88ba/one.svg
+rg -o '13 uniform trials|23 scores per curve, n = 7|11 ticks per turn' /tmp/methods-final-88ba/one.svg
+```
+
+用同一组参数改为 `--law bimodal` 后，生成实验成功，绘制误报率图的命令返回 2，明确提示需要均匀评估样本。仓库整体在 `65ba885c` 的该项目相对签核版本仅新增 project.json，工作树无该项目差异。阶段复验覆盖自定义设计、图中标签及仅含备择样本的边界；沿用上轮全部 54 行与 3 份精确分布的核查。

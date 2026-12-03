@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P13",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P13",
+  "title": "回不到原调的合唱",
+  "category": "G",
+  "path": "comma-pump-choir--88ba674b--p13",
+  "owner": "/root/p13",
+  "core_mechanism": "把音符与频率锚点连成有理数乘法约束图，按谱面顺序逐条加入和弦、延音和闭合边。遇到第一条比值冲突的边，先前图一致，所有连接其两端的路径有相同乘积；用 BFS 取边数最少的既有路径，加上新边形成当前谱前缀的最短矛盾回路。给出源行号、方向及累乘比，修改延音后重编译并按拍位合成。",
+  "summary": "用精确频率比查出各声部无法同时满足的要求，逐案试听由哪一声部承担音差。",
+  "user_action": "写一段带声部、频率比和延音线的小谱，听五个和弦走回主和弦；锁住末尾主音，沿谱面找出导致无法闭合的延音，再亲手释放它重唱。",
+  "inputs_outputs": "文本谱（anchor、chord、hold、close）和起音 Hz → 漂移版 WAV、逐声部精确比值表；加上冲突闭合指令后给出带行号回路与音分差。释放选定的 hold 后可导出修订的排练音轨。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "94846a83f8b831c46a34db74b885b47fda6276bd",
+  "run": "python -B choir.py check examples/drift.choir",
+  "demo": "examples/choices/L008-T.wav",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P13-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P13-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "纯律",
+    "SATB",
+    "音分"
+  ]
+}
