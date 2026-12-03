@@ -15,3 +15,8 @@
 [桌面画面](evidence/desktop.png) · [小屏画面](evidence/mobile.png) · [设计、参照和验证过程](docs/design.md) · [规则结果](evidence/rules.txt)
 
 棋盘、棋子、图标、残局及代码均为本项目原创；玩法参照和变体差异见设计记录。浏览器调用本机字体。项目无需运行时第三方库。
+
+## 带走棋谱和逐段读线
+用「导出棋谱」保存 JSON。在另一浏览器打开游戏，按「导入棋谱」，选择文件后核对玩法和手数，再确认载入。文件包含初始棋位、走过的具体航线和协议收局状态。可下载本目录中的 [双弯残局示例](evidence/double-bend.json) 试用。每回合吃子预览或复盘都可按「逐段读线」，对照棋盘上加深的一段，区分直线、绕内环和绕外环。[逐段读线画面](evidence/route-reading.png)
+
+运行 `node tests/transfer.mjs` 验证棋谱边界与分段重组。运行 `python tests/confirm.py` 验证确认框暂停/恢复电脑回合。浏览器测试默认由 Playwright 按原文件提供本机页面，也可指定 `GAME_URL=http://127.0.0.1:7109 python tests/browser.py` 检验已启动的服务器。[浏览器实测](evidence/v3-browser.txt) · [确认时序实测](evidence/v2-confirm.txt)

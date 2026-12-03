@@ -15,7 +15,8 @@ export function frames(game) {
   const out=[{board:initial(game.mode,game.level),side:1,last:null}];
   for(const id of game.history) {
     const prev=out.at(-1);
-    const next=allMoves(prev.board,prev.side).find(m=>signature(m)===id);
+    const source=typeof id==='string'&&id.length<200?Number(id.split('/',1)[0]):-1;
+    const next=Number.isInteger(source)&&prev.board[source]===prev.side&&movesFrom(prev.board,source).find(m=>signature(m)===id);
     if(!next) throw Error('棋谱含非法着法');
     out.push({board:apply(prev.board,next),side:-prev.side,last:next});
   }
@@ -34,9 +35,10 @@ export function outcome(game,frame) {
 export function readSave(text) {
   const game=JSON.parse(text);
   if(game?.version!==1||!['study','local','cpu'].includes(game.mode)||!Number.isInteger(game.level)||!studies[game.level]||!Array.isArray(game.history)||game.history.length>6000||typeof game.agreed!=='boolean') throw Error('棋谱格式无效');
+  if(game.mode!=='study'&&game.level!==0||game.mode==='study'&&game.agreed)throw Error('玩法与局面状态不一致。');
   const seq=frames(game);
   if(game.mode==='study' && (game.history.length>1||game.history.length&&!solved(game.level,seq.at(-1).last))) throw Error('残局记录无效');
-  return game;
+  return {version:1,mode:game.mode,level:game.level,history:game.history,agreed:game.agreed};
 }
 function evaluation(board,side) {
   const [a,b]=counts(board); if(!a||!b) return (a?1:-1)*side*10000;

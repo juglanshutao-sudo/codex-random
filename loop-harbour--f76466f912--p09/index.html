@@ -8,12 +8,13 @@
 <svg id="board" viewBox="0 0 520 520" role="group" aria-label="六乘六棋盘，方向键移动焦点，回车选点"></svg>
 <div class="key"><span><i class="line inner"></i>内环</span><span><i class="line outer"></i>外环</span><span><i class="way"></i>可落点</span></div>
 </section>
-<aside><div class="eyebrow" id="chapter"></div><h2 id="title"></h2><p id="instructions"></p>
-<section class="turn"><div class="eyebrow">当前航线</div><div id="route"></div><div id="options"></div><p id="message" role="status"></p><button class="primary" id="commit"></button></section>
+<aside><div class="brief"><div class="eyebrow" id="chapter"></div><h2 id="title"></h2><p id="instructions"></p></div>
+<section class="turn"><div class="eyebrow">当前航线</div><div id="route"></div><div id="options"></div><section id="lesson" hidden><button id="learn" aria-expanded="false">逐段读线</button><div id="lessonControls" hidden><p id="legText" aria-live="polite"></p><div class="history"><button id="legPrev">上一段</button><button id="legNext">下一段</button></div></div></section><p id="message" role="status"></p><button class="primary" id="commit"></button></section>
 <div id="studyNav"></div>
-<details id="historyBox"><summary>棋谱回放 <span id="stepCount"></span></summary><div class="history"><button id="prev">上一步</button><span id="position"></span><button id="next">下一步</button></div><ol id="record"></ol></details>
+<details id="historyBox"><summary>棋谱回放 <span id="stepCount"></span></summary><div class="history"><button id="prev">上一步</button><span id="position"></span><button id="next">下一步</button></div><ol id="record"></ol></details><div class="transfer"><button id="export">导出棋谱</button><button id="import">导入棋谱</button></div>
 <div class="utility"><button id="restart">重新开始</button><button id="agree">协议收局</button><span id="saveState"></span></div></aside></div>
 </main>
 <dialog id="rules"><h2>怎么走这盘棋</h2><p>蓝方先走。选己子，再选目的地预览路线，点击「落子」。普通步可向八个方向移动一格至空点。</p><p>吃子时须沿一条轨道连续前进，至少经过一个盘外圆弧；遇到的第一枚棋子若属对方，即可占其位置。不能中途转轨或跨子。吃子可选，一步只吃一枚。</p><p>吃光对方即胜。双方也可协议收局，按余子数定胜负。人机模式中电脑接受收局。回放时不能落子，回到最新一步即可继续。</p><p>键盘可用方向键在棋点间移动，回车或空格选择。残局要求的环和弧数见题面。</p><button class="primary" id="closeHelp">回到棋盘</button></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="detail"></p><div class="dialog-actions"><button id="cancel">返回</button><button class="primary" id="yes">确定</button></div></dialog>
+<dialog id="importDialog"><h2>导入棋谱</h2><p>选择回环渡口导出的 JSON 文件。检查起点与每手着法后，可以将棋谱保存到对应玩法。</p><input id="file" type="file" accept=".json,application/json" aria-label="选择棋谱文件"><p id="importReport" role="status"></p><div class="dialog-actions"><button id="backImport">返回</button><button class="primary" disabled id="takeGame">载入并替换该局</button></div></dialog>
 <script type="module" src="app.mjs"></script></body></html>
