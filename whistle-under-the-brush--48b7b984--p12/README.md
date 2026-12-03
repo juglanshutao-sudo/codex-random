@@ -56,3 +56,7 @@ ffplay -nodisp -autoexit rebuild/audio/bridge.wav
 此版实播七份文件，ffplay 经 SDL 文件音频输出端按实时时钟播毕，截取的 PCM 在补偿输出缓存后与音频解码一致。环境没有可访问的扬声器，默认 PulseAudio 打开失败。至冻结时真人听感记录 0 条，作品能否让不同听者续听仍待实测。[播放器报告](evidence/playback.json) · [听记卡](LISTEN.md) · [阶段记录](evidence/STAGES.md) · [参照与取舍](REFERENCES.md) · [评审状态](review/README.md)
 
 音高、刷毛与木板振动均为本作程序合成。原始乐谱、声音、程序及图表的许可见[素材与授权](LICENSE.md)。
+
+## 带去聆听会
+
+可先放[桥尾四遍](audio/audition/bridge-tail-study.wav)，在 0.53 秒缺口前后听原位刷声渐弱的句子。也可为一至四人准备[分开保管答案的听记材料](LISTEN.md#听记会的第二组录音)。同一乐句在每份材料里出现四遍，填好听记后再比较自己听到和实际录入的声音。
