@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-55ca865826",
+  "based_on": "5eec4e05b2f3591c25ed19413e9871ba39f35610",
+  "occurred_at": "2026-12-03T10:28:43.065856+00:00",
+  "transaction": "55ca86-V1-P15-P16",
+  "summary": "Checkpoint P16 and 1 other frozen V1 project versions",
+  "slots": {
+    "P15": {
+      "status": "in_progress",
+      "source_checkpoint": "72bdba2df7f7eb6e0b908d648ed46fb9a093f8eb",
+      "review_status": "awaiting_independent_review",
+      "evidence_status": "V0_and_V1_frozen_on_remote",
+      "blocker_or_next_action": "独立审查冻结版本，按意见修复、深化及复验"
+    },
+    "P16": {
+      "status": "in_progress",
+      "source_checkpoint": "cfc81539f0a3dc85bf23e2215040d8941806b1be",
+      "review_status": "awaiting_independent_review",
+      "evidence_status": "V0_and_V1_frozen_on_remote",
+      "blocker_or_next_action": "独立审查冻结版本，按意见修复、深化及复验"
+    }
+  }
+}
