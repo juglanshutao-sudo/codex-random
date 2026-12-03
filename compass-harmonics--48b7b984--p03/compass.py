@@ -94,26 +94,52 @@ def observed(counts, alpha):
     return result
 
 
-@lru_cache(maxsize=32)
-def rejection_rows(n, alpha):
-    level(alpha)
-    dt, at = null_tails(n)
-    return [(counts, m, dt[d] <= alpha, at[a] <= alpha, rayleigh(n, d) <= float(alpha))
-            for counts, d, a, m in outcomes(n)]
-
-
-def powers(n, alpha, probs):
+def outcome_weights(n, probs):
     probs = probabilities(probs)
     denom = math.lcm(*(p.denominator for p in probs))
     nums = [int(p * denom) for p in probs]
     lookup = [[num**k for k in range(n+1)] for num in nums]
-    mass = [0] * 3
-    for (e, k, w, s), m, direction, axis, approx in rejection_rows(n, alpha):
-        weight = m * lookup[0][e] * lookup[1][k] * lookup[2][w] * lookup[3][s]
-        for index, reject in enumerate((direction, axis, approx)):
-            if reject:
-                mass[index] += weight
-    return tuple(Fraction(weight, denom**n) for weight in mass)
+    for (e, k, w, s), d, a, m in outcomes(n):
+        yield d, a, m * lookup[0][e] * lookup[1][k] * lookup[2][w] * lookup[3][s]
+
+
+def score_laws(n, probs):
+    laws = Counter(), Counter()
+    for d, a, weight in outcome_weights(n, probs):
+        laws[0][d] += weight
+        laws[1][a] += weight
+    return laws
+
+
+def powers(n, alpha, probs):
+    level(alpha)
+    dt, at = null_tails(n)
+    dl, al = score_laws(n, probs)
+    total = sum(dl.values())
+    return (Fraction(sum(m for d,m in dl.items() if dt[d] <= alpha), total),
+            Fraction(sum(m for a,m in al.items() if at[a] <= alpha), total),
+            Fraction(sum(m for d,m in dl.items() if rayleigh(n,d) <= float(alpha)), total))
+
+
+def matched_test(tail, alt_scores, alpha):
+    # The largest score still excluded by the inclusive nonrandomized rule.
+    boundary = max(score for score, p in tail.items() if p > alpha)
+    cutoff = critical(tail, alpha)
+    full_size = tail.get(cutoff, Fraction(0))
+    shell_size = tail[boundary] - full_size
+    share = (alpha - full_size) / shell_size
+    total = sum(alt_scores.values())
+    alt_shell = Fraction(alt_scores[boundary], total)
+    full_power = Fraction(sum(m for score,m in alt_scores.items() if score > boundary), total)
+    return {"boundary": boundary, "conditional_reject": share, "null_boundary_mass": shell_size,
+            "alternative_boundary_mass": alt_shell, "nonrandom_size": full_size, "nonrandom_power": full_power,
+            "matched_size": full_size + share*shell_size, "matched_power": full_power + share*alt_shell}
+
+
+def matched(n, alpha, probs):
+    level(alpha)
+    return [matched_test(tail, law, alpha)
+            for tail, law in zip(null_tails(n), score_laws(n, probs))]
 
 
 def main():
@@ -122,6 +148,7 @@ def main():
     counts = modes.add_parser("counts", help="observed four-way table in E N W S order")
     counts.add_argument("counts", nargs=4, type=int)
     power = modes.add_parser("power", help="exact rejection rates under a specified alternative")
+    power.add_argument("--matched", action="store_true", help="include equal-size randomized boundary comparison")
     power.add_argument("n", type=int)
     power.add_argument("probs", nargs=4)
     for mode in (counts, power):
@@ -140,6 +167,9 @@ def main():
             result = {"n": args.n, "alpha": str(alpha), "probs_ENWS": list(map(str, probs))}
             for name, rate, size in zip(("direction","axis","circstat_rayleigh_approx"), rates, sizes):
                 result[name] = {"power": str(rate), "size": str(size)}
+            if args.matched:
+                for name, stats in zip(("direction","axis"), matched(args.n, alpha, probs)):
+                    result[name]["equal_size"] = {k: str(v) if isinstance(v, Fraction) else v for k,v in stats.items()}
         print(json.dumps(result, indent=2))
     except ValueError as error:
         parser.error(str(error))

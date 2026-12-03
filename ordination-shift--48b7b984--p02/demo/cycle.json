@@ -161,8 +161,10 @@
     ],
     "map_stress_raw": 0.23914631173810041,
     "map_stress_target": 0.23914631173810041,
+    "map_stress_corrected": 0.1835034190722738,
     "full_stress_raw": 0.23914631173810041,
     "full_stress_target": 0.23914631173810041,
+    "full_stress_corrected": 0.1835034190722738,
     "neighbors": [
       [
         "B",
@@ -181,7 +183,12 @@
         "C"
       ]
     ],
-    "raw_neighbor_sets_preserved": 4
+    "raw_neighbor_sets_preserved": 4,
+    "neighbor_counts": {
+      "raw_to_method_target": 4,
+      "method_target_to_map": 4,
+      "raw_to_map": 4
+    }
   },
   "lingoes": {
     "used_axes": 2,
@@ -233,8 +240,10 @@
     ],
     "map_stress_raw": 0.46076707756229324,
     "map_stress_target": 0.0,
+    "map_stress_corrected": 0.0,
     "full_stress_raw": 0.46076707756229324,
     "full_stress_target": 0.0,
+    "full_stress_corrected": 0.0,
     "neighbors": [
       [
         "B",
@@ -253,6 +262,11 @@
         "C"
       ]
     ],
-    "raw_neighbor_sets_preserved": 4
+    "raw_neighbor_sets_preserved": 4,
+    "neighbor_counts": {
+      "raw_to_method_target": 4,
+      "method_target_to_map": 4,
+      "raw_to_map": 4
+    }
   }
 }

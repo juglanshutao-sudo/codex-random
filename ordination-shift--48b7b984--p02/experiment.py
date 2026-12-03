@@ -54,6 +54,11 @@ def grid(out):
                        "positive_preserved": a["raw_neighbor_sets_preserved"],
                        "lingoes_preserved": b["raw_neighbor_sets_preserved"],
                        "split": a["split_eigenspace"] or b["split_eigenspace"]}
+                row["positive_corrected"] = a["map_stress_corrected"]
+                row["lingoes_corrected"] = b["map_stress_corrected"]
+                for name, result in (("positive", a), ("lingoes", b)):
+                    for transition, count in result["neighbor_counts"].items():
+                        row[f"{name}_{transition}"] = count
                 rows.append(row)
                 if (witness is None and k == 2 and not row["split"]
                         and row["positive_preserved"] != row["lingoes_preserved"]):

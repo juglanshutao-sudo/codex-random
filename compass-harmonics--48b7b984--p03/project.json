@@ -4,10 +4,16 @@
   "core_mechanism": "四方位多项精确枚举、方向一阶与倍角轴向功效对照",
   "project_id": "20261202-48b7b984-P03",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "ready_for_final_retest",
   "run": "python compass.py counts 4 0 4 0",
-  "demo": "evidence/grid.csv",
+  "demo": "evidence/v3-matched.csv",
   "review": "reviews/README.md",
-  "keywords": ["方向统计","倍角","四项多项分布","精确检验","功效"]
+  "keywords": [
+    "方向统计",
+    "倍角",
+    "四项多项分布",
+    "精确检验",
+    "功效"
+  ]
 }

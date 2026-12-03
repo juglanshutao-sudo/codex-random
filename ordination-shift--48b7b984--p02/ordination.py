@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +59,10 @@ def neighbors(d, labels, tol):
     return output
 
 
+def equal_neighborhood_count(first, second):
+    return sum(a == b for a, b in zip(first, second))
+
+
 def analyze(labels, raw, k=2, spectral_tol=1e-10, neighbor_tol=1e-10):
     n = len(labels)
     if not 1 <= k < n:
@@ -100,13 +103,22 @@ def analyze(labels, raw, k=2, spectral_tol=1e-10, neighbor_tol=1e-10):
         full, _ = projection(eig, u, n-1, spectral_tol)
         fit, full_fit = distances(x), distances(full)
         projected_nn = neighbors(fit, labels, neighbor_tol)
-        preserved = sum(a == b for a, b in zip(raw_nn, projected_nn))
+        target_nn = raw_nn if method == "positive" else corrected_nn
+        preserved = None if split else equal_neighborhood_count(raw_nn, projected_nn)
+        target_to_map = None if split else equal_neighborhood_count(target_nn, projected_nn)
         info[method] = {
             "used_axes": x.shape[1], "positive_rank": full.shape[1], "split_eigenspace": split,
             "coordinates": (x * unit).tolist(), "map_distance": (fit * unit).tolist(),
             "map_stress_raw": stress(d, fit), "map_stress_target": stress(target, fit),
+            "map_stress_corrected": stress(corrected, fit),
             "full_stress_raw": stress(d, full_fit), "full_stress_target": stress(target, full_fit),
-            "neighbors": projected_nn, "raw_neighbor_sets_preserved": None if split else preserved,
+            "full_stress_corrected": stress(corrected, full_fit),
+            "neighbors": projected_nn, "raw_neighbor_sets_preserved": preserved,
+            "neighbor_counts": {
+                "raw_to_method_target": equal_neighborhood_count(raw_nn, target_nn),
+                "method_target_to_map": target_to_map,
+                "raw_to_map": preserved,
+            },
         }
     return info
 
