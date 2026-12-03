@@ -69,12 +69,12 @@ def trace_rows(times, y):
     return [dict(time_s=t,probe1_K=a,probe2_K=b) for t,(a,b) in zip(times,y)]
 
 
-def surface(out, key, c, result, profile, cost):
+def surface(out, key, c, result, profile, cost, design_extent=0.):
     # Uniform wide view for the ridge; add a locally refined window around the estimate.
     reference = result["R_fit_m2K_W"] or 0.
     bref = result["B_fit_m2K_W"] or result["R_plus_B_fit_m2K_W"] or 0.
     scale = c["sigma_K"]/c["flux_W_m2"]
-    far = max(c["R_m2K_W"]+c["B_m2K_W"], reference,bref,scale)*1.25
+    far = max(design_extent,reference,bref,scale)*1.25
     rs = np.unique(np.r_[np.linspace(0,min(c["R_search_max"],far),45),
                          np.clip(reference+np.linspace(-3,3,29)*scale,0,c["R_search_max"])])
     bs = np.unique(np.r_[np.linspace(0,far,45),np.maximum(0,bref+np.linspace(-3,3,29)*scale)])
@@ -124,7 +124,7 @@ def run(c,out):
                             index=i,time_s=c["times_s"][i] if stage=="transient" else "",
                             probe1_K=temp[0],probe2_K=temp[1],true1_K=mu[0],true2_K=mu[1]))
                     if rep == 0 and regime == "design":
-                        surface(out,key,c,res,profile,cost)
+                        surface(out,key,c,res,profile,cost,design_extent=r+b)
                         if key=="cross_transient":
                             write_csv(out/"sample_trace.csv",trace_rows(c["times_s"],y))
                 widths = [v["width_m2K_W"] for v in group if v["finite_endpoints"]]
@@ -152,21 +152,46 @@ def run(c,out):
               "two endpoints",row["closed"],"median width",row["median_closed_width_m2K_W"])
 
 
+def observation_units(rows, stage):
+    """Use one equal-weight plateau mean per independently identified acquisition."""
+    y = np.array([[float(row["probe1_K"]),float(row["probe2_K"])] for row in rows])
+    if not np.isfinite(y).all():
+        raise ValueError("probe temperatures must be finite")
+    if "unit_id" not in rows[0]:
+        design = dict(noise_model="independent_rows",raw_rows=len(y),independent_units=len(y),
+                      sigma_definition="standard deviation of each probe's independent reading")
+        if stage == "plateau" and len(np.unique(y,axis=0)) < len(y):
+            design["repeated_pairs_note"] = ("Some temperature pairs are identical. Width assumes independent rows. "
+                "Give rows from the same acquisition a shared unit_id and specify sigma_K for each unit mean.")
+        return y, design
+    if stage != "plateau":
+        raise ValueError("unit_id block means require equilibrium observations (--stage plateau)")
+    groups = {}
+    for row,reading in zip(rows,y):
+        label = (row.get("unit_id") or "").strip()
+        if not label:
+            raise ValueError("each plateau row requires a nonempty unit_id")
+        groups.setdefault(label,[]).append(reading)
+    records = [dict(unit_id=label,rows=len(readings),mean_K=np.mean(readings,axis=0).tolist())
+               for label,readings in groups.items()]
+    return np.array([group["mean_K"] for group in records]), dict(
+        noise_model="independent_unit_means",raw_rows=len(rows),independent_units=len(records),
+        sigma_definition="standard deviation of each probe's independent unit mean",groups=records)
+
+
 def fit_trace(c,args,out):
     with args.fit.open(newline="") as f:
         rows = list(csv.DictReader(f))
-    if len(rows)<2:
-        raise ValueError("need at least two rows of paired temperatures")
+    if not rows:
+        raise ValueError("need paired probe observations")
     if args.stage == "transient":
         c = dict(c,times_s=[float(v["time_s"]) for v in rows])
-        validate(c)
-    y = np.array([[float(v["probe1_K"]),float(v["probe2_K"])] for v in rows])
-    if not np.isfinite(y).all():
-        raise ValueError("probe temperatures must be finite")
+    validate(c,side=args.side,times_required=args.stage=="transient")
+    y,design = observation_units(rows,args.stage)
     x = c[args.side+"_probes_m"]
-    m = Slab(c,c["cells_per_layer"],x,c["times_s"])
+    m = Slab(c,c["cells_per_layer"],x,c["times_s"]) if args.stage == "transient" else None
     res,profile,cost = diagnose(c,m,x,y,c["flux_W_m2"],args.stage,args.side)
-    write_json(out/"fit.json",dict(units="m²·K/W",side=args.side,stage=args.stage,**res))
+    write_json(out/"fit.json",dict(units="m²·K/W",side=args.side,stage=args.stage,measurement=design,**res))
     surface(out,"fit",c,res,profile,cost)
     print((out/"fit.json").read_text())
 
@@ -175,17 +200,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config",type=Path,default=Path("example.json"))
     parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--fit",type=Path,help="CSV with probe1_K, probe2_K and (for transient) time_s")
+    parser.add_argument("--fit",type=Path,help="CSV: probe1_K, probe2_K; transient time_s; optional plateau unit_id groups rows from the same acquisition")
     parser.add_argument("--side",choices=("same","cross"),default="cross")
     parser.add_argument("--stage",choices=("plateau","transient"),default="transient")
     args = parser.parse_args()
     try:
         c = json.loads(args.config.read_text())
-        validate(c)
         args.out.mkdir(exist_ok=True,parents=True)
         if args.fit:
             fit_trace(c,args,args.out)
         else:
+            validate(c)
             run(c,args.out)
     except (ValueError,KeyError,TypeError,OSError) as e:
         sys.exit(f"Input or fit error: {e}")

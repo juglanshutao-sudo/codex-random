@@ -5,8 +5,8 @@
   "title": "双面热脉冲",
   "category": "F",
   "core_mechanism": "配对测温、有限体积传热与热阻剖面似然检验",
-  "status": "V1",
-  "version": "V1",
+  "status": "V3_pending_reverification",
+  "version": "V3",
   "demo": "evidence/joint_residuals.png",
   "run": "python experiment.py --config example.json --out results",
   "keywords": [
@@ -14,5 +14,14 @@
     "热流阶跃",
     "剖面似然",
     "热参数可辨识性"
-  ]
+  ],
+  "review": {
+    "v1": [
+      "sources",
+      "method",
+      "repro"
+    ],
+    "v1_reports": "../_lab/batches/20261202-b32bae84e856/reviews/P01",
+    "current": "awaiting_independent_reverification"
+  }
 }
