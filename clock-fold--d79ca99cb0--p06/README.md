@@ -31,10 +31,29 @@ python3 -m json.tool audit.json
 
 三个项目同时运行的 10 分钟只占 10 分钟工时，却会多加 20 分钟。每条记录的 `contested` 指它参与争议的分钟，不能跨记录求和作为待归属时间。JSON 的 `segments[].lines` 保留全部参与者。若两条记录属于同一标题，行号仍将它们区分。两条记录首尾相接时，分界点只属于后一段。
 
+## 审定回拨时段
+
+澳大利亚 Lord Howe 岛的示例中，凌晨 01:50 与 01:55 都出现两次。值班交接人确认第 4 行从第一次 01:50 开始，第 6 行从第二次 01:55 开始。逐条选择后，当天实际工作 **150 分钟**，记录合计 **210 分钟**，其中有争议的实际时间 **50 分钟**。[原始 Org](examples/lord-howe.org) · [已填写的审定表](examples/lord-howe.choices.json) · [已审计的 JSON](examples/lord-howe.audit.json)
+
+```sh
+python3 clock_fold.py examples/lord-howe.org --tz Australia/Lord_Howe --format choices > choices.json
+```
+
+打开 `choices.json`，按源行和标题路径核对交接证据。每条记录的 `candidates` 列出所有实际时长大于零的组合，并显示带 UTC 偏移的起止时间及秒数。第 4 行的两种解释相差 30 分钟，分别是 3000 秒和 1200 秒。`matches_annotation` 表示是否与原文件的时长注记相符；没有注记时为 `null`。注记有可能过期，程序把选择留给核对人。
+
+在每条记录顶层的 `select` 中填入 `earlier` 或 `later`，仅填已核实的端点。保留 `null` 的端点仍待核查，该条记录暂不进入总数。两个端点都重复时可分别选择。如果要直接体验已审定的样例，可使用随附的表。
+
+```sh
+python3 clock_fold.py examples/lord-howe.org --tz Australia/Lord_Howe --choices examples/lord-howe.choices.json
+python3 clock_fold.py examples/lord-howe.org --tz Australia/Lord_Howe --choices choices.json --format json > reviewed.json
+```
+
+审定表绑定整份源文本的 SHA-256、时区、行号、标题路径、CLOCK 原文和实时候选。不同换行格式可互用；源内容或候选时区偏移改变后，重放会在输出报表前以状态 2 退出。重新导出一份审定表，核实后再填入选择。重放时使用默认 `--fold reject`，保留所有未经核实的部分。审定结果的 `entries[].fold_choices` 记录每个生效的端点选择。
+
 ## 时区、语法与诊断
 
 - 先将起止时间按指定时区转换为 UTC，再用实际当地日期分组。回拨可使一个日期短暂重现，跨国际日期变更线也可能跳过整个日期。报告保留 ISO 8601 偏移量及分段的整数秒数。
-- 重复的当地时间默认产生 `ambiguous` 诊断并跳过该条记录。已核实歧义都属同一侧时，可加 `--fold earlier` 或 `--fold later`。这是整份输入统一采用的解释，每条受影响记录会有 `fold-resolved` 提示。若一份文件含不同选择，保留默认待核对结果。
+- 重复的当地时间默认产生 `ambiguous` 诊断并跳过该条记录。已核实歧义都属同一侧时，可加 `--fold earlier` 或 `--fold later`。这是整份输入统一采用的解释，每条受影响记录会有 `fold-resolved` 提示。若一份文件含不同选择，用审定表逐端点处理。
 - 春季跳时产生的本地时刻会记为 `nonexistent`。开钟、无法解析的时间戳和非正时长各有行号。保存的 `=> H:MM` 与实际时长不符时，仍使用端点计算并报 `duration-mismatch`。
 - 支持独占一行的标准 `CLOCK: [日期 星期 时间]--[日期 星期 时间]`。星期可省略，标题保留原文，支持多级标题和 LOGBOOK。跳过 SRC、EXAMPLE、EXPORT、COMMENT 文本块及 COMMENT 子树。自定义 TODO 关键字配合 COMMENT、Org 宏展开及多文件 agenda 不在此次解析范围。每份输入使用同一个时区。
 - 正常生成报告退出 0，即使部分记录需要核对。文件不可读、UTF-8 解码失败或时区无效时退出 2。JSON 的 `diagnostics` 给自动化流程提供每条问题的类别、位置和说明。
@@ -63,4 +82,4 @@ python3 evidence/replay.py
 
 - V0 用独立的逐分钟枚举器检验了跨午夜、重复小时及三重重叠。手算失败条件为两个民用日中任一项不符。[验证程序](evidence/v0_probe.py) · [原始结果](evidence/v0.txt)
 - V1 的八个命令行黑箱用例还覆盖了太平洋跳日、回拨到前一天、春季缺时、重复行、相邻端点、异常输入、CSV 及错误时区。回放命令重新生成三个输出并与已保存的 UTF-8 文件逐字节比对。[测试](tests/test_cli.py) · [回放](evidence/replay.py)
-- 批次 `20261202-d79ca99cb0`，槽位 P06，项目负责人 `/root/p06`。V1 冻结供独立审查。开发采用测试驱动开发、Python unittest 与标准库，无构建步骤。
+- 批次 `20261202-d79ca99cb0`，槽位 P06，项目负责人 `/root/p06`。独立评审的 Lord Howe 案例已加入回归测试，V2 实现逐端点审定，V3 增加候选时长解释和时区候选回放校验。[前后对照与复验](evidence/review-followup.md)。开发采用测试驱动开发、Python unittest 与标准库，无构建步骤。

@@ -4,6 +4,7 @@ import argparse
 import csv
 from collections import defaultdict
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -22,7 +23,7 @@ class StampError(ValueError):
         self.code = code
 
 
-def instant(stamp, zone, fold):
+def possible_instants(stamp, zone):
     match = STAMP.fullmatch(stamp.strip())
     if not match:
         raise StampError("invalid-time", f"Expected a date and clock time in [{stamp}].")
@@ -37,14 +38,68 @@ def instant(stamp, zone, fold):
         raise StampError("invalid-time", f"Invalid date or time in [{stamp}].") from exc
     if not candidates:
         raise StampError("nonexistent", f"[{stamp}] falls in a skipped local time.")
-    ambiguous = len(candidates) > 1
-    if ambiguous and fold == "reject":
-        raise StampError("ambiguous", f"[{stamp}] occurs twice. Verify the intended time.")
-    return (max(candidates) if fold == "later" else min(candidates)), ambiguous
+    return sorted(candidates)
 
 
-def read_clocks(source, zone, fold):
-    entries, diagnostics, headings = {}, [], []
+def source_digest(source):
+    # Files and standard input share an identity across platforms with CRLF line endings.
+    normalized = source.replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def read_choices(path, source, zone):
+    document = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(document, dict) or document.get("schema") != "clock-fold/choices-2":
+        raise ValueError("Unsupported choices document. Regenerate it with --format choices.")
+    if document.get("timezone") != zone.key or document.get("source_sha256") != source_digest(source):
+        raise ValueError("Source or timezone changed. Generate fresh choices and review the records again.")
+    if not isinstance(document.get("records"), list):
+        raise ValueError("Expected a list of choices records.")
+    records = {}
+    for row in document["records"]:
+        if not isinstance(row, dict) or type(row.get("line")) is not int or row["line"] < 1:
+            raise ValueError("Invalid choices record line.")
+        if row["line"] in records:
+            raise ValueError(f'Duplicate choices for line {row["line"]}.')
+        records[row["line"]] = row
+    return records
+
+
+def candidate_interpretations(instants, zone, annotation):
+    """Enumerate positive elapsed intervals and retain the choices that distinguish them."""
+    result = []
+    for i, lo in enumerate(instants["start"]):
+        for j, hi in enumerate(instants["end"]):
+            if hi <= lo:
+                continue
+            selection = {}
+            for key, index in (("start", i), ("end", j)):
+                if len(instants[key]) == 2:
+                    selection[key] = ("earlier", "later")[index]
+            result.append(dict(select=selection, start=local(lo, zone).isoformat(),
+                               end=local(hi, zone).isoformat(), seconds=hi-lo,
+                               matches_annotation=None if annotation is None else hi-lo == annotation))
+    return result
+
+
+def checked_selection(row, saved):
+    if saved is None:
+        return row["select"]
+    if saved.get("path") != row["path"] or saved.get("clock") != row["clock"]:
+        raise ValueError(f'Line {row["line"]} no longer identifies the reviewed CLOCK.')
+    if saved.get("candidates") != row["candidates"]:
+        raise ValueError(f'Line {row["line"]} has different time interpretations. Regenerate and review.')
+    selection = saved.get("select")
+    if not isinstance(selection, dict) or selection.keys() != row["select"].keys():
+        raise ValueError(f'Line {row["line"]} has different repeated endpoints.')
+    if any(value not in (None, "earlier", "later") for value in selection.values()):
+        raise ValueError(f'Line {row["line"]} expects earlier, later or null.')
+    return selection
+
+
+def read_clocks(source, zone, fold, choices):
+    entries, diagnostics, headings, reviews = {}, [], [], []
+    pending = dict(choices)
     block, comment_depth = None, None
     for line, raw in enumerate(source.splitlines(), 1):
         stripped = raw.strip()
@@ -81,20 +136,38 @@ def read_clocks(source, zone, fold):
             flag("open", "Clock has no end. Close it in Org to include it.")
             continue
         try:
-            lo, repeated_start = instant(start, zone, fold)
-            hi, repeated_end = instant(end, zone, fold)
+            instants = {"start": possible_instants(start, zone), "end": possible_instants(end, zone)}
         except StampError as error:
             flag(error.code, str(error))
             continue
+        annotation = None if hours is None else (int(hours) * 60 + int(mins)) * 60
+        repeated = {key: None for key, values in instants.items() if len(values) == 2}
+        selected = {}
+        if repeated:
+            row = dict(line=line, path=path, clock=raw, select=repeated,
+                       candidates=candidate_interpretations(instants, zone, annotation))
+            row["select"] = checked_selection(row, pending.pop(line, None))
+            reviews.append(row)
+            selected = {key: (value or fold) for key, value in row["select"].items()}
+            unresolved = [key for key, value in selected.items() if value == "reject"]
+            if unresolved:
+                flag("ambiguous", f"Repeated {', '.join(unresolved)}. Verify with --format choices.")
+                continue
+        lo = instants["start"][-1 if selected.get("start") == "later" else 0]
+        hi = instants["end"][-1 if selected.get("end") == "later" else 0]
         if hi <= lo:
             flag("nonpositive", "Clock ends at or before its start in absolute time.")
             continue
-        if repeated_start or repeated_end:
-            flag("fold-resolved", f"Used the {fold} occurrence of the repeated local time.")
-        if hours is not None and (int(hours) * 60 + int(mins)) * 60 != hi - lo:
+        if selected:
+            flag("fold-resolved", "Applied " + ", ".join(f"{key}={value}" for key, value in selected.items()) + ".")
+        if annotation is not None and annotation != hi - lo:
             flag("duration-mismatch", f"Org annotation {hours}:{mins} differs from elapsed time.")
         entries[line] = dict(line=line, path=path, lo=lo, hi=hi, exclusive=0, contested=0)
-    return entries, diagnostics
+        if selected:
+            entries[line]["fold_choices"] = selected
+    if pending:
+        raise ValueError(f"Choices refer to missing or inapplicable records at lines {sorted(pending)}.")
+    return entries, diagnostics, reviews
 
 
 def local(second, zone):
@@ -129,8 +202,11 @@ def minutes(seconds):
     return seconds // 60 if seconds % 60 == 0 else seconds / 60
 
 
-def audit(source, name, zone, fold):
-    entries, diagnostics = read_clocks(source, zone, fold)
+def audit(source, name, zone, fold, choices, form_only=False):
+    entries, diagnostics, reviews = read_clocks(source, zone, fold, choices)
+    if form_only:
+        return dict(schema="clock-fold/choices-2", timezone=zone.key,
+                    source_sha256=source_digest(source), records=reviews)
     events = defaultdict(list)
     for line, entry in entries.items():
         events[entry["lo"]].append((True, line))
@@ -179,7 +255,7 @@ def audit(source, name, zone, fold):
 
 
 def show(report, fmt):
-    if fmt == "json":
+    if fmt in ("choices", "json"):
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     if fmt == "csv":
@@ -209,7 +285,9 @@ def main():
     parser.add_argument("--tz", required=True, help="IANA zone used for the input and local days")
     parser.add_argument("--fold", choices=("reject", "earlier", "later"), default="reject",
                         help="how to interpret repeated local times (default: reject the entry)")
-    parser.add_argument("--format", choices=("text", "json", "csv"), default="text")
+    parser.add_argument("--format", choices=("text", "json", "csv", "choices"), default="text",
+                        help="choices emits a review form with possible elapsed durations and endpoint offsets")
+    parser.add_argument("--choices", type=Path, metavar="FILE", help="apply reviewed per-endpoint choices JSON")
     args = parser.parse_args()
     try:
         zone = ZoneInfo(args.tz)
@@ -223,7 +301,14 @@ def main():
             source, name = path.read_text(encoding="utf-8-sig"), path.name
     except (OSError, UnicodeError) as exc:
         parser.error(f"Could not read UTF-8 input: {exc}")
-    show(audit(source, name, zone, args.fold), args.format)
+    if args.choices and args.fold != "reject":
+        parser.error("--choices requires --fold reject so unchecked records remain visible.")
+    try:
+        choices = read_choices(args.choices, source, zone) if args.choices else {}
+        report = audit(source, name, zone, args.fold, choices, args.format == "choices")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    show(report, args.format)
 
 
 if __name__ == "__main__":
