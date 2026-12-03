@@ -6,14 +6,43 @@
   "category": "C",
   "core_mechanism": "按 TEI 命名空间解析 EpiDoc 混合内容，沿碑面行界分别投影刻存文字和编辑补读，同时保留每处干预的源文件行号、版本和元素地址。",
   "version": "V3",
-  "status": "待终验",
-  "keywords": ["EpiDoc", "碑铭", "铭文", "TEI", "双栏校样", "缩写展开", "I.Sicily", "缺损与复原"],
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "EpiDoc",
+    "碑铭",
+    "铭文",
+    "TEI",
+    "双栏校样",
+    "缩写展开",
+    "I.Sicily",
+    "缺损与复原"
+  ],
   "run": "python3 -B lapidary.py examples/isicily/ISic000612.xml --out halaesa-proof",
   "demo": "evidence/v3/after-612/proof.txt",
-  "review": "reviews/",
+  "review": "reviews/practice-final.md",
   "code_evidence": [
-    {"code": "lapidary.py · read_xml、edition_nodes、main", "evidence": ["evidence/v3/editions-10.tsv", "tests/test_corpus.py"]},
-    {"code": "lapidary.py · Proof.walk、withheld_boundaries、outputs", "evidence": ["evidence/v2/after/lines.tsv", "evidence/v2/after/marks.tsv", "tests/test_review.py"]},
-    {"code": "lapidary.py · gap_label、render、dotted", "evidence": ["evidence/v3/after-612/proof.txt", "evidence/harbour/proof.txt", "evidence/comparison.tsv"]}
+    {
+      "code": "lapidary.py · read_xml、edition_nodes、main",
+      "evidence": [
+        "evidence/v3/editions-10.tsv",
+        "tests/test_corpus.py"
+      ]
+    },
+    {
+      "code": "lapidary.py · Proof.walk、withheld_boundaries、outputs",
+      "evidence": [
+        "evidence/v2/after/lines.tsv",
+        "evidence/v2/after/marks.tsv",
+        "tests/test_review.py"
+      ]
+    },
+    {
+      "code": "lapidary.py · gap_label、render、dotted",
+      "evidence": [
+        "evidence/v3/after-612/proof.txt",
+        "evidence/harbour/proof.txt",
+        "evidence/comparison.tsv"
+      ]
+    }
   ]
 }
