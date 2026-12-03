@@ -131,6 +131,21 @@ class PanelTest(unittest.TestCase):
             with self.assertRaises(InputError):
                 solve({**data, **overrides})
 
+    def test_school_references(self):
+        data = load("school-check")
+        result = self.verify(data)
+        self.assertEqual(result["school_check"], {"unmatched": [{"judge":"甲", "school":"UU"}], "in_draw":["U","V"]})
+        data["school_ids"] = ["U","V"]
+        with self.assertRaisesRegex(InputError, "甲.schools 院校 UU"):
+            solve(data)
+        data["school_ids"].append("UU")  # registered but not attending this round
+        self.assertNotIn("school_check", self.verify(data))
+        data["judges"][0]["schools"] = ["U"]
+        self.assertEqual(self.verify(data)["panels"]["R1"]["chair"], "乙")
+        data["rooms"][0]["teams"][0]["school"] = "X"
+        with self.assertRaisesRegex(InputError, "A.school 院校 X"):
+            solve(data)
+
     def test_cli(self):
         cmd = [sys.executable, str(SAMPLES.parent / "panel.py"), "-"]
         run = subprocess.run(cmd+["--json"], input=json.dumps(load()), text=True, capture_output=True)
@@ -138,6 +153,30 @@ class PanelTest(unittest.TestCase):
         run = subprocess.run(cmd, input='{"round":"a","round":"b"}', text=True,capture_output=True)
         self.assertEqual(run.returncode, 2)
         self.assertIn("重复字段", run.stderr)
+
+    def test_reopen_and_audience(self):
+        cmd = [sys.executable, str(SAMPLES.parent / "panel.py")]
+        src = str(SAMPLES / "two-calls.json")
+        first = subprocess.run(cmd+[src, "--absent", "梁知", "--next-input"], text=True, capture_output=True, check=True)
+        baseline = json.loads(first.stdout)
+        self.assertEqual([j["id"] for j in baseline["judges"] if not j["present"]], ["梁知"])
+        reopen = subprocess.run(cmd+["-", "--absent", "许嘉", "--json"], input=first.stdout,
+                                text=True, capture_output=True, check=True)
+        result = json.loads(reopen.stdout)
+        self.assertEqual([c["judge"] for c in result["changes"]], ["罗菁"])
+        self.assertEqual([c["judge"] for c in result["absences"]], ["许嘉"])
+        public = subprocess.run(cmd+["-", "--absent", "许嘉", "--notice"], input=first.stdout,
+                                text=True, capture_output=True, check=True).stdout
+        self.assertIn("罗菁", public)
+        self.assertIn("溪桥一队", public)
+        self.assertNotIn("许嘉", public)
+        self.assertNotIn("同校", public)
+        self.assertNotIn("合成演练", public)
+        reopened = self.verify(baseline)
+        self.assertEqual(reopened["changes"], [])
+        for mode in ["--notice", "--next-input"]:
+            denied = subprocess.run(cmd+[str(SAMPLES / "shared-chair.json"), mode], text=True, capture_output=True)
+            self.assertEqual((denied.returncode, denied.stdout), (3, ""))
 
     def test_random_permutations(self):
         rng = random.Random(714)

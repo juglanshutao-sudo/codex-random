@@ -13,7 +13,7 @@ python3 panel.py samples/cross-room.json
 1. 复制 [一轮样本](samples/cross-room.json)，填写本轮队伍、院校、已公布的主席和翼席。把到场的候补也登记在裁判名单里。每人以唯一姓名或代号识别，重名人员须加区分。
 2. 更新到场情况、资格与回避。电话刚通知的缺席可直接用 `--absent ID` 临时追加，重复该选项可加多人。它只对本次计算生效。
 3. 看结果首行状态。合法表附上逐人通知、全轮新表和缺席退出。记录推送时间或回执由赛事工作人员完成。无法补齐时，检查排障记录指出的房间、资格或相互占用，修改人员资料再算。
-4. 用同一命令重定向保存清单。机器可读结果用 `--json`。工具只读输入，可保留原始表用于复核。若本轮已正式公布修订稿，下一次应把修订稿的席位填回工作副本作为新基准。
+4. 用同一命令重定向保存清单。机器可读结果用 `--json`。工具只读输入，可保留原始表用于复核。本轮公布第一张修订单后，可以用同一输入和缺席参数生成新的工作副本，接到下一通电话时以它为准。
 
 ```sh
 python3 panel.py samples/wwdc-r1.json --absent 1-C
@@ -23,19 +23,37 @@ python3 panel.py samples/shared-chair.json
 
 第三条预期退出 3，并解释两厅为何争用顾云。没有 Python 第三方依赖，无需服务器或联网。使用 Python 3.10+，实测版本 3.12.14。
 
+## 连续两次缺席，分别通知
+
+[连续缺席演练](samples/two-calls.json) 中，第一通电话是主席梁知请假。用默认输出审核并确认本次安排后，把已公布的修订表存成新底表。输出路径须与输入路径不同，以保留原始记录。第二通电话是翼席许嘉请假，在已公布版本上重算，逐人清单只列罗菁。
+
+```sh
+python3 panel.py samples/two-calls.json --absent 梁知
+python3 panel.py samples/two-calls.json --absent 梁知 --next-input > published-1.json
+python3 panel.py published-1.json --absent 许嘉
+python3 panel.py published-1.json --absent 许嘉 --notice > room-board.txt
+```
+
+`--next-input` 输出可重开的内部轮次 JSON，保留已登记的回避、历史、资格与出席情况，并写入新席位和本次追加缺席。`--notice` 仅向标准输出列出轮次、房间、对阵队伍与最终席位，可供房门张贴。两种导出均须有完整合法表，无解或状态未知时标准输出为空；状态为 feasible 时照常输出完整表，向标准错误提示最优性未定并退出 5。工具不会发送通知。院校核对提示留在标准错误和内部变更单，工作人员应先完成核对再发布。
+
+[第一版可重开底表](evidence/v3-round-1.json) · [第二次通知清单](evidence/v3-after.txt) · [面向参赛者的房间表](evidence/v3-notice.txt)
+
 ## 准备输入
 
-UTF-8 JSON 的 `round` 是轮次名称，可选 `note` 是随清单显示的简短说明。每个房间、队伍和裁判在其同类中 ID 唯一。未知字段、重席、重复 JSON 键和无效引用会报错，避免把回避拼写错误当作空名单。参见[完整轮次](samples/wwdc-r1.json)。
+UTF-8 JSON 的 `round` 是轮次名称，可选 `note` 是随清单显示的简短说明。每个房间、队伍和裁判在其同类中 ID 唯一。未知字段、重席、重复 JSON 键和不存在的队伍或裁判引用都会报错。院校可用下述登记表校验。参见[完整轮次](samples/wwdc-r1.json)。
 
 | 字段 | 内容 |
 | --- | --- |
 | rooms[] | id、teams、chair、wings。chair 填原主席 ID。wings 为两个翼席 ID 或空数组。缺席也要保留原席，以便比较。 |
 | teams[] | 每室两队或四队。每队填 id 和非空 school，院校标识须与裁判名单统一。 |
 | judges[] | id、present 和 can_chair。后两项分别是本轮是否到场、能否当主席的布尔值。有资格的主席也可当翼席。 |
+| school_ids（顶层可选） | 本赛事有效的院校 ID 数组，允许登记本轮没有出队的院校。有此字段时，每队的 school 和每位裁判的 schools 均须属于此表。建议从赛事登记册复制稳定代码。 |
 | schools | 可选数组。裁判须回避这些院校的所有队伍。 |
 | avoid | 可选数组。须回避的本轮队伍 ID。 |
 | apart | 可选数组。不能同室的裁判 ID，任一方登记即生效。 |
 | history | 可选对象。本轮各队 ID 映射此前由此人执裁的次数，整数 0–10000。缺省计零。 |
+
+没有 `school_ids` 的旧文件仍按完全一致的自由文本匹配，大小写也须相同。若某项裁判院校在本轮所有队伍中都未命中，内部清单会列出涉及的裁判、院校和本轮使用的院校值，JSON 用 `school_check` 表示。确认确为外校时可保留原记录，也可把正确 ID 加入赛事登记册。登记格式可见 [two-calls.json](samples/two-calls.json)。工具无法发现误填为另一所有效院校、双方一致拼错或漏报的关系。
 
 ## 目标与边界
 

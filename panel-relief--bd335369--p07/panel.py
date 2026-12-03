@@ -58,12 +58,16 @@ def indexed(x, path, maximum):
 
 
 def parse(data, absent=()):
-    obj(data, ["round", "rooms", "judges"], ["note"], "顶层")
+    obj(data, ["round", "rooms", "judges"], ["note", "school_ids"], "顶层")
     label(data["round"], "round")
     if "note" in data:
         label(data["note"], "note")
     rooms = indexed(data["rooms"], "rooms", MAX_ROOMS)
     judges = indexed(data["judges"], "judges", MAX_JUDGES)
+    registry = set(names(data["school_ids"], "school_ids")) if "school_ids" in data else None
+    def check_school(school, path):
+        if registry is not None:
+            need(school in registry, f"{path} 院校 {school} 未在 school_ids 登记；请核对 ID")
     old, team_ids = {}, set()
     for r, room in rooms.items():
         obj(room, ["id", "teams", "chair", "wings"], [], r)
@@ -74,6 +78,7 @@ def parse(data, absent=()):
         for t, team in teams.items():
             obj(team, ["id", "school"], [], t)
             label(team["school"], t + ".school")
+            check_school(team["school"], t + ".school")
         wings = names(room["wings"], r + ".wings")
         need(len(wings) in (0, 2), f"{r} 需要 0 或 2 名翼席")
         for role, members in (("chair", [room["chair"]]), ("wing", wings)):
@@ -85,7 +90,8 @@ def parse(data, absent=()):
         obj(judge, ["id", "present", "can_chair"], ["schools", "avoid", "apart", "history"], j)
         for k in ("present", "can_chair"):
             need(type(judge[k]) is bool, f"{j}.{k} 需要 true/false")
-        names(judge.get("schools", []), j + ".schools")
+        for school in names(judge.get("schools", []), j + ".schools"):
+            check_school(school, j + ".schools")
         need(set(names(judge.get("avoid", []), j + ".avoid")) <= team_ids,
              f"{j}.avoid 包含本轮未登记队伍")
         apart = set(names(judge.get("apart", []), j + ".apart"))
@@ -200,6 +206,12 @@ def solve(data, budget=DEFAULT_BUDGET, absent=()):
     result = dict(round=data["round"], status=status, budget=budget, attempts=used,
                   candidate_counts={r: len(o) for r, o in opts.items()}, absences=[],
                   direct_checks=[], diagnostics=[], panels=None, changes=None, objective=None)
+    schools_in_draw = {t["school"] for room in rooms.values() for t in room["teams"]}
+    if "school_ids" not in data:
+        checks = [dict(judge=j, school=s) for j in judges for s in sorted(judges[j].get("schools", []))
+                  if s not in schools_in_draw]
+        if checks:
+            result["school_check"] = dict(unmatched=checks, in_draw=sorted(schools_in_draw))
     if data.get("note"):
         result["note"] = data["note"]
     for j in sorted(old):
@@ -260,6 +272,11 @@ def render(x):
     lines = [f"{x['round']} ｜ 裁判替补单", state]
     if "note" in x:
         lines.append(x["note"])
+    if "school_check" in x:
+        check = x["school_check"]
+        lines += ["", "发布前核对院校回避", "  本轮队伍院校：" + "、".join(check["in_draw"])]
+        for item in check["unmatched"]:
+            lines.append(f"  {item['judge']} 的 {item['school']} 未匹配本轮任何队伍。请核对拼写或确认该校本轮未参赛。")
     roles = {"wing": "翼席", "chair": "主席"}
     def point(s):
         return f"{s['room']} · {roles[s['role']]}" if s else "待命"
@@ -293,6 +310,24 @@ def render(x):
     return "\n".join(lines)
 
 
+def next_input(data, result, absent):
+    """Carry the published panel and attendance forward without mutating the source."""
+    rooms = [{**r, **result["panels"][r["id"]]} for r in data["rooms"]]
+    judges = [{**j, "present": j["present"] and j["id"] not in absent} for j in data["judges"]]
+    return {**data, "rooms": rooms, "judges": judges}
+
+
+def notice(data, result):
+    lines = [f"{data['round']} ｜ 本轮裁判表"]
+    for r in sorted(data["rooms"], key=lambda r: r["id"]):
+        panel = result["panels"][r["id"]]
+        teams = " / ".join(t["id"] for t in r["teams"])
+        lines += ["", f"{r['id']} ｜ {teams}", f"  主席  {panel['chair']}"]
+        if panel["wings"]:
+            lines.append("  翼席  " + "、".join(panel["wings"]))
+    return "\n".join(lines)
+
+
 def unique_pairs(pairs):
     d = {}
     for k, v in pairs:
@@ -306,7 +341,10 @@ def main():
     parser.add_argument("input", help="UTF-8 JSON，- 表示标准输入")
     parser.add_argument("--absent", action="append", default=[], metavar="ID", help="临时标记缺席，可重复")
     parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="候选尝试上限，默认 250000")
-    parser.add_argument("--json", action="store_true", help="输出机器可读结果")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="输出机器可读结果")
+    output.add_argument("--next-input", action="store_true", help="导出更新席位和到场情况的下一份工作底表")
+    output.add_argument("--notice", action="store_true", help="导出供参赛者核对的裁判表，仅含轮次、房间、队伍、裁判席位")
     args = parser.parse_args()
     try:
         if args.input == "-":
@@ -319,8 +357,25 @@ def main():
         result = solve(data, args.budget, args.absent)
     except (ValueError, OSError, RecursionError) as err:
         parser.exit(2, f"输入错误：{err}\n")
-    print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render(result))
-    return {"optimal": 0, "infeasible": 3, "unknown": 4, "feasible": 5}[result["status"]]
+    status = result["status"]
+    code = {"optimal": 0, "infeasible": 3, "unknown": 4, "feasible": 5}[status]
+    if args.next_input or args.notice:
+        if result["panels"] is None:
+            print(f"未生成导出文件内容（{status}）。请用默认模式查看内部排障记录。", file=sys.stderr)
+            return code
+        if status == "feasible":
+            print("已有合法表，最优性未定。", file=sys.stderr)
+        if "school_check" in result:
+            print("回避名单中有未匹配本轮队伍的院校；请在内部变更单核对。", file=sys.stderr)
+    if args.next_input:
+        print(json.dumps(next_input(data, result, args.absent), ensure_ascii=False, indent=2))
+    elif args.notice:
+        print(notice(data, result))
+    elif args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(render(result))
+    return code
 
 
 if __name__ == "__main__":

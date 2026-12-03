@@ -2,10 +2,10 @@
   "title": "开赛前的裁判替补单",
   "summary": "在裁判缺席后修补本轮已公布的辩论赛裁判表，生成最少人员变更的通知清单或可定位的冲突记录。",
   "category": "C",
-  "status": "awaiting-independent-review",
+  "status": "awaiting-independent-final-review",
   "project_id": "20261202-bd335369-P07",
   "batch_id": "20261202-bd335369",
-  "version": "V1",
+  "version": "V3",
   "run": "python3 panel.py samples/cross-room.json",
   "demo": "evidence/demo.txt",
   "review": "reviews/README.md"
