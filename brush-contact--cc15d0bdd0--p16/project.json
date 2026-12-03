@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "刷痕声谱",
+  "category": "D",
+  "project_path": "brush-contact--cc15d0bdd0--p16",
+  "purpose": "打击乐创作者编写鼓刷的往复、停顿和压力并听取材质差异",
+  "main_user_action": "输入扫刷轨迹与压强谱、种子，导出可重开乐谱、WAV及动作轨迹",
+  "core_mechanism": "用有向轨迹速度驱动摩擦激励、压力控制接触频谱，抬刷切断接触，保留回程的变化",
+  "distinct_from_related_projects": "mezzotint-field生成视觉颗粒；inkphase-discs基于转盘脉冲，本作连续接触驱动声音",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P16/",
+  "run": "python brush.py demo --out brush-performance",
+  "demo": "demo/performance.wav"
+}
