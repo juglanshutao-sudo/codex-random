@@ -17,9 +17,15 @@
   "distinct_from_related_projects": "Drill Register（20261202-7e32a9-P06）比对 Excellon 孔槽几何；raster-footfall（20261202-8fd9f3ac07-P07）把 world file 变换用于像素。本项目借基准定位两种贴装坐标系，再检查有位号、面别、方向的实体。",
   "project_path": "placement-proof--0f263e--p06",
   "work_branch": "batch/20261202-0f263ef70aef",
-  "status": "core_validated",
-  "last_material_progress_at": "2026-12-02T18:59:39.874197+00:00",
-  "progress_based_on": "057c2c4263192a0fa73f8b0ca9df555246e8d38a",
-  "source_checkpoint": "27c6eb45869e6daf66243ae1912098a992479adb",
-  "blocker_or_next_action": "源码、验证与演示已保存至工作分支；继续领域审查或完整实现。"
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T14:52:38.223142+00:00",
+  "progress_based_on": "e46a7af4a1cdffda46ac77760ab53f14d0c0e668",
+  "source_checkpoint": "a1cbe3088728c2b9e9633d5e8c4770a818cf3727",
+  "blocker_or_next_action": "独立终验通过；主分支、项目子树和公共索引已回读核对。",
+  "delivery_branch": "main",
+  "delivery_commit": "067b7c01c13ed3a9ea534fa8945e5b7f3a4b5049",
+  "reviewed_source": "8c176af7e5f0d3770267ad51d46d0e1ae6144a61",
+  "review_reports": [
+    "reviews/final-p08.md"
+  ]
 }
