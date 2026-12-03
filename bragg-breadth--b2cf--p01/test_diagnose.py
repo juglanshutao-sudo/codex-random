@@ -6,7 +6,7 @@ import unittest
 
 from bragg import angles_for_span, compare, peaks
 from diagnose import common_trials, critical_offsets
-from experiment import HERE, assess, load_config
+from experiment import HERE, assess, load_config, run
 from verify_edges import examples
 
 
@@ -19,6 +19,15 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(observed['zero_noise'][2], 'at_numerical_floor')
         self.assertEqual(observed['nonpositive_sample_count'], 4)
         self.assertEqual(set(observed['statuses'].values()), {'nonpositive_observation'})
+
+    def test_exact_model_under_ill_conditioning(self):
+        for narrow in (1e-6, 1e-12, 1e-20):
+            config = dict(self.cfg, sample_noise_mrad=0, standard_noise_mrad=0,
+                          bias_mrad=[0], strain_ue=[400], trials=1,
+                          spans_deg=[narrow, 100], narrow_deg=narrow, wide_deg=100)
+            with TemporaryDirectory() as folder:
+                result, = run(config, Path(folder))
+            self.assertEqual(result[2], 'no_valid_pair' if narrow == 1e-20 else 'numerical_conditioning_only')
 
     def test_only_used_inputs_invalidate_method(self):
         rows = peaks(self.cfg, angles_for_span(100), 400, 0, [(0,0)]*6)

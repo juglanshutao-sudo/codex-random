@@ -2,7 +2,7 @@
 
 在日落晒图社的六座院子里，把怕光的底片送到橙色暗门。每走一步，日向转过八分之一圈。院中有些格子连续两拍都有影子，但负责遮阴的柱子会换手。你可以守在廊檐下等，也能从侧面推动一根柱，把下一道影子挪到脚下。
 
-![第一院的实机画面](evidence/desktop.png)
+![第一院的实机画面](evidence/v3/campaign/desktop.png)
 
 ## 开始送件
 
@@ -16,7 +16,8 @@ python -m http.server 8712 --bind 127.0.0.1
 
 - **移动**　点击相邻格、屏幕方向键、键盘方向键或 WASD。朝橙柱走会将它推一格，自己踏进它的旧格。灰色柱固定。碰墙或推不动时，时间停在原拍。
 - **等候**　点自己、点「等一拍」或按空格。推柱与等待也都要检验两拍。单步走错可按 Z 撤回，重新开局只清当前院的尝试。
-- **读图**　青绿色廊檐、起点和门始终遮阴。院图按需切换两层；暗色交叉线代表两拍都有柱影，单斜线表示只遮住其中一拍。影向箭头表示柱影的去向，柱身每道短横代表一格投影距离。点击远处格可查看来源。
+- **读图**　青绿色廊檐、起点和门始终遮阴。院图按需切换两层；暗色交叉线代表两拍都有柱影，两种斜线分别对应仅本拍、仅下拍，图例给出方向。影向箭头表示柱影的去向，柱身每道短横代表一格投影距离。点击远处格可查看来源。
+- **试走**　点「试走一拍」或按 P，用方向键、等候键或相邻格选择动作。棋盘标出落点，两拍各自写出影向和影源。推柱时可切换两种柱位；选「走这一步」或按 Enter 提交，Esc 或「取消预演」回到原局。
 - **交件**　每院保留当前路线与最短已完成路线。复盘能从终局回拨到每一步，查看格号、影向、遮阴来源与曝光原因，还可下载动作单。浏览器刷新会恢复原局。存档依赖该浏览器及页面来源。
 
 ## 六次委托
@@ -38,13 +39,20 @@ python -m http.server 8712 --bind 127.0.0.1
 
 第二个难点是自然的等候与必要的推柱。当一个院子有太多常阴格，玩家可能完全避开露地。逐院求解时用“完全禁止等待”和“完全禁止推柱”两组对照；第二院去掉等待后无解，后四院去掉推柱后均无解。所有最短样例都含真实的柱影换手。第一院走「右、右、下」可以验证最容易混淆的情况，第三步落地时有影，下一日向露光。[曝光实机图](evidence/exposure.png)
 
+## 试演一次换影
+
+在第四院「窄巷接影」从起点等一拍、向下走到 B4。开启「试走一拍」，向右选中 C4。轨柱 1 将从 C4 移到 D4，搬运工进入柱的旧格。此处先由西北方向的石柱 3 遮住，转到北向后由石柱 5 接手。在「看推前柱位」和「看推后柱位」间切换，可来回比对同一拍的地图。取消会保留两拍进度，提交后可从下载的动作单复算 WDR 三步。[推前实机图](evidence/v3/trial-push-before.png) · [推后实机图](evidence/v3/trial-push-after.png) · [已提交的动作单](evidence/v3/trial-committed-route.json)
+
+第一院连走两次向右到达 D4。第 02 拍的移动回执是「东南 石柱 1 → 南 石柱 2」，第 03 拍的原地等候预测是「南 石柱 2 → 西南 无遮阴」。先预演等候，可看到将曝光的落点，取消后还能做其他选择。[桌面预演](evidence/v3/trial-exposure.png)
+
 ## 重算与复盘
 
 ```sh
 node v0/probe.mjs
 node tests/campaign.mjs
 node tests/edges.mjs
-node replay.mjs evidence/final-dispatch.json
+node replay.mjs evidence/v3/campaign/final-dispatch.json
+node replay.mjs evidence/v3/trial-committed-route.json
 ```
 
 上述命令使用 Node 原生模块。关卡数据在 [levels.mjs](levels.mjs)，动作结算、投影和求解在 [engine.mjs](engine.mjs)。动作单中的 U/R/D/L 是上右下左，W 表示等候；它与键盘 WASD 的 W 键作用不同。命令行复盘从初始院图重算每拍，再比对声明的结局。证据中的数字柱索引从零开始，界面柱号从一开始。
@@ -55,6 +63,8 @@ node replay.mjs evidence/final-dispatch.json
 python -m pip install playwright==1.62.0
 python tests/browser.py
 python tests/browser.py --url http://127.0.0.1:8712/demo.html
+python tests/serve_checks.py turn_clock
+python tests/serve_checks.py preview --entry demo.html
 ```
 
 ## 版本和证据
@@ -62,8 +72,10 @@ python tests/browser.py --url http://127.0.0.1:8712/demo.html
 | 阶段 | 实际变更与校验 | 边界 |
 |---|---|---|
 | V0 | 先写两拍判据，用三格走廊和推柱夹具验证换相曝光、推后重算与堵路。保存[预判](v0/plan.md)、[试验输出](evidence/v0.json)。 | 仅能回答离散遮阴规则是否可玩。 |
-| V1 | 完成六院、八相、推柱、等候、可切换影层、局面提示、撤步、存读、终局和逐拍复盘。6 关全部用真实键盘送达，触屏模拟检验选院、走、等、撤步和恢复。 | 阴影是离散格点上的直线，柱不连续投影。人工盲审和独立验收待完成。 |
+| V1 | 完成六院、八相、推柱、等候、可切换影层、局面提示、撤步、存读、终局和逐拍复盘。6 关全部用真实键盘送达，触屏模拟检验选院、走、等、撤步和恢复。 | 阴影是离散格点上的直线，柱不连续投影。独立审查复算六院 59 个动作及导出，在 D4 找到跨拍文字歧义。 |
+| V2 | 将已执行的回执与当前脚下的等候预测分别标出拍号、方向和影源；修正送达/曝光页和回放的读法。实际复现 D4，验证预报、提交、刷新和撤销。 | [时相对照与截图](evidence/v2/turn-clock.json) · [V2 画面](evidence/v2/turn-clock.png) |
+| V3 | 单步预演可选择相邻移动、推柱或等候。推前后局面可比，两种单相纹理有分别的图例。键盘验证 D4 延迟曝光与撞墙，触屏验证窄巷推柱、取消、提交、刷新及导出。两入口再走通全部六院。 | 预演只计算一手。V3 已冻结，独立复验待完成。 |
 
-[桌面与触控操作收据](evidence/browser.json) · [单文件入口操作收据](evidence/standalone-browser.json) · [小屏开局](evidence/mobile.png) · [小屏窄巷](evidence/mobile-transfer.png) · [最终送件复盘](evidence/replay.png) · [浏览器下载的末院动作单](evidence/final-dispatch.json) · [三项参照及四种设计方向](RESEARCH.md)
+[独立审查记录](../_lab/batches/20261202-b2cfc3913f/reviews/visual/P12.md) · [双端预演操作收据](evidence/v3/preview.json) · [六院操作收据](evidence/v3/campaign/browser.json) · [单文件入口操作收据](evidence/v3/standalone-browser.json) · [小屏开局](evidence/v3/campaign/mobile.png) · [最终送件复盘](evidence/v3/campaign/replay.png) · [三项参照及四种设计方向](RESEARCH.md)
 
 场景、图形、规则变体和六院布局均为本作生成或手工整理，不含商业游戏素材。单人、本地、简体中文；小屏检测使用 390 × 844 的 Chromium 触控模拟视口。

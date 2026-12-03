@@ -1,0 +1,78 @@
+{
+  "format": "sundown-route-v1",
+  "yard": 4,
+  "name": "窄巷接影",
+  "actions": "WDR",
+  "ending": "safe",
+  "frames": [
+    {
+      "kind": "safe",
+      "after": {
+        "p": 15,
+        "phase": 4,
+        "posts": [
+          23,
+          3,
+          31,
+          5,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 3,
+      "action": "W"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 22,
+        "phase": 5,
+        "posts": [
+          23,
+          3,
+          31,
+          5,
+          30
+        ]
+      },
+      "nowShade": [
+        0
+      ],
+      "nextShade": [
+        4
+      ],
+      "pushed": -1,
+      "phase": 4,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 23,
+        "phase": 6,
+        "posts": [
+          24,
+          3,
+          31,
+          5,
+          30
+        ]
+      },
+      "nowShade": [
+        2
+      ],
+      "nextShade": [
+        4
+      ],
+      "pushed": 0,
+      "phase": 5,
+      "action": "R"
+    }
+  ]
+}

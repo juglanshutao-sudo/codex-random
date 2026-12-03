@@ -21,7 +21,7 @@ def peer_groups(teams):
     """Compare complete assignments by their directed traversals, including multiplicity."""
     grouped={}
     for team in teams:
-        if team["status"]=="incomplete" or team.get("reasons"):
+        if team["errors"]:
             continue
         counts=Counter()
         for assignment in team["maps"]:

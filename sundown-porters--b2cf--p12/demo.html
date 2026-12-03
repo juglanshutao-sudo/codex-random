@@ -7,26 +7,41 @@
 @media(max-width:660px){main{padding:0 12px 12px}header{min-height:41px}.brand{font-size:12px;gap:6px}.brand i{font-size:8px;padding-left:7px}.sunMark{width:22px;height:16px}.mast{padding:15px 0}.mast h1{font-size:32px}.mast h1 span{font-size:17px;margin-left:7px}.mast p{font-size:12px;margin-top:5px}.roll{display:none}.workbench{display:block}.plateHead{padding:7px 10px}.plateHead h2{font-size:19px}.series{font-size:9px}.selector{flex-direction:row;align-items:center;gap:5px}.selector select{font-size:11px;padding:4px}.key{font-size:10px;padding:6px 8px;gap:4px 9px}.message{padding:7px 9px;min-height:38px;font-size:12px}.sectTitle h3{font-size:16px}.sectTitle small{font-size:9px}.phasePair strong{font-size:17px}aside{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px solid var(--ink)}.tempo,.drive{padding:9px 0}.drive{border-top:0}.phasePair{margin-top:8px;gap:3px;grid-template-columns:1fr 10px 1fr}.phaseStrip{margin:8px 0 6px}.phaseStrip span{font-size:12px}.switch button,.tools button{font-size:10px;padding:4px 2px}.pad{grid-template-columns:repeat(3,35px);grid-template-rows:repeat(3,28px);gap:3px;margin:4px 0}.pad button{font-size:16px}.pad [data-act=W]{font-size:10px}.tools{flex-wrap:wrap}.receipt{gap:8px;margin-top:9px;padding:9px 0;align-items:flex-start}.receipt>div:first-child{min-width:0}.receipt h3{font-size:16px}.receiptText{font-size:11px}.receipt .minor{font-size:10px;padding:4px}.receiptText span{font-size:10px}footer{font-size:9px}}
 @media(max-width:370px){.mast h1 span{font-size:15px}.brand i{display:none}.receipt{flex-wrap:wrap}.key{gap:3px 6px}.sectTitle small{letter-spacing:0}.selector{font-size:0}}
 @media(max-width:660px){.pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(3,39px);gap:3px}.switch button,.tools button{min-height:30px}.pad button{font-size:19px}.pad [data-act=W]{font-size:11px}}
+
+.forecast{font-size:12px;line-height:1.55;color:var(--green);margin-top:9px}.forecast:empty{display:none}
+
+[hidden]{display:none!important}.scene{position:relative}#mapState{position:absolute;left:9px;top:8px;background:#324d45;color:#fff7df;border-radius:2px;padding:3px 8px;font:700 12px var(--sans);pointer-events:none}
+.upcomingShade{background:repeating-linear-gradient(-45deg,#d6b28b 0 3px,#a18a6b 3px 4px)}.cartKey{display:inline-block;background:#bd6138;width:13px;height:7px;border:1px solid #81472f;position:relative;margin:0 1px 2px}.cartKey:after,.cartKey:before{content:"";width:3px;height:3px;border-radius:50%;position:absolute;bottom:-4px;background:#40382e}.cartKey:after{right:0}
+#trialToggle{font-size:12px;padding:3px 8px;font-weight:700;color:var(--green);border-color:#8b9a86}#trialToggle[aria-pressed=true]{background:var(--green);color:#fff}kbd{font-family:monospace;font-size:10px}
+#trialPanel{background:#e6ecdd;border-top:2px solid var(--green);padding:10px 16px}.trialHeading,.trialActions,#compare{display:flex;align-items:center;gap:10px}.trialHeading{justify-content:space-between;color:var(--green);font-size:14px}#trialVerdict{font-weight:bold}#trialPanel[data-tone=danger] #trialVerdict{color:#963b27}#trialDetails,#compare{margin-top:5px;font-size:13px}#compare button,.trialActions button{font-size:12px;padding:5px 9px}.trialActions{margin-top:8px;justify-content:flex-end}#commitTrial{background:var(--green);color:white;border-color:var(--green)}.pad button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}
+@media(max-width:660px){#trialPanel{padding:7px 9px}#mapState{font-size:10px;left:5px;top:5px}.trialHeading,#trialDetails,#compare{font-size:12px}.trialActions button,#compare button,#trialToggle{min-height:32px}.key{gap:4px 8px}}
 </style></head>
 <body><main>
 <header><div class="brand"><span class="sunMark" aria-hidden="true"></span><span>日落晒图社</span><i>SUNDOWN PRINT WORKS</i></div><button id="rulesBtn" class="minor">玩法手册 <b>?</b></button></header>
 <section class="mast"><div><h1>影子搬运工<span lang="en">Sundown Porters</span></h1><p>把怕光的底片送进暗房。每走一步，日影就转一拍。</p></div><div class="roll"><span>已送底片</span><strong id="count">00 / 06</strong></div></section>
 <div class="workbench"><section class="plate">
 <div class="plateHead"><div><span class="series" id="yardTag"></span><h2 id="yardName"></h2></div><label class="selector">选择院子<select id="yards" aria-label="选择院子"></select></label></div>
-<div class="scene"><canvas id="scene" tabindex="0" aria-label="院图，可点击相邻格移动，或使用方向键"></canvas></div>
-<div class="key"><span><i class="sample roof"></i>常阴廊檐</span><span><i class="sample overlap"></i>双拍交影</span><span><i class="sample single"></i>单拍影</span><span><i class="sample light"></i>日晒</span></div>
+<div class="scene"><canvas id="scene" tabindex="0" aria-label="院图，可点击相邻格移动，或使用方向键"></canvas><strong id="mapState" hidden></strong></div>
+<div class="key"><span><i class="sample roof"></i>常阴廊檐</span><span><i class="sample overlap"></i>双拍交影</span><span><i class="sample single"></i>仅本拍</span><span><i class="sample upcomingShade"></i>仅下拍</span><span><i class="sample light"></i>日晒</span><span><i class="cartKey" aria-hidden="true"></i>可推轨柱</span></div>
+<section id="trialPanel" hidden aria-label="单步预演">
+  <div class="trialHeading"><b id="trialTitle">单步预演</b><span id="trialVerdict"></span></div>
+  <p id="trialDetails" aria-live="polite"></p>
+  <div id="compare" hidden><span id="postRoute"></span><button id="geometry" type="button">看推前柱位</button></div>
+  <div class="trialActions"><button id="cancelTrial">取消预演</button><button id="commitTrial">走这一步</button></div>
+</section>
 <div class="message" id="message" role="status" aria-live="polite"></div>
 </section>
 <aside><section class="tempo"><div class="sectTitle"><h3>日影推演</h3><small id="beat"></small></div>
 <div class="phasePair"><div><span>本拍影向</span><strong id="now"></strong></div><em>→</em><div><span>下拍影向</span><strong id="next"></strong></div></div>
+<p id="forecast" class="forecast"></p>
 <div class="phaseStrip" id="phases" aria-label="八拍影向"></div>
 <div class="switch" aria-label="棋盘阴影显示"><button data-view="both" aria-pressed="true">双拍叠看</button><button data-view="now" aria-pressed="false">本拍</button><button data-view="next" aria-pressed="false">下拍</button></div></section>
-<section class="drive"><div class="sectTitle"><h3>搬运行走</h3><small>方向键 / WASD</small></div><div class="pad" aria-label="操作"><button data-act="U" aria-label="上移">↑</button><button data-act="L" aria-label="左移">←</button><button data-act="W" aria-label="等待一拍">等一拍</button><button data-act="R" aria-label="右移">→</button><button data-act="D" aria-label="下移">↓</button></div>
+<section class="drive"><div class="sectTitle"><h3>搬运行走</h3><button id="trialToggle" aria-pressed="false" aria-controls="trialPanel">试走一拍 <kbd>P</kbd></button></div><div class="pad" aria-label="操作"><button data-act="U" aria-label="上移">↑</button><button data-act="L" aria-label="左移">←</button><button data-act="W" aria-label="等待一拍">等一拍</button><button data-act="R" aria-label="右移">→</button><button data-act="D" aria-label="下移">↓</button></div>
 <div class="tools"><button id="undo">↶ 撤一步</button><button id="hint">提示一步</button><button id="restart">重新开局</button></div></section></aside></div>
 <section class="receipt"><div><span class="series">DELIVERY LOG</span><h3>交件记录</h3></div><div class="receiptText"><p id="note"></p><span id="recent"></span></div><button id="logBtn" class="minor">逐拍复盘 ↗</button></section>
 <footer><span id="storage">本机自动保存</span><span>空格等候 · Z 撤步</span></footer>
 </main>
-<dialog id="rules"><div class="dlgTop"><span class="series">PORTER’S HANDBOOK</span><button class="close" aria-label="关闭手册">×</button></div><h2>搬运手册</h2><ol><li><b>先看脚下两拍。</b>青绿色廊檐每拍都安全。露天格要有本拍和下拍两重柱影，才可落脚。</li><li><b>移动带轮橙柱。</b>朝橙柱走就会推它一格，你踏上它的旧格。按新柱位检验两拍。石柱固定；两类柱身短横数表示投影格数，矮墙与柱挡住光路。</li><li><b>等待日影。</b>八个影向各走一拍后循环。原地等待仍验两拍；选择院图的「本拍」或「下拍」查看单层。</li><li><b>把底片送到橙门。</b>曝光时可撤一步再试。复盘可逐拍看位置和验影结果，当前进度保存在本浏览器。</li></ol><p>点击相邻格或按方向键行走；点脚下或空格等待，Z 撤步。门口和起点均有常阴。</p></dialog>
+<dialog id="rules"><div class="dlgTop"><span class="series">PORTER’S HANDBOOK</span><button class="close" aria-label="关闭手册">×</button></div><h2>搬运手册</h2><ol><li><b>先看脚下两拍。</b>青绿色廊檐每拍都安全。露天格要有本拍和下拍两重柱影，才可落脚。</li><li><b>移动带轮橙柱。</b>朝橙柱走就会推它一格，你踏上它的旧格。按新柱位检验两拍。石柱固定；两类柱身短横数表示投影格数，矮墙与柱挡住光路。</li><li><b>等待日影。</b>八个影向各走一拍后循环。原地等待仍验两拍；选择院图的「本拍」或「下拍」查看单层。</li><li><b>先试算一拍。</b>点「试走一拍」或按 P，然后选择方向或等候。可以切换推前和推后柱位，选「走这一步」或按 Enter 提交；取消或 Esc 返回原局。</li><li><b>把底片送到橙门。</b>曝光时可撤一步再试。复盘可逐拍看位置和验影结果，当前进度保存在本浏览器。</li></ol><p>点击相邻格或按方向键行走；点脚下或空格等待，Z 撤步。门口和起点均有常阴。</p></dialog>
 <dialog id="log"><div class="dlgTop"><span class="series">CONTACT SHEET</span><button class="close" aria-label="关闭复盘">×</button></div><h2>逐拍复盘</h2><div class="replayBar"><button id="back">← 上一拍</button><b id="frame"></b><button id="forth">下一拍 →</button></div><canvas id="film" aria-label="复盘院图"></canvas><p id="frameText"></p><div class="logActions"><button id="best">查看最佳送件</button><button id="download">下载动作单</button></div></dialog>
 <script>
 "use strict";
@@ -499,7 +514,7 @@ function porter(c,x,y,failed){
   line(c,x-6,b-27,x+7,b-18,'#534d3f',2);
   rect(c,x+3,b-21,12,12,'#333f40');rect(c,x+5,b-19,8,4,'#bc845a');rect(c,x+8,b-18,2,2,'#f4d7a2');
 }
-function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false}={}){
+function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false,trialTarget=null}={}){
   const scale=Math.min(2,window.devicePixelRatio||1);
   canvas.width=W*scale;canvas.height=H*scale;
   const c=canvas.getContext('2d');c.scale(scale,scale);scenery(c);
@@ -524,6 +539,11 @@ function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false}={}
       label(c,String(id+1),x+24,y+45,11,'#3d392f');
     }
     if(p===state.p)porter(c,x+(p===level.goal?13:0),y,failed);
+  }
+  if(trialTarget!==null){
+    const x=x0+trialTarget%level.width*tw+4,y=y0+Math.floor(trialTarget/level.width)*th+4;
+    c.strokeStyle='#fff4ce';c.lineWidth=5;c.strokeRect(x,y,tw-8,th-8);
+    c.strokeStyle='#2f584e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,tw-8,th-8);
   }
 }
 function hit(canvas,event,level){
@@ -559,48 +579,103 @@ function load(){
   return clean;
 }
 const game=load();let mode='both',message=null,filmPath='',filmIndex=0;
+let trial=null;
+const blockedReasons={wall:'院墙或边界挡住去路。',fixed:'灰色石柱固定在地面。',jam:'柱前有阻挡，无法向该方向推动。'};
 const yard=()=>levels[game.i], path=()=>game.paths[game.i];
 const format=n=>String(n).padStart(2,'0');
 const coord=(l,p)=>String.fromCharCode(65+p%l.width)+(Math.floor(p/l.width)+1);
 const stopped=k=>k!=='safe';
 function save(){try{localStorage.setItem(keyName,JSON.stringify(game));$('storage').textContent='当前进度已自动保存至本机';}catch{$('storage').textContent='浏览器存储不可用，本次进度留在当前页面';}}
 function source(l,ids){return ids.map(x=>x==='roof'?'廊檐':(l.posts[x].movable?'轨柱':'石柱')+String(x+1)).join('、')||'无遮阴';}
+const verdict={safe:'安全',won:'送达','exposed-now':'本拍曝光','exposed-next':'下拍曝光'};
+function phaseWitness(l,r){
+  return phases[r.phase][2]+' '+source(l,r.nowShade)+' → '+phases[r.after.phase][2]+' '+source(l,r.nextShade);
+}
 function showMessage(title,body,kind='normal',button=null){
   const el=$('message');el.className='message '+kind;el.replaceChildren();
   const wrap=document.createElement('div'), b=document.createElement('b');b.textContent=title+'　';wrap.append(b,document.createTextNode(body));el.append(wrap);
   if(button){const btn=document.createElement('button');btn.textContent=button[0];btn.onclick=button[1];el.append(btn);}
 }
-function selectYard(i){game.i=i;mode='both';message=null;save();render();}
-function undo(){if(!path())return;game.paths[game.i]=path().slice(0,-1);message=['已撤步','恢复到上一拍的柱位和日影。'];save();render();}
+function selectYard(i){trial=null;game.i=i;mode='both';message=null;save();render();}
+function undo(){if(!path())return;trial=null;game.paths[game.i]=path().slice(0,-1);message=['已撤步','恢复到上一拍的柱位和日影。'];save();render();}
 function move(a){
   const l=yard(),{state,kind}=replay(l,path());if(stopped(kind))return;
   const r=step(l,state,a);
   if(r.kind==='blocked'){
-    const why={wall:'院墙或边界挡住了去路。',fixed:'灰色石柱固定在地面。',jam:'柱前有阻挡，无法向该方向推动。'};
-    message=['未消耗拍数',why[r.why]??'无效动作。'];render();return;
+    message=['未消耗拍数',blockedReasons[r.why]??'无效动作。'];render();return;
   }
   game.paths[game.i]+=a;
   if(r.kind==='won'&&(game.bests[game.i]===null||path().length<game.bests[game.i].length))game.bests[game.i]=path();
   message=null;save();render();
 }
+function chooseAction(a){
+  if(!trial){move(a);return;}
+  trial={action:a,before:false};render();
+}
+function toggleTrial(){
+  if(stopped(replay(yard(),path()).kind))return;
+  trial=trial?null:{action:null,before:false};message=null;render();
+  if(trial)$('scene').focus({preventScroll:true});
+}
+function commitTrial(){
+  if(!trial?.action)return;
+  const a=trial.action,r=step(yard(),replay(yard(),path()).state,a);
+  if(r.kind==='blocked')return;
+  trial=null;move(a);
+}
+function renderTrial(l,s){
+  const el=$('trialPanel'),used=Boolean(trial),toggle=$('trialToggle');
+  toggle.disabled=stopped(s.kind);toggle.setAttribute('aria-pressed',String(used));
+  el.hidden=!used;$('message').hidden=used;$('mapState').hidden=!used;
+  for(const btn of document.querySelectorAll('[data-act]')){
+    if(used)btn.setAttribute('aria-pressed',String(btn.dataset.act===trial.action));
+    else btn.removeAttribute('aria-pressed');
+  }
+  if(!used)return null;
+  const a=trial.action, result=a?step(l,s.state,a):null;
+  const legal=Boolean(result && result.kind!=='blocked'),push=legal && result.pushed>=0;
+  $('compare').hidden=!push;$('commitTrial').disabled=!legal;
+  $('trialTitle').textContent='预演第 '+format(path().length+1)+' 拍'+(a?' · '+(a==='W'?'原地等候':'向'+labels[a]+(push?'推柱':'移动')):'');
+  $('mapState').textContent=push?(trial.before?'预演 · 推前柱位':'预演 · 推后柱位'):'单步预演';
+  el.dataset.tone=legal && result.kind.startsWith('exposed')?'danger':'normal';
+  $('trialVerdict').textContent=legal?verdict[result.kind]:result?'受阻':'';
+  if(!result){$('trialDetails').textContent='选择方向、相邻格或原地等候。';return null;}
+  if(!legal){
+    $('trialDetails').textContent=blockedReasons[result.why]+' 此方向不消耗拍数。';
+    $('forecast').textContent='预演受阻 · 仍在 '+coord(l,s.state.p)+' · 日相不变';
+    return null;
+  }
+  $('forecast').textContent='第 '+format(path().length+1)+' 拍预演 · 落点 '+coord(l,result.after.p)+' · '+phaseWitness(l,result)+' · '+verdict[result.kind];
+  $('trialDetails').textContent='从 '+coord(l,s.state.p)+' 落到 '+coord(l,result.after.p)+' · '+(push?'按推后柱位验影：':'验影：')+phaseWitness(l,result);
+  if(push){
+    const id=result.pushed;
+    $('postRoute').textContent=source(l,[id])+'：推前 '+coord(l,s.state.posts[id])+' → 推后 '+coord(l,result.after.posts[id]);
+    $('geometry').textContent=trial.before?'看推后柱位':'看推前柱位';
+  }
+  return {state:push && trial.before?s.state:result.after,target:result.after.p};
+}
 function displayMessage(l,s){
   const r=s.frames.at(-1);
   if(s.kind==='won'){
     const more=game.i<levels.length-1;
-    showMessage('已送达',path().length+' 拍，底片已入暗房。', 'won',
+    showMessage('已送达','第 '+format(path().length)+' 拍回执 · '+coord(l,r.after.p)+' · '+phaseWitness(l,r), 'won',
       more?['下一院 →',()=>selectYard(game.i+1)]:['查看送件记录',()=>openFilm(path())]);return;
   }
   if(s.kind.startsWith('exposed')){
     const late=s.kind==='exposed-next';
-    showMessage(late?'下拍曝光':'本拍曝光',coord(l,s.state.p)+' · '+(late?'落脚时有影，转向'+phases[s.state.phase][2]+'后失去遮阴。':'落脚时朝'+phases[r.phase][2]+'投影，未能遮住底片。'),'danger',['撤步重试',undo]);return;
+    showMessage(late?'下拍曝光':'本拍曝光','第 '+format(path().length)+' 拍回执 · '+coord(l,r.after.p)+' · '+phaseWitness(l,r),'danger',['撤步重试',undo]);return;
   }
   if(message){showMessage(...message);return;}
   if(!r){showMessage('送件任务',l.tip);return;}
-  showMessage(r.pushed>=0?'已推柱':r.action==='W'?'原地等候':'安全落脚',coord(l,s.state.p)+' · 本拍由'+source(l,r.nowShade)+'遮挡，下拍由'+source(l,r.nextShade)+'接手。');
+  showMessage(r.pushed>=0?'已推柱':r.action==='W'?'原地等候':'安全落脚','第 '+format(path().length)+' 拍回执 · '+coord(l,s.state.p)+' · '+phaseWitness(l,r));
 }
 function render(){
   const l=yard(),s=replay(l,path()),r=s.frames.at(-1),failed=s.kind.startsWith('exposed');
-  const phase=failed?r.phase:s.state.phase;
+  const terminal=stopped(s.kind);
+  const phase=terminal?r.phase:s.state.phase;
+  const forecast=terminal?r:step(l,s.state,'W');
+  const beatNumber=path().length+(terminal?0:1);
+  $('forecast').textContent='第 '+format(beatNumber)+' 拍'+(terminal?'结算':'原地等候预测')+' · '+coord(l,s.state.p)+' · '+phaseWitness(l,forecast)+' · '+verdict[forecast.kind];
   $('count').textContent=format(game.bests.filter(x=>x!==null).length)+' / '+format(levels.length);
   $('yards').value=String(game.i);$('yardTag').textContent='COURT '+format(l.id)+' / '+l.en;$('yardName').textContent=l.name;
   $('beat').textContent='行动 '+format(path().length)+' 拍';
@@ -609,7 +684,8 @@ function render(){
   for(const btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===mode));
   for(const btn of document.querySelectorAll('[data-act]'))btn.disabled=stopped(s.kind);
   $('undo').disabled=!path();$('hint').disabled=stopped(s.kind);$('restart').disabled=!path();
-  draw($('scene'),l,s.state,{mode,phase,failed});
+  const trialMap=renderTrial(l,s);
+  draw($('scene'),l,trialMap?.state??s.state,{mode,phase,failed,trialTarget:trialMap?.target??null});
   $('scene').setAttribute('aria-label','院图，当前位置 '+coord(l,s.state.p)+'，暗门 '+coord(l,l.goal)+'。本拍影向'+phases[phase][2]+'，下拍影向'+phases[(phase+1)%8][2]+'。方向键移动，空格等待。');
   displayMessage(l,s);$('note').textContent=l.story;
   $('recent').textContent='动作 '+([...path().slice(-12)].map(a=>glyph[a]).join(' ')||'—')+'　/　最佳 '+(game.bests[game.i]?.length??'—')+' 拍';
@@ -620,24 +696,29 @@ function renderFilm(){
   draw($('film'),l,s.state,{mode:'both',phase:r?.phase??s.state.phase,failed});
   $('back').disabled=!filmIndex;$('forth').disabled=filmIndex===filmPath.length;
   $('frame').textContent=format(filmIndex)+' / '+format(filmPath.length);
-  $('frameText').textContent=r?('第 '+filmIndex+' 拍 · '+labels[r.action]+(r.pushed>=0?'（推柱）':'')+' · '+coord(l,r.after.p)+'。本拍'+phases[r.phase][3]+' '+source(l,r.nowShade)+'，下拍'+phases[r.after.phase][3]+' '+source(l,r.nextShade)+'。'+({won:'送达。','exposed-now':'本拍曝光。','exposed-next':'下拍曝光。',safe:'安全。'}[r.kind])):('起点 '+coord(l,l.start)+'。底片尚未出发。');
+  $('frameText').textContent=r?('第 '+format(filmIndex)+' 拍回执 · '+labels[r.action]+(r.pushed>=0?'（推柱）':'')+' · '+coord(l,r.after.p)+' · '+phaseWitness(l,r)+' · '+verdict[r.kind]):('起点 '+coord(l,l.start)+'。底片尚未出发。');
   $('best').disabled=game.bests[game.i]===null;
 }
 for(const [i,l] of levels.entries()){const o=document.createElement('option');o.value=i;o.textContent=format(l.id)+' '+l.name;$('yards').add(o);}
 $('yards').onchange=e=>selectYard(Number(e.target.value));
-for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>move(b.dataset.act);
+for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>chooseAction(b.dataset.act);
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{mode=b.dataset.view;render();};
 $('scene').onclick=e=>{
   const l=yard(),p=hit($('scene'),e,l),s=replay(l,path());if(p<0||stopped(s.kind))return;
-  for(const [a,[dx,dy]] of Object.entries(directions))if(neighbor(l,s.state.p,dx,dy)===p){move(a);return;}
+  for(const [a,[dx,dy]] of Object.entries(directions))if(neighbor(l,s.state.p,dx,dy)===p){chooseAction(a);return;}
+  if(trial)return;
   const post=s.state.posts.indexOf(p),ph=s.state.phase;
   const info=post>=0?((l.posts[post].movable?'可推轨柱':'固定石柱')+'，影长 '+l.posts[post].h+' 格。'):l.field[p]==='#'?'矮墙，阻挡行走与柱影。':
     ('本拍'+source(l,shadows(l,s.state.posts,ph).get(p)??[])+'，下拍'+source(l,shadows(l,s.state.posts,(ph+1)%8).get(p)??[])+'。');
   message=['查看 '+coord(l,p),info];render();
 };
-$('undo').onclick=undo;$('restart').onclick=()=>{game.paths[game.i]='';message=['重新开局','底片回到起点，柱位与日相已复原。'];save();render();};
-$('hint').onclick=()=>{const route=solve(yard(),replay(yard(),path()).state).path;
+$('undo').onclick=undo;$('restart').onclick=()=>{trial=null;game.paths[game.i]='';message=['重新开局','底片回到起点，柱位与日相已复原。'];save();render();};
+$('hint').onclick=()=>{trial=null;const route=solve(yard(),replay(yard(),path()).state).path;
   message=route?['下一步提示',route[0]==='W'?'留在脚下，等一拍。':'朝'+labels[route[0]]+'走一格。']:['这条路已走不通','撤回一次推柱，或重新开局。'];render();};
+$('trialToggle').onclick=toggleTrial;
+$('geometry').onclick=()=>{if(trial){trial.before=!trial.before;render();}};
+$('cancelTrial').onclick=()=>{trial=null;render();$('trialToggle').focus();};
+$('commitTrial').onclick=commitTrial;
 $('rulesBtn').onclick=()=>$('rules').showModal();$('logBtn').onclick=()=>openFilm(path());
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
 $('back').onclick=()=>{filmIndex--;renderFilm();};$('forth').onclick=()=>{filmIndex++;renderFilm();};
@@ -651,9 +732,14 @@ $('download').onclick=()=>{
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return;
   const k=e.key.toLowerCase();
+  if(k==='p'){e.preventDefault();toggleTrial();return;}
+  if(trial && k==='escape'){e.preventDefault();trial=null;render();return;}
+  if(trial && k==='enter' && (e.target.tagName!=='BUTTON'||e.target.dataset.act)){
+    e.preventDefault();commitTrial();return;
+  }
   if(k===' '&&e.target.tagName==='BUTTON')return;
   const a={arrowup:'U',arrowright:'R',arrowdown:'D',arrowleft:'L',w:'U',d:'R',s:'D',a:'L',' ':'W'}[k];
-  if(a){e.preventDefault();move(a);}else if(k==='z'){e.preventDefault();undo();}
+  if(a){e.preventDefault();chooseAction(a);}else if(k==='z'){e.preventDefault();undo();}
 });
 render();
 

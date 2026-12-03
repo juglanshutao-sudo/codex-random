@@ -93,7 +93,7 @@ function porter(c,x,y,failed){
   line(c,x-6,b-27,x+7,b-18,'#534d3f',2);
   rect(c,x+3,b-21,12,12,'#333f40');rect(c,x+5,b-19,8,4,'#bc845a');rect(c,x+8,b-18,2,2,'#f4d7a2');
 }
-export function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false}={}){
+export function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false,trialTarget=null}={}){
   const scale=Math.min(2,window.devicePixelRatio||1);
   canvas.width=W*scale;canvas.height=H*scale;
   const c=canvas.getContext('2d');c.scale(scale,scale);scenery(c);
@@ -118,6 +118,11 @@ export function draw(canvas,level,state,{mode='both',phase=state.phase,failed=fa
       label(c,String(id+1),x+24,y+45,11,'#3d392f');
     }
     if(p===state.p)porter(c,x+(p===level.goal?13:0),y,failed);
+  }
+  if(trialTarget!==null){
+    const x=x0+trialTarget%level.width*tw+4,y=y0+Math.floor(trialTarget/level.width)*th+4;
+    c.strokeStyle='#fff4ce';c.lineWidth=5;c.strokeRect(x,y,tw-8,th-8);
+    c.strokeStyle='#2f584e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,tw-8,th-8);
   }
 }
 export function hit(canvas,event,level){

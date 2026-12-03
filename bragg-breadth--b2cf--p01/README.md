@@ -92,3 +92,5 @@ python -B -m unittest -v
 无噪声、400 µε 情形中，两种设计的绝对误差都在舍入量级。V1 对 10⁻¹⁴ nm 量级的差做百分比比较，误判为支持。V2 在两项误差对两种设计均处于数值地板时输出 `at_numerical_floor`；若任何窄角基准在该量的地板内，也不判定双指标相对改善。在样品宽度噪声 20 mrad 的试次 0 中，有四条样品观测宽度非正，三种方法当前均输出 `nonpositive_observation`。原预注册和 V1 原始数据保留。[修订前](evidence/edges-v1.json) · [修订后](evidence/edges-v2.json)
 
 V1 独立审查通过重算支持了默认有限模拟的数值。评审同时指出，含 20% 与 2 个百分点的详细预注册文本与 V1 结果首次进入同一 Git 提交。较早立项记录和作者保留的试前文本支持设计先行，版本历史无法独立确定精确门槛的记录时刻。[文献审查](../_lab/batches/20261202-b2cfc3913f/reviews/literature/P01.md) · [方法审查](../_lab/batches/20261202-b2cfc3913f/reviews/method/P01.md) · [独立复现](../_lab/batches/20261202-b2cfc3913f/reviews/reproduce/P01-V1.json)
+
+复验补充。校正法在合成样本和标样均无噪声、标样偏移为零时满足解析直线。极窄角窗可能放大浮点消去误差。两个回归都有效且残差超过数值地板时，判为 `numerical_conditioning_only`，保留误差值；出现退化时仍报告 `no_valid_pair`。实测角窗与残差见 [数值条件复验](evidence/conditioning.txt)。

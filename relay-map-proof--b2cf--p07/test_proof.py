@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from courseproof import audit, read_xml, NS, LIMIT
 from proof import verify
-from report import report
+from report import report, peer_groups
 
 HERE=Path(__file__).resolve().parent
 DEMO=(HERE/"samples/pine-relay.xml").read_bytes()
@@ -115,6 +115,21 @@ class RelayProof(unittest.TestCase):
         self.assertEqual((e["expected"],e["actual"],e["delta"]),(2,1,-1))
         for selected,base in [(["R1T1"],"R1T2"),(["Z"],None),(["R1T1","R1T1"],None)]:
             with self.assertRaises(ValueError): audit(DEMO,selected,base)
+
+    def test_group_membership_survives_incomplete_reference(self):
+        def duplicate_order(_, race):
+            members(team(race, 1))[2].find(NS+"LegOrder").text = "1"
+        raw = mutate(duplicate_order)
+        for reference in ("R1T1", "R1T2"):
+            group, = audit(raw, reference=reference)["groups"]
+            self.assertEqual(peer_groups(group["teams"]), [["R1T1","R1T4"],["R1T3"]])
+            if reference == "R1T2":
+                self.assertTrue(all(t["status"] == "incomplete" for t in group["teams"]))
+        single, = audit(raw, ["R1T1"])["groups"]
+        self.assertEqual(peer_groups(single["teams"]), [["R1T1"]])
+        self.assertEqual(single["teams"][0]["status"], "incomplete")
+        bad, = audit(raw, ["R1T2"])["groups"]
+        self.assertEqual(peer_groups(bad["teams"]), [])
 
     def test_replay(self):
         d=json.loads(json.dumps(audit(DEMO)))

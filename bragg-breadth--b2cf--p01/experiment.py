@@ -62,7 +62,7 @@ def write_rows(path, columns, rows):
         out.writerows(rows)
 
 
-def assess(narrow, wide):
+def assess(narrow, wide, *, exact_corrected_model=False):
     targets = ['d_med_nm', 'e_med_ue']
     if any(row[key] is None for row in (narrow, wide) for key in targets):
         return 'no_valid_pair'
@@ -70,6 +70,9 @@ def assess(narrow, wide):
     floors = {'d_med_nm': 1e-9, 'e_med_ue': 1e-6}
     if all(max(narrow[k], wide[k]) <= floors[k] for k in targets):
         return 'at_numerical_floor'
+    # With exact synthetic observations any residual is numerical, even for an ill-conditioned fit.
+    if exact_corrected_model:
+        return 'numerical_conditioning_only'
     if (all(narrow[k] > floors[k] and wide[k] <= 0.8 * narrow[k] for k in targets) and
             wide['invalid_fraction'] <= narrow['invalid_fraction'] + 0.02 + 1e-15):
         return 'supported'
@@ -129,7 +132,8 @@ def run(cfg, outdir):
         for bias in cfg['bias_mrad']:
             pair = [summary[strain, bias, span, 'corrected'] for span in (cfg['narrow_deg'], cfg['wide_deg'])]
             metrics = ['valid', 'invalid_fraction', 'd_med_nm', 'e_med_ue']
-            decisions.append([strain, bias, assess(*pair), *[r[k] for r in pair for k in metrics]])
+            exact = cfg['sample_noise_mrad'] == cfg['standard_noise_mrad'] == bias == 0
+            decisions.append([strain, bias, assess(*pair, exact_corrected_model=exact), *[r[k] for r in pair for k in metrics]])
     columns = ['strain_ue', 'bias_mrad', 'decision'] + [p + k for p in ('narrow_', 'wide_') for k in metrics]
     write_rows(outdir / 'decisions.csv', columns, decisions)
     return decisions
