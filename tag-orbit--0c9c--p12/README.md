@@ -38,3 +38,18 @@ python3 -B -m unittest -v
 `check.py` 独立从头执行另一套转移逻辑，在每个边界复核停用原因，比较证书的完整终态；与模拟器共享 JSON 输入规范。它验证证书所含机器，若要认定某个指定实验，还应核对证书内的机器和预算。输出适合交流和审计，无签名或来源认证。
 
 [设计与参照](DESIGN.md) · [V0 测试原始结果](evidence/v0.txt)
+
+## 回看长队列
+
+```sh
+python3 tag.py trace examples/middle.json --steps 3 --bits 35 10
+python3 tag.py walk examples/growth.json --steps 24000 --cells 24001
+```
+
+第一条命令逐行展开从下标 35 开始的最多 10 位；中间的 `101` 随每个队首零被弹出而左移。[实际轨迹](examples/middle.trace)
+
+第二条命令启动后输入 `go 24000`、`back`、`bits 23993 8`。最后一条从指定的零基下标读取至多 8 位，自动截在队尾；每次可查看 1–256 位。任何回看都保留真实的规则指针，终点行单独解释停机、重复或预算耗尽。达预算时不会显示未执行的追加操作。
+
+交互游标每次前进只记被弹出的位。后退时从步号还原刚才指针，若被弹出的位为 1，先从队尾撤销该规则追加的字数，再把旧位放回队首。回看模式的历史容量为 ⌈已证实的步数 / 8⌉ 字节，至多 125,000 字节；活动队列另计。一次倒退的工作量只随撤销的追加长度变化。比较同一 24,000 步轨迹的 20 次相邻回退，见 [V2](evidence/v2-rewind.txt) 和 [V3](evidence/v3-rewind.txt)。运行 `python3 -B evidence/measure_rewind.py` 可在本机复测。
+
+[完整阶段记录](evidence/stages.md) · [独立评审记录](reviews/acceptance.md)

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P12",
+  "slot": "P12",
+  "category": "G",
+  "title": "Tag Orbit",
+  "name": "Tag Orbit",
+  "project_path": "tag-orbit--0c9c--p12",
+  "owner": "/root/p12",
+  "purpose": "计算模型学习者逐步检查循环标记系统的队列与程序指针。",
+  "main_user_action": "单步、回退、查看长队列位窗口和核验证书",
+  "core_mechanism": "位队列、环状规则、完整状态布伦特检测与可逆位日志",
+  "inputs_outputs": "初始二进制串及规则数组 → 轨迹、预算状态与可重放 JSON 证书",
+  "conditions": "Python 3.10+ standard library",
+  "keywords": ["cyclic tag system", "Brent", "reversible debugger", "certificate"],
+  "research": false,
+  "exploratory": false,
+  "status": "V3 independent recheck",
+  "version": "V3",
+  "run": "python3 tag.py walk examples/phase-trap.json",
+  "validation": "python3 -B -m unittest -v",
+  "source": "README.md",
+  "demo": "examples/middle.trace",
+  "review": "reviews/acceptance.md",
+  "reviewers": ["/root/p14"],
+  "evidence": "evidence/stages.md",
+  "references": [
+    "https://tilde.ini.uzh.ch/users/tneary/public_html/WoodsNeary-FOCS06.pdf#page=5",
+    "https://mathworld.wolfram.com/CyclicTagSystem.html",
+    "https://esolangs.org/wiki/CT"
+  ]
+}
