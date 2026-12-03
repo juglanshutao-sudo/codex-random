@@ -1,5 +1,6 @@
 """具名轴 Einstein 求和和逐步成本账。Python 3.10+，标准库。"""
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations, product
@@ -31,9 +32,12 @@ def scalar(raw):
 
 
 def wire(value):
-    if isinstance(value, Fraction):
-        return value.numerator if value.denominator == 1 else str(value)
-    return value
+    # A fixed threshold keeps certificates identical across Python runtimes.
+    # Decimal(int) is exact and does not change the interpreter's input limits.
+    numerator, denominator = value.numerator, value.denominator
+    if denominator == 1:
+        return numerator if abs(numerator) < 10**640 else str(Decimal(numerator))
+    return f"{Decimal(numerator)}/{Decimal(denominator)}"
 
 
 def encoded(obj):
