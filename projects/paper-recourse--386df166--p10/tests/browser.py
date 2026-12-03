@@ -20,11 +20,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),Quiet) as server, sync_playwright() as 
     def back():
         page.locator('#undo').click();page.locator('#accept').click();page.wait_for_selector('#modal',state='hidden')
     act('ledger');back();act('shop');back();act('teacher');act('correct')
-    assert page.locator('#chapter').inner_text()=='六人到岸。'
+    expect(page.locator('#chapter')).to_have_text('六人到岸。')
     assert page.locator('#counter').inner_text()=='0 / 2 联'
     assert page.locator('#factCount').inner_text()=='3 件'
     url=page.url;page.close();page=ctx.new_page();page.goto(url)
-    assert page.locator('#chapter').inner_text()=='六人到岸。'
+    expect(page.locator('#chapter')).to_have_text('六人到岸。')
     assert page.locator('#counter').inner_text()=='0 / 2 联'
     page.screenshot(path=out/f'{version}-ending.png')
     page.locator('#restart').click();page.locator('#accept').click()
