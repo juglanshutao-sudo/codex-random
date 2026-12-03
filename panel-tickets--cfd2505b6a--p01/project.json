@@ -4,9 +4,15 @@
   "title": "入席机会",
   "category": "F",
   "core_mechanism": "枚举有效委员会，用整数票册优化最低个人边际，与均匀抽有效委员会比较",
-  "keywords": ["公民审议团","配额抽签","最差边际","整数票册","组合枚举"],
-  "status": "v1_ready_for_review",
-  "version": "V1",
+  "keywords": [
+    "公民审议团",
+    "配额抽签",
+    "最差边际",
+    "整数票册",
+    "组合枚举"
+  ],
+  "status": "v2_repaired",
+  "version": "V2",
   "run": "python panel.py",
   "demo": "evidence/opportunity.png",
   "license": "MIT"
