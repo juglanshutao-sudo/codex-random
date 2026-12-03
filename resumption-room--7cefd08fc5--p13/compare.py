@@ -7,7 +7,7 @@ import random
 import sys
 
 from request_tree import interpret
-from room import execute
+from room import execute, load_program
 
 
 def var(n):
@@ -97,14 +97,14 @@ def main():
     cli.add_argument("--seed", type=int, default=20261203)
     cli.add_argument("--count", type=int, default=512)
     cli.add_argument("--case", type=int, help="emit the source of one indexed case as JSON")
-    cli.add_argument("--file", type=Path, help="compare a small well-formed JSON program")
+    cli.add_argument("--file", type=Path, help="compare a small JSON program (file or - for stdin)")
     args = cli.parse_args()
     if args.case is not None:
         print(json.dumps(generate(args.seed, args.case),indent=2))
         return
     if args.file:
         try:
-            result, events = check(json.loads(args.file.read_text()))
+            result, events = check(load_program(args.file))
         except (OSError, ValueError, RecursionError) as exc:
             cli.exit(1, f"comparison failed: {exc}\n")
         print(f"agree: {result}, {len(events)} matching semantic events")

@@ -218,6 +218,27 @@ def read_object(pairs):
     return out
 
 
+MAX_SOURCE_BYTES = 1024 * 1024
+
+
+def read_program(stream):
+    data = stream.read(MAX_SOURCE_BYTES + 1)
+    if len(data) > MAX_SOURCE_BYTES:
+        raise ValueError("input exceeds 1 MiB")
+
+    def reject_constant(token):
+        raise ValueError(f"invalid JSON number {token!r}")
+
+    return json.loads(data, object_pairs_hook=read_object, parse_constant=reject_constant)
+
+
+def load_program(filename):
+    if str(filename) == "-":
+        return read_program(sys.stdin.buffer)
+    with Path(filename).open("rb") as stream:
+        return read_program(stream)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("file", help="expression JSON file, or - for stdin")
@@ -227,14 +248,7 @@ def main():
     if args.steps < 1:
         cli.error("--steps must be positive")
     try:
-        if args.file == "-":
-            data = sys.stdin.buffer.read(1048577)
-        else:
-            with Path(args.file).open("rb") as f:
-                data = f.read(1048577)
-        if len(data) > 1048576:
-            raise ValueError("input exceeds 1 MiB")
-        result = execute(json.loads(data, object_pairs_hook=read_object), args.steps)
+        result = execute(load_program(args.file), args.steps)
     except (OSError, ValueError, RecursionError) as exc:
         result = dict(ok=False, error=dict(kind="input", path="", message=str(exc)),
                       steps=0, events=[])

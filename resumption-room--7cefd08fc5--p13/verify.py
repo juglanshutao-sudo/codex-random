@@ -2,6 +2,7 @@
 import json
 import random
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -42,6 +43,40 @@ def generate(rng, depth, names):
         return {"add": [generate(rng, depth-1, names) for _ in range(2)]}
     name = rng.choice(["x", "y", "z"])
     return {"let": [name, generate(rng, depth-1, names), generate(rng, depth-1, names+[name])]}
+
+
+def check_input_contract():
+    ceiling = 1024 * 1024
+    tests = [
+        ("duplicate top-level member", (ROOT / "examples/duplicate.json").read_bytes(), "duplicate JSON member"),
+        ("duplicate nested member", b'{"add":[1,{"var":"x","var":"y"}]}', "duplicate JSON member"),
+        ("duplicate escaped name", br'{"add":[1,1],"\u0061dd":[2,2]}', "duplicate JSON member"),
+        ("trailing data", b"17 19", "Extra data"),
+        ("invalid encoding", bytes([255]), "decode"),
+        ("nonstandard number", b"NaN", "invalid JSON number"),
+        ("one byte over limit", b"7"+b" "*ceiling, "input exceeds 1 MiB"),
+        ("exactly at limit", b"7"+b" "*(ceiling-1), None),
+        ("independent object members", b'{"add":[{"add":[1,2]},{"add":[3,4]}]}', None),
+    ]
+    with tempfile.TemporaryDirectory() as directory:
+        filename = Path(directory) / "example.json"
+        for label, data, error in tests:
+            filename.write_bytes(data)
+            for script, flags in [("room.py",["--json"]), ("compare.py",["--file"])]:
+                command = [sys.executable, "-B", str(ROOT/script), *flags, str(filename)]
+                proc = subprocess.run(command, text=True, capture_output=True)
+                assert proc.returncode == int(error is not None), (label, command, proc)
+                if script == "room.py":
+                    report = json.loads(proc.stdout)
+                    if error:
+                        assert report["error"]["kind"] == "input" and error in report["error"]["message"]
+                    else:
+                        assert report["ok"] and report["value"] == (7 if label == "exactly at limit" else 10)
+                elif error:
+                    assert error in proc.stderr and "agree" not in proc.stdout
+                else:
+                    assert "agree:" in proc.stdout
+    print(f"{len(tests)} file-boundary cases passed for both public CLIs")
 
 
 def main():
@@ -106,6 +141,7 @@ def main():
         p = subprocess.run(cmd, input=data, text=True, capture_output=True)
         assert p.returncode == status and expected in p.stdout+p.stderr, (cmd, p)
     print("four CLI stdin/JSON/exit assertions: pass")
+    check_input_contract()
 
 
 if __name__ == "__main__":
