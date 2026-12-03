@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三败四胜 · 六角战术练习册</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,"><title>三败四胜 · 六角战术练习册</title><link rel="stylesheet" href="style.css">
 <header><div class="mast"><span class="sigil" aria-hidden="true">⬡</span> 三败四胜 <span class="english">Third or Fourth</span></div><button id="rulesBtn" aria-expanded="false" aria-controls="rules">对局规则</button></header>
 <section id="rules" hidden><h2>对局规则</h2><p>白先黑后，轮流在空格落一子。沿任一条直轴连续四枚或更多即胜；只连成三枚就负。同一手兼有四连与三连，四连优先。盘满无连线则和。</p><p>这是边长三格的双人练习变体，固定执色。Yavalath 原作出自 Ludi 与 Cameron Browne，标准盘边长五格，开局可选择换色。</p></section>
 <main>
@@ -10,11 +10,23 @@
 <div class="transport"><button id="back" aria-label="回放上一手">← 上一手</button><button id="forward" aria-label="回放下一手">下一手 →</button><button id="reset">回到起局</button></div></section>
 <section class="notes"><label for="study">选择局面</label><select id="study"></select>
 <h1 id="title"></h1><p id="goal"></p>
+<aside id="assessment" hidden aria-label="练习反馈"><strong id="verdict" role="status"></strong><p id="reason"></p>
+<button id="explain" aria-expanded="false">查看这手的最佳变化</button><div id="exampleLine" hidden></div>
+<button id="proofOpen" hidden>逐项复盘应手</button></aside>
 <div class="sectionrow"><h2>变化记录</h2><span id="count"></span></div><div id="trail"></div>
 <button class="primary" id="reveal" aria-expanded="false">展开落点评析</button>
 <div id="analysis" hidden><p id="analysisNote"></p><div id="branches"></div><a id="download" download>导出此局完整应对树 ↓</a></div>
 <details><summary>棋谱导入与导出</summary><label for="record">起局着手与后续变化以 | 分隔，@ 后为回放手数。</label><textarea id="record" rows="3" spellcheck="false"></textarea><div class="recordBtns"><button id="exportRec">写出当前棋谱</button><button id="importRec">载入棋谱</button></div><p role="status" id="feedback"></p></details>
 </section></div>
-</main><footer><span>规则源自 Yavalath</span><span>双人 · 十九格</span></footer>
-<script src="engine.js"></script><script src="studies.js"></script><script src="app.js"></script>
+</main>
+<dialog id="proofDialog" aria-labelledby="proofHeading">
+<div class="sectionrow"><h2 id="proofHeading"></h2><button id="closeProof">返回练习</button></div>
+<p id="proofIntro"></p>
+<label for="replyChoice">选择对方应手</label><select id="replyChoice"></select>
+<div id="proofPreview" aria-label="例证预览棋盘"></div>
+<p id="proofAt" aria-live="polite"></p>
+<div class="recordBtns"><button id="proofPrev">← 上一手</button><button id="proofNext">下一手 →</button></div>
+<p id="proofSummary"></p>
+</dialog><footer><span>规则源自 Yavalath</span><span>双人 · 十九格</span></footer>
+<script src="engine.js"></script><script src="studies.js"></script><script src="lesson.js"></script><script src="app.js"></script>
 </html>
