@@ -6,16 +6,36 @@
   "category": "A",
   "core_mechanism": "两慢拍等分三击，保持击点间隔完成 80→120→80 的节拍转调",
   "version": "V3",
-  "status": "待终验",
-  "keywords": ["原创打击乐", "节拍转调", "metric modulation", "分声部排练"],
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "原创打击乐",
+    "节拍转调",
+    "metric modulation",
+    "分声部排练"
+  ],
   "run": "ffplay -nodisp -autoexit audio/01-one-length.wav",
   "demo": "audio/01-one-length.wav",
-  "review": "reviews/",
+  "review": "reviews/arts-final.md",
   "evidence": [
-    {"code": "evidence/v0/probe.py", "result": "evidence/v0/outbound.csv"},
-    {"code": "src/verify.py", "result": "evidence/decoded-pivots.csv"},
-    {"code": "src/verify_entries.py", "result": "evidence/v2/reentries.csv"},
-    {"code": "src/verify_practice.py", "result": "evidence/v3/practice-verification.csv"},
-    {"code": "src/practice.py", "result": "rehearsal/01-play-the-rule.wav"}
+    {
+      "code": "evidence/v0/probe.py",
+      "result": "evidence/v0/outbound.csv"
+    },
+    {
+      "code": "src/verify.py",
+      "result": "evidence/decoded-pivots.csv"
+    },
+    {
+      "code": "src/verify_entries.py",
+      "result": "evidence/v2/reentries.csv"
+    },
+    {
+      "code": "src/verify_practice.py",
+      "result": "evidence/v3/practice-verification.csv"
+    },
+    {
+      "code": "src/practice.py",
+      "result": "rehearsal/01-play-the-rule.wav"
+    }
   ]
 }

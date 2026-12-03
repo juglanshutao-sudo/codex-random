@@ -12,9 +12,9 @@
 | P06 角规样地测树汇算 | 实用软件 | 按样点 BAF 与胸径推导临界半径，精确比较水平距、按树干断面积展开并在含零株点的林分求均值，根据水平距误差对边界木量化复测影响。 | 研发与独立终验通过 | [运行与源码](../../../prism-tally--9b6d7c--p06/README.md) · [体验](../../../prism-tally--9b6d7c--p06/evidence/v3-distance.txt) · [复验](../../../prism-tally--9b6d7c--p06/reviews/practice-final.md) |
 | P07 碑铭逐行释读校样 | 实用软件 | 按 TEI 命名空间解析 EpiDoc 混合内容，沿碑面行界分别投影刻存文字和编辑补读，同时保留每处干预的源文件行号、版本和元素地址。 | 研发与独立终验通过 | [运行与源码](../../../lapidary-lines--9b6d7c--p07/README.md) · [体验](../../../lapidary-lines--9b6d7c--p07/evidence/v3/after-612/proof.txt) · [复验](../../../lapidary-lines--9b6d7c--p07/reviews/practice-final.md) |
 | P08 水文站率定换版复算簿 | 实用软件 | 分别按半开生效期匹配两套历史率定安排，以相邻展开格点复算有理数流量差，按交接边界对账观测、缺行和最大有符号变化。 | 研发与独立终验通过 | [运行与源码](../../../gauge-revision--9b6d7c--p08/README.md) · [体验](../../../gauge-revision--9b6d7c--p08/evidence/v3-handoff/impact.md) · [复验](../../../gauge-revision--9b6d7c--p08/reviews/practice-final.md) |
-| P09 散场后搬琴 | 游戏 | 通过整体平移与端点枢转，在完整 2×2 净空内将有向双格钢琴搬到指定朝向；复盘可逐步比较几何障碍与最短剩余步数。 | 待终验 | [运行与源码](../../../last-piano-turn--9b6d7c--p09/README.md) · [体验](../../../last-piano-turn--9b6d7c--p09/demo/study-detour.json) |
-| P10 一把尺，三种步速 | 艺术 | 两慢拍等分三击，保持击点间隔完成 80→120→80 的节拍转调 | 待终验 | [运行与源码](../../../one-length-three-clocks--9b6d7c--p10/README.md) · [体验](../../../one-length-three-clocks--9b6d7c--p10/audio/01-one-length.wav) |
-| P11 桌布上的空位 | A | 做一组三张可独立观看、也可亲手压制的无墨版画。碗底压痕、挪椅留下的斜褶、最后被抚平的一小块桌布，记录同一张餐桌从三人到一人的三个晚上。 | 在研 | [立项](briefs/P11.json) |
+| P09 散场后搬琴 | 游戏 | 通过整体平移与端点枢转，在完整 2×2 净空内将有向双格钢琴搬到指定朝向；复盘可逐步比较几何障碍与最短剩余步数。 | 研发与独立终验通过 | [运行与源码](../../../last-piano-turn--9b6d7c--p09/README.md) · [体验](../../../last-piano-turn--9b6d7c--p09/demo/study-detour.json) · [作品复验](../../../last-piano-turn--9b6d7c--p09/reviews/arts-final.md) |
+| P10 一把尺，三种步速 | 艺术 | 两慢拍等分三击，保持击点间隔完成 80→120→80 的节拍转调 | 研发与独立终验通过 | [运行与源码](../../../one-length-three-clocks--9b6d7c--p10/README.md) · [体验](../../../one-length-three-clocks--9b6d7c--p10/audio/01-one-length.wav) · [作品复验](../../../one-length-three-clocks--9b6d7c--p10/reviews/arts-final.md) |
+| P11 桌布上的空位 | 艺术 | 同源有符号曲线生成带纸厚留隙的双面纸模，并以坡面侧光呈现三个晚上的餐桌。从裁模终件回测套准，另以可调偏位的碗底曲线试条记录连续显形与回弹。 | 待终验 | [运行与源码](../../../cloth-remembers--9b6d7c--p11/README.md) · [体验](../../../cloth-remembers--9b6d7c--p11/art/triptych.jpg) |
 | P12 夜班的圆 | A | 制作一部约一分钟的无对白原创动画。夜班洗衣房的滚筒、门卫的手电、早餐摊的锅盖、首班车的车轮把一次旋转传给下一位劳动者，最后一镜第一次让四个人同框。 | 在研 | [立项](briefs/P12.json) |
 | P13 剪枝的归属 | G | 逻辑程序学习者在微型 Horn 子句程序中移动一次 cut，逐次枚举答案，查明它清除了哪些回溯候选。 | 在研 | [立项](briefs/P13.json) |
 | P14 闭圈乘法 | G | 代数学学习者按顺序叠放平面配对图，找出消失在接缝中的闭圈，并判定两个生成元词是否在通用参数下等值。 | 在研 | [立项](briefs/P14.json) |
@@ -93,6 +93,13 @@ python3 -m http.server 7409 --bind 127.0.0.1
 ```sh
 cd one-length-three-clocks--9b6d7c--p10
 ffplay -nodisp -autoexit audio/01-one-length.wav
+```
+
+**P11 桌布上的空位**
+
+```sh
+cd cloth-remembers--9b6d7c--p11
+python -m pip install -r requirements.txt && python src/edition.py && python src/check.py && python src/registration.py && python src/press_trial.py
 ```
 
 
