@@ -1,0 +1,22 @@
+{
+  "title": "末班车的两名听者",
+  "sample_rate": 24000,
+  "duration": 15,
+  "speed_of_sound": 343,
+  "master_gain": 0.92,
+  "frames": {
+    "platform": [[0,0,0],[15,0,0]],
+    "train": [[0,0,0],[9,0,0],[9.5,0.09,0],[10,0.38,0],[11,1.5,0],[12,3.38,0],[13,6,0],[14,9.38,0],[15,13.5,0]]
+  },
+  "door": {"closing_starts":7, "sealed_at":7.72, "closed_gain":0.23, "cutoff_hz":890},
+  "listeners": {
+    "A":{"name":"月台","frame":"platform","side":"platform","path":[[0,0.1,2.5],[15,0.1,2.5]]},
+    "B":{"name":"车厢","frame":"train","side":"train","path":[[0,-0.65,-1.10],[3.6,-0.32,-0.92],[6,-0.32,-0.92],[8.4,-0.64,-1.28],[15,-0.64,-1.28]]}
+  },
+  "events": [
+    {"id":"steps","name":"站台脚步","start":0,"length":13.55,"file":"steps.wav","frame":"platform","side":"platform","level":0.83,"path":[[0,-7.3,1.55],[3.2,-2.3,1.48],[5.7,0.30,1.45],[7.9,0.70,1.45],[10.2,1.24,1.43],[13.5,2.8,1.50],[15,2.8,1.50]]},
+    {"id":"buckle","name":"帆布包扣","start":4,"length":1.45,"file":"buckle.wav","frame":"train","side":"train","level":0.76,"path":[[0,-0.4,-0.46],[15,-0.4,-0.46]]},
+    {"id":"door","name":"车门闭合","start":7,"length":1.22,"file":"door.wav","frame":"train","side":"threshold","level":0.83,"path":[[0,0.65,0],[7,0.65,0],[7.72,0.04,0],[15,0.04,0]]},
+    {"id":"wheels","name":"车轮启动","start":9,"length":6,"file":"wheels.wav","frame":"train","side":"train","level":0.88,"path":[[0,-1.25,-0.65],[15,-1.25,-0.65]]}
+  ]
+}
