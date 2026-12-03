@@ -114,6 +114,24 @@ def make_pdf(out):
         pdf.save(out/'last-market.pdf', garbage=3, deflate=True, no_new_id=True)
 
 
+def check_visible_page(page, rect, final_png, dpi):
+    """Compare the flattened A4 sheet, including annotations, against a clean print."""
+    matrix = fitz.Matrix(dpi/72, dpi/72)
+    def flatten(p):
+        pix = p.get_pixmap(matrix=matrix, colorspace=fitz.csRGB, alpha=False, annots=True)
+        return Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+
+    with fitz.open() as expected:
+        blank = expected.new_page(width=page.rect.width, height=page.rect.height)
+        blank.insert_image(rect, filename=str(final_png))
+        reference = flatten(blank)
+    actual = flatten(page)
+    # Normalize the same rasterizer's sub-unit rounding at the image boundary.
+    difference = ImageChops.difference(actual, reference)
+    if difference.point([0 if v <= 2 else 255 for v in range(256)]*3).getbbox():
+        raise ValueError("visible PDF page differs from final print")
+
+
 def verify(out, inkfile):
     colors = palette(inkfile)
     first = open_png(out/'blocks'/'1.png','1')
@@ -175,6 +193,10 @@ def verify(out, inkfile):
         rect=pdf[0].get_image_rects(imgs[0][0])[0]
         if abs(rect.width-243.84*72/25.4)>.1 or abs(rect.height-152.4*72/25.4)>.1:
             raise ValueError("wrong physical image dimensions")
-    return {'size':list(first.size),'proof_count':4,'cumulative_count':4,'cut_comparisons':3,
+        page_center = pdf[0].rect.tl + (pdf[0].rect.br - pdf[0].rect.tl)*0.5
+        if abs((rect.x0+rect.x1)/2 - page_center.x)>.1 or abs((rect.y0+rect.y1)/2 - page_center.y)>.1:
+            raise ValueError("print is not centered on its A4 sheet")
+        check_visible_page(pdf[0], rect, out/'impressions'/'4.png', 100*scale)
+    return {'visible_pdf_dpi':100*scale,'size':list(first.size),'proof_count':4,'cumulative_count':4,'cut_comparisons':3,
             'register_xy':[[x*scale,y*scale] for x,y in REGISTER],
             'print_ppi':round(first.width/(243.84/25.4),2),'states':rows}

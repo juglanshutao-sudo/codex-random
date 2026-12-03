@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import fitz
 from PIL import Image
 from src.press import palette, press, remove, verify
 
@@ -57,6 +58,40 @@ class ReductionTests(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     verify(out,spec)
                 filepath.write_bytes(content)
+
+    def test_visible_pdf_overlay_and_white_margin(self):
+        with TemporaryDirectory() as d:
+            out=Path(d)/'edition'
+            spec=ROOT/'inks.json'
+            press(out,1,spec)
+            filename=out/'last-market.pdf'
+            with fitz.open(filename) as pdf:
+                # White paper outside the physically smaller image is valid.
+                pdf[0].draw_rect(fitz.Rect(2,2,20,20), color=None, fill=(1,1,1))
+                pdf.saveIncr()
+            verify(out,spec)
+            normal=filename.read_bytes()
+            for zone in ('complete','small'):
+                with fitz.open(filename) as pdf:
+                    box=pdf[0].rect if zone=='complete' else fitz.Rect(270,200,280,215)
+                    pdf[0].draw_rect(box,color=None,fill=(1,1,1),overlay=True)
+                    pdf.saveIncr()
+                with self.subTest(zone=zone), self.assertRaisesRegex(ValueError,'visible PDF page'):
+                    verify(out,spec)
+                filename.write_bytes(normal)
+
+    def test_new_action_bay_appears_with_each_pull(self):
+        with TemporaryDirectory() as temp:
+            out=Path(temp)/'proofs'
+            press(out,1,ROOT/'inks.json')
+            for stage in range(1,5):
+                with Image.open(out/'impressions'/f'{stage}.png') as image:
+                    for bay,x in enumerate((22,252,482,712),1):
+                        patch=image.crop((x+7,368,x+207,545))
+                        colors=patch.getcolors()
+                        self.assertEqual(len(colors)>1,stage>=bay)
+                        if stage==bay:
+                            self.assertGreater(patch.width*patch.height-max(n for n,_ in colors),6000)
 
     def test_invalid_scale(self):
         with TemporaryDirectory() as d, self.assertRaises(ValueError):

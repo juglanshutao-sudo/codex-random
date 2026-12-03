@@ -21,10 +21,10 @@ def grid(files,width,dest):
 
 grid([ED/'impressions'/f'{i}.png' for i in range(1,5)],480,'four-pulls.png')
 grid([ED/'proofs'/f'{i}.png' for i in range(1,5)],480,'four-proofs.png')
-grid([ED/'impressions'/f'{i}.png' for i in (3,1,4,2)],320,'blind.png')
+grid([ED/'impressions'/f'{i}.png' for i in (2,4,1,3)],320,'blind.png')
 scaled(ED/'impressions'/'4.png',320).save(HERE/'small.png')
 with Image.open(ED/'impressions'/'4.png') as full:
-    full.crop((1450,535,2290,1105)).save(HERE/'native-detail.png')
+    full.crop((680,1080,1770,1670)).save(HERE/'native-detail.png')
 with fitz.open(ED/'last-market.pdf') as pdf:
     page=pdf[0].get_pixmap()
     page.save(HERE/'printed-page.png')

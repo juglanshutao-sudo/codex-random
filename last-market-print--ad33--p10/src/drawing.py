@@ -6,6 +6,8 @@ Coordinates are arranged in the order a drawing would be composed.
 from math import sin
 from random import Random
 
+from .stories import market_strip
+
 VALUES = ["#ffffff", "#bfbfbf", "#808080", "#404040", "#000000"]
 
 
@@ -248,4 +250,9 @@ def drawing():
     path('M0 0 H960 V600 H0 Z M22 33 L139 34 240 30 343 32 448 30 557 31 677 30 779 33 852 27 937 24 938 130 935 250 938 360 936 472 936 563 832 565 727 562 622 566 506 563 396 567 284 564 187 566 82 563 21 565 23 474 20 363 22 280 20 180Z',0)
     # The paper border uses an explicit even-odd hollow contour.
     shapes[-1] = shapes[-1].replace('<path ', '<path fill-rule="evenodd" ')
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600"><rect width="960" height="600" fill="white"/>' + ''.join(shapes) + '</svg>'
+    # A close view above, four moments below. The paper gutters separate time.
+    upper = '<g transform="translate(0,-29)">' + ''.join(shapes) + '</g>'
+    border = '<path d="M0 0 H960 V19 H0Z M0 338 H960 V600 H0Z" fill="white"/>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">'
+            '<rect width="960" height="600" fill="white"/>' + upper + border
+            + market_strip(VALUES) + '</svg>')
