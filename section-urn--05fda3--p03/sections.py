@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import qr
 from scipy.optimize import linprog, minimize
 
 
@@ -32,10 +33,15 @@ class SectionModel:
             raise ValueError("a class is invisible at this detection threshold; its population fraction cannot be recovered")
 
         # S(x|R) = sqrt(1-(x/R)^2), clipped to zero beyond the sphere.
-        ratio = np.minimum(self.edges[:, None] / self.radii, 1)
-        survival = np.sqrt((1 - ratio) * (1 + ratio))
+        cut = np.minimum(self.edges[:, None], self.radii)
+        ratio = cut / self.radii
+        survival = np.sqrt(((self.radii - cut) / self.radii) * (1 + ratio))
         self.visibility = survival[0]
-        self.columns = -np.diff(survival, axis=0) / self.visibility
+        # Rationalize the difference of roots so even tiny first bins survive.
+        denominator = survival[:-1] + survival[1:]
+        numerator = ((cut[1:] - cut[:-1]) / self.radii) * (ratio[1:] + ratio[:-1])
+        self.columns = np.divide(numerator, denominator, out=np.zeros_like(numerator),
+                                 where=denominator > 0) / self.visibility
         self.weights = self.radii * self.visibility
 
     def histogram(self, measurements):
@@ -56,7 +62,14 @@ class SectionModel:
         nearest = np.searchsorted((self.radii[:-1] + self.radii[1:]) / 2, data)
         nearest = np.bincount(nearest, minlength=k) / len(data)
         q = np.ones(k) / k
-        if k > 1:
+        if k == 2:
+            direction = self.columns[:, 0]-self.columns[:, 1]
+            span = np.max(abs(direction))
+            if span:
+                unit = direction/span
+                weight = np.clip(np.dot(unit, target-self.columns[:, 1])/(span*np.dot(unit, unit)), 0, 1)
+                q = np.array([weight, 1-weight])
+        elif k > 2:
             def objective(x):
                 residual = self.columns @ x - target
                 return residual @ residual, 2 * self.columns.T @ residual
@@ -71,26 +84,127 @@ class SectionModel:
         return {"nearest": nearest, "size_only": normalize(nearest / self.radii),
                 "corrected": normalize(q / self.weights)}
 
-    def equivalent_populations(self, prediction):
-        """Exact equal-prediction extrema in p. Not a sampling confidence interval."""
+    def equivalent_populations(self, prediction, reference=None):
+        """Numerical extrema for exactly equal forward histograms, with witnesses."""
+        y = np.asarray(prediction, dtype=float)
         k = len(self.radii)
-        # Multiplying out the prediction's common denominator gives linear constraints in p.
-        equations = (self.columns - np.asarray(prediction)[:, None]) * normalize(self.weights)
-        a_eq = np.vstack((np.ones(k), equations))
-        b_eq = np.r_[1., np.zeros(len(prediction))]
+        if (y.shape != (len(self.edges)-1,) or not np.isfinite(y).all() or
+                y.min() < -1e-14 or abs(y.sum()-1) > 1e-12):
+            raise ValueError("expected a finite probability vector, one entry per bin")
+        if len(y) == 1:
+            return self._extrema()
+        if k == 1:
+            return self._single_population([1.], y)
+        if k == 2:
+            # An interior edge distinguishes any two distinct radii under this model.
+            # Work with the best relative contrast; avoid using 1 - q for a tiny class.
+            a, b = self.columns.T
+            contrast = abs(a-b) / np.maximum(np.maximum(a, b), np.finfo(float).tiny)
+            j = np.argmax(contrast)
+            if contrast[j] < 1e-11:
+                raise RuntimeError("numerically unresolved: two-class contrast is too small")
+            if reference is None:
+                q = np.array([(y[j]-b[j])/(a[j]-b[j]), (a[j]-y[j])/(a[j]-b[j])])
+                if q.min() < -1e-10:
+                    raise ValueError("histogram outside the model")
+                reference = normalize(np.maximum(q, 0)/self.weights)
+            return self._single_population(reference, y)
+
+        if max(self.weights)/min(self.weights) > 1e7:
+            raise RuntimeError("numerically unresolved: excessive visible-class weight ratio")
+        equations = (self.columns-y[:, None]) * (self.weights/max(self.weights))
+        scales = np.max(abs(equations), axis=1)
+        active = scales > 0
+        equations = equations[active]/scales[active, None]
+        system = np.vstack([np.ones(k), equations])
+        rhs = np.r_[1., np.zeros(len(equations))]
+        # Remove dependent histogram rows. Reject ambiguous numerical rank.
+        _, upper, order = qr(system.T, mode="economic", pivoting=True)
+        diag = abs(np.diag(upper)) / abs(upper[0, 0])
+        if np.any((diag > 1e-13) & (diag < 1e-8)):
+            raise RuntimeError("numerically unresolved: nearly dependent histogram constraints")
+        rank = int(np.count_nonzero(diag >= 1e-8))
+        keep = order[:rank]
+        if rank == k:
+            x = np.linalg.solve(system[keep], rhs[keep]) if reference is None else reference
+            if np.min(x) < -1e-10:
+                raise ValueError("histogram outside the model")
+            bounds = self._single_population(normalize(np.maximum(x, 0)), y)
+        else:
+            bounds = self._extrema(equal=(system[keep], rhs[keep]))
+        for row in bounds:
+            for key in ("min_population", "max_population"):
+                x = row[key]
+                if (np.max(abs(system @ x-rhs)) > 2e-8 or tv(self.predict(x), y) > 1e-9):
+                    raise RuntimeError("numerically unresolved: forward certificate failed")
+        if reference is not None:
+            for j, row in enumerate(bounds):
+                if not row["min"]-1e-9 <= reference[j] <= row["max"]+1e-9:
+                    raise RuntimeError("numerically unresolved: range excludes fitted population")
+        return bounds
+
+    def _single_population(self, x, y):
+        x = np.asarray(x, dtype=float)
+        if (not np.isfinite(x).all() or x.min() < 0 or abs(x.sum()-1) > 1e-10
+                or tv(self.predict(x), y) > 1e-10):
+            raise ValueError("histogram outside the model or precision insufficient")
+        return [self._row(i, x, x) for i in range(len(x))]
+
+    def _row(self, i, lo, hi):
+        return {"radius": float(self.radii[i]), "min": float(lo[i]), "max": float(hi[i]),
+                "min_population": list(lo), "max_population": list(hi)}
+
+    def _extrema(self, equal=None, upper=None, targets=None):
+        k = len(self.radii)
+        a_eq, b_eq = equal if equal is not None else (np.ones((1, k)), [1.])
+        a_ub, b_ub = upper if upper is not None else (None, None)
         results = []
-        for i in range(k):
-            objective = np.eye(k)[i]
+        for i in range(k) if targets is None else targets:
             pair = []
             for sign in [1, -1]:
-                sol = linprog(sign * objective, A_eq=a_eq, b_eq=b_eq,
-                              bounds=(0, 1), method="highs")
+                sol = linprog(sign*np.eye(k)[i], A_eq=a_eq, b_eq=b_eq, A_ub=a_ub, b_ub=b_ub,
+                              bounds=(0, 1), method="highs",
+                              options={"primal_feasibility_tolerance": 1e-10,
+                                       "dual_feasibility_tolerance": 1e-10})
+                if sol.status == 2:
+                    raise ValueError("empty model intersection")
                 if not sol.success:
-                    raise RuntimeError(f"equal-prediction bounds failed: {sol.message}")
-                pair.append(sol.x.tolist())
-            results.append({"radius": float(self.radii[i]), "min": pair[0][i], "max": pair[1][i],
-                            "min_population": pair[0], "max_population": pair[1]})
+                    raise RuntimeError(f"numerically unresolved: {sol.message}")
+                if np.min(sol.x) < -1e-10 or abs(sol.x.sum()-1) > 1e-9:
+                    raise RuntimeError("numerically unresolved: invalid witness")
+                pair.append(normalize(np.maximum(sol.x, 0)))
+            if pair[0][i] > pair[1][i]:
+                raise RuntimeError("numerically unresolved: inverted range")
+            results.append(self._row(i, *pair))
         return results
+
+    def sampling_range(self, counts, target, alpha=.05):
+        """Simultaneous DKW band at the internal edges; returns one target range."""
+        c = np.asarray(counts, dtype=float)
+        if (c.shape != (len(self.edges)-1,) or not np.isfinite(c).all() or c.min() < 0
+                or np.any(c != np.floor(c)) or c.sum() <= 0 or not 0 < alpha < 1
+                or not 0 <= target < len(self.radii)):
+            raise ValueError("invalid counts, target or alpha")
+        if max(self.weights)/min(self.weights) > 1e7:
+            raise RuntimeError("numerically unresolved: excessive visible-class weight ratio")
+        eps = float(np.sqrt(np.log(2/alpha)/(2*c.sum())))
+        empirical = np.cumsum(c)[:-1]/c.sum()
+        lo, hi = np.maximum(0, empirical-eps), np.minimum(1, empirical+eps)
+        F = np.cumsum(self.columns, axis=0)[:-1]
+        A = np.vstack([lo[:, None]-F, F-hi[:, None]]) * (self.weights/max(self.weights))
+        scales = np.max(abs(A), axis=1)
+        A = A[scales > 0]/scales[scales > 0, None]
+        try:
+            row = self._extrema(upper=(A, np.zeros(len(A))), targets=[target])[0]
+        except ValueError as exc:
+            if str(exc) == "empty model intersection":
+                return {"status": "empty", "epsilon": eps, "range": None}
+            raise
+        for key in ("min_population", "max_population"):
+            cdf = np.cumsum(self.predict(row[key]))[:-1]
+            if np.any(cdf < lo-1e-9) or np.any(cdf > hi+1e-9):
+                raise RuntimeError("numerically unresolved: CDF band witness failed")
+        return {"status": "feasible", "epsilon": eps, "range": row}
 
     def report(self, data):
         estimates = self.estimate(data)
@@ -105,7 +219,7 @@ class SectionModel:
                 name: {"number_fractions": p.tolist(), "predicted_bin_fractions": self.predict(p).tolist(),
                        "training_bin_tv": tv(self.predict(p), measured)}
                 for name, p in estimates.items()
-            }, "same_prediction_ranges": self.equivalent_populations(pred)
+            }, "same_prediction_ranges": self.equivalent_populations(pred, estimates["corrected"])
         }
 
 

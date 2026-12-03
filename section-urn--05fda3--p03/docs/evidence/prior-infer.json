@@ -1,0 +1,43 @@
+{
+  "n": 200,
+  "tail_count": 152,
+  "naive": 0.76,
+  "geometry_raw": 0.8061017305526642,
+  "geometry": 0.8061017305526642,
+  "size": 0.5135135135135135,
+  "dual_raw": 0.5808500799365692,
+  "dual": 0.5808500799365692,
+  "tail_given_large": 0.9428090415820634,
+  "inverse_denominator": 0.43614237491539665,
+  "dual_outside": 0,
+  "dual_wilson95": [
+    0.4849011258507045,
+    0.6779621315217768
+  ],
+  "intervals": {
+    "wilson95": {
+      "status": "compatible",
+      "fraction": [
+        0.4849011258507045,
+        0.6779621315217768
+      ],
+      "observed_q_interval": [
+        0.6962665902079583,
+        0.8139338400758631
+      ],
+      "maximum_model_q": 0.9428090415820634
+    },
+    "clopper_pearson95": {
+      "status": "compatible",
+      "fraction": [
+        0.48274812450575166,
+        0.6848592520379636
+      ],
+      "observed_q_interval": [
+        0.694693714352862,
+        0.8174280961075276
+      ],
+      "maximum_model_q": 0.9428090415820634
+    }
+  }
+}

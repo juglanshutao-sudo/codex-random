@@ -1,0 +1,11 @@
+scenario 0: base=0.913916, best gain=0.732189, midpoint gain=0.239459, redundant gain=0
+scenario 1: base=0.853688, best gain=0.683262, midpoint gain=0.086529, redundant gain=0
+24 exact endpoint certificates: maximum independent CDF error 2.22e-16
+200 base {'n': 200, 'design': 'base', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.9558270931534913)}
+200 midpoint {'n': 200, 'design': 'midpoint', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.8272125729871069)}
+200 scenario_best {'n': 200, 'design': 'scenario_best', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.5933851033107408)}
+200 upper_split {'n': 200, 'design': 'upper_split', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.9557533890504738)}
+2000 base {'n': 2000, 'design': 'base', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.9279404175067091)}
+2000 midpoint {'n': 2000, 'design': 'midpoint', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.722498936022764)}
+2000 scenario_best {'n': 2000, 'design': 'scenario_best', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.32722899621178436)}
+2000 upper_split {'n': 2000, 'design': 'upper_split', 'feasible': 24, 'covered': 24, 'repeats': 24, 'mean_width': np.float64(0.9278471979936834)}
