@@ -55,4 +55,25 @@ python3 tests/browser.py
 | --- | --- |
 | ![边上有七个合法落点](evidence/mobile-choice.png) | ![王进入左上角堡](evidence/mobile-escape.png) |
 
-当前交接版本为 V1，等待独立盲审。未测真人棋力与新手理解度。协议和局需同机双方确认。保存限本浏览器的当前一局，历史对局须导出单独留存。棋谱导入的保护上限为 300 KB、4000 手。
+V1 已冻结并交付独立盲审，后续修订见下文。未测真人棋力与新手理解度。协议和局需同机双方确认。保存限本浏览器的当前一局，历史对局须导出单独留存。棋谱导入的保护上限为 300 KB、4000 手。
+
+## V2 · 和局事件与复盘
+
+在 V1 的实际桌面对局中，D3→D6 同时夹吃 C6、D7。协议和局随后覆盖了这一步的棋谱标签。零手和局原本显示「第 0 手」。V2 将协议作为独立时间点，落子仍显示「夹吃 2」，协议另起一行；和局状态显示「共 1 手」或「共 0 手」。复盘可在协议与此前棋面间切换。旧棋谱的 moves 和 draw 字段继续可用，载入时重建协议事件。[原始复现日志](evidence/v1-review-baseline.txt) · [修复前](evidence/before-agreement.png) · [修复后](evidence/v2-agreement.png) · [浏览器复测](evidence/v2-browser.txt)
+
+## V3 · 残局通道对照
+
+「合上围城」中，将 F10 攻子走到 F9，绿色折线与坐标显示王所在区域经过 F8 连到 E11；改走到 F8，八枚攻子闭合通道。程序在实际棋面上逐格搜寻可连到边线的守方区域，若王已被围住，还会检查圈外守军。折线用于核对围城条件，折点表示正交连通，沿线行棋仍须遵守直走和障碍规则。[V1 同局面](evidence/before-gap.png) · [F9 留口](evidence/v3-gap.png) · [F8 合围](evidence/v3-closed.png)
+
+「沿边入堡」中，D11 的王走到 C11 后，攻方仍可应手，连线显示通向 A11 的剩余直线。只有王直接走到角堡才立即获胜。选择王时，金色星形标记一手可达的角堡，空心圆标记普通落点。路径由当前空格与实际合法落点推导，并随复盘恢复。[V1 边线](evidence/before-edge.png) · [选择落点](evidence/v3-choice.png) · [C11 边线](evidence/v3-edge.png) · [A11 入堡](evidence/v3-escape.png)
+
+```sh
+node tests/agreement.mjs
+node tests/witnesses.mjs
+python3 tests/review_browser.py
+python3 tests/browser.py
+```
+
+上述窄屏对照以 390×844 浏览器实拍，和局以 1360×900 实拍，另核验 320 像素无横向溢出。通道测试逐格检查路径起终点、正交相邻、不可经过攻子，并插入阻挡验证角堡直线会消失。完整自测保留标准局、单双人、存取、换边和键盘回归。需要另存标准操作截图时可设置 `CORNER_KING_OUTPUT` 指向输出目录。[V3 通道检查](evidence/v3-witnesses.txt) · [V3 浏览器对照](evidence/v3-browser.txt) · [完整回归](evidence/v3-full-regression.txt)
+
+V1 的独立评审已提出并复现上述问题。当前 V3 由作者自测后交接，等待独立复验；真人新手的理解度仍未测量。

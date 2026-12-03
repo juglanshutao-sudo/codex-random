@@ -1,4 +1,5 @@
-import {N,corners,throne,coord,index,owner,opposite,targets,puzzles,initial,advance,readGame} from './engine.mjs';
+import {N,corners,throne,coord,index,owner,opposite,targets,puzzles,initial,advance,agreement,readGame} from './engine.mjs';
+import {explanation,direction} from './witnesses.mjs';
 const $=s=>document.getElementById(s);
 const labels={A:'攻方',D:'守方','=':'和局'};
 const pieces={A:'攻军',D:'守军',K:'王','.':'空格'};
@@ -11,7 +12,7 @@ const sideName=side=>labels[side];
 const seat=side=>mode==='duo'?(side===(swapped?'D':'A')?'玩家一':'玩家二'):(side===humanSide()?'你':'陪练');
 const isHuman=()=>mode==='duo'||last().side===humanSide();
 function serial(){
- return {format:'corner-king/1',start,mode,swapped,moves:history.slice(1).map(h=>[coord(h.from),coord(h.to)]),draw:last().result?.reason==='agreed'};
+ return {format:'corner-king/1',start,mode,swapped,moves:history.filter(h=>h.from!==undefined).map(h=>[coord(h.from),coord(h.to)]),draw:last().result?.reason==='agreed'};
 }
 function persist(){try{localStorage.setItem(key,JSON.stringify(serial()));}catch{$('notice').textContent='浏览器无法自动保存，可导出棋谱留存。';}}
 function restore(data){
@@ -71,7 +72,7 @@ function buildBoard(){
   $('board').append(b);cells.push(b);
  }
 }
-function drawBoard(h,legal){
+function drawBoard(h,legal,passage){
  for(let i=0;i<cells.length;i++){
   const b=cells[i],p=h.board[i],styles=['sq'];
   if(i%2)styles.push('dark');
@@ -82,46 +83,69 @@ function drawBoard(h,legal){
   if(h.captures.some(c=>c.at===i))styles.push('capture');
   if(h.result?.cells.includes(i))styles.push(h.result.winner==='D'?'trail':'ring');
   if(i===selected)styles.push('selected');
-  if(legal.includes(i))styles.push('legal');
+  if(legal.includes(i)){
+    styles.push('legal');
+    if(corners.includes(i))styles.push('winmove');
+  }
+  const routeIndex=passage.indexOf(i);
+  if(routeIndex>=0)styles.push('passage');
   b.className=styles.join(' ');b.tabIndex=i===focus?0:-1;
-  const description=[coord(i),pieces[p],corners.includes(i)?'角堡':i===throne?'王座':'',legal.includes(i)?'可落子':'',i===selected?'已选':'',styles.includes('ring')?'封锁证据':'',styles.includes('trail')?'逃逸路径':'',styles.includes('capture')?'夹吃位置':''].filter(Boolean).join(' ');
+  const description=[coord(i),pieces[p],corners.includes(i)?'角堡':i===throne?'王座':'',styles.includes('winmove')?'入堡胜着':legal.includes(i)?'可落子':'',i===selected?'已选':'',routeIndex>=0?'示例通道第 '+(routeIndex+1)+' 格':'',styles.includes('ring')?'封锁证据':'',styles.includes('trail')?'逃逸路径':'',styles.includes('capture')?'夹吃位置':''].filter(Boolean).join(' ');
   b.setAttribute('aria-label',description);b.title=description;
   if(b.dataset.piece!==p){b.replaceChildren();if(p!=='.'){const t=document.createElement('i');t.className='token '+p;t.setAttribute('aria-hidden','true');b.append(t);}b.dataset.piece=p;}
+  b.querySelectorAll('.segment').forEach(marker=>marker.remove());
+  if(routeIndex>=0){
+    for(const j of [passage[routeIndex-1],passage[routeIndex+1]]){
+      if(j===undefined)continue;
+      const marker=document.createElement('i');marker.className='segment '+direction(i,j);
+      marker.setAttribute('aria-hidden','true');b.prepend(marker);
+    }
+  }
  }
 }
 function drawLog(){
  const node=$('log');node.replaceChildren();
- if(history.length===1){const p=document.createElement('div');p.className='empty';p.textContent=last().result?'棋局结束，尚无落子。':'首步落子后，棋谱将从这里开始。';node.append(p);}
+ if(history.length===1){const p=document.createElement('div');p.className='empty';p.textContent='首步落子后，棋谱将从这里开始。';node.append(p);}
  for(let i=1;i<history.length;i++){
   const h=history[i],r=document.createElement('button'),s=opposite(h.side);
-  r.className='entry'+(cursor===i?' active':'');r.title='回看第 '+i+' 手';
-  const number=document.createElement('small');number.textContent=String(i).padStart(2,'0');
-  const piece=document.createElement('i');piece.className='disc '+s.toLowerCase();piece.setAttribute('aria-label',labels[s]);
-  const path=document.createElement('b');path.textContent=coord(h.from)+' → '+coord(h.to);
-  const tag=document.createElement('em');tag.textContent=h.result?({ring:'围城',escape:'入堡',king:'擒王',immobile:'无步',repeat:'三复',agreed:'议和'}[h.result.reason]):h.captures.length?'夹吃 '+h.captures.length:'';
+  const agreed=h.event==='agreement';
+  r.className='entry'+(cursor===i?' active':'');
+  r.title=agreed?'回看双方和局协议':'回看第 '+h.ply+' 手';
+  const number=document.createElement('small');number.textContent=agreed?'终':String(h.ply).padStart(2,'0');
+  const piece=document.createElement('i');
+  if(!agreed){piece.className='disc '+s.toLowerCase();piece.setAttribute('aria-label',labels[s]);}
+  const path=document.createElement('b');path.textContent=agreed?'双方同意和局':coord(h.from)+' → '+coord(h.to);
+  const tag=document.createElement('em');
+  const resultTag={ring:'围城',escape:'入堡',king:'擒王',immobile:'无步',repeat:'三复',agreed:'议和'}[h.result?.reason];
+  tag.textContent=[h.captures.length?'夹吃 '+h.captures.length:'',resultTag].filter(Boolean).join(' · ');
   r.append(number,piece,path,tag);r.addEventListener('click',()=>view(i));node.append(r);
  }
  const active=node.querySelector('.active');if(active)node.scrollTop=active.offsetTop-node.firstElementChild.offsetTop-40;
- $('position').textContent=cursor+' / '+(history.length-1);$('back').disabled=cursor===0;$('forward').disabled=cursor===history.length-1;
+ $('position').textContent=history[cursor].event==='agreement'?'终局 · '+last().ply+' 手':history[cursor].ply+' / '+last().ply;$('back').disabled=cursor===0;$('forward').disabled=cursor===history.length-1;
 }
 function render(){
  const h=history[cursor],review=cursor!==history.length-1,legal=selected===null?[]:targets(h.board,selected),result=h.result;
  $('scenario').textContent=puzzles[start].name;$('modeTag').textContent=modes[mode];
- $('turnsub').textContent=review?'棋谱回放':result?'终局裁定':seat(h.side)+'行棋';$('ply').textContent='第 '+(result||review?cursor:cursor+1)+' 手';
- $('turnpiece').className='token '+(result?.winner==='='?'K':(result?.winner??h.side)==='A'?'A':'K');
+ $('turnsub').textContent=review?'棋谱回放':result?'终局裁定':seat(h.side)+'行棋';$('ply').textContent=h.event==='agreement'?'共 '+h.ply+' 手':review&&h.ply===0?'初始局面':'第 '+(result||review?h.ply:h.ply+1)+' 手';
+ $('turnpiece').className='token '+(result?.winner==='='?'draw':(result?.winner??h.side)==='A'?'A':'K');
  $('status').textContent=result?(result.winner==='='?'双方和局':sideName(result.winner)+'胜利'):sideName(h.side)+'行棋';
  let cue;
  if(result)cue=reasons[result.reason];
  else if(selected!==null)cue=coord(selected)+' · '+pieces[h.board[selected]]+'。'+(legal.length?'可走 '+legal.length+' 格，点选空心圆落子。':'此子无合法步，请选择其他棋子。');
- else if(review)cue='回放至第 '+cursor+' 手。可逐手查看，返回最新一步继续。';
+ else if(review)cue=(h.ply?'回放至第 '+h.ply+' 手。':'回放至初始局面。')+'可用下一步查看后续记录。';
  else if(!isHuman())cue='本地陪练正在选择一步棋。';
  else if(cursor===0)cue=puzzles[start].cue;
  else cue='选中'+labels[h.side]+'棋子，再点选标记的落点。';
  if(h.captures.length && selected===null)cue+=' 夹吃 '+h.captures.map(c=>coord(c.at)+'（支点 '+coord(c.support)+'）').join('、')+'。';
+ if(selected!==null&&legal.some(i=>corners.includes(i)))cue+=' 金星标出可立即获胜的角堡。';
+ const proof=explanation(start,h);
+ $('cue').hidden=Boolean(result&&proof&&!h.captures.length);
+ $('witness').hidden=!proof;
+ if(proof){$('witnessTitle').textContent=proof.title;$('witnessText').textContent=proof.text;}
  $('cue').textContent=cue;$('acount').textContent=h.board.filter(p=>p==='A').length;$('dcount').textContent=h.board.filter(p=>owner(p)==='D').length;
  $('drawbtn').disabled=mode!=='duo'||Boolean(last().result)||review;
  $('drawbtn').title=mode!=='duo'?'协议和局限同机双人，单人可三次重复和棋':'双方同意后和棋';
- drawBoard(h,legal);drawLog();
+ drawBoard(h,legal,proof?.path??[]);drawLog();
 }
 function ask(title,msg,action,fn){$('confirmTitle').textContent=title;$('confirmMsg').textContent=msg;$('confirmAction').textContent=action;confirmFn=fn;$('confirm').showModal();}
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
@@ -134,12 +158,12 @@ $('rulesbtn').onclick=()=>$('rulebook').showModal();
 $('back').onclick=()=>view(cursor-1);$('forward').onclick=()=>view(cursor+1);
 $('switchbtn').onclick=()=>ask('换边重玩','回到「'+puzzles[start].name+'」起点，'+(mode==='duo'?'两位玩家交换攻守。':'改执'+labels[opposite(humanSide())]+'。')+'当前棋谱可先导出。','换边开始',()=>fresh(start,mode==='duo'?mode:mode==='soloD'?'soloA':'soloD',!swapped));
 $('drawbtn').onclick=()=>ask('对手同意和局吗？',seat(last().side)+'提出和局。请将设备交给对手确认。','同意和局',()=>{
- last().result={winner:'=',reason:'agreed',cells:[]};selected=null;persist();render();
+ history.push(agreement(last(),mode));cursor=history.length-1;selected=null;persist();render();
 });
 $('savebtn').onclick=()=>{
  const url=URL.createObjectURL(new Blob([JSON.stringify(serial(),null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='corner-king-'+start+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
- $('notice').textContent='已导出整局棋谱，共 '+(history.length-1)+' 手。';
+ $('notice').textContent='已导出整局棋谱，共 '+last().ply+' 手。';
 };
 $('loadbtn').onclick=()=>$('file').click();
 $('file').onchange=async e=>{

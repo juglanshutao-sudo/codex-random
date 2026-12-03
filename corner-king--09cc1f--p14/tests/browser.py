@@ -10,8 +10,9 @@ import shutil
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent.parent
-out = root / "evidence"
-out.mkdir(exist_ok=True)
+out = Path(os.environ["CORNER_KING_OUTPUT"]) if os.environ.get("CORNER_KING_OUTPUT") else None
+if out:
+    out.mkdir(exist_ok=True, parents=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -32,7 +33,8 @@ def setup(page, start, mode):
 def verify(page, selector, expected):
     page.locator(selector).filter(has_text=expected).wait_for(timeout=8000)
 def shot(page, name):
-    page.screenshot(path=out / f"{name}.png", animations="disabled")
+    if out:
+        page.screenshot(path=out / f"{name}.png", animations="disabled")
 def width_ok(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.locator("#board button").count() == 121
@@ -87,7 +89,8 @@ try:
         event.value.save_as(target)
         data = json.loads(target.read_text())
         assert data["start"] == "ring" and data["moves"] == [["F10","F8"]]
-        (out / "ring-game.json").write_text(json.dumps(data, indent=2) + "\n")
+        if out:
+            (out / "ring-game.json").write_text(json.dumps(data, indent=2) + "\n")
         page.locator("#switchbtn").click()
         page.locator("#confirmAction").click()
         verify(page, "#modeTag", "执守")

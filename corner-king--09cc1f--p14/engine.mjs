@@ -137,6 +137,7 @@ export function advance(history,from,to) {
   const last = history.at(-1);
   if (last.result) throw Error('棋局已结束');
   const next = move(last.board,last.side,from,to);
+  next.ply = last.ply + 1;
   if (!next.result) {
     const key = positionKey(next);
     if (history.filter(h => positionKey(h) === key).length >= 2) {
@@ -175,7 +176,12 @@ export const puzzles = {
 export function initial(id) {
   const p = puzzles[id];
   if (!Object.hasOwn(puzzles,id)) throw Error('未知局面');
-  return {board:p.board.slice(),side:p.side,result:null,captures:[]};
+  return {board:p.board.slice(),side:p.side,ply:0,result:null,captures:[]};
+}
+export function agreement(last, mode) {
+  if (mode !== 'duo' || last.result) throw Error('无效和局');
+  return {board:last.board, side:last.side, ply:last.ply, event:'agreement',
+    captures:[], result:{winner:'=',reason:'agreed',cells:[]}};
 }
 export function readGame(data) {
   if (!data || data.format !== 'corner-king/1' || !['duo','soloA','soloD'].includes(data.mode) ||
@@ -185,10 +191,6 @@ export function readGame(data) {
     if (!Array.isArray(pair) || pair.length !== 2) throw Error('棋谱步法错误');
     history.push(advance(history,index(pair[0]),index(pair[1])));
   }
-  if (data.draw === true) {
-    const last = history.at(-1);
-    if (data.mode !== 'duo' || last.result) throw Error('无效和局');
-    last.result = {winner:'=',reason:'agreed',cells:[]};
-  }
+  if (data.draw === true) history.push(agreement(history.at(-1),data.mode));
   return history;
 }
