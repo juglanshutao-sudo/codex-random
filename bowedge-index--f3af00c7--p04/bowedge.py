@@ -2,14 +2,13 @@
 import argparse
 import csv
 import gzip
-import io
 import json
-import os
 import tempfile
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+from calibration import evaluate, format_report
 from optics import Acquisition, fold_shift, observe, reduction
 from oracle import audit_peak
 
@@ -37,10 +36,14 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False)+"\n")
 
 
-def single(a, dest):
+def single(a, dest, assumed_sigma=None):
     x, y = observe(a)
-    row = reduction(a, x, y)
+    row = reduction(a, x, y, assumed_sigma)
+    row["assumed_sigma_deg"] = a.sigma if assumed_sigma is None else assumed_sigma
     row["direct_integral_peak_deg"] = audit_peak(a.n, a.sigma, a.pixel, a.phase)
+    gap = abs(row["peak_deg"] - row["direct_integral_peak_deg"])
+    row.update(peak_discrepancy_deg=gap, peak_tolerance_deg=0.003,
+               peak_check_passed=gap < 0.003)
     save_profile(dest / "profile.csv", x, y)
     write_json(dest / "inversion.json", row)
     return row
@@ -118,10 +121,14 @@ def main():
     sim = commands.add_parser("simulate", help="one acquisition and inversion")
     sim.add_argument("--n", type=float, default=4/3)
     sim.add_argument("--sigma", type=float, default=0.4, help="Gaussian standard deviation (deg)")
+    sim.add_argument("--assumed-sigma", type=float, help="Gaussian sigma used for inversion only (deg, 0..8)")
     sim.add_argument("--pixel", type=float, default=0.025, help="box width (deg)")
     sim.add_argument("--phase", type=float, default=0.0, help="pixel offset in pitch units")
     sim.add_argument("--seed", type=int, default=20261202)
-    for cmd in (sim, commands.add_parser("sweep", help="run the preregistered experiment")):
+    sens = commands.add_parser("sensitivity", help="explore assumed sigma errors on a saved sweep")
+    sens.add_argument("--source", type=Path, default=Path(__file__).parent / "evidence/v1",
+                      help="directory with the 16 registered profile files")
+    for cmd in (sim, sens, commands.add_parser("sweep", help="run the preregistered experiment")):
         cmd.add_argument("--out", type=Path, required=True, help="new output directory")
     args = parser.parse_args()
     try:
@@ -133,7 +140,15 @@ def main():
         with tempfile.TemporaryDirectory(dir=dest.parent) as stage:
             result_dir = Path(stage) / "result"
             result_dir.mkdir()
-            value = single(a, result_dir) if a is not None else sweep(result_dir)
+            if a is not None:
+                value = single(a, result_dir, args.assumed_sigma)
+            elif args.command == "sensitivity":
+                cases, value = evaluate(args.source)
+                save_rows(result_dir / "calibration-cells.csv", cases)
+                save_rows(result_dir / "summary.csv", value)
+                (result_dir / "REPORT.md").write_text(format_report(value))
+            else:
+                value = sweep(result_dir)
             result_dir.rename(dest)
         print(json.dumps(value, ensure_ascii=False, indent=2))
     except (ValueError, OSError) as exc:

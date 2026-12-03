@@ -1,7 +1,7 @@
 """One-internal-reflection angular flux and an instrument-aware peak estimator."""
 from dataclasses import dataclass
 from functools import cache
-from math import ceil, exp, floor, sqrt
+from math import ceil, exp, floor, isfinite, sqrt
 
 import numpy as np
 from scipy.integrate import quad
@@ -61,8 +61,10 @@ def observe(a, level=2):
     if level not in (0, 1, 2):
         raise ValueError("level must be 0, 1 or 2")
     layers = 32768 << level
-    # Keep at least four internal bins per sigma even for user-supplied coarse pixels.
-    sub = max(4 << level, ceil(4 * a.pixel / a.sigma))
+    # Bound internal angular spacing independently of the physical detector pitch.
+    # The registered pixel uses exactly its original 4, 8 or 16 subdivisions.
+    registered_step = 0.025 / (4 << level)
+    sub = max(4 << level, ceil(a.pixel / registered_step), ceil(4 * a.pixel / a.sigma))
     step = a.pixel / sub
     first = floor(-9 * a.sigma / a.pixel - a.phase) - 1
     last = ceil((edge(a.n) + 9 * a.sigma) / a.pixel - a.phase) + 1
@@ -96,10 +98,17 @@ def peak_triplet(x, y):
     return float(peak), idx
 
 
-def reduction(a, x, y):
+def corrected_inversion(observed, assumed_sigma):
+    if not isfinite(assumed_sigma) or not 0 <= assumed_sigma <= 8:
+        raise ValueError("assumed_sigma_deg must be in [0, 8]")
+    corrected = observed + fold_shift() * assumed_sigma
+    return corrected, inverse(corrected)
+
+
+def reduction(a, x, y, assumed_sigma=None):
     obs, i = peak_triplet(x, y)
-    corrected = obs + fold_shift() * a.sigma
-    baseline_n, corrected_n = inverse(obs), inverse(corrected)
+    corrected, corrected_n = corrected_inversion(obs, a.sigma if assumed_sigma is None else assumed_sigma)
+    baseline_n = inverse(obs)
     return dict(n=a.n, sigma_deg=a.sigma, pixel_deg=a.pixel, phase=a.phase, seed=a.seed,
                 true_deg=edge(a.n), peak_deg=obs, corrected_deg=corrected,
                 baseline_n=baseline_n, corrected_n=corrected_n,

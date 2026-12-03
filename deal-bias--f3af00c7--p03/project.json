@@ -1,14 +1,19 @@
 {
   "title": "切牌有偏时，往返发牌仍能减小三家手牌的颜色偏差吗？",
-  "summary": "精确比较一次有偏切牌交错后，往返、循环和分块发牌的三席联合红数偏差，并公开有限网格中的平局。",
+  "summary": "一次有偏切牌交错后，穷举 924 种六红六黑起始牌序，解释往返与循环发牌的优势何时翻转。",
   "core_mechanism": "按切点分层枚举正向交错，与多元超几何基线逐项比较联合总变差。",
   "category": "F",
   "project_id": "20261202-f3af00c7-P03",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["实验数学", "交错洗牌", "总变差", "多元超几何"],
-  "demo": "examples/registered/report.md",
+  "status": "V3 待独立复验",
+  "keywords": [
+    "实验数学",
+    "交错洗牌",
+    "总变差",
+    "多元超几何"
+  ],
+  "demo": "examples/study.md",
   "run": "python3 deal_bias.py --out my-results",
-  "version": "1.0",
+  "version": "3.0",
   "review": []
 }

@@ -5,10 +5,15 @@
   "category": "F",
   "project_id": "20261202-f3af00c7-P04",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["几何光学", "主虹", "折射率反演", "有限分辨率"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "几何光学",
+    "主虹",
+    "折射率反演",
+    "有限分辨率"
+  ],
   "demo": "evidence/v1/REPORT.md",
   "run": "python bowedge.py sweep --out run-grid",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "V1 已获 A/B/C 独立审查；V2、V3 待独立复验。"
 }
