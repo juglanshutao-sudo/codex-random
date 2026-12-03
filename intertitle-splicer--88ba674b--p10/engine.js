@@ -5,10 +5,22 @@ const Splicer = (() => {
   function clean(film, entries) {
     return film.gaps.map((gap,i) => {
       const raw=Array.isArray(entries) && entries[i] || {};
-      return {mode:raw.mode==='new'?'new':'archive',draft:validIndex(raw.draft,gap.drafts)?raw.draft:null,
+      return {...(typeof raw.legacy==='string'?{legacy:raw.legacy.slice(0,160)}:{}),mode:raw.mode==='new'?'new':'archive',draft:validIndex(raw.draft,gap.drafts)?raw.draft:null,
         word:validIndex(raw.word,gap.words)?raw.word:null,source:validIndex(raw.source,film.docs)?raw.source:null,
         text:typeof raw.text==='string'?Array.from(raw.text.trim()).slice(0,64).join(''):''};
     });
+  }
+  function migrateLegacy(film,raw) {
+    const entries=clean(film,raw);
+    entries.forEach((e,i)=>{
+      if(e.source!==null)e.source=film.docs.findIndex(d=>d.legacyIndex===e.source);
+      const old=film.gaps[i].legacyLines;
+      if(old&&e.draft!==null){
+        e.legacy=old[e.draft].replace('{w}',film.gaps[i].words[e.word]?.[0]||'〔缺字〕');
+        e.draft=null;
+      }
+    });
+    return entries;
   }
   function card(film,i,e) {
     if(e.mode==='new') return e.text.trim()?{text:e.text.trim().replace(/\s+/gu,' '),credit:'修复者补写 · 再创作',kind:'new'}:null;
@@ -21,10 +33,17 @@ const Splicer = (() => {
       const e=entries[i], value=card(film,i,e), errors=[];
       if(!value) return {value:null,errors:[]};
       if(e.mode==='archive'){
-        if(!film.shots[i].facts.includes(gap.before))
+        if(!gap.crossRead&&!film.shots[i].facts.includes(gap.before))
           errors.push({type:'前镜条件',frame:i,doc:gap.source,detail:film.shots[i].description});
         const claims=[gap.drafts[e.draft].claim,gap.words[e.word][1]];
         claims.forEach((claim,k)=>{
+          if(gap.crossRead&&k===0){
+            const prior=film.shots[i],document=film.docs[gap.source];
+            const row=document.readings.find(r=>prior.facts.includes(r[0]));
+            if(!row||row[3]!==claim)errors.push({type:'前镜与档案合读',frame:i,doc:gap.source,
+              detail:row?'镜中可见「'+row[1]+'」，原页此栏记「'+row[2]+'」。':'此前镜缺少档案表中可辨识的记号。'});
+            return;
+          }
           const frame=gap.proofs[k], shot=film.shots[frame];
           if(!shot.facts.includes(claim)) errors.push({type:k===0?'卡式文意':'缺字读法',frame,doc:gap.source,detail:shot.description});
         });
@@ -59,6 +78,6 @@ const Splicer = (() => {
     }
     return rows.join('\n')+'\n';
   }
-  return {blank,clean,card,review,sequence,vtt};
+  return {blank,clean,migrateLegacy,card,review,sequence,vtt};
 })();
 if(typeof module!=='undefined') module.exports=Splicer;
