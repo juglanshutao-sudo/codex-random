@@ -14,9 +14,11 @@
     "公差包络",
     "紧松配合"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "3.0.0",
   "run": "python dovetail.py examples/drawer.json",
   "demo": "demo/pair.pdf",
-  "stage_log": "STAGES.md"
+  "stage_log": "STAGES.md",
+  "review": "reviews/README.md",
+  "verified_code_commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0"
 }

@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-cfd2505b6a",
-  "project_id": "P09",
+  "project_id": "20261202-cfd2505b6a-P09",
   "title": "偏心放样尺",
   "category": "D",
   "core_mechanism": "在偏心平行圆口之间建立三角带，用有向二圆交点逐片恢复平面顶点并复核三维边长",
@@ -10,9 +10,12 @@
     "真长",
     "拼页纸样"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "license": "MIT"
+  "license": "MIT",
+  "slot": "P09",
+  "review": "reviews/README.md",
+  "verified_code_commit": "528eea2c64cdaae599698a5fde3f898e54daf362"
 }
