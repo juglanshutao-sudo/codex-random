@@ -1,0 +1,209 @@
+{
+  "status": "unsat",
+  "core": {
+    "source_sha256": "7186dac60ab061784d705b5292709ee6f1e7455d4b4942297695b8d596594398",
+    "network": {
+      "intervals": [
+        "capture",
+        "shift",
+        "export",
+        "audit"
+      ],
+      "constraints": [
+        {
+          "id": "recon-7",
+          "left": "shift",
+          "right": "audit",
+          "allow": [
+            "p",
+            "eq"
+          ]
+        },
+        {
+          "id": "export-4",
+          "left": "shift",
+          "right": "export",
+          "allow": [
+            "di"
+          ]
+        },
+        {
+          "id": "audit-6",
+          "left": "export",
+          "right": "audit",
+          "allow": [
+            "s",
+            "f"
+          ]
+        }
+      ]
+    },
+    "certificate": {
+      "format": "interval-court/cases-1",
+      "network_sha256": "646cd386008e19a28a0a819aad051d7c7173fd348aa0f37338a858ee52ed20b8",
+      "nodes": [
+        {
+          "split": "audit-6"
+        },
+        {
+          "split": "recon-7"
+        },
+        {
+          "cycle": [
+            [
+              3,
+              6,
+              "recon-7"
+            ],
+            [
+              6,
+              5,
+              "audit-6"
+            ],
+            [
+              5,
+              3,
+              "export-4"
+            ]
+          ]
+        },
+        {
+          "cycle": [
+            [
+              4,
+              6,
+              "audit-6"
+            ],
+            [
+              6,
+              2,
+              "recon-7"
+            ],
+            [
+              2,
+              4,
+              "export-4"
+            ]
+          ]
+        },
+        {
+          "cycle": [
+            [
+              3,
+              7,
+              "recon-7"
+            ],
+            [
+              7,
+              5,
+              "audit-6"
+            ],
+            [
+              5,
+              3,
+              "export-4"
+            ]
+          ]
+        }
+      ]
+    },
+    "necessity_witnesses": {
+      "recon-7": {
+        "capture": [
+          1,
+          2
+        ],
+        "shift": [
+          0,
+          5
+        ],
+        "export": [
+          3,
+          4
+        ],
+        "audit": [
+          2,
+          4
+        ]
+      },
+      "export-4": {
+        "capture": [
+          0,
+          1
+        ],
+        "shift": [
+          0,
+          1
+        ],
+        "export": [
+          2,
+          3
+        ],
+        "audit": [
+          2,
+          4
+        ]
+      },
+      "audit-6": {
+        "capture": [
+          0,
+          1
+        ],
+        "shift": [
+          0,
+          3
+        ],
+        "export": [
+          1,
+          2
+        ],
+        "audit": [
+          0,
+          3
+        ]
+      }
+    },
+    "unresolved": [],
+    "minimality": "irreducible"
+  },
+  "reduction": {
+    "source_rows": 7,
+    "cited_rows": 6,
+    "core_rows": 3,
+    "initial_nodes": 9,
+    "nodes": 36,
+    "budget": 36,
+    "trials": [
+      {
+        "without": "recon-7",
+        "status": "sat",
+        "nodes": 3
+      },
+      {
+        "without": "capture-1",
+        "status": "unsat",
+        "nodes": 13
+      },
+      {
+        "without": "capture-2",
+        "status": "unsat",
+        "nodes": 11
+      },
+      {
+        "without": "capture-3",
+        "status": "unsat",
+        "nodes": 5
+      },
+      {
+        "without": "export-4",
+        "status": "sat",
+        "nodes": 3
+      },
+      {
+        "without": "audit-6",
+        "status": "sat",
+        "nodes": 1
+      }
+    ]
+  }
+}

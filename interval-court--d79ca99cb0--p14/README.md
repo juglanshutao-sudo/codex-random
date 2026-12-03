@@ -74,3 +74,39 @@ python -m unittest -v
 ```
 
 测试另写端点比较函数，对照 169 格复合表、2197 组三元单原子网络，以及从四区间 23917 种可实现关系组合得出的 300 组带析取的网络判定。示例是作者编写的合成数据。研究依据见 [设计记录](DESIGN.md)，阶段与实测输出见 [版本记录](HISTORY.md)。
+
+## 将全局矛盾发给同事核验
+
+```sh
+python court.py prove examples/closed-trap.json --budget 15 -o contradiction.json
+python court.py check-proof examples/closed-trap.json contradiction.json
+```
+
+第一条以 1 退出并写入反证。第二条以 0 退出，报告 15 个节点中有 8 个矛盾叶。单独的 `prove` 在原始记录上分情况构造证书，预算与 `solve` 分别计量。有解时返回模型（退出 0）；预算用尽时返回 unknown（退出 3）。证据与输入网络绑定，调整约束后应重新生成。篡改证据时 `check-proof` 返回 valid=false 和出错位置（退出 1）。
+
+反证采用先序节点列表。split 指定原始行 id，其子树依次覆盖该行允许的所有原子，顺序为 p m o s d f eq fi di si oi mi pi。empty 叶引用原始空允许集。cycle 叶列出首尾相接的端点不等式，每条写作 [起点编号, 终点编号, 来源行 id]。第 i 个区间的起止编号分别为 2i 和 2i+1（从 0 计数）；null 来源表示区间本身起点早于终点。在该分支所有仍允许的关系下，每条边均保证起点小于等于终点，且环内至少有一处严格小于，因此这些断言无法共存。输入绑定使用键排序、紧凑 JSON 的 SHA-256。
+
+独立模块 proofcheck.py 只依赖标准库。它通过四个有序位置重建关系语义、检查每条不等式的来源和严格性，并验证全部分支都闭合。可单独导入其 check(network, certificate) 核验结构已校验的网络。
+
+## 定位应回查的原始记录
+
+```sh
+python court.py core examples/audit-disagreement.json --reduce-budget 36 -o core.json
+python court.py check-core examples/audit-disagreement.json core.json
+```
+
+这份合成交接审计有七条记录。下面三条已足以造成矛盾：
+
+| 原始 id | 观察 |
+|---|---|
+| recon-7 | 值班可以在审计前结束，也可以与审计完全同起同止 |
+| export-4 | 导出过程严格位于值班内部 |
+| audit-6 | 导出必须与审计同起或同止 |
+
+如果值班在审计前结束，内部的导出也会在审计前结束。如果值班与审计重合，导出就严格位于审计内部。这两种情况都与 audit-6 冲突。check-core 核实了这三行本身无解，并重放三个删行模型。一行单独从这个核里删去，其余两行就可以同时成立。模型位于 core.necessity_witnesses，以删去的 id 为键。源网络还存在另一组矛盾；修改一条后需再次检查整个网络。
+
+core 先生成反证，也可用 `--proof 之前的反证.json` 复用已核验的证据。它先丢弃反证未引用的行，再从前往后测试去除每一行后是否仍无解。每次仍无解就保留更小的反证；每次得到模型则将其保存为当前行必要性的证据。报告包含缩小后的原始行、无解证书、删行模型和各次试验实际耗费的节点数。
+
+`--budget` 限制开始时为原网络寻找反证的节点数；`--reduce-budget` 限制所有删行试验合计节点，两者默认各 10000。第一次搜索若超限，输出 unknown（退出 3）。已有基准反证时，压缩预算耗尽仍可交付已证明无解的子集（退出 1）；尚缺必要性证据的 id 列在 unresolved。即便压缩预算为 0，未被初始反证引用的行也会被剔除。
+
+minimality 为 irreducible 表示这个核中的每一行都有删行可行模型。一个网络可以有多个这样的核，大小也可以不同。check-core 逐项检查核是原始声明的有序子集、核的无解证明成立且每个必要性模型满足删行后的全部剩余约束。证据一旦与输入不匹配，将以 1 退出并说明原因。
