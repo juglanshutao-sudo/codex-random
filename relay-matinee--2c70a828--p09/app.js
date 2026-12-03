@@ -60,6 +60,7 @@ function mapArt(v){
   const scale=44, margin=12;
   let art='<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#52705b" stroke-width=".65" opacity=".36"/></pattern><pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#8ca98c" opacity=".4"/></pattern></defs>';
   function center(i){return [margin+(i%s.width+.5)*scale,margin+(Math.floor(i/s.width)+.5)*scale];}
+  let doorLabels='';
   for(let i=0;i<s.cells.length;i++){
     const tile=s.cells[i], [cx,cy]=center(i),x=cx-22,y=cy-22;
     if(tile==='#'){
@@ -74,16 +75,19 @@ function mapArt(v){
     art+='<g transform="translate('+cx+' '+cy+')"><title>'+label+'</title><rect x="-22" y="-22" width="44" height="44" rx="2" fill="#3b5143" stroke="#728570" stroke-width="1.3"/>';
     art+='<path d="M-18-13v-5h5M13 18h5v-5" fill="none" stroke="#728b72" stroke-width="1"/>';
     if(tile==='S')art+='<path d="M-11 12V-9l12-4 11 4v21z" fill="none" stroke="#b1c4aa" stroke-dasharray="2 3"/>';
-    if(tile==='E')art+='<rect x="-15" y="-14" width="30" height="26" rx="2" fill="#cfddbb"/><path d="M-8 0h14m-5-5 5 5-5 5M-9 16H9" fill="none" stroke="#304b3e" stroke-width="2.5"/>';
+    if(tile==='E')art+='<rect x="-15" y="-14" width="30" height="26" rx="2" fill="#cfddbb"/><path d="M-11-9h22V6h-22zM0 7v6m-8 2H8" fill="none" stroke="#304b3e" stroke-width="2.5"/>';
     if(tile==='a'||tile==='b'){
       const b=tile==='b', color=b?'#a5c9ec':'#ebac76';
       art+='<rect x="-16" y="-16" width="32" height="32" rx="'+(b?15:6)+'" stroke="'+color+'" stroke-width="2.3" fill="#26392e"/><text y="6" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="18" fill="'+color+'">'+tile.toUpperCase()+'</text>';
     }
     if(tile==='A'||tile==='B'){
       const c=tile==='A'?'#ebac76':'#a5c9ec', open=doors[tile];
-      art+='<path d="M-18-14v28M18-14v28" stroke="'+c+'" stroke-width="3"/>';
-      art+=open?'<path d="M-14 0h27m-5-4 5 4-5 4" fill="none" stroke="'+c+'" stroke-width="1.6"/>':'<rect x="-15" y="-13" width="30" height="26" rx="1" fill="#27372e" stroke="'+c+'"/><path d="M-10-12V12m20-24V12" stroke="'+c+'" stroke-width="1.5"/>';
-      art+='<text x="0" y="'+(open?-8:5)+'" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="'+(open?11:14)+'" fill="'+c+'">'+tile+'</text>';
+      art+=open
+        ? '<path d="M-16-6v-10h10M6-16h10v10M16 6v10H6M-6 16h-10V6" fill="none" stroke="'+c+'" stroke-width="2.8"/>'
+        : '<rect x="-16" y="-15" width="32" height="30" rx="2" fill="#26372d" stroke="'+c+'" stroke-width="2"/><path d="M-9-13v26M0-13v26M9-13v26" stroke="'+c+'" stroke-width="2"/>';
+      // Draw the letter after the actors, inside a dedicated corner tab.
+      doorLabels+='<g transform="translate('+cx+' '+cy+')" pointer-events="none"><rect x="-21" y="-21" width="12" height="13" rx="2" fill="'+c+'"/><text x="-15" y="-11" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="11" fill="#192a24">'+tile+'</text></g>';
+
     }
     art+='</g>';
   }
@@ -104,10 +108,16 @@ function mapArt(v){
   }
   $('board').setAttribute('viewBox','0 0 '+(s.width*scale+margin*2)+' '+(s.rows.length*scale+margin*2));
   $('board').setAttribute('aria-label','放映室地图，第 '+t+' 拍。下一拍 A 门'+(doors.A?'开':'关')+(s.cells.includes('B')?'，B 门'+(doors.B?'开':'关'):''));
-  $('board').innerHTML=art;
+  $('board').innerHTML=art+doorLabels;
 }
-function strip(seq,kind,max,t){
-  return '<div class="track '+kind+'"><b>'+(kind==='live'?'现场':'胶片')+'</b><div class="frames">'+Array.from({length:max},(_,i)=>'<span class="cell '+(seq[i]?'used':'')+(i===t-1?' sel':'')+'" title="第 '+(i+1)+' 拍">'+(arrows[seq[i]]??'')+'</span>').join('')+'</div></div>';
+function strip(seq,kind,max,t,holdUntil=0){
+  const cells=Array.from({length:max},(_,i)=>{
+    const held=i>=seq.length && i<holdUntil;
+    const label=held?'卷尾停驻':seq[i]==='W'?'主动停拍':seq[i]?arrows[seq[i]]:'未录';
+    const active=i===t-1?' sel':'';
+    return '<span class="cell '+(seq[i]?'used':held?'hold':'')+active+'" title="第 '+(i+1)+' 拍 · '+label+'">'+(held?'驻':arrows[seq[i]]??'')+'</span>';
+  });
+  return '<div class="track '+kind+'"><b>'+(kind==='live'?'现场':'胶片')+'</b><div class="frames">'+cells.join('')+'</div></div>';
 }
 function render(){
   const v=getView(), {stage:s,recorded,t,won,sequence,doors}=v, reviewing=cursor!==null;
@@ -123,6 +133,7 @@ function render(){
   $('objective').textContent=reviewing?'拖动拍标，对照替身与现场的位置。':won?'两班在 '+state.live.length+' 拍完成放映。可以检查双轨，或换卷再试。':recorded?s.tip:'随替身一起走向出口。触点在本拍踩下，下一步就能穿门。';
   const open=Object.keys(doors).filter(k=>doors[k]).join('、');
   $('readout').textContent=locked&&!won&&!reviewing?'本卷已满，可以撤一拍或重新安排。':open?'下一步可过 '+open+' 门。':'下一步的门都关闭。';
+  if(!recorded && t>state.record.length) $('readout').textContent+=' 胶片已播完，替身停驻末格。';
   mapArt(v);
   document.querySelectorAll('[data-move]').forEach(b=>b.disabled=locked);
   $('primary').textContent=won?(s.id===stages.length-1?'重走现场':'放映下一卷 →'):recorded?'封卷，交给下一班 →':'从头重走现场';
@@ -130,7 +141,7 @@ function render(){
   $('undo').disabled=reviewing||(!state.record.length&&!state.live.length);
   $('reset').disabled=reviewing||!state.record.length;
   $('replay').disabled=reviewing||!sequence.length;
-  $('strips').innerHTML=strip(state.record,'record',s.limit,t)+strip(state.live,'live',s.limit,recorded?0:t);
+  $('strips').innerHTML=strip(state.record,'record',s.limit,t,recorded?0:state.live.length)+strip(state.live,'live',s.limit,recorded?0:t);
   $('playback').hidden=!reviewing;
   $('scrub').max=sequence.length;$('scrub').value=t;$('frame').textContent=t+' / '+sequence.length;
   $('play').textContent=timer?'暂停':t===sequence.length?'从头播放':'播放';
@@ -176,7 +187,7 @@ $('import').onchange=async e=>{
 };
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||['INPUT','SELECT','TEXTAREA','SUMMARY'].includes(e.target.tagName))return;
-  if(e.key===' '&&e.target.tagName==='BUTTON')return;
+  if(e.key===' '&&e.target.tagName==='BUTTON'&&!e.target.matches('[data-move]'))return;
   const cmd={ArrowUp:'U',w:'U',ArrowRight:'R',d:'R',ArrowDown:'D',s:'D',ArrowLeft:'L',a:'L','.':'W',' ':'W'}[e.key];
   if(cmd){e.preventDefault();act(cmd);}
   else if(e.key.toLowerCase()==='z'){e.preventDefault();rewind();}
