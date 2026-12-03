@@ -22,6 +22,7 @@ const names = {
   stranded: "Unreachable",
 };
 let { record, states, chart } = readRecord(fresh());
+let baseSave = null;
 let cursor = 0,
   pending = null,
   overlay = false,
@@ -29,31 +30,52 @@ let cursor = 0,
   timer = null,
   hint = false,
   notice = "";
+function savedView(data) {
+  try {
+    const view = JSON.parse(sessionStorage.getItem(saveKey));
+    if (view && view.base === baseSave) return view;
+  } catch {
+    // A missing or unreadable tab view leaves the shared game's position intact.
+  }
+  return data;
+}
 function restore() {
   try {
-    const raw = localStorage.getItem(saveKey);
-    if (!raw) return;
-    const data = JSON.parse(raw),
-      loaded = readRecord(data.record);
+    baseSave = localStorage.getItem(saveKey);
+    const data = baseSave === null ? { record } : JSON.parse(baseSave);
+    const loaded = readRecord(data.record);
+    const view = savedView(data);
     ({ record, states, chart } = loaded);
-    cursor = Number.isInteger(data.cursor)
-      ? Math.max(0, Math.min(data.cursor, states.length - 1))
+    cursor = Number.isInteger(view.cursor)
+      ? Math.max(0, Math.min(view.cursor, states.length - 1))
       : states.length - 1;
     const state = states[cursor];
-    if (cursor === record.moves.length && slides(state).includes(data.pending))
-      pending = data.pending;
-    overlay = data.overlay === true;
+    if (cursor === record.moves.length && slides(state).includes(view.pending))
+      pending = view.pending;
+    overlay = view.overlay === true;
     focus = pending ?? state.pieces[state.turn];
   } catch {
     notice = "Saved game could not be read. A fresh chart is open.";
   }
 }
-function save() {
+function saveView() {
   try {
-    localStorage.setItem(
+    sessionStorage.setItem(
       saveKey,
-      JSON.stringify({ record, cursor, pending, overlay }),
+      JSON.stringify({ base: baseSave, cursor, pending, overlay }),
     );
+  } catch {
+    notice = "This tab could not save its view for reload.";
+  }
+}
+function save({ navigatorReply = false } = {}) {
+  try {
+    // Returning to Live can restart a reply after another tab has begun a game.
+    if (navigatorReply && localStorage.getItem(saveKey) !== baseSave) return;
+    const raw = JSON.stringify({ record, cursor, pending, overlay });
+    localStorage.setItem(saveKey, raw);
+    baseSave = raw;
+    saveView();
   } catch {
     notice = "Local storage is unavailable. Use Record file to save a copy.";
   }
@@ -118,7 +140,7 @@ function commit(m) {
   pending = null;
   hint = false;
   notice = "";
-  save();
+  save({ navigatorReply: record.mode === "solo" && s.turn === 1 });
   render();
 }
 function activate(i) {
@@ -152,7 +174,7 @@ function locate(n) {
   notice = "";
   hint = false;
   focus = states[cursor].pieces[states[cursor].turn];
-  save();
+  saveView();
   render();
 }
 function render() {
@@ -406,7 +428,7 @@ function renderDebrief() {
 }
 $("overlay").onclick = () => {
   overlay = !overlay;
-  save();
+  saveView();
   render();
 };
 $("cancel").onclick = () => {
