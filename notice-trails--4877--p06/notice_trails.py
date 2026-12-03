@@ -295,6 +295,35 @@ def publish(path, content):
         tmp.unlink()
 
 
+def trace(report, edge_id, files):
+    edge = next((row for row in report["links"] if row["id"] == edge_id), None)
+    if edge is None:
+        raise ValueError("unknown link ID in this bibliography: " + edge_id)
+    sources = {row["id"]:row for row in report["snapshots"]}
+    expected = {(sources[w["source"]]["name"], sources[w["source"]]["sha256"])
+                for w in edge["witnesses"]}
+    documents = {}
+    for path in files:
+        raw = path.read_bytes()
+        key = (path.name, digest(raw))
+        if key in expected:
+            documents[key] = read_json(raw, path)
+    witnesses = []
+    for witness in edge["witnesses"]:
+        src = sources[witness["source"]]
+        key = (src["name"], src["sha256"])
+        if key not in documents:
+            raise ValueError("snapshot changed since audit: " + src["name"])
+        value = documents[key]
+        for part in witness["pointer"].split("/")[1:]:
+            key_part = part.replace("~1", "/").replace("~0", "~")
+            value = value[int(key_part)] if isinstance(value, list) else value[key_part]
+        witnesses.append({"snapshot":src["name"], "sha256":src["sha256"],
+                          "pointer":witness["pointer"], "assertion":value})
+    return {"link":edge_id, "notice":edge["notice"], "affected_work":edge["affected_work"],
+            "review":edge["review"], "source_assertions":witnesses}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -303,13 +332,17 @@ def main(argv=None):
     audit.add_argument("-o", "--output", type=Path, help="create a new report file (default stdout)")
     verify = commands.add_parser("verify", help="rebuild a JSON dossier and compare all fields")
     verify.add_argument("dossier", type=Path)
-    for command in (audit, verify):
+    inspect = commands.add_parser("trace", help="extract the original JSON assertions behind one report link")
+    inspect.add_argument("link_id", help="ID from the same audit, for example L1")
+    for command in (audit, verify, inspect):
         command.add_argument("bibliography", type=Path, help="UTF-8, one DOI per line")
         command.add_argument("snapshot", type=Path, nargs="+", help="Crossref REST work or work-list JSON")
     args = parser.parse_args(argv)
     try:
         report = build(args.bibliography, args.snapshot)
-        if args.command == "verify":
+        if args.command == "trace":
+            print(json.dumps(trace(report, args.link_id, args.snapshot), ensure_ascii=False, indent=2))
+        elif args.command == "verify":
             saved = read_json(args.dossier.read_bytes(), args.dossier)
             if json.dumps(report, sort_keys=True) != json.dumps(saved, sort_keys=True):
                 print("Mismatch: dossier differs from a rebuild using the supplied inputs.", file=sys.stderr)
