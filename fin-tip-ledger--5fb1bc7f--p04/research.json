@@ -1,0 +1,33 @@
+{
+  "name": "Fin Tip Ledger",
+  "slug": "fin-tip-ledger",
+  "category": "F",
+  "selection": "primary",
+  "goal": "验证短翅片尖端换热边界近似对基底热流的误差以及细化网格能否掩盖模型误差。",
+  "user": "传热设计与建模课程研究人员",
+  "mechanism": "恒截面侧面对流翅片，Robin 尖端解析解与保守体积平衡独立实现，对比实际长度绝热解与 L+A/P 修正长度解。将边界模型误差与空间离散误差分别导出。",
+  "io": "长径、导热、侧面对流、尖端对流、网格 → 温度剖面、基底热流 W、能量平衡、近似误差",
+  "difficulties": "半单元边界热阻与侧面热损守恒；端部换热系数与侧面不同时修正长度存在系统偏差。",
+  "uncertainty": "只知道小横向 Bi 数时，修正长度预测何时超过 1% 热流误差。",
+  "hypothesis": "h_tip=h_side 且低横向 Bi 时修正长度比按真实长度绝热更接近解析 Robin 热流；当 h_tip=0 时修正可过估并输给原绝热。",
+  "baseline": "Robin 精确解为基准；有限体积解检验，两个明确近似作对照。",
+  "preregistered_plan": "mL={0.2,0.5,1,2,4}、Bi=h_side A/(kP)={0.001,0.01,0.05}、h_tip/h_side={0,0.25,1,4}；N=16,32,64,128。检查收支平衡、网格误差及参数扫描，给出最坏参数和超过1%区域；无普遍改进必须给反例。",
+  "conditions": "CPU Python 标准库三对角求解；仅稳态一维模型、定系数、无接触热阻或辐射。",
+  "observed_reference_date_utc": "2026-12-02",
+  "references": [
+    {
+      "url": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/6/1810/files/2024/04/AHTTv600.pdf",
+      "observation": "阅读 A Heat Transfer Textbook 6th 第四章尖部换热与无量纲群，校对 Robin 边界。"
+    },
+    {
+      "url": "https://courses.washington.edu/mengr503/Fins_Incropera.pdf",
+      "observation": "阅读教材修正长度以及矩形/圆针翅片取值，作为工程近似基线。"
+    },
+    {
+      "url": "https://experts.umn.edu/en/publications/analytically-determined-fin-tip-heat-transfer-coefficients/",
+      "observation": "阅读原研究摘要中尖端与侧面换热系数的差异及耦合，限定本题参数扫描只能代表给定系数的一维模型。"
+    }
+  ],
+  "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+  "value": "研究；候选阶段没有实验结果"
+}
