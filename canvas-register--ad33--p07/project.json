@@ -7,11 +7,19 @@
   "core_mechanism": "将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
   "owner": "/root/p07",
   "path": "canvas-register--ad33--p07",
-  "version": "V1",
-  "status": "已冻结，待复验",
+  "version": "V3",
+  "status": "独立复验通过",
   "run": "python3 -B register.py examples/manifest.json examples/registration.json --out result",
   "demo": "evidence/overlay.png",
-  "source_revision": "1d6957bb",
+  "source_revision": "0cff477569a3de7aca417e25f61d4071f9dcfade",
   "reproducibility": "ITERATIONS.md",
-  "research_brief": "brief.json"
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P07.md",
+  "reviewers": [
+    "formats_review"
+  ],
+  "evidence": "evidence/v3_reopened.json",
+  "open_validation": [],
+  "summary": "裁切、镜像和旋转后，把 ALTO 文字行写到正确的 IIIF Canvas。双页示例生成 4 个标注，逐页核对各 2310 个墨迹像素。"
 }

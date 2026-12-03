@@ -8,10 +8,20 @@
   "owner": "/root/p02",
   "path": "endpoint-ledger--ad33--p02",
   "version": "V3",
-  "status": "作者冻结，待独立复验",
+  "status": "独立复验通过",
   "run": "python3 -B ledger.py --family right-power --levels 11 --budget 8193",
   "demo": "evidence/phase-comparison.png",
-  "source_revision": "7559868f",
+  "source_revision": "7559868f412f06451fa11f67116b638ec995b4c4",
   "reproducibility": "ITERATIONS.md",
-  "research_brief": "brief.json"
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P02.md",
+  "reviewers": [
+    "theory",
+    "methods",
+    "reproduce"
+  ],
+  "evidence": "evidence/phase-comparison.png",
+  "open_validation": [],
+  "summary": "右端平方根与窄峰给出不同结论。用精确参考检出误停，给定峰心后，七个峰位可在 1026–2050 次调用内达标。"
 }

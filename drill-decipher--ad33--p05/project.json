@@ -7,11 +7,19 @@
   "core_mechanism": "枚举 Excellon 省零与小数位假设，以独立尺寸参照筛选，保留多解和不一致的解释",
   "owner": "/root/p05",
   "path": "drill-decipher--ad33--p05",
-  "version": "V1",
-  "status": "已冻结，待复验",
+  "version": "V3",
+  "status": "独立复验通过",
   "run": "python3 -B decipher.py examples/legacy.drl examples/measured.json --out result",
   "demo": "evidence/measured/preview.png",
-  "source_revision": "1d6957bb",
+  "source_revision": "a38aae5c89d2e7ab86dffeffb63358d01185058d",
   "reproducibility": "ITERATIONS.md",
-  "research_brief": "brief.json"
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P05.md",
+  "reviewers": [
+    "formats_review"
+  ],
+  "evidence": "evidence/v3/run.txt",
+  "open_validation": [],
+  "summary": "从仍有多解的钻带选择下一对值得量的孔，示例预测值为 2.236 和 0.224 mm。平移反例中所有孔距相同，工具会保留多解。"
 }
