@@ -143,11 +143,15 @@ class Device:
         return {"victim": victim, "moves": moves}
 
 
-def replay(trace, policy="greedy"):
+def validate_trace(trace, policy):
     if policy not in ("greedy", "first"):
         raise ValueError("policy must be greedy or first")
     if not isinstance(trace, dict) or set(trace) != {"geometry", "ops"} or not isinstance(trace["ops"], list):
         raise ValueError("trace requires geometry and an ops array")
+
+
+def replay(trace, policy="greedy"):
+    validate_trace(trace, policy)
     d = Device(trace["geometry"])
     initial = d.snapshot()
     events = []
@@ -158,3 +162,34 @@ def replay(trace, policy="greedy"):
             result = {"ok": False, "error": error.reason}
         events.append({"step": step, "op": op, **result, "state": d.snapshot()})
     return {"format": 1, "geometry": trace["geometry"], "policy": policy, "initial": initial, "events": events}
+
+def scan(trace, max_extra, policy="greedy"):
+    """Run every geometry independently. A passing row executed every operation."""
+    validate_trace(trace, policy)
+    base = Device(trace["geometry"])
+    if not integer(max_extra) or max_extra < 0:
+        raise ValueError("max-extra must be a nonnegative integer")
+    rows = []
+    minimum = None
+    for extra in range(max_extra + 1):
+        geometry = {**trace["geometry"], "zones": len(base.zones) + extra}
+        device = Device(geometry)
+        first = None
+        refused = 0
+        for step, op in enumerate(trace["ops"], 1):
+            try:
+                device.apply(op, policy)
+            except Refused as error:
+                refused += 1
+                if first is None:
+                    first = {"step": step, "op": op, "reason": error.reason,
+                             "before": device.counters()}
+                    if error.reason["code"] == "capacity":
+                        first["missing_slots"] = (error.reason["needed"] -
+                                                  error.reason["outside_available"])
+        if first is None and minimum is None:
+            minimum = extra
+        rows.append({"extra": extra, "zones": geometry["zones"], "accepted": len(trace["ops"]) - refused,
+                     "refused": refused, "first_failure": first, "counters": device.counters()})
+    return {"geometry": trace["geometry"], "policy": policy, "steps": len(trace["ops"]),
+            "max_extra": max_extra, "minimum_passing_extra": minimum, "rows": rows}

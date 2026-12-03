@@ -1,0 +1,89 @@
+{
+  "geometry": {
+    "zones": 2,
+    "capacity": 3,
+    "max_open": 1
+  },
+  "policy": "greedy",
+  "steps": 9,
+  "max_extra": 3,
+  "minimum_passing_extra": 1,
+  "rows": [
+    {
+      "extra": 0,
+      "zones": 2,
+      "accepted": 8,
+      "refused": 1,
+      "first_failure": {
+        "step": 8,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "capacity",
+          "needed": 2,
+          "outside_available": 0,
+          "victim": 0
+        },
+        "before": {
+          "host": 6,
+          "copied": 0,
+          "physical": 6,
+          "resets": 0,
+          "wa": 1.0
+        },
+        "missing_slots": 2
+      },
+      "counters": {
+        "host": 6,
+        "copied": 0,
+        "physical": 6,
+        "resets": 0,
+        "wa": 1.0
+      }
+    },
+    {
+      "extra": 1,
+      "zones": 3,
+      "accepted": 9,
+      "refused": 0,
+      "first_failure": null,
+      "counters": {
+        "host": 6,
+        "copied": 2,
+        "physical": 8,
+        "resets": 1,
+        "wa": 1.3333333333333333
+      }
+    },
+    {
+      "extra": 2,
+      "zones": 4,
+      "accepted": 9,
+      "refused": 0,
+      "first_failure": null,
+      "counters": {
+        "host": 6,
+        "copied": 2,
+        "physical": 8,
+        "resets": 1,
+        "wa": 1.3333333333333333
+      }
+    },
+    {
+      "extra": 3,
+      "zones": 5,
+      "accepted": 9,
+      "refused": 0,
+      "first_failure": null,
+      "counters": {
+        "host": 6,
+        "copied": 2,
+        "physical": 8,
+        "resets": 1,
+        "wa": 1.3333333333333333
+      }
+    }
+  ]
+}

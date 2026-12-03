@@ -9,7 +9,7 @@ h1{font:600 clamp(36px,6vw,72px)/1 Georgia,serif;letter-spacing:-.05em;margin:8p
 <div class="bar"><b id="step"></b><div class="controls"><button id="prev">Previous</button><button id="next" class="primary">Next step</button><button id="clean">Next clean</button></div></div>
 <input type="range" id="slider" aria-label="Operation number" min="0">
 <section class="event" aria-live="polite"><p id="cmd"></p><p id="result"></p></section>
-<div class="meter" id="meters"></div>
+<div class="meter" id="meters"></div><p class="legend">WA = physical writes ÷ host writes. Compare policies with <code>zone.py compare</code>.</p>
 <h2>Physical slots</h2><p class="legend">Each cell shows its offset and validity. WP marks the next append offset.</p>
 <div id="zones"></div><footer><b>Logical map</b><div id="addr"></div></footer></main>
 <script type="application/json" id="data">__TIMELINE_DATA__</script>
@@ -19,15 +19,15 @@ const find=id=>document.getElementById(id), total=report.events.length;let index
 find('config').textContent=g.zones+' zones × '+g.capacity+' slots · '+g.max_open+' open · '+report.policy;
 find('slider').max=total;
 function node(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
-function cleanAfter(i){return report.events.findIndex((e,k)=>k>=i&&e.op?.op==='clean')+1}
+function cleanAfter(i){return report.events.findIndex((e,k)=>k>=i&&e.kind==='clean')+1}
 function show(i){
 index=i;const e=report.events[i-1],s=e?.state??report.initial,c=s.counters;
 find('slider').value=i;find('step').textContent='Operation '+i+' / '+total;
 find('prev').disabled=!i;find('next').disabled=i===total;find('clean').disabled=!cleanAfter(i);
-find('cmd').textContent=e?JSON.stringify(e.op):'Initial state';
+find('cmd').textContent=e?e.command:'Initial state';
 document.querySelector('.event').classList.toggle('fail',!!e&&!e.ok);
-let msg='All zones empty.';if(e&&!e.ok)msg='Refused · '+JSON.stringify(e.error);
-if(e?.ok){const r=e.result;if(r.moves)msg='Reset Z'+r.victim+' · '+r.moves.length+' copied'+r.moves.map(m=>'  '+m.key+' ['+m.from.join(':')+' → '+m.to.join(':')+']').join('');else msg=JSON.stringify(r)}
+let msg='All zones empty.';if(e&&!e.ok)msg='Refused · '+e.detail;
+if(e?.ok){const r=e.clean;if(r)msg='Reset Z'+r.victim+' · '+r.moves.length+' copied'+r.moves.map(m=>'  '+m.key+' ['+m.from.join(':')+' → '+m.to.join(':')+']').join('');else msg=e.detail}
 find('result').textContent=msg;const meter=find('meters');meter.replaceChildren();
 for(const [title,val] of [['Host writes',c.host],['Copied',c.copied],['Physical writes',c.physical],['WA',c.wa===null?'—':c.wa.toFixed(3)]]){
 const block=node('span','','metric');block.append(node('b',val),node('small',title));meter.append(block)}

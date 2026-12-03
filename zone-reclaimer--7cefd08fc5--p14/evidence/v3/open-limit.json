@@ -1,0 +1,203 @@
+{
+  "geometry": {
+    "zones": 2,
+    "capacity": 3,
+    "max_open": 1
+  },
+  "policy": "greedy",
+  "steps": 6,
+  "max_extra": 4,
+  "minimum_passing_extra": null,
+  "rows": [
+    {
+      "extra": 0,
+      "zones": 2,
+      "accepted": 4,
+      "refused": 2,
+      "first_failure": {
+        "step": 2,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "open_limit",
+          "needed": 1,
+          "reserved_in_plan": 0,
+          "outside_available": 3,
+          "max_open": 1,
+          "open_zones": [
+            0
+          ],
+          "victim": 0
+        },
+        "before": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      },
+      "counters": {
+        "host": 1,
+        "copied": 1,
+        "physical": 2,
+        "resets": 1,
+        "wa": 2.0
+      }
+    },
+    {
+      "extra": 1,
+      "zones": 3,
+      "accepted": 4,
+      "refused": 2,
+      "first_failure": {
+        "step": 2,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "open_limit",
+          "needed": 1,
+          "reserved_in_plan": 0,
+          "outside_available": 6,
+          "max_open": 1,
+          "open_zones": [
+            0
+          ],
+          "victim": 0
+        },
+        "before": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      },
+      "counters": {
+        "host": 1,
+        "copied": 1,
+        "physical": 2,
+        "resets": 1,
+        "wa": 2.0
+      }
+    },
+    {
+      "extra": 2,
+      "zones": 4,
+      "accepted": 4,
+      "refused": 2,
+      "first_failure": {
+        "step": 2,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "open_limit",
+          "needed": 1,
+          "reserved_in_plan": 0,
+          "outside_available": 9,
+          "max_open": 1,
+          "open_zones": [
+            0
+          ],
+          "victim": 0
+        },
+        "before": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      },
+      "counters": {
+        "host": 1,
+        "copied": 1,
+        "physical": 2,
+        "resets": 1,
+        "wa": 2.0
+      }
+    },
+    {
+      "extra": 3,
+      "zones": 5,
+      "accepted": 4,
+      "refused": 2,
+      "first_failure": {
+        "step": 2,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "open_limit",
+          "needed": 1,
+          "reserved_in_plan": 0,
+          "outside_available": 12,
+          "max_open": 1,
+          "open_zones": [
+            0
+          ],
+          "victim": 0
+        },
+        "before": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      },
+      "counters": {
+        "host": 1,
+        "copied": 1,
+        "physical": 2,
+        "resets": 1,
+        "wa": 2.0
+      }
+    },
+    {
+      "extra": 4,
+      "zones": 6,
+      "accepted": 4,
+      "refused": 2,
+      "first_failure": {
+        "step": 2,
+        "op": {
+          "op": "clean",
+          "zone": 0
+        },
+        "reason": {
+          "code": "open_limit",
+          "needed": 1,
+          "reserved_in_plan": 0,
+          "outside_available": 15,
+          "max_open": 1,
+          "open_zones": [
+            0
+          ],
+          "victim": 0
+        },
+        "before": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      },
+      "counters": {
+        "host": 1,
+        "copied": 1,
+        "physical": 2,
+        "resets": 1,
+        "wa": 2.0
+      }
+    }
+  ]
+}

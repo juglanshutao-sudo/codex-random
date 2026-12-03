@@ -10,6 +10,8 @@
 python3 -m http.server 8111 --bind 127.0.0.1
 ```
 
+**V3 教学演示**。选 **Trace → Copper → Hand movements**，在第一针向前两次。Twist 同时显示 Indigo 压 Copper 和 Sage 压 Flax。继续一次，Copper 将压过 Sage。箭头可双向跨针，**Restart stitch** 返回本针起手。**Download lesson** 下载当前改版和所选线的离线 HTML 讲义，可直接打印。示例共 9 针、24 个手势和 33 个可停留的回放位置。[三页 PDF 讲义](evidence/v3/copper-lesson.pdf) · [独立 HTML](examples/copper-lesson.html) · [手势视图](evidence/v3/desktop.png) · [窄屏](evidence/v3/narrow.png)
+
 样例载入 4 对梭子、8 根命名线和 9 针。选 **Trace → Copper**，按右箭头到第 2 针。半针结束，它从 S2.L 与 Ochre 同行；把 Stitch 改为 Cloth，按 **Apply to site**，它会从 S2.R 与 Flax 同行。点图上的编号或下方 Work order 可跳针。
 
 **Save pattern** 下载可编辑 JSON。新开页面，按 **Open** 选择原文件即可恢复。保存的是针样本身，选线和当前阅读位置在打开时重置。展开 Pattern editor 可增删挂线对、调整路线和重新排列工作顺序。错误标出第一处无效步骤，保留前一份可用图。
@@ -25,9 +27,11 @@ node compile.mjs examples/sampler.json /tmp/strip.svg > /tmp/strip-instructions.
 node v0/probe.js
 node tests/verify.mjs
 python3 tests/browser.py --out /tmp/pillow-pricking-shots
+python3 tests/crossings.py
+python3 tests/lesson.py --out /tmp/pillow-pricking-lesson
 ```
 
-最后一项需要 Python 的 Playwright 和系统 Chromium，测试自启本机临时端口。[桌面第 2 针](evidence/desktop.png) · [小屏重新打开的改版](evidence/narrow.png) · [阶段与实测](STAGES.md) · [设计取舍](DESIGN.md)
+后三项需要 Python 的 Playwright 和系统 Chromium，测试自启本机临时端口。交点测试通过浏览器栅格化已绘出的 SVG，检查实线究竟位于上方还是下方。[桌面第 2 针](evidence/desktop.png) · [小屏重新打开的改版](evidence/narrow.png) · [阶段与实测](STAGES.md) · [设计取舍](DESIGN.md)
 
 ## 针样规则与限制
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zone reclaimer • physical replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#142e35;font:16px system-ui,sans-serif}main{max-width:1120px;padding:36px clamp(14px,4vw,54px);margin:auto}header,.bar,.zhead,.meter{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font:600 clamp(36px,6vw,72px)/1 Georgia,serif;letter-spacing:-.05em;margin:8px 0 16px}h2{font:600 24px Georgia,serif;margin:18px 0 12px}.info,p{margin:4px 0}.dim{color:#465d61}.config{font:600 13px monospace;color:#285863}.bar{margin:22px 0 0;border-top:2px solid;padding:12px 0}.controls{display:flex;gap:6px;flex-wrap:wrap}button{padding:8px 14px;border:1px solid #49676b;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}button.primary{background:#163e49;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ac5109;outline-offset:2px}input{width:100%;accent-color:#1b6472}#cmd,#result{overflow-wrap:anywhere}.event{background:#fffef9;border:1px solid #a9b6b4;border-left:5px solid #296c75;padding:12px 16px;margin:12px 0}.event.fail{border-left-color:#a04723}#cmd{font:600 18px monospace;margin:0 0 5px}.meter{margin:13px 0;justify-content:flex-start;gap:12px 25px}.metric{display:flex;align-items:baseline;gap:5px}.metric b{font:600 21px monospace}.metric small{color:#40595c}.rack{border-top:1px solid #839897;padding:9px 0}.zhead{margin:0 0 6px;font:600 13px monospace}.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(78px,100%),1fr));gap:4px}.cell{min-width:0;padding:7px 9px;border:1px solid #b8c4bf;border-radius:3px;display:grid;gap:3px;overflow-wrap:anywhere}.cell small{font:11px monospace}.cell b{font:600 16px monospace}.live{background:#205864;color:#fff}.stale{background:#f7e4ce;color:#753a1d;border-color:#d3a47d}.free{color:#526966;background:#e7ebe3;border-style:dashed}#addr{font:13px/1.8 monospace;overflow-wrap:anywhere}.legend{margin:16px 0 6px;line-height:1.6;font-size:13px;color:#42595a}footer{margin:12px 0 0;border-top:1px solid #839897;padding-top:8px}@media(max-width:540px){main{padding:16px 14px}.bar{margin-top:12px}.meter{gap:7px 10px}.cells{grid-template-columns:repeat(auto-fit,minmax(min(63px,100%),1fr))}.cell{padding:5px}.legend{margin:8px 0}.rack{padding:7px 0}h2{font-size:21px}}
+</style>
+<main><header><div><h1>Zone reclaimer</h1><p class="dim">Physical append and reset replay</p></div><div id="config" class="config"></div></header>
+<div class="bar"><b id="step"></b><div class="controls"><button id="prev">Previous</button><button id="next" class="primary">Next step</button><button id="clean">Next clean</button></div></div>
+<input type="range" id="slider" aria-label="Operation number" min="0">
+<section class="event" aria-live="polite"><p id="cmd"></p><p id="result"></p></section>
+<div class="meter" id="meters"></div><p class="legend">WA = physical writes ÷ host writes. Compare policies with <code>zone.py compare</code>.</p>
+<h2>Physical slots</h2><p class="legend">Each cell shows its offset and validity. WP marks the next append offset.</p>
+<div id="zones"></div><footer><b>Logical map</b><div id="addr"></div></footer></main>
+<script type="application/json" id="data">__TIMELINE_DATA__</script>
+<script>
+const report=JSON.parse(document.getElementById('data').textContent), g=report.geometry;
+const find=id=>document.getElementById(id), total=report.events.length;let index=0;
+find('config').textContent=g.zones+' zones × '+g.capacity+' slots · '+g.max_open+' open · '+report.policy;
+find('slider').max=total;
+function node(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function cleanAfter(i){return report.events.findIndex((e,k)=>k>=i&&e.kind==='clean')+1}
+function show(i){
+index=i;const e=report.events[i-1],s=e?.state??report.initial,c=s.counters;
+find('slider').value=i;find('step').textContent='Operation '+i+' / '+total;
+find('prev').disabled=!i;find('next').disabled=i===total;find('clean').disabled=!cleanAfter(i);
+find('cmd').textContent=e?e.command:'Initial state';
+document.querySelector('.event').classList.toggle('fail',!!e&&!e.ok);
+let msg='All zones empty.';if(e&&!e.ok)msg='Refused · '+e.detail;
+if(e?.ok){const r=e.clean;if(r)msg='Reset Z'+r.victim+' · '+r.moves.length+' copied'+r.moves.map(m=>'  '+m.key+' ['+m.from.join(':')+' → '+m.to.join(':')+']').join('');else msg=e.detail}
+find('result').textContent=msg;const meter=find('meters');meter.replaceChildren();
+for(const [title,val] of [['Host writes',c.host],['Copied',c.copied],['Physical writes',c.physical],['WA',c.wa===null?'—':c.wa.toFixed(3)]]){
+const block=node('span','','metric');block.append(node('b',val),node('small',title));meter.append(block)}
+const zones=find('zones');zones.replaceChildren();
+for(const z of s.zones){const row=node('section','','rack'), head=node('div','','zhead'),cells=node('div','','cells');
+head.append(node('span','ZONE '+String(z.zone).padStart(2,'0')+' / '+z.state.toUpperCase()),node('span','WP '+z.wp+' / '+g.capacity));
+z.slots.forEach((slot,k)=>{const tag=slot?.status??'free',cell=node('div','','cell '+tag);cell.append(node('small',String(k).padStart(2,'0')+' · '+tag),node('b',slot?.key??'—'));cells.append(cell)});
+row.append(head,cells);zones.append(row)}
+find('addr').textContent=Object.entries(s.mapping).map(([k,a])=>k+' → '+a.join(':')).join('    /    ')||'Empty'
+}
+find('slider').oninput=e=>show(Number(e.target.value));find('next').onclick=()=>show(index+1);find('prev').onclick=()=>show(index-1);find('clean').onclick=()=>show(cleanAfter(index));show(0)
+</script></html>
