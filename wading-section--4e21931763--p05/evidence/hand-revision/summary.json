@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "measurement": {
+    "site": "Mill channel / hand check",
+    "measurement": "H-01",
+    "date": "2026-12-02",
+    "units": "si",
+    "start_bank": "right",
+    "velocity_positive": "downstream"
+  },
+  "units": {
+    "length": "m",
+    "area": "m²",
+    "velocity": "m/s",
+    "flow": "m³/s"
+  },
+  "inputs": {
+    "section_sha256": "09822f207276941ebea9c0a4c41ef38ee455c1e6c87f4b4ae3a7fddb03f86836",
+    "observations_sha256": "a09580f692ff32aaf66701d6cf6353ea533237b4fdaaa8712c28a2fd3b42f6e2"
+  },
+  "summary": {
+    "net_flow": 5.95,
+    "gross_flow": 6.55,
+    "area": 9.0,
+    "width": 8.0,
+    "mean_velocity": 0.6611111111111111,
+    "mean_depth": 1.125,
+    "stations": 4,
+    "flagged_stations": 3,
+    "notices": []
+  },
+  "share_basis": "100 * abs(station flow) / sum(abs(station flow)); undefined for still water",
+  "revision": {
+    "baseline_measurement": {
+      "site": "Mill channel / hand check",
+      "measurement": "H-01",
+      "date": "2026-12-02",
+      "units": "si",
+      "start_bank": "right",
+      "velocity_positive": "downstream"
+    },
+    "baseline_inputs": {
+      "section_sha256": "09822f207276941ebea9c0a4c41ef38ee455c1e6c87f4b4ae3a7fddb03f86836",
+      "observations_sha256": "54e9c624b0f4a7413b5321deabdc6ccea3328d81c193c08ee3295d4c7318028b"
+    },
+    "flow_unit": "m³/s",
+    "before": 7.05,
+    "after": 5.95,
+    "net_delta": -1.0999999999999996,
+    "station_delta_sum": -1.1,
+    "effects": {
+      "width_effect": -1.1,
+      "depth_effect": 0.0,
+      "velocity_effect": 0.0,
+      "membership_effect": 0.0
+    },
+    "closure": 4.440892098500626e-16,
+    "counts": {
+      "input": 1,
+      "redistributed": 2,
+      "added": 0,
+      "removed": 0,
+      "unchanged": 1
+    }
+  }
+}

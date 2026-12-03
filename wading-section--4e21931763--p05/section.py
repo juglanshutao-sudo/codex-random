@@ -5,12 +5,12 @@ import hashlib
 import io
 import json
 import math
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from plot_section import draw
+from revision import compare, correction_note
 
 FIELDS = ("station", "position", "depth", "method", "v02", "v06", "v08", "vmean", "note")
 METHODS = {"dry": (), "wall": ("vmean",), "0.6": ("v06",), "0.2/0.8": ("v02", "v08")}
@@ -91,6 +91,8 @@ def read_metadata(raw):
                          ("velocity_positive", ("downstream",))):
         if m.get(key) not in tuple(allowed):
             raise ValueError(f"section JSON field {key} must be one of {', '.join(allowed)}")
+    if "revision_label" in m and not isinstance(m["revision_label"], str):
+        raise ValueError("optional section field revision_label must contain text")
     return m
 
 
@@ -141,18 +143,40 @@ def reduce_section(rows, meta, units):
     return sections, summary
 
 
-def run(meta_path, data_path, out, wanted):
-    meta_raw, obs_raw = meta_path.read_bytes(), data_path.read_bytes()
-    meta = read_metadata(meta_raw)
-    rows = read_stations(obs_raw)
+def read_measurement(meta_path, data_path):
+    raw_meta, raw_csv = meta_path.read_bytes(), data_path.read_bytes()
+    sources = {"section_sha256": hashlib.sha256(raw_meta).hexdigest(),
+               "observations_sha256": hashlib.sha256(raw_csv).hexdigest()}
+    return read_metadata(raw_meta), read_stations(raw_csv), sources
+
+
+def write_table(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key:format(value,".12g") if isinstance(value,float) else value
+                             for key,value in row.items()})
+
+
+def run(meta_path, data_path, out, wanted, baseline=None):
+    meta, rows, sources = read_measurement(meta_path, data_path)
     units = wanted or meta["units"]
     sections, summary = reduce_section(rows, meta, units)
     label = LENGTH[units]
     units_map = dict(length=label, area=label+"²", velocity=label+"/s", flow=label+"³/s")
-    sources = {"section_sha256": hashlib.sha256(meta_raw).hexdigest(),
-               "observations_sha256": hashlib.sha256(obs_raw).hexdigest()}
     audit = dict(schema=1, measurement=meta, units=units_map, inputs=sources, summary=summary,
                  share_basis="100 * abs(station flow) / sum(abs(station flow)); undefined for still water")
+    changes = None
+    if baseline:
+        old_meta, old_rows, old_sources = read_measurement(*baseline)
+        for key in ("site","measurement","date"):
+            if old_meta[key] != meta[key]:
+                raise ValueError(f"cannot pair different {key}: {old_meta[key]!r} and {meta[key]!r}")
+        previous, old_summary = reduce_section(old_rows, old_meta, units)
+        changes, details = compare(previous, sections, old_summary, summary)
+        audit["revision"] = dict(baseline_measurement=old_meta, baseline_inputs=old_sources,
+                                 flow_unit=units_map["flow"], **details)
     if out.exists():
         raise ValueError(f"output path already exists: {out}. Choose a new directory for this revision")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -160,11 +184,10 @@ def run(meta_path, data_path, out, wanted):
         bundle = Path(temp) / "bundle"
         bundle.mkdir()
         (bundle / "summary.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False, allow_nan=False)+"\n")
-        with (bundle / "stations.csv").open("w", newline="", encoding="utf-8") as stream:
-            writer = csv.DictWriter(stream, fieldnames=sections[0], lineterminator="\n")
-            writer.writeheader()
-            for row in sections:
-                writer.writerow({k: format(v, ".12g") if isinstance(v, float) else v for k,v in row.items()})
+        write_table(bundle / "stations.csv", sections)
+        if changes is not None:
+            write_table(bundle / "changes.csv", changes)
+            (bundle / "revision.txt").write_text(correction_note(meta, audit["revision"], changes), encoding="utf-8")
         (bundle / "section.svg").write_text(draw(meta, sections, summary, units_map), encoding="utf-8")
         bundle.rename(out)
     print(f"{meta['site']} | {summary['stations']} stations | {summary['width']:.6g} {label} wide")
@@ -172,6 +195,10 @@ def run(meta_path, data_path, out, wanted):
           f"{summary['flagged_stations']} stations flagged")
     for msg in summary["notices"]:
         print(msg)
+    if changes is not None:
+        rev = audit["revision"]
+        print(f"Revision {rev['before']:.9g} → {rev['after']:.9g} {label}³/s "
+              f"({rev['net_delta']:+.9g}); see changes.csv")
     print(out)
 
 
@@ -181,9 +208,11 @@ def main():
     cli.add_argument("observations", type=Path)
     cli.add_argument("--out", required=True, type=Path, help="new output directory")
     cli.add_argument("--units", choices=list(LENGTH), help="output system (defaults to input)")
+    cli.add_argument("--baseline", nargs=2, type=Path, metavar=("BASE_METADATA","BASE_CSV"),
+                     help="compare against an earlier version of the same measurement")
     args = cli.parse_args()
     try:
-        run(args.metadata, args.observations, args.out, args.units)
+        run(args.metadata, args.observations, args.out, args.units, args.baseline)
     except (OSError, ValueError, OverflowError, csv.Error) as err:
         cli.exit(2, f"section: {err}\n")
 

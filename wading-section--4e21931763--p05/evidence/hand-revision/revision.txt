@@ -1,0 +1,19 @@
+Mill channel / hand check  |  H-01  |  2026-12-02
+Current minus baseline (m³/s)
+7.05 -> 5.95  (-1.1)
+
+Verticals with edits or changed boundaries (m³/s):
+"B"  redistributed  6 -> 5  delta -1
+  CSV line 4 -> 4 | neighbor change ["A"]
+  width_effect -1
+"A"  input  1.25 -> 1.25  delta 0
+  CSV line 3 -> 3 | edited ["position"]
+"W"  redistributed  -0.2 -> -0.3  delta -0.1
+  CSV line 2 -> 2 | neighbor change ["A"]
+  width_effect -0.1
+
+Unchanged station pairs: 1
+Sum of station changes: -1.1 m³/s
+Net difference minus sum of effects: +4.4408920985e-16 m³/s
+Full before/after readings and source lines: changes.csv
+Units and both input-file hashes: summary.json

@@ -16,7 +16,22 @@ python -B -m unittest -v
 python evidence/probe.py
 ```
 
-Deer Creek 的 30 个站位给出净流量 **59.761145 ft³/s**，断面面积 **51.550 ft²**、水面宽 **63 ft**。运行后打开 `section.svg` 查看图版，`stations.csv` 核对每站的分区及原始行号，`summary.json` 查阅完整总量、单位与两份源文件的 SHA-256。已有输出目录受保护。复核时复制并更正输入，保存至新目录即可并排比较两版。[已生成图版](evidence/deer-creek/section.svg) · [逐站表](evidence/deer-creek/stations.csv) · [汇总](evidence/deer-creek/summary.json)
+Deer Creek 的 30 个站位给出净流量 **59.761145 ft³/s**，断面面积 **51.550 ft²**、水面宽 **63 ft**。运行后打开 `section.svg` 查看图版，`stations.csv` 核对每站的分区及原始行号，`summary.json` 查阅完整总量、单位与两份源文件的 SHA-256。已有输出目录受保护。图版上的 KEY 引线与同页站表对应。可直接查到每站位置、水深和带正负号的流量。[已生成图版](evidence/deer-creek/section.svg) · [逐站表](evidence/deer-creek/stations.csv) · [汇总](evidence/deer-creek/summary.json)
+
+## 复核一次更正
+
+把两版原始手记交给同一个命令。位置参数是本次要签审的版本，`--baseline` 后面给更正前的元数据与 CSV。输出沿用本次单位，或用 `--units` 显式指定。同一测量用相同的 site、measurement、date、测绳基准和站号，站号在两版中作为稳定标识。可以反向录入，需同步更改 start_bank。可选元数据字段 revision_label 用以注明版本或练习数据来源。
+
+```sh
+python -B section.py examples/hand/section.json examples/hand/corrected.csv --baseline examples/hand/section.json examples/hand/observations.csv --out hand-revision
+python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --baseline examples/deer-creek/drill.json examples/deer-creek/transcription-drill.csv --out deer-revision
+```
+
+手算样本中 A 的位置由 6 改为 5 m，A 的边界同时移动，分区宽仍为 2.5 m。邻站 B 的面积从 6 变为 5 m²，减少 1 m³/s；右岸直壁 W 的代表宽从 1 增为 1.5 m，反流多出 0.1 m³/s。净流量从 **7.05 变为 5.95 m³/s**。打开 `revision.txt` 即可看到这三站和原始行号。完整的 `changes.csv` 包含每站前后位置、边界、水深、读数、均速、面积、流量以及受影响的邻站。JSON 记录两版输入摘要、净差和分项加总余差。[更正交接单](evidence/hand-revision/revision.txt) · [逐站差异](evidence/hand-revision/changes.csv) · [更正后图版](evidence/hand-revision/section.svg)
+
+Deer Creek 演练使用图 2B 的原始转录作为修正版。为检验能否定位抵消的差异，练习基线故意改动两项：站 12 的速度和站 13 的位置。复原刊载观测后只有三站涉及改动，站 12 的流量减少 0.24726，站 14 增加 0.2409，净差仅 −0.00636 ft³/s。练习基线的来源标签也保存在交接单中。[演练交接单](evidence/transcription-drill.txt)
+
+每站分为原始字段编辑（input）、邻站改变引起的重新分区（redistributed）、新增、删除或无变化。对保留的垂线，程序按宽、水深、均速依次替换，列出三个能加回总差的量。若两项同时修改，交互项归到后替换的因子；这一拆分约定只解释两版算法结果。新增站贡献整个新流量，删除站扣除原流量。共用编号的左右岸物理次序必须一致；更名会表现为删除旧编号与新增新编号。双版本换算后比较数值采用 `1e-15` 相对容差以识别等值输入，算术差继续原样保留。没有变化的场次也能生成完整对账副本。
 
 ## 录入
 
