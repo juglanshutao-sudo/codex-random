@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P03",
+  "slot": "P03",
+  "name": "前缀之外的载波",
+  "category": "F",
+  "owner": "20261202-1a2cc08d37/root/p03",
+  "claim_event_id": "d668f581-78ed-43a8-9374-6da7a42c1a15",
+  "claim_sequence": 1851,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "数字通信学习者判断多径中接收窗口在何种偏移下保留正交。",
+  "main_user_action": "改前缀长度、FFT 窗起点与载波频偏，在连续符号流中测等化后 EVM。",
+  "core_mechanism": "确定性 QPSK 多符号串的 IFFT/CP、跨符号线性卷积、时窗 DFT 与单抽头均衡，对比无 ISI 的循环卷积理想。",
+  "inputs_outputs": "多径抽头、前缀、偏移、频偏 → 分载波误差、相位校正前后 EVM 及理论许可窗口。",
+  "distinct_from_related_projects": [
+    "lost-bit--d389ba24--p16 用 VT 纠单个删码，本题测连续波形的跨符号串扰。"
+  ],
+  "project_path": "prefix-window--1a2cc0--p03",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

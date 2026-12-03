@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P13",
+  "slot": "P13",
+  "name": "方程分块 · Equation Blocks",
+  "category": "G",
+  "owner": "20261202-1a2cc08d37/root/p13",
+  "claim_event_id": "cbf6d2ea-0641-4201-ae8f-63fabe2ec329",
+  "claim_sequence": 1861,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "建模者给定未知量与方程的依赖关系，寻找过定、欠定子系统，并找出可依次处理的方块。",
+  "main_user_action": "输入行列名和非零位置，按置换查看三个区域、良定区中的强连通方块和块间依赖。",
+  "core_mechanism": "Dulmage–Mendelsohn 粗细分解。最大二分匹配定向交替图，从两侧未匹配顶点分别求可达区，收缩良定区匹配边并求 SCC、拓扑块序。",
+  "inputs_outputs": "带行名列名的矩形布尔矩阵 → 匹配、行列置换、过定/欠定/良定区、良定区块三角矩阵与可复核见证。",
+  "distinct_from_related_projects": [
+    "68f0cdf3/P03 用结构秩比较具体填值的秩，8c7d55fa/P15 做带权最优指派。本作品的主要输出是矩形系统的可解区域和良定区中与匹配选择无关的规范方块。"
+  ],
+  "project_path": "equation-blocks--1a2cc0--p13",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

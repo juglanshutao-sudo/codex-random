@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P10",
+  "slot": "P10",
+  "name": "灯下少一色 · Borrowed Shadows",
+  "category": "A",
+  "owner": "20261202-1a2cc08d37/root/p10",
+  "claim_event_id": "e246d383-c77e-4414-8563-bba936d42e04",
+  "claim_sequence": 1858,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "以三章剪影剧讲述夜班售票亭从开门到收灯，让观众亲手调灯改变叙事重音",
+  "main_user_action": "选剧章，平移三盏分色灯，拖动前后两层原创剪影，留下一张与场景绑定的彩影剧照",
+  "core_mechanism": "各光源独立按灯位、物距和幕距中心投影。幕面每像素累加可见灯的线性 RGB 辐照，遮去红灯处出现青影，多层遮挡求并集。",
+  "inputs_outputs": "剧章、灯位和剪影层 → 舞台彩影、三路可见性诊断、留存画幅",
+  "distinct_from_related_projects": [
+    "Shadow Foundry 由三张轮廓重建体积。本作从原创布景向平幕正向投影，颜色与影距共同改变情绪。",
+    "同期 roomful-of-grit 以沙粒搬移留下透光余痕，dusk-pins 由针高图投邻域阴影；本品以三个独立的点光源、景片和固定舞台为观众提供可控彩影叙事。"
+  ],
+  "project_path": "borrowed-shadows--1a2cc0--p10",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

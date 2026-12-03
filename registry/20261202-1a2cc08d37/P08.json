@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P08",
+  "slot": "P08",
+  "name": "测站无冻期年历",
+  "category": "C",
+  "owner": "20261202-1a2cc08d37/root/p08",
+  "claim_event_id": "c5c21295-b6fe-4bcf-81e3-89a974c3ed20",
+  "claim_sequence": 1856,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "种植者、推广员用本地测站多年逐日最低气温，复盘不同阈值下的末次春冻、首次秋冻与连续无冻天数。",
+  "main_user_action": "导入实测站 GHCN 日最低温，指定冻结阈值和试种起止月日，导出年历并计算历史上整个试种窗口无冻结的年份比例。",
+  "core_mechanism": "按北半球春/秋窗口追踪阈值交叉日，通过缺日与质量标记界定可判和未知区间；对每个试种日期范围做全窗口包含判定及三态经验计数。",
+  "inputs_outputs": "GHCN-D .dly 或标准化 CSV、可配置阈值和栽植区间 → 各年初终冻结日、无冻季长、窗口命中/未命中/未知及统计 CSV。",
+  "distinct_from_related_projects": [
+    "degree-slice 对温度曲线积分算积温，本项围绕离散冻日和逐年栽植区间的完整覆盖。全登记已查无冻期、终霜、first/last freeze 均无相同项目。"
+  ],
+  "project_path": "freeze-window--1a2cc0--p08",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

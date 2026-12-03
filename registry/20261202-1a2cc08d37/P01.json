@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P01",
+  "slot": "P01",
+  "name": "岸槛上的静水",
+  "category": "F",
+  "owner": "20261202-1a2cc08d37/root/p01",
+  "claim_event_id": "f22c8ff3-e8dc-4045-9b9c-955aa65473dd",
+  "claim_sequence": 1849,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "水动力学学习者量化非平底网格上的伪波与真波。",
+  "main_user_action": "更改底形、水深和扰动幅值，重放两种通量更新的岸线和误差。",
+  "core_mechanism": "一维 Saint-Venant 有限体积、Rusanov 通量、界面静水重构与两侧压力补偿，对照中心底坡源项。",
+  "inputs_outputs": "河床剖面、自由液面、时间、网格 → 水深/流量轨迹、湿区守恒、伪流强度及可检出的扰动幅值。",
+  "distinct_from_related_projects": [
+    "flux-depth--d389ba24--p02 为热流反演；volume-ledger--7e91ac--p02 为静态网格间投影；stillwater-moorings 为离散泊船游戏。"
+  ],
+  "project_path": "sill-balance--1a2cc0--p01",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

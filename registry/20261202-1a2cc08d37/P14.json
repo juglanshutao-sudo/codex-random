@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P14",
+  "slot": "P14",
+  "name": "宏的出生地 · Scope Spindle",
+  "category": "G",
+  "owner": "20261202-1a2cc08d37/root/p14",
+  "claim_event_id": "3e90d9e1-8a59-46a4-ae13-a5b631629b07",
+  "claim_sequence": 1862,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "语言开发者检查扩展引入的临时变量、自由名字和使用点表达式如何绑定。",
+  "main_user_action": "提交带一阶词法宏、let 和引用的 S 表达式，求值并逐个查看展开标识符的绑定来历。",
+  "core_mechanism": "限制为固定元数、无省略号的一阶模板宏。模板引入的绑定每次分配新身份，模板自由名携带定义环境，参数替换保留使用点上下文；展开后基于身份求值。",
+  "inputs_outputs": "程序源文 → 带词法身份和来源的核心树、正常结果或定位诊断、对照用朴素替换结果。",
+  "distinct_from_related_projects": [
+    "60acf055/P13 Binder Trace 处理 λ 演算代换，任务输入没有用户宏的定义点与调用点。此处直接解释嵌套调用和宏模板内的词法定义环境。"
+  ],
+  "project_path": "scope-spindle--1a2cc0--p14",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

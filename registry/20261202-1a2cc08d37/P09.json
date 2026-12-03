@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P09",
+  "slot": "P09",
+  "name": "合队之线 · Gather Lines",
+  "category": "B",
+  "owner": "20261202-1a2cc08d37/root/p09",
+  "claim_event_id": "c4e5326a-193d-46b7-b408-c7aa7aa15485",
+  "claim_sequence": 1857,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "让双人棋玩家体验 Lines of Action 中一着改变全线步幅与连通性的策略",
+  "main_user_action": "选择行外围棋子，读出整条直线的棋子总数，按该距离跃过己子或吃掉敌子，以八邻连通全军取胜。可从定式、原创残局或常规开局挑战电脑与同机朋友。",
+  "core_mechanism": "八向走直线，移动距离等于移动前该整线双方棋子数；能越己子、不能越敌子、落点可吃敌。每步重新计算两军八邻连通块，采用同时成团时行棋方胜的规则。",
+  "inputs_outputs": "八路棋盘与走法 → 计线/封路说明、连通分区图、赛果与可重放棋谱",
+  "distinct_from_related_projects": [
+    "Relay Hex 通过放置新子完成跨边连接，山坡围虎用局部跳吃；此项目以全线的动态子数决定既有棋子的步幅，获胜取决于整军归为一团。当前目录与更新后 registry 检索 Lines of Action、行动棋、合群棋、数子走、全线棋子均无同机制。"
+  ],
+  "project_path": "gather-lines--1a2cc0--p09",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

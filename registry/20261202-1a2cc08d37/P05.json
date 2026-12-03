@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P05",
+  "slot": "P05",
+  "name": "河流基流分割台",
+  "category": "C",
+  "owner": "20261202-1a2cc08d37/root/p05",
+  "claim_event_id": "c9cb5f1c-d60e-4ad8-9e49-8dd503716a61",
+  "claim_sequence": 1853,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "水文分析员将测站逐日实测流量拆成估计基流与快流，逐日检查转折点和可估范围。",
+  "main_user_action": "导入 USGS 测站日均流量，选定连续分析时段与分块参数，导出基流、快流、转折证据和水文过程图。",
+  "core_mechanism": "按连续观测段划定不重叠 N 日块，取块内最低日，与左右邻块作因子判据，按转折日间隔插值并用实测流量封顶；仅对可估支撑区间积分得 BFI。",
+  "inputs_outputs": "USGS 日均流量 CSV → 日分割 CSV、逐块依据、基流/快流水文过程 SVG 与累计 BFI。",
+  "distinct_from_related_projects": [
+    "duration-yearbook 计算概率历时曲线、salt-pulse-discharge 用示踪物反推总流量；本项顺时间分解基流与快流，缺日切段并显式给出支撑区间。"
+  ],
+  "project_path": "baseflow-turns--1a2cc0--p05",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

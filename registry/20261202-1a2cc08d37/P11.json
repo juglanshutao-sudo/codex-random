@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P11",
+  "slot": "P11",
+  "name": "针尖断句 · Needle Phrases",
+  "category": "D",
+  "owner": "20261202-1a2cc08d37/root/p11",
+  "claim_event_id": "d509e4dd-7b9f-4059-9faa-391c90891ef6",
+  "claim_sequence": 1859,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "让节拍制作者在纸面或键盘上编排可精确重演的短句搓盘",
+  "main_user_action": "为原创采样安排前推、回拉、停盘并写推子开合，试听、导出 WAV 和逐拍读头图",
+  "core_mechanism": "将手势关键帧插值为带有方向和停顿的采样读头位置，按分数索引重采样，由独立推子包络切分声音。",
+  "inputs_outputs": "采样与手势/推子轨 → 声音短句、读头位置与幅度谱表",
+  "distinct_from_related_projects": [
+    "Pinch Recorder 测实体唱片沟槽间距，Wavecue 搜索循环边界，此处声音来自读头速度、方向和推子的实时组合。"
+  ],
+  "project_path": "needle-phrases--1a2cc0--p11",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

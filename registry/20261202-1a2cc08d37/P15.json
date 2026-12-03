@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P15",
+  "slot": "P15",
+  "name": "采样还原式 · Probe Polynomial",
+  "category": "G",
+  "owner": "20261202-1a2cc08d37/root/p15",
+  "claim_event_id": "7839f554-8346-4700-ae8e-92ab8b8c41bc",
+  "claim_sequence": 1863,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "代数系统开发者从有限域上的少量黑盒采样恢复给定稀疏度上界的单变量多项式，并检查恢复能否解释额外样本。",
+  "main_user_action": "指定素域、采样元、指数范围与非零项上限，导入几何级数采样和值，重建并检验保留采样。",
+  "core_mechanism": "Ben-Or–Tiwari 路线，从几何采样的矩序列求最短线性递推，定位允许指数范围中的特征根，用有限域 Vandermonde 方程求系数，重采样核对。",
+  "inputs_outputs": "p、g、次幂范围、t、训练与保留样本 → 递推多项式、根到指数的映射、非零系数、每个复查残差或歧义诊断。",
+  "distinct_from_related_projects": [
+    "训练与核查针对稀疏多项式的指数和系数恢复；既有多项式数值求值、纠错综合征和线性反馈寄存器不承担同一输入输出。"
+  ],
+  "project_path": "probe-polynomial--1a2cc0--p15",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

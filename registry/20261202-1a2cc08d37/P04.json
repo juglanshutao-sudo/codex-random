@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P04",
+  "slot": "P04",
+  "name": "曲线移动后的久期",
+  "category": "F",
+  "owner": "20261202-1a2cc08d37/root/p04",
+  "claim_event_id": "4fb87fe7-5fd4-43b6-830f-dc0507cfb602",
+  "claim_sequence": 1852,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "固定收益课程学习者测量久期匹配在曲线扭转下保留的现值误差。",
+  "main_user_action": "输入零息现金流期限和合成即期曲线，扫描平移、扭转与凸起，比较资金匹配、久期匹配、关键期限对冲。",
+  "core_mechanism": "贴现现金流解析梯度、分段线性关键期限基函数与线性敞口匹配，对大幅变动独立重新定价。",
+  "inputs_outputs": "资产现金流、负债现金流和曲线 → 配置、基点价值、全价盈余误差与冲击曲线。",
+  "distinct_from_related_projects": [
+    "目录及登记未找到久期、现金流折现、固定收益或关键期限相关项目。"
+  ],
+  "project_path": "curve-hedge--1a2cc0--p04",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

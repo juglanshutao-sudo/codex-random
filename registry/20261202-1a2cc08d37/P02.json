@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P02",
+  "slot": "P02",
+  "name": "浅拱的折返平衡线",
+  "category": "F",
+  "owner": "20261202-1a2cc08d37/root/p02",
+  "claim_event_id": "5b02ac4c-420a-4410-a5be-0dac11260f4e",
+  "claim_sequence": 1850,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "结构力学学习者找到荷载控制无法追踪的浅拱失稳段。",
+  "main_user_action": "调矢高跨比和步长，逐点追踪双杆桁架平衡曲线。",
+  "core_mechanism": "两根弹性铰接杆的几何非线性力平衡，比较定荷载 Newton 与位移参数化；用切线零点找极限点。",
+  "inputs_outputs": "几何和加载步序 → 载荷位移曲线、跳枝记录、收敛残差与极限点。",
+  "distinct_from_related_projects": [
+    "鞍点等高线为双线性标量格的等值线拼接，此题是退化刚度附近结构分支追踪。"
+  ],
+  "project_path": "arch-turn--1a2cc0--p02",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}

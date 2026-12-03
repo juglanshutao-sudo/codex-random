@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P12",
+  "slot": "P12",
+  "name": "四次开窗的信 · Quarterturn Letter",
+  "category": "D",
+  "owner": "20261202-1a2cc08d37/root/p12",
+  "claim_event_id": "bd71f339-14e3-4929-bbd9-2c6f6aa1b5a7",
+  "claim_sequence": 1860,
+  "transaction_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "attempt_id": "621ef739-6668-4172-9ab6-146d7f431722",
+  "based_on_coordination_commit": "3cdd60e14394a268bfe6498c038368954241ac73",
+  "purpose": "为文字游戏作者排一张能在四次转窗中读出四段不同话语的纸上书信",
+  "main_user_action": "为网格每个四元轨道选开孔，轮转纸窗试读，分别写入四封短消息并打印对位复核",
+  "core_mechanism": "利用偶数方阵在九十度旋转下分成长度四的轨道，每轨仅一孔；按每次转向的行优先孔序印字，检测重复与漏读格。",
+  "inputs_outputs": "四段文字、方向与孔位 → 混排字页、开孔模板、依次展开的校样",
+  "distinct_from_related_projects": [
+    "转盘密窗把键值排在圆形扇区，本项目在方阵上编译四个全覆盖、互不重叠的阅读顺序。",
+    "同期 turntype 编辑180度旋转双读字形，本品将四个文字序列通过一张可裁切转窗纸逐向读出。"
+  ],
+  "project_path": "quarterturn-letter--1a2cc0--p12",
+  "work_branch": "lab/batch/20261202-1a2cc08d37",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T09:55:28.346767+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Assigned project owner to run feasibility and build after remote readback."
+}
