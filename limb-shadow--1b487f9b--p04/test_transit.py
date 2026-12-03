@@ -3,6 +3,7 @@ import math
 import subprocess
 import sys
 import unittest
+from applicability import radius_interval, small_planet_k
 from reference import strip_reference
 from transit import central_depth, geometry, infer_uniform, measure, radial_quadrature, ring_depth, uniform_depth
 
@@ -76,6 +77,43 @@ class TransitTest(unittest.TestCase):
         self.assertEqual(tiny['geometry'],'partial')
         self.assertAlmostEqual(tiny['depth']/1e-220,.25,places=7)
         self.assertAlmostEqual(tiny['inferred_k']/1e-110,math.sqrt(.5),places=7)
+
+    def test_point_intensity_scope(self):
+        for k,b,u in [(.02,.98,.6),(.08,.92,.6),(.005,.995,.9)]:
+            depth = strip_reference(b,k,u)
+            k_ref = small_planet_k(depth,b,u)
+            projected = small_planet_k(ring_depth(b,k,u,256),b,u)
+            self.assertLess(abs(projected-k_ref)/k,1e-6)
+            self.assertEqual(abs(k_ref/k-1)<=.005, k==.02)
+        self.assertAlmostEqual(small_planet_k(.08**2,.92,0.),.08)
+
+    def test_measurement_interval_geometry_and_nesting(self):
+        for b in (0.,.97,1.075,1.079,1.08):
+            d = ring_depth(b,.08,.6,256)
+            exact = infer_uniform(b,d)
+            previous = radius_interval(b,d,0.)
+            self.assertEqual(previous['allowed_k_low'],exact.low)
+            self.assertEqual(previous['allowed_k_high'],exact.high)
+            for half in (1.,20.,100.):
+                current = radius_interval(b,d,half)
+                self.assertLessEqual(current['allowed_k_low'],previous['allowed_k_low'])
+                self.assertGreaterEqual(current['allowed_k_high'],previous['allowed_k_high'])
+                self.assertAlmostEqual(uniform_depth(b,current['allowed_k_low']),current['depth_low'],places=13)
+                self.assertAlmostEqual(uniform_depth(b,current['allowed_k_high']),current['depth_high'],places=13)
+                previous = current
+        d = ring_depth(1.079,.08,.6,256)
+        self.assertFalse(radius_interval(1.079,d,1.)['zero_compatible'])
+        self.assertTrue(radius_interval(1.079,d,20.)['zero_compatible'])
+        self.assertIsNone(radius_interval(0.,1.,20.)['allowed_k_high'])
+
+    def test_measurement_cli(self):
+        cmd = [sys.executable,'-B','experiment.py','measure','--b','1.079','--precision-ppm']
+        ok = subprocess.run(cmd+['20'],capture_output=True,check=True)
+        result = json.loads(ok.stdout)
+        self.assertEqual(result['inference_status'],'unique')
+        self.assertEqual(result['measurement']['allowed_k_low'],0.)
+        for bad in ('nan','-1','1000001'):
+            self.assertEqual(subprocess.run(cmd+[bad],capture_output=True).returncode,2)
 
     def test_cli_inputs(self):
         for flag,val in [('--b','nan'),('--k','0'),('--u','1.2'),('--n','9'),('--b','-1')]:

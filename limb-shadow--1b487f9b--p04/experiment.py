@@ -4,6 +4,7 @@ import csv
 import json
 from math import hypot
 from pathlib import Path
+from applicability import precision_rows, radius_interval, small_planet_rows, small_summary
 from reference import strip_reference
 from transit import central_depth, geometry, measure, radial_quadrature, ring_depth, uniform_depth
 
@@ -54,12 +55,17 @@ def main():
     for key,default in [('k',.08),('b',.97),('u',.6)]:
         m.add_argument('--'+key,type=float,default=default)
     m.add_argument('--n',type=int,default=64)
+    m.add_argument('--precision-ppm',type=float,help='按指定的深度半宽反推相容半径区间')
     d = cmds.add_parser('demo',help='重建光变、参数扫描、数值收敛 CSV')
     d.add_argument('--out',default='results',type=Path)
     args = p.parse_args()
     if args.action == 'measure':
         try:
             result = measure(args.k,args.b,args.u,args.n)
+            if args.precision_ppm is not None:
+                if result['inference_status'] == 'precision_limit':
+                    raise ValueError('深度已触及数值精度边界，不能构造观测误差区间')
+                result['measurement'] = radius_interval(args.b,result['depth'],args.precision_ppm)
         except ValueError as exc:
             p.error(str(exc))
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
@@ -67,6 +73,10 @@ def main():
         args.out.mkdir(exist_ok=True,parents=True)
         for name, rows in [('sweep',sweep()),('curves',curves()),('convergence',convergence())]:
             write_csv(args.out/(name+'.csv'),rows)
+        small = list(small_planet_rows())
+        write_csv(args.out/'small_planet.csv',small)
+        write_csv(args.out/'small_summary.csv',small_summary(small))
+        write_csv(args.out/'precision.csv',precision_rows())
         for b,u in [(0,.6),(.97,.6),(.97,0.),(1.08,.6)]:
             row = measure(.08,b,u,64)
             bias = row['bias_pct']

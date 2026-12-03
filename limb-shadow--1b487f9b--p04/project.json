@@ -5,9 +5,18 @@
   "project_id": "20261202-1b487f9b-P04",
   "batch_id": "20261202-1b487f9b",
   "owner": "/root/p04",
-  "keywords": ["凌星", "临边昏暗", "半径反演", "冲击参数", "圆交叠", "数值积分"],
-  "status": "corrected_after_v1_review",
-  "version": "V2",
+  "keywords": [
+    "凌星",
+    "临边昏暗",
+    "半径反演",
+    "冲击参数",
+    "圆交叠",
+    "数值积分",
+    "小行星近似",
+    "测光精度"
+  ],
+  "status": "awaiting_final_independent_review",
+  "version": "V3",
   "run": "python -B experiment.py demo",
   "demo": "results/experiment.png",
   "review": "reviews/"
