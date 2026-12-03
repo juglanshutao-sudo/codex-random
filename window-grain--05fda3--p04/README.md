@@ -49,3 +49,5 @@ python window_grain.py inspect examples/seam.csv --boundary clipped --radii .11 
 在单位环面上，每对点都可能从多条跨边路径落入同一圆窗。V3 计算第二矩时，对两点的相对位置考虑周围九个镜像，把与中心圆盘相交的等半径透镜面积相加。r≤0.5 时同一个点的镜像圆内部互不重叠，故图内每个点仍只计一次。这把小窗核查扩展到了允许的全部半径。三点跨缝示例可直接查看 r=0.45 与 0.5 的精确值；四点半周期反例另用 400×400 窗心网格积分复核。主实验的独立几何检查从 80 项增加至 128 项。[完整逐图对照](docs/evidence/v3-lens.csv) · [按尺度的差异和标准误](docs/evidence/v3-lens.txt)
 
 V2 保留相近半径的完整输出精度，并按实际取值扩大纵轴。评审触发的 0.11000001 和 0.11000002 现在可分别读取，小样本约 1.179 的均值也出现在图内。[相邻尺度的回读](docs/evidence/v2-close-radii.csv) · [修订图](docs/evidence/v2-plot.png) · [八项回归](docs/evidence/v3-tests.txt)
+
+[独立评审与修复复验](reviews/README.md)
