@@ -19,20 +19,70 @@ function validShot(s) {
     Array.isArray(s.rig.shifts) && s.rig.shifts.length===3 && s.rig.shifts.every((pair,i)=>
       Array.isArray(pair)&&pair.length===2&&finiteIn(pair[0],i?-58:0,i?58:0)&&finiteIn(pair[1],i?-36:0,i?36:0));
 }
-function loadAlbum(){
-  try {
-    const raw=localStorage.getItem(storageKey), entries=raw?JSON.parse(raw):[];
-    if(!Array.isArray(entries) || !entries.every(validShot) || entries.length>12) throw Error();
-    return entries;
-  } catch {note("本机留影夹无法读取。仍可下载当前构图。");return [];}
-}
-let shots=loadAlbum();
+// A read/write IndexedDB transaction serializes the read, limit check and write
+// across tabs. The V1 localStorage value is imported once on database creation.
+let shots=[];
+let albumOpen=false;
 function note(text){$("notice").textContent=text;}
-function persist(next) {
-  try{localStorage.setItem(storageKey,JSON.stringify(next));}
-  catch{note("浏览器未允许保存。请在留影夹选择“下载当前构图”。");return false;}
-  shots=next; $("count").textContent=shots.length; return true;
+function readLegacyAlbum(){
+  try {
+    const raw=localStorage.getItem(storageKey);
+    if(raw===null)return [];
+    const entries=JSON.parse(raw);
+    if(!Array.isArray(entries)||entries.length>12||!entries.every(validShot))throw Error();
+    return entries;
+  }catch{
+    note("旧版留影夹无法读取。仍可留住新构图或下载 PNG。");
+    return [];
+  }
 }
+function openAlbum(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open("borrowed-shadows.album",1);
+    request.onupgradeneeded=()=>{
+      const store=request.result.createObjectStore("album");
+      store.put(readLegacyAlbum(),"shots");
+    };
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>resolve(request.result);
+  });
+}
+const albumDB=openAlbum();
+const changes=typeof BroadcastChannel==="function"?new BroadcastChannel("borrowed-shadows.changes"):null;
+function displayShots(entries){
+  shots=entries;
+  $("count").textContent=shots.length;
+  if(albumOpen&&$("box").open)gallery();
+}
+async function updateAlbum(change){
+  try{
+    const db=await albumDB;
+    const result=await new Promise((resolve,reject)=>{
+      const transaction=db.transaction("album",change?"readwrite":"readonly");
+      const store=transaction.objectStore("album");
+      const request=store.get("shots");
+      let result;
+      request.onsuccess=()=>{
+        const entries=request.result;
+        if(!Array.isArray(entries)||entries.length>12||!entries.every(validShot)){
+          transaction.abort();
+          return;
+        }
+        result=change?change(entries):{entries};
+        if(result.changed)store.put(result.entries,"shots");
+      };
+      transaction.oncomplete=()=>resolve(result);
+      transaction.onabort=()=>reject(transaction.error);
+    });
+    displayShots(result.entries);
+    if(result.message)note(result.message);
+    if(result.changed)changes?.postMessage("refresh");
+  }catch{
+    note("浏览器未允许读取或保存剧照。请在留影夹选择“下载当前构图”。");
+  }
+}
+if(changes)changes.onmessage=()=>updateAlbum();
+window.addEventListener("focus",()=>updateAlbum());
 function draw(){
   pending=false;
   stage.paint(Scenery[act].layers,rig[act].lamps,rig[act].shifts);
@@ -170,8 +220,11 @@ function download(shot){
 }
 const currentShot=()=>({act,rig:copy(rig[act]),id:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)});
 $("capture").onclick=()=>{
-  if(shots.length>=12){note("留影夹已满。打开留影夹移除一张，或直接下载当前构图。");return;}
-  if(persist([currentShot(),...shots])) note("已留住「"+Scenery[act].title+"」。点右上留影夹可回放或下载 PNG。");
+  const shot=currentShot();
+  updateAlbum(entries=>{
+    if(entries.length>=12)return {entries,message:"留影夹已满。打开留影夹移除一张，或直接下载当前构图。"};
+    return {entries:[shot,...entries],changed:true,message:"已留住「"+Scenery[shot.act].title+"」。点右上留影夹可回放或下载 PNG。"};
+  });
 };
 function showDialog(title){
   $("dialogTitle").textContent=title;$("dialogBody").replaceChildren();
@@ -182,23 +235,26 @@ function button(label,actOn){
   const b=document.createElement("button");b.textContent=label;b.onclick=actOn;return b;
 }
 function gallery(){
+  albumOpen=true;
   const body=showDialog("留影夹");
   const direct=button("下载当前构图 PNG",()=>download(currentShot()));direct.className="cream";direct.style.marginTop="14px";body.append(direct);
   if(!shots.length){const p=document.createElement("p");p.className="empty";p.textContent="留影夹还是空的。回到幕前点“留住剧照”，即可保存这一幕的灯位与景片。";body.append(p);}
-  shots.forEach((s,i)=>{
+  shots.forEach(s=>{
     const row=document.createElement("article");row.className="shot";
     const img=document.createElement("img");img.alt=Scenery[s.act].title+"剧照";img.src=frameOf(s).toDataURL();
     const title=document.createElement("strong");title.textContent=actNames[s.act]+" · "+Scenery[s.act].title+"　"+Scenery[s.act].time;
     row.append(img,title,button("回到此幕",()=>{act=s.act;rig[act]=copy(s.rig);$("box").close();syncUI();note("已恢复这张剧照的全部灯景。");}),
-      button("下载 PNG",()=>download(s)),button("移除",()=>{if(persist(shots.filter((_,n)=>n!==i))){gallery();note("已移除这张剧照。");}}));
+      button("下载 PNG",()=>download(s)),button("移除",()=>updateAlbum(entries=>({entries:entries.filter(item=>item.id!==s.id),changed:true,message:"已移除这张剧照。"}))));
     body.append(row);
   });
 }
-$("album").onclick=gallery;$("close").onclick=()=>$("box").close();
+$("box").addEventListener("close",()=>{albumOpen=false;});
+$("album").onclick=()=>{gallery();updateAlbum();};$("close").onclick=()=>$("box").close();
 $("help").onclick=()=>{
+  albumOpen=false;
   const body=showDialog("怎么玩");
   for(const text of ["选一幕，移动红、绿、蓝三条灯轨。光被纸偶挡住，影边会显出另外两盏灯混合的颜色。","在“景片”选前景或后景，再在幕上拖动。用方向键微调，按住 Shift 每次移动十格。","在“取色”点幕面，查看三路光和该点的 sRGB。取色标记仅用于观察。","留住剧照后，可在本机留影夹还原当时的构图，或下载带幕名、灯位和景片位置的 PNG。"]){
     const p=document.createElement("p");p.className="help";p.textContent=text;body.append(p);
   }
 };
-$("count").textContent=shots.length;syncUI();
+updateAlbum();syncUI();

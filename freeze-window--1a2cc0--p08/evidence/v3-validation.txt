@@ -1,0 +1,14 @@
+Madison: 25 annual rows, 9132 daily rows, 20/25 clear; longer window 6/25. All five exports reproduce.
+Evidence CSV round-trip preserves station, absent dates, missing values and quality-flagged observations.
+Hand seasons: all-warm leap year 366; equality freezes; irrelevant gap before last freeze; gap after it; frozen window despite missing day; absent year and flagged cold input stay unknown.
+Feb 29: 2 applicable leap years; 3 common years excluded. Empty denominator emits a blank fraction.
+Fixed width: 0.1°C value scaling, quality slot and -9999 parsed; non-calendar padding ignored.
+Duplicate station-day, non-finite threshold, invalid dates, reversed window and existing output are rejected.
+All 3888 partial-temperature / window / threshold pairs matched complete enumeration.
+Madison: all 75 scenario-years match separate runs; 14 lost vs 3 gained / 7 lost for the two alternatives.
+Shared missing leap day: identical plans give [0,0], lower threshold gives [0,+1]. Common year N/A excluded; measured ratio blank.
+Duplicate scenario rejected without publication; existing comparison is preserved.
+1280px desktop: 20/25 clear, keyboard Enter expanded a paired 25-year history; 2002 row visible.
+390px mobile: tables scroll inside their own containers; body width fits the viewport.
+4 linked CSV requests returned HTTP 200.
+Full NOAA DLY restricted to years 2000–2024: byte checks of all 5 single-plan exports and all 5 comparison exports passed against frozen normalized CSV examples.

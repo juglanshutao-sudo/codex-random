@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from optical_proof import serve
 
 def wait_draw(page):
@@ -53,9 +53,9 @@ def main(root):
         canvas.click(position={"x":int(box["width"]*.49),"y":int(box["height"]*.42)})
         assert "sRGB" in pg.locator("#probeResult").inner_text()
         pg.locator("#capture").click()
-        assert pg.locator("#count").inner_text()=="1"
+        expect(pg.locator("#count")).to_have_text("1")
         pg.reload()
-        assert pg.locator("#count").inner_text()=="1"
+        expect(pg.locator("#count")).to_have_text("1")
         pg.locator("#album").click()
         with pg.expect_download() as dl:pg.get_by_role("button",name="下载 PNG",exact=True).click()
         dest=root/"example-act2.png";dl.value.save_as(dest)
@@ -67,7 +67,8 @@ def main(root):
         pg.locator("#help").click();assert pg.locator("#box").evaluate("d=>d.open")
         pg.keyboard.press("Escape")
         pg.locator("#album").click();pg.get_by_role("button",name="移除").click()
-        assert pg.locator("#count").inner_text()=="0" and pg.get_by_text("留影夹还是空的",exact=False).is_visible()
+        expect(pg.locator("#count")).to_have_text("0")
+        expect(pg.get_by_text("留影夹还是空的",exact=False)).to_be_visible()
         mob=browser.new_page(viewport={"width":390,"height":820},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
         mob.on("pageerror",lambda err:errors.append(str(err)))
         mob.goto(url)
@@ -88,9 +89,10 @@ def main(root):
             assert mob.evaluate("document.documentElement.scrollWidth===innerWidth"),width
         # A denied/quota-bound store must keep the memory count and current PNG available.
         pg.keyboard.press("Escape")
-        pg.evaluate("() => { Storage.prototype.setItem=function(){throw new DOMException('quota','QuotaExceededError')} }")
+        pg.evaluate("() => { IDBDatabase.prototype.transaction=function(){throw new DOMException('quota','QuotaExceededError')} }")
         pg.locator("#capture").click()
-        assert pg.locator("#count").inner_text()=="0" and "未允许" in pg.locator("#notice").inner_text()
+        expect(pg.locator("#notice")).to_contain_text("未允许")
+        expect(pg.locator("#count")).to_have_text("0")
         assert not errors,errors
         browser.close()
     server.shutdown()
