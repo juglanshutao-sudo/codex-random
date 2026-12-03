@@ -1,0 +1,30 @@
+{
+  "name": "bedding-untilt",
+  "title": "地层倾斜还原簿 · Bedding Untilt",
+  "category": "C",
+  "core_mechanism": "按采样点的倾向与倾角绕走向轴旋转实测磁方向，得到地层坐标。对每站的单位向量相加，输出地理坐标和校正坐标的平均偏角、倾角、合向量长度与样本量。",
+  "owner": "/root/p10",
+  "project_id": "20261203-28a1b902efaa-P10",
+  "slot": "P10",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "bedding-untilt--28a1--p10",
+  "keywords": [
+    "bedding-untilt",
+    "paleomagnetic",
+    "palaeomagnetic",
+    "bedding tilt correction",
+    "Fisher mean",
+    "stratigraphic coordinates",
+    "bedding dip direction"
+  ],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 -B audit_examples.py",
+  "demo": [
+    "demo/pmagpy/samples.csv",
+    "demo/pmagpy/stations.csv",
+    "demo/jan_mayen/stations.csv",
+    "evidence/v1-audit.log"
+  ],
+  "review": "REVIEW.md"
+}
