@@ -78,12 +78,21 @@ def choices(room, failed, mutant):
             yield f"apply {p}"
 
 
-def audit_edge(parent, child):
+def audit_edge(parent, child, description=None):
     logs = {p:n.log for p,n in child.nodes.items()}
     for p,records in logs.items():
         before = parent.nodes[p].log
         if records[:len(before)] != before:
             raise Violation("稳定日志不满足只追加")
+    if description is not None:
+        writes = {p:records[len(parent.nodes[p].log):] for p,records in logs.items()
+                  if len(records) != len(parent.nodes[p].log)}
+        claimed = {}
+        if "追加 " in description:
+            who,_,effect = description.partition(" · ")
+            claimed[who] = [effect.rsplit("追加 ",1)[-1]]
+        if writes != claimed:
+            raise Violation("显示的追加记录与磁盘差分不符")
     if logs["C"] != parent.nodes["C"].log and logs["C"][-1] == "COMMIT":
         if any(parent.nodes["C"].votes.get(p) != "YES" for p in child.members):
             raise Violation("协调者落盘 COMMIT 前未收齐 YES")
@@ -95,7 +104,7 @@ def audit_edge(parent, child):
     audit(logs)
 
 
-def search(depth, mutant=False):
+def search(depth, mutant=False, on_edge=None):
     room = Room("M",["A","B"])
     start = state(room,"-")
     parents = {start:None}
@@ -117,11 +126,12 @@ def search(depth, mutant=False):
             continue
         for action in choices(room,failed,mutant):
             nxt = copy_room(room)
+            description = None
             if action == "UNSAFE_DECIDE":
                 nxt.nodes["C"].log.append("COMMIT")
             else:
                 try:
-                    nxt.step(action)
+                    description = nxt.step(action)
                 except Invalid:
                     if state(nxt,failed) != current:
                         raise Violation("被拒事件修改了协议状态")
@@ -129,7 +139,7 @@ def search(depth, mutant=False):
                     continue
             edges += 1
             try:
-                audit_edge(room,nxt)
+                audit_edge(room,nxt,description)
             except Violation as exc:
                 path = [action]
                 while parents[current] is not None:
@@ -139,6 +149,8 @@ def search(depth, mutant=False):
                         "logs":{p:n.log for p,n in nxt.nodes.items()},"edges_checked":edges}
             next_fault = action.split()[1] if action.startswith("crash ") else failed
             key = state(nxt,next_fault)
+            if on_edge is not None:
+                on_edge(current, action, key)
             if key not in parents:
                 parents[key] = (current,action)
                 queue.append((nxt,next_fault,level+1,key))

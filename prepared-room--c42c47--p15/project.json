@@ -1,12 +1,12 @@
 {
   "title": "准备之后 · Prepared Room",
   "category": "G",
-  "core_mechanism": "稳定记录与易失消息分步的两阶段提交状态机、局部历史见证及独立有界安全性观察器",
+  "core_mechanism": "分步两阶段提交、按磁盘差分复算的故障回放、局部等价见证及安全性与恢复路径的有界枚举",
   "project_id": "20261202-c42c47b00d5e-P15",
   "batch_id": "20261202-c42c47b00d5e",
-  "version": "V1",
-  "status": "ready_for_review",
-  "run": "python3 -B room.py run examples/partial.json",
-  "demo": "examples/partial.json",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "run": "python3 -B reachability.py",
+  "demo": "DEMO.md",
   "review": "reviews/README.md"
 }

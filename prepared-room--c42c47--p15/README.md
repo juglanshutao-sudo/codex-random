@@ -2,12 +2,15 @@
 
 A 已经把 YES 交给协调者。现在 C 掉线，A 的日志只有一行 `PREPARED`。如果再等十分钟，A 可以自行回滚吗？在这个离线的两阶段提交实验室里，可以停在这行记录上，分别跑完两条后续轨迹，查看同一次本地超时对应哪两种全局决定。
 
+打开 [实验演示：已经写下的 COMMIT，为什么还要等？](DEMO.md) 可直接查看真实运行截面和可重放路径。
+
 需要 Python 3.9+，使用标准库。从本目录运行。一轮模拟包含一个事务、一个协调者 C、两到三个参与者。脚本和已有回放可直接打开为 UTF-8 JSON。
 
 ```sh
 python3 -B room.py run examples/partial.json
 python3 -B room.py step examples/partial.json
 python3 -B room.py witness
+python3 -B reachability.py
 python3 -B room.py replay evidence/partial.trace.json
 ```
 
@@ -35,14 +38,14 @@ show A
 all
 ```
 
-比较两次 `show A` 的 `invited` 与 `log`。重启会清空前者，后者让原脚本下一步仍可安全发票。`n` 或回车走一步，`all` 执行后续，`do 事件` 显式插入一步，`show` 看全局，`show 节点` 只看本地，`q` 退出。`save 文件名` 保存已执行的前缀和人工插入的命令。保存时要求新路径。批量运行也可导出，例如：
+比较两次 `show A` 的 `invited` 与 `log`。重启会清空前者，后者让原脚本下一步仍可安全发票。`n` 或回车走一步，`all` 执行后续，`do 事件` 显式插入一步，`show` 看全局，`show 节点` 只看本地，`q` 退出。`save 文件名` 保存已执行的前缀和人工插入的命令。重复观察点会在接受前被拒绝，步号保持不变。保存时要求新路径。批量运行也可导出，例如：
 
 ```sh
 python3 -B room.py run examples/refusal.json --export my-refusal.trace.json
 python3 -B room.py replay my-refusal.trace.json
 ```
 
-回放含原始场景、每步效果、标记快照和最后状态。复开会重新执行并比较全部内容。此功能检查可重现性。编辑场景时应保存或复制场景 JSON，再用 `run` 执行。修改已导出回放中的记录会触发不一致报告。
+回放含原始场景、每步效果与实际新增的持久记录（writes）、标记快照和最后状态。空的 writes 表示磁盘没有追加。复开会重新执行并比较全部内容。此功能检查可重现性。编辑场景时应保存或复制场景 JSON，再用 `run` 执行。修改已导出回放中的记录会触发不一致报告。
 
 ## 场景与调度语言
 
@@ -54,6 +57,9 @@ python3 -B room.py replay my-refusal.trace.json
 | [three](examples/three.json) | 三方全部投 YES，最终决定按 A、D、B 的顺序投递 |
 | [crash-before-vote](examples/crash-before-vote.json) | B 收到请求但未投票便宕机，恢复时可中止 |
 | [delayed](examples/delayed.json) | 旧事务包被忽略。本事务先收到决定，再于落盘前宕机 |
+| [pending-abort](examples/pending-abort.json) | ABORT 已进入内存；超时和真正的决定落盘各占一步 |
+| [permanent-wait](examples/permanent-wait.json) | C 持续离线，A 两次超时后仍在等待 |
+| [recovery-blocked](examples/recovery-blocked.json) / [recovery-in_flight](examples/recovery-in_flight.json) | 相同全局 COMMIT 在两种不同截面分别需要重启、或仅须投递 |
 
 每个 JSON 的 `participants` 里列出 2–3 个互异节点，保留名字 C 给协调者。`tx` 是本轮事务身份。`events` 是有序命令数组。下面的 P 表示该轮参与者名。
 
@@ -63,9 +69,9 @@ python3 -B room.py replay my-refusal.trace.json
 | `vote P YES` 或 `vote P NO` | P 原子追加 PREPARED 或 ABORT |
 | `ballot P` / `deliver P C YES` 或 `deliver P C NO` | 按 P 的持久记录发票；C 把收到的票暂存在内存 |
 | `decide` | 已收 NO 即写 ABORT，全员 YES 才可写 COMMIT，票不足则拒绝此步 |
-| `tell P` / `deliver C P COMMIT` 或 `deliver C P ABORT` / `apply P` | 按 C 的持久决定发送、P 接收至内存、P 落盘。重复到达已执行决定可直接吸收 |
+| `tell P` / `deliver C P COMMIT` 或 `deliver C P ABORT` / `apply P` | 按 C 的持久决定发送、P 接收至内存、P 落盘。重复到达已执行决定可直接吸收。对已有终局再 apply 也只报告幂等吸收 |
 | `crash 节点` / `restart 节点` | 清空该节点易失状态；重启回放本地持久记录 |
-| `timeout 节点` | C 未决定或 P 未准备时可中止；已准备 P 继续等待；终局保持 |
+| `timeout 节点` | C 未决定或 P 未准备时可中止；有待应用决定时保留至 apply；已准备 P 继续等待；终局保持 |
 | `query P` / `deliver P C QUERY` | 已准备 P 请求决定。C 收到查询后可用 `tell P` 回答，也可主动重发 |
 | `old 旧事务 源 目的 类型` / `deliver 源 目的 类型 旧事务` | 声明一个其他事务的迟到包并投递，接收端按事务身份过滤 |
 | `mark 名称` | 记录全局观察截面，对各节点不可见。场景中观察点名称需唯一 |
@@ -99,4 +105,4 @@ python3 -B check.py --mutant
 | [Bernstein、Hadzilacos、Goodman，第 7 章 Distributed Recovery](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/05/chapter7.pdf) | 7.1、7.2 讨论分布式一致终止、部分故障，以及节点失效后易失内存被清空 | 用 `delayed.json` 在决定抵达与落盘之间崩溃，可核对重启后的空缓存。模型只保留一次事务的日志，未实现数据页和锁恢复 |
 | [PostgreSQL 18，Two-Phase Transactions](https://www.postgresql.org/docs/18/two-phase.html) | 文档列出 PREPARE TRANSACTION、COMMIT PREPARED、ROLLBACK PREPARED，说明准备事务可跨原会话完成 | `vote P YES` 与 `apply P` 模拟学习者可见的准备和结束边界。真实 SQL、WAL、锁及外部事务管理器不在模拟范围 |
 
-教材和 PostgreSQL 文档直接展示了学习需要区分的操作边界。关于学习者易混淆“本地承诺”和“全局决定”的判断是教学设计推断。七个场景和轨迹都是项目原创的合成实验数据，未使用生产日志、私有数据或访谈。与同批说明中列出的 Journal Kiln（单节点帧恢复）、Quorum Map（静态法定集合）相比，本实验输出多个节点的观测前缀和消息调度。源码、场景和本项目生成的数据采用 [MIT 许可](LICENSE)。外部参考保持原许可，未随项目分发。
+教材和 PostgreSQL 文档直接展示了学习需要区分的操作边界。关于学习者易混淆“本地承诺”和“全局决定”的判断是教学设计推断。场景与轨迹都是项目原创的合成实验数据，未使用生产日志、私有数据或访谈。与同批说明中列出的 Journal Kiln（单节点帧恢复）、Quorum Map（静态法定集合）相比，本实验输出多个节点的观测前缀和消息调度。源码、场景和本项目生成的数据采用 [MIT 许可](LICENSE)。外部参考保持原许可，未随项目分发。

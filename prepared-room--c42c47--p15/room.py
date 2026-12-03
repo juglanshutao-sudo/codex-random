@@ -18,29 +18,62 @@ def dump(value):
 
 
 def scenario(doc):
-    require(isinstance(doc,dict) and doc.get("format") == 1 and
+    require(isinstance(doc,dict) and type(doc.get("format")) is int and doc["format"] == 1 and
             isinstance(doc.get("events"),list) and isinstance(doc.get("participants"),list)
             and isinstance(doc.get("title"),str), "场景格式不正确，应包含 format、title、tx、participants、events")
     room = Room(doc.get("tx"), doc["participants"])
     return room
 
 
+class Timeline:
+    """Record accepted events at the same boundary in scripted and manual runs."""
+
+    def __init__(self, doc):
+        self.doc = doc
+        self.room = scenario(doc)
+        self.rows = []
+        self.cuts = {}
+
+    def step(self, command):
+        words = command.split() if isinstance(command,str) else []
+        marker = words[1] if len(words) == 2 and words[0] == "mark" else None
+        require(marker not in self.cuts,"观察点重复")
+        before = {p:len(n.log) for p,n in self.room.nodes.items()}
+        result = self.room.step(command)
+        writes = {p:n.log[before[p]:] for p,n in self.room.nodes.items() if len(n.log) != before[p]}
+        if marker is not None:
+            self.cuts[marker] = self.room.snapshot()
+        self.rows.append({"step":len(self.rows)+1,"event":command,"result":result,"writes":writes})
+        return result
+
+    def trace(self):
+        return {"format":"prepared-room/replay/2",
+                "scenario":{**self.doc,"events":[row["event"] for row in self.rows]},
+                "steps":self.rows,"cuts":self.cuts,"final":self.room.snapshot()}
+
+
 def run(doc):
-    room = scenario(doc)
-    rows = []
-    cuts = {}
+    timeline = Timeline(doc)
     for ix, command in enumerate(doc["events"],1):
         try:
-            result = room.step(command)
+            timeline.step(command)
         except Invalid as exc:
             raise Invalid(f"事件 {ix} {command!r} · {exc}") from exc
-        rows.append({"step":ix,"event":command,"result":result})
-        words = command.split()
-        if words[0] == "mark":
-            require(words[1] not in cuts,"观察点重复")
-            cuts[words[1]] = room.snapshot()
-    return {"format":"prepared-room/replay/1","scenario":doc,"steps":rows,
-            "cuts":cuts,"final":room.snapshot()}
+    return timeline.trace()
+
+
+def replay(doc):
+    require(isinstance(doc,dict) and doc.get("format") in ("prepared-room/replay/1","prepared-room/replay/2"),
+            "文件不是受支持的回放")
+    trace = run(doc.get("scenario"))
+    expected = trace
+    if doc["format"] == "prepared-room/replay/1":
+        expected = {**trace,"format":doc["format"],
+                    "steps":[{k:v for k,v in row.items() if k != "writes"} for row in trace["steps"]]}
+    def canonical(value):
+        return json.dumps(value,sort_keys=True,allow_nan=False,separators=(",",":"))
+    require(canonical(expected) == canonical(doc),"回放与逐步重算结果不同")
+    return trace
 
 
 def describe(snapshot):
@@ -80,16 +113,16 @@ def write_new(path, value):
 
 
 def stepper(doc):
-    room = scenario(doc)
+    timeline = Timeline(doc)
+    room = timeline.room
     ix = 0
-    executed = []
     print("回车/n 下一步 | all 跑完 | do 事件 插入一步 | show [节点] | save 路径 | q 退出")
     print(doc["title"])
     describe(room.snapshot())
     while True:
         ahead = doc["events"][ix] if ix < len(doc["events"]) else "脚本已结束"
         try:
-            raw = input(f"[{len(executed):02d} · {ahead}] > ").strip()
+            raw = input(f"[{len(timeline.rows):02d} · {ahead}] > ").strip()
         except EOFError:
             break
         op, _, arg = raw.partition(" ")
@@ -102,7 +135,7 @@ def stepper(doc):
                 else:
                     describe(room.snapshot())
             elif op == "save":
-                write_new(arg,run({**doc,"events":executed.copy()}))
+                write_new(arg,timeline.trace())
                 print("已保存已执行前缀")
             elif op in ("","n","all","do"):
                 count = len(doc["events"])-ix if op == "all" else 1
@@ -111,8 +144,7 @@ def stepper(doc):
                     continue
                 for _ in range(count):
                     event = arg if op == "do" else doc["events"][ix]
-                    print(room.step(event))
-                    executed.append(event)
+                    print(timeline.step(event))
                     if op != "do":
                         ix += 1
                 describe(room.snapshot())
@@ -160,9 +192,7 @@ def main():
         stepper(doc)
         return
     if args.mode == "replay":
-        require(isinstance(doc,dict) and doc.get("format") == "prepared-room/replay/1","文件不是回放")
-        trace = run(doc.get("scenario"))
-        require(trace == doc,"回放与逐步重算结果不同")
+        trace = replay(doc)
         print("回放吻合")
     else:
         trace = run(doc)

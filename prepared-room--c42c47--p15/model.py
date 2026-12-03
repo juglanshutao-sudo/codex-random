@@ -136,17 +136,22 @@ class Room:
             require(n.phase == "PREPARED", "只有已准备的节点需要询问决定")
             return self.send(p,"C","QUERY")
         if op == "timeout":
+            if n.pending:
+                return self.observed(p, f"超时，已收 {n.pending}，等待 apply 落盘")
             if n.phase in ("ACTIVE","BEGIN"):
                 n.log.append("ABORT")
                 return self.observed(p, "超时，追加 ABORT")
             return self.observed(p, f"超时，保留 {n.phase}")
+        if op == "apply" and not n.pending and n.phase in FINAL:
+            return self.observed(p, f"幂等吸收已有决定 {n.phase}")
         require(op == "apply" and n.pending in FINAL, "没有待落盘的决定")
         final = n.pending
         require(final == "ABORT" or n.phase == "PREPARED", "COMMIT 须有本地 PREPARED")
         require(n.phase not in FINAL or n.phase == final, "终局冲突")
-        if n.phase != final:
-            n.log.append(final)
         n.pending = ""
+        if n.phase == final:
+            return self.observed(p, f"吸收已有决定 {final}")
+        n.log.append(final)
         return self.observed(p, f"追加 {final}")
 
     def deliver(self, src, dst, kind, tx=None):
