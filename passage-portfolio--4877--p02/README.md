@@ -18,7 +18,7 @@ python3 -B plan.py evidence/witness.json --verify
 |---|---|
 |reaches|对象，键为唯一河段名，值为正整数栖息地权重。可用相同单位的长度或事先定义的权重。1 至 16 个河段。|
 |barriers|数组。每条有唯一 id，a、b 为已有河段名，所有边连接成一棵树。|
-|passage|原始有效通行因子，0 至 1 的 JSON 数，最多 12 位小数。在两个方向上取同一值。|
+|passage|原始有效通行因子，0 至 1 的 JSON 数，最多 12 位小数。模型对无序点对使用同一个有效因子。若依 Coté 的往返定义，填上行率×下行率。|
 |cost、budget|边的完整修复成本为正整数，总预算为非负整数，两者用同一单位。|
 
 结果写至标准输出。exact 与 greedy 给出拦阻 ID、花费、最终 DCI 及增加的指数点数；greedy_steps 依实际选择顺序给出边际收益与单位收益。lost_gain_fraction 是错失的可获增益比例，若无可获增益则输出 null。--verify 开启独立子集枚举，额外返回 oracle_dci；每次运行都独立复算获选组合的指标。组合允许并列，程序返回其中一个。非法输入向标准错误写明原因，以状态 2 退出。成功运行无需联网。
@@ -59,3 +59,5 @@ python3 -B plan.py evidence/witness.json --verify
 运行 `python3 -B plan.py evidence/witness.json --curve --verify`，读取 `budget_breakpoints`。每行给出首次达到一个更高连通指数所需的最小经费、入选设施和精确分数。落在两行间的预算沿用较低行的最优指数。算法一次构建给定上限的非支配状态，再取根部最优曲线，成本可用实际整数金额。常规数值保留九位小数，后缀 `_exact` 表示该字段的完整有理值。[固定河网的预算曲线](evidence/budget-curve.json)
 
 在四段链上，令权重为 M、1、M、2，三个初始通行率均为零，每次修复成本为一，预算为二。贪心先选最后一边，最优解则打通中间的两块大栖息地。贪心获得最优增益的 (3M+2)/(M²+2M)，随 M 增大趋于零。四个 M 均用独立路径穷举和手算复验。这是针对该贪心规则的反例族；实际河网的发生频率未测。[实测输出](evidence/chain-family.txt)
+
+若上行和下行各有 0.5 的通行概率，往返因子是 0.25。两段相同权重的未修复河段中，对角两项贡献 2，越过障碍的两个有序对各贡献 0.25，因此 DCI = 100(2+2×0.25)/4 = 62.5。直接填 0.5 会变成另一种指标，值为 75。[输入](examples/paired-directions.json) · [实测报告](evidence/paired-directions.json)
