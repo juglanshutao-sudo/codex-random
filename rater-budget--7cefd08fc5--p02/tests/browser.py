@@ -25,7 +25,7 @@ with sync_playwright() as p:
         assert page.locator('#abs').inner_text() == '10'
         page.locator('#target').fill('.9')
         page.locator('#limit').fill('24')
-        page.locator('button').press('Enter')
+        page.locator('#form button').press('Enter')
         assert page.locator('#rel').inner_text() == '4'
         assert page.locator('#abs').inner_text() == '23'
         assert page.evaluate('document.documentElement.scrollWidth') <= width
@@ -33,11 +33,33 @@ with sync_playwright() as p:
         page.locator('#preset').select_option('checker')
         assert 'Negative estimates' in page.locator('#state').inner_text()
         page.locator('#scores').fill('2,\n2,3')
-        page.locator('button').click()
+        page.locator('#form button').click()
         assert 'Missing' in page.locator('#state').inner_text()
         assert page.locator('#results').is_hidden()
         page.locator('#preset').select_option('additive')
         assert page.locator('#results').is_visible()
+        # Check the reviewer's repeated-row counterexamples through the public UI.
+        for line, n in [('0,.1,.2',7),('0,1,4',15),('.1,.2',3)]:
+            page.locator('#scores').fill('\n'.join([line]*n))
+            page.locator('#form button').click()
+            assert "Undefined" in page.locator('#relDetail').inner_text()
+            assert "Unreachable" in page.locator('#absDetail').inner_text()
+        page.locator('#preset').select_option('published')
+        page.locator('#target').fill('.8')
+        page.locator('#limit').fill('200')
+        page.locator('#form button').click()
+        page.locator('#sensitivity summary').click()
+        page.locator('#sensitivityRows tr').nth(6).wait_for()
+        assert page.locator('#sensitivityRows tr').count() == 7
+        assert page.locator('#sensitivityRows tr').last.inner_text().split()[-2:] == ['25','80']
+        with page.expect_download() as download:
+            page.locator('#download').click()
+        download.value.save_as(out/(name+'-sensitivity.csv'))
+        assert (out/(name+'-sensitivity.csv')).read_bytes() == (root/'evidence/v3/published-sensitivity.csv').read_bytes()
+        page.locator('#sensitivity summary').evaluate("el=>el.scrollIntoView({block:'start'})")
+        page.screenshot(path=str(out/(name+'-sensitivity.png')))
+        page.locator('#preset').select_option('checker')
+        assert 'Too few levels' in page.locator('#sensitivityRows').inner_text()
         assert not errors, errors
         print(name, width, height, 'target=.9 => 4 and 23; negative, missing, recovery pass')
         page.close()

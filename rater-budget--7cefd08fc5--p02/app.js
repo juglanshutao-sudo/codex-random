@@ -5,8 +5,8 @@ const presets = {
   additive:"0,2\n2,4\n4,6",
   checker:"0,2\n2,0"
 };
-let lastResult;
-const pretty = x => x === null ? "Undefined" : x.toLocaleString("en-US",{maximumFractionDigits:4});
+let lastResult, lastMatrix, lastSensitivity;
+const pretty = x => x === null ? "Undefined" : (x !== 0 && Math.abs(x)<.0001 ? x.toExponential(3) : x.toLocaleString("en-US",{maximumFractionDigits:4}));
 function chart(result) {
   const w = window.innerWidth <= 700 ? 360 : 650;
   const h = w===360 ? 205 : 225;
@@ -51,11 +51,39 @@ function render(result) {
   el("panels").innerHTML=result.curve.map(x=>row([x.k,pretty(x.relative),pretty(x.absolute),pretty(x.relError),pretty(x.absError)])).join("");
   chart(result);
 }
+function showSensitivity() {
+  if (!el("sensitivity").open || !lastResult) return;
+  try {
+    lastSensitivity=RaterBudget.sensitivity(lastMatrix,lastResult.maxPanel,lastResult.target);
+    const all=lastSensitivity.rows;
+    const visible=all.length<=15 ? all : [...all.slice(0,13),...all.slice(-2)];
+    const statuses={undefined:"Undefined",unreachable:"Unreachable","above budget":"Above budget","too few levels":"Too few levels"};
+    const text=c=>c.k===null?statuses[c.status]:c.k;
+    el("sensitivityRows").innerHTML=visible.map(r=>"<tr><td>"+r.scenario+"</td><td>"+text(r.relative)+"</td><td>"+text(r.absolute)+"</td></tr>").join("");
+    el("sensInfo").textContent="Target "+lastResult.target+" · limit "+lastResult.maxPanel+" · showing "+visible.length+" of "+all.length+" scenarios.";
+    el("download").disabled=false;
+  } catch(error) {
+    lastSensitivity=null;
+    el("sensitivityRows").replaceChildren();
+    el("sensInfo").textContent=error.message;
+    el("download").disabled=true;
+  }
+}
+el("sensitivity").addEventListener("toggle",showSensitivity);
+el("download").addEventListener("click",()=>{
+  if(!lastSensitivity)return;
+  const url=URL.createObjectURL(new Blob([RaterBudget.sensitivityCSV(lastSensitivity)],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="rater-budget-sensitivity.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 function run() {
   try {
-    lastResult=RaterBudget.study(RaterBudget.parseMatrix(el("scores").value),Number(el("limit").value),Number(el("target").value));
+    lastSensitivity=null;
+    lastMatrix=RaterBudget.parseMatrix(el("scores").value);
+    lastResult=RaterBudget.study(lastMatrix,Number(el("limit").value),Number(el("target").value));
     el("results").hidden=false;
     render(lastResult);
+    showSensitivity();
     el("state").textContent="Calculated · "+lastResult.subjects+" subjects × "+lastResult.raters+" raters."
       +(lastResult.clipped.length ? " Negative estimates clipped: "+lastResult.clipped.join(", ")+".":"");
     el("state").dataset.error=false;

@@ -9,3 +9,34 @@
 model.js 实现平衡 ANOVA 和整数面板预算，cli.js 支持任意文件。index.html、app.js、style.css 提供输入、即时报告、曲线、误差与方差审计。证据在 evidence/published-v1.json、evidence/reproduction/、evidence/desktop.png、evidence/mobile.png。独立复现用总平方和修正法和 Fraction 验证中心化计算，固定随机种子 485。运行 python3 tests/reproduce.py /tmp/rater-budget-v1 可复算共 19 个矩阵、228 行，三位小数符合公开基准且基线与 Φ 相差 0.289265。运行 node tests/boundaries.js 验证缺失格、非法目标、人数、零分母和预算边界。python3 tests/browser.py /tmp/rater-budget-v1-views 在 Chromium 上实操 1280×900 与 390×844：键盘提交 .9、24 得 4/23，切换预设、错误恢复通过。已查看两张截图，窄屏可见输入与结果，完整曲线和审计可以继续滚动。
 
 本文的点估计对具体被抽中的评分者可能敏感。下一层应实测删除一位已观察评分者、重新拟合后人数要求怎样变化，标出只剩一人无法重估、超过预算和方差边界。这比再绘制一条类似曲线更能说明规划的脆弱性。本阶段为 V1，待独立审查后进入 V2。
+
+## V2 · 重复行与真实微小的方差
+
+三份独立评审均复现了重复行错误。七行相同的 [0,.1,.2] 在 V1 返回 G(1)=.4，误报 6 人达标；十五行 [0,1,4] 有同一错误；三行小数矩阵可能被标为 unreachable。evidence/v2/v1-counterexamples.json 保存修改前的实际数值。将输入双精度数对齐为整数二进制单位，平方和、均方差及方差分量分子以 BigInt 精确相减，最后还原量纲。数学零不需要阈值。三种重复行全部得到零对象、零残差，G 无定义，Φ 为零且目标不可达；转置的同列样例两系数均为 1。单独植入 2^-44 的行效应，再把全矩阵按 2^-160 缩放，两次的非零对象方差分别准确保留 2^-88 和 2^-408。
+
+```bash
+node tests/degeneracy.js evidence/v2/model.js
+node tests/boundaries.js
+python3 tests/reproduce.py /tmp/p02-v2-control
+```
+
+evidence/v2/model.js 及其 SHA256 摘要锁定中间版；evidence/v2/fixed.json 是该版本的六组结果。网页和 CLI 后续分别验证重复十进制、三行和七行案例。在窄屏缩短重复的预设标签；表格中低于 0.0001 的正/负值按科学记数法显示。
+
+## V3 · 实际抽到的样本如何改变面板人数
+
+参照 intraclass 已提供 D-study 外推，从现有的一张预算曲线进一步量化对观察样本的依赖。见 evidence/v3/hypothesis.md。为每个评分者做完整的留一方差分解，同时比较奇偶对象子集。对列删除，用每列之和、平方和、与行和的交叉项计算精确更新；诊断不必为每列重新扫描原矩阵。少于两级的子问题保留独立状态。输出包含目标、预算、剩余对象/评分者数、估计分量及两种阈值。完整表可从 UI 或 CLI 导出。屏幕较长时只展示前 12 个逐列删除结果及两种删行分析。
+
+独立 Fraction 重拟合还发现对某些恰好达标点，V2 分量四舍五入后与 .8 的比较会多算一人。公开数据保留奇数行，旧估计 6/59，整数比较表明 5/58 时就分别达到 .8。V3 将目标的十进制记法化为分数，与精确方差分量交叉相乘得到最小人数。仅更改脱离达标边界的最后一位小数不会消除这项问题。
+
+```bash
+node sensitivity.js examples/published.csv 200 .8
+python3 tests/sensitivity.py /tmp/p02-v3-experiment
+python3 tests/reproduce.py /tmp/p02-v3-control
+node tests/degeneracy.js
+node tests/boundaries.js
+python3 tests/browser.py /tmp/p02-v3-views
+```
+
+17 份矩阵在上限 2 和 200 下的 232 个诊断场景全部匹配独立 Fraction 完整重估。原有 19 组、228 行投影检查仍通过。已留档的 CSV 逐列比较了基线 2/10 和去评分者 1 至 4 后的 2/8、2/6、2/13、2/14；仅偶数对象为 25/80，第一列加 4 后为 2/26。对象拆分与输入行顺序相关。这个例题的敏感范围仅说明模型在这些删减配置上的变化；重排样本并重新分割可得到其他结果。重复抽样分布、置信区间和非平衡数据依然在范围外。
+
+Chromium 在 1280×900 和 390×844 实际提交 .9 后得到 4/23，再提交 .8 和 200、展开诊断、下载 CSV。两份浏览器导出的字节都与 CLI 留档吻合，错误输入恢复、三种重复矩阵的状态及仅两评分者的不可重估情形通过。已查看 evidence/v3/desktop-sensitivity.png 和 mobile-sensitivity.png，两个屏宽都显示完整七行与导出按钮。evidence/v3/desktop.png 与 mobile.png 为同次运行的主操作视图。

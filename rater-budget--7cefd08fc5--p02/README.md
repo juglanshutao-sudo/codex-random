@@ -2,6 +2,32 @@
 
 同一批评分者给所有对象打分时，按分数排序和使用分数绝对值会给出不同的人数需求。把一个对象 × 评分者矩阵粘入输入框，设置目标系数和人数上限，比较达到目标的最小整数人数。默认是 Shrout 与 Fleiss 的六对象、四评分者算例。目标 0.80 时，模型估计排序需要 2 人，绝对分需要 10 人。
 
+## V3 运行、演示与复验
+
+在本项目目录执行。浏览器展开 **Sample sensitivity**，可逐一查看去掉某个已观察评分者、保留奇数或偶数对象行后的最小未来人数，并下载所有方案为 CSV。默认样例建议把人数上限改为 200、目标设为 0.8，以显示下表所有阈值。
+
+```bash
+python3 -m http.server 8022 --bind 127.0.0.1
+# 网页 http://127.0.0.1:8022/
+# 以下命令可在另一个终端运行
+node sensitivity.js examples/published.csv 200 .8
+python3 tests/sensitivity.py /tmp/rater-budget-v3-independent
+node tests/degeneracy.js
+python3 tests/reproduce.py /tmp/rater-budget-main-independent
+node tests/boundaries.js
+python3 tests/browser.py /tmp/rater-budget-final-views
+```
+
+|同为目标 0.80|排序所需人数|绝对分所需人数|
+|---|---:|---:|
+|完整的 6 × 4 样例|2|10|
+|去掉评分者 4|2|14|
+|仅第 1、3、5 个对象|5|58|
+|仅第 2、4、6 个对象|25|80|
+|将评分者 1 的全部分数加 4（实验扰动）|2|26|
+
+原始研究结果只报告 2/10。留一评分者后的排序需求均为 2 人，绝对分需求在 6 至 14 人间变化。删行反映对象分数分布的变化，不能作为抽样置信区间。图表使用非负方差；人数采用输入目标的十进制值在精确分量上判断是否达标。V2 起保留浮点输入表示的真实微小差异，并把完全重复行的排序系数标为无定义。[完整场景 CSV](evidence/v3/published-sensitivity.csv) · [独立实验](evidence/v3/experiment/summary.json) · [桌面](evidence/v3/desktop-sensitivity.png) · [窄屏](evidence/v3/mobile-sensitivity.png)
+
 ## 体验与复现
 
 在本项目目录运行下列命令。网页只用本地静态文件，带联网限制的浏览器可以用回环服务器打开。
@@ -38,10 +64,10 @@ python3 tests/browser.py /tmp/rater-budget-views
 
 ## 实验、参照与界限
 
-[先验假设与副本核验](evidence/preregistration.md)列出反驳阈值和对照。用同一份矩阵的单人一致性按 Spearman–Brown 外推作为基线。公开样例在 k=4 时，基线和 G 都是 0.90932，Φ 是 0.62005。基线用于绝对分会高估 0.28926。评分者方差为零时两种系数重合。这只说明本模型与这些算例的关系，实际可靠性取决于对象与评分者的抽样。模型不适用缺格、嵌套、固定专家团、互相商量评分及多任务设计。每格只有一次评分，交互与随机打分误差无法分别估计。
+[先验假设与副本核验](evidence/preregistration.md)列出反驳阈值和对照。用同一份矩阵的单人一致性按 Spearman–Brown 外推作为基线。公开样例在 k=4 时，基线和 G 都是 0.90932，Φ 是 0.62005。基线用于绝对分会高估 0.28926。评分者方差为零时两种系数重合。该基线与相对系数在模型中代数等价，不能作为新样本预测能力的独立证据。实际可靠性取决于对象与评分者的抽样。模型不适用缺格、嵌套、固定专家团、互相商量评分及多任务设计。每格只有一次评分，交互与随机打分误差无法分别估计。
 
 - Brennan 的 CASMA 报告给出完整设计中相对与绝对误差的归属和人数缩放。这里专门处理一项随机评分者侧面。[原报告](https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-1-archived.pdf)
 - GENOVA 已支持平衡设计的一般 G、D 研究。本工具聚焦让研究人员粘贴小表并对照两种人数需求，公开负估计、基线、输入和可复现证据。[Iowa CASMA 软件说明](https://education.uiowa.edu/casma/computer-programs)
-- Shrout & Fleiss (1979) 的表 2、4 提供公开数值例题与已报道结果，Girard 的 intraclass 包将这份数据独立复算至三位小数。我们仅录入数值作为基准，不分发论文或外部软件。[原论文](https://pubmed.ncbi.nlm.nih.gov/18839484/) [独立基准](https://jmgirard.github.io/intraclass/reference/ratings.html)
+- Shrout & Fleiss (1979) 的表 2、4 提供公开数值例题与已报道结果，Girard 的 intraclass 包将这份数据独立复算至三位小数，也提供 D-study 人数外推。本项目在浏览器中联动原始矩阵、负估计审计和样本删减诊断。我们仅录入数值作为基准，不分发论文或外部软件。[原论文](https://pubmed.ncbi.nlm.nih.gov/18839484/) [独立基准](https://jmgirard.github.io/intraclass/reference/ratings.html) [已有 D-study 功能](https://jmgirard.github.io/intraclass/articles/d-studies-and-replicates.html)
 
 页面、图形、实现及其他合成矩阵为项目原创。采用系统字体回退，没有打包第三方字体。操作设计与四种取舍见[设计记录](evidence/design.md)。[阶段记录](STAGES.md)跟踪可运行版本、结果与剩余问题。

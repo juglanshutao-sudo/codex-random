@@ -1,9 +1,6 @@
 // Balanced two-way random-effects ANOVA for one observation per cell.
 (function (scope) {
   "use strict";
-  const mean = values => values.reduce((sum, x) => sum + x, 0) / values.length;
-  const squares = values => values.reduce((sum, x) => sum + x * x, 0);
-
   function parseMatrix(text) {
     if (!text.trim()) throw Error("Enter at least two subjects and two raters.");
     return text.replace(/^(?:\r?\n)+|(?:\r?\n)+$/g, "").split(/\r?\n/).map((line, i) => {
@@ -18,60 +15,186 @@
     });
   }
 
-  function estimate(matrix) {
+  // A binary64 is an integer mantissa times a power of two. Align those units
+  // once, so identical rows and tiny genuine contrasts survive ANOVA subtraction.
+  const exactParts = Symbol("common-denominator variance numerators");
+  const bits = new DataView(new ArrayBuffer(8));
+  function dyadic(x) {
+    if (x === 0) return [0n, 0];
+    bits.setFloat64(0, x);
+    const word = bits.getBigUint64(0);
+    const field = Number((word >> 52n) & 2047n);
+    const fraction = word & ((1n << 52n) - 1n);
+    const mantissa = field ? fraction + (1n << 52n) : fraction;
+    return [x < 0 ? -mantissa : mantissa, field ? field - 1075 : -1074];
+  }
+
+  function summarize(matrix, keepOmissions = false) {
     const n = matrix.length, r = matrix[0]?.length;
     if (!Array.isArray(matrix) || n < 2 || !Number.isInteger(r) || r < 2)
       throw Error("Use at least two subjects and two raters.");
     if (n * r > 100000) throw Error("Use 100,000 scores or fewer.");
-    for (const row of matrix) {
+    let unit = Infinity, low = Infinity, high = -Infinity;
+    const rows = matrix.map(row => {
       if (!Array.isArray(row) || row.length !== r) throw Error("Every subject must have the same number of scores.");
-      if (!row.every(x => Number.isFinite(x) && Math.abs(x) <= 1e100))
-        throw Error("Use finite scores with magnitude at most 1e100.");
+      return row.map(x => {
+        if (!Number.isFinite(x) || Math.abs(x) > 1e100) throw Error("Use finite scores with magnitude at most 1e100.");
+        low = Math.min(low,x); high = Math.max(high,x);
+        const pair = dyadic(x);
+        if (pair[0]) unit = Math.min(unit,pair[1]);
+        return pair;
+      });
+    });
+    if (high > low && high-low < 1e-100) throw Error("Rescale scores to a spread of at least 1e-100.");
+    if (!Number.isFinite(unit)) unit = 0;
+    const columnSums = Array(r).fill(0n);
+    const columnSquares = keepOmissions ? Array(r).fill(0n) : null;
+    const rowProducts = keepOmissions ? Array(r).fill(0n) : null;
+    let rowSquareSum=0n, scoreSquareSum=0n, total=0n;
+    for (const row of rows) {
+      let rowSum=0n;
+      const aligned = row.map(([mantissa,exponent],j) => {
+        const value = mantissa ? mantissa << BigInt(exponent-unit) : 0n;
+        rowSum += value;
+        columnSums[j] += value;
+        const square = value*value;
+        scoreSquareSum += square;
+        if (keepOmissions) columnSquares[j] += square;
+        return value;
+      });
+      if (keepOmissions) aligned.forEach((value,j) => { rowProducts[j] += rowSum*value; });
+      rowSquareSum += rowSum*rowSum;
+      total += rowSum;
     }
-    const base = matrix[0][0];
-    const data = matrix.map(row => row.map(x => x - base));
-    const scale = data.reduce((largest, row) => row.reduce((a,x) => Math.max(a,Math.abs(x)), largest), 0);
-    if (scale > 0 && scale < 1e-100) throw Error("Rescale scores to a spread of at least 1e-100.");
-    const rows = data.map(mean);
-    const cols = Array.from({length:r}, (_,j) => mean(data.map(row => row[j])));
-    const grand = mean(rows);
-    const ss = {
-      subject: r * squares(rows.map(x => x - grand)),
-      rater: n * squares(cols.map(x => x - grand)),
-      residual: data.reduce((s, row, i) => s + squares(row.map((x,j) => (x - rows[i]) - (cols[j] - grand))), 0)
-    };
-    const df = {subject:n-1, rater:r-1, residual:(n-1)*(r-1)};
-    const anova = Object.fromEntries(Object.keys(ss).map(key => [key,{ss:ss[key],df:df[key],ms:ss[key]/df[key]}]));
-    const mse = anova.residual.ms;
-    const raw = {subject:(anova.subject.ms-mse)/r, rater:(anova.rater.ms-mse)/n, residual:mse};
-    const bounded = Object.fromEntries(Object.entries(raw).map(([key,value]) => [key, Math.max(0,value)]));
-    return {subjects:n,raters:r,anova,raw,bounded,clipped:Object.keys(raw).filter(key => raw[key] < 0)};
+    const columnSquareSum = columnSums.reduce((sum,v) => sum+v*v,0n);
+    return {n,r,unit,rowSquareSum,columnSquareSum,scoreSquareSum,total,columnSums,columnSquares,rowProducts};
   }
 
+  function fitSummary({n,r,unit,rowSquareSum,columnSquareSum,scoreSquareSum,total}) {
+    const scale = BigInt(n*r);
+    const correction = total*total;
+    const subjectSS = BigInt(n)*rowSquareSum - correction;
+    const raterSS = BigInt(r)*columnSquareSum - correction;
+    const residualSS = scale*scoreSquareSum - correction - subjectSS - raterSS;
+    // Only the final ratios return to binary64. Shift a large numerator before
+    // conversion so wide exponent ranges cannot overflow an intermediate Number.
+    function ratio(num, denominator) {
+      if (!num) return 0;
+      const sign = num < 0n ? -1 : 1;
+      const magnitude = num < 0n ? -num : num;
+      const shift = Math.max(0,magnitude.toString(2).length-62);
+      const mantissa = Number(magnitude >> BigInt(shift))/Number(denominator);
+      const normalizedExp = Math.floor(Math.log2(mantissa));
+      const value = (mantissa / 2**normalizedExp) * 2**(2*unit+shift+normalizedExp);
+      if (value === 0) throw Error("A nonzero variance is too small to report. Rescale scores.");
+      return sign*value;
+    }
+    const df = {subject:n-1,rater:r-1,residual:(n-1)*(r-1)};
+    const anova = {};
+    for (const [key,num] of Object.entries({subject:subjectSS,rater:raterSS,residual:residualSS})) {
+      anova[key] = {ss:ratio(num,scale),df:df[key],ms:ratio(num,scale*BigInt(df[key]))};
+    }
+    const denom = scale*BigInt(df.residual);
+    const raw = {
+      subject:ratio(subjectSS*BigInt(r-1)-residualSS,denom*BigInt(r)),
+      rater:ratio(raterSS*BigInt(n-1)-residualSS,denom*BigInt(n)),
+      residual:anova.residual.ms
+    };
+    const bounded = Object.fromEntries(Object.entries(raw).map(([key,value]) => [key,Math.max(0,value)]));
+    const exact = [BigInt(n)*(subjectSS*BigInt(r-1)-residualSS),
+                   BigInt(r)*(raterSS*BigInt(n-1)-residualSS), scale*residualSS].map(v=>v<0n ? 0n : v);
+    Object.defineProperty(bounded,exactParts,{value:exact});
+    return {subjects:n,raters:r,anova,raw,bounded,clipped:Object.keys(raw).filter(key => raw[key]<0)};
+  }
+
+  function estimate(matrix) { return fitSummary(summarize(matrix)); }
   function project(parts, k) {
     if (!Number.isSafeInteger(k) || k < 1) throw Error("Panel size must be a positive integer.");
     const relError = parts.residual / k;
     const absError = (parts.rater + parts.residual) / k;
     const coefficient = error => parts.subject + error === 0 ? null : parts.subject/(parts.subject+error);
+    if (parts[exactParts]) {
+      const [p,r,e]=parts[exactParts];
+      const signal=p*BigInt(k);
+      function exactCoefficient(error) {
+        const total=signal+error;
+        if (!total) return null;
+        if (!signal) return 0;
+        // Long division rounded at the scale of this ratio, including subunit values.
+        const shift=Math.max(0,total.toString(2).length-signal.toString(2).length)+56;
+        const q=(signal << BigInt(shift))/total;
+        return Number(q)*2**(-Math.min(shift,1022))*2**(-Math.max(0,shift-1022));
+      }
+      return {k,relError,absError,relative:exactCoefficient(e),absolute:exactCoefficient(r+e)};
+    }
     return {k,relError,absError,relative:coefficient(relError),absolute:coefficient(absError)};
   }
 
-  function study(matrix, maxPanel=20, target=0.8) {
+  function checkDesign(maxPanel,target) {
     if (!Number.isInteger(maxPanel) || maxPanel<1 || maxPanel>200)
       throw Error("Panel limit must be a whole number between 1 and 200.");
     if (!Number.isFinite(target) || target <= 0 || target >= 1) throw Error("Choose a target strictly between 0 and 1.");
-    const fit = estimate(matrix);
-    const curve = Array.from({length:maxPanel},(_,i) => project(fit.bounded,i+1));
-    function crossing(key) {
-      const hit = curve.find(row => row[key] !== null && row[key] >= target);
-      if (hit) return {status:"reached", k:hit.k};
-      if (curve[0][key] === null) return {status:"undefined",k:null};
-      return {status:fit.bounded.subject === 0 ? "unreachable" : "above budget",k:null};
-    }
-    return {...fit, maxPanel,target,curve,crossings:{relative:crossing("relative"),absolute:crossing("absolute")}};
   }
 
-  const api = {parseMatrix,estimate,project,study};
+  function crossings(parts, limit, target) {
+    const [p,r,e]=parts[exactParts];
+    // Target is the decimal the operator specifies (e.g., 0.8 = 4/5).
+    const [decimal,exponent="0"]=String(target).split("e");
+    const places=(decimal.split(".")[1] || "").length-Number(exponent);
+    const a=BigInt(decimal.replace(".","")) * 10n**BigInt(Math.max(0,-places));
+    const b=10n**BigInt(Math.max(0,places));
+    function first(error) {
+      if (p===0n) return {status:error===0n ? "undefined" : "unreachable",k:null};
+      const numerator=a*error, denominator=(b-a)*p;
+      const count=(numerator+denominator-1n)/denominator;
+      return count>BigInt(limit) ? {status:"above budget",k:null} : {status:"reached",k:Math.max(1,Number(count))};
+    }
+    return {relative:first(e),absolute:first(e+r)};
+  }
+
+  function study(matrix, maxPanel=20, target=0.8) {
+    checkDesign(maxPanel,target);
+    const fit = estimate(matrix);
+    const curve = Array.from({length:maxPanel},(_,i) => project(fit.bounded,i+1));
+    return {...fit,maxPanel,target,curve,crossings:crossings(fit.bounded,maxPanel,target)};
+  }
+
+  function sensitivity(matrix,maxPanel=20,target=0.8) {
+    checkDesign(maxPanel,target);
+    const s = summarize(matrix,true);
+    function describe(scenario,subjects,raters,fit) {
+      const unavailable = {status:"too few levels",k:null};
+      const decisions = fit ? crossings(fit.bounded,maxPanel,target) : {relative:unavailable,absolute:unavailable};
+      return {scenario,subjects,raters,...decisions,raw:fit?.raw || null};
+    }
+    const rows=[describe("Full sample",s.n,s.r,fitSummary(s))];
+    for (let j=0;j<s.r;j++) {
+      let fit=null;
+      if (s.r>2) {
+        const sum=s.columnSums[j], squares=s.columnSquares[j];
+        // Removing column j changes each row total by its score in column j.
+        fit=fitSummary({...s,r:s.r-1,total:s.total-sum,scoreSquareSum:s.scoreSquareSum-squares,
+          columnSquareSum:s.columnSquareSum-sum*sum,rowSquareSum:s.rowSquareSum-2n*s.rowProducts[j]+squares});
+      }
+      rows.push(describe("Omit rater "+(j+1),s.n,s.r-1,fit));
+    }
+    for (let parity=0;parity<=1;parity++) {
+      const subset=matrix.filter((_,i)=>i%2===parity);
+      rows.push(describe(parity===0 ? "Odd subject rows" : "Even subject rows",subset.length,s.r,
+        subset.length>=2 ? estimate(subset) : null));
+    }
+    return {maxPanel,target,rows};
+  }
+
+  function sensitivityCSV(result) {
+    const lines=[["scenario","subjects","observed_raters","panel_limit","target","G_status","G_min_panel",
+      "Phi_status","Phi_min_panel","raw_subject","raw_rater","raw_residual"]];
+    for (const row of result.rows)
+      lines.push([row.scenario,row.subjects,row.raters,result.maxPanel,result.target,row.relative.status,row.relative.k,
+        row.absolute.status,row.absolute.k,row.raw?.subject,row.raw?.rater,row.raw?.residual]);
+    return lines.map(line=>line.join(",")).join("\n")+"\n";
+  }
+  const api = {parseMatrix,estimate,project,study,sensitivity,sensitivityCSV};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else scope.RaterBudget = api;
 })(globalThis);
