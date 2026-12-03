@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "有限幂级数工坊",
+  "category": "G",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P15",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1612,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "代数学生在截断商环内解读复合、求逆和回代",
+  "main_user_action": "代数学生在截断商环内解读复合、求逆和回代",
+  "core_mechanism": "显式截断精度的有理幂级数运算与复合逆函数逐阶解、回代证书",
+  "inputs_outputs": "系数及精度→截断逆与可检验等式",
+  "distinct_from_related_projects": [
+    "导数磁带及插值与形式复合逆语义不同"
+  ],
+  "project_path": "series-foundry--4870ed28--p15",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "审查中",
+  "last_material_progress_at": "2026-12-03T10:56:55.129943+00:00",
+  "challenges": "单位与线性项可逆、截断传播",
+  "uncertainty": "常数非零复合会混入未给项",
+  "validation": "双向复合、已知 Catalan 系列",
+  "title": "有限幂级数工坊",
+  "version": "V1",
+  "run": "python3 series.py run examples/catalan.json",
+  "demo": "examples/catalan.json",
+  "keywords": [
+    "形式幂级数",
+    "复合逆",
+    "精度传播",
+    "Catalan",
+    "有理数"
+  ],
+  "evidence": [
+    "evidence/catalan-certificate.json",
+    "evidence/v1-tests.txt",
+    "evidence/references.md",
+    "evidence/iterations.md"
+  ]
+}
