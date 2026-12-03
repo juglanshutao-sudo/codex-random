@@ -7,15 +7,38 @@
   "project_path": "crumb-parity--0f263e--p16",
   "category": "F",
   "title": "分糕见证册",
-  "status": "V1 frozen for independent review",
-  "version": "V1",
+  "status": "R1 corrected; V2 author tests passed",
+  "version": "V2",
   "summary": "重演三人分糕修剪与余料分配，核对每一刀和全部交叉估值。",
   "core_mechanism": "Selfridge–Conway 精确有理数分配、最左切点、独立轨迹和完整无嫉妒证书核验",
-  "keywords": ["公平分配", "Selfridge–Conway", "连续资源", "有理数", "无嫉妒"],
+  "keywords": [
+    "公平分配",
+    "Selfridge–Conway",
+    "连续资源",
+    "有理数",
+    "无嫉妒"
+  ],
   "run": "python3 cake.py replay examples/workshop.json examples/workshop.cert.json",
-  "verification": [["python3","-B","-m","unittest","-q"]],
+  "verification": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ]
+  ],
   "demo": "evidence/workshop.txt",
-  "review": "reviews/README.md",
+  "review": "reviews/independent-v1.md",
   "readme": "README.md",
-  "evidence": ["RESEARCH.md", "STAGES.md", "evidence/v0-results.txt", "evidence/v1-tests.txt", "evidence/v1.sha256", "examples/workshop.cert.json"]
+  "evidence": [
+    "RESEARCH.md",
+    "STAGES.md",
+    "evidence/v0-results.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "examples/workshop.cert.json",
+    "evidence/v2-tests.txt",
+    "evidence/v2.sha256"
+  ]
 }

@@ -43,7 +43,7 @@ A 首先将整个蛋糕按自己的价值平分成三份。在 B 看来，若有
 ```sh
 python3 evidence/v0_probe.py
 python3 -B -m unittest -v
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/v2.sha256
 ```
 
 生产者逐段累积求刀位。验证器用端点累计积分之差核算目标，并检查刀位左侧是否存在正密度，以复核最左选择；覆盖、逐次合法选择和九项比较分别检查。测试还在原始边界与成品区间端点的共同细分上取中点，独立核对所有权和值。
