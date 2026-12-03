@@ -119,9 +119,27 @@ def read_cfg(handle):
     return Config(station, device, count, start, trigger, mult, rates, ends, anchors)
 
 
+def dat_lines(handle):
+    """Accept one DOS end marker and verify that it really ends the file."""
+    ended = False
+    for physical, line in enumerate(handle,1):
+        if ended:
+            if line.strip(' \t\r\n'):
+                raise FormatError(f"DAT:{physical} SUB 结束标志后仍有内容")
+            continue
+        prefix, mark, tail = line.partition('\x1a')
+        if mark:
+            if tail.strip(' \t\r\n'):
+                raise FormatError(f"DAT:{physical} SUB 结束标志后仍有内容")
+            ended = True
+            if not prefix.strip():
+                continue
+        yield prefix
+
+
 def read_dat(handle, channels):
     rows = []
-    reader = csv.reader(handle, strict=True)
+    reader = csv.reader(dat_lines(handle), strict=True)
     for fields in reader:
         line = reader.line_num
         if len(fields) != 2 + channels:

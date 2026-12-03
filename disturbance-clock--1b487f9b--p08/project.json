@@ -5,9 +5,15 @@
   "category": "C",
   "core_mechanism": "按分段采样率积分样本时刻，和显式时间戳对账并定位缺号",
   "owner": "P08 独立负责人",
-  "keywords": ["COMTRADE", "分段采样", "时标", "CFG", "DAT"],
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "keywords": [
+    "COMTRADE",
+    "分段采样",
+    "时标",
+    "CFG",
+    "DAT"
+  ],
+  "status": "SUB 文件边界已修正",
+  "version": "V2",
   "run": "python3 clock.py examples/switch.cfg",
   "demo": "evidence/demo.txt",
   "review": "reviews/"

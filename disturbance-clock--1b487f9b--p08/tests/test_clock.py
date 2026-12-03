@@ -23,6 +23,14 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(r["first_excess"]["recorded_trigger_us"], "1006")
         self.assertEqual(r["flags"], {"residual_exceeds": 1})
 
+    def test_dos_end_marker_forms(self):
+        baseline=check()
+        for data in [DAT.rstrip()+'\x1a', DAT+'\x1a\r\n', DAT+'\x1a\n\r\n']:
+            self.assertEqual(check(dat=data),baseline)
+        for data in [DAT+'\x1a\n8,0,0,0',DAT+'\x1aX', DAT+'\x1a\x1a']:
+            with self.assertRaisesRegex(FormatError,'SUB'):
+                check(dat=data)
+
     def test_blanks_and_all_zeros(self):
         for dat, state in [("1,,1,1\n2,,1,1", "blank"), ("1,0,1,1\n2,0,1,1", "ambiguous_zero_column")]:
             with self.subTest(state=state):
