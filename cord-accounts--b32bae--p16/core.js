@@ -70,6 +70,15 @@ const Khipu = (() => {
       record.title = "支绳参与的分层账"; cords.P1 = encode(17); cords.P1s1 = encode(12);
       cords.P2 = encode(29); cords.T1 = encode(58); cords.P1s1[2] = {kind: "lost"};
       record.relations = [{total: "P2", parts: ["P1", "P1s1"]}, {total: "T1", parts: ["P2", "P1", "P1s1"]}];
+    } else if (which === "localConflict") {
+      record.title = "未解支绳旁的差额"; cords.T1 = encode(131);
+      cords.P1s1[2] = {kind: "other", raw: "双轴状，数值不明"};
+    } else if (which === "localReadings") {
+      record.title = "两条可核对的悬绳";
+      cords.P1 = encode(101); cords.P2 = encode(101);
+      cords.P1[2] = {kind:"lost"}; cords.P2[2] = {kind:"covered"};
+      cords.P1s1[2] = {kind:"other", raw:"外缘带环，结型不明"};
+      record.relations = [{total:"P2", parts:["P1"]}, {total:"T1", parts:["P2","P1s1"]}];
     } else if (which === "raw") {
       record.title = "留下原始观察"; cords.P1[2] = {kind: "other", raw: "双轴状，外侧多一圈"};
     } else {
@@ -80,12 +89,13 @@ const Khipu = (() => {
 
   // Every digit tuple forces at most one incoming carry vector. Coalesce tuples
   // with the same incoming/outgoing carries before joining decimal columns.
-  function column(record, place, rels, details) {
-    const choices = ids.map(id => digits(record.cords[id][place], place));
+  function column(record, members, place, rels, details) {
+    const choices = members.map(id => digits(record.cords[id][place], place));
     const transitions = new Map();
-    for (const a of choices[0]) for (const b of choices[1])
-      for (const c of choices[2]) for (const d of choices[3]) {
-        const tuple = [a,b,c,d], incoming = [], outgoing = [];
+    const tuples = choices.reduce((prefixes, allowed) =>
+      prefixes.flatMap(prefix => allowed.map(digit => [...prefix, digit])), [[]]);
+    for (const tuple of tuples) {
+        const incoming = [], outgoing = [];
         let valid = true;
         for (const r of rels) {
           const delta = r.parts.reduce((s, ix) => s + tuple[ix], 0) - tuple[r.total];
@@ -97,7 +107,7 @@ const Khipu = (() => {
         const src = incoming.join(","), dst = outgoing.join(",");
         if (!transitions.has(src)) transitions.set(src, new Map());
         const links = transitions.get(src);
-        if (!links.has(dst)) links.set(dst, {count: 0, samples: [], sets: ids.map(() => new Set())});
+        if (!links.has(dst)) links.set(dst, {count: 0, samples: [], sets: members.map(() => new Set())});
         const edge = links.get(dst);
         edge.count++;
         if (details) {
@@ -108,22 +118,22 @@ const Khipu = (() => {
     return transitions;
   }
 
-  function enumerate(record, relations, details) {
-    const rels = relations.map(r => ({total: ids.indexOf(r.total), parts: r.parts.map(id => ids.indexOf(id))}));
+  function enumerate(record, members, relations, details) {
+    const rels = relations.map(r => ({total: members.indexOf(r.total), parts: r.parts.map(id => members.indexOf(id))}));
     const zero = rels.map(() => 0).join(",");
-    let states = new Map([[zero, {count: 1, samples: [[0,0,0,0]], sets: ids.map(() => new Set([0]))}]]);
+    let states = new Map([[zero, {count: 1, samples: [members.map(() => 0)], sets: members.map(() => new Set([0]))}]]);
     for (let place = 2; place >= 0; place--) {
       const weight = 10 ** (2-place);
-      const edges = column(record, place, rels, details);
+      const edges = column(record, members, place, rels, details);
       const next = new Map();
       for (const [src, low] of states) for (const [dst, high] of edges.get(src) || []) {
-        if (!next.has(dst)) next.set(dst, {count: 0, samples: [], sets: ids.map(() => new Set())});
+        if (!next.has(dst)) next.set(dst, {count: 0, samples: [], sets: members.map(() => new Set())});
         const full = next.get(dst);
         full.count += low.count * high.count;
         if (details) {
           for (const l of low.samples) for (const h of high.samples)
             if (full.samples.length < 2) full.samples.push(l.map((v, i) => v + weight*h[i]));
-          ids.forEach((_, i) => {
+          members.forEach((_, i) => {
             for (const v of low.sets[i]) for (const digit of high.sets[i]) full.sets[i].add(v + weight*digit);
           });
         }
@@ -133,25 +143,89 @@ const Khipu = (() => {
     return states.get(zero);
   }
 
+  function solveGroup(record, members, relations) {
+    const full = enumerate(record, members, relations, true);
+    const group = {members, relations};
+    if (!full) {
+      let conflict = [...relations];
+      for (const relation of relations) {
+        const rest = conflict.filter(r => r !== relation);
+        if (!enumerate(record, members, rest, false)) conflict = rest;
+      }
+      return {...group, status:"conflict", count:0, witnesses:[], conflict};
+    }
+    const filtered = Object.fromEntries(members.map((id,i) => [id,[...full.sets[i]].sort((a,b) => a-b)]));
+    const witnesses = full.samples.map(s => Object.fromEntries(members.map((id,i) => [id,s[i]])));
+    return {...group, status:full.count === 1 ? "unique":"multiple", count:full.count, filtered, witnesses};
+  }
+
   function solve(record) {
     validate(record);
     const domains = Object.fromEntries(ids.map(id => [id, candidates(record.cords[id])]));
     const unresolved = ids.flatMap(id => record.cords[id].flatMap((k, i) => digits(k,i).length ? [] : [{id, i}]));
-    if (unresolved.length) return {status: "uninterpreted", domains, unresolved};
-    const full = enumerate(record, record.relations, true);
-    if (!full) {
-      let conflict = [...record.relations];
-      for (const relation of record.relations) {
-        const rest = conflict.filter(r => r !== relation);
-        if (!enumerate(record, rest, false)) conflict = rest;
+    const readable = ids.filter(id => domains[id].length);
+    const known = record.relations.filter(r => [r.total,...r.parts].every(id => domains[id].length));
+    const deferred = record.relations.filter(r => !known.includes(r));
+    // Fully readable equations connect their members. An unresolved equation
+    // remains an explicit pending obligation and cannot merge their readings.
+    const unassigned = new Set(readable);
+    const groups = [];
+    while (unassigned.size) {
+      const seed = unassigned.values().next().value;
+      const members = new Set([seed]);
+      const relations = new Set();
+      for (const id of members) {
+        unassigned.delete(id);
+        for (const relation of known) {
+          const scope = [relation.total, ...relation.parts];
+          if (!scope.includes(id)) continue;
+          relations.add(relation);
+          for (const other of scope) members.add(other);
+        }
       }
-      return {status: "conflict", count: 0, witnesses: [], domains, conflict};
+      groups.push(solveGroup(record, ids.filter(id => members.has(id)), [...relations]));
     }
-    const filtered = Object.fromEntries(ids.map((id,i) => [id,[...full.sets[i]].sort((a,b) => a-b)]));
-    const witnesses = full.samples.map(s => Object.fromEntries(ids.map((id,i) => [id,s[i]])));
-    return {status: full.count === 1 ? "unique" : "multiple", count: full.count, domains, filtered, witnesses};
+    const common = {domains, unresolved, deferred, groups};
+    const contradiction = groups.find(g => g.status === "conflict");
+    if (contradiction) return {...common, status:"conflict", count:0, witnesses:[], conflict:contradiction.conflict};
+    if (unresolved.length) return {...common, status:"uninterpreted", witnesses:[]};
+
+    let count = 1, witnesses = [{}];
+    for (const group of groups) {
+      count *= group.count;
+      witnesses = witnesses.flatMap(w => group.witnesses.map(local => ({...w, ...local}))).slice(0,2);
+    }
+    const filtered = Object.assign({}, ...groups.map(g => g.filtered));
+    return {...common, status:count === 1 ? "unique":"multiple", count, filtered, witnesses};
   }
 
-  return {ids, positions, unknown, digits, encode, candidates, validate, sample, solve};
+  function compareReading(record, values) {
+    const marks = {};
+    let mismatch = false, incomplete = false;
+    for (const id of ids) {
+      const value = values[id];
+      const proposed = value == null ? null : encode(value);
+      marks[id] = record.cords[id].map((k,i) => {
+        const allowed = digits(k,i);
+        if (!allowed.length) { incomplete = true; return "未解释"; }
+        if (!proposed) { incomplete = true; return "未输入"; }
+        if (!allowed.includes(digits(proposed[i],i)[0])) { mismatch = true; return "不符"; }
+        return allowed.length === 1 ? "相符" : "可能";
+      });
+    }
+    const statements = record.relations.map(relation => {
+      const parts = relation.parts.map(id => values[id]), total = values[relation.total];
+      if (total == null || parts.some(n => n == null)) {
+        incomplete = true;
+        return {relation, parts, total, matches:null};
+      }
+      const matches = parts.reduce((sum,n) => sum+n,0) === total;
+      if (!matches) mismatch = true;
+      return {relation, parts, total, matches};
+    });
+    return {marks, statements, status:mismatch ? "conflict" : incomplete ? "partial" : "compatible"};
+  }
+
+  return {ids, positions, unknown, digits, encode, candidates, validate, sample, solve, compareReading};
 })();
 if (typeof module !== "undefined") module.exports = Khipu;

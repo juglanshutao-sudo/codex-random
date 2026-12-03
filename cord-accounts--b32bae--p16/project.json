@@ -5,10 +5,17 @@
   "slot": "P16",
   "title": "绳结账房",
   "category": "G",
-  "core_mechanism": "经典数值型 khipu 的逐位观测转录、十进制进位约束求解、多解见证及反向结图",
-  "status": "V1",
-  "version": "1.0.0",
+  "core_mechanism": "逐位观察转录、显式汇总声明的连通分组求解、局部与全账见证、待解释记录及反向核验",
+  "status": "V3待独立复验",
+  "version": "3.0.0",
   "demo": "index.html",
   "run": "python -m http.server 48116 --bind 127.0.0.1",
-  "keywords": ["khipu", "博物馆教育", "数字人文", "数位", "显式汇总关系", "残缺证据"]
+  "keywords": [
+    "khipu",
+    "博物馆教育",
+    "数字人文",
+    "数位",
+    "显式汇总关系",
+    "残缺证据"
+  ]
 }

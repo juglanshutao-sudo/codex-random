@@ -31,16 +31,27 @@ function setMode(m){
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
   render();
 }
-function update(){result=solve(record);dirty=true;notice();render();}
+function resetReverse(){
+  reverseValues=ids.map(id=>{
+    const group=result.groups.find(g=>g.members.includes(id));
+    return group?.witnesses[0]?.[id] ?? result.domains[id][0] ?? null;
+  });
+  reverseInput=[...reverseValues];
+}
+function update(){result=solve(record);resetReverse();dirty=true;notice();render();}
 function focusBack(selector){const el=$(selector);if(el)el.focus({preventScroll:true});}
-function sampleId(){return {partial:"A",whole:"B",conflict:"C",layered:"D",raw:"E"}[sampleKey]||"↗";}
+function sampleId(){return {partial:"A",whole:"B",conflict:"C",layered:"D",raw:"E",localConflict:"F",localReadings:"G"}[sampleKey]||"↗";}
 function plate(rec,title,selected,caption){
-  return '<article class="plate"><div class="plate-head"><h2>'+title+'</h2><small>'+caption+'</small></div><div class="sheet">'+Diagram.draw(rec,selected,title)+'</div><div class="legend"><span><b>│</b>完整空位</span><span><b>⌁</b>断失</span><span><b>⫻</b>遮挡</span><span><b>?</b>待解释</span></div></article>';
+  const absent=Object.values(rec.cords).some(cord=>cord.some(mark=>mark.kind==="unsupplied"));
+  return '<article class="plate"><div class="plate-head"><h2>'+title+'</h2><small>'+caption+'</small></div><div class="sheet">'+Diagram.draw(rec,selected,title)+'</div><div class="legend"><span><b>│</b>完整空位</span><span><b>⌁</b>断失</span><span><b>⫻</b>遮挡</span><span><b>?</b>待解释</span>'+(absent?'<span><b>—</b>未输入</span>':'')+'</div></article>';
 }
 function field(sel,label,options,value){return '<div class="field"><label for="'+sel+'">'+label+'</label><select id="'+sel+'">'+opts(options,value)+'</select></div>';}
 function brief(){
-  if(result.status==="uninterpreted")return ["有观察尚未解释","保留原始标记后，可以继续查阅其他绳条的读数。"];
-  if(!result.count)return ["观察与汇总矛盾","查看发生冲突的关系以及各绳的原始读数。"];
+  const pendingCount=result.unresolved.length;
+  if(result.status==="conflict")return ["观察与汇总矛盾",
+    "可核对的声明已排除全部完整读法。"+(pendingCount?"另有 "+pendingCount+" 处观察尚未解释。":"")];
+  if(result.status==="uninterpreted")return ["有观察尚未解释",
+    "完整读法数量未定。已核对 "+(record.relations.length-result.deferred.length)+" 条声明，"+result.deferred.length+" 条待解释。"];
   return [result.count.toLocaleString("zh-CN")+" 组相容读法",record.relations.length?
     record.relations.map(equation).join("；"):"当前未声明汇总关系，各绳独立读数。"];
 }
@@ -68,48 +79,64 @@ function observe(){
     editor+'<p class="hint">'+esc(desc)+'</p><div class="readout"><small>'+id+' · 仅凭观察的整绳候选</small><div class="digits">'+label+'</div></div></section></div>'+
     '<section class="result"><div class="result-head"><div><h2>账目核对 <strong class="em">'+summary[0]+'</strong></h2><p class="small rule">'+esc(summary[1])+'</p></div><button class="link" data-go="ledger">查看账目 →</button></div></section>';
 }
+function localAnalysis(){
+  const rows=result.groups.map(group=>{
+    const label=group.count===0?"确定矛盾":group.count===1?"唯一读法":group.count+" 组读法";
+    const scope=group.relations.length?group.relations.map(equation).join("；"):"独立观察，尚无可核对的声明连接此绳。";
+    let examples="";
+    if(group.count===0){
+      examples=group.conflict.map(r=>{
+        const exact=[...r.parts,r.total].every(id=>result.domains[id].length===1);
+        const detail=exact?r.parts.map(id=>result.domains[id][0]).join(" + ")+" = "+r.parts.reduce((v,id)=>v+result.domains[id][0],0)+"，"+r.total+" 观察为 "+result.domains[r.total][0]:"此组关系共用绳条，各自的读法无法同时成立。";
+        return '<div class="wit"><b>'+equation(r)+'</b><br>'+detail+'</div>';
+      }).join("");
+      examples='<p class="hint">以下声明构成一组不可再缩减的冲突。</p>'+examples;
+    }else{
+      examples=group.witnesses.map((w,i)=>'<div class="group-witness">读法 '+(i+1)+'　'+group.members.map(id=>id+' = '+w[id]).join("　")+'</div>').join("");
+    }
+    return '<article class="group-entry '+(group.count===0?'group-conflict':'')+'"><div class="group-title"><b>'+group.members.join(" · ")+'</b><strong>'+label+'</strong></div><p class="hint">'+scope+'</p>'+examples+'</article>';
+  }).join("");
+  const deferred=result.deferred.map(r=>{
+    const missing=[...r.parts,r.total].filter(id=>!result.domains[id].length);
+    return '<p class="rule">'+equation(r)+'　<span>等待 '+missing.join("、")+' 的数值解释</span></p>';
+  }).join("");
+  const unknown=result.unresolved.map(({id,i})=>'<p>'+id+' · '+positions[i]+'　'+esc(describe(record.cords[id][i]))+'</p>').join("");
+  return '<details class="local-details" '+(result.unresolved.length || result.count===0?"open":"")+'><summary>分组核对结果（'+result.groups.length+' 组可读绳）</summary><p class="hint">共用绳条的可验声明合在一组。每组只给出本组内成立的读法。</p>'+rows+
+    (unknown?'<section class="pending-observation"><h3>保留原始观察</h3>'+unknown+(deferred?'<h3>暂缓的声明</h3>'+deferred:'<p>这些绳条未参与任何声明。</p>')+'</section>':'')+'</details>';
+}
 function ledger(){
   const summary=brief();
-  const rawTable='<table class="matrix"><thead><tr><th>绳号</th><th>仅凭观察</th><th>加入汇总后</th></tr></thead><tbody>'+ids.map(id=>'<tr><td>'+id+'</td><td>'+listValues(result.domains[id])+'</td><td>'+(result.filtered?listValues(result.filtered[id]):result.count===0?"∅":"待解释")+'</td></tr>').join("")+'</tbody></table>';
+  const rawTable='<table class="matrix"><thead><tr><th>绳号</th><th>仅凭观察</th><th>本组核对后</th></tr></thead><tbody>'+ids.map(id=>{
+    const group=result.groups.find(g=>g.members.includes(id));
+    const reading=!group?"未解释":group.count===0?"∅ · 本组矛盾":listValues(group.filtered[id]);
+    return '<tr><td>'+id+'</td><td>'+listValues(result.domains[id])+'</td><td>'+reading+'</td></tr>';
+  }).join("")+'</tbody></table>';
   let proof="";
-  if(result.status==="uninterpreted"){
-    proof='<h3>待解释的观察</h3>'+result.unresolved.map(({id,i})=>'<div class="line">'+id+' · '+positions[i]+' · '+esc(describe(record.cords[id][i]))+'</div>').join("");
-  }else if(result.status==="conflict"){
-    proof='<h3>冲突记录</h3><p class="hint">下列关系合在一起无解，单独移除其中任一条后，这组冲突便可解除。</p>'+result.conflict.map(r=>{
-      const exact=[...r.parts,r.total].every(id=>result.domains[id].length===1);
-      const expr=exact?r.parts.map(id=>result.domains[id][0]).join(" + ")+" = "+r.parts.reduce((s,id)=>s+result.domains[id][0],0)+"，"+r.total+" 观察为 "+result.domains[r.total][0]:"各绳原始候选见上表。";
-      return '<div class="wit">'+equation(r)+'<br>'+expr+'</div>';
-    }).join("");
-  }else{
+  if(result.count>0){
     proof='<h3>完整读法见证</h3><p class="hint">每行给出同时满足观察和全部声明的一组读数。</p>'+result.witnesses.map((w,j)=>'<div class="wit"><b>读法 '+(j+1)+'</b>　'+ids.map(id=>id+' = '+w[id]).join('　')+'</div>').join("");
   }
+  proof+=localAnalysis();
   let relations=record.relations.map((r,j)=>'<div class="rule-row line"><span class="rule">'+equation(r)+'</span><button data-remove="'+j+'" aria-label="移除 '+equation(r)+'">移除</button></div>').join("");
   if(!relations)relations='<p class="hint">尚无声明。每条绳按自身观察独立计数。</p>';
-  return '<div class="split"><section class="panel"><div class="panel-head"><h2>核对结果</h2><span class="micro">LEDGER</span></div><div aria-live="polite" class="output-box '+(result.count===0?"conflict":"")+'"><div class="status-title">'+summary[0]+'</div><p>'+record.relations.length+' 条明确声明 · 四条绳联合验算</p></div>'+rawTable+'<div class="spaced">'+proof+'</div></section>'+
+  return '<div class="split"><section class="panel"><div class="panel-head"><h2>核对结果</h2><span class="micro">LEDGER</span></div><div aria-live="polite" class="output-box '+(result.count===0?"conflict":"")+'"><div class="status-title">'+summary[0]+'</div><p>'+esc(summary[1])+'</p></div>'+rawTable+'<div class="spaced">'+proof+'</div></section>'+
     '<section class="panel"><div class="panel-head"><h2>汇总关系</h2><span class="badge">已声明 '+record.relations.length+' 条</span></div>'+relations+'<div class="spaced"><h3>添加一条声明</h3><p class="hint">选出总绳，再勾选参与这一笔合计的分绳。</p>'+
     field("total","总绳",ids.map(id=>[id,id+" · "+names[id]]),newTotal)+'<div class="field"><span class="label">分绳</span><div class="checks">'+ids.filter(id=>id!==newTotal).map(id=>'<label><input type="checkbox" data-part="'+id+'" '+(newParts.includes(id)?"checked":"")+'>'+id+'</label>').join("")+'</div></div><button id="declare" class="primary">添加关系</button></div></section></div>';
 }
 function reverse(){
-  const rebuilt={cords:Object.fromEntries(ids.map((id,i)=>[id,encode(reverseValues[i])]))};
-  let match=true,uninterpreted=false;
-  const rows=ids.map((id,j)=>{
-    const labels=record.cords[id].map((k,i)=>{
-      const ds=digits(k,i),v=digits(rebuilt.cords[id][i],i)[0];let verdict;
-      if(!ds.length){uninterpreted=true;verdict="未解释";}
-      else if(!ds.includes(v)){match=false;verdict="不符";}
-      else verdict=ds.length>1?"可能":"相符";
-      return verdict;
-    });
-    return '<tr><td>'+id+'</td><td>'+reverseValues[j]+'</td>'+labels.map(s=>'<td>'+s+'</td>').join("")+'</tr>';
+  const values=Object.fromEntries(ids.map((id,i)=>[id,reverseValues[i]]));
+  const rebuilt={cords:Object.fromEntries(ids.map(id=>[id,values[id]==null?
+    positions.map(()=>({kind:"unsupplied"})):encode(values[id])]))};
+  const comparison=Khipu.compareReading(record,values);
+  const readingStatus={conflict:"输入存在冲突",partial:"可核部分相容，仍有未解释或未输入项",compatible:"观察与声明相容"}[comparison.status];
+  const rows=ids.map(id=>'<tr><td>'+id+'</td><td>'+(values[id]??"未输入")+'</td>'+comparison.marks[id].map(s=>'<td>'+s+'</td>').join("")+'</tr>').join("");
+  const eqs=comparison.statements.map(({relation,parts,total,matches})=>{
+    const check=matches===null?"缺少输入，算式待核":parts.join(" + ")+(matches?" = ":" ≠ ")+total;
+    const reason=result.deferred.includes(relation)?" · 原观察的这条声明待解释":"";
+    return '<p class="rule">'+equation(relation)+'　'+check+reason+'</p>';
   }).join("");
-  const eqs=record.relations.map(r=>{
-    const nums=r.parts.map(id=>reverseValues[ids.indexOf(id)]),target=reverseValues[ids.indexOf(r.total)],ok=nums.reduce((a,b)=>a+b,0)===target;
-    if(!ok)match=false;
-    return '<p class="rule">'+equation(r)+'　'+nums.join(" + ")+(ok?" = ":" ≠ ")+target+'</p>';
-  }).join("");
-  return '<section class="panel"><div class="panel-head"><h2>从读数还原结图</h2><span class="micro">ENCODER</span></div><form id="encoder"><div class="reverse-inputs">'+ids.map((id,i)=>'<label class="field" for="n-'+id+'">'+id+' · '+names[id]+'<input id="n-'+id+'" name="'+id+'" type="number" required min="0" max="999" step="1" value="'+esc(reverseInput[i])+'"></label>').join("")+'</div><button class="primary">生成对照</button></form></section>'+
+  return '<section class="panel"><div class="panel-head"><h2>从读数还原结图</h2><span class="micro">ENCODER</span></div><p class="hint">可读绳预填一组局部读数。未知结型留空，也可手动输入一个假设值作对照。</p><form id="encoder"><div class="reverse-inputs">'+ids.map((id,i)=>'<label class="field" for="n-'+id+'">'+id+' · '+names[id]+'<input id="n-'+id+'" name="'+id+'" type="number" '+(result.domains[id].length?"required":"")+' placeholder="待输入" min="0" max="999" step="1" value="'+esc(reverseInput[i]??'')+'"></label>').join("")+'</div><button class="primary">生成对照</button></form></section>'+
     '<div class="compare-grid">'+plate(record,"当前观察",null,"OBS")+plate(rebuilt,"反向编码",null,"ENC")+'</div>'+
-    '<section class="compare-card spaced"><div class="panel-head"><h2>逐位对照</h2><span class="badge">'+(!match?"存在冲突":uninterpreted?"部分观察未解释":"观察与声明相容")+'</span></div><table class="matrix"><thead><tr><th>绳号</th><th>输入值</th><th>百位</th><th>十位</th><th>个位</th></tr></thead><tbody>'+rows+'</tbody></table><div class="spaced">'+(eqs||'<p>本录入单未声明汇总关系。</p>')+'</div><p class="hint">“可能”表示原位区断失或遮挡，输入数值只是其中一种补读。</p></section>';
+    '<section class="compare-card spaced"><div class="panel-head"><h2>逐位对照</h2><span class="badge '+(comparison.status==='conflict'?'negative':'')+'">'+readingStatus+'</span></div><table class="matrix"><thead><tr><th>绳号</th><th>输入值</th><th>百位</th><th>十位</th><th>个位</th></tr></thead><tbody>'+rows+'</tbody></table><p class="source-verdict">原录入单 · '+brief()[0]+'</p><div class="spaced">'+(eqs||'<p>本录入单未声明汇总关系。</p>')+'</div><p class="hint">“可能”表示原位区断失或遮挡，输入数值只是其中一种补读。</p></section>';
 }
 function render(){$("#work").innerHTML=mode==="observe"?observe():mode==="ledger"?ledger():reverse();}
 function selectZone(id,i){active={id,i};render();}
@@ -156,14 +183,15 @@ $("#work").addEventListener("change",e=>{
 });
 $("#work").addEventListener("submit",e=>{
   if(e.target.id!=="encoder")return;
-  e.preventDefault();reverseValues=ids.map(id=>Number(new FormData(e.target).get(id)));reverseInput=[...reverseValues];render();notice("已生成四条绳的对照。");
+  e.preventDefault();const form=new FormData(e.target);
+  reverseValues=ids.map(id=>form.get(id)===""?null:Number(form.get(id)));reverseInput=[...reverseValues];render();notice("已生成四条绳的对照。");
 });
 function install(next,key){
   record=next;sampleKey=key;dirty=false;result=solve(record);active={id:"P1",i:2};
   const prev=$("#sample option[value=import]");if(prev)prev.remove();
   if(key==="import")$("#sample").add(new Option(record.title,"import"));
   $("#sample").value=key;newTotal="T1";newParts=["P1","P2"];
-  const initial=result.witnesses?.[0];reverseValues=ids.map(id=>initial?.[id]??result.domains[id][0]??0);reverseInput=[...reverseValues];
+  resetReverse();
   setMode("observe");
 }
 function replace(next,key){

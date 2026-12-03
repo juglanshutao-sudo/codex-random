@@ -49,6 +49,8 @@ const Diagram = (() => {
       body+='<rect x="-15" y="-14" width="30" height="28" rx="5" fill="#293e35" stroke="#d5bf91" stroke-dasharray="3 3"/>';
       if(k.kind==="lost") body+=path("M-3 -14 2 -8 -2 -4 M2 14 -1 9 2 6",p[2],2.6);
       else for(let i=-7;i<=7;i+=5) body+=path("M"+(i-4)+" 6 l8 -12","#d5bf91",1.8);
+    }else if(k.kind==="unsupplied"){
+      body+='<rect x="-13" y="-11" width="26" height="22" rx="3" fill="#31483d" stroke="#c3c2aa" stroke-dasharray="2 3"/><text y="4" text-anchor="middle" fill="#e3dfc8" font-size="13">—</text>';
     }else if(k.kind==="other" || k.kind==="pending"){
       body+='<circle r="12" fill="#58483b" stroke="#ead8a9"/><text text-anchor="middle" y="6" font-size="17" fill="#fff1d6">?</text>';
     }

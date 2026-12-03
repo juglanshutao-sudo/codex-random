@@ -101,6 +101,55 @@ with local_site() as url, sync_playwright() as driver, TemporaryDirectory() as t
     assert phone.locator(".wit").count()==2
     phone.locator(".guide summary").click()
     assert phone.locator(".knot-key svg").count()==3
+    phone.locator("#file").set_input_files(str(ROOT/"examples/localConflict.json"))
+    assert "观察与汇总矛盾" in phone.locator(".result").inner_text()
+    phone.get_by_role("button",name="核对账目",exact=True).click()
+    assert "101 + 29 = 130" in phone.locator(".wit").inner_text()
+    assert "T1 观察为 131" in phone.locator(".wit").inner_text()
+    assert "双轴状，数值不明" in phone.locator(".pending-observation").inner_text()
+    phone.screenshot(path=out/"v3-mobile-conflict.png",full_page=True)
+    assert phone.evaluate("document.documentElement.scrollWidth === innerWidth")
+    phone.get_by_role("button",name="反向编码",exact=True).click()
+    assert phone.locator("#n-P1s1").input_value()==""
+    assert "输入存在冲突" in phone.locator(".compare-card .badge").inner_text()
+    assert "观察与汇总矛盾" in phone.locator(".source-verdict").inner_text()
+    phone.get_by_role("button",name="生成对照").click()
+    assert "未输入" in phone.locator(".compare-card .matrix").inner_text()
+    with phone.expect_download() as d:
+        phone.locator("#save").click()
+    d.value.save_as(saved)
+    assert json.loads(saved.read_text())==json.loads((ROOT/"examples/localConflict.json").read_text())
+    page.locator("#file").set_input_files(str(saved))
+    page.get_by_role("button",name="核对账目",exact=True).click()
+    assert "双轴状，数值不明" in page.locator(".pending-observation").inner_text()
+    assert "观察与汇总矛盾" in page.locator(".status-title").inner_text()
+    page.locator("[data-remove]").click()
+    assert "尚未解释" in page.locator(".status-title").inner_text()
+    assert page.locator(".group-title").count()==3
+    page.locator("#declare").click()
+    assert "矛盾" in page.locator(".status-title").inner_text()
+    page.locator("#sample").select_option("localReadings")
+    page.locator("dialog button[value=replace]").click()
+    page.get_by_role("button",name="核对账目",exact=True).click()
+    assert "10 组读法" in page.locator(".local-details").inner_text()
+    assert "T1 = 130" in page.locator(".local-details").inner_text()
+    assert "等待 P1s1 的数值解释" in page.locator(".pending-observation").inner_text()
+    assert "完整读法数量未定" in page.locator(".output-box").inner_text()
+    page.screenshot(path=out/"v3-desktop-groups.png",full_page=True)
+    page.get_by_role("button",name="反向编码",exact=True).click()
+    assert page.locator("#n-P1s1").input_value()==""
+    assert "原观察的这条声明待解释" in page.locator(".compare-card").inner_text()
+    page.locator("#n-P1s1").fill("12")
+    page.get_by_role("button",name="生成对照").click()
+    assert "输入存在冲突" in page.locator(".compare-card .badge").inner_text()
+    assert "有观察尚未解释" in page.locator(".source-verdict").inner_text()
+    page.screenshot(path=out/"v3-reverse-hypothesis.png",full_page=True)
+    checks+=["review counterexample: independent arithmetic conflict remains visible beside raw mark",
+             "unknown cord left empty in reverse encoding; source and proposal verdicts explicit",
+             "mobile exported record reopened with identical raw, relations and local conflict",
+             "remove/add produces unresolved/conflict transitions",
+             "connected readable pair has ten local readings, unconnected readable top cord has one",
+             "blocked relation remains pending when a reverse input violates it"]
     assert not errors,errors
     checks+=["390 px view: no horizontal overflow; ledger operable","no browser page errors"]
     report={"browser":browser.version,"checks":checks,"errors":errors,"sizes":[[1440,1000],[390,844]]}
