@@ -349,7 +349,7 @@
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 · Mastermind、重复色、最坏分支、回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 - [会晃的夜宵](../../wobblewaiter--aab35e--p14/) · V3 独立复验通过。乐手只在休止时接盘。侍者要在另一只盘子将倾时作决定，再从同一拍接手重演。 · 回合游戏、转盘平衡、节拍窗口、分岔回演 [体验](../../wobblewaiter--aab35e--p14/artifacts/comparison.png) [审查](../../wobblewaiter--aab35e--p14/docs/delivery.md)
 
-## 实用独立软件（453）
+## 实用独立软件（454）
 
 - [双坐标体素尺](../../affine-crosscheck--1b487f9b--p05/) · 研发与独立复验通过。从四元数、体素尺度与 qfac 重建 qform，对比 sform 的基向量、手性和八角点距离，区分未知坐标系 · NIfTI-1、qform、sform、四元数、影像归档 [体验](../../affine-crosscheck--1b487f9b--p05/evidence/V3-demo.txt) [审查](../../affine-crosscheck--1b487f9b--p05/reviews/README.md)
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
@@ -461,6 +461,7 @@
 - [标本附表对账 · DwC Link](../../dwc-link--13021313--p05/) · 已完成并通过独立复验。Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions · Darwin Core、biodiversity、publisher、foreign key、CLI [体验](../../dwc-link--13021313--p05/evidence/estuary-handoff.json) [审查](../../dwc-link--13021313--p05/reviews/final.md)
 - [DXF Arcbook · 多段线圆弧账本](../../dxf-arcbook--a27f--p08/) · 独立复核通过。读取LWPOLYLINE弓高系数，逐段推导圆心、扫角和带弓形的有向面积 · ASCII DXF、LWPOLYLINE、bulge、OCS、圆弧有向面积、来源行号 [体验](../../dxf-arcbook--a27f--p08/evidence/workshop.png) [审查](../../dxf-arcbook--a27f--p08/docs/review.md)
 - [观测时刻地球定向表](../../earth-turn-sheet--b2cf--p05/) · 完成 · 独立复验通过。按 IERS 定长表逐参数选择 B/I/P 来源，将 UT1−UTC 通过 TAI−UTC 转为连续量并作日间插值，给每一曝光保留原始行、等级和快照摘要。 · IERS、地球定向、UT1−UTC、极移、闰秒、天文归档 [体验](../../earth-turn-sheet--b2cf--p05/evidence/handoff.csv) [审查](../../earth-turn-sheet--b2cf--p05/REVIEW.md)
+- [边码纪年](../../edge-year--39ef7443--p08/) · 已通过独立终审。在明确限定的厂商片基编码表上枚举周期复用的符号组合，与独立日期证据求交集，区分制造日期和拍摄日期 · edge-year、边码纪年 [体验](../../edge-year--39ef7443--p08/evidence/border.txt) [审查](../../edge-year--39ef7443--p08/docs/reviews/archivist-final.md)
 - [封底书号校样 · Edition Number Proof](../../edition-number-proof--b32bae--p08/) · 独立验收通过。ISBN 范围 XML 两层闭区间分段，登记、封底与 EAN 的跨 SKU 错配定位，以及同快照下按 SKU 联结初稿和改稿的逐项交接。 · ISBN、EAN-13、出版印前、范围校验、SKU、版次错配 [体验](../../edition-number-proof--b32bae--p08/index.html) [审查](../../edition-number-proof--b32bae--p08/../_lab/batches/20261202-b32bae84e856/reviews/P08/README.md)
 - [Envelope Spool · 信封卷宗](../../envelope-spool--2a9598--p07/) · V3 已通过独立复验。信封行与 EML 分存，逐层可逆的 mboxrd 引号处理、连续字节范围与多级摘要验证 · 邮件归档、mboxrd、EML、数字保存、SHA-256 [体验](../../envelope-spool--2a9598--p07/evidence/reading-room/manifest.json) [审查](../../envelope-spool--2a9598--p07/../_lab/batches/20261202-2a9598eba2c8/acceptance/P07.md)
 - [Epoch Ladder](../../epoch-ladder--2cf221aeab--p05/) · 已通过独立评审及主控复验。Debian策略版本序与明确pin优先级的降级约束 [体验](../../epoch-ladder--2cf221aeab--p05/evidence/sweep.json) [审查](../../epoch-ladder--2cf221aeab--p05/REVIEW.md)

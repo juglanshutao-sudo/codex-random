@@ -7899,6 +7899,25 @@
     "path": "edge-slope--b92052a88a--p02"
   },
   {
+    "title": "边码纪年",
+    "summary": "在明确限定的厂商片基编码表上枚举周期复用的符号组合，与独立日期证据求交集，区分制造日期和拍摄日期",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "edge-year--39ef7443--p08/project.json",
+    "source_sha256": "f9bc24de5940c9feadd9a741a9e64be5a3b01288f128a8abf4f075cdb7cd8a78",
+    "project_id": "20261202-39ef7443-P08",
+    "version": "V3",
+    "review": "docs/reviews/archivist-final.md",
+    "demo": "evidence/border.txt",
+    "run": "python edge_year.py examples/border.json",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "edge-year",
+      "边码纪年"
+    ],
+    "path": "edge-year--39ef7443--p08"
+  },
+  {
     "title": "编辑走廊 · Edit Corridor",
     "summary": "对角带动态规划同完整滚动数组 DP 与小规模独立真值比较",
     "category": "G",
