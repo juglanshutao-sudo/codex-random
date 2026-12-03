@@ -15,7 +15,8 @@ def serve(folder):
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     try: yield f"http://127.0.0.1:{server.server_port}/"
     finally: server.shutdown();server.server_close()
-def check(folder=ROOT):
+def check(folder=ROOT,evidence=OUT):
+    evidence.mkdir(parents=True,exist_ok=True)
     with serve(folder) as url, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=shutil.which("chromium"), args=["--no-sandbox","--disable-dev-shm-usage"])
         page=browser.new_page(viewport={"width":1366,"height":920},accept_downloads=True)
@@ -26,7 +27,7 @@ def check(folder=ROOT):
         assert page.locator("#plate text").get_by_text("漫过",exact=True).count() or "漫过" in page.locator("#plate").inner_text()
         page.locator("g[data-r='1'][data-c='1']").click()
         assert "R-B-2.2" in page.locator("#detail").inner_text()
-        page.screenshot(path=OUT/"desktop.png")
+        page.screenshot(path=evidence/"desktop.png")
         page.locator("button.st").nth(4).click()
         assert "收进" in page.locator("#plate").inner_text() and "L-B-2.2" in page.locator("#detail").inner_text()
         page.locator("button.st").nth(1).click()
@@ -38,7 +39,7 @@ def check(folder=ROOT):
         assert page.locator("[data-out=print]").is_disabled() and page.locator("[data-out=json]").is_enabled()
         page.locator("#close").click()
         page.locator("#problems").scroll_into_view_if_needed()
-        page.screenshot(path=OUT/"conflict.png")
+        page.screenshot(path=evidence/"conflict.png")
         page.locator("#editing").fill(lines)
         page.locator("#apply").click()
         assert page.locator("#problems").inner_text()==""
@@ -71,11 +72,15 @@ def check(folder=ROOT):
         mobile.evaluate("scrollTo(0,0)")
         assert not mobile.evaluate("document.documentElement.scrollWidth>innerWidth")
         assert "L-B-2.2" in mobile.locator("#detail").inner_text()
-        mobile.screenshot(path=OUT/"mobile.png")
+        mobile.screenshot(path=evidence/"mobile.png")
         for w in [320,650,730,1024]:
             mobile.set_viewport_size({"width":w,"height":844})
             assert not mobile.evaluate("document.documentElement.scrollWidth>innerWidth"),w
         assert not errors,errors
         version=browser.version;browser.close()
         print(json.dumps({"chromium":version,"desktop":[1366,920],"mobile":[390,844],"no_horizontal_overflow":[320,390,650,730,1024],"downloaded_and_reopened":["recipe.json","front.svg","back.svg","readings.html","print.html"],"checks":["state-order","shared-surface-conflict","conflict-export-disabled","malformed-json","draft-repair","local-reload","mobile-pick","download-equivalence"],"page_errors":errors},ensure_ascii=False,indent=2))
-if __name__=="__main__":check()
+if __name__=="__main__":
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--folder",type=Path,default=ROOT);cli.add_argument("--evidence",type=Path,default=OUT)
+    args=cli.parse_args();check(args.folder.resolve(),args.evidence.resolve())

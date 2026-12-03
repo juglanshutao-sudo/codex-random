@@ -1,0 +1,466 @@
+{
+  "type": "数字印版偏移模拟",
+  "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+  "input": {
+    "front_view_dx_mm": 0.0,
+    "front_view_dy_mm": 5.0,
+    "back_ruler_mm": 50.0,
+    "front_ruler_mm": 50.0
+  },
+  "positions": 45,
+  "at_risk": 6,
+  "min_clearance_mm": -0.434,
+  "by_cell": [
+    {
+      "state": "木纹",
+      "row": 1,
+      "col": 1,
+      "surface": "C-F",
+      "word": "潮水",
+      "apertures": 0,
+      "clearance_mm": 7.138,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 1,
+      "col": 2,
+      "surface": "C-F",
+      "word": "把",
+      "apertures": 0,
+      "clearance_mm": 7.138,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 1,
+      "col": 3,
+      "surface": "C-F",
+      "word": "栈桥",
+      "apertures": 0,
+      "clearance_mm": 7.138,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 2,
+      "col": 1,
+      "surface": "C-F",
+      "word": "慢慢",
+      "apertures": 0,
+      "clearance_mm": 7.14,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 2,
+      "col": 2,
+      "surface": "C-F",
+      "word": "还给",
+      "apertures": 0,
+      "clearance_mm": 7.14,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 2,
+      "col": 3,
+      "surface": "C-F",
+      "word": "木纹",
+      "apertures": 0,
+      "clearance_mm": 7.14,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 3,
+      "col": 1,
+      "surface": "C-F",
+      "word": "我",
+      "apertures": 0,
+      "clearance_mm": 7.141,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 3,
+      "col": 2,
+      "surface": "C-F",
+      "word": "记下",
+      "apertures": 0,
+      "clearance_mm": 7.141,
+      "intersects_boundary": false
+    },
+    {
+      "state": "木纹",
+      "row": 3,
+      "col": 3,
+      "surface": "C-F",
+      "word": "盐",
+      "apertures": 0,
+      "clearance_mm": 7.141,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 1,
+      "col": 1,
+      "surface": "L-B",
+      "word": "夜色",
+      "apertures": 0,
+      "clearance_mm": 2.863,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 1,
+      "col": 2,
+      "surface": "C-F",
+      "word": "把",
+      "apertures": 1,
+      "clearance_mm": 3.888,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 1,
+      "col": 3,
+      "surface": "C-F",
+      "word": "栈桥",
+      "apertures": 1,
+      "clearance_mm": 3.888,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 2,
+      "col": 1,
+      "surface": "L-B",
+      "word": "轻轻",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 2,
+      "col": 2,
+      "surface": "L-B",
+      "word": "收进",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 2,
+      "col": 3,
+      "surface": "L-B",
+      "word": "衣襟",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 3,
+      "col": 1,
+      "surface": "C-F",
+      "word": "我",
+      "apertures": 1,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 3,
+      "col": 2,
+      "surface": "C-F",
+      "word": "记下",
+      "apertures": 1,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "收灯",
+      "row": 3,
+      "col": 3,
+      "surface": "L-B",
+      "word": "灯",
+      "apertures": 0,
+      "clearance_mm": 2.86,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 1,
+      "col": 1,
+      "surface": "C-F",
+      "word": "潮水",
+      "apertures": 1,
+      "clearance_mm": 3.888,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 1,
+      "col": 2,
+      "surface": "R-B",
+      "word": "从",
+      "apertures": 0,
+      "clearance_mm": 2.815,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 1,
+      "col": 3,
+      "surface": "R-B",
+      "word": "窗前",
+      "apertures": 0,
+      "clearance_mm": 2.863,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 2,
+      "col": 1,
+      "surface": "C-F",
+      "word": "慢慢",
+      "apertures": 1,
+      "clearance_mm": 3.89,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 2,
+      "col": 2,
+      "surface": "R-B",
+      "word": "漫过",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 2,
+      "col": 3,
+      "surface": "R-B",
+      "word": "昨日",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 3,
+      "col": 1,
+      "surface": "R-B",
+      "word": "谁",
+      "apertures": 0,
+      "clearance_mm": 2.86,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 3,
+      "col": 2,
+      "surface": "C-F",
+      "word": "记下",
+      "apertures": 1,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "来信",
+      "row": 3,
+      "col": 3,
+      "surface": "C-F",
+      "word": "盐",
+      "apertures": 1,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 1,
+      "col": 1,
+      "surface": "L-B",
+      "word": "夜色",
+      "apertures": 1,
+      "clearance_mm": -0.386,
+      "intersects_boundary": true
+    },
+    {
+      "state": "回声",
+      "row": 1,
+      "col": 2,
+      "surface": "R-B",
+      "word": "从",
+      "apertures": 0,
+      "clearance_mm": 2.815,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 1,
+      "col": 3,
+      "surface": "R-B",
+      "word": "窗前",
+      "apertures": 0,
+      "clearance_mm": 2.863,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 2,
+      "col": 1,
+      "surface": "L-B",
+      "word": "轻轻",
+      "apertures": 1,
+      "clearance_mm": -0.388,
+      "intersects_boundary": true
+    },
+    {
+      "state": "回声",
+      "row": 2,
+      "col": 2,
+      "surface": "R-B",
+      "word": "漫过",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 2,
+      "col": 3,
+      "surface": "R-B",
+      "word": "昨日",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 3,
+      "col": 1,
+      "surface": "R-B",
+      "word": "谁",
+      "apertures": 0,
+      "clearance_mm": 2.86,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 3,
+      "col": 2,
+      "surface": "C-F",
+      "word": "记下",
+      "apertures": 2,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "回声",
+      "row": 3,
+      "col": 3,
+      "surface": "L-B",
+      "word": "灯",
+      "apertures": 1,
+      "clearance_mm": -0.39,
+      "intersects_boundary": true
+    },
+    {
+      "state": "衣襟",
+      "row": 1,
+      "col": 1,
+      "surface": "L-B",
+      "word": "夜色",
+      "apertures": 0,
+      "clearance_mm": 2.863,
+      "intersects_boundary": false
+    },
+    {
+      "state": "衣襟",
+      "row": 1,
+      "col": 2,
+      "surface": "R-B",
+      "word": "从",
+      "apertures": 1,
+      "clearance_mm": -0.434,
+      "intersects_boundary": true
+    },
+    {
+      "state": "衣襟",
+      "row": 1,
+      "col": 3,
+      "surface": "R-B",
+      "word": "窗前",
+      "apertures": 1,
+      "clearance_mm": -0.386,
+      "intersects_boundary": true
+    },
+    {
+      "state": "衣襟",
+      "row": 2,
+      "col": 1,
+      "surface": "L-B",
+      "word": "轻轻",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "衣襟",
+      "row": 2,
+      "col": 2,
+      "surface": "L-B",
+      "word": "收进",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "衣襟",
+      "row": 2,
+      "col": 3,
+      "surface": "L-B",
+      "word": "衣襟",
+      "apertures": 0,
+      "clearance_mm": 2.862,
+      "intersects_boundary": false
+    },
+    {
+      "state": "衣襟",
+      "row": 3,
+      "col": 1,
+      "surface": "R-B",
+      "word": "谁",
+      "apertures": 1,
+      "clearance_mm": -0.39,
+      "intersects_boundary": true
+    },
+    {
+      "state": "衣襟",
+      "row": 3,
+      "col": 2,
+      "surface": "C-F",
+      "word": "记下",
+      "apertures": 2,
+      "clearance_mm": 3.891,
+      "intersects_boundary": false
+    },
+    {
+      "state": "衣襟",
+      "row": 3,
+      "col": 3,
+      "surface": "L-B",
+      "word": "灯",
+      "apertures": 0,
+      "clearance_mm": 2.86,
+      "intersects_boundary": false
+    }
+  ],
+  "measurement_source": "用户标记为数字演练"
+}

@@ -1,16 +1,46 @@
 (() => {
   const $=id=>document.getElementById(id), P=Press, F=Folio, escape=P.esc;
   let project=JSON.parse($("initial").textContent), index=Math.min(3,project.states.length-1), loc=[0,0], mode="line", solved;
-  const drafts=new Map(), key="turnleaf-folio-project-v1";
-  let restored="";
-  try {
-    const saved=localStorage.getItem(key);
-    if(saved){const snap=JSON.parse(saved);F.validate(snap.project);project=snap.project;index=Number.isInteger(snap.index)?Math.max(0,Math.min(snap.index,project.states.length-1)):0;}
-  } catch {restored="本次使用示例配方，本地存档无法读取。";}
+  const drafts=new Map(), legacyKey="turnleaf-folio-project-v1";
+  const route=location.pathname.replace(/\/index\.html$/i,"/");
+  const key="turnleaf-folio/v2/"+encodeURIComponent(route)+"/"+$("initial").dataset.edition;
+  let restored="",legacy=null;
   const draftKey=()=>mode==="line"?"line:"+index:"recipe";
-  function persist(){
-    try {localStorage.setItem(key,JSON.stringify({project,index}));return true;} catch {return false;}
+  function restore(snap){
+    F.validate(snap.project);project=snap.project;
+    index=Number.isInteger(snap.index)?Math.max(0,Math.min(snap.index,project.states.length-1)):0;
+    mode=snap.mode==="recipe"?"recipe":"line";loc=[0,0];drafts.clear();
+    for(const [k,v] of Object.entries(snap.drafts||{})){
+      if(typeof v==="string" && (k==="recipe" || /^line:\d+$/.test(k) && Number(k.slice(5))<project.states.length))drafts.set(k,v);
+    }
   }
+  function persist(){
+    try {
+      localStorage.setItem(key,JSON.stringify({project,index,mode,drafts:Object.fromEntries(drafts)}));
+      $("legacy").hidden=true;
+      return true;
+    } catch {return false;}
+  }
+  try {
+    const local=localStorage.getItem(key);
+    if(local)restore(JSON.parse(local));
+    else {
+      const prior=localStorage.getItem(legacyKey);
+      if(prior){
+        legacy=JSON.parse(prior);F.validate(legacy.project);
+        if(JSON.stringify(legacy.project)===JSON.stringify(project)){
+          restore(legacy);restored=persist()?"已迁移与此版本相同的旧存档。":"旧存档已载入，请导出配方保存。";
+        } else{
+          $("legacyInfo").textContent="发现未记录所属网址的旧稿《"+legacy.project.title+"》。本页当前打开《"+project.title+"》。";
+          $("legacy").hidden=false;
+        }
+      }
+    }
+  } catch {restored="本次使用内嵌原稿，本地存档无法读取。";}
+  $("restoreLegacy").onclick=()=>{
+    restore(legacy);const stored=persist();render();
+    $("message").textContent=stored?"旧稿与读态已迁移到此工作台。":"旧稿已载入，请导出配方保存。";
+  };
   function showEditor(){
     $("lineTab").classList.toggle("selected",mode==="line");$("recipeTab").classList.toggle("selected",mode==="recipe");
     $("editLabel").textContent=mode==="line"?"《"+project.states[index].name+"》每行一行诗，同一行用空格分隔字格。":"完整 JSON，可修改折翼窗口、折叠顺序、诗句与标题。窗口坐标按正版展开时计数。";
@@ -43,9 +73,9 @@
   }
   $("plate").onclick=pick;
   $("plate").onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();pick(e);}};
-  $("editing").oninput=()=>{drafts.set(draftKey(),$("editing").value);$("message").textContent="草稿待应用";};
-  $("lineTab").onclick=()=>{mode="line";showEditor();};
-  $("recipeTab").onclick=()=>{mode="recipe";showEditor();};
+  $("editing").oninput=()=>{drafts.set(draftKey(),$("editing").value);$("message").textContent=persist()?"草稿已本地保存，待应用":"草稿待应用，本地存储不可用";};
+  $("lineTab").onclick=()=>{mode="line";persist();showEditor();};
+  $("recipeTab").onclick=()=>{mode="recipe";persist();showEditor();};
   $("apply").onclick=()=>{
     try {
       const next=mode==="recipe"?JSON.parse($("editing").value):structuredClone(project);
@@ -72,9 +102,9 @@
   $("printNow").onclick=()=>{$("exports").close();window.print();};
   document.querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>{
     const kind=b.dataset.out;
-    const table={json:["application/json","配方.json",()=>JSON.stringify(project,null,2)],front:["image/svg+xml","正版.svg",()=>P.sheet(project,"front")],back:["image/svg+xml","背版.svg",()=>P.sheet(project,"back")],book:["text/html","逐态读本.html",()=>P.htmlDocument(project,"book")],print:["text/html","双面印样.html",()=>P.htmlDocument(project,"print")]};
+    const table={trial:["text/html","试印记录.html",()=>Trial.page(project)],json:["application/json","配方.json",()=>JSON.stringify(project,null,2)],front:["image/svg+xml","正版.svg",()=>P.sheet(project,"front")],back:["image/svg+xml","背版.svg",()=>P.sheet(project,"back")],book:["text/html","逐态读本.html",()=>P.htmlDocument(project,"book")],print:["text/html","双面印样.html",()=>P.htmlDocument(project,"print")]};
     const [mime,name,create]=table[kind],url=URL.createObjectURL(new Blob([create()],{type:mime})), a=document.createElement("a");
     a.href=url;a.download=project.title+"-"+name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   });
-  render();$("message").textContent=restored;
+  render();$("message").textContent=restored||(drafts.has(draftKey())?"已恢复待应用草稿。":"");
 })();

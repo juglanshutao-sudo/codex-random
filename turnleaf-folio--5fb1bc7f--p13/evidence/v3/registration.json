@@ -1,0 +1,259 @@
+[
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 0,
+      "front_view_dy_mm": 0,
+      "back_ruler_mm": 50,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 0,
+    "min_clearance_mm": 3.888,
+    "affected": []
+  },
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 1,
+      "front_view_dy_mm": 1,
+      "back_ruler_mm": 50,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 0,
+    "min_clearance_mm": 3.566,
+    "affected": []
+  },
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 0,
+      "front_view_dy_mm": 5,
+      "back_ruler_mm": 50,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 6,
+    "min_clearance_mm": -0.434,
+    "affected": [
+      {
+        "state": "回声",
+        "row": 1,
+        "col": 1,
+        "surface": "L-B",
+        "word": "夜色",
+        "apertures": 1,
+        "clearance_mm": -0.386,
+        "intersects_boundary": true
+      },
+      {
+        "state": "回声",
+        "row": 2,
+        "col": 1,
+        "surface": "L-B",
+        "word": "轻轻",
+        "apertures": 1,
+        "clearance_mm": -0.388,
+        "intersects_boundary": true
+      },
+      {
+        "state": "回声",
+        "row": 3,
+        "col": 3,
+        "surface": "L-B",
+        "word": "灯",
+        "apertures": 1,
+        "clearance_mm": -0.39,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 2,
+        "surface": "R-B",
+        "word": "从",
+        "apertures": 1,
+        "clearance_mm": -0.434,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 3,
+        "surface": "R-B",
+        "word": "窗前",
+        "apertures": 1,
+        "clearance_mm": -0.386,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 3,
+        "col": 1,
+        "surface": "R-B",
+        "word": "谁",
+        "apertures": 1,
+        "clearance_mm": -0.39,
+        "intersects_boundary": true
+      }
+    ]
+  },
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 0,
+      "front_view_dy_mm": -5,
+      "back_ruler_mm": 50,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 6,
+    "min_clearance_mm": -1.112,
+    "affected": [
+      {
+        "state": "回声",
+        "row": 1,
+        "col": 1,
+        "surface": "L-B",
+        "word": "夜色",
+        "apertures": 1,
+        "clearance_mm": -1.112,
+        "intersects_boundary": true
+      },
+      {
+        "state": "回声",
+        "row": 2,
+        "col": 1,
+        "surface": "L-B",
+        "word": "轻轻",
+        "apertures": 1,
+        "clearance_mm": -1.11,
+        "intersects_boundary": true
+      },
+      {
+        "state": "回声",
+        "row": 3,
+        "col": 3,
+        "surface": "L-B",
+        "word": "灯",
+        "apertures": 1,
+        "clearance_mm": -1.109,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 2,
+        "surface": "R-B",
+        "word": "从",
+        "apertures": 1,
+        "clearance_mm": -1.112,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 3,
+        "surface": "R-B",
+        "word": "窗前",
+        "apertures": 1,
+        "clearance_mm": -1.112,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 3,
+        "col": 1,
+        "surface": "R-B",
+        "word": "谁",
+        "apertures": 1,
+        "clearance_mm": -1.109,
+        "intersects_boundary": true
+      }
+    ]
+  },
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 4,
+      "front_view_dy_mm": 3,
+      "back_ruler_mm": 49,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 0,
+    "min_clearance_mm": 2.459,
+    "affected": []
+  },
+  {
+    "type": "数字印版偏移模拟",
+    "model": "固定正面裁切和折线；背版按两面标尺之比绕单点十字等比缩放，再按正视方向平移；同色字按 PDF 字框保守判定",
+    "input": {
+      "front_view_dx_mm": 0,
+      "front_view_dy_mm": 0,
+      "back_ruler_mm": 48,
+      "front_ruler_mm": 50
+    },
+    "positions": 45,
+    "at_risk": 5,
+    "min_clearance_mm": -1.725,
+    "affected": [
+      {
+        "state": "来信",
+        "row": 2,
+        "col": 2,
+        "surface": "R-B",
+        "word": "漫过",
+        "apertures": 0,
+        "clearance_mm": -0.1,
+        "intersects_boundary": true
+      },
+      {
+        "state": "回声",
+        "row": 2,
+        "col": 2,
+        "surface": "R-B",
+        "word": "漫过",
+        "apertures": 0,
+        "clearance_mm": -0.1,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 2,
+        "surface": "R-B",
+        "word": "从",
+        "apertures": 1,
+        "clearance_mm": -0.023,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 1,
+        "col": 3,
+        "surface": "R-B",
+        "word": "窗前",
+        "apertures": 1,
+        "clearance_mm": -1.725,
+        "intersects_boundary": true
+      },
+      {
+        "state": "衣襟",
+        "row": 3,
+        "col": 1,
+        "surface": "R-B",
+        "word": "谁",
+        "apertures": 1,
+        "clearance_mm": -1.193,
+        "intersects_boundary": true
+      }
+    ]
+  }
+]

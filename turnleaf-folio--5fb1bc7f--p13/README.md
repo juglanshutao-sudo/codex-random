@@ -74,3 +74,26 @@ python tools/press_oracle.py --controls --images
 - 设计过程采用已登记的方法分支，按同输入比较四种布局、实操大小屏，并复核最终印刷渲染。[设计方法](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/design-methodology.md)
 
 诗作、纸图、界面和源码均为本项目原创。源码按 MIT，诗词、原创图形与示范印样按 CC BY 4.0 提供，署名 Turnleaf Folio。外部参考只用于查阅。网页使用系统字体，预制 PDF 含打印引擎所用字体子集；字体各自遵循其原许可。[许可说明](LICENSE.md)
+
+## 工作台隔离与旧存档
+
+每份工作台以发布路径和编译时原稿摘要共同标识。两本书可在同一网站同时编排；回到各自网址可找回已应用的配方、所选读态、编辑标签及待应用的文字。切换目录和同目录的 index.html 可找到同一份存档。重新发布到新路径或改换内嵌原稿会建立独立存档，迁移请导出后打开 JSON。
+
+V1 旧存档仅有一份全域记录，没有所属网址。原稿完全相同时自动迁入并保留读态；遇到已经改过的旧稿，页面先展示内嵌作品与旧稿名称，点击「在此恢复旧稿」才会载入。旧记录仍保留。同源双册的旧版失败、修复验证与 V2 快照见[复现日志](evidence/v2/before.txt)、[双册与迁移实测](evidence/v2/after.json)及[阶段哈希](evidence/v2/hashes.txt)。
+
+## 实物试印记录与数字套准模拟
+
+打开[本作试印记录](exports/trial.html)，或在工作台导出自己的记录页。纸上验证先填纸张、两面 50 mm 标尺实长及左上单点十字的水平、垂直偏移。从正面向光看，以向右、向下为正，另三角偏差与打印设置可填备注。
+
+从展开开始依次折出《回声》和《衣襟》，每次换折序前将两翼打开。将每格实读文字录入对应的读态；遮挡填「□」，没读的留空。按「核对已录字格」查看错读、遮挡、相符与未读，并导出 JSON。记录含作品原稿、纸张、测量、读序、实读和逐格结果，可重开核对。格式相同但作品不同的记录会被拒绝。[手机操作实图](evidence/v3/trial-mobile.png) · [桌面核对实图](evidence/v3/trial-desktop.png)
+
+数字标校工具直接读取实际两页 PDF 的字框、裁线、窗口和左上定位十字。以正面为基准，背版按两面实测标尺之比围绕该十字等比缩放，再施加记录的水平和垂直位移。折叠后的目标格和所有上层开孔形成允许读字的范围。每格报告字框到该范围的最小净距，负数表示越界风险。同一组数值可以直接传入，也可以用记录 JSON 驱动。
+
+```sh
+python tools/registration.py --dx 0 --dy 5 --ruler 50 --front-ruler 50
+python tools/registration.py --record evidence/v3/sample-digital.json
+python tools/storage_check.py
+python tools/trial_check.py
+```
+
+六组数字条件各检查 45 格，无偏移为 0 格触界，上下各 5 mm 均为 6 格触界，仅将背面 50 mm 标尺缩为 48 mm 时为 5 格触界。均匀缩放和平移模型没有加入纸张弯曲、剪切、旋转或人为误读。格数统计使用字框，表示接触裁边或目标格边界的风险。实测需要读者自己的纸样。此版的纸上测量与真人盲读均为 0 次，随包观察记录系数字演练，涵盖 16 格相符、1 格模拟错读、1 格模拟遮挡与 27 格未读。[六组模拟结果](evidence/v3/registration.json) · [合成记录](evidence/v3/sample-digital.json) · [最终 PDF 复核](evidence/v3/final-oracle.json)
