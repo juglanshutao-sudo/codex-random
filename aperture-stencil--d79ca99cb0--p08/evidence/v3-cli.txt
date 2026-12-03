@@ -1,0 +1,10 @@
+/tmp/tmp6qk8cjcw/revised: 101/560 centers selected; 18 removed from base
+CFITSIO: 3 arrays at 28x20; selected 93 -> 101, common 86, added 15, removed 7.
+All 560 change codes and 21 inclusive CSV spans match set arithmetic.
+changes.fits, spans.csv, comparison.json: byte-identical to archived sample.
+First added: {'x': 5, 'y': 4}
+before {"x": 5, "y": 4, "selected": false, "matches": []}
+after  {"x": 5, "y": 4, "selected": true, "matches": [{"line": 7, "operation": "include", "kind": "circle"}]}
+First removed: {'x': 14, 'y': 7}
+before {"x": 14, "y": 7, "selected": true, "matches": [{"line": 5, "operation": "include", "kind": "ellipse"}]}
+after  {"x": 14, "y": 7, "selected": false, "matches": [{"line": 5, "operation": "include", "kind": "ellipse"}, {"line": 6, "operation": "exclude", "kind": "box"}]}

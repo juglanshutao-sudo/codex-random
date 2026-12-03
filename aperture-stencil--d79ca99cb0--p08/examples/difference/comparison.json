@@ -1,0 +1,45 @@
+{
+  "schema": "aperture-stencil/difference-1",
+  "width": 28,
+  "height": 20,
+  "before_selected": 93,
+  "after_selected": 101,
+  "shared_pixels": 86,
+  "added": {
+    "pixels": 15,
+    "bounds": {
+      "xmin": 3,
+      "xmax": 15,
+      "ymin": 4,
+      "ymax": 13
+    },
+    "first": {
+      "x": 5,
+      "y": 4
+    }
+  },
+  "removed": {
+    "pixels": 7,
+    "bounds": {
+      "xmin": 14,
+      "xmax": 16,
+      "ymin": 7,
+      "ymax": 13
+    },
+    "first": {
+      "x": 14,
+      "y": 7
+    }
+  },
+  "changed_pixels": 22,
+  "jaccard": 0.7962962962962963,
+  "before_sha256": {
+    "fits": "e2be652b4398df9d63008557de1ac45c5c56e325fd1a5225f910a0ee2509620d",
+    "source": "98b8040c7b1cd53fb72dfadd60d87a1b77f021ad163fb29b9c33556e9aaf4504"
+  },
+  "after_sha256": {
+    "fits": "aedc41dd364c37f4182df61c92f3585def5265b9b2ffc1e9c55419bd48d1dcd5",
+    "source": "695e324c0bc7b25e8eeeff1edf415ad9515e06bcc6ec77d8335148d5f77198f6"
+  },
+  "changes_fits_sha256": "685c957b6a1230c37d8beac33a370d3dcf262a5494131dfd7358ca64c495efe4"
+}

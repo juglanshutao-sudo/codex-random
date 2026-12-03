@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Compile and inspect DS9 image-coordinate masks."""
 import argparse
+from contextlib import contextmanager, ExitStack
+import csv
 import hashlib
 import json
 import os
@@ -78,10 +80,10 @@ def parse_regions(raw):
     return shapes
 
 
-def fits_header(width, height):
+def fits_header(width, height, legend="1 = selected; 0 = outside. First array row is image y=1."):
     fields = (("SIMPLE", "T"), ("BITPIX", 8), ("NAXIS", 2), ("NAXIS1", width), ("NAXIS2", height))
     cards = [f"{key:<8}= {value:>20}".ljust(80) for key, value in fields]
-    cards += ["COMMENT 1 = selected; 0 = outside. First array row is image y=1.".ljust(80),
+    cards += [f"COMMENT {legend}".ljust(80),
               "END".ljust(80)]
     return "".join(cards).ljust(BLOCK).encode("ascii")
 
@@ -125,16 +127,23 @@ def digest(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+@contextmanager
+def new_directory(output):
+    if os.path.lexists(output):
+        raise ValueError(f"edition already exists: {output}")
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".aperture-") as stage:
+        folder = Path(stage)
+        yield folder
+        folder.rename(output)
+
+
 def compile_edition(args):
     if args.width <= 0 or args.height <= 0 or args.width * args.height > 2**31 - 1:
         raise ValueError("dimensions must be positive and total pixels must fit a signed 32-bit count")
     output = args.output
-    if os.path.lexists(output):
-        raise ValueError(f"edition already exists: {output}")
     raw = args.regions.read_bytes()
     shapes = parse_regions(raw)
-    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".aperture-") as stage:
-        folder = Path(stage)
+    with new_directory(output) as folder:
         (folder / "source.reg").write_bytes(raw)
         mask = folder / "mask.fits"
         with mask.open("wb") as dest:
@@ -142,35 +151,136 @@ def compile_edition(args):
         audit["source_sha256"] = hashlib.sha256(raw).hexdigest()
         audit["fits_sha256"] = digest(mask)
         (folder / "audit.json").write_text(json.dumps(audit, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        folder.rename(output)
     print(f"{output}: {audit['selected_pixels']}/{args.width * args.height} centers selected; "
           f"{audit['removed_from_base_pixels']} removed from base")
 
 
-def probe(args):
-    folder = args.edition
+@contextmanager
+def open_edition(folder):
     audit = json.loads((folder / "audit.json").read_text(encoding="utf-8"))
     if not isinstance(audit, dict) or audit.get("schema") != "aperture-stencil/1":
-        raise ValueError("invalid edition audit schema")
-    mask = folder / "mask.fits"
+        raise ValueError(f"{folder}: invalid edition audit schema")
     raw = (folder / "source.reg").read_bytes()
-    if digest(mask) != audit.get("fits_sha256") or hashlib.sha256(raw).hexdigest() != audit.get("source_sha256"):
-        raise ValueError("edition integrity check failed: mask or region source changed")
     width, height = audit.get("width"), audit.get("height")
     if type(width) is not int or type(height) is not int or min(width, height) < 1:
-        raise ValueError("invalid dimensions in audit")
-    if not (1 <= args.x <= width and 1 <= args.y <= height):
-        raise ValueError(f"pixel outside image: x=1..{width}, y=1..{height}")
-    with mask.open("rb") as handle:
+        raise ValueError(f"{folder}: invalid dimensions in audit")
+    with (folder / "mask.fits").open("rb") as handle:
+        checksum = hashlib.file_digest(handle, "sha256").hexdigest()
+        if checksum != audit.get("fits_sha256") or hashlib.sha256(raw).hexdigest() != audit.get("source_sha256"):
+            raise ValueError(f"{folder}: edition integrity check failed: mask or region source changed")
+        expected_size = BLOCK + width * height + (-(width * height)) % BLOCK
+        if handle.seek(0, os.SEEK_END) != expected_size:
+            raise ValueError(f"{folder}: inconsistent FITS file size")
+        handle.seek(0)
         if handle.read(BLOCK) != fits_header(width, height):
-            raise ValueError("audit dimensions disagree with FITS header")
+            raise ValueError(f"{folder}: audit dimensions disagree with FITS header")
+        yield audit, raw, handle
+
+
+def probe(args):
+    with open_edition(args.edition) as (audit, raw, handle):
+        width, height = audit["width"], audit["height"]
+        if not (1 <= args.x <= width and 1 <= args.y <= height):
+            raise ValueError(f"pixel outside image: x=1..{width}, y=1..{height}")
         handle.seek(BLOCK + (args.y - 1) * width + args.x - 1)
         value = handle.read(1)
     if value not in (b"\0", b"\1"):
         raise ValueError("invalid mask pixel")
+    shapes = parse_regions(raw)
     matches = [{"line": s.line, "operation": "include" if s.include else "exclude", "kind": s.name}
-               for s in parse_regions(raw) if s.contains(args.x, args.y)]
-    print(json.dumps({"x": args.x, "y": args.y, "selected": value == b"\1", "matches": matches}))
+               for s in shapes if s.contains(args.x, args.y)]
+    operations = {m["operation"] for m in matches}
+    current = ("include" in operations or not any(s.include for s in shapes)) and "exclude" not in operations
+    result = {"x": args.x, "y": args.y, "selected": value == b"\1", "matches": matches}
+    if current != result["selected"]:
+        result.update(source_selected_now=current,
+                      warning="Stored FITS differs from current geometry. Recompile as a new edition to compare.")
+    print(json.dumps(result))
+
+
+def change_stats():
+    return {"pixels": 0, "bounds": None, "first": None}
+
+
+def count_span(stats, x1, x2, y):
+    stats["pixels"] += x2 - x1 + 1
+    if stats["bounds"] is None:
+        stats["bounds"] = {"xmin": x1, "xmax": x2, "ymin": y, "ymax": y}
+        stats["first"] = {"x": x1, "y": y}
+    else:
+        box = stats["bounds"]
+        box.update(xmin=min(box["xmin"], x1), xmax=max(box["xmax"], x2), ymax=y)
+
+
+def measure_changes(before, after, width, height, fits, spans):
+    # Consecutive nonzero codes form runs inside each image row.
+    runs = re.compile(rb"\x01+|\x02+")
+    totals = [0, 0]
+    added, removed = change_stats(), change_stats()
+    if fits:
+        fits.write(fits_header(width, height, "0 unchanged, 1 added, 2 removed. First array row is image y=1."))
+        spans.writerow(("change", "y", "x_first", "x_last"))
+    for y in range(1, height + 1):
+        pending = None
+        for offset in range(0, width, 65536):
+            size = min(65536, width - offset)
+            old, new = before.read(size), after.read(size)
+            for i, chunk in enumerate((old, new)):
+                ones = chunk.count(1)
+                if chunk.count(0) + ones != size:
+                    raise ValueError("edition contains truncated or non-binary mask pixels")
+                totals[i] += ones
+            codes = (bytes(size) if old == new else
+                     bytes(0 if a == b else (1 if b else 2) for a, b in zip(old, new)))
+            if fits:
+                fits.write(codes)
+            for match in runs.finditer(codes):
+                x1, x2 = offset + match.start() + 1, offset + match.end()
+                positive = codes[match.start()] == 1
+                count_span(added if positive else removed, x1, x2, y)
+                if spans:
+                    kind = "added" if positive else "removed"
+                    if pending and pending[0] == kind and pending[3] + 1 == x1:
+                        pending[3] = x2
+                    else:
+                        if pending:
+                            spans.writerow(pending)
+                        pending = [kind, y, x1, x2]
+        if pending:
+            spans.writerow(pending)
+    if fits:
+        fits.write(bytes((-(width * height)) % BLOCK))
+    shared = totals[0] - removed["pixels"]
+    union = shared + added["pixels"] + removed["pixels"]
+    return {"schema": "aperture-stencil/difference-1", "width": width, "height": height,
+            "before_selected": totals[0], "after_selected": totals[1], "shared_pixels": shared,
+            "added": added, "removed": removed, "changed_pixels": added["pixels"] + removed["pixels"],
+            "jaccard": shared / union if union else 1.0}
+
+
+def compare(args):
+    with open_edition(args.before) as (before, _, a), open_edition(args.after) as (after, _, b):
+        width, height = before["width"], before["height"]
+        if (after["width"], after["height"]) != (width, height):
+            raise ValueError("editions have different dimensions; compare the same image grid")
+        with ExitStack() as outputs:
+            folder = fits = spans = None
+            if args.output:
+                folder = outputs.enter_context(new_directory(args.output))
+                fits = outputs.enter_context((folder / "changes.fits").open("wb"))
+                spans_file = outputs.enter_context((folder / "spans.csv").open("w", encoding="utf-8", newline=""))
+                spans = csv.writer(spans_file)
+            report = measure_changes(a, b, width, height, fits, spans)
+            if fits:
+                fits.flush()
+            for label, audit in (("before", before), ("after", after)):
+                if audit.get("selected_pixels") != report[label + "_selected"]:
+                    raise ValueError(f"{label} audit selected count disagrees with stored mask")
+                report[label + "_sha256"] = {k: audit[k + "_sha256"] for k in ("fits", "source")}
+            if folder:
+                report["changes_fits_sha256"] = digest(folder / "changes.fits")
+                (folder / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
 
 
 def main():
@@ -185,9 +295,13 @@ def main():
     inspect.add_argument("edition", type=Path)
     inspect.add_argument("x", type=int)
     inspect.add_argument("y", type=int)
+    diff = commands.add_parser("compare", help="locate pixels added or removed between saved editions")
+    diff.add_argument("before", type=Path, help="older edition")
+    diff.add_argument("after", type=Path, help="newer edition on the same image pixel grid")
+    diff.add_argument("--output", type=Path, help="new directory for changes.fits, spans.csv and comparison.json")
     args = parser.parse_args()
     try:
-        (compile_edition if args.command == "compile" else probe)(args)
+        {"compile": compile_edition, "probe": probe, "compare": compare}[args.command](args)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"aperture-stencil: {exc}\n")
 

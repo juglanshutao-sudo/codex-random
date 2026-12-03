@@ -28,11 +28,32 @@ python3 -m json.tool my-edition/audit.json
 
 必须显式写 `image`。一行可用分号分隔坐标帧和形状。可用浮点、负数或科学计数法的纯数字；旋转角的单位是度，缺省为零。支持带括号逗号分隔参数和空格分隔参数；支持普通注释、全局绘制属性、`include=0/1` 以及显式正负号，正负号优先。半径和尺寸必须为正，参数绝对值上限 10¹²。physical、天球帧、混合单位、复合表达式及表外形状在解析阶段报错。
 
-整数 (1,1) 是第一个像素中心。边界中心按闭图形计算；旋转形状在浮点比较中给边界保留一个向外的浮点间距，90° 的整数倍用精确轴方向。像素只计算中心是否入选。先合并所有包含区，再扣除所有排除区，前后顺序不改变选择。只有排除项时，初始集合是整幅图；完全在图外的形状覆盖数为零。报告中的 `unclipped_analytic_area_pixel2` 是单个图形的连续面积，`centers_in_frame` 是它覆盖的图内像素中心数。像素可能落在多个图形内，应从 `selected_pixels` 读取最终选中数。
+整数 (1,1) 是第一个像素中心。边界中心按闭图形计算；矩形与椭圆先按 180° 周期归一，交换轴时共享三角系数。普通点以双精度筛选；边界附近用 80 位十进制重算，归一化阈值留 10⁻⁷⁴ 的舍入余量。等轴椭圆使用圆的距离规则。像素只计算中心是否入选。先合并所有包含区，再扣除所有排除区，前后顺序不改变选择。只有排除项时，初始集合是整幅图；完全在图外的形状覆盖数为零。报告中的 `unclipped_analytic_area_pixel2` 是单个图形的连续面积，`centers_in_frame` 是它覆盖的图内像素中心数。像素可能落在多个图形内，应从 `selected_pixels` 读取最终选中数。
 
 ## 保存与复查
 
-每版目录包含 `source.reg`、`mask.fits`、`audit.json`。父目录必须已存在，目标目录必须是新名字。同一图幅可分别生成 `edition-a`、`edition-b`，使用同一组坐标运行 `probe`，检查每版的成员关系。编译在同一文件系统的临时目录中写完后再发布。输入错误或已存在的目标都会以退出码 2 报告；查询时核验原始区域与 FITS 的 SHA-256，再从文件读取像素并返回命中的源行。
+每版目录包含 `source.reg`、`mask.fits`、`audit.json`。父目录必须已存在，目标目录必须是新名字。同一图幅可分别生成 `edition-a`、`edition-b`，使用同一组坐标运行 `probe`，检查每版的成员关系。编译在同一文件系统的临时目录中写完后再发布。输入错误或已存在的目标都会以退出码 2 报告；查询时核验原始区域与 FITS 的 SHA-256，再从文件读取像素并返回命中的源行。若旧版 FITS 的某个边界点与当前源码规则出现差异，查询会同时显示已存像素、当前判定和重新编译提示。
+
+## 比较两个版次
+
+若移动了遮挡区或扩大了源区，用 `compare 旧版 新版` 查找像素何处变化。两个版次需来自同一张图的同一像素网格。工具校验宽高、FITS 头部、源文件和掩膜摘要，并从真实像素重算各版选中数。相同尺寸的图像也可能使用不同的裁剪原点或坐标变换；配准关系由分析人员确认。
+
+```sh
+python3 stencil.py compile examples/field-revised.reg --width 28 --height 20 --output revised
+python3 stencil.py compare examples/edition revised --output change-review
+python3 stencil.py probe examples/edition 14 7
+python3 stencil.py probe revised 14 7
+```
+
+本例由 93 点增至 101 点，保留了原有 86 点，新增 15 点、移除 7 点。第一个移除点 (14,7) 在旧版属于第 5 行椭圆；移动遮挡区后，它也落在新版第 6 行排除矩形中。交换两个版次会对调新增与移除。
+
+| 产物 | 用法 |
+| --- | --- |
+| [changes.fits](examples/difference/changes.fits) | 在 DS9 检查带方向的变化，像素 0 为未变、1 为新增、2 为移除；第一行是 image 的 y=1 |
+| [spans.csv](examples/difference/spans.csv) | 每行给出某种变化连续的一段像素，坐标从 1 开始，x_first 和 x_last 两端均包含 |
+| [comparison.json](examples/difference/comparison.json) | 查询两类变化的数量、包围盒和首个坐标。Jaccard 等于交集/并集，双方均空时记为 1 |
+
+省略 `--output` 可只在终端或管道中获取 JSON。首个坐标按先 y、后 x 的顺序查找，对应方向无变化时输出 null。差异编译分块读取 FITS；即使一个连续区间跨过分块边缘，CSV 仍会给出一个完整区间。输出目录需使用新名字。
 
 ## 验证与研究
 
@@ -40,6 +61,7 @@ python3 -m json.tool my-edition/audit.json
 python3 -B -m unittest discover -s tests -p 'test_core.py' -v
 python3 -B -m unittest discover -s tests -v
 python3 -B evidence/reproduce.py
+python3 -B evidence/verify_difference.py  # 需要系统 libcfitsio
 ```
 
 第一条重跑 V0 的四个边界样本。完整测试还包括独立 CFITSIO 核对（系统需有 libcfitsio，缺少时此项标为 skipped）。对照测试从 CFITSIO 获取四个原语的成员关系，再由 CFITSIO 读取本工具的 FITS，覆盖 1,008 个像素判定。测试范围、研究来源、样例授权和逐轮输出见 [设计记录](docs/design.md) 和 [轮次记录](docs/rounds.md)。
