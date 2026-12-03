@@ -1,9 +1,14 @@
 {
-  "method": "ring-shift/1",
+  "method": "ring-shift/3",
   "input_sha256": "00ecc5c8b8b39989742b2e1ffbaffdb1c4d2ec442bd3dcc494c1e46bbb6018d7",
   "rows": 605,
   "cores": 6,
   "windows": 53,
+  "trees": 6,
+  "tree_map_sha256": null,
+  "tree_assignment": "each_core_assumed_independent",
+  "conflicts": 1,
+  "influence_trials": 20,
   "parameters": {
     "window": 30,
     "step": 10,

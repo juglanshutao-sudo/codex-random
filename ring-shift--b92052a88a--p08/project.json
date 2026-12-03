@@ -1,12 +1,18 @@
 {
   "title": "树轮错位复测单",
   "category": "C",
-  "core_mechanism": "连续年对数差、留一同伴中位参考、公共对齐年份上的逐窗双向位移扫描及证据导出",
-  "keywords": ["dendrochronology", "crossdating", "leave-one-out", "树轮", "复测"],
+  "core_mechanism": "按物理树等权、排除整棵目标树的连续年对数差参考，固定年集双向扫描、冲突区间及逐棵删树敏感性复算",
+  "keywords": [
+    "dendrochronology",
+    "crossdating",
+    "leave-one-out",
+    "树轮",
+    "复测"
+  ],
   "project_id": "20261202-b92052a88a-P08",
   "batch_id": "20261202-b92052a88a",
-  "status": "v1-ready",
-  "version": "V1",
+  "status": "v3-ready-for-independent-retest",
+  "version": "V3",
   "run": "python3 ring_shift.py data/injected.csv --out results-first",
   "demo": "demo/injected",
   "review": null
