@@ -6,6 +6,14 @@
 
 ![两种到站条件下六种策略的接驳候车、车上延误和下游额外等候](evidence/passenger-costs.png)
 
+## 同信息对照与逐秒漂移
+
+原主对照只校准一个共享的 ETA 偏移，分布规则还使用信号质量。V2 在同一份已见留出数据上把两种信息条件交叉比较。分布规则与同样按质量调参的点 ETA 对照，差值为 −5.11 [−7.32, −2.91] 人分钟/接驳；分层分布与合并分布的差值为 −0.02 [−0.51, +0.48]。样本支持分布与点 ETA 的差异，按质量分组的额外收益尚待验证。[消融结果](evidence/v2/ablation-contrasts.csv)
+
+V3 将到站偏移按秒扫描。原网格从 +15 秒的 −2.30 [−4.26, −0.34] 跳到 +16 秒的 +0.12 [−2.52, +2.75]。每次接驳加上固定的小幅时刻扰动以后，均值反转发生在 +19 秒。图中每个阴影带是单点的日配对区间。两轮扩展均为事后探索，原预注册检验见下文。[群体账本与复现](ITERATIONS.md)
+
+![两种到站时间精度下的预测漂移曲线，以及三类群体的配对费用差](evidence/drift-frontier.png)
+
 ## 开始实验
 
 在本目录使用 Python 3.10 或以上版本。模型、检验与 CSV 导出均只需标准库。制图另需 Matplotlib。
@@ -14,6 +22,8 @@
 python -B pulsehold.py study --out run
 python -B pulsehold.py score --arrival 60 --cap 60 --transfers 8 --onboard 12 --rate 6
 python -B pulsehold.py study --headway 480 --max-hold 90 --load-scale 1.5 --error-scale 0.5 --shift 45 --out sensitivity
+python -B ablation.py --study run --out ablation-run
+python -B frontier.py --study run --out drift-run
 python -B -m unittest -v
 ```
 
