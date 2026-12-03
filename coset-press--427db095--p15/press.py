@@ -7,13 +7,15 @@ import sys
 
 from certificate import replay, verify
 from model import Enumerator, read_pres, word
+from output import publish
+from provenance import explain
 
 
 def pretty(data):
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
-def write_dot(a, path):
+def render_dot(a):
     lines = ['digraph Schreier {', '  rankdir=LR;', '  node [shape=circle];']
     for i, row in enumerate(a["table"], 1):
         lines.append(f'  {i} [shape={"doublecircle" if i == 1 else "circle"}];')
@@ -26,7 +28,7 @@ def write_dot(a, path):
                 lines.extend([f'  {node} [shape=plaintext,label="?"];',
                               f'  {i} -> {node} [style=dashed,label="{ch}"];'])
     lines.append('}')
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "\n".join(lines) + "\n"
 
 
 def walk(a, text, start):
@@ -56,12 +58,15 @@ def main():
     b.add_argument("--subgroup", nargs="*", metavar="WORD", help="replace all subgroup words; zero words selects {1}")
     b.add_argument("--out", required=True, type=Path, help="self-contained JSON archive")
     b.add_argument("--dot", type=Path, help="labeled graph on compact row numbers")
-    for name in ("show", "verify", "walk", "trace", "replay"):
+    for name in ("show", "verify", "walk", "trace", "replay", "explain"):
         cmd = sub.add_parser(name)
         cmd.add_argument("archive", type=Path)
         if name == "walk":
             cmd.add_argument("word")
             cmd.add_argument("--start", type=int, default=1)
+        if name == "explain":
+            cmd.add_argument("step", type=int, help="event to explain (1-based)")
+            cmd.add_argument("--ancestry", action="store_true", help="include definitions and merges cited recursively")
         if name == "trace":
             cmd.add_argument("--start", type=int, default=1, help="first event number (1-based)")
             cmd.add_argument("--count", type=int, help="maximum number of events")
@@ -78,9 +83,10 @@ def main():
                 args.dot.resolve() in {args.presentation.resolve(), args.out.resolve()}):
             raise ValueError("input, archive and graph paths must be distinct")
         a = Enumerator(pres, args.limit).run()
-        args.out.write_text(pretty(a), encoding="utf-8")
+        outputs = [(args.out, pretty(a))]
         if args.dot:
-            write_dot(a, args.dot)
+            outputs.append((args.dot, render_dot(a)))
+        publish(outputs)
         print(pretty({k: a[k] for k in ("status", "index", "first_unknown")}), end="")
         return
     a = json.loads(args.archive.read_text(encoding="utf-8"))
@@ -109,6 +115,8 @@ def main():
                 w = a["presentation"][kind][why["number"]]
                 reason = f"{kind}[{why['number']+1}] {w} fixes raw row {why['start']}"
             print(f"{i:3}  merge   {event['drop']} = {event['keep']}    {reason}")
+    elif args.cmd == "explain":
+        print(pretty(explain(a, args.step, args.ancestry)), end="")
     elif args.cmd == "replay":
         ledger = proof if args.step is None else replay(a, args.step)
         print(pretty(ledger.display()), end="")

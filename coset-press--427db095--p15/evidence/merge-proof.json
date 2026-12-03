@@ -1,0 +1,47 @@
+{
+  "step": 10,
+  "op": "merge",
+  "keep": 4,
+  "drop": 6,
+  "basis": {
+    "kind": "column",
+    "raw_start": 1,
+    "start_class": 1,
+    "letter": "T",
+    "source_merges": []
+  },
+  "arrows": [
+    {
+      "source_class": 1,
+      "letter": "T",
+      "target_class": 4,
+      "raw_source": 5,
+      "raw_target": 4,
+      "direction": "inverse",
+      "definition_step": 5,
+      "source_merges": [
+        6
+      ],
+      "target_merges": []
+    },
+    {
+      "source_class": 1,
+      "letter": "T",
+      "target_class": 6,
+      "raw_source": 7,
+      "raw_target": 6,
+      "direction": "inverse",
+      "definition_step": 8,
+      "source_merges": [
+        9
+      ],
+      "target_merges": []
+    }
+  ],
+  "depends_on": [
+    5,
+    6,
+    8,
+    9
+  ]
+}

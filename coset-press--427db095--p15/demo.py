@@ -41,6 +41,8 @@ def main():
     (out/"walkthrough.txt").write_text(walkthrough, encoding="utf-8")
     (out/"step9.json").write_text(cli("replay", tri, "--step", "9"), encoding="utf-8")
     (out/"step10.json").write_text(cli("replay", tri, "--step", "10"), encoding="utf-8")
+    (out/"merge-proof.json").write_text(cli("explain", tri, "10"), encoding="utf-8")
+    (out/"merge-ancestry.json").write_text(cli("explain", tri, "10", "--ancestry"), encoding="utf-8")
     report = json.dumps(reports, ensure_ascii=False, indent=2) + "\n"
     (out/"oracle-report.json").write_text(report, encoding="utf-8")
     print(report, end="")
