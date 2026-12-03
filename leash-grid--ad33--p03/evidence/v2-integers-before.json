@@ -1,0 +1,86 @@
+[
+  {
+    "coordinate_power": 2150,
+    "threshold_at_optimum": false,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 2150,
+    "threshold_at_optimum": false,
+    "mode": "decide",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "coordinate_power": 2150,
+    "threshold_at_optimum": true,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 2150,
+    "threshold_at_optimum": true,
+    "mode": "decide",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 2200,
+    "threshold_at_optimum": false,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 2200,
+    "threshold_at_optimum": false,
+    "mode": "decide",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "coordinate_power": 2200,
+    "threshold_at_optimum": true,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 4401 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 2200,
+    "threshold_at_optimum": true,
+    "mode": "decide",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 4401 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 5000,
+    "threshold_at_optimum": false,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 5001 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 5000,
+    "threshold_at_optimum": false,
+    "mode": "decide",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 5001 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 5000,
+    "threshold_at_optimum": true,
+    "mode": "compare",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 5001 digits; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  {
+    "coordinate_power": 5000,
+    "threshold_at_optimum": true,
+    "mode": "decide",
+    "exit_code": 2,
+    "stderr": "输入错误：Exceeds the limit (4300 digits) for integer string conversion: value has 5001 digits; use sys.set_int_max_str_digits() to increase the limit"
+  }
+]

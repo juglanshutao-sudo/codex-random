@@ -22,9 +22,9 @@ def validate(data):
     return data["a"], data["b"], threshold
 
 
-def analyze(data, mode, witness):
+def analyze(data, mode, witness, *, early_stop=True):
     a, b, threshold = validate(data)
-    reachable, cells, dead = decide(a, b, threshold)
+    reachable, cells, dead = decide(a, b, threshold, early_stop=early_stop)
     result = dict(threshold_sq=threshold, reachable=reachable, first_dead_row=dead,
                   visited_cells=cells, total_cells=len(a) * len(b))
     if mode == "compare":
@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--mode", choices=["compare", "decide"], default="compare",
                         help="compare 同时求精确值和贪心路径，decide 只做阈值判定")
     parser.add_argument("--certificate", action="store_true", help="重建精确最优配对（compare 模式）")
+    parser.add_argument("--full-scan", action="store_true", help="阈值递推在空行后继续，访问全部格")
     args = parser.parse_args()
     if args.certificate and args.mode != "compare":
         parser.error("--certificate 需配合 --mode compare")
@@ -52,11 +53,15 @@ def main():
         else:
             with open(args.file, encoding="utf-8") as handle:
                 data = json.load(handle)
-        result = analyze(data, args.mode, args.certificate)
+        result = analyze(data, args.mode, args.certificate, early_stop=not args.full_scan)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, OSError) as error:
         parser.exit(2, f"输入错误：{error}\n")
 
 
 if __name__ == "__main__":
+    # This standalone local CLI has an exact integer JSON contract, including
+    # squared distances whose decimal representation is longer than either input.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
     main()

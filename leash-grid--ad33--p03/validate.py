@@ -28,7 +28,8 @@ def replay(a, b, path):
 
 def study(pairs):
     results = dict(pairs=0, enumerated_couplings=0, threshold_checks=0,
-                   greedy_suboptimal=0, symmetry_checks=0, repeat_insertions=0)
+                   greedy_suboptimal=0, symmetry_checks=0, repeat_insertions=0,
+                   unpruned_threshold_checks=0)
     for a, b in pairs:
         costs = list(all_costs(a, b))
         optimum = min(costs)
@@ -41,7 +42,10 @@ def study(pairs):
             answer, visited, dead = decide(a, b, threshold)
             assert answer == (optimum <= threshold)
             assert visited == (len(a) if dead is None else dead + 1) * len(b)
+            full = decide(a, b, threshold, early_stop=False)
+            assert full == (answer, len(a) * len(b), dead)
             results["threshold_checks"] += 1
+            results["unpruned_threshold_checks"] += 1
         for i in range(len(a)):
             assert exact(a[:i] + a[i:i + 1] + a[i:], b) == optimum
         for j in range(len(b)):

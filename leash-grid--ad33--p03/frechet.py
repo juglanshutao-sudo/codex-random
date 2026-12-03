@@ -25,8 +25,9 @@ def exact(a, b):
     return previous[-1]
 
 
-def decide(a, b, threshold):
-    """Return (terminal reachable, visited cells, first dead row or None)."""
+def decide(a, b, threshold, *, early_stop=True):
+    """The same Boolean kernel with optional pruning; always report the first dead row."""
+    dead_row = None
     previous = [False] * len(b)
     for i, p in enumerate(a):
         current = []
@@ -35,10 +36,12 @@ def decide(a, b, threshold):
                            or (j > 0 and (current[-1] or previous[j - 1])))
             within = squared(p, q) <= threshold
             current.append(bool(within and predecessor))
-        if not any(current):
-            return False, (i + 1) * len(b), i
+        if not any(current) and dead_row is None:
+            dead_row = i
+            if early_stop:
+                return False, (i + 1) * len(b), dead_row
         previous = current
-    return previous[-1], len(a) * len(b), None
+    return previous[-1], len(a) * len(b), dead_row
 
 
 def certificate(a, b, optimum):
