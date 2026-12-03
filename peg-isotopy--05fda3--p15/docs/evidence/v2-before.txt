@@ -1,0 +1,6 @@
+steps=00 errors= ["Cannot create property 'fish' on boolean 'true'"]
+Traceback (most recent call last):
+  File "/tmp/05f-p15/red.py", line 11, in <module>
+    assert p.locator('#steps').inner_text()=='01' and not errors
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

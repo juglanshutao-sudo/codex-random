@@ -1,0 +1,37 @@
+{
+  "status": "feasible",
+  "search": {
+    "domain_size": 138,
+    "labeled_boards": 2504902718110474036224,
+    "exact_boards": 1000,
+    "seed_boards": 2,
+    "exact_budget": 1000,
+    "distinct_nonempty_sheds": 14,
+    "action_capacity": 55,
+    "reason": "board budget exhausted"
+  },
+  "travel_model": "repeating_pattern",
+  "cost": {
+    "double_picks": 5,
+    "foot_travel": 26
+  },
+  "cycle": {
+    "first_position": [
+      1,
+      9
+    ],
+    "last_position": [
+      1,
+      9
+    ],
+    "return_travel": 0,
+    "selected_board_foot_plan": "optimal"
+  },
+  "verification": {
+    "equal": true,
+    "picks": 14,
+    "warp_ends": 16,
+    "cells": 224,
+    "drawdown_sha256": "acb0510ac20ba216c811d20a0d3bc7e000e9160b62ec3a677b9fd1a73f52f1e6"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schema": "sandcone/1",
+  "description": "原创等价换算教学记录。第二孔为同一组测量的英制复算副本。",
+  "calibrations": [
+    {
+      "id": "SC-06/R3",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "mode": "weighed",
+      "from": "2025-03-01",
+      "to": "2025-03-31",
+      "vessel_setup": "cone_only",
+      "mass_unit": "kg",
+      "volume_unit": "L",
+      "vessel_volume": 1,
+      "cone_plate": [
+        {
+          "before": "5",
+          "after": "4.71"
+        },
+        {
+          "before": "5",
+          "after": "4.70"
+        },
+        {
+          "before": "5",
+          "after": "4.69"
+        }
+      ],
+      "cone_only": [
+        {
+          "before": "5",
+          "after": "4.81"
+        },
+        {
+          "before": "5",
+          "after": "4.80"
+        },
+        {
+          "before": "5",
+          "after": "4.79"
+        }
+      ],
+      "vessel": [
+        {
+          "before": "5",
+          "after": "3.21"
+        },
+        {
+          "before": "5",
+          "after": "3.20"
+        },
+        {
+          "before": "5",
+          "after": "3.19"
+        }
+      ],
+      "sand_cv_limit_pct": "2"
+    }
+  ],
+  "holes": [
+    {
+      "id": "K12-A",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "recorded_suitable",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": 5,
+        "after": 3.1
+      },
+      "observed_hole_sand": {
+        "net": "1.60",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "K12-A",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110,
+        "tare": 10
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    },
+    {
+      "id": "NO-TARE",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "recorded_suitable",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": 5,
+        "after": 3.1
+      },
+      "observed_hole_sand": {
+        "net": "1.60",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "NO-TARE",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    },
+    {
+      "id": "OTHER-LOT",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "another-lot",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "recorded_suitable",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": 5,
+        "after": 3.1
+      },
+      "observed_hole_sand": {
+        "net": "1.60",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "OTHER-LOT",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110,
+        "tare": 10
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    },
+    {
+      "id": "WRONG-NET",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "recorded_suitable",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": 5,
+        "after": 3.1
+      },
+      "observed_hole_sand": {
+        "net": "1.55",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "WRONG-NET",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110,
+        "tare": 10
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    },
+    {
+      "id": "OVERSIZE",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "oversize_correction_required",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": 5,
+        "after": 3.1
+      },
+      "observed_hole_sand": {
+        "net": "1.60",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "OVERSIZE",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110,
+        "tare": 10
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    },
+    {
+      "id": "ZERO-HOLE",
+      "cone_id": "SC-06",
+      "plate_id": "BP-12",
+      "sand_lot": "QZ-24",
+      "date": "2025-03-12",
+      "calibration_id": "SC-06/R3",
+      "conditions": "recorded_suitable",
+      "material": "fill-A",
+      "mass_unit": "kg",
+      "sand": {
+        "before": "4.0",
+        "after": "3.7"
+      },
+      "observed_hole_sand": {
+        "net": "1.60",
+        "tolerance": "0.005"
+      },
+      "soil": {
+        "gross": "2.48",
+        "tare": "0.5"
+      },
+      "moisture": {
+        "mode": "weighed",
+        "hole_id": "ZERO-HOLE",
+        "mass_unit": "g",
+        "wet_gross": 120,
+        "dry_gross": 110,
+        "tare": 10
+      },
+      "reference": {
+        "id": "Proctor-17",
+        "material": "fill-A",
+        "density": 1900,
+        "unit": "kg/m3"
+      }
+    }
+  ]
+}

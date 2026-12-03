@@ -1,0 +1,14 @@
+Linux-6.18.64-x86_64-with-glibc2.41
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+NumPy 2.3.5 SciPy 1.17.0 Pillow 13.0.0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python src/render.py --out /tmp/05f-p16/verification
+exit 0
+side-A  360000 frames  peak 0.3609
+side-B  360000 frames  peak 0.5382
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python src/render.py --out /tmp/05f-p16/verification --solo door
+exit 0
+door-A  360000 frames  peak 0.2341
+door-B  360000 frames  peak 0.4226
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python src/render.py --out /tmp/05f-p16/verification --solo typo
+exit 2
+无法重演：未知事件 typo

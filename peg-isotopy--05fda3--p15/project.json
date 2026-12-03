@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P15",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P15",
+  "category": "B",
+  "purpose": "绳图空间推理玩家",
+  "core_mechanism": "局部合法绳段替换保留连通与指定穿越关系，图钉障碍与有限空间锁定可达构型",
+  "main_user_action": "在固定图钉之间局部改道以复原目标轮廓",
+  "inputs_outputs": "图钉、绳图、动作→轮廓修复、合法性见证与重放",
+  "project_path": "peg-isotopy--05fda3--p15",
+  "title": "绳图修复师",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "owner": "/root/p15",
+  "demo": "index.html",
+  "run": "python -m http.server 3000 --bind 127.0.0.1",
+  "verified_code_commit": "4731e3ecf247c779954dc1c12258201caef7859a",
+  "claim_event": "20261202-05fda3b412/P15/1",
+  "review": "reviews/README.md"
+}

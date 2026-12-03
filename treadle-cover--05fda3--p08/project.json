@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P08",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P08",
+  "category": "C",
+  "purpose": "脚踏织机织工",
+  "core_mechanism": "以有限综框集合分解和逐梭并集覆盖优化踏板预算，反演每一梭并输出不可行证据",
+  "main_user_action": "给定电子提综目标和可用踏板反求接结与踩踏",
+  "inputs_outputs": "逐梭提综、踏板预算→接结、踩踏谱和逐梭证明",
+  "project_path": "treadle-cover--05fda3--p08",
+  "title": "踏板配系编译",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "owner": "/root/p08",
+  "demo": "demo/tim-cycle/score.csv",
+  "run": "python -B treadle.py examples/tim14.wif examples/ten.json /tmp/loom-score --budget 1000 --cycle",
+  "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
+  "claim_event": "20261202-05fda3b412/P08/1",
+  "review": "reviews/README.md"
+}
