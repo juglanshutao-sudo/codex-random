@@ -7,11 +7,21 @@
   "core_mechanism": "让同一套自制拟音通过位置与前后关系分别描绘厨房与海港，重组左右声道可切换叙事",
   "owner": "/root/p11",
   "path": "galley-harbor--ad33--p11",
-  "version": "V1",
-  "status": "已冻结，待复验",
+  "version": "V3",
+  "status": "母带与播放器已保存，真人盲听待验",
   "run": "python3 -B src/serve.py",
   "demo": "audio/duet.wav",
-  "source_revision": "1d6957bb",
+  "source_revision": "58334d2a8634f351a2dd65aa49fef8ac58c4ef5e",
   "reproducibility": "ITERATIONS.md",
-  "research_brief": "brief.json"
+  "research_brief": "brief.json",
+  "accepted": false,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P11.md",
+  "reviewers": [
+    "art_review"
+  ],
+  "evidence": "evidence/v3/windows.json",
+  "open_validation": [
+    "尚无六位真实听者的自由描述、二听识别与实体回放记录。固定 CLAP 诊断中厨房胜出由 5/17 降至 4/17，海港维持 17/17；场景辨认和声源重识别仍待真人试验。"
+  ],
+  "summary": "两场 174 秒的拟音剧共用六个声音。匿名 A/B 页可对听原位样段，再揭晓共享干声；18 个文件组内最大响度差 0.06 LU。"
 }
