@@ -12,9 +12,10 @@
     "瓦片编码",
     "策略重放"
   ],
-  "status": "awaiting_final_review",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python car.py trace examples/SARSA.11.json --start=-0.50 --step",
   "demo": "evidence/experiment.png",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "f2d583dbfd42d582cc44620265dad71307a34719"
 }

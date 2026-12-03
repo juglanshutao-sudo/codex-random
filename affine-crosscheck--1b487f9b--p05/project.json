@@ -12,9 +12,10 @@
     "四元数",
     "影像归档"
   ],
-  "status": "待独立终验",
+  "status": "研发与独立复验通过",
   "version": "V4",
   "run": "python3 crosscheck.py samples/shear-and-shift.nii --voxel 3 2 1",
   "demo": "evidence/V3-demo.txt",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "0e735e4a3af8b718176394c521abe4b0eb519ce7"
 }
