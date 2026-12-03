@@ -1,0 +1,93 @@
+{
+  "frame": 2,
+  "net": {
+    "nodes": {
+      "axz": "Z",
+      "ays0": "S",
+      "ays1": "S",
+      "ays2": "S",
+      "ayz": "Z",
+      "badd": "Add",
+      "bxs0": "S",
+      "bxz": "Z",
+      "bys0": "S",
+      "byz": "Z",
+      "g1_0": "S",
+      "g2_0": "S",
+      "g2_1": "Add"
+    },
+    "interface": [
+      "a",
+      "b"
+    ],
+    "wires": [
+      [
+        "@a",
+        "g1_0:0"
+      ],
+      [
+        "@b",
+        "badd:1"
+      ],
+      [
+        "axz:0",
+        "g2_1:0"
+      ],
+      [
+        "ays0:0",
+        "g2_1:2"
+      ],
+      [
+        "ays0:1",
+        "ays1:0"
+      ],
+      [
+        "ays1:1",
+        "ays2:0"
+      ],
+      [
+        "ays2:1",
+        "ayz:0"
+      ],
+      [
+        "badd:0",
+        "bxs0:0"
+      ],
+      [
+        "badd:2",
+        "bys0:0"
+      ],
+      [
+        "bxs0:1",
+        "bxz:0"
+      ],
+      [
+        "bys0:1",
+        "byz:0"
+      ],
+      [
+        "g1_0:1",
+        "g2_0:0"
+      ],
+      [
+        "g2_0:1",
+        "g2_1:1"
+      ]
+    ],
+    "loops": 0
+  },
+  "ready": [
+    [
+      "axz",
+      "g2_1"
+    ],
+    [
+      "badd",
+      "bxs0"
+    ]
+  ],
+  "unmatched": [],
+  "status": "running",
+  "verified_steps": 5,
+  "final_status": "normal"
+}

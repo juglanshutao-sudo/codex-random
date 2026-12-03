@@ -1,16 +1,28 @@
 {
   "title": "双端口算术台",
-  "project_id": "port-redex--0f263e--p14",
+  "project_id": "20261202-0f263ef70aef-P14",
   "batch_id": "20261202-0f263ef70aef",
   "category": "G",
-  "status": "v1-review",
-  "version": "1.0.0",
-  "summary": "编写局部规则，比较两个归约次序，并从开放端回放一元加法。",
-  "core_mechanism": "主口匹配、线性端口、两匹配图路径拼合与可回放连线差分",
-  "keywords": ["交互网", "Peano", "图归约", "开放端口"],
+  "status": "v3-awaiting-independent-recheck",
+  "version": "V3",
+  "summary": "逐步验证交互网归约，在中间图跟踪 Peano 输出与局部接线，识别开放通路及纯线圈。",
+  "core_mechanism": "主端口匹配、线性边界拼接、逐步规则回放和上下文/替换线段跟踪",
+  "keywords": [
+    "交互网",
+    "Peano",
+    "图归约",
+    "开放端口"
+  ],
   "run": "python3 port_redex.py demo/two-sums.json",
-  "demo": "demo/two-sums.json",
-  "review": "reviews",
+  "demo": "demo/circle-before.txt",
+  "review": "reviews/",
   "author": "/root/p14",
-  "evidence": ["evidence/worklog.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/v1-left.json", "evidence/v1-right.json"]
+  "evidence": [
+    "evidence/worklog.md",
+    "evidence/v0.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-budget.txt",
+    "evidence/v3.sha256"
+  ]
 }

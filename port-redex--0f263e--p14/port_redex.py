@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Reduce an explicit interaction net and emit resolved graph edits as JSON."""
 import argparse
+import copy
 from collections import defaultdict
 import json
 from pathlib import Path
 import re
 import sys
 
+from inspection import add_observations, explain_paths, render
+
 IDENT = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,95}\Z")
 MAX_INPUT = 2_000_000
+MAX_RECEIPT = 64_000_000
+MAX_TRACE = 4_000_000
+FORMAT = "port-redex/2"
+ABSENT = object()
 
 
 class InputError(ValueError):
@@ -51,11 +58,11 @@ def unique_object(pairs):
     return value
 
 
-def read_json(path):
+def read_json(path, limit=MAX_INPUT):
     with path.open("rb") as source:
-        data = source.read(MAX_INPUT + 1)
-    require(len(data) <= MAX_INPUT, "file exceeds 2 MB limit")
-    return json.loads(data, object_pairs_hook=unique_object)
+        data = source.read(limit + 1)
+    require(len(data) <= limit, f"file exceeds {limit} byte limit")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique_object)
 
 
 def node_ports(nodes, agents, location):
@@ -165,7 +172,7 @@ def collapse(parts, cutpoints):
     return sorted(wires), circles
 
 
-def edit(net, x, y, rule, number):
+def edit(net, x, y, rule, number, explain=False):
     nodes = net["nodes"]
     if nodes[x] != rule["pair"][0]:
         x, y = y, x
@@ -190,12 +197,16 @@ def edit(net, x, y, rule, number):
             if not all(end.endswith(":0") for end in touched):
                 parts.append((a, b))
                 cutpoints.update(touched)
+    context_length = len(parts)
     for a, b in rule["wires"]:
         resolved = []
         for end in (a, b):
             name, ix = end.split(":")
             resolved.append(mapping[name] + ":" + ix)
         parts.append(resolved)
+    if explain:
+        return {"pair": [x, y], "rule": rule["pair"], "binding": mapping,
+                "paths": explain_paths(parts, context_length)}
     added_wires, loops = collapse(parts, cutpoints)
     return {"step": number, "pair": [x, y], "rule": rule["pair"], "removed_nodes": removed,
             "added_nodes": added, "removed_wires": removed_wires,
@@ -212,28 +223,117 @@ def apply(net, delta):
     net["loops"] += delta["new_loops"]
 
 
+def canonical(value):
+    # JSON distinguishes booleans and integers; Python's ordinary equality does not.
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+
+
+def check_claim(actual, expected, label):
+    require(canonical(actual) == canonical(expected), f"{label}: recorded value disagrees")
+
+
+def decision(net, rules, strategy, limits, count, trace_size, trace_limit=MAX_TRACE):
+    ready, unmatched = principal_pairs(net, rules)
+    next_edit = None
+    if len(net["nodes"]) > limits["nodes"]:
+        status = "node-limit"
+    elif not ready:
+        status = "stuck" if unmatched else "normal"
+    elif count >= limits["steps"]:
+        status = "step-limit"
+    else:
+        x, y, rule = ready[0 if strategy == "left" else -1]
+        if len(net["nodes"]) - 2 + len(rule["nodes"]) > limits["nodes"]:
+            status = "node-limit"
+        else:
+            next_edit = edit(net, x, y, rule, count + 1)
+            new_size = trace_size + len(canonical(next_edit))
+            if trace_limit is not None and new_size > trace_limit:
+                status, next_edit = "trace-limit", None
+            else:
+                status, trace_size = "running", new_size
+    return status, next_edit, [[x, y] for x, y, _ in ready], unmatched, trace_size
+
+
 def run(data, strategy, max_steps, max_nodes):
     rules, net = validate(data)
-    trace = []
+    limits = {"steps": max_steps, "nodes": max_nodes}
+    trace, size = [], 0
     while True:
-        ready, unmatched = principal_pairs(net, rules)
-        if len(net["nodes"]) > max_nodes:
-            status = "node-limit"
-        elif not ready:
-            status = "stuck" if unmatched else "normal"
-        elif len(trace) >= max_steps:
-            status = "step-limit"
-        else:
-            x, y, rule = ready[0 if strategy == "left" else -1]
-            if len(net["nodes"]) - 2 + len(rule["nodes"]) <= max_nodes:
-                delta = edit(net, x, y, rule, len(trace)+1)
-                apply(net, delta)
-                trace.append(delta)
-                continue
-            status = "node-limit"
-        break
-    return {"status": status, "strategy": strategy, "steps": len(trace), "net": net,
-            "ready": [[x, y] for x, y, _ in ready], "unmatched": unmatched, "trace": trace}
+        status, delta, ready, unmatched, size = decision(
+            net, rules, strategy, limits, len(trace), size)
+        if delta is None:
+            break
+        apply(net, delta)
+        trace.append(delta)
+    return {"format": FORMAT, "input": data, "limits": limits,
+            "status": status, "strategy": strategy, "steps": len(trace), "net": net,
+            "ready": ready, "unmatched": unmatched, "trace": trace}
+
+
+def verify(receipt, source=ABSENT, old_steps=None, old_nodes=None, at=None, inspect=False, port=None):
+    common = ("status", "strategy", "steps", "net", "ready", "unmatched", "trace")
+    obj(receipt, "receipt")
+    if "format" in receipt:
+        fields(receipt, (*common, "format", "input", "limits"), (), "receipt")
+        require(receipt["format"] == FORMAT, "unknown receipt format")
+        if source is not ABSENT:
+            check_claim(source, receipt["input"], "original input")
+        source = receipt["input"]
+        limits = receipt["limits"]
+        require(old_steps is None and old_nodes is None, "new receipts already contain limits")
+    else:
+        fields(receipt, common, (), "legacy receipt")
+        require(source is not ABSENT, "V1 receipts need --input ORIGINAL.json")
+        limits = {"steps": 256 if old_steps is None else old_steps,
+                  "nodes": 4096 if old_nodes is None else old_nodes}
+    require(len(canonical(source)) <= MAX_INPUT, "embedded source exceeds input limit")
+    fields(limits, ("steps", "nodes"), (), "limits")
+    for k, high in (("steps", 10000), ("nodes", 20000)):
+        require(type(limits[k]) is int and 0 <= limits[k] <= high, f"invalid {k} budget")
+    rules, net = validate(source)
+    strategy = receipt["strategy"]
+    require(strategy in ("left", "right"), "unknown strategy")
+    trace = array(receipt["trace"], "trace")
+    require(len(trace) <= 10000, "too many trace entries")
+    if at is None:
+        at = len(trace)
+    require(0 <= at <= len(trace), f"frame must be 0..{len(trace)}")
+    snapshot = None
+    size = 0
+    trace_limit = MAX_TRACE if "format" in receipt else None
+    for index in range(len(trace) + 1):
+        status, delta, ready, unmatched, size = decision(net, rules, strategy, limits, index, size, trace_limit)
+        if index == at:
+            snapshot = {"frame": index, "net": copy.deepcopy(net), "ready": ready,
+                        "unmatched": unmatched, "status": status}
+        if index == len(trace):
+            require(delta is None, f"step {index + 1}: trace ends before next enabled rewrite")
+            break
+        label = f"step {index + 1}"
+        require(delta is not None, f"{label}: rewrite after {status}")
+        saved = trace[index]
+        fields(saved, delta, (), label)
+        for key, value in delta.items():
+            check_claim(saved[key], value, f"{label}.{key}")
+        # Apply the verified, recorded edit. Its endpoints were independently derived
+        # above from the current net and the user-supplied local rule.
+        apply(net, {**saved, "added_wires": list(map(tuple, saved["added_wires"])),
+                    "removed_wires": list(map(tuple, saved["removed_wires"]))})
+    for key, value in (("net", net), ("status", status), ("steps", len(trace)),
+                       ("ready", ready), ("unmatched", unmatched)):
+        check_claim(receipt[key], value, "final." + key)
+    snapshot["verified_steps"] = len(trace)
+    snapshot["final_status"] = status
+    if inspect:
+        selected = snapshot["net"]
+        snapshot["next_rewrite"] = None
+        if snapshot["status"] == "running":
+            options, _ = principal_pairs(selected, rules)
+            x, y, rule = options[0 if strategy == "left" else -1]
+            snapshot["next_rewrite"] = edit(selected, x, y, rule, at + 1, explain=True)
+        add_observations(snapshot, source["agents"], port)
+    return snapshot
 
 
 def bounded(high):
@@ -246,19 +346,45 @@ def bounded(high):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="JSON file containing agents, rules and net")
-    parser.add_argument("--strategy", choices=["left", "right"], default="left")
-    parser.add_argument("--steps", type=bounded(10000), default=256)
-    parser.add_argument("--nodes", type=bounded(20000), default=4096)
-    args = parser.parse_args()
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    is_replay = command in ("replay", "inspect")
+    if is_replay:
+        parser = argparse.ArgumentParser(prog=f"port_redex.py {command}",
+            description="Verify recorded edits and terminal claims against original rules.")
+        parser.add_argument("receipt", type=Path)
+        parser.add_argument("--input", type=Path, help="original input (required for a V1 trace)")
+        parser.add_argument("--steps", type=bounded(10000), help="original V1 step limit")
+        parser.add_argument("--nodes", type=bounded(20000), help="original V1 node limit")
+        parser.add_argument("--at", type=bounded(10000), help="return the graph after N steps")
+        if command == "inspect":
+            parser.add_argument("--port", help="probe an endpoint in the selected frame")
+            parser.add_argument("--text", action="store_true", help="print the annotated wiring walk")
+        args = parser.parse_args(sys.argv[2:])
+    else:
+        parser = argparse.ArgumentParser(description=__doc__, epilog="Verify: replay RECEIPT. Explore: inspect RECEIPT --at N --text.")
+        parser.add_argument("input", type=Path, help="JSON file containing agents, rules and net")
+        parser.add_argument("--strategy", choices=["left", "right"], default="left")
+        parser.add_argument("--steps", type=bounded(10000), default=256)
+        parser.add_argument("--nodes", type=bounded(20000), default=4096)
+        args = parser.parse_args()
     try:
-        result = run(read_json(args.input), args.strategy, args.steps, args.nodes)
+        if is_replay:
+            source = read_json(args.input) if args.input else ABSENT
+            result = verify(read_json(args.receipt, MAX_RECEIPT), source, args.steps, args.nodes,
+                            args.at, command == "inspect", getattr(args, "port", None))
+            if command == "inspect" and args.text:
+                print(render(result))
+                return 0
+        else:
+            result = run(read_json(args.input), args.strategy, args.steps, args.nodes)
+        encoded = json.dumps(result, ensure_ascii=False, indent=2)
+        if len(encoded.encode("utf-8")) + 1 > MAX_RECEIPT:
+            encoded = canonical(result)
+        require(len(encoded.encode("utf-8")) + 1 <= MAX_RECEIPT, "output exceeds receipt size limit")
+        print(encoded)
     except (ValueError, OSError, RecursionError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
-    json.dump(result, sys.stdout, ensure_ascii=False, indent=2)
-    print()
     return 0
 
 
