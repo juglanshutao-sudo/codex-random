@@ -10,13 +10,24 @@ import random
 from phase import greedy, solve
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def count_coverage(truth, choices):
+    require(len(truth) == len(choices), "coverage vectors differ in length")
+    return sum(k in options for k, options in zip(truth, choices))
+
+
 def check_witness(record, witness):
     p, v, e = (record[key] for key in ("period", "speed", "error"))
     x, labels, y, t = witness["angle"], witness["labels"], record["wrapped"], record["times"]
-    assert len(x) == len(labels) == len(t) == len(y)
-    assert all(abs(a - (b + k * p)) <= e for a, b, k in zip(x, y, labels))
-    assert all(abs(a - b) <= v * (s - r) for a, b, r, s in zip(x, x[1:], t, t[1:]))
-    assert all(x[i] == anchor for i, anchor in record["anchors"])
+    require(len(x) == len(labels) == len(t) == len(y), "witness length mismatch")
+    require(all(abs(a - (b + k * p)) <= e for a, b, k in zip(x, y, labels)), "witness violates noise bound")
+    require(all(abs(a - b) <= v * (s - r) for a, b, r, s in zip(x, x[1:], t, t[1:])),
+            "witness violates speed bound")
+    require(all(x[i] == anchor for i, anchor in record["anchors"]), "witness violates anchor")
 
 
 def oracle(record):
@@ -61,11 +72,12 @@ def small_checks():
                     times=t, wrapped=[rng.randrange(p) for _ in t],
                     anchors=[[i, rng.randint(-p, p)] for i in indices])
         result = solve(data)
-        assert result["labels"] == oracle(data), data
+        require(result["labels"] == oracle(data), f"oracle disagreement for {data}")
         for witness in result["witnesses"]:
             check_witness(data, witness)
         if result["status"] == "ambiguous":
-            assert result["witnesses"][0]["labels"] != result["witnesses"][1]["labels"]
+            require(result["witnesses"][0]["labels"] != result["witnesses"][1]["labels"],
+                    "ambiguity witnesses coincide")
         counts[result["status"]] += 1
     return dict(sorted(counts.items()))
 
@@ -100,10 +112,11 @@ def paired_trials():
                     baseline = greedy(record)
                     for w in result["witnesses"]:
                         check_witness(record, w)
-                    assert all(k in s for k, s in zip(truth, result["labels"]))
+                    covered = count_coverage(truth, result["labels"])
+                    require(covered == len(truth), f"coverage failed for seed {seed}, {cadence}, {error}, {anchor_mode}")
                     yield dict(seed=seed, cadence=cadence, error=error, anchors=anchor_mode,
                                input=record, true_angles=[angle[i] for i in t], true_labels=truth,
-                               greedy_labels=baseline, feasible_labels=result["labels"],
+                               greedy_labels=baseline, feasible_labels=result["labels"], true_in_set=covered,
                                unique_samples=sum(len(s) == 1 for s in result["labels"]),
                                greedy_wrong=sum(a != b for a, b in zip(baseline, truth)),
                                unique_record=int(result["status"] == "unique"))
@@ -127,7 +140,8 @@ def main():
                          "unique_samples", "unique_records", "greedy_wrong_samples"])
         for key, batch in groups.items():
             total = sum(len(r["true_labels"]) for r in batch)
-            writer.writerow([*key, len(batch), total, total, sum(r["unique_samples"] for r in batch),
+            writer.writerow([*key, len(batch), total, sum(r["true_in_set"] for r in batch),
+                             sum(r["unique_samples"] for r in batch),
                              sum(r["unique_record"] for r in batch), sum(r["greedy_wrong"] for r in batch)])
     checked = small_checks()
     summary = {"experiment_records": len(rows), "oracle_seed": 720461, "oracle_results": checked}

@@ -1,0 +1,318 @@
+{
+  "speeds": [
+    4,
+    6,
+    7,
+    8,
+    12,
+    16,
+    24
+  ],
+  "errors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "layouts": {
+    "ends": [
+      0,
+      36
+    ],
+    "early_cluster": [
+      0,
+      1,
+      2,
+      3,
+      36
+    ],
+    "near_gaps": [
+      0,
+      9,
+      16,
+      27,
+      36
+    ],
+    "spread": [
+      0,
+      5,
+      13,
+      25,
+      36
+    ]
+  },
+  "checked_grid_edges": 1704,
+  "checked_marginal_inclusions": 46008,
+  "boundary_examples": [
+    {
+      "kind": "speed",
+      "declaration": "nominal",
+      "input": {
+        "period": 10,
+        "speed": 6,
+        "error": 0,
+        "times": [
+          0,
+          1
+        ],
+        "wrapped": [
+          0,
+          6
+        ],
+        "anchors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "true_angles": [
+        0,
+        6
+      ],
+      "true_labels": [
+        0,
+        0
+      ],
+      "witness": [
+        {
+          "angle": [
+            0,
+            -4
+          ],
+          "labels": [
+            0,
+            -1
+          ]
+        },
+        {
+          "angle": [
+            0,
+            6
+          ],
+          "labels": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "ambiguous",
+      "outcome": "truth_tuple_feasible",
+      "covered_samples": 2,
+      "singleton_samples": 1,
+      "wrong_singleton_indices": [],
+      "feasible_labels": [
+        [
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "true_tuple_conflict": null
+    },
+    {
+      "kind": "speed",
+      "declaration": "tight",
+      "input": {
+        "period": 10,
+        "speed": 4,
+        "error": 0,
+        "times": [
+          0,
+          1
+        ],
+        "wrapped": [
+          0,
+          6
+        ],
+        "anchors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "true_angles": [
+        0,
+        6
+      ],
+      "true_labels": [
+        0,
+        0
+      ],
+      "witness": [
+        {
+          "angle": [
+            0,
+            -4
+          ],
+          "labels": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "status": "unique",
+      "outcome": "wrong_singleton_records",
+      "covered_samples": 1,
+      "singleton_samples": 2,
+      "wrong_singleton_indices": [
+        1
+      ],
+      "feasible_labels": [
+        [
+          0
+        ],
+        [
+          -1
+        ]
+      ],
+      "true_tuple_conflict": {
+        "lower_index": 1,
+        "lower": 6,
+        "upper_index": 0,
+        "upper": 0,
+        "speed_budget": 4,
+        "excess": 2
+      }
+    },
+    {
+      "kind": "error",
+      "declaration": "nominal",
+      "input": {
+        "period": 10,
+        "speed": 5,
+        "error": 1,
+        "times": [
+          0,
+          1
+        ],
+        "wrapped": [
+          0,
+          6
+        ],
+        "anchors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "true_angles": [
+        0,
+        5
+      ],
+      "true_labels": [
+        0,
+        0
+      ],
+      "witness": [
+        {
+          "angle": [
+            0,
+            -5
+          ],
+          "labels": [
+            0,
+            -1
+          ]
+        },
+        {
+          "angle": [
+            0,
+            5
+          ],
+          "labels": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "ambiguous",
+      "outcome": "truth_tuple_feasible",
+      "covered_samples": 2,
+      "singleton_samples": 1,
+      "wrong_singleton_indices": [],
+      "feasible_labels": [
+        [
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "true_tuple_conflict": null
+    },
+    {
+      "kind": "error",
+      "declaration": "tight",
+      "input": {
+        "period": 10,
+        "speed": 5,
+        "error": 0,
+        "times": [
+          0,
+          1
+        ],
+        "wrapped": [
+          0,
+          6
+        ],
+        "anchors": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "true_angles": [
+        0,
+        5
+      ],
+      "true_labels": [
+        0,
+        0
+      ],
+      "witness": [
+        {
+          "angle": [
+            0,
+            -4
+          ],
+          "labels": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "status": "unique",
+      "outcome": "wrong_singleton_records",
+      "covered_samples": 1,
+      "singleton_samples": 2,
+      "wrong_singleton_indices": [
+        1
+      ],
+      "feasible_labels": [
+        [
+          0
+        ],
+        [
+          -1
+        ]
+      ],
+      "true_tuple_conflict": {
+        "lower_index": 1,
+        "lower": 6,
+        "upper_index": 0,
+        "upper": 0,
+        "speed_budget": 5,
+        "excess": 1
+      }
+    }
+  ]
+}
