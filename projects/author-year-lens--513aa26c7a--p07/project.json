@@ -15,12 +15,12 @@
     "citeproc"
   ],
   "project_path": "projects/author-year-lens--513aa26c7a--p07",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V5",
   "exploratory": false,
   "run": "python -B lens.py analyze examples/library.json examples/cited.json",
-  "demo": "examples/impact.json",
-  "review": "reviews/",
+  "demo": "evidence/v3/particle-impact.json",
+  "review": "reviews/independent-v5-final.md",
   "checks": [
     [
       "-m",
@@ -37,5 +37,17 @@
       "tests/position_matrix.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P07.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P07.json",
+  "source_commits": {
+    "V1": "3f215186c8ae5312d52afbd70145a943fbd147af",
+    "V2": "c32ae64418de798ba39027311c9b36c95871d86d",
+    "V3": "405b371c367d54a3f476528dad875a836f15957f",
+    "V4": "92043e2f0722b4494732ba90c3c2c8067f4d0919",
+    "V5": "c497670799399c27dfac4d7faf62ec416691745c"
+  },
+  "review_reports": [
+    "reviews/independent-v5-final.md"
+  ],
+  "result": "对同一组引文分阶段切换消歧规则，比较书目修改前后真正改变的标签。三篇同年作品构成的反例保留了 V4 误报与 V5 的 citeproc 渲染对照。",
+  "counts_toward_demand_quota": true
 }

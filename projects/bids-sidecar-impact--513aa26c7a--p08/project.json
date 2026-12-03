@@ -15,12 +15,12 @@
     "元数据"
   ],
   "project_path": "projects/bids-sidecar-impact--513aa26c7a--p08",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B impact.py examples/raw task-rest_bold.json examples/proposal.json --key RepetitionTime --out /tmp/bids-preview-first",
-  "demo": "evidence/v1/example/impact.csv",
-  "review": "reviews/",
+  "demo": "evidence/v3/pybids-move.txt",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
@@ -29,5 +29,15 @@
       "verify_move.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P08.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P08.json",
+  "source_commits": {
+    "V1": "e3c2b921a13983b162c9ffc96d5c9795fac20404",
+    "V2": "ee30d10885dac961449c498fef125e526987a09a",
+    "V3": "681795f9e58c2b7cd44c601f3e2ea45cee82dbf9"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "保持 JSON 内容相同，仅移动侧车即可让默认采集的 TR 从 1 秒变为 3 秒。四组前后结果与 PyBIDS 交叉核对。",
+  "counts_toward_demand_quota": true
 }

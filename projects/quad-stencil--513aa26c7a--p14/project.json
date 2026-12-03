@@ -15,16 +15,26 @@
     "OBJ"
   ],
   "project_path": "projects/quad-stencil--513aa26c7a--p14",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B quad_stencil.py build fixtures/cube.obj --levels 2 --boundary smooth --out study",
-  "demo": "evidence/v1-preview.png",
-  "review": "reviews/",
+  "demo": "evidence/v3-crease.png",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "test_workflow.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P14.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P14.json",
+  "source_commits": {
+    "V1": "03dae2a41efbe0e28103436cc9344cc739b46113",
+    "V2": "448cef82674885c76f6bfefcf846042d10230e50",
+    "V3": "d735721d8fd8771d434708978279a7c7d9d3deb5"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "折痕持续 0、1、2 级时，立方体同一点高度分别为 0.509259、0.777778、1；全部 98 点可用原权重重放。",
+  "counts_toward_demand_quota": false
 }

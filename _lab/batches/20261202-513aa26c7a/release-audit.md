@@ -50,3 +50,9 @@ git archive 15c116c20a:projects/prefix-loom-join--513aa26c7a--p15 | tar -x -C "$
 - P05 的旧 swh.model.cli 文档向自动读取返回 Anubis 拒绝。已在官方镜像的固定提交逐行读取单文件和目录的实现。提交 `32aacfc68` 已替换 README 和 brief 的链接；P05 V3 清单中的 README 可在 `a32803586` 校验。[固定源码第 64–107 行](https://github.com/SoftwareHeritage/swh-model/blob/731ffbf755330a048a02612c19db5188da9188c5/swh/model/cli.py#L64-L107)
 - 首轮抽取时，16 个项目元数据仍显示 V1、独立审查中。发布者应在实际签发后同步最终版本和状态，保留曾退回的具名报告。截止本次补查提交 `f1dbefe4f`，P01–P04 可见文献、方法、复现三类终审，P05、P06、P08–P16 有独立最终报告。P16 V3 的 26 条文档命令、15 组 unittest 和 36 条文件摘要均已核验，终审报告已提交。[P16 终审](../../../projects/branch-reply--513aa26c7a--p16/reviews/independent-final.md)
 - P07 V4 在同一冻结点能复现其 19 项检查，原先的副作者粒子反例已关闭。独立复验另查到三篇同年引文选择全组/子组时的显示及修订影响差异，V4 整体终审仍未通过。后续版本及签发以新的独立报告为准。[P07 V4 复验](../../../projects/author-year-lens--513aa26c7a--p07/reviews/independent-v4-final.md)
+
+## 附记 · P07 V5 的交付条件
+
+从 `c497670799399c27dfac4d7faf62ec416691745c` 单独导出 P07，在 Python 3.12.14、Pandoc 3.1.11.1 环境运行 README「快速运行」的四条命令和「多篇同时消歧」的三条命令，全部退出 0。实际完成分析、修订比较、JSON 导出和重开。三篇全选与两篇子集的首条分别显示 `Lee, Jim Roy, Meer 2020` 和 `Lee, Roy, Jan van Meer 2020`。执行 `sha256sum -c evidence/v5/SHA256SUMS`，40 项全部匹配。[V5 运行说明](../../../projects/author-year-lens--513aa26c7a--p07/README.md) · [V5 文件清单](../../../projects/author-year-lens--513aa26c7a--p07/evidence/v5/SHA256SUMS)
+
+V5 默认分析和比较需要 PATH 中带 citeproc 的 Pandoc。报告实际记录引擎、处理器版本和样式 SHA-256。整组示例的轨迹标为 `field-projection`，中文姓氏配拉丁给名的输入标为 `style-replay`。移除 PATH 中的 Pandoc 后，默认分析以 2 退出，原输出文件字节保持一致；显式 `--engine local` 以 0 退出，文本提示“未经 citeproc 核对”，JSON 标为 `unverified-estimate`。同一环境用 `show` 成功重开两种引擎各自保存的报告。本附记记录交付复现，V5 算法终审由独立评审方签发。

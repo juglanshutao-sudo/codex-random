@@ -15,12 +15,12 @@
     "应答证书"
   ],
   "project_path": "projects/branch-reply--513aa26c7a--p16",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B branch_reply.py compare examples/late.json examples/early.json -o /tmp/p16-fork.json",
-  "demo": "examples/early.json",
-  "review": "reviews/",
+  "demo": "examples/protocol/send-property.json",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "-m",
@@ -28,5 +28,15 @@
       "-v"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P16.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P16.json",
+  "source_commits": {
+    "V1": "03dae2a41efbe0e28103436cc9344cc739b46113",
+    "V2": "bd42e2bed5d326f82fe8292dbf127cdf52fc31cb",
+    "V3": "7c5a5ccc927dca571029e424c8762ef8f95d97b6"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "可将失败策略导出为跨版本复用的区分公式。部分补边通过旧性质后，完整比较仍能定位另一个缺失应答。",
+  "counts_toward_demand_quota": false
 }

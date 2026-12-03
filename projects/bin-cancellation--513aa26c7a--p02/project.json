@@ -15,16 +15,28 @@
     "分箱"
   ],
   "project_path": "projects/bin-cancellation--513aa26c7a--p02",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": true,
   "run": "python -B run.py examples/cancellation.csv --width 0.1 --reps 250 --seed 602 --out reports/coarse",
-  "demo": "evidence/v1/coarse-plate.png",
-  "review": "reviews/",
+  "demo": "evidence/v2/one.png",
+  "review": "reviews/literature-final.md",
   "checks": [
     [
       "verify.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P02.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P02.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "c32ae64418de798ba39027311c9b36c95871d86d",
+    "V3": "df6a99e8d26ea7a4a21312e94c50a6941f1c6f2c"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "把可靠性分箱中的正负误差抵消拆开核算。新分箱使示例的 99/1 改为 49/51，Brier 保持 1/8。",
+  "counts_toward_demand_quota": false
 }

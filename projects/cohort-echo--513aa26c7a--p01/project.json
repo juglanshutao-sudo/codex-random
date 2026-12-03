@@ -15,12 +15,12 @@
     "Whipple"
   ],
   "project_path": "projects/cohort-echo--513aa26c7a--p01",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": true,
   "run": "python3 -B echo.py simulate --gap 1 --rounding 0.4 --out run-reporting",
-  "demo": "examples/age/summary.json",
-  "review": "reviews/",
+  "demo": "evidence/v3/grid/rates.csv",
+  "review": "reviews/literature-final.md",
   "checks": [
     [
       "-m",
@@ -28,5 +28,17 @@
       "-v"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P01.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P01.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "c32ae64418de798ba39027311c9b36c95871d86d",
+    "V3": "c4646246aa3e34131050515f8e18ddca6be8b2b3"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "792 个合成病例中，396 个有单一真值。算法对其中 227 个给出判读，错判 3 个，都发生在五年间隔。",
+  "counts_toward_demand_quota": false
 }
