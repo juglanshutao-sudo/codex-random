@@ -3,3 +3,5 @@
 
 .moves{list-style:none;padding:0;margin:0 0 9px}.moves li{font-size:15px}.dossier .proof{margin:8px 0 0;border-bottom:0}.proof summary{font-weight:650;line-height:1.65;color:var(--teal)}.cohort{margin-top:14px}.cohort p{margin:5px 0}.metrics{gap:16px}
 @media(max-width:760px){.metrics{display:grid;grid-template-columns:auto auto auto;gap:8px 13px}.metrics span{display:block;font-size:11px}.metrics strong{display:block;font-size:17px}.moves li{font-size:16px}.dossier .proof summary,.dossier .note,.dossier li{font-size:14px}.proof li{min-height:34px}.dossier li{overflow-wrap:anywhere}td,th{height:44px}.back{padding-block:7px}.dossier .stat{font-size:14px}}
+
+.contrast-table{margin-block:10px}.contrast-table .current-row>*{background:#e6efdf;font-weight:700;color:#173f34}.contrast-table th,.contrast-table td{padding:5px;height:auto}.contrast-table thead th{font-size:13px}

@@ -1,0 +1,36 @@
+{
+  "browser": "156.0.8078.79",
+  "checks": [
+    "default scene has 56 physical panels",
+    "rising A/B orientation and A4 PDF",
+    "full A/B orientation and A4 PDF",
+    "ebbing A/B orientation and A4 PDF",
+    "projected overlay, camera orbit drag, error axes and hinge slider",
+    "390 and 320 CSS pixel viewport",
+    "native 50 mm bar and one-page landscape browser PDF",
+    "rising rendered adhesive pads, seam orientation and numbered plinth",
+    "full rendered adhesive pads, seam orientation and numbered plinth",
+    "ebbing rendered adhesive pads, seam orientation and numbered plinth",
+    "rasterised all three delivered PDFs with Poppler"
+  ],
+  "artifacts_sha256": {
+    "projection.png": "b79097b33d0dbf920fe171796f5f97cf8f3a1f6611aa55c6e51535f46034fb54",
+    "rising-delivered-pdf.png": "c3a8da078ae975f23c90844f8cb27a6e3f87073f8ed9d811fa65a8826ebd67c1",
+    "full-plinth.png": "01105a87bf302749546d9457dbfb3dab18270aff3d7c93eeaa54e26cbbf2e908",
+    "full-delivered-pdf.png": "ae94bfb7b3f0dd47ec57e089bfe627ccbd28394627fb1395491942777c08e7be",
+    "browser-print.pdf": "24de1a116b046d7d691ce22235b38fc6f7dc94f54dbdc8c8a53e7bccd3e3ccec",
+    "print-sheet.png": "b5a635d237a6a5c93448469b241874a6c943002f49c69b67e1b86a49dca95523",
+    "ebbing-delivered-pdf.png": "7f682dbfd32e5040b0abc2b20160a14258f9897e1a88404dfe3eb64bbd857744",
+    "unrolled.png": "cf345bf82507a286d2a3f4fbeea276c1a8a4effaa0c59f3b397676429d75e9da",
+    "ebbing-plinth.png": "90325ce2cb87ec0890e08abd9529072346711574bf56e6395a5545c33f23a8e4",
+    "rising-print.png": "b5a635d237a6a5c93448469b241874a6c943002f49c69b67e1b86a49dca95523",
+    "desktop.png": "096d8a51a0cd07020a8a132426f55a300d3f5f3be0c0d164ec9a2296487b4d56",
+    "rising-plinth.png": "38e7792ad785d9a46a7b653419c2c78ba4f42db95c50cb3cb7ff62d2f6144662",
+    "full-print.png": "2eb09017d67eb5b0cb663e958318f2d40a26192290083485fb454dc82c5444df",
+    "mobile.png": "c4767fc9ddc12c15fc20dec18ecade57bf582c0d06945b37cd789d6144ea76ec",
+    "ebbing-print.png": "1a0a6b7a0931c2ae079d801cf9e426e68e3d2418a78cefcc6d6ab384bb155e0f",
+    "delivered-pdf.png": "c3a8da078ae975f23c90844f8cb27a6e3f87073f8ed9d811fa65a8826ebd67c1"
+  },
+  "page_errors": [],
+  "physical_test": "not performed"
+}

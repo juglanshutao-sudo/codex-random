@@ -50,6 +50,17 @@ node check-model.js
 
 **边界**　浮点运算限于显式实/虚分量。binary32 在每个基本算术与初等函数输出后经 `Math.fround` 舍入，初等函数先由宿主双精度数学库计算。此模型未模拟每一种本地单精度数学库、融合乘加和冲刷次正规数的设备。本实验验证固定表达式和网格，不推断任意程序的全纯性，也未对优化器端到端收敛作测量。
 
+## V3 非零错导与方向对照
+
+选择「平方 · 可调的错误斜率」，令 α=1、x=2。B 的导数估值是 5，真值是 4，七个节点的虚部全部非零。再选「平方 · 一阶不可见修正」；实轴上的复步与实导都给 4，移到 Im z=1/8，两个方向的复斜率相差 1。控制区可调 α，图例下方会列出当前步长下数值精确重合、或在绘图尺度上相距不足一像素的曲线。关掉任一曲线会立即重算这条注释。[公式、参照和结果](docs/V3.md) · [1740 行 α 扫描](evidence/alpha-grid.csv)
+
+```sh
+node cli.js point --case tilted --x 2 --alpha 1 --k 20
+node cli.js point --case invisible --x 2 --alpha 1 --k 20
+node cli.js sweep --alpha-grid > alpha-grid.csv
+node test-v3.js
+```
+
 ## V2 小量级诊断
 
 在 x=10⁻²⁰、binary32、k=26，解析平方的两个 xh 乘积各约 10⁻⁴⁶，分别舍入为 0，除以 h 后丢失整个斜率。节点记录舍入前后的两项和多个并存原因。相同输入下，共轭路径既有相反的代数交叉项，也发生乘积下溢。中等步长时，两项非零并实际抵消。驻点、实投影、模长和共轭变号分别标记。[实测和差分](docs/V2.md)
@@ -64,7 +75,7 @@ node check-model.js
 
 ## 来源与差异
 
-Squire 与 Trapp 的 1998 年论文给出以复数变量避免经典差分相消的方法。Martins、Sturdza 与 Alonso 讨论方法的算法实现及鲁棒性。SciPy 在 `least_squares(jac="cs")` 的官方说明中明确要求函数处理复数输入并可解析延拓。本项目提供固定反例、同实轴对照、逐节点输出及可导出网格，独立实现了展示和数值计算。[Squire & Trapp](https://researchrepository.wvu.edu/faculty_publications/426/) · [Martins 等](https://mdolab.engin.umich.edu/bibliography/Martins2003a.html) · [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html)
+Squire 与 Trapp 的 1998 年论文给出以复数变量避免经典差分相消的方法。Martins、Sturdza 与 Alonso 在 2003 年论文 §2.3 式 (14) 已给出按实部符号返回 ±z 的绝对值实现，并说明原点可选择右侧导数。此处的新增工作是用共享表达式图展示两种浮点格式的中间数值，并与真实双侧导数、独立基线和原始扫描对照。SciPy 在 `least_squares(jac="cs")` 的官方说明中明确要求函数处理复数输入并可解析延拓。本项目提供固定反例、同实轴对照、逐节点输出及可导出网格，独立实现了展示和数值计算。[Squire & Trapp](https://researchrepository.wvu.edu/faculty_publications/426/) · [Martins 等](https://mdolab.engin.umich.edu/bibliography/Martins2003a.html) · [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html)
 
 同库的 skew-stencil 处理非对称采样和测量扰动，flux-depth 与 wall-inverse 研究热传导反演。这里的自变量是表达式的复数实现及步长，固定图能定位虚部翻转与抵消。[相关项目清单](docs/brief.json)
 

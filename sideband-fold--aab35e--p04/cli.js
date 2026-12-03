@@ -6,11 +6,13 @@ const {defaults,config} = require('./sideband');
 const {caseFiles,studyFiles} = require('./study');
 
 const {priorFiles} = require('./priors');
-const commands={study:studyFiles,priors:priorFiles};
+const {boundaryFiles} = require('./boundary');
+const commands={study:studyFiles,priors:priorFiles,boundary:boundaryFiles};
 const help = [
   'node cli.js case --out NEW_DIR [--fm 5] [--n 923] [--start 37] ...',
   'node cli.js study --out NEW_DIR',
   'node cli.js priors --out NEW_DIR',
+  'node cli.js boundary --out NEW_DIR',
   'case numeric options: ' + Object.keys(defaults).join(', '),
   'Frequencies: Hz. Phases: radians. n, start: sample counts.',
   'noise: additive Gaussian standard deviation. trim: fraction removed at EACH end.',
@@ -19,7 +21,7 @@ const help = [
 function main(args) {
   if (!args.length || args.includes('--help')) { console.log(help); return; }
   const [cmd,...tokens]=args;
-  if (cmd!=='case' && !Object.hasOwn(commands,cmd)) throw Error('Expected case, study or priors. See --help.');
+  if (cmd!=='case' && !Object.hasOwn(commands,cmd)) throw Error('Expected case, study, priors or boundary. See --help.');
   let out=null;
   const input={};
   for (let i=0; i<tokens.length; i+=2) {

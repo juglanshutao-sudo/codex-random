@@ -18,4 +18,4 @@ const eventSmoke=require('./event-smoke.js');
 console.log(eventSmoke(fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8'),Rim,require('../art.js')).join('\n'));
 
 const stock=require('./check-assembly.js');
-for(const scene of Rim.scenes)console.log(JSON.stringify(stock(scene.id,stored,false)));
+for(const scene of Rim.scenes)console.log(JSON.stringify(stock(scene.id,stored,true)));

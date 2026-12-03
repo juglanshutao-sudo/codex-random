@@ -58,12 +58,20 @@ def run(dest):
             assert bounds and 0 <= bounds["x"] and bounds["x"] + bounds["width"] <= 390
             expect(page.locator(".pan")).to_be_visible()
             page.screenshot(path=dest/"mobile.png",full_page=True)
+            page.locator("[name=rho]").fill(".25")
+            page.locator("[name=family]").select_option("shared")
+            page.get_by_role("button",name="重算订位方案").click()
+            expect(page.locator("#best")).to_have_text("44")
+            expect(page.locator("#cross tr")).to_have_count(2)
+            expect(page.locator("#cross tr").last).to_contain_text("4.448 (43)")
+            page.locator("#cross").scroll_into_view_if_needed()
+            page.screenshot(path=dest/"same-moments.png",full_page=True)
             assert not errors, errors
             browser.close()
     finally:
         server.terminate()
         server.wait(timeout=10)
-    print("PASS: recalculation, alternate row, error recovery, CSV, 390px layout, three real Chromium screenshots")
+    print("PASS: recalculation, alternate row, error recovery, CSV, 390px layout, four real Chromium screenshots")
 
 
 if __name__=="__main__":

@@ -1,8 +1,42 @@
 'use strict';
 const PaperTools=function paperTools(Rim){
  const W=297,H=210,c={ink:'#183f43',fold:'#357c82',glue:'#e0e9e2',paper:'#ffffff',accent:'#aa5032',light:'#aab9b4'};
+ function feet(g){
+ const ring=g.ring.map(p=>[p.x,p.y]),ready=[];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+ const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+ function distance(p,a,b){const d=sub(b,a),v=sub(p,a),u=Math.max(0,Math.min(1,(d[0]*v[0]+d[1]*v[1])/(d[0]**2+d[1]**2)));return Math.hypot(v[0]-u*d[0],v[1]-u*d[1]);}
+ function gap(a,b,c,d){
+ if(cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0)return 0;
+ return Math.min(distance(a,c,d),distance(b,c,d),distance(c,a,b),distance(d,a,b));
+ }
+ function inside(p,poly){let v=false;poly.forEach(([x,y],i)=>{const [xx,yy]=poly[(i+1)%poly.length];if((p[1]<y)!==(p[1]<yy)&&p[0]<x+(p[1]-y)*(xx-x)/(yy-y))v=!v;});return v;}
+ function valid(poly,index){
+ if(!inside(poly[1],ring)||!inside(poly[2],ring))return false;
+ return poly.every((a,k)=>{
+ const b=poly[(k+1)%poly.length];
+ const clearWalls=ring.every((c,j)=>j===index||gap(a,b,c,ring[(j+1)%ring.length])>=.22);
+ return clearWalls&&ready.every(({foot})=>!inside(a,foot)&&!inside(foot[0],poly)&&foot.every((c,j)=>gap(a,b,c,foot[(j+1)%foot.length])>=.22));
+ });
+ }
+ for(let i=0;i<ring.length;i+=4){
+ const p=ring[i],q=ring[(i+1)%ring.length],L=g.edges[i].length,tx=(q[0]-p[0])/L,ty=(q[1]-p[1])/L;
+ let choice;
+ for(let depth=4;depth>=.75&&!choice;depth-=.25){
+ for(const inset of [.32,.48,.64,.82,1.0,1.2]){
+ const bevel=Math.min(.48,(L-2*inset-.72)/2);
+ if(bevel<.08)continue;
+ const local=[[L-inset,0],[L-inset-bevel,depth],[inset+bevel,depth],[inset,0]];
+ const foot=local.map(([u,v])=>[p[0]+tx*u+ty*v,p[1]+ty*u-tx*v]);
+ if(valid(foot,i)){choice={index:i,local,foot};break;}
+ }}
+ if(!choice)throw Error('No printable foot at panel '+(i+1));
+ ready.push(choice);
+ }
+ return ready;
+}
  function sheet(scene){
- const g=Rim.mesh(scene),ops=[];
+ const g=Rim.mesh(scene),ops=[],feetByPanel=new Map(feet(g).map(tab=>[tab.index,tab]));
  function text(x,y,sz,s,bold=false,color=c.ink){ops.push({type:'text',x,y,sz,s,bold,color});}
  function path(pts,stroke=c.ink,fill='none',width=.3,dash=[]){ops.push({type:'path',pts,stroke,fill,width,dash});}
  const line=(x1,y1,x2,y2,color=c.ink,w=.3,d=[])=>path([[x1,y1],[x2,y2]],color,'none',w,d);
@@ -23,11 +57,11 @@ const PaperTools=function paperTools(Rim){
  path(tongue,'none',c.glue);
  const outline=[...top,[end,flapTop],...tongue.slice(1,4)];
  for(let i=n-1;i>=0;i--){
-  const x=sx+S[i],next=sx+S[i+1],gap=Math.min(.45,(next-x)*.13);
-  if(i%4===0){
-   const tab=[[next,sy],[next-gap,sy+4],[x+gap,sy+4],[x,sy]];
-   path([...tab,tab[0]],'none',c.glue);outline.push(...tab);
-   line(x,sy,next,sy,c.fold,.22,[1,.7]);
+  const x=sx+S[i],base=feetByPanel.get(i);
+  if(base){
+   const tab=base.local.map(([u,v])=>[x+u,sy+v]);
+   path([...tab,tab[0]],'none',c.glue);outline.push(...tab,[x,sy]);
+   line(tab.at(-1)[0],sy,tab[0][0],sy,c.fold,.22,[1,.7]);
   }else outline.push([x,sy]);
  }
  outline.push(top[0]);path(outline);
@@ -46,6 +80,10 @@ const PaperTools=function paperTools(Rim){
  text(16,118,4,'2   CUT OUT THE PLINTH',true);
  const bx=72,by=155,bw=106,bh=58;
  rect(bx-bw/2,by-bh/2,bw,bh);
+ for(const {foot} of feetByPanel.values()){
+ const target=foot.map(([x,y])=>[bx+x,by-y]);
+ path([...target,target[0]],'#96a99e','#e8ede6',.15);
+ }
  const points=rr.map(p=>[bx+p.x,by-p.y]);
  path([...points,points[0]],c.fold,'none',.36);
  for(let i=0;i<n;i+=7){
@@ -57,8 +95,8 @@ const PaperTools=function paperTools(Rim){
  text(bx-8,by+bh/2-2,2.8,'A  /  POOL',true,c.accent);
  text(139,118,4,'3   SET THE SIGHTLINE',true);
  const rows=[
- 'Numbers face out. Fold bottom tabs in, ink to plinth.',
- 'Match 1 first, then 8, 15 and the remaining marks.',
+ 'Fold the tabs inward. Glue ink-side down on tinted pads.',
+ 'Keep numbers outside; match 1, 8, 15 and the rest.',
  'View A from the POOL edge. Walk around for view B.',
  'Use one eye. Aim at the centre, 23 mm above the base.',
  'Eye position: 551 mm horizontally from the centre,',

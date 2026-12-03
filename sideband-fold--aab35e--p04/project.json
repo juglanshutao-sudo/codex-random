@@ -17,8 +17,8 @@
   ],
   "run": "node cli.js case --fm 30 --out my-case",
   "verify": "python3 verify.py",
-  "version": "V2",
-  "status": "V2 修正与数值复跑完成",
+  "version": "V3",
+  "status": "V3 深化与数值复跑完成",
   "conclusion": "在声明范围内获得支持",
   "evidence": [
     "evidence/v0.json",
@@ -32,7 +32,11 @@
     "evidence/v2/phase.csv",
     "evidence/v2/trim.csv",
     "evidence/v2/epoch.json",
-    "evidence/v2/verification.json"
+    "evidence/v2/verification.json",
+    "evidence/v3/boundary.csv",
+    "evidence/v3/paired-samples.csv",
+    "evidence/v3/validation.json",
+    "evidence/v3/boundary.svg"
   ],
   "demo": "evidence/v1/sweep.svg"
 }

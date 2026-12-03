@@ -16,7 +16,7 @@ const columns = [
   'match', 'samples_json', 'absorption_pct', 'ssd_mass', 'dry_target', 'wet_mass', 'free_water',
   'bin_dry_residual', 'target_effective_water', 'required_water', 'meter_water', 'aggregate_plus_added',
   'dry_residual', 'effective_water_residual', 'wet_mass_exact', 'free_water_exact', 'required_water_exact',
-  'meter_water_exact', 'diagnostics_json'
+  'meter_water_exact', 'diagnostics_json', 'next_ready_json'
 ];
 function csvCell(x) {
   const s = String(x ?? '');
@@ -32,7 +32,7 @@ function csv(report) {
         b.target_effective_water.display, b.required_water?.display, b.meter_water?.display,
         b.aggregate_plus_added?.display, b.dry_residual?.display, b.effective_water_residual?.display,
         r.wet_mass?.exact, r.free_water?.exact, b.required_water?.exact, b.meter_water?.exact,
-        JSON.stringify(b.diagnostics)]);
+        JSON.stringify(b.diagnostics), JSON.stringify(b.next_ready ?? null)]);
     }
   }
   return rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';

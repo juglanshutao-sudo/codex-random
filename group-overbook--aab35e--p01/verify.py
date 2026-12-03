@@ -16,7 +16,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from experiment import grid, run
-from model import Scenario, solve
+from model import Scenario, cross_scores, solve
+from comparison import run as run_comparison
 
 ROOT = Path(__file__).resolve().parent
 
@@ -119,6 +120,49 @@ def check_grid(reference):
         print("SciPy/NumPy maximum absolute PMF difference:",format(errors[3],".3g"))
 
 
+def check_families():
+    base=Scenario()
+    beta=solve(base)
+    shared=solve(replace(base,family="shared"))
+    assert beta["best"]==[43] and shared["best"]==[44]
+    X={(r["true_family"],r["chosen_family"]):r for r in cross_scores(base,beta)}
+    near(X["shared","beta"]["regret"],.0388262082846)
+    near(X["beta","shared"]["regret"],.00570125748245)
+    for rb,rs in zip(beta["rows"],shared["rows"],strict=True):
+        for degree in (1,2):
+            near(sum(k**degree*m for k,m in enumerate(rb["pmf"])),
+                 sum(k**degree*m for k,m in enumerate(rs["pmf"])))
+    # Independently sum over per-group selector subsets; shared groups have two outcomes.
+    sizes=(3,2,4)
+    p,rho=F(2,3),F(1,4)
+    expected=[F(0)]*(sum(sizes)+1)
+    for choices in product((0,1),repeat=len(sizes)):
+        weight=math.prod(rho if c else 1-rho for c in choices)
+        branches=[]
+        for g,c in zip(sizes,choices):
+            branches.append([(0,1-p),(g,p)] if c else [(k,comb(g,k)*p**k*(1-p)**(g-k)) for k in range(g+1)])
+        for branch in product(*branches):
+            expected[sum(k for k,_ in branch)]+=weight*math.prod(v for _,v in branch)
+    rs=solve(Scenario(capacity=4,low=9,high=9,p=float(p),rho=float(rho),groups=sizes,family="shared"))["rows"][0]
+    for a,b in zip(rs["pmf"],expected,strict=True):
+        near(a,b)
+    for group,rho in [(1,.34),(2,.72),(6,0),(6,1)]:
+        s=replace(base,p=.6,rho=rho,group=group,capacity=4,low=0,high=10)
+        a,b=solve(s),solve(replace(s,family="shared"))
+        assert a["best"]==b["best"]
+        for aa,bb in zip(a["rows"],b["rows"],strict=True):
+            for x,y in zip(aa["pmf"],bb["pmf"],strict=True):
+                near(x,y)
+    s=Scenario(capacity=4,low=0,high=10,p=.6,rho=1,empty=1,excess=3,groups=(6,1,1,1,1))
+    first,last=solve(s),solve(replace(s,groups=s.groups[::-1]))
+    assert first["best"]==[4] and last["best"]==[5]
+    near(first["best_loss"],1.6)
+    near(last["best_loss"],1.31104)
+    near(first["rows"][-1]["loss"],8.56)
+    for a,b in zip(first["rows"][-1]["pmf"],last["rows"][-1]["pmf"],strict=True):
+        near(a,b)
+
+
 def compare_csv(path,expected):
     with path.open() as f, expected.open() as g:
         left,right=csv.reader(f),csv.reader(g)
@@ -139,8 +183,11 @@ def check_flow():
     with tempfile.TemporaryDirectory() as tmp:
         dest=Path(tmp)
         run(dest)
-        for name in ["policies.csv","candidates.csv"]:
+        run_comparison(dest)
+        for name in ["policies.csv","candidates.csv","family-cross.csv","group-order.csv"]:
             compare_csv(dest/name,ROOT/"data"/name)
+        output=cli("scan","--family","shared","--compare").stdout
+        assert "团体最优上限 44" in output and "shared,beta,43,44" in output
         for rho,name in [(.25,"primary-pmf.csv"),(.85,"high-rho-pmf.csv")]:
             out=cli("scan","--rho",rho,"--inspect",43,"--pmf-csv",dest/name,"--csv",dest/"scan.csv")
             assert "arrivals,probability,weighted_loss" in out.stdout
@@ -180,5 +227,6 @@ if __name__=="__main__":
     parser.add_argument("--reference",action="store_true")
     args=parser.parse_args()
     check_edges()
+    check_families()
     check_grid(args.reference)
     check_flow()

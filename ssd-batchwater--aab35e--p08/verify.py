@@ -48,6 +48,22 @@ class BatchAudit(unittest.TestCase):
         job["samples"].pop()
         self.assertIsNone(self.from_object(job, status=3)["batches"][0]["diagnostics"][0]["next_available_at"])
 
+    def test_first_ready_requires_joint_coverage_and_meterable_water(self):
+        job = load("overlap")
+        rows = self.from_object(job, status=3)["batches"]
+        self.assertEqual([row["status"] for row in rows], ["HOLD"] * 5 + ["READY"])
+        self.assertEqual(rows[2]["diagnostics"][1]["code"], "CONFLICT")
+        self.assertEqual(rows[4]["diagnostics"][0]["code"], "NEGATIVE_WATER")
+        for row in rows[:-1]:
+            recovery = row["next_ready"]
+            self.assertEqual(recovery["at"], "2026-09-01T00:15:00.000Z")
+            self.assertEqual(recovery["meter_water"], rows[-1]["meter_water"])
+            self.assertEqual([b["sample_ids"] for b in recovery["bins"]], [["sand-2"], ["stone-d"]])
+        records = list(csv.DictReader(io.StringIO(call(EXAMPLES / "overlap.json", "--format", "csv").stdout.decode())))
+        self.assertEqual(json.loads(records[0]["next_ready_json"]), rows[0]["next_ready"])
+        job["samples"].pop()
+        self.assertIsNone(self.from_object(job, status=3)["batches"][0]["next_ready"])
+
     def test_public_example_original_units(self):
         path = EXAMPLES / "aci.json"
         report = self.successful_json([path])

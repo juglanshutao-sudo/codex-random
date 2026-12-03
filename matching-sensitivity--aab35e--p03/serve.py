@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from cases import nested, shift
+from structure import graph_for, KINDS
 from cohorts import costs, example, pair
 from matching import Graph
 
@@ -23,6 +24,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("新增资格数须为 0–30")
                 if name == "shift":
                     g = shift(k)
+                elif name in KINDS:
+                    g = graph_for(name)
                 elif name in ("cohort-before","cohort-after"):
                     g = example(name == "cohort-after")
                 elif name == "spare":

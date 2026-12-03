@@ -107,6 +107,10 @@ def verify():
     assert json.loads(snap)["truth"]==-4
     subprocess.run([NODE,str(ROOT/"test-v2.js")],check=True)
     subprocess.run([sys.executable,str(ROOT/"audit-endpoints.py")],check=True)
+    subprocess.run([NODE,str(ROOT/"test-v3.js")],check=True)
+    alpha_csv=cli("sweep","--alpha-grid")
+    assert alpha_csv==(ROOT/"evidence/alpha-grid.csv").read_text()
+    print("PASS: alpha sweep matches 1740 archived rows")
     print("PASS: 522/522 rows, Decimal 160-digit real central differences, native complex reference, fair endpoints, trace provenance, cusp, precision, stationarity and CLI validation.")
 
 if __name__=="__main__":

@@ -65,6 +65,32 @@ def scipy_check(raw_path):
         check(np.max(np.abs(1+0.6*np.cos(2*np.pi*fm*t+0.3)-truth))<2e-10, f"{name}: input truth")
     return len(groups)
 
+
+def scipy_boundary(table):
+    """Regenerate the three independent truth/reference comparisons for every row."""
+    import numpy as np
+    from scipy.signal import hilbert
+    with table.open() as stream:
+        rows=list(csv.DictReader(stream))
+    for r in rows:
+        n, fs, fc, fm = int(r["n"]),float(r["fs"]),float(r["fc"]),float(r["fm"])
+        pc, pm, depth = map(float, (r["pc"],r["pm"],r["m"]))
+        t=np.arange(n)/fs
+        truth=1+depth*np.cos(2*np.pi*fm*t+pm)
+        x=truth*np.cos(2*np.pi*fc*t+pc)
+        fft=np.abs(hilbert(x))
+        # Use positive-frequency complex exponentials even for the negative lower line.
+        components=np.exp(1j*(2*np.pi*fc*t+pc))+depth/2*np.exp(1j*(2*np.pi*(fc+fm)*t+pc+pm))
+        difference=fc-fm
+        line=np.abs(components+depth/2*np.exp(1j*(2*np.pi*abs(difference)*t+np.sign(difference)*(pc-pm))))
+        d=int(r["drop_each_end"])
+        inner=slice(d,n-d)
+        for tag, one, two in [("fft_truth",fft,truth),("line_truth",line,truth),("fft_line",fft,line)]:
+            for region,idx in [("all",slice(None)),("inner",inner)]:
+                value=np.sqrt(np.mean((one[idx]-two[idx])**2))
+                check(close(value,float(r[tag+"_"+region])), f"SciPy near-DC {tag} {region} {fs}/{n}/{fm}/{pm}")
+    return len(rows)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scipy", action="store_true", help="require NumPy and SciPy cross-check")
@@ -92,6 +118,15 @@ def main():
         node("cli.js","case","--fm","5","--fitPc",str(0.2+math.pi/3),"--out",shifted)
         shifted_report=json.loads((shifted/"case.json").read_text())
         check(close(shifted_report["rmse"]["fit"]["all"],0.5*math.sqrt(1.18)), "CLI fit phase")
+        boundary=root/"boundary"
+        node("cli.js","boundary","--out",boundary)
+        for name,size in [("boundary.csv",58),("paired-samples.csv",2048)]:
+            check(csv_equivalent(boundary/name,HERE/"evidence/v3"/name)==size, "near-DC row count")
+        check(len(ET.parse(boundary/"boundary.svg").findall(".//{*}polyline"))==6,
+              "missing near-DC panel or trace")
+        near=json.loads((boundary/"validation.json").read_text())
+        check(near["long_max_fft_vs_line_rmse"]<1e-9, "long observation criterion")
+        print("Near-DC study: 58 paired conditions and 2,048 raw observations verified.")
         node("cli.js","study","--out",study)
         case_n = csv_equivalent(study/"sweep.csv", HERE/"evidence/v1/sweep.csv")
         row_n = csv_equivalent(study/"observations.csv", HERE/"evidence/v1/observations.csv")
@@ -103,6 +138,7 @@ def main():
               "primary falsification threshold failed")
         print(f"{len(records)} algorithm checks, {case_n} swept rows, {row_n} observations, CLI and SVG checks passed.")
         if opts.scipy:
+            print(f"SciPy independently checks three error pairs over both scoring regions in {scipy_boundary(boundary/'boundary.csv')} near-DC cases.")
             print(f"SciPy Hilbert and NumPy least squares agree on {scipy_check(study/'observations.csv')} full records.")
 
 if __name__ == "__main__":

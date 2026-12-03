@@ -7,6 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from structure import write as write_structure
 from experiment import run
 from cohorts import costs, example, pair, write as write_cohorts
 from matching import Graph, Invalid
@@ -148,6 +149,10 @@ if __name__ == "__main__":
     print(f"0..{dim} each side: %d graphs, %d baselines, %d deletion certificates verified" % exhaustive(dim),flush=True)
     with TemporaryDirectory() as d:
         out = Path(d)/"seeds.csv"
+        structure_out = Path(d)/"structure.csv"
+        write_structure(structure_out)
+        assert structure_out.read_bytes() == (ROOT/"evidence/structure.csv").read_bytes()
+        print("24 structural deletions checked against perfect-matching enumeration; ring 6, pairs 2")
         paired_out = Path(d)/"cohorts.csv"
         write_cohorts(paired_out)
         assert paired_out.read_bytes() == (ROOT/"evidence/cohorts.csv").read_bytes()

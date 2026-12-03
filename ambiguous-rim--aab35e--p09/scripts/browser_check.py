@@ -128,14 +128,29 @@ def main():
             assert size and abs(float(size[1]) * 25.4 / 72 - 297) < .6
             assert abs(float(size[2]) * 25.4 / 72 - 210) < .6
             checks.append("native 50 mm bar and one-page landscape browser PDF")
+            for name in ("rising", "full", "ebbing"):
+                sheet = (ROOT / "patterns" / (name + ".svg")).read_text()
+                proof.set_content('<style>*{box-sizing:border-box}body{margin:0}svg{display:block;width:297mm;height:210mm}</style>' + sheet)
+                assert proof.locator('path[fill="#e8ede6"]').count() == 14
+                assert proof.locator('path[fill="#e0e9e2"]').count() == 15
+                assert proof.get_by_text("END FLAP", exact=True).count() == 1
+                await_fonts = proof.evaluate("document.fonts.ready.then(()=>true)")
+                assert await_fonts
+                proof.screenshot(path=str(out / (name + "-print.png")))
+                px = 96 / 25.4
+                proof.screenshot(path=str(out / (name + "-plinth.png")),
+                                 clip={"x": 14*px, "y": 117*px, "width": 120*px, "height": 72*px})
+                checks.append(name + " rendered adhesive pads, seam orientation and numbered plinth")
             version = browser.version
             browser.close()
         assert not errors, errors
         if shutil.which("pdftoppm"):
-            subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-scale-to", "1200",
-                            "-png", "-singlefile", str(ROOT / "patterns/rising.pdf"),
-                            str(out / "delivered-pdf")], check=True)
-            checks.append("rasterised delivered PDF with Poppler")
+            for name in ("rising", "full", "ebbing"):
+                subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-scale-to", "1200",
+                                "-png", "-singlefile", str(ROOT / "patterns" / (name + ".pdf")),
+                                str(out / (name + "-delivered-pdf"))], check=True)
+            shutil.copyfile(out / "rising-delivered-pdf.png", out / "delivered-pdf.png")
+            checks.append("rasterised all three delivered PDFs with Poppler")
         snapshots = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                      for p in out.iterdir() if p.suffix in (".png", ".pdf")}
         report = {"browser": version, "checks": checks, "artifacts_sha256": snapshots,

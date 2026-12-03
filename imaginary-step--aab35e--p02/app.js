@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const arms=["a","b"],checks=Array.from(document.querySelectorAll("[data-key]"));
-const titles={square:["z × z","z × conj(z)"],absolute:["按实部选 ±z","abs(z)"],exponential:["exp(4z)","exp(4 Re(z))"]};
+const titles={square:["z × z","z × conj(z)"],absolute:["按实部选 ±z","abs(z)"],exponential:["exp(4z)","exp(4 Re(z))"],tilted:["z × z","z² + α(z−z̄)/2"],invisible:["z × z","z² + α(z−z̄)²"]};
 const sup=n=>String(n).replace(/[-0-9]/g,s=>s==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(s)]);
 const step=k=>"10"+sup(-k);
 const fmt=(n,p=8)=>n===null?"未定义":n===0?"0":String(Number(n.toPrecision(p)));
@@ -18,7 +18,7 @@ function chart(){
   const rows=data.rows,box=$("chart"),W=Math.max(240,box.clientWidth),H=W<400?159:174;
   const L=57,R=14,T=12,B=32,w=W-L-R,h=H-T-B;
   const raw=keys.flatMap(key=>rows.map(r=>val(r,key))).filter(v=>v!==null);
-  if(!raw.length){box.innerHTML='<p class="empty">'+(errors && data.truth===null?"原点不可导，绝对误差未定义。":"请选择至少一条有定义的曲线。")+'</p>';return;}
+  if(!raw.length){$("overlap").textContent="";box.innerHTML='<p class="empty">'+(errors && data.truth===null?"原点不可导，绝对误差未定义。":"请选择至少一条有定义的曲线。")+'</p>';return;}
   const pos=raw.filter(v=>v>0),log=errors&&pos.length>0;
   const floor=log?Math.floor(Math.log10(Math.min(...pos)))-1:0;
   const scale=Math.max(...raw.map(Math.abs))||1;
@@ -48,11 +48,22 @@ function chart(){
     svg+='<polyline fill="none" stroke="'+colors[key]+'" stroke-width="'+({a:5,b:3,c:2.5,t:1.5}[key])+'" stroke-dasharray="'+({a:"",b:"",c:"8 5",t:"2 5"}[key])+'" points="'+pts+'"/>';
   }
   const k=Number($("k").value);
+  const groups=[];
+  const labels={a:"复步 A",b:"复步 B",c:"中心差分",t:"真值"};
+  const selected=keys.map(key=>({key,v:val(rows[k-2],key)})).filter(d=>d.v!==null);
+  selected.sort((u,v)=>u.v-v.v);
+  for(const point of selected){
+    const group=groups.at(-1);
+    if(group && Math.abs(y(trans(point.v))-y(trans(group[0].v)))<1)group.push(point);
+    else groups.push([point]);
+  }
+  const shared=groups.filter(g=>g.length>1).map(g=>g.map(d=>labels[d.key]).join("、")+(g.every(d=>d.v===g[0].v)?" 数值相同 = "+fmt(g[0].v):" 图上相距不足 1 像素"));
+  $("overlap").textContent=shared.length?"当前 h 重叠："+shared.join("；")+"。":"当前 h 的可见曲线各自分开。";
   svg+=line(x(k),T,x(k),T+h,"#556b70","3 3");
   box.innerHTML='<svg role="img" aria-label="各方法对步长的扫描，点图选择步长" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>';
   box.firstChild.onclick=e=>{const b=e.currentTarget.getBoundingClientRect();$("k").value=Math.min(30,Math.max(2,Math.round(2+28*((e.clientX-b.left)*W/b.width-L)/w)));render();};
 }
-const causeText={conjugate_sign:"共轭翻转虚部",conjugate_pair:"共轭乘积的交叉项在代数上互反",opposite_terms_cancel:"本次两个非零乘积相加抵消",product_underflow:"非零因子乘积在当前精度下舍入为零",zero_linear_term:"本点的平方一阶项为零",real_modulus:"模长只输出实数",real_projection:"实投影舍弃虚部"};
+const causeText={conjugate_sign:"共轭翻转虚部",conjugate_pair:"共轭乘积的交叉项在代数上互反",opposite_terms_cancel:"本次两个非零乘积相加抵消",product_underflow:"非零因子乘积在当前精度下舍入为零",zero_linear_term:"两个实分量为零，乘积的虚部交叉项均为零",real_modulus:"模长只输出实数",real_projection:"实投影舍弃虚部"};
 function diagnosis(n){
   const causes=n.causes.map(c=>causeText[c]||c).join("；");
   const t=n.terms;
@@ -84,20 +95,26 @@ function render(){
   }
   if(errors && r.truth!==null && checks.some(c=>c.checked && data.rows.some(row=>val(row,c.dataset.key)>0)))status+=" 非零误差使用对数刻度。";
   $("summary").textContent=status;
+  $("direction-box").hidden=!data.directional.length;
+  const part=z=>fmt(z[0])+(z[1]<0?" − ":" + ")+fmt(Math.abs(z[1]))+"i";
+  $("directions").innerHTML=data.directional.map(d=>"<tr><td>"+fmt(d.y)+"</td><td>"+part(d.dx)+"</td><td>"+part(d.di)+"</td><td>"+fmt(d.gap)+"</td></tr>").join("");
   $("traces").innerHTML=arms.map(a=>trace(a,r.traces[a])).join("");
   $("resolution").textContent=!r.dx_minus&&!r.dx_plus?"两个端点都舍入到 x":!r.dx_minus||!r.dx_plus?"一侧端点舍入到 x":"两端点可区分";
   $("endpoints").innerHTML=[["x − h",r.dx_minus,r.fminus_a,r.fminus_b],["x + h",r.dx_plus,r.fplus_a,r.fplus_b]].map(a=>'<tr><th>'+a[0]+'</th>'+a.slice(1).map(n=>'<td title="'+n+'">'+fmt(n,11)+'</td>').join("")+'</tr>').join("");
   chart();
 }
 function load(){
-  try{const fresh=StepLab.run($("case").value,$("x").valueAsNumber,$("precision").value);
+  const newCase=$("case").value;
+  const extra=["tilted","invisible"].includes(newCase);
+  $("alpha-box").hidden=!extra;
+  try{const fresh=StepLab.run(newCase,$("x").valueAsNumber,$("precision").value,extra?$("alpha").valueAsNumber:1);
     data=fresh;$("issue").textContent="";$("download").disabled=false;
     for(const b of document.querySelectorAll("[data-x]"))b.setAttribute("aria-pressed",String(Number(b.dataset.x)===fresh.x_requested));
     render();
   }catch(e){$("issue").textContent=e.message+"。读数保留上次有效设置。";$("download").disabled=true;}
 }
 for(const id of ["case","precision"])$(id).onchange=load;
-$("x").oninput=load;$("k").oninput=render;
+$("x").oninput=load;$("alpha").oninput=load;$("k").oninput=render;
 for(const b of document.querySelectorAll("[data-x]"))b.onclick=()=>{$("x").value=b.dataset.x;load();};
 for(const id of ["est","error"])$(id).onclick=()=>{errors=id==="error";$("est").setAttribute("aria-pressed",String(!errors));$("error").setAttribute("aria-pressed",String(errors));render();};
 checks.forEach(c=>c.onchange=render);

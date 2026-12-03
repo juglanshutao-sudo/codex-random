@@ -53,6 +53,17 @@ def run(out, executable):
                 page.select_option("#family","cohort-after")
                 page.wait_for_function("document.getElementById('rescued').textContent === '4 / 4'")
                 assert "平均成本 3 人" in page.locator("#paired").inner_text()
+                for kind,cost,pathlen in (("ring",6,11),("pairs",2,3)):
+                    page.select_option("#family",kind)
+                    page.wait_for_function("document.getElementById('critical').textContent === '0 / 12'")
+                    page.locator("#decision").get_by_text(str(cost)+" 人",exact=True).wait_for()
+                    page.locator('[data-edge="0,0"]').click()
+                    page.locator("#decision").get_by_text(str(cost)+" 人",exact=True).wait_for()
+                    assert page.locator(".moves li").count() == cost
+                    assert str(pathlen)+" 条资格边" in page.locator(".proof summary").inner_text()
+                    assert page.locator("#contrast").is_visible()
+                    if kind=="ring":
+                        page.screenshot(path=out/f"structure-{width}.png",full_page=True)
                 page.select_option("#family","spare")
                 page.wait_for_function("document.getElementById('size').textContent === '2 岗'")
                 page.locator('[data-edge="0,0"]').focus()

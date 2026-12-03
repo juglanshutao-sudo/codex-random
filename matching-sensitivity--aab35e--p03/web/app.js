@@ -18,6 +18,9 @@ function draw() {
   $("critical").textContent = graph.deletions.filter(x=>x.loss).length+" / "+choices.size;
   const original=new Map(graph.baseline);
   $("rescued").textContent = graph.deletions.filter(x=>original.get(x.edge[0])===x.edge[1] && x.cost!==null).length+" / "+graph.size;
+  const topology=$("family").value;
+  $("contrast").hidden=!["ring","pairs"].includes(topology);
+  for(const kind of ["ring","pairs"]) $(kind+"-row").classList.toggle("current-row",topology===kind);
   const panel=$("paired"), c=graph.cohort;
   panel.hidden=!c;
   if(c){
@@ -83,7 +86,7 @@ function draw() {
 async function reload(reset){
   const token=++revision, name=$("family").value, k=$("added").value;
   if(reset){selected="0,0";after=false;}
-  const fixed = name==="spare" || name.startsWith("cohort-");
+  const fixed = ["spare","ring","pairs"].includes(name) || name.startsWith("cohort-");
   $("added").disabled=fixed;$("count").textContent=fixed?"固定样例":k+" / 30";
   try{const resp=await fetch("/api?family="+encodeURIComponent(name)+"&added="+k);
     if(!resp.ok)throw Error("接口失败");const next=await resp.json();

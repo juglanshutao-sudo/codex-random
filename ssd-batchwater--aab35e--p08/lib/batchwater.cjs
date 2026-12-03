@@ -161,6 +161,29 @@ function futureBin(records, when, maxAge) {
     next_available_at: matched === undefined ? null : new Date(matched).toISOString()
   };
 }
+// Recheck the complete recipe at every future time when known input can improve it.
+function nextReady(recipe, byBin, when, maxAge, scale, places) {
+  const changes = new Set();
+  for (const bin of recipe.bins.keys()) {
+    for (const t of futureInstants(byBin.get(bin) || [], when)) changes.add(t);
+  }
+  for (const t of [...changes].sort((a,b) => a-b)) {
+    let required = recipe.water.mul(scale);
+    const sources = [];
+    for (const [bin, material] of recipe.bins) {
+      const match = asOf(byBin.get(bin) || [], t, maxAge);
+      if (match.code !== 'MATCH') break;
+      const absorption = material.absorption.div(hundred);
+      const dry = material.ssd.mul(scale).div(one.add(absorption));
+      required = required.sub(dry.mul(match.group[0].q.div(hundred).sub(absorption)));
+      sources.push({bin, sample_ids: match.group.map(r => r.source.id)});
+    }
+    if (sources.length === recipe.bins.size && required.n >= 0n) {
+      return {at: new Date(t).toISOString(), meter_water: amount(required, places), bins: sources};
+    }
+  }
+  return null;
+}
 function amount(value, places) { return {exact: value.exact(), display: value.display(places)}; }
 function calculate(job, places = 3) {
   requireThat(Number.isInteger(places) && places >= 0 && places <= 9, 'places must be an integer in 0..9');
@@ -203,7 +226,10 @@ function calculate(job, places = 3) {
       scale: scale.exact(), target_effective_water: qty(target), bins: lines, diagnostics,
       status: 'HOLD', required_water: null, meter_water: null, aggregate_plus_added: null,
       dry_residual: null, effective_water_residual: null};
-    if (diagnostics.length) return result;
+    if (diagnostics.length) {
+      result.next_ready = nextReady(recipe, byBin, time, maxAge, scale, places);
+      return result;
+    }
     const required = target.sub(freeSum);
     const waterDelta = required.add(actualFree).sub(target);
     requireThat(solidDelta.n === 0n && waterDelta.n === 0n, 'internal conservation failure at batch ' + source.id);
@@ -212,6 +238,7 @@ function calculate(job, places = 3) {
     result.effective_water_residual = qty(waterDelta);
     if (required.n < 0n) {
       diagnostics.push({code: 'NEGATIVE_WATER', excess: qty(zero.sub(required))});
+      result.next_ready = nextReady(recipe, byBin, time, maxAge, scale, places);
       return result;
     }
     result.status = 'READY';

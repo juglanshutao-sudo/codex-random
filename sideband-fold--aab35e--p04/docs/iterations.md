@@ -19,3 +19,9 @@
 方法评审提供 π/3 与 π/2 错相位反例，复现评审提供 31 点裁剪反例，来源评审指出第 9,216,000 点附近的三角求值精度。现可在同一条观测上改变拟合相位或时钟，归档独立闭式和观测残差；31 点记录对八种裁剪比例复算；大起点先按周期约化。大起点 Hilbert 误差从约 8.45e−10 降到 6.29e−14。[方法评审](../../_lab/batches/20261202-aab35e60dc/reviews/research-v1-method.md) · [复现评审](../../_lab/batches/20261202-aab35e60dc/reviews/p04-replay.md) · [来源评审](../../_lab/batches/20261202-aab35e60dc/reviews/research-v1-sources.md)
 
 恢复环境的 V8 重跑 26 个原算法检查、129 行扫表和 4,918 行观测，并运行 V2 的 10 个相位/时钟组、8 个裁剪比例和起点平移判据。原 V1 两表按冻结容差全部一致。Ubuntu 重跑入口为 `python3 verify.py --scipy`，原 V1 的独立 [SciPy 运行](https://github.com/juglanshutao-sudo/codex-random/actions/runs/47096095896) 与本轮 V8 运行分开留存。[V2 运行记录](../evidence/v2/verification.json)
+
+## V3 · 零频两侧的亚频格对照
+
+来源评审指出 19.99 和 20.01 Hz 在 1 秒下具有接近的有限 FFT 错误，给出了可复核的相位设置。新设原采样率复现对照和固定 128 Hz 的 7 个时长×4 个相位差×2 个频率实验，归档完整扫表、两条代表记录和图。运行 V8 精确模块及直接 DFT 复核，1 秒两条 FFT-真值误差之差 3.44e−6，而对应连续谱线误差之差为 .43631。100 秒时八组最大 FFT-连续谱线误差为 5.25e−13。标签为“在声明范围内获得支持”。[实测输出](../evidence/v3/validation.json) · [方法与可证伪阈值](../METHODS.md)
+
+复现命令为 `node cli.js boundary --out near-dc` 和 `python3 verify.py --scipy`。V3 新增的 58 个原生 SciPy 参照由有相应依赖的 CI 执行；此处记录作者在 V8 中完成的数值实验。[2017 年原研究](https://doi.org/10.1016/j.ymssp.2017.04.020)

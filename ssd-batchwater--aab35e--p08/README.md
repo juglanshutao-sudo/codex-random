@@ -73,3 +73,7 @@ python3 verify.py
 ### 重建缺测后的记录时间线
 
 `node batchwater.cjs examples/delayed.json` 会给出三盘记录及两种时间。对未覆盖、过期、超龄或冲突仓，`next_release_effective_at` 是输入中下一条检测同时达到发布与生效条件的时间；`next_available_at` 是再次应用同一套冲突、期限和样龄规则后第一次真正 MATCH 的时间。已知记录无法恢复时为 null。00:00 查询样例在 03:00 得到一份已经过期的检测，04:00 才获得有效检测。
+
+### 整盘何时重新具备计量条件
+
+`node batchwater.cjs examples/overlap.json` 追踪同盘多个仓的时间交集。粗料首次发布时，细料已超龄。粗料同刻冲突解除后，新样含水又使另加水为负。00:15 两仓首次同时满足条件，另加水 1 kg。每个被拦截的盘次均给出 `next_ready`，含原配方同倍率的首次可计量时点、逐仓样号与计量水量。若现有记录始终不能恢复则为 null。CSV 的 `next_ready_json` 保留同一证据。盘次自身仍以投料时已发布的检测计算；向后查验使用文件中事后已知的检测。

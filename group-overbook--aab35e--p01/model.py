@@ -1,5 +1,5 @@
 """Exact finite booking decisions for independent groups with exchangeable members."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Context, Decimal, localcontext
 from math import isfinite
 
@@ -15,8 +15,11 @@ class Scenario:
     groups: tuple = ()
     empty: float = 1
     excess: float = 5
+    family: str = "beta"
 
     def __post_init__(self):
+        if self.family not in ("beta","shared"):
+            raise ValueError("family 须为 beta 或 shared")
         for key, floor in (("capacity", 0), ("low", 0), ("high", 0), ("group", 1)):
             v = getattr(self, key)
             if type(v) is not int or not floor <= v <= 200:
@@ -67,11 +70,19 @@ def sequence(s):
     n = 0
     for group in s.schedule():
         partial = [1]
+        individual = [1]
         for size in range(1, group+1):
             if n >= max(s.capacity, s.high):
                 return
             n += 1
-            partial = next_block(partial, p, rho)
+            if s.family == "shared":
+                # Group-level selector: iid Bernoulli trials, or one shared trial.
+                individual = next_block(individual,p,0)
+                partial = [(1-rho)*v for v in individual]
+                partial[0] += rho*(1-p)
+                partial[-1] += rho*p
+            else:
+                partial = next_block(partial,p,rho)
             independent = next_block(independent, p, 0)
             joint = convolve(whole, partial)
             yield n, joint, independent, [*sizes, size]
@@ -126,6 +137,26 @@ def _solve(s):
     best, independent_best = winners("loss"), winners("independent_loss")
     minimum = min(r["loss"] for r in rows)
     true_indie = rows[independent_best[0]-s.low]["loss"]
+    for row in rows:
+        row["policy_regret"] = row["loss"] - minimum
     return dict(rows=[public_row(row) for row in rows], best=best, independent_best=independent_best,
                 best_loss=public_number(minimum), independent_true_loss=public_number(true_indie),
                 regret=public_number(true_indie-minimum), full=public_row(full))
+
+def cross_scores(s, solved=None):
+    """Evaluate the smallest tied choice from each family under BOTH true families."""
+    results = {s.family: solve(s) if solved is None else solved}
+    other = "shared" if s.family == "beta" else "beta"
+    results[other] = solve(replace(s,family=other))
+    out = []
+    for truth in ("beta","shared"):
+        current = results[truth]
+        minimum = current["best_loss"]
+        for chosen in ("beta","shared"):
+            n = results[chosen]["best"][0]
+            row = current["rows"][n-s.low]
+            loss, regret = row["loss"], row["policy_regret"]
+            out.append(dict(true_family=truth, chosen_family=chosen, chosen_bookings=n,
+                            true_best_bookings="|".join(map(str,current["best"])),
+                            executed_loss=loss,true_minimum=minimum,regret=regret))
+    return out
