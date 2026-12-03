@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-5fb1bc7f-P06",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Dogleg Meridian",
+  "category": "C",
+  "status": "V1 已冻结，待终验",
+  "version": "V1",
+  "core_mechanism": "以最小曲率和球面切向插值重建测站区间内的空间位置",
+  "user": "井轨测斜记录整理者",
+  "operation": "输入测量站并查询任意测深的轨迹或弯曲强度",
+  "inputs_outputs": "测深、井斜、方位→XYZ、DLS及测深反查",
+  "project_path": "dogleg-meridian--5fb1bc7f--p06",
+  "owner": "/root/p06",
+  "code_commit": "7d6e62f7197a8f2f0b0e1416c92b4154f0c17dd6",
+  "demo": "evidence/queries.csv",
+  "run": "python3 dogleg.py query examples/volve-f1.csv 3505 3580.5 3632 --frame examples/volve-frame.json"
+}

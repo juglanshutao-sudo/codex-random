@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-5fb1bc7f-P07",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Rating Reach",
+  "category": "C",
+  "status": "V1 已冻结，待终验",
+  "version": "V1",
+  "core_mechanism": "日期生效的水位偏移与分段率定表联合计算残差及越界标记",
+  "user": "水文测站资料核验者",
+  "operation": "应用分时段水位校正并复核测流点",
+  "inputs_outputs": "率定点、时间偏移与测流→逐次差异账本",
+  "project_path": "rating-reach--5fb1bc7f--p07",
+  "owner": "/root/p07",
+  "code_commit": "e37418e14a90a03c568e4a642c36aa50f06a3812",
+  "demo": "evidence/logan.csv",
+  "run": "sh reproduce.sh"
+}

@@ -1,0 +1,16 @@
+{
+  "project_id": "20261202-5fb1bc7f-P01",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Torsion Table",
+  "category": "F",
+  "status": "V1 已冻结，待终验",
+  "version": "V1",
+  "core_mechanism": "Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似",
+  "user": "固体力学学生",
+  "operation": "调整宽厚比及网格检查矩形杆扭转刚度误差",
+  "inputs_outputs": "尺寸、材料与扭矩→扭转常数、转角及误差过线地图",
+  "project_path": "torsion-table--5fb1bc7f--p01",
+  "owner": "/root/p01",
+  "code_commit": "da7fa96433d707cdf5a793b7d5309c0334a7e4b5",
+  "run": "python cli.py solve examples/rectangle.json --out my-run"
+}

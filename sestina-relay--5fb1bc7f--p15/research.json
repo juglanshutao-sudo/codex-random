@@ -1,0 +1,44 @@
+{
+  "name": "Sestina Relay",
+  "slug": "sestina-relay",
+  "category": "D",
+  "users": "Poetry teachers and collaborators writing in separate sessions",
+  "mechanism": "Deal stable lexical obligations to six stanzas plus envoi. Merge independently edited verse sheets against the original plan; locate conflicting drafts or ending assignments and reconstruct only accepted poetry.",
+  "inputs": "six distinct end words, declared envoi variant, project and stanza draft packets",
+  "outputs": "editable project, signed/identified slots and conflict reports, complete original 39-line poem, printable reading edition",
+  "novelty": "footfall-press synthesizes lines under metre; this preserves human-written drafts and tests lexical constraints across shuffled files with a conflict-aware merge.",
+  "difficulties": [
+    "Normalize punctuation/case as declared while rejecting a token which merely ends in a matching substring",
+    "Distinguish harmless duplicate imports and divergent edits to same slot; envoi uses medial vs terminal placement"
+  ],
+  "uncertainty": "A single rule for the envoi cannot represent all sestina variants; specify supported profiles and extension behavior.",
+  "acceptance": "Split, externally edit, import in permuted order, reject or surface divergent submissions without silently discarding either text. Produce 39 original lines, test final punctuation and envoi misplacement, reopen and compare the accepted manuscript.",
+  "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+  "references": [
+    {
+      "title": "Lunch Bag Sestinas",
+      "url": "https://poets.org/text/lunch-bag-sestinas-writing-collaborative-poems",
+      "observed": "Teacher describes distributing and combining material in a real classroom session.",
+      "target": "Make assignments independent with transparent contribution history.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "Academy sestina glossary",
+      "url": "https://poets.org/glossary/sestina",
+      "observed": "Glossary specifies stanza permutations, envoi end and inner word roles and alternatives.",
+      "target": "Check six-by-six permutation cycle and explicitly choose envoi variants.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "The Confessions of a Sestinas Editor",
+      "url": "https://www.pw.org/content/confessions_sestinas_editor",
+      "observed": "Editor's discussion documents fixed repetition and literary freedom including exceptions.",
+      "target": "Separate conformance diagnostics from judgements about poetic quality.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    }
+  ],
+  "demand": "The classroom account documents real multiauthor sestina teaching; file-based offline handoff and conflict diagnostics are product hypotheses."
+}

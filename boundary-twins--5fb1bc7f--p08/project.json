@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-5fb1bc7f-P08",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Boundary Twins",
+  "category": "C",
+  "status": "V1 已冻结，待终验",
+  "version": "V1",
+  "core_mechanism": "空间相邻声明与三维共面多边形、容差及反向法线配对",
+  "user": "建筑能耗模型交换维护者",
+  "operation": "输入 gbXML 核对两个空间间的界面",
+  "inputs_outputs": "热区面与邻接引用→不配对或重叠证据",
+  "project_path": "boundary-twins--5fb1bc7f--p08",
+  "owner": "/root/p08",
+  "code_commit": "9356affb79a982f7722700d6187e58ecbe5e75ce",
+  "demo": "evidence/baseline.json",
+  "run": "sh demo.sh"
+}
