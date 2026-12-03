@@ -54,3 +54,7 @@ python3 verify.py --rows /tmp/resume-frame-cases.jsonl
 - OCaml 5.2 手册的连续交换、深层重装和单次恢复约束提供可观察的语义样本。[Effect handlers](https://ocaml.org/manual/5.2/effects.html)
 - Matija Pretnar 的第 3 节与图 4 区分值、已处理操作和外送操作，用于设计参考语义。[An Introduction to Algebraic Effects and Handlers](https://www.eff-lang.org/handlers-tutorial.pdf)
 - OCaml Multicore 教程把转换失败的恢复策略放入子句，提供错误处理的使用场景。[Concurrent Programming with Effect Handlers](https://github.com/ocaml-multicore/ocaml-effects-tutorial)
+
+## 安全保存一次运行
+
+导出前按文件设备与 inode 比对原程序和已存在的目的文件。同名、硬链接或符号链接指回原程序时，命令返回 2。对独立目的文件，程序在同目录写临时文件、刷新并同步，完整写完后才原子替换。Linux 上运行 `python3 -B verify_export.py` 可在临时目录重现别名检查和 64 字节写入上限。原归档在导出受限时仍可重放。该测试针对进程可观察到的写入失败，未模拟整机掉电。

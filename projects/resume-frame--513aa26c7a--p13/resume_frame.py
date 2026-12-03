@@ -2,6 +2,9 @@
 """Run a JSON program, render its trace, or replay a saved execution."""
 import argparse
 import json
+import os
+import stat
+import tempfile
 import sys
 from pathlib import Path
 
@@ -14,6 +17,37 @@ FORMAT = "resume-frame/1"
 def run(program, limit):
     validate(program)
     return Machine().run(program, limit)
+
+
+def save_archive(source, destination, archive):
+    # Preserve the effect of exporting through a symlink to a distinct file.
+    # os.replace then switches a complete ordinary file into place in one step.
+    target = destination.resolve()
+    try:
+        metadata = target.stat()
+    except FileNotFoundError:
+        metadata = None
+    if metadata is not None:
+        if os.path.samestat(source.stat(), metadata):
+            raise ValueError("export would overwrite the input program")
+        if not stat.S_ISREG(metadata.st_mode):
+            raise ValueError("export destination must be a regular file")
+
+    pending = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent,
+                                         prefix=".resume-frame-", delete=False) as stream:
+            pending = Path(stream.name)
+            if metadata is not None:
+                os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode) & 0o777)
+            json.dump(archive, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(pending, target)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
 
 
 def format_event(event):
@@ -59,13 +93,11 @@ def main(argv=None):
             return 0
         if args.limit < 1:
             raise ValueError("limit must be positive")
-        if args.export and args.export.resolve() == args.program.resolve():
-            raise ValueError("export would overwrite the input program")
         program = read(args.program)
         result = run(program, args.limit)
         if args.export:
             archive = {"format": FORMAT, "program": program, "limit": args.limit, "result": result}
-            args.export.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            save_archive(args.program, args.export, archive)
         if args.trace:
             for i, event in enumerate(result["trace"], 1):
                 print(f"{i:>3}  {format_event(event)}")
