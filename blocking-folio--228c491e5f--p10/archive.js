@@ -28,14 +28,63 @@ const Archive=(()=>{
       req.onblocked=()=>reject(Error('本机草稿数据库被占用'));
     });
   }
-  function draft(db,book){
+  const headKey='current-with-revision';
+  const legacyKey='blocking-folio-draft-v1';
+  function nextRevision(){
+    return Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');
+  }
+  function request(req){
     return new Promise((resolve,reject)=>{
-      const tx=db.transaction('books',book?'readwrite':'readonly');
-      const store=tx.objectStore('books');
-      const request=book?store.put(book,'current'):store.get('current');
-      tx.oncomplete=()=>resolve(request.result);
-      tx.onabort=tx.onerror=()=>reject(tx.error||Error('本机存储不可用'));
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
     });
   }
-  return {encode,read,openDraftStore,draft};
+  async function withStore(db,work){
+    const tx=db.transaction('books','readwrite');
+    const done=new Promise((resolve,reject)=>{
+      tx.oncomplete=resolve;
+      tx.onabort=()=>reject(tx.error||Error('草稿事务未完成'));
+    });
+    async function run(){
+      try{return await work(tx.objectStore('books'))}
+      catch(err){try{tx.abort()}catch{} throw err}
+    }
+    const [result]=await Promise.all([run(),done]);
+    return result;
+  }
+  async function loadDraft(db){
+    let migratedText=null;
+    const head=await withStore(db,async store=>{
+      const current=await request(store.get(headKey));
+      if(current){
+        if(typeof current.revision!=='string'||!current.revision)throw Error('草稿版本无效');
+        Folio.validate(current.book);
+        return current;
+      }
+      let old=await request(store.get('current'));
+      if(!old){
+        try{migratedText=localStorage.getItem(legacyKey)}catch{}
+        if(migratedText)old=JSON.parse(migratedText);
+      }
+      if(!old)return {revision:null,book:null};
+      const migrated={revision:nextRevision(),book:Folio.validate(old)};
+      await request(store.put(migrated,headKey));
+      if(!migratedText)await request(store.delete('current'));
+      return migrated;
+    });
+    if(migratedText){
+      try{if(localStorage.getItem(legacyKey)===migratedText)localStorage.removeItem(legacyKey)}catch{}
+    }
+    return head;
+  }
+  function saveDraft(db,expected,book){
+    return withStore(db,async store=>{
+      const current=await request(store.get(headKey));
+      if((current?.revision??null)!==expected)return {conflict:true};
+      const revision=nextRevision();
+      await request(store.put({revision,book},headKey));
+      return {revision};
+    });
+  }
+  return {encode,read,openDraftStore,loadDraft,saveDraft};
 })();

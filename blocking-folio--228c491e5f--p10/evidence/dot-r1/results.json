@@ -1,0 +1,38 @@
+{
+  "browser": [
+    "chromium",
+    "156.0.8078.79"
+  ],
+  "A_status": "定点已更新 · 已存本机",
+  "B_status": "草稿冲突 · 本页修改尚未写入本机草稿。关闭本页前可导出副本，或取回已存稿。",
+  "recovery": "confirmed A survived reopening, both B exports match, B resumed from confirmed A",
+  "closed_both": "both authors closed; fresh page contained all A fields; exported B fork reopened exactly",
+  "old_project_file": "unchanged blocking-folio/1 fixture imported and re-exported with all fields",
+  "simultaneous": [
+    {
+      "states": [
+        "草稿冲突 · 本页修改尚未写入本机草稿。关闭本页前可导出副本，或取回已存稿。",
+        "定点已更新 · 已存本机"
+      ],
+      "reopened": "B"
+    },
+    {
+      "states": [
+        "草稿冲突 · 本页修改尚未写入本机草稿。关闭本页前可导出副本，或取回已存稿。",
+        "定点已更新 · 已存本机"
+      ],
+      "reopened": "B"
+    },
+    {
+      "states": [
+        "草稿冲突 · 本页修改尚未写入本机草稿。关闭本页前可导出副本，或取回已存稿。",
+        "定点已更新 · 已存本机"
+      ],
+      "reopened": "B"
+    }
+  ],
+  "single_tab_queue": "three queued UI saves restored latest lines for both actors",
+  "abort": "explicit failure, previous confirmed cue preserved, subsequent edit committed",
+  "localStorage": "concurrent first load preserved complete old book, first new edit saved, stale tab protected",
+  "IndexedDB": "concurrent first load preserved complete old book, first new edit saved, stale tab protected"
+}

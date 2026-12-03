@@ -1,0 +1,373 @@
+{
+  "seeds": "1..40",
+  "refChecks": 960,
+  "profiles": {
+    "harvest": {
+      "fruit": 24.325,
+      "sites": 0.475,
+      "cycles": 0.075,
+      "contracts": 25.6,
+      "total": 52.05
+    },
+    "orchard": {
+      "fruit": 28.9,
+      "sites": 1.1,
+      "cycles": 0.25,
+      "contracts": 9.375,
+      "total": 43.425
+    }
+  },
+  "wins": {
+    "harvest": 28,
+    "orchard": 10,
+    "ties": 2
+  },
+  "counterfactual": [
+    {
+      "options": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "awards": [
+        0,
+        5,
+        0,
+        7
+      ],
+      "score": 42
+    },
+    {
+      "options": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "awards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score": 30
+    }
+  ],
+  "examples": [
+    {
+      "seed": 1,
+      "harvest": {
+        "score": {
+          "fruit": 28,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 30,
+          "connected": 12,
+          "total": 62
+        },
+        "prizes": [
+          4,
+          8,
+          6,
+          12
+        ],
+        "log": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 6,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 5
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 8
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 9
+          },
+          {
+            "face": 4,
+            "rot": 2,
+            "pos": 13
+          },
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 18,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 23
+          },
+          {
+            "rest": true
+          }
+        ]
+      },
+      "orchard": {
+        "score": {
+          "fruit": 28,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 5,
+          "connected": 12,
+          "total": 37
+        },
+        "prizes": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "log": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 6
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 5
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 8,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 9
+          },
+          {
+            "face": 4,
+            "rot": 2,
+            "pos": 13
+          },
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 18
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 23
+          },
+          {
+            "rest": true
+          }
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "harvest": {
+        "score": {
+          "fruit": 22,
+          "tips": 4,
+          "sites": 0,
+          "depth": 2,
+          "cycles": 0,
+          "contracts": 20,
+          "connected": 7,
+          "total": 42
+        },
+        "prizes": [
+          4,
+          10,
+          6,
+          0
+        ],
+        "log": [
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 6,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 10,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true,
+            "contract": 1
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          }
+        ]
+      },
+      "orchard": {
+        "score": {
+          "fruit": 31,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 10,
+          "connected": 11,
+          "total": 45
+        },
+        "prizes": [
+          5,
+          5,
+          0,
+          0
+        ],
+        "log": [
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 7,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 11
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 16
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 21
+          },
+          {
+            "face": 6,
+            "rot": 0,
+            "pos": 22,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 10
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 6
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          }
+        ]
+      }
+    }
+  ]
+}
