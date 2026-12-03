@@ -10,6 +10,12 @@
 
 **逐圈听**　[龙骨](performance/stem-keel.wav)　[缆绳](performance/stem-rope.wav)　[尾流](performance/stem-wake.wav)。三条分轨是同一起点的单声道 PCM，共用同一个母带增益。按谱中等功率声像相加即可逐样本还原立体声。连续聆听请播放整轨，独立文件的播放器可能在换曲时留空隙。
 
+## 排练同一转
+
+打开[一转展开谱](performance/rehearsal.svg)，播放[九秒分轨听辨](performance/study.wav)。取自正片 14–16 秒的同一个乐句在 0、2.35、4.70、7.05 秒分别演奏龙骨、缆绳、尾流和合奏。前三段保留原来的声像和电平，第四段可与正片直接比对。
+
+沿展开谱手指数一周。龙骨每格 45° 过一孔，缆绳每格 30° 过一孔。尾流平常每 22.5° 过一孔，到了 157.5° 至 202.5° 之间的等待时间会加倍。它每秒平均通过 300 个孔；图上把这个通过量与等距两圈的 160、240 Hz 分别标出。依次播放每圈再合奏，可在同一时间、音量和转速条件下辨认每个声部。每次改谱会重算曲线、听辨段、展开谱和盘图。
+
 ## 重演或改谱
 
 自带录音可直接播放。重新生成需要 Python、NumPy 和 SciPy，本次环境为 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0。所有命令在项目目录执行。
@@ -19,6 +25,7 @@ python -m pip install -r requirements.txt
 python siren.py score.json --out replay
 python check.py score.json replay
 python probe.py
+python recovery.py
 ```
 
 [曲谱](score.json) 中 speed 的每对数字是“秒、转/秒”，相邻节点间线性加速或减速。各圈 degrees 用角度列出每一个孔中心，hole_width 和 nozzle_width 是两种开口的圆周角宽。valve 的第二个值表示风门开度，0 为闭合，1 为全开。在两个节点间移动孔、删掉一个孔或改一段风门，再生成一份新的输出目录即可比较。下列命令分别补回尾流的 180° 孔、将整条速度曲线加快四分之一。变奏脚本会拒绝覆盖已有谱文件。
@@ -30,7 +37,9 @@ python variation.py score.json faster.json --speed-factor 1.25
 python siren.py faster.json --out faster
 ```
 
-补孔前后先听 stem-wake.wav 的 30–33 秒，或比较两幅盘图的 180° 位置。加速后的 14–18 秒应为每秒 25 转，龙骨的基音为 200 Hz。输出支持 `--rate 48000 --oversample 8`。曲谱各时间曲线须递增，并完整覆盖总时长。重叠孔会报告圈名，改开孔宽度或挪开孔中心即可重试。请用新目录保留不同版本。
+补孔前后先听 stem-wake.wav 的 30–33 秒，或比较两幅盘图的 180° 位置。加速后的 14–18 秒应为每秒 25 转，龙骨的基音为 200 Hz。输出支持 `--rate 48000 --oversample 8`。曲谱各时间曲线须递增，并完整覆盖总时长。重叠孔会报告圈名，改开孔宽度或挪开孔中心即可重试。使用不同目录可以同时保留两版。复用同一输出目录时，渲染器先检查整份曲谱，再在相邻的临时目录写齐所有制品后发布。缺字段或写入失败会保留旧版，成功的再版会清理被重命名的旧分轨，并保留自加的排练笔记。
+
+每份演出带着自己的 [score.json](performance/score.json) 和 [edition.json](performance/edition.json)。后者保存 11 个文件的 SHA-256 与渲染参数。单独复制整个 performance 目录后，可用上述渲染器按其中的曲谱重演，用 `python check.py performance/score.json performance` 验证同版曲谱、图与音频。
 
 ## 声音从哪里来
 
@@ -45,4 +54,4 @@ python siren.py faster.json --out faster
 - Iowa 的 Seebeck 课堂装置可把喷气位置换到不同孔圈。总谱同时保存三圈独听的分轨，可比较同速下孔数与音程；演奏者对真实喷嘴的连续手势仍需用曲线录入。[Seebeck Siren](https://instructional-resources.physics.uiowa.edu/3c2030-siren-disk-seebeck-siren)
 - Toronto 的双笛馆藏提供多个发声单元共用转动关系的器物参照。此作把加、停、缺一孔写进同一时间谱，尚未量测实体器物的辐射方向或音色。[Double Siren](https://utsic.utoronto.ca/wpm_instrument/double-siren/)
 
-批次 20261202-e4635f3d，槽位 P11，类别 A（声音作品）。负责人 /root/p11 完成谱、合成器、孔盘与回读验证；/root 负责本批协调与版本冻结。详细立项出处见 [charter.json](charter.json)。
+批次 20261202-e4635f3d，槽位 P11，类别 A（声音作品）。负责人 /root/p11 完成谱、合成器、孔盘与回读验证；/root 负责本批协调与版本冻结。独立实演评审 /root/mediaengine 复演整轨、分章与两种变奏，并定位失败覆盖旧版本的问题。详细立项出处见 [charter.json](charter.json)。

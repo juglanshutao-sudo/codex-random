@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("audio",type=Path)
 p.add_argument("--chromium",default="chromium")
+p.add_argument("--starts",nargs="+",type=float,default=[0,12,22],help="Chapter starts to meter in seconds")
 args=p.parse_args()
 with sync_playwright() as engine:
     import shutil
@@ -16,15 +17,14 @@ with sync_playwright() as engine:
     page=browser.new_page()
     pcm = base64.b64encode(args.audio.read_bytes()).decode("ascii")
     page.set_content(f'<audio controls src="data:audio/wav;base64,{pcm}"></audio>')
-    outcome=page.evaluate("""async () => {
+    outcome=page.evaluate("""async timepoints => {
         const player = document.querySelector('audio,video');
         const ctx = new AudioContext();
         const meter = ctx.createAnalyser();
         const source = ctx.createMediaElementSource(player);
         source.connect(meter).connect(ctx.destination);
         const samples = new Float32Array(meter.fftSize);
-        const peaks = [0,0,0];
-        const timepoints = [0,12,22];
+        const peaks = timepoints.map(() => 0);
         player.pause(); player.currentTime = 0; player.playbackRate = 2;
         const watch = setInterval(() => {
             meter.getFloatTimeDomainData(samples);
@@ -40,7 +40,7 @@ with sync_playwright() as engine:
         await ctx.resume(); await player.play(); await end;
         clearInterval(watch); await ctx.close();
         return {ended:player.ended, duration:player.duration, position:player.currentTime, peak_window_RMS:peaks};
-    }""")
+    }""",args.starts)
     assert outcome["ended"] and all(x>.001 for x in outcome["peak_window_RMS"])
     outcome["browser"]=browser.version
     print(json.dumps(outcome,indent=2))
