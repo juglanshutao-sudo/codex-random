@@ -13,6 +13,17 @@ class Frontier:
         self.normal = None
         self.stops = set()
 
+    def closed_set(self):
+        indices = {t: i for i, t in enumerate(self.seen)}
+        nodes = []
+        for t, edge in self.seen.items():
+            node = dict(term=str(t))
+            if edge is not None:
+                parent, rule, pos = edge
+                node.update(parent=indices[parent], rule=rule, position=list(pos))
+            nodes.append(node)
+        return nodes
+
     def path(self, term):
         steps = []
         while self.seen[term] is not None:
@@ -58,5 +69,9 @@ def bounded_search(rules, left, right, depth, states):
                 side.normal = term
                 if other.normal is not None and other.normal != term:
                     return witness('distinct-normal-forms', [s.normal for s in sides])
+    if not any(s.stops for s in sides):
+        # Every retained node was expanded and every successor was retained.
+        # Any intersection would already have produced a join.
+        return dict(status='disjoint-closed-sets', sets=[s.closed_set() for s in sides])
     return dict(status='unknown', observations=[
         dict(visited=len(s.seen), limits=sorted(s.stops)) for s in sides])

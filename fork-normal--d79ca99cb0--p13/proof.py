@@ -3,7 +3,8 @@ import hashlib
 import json
 from terms import apply, overlaps, successors
 
-FORMAT = 'fork-normal/1'
+FORMAT = 'fork-normal/2'
+LEGACY_FORMAT = 'fork-normal/1'
 
 
 def rules_digest(rules):
@@ -13,7 +14,7 @@ def rules_digest(rules):
 
 def verdict(entries):
     statuses = {e['result']['status'] for e in entries}
-    if 'distinct-normal-forms' in statuses:
+    if statuses.intersection({'distinct-normal-forms', 'disjoint-closed-sets'}):
         return 'nonconfluent'
     if 'unknown' in statuses:
         return 'unknown'
@@ -25,8 +26,34 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_closed_set(nodes, root, table, bounds):
+    require(type(nodes) is list and 1 <= len(nodes) <= bounds['states'], 'invalid closed set size')
+    require(nodes[0] == {'term': str(root)}, 'closed set has wrong root')
+    terms = [root]
+    depths = [0]
+    members = {root}
+    for node in nodes[1:]:
+        require(type(node) is dict and set(node) == {'term', 'parent', 'rule', 'position'},
+                'invalid closed set node')
+        parent = node['parent']
+        require(type(parent) is int and 0 <= parent < len(terms), 'invalid closed set parent')
+        depth = depths[parent] + 1
+        require(depth <= bounds['depth'], 'closed set path exceeds depth')
+        require(type(node['position']) is list, 'expected position array')
+        t = apply(table[node['rule']], terms[parent], node['position'])
+        require(str(t) == node['term'], 'closed set step differs')
+        require(t not in members, 'duplicate closed set term')
+        members.add(t)
+        terms.append(t)
+        depths.append(depth)
+    for t in terms:
+        for child, rule, pos in successors(table.values(), t):
+            require(child in members, f'closed set misses successor via {rule}@{pos}')
+    return members
+
+
 def replay(rules, cert):
-    require(type(cert) is dict and cert.get('format') == FORMAT, 'unknown proof format')
+    require(type(cert) is dict and cert.get('format') in (FORMAT, LEGACY_FORMAT), 'unknown proof format')
     require(cert.get('rules_sha256') == rules_digest(rules), 'rule fingerprint differs')
     bounds = cert['bounds']
     require(type(bounds) is dict and type(bounds.get('depth')) is int and
@@ -45,6 +72,14 @@ def replay(rules, cert):
                 f'fork {index}: initial rewrite differs')
         res = entry['result']
         status = res['status']
+        if status == 'disjoint-closed-sets':
+            require(cert['format'] == FORMAT, 'closed sets require format v2')
+            require(set(res) == {'status', 'sets'} and type(res['sets']) is list and
+                    len(res['sets']) == 2, 'expected two closed sets')
+            a, b = [check_closed_set(nodes, root, table, bounds)
+                    for nodes, root in zip(res['sets'], (left, right))]
+            require(a.isdisjoint(b), f'fork {index}: closed sets intersect')
+            continue
         if status == 'unknown':
             # Unknown only attests to the peak, never to absence of a join.
             require(set(res) == {'status', 'observations'}, 'unexpected unknown claim')

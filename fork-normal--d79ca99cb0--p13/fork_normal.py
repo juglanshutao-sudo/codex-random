@@ -38,6 +38,9 @@ def summary(cert):
             if 'paths' in r:
                 for step in r['paths'][j]:
                     print(f"          --{step['rule']}@{location(step['position'])}--> {step['result']}")
+            elif 'sets' in r:
+                nodes = r['sets'][j]
+                print(f"          closed set ({len(nodes)}): {', '.join(n['term'] for n in nodes)}")
             else:
                 obs = r['observations'][j]
                 reason = ', '.join(obs['limits']) or 'frontier exhausted'
@@ -63,6 +66,19 @@ def save_proof(path, cert, rule_path):
             os.unlink(name)
 
 
+def unique_members(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f'duplicate JSON key: {key!r}')
+        obj[key] = value
+    return obj
+
+
+def invalid_constant(token):
+    raise ValueError(f'invalid JSON number: {token}')
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description='Fork Normal · 一阶项重写临界峰分析')
     subs = p.add_subparsers(dest='command', required=True)
@@ -78,7 +94,8 @@ def main(argv=None):
     try:
         rules = read_rules(args.rules.read_text(encoding='utf-8'))
         if args.command == 'verify':
-            cert = json.loads(args.proof.read_text(encoding='utf-8'))
+            cert = json.loads(args.proof.read_text(encoding='utf-8'),
+                              object_pairs_hook=unique_members, parse_constant=invalid_constant)
             result = replay(rules, cert)
             unknown = sum(e['result']['status'] == 'unknown' for e in cert['forks'])
             print(f"verified {len(cert['forks'])} peaks | {result} | {unknown} unknown (peak only)")

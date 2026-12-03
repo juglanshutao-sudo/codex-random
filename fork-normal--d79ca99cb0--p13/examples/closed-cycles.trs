@@ -1,0 +1,7 @@
+# Competing back ends produce boxed states on separate two-state cycles.
+chooseL: start -> box(l0)
+chooseR: start -> box(r0)
+lTick: l0 -> l1
+lTock: l1 -> l0
+rTick: r0 -> r1
+rTock: r1 -> r0

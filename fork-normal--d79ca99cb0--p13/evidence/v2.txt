@@ -1,0 +1,22 @@
+test_duplicate_names_in_every_kind_of_object (test_certificate_io.CertificateIO.test_duplicate_names_in_every_kind_of_object) ... ok
+test_valid_and_invalid_interchange (test_certificate_io.CertificateIO.test_valid_and_invalid_interchange) ... ok
+test_cyclic_locally_confluent (test_flow.Flow.test_cyclic_locally_confluent) ... ok
+test_different_irreducibles (test_flow.Flow.test_different_irreducibles) ... ok
+test_join_and_unknown_limits (test_flow.Flow.test_join_and_unknown_limits) ... ok
+test_once_each_overlap (test_flow.Flow.test_once_each_overlap) ... ok
+test_open_variable_witness_and_no_overlap (test_flow.Flow.test_open_variable_witness_and_no_overlap) ... ok
+test_persist_and_errors (test_flow.Flow.test_persist_and_errors) ... ok
+test_tamper (test_flow.Flow.test_tamper) ... ok
+test_indirect_occurs (test_kernel.Kernel.test_indirect_occurs) ... ok
+test_invalid (test_kernel.Kernel.test_invalid) ... ok
+test_proper_self (test_kernel.Kernel.test_proper_self) ... ok
+test_rigid_match (test_kernel.Kernel.test_rigid_match) ... ok
+test_var_separation (test_kernel.Kernel.test_var_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.121s
+
+OK
+error: duplicate JSON key: 'verdict'
+duplicate-verdict.json exit 2
+verified 1 peaks | locally-confluent | 0 unknown (peak only)
