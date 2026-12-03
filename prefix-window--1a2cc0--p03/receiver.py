@@ -77,6 +77,23 @@ class Transmission:
         self.active = np.abs(self.h) > MASK*np.max(np.abs(self.h))
         self.bins = np.arange(self.n)
 
+    def conditioning(self):
+        """Numerical diagnostics on the actual equalization set."""
+        gain = np.abs(self.h)
+        retained = gain[self.active]
+        floor = float(retained.min())
+        peak = float(gain.max())
+        def indices(mask):
+            return ",".join(map(str, self.bins[mask]))
+        return {
+            "mask_relative": MASK, "mask_abs_threshold": MASK*peak,
+            "h_max_abs": peak, "h_min_abs": float(gain.min()),
+            "h_min_retained_abs": floor, "retained_condition": peak/floor,
+            "max_retained_zf_gain": 1/floor,
+            "computed_zero_bins": indices(gain == 0),
+            "masked_nonzero_bins": indices((gain > 0) & ~self.active),
+        }
+
     def observe(self, offset, cfo):
         if not self.available[0] <= offset <= self.available[1]:
             raise ValueError(f"offset {offset} outside recorded data {self.available}")

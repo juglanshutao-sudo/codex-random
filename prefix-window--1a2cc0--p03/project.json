@@ -12,14 +12,27 @@
   "main_user_action": "更改循环前缀、接收起点、复数抽头与频偏，扫描连续符号的频域误差。",
   "core_mechanism": "串行 QPSK 与跨符号线性卷积，和周期延拓、已知单抽头均衡、独立线性映射基底及单音几何级数对照。",
   "inputs_outputs": "抽头、前缀、偏移、频偏和种子 → 窗口界限、逐载波复数和 EVM、成组扫描 CSV 和研究图。",
-  "keywords": ["OFDM", "循环前缀", "EVM", "FFT", "多径", "频偏"],
+  "keywords": [
+    "OFDM",
+    "循环前缀",
+    "EVM",
+    "FFT",
+    "多径",
+    "频偏"
+  ],
   "research": true,
   "format": "离线 Python 科学实验 CLI 与数据图",
-  "version": "V1",
-  "status": "V1 已冻结，待独立评审",
+  "version": "V3",
+  "status": "V3 已冻结，待三方独立复验",
   "run": "python experiment.py measure --channel strong --cp 8 --offset -5",
   "demo": "evidence/v1/window-response.png",
-  "review": "STAGES.md",
+  "review": "reviews/method-v1.md",
   "value_evidence": "PREREGISTRATION.md",
-  "source_and_evidence": "evidence/v1/freeze.sha256"
+  "source_and_evidence": "evidence/v3/freeze.sha256",
+  "reviews": [
+    "reviews/sources-v1.md",
+    "reviews/method-v1.md",
+    "reviews/repro-v1.md"
+  ],
+  "summary": "在连续 QPSK 符号上扫描接收窗口，并用相同噪声对比零迫和正则化均衡的条件误差。"
 }

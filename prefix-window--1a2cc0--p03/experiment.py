@@ -22,7 +22,7 @@ def single_config(options):
             parsed.append((int(delay), complex(gain)))
         taps = tuple(parsed)
     tx = Transmission(qpsk(n, options.seed), options.cp, taps)
-    return tx, {"n": n, "cp": options.cp, "channel": options.channel or
+    return tx, tx.conditioning() | {"n": n, "cp": options.cp, "channel": options.channel or
                 ("custom" if options.tap else "strong"),
                 "taps": taps_json(taps), "seed": options.seed}
 

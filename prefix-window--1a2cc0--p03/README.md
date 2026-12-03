@@ -41,6 +41,17 @@ python experiment.py measure --channel null --cp 8 --offset 0 --cfo 0.25
 
 EVM 原始值均为无量纲幅值比，定义为 ‖估计−目标‖₂ / ‖目标‖₂，仅在可均衡子载波上计算。乘 100 得百分数。图中 20 log₁₀(EVM) 采用 dB 并将显示下限设在 −100 dB。若理想输入在所有参与载波上能量都为零，该归一量无定义，API 返回 None。图左为回波幅值 0.75，四个种子的中位数。图右为提前一格、零频偏，误差棒覆盖这四个种子的范围。
 
+### 自定义深凹信道
+
+零迫均衡的分母可能非常小。读 `h_min_abs` 看所有频点的最小幅值，`h_min_retained_abs` 和 `retained_condition` 看实际参与均衡的最小幅值及峰谷比。`mask_abs_threshold` 为本次的绝对屏蔽线，`computed_zero_bins` 和 `masked_nonzero_bins` 分别列出计算结果恰为零、计算结果非零但低于或等于屏蔽线的频点。对任意复信道，计算为零和数学真零的关系需用抽头独立验证。
+
+```sh
+python experiment.py measure --tap 0:1 --tap 4:0.999999997 --cp 8 --offset -3 --seed 7
+python notch.py --out new-notches
+```
+
+该安全窗保留 32 个载波，条件数 6.67×10⁸。虽然全部频谱的边界残差为 7.15×10⁻¹⁶，均衡后 EVM 达 1.54×10⁻⁸。回波改为 0.999999999 时，4 个数值非零的载波进入掩码，剩余 28 个的 EVM 为 7.38×10⁻¹⁶。原预注册的 10⁻¹⁰ EVM 判据限于六个主矩阵信道。其他信道应联读几何条件、全谱残差、分母及条件数。[复现实例](examples/ill-conditioned.json) · [V2 阈值实验与复验结果](evidence/v2/READOUT.md)
+
 ## 重现实验与读取数据
 
 ```sh
@@ -61,7 +72,21 @@ python -c "import csv,gzip; f=gzip.open('reproduced/windows.csv.gz','rt'); print
 | [判据与单音真值](evidence/v1/summary.json) | 原始观测、解析泄漏功率、软件版本、阈值和核对计数。 |
 | [实验预注册](PREREGISTRATION.md) | 研究来源、固定矩阵、基线、失败条件及适用范围。 |
 
-## 观察结果
+## 带噪均衡对照
+
+用同一条连续噪声流比较零迫与正则化接收。每次输出保留载波 MSE、含被擦除载波的全载波 MSE，以及偏差、边界差、噪声和有符号交叉功率。这里的 `--snr-db` 是单位符号能量与 FFT 后每载波噪声方差的比值，实际接收信噪比仍取决于抽头。
+
+```sh
+python noise.py compare --channel deep --cp 8 --offset -4 --snr-db 25 --seed 7 --draw 0
+python noise.py study --out noisy-results
+python verify_noise.py
+```
+
+在深凹信道的安全端点，25 dB 下 256 个配对实现的均值从零迫 MSE 4.051 降至正则化 MSE 0.122。把窗提前一格，两者升至 50.722 和 0.170。该越界窗提高到 40 dB 时，按噪声方差设置的正则化减弱，边界干扰使正则化 MSE 达到 11.449。[单次完整分解](examples/paired-noise.json) · [原始研究与图](evidence/v3/READOUT.md)
+
+![深凹信道在安全端点和提前一步时两种均衡器的均方误差。](evidence/v3/noise-frontier.png)
+
+## 无噪声主矩阵的观察结果
 
 在声明的无噪声模型和实验范围内，数据支持预设窗口条件。240 个零频偏安全观测中，时移校正 EVM 最大为 6.41×10⁻¹⁵。几何基向量见证的 408 个条件中，边界预测与映射逐项一致。前缀 8、延迟 0 和 4 时可取 5 个起点；当两径的前缀只有 2 时没有保证可用的起点。
 
@@ -69,6 +94,6 @@ python -c "import csv,gzip; f=gzip.open('reproduced/windows.csv.gz','rt'); print
 - 回波增益 0.75 的同一个提前窗口上，四个种子的均衡 EVM 从 4.75% 到 34.04%。另造的三个符号都只发相同 DC，12 个越界位置的边界残差均为零。窗口界限描述对任意输入的保证。
 - 在平坦信道的安全窗中，只发载波 3，ε 为 0.05、0.25 时，泄漏到其他载波的功率占比分别为 0.8190%、18.9268%，与有限几何级数的差小于 1.2×10⁻¹⁶。精确去频偏的时域对照在主矩阵所有安全位置上恢复到 9.16×10⁻¹⁵ 以内。
 
-参考的教材提供循环卷积真值，论文提供时偏与频偏模型，GNU Radio 实现提供 CP 复制次序。本项目输出可复核的窗口边界和误差归因。信道、时间偏移与频偏在诊断中精确已知，模型没有噪声、分数时延、采样时钟漂移、脉冲整形或同步估计器，不推断误码率及实机同步性能。[教材 §3.4](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf) · [van de Beek 等，1997](https://ltu.diva-portal.org/smash/get/diva2%3A989074/FULLTEXT01) · [GNU Radio 实现](https://raw.githubusercontent.com/gnuradio/gnuradio/maint-3.10/gr-digital/lib/ofdm_cyclic_prefixer_impl.cc)
+参考的教材提供循环卷积真值，论文提供时偏与频偏模型，GNU Radio 实现提供 CP 复制次序。本项目输出可复核的窗口边界和误差归因。信道、时间偏移与频偏在诊断中精确已知，主矩阵设噪声为零，单独的带噪试验使用复白高斯样本；两者均假设整数时延、固定采样时钟、零滚降与已知同步参数，不推断误码率及实机同步性能。[教材 §3.4](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf) · [van de Beek 等，1997](https://ltu.diva-portal.org/smash/get/diva2%3A989074/FULLTEXT01) · [GNU Radio 实现](https://raw.githubusercontent.com/gnuradio/gnuradio/maint-3.10/gr-digital/lib/ofdm_cyclic_prefixer_impl.cc)
 
 原始代码、图表与合成数据由本项目生成。引用材料仅作方法参照。依赖为 NumPy 和 Matplotlib；项目目录内未分发第三方包。各阶段的实际改动和验证见 [阶段记录](STAGES.md)。
