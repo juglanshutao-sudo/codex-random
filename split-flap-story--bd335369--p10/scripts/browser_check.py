@@ -10,8 +10,8 @@ from playwright.sync_api import sync_playwright
 import pymupdf
 
 base = Path(__file__).resolve().parents[1]
-out = base / "evidence"
-out.mkdir(exist_ok=True)
+out = base / "evidence" / "v3"
+out.mkdir(parents=True, exist_ok=True)
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     score = page.evaluate("score")
     total = len(score["frames"])
     assert page.locator("#board").inner_text().replace("\n", "") == "BRIDGE"
-    page.screenshot(path=out / "desktop-opening.png", full_page=True)
+    page.screenshot(path=out / "desktop-opening.png", full_page=False)
     def pose():
         return page.locator(".flap").all_text_contents()
     def go(n):
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     assert page.locator("#num").inner_text() == n
     go(13)
     assert page.locator(".flap.change").count() == 0
-    page.screenshot(path=out / "desktop-cue.png", full_page=True)
+    page.screenshot(path=out / "desktop-cue.png", full_page=False)
     page.locator("#play").click()
     page.clock.run_for(320*50)
     assert "".join(pose()) == "UPLAND" and page.locator("#play").inner_text().endswith("播放复位")
@@ -75,7 +75,27 @@ with sync_playwright() as pw:
     assert m.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert m.locator(".flap").first.evaluate("x => getComputedStyle(x).animationName") == "none"
     m.wait_for_timeout(350)
-    m.screenshot(path=out / "mobile-cue.png", full_page=True)
+    m.screenshot(path=out / "mobile-cue.png", full_page=False)
+    m.locator("#trialwheel").select_option("1")
+    m.locator("#delay").fill("4")
+    assert m.locator("#trialcount").inner_text() == "3 拍 / 0.96 秒"
+    for _ in range(6): m.locator("#forwardbeat").tap()
+    assert m.locator("#forwardbeat").is_disabled() and m.locator("#trialword").inner_text() == "I KEPT"
+    m.locator(".timing").screenshot(path=out / "mobile-timing.png")
+    assert m.evaluate("document.documentElement.scrollWidth === innerWidth")
+    page.locator("#trialwheel").select_option("1")
+    page.locator("#delay").fill("4")
+    for _ in range(4): page.locator("#forwardbeat").click()
+    assert page.locator("#trialword").inner_text() == "I KEPT" and "第 7 至 9 拍" in page.locator("#trialnote").inner_text()
+    page.locator(".timing").screenshot(path=out / "desktop-timing.png")
+    page.locator("#delay").fill("7")
+    assert "0 拍" in page.locator("#trialcount").inner_text()
+    page.locator("#trialphrase").select_option("2")
+    page.locator("#delay").fill("9")
+    assert "无需启动" in page.locator("#trialnote").inner_text() and "7 拍" in page.locator("#trialcount").inner_text()
+    for _ in range(3): page.locator("#backbeat").click()
+    assert page.locator("#backbeat").is_disabled()
+    assert "".join(pose()) == "BRIDGE"
     page.locator("#scrub").focus()
     page.keyboard.press("End")
     assert page.locator("#num").inner_text() == str(total)
@@ -84,11 +104,17 @@ with sync_playwright() as pw:
     page.locator(".printlink").click()
     assert page.url.endswith("/print.html") and page.locator(".card").count() == total
     page.evaluate("document.fonts.ready")
+    assert ["".join(c.locator("span").all_text_contents()) for c in page.locator(".pboard").all()] == expected
+    with page.expect_download() as d:
+        page.get_by_role("link",name="下载 PDF").click()
+    with pymupdf.open(d.value.path()) as old:
+        saved_text = [p.get_text() for p in old]
     page.pdf(path=base / "flipbook.pdf", prefer_css_page_size=True, print_background=True)
     browser.close()
 assert not errors, errors
 with pymupdf.open(base / "flipbook.pdf") as doc:
     assert len(doc) == math.ceil(total/8)
+    assert saved_text == [p.get_text() for p in doc]
     counts=[]
     for i,p in enumerate(doc):
         text=p.get_text()
@@ -100,5 +126,5 @@ with pymupdf.open(base / "flipbook.pdf") as doc:
         counts.append(count)
         if i in (0, len(doc)-1):
             p.get_pixmap(matrix=pymupdf.Matrix(1.1,1.1),alpha=False).save(out / f"print-sheet-{i+1}.png")
-    result = {"frames_observed":len(seen),"six_manual_wraps":True,"mobile_touch_cue":"I KEPT","keyboard_home_end":True,"reduced_motion":True,"auto_end_and_forward_return":True,"pdf_pages":len(doc),"cards_per_page":counts,"pdf_size_points":list(doc[0].rect)[2:],"browser_errors":errors}
+    result = {"frames_observed":len(seen),"six_manual_wraps":True,"mobile_touch_cue":"I KEPT","keyboard_home_end":True,"reduced_motion":True,"auto_end_and_forward_return":True,"pdf_pages":len(doc),"cards_per_page":counts,"pdf_size_points":list(doc[0].rect)[2:],"delay_readable_ticks":[3,0,7],"printed_words_equal_screen":True,"download_and_rerender_text_match":True,"browser_errors":errors}
     print(json.dumps(result,ensure_ascii=False,indent=2))

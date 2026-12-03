@@ -17,6 +17,15 @@
 </section>
 <section class="inspection"><div><div class="overline"><i></i> 检修台　/　CASSETTE</div><h2>手拨一只字轮</h2><p>选一列，向前拨一齿。空格记作「␣」。<br>检修台独立于上方的播放记录。</p></div>
 <div class="bench"><div class="benchbar"><label for="wheel">检查列</label><select id="wheel" aria-label="检查哪一列"></select><button id="jog">向前拨一齿 ↻</button></div><div id="strip" class="strip"></div><p id="benchread" aria-live="polite"></p></div></section>
+<section class="timing" aria-labelledby="trialtitle">
+<header class="trialhead"><div class="overline"><i></i> 调度试验　/　TIMING SHEET</div><h2 id="trialtitle">如果一只字轮迟到了</h2><p>推迟一列的启动，发报的截止拍不变。横读一行看单轮如何前进，竖读一拍看留言是否拼齐。</p></header>
+<div class="trialcontrols"><label>目标留言<select id="trialphrase"></select></label><label>延迟哪一列<select id="trialwheel"></select></label><label class="delaylabel"><span>启动延迟 <output id="delayvalue" for="delay">0 拍</output></span><input type="range" id="delay" min="0" step="1" value="0"></label></div>
+<div class="scorehead"><h3>六轮时序表</h3><span>␣ 为空格　·　深色底为六轮齐字</span></div>
+<table id="timetable" aria-label="各轮在每拍的实际字符"></table>
+<div class="trialstep"><button id="backbeat" aria-label="上一拍">← 上一拍</button><output id="beatno"></output><button id="forwardbeat" aria-label="下一拍">下一拍 →</button></div>
+<div class="trialresult"><div><small>所选拍的字板</small><b id="trialword"></b></div><div><small>截止前可读</small><strong id="trialcount"></strong></div></div>
+<p class="trialcaption" id="trialnote" aria-live="polite"></p>
+</section>
 <p id="announce" class="sr" aria-live="polite" aria-atomic="true"></p>
 </main><footer>潮线铁路　/　河岸区间 <span>虚构车站 · 分瓣字轮短篇</span></footer>
-<script src="story.js"></script><script src="mechanism.js"></script><script src="screen.js"></script></html>
+<script src="story.js"></script><script src="mechanism.js"></script><script src="screen.js"></script><script src="delay.js"></script><script src="trial.js"></script></html>
