@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-05fda3b412-P06",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P06",
+  "category": "D",
+  "purpose": "工作室印刷制版员",
+  "core_mechanism": "通过实印色卡拟合有限墨量组合与叠印预测，逆求各层灰阶覆盖并量化超色域误差",
+  "main_user_action": "输入纸张、墨和叠印实测色样并分解一张目标图",
+  "inputs_outputs": "色卡和目标图→独立版片、预测印样与色差记录",
+  "project_path": "ink-inverse--05fda3--p06",
+  "title": "纸样反求色版",
+  "status": "V3 待独立复验",
+  "owner": "/root/p06",
+  "demo": "examples/demo/contact.jpg",
+  "version": "V3",
+  "verified_code_commit": "5a817055c2a1e2d7fd9c9507e841b85168cd0784",
+  "claim_event": "20261202-05fda3b412/P06/1"
+}
