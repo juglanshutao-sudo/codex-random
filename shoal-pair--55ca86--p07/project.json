@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P07",
   "claim_sequence": 1326,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2-refined-awaiting-recheck",
+  "status": "v3-frozen-awaiting-independent-recheck",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V2阈值已修复，按阶段深化稠密异常区域的资源控制",
+  "blocker_or_next_action": "等待独立复验及批次主写者发布",
   "run": "python shoal.py samples/D00158_MB_VR_MLLW_7of11.bag --out run-vr --threshold 25",
-  "demo": "demo/vr/; demo/one-gap/; demo/fixed/",
-  "review": "V1 independently reviewed; real-valued threshold repaired; V2 awaits external recheck.",
-  "version": "V2"
+  "demo": "demo/v3/fixed-regions/; demo/v3/fixed-runs/; demo/v3/close-threshold/; demo/vr/; demo/one-gap/",
+  "review": "V1 independent review recorded; V2/V3 regressions replayed by author; awaiting independent recheck.",
+  "version": "V3"
 }

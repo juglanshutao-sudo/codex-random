@@ -17,6 +17,26 @@ python shoal.py samples/derived-one-gap.bag --bbox 598550 2798440 598565 2798460
 
 输出目录必须是新路径。省略阈值即可只查配对与错误值。阈值单位为米，严格大于才命中；25 米是演示者指定的筛选条件。通过 `--layer parent` 或 `--layer fine` 选择父或全部细层，`fine-2-3` 表示父层第 2 行第 3 列内的细层。`--block 17` 指每次读 17 个原生行。选择框使用源 CRS 的西、南、东、北坐标，包含西南边界上的中心，排除东北边界。
 
+## 批量异常与紧凑输出
+
+```sh
+python shoal.py samples/D00158_MB_4m_MLLW_1of11.bag --threshold 0 --detail regions --out fixed-regions
+python shoal.py samples/D00158_MB_4m_MLLW_1of11.bag --threshold 0 --detail runs --out fixed-runs
+```
+
+首次检查可用 `regions` 查看每片的节点数、源 CRS 外包框、锚点和原生行列范围。`runs` 额外生成 `runs.csv`，每行的 `row, col_start, col_stop` 精确编码同一区域的一段连续节点列，终点列排除。两种模式都保留原始 XML、文件哈希、分层及有效覆盖面积。默认 `full` 提供逐节点原值与 WGS84 GeoJSON。区段模式可通过源 BAG、层、行列恢复任一节点的值。[紧凑区域演示](demo/v3/fixed-regions/regions.csv) · [原生行段](demo/v3/fixed-runs/runs.csv)
+
+真实固定瓦片在 0 米筛选条件下有 175,668 个节点、9 个区域，区段导出为 1,183 行。相同 16 行分块、每次启动新的 Python 进程，在此 Linux 机器上的峰值 RSS 和总成品字节如下。完整模式的六个 V2/V3 成品逐字节一致。
+
+| 版本与导出方式 | 峰值 RSS（KiB） | 总输出（字节） |
+|---|---:|---:|
+| V2 完整 | 177,872 | 84,248,913 |
+| V3 完整 | 60,320 | 84,248,913 |
+| V3 行段 | 60,184 | 120,568 |
+| V3 区域 | 60,312 | 17,677 |
+
+程序只在内存中保留当前读取块、相邻两行活动区域，以及有限的 SQLite 缓存。水平跨度在相邻行有列重叠才合并；跨块才出现的连接也会归入最早的源节点。碎片化输入会增加临时 SQLite 的磁盘用量和最终区域行数。两个 1,024 列的合成密集块分别含 262,144 和 4,194,304 个异常节点，区域模式各得到一片，峰值 RSS 分别为 59,592 和 59,888 KiB。合成控制数据由 `python scripts/verify_stream.py` 现场生成；另有 348 片带跨行合并、孔洞与对角相邻的独立逐节点 BFS 对照。测量包含解释器和库，仅代表实测主机、输入及分块设置。[资源原始记录](evidence/v3-density.json) · [实样导出重开结果](evidence/v3-demo-readback.json)
+
 ## 实际交付结果
 
 | 样本 / 层 | 有效高程 | 配对 | 关键结果 |
@@ -44,6 +64,8 @@ sha256sum -c samples/SHA256SUMS
 python versions/v0_parent.py samples/D00158_MB_4m_MLLW_1of11.bag samples/D00158_MB_VR_MLLW_7of11.bag
 python scripts/make_variant.py samples/D00158_MB_VR_MLLW_7of11.bag local-test.bag
 python scripts/verify.py
+python scripts/verify_threshold.py
+python scripts/verify_stream.py
 ```
 
 独立 GDAL 检查固定与 VR 父层、39 个细层的名称、形状、中心及步长；用 `gdallocationinfo` 抽查父、细位置的真实双波段值。重建派生件后对所有细层字段逐项比较，唯一变化位于 packed index 6690。跨分块结果、演示文件、边界、零值、负值、四邻接区域均由脚本断言。[先验实验](evidence/design.md) · [V0 原始输出](evidence/v0-parent.jsonl) · [V1 真实核验](evidence/v1-verification.json) · [迭代记录](evidence/iterations.md)
@@ -54,7 +76,7 @@ python scripts/verify.py
 2. GDAL BAG 驱动提供 LOW_RES_GRID、LIST_SUPERGRIDS 和 RESAMPLED_GRID 三种用途不同的读取模式，supergrid 标识的 y 从南侧算起。本项目用 GDAL 的子数据集清单、仿射变换和像元取值作为独立参照，补充配对、阈值和原生连通片导出。GDAL 支持的插值显示与多种旧格式元数据更广。[驱动文档](https://gdal.org/en/stable/drivers/raster/bag.html)
 3. Open Navigation Surface 规范记录了西南起点、中心定位、米制高程、未知不确定度的零值以及 VR 打包顺序。细层只要求节点中心归属父单元，边缘支撑面积须裁切。本项目面向 BAG 1.x 常见的 HDF5、ISO 19115、GML 坐标对和 WKT；要求两个主数据层都有显式 HDF5 填充值。BAG 2 的替代元数据体系、签名验证、跟踪表验证和测绘合规认证超出此工具范围。[基本网格](https://bag.readthedocs.io/en/master/fsd/FSD-BAGStructure.html) · [变分辨率扩展](https://bag.readthedocs.io/en/master/fsd/FSD-Extension-VRGrid.html)
 
-大量过阈值时，每层异常明细和区域索引目前驻留内存，内存与该层异常数成正比。面积结论随选层和上述节点支撑口径变化。源码与文档采用 [MIT](LICENSE)，NOAA 输入与测试派生另见样本许可。运行栈为 Python、HDF5/h5py、NumPy、PROJ/pyproj；交叉核验使用 GDAL CLI。
+V3 逐行合并异常区段，SQLite 临时文件保存在本次输出目录所在磁盘，完成时自动清理。全量逐点导出仍需要与异常节点数成正比的成品磁盘空间。面积结论随选层和上述节点支撑口径变化。源码与文档采用 [MIT](LICENSE)，NOAA 输入与测试派生另见样本许可。运行栈为 Python、HDF5/h5py、NumPy、PROJ/pyproj；交叉核验使用 GDAL CLI。
 
 ### 实数阈值核查
 

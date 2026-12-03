@@ -2,13 +2,14 @@
 """Audit paired native BAG elevations and uncertainties, preserving source positions."""
 import argparse
 import csv
-from contextlib import nullcontext
+from contextlib import ExitStack
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
 from pathlib import Path
 import shutil
+from sqlite3 import Error as SQLiteError
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -19,6 +20,7 @@ from pyproj import Transformer
 from pyproj.exceptions import ProjError
 
 from native_bag import metadata, layers, fill_values
+from region_stream import KINDS, RegionStore
 
 
 def dump(path, value):
@@ -55,24 +57,27 @@ def printable(value):
     return value if math.isfinite(value) else str(value)
 
 
-def components(points):
-    pending = set(points)
-    for point in sorted(points):
-        if point not in pending:
-            continue
-        pending.remove(point)
-        group, stack = [], [point]
-        while stack:
-            r,c = stack.pop()
-            group.append((r,c))
-            for near in ((r-1,c),(r+1,c),(r,c-1),(r,c+1)):
-                if near in pending:
-                    pending.remove(near)
-                    stack.append(near)
-        yield sorted(group)
+class AreaSum:
+    """Keep non-overlapping rounding residuals instead of retaining every row total."""
+
+    def __init__(self):
+        self.parts = []
+
+    def add(self, value):
+        stop = 0
+        for part in self.parts:
+            if abs(value) < abs(part):
+                value, part = part, value
+            total = value + part
+            residual = part - (total - value)
+            if residual:
+                self.parts[stop] = residual
+                stop += 1
+            value = total
+        self.parts[stop:] = [value]
 
 
-def scan(group, grid, opts, refined):
+def scan(group, grid, opts, refined, store):
     ef,uf = fill_values(group,grid)
     result = dict(layer=grid.name, rows=grid.rows, cols=grid.cols, sw_center_x=grid.x,
                   sw_center_y=grid.y, dx=grid.dx, dy=grid.dy,
@@ -80,14 +85,13 @@ def scan(group, grid, opts, refined):
     fields = ("selected","both_absent","valid_elevation","paired","missing_uncertainty",
               "orphan_uncertainty","negative_uncertainty","over_threshold","zero_uncertainty")
     counts = dict.fromkeys(fields,0)
-    issues = {k:{} for k in ("missing_uncertainty","orphan_uncertainty","negative_uncertainty","over_threshold")}
     extremes = {}
     x = grid.x + np.arange(grid.cols)*grid.dx
     if grid.clip:
         widths = np.minimum(x+grid.dx/2,grid.clip[2]) - np.maximum(x-grid.dx/2,grid.clip[0])
     else:
         widths = np.full(grid.cols,grid.dx)
-    sums = {"effective_depth_area":[],"effective_paired_area":[]}
+    sums = {"effective_depth_area":AreaSum(),"effective_paired_area":AreaSum()}
     for r0 in range(0, grid.rows, opts.block):
         r1 = min(grid.rows,r0+opts.block)
         z,u = grid.read(group,r0,r1)
@@ -111,9 +115,9 @@ def scan(group, grid, opts, refined):
                      else np.zeros_like(pair))
         for key,mask in masks.items():
             counts[key] += int(mask.sum())
-            if key in issues:
-                for rr,cc in zip(*np.nonzero(mask)):
-                    issues[key][(int(rr)+r0,int(cc))] = (printable(float(z[rr,cc])),printable(float(u[rr,cc])))
+        for kind,key in enumerate(KINDS):
+            for offset,row in enumerate(masks[key]):
+                store.feed(kind,r0+offset,row)
         for name,vals,mask in (("elevation",z,depth),("uncertainty",u,pair)):
             if mask.any():
                 low,high = extremes.get(name,(math.inf,-math.inf))
@@ -127,33 +131,51 @@ def scan(group, grid, opts, refined):
                 row_widths = widths.copy()
                 row_widths[refined[rr+r0]] = 0
             for key,mask in (("effective_depth_area",depth),("effective_paired_area",pair)):
-                sums[key].append(float(row_widths[mask[rr]].sum())*height)
+                sums[key].add(float(row_widths[mask[rr]].sum())*height)
     result.update(counts)
     for key in ("elevation","uncertainty"):
         result[key+"_min"], result[key+"_max"] = extremes.get(key,("",""))
-    result.update({k:math.fsum(v) for k,v in sums.items()})
-    return result,issues
+    result.update({k:math.fsum(v.parts) for k,v in sums.items()})
+    return result
 
 
-def write_issues(grid, issues, writers, source, transform, geo_out, separator):
-    nodes,regions = writers
-    for kind,points in issues.items():
-        for idx,members in enumerate(components(points),1):
-            rid = f"{grid.name}.{kind}.{idx}"
-            boxes = [grid.support(r,c) for r,c in members]
-            west,south = min(b[0] for b in boxes),min(b[1] for b in boxes)
-            east,north = max(b[2] for b in boxes),max(b[3] for b in boxes)
-            regions.writerow([source,grid.name,kind,rid,len(members),west,south,east,north])
-            for (r,c) in members:
-                x,y = grid.center(r,c)
-                z,u = points[(r,c)]
-                nodes.writerow([source,grid.name,kind,rid,r,c,x,y,z,u])
-                if transform:
+def write_issues(grid, store, group, outputs, opts, transform, separator):
+    nodes, regions, runs, geo = outputs
+    indices = [0]*len(KINDS)
+    source = opts.bag.name
+    cached_start = -1
+    values = None
+    for kind_index, seed, count, bottom, left, top, right in store.summarize():
+        kind = KINDS[kind_index]
+        indices[kind_index] += 1
+        rid = f"{grid.name}.{kind}.{indices[kind_index]}"
+        west,south,_,_ = grid.support(bottom,left)
+        _,_,east,north = grid.support(top,right)
+        region = [source,grid.name,kind,rid,count,west,south,east,north]
+        if opts.detail != "full":
+            region.extend([*divmod(seed,grid.cols),bottom,left,top,right])
+        regions.writerow(region)
+        if opts.detail == "regions":
+            continue
+        for row,lo,hi in store.members(kind_index,seed):
+            if runs:
+                runs.writerow([source,grid.name,kind,rid,row,lo,hi])
+                continue
+            start = (row//opts.block)*opts.block
+            if cached_start != start:
+                values = grid.read(group,start,min(start+opts.block,grid.rows))
+                cached_start = start
+            z, u = values[0][row-start], values[1][row-start]
+            for col in range(lo,hi):
+                x,y = grid.center(row,col)
+                elev,uncert = printable(float(z[col])),printable(float(u[col]))
+                nodes.writerow([source,grid.name,kind,rid,row,col,x,y,elev,uncert])
+                if geo:
                     lon,lat = transform.transform(x,y,errcheck=True)
                     feature = dict(type="Feature",geometry=dict(type="Point",coordinates=[lon,lat]),
                                    properties=dict(source=source,layer=grid.name,kind=kind,
-                                                   region=rid,row=r,col=c,elevation=z,uncertainty=u))
-                    geo_out.write(separator + json.dumps(feature,allow_nan=False))
+                                                   region=rid,row=row,col=col,elevation=elev,uncertainty=uncert))
+                    geo.write(separator + json.dumps(feature,allow_nan=False))
                     separator = ",\n"
     return separator
 
@@ -174,20 +196,30 @@ def audit(opts, folder):
         transform = Transformer.from_crs(crs,"OGC:CRS84",always_xy=True) if crs else None
         (folder/"metadata.xml").write_bytes(raw)
         summaries = []
-        with (folder/"nodes.csv").open("w",newline="") as nodes, (folder/"regions.csv").open("w",newline="") as regs:
-            nw,rw = csv.writer(nodes), csv.writer(regs)
-            nw.writerow("source layer kind region row col x y elevation uncertainty".split())
-            rw.writerow("source layer kind region nodes west south east north".split())
-            with ((folder/"nodes.geojson").open("w") if transform else nullcontext()) as geo:
-                separator = ""
-                if geo:
-                    geo.write('{"type":"FeatureCollection","features":[\n')
-                for grid in selection:
-                    stats, issues = scan(group,grid,opts,refined)
-                    summaries.append(stats)
-                    separator = write_issues(grid,issues,(nw,rw),opts.bag.name,transform,geo,separator)
-                if geo:
-                    geo.write("]}\n")
+        with ExitStack() as files:
+            def writer(name, header):
+                handle = files.enter_context((folder/name).open("w",newline="",encoding="utf-8"))
+                result = csv.writer(handle)
+                result.writerow(header.split())
+                return result
+
+            region_fields = "source layer kind region nodes west south east north"
+            if opts.detail != "full":
+                region_fields += " seed_row seed_col row_min col_min row_max col_max"
+            regs = writer("regions.csv",region_fields)
+            nodes = writer("nodes.csv","source layer kind region row col x y elevation uncertainty") if opts.detail=="full" else None
+            runs = writer("runs.csv","source layer kind region row col_start col_stop") if opts.detail=="runs" else None
+            geo = None
+            if transform and opts.detail == "full":
+                geo = files.enter_context((folder/"nodes.geojson").open("w",encoding="utf-8"))
+                geo.write('{"type":"FeatureCollection","features":[\n')
+            separator = ""
+            for grid in selection:
+                with RegionStore(folder,grid.cols,opts.detail) as store:
+                    summaries.append(scan(group,grid,opts,refined,store))
+                    separator = write_issues(grid,store,group,(nodes,regs,runs,geo),opts,transform,separator)
+            if geo:
+                geo.write("]}\n")
         table(folder/"layers.csv",list(summaries[0]),summaries)
         coverage = {k:math.fsum(s[k] for s in summaries) for k in ("effective_depth_area","effective_paired_area")}
         coverage["pair_fraction_of_depth_area"] = coverage["effective_paired_area"]/coverage["effective_depth_area"] if coverage["effective_depth_area"] else None
@@ -196,6 +228,8 @@ def audit(opts, folder):
         report = dict(source=opts.bag.name, sha256=digest(opts.bag),metadata=meta,options=dict(
                       layer=opts.layer,bbox=opts.bbox,threshold=opts.threshold),fine_grids_available=len(children),
                       index="0-based native HDF5; row increases north, column east",coverage=coverage)
+        if opts.detail != "full":
+            report["options"]["detail"] = opts.detail
         if opts.threshold_text is not None and Decimal.from_float(opts.threshold) != Decimal(opts.threshold_text):
             report["options"]["threshold_decimal"] = opts.threshold_text
         dump(folder/"report.json",report)
@@ -208,6 +242,8 @@ def main():
     parser.add_argument("--out",required=True,type=Path,help="new output directory")
     parser.add_argument("--layer",default="all",help="all | parent | fine | fine-ROW-COL")
     parser.add_argument("--block",type=int,default=64,help="native rows per read")
+    parser.add_argument("--detail",choices=("full","regions","runs"),default="full",
+                        help="full point CSV/GeoJSON; regions for compact counts and bounds; runs for exact row spans")
     parser.add_argument("--bbox",type=float,nargs=4,metavar=("W","S","E","N"),help="native CRS, half-open node-center bounds")
     parser.add_argument("--threshold",dest="threshold_text",help="flag paired uncertainty strictly above this value in metres")
     opts=parser.parse_args()
@@ -234,7 +270,7 @@ def main():
         finally:
             if folder.exists():
                 shutil.rmtree(folder)
-    except (OSError,KeyError,ValueError,ET.ParseError,ProjError) as exc:
+    except (OSError,KeyError,ValueError,ET.ParseError,ProjError,SQLiteError) as exc:
         parser.exit(2,f"shoal: {exc}\n")
     print(json.dumps(dict(source=report["source"],coverage=report["coverage"],output=str(opts.out)),ensure_ascii=False))
 
