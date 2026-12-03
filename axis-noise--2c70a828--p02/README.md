@@ -34,6 +34,12 @@ python3 axis_noise.py fit trial.csv --ratio 42.25
 - `summary.csv` 的 `bias` 是平均有符号误差，`mae` 是平均绝对误差，`median_ae` 是绝对误差中位数，`rmse` 是均方根误差。`paired_mae_delta` 是逐次绝对误差减同次 OLS 绝对误差后的均值，负数表示改善。`win_fraction` 和 `tie_fraction` 是严格胜出和平手的比例。`population_slope` 来自理论矩。
 - `counterexample.csv` 给出预定低噪声条件中首个真比拟合比 OLS 离真值更远的样本；找到时同时导出 latent、x 和 y。报告记录重放参数。[已保存反例](evidence/registered/counterexample.csv)
 
+## 哪一笔观测改变了结论
+
+对登记批次执行 `python3 axis_noise.py risk evidence/registered > risk.csv`。每行给出一层的全部重复数、两种 MAE、配对差中位数、胜场、最大损失的重复号及排除它后的平均差。输出直接读取该批次的原始值，可用 replay 回到每对仪器读数。
+
+独立评审找到的种子 8 在 n=24、β=+1.5 层中，真比模型赢了 219/240 次，平均绝对误差却多出 0.94150。第 82 次估出的斜率为 −334.73。另一个 3,000 次重复的挑战中，将 n 降至 3，或将真实斜率减至 0.1，都能逆转原观察的 MAE 优势。详细试验给出可重放的极端样本、逐层胜率、全量 MAE 和最高影响样本的敏感性，种子选择方式在文中注明。[V3 尾部分析及可执行命令](evidence/v3/FINDINGS.md)
+
 ## 模型、风险与验收
 
 X=T+sx U，Y=2+βT+sy V，T、U、V 是相互独立的标准正态变量。仪器误差比 λ=sy²/sx²。OLS 的总体极限为 β/(1+sx²)。Deming 在白化坐标 (X,Y/√λ) 上最小化垂线距离平方和。设 A=Var(X)、C=Cov(X,Y)、B=Var(Y)，其斜率满足 Cb²+(λA−B)b−λC=0。实现按 λ 和差值符号选择等价根式，保留负斜率以及近零协方差的信息。

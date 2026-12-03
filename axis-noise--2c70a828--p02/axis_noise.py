@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 from model import deming, ols, scatter
+from risk import risk_rows
 from study import draw, export_sample, load_design, observations, study, trial_seed
 
 
@@ -32,6 +33,13 @@ def study_command(args):
             out.rmdir()
             raise
     print(out/"report.md")
+
+
+def risk_command(args):
+    rows = risk_rows(args.run)
+    writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]))
+    writer.writeheader()
+    writer.writerows(rows)
 
 
 def replay_command(args):
@@ -76,6 +84,9 @@ def main():
     run.add_argument("--design",type=Path,default=Path(__file__).with_name("design.json"))
     run.add_argument("--out",type=Path,required=True,help="new output directory")
     run.set_defaults(action=study_command)
+    risk = commands.add_parser("risk",help="export stratum-level paired loss and worst trial to CSV")
+    risk.add_argument("run",type=Path,help="completed study directory")
+    risk.set_defaults(action=risk_command)
     rep = commands.add_parser("replay",help="print one trial's latent,x,y CSV")
     for name in ("seed","n","trial","beta","sx","sy"):
         rep.add_argument("--"+name,required=True,type=int if name in ("seed","n","trial") else float)
@@ -87,7 +98,7 @@ def main():
     args = parser.parse_args()
     try:
         args.action(args)
-    except (ValueError, OSError, OverflowError, csv.Error, ZeroDivisionError) as error:
+    except (ValueError, OSError, EOFError, OverflowError, csv.Error, ZeroDivisionError) as error:
         parser.exit(2,f"axis-noise: {error}\n")
 
 
