@@ -10,6 +10,7 @@ import re
 import sys
 import tempfile
 
+from handoff import seal
 from spans import union
 from timecode import RATES, format_tc, parse
 
@@ -115,10 +116,26 @@ def overlap(a, b, low, high):
     return max(0, min(b, high) - max(a, low))
 
 
+def record_conflicts(edits):
+    """Find one overlapping witness for each event, including nested intervals."""
+    witness = {}
+    furthest = None
+    for edit in sorted(edits, key=lambda e: (e.record, e.line)):
+        # If a preceding cut overlaps here, the cut with the furthest end does.
+        # All remaining overlapping predecessors already intersect that cut.
+        if furthest is not None and edit.record < furthest.record_end:
+            witness.setdefault(furthest.line, edit)
+            witness[edit.line] = furthest
+        if furthest is None or edit.record_end > furthest.record_end:
+            furthest = edit
+    return witness
+
+
 def calculate(edits, reels, before, after, rate, issues):
     requests = defaultdict(list)
     mappings = []
     associations = []
+    conflicts = record_conflicts(edits)
     for edit in edits:
         a, b = edit.start, edit.end
         row = dict(line=edit.line, event=edit.number, reel=edit.reel,
@@ -127,6 +144,15 @@ def calculate(edits, reels, before, after, rate, issues):
         mappings.append(row)
         def report(level, code, detail):
             issues.append(notice(level, code, edit.line, edit.number, edit.reel, detail))
+
+        other = conflicts.get(edit.line)
+        row["track_status"] = "clear" if other is None else "conflict"
+        if other is not None:
+            begin = max(edit.record, other.record)
+            end = min(edit.record_end, other.record_end)
+            report("error", "RECORD_OVERLAP",
+                   f"record overlaps event {other.number} line {other.line} on "
+                   f"[{format_tc(begin, rate)}, {format_tc(end, rate)}), {end-begin} frames")
 
         if edit.reel not in reels:
             row["status"] = "unknown_reel"
@@ -171,7 +197,8 @@ def calculate(edits, reels, before, after, rate, issues):
     requested = sum(end - start for group in requests.values() for start, end in group)
     copied = sum(row["frames"] for row in pulls)
     return pulls, mappings, dict(requested_available_frames=requested, pull_frames=copied,
-                                 saved_frames=requested-copied, pulls=len(pulls), mapped_rows=len(mappings))
+                                 saved_frames=requested-copied, pulls=len(pulls), mapped_rows=len(mappings),
+                                 conflicting_events=len(conflicts))
 
 
 def write_csv(path, columns, rows):
@@ -206,11 +233,12 @@ def main():
             bundle = Path(temp) / "report"
             bundle.mkdir()
             write_csv(bundle / "pulls.csv", "pull_id reel in_tc out_tc in_frame out_frame frames", pulls)
-            write_csv(bundle / "recut.csv", "line event reel status src_in_tc src_out_tc rec_in_tc rec_out_tc "
+            write_csv(bundle / "recut.csv", "line event reel status track_status src_in_tc src_out_tc rec_in_tc rec_out_tc "
                       "pull_id offset_in offset_out covered_rec_in_tc covered_rec_out_tc covered_frames "
                       "pre_missing post_missing content_head_missing content_tail_missing", mappings)
             write_csv(bundle / "diagnostics.csv", "level code line event reel detail", issues)
             (bundle / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+            seal(bundle)
             bundle.rename(destination)
         print(f"{stats['status']}: {len(pulls)} pulls / {stats['pull_frames']} frames; "
               f"saved {stats['saved_frames']}; warnings={stats['warnings']} errors={errors}")

@@ -8,6 +8,7 @@
 
 ```sh
 python3 -B pull.py samples/cut.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-pulls
+python3 -B handoff.py demo-pulls
 cat demo-pulls/pulls.csv
 cat demo-pulls/recut.csv
 ```
@@ -22,7 +23,7 @@ cat demo-pulls/recut.csv
 
 ## 交接与排错
 
-1. 先读 `summary.json` 的 `status`。退出码 0 表示 `ready`，所有可识别剪辑都有完整正片；1 表示 `incomplete`，仅用于复核；2 表示参数、库存、帧率声明或文件读写有错误，本次没有生成报告。已有的输出目录会触发退出码 2。
+1. 先读 `summary.json` 的 `status`。退出码 0 表示 `ready`，所有剪辑都有完整正片，记录轨上无重叠；1 表示 `incomplete`，仅用于复核；2 表示参数、库存、帧率声明或文件读写有错误，本次没有生成报告。已有的输出目录会触发退出码 2。
 2. 按 `pulls.csv` 的卷号和起止时码提取。`out_tc`、`out_frame` 都是第一帧未用位置。采用含末帧的采集器须将结束点减一个**实际帧**。`requested_available_frames` 只累加每条请求在库存中可取得的帧数。`saved_frames` 为这个数减实际提取总量。
 3. 在 `recut.csv` 按 `pull_id` 匹配素材，读取从零计数的 `offset_in` 与 `offset_out`。完整正片满足「卷内抽条起点 + 相对切点 = 原始源切点」。部分覆盖时，相对坐标仅指可用正片；`covered_rec_in_tc` 和 `covered_rec_out_tc` 给出它在原记录时间线的位置。`missing` 且有 pull_id 代表仅拿到余量；完全无交集时 pull_id 留空。未知卷的覆盖数字留空。
 4. 查看 `diagnostics.csv` 的 EDL 物理行号。`HANDLE_SHORT` 与 `CONTENT_SHORT` 分开计数。缺卷、越界正片、非直切或变速使报告变为 `incomplete`。含错误的已解析正片可产生局部抽条，无法解析、带 M2 或静帧标记的事件只有诊断。原文件可能有重复事件号，回查以行号为准。
@@ -33,6 +34,19 @@ cat demo-pulls/recut.csv
 python3 -B pull.py samples/problems.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-problems
 cat demo-problems/diagnostics.csv
 ```
+
+## 收件方怎样确认这份报告能用
+
+把输出目录中的五个文件一起交接。收件方运行 `python3 -B handoff.py 收到的目录`。它逐个读取三张 CSV 和汇总 JSON，核对导出时写入 `handoff.json` 的 SHA-256，并返回编单状态。退出 0 可按单提取，1 表示文件完整但原单有未决问题，2 表示文件缺失、混包或已改动。V1、V2 生成的报告需用当前版本重新导出，才有交接清单。摘要适用于传输完整性；发送人身份与媒体本体需要另行确认。
+
+若两条直切占用相同记录帧，`recut.csv` 中两条记录的 `track_status` 都是 `conflict`，即使它们的源片均为 `full`。在 [冲突样例](samples/conflict/diagnostics.csv) 中，第 3、4 行都占用 01:00:00:08 至 01:00:00:10 的两个帧。第 5 行刚好接在第 4 行结束处，可以保留。每条冲突事件给出一个实际相交的对方行号与重叠时码，`conflicting_events` 按事件计数。助理可以核对现有的源卷清单，待记录轨修正后再导出交片。
+
+```sh
+python3 -B pull.py samples/track-conflict.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-conflict
+python3 -B handoff.py demo-conflict
+```
+
+两条命令均返回 1。空隙、首尾正好相接和在不同记录位置复用同一源素材均可通过。时序检查限于成功解析的直切事件；其他指令或已识别的效果各自产生诊断。
 
 ## 数据约定
 
@@ -47,10 +61,11 @@ cat demo-problems/diagnostics.csv
 ```sh
 python3 -B evidence/v0.py
 python3 -B verify.py
-sha256sum -c evidence/v2.sha256
+python3 -B evidence/replay_handoff.py
+sha256sum -c evidence/v3.sha256
 ```
 
-七个测试包含静帧和 M2 共现顺序、四种帧率的全天分钟边界、500 组固定种子的逐帧并集与回剪对照、DF 命令行反例、文件重开和退出码。样例 EDL 与库存为本项目原创。外部工具只作公开工作流与格式参照，本仓没有打包它们的代码、指南或媒体，亦无需安装它们。真实剪辑机和磁带设备尚未联调。
+九项测试包含 400 组与逐对比较基线对照的记录轨冲突、混包或缺页、静帧和 M2 共现顺序、四种帧率的全天分钟边界、500 组固定种子的逐帧并集与回剪对照、DF 命令行反例、文件重开和退出码。交接重演用两卷独立生成的灰度画面，实际提取三个素材片段并复制到另一目录；接收端读取抽条和回剪表，按记录位置重建五条剪辑的 42 帧，并逐字节比对原始画面。样例 EDL 与库存为本项目原创。外部工具只作公开工作流与格式参照，本仓没有打包它们的代码、指南或媒体，亦无需安装它们。真实剪辑机和磁带设备尚未联调。
 
 - Premiere Project Manager 支持针对使用过的片段复制或转码并添加前后余帧。这是本案从 EDL 和外部库存重建余量要求的需求依据。[Adobe 帮助](https://helpx.adobe.com/premiere/desktop/organize-media/transfer-files/copy-transcode-or-archive-project.html)
 - OpenTimelineIO 的 CMX3600 适配器提供格式映射和测试参照。本项目只读取单轨等速直切并导出源卷帧并集。[适配器仓库](https://github.com/OpenTimelineIO/otio-cmx3600-adapter)

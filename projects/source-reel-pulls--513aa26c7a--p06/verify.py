@@ -113,6 +113,53 @@ class Reels(unittest.TestCase):
             self.assertEqual(command(edl, inv, folder/"bad").returncode, 2)
             self.assertFalse((folder/"bad").exists())
 
+    def test_record_conflicts(self):
+        from pull import record_conflicts
+        rng = Random(20261203)
+        for _ in range(400):
+            edits = []
+            for line in range(1, rng.randrange(2, 25)):
+                a, b = sorted(rng.sample(range(40), 2))
+                edits.append(Edit(line, "001", "R", 0, b-a, a, b))
+            expected = {a.line for a in edits for b in edits if a.line != b.line and
+                        max(a.record, b.record) < min(a.record_end, b.record_end)}
+            conflicts = record_conflicts(edits)
+            self.assertEqual(set(conflicts), expected)
+            for edit in edits:
+                if edit.line in conflicts:
+                    other = conflicts[edit.line]
+                    self.assertNotEqual(edit.line, other.line)
+                    self.assertGreater(min(edit.record_end, other.record_end),
+                                       max(edit.record, other.record))
+
+    def test_receiver_integrity(self):
+        import shutil
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            def receive(path):
+                return subprocess.run([sys.executable, "-B", str(ROOT/"handoff.py"), str(path)],
+                                      capture_output=True, text=True)
+            out = root/"sent"
+            self.assertEqual(command(ROOT/"samples/track-conflict.edl", ROOT/"samples/reels.csv", out).returncode, 1)
+            maps = rows(out, "recut.csv")
+            self.assertEqual([r["track_status"] for r in maps], ["conflict", "conflict", "clear"])
+            self.assertEqual([r["status"] for r in maps], ["full", "full", "full"])
+            issues = rows(out, "diagnostics.csv")
+            self.assertEqual([(r["event"], r["line"]) for r in issues], [("001", "3"), ("002", "4")])
+            self.assertTrue(all("01:00:00:08" in r["detail"] and "2 frames" in r["detail"] for r in issues))
+            copy = root/"received"
+            shutil.copytree(out, copy)
+            self.assertEqual(receive(copy).returncode, 1)
+            valid = root/"good"
+            self.assertEqual(command(ROOT/"samples/cut.edl", ROOT/"samples/reels.csv", valid).returncode, 0)
+            self.assertEqual(receive(valid).returncode, 0)
+            shutil.copy(valid/"recut.csv", copy/"recut.csv")
+            changed = receive(copy)
+            self.assertEqual(changed.returncode, 2)
+            self.assertIn("recut.csv", changed.stderr)
+            (valid/"pulls.csv").unlink()
+            self.assertEqual(receive(valid).returncode, 2)
+
     def test_drop_frame_cli(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
