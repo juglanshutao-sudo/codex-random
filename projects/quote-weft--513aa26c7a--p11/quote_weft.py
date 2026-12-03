@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import os
+import re
 from pathlib import Path
 from shutil import rmtree
 from string import ascii_uppercase
@@ -54,6 +55,13 @@ def write_edition(edition, dest):
             rmtree(stage)
 
 
+def selection_token(value):
+    match = re.fullmatch(r"([1-9]|1[0-2])\.([0-9a-f]{64})", value)
+    if not match:
+        raise argparse.ArgumentTypeError("use a selection token from solve --show")
+    return int(match[1]), value
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action", required=True)
@@ -63,6 +71,11 @@ def main(argv=None):
         p.add_argument("draft")
         if name == "make":
             p.add_argument("directory")
+            p.add_argument("--choose", type=selection_token, metavar="TOKEN",
+                           help="print a specific candidate returned by solve --show")
+        else:
+            p.add_argument("--show", type=int, choices=range(1, 13), metavar="1..12",
+                           help="list this many candidates and their changes from the first")
         p.add_argument("--lock", action="append", default=[], metavar="SLOT=WORD")
         p.add_argument("--unlock", action="append", default=[], metavar="SLOT")
         p.add_argument("--budget", type=int, default=20000)
@@ -83,8 +96,17 @@ def main(argv=None):
             if not sep:
                 raise DraftError("expected --lock SLOT=WORD")
             draft["locks"][slot] = word
-        report = search(draft, args.budget)
+        selection = getattr(args, "choose", None)
+        limit = selection[0] if selection else (getattr(args, "show", None) or 0)
+        report = search(draft, args.budget, show=limit)
         if args.action == "make" and report["status"] == "solved":
+            if selection:
+                rank, token = selection
+                candidates = report.pop("candidates")
+                if len(candidates) < rank or candidates[rank-1]["selection"] != token:
+                    raise DraftError("candidate no longer matches this draft; run solve --show again")
+                report["answers"] = candidates[rank-1]["answers"]
+                report["selected_rank"] = rank
             edition = bind(draft, report["answers"])
             write_edition(edition, args.directory)
             report["revision"] = edition["revision"]

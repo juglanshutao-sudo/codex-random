@@ -59,10 +59,12 @@ def counts(word):
     return tuple(word.count(c) for c in ascii_uppercase)
 
 
-def search(draft, budget=20000):
+def search(draft, budget=20000, show=0):
     parse_draft(draft)
     if type(budget) is not int or not 1 <= budget <= 250000:
         raise DraftError("budget must be between 1 and 250000 states")
+    if type(show) is not int or not 0 <= show <= 12:
+        raise DraftError("show must be between 0 and 12")
     signature, bank, locks = (draft[key] for key in ("signature", "bank", "locks"))
     words = sorted(bank)
     target = Counter(letters(draft["quote"]))
@@ -71,6 +73,8 @@ def search(draft, budget=20000):
     report = {"status": "unsatisfiable", "count": 0, "count_exact": True, "states": 0,
               "remaining_after_locks": dict(sorted(remaining.items())), "locks": locks,
               "answers": None, "reason": ""}
+    if show:
+        report["candidates"] = []
     if fixed - target:
         report["reason"] = f"locked answers overdraw {dict(sorted((fixed - target).items()))}"
         return report
@@ -92,37 +96,63 @@ def search(draft, budget=20000):
     weights = [counts(w) for w in words]
     capped = False
 
+    def branches(depth, inventory, used):
+        for j in unlocked[depth][1]:
+            if used & (1 << j):
+                continue
+            rest = tuple(a - b for a, b in zip(inventory, weights[j]))
+            if min(rest) >= 0:
+                yield j, rest, used | (1 << j)
+
+    # Cache counts, not full word lists. When a budget ends mid-branch these
+    # counts describe the visited prefix and provide lower bounds for the rest.
     @lru_cache(maxsize=None)
     def visit(depth, inventory, used):
         nonlocal capped
         if report["states"] >= budget:
             capped = True
-            return 0, None
+            return 0
         report["states"] += 1
         if depth == len(unlocked):
-            return (0, None) if any(inventory) else (1, ())
-        total, first = 0, None
-        for j in unlocked[depth][1]:
-            if used & (1 << j):
-                continue
-            rest = tuple(a - b for a, b in zip(inventory, weights[j]))
-            if min(rest) < 0:
-                continue
-            count, tail = visit(depth + 1, rest, used | (1 << j))
-            total += count
-            if first is None and tail is not None:
-                first = (j,) + tail
+            return int(not any(inventory))
+        total = 0
+        for _, rest, next_used in branches(depth, inventory, used):
+            total += visit(depth + 1, rest, next_used)
             if capped:
                 break
-        return total, first
+        return total
 
-    total, path = visit(0, tuple(remaining[c] for c in ascii_uppercase), 0)
+    initial_stock = tuple(remaining[c] for c in ascii_uppercase)
+    total = visit(0, initial_stock, 0)
     report.update(count=total, count_exact=not capped)
-    if path is not None:
+
+    def at_rank(rank):
+        # Each child covers a contiguous interval of completion numbers.
+        # Descending using its cached size only materializes the requested path.
+        inventory, used = initial_stock, 0
         answers = [locks.get(slot) for slot in ascii_uppercase[:len(signature)]]
-        for (slot, _), j in zip(unlocked, path):
-            answers[slot] = words[j]
-        report["answers"] = answers
+        for depth, (slot, _) in enumerate(unlocked):
+            for j, rest, next_used in branches(depth, inventory, used):
+                count = visit(depth + 1, rest, next_used)
+                if rank > count:
+                    rank -= count
+                    continue
+                answers[slot] = words[j]
+                inventory, used = rest, next_used
+                break
+        return answers
+
+    if total:
+        first = at_rank(1)
+        report["answers"] = first
+        for rank in range(1, min(show, total) + 1):
+            answers = first if rank == 1 else at_rank(rank)
+            differences = {ascii_uppercase[i]: {"from": old, "to": new, "clue": bank[new]}
+                           for i, (old, new) in enumerate(zip(first, answers)) if old != new}
+            revision = edition_revision(draft, answers)
+            report["candidates"].append({"rank": rank, "answers": answers,
+                                         "changes_from_first": differences,
+                                         "selection": f"{rank}.{revision}"})
     if capped:
         report.update(status="budget", reason="state budget reached; count is a lower bound")
     elif total:
@@ -130,6 +160,10 @@ def search(draft, budget=20000):
     else:
         report["reason"] = "all candidate branches exhausted without an exact inventory match"
     return report
+
+
+def edition_revision(draft, answers):
+    return digest({"draft": draft, "answers": answers})
 
 
 def bind(draft, answers):
@@ -143,7 +177,7 @@ def bind(draft, answers):
     quote = letters(draft["quote"])
     if Counter("".join(answers)) != Counter(quote):
         raise DraftError("answers do not exactly consume quotation")
-    revision = digest({"draft": draft, "answers": answers})
+    revision = edition_revision(draft, answers)
     # A repeated letter has a queue of distinct occurrence numbers. The revision
     # breaks left-to-right runs and prevents inheriting an old allocation after edits.
     positions = {}
