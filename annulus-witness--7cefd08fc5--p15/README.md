@@ -57,3 +57,5 @@ CSV 编码为 UTF-8，恰含 id、x、y 三列。不同 ID 可以拥有相同坐
 ## 阶段记录
 
 [预设失败条件](stages/assumptions.md) · [V0 与 V1 记录](stages/progress.md) · [V2 提前终止修复](stages/v2.md) · [V3 域覆盖证书](stages/v3.md) · [实测重建算例输出](evidence/v1-hemisphere.json) · [测点审计](evidence/v1-radii.csv) · [随机网格原始结果](evidence/random-grid.csv)
+
+[独立评审和终验记录](REVIEW.md)

@@ -63,3 +63,5 @@ python3 -B verify.py
 模型来自 USDA Wood Handbook 表 13–5 和式 13–3；数据录入仅摘取七个树种的数值事实，源码、例单和文字均为本项目新写。David Searson 的工具确立木作测量流程，Tradefox 的槽内算法提供等湿状态的对照，Infinity Tools 说明了居中硬件与浮动的关系。逐项读到的内容、网址、日期及差距见[参照笔记](docs/sources.md)。
 
 [立项与失败条件](docs/design.md) · [阶段记录](docs/stages.md) · [V3 验证输出](evidence/v3/checks.txt)
+
+[独立评审和终验记录](REVIEW.md)

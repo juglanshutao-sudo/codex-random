@@ -64,3 +64,5 @@ python -B verify.py
 * [阶段记录](stages/progress.md) 与 [实施前假设和设计取舍](stages/brief.md)。
 * [桌面](evidence/v3/desktop.png) 与 [窄屏](evidence/v3/narrow.png) 是同一真实回放在第 13 步的截图。若已安装 Python Playwright 与系统 chromium，可运行 `python -B stages/capture_final.py` 重拍。
 * 示例规模适合人工逐步核对，保存全部快照的开销随命令数乘几何规模增长。模型覆盖单一设备、同容量顺序区、串行单槽命令。没有并发、掉电恢复、磨损和性能模型；所报 WA 只测本层数据搬迁。
+
+[独立评审和终验记录](REVIEW.md)

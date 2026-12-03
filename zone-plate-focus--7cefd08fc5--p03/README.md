@@ -80,3 +80,5 @@ I / I_incident = |Σ A_n|²
 |[Cao 与 Jahns，JOSA A 21, 561–571 (2004)](https://opg.optica.org/josaa/abstract.cfm?uri=josaa-21-4-561)|公开摘要基于 Rayleigh–Sommerfeld 逐环推导并线性叠加，用于分析焦斑与阶次。阅读范围为摘要与书目信息。|逐环保留复数贡献；V1 仅近轴，缺少大角度下的定量模型对照。|
 
 视觉参考为 [Codex Designer 固定提交](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)。此目录归属于本批仓库，适用仓库的许可条款。
+
+[独立评审和终验记录](REVIEW.md)

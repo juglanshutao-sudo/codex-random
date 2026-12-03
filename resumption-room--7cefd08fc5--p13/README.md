@@ -90,3 +90,5 @@ python3 -B room.py /tmp/resumption-room-case37.json --json
 * Pretnar《An Introduction to Algebraic Effects and Handlers》图 7，等式 10–12 分别规定正常返回、匹配操作、未匹配操作。未匹配操作的后续计算再次包在 handler 内，直接决定了转发案例的两个加数。这里把规则编译成可见帧，未实现论文中的一般函数和值类型。[论文](https://www.eff-lang.org/handlers-tutorial.pdf#page=12)
 * Effekt 语言导览 “Effects” 用抛出、生成器和 backtracking 对照零次、一次、多次恢复。教学样例沿用这三个问题，省略可变状态与块能力，按照动态处理器栈查找操作。[Effekt 导览](https://effekt-lang.org/tour/effects)
 * OCaml 5.3 手册的 deep handler、linear continuations 与 scheduler 小节展示了恢复点和处理器的关系以及排队的挂起计算。此处的每次恢复记录动态调用编号，保存的帧可重复使用；因此 OCaml 的一次性续延不能作为重复恢复的答案判定器。实现只服务于小程序语义观察。[OCaml 手册](https://ocaml.org/manual/5.3/effects.html)
+
+[独立评审和终验记录](REVIEW.md)

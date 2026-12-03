@@ -54,3 +54,5 @@ ffprobe -v error -show_entries stream=width,height,nb_frames,r_frame_rate,durati
 ## 制作与来源
 
 四个界面方案、技术反例与三份 NFB 参照的具体借鉴和差距见 [设计笔记](DESIGN.md)。绘图、故事、工具、视频、接触印样和样例均由本项目原创，使用系统字体，无第三方素材嵌入。源码以 MIT 许可证提供，原创影片与美术以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，署名 Dusk Pins。版本验证见 [阶段记录](STAGES.md)。
+
+[独立评审和终验记录](REVIEW.md)

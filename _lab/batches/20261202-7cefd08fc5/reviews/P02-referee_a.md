@@ -61,3 +61,11 @@ JS
 同一公开矩阵经 `node cli.js examples/published.csv 200 .8` 仍给 G/Φ 最少 2/10 人、四人系数 0.90931554/0.62005055。`node sensitivity.js examples/mixed-scale.csv 200 .8` 的六个场景仍只标奇数行为超界；其他五项 G/Φ 人数依次为 1/1、1/1、2/2、1/1、1/3。看过最终两张阈值截图后，运行 `python -B tests/browser.py /tmp/refa-v5-p02-views`，独立重开桌面和手机共四份下载，目标 0.8 对应 2、0.80000000000000001 对应 3，保存的十进制目标完整。
 
 **V5 最终判定：通过。** 新阈值边界、公开基准及混合尺度隔离均获复验。JavaScript API 调用端如需保留长十进制，请按 README 传字符串。
+
+## V6 导出回填复核 · 2026-12-03
+
+受检最终提交 a4618eae，目录 /tmp/7ce-freeze/v6/P02。独立将八个目标分别传给 `node cli.js examples/additive.csv 200 TARGET` 和 `node sensitivity.js examples/additive.csv 200 TARGET`，用 Python Fraction 比较原输入、JSON 的 targetDecimal、CSV 的 target，再将两种导出文本互换回填 CLI。八组的精确值、人数与重复导出均一致。1e-254 展开后恰好 256 字符，1e-255、1e-400 均保留 6 字符，0.1e-399 与 1e-400 数值相等；另验满 256 字符且有效指数小于 −400 的合法输入，以及 +1234000e-399。这六个小目标的绝对分都需 1 人，0.8 和 0.80000000000000001 仍分别需 2、3 人。
+
+公开样例 0.8 仍需 G/Φ 2/10 人，Φ(4)=0.62005055。混合尺度导出的六行中只有奇数行保留超界标记，其他五项维持 1/1、1/1、2/2、1/1、1/3。查看 V6 双视口截图并运行 `python -B tests/browser.py /tmp/refa-v6-p02-views`，桌面与手机 Chromium 均通过实际下载、回填极小目标及重算的断言。
+
+**V6 最终判定：通过。** 导出的精确十进制文本可在声明的长度与指数范围内重复输入，未发现研究结论回归。

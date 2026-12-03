@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "评分席位",
   "category": "F",
-  "status": "待独立复验",
-  "version": "V5",
+  "status": "已完成",
+  "version": "V6",
   "core_mechanism": "把评分者的系统偏差与排序误差分开，比较改变评审人数后两种信度的差别。",
   "mechanism_detail": "Decompose balanced crossed ANOVA mean squares into subject, rater and residual variance, then project relative generalizability and absolute dependability under different numbers of independent raters.",
   "owner": "/root/p02",
@@ -14,8 +14,9 @@
   "keywords": [
     "rater-budget"
   ],
-  "review_status": "复验中",
+  "review_status": "独立复验通过",
   "run": "README.md",
   "demo": "evidence/v3/desktop-sensitivity.png",
-  "code_commit": "86b3fc60981e878a29bf4036faafe191fef7637a"
+  "review": "REVIEW.md",
+  "code_commit": "a4618eaeea7754200f2913e68e65b2219c65b0e8"
 }

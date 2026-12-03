@@ -62,3 +62,5 @@ python3 stages/v0/probe.py
 ```sh
 python3 capture.py /tmp/reel-cuecard-capture
 ```
+
+[独立评审和终验记录](REVIEW.md)

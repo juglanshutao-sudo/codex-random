@@ -89,3 +89,5 @@ python -B verify_review.py
 python -B verify_browser.py /tmp/yardstick-browser-check
 python -B verify_ruling_browser.py /tmp/yardstick-ruling-check
 ```
+
+[独立评审和终验记录](REVIEW.md)

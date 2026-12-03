@@ -5,7 +5,7 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "梭线针样",
   "category": "D",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "core_mechanism": "编排四股线的交叉与扭转，从一张针位图追踪单线的去向。",
   "mechanism_detail": "Execute cross (exchange the middle two threads) and twist (exchange the two threads within each pair) on four live bobbins. Route outgoing pairs to the next stitch in work order and anchor turns at pin coordinates. Compile the working diagram, printable pinholes and individual thread paths.",
@@ -14,8 +14,9 @@
   "keywords": [
     "pillow-pricking"
   ],
-  "review_status": "复验中",
+  "review_status": "独立复验通过",
   "run": "README.md",
   "demo": "evidence/v3/copper-lesson.pdf",
+  "review": "REVIEW.md",
   "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
 }

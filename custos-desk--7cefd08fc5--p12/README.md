@@ -38,3 +38,5 @@ python3 tests/gregorio.py --out /tmp/custos-gregorio
 [打印样张](evidence/v3/browser/score.svg) · [可继续编辑的样张](evidence/v3/browser/score.json) · [桌面操作](evidence/v3/browser/desktop.png) · [窄屏乐谱](evidence/v3/browser/mobile.png) · [窄屏编辑](evidence/v3/browser/mobile-editor.png)
 
 [阶段实测](STAGES.md) · [需求、参照、四个界面方案与素材来源](DESIGN.md)。谱面、符号路径、代码、文字和示例均为项目原创。浏览器使用系统可用字体。未打包外部曲谱、音频或字体。
+
+[独立评审和终验记录](REVIEW.md)

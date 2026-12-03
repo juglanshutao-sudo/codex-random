@@ -45,3 +45,11 @@ python -m json.tool /tmp/ref-f-effect-trace.json
 `examples/forward.json` 的两入口分别给出 2225 和 5 个匹配事件。用本报告的分支反例得到 23 和 9 个匹配事件，内层两条 reply 仍为 (11,[2])、(12,[3])。`python -B verify.py` 的九组文件边界检查通过；README 的 `python -B compare.py --seed 20261203 --count 512` 得 376 个正常值、136 个语义错误、零差异。
 
 额外种子暴露出批量差分的使用限制。`python -B compare.py --seed 455191 --count 330` 在索引 329 遇到未捕获的 RecursionError，整批退出 1。该生成项序列化后为 953 字符，显式栈机器在 100000 步预算内执行了 29438 步，产生 10840 个事件，结果为 −71936。在独立测试进程提高 Python 参考解释器的可用递归深度后，同一程序的两种语义吻合。主求值器、重复键修正及文档默认种子均通过。任意种子的生成器仍可能选到超过参考模型默认宿主栈的程序；建议将超限案例连同 seed/index 单列，或使参考解释器无须逐层占用 Python 栈。该限制已回报负责人。
+
+## V5 终审
+
+复验提交 `bc814f99`，评审 ID 为 referee_f。通过 `python -B compare.py --seed 455191 --case 329` 取回前次中断的同一源码。默认 Python 递归设置下，送入 `python -B room.py - --steps 100000 --json` 得 −71936、29438 次转换及 10840 个事件；送入 `python -B compare.py --file -` 返回同一值并逐项核对全部 10840 个事件，退出 0。`python -B compare.py --seed 455191 --count 723` 完成最初尝试的整批 723 项，525 个值、198 个语言错误、零差异、零未比对。V4 的递归中断关闭。
+
+将前八个案例分别导出并单独交给 `compare.py --file - --tree-steps 100`，仅索引 4、5 返回未比对，索引 6 的未处理操作及索引 7 的值 −5 均取得双方结果。批量执行 `python -B compare.py --seed 455191 --count 8 --tree-steps 100` 退出 1，汇总 attempted=8、compared=6、uncompared=2、mismatches=0。输出明确列出种子、超限索引及预算，没有把超限计为成功。
+
+另输加法 12+(−3) 得 9；两个解释器对未处理操作和未绑定变量分别定位到 /let/2/add/1 和 /add/1。重复 add 键在两个文件入口均被拒绝，返回码 1。`python -B verify.py` 全部通过。最终判定为通过；本评审已报的所有问题关闭。较小预算仍可能使个案无法比对，终态与退出码已能如实表达这一情况。

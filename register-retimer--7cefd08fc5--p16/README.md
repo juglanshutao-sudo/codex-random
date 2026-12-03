@@ -82,3 +82,5 @@ Bellman–Ford 在约束图中为每个顶点计算整数势；所有顶点均�
 - Felicioni 的 Python 实现 README 介绍 OPT1/OPT2，并从预知最优周期的例子出发，重新分配寄存器生成测试。这里采用另一条验证路线，从合法势的完备界出发穷举最优值。V3 补上最优周期接口，并同时提供可独立核验的下界矛盾。 [实现与测试说明](https://github.com/nicolo-felicioni/retiming)
 - NetworkX 的 find_negative_cycle 说明如何从 Bellman–Ford 恢复有序节点环，多重图中要回查相关边权。这里保存具体约束边及原因，从而区分相同端点的物理线和时序约束。通用负环接口仍需调用方解释原电路。 [NetworkX 文档](https://networkx.org/documentation/networkx-2.7/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.find_negative_cycle.html)
 - Yosys 的 abc 文档说明 -D 如何将延时目标传给 ABC，-dff/-clk 如何按时钟域处理单元。这里采用显式单时钟抽象，省去了网表与单元库准备步骤，代价是无法代替综合、物理时序和初始化等价检查。 [Yosys 0.47 文档](https://yosyshq.readthedocs.io/projects/yosys/en/0.47/cmd/abc.html)
+
+[独立评审和终验记录](REVIEW.md)

@@ -1,7 +1,7 @@
 {
   "P01": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "晶面消隐",
     "path": "facet-envelope--7cefd08fc5--p01",
@@ -38,16 +38,17 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/desktop.png"
+    "demo": "evidence/v3/desktop.png",
+    "review_path": "REVIEW.md"
   },
   "P02": {
-    "status": "待独立复验",
-    "review": "复验中",
-    "version": "V5",
+    "status": "已完成",
+    "review": "独立复验通过",
+    "version": "V6",
     "title": "评分席位",
     "path": "rater-budget--7cefd08fc5--p02",
     "category": "F",
-    "code_commit": "86b3fc60981e878a29bf4036faafe191fef7637a",
+    "code_commit": "a4618eaeea7754200f2913e68e65b2219c65b0e8",
     "checks": [
       [
         "node",
@@ -70,6 +71,10 @@
       [
         "python3",
         "tests/target_literals.py"
+      ],
+      [
+        "python3",
+        "tests/target_roundtrip.py"
       ]
     ],
     "launch": [
@@ -81,11 +86,12 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/desktop-sensitivity.png"
+    "demo": "evidence/v3/desktop-sensitivity.png",
+    "review_path": "REVIEW.md"
   },
   "P03": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "波带焦线",
     "path": "zone-plate-focus--7cefd08fc5--p03",
@@ -120,11 +126,12 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/spherical-desktop.png"
+    "demo": "evidence/v3/spherical-desktop.png",
+    "review_path": "REVIEW.md"
   },
   "P04": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "递减捕获",
     "path": "depletion-passes--7cefd08fc5--p04",
@@ -151,11 +158,12 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/desktop.png"
+    "demo": "evidence/v3/desktop.png",
+    "review_path": "REVIEW.md"
   },
   "P05": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "木芯余量",
     "path": "slot-season--7cefd08fc5--p05",
@@ -173,11 +181,12 @@
       "examples/cabinet.json"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/shop-wet.txt"
+    "demo": "evidence/v3/shop-wet.txt",
+    "review_path": "REVIEW.md"
   },
   "P06": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "让时终点",
     "path": "yardstick-finish--7cefd08fc5--p06",
@@ -201,11 +210,12 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "evidence/dusk.txt"
+    "demo": "evidence/dusk.txt",
+    "review_path": "REVIEW.md"
   },
   "P07": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "放映场记卡",
     "path": "reel-cuecard--7cefd08fc5--p07",
@@ -224,11 +234,12 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/revision-print.pdf"
+    "demo": "evidence/v3/revision-print.pdf",
+    "review_path": "REVIEW.md"
   },
   "P08": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "跨页拼印",
     "path": "poster-seams--7cefd08fc5--p08",
@@ -251,11 +262,12 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "evidence/v3/desktop.png"
+    "demo": "evidence/v3/desktop.png",
+    "review_path": "REVIEW.md"
   },
   "P09": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "锚堆棋",
     "path": "cairn-drift--7cefd08fc5--p09",
@@ -280,11 +292,12 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3/desktop-variation.png",
-    "code_commit": "e0ed9c49fd936de46b413b5d2883c6b9b9f50c23"
+    "code_commit": "e0ed9c49fd936de46b413b5d2883c6b9b9f50c23",
+    "review_path": "REVIEW.md"
   },
   "P10": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "针幕片场",
     "path": "dusk-pins--7cefd08fc5--p10",
@@ -310,11 +323,12 @@
     ],
     "run": "README.md",
     "demo": "examples/the-last-window.mp4",
-    "code_commit": "018b859ff8e30d83783d5d63845f7c7cb8c76aae"
+    "code_commit": "018b859ff8e30d83783d5d63845f7c7cb8c76aae",
+    "review_path": "REVIEW.md"
   },
   "P11": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "梭线针样",
     "path": "pillow-pricking--7cefd08fc5--p11",
@@ -339,11 +353,12 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3/copper-lesson.pdf",
-    "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
+    "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf",
+    "review_path": "REVIEW.md"
   },
   "P12": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "四线谱案",
     "path": "custos-desk--7cefd08fc5--p12",
@@ -370,11 +385,12 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3/browser/score.svg",
-    "code_commit": "ef2d0af8bb60227fbb3581555b8fc6fd3663cc5e"
+    "code_commit": "ef2d0af8bb60227fbb3581555b8fc6fd3663cc5e",
+    "review_path": "REVIEW.md"
   },
   "P13": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V5",
     "title": "续算剧场",
     "path": "resumption-room--7cefd08fc5--p13",
@@ -396,15 +412,24 @@
         "20261203",
         "--count",
         "512"
+      ],
+      [
+        "python3",
+        "compare.py",
+        "--seed",
+        "455191",
+        "--count",
+        "330"
       ]
     ],
     "run": "README.md",
     "demo": "evidence/v1-forward.txt",
-    "code_commit": "bc814f99bbfaf81266cd5eda6352a98aacd48424"
+    "code_commit": "bc814f99bbfaf81266cd5eda6352a98aacd48424",
+    "review_path": "REVIEW.md"
   },
   "P14": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "分区回收机",
     "path": "zone-reclaimer--7cefd08fc5--p14",
@@ -431,11 +456,12 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3/replay.html",
-    "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
+    "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf",
+    "review_path": "REVIEW.md"
   },
   "P15": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "圆度见证",
     "path": "annulus-witness--7cefd08fc5--p15",
@@ -470,11 +496,12 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3-checked.json",
-    "code_commit": "2dd784b82919b0eda8afcf708a8dcb6a10ac045f"
+    "code_commit": "2dd784b82919b0eda8afcf708a8dcb6a10ac045f",
+    "review_path": "REVIEW.md"
   },
   "P16": {
-    "status": "待独立复验",
-    "review": "复验中",
+    "status": "已完成",
+    "review": "独立复验通过",
     "version": "V3",
     "title": "寄存器移时",
     "path": "register-retimer--7cefd08fc5--p16",
@@ -499,6 +526,7 @@
     ],
     "run": "README.md",
     "demo": "evidence/v3/optimal.json",
-    "code_commit": "d96e8befb14c9ea0d5481ea5296f8efeb34bcf2a"
+    "code_commit": "d96e8befb14c9ea0d5481ea5296f8efeb34bcf2a",
+    "review_path": "REVIEW.md"
   }
 }

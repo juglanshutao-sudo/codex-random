@@ -64,3 +64,5 @@ python check_studio.py /tmp/poster-screens
 - 视觉实现参考固定提交的 SKILL.md 和两份设计材料；[方向比较](evidence/design.md)。[Codex Designer](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)
 
 Pillow 使用 HPND 许可，ReportLab 和 pypdf 使用 BSD 许可；可选的验证依赖为 PyMuPDF、NumPy、Playwright 和 Chromium。没有内嵌远程图片、字体文件或上述工具的源码。
+
+[独立评审和终验记录](REVIEW.md)

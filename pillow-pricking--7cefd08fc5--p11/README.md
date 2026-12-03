@@ -49,3 +49,5 @@ python3 tests/lesson.py --out /tmp/pillow-pricking-lesson
 - Jo Edkins 的布针说明在 CT 之后加 C，保持原搭档并交换两对位置。这里将每根实际线对应到手工推演的出口数组，作为独立于画面的判据。[Cloth Stitch](https://www.theedkins.co.uk/jo/lace/stcloth.htm)
 
 示例、界面、SVG 及程序在本项目中原创。未复制外部图样、照片、字体、源代码或教学插图。GroundForge 帮助页标示其代码 GPLv3、页面 CC BY；TesseLace 索引为 CC BY 4.0；Jo Edkins 页面标示作者版权。这里只用链接和自己的说明。
+
+[独立评审和终验记录](REVIEW.md)

@@ -78,3 +78,5 @@ python3 tests/browser.py /tmp/rater-budget-views
 - Shrout & Fleiss (1979) 的表 2、4 提供公开数值例题与已报道结果，Girard 的 intraclass 包将这份数据独立复算至三位小数，也提供 D-study 人数外推。本项目在浏览器中联动原始矩阵、负估计审计和样本删减诊断。我们仅录入数值作为基准，不分发论文或外部软件。[原论文](https://pubmed.ncbi.nlm.nih.gov/18839484/) [独立基准](https://jmgirard.github.io/intraclass/reference/ratings.html) [已有 D-study 功能](https://jmgirard.github.io/intraclass/articles/d-studies-and-replicates.html)
 
 页面、图形、实现及其他合成矩阵为项目原创。采用系统字体回退，没有打包第三方字体。操作设计与四种取舍见[设计记录](evidence/design.md)。[阶段记录](STAGES.md)跟踪可运行版本、结果与剩余问题。
+
+[独立评审和终验记录](REVIEW.md)

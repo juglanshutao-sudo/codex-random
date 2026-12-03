@@ -5,7 +5,7 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "跨页拼印",
   "category": "C",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "core_mechanism": "把按实际尺寸设计的图稿分幅，生成带重叠、对位标和校准尺的可打印文件。",
   "mechanism_detail": "Map one source image into fixed physical page coordinates with a globally consistent scale. Compute a covering tile grid using printable extents and overlap, compare page orientation, and place matching trim and registration marks in every neighbouring pair.",
@@ -14,8 +14,9 @@
   "keywords": [
     "poster-seams"
   ],
-  "review_status": "复验中",
+  "review_status": "独立复验通过",
   "run": "README.md",
   "demo": "evidence/v3/desktop.png",
+  "review": "REVIEW.md",
   "code_commit": "a40e7556bc445c917b8fc0b7179a6bfe6b7acaa6"
 }

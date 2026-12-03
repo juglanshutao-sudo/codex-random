@@ -52,3 +52,5 @@ V3 已用独立的无缓存递归重算 512 个分支的最优值，核对 1,640
 - Red Blob Games 的 axial coordinates、neighbors、hex-to-pixel 将六向轴坐标与屏幕投影分离。这里固定半径二，使用相同邻接关系计算移动与路径；界面额外记录每个幸存堆的一条通锚证明。[Hexagonal Grids](https://www.redblobgames.com/grids/hexagons/)
 - Chess Programming Wiki 的 Minimax 实现将两方目标分成 max/min，也区分终局估值与截断局面的启发式。小棋面允许每次到达终局实算分数，有限精确结果用于比较实际候选。[Minimax](https://www.chessprogramming.org/Minimax)
 - 美术对照指定版本的编排、约束及视觉验收方法。19 个六角格、棋子切面、锚符号及棋标由程序原创绘制，文字使用系统字体。更多设计比较见阶段文件。[Codex Designer 8485e3b](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)
+
+[独立评审和终验记录](REVIEW.md)

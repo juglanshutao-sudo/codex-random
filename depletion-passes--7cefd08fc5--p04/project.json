@@ -5,7 +5,7 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "递减捕获",
   "category": "F",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "core_mechanism": "从逐轮移除计数重建种群规模的似然曲线，检查数据何时只能给出很弱的上界。",
   "mechanism_detail": "Profile the repeated-removal binomial likelihood across admissible integer initial population sizes, using the conditional detection estimate total caught divided by total individuals exposed across passes.",
@@ -14,8 +14,9 @@
   "keywords": [
     "depletion-passes"
   ],
-  "review_status": "复验中",
+  "review_status": "独立复验通过",
   "run": "README.md",
   "demo": "evidence/v3/desktop.png",
+  "review": "REVIEW.md",
   "code_commit": "8ecddcb22acf82dcbeaa283244295947a914f875"
 }
