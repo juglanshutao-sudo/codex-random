@@ -1,0 +1,3478 @@
+{
+  "assignments": [
+    {
+      "stock": 1,
+      "assignment": [
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 2,
+      "assignment": [
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 2,
+      "assignment": [
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 2,
+      "assignment": [
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 2,
+      "assignment": [
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t0",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t1",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 3,
+      "assignment": [
+        "t2",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t0",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t1",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t2",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t0",
+        "t3",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t0",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t1",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t2",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t1",
+        "t3",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t0",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t1",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t2",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t2",
+        "t3",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t0",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t1",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": true,
+      "kernel": true
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t2",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t0",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t0",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t0",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t0",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t1",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t1",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t1",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t1",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t2",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t2",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t2",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t2",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t3",
+        "t0"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t3",
+        "t1"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t3",
+        "t2"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    },
+    {
+      "stock": 4,
+      "assignment": [
+        "t3",
+        "t3",
+        "t3",
+        "t3"
+      ],
+      "type_only": true,
+      "oracle_exactly_once": false,
+      "kernel": false
+    }
+  ],
+  "searches": [
+    {
+      "example": "production",
+      "depth": 2,
+      "work": 18000,
+      "visits": 75,
+      "splits": 66,
+      "status": "UNKNOWN",
+      "reason": "达到深度界"
+    },
+    {
+      "example": "production",
+      "depth": 7,
+      "work": 4,
+      "visits": 3,
+      "splits": 1,
+      "status": "UNKNOWN",
+      "reason": "达到工作预算"
+    },
+    {
+      "example": "production",
+      "depth": 7,
+      "work": 18000,
+      "visits": 7157,
+      "splits": 7056,
+      "status": "PROVED",
+      "reason": "certificate replayed"
+    },
+    {
+      "example": "counter",
+      "depth": 7,
+      "work": 18000,
+      "visits": 20,
+      "splits": 15,
+      "status": "PROVED",
+      "reason": "certificate replayed"
+    },
+    {
+      "example": "refuted",
+      "depth": 0,
+      "work": 1,
+      "visits": 0,
+      "splits": 0,
+      "status": "REFUTED",
+      "reason": "certificate replayed"
+    },
+    {
+      "example": "unknown",
+      "depth": 2,
+      "work": 200,
+      "visits": 35,
+      "splits": 31,
+      "status": "UNKNOWN",
+      "reason": "达到深度界"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# 同一事实在输入和输出中出现，另一条规则破坏单坐标权重。
+linear paper : Paper;
+rule transform : (Paper * Ink) -o Mark;
+goal Mark;

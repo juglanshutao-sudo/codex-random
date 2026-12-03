@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P14",
+  "slot": "P14",
+  "slug": "once-ledger",
+  "title": "只交一次",
+  "category": "G",
+  "category_name": "语言与证明系统",
+  "core_mechanism": "在直觉主义线性证明项上核验张量的上下文不交分割、局部绑定核销与持久规则复用；从声明有界合成后独立重建推导或守恒反证。",
+  "keywords": ["线性逻辑", "张量", "线性蕴含", "上下文分割", "证明项", "证书重放"],
+  "status": "v1-ready-for-review",
+  "version": "1.0.0",
+  "run": "python3 ledger.py check examples/counter.once",
+  "demo": "python3 demo.py",
+  "verify": "python3 -m unittest discover -s tests -v",
+  "license": "MIT"
+}
