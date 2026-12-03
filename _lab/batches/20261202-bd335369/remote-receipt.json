@@ -1,0 +1,278 @@
+{
+  "batch_id": "20261202-bd335369",
+  "mode": "create_batch",
+  "status": "merged_and_read_back",
+  "pr": "https://github.com/juglanshutao-sudo/codex-random/pull/29",
+  "remote_repo": "https://github.com/juglanshutao-sudo/codex-random",
+  "source_branch": "batch/20261202-bd335369",
+  "delivery_branch": "delivery/20261202-bd335369",
+  "merge_commit": "376db8ca8432457f87bcbf10026c2342e86f2e89",
+  "integration": {
+    "source": "ecb7333262aa2825e7e565a30ccffeb50304f748",
+    "base": "da10d3f6c8f2ba561a4035d478dc84f6eff2685f",
+    "payload": "5208d6bee8375392276344b0a65443dcf142779c",
+    "integration": "92c57d40218a54592c54da61a7520018a4aac16a",
+    "catalog_before": 1359,
+    "catalog_after": 1375,
+    "changed_files": 704
+  },
+  "readback": {
+    "main_read": "376db8ca8432457f87bcbf10026c2342e86f2e89",
+    "accepted_source": "ecb7333262aa2825e7e565a30ccffeb50304f748",
+    "projects": {
+      "P01": "16e5c07c4d8b0c71d899ffad9bede3a9036d3b69",
+      "P02": "cce87a4e9f97f16dc6c4b87b0999b6823db2e7c1",
+      "P03": "19b18b51dd23781626e70b6cc44ad1b7ccc99069",
+      "P04": "e217cbe43132b402bf6fa223320237c09cde7784",
+      "P05": "762c69f2e89f0fff35511c4c04ecf3f7e34d4871",
+      "P06": "95ba32b83428be8529f5038d0850e38c27656959",
+      "P07": "14ebdb8e04a4b76158d35231fbfea84d65ce8c8a",
+      "P08": "a9be193ea07b79308d2ff9213258db9ac6b6e403",
+      "P09": "2dad57f7eb7e463383467623d84b72d1f0b7cc2f",
+      "P10": "6d4feef9dcb39a3a0cb0063abf9dee63715ec307",
+      "P11": "3b8be844d15672be13f1978740312367d00d3010",
+      "P12": "3ecae39ca476239376c6dc6dedf1f33ed5212d6d",
+      "P13": "79926b4aea5bde1464b9c18fa190dd58ee05d12c",
+      "P14": "1b17f1e7899e9875b78114c794a491c27d4f4d46",
+      "P15": "70c8d57685fff3b44746ea900319b98fbf94e4b5",
+      "P16": "4a90addd4ab485126719fd76c73d1f8729a35818"
+    },
+    "catalog_total": 1375,
+    "catalog_batch": 16
+  },
+  "registry": {
+    "coordination_read": "e164a8db973b808bf04f7dc4c0954f36bcad209b",
+    "event_commit": "b2d46a04671eccd2a1d83e5b50a5b02b093ae2ea",
+    "event_path": "registry/20261202-bd335369/events/delivered-main-376db8ca.json",
+    "slot_count": 16,
+    "first_sequence": 1800,
+    "last_sequence": 1815
+  },
+  "review_report_count": 24,
+  "registered_project_count": 16,
+  "archive": {
+    "commit": "376db8ca8432457f87bcbf10026c2342e86f2e89",
+    "project_count": 16,
+    "files": 701,
+    "bytes": 12429003,
+    "sha256": "c14812611102aa1f5a61332e1f0b8297b306058d583578a1cdc470f68ae61113"
+  },
+  "archive_verification": [
+    "extracted and resolved 815 local references; 170 documents",
+    "16 status labels, all demo/README/review links, 24 final reports, report and gallery navigated offline through loopback Chromium; no external requests or browser errors"
+  ],
+  "verified_source_by_slot": {
+    "P01": {
+      "V1": "c9f7a46740685775edc88229b54351a579486925",
+      "final": "70d40871d7dd54749623e429940461bf62fd18f4",
+      "independent_final": "70d40871d7dd54749623e429940461bf62fd18f4"
+    },
+    "P02": {
+      "V1": "de5bb4817fff1010cffd789eb754bfa53cd4d2da",
+      "final": "70481035b10b47a8e869c047ed44a66db903415f",
+      "independent_final": "70d40871d7dd54749623e429940461bf62fd18f4"
+    },
+    "P03": {
+      "V1": "d48e44cf2d92abd3c45cb44c0be852e6b7fa931c",
+      "final": "91d5c857ebd6e8c2fb509daf0fe904c458ef6270",
+      "independent_final": "70d40871d7dd54749623e429940461bf62fd18f4"
+    },
+    "P04": {
+      "V1": "c9f7a46740685775edc88229b54351a579486925",
+      "final": "88454a61f41be359f38fb1efd16ca5b4cbc94644",
+      "independent_final": "70d40871d7dd54749623e429940461bf62fd18f4"
+    },
+    "P05": {
+      "V1": "97e6c2dbd808ac1f2211b0164d15174ab2cb4fc3",
+      "final": "0b410be8d4c9538c788d20bb3374371d8b96e7ab",
+      "independent_final": "6647a0e6dd69908064cf31e071af98609697e3f0"
+    },
+    "P06": {
+      "V1": "c9f7a46740685775edc88229b54351a579486925",
+      "final": "004d85a7ab76985b03b03a1ad0bc3398e0308e31",
+      "independent_final": "6647a0e6dd69908064cf31e071af98609697e3f0"
+    },
+    "P07": {
+      "V1": "d50c2ae6f0d7e509db457314b4db3bb3f20f9898",
+      "final": "abb5e58372975c22474bf77d3e875de7f99c7a81",
+      "V3": "d3ff52d2c1d0733b0ca6ae21b053cb7d94523e73",
+      "independent_final": "abb5e58372975c22474bf77d3e875de7f99c7a81"
+    },
+    "P08": {
+      "V1": "e4393d45ccf0041974a847a1bb7a905ce2e54905",
+      "final": "6647a0e6dd69908064cf31e071af98609697e3f0",
+      "independent_final": "6647a0e6dd69908064cf31e071af98609697e3f0"
+    },
+    "P09": {
+      "V1": "0e02048cec82c83c3a9377e20e271163b43409f1",
+      "final": "9453ee7cf81916fbc48a5c487559e8b27d51dda2",
+      "independent_final": "df4eb0b1e97f36a690200cf718214eeff7e6406b"
+    },
+    "P10": {
+      "V1": "b88182d9383da85647c7f2e3032db2026cfc4b31",
+      "final": "99253ebf4ea15393a0b1adf506477f868cda6633",
+      "independent_final": "df4eb0b1e97f36a690200cf718214eeff7e6406b"
+    },
+    "P11": {
+      "V1": "279a06bfbb58890c12aa3cdfb84d191b4550e59e",
+      "final": "c76f17bb31d2643af36599c85921141b81c9725e",
+      "independent_final": "df4eb0b1e97f36a690200cf718214eeff7e6406b"
+    },
+    "P12": {
+      "V1": "8829f2fd217d4fd1f92bdc8fedd9b821014add4d",
+      "final": "df4eb0b1e97f36a690200cf718214eeff7e6406b",
+      "independent_final": "df4eb0b1e97f36a690200cf718214eeff7e6406b"
+    },
+    "P13": {
+      "V1": "7965034377e68f0e382d24d154cb7e975ac9bca8",
+      "final": "834538c9e67d7e97730a50bcf8698ef86e70a6a8",
+      "independent_final": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+    },
+    "P14": {
+      "V1": "995c561f256fb2230605fbd56f953b76d3fe3983",
+      "final": "0d175d4076b5226ef5fd4b3ad388781779abe422",
+      "independent_final": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+    },
+    "P15": {
+      "V1": "9b44d82bb9f48b5dd1ed640b57653a7446392e54",
+      "final": "89083a577d02e463cd3e99f3bd9cc416b5001f50",
+      "independent_final": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+    },
+    "P16": {
+      "V1": "ce00677463e52d3c1cd151089ddd8ec93186ecd5",
+      "final": "0466d197d9367e1cf9f3448a8fadcba36fda568f",
+      "independent_final": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+    }
+  },
+  "gallery": "_lab/batches/20261202-bd335369/index.html",
+  "projects": [
+    {
+      "slot": "P01",
+      "title": "小残差里的斜基底",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/orthogonality-gap--bd335369--p01",
+      "demo": "orthogonality-gap--bd335369--p01/results/orthogonality.svg",
+      "review": "orthogonality-gap--bd335369--p01/reviews/README.md"
+    },
+    {
+      "slot": "P02",
+      "title": "折回零格的概率",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/compound-wrap--bd335369--p02",
+      "demo": "compound-wrap--bd335369--p02/demo.md",
+      "review": "compound-wrap--bd335369--p02/reviews/README.md"
+    },
+    {
+      "slot": "P03",
+      "title": "共享接点值多少钱",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/junction-premium--bd335369--p03",
+      "demo": "junction-premium--bd335369--p03/evidence/five-terminals.svg",
+      "review": "junction-premium--bd335369--p03/reviews/README.md"
+    },
+    {
+      "slot": "P04",
+      "title": "该在倒数哪一次停手",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/last-success-window--bd335369--p04",
+      "demo": "last-success-window--bd335369--p04/DEMO.md",
+      "review": "last-success-window--bd335369--p04/reviews/README.md"
+    },
+    {
+      "slot": "P05",
+      "title": "按巡检里程生成路线事件图层",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/measured-reaches--bd335369--p05",
+      "demo": "measured-reaches--bd335369--p05/demo/events.geojson",
+      "review": "measured-reaches--bd335369--p05/reviews/README.md"
+    },
+    {
+      "slot": "P06",
+      "title": "同一份修订稿的两个交付版本",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/revision-twins--bd335369--p06",
+      "demo": "revision-twins--bd335369--p06/examples/delivery/accepted.docx",
+      "review": "revision-twins--bd335369--p06/reviews/README.md"
+    },
+    {
+      "slot": "P07",
+      "title": "开赛前的裁判替补单",
+      "version": "V4",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/panel-relief--bd335369--p07",
+      "demo": "panel-relief--bd335369--p07/evidence/demo.txt",
+      "review": "panel-relief--bd335369--p07/reviews/README.md"
+    },
+    {
+      "slot": "P08",
+      "title": "把 CCD 原片校准成可测量图像",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/detector-kitchen--bd335369--p08",
+      "demo": "detector-kitchen--bd335369--p08/DEMO.md",
+      "review": "detector-kitchen--bd335369--p08/reviews/README.md"
+    },
+    {
+      "slot": "P09",
+      "title": "码头七枚金币 · Sette Sweep",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/sette-sweep--bd335369--p09",
+      "demo": "sette-sweep--bd335369--p09/demo.html",
+      "review": "sette-sweep--bd335369--p09/reviews/README.md"
+    },
+    {
+      "slot": "P10",
+      "title": "末班车改站",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/split-flap-story--bd335369--p10",
+      "demo": "split-flap-story--bd335369--p10/index.html",
+      "review": "split-flap-story--bd335369--p10/reviews/README.md"
+    },
+    {
+      "slot": "P11",
+      "title": "沿窗落下的蓝手套 · Ribbon Cascade",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/ribbon-cascade--bd335369--p11",
+      "demo": "ribbon-cascade--bd335369--p11/index.html",
+      "review": "ribbon-cascade--bd335369--p11/reviews/README.md"
+    },
+    {
+      "slot": "P12",
+      "title": "六灯熄红前 · Triangle Curfew",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/triangle-curfew--bd335369--p12",
+      "demo": "triangle-curfew--bd335369--p12/index.html",
+      "review": "triangle-curfew--bd335369--p12/reviews/README.md"
+    },
+    {
+      "slot": "P13",
+      "title": "锁主借位 · Inherited Rank",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/inherited-rank--bd335369--p13",
+      "demo": "inherited-rank--bd335369--p13/evidence/v3-nested.txt",
+      "review": "inherited-rank--bd335369--p13/reviews/README.md"
+    },
+    {
+      "slot": "P14",
+      "title": "显性位仲裁台 · Dominant Slot",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/dominant-slot--bd335369--p14",
+      "demo": "dominant-slot--bd335369--p14/evidence/classroom.txt",
+      "review": "dominant-slot--bd335369--p14/reviews/README.md"
+    },
+    {
+      "slot": "P15",
+      "title": "最长吃子裁判席 · Longest Capture Bench",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/longest-capture-bench--bd335369--p15",
+      "demo": "longest-capture-bench--bd335369--p15/evidence/score-public.txt",
+      "review": "longest-capture-bench--bd335369--p15/reviews/README.md"
+    },
+    {
+      "slot": "P16",
+      "title": "方法四重奏 · Method Quartet",
+      "version": "V3",
+      "source": "https://github.com/juglanshutao-sudo/codex-random/tree/376db8ca8432457f87bcbf10026c2342e86f2e89/method-quartet--bd335369--p16",
+      "demo": "method-quartet--bd335369--p16/evidence/v3-compare.txt",
+      "review": "method-quartet--bd335369--p16/reviews/README.md"
+    }
+  ]
+}
