@@ -14,7 +14,10 @@
     "差异"
   ],
   "version": "V3",
-  "status": "V3 已验证，待独立复验",
+  "status": "V3 完成，独立终验通过",
   "run": "python3 run.py examples/dec/before.ti examples/dec/after.ti --term ci-desk --term ci-locked --cap dch1 --explain",
-  "demo": "evidence/trace-dec.txt"
+  "demo": "evidence/trace-dec.txt",
+  "project_path": "cap-inheritance--4870ed28--p08",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P08.md",
+  "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535"
 }

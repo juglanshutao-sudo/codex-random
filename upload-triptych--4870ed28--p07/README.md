@@ -72,3 +72,5 @@ python3 -B tests/dpkg_parity.py
 | V1 独审 | 原生解析器拒绝单字符名；CLI 曾放行。独审又发现只有坏摘要行引用的文件从逐件报告消失。[原审查](../_lab/batches/20261202-4870ed28/reviews/tools/P07/review.md) · [原版复现输出](evidence/v1-replay.txt) |
 | V2 修复 | 改用 dpkg 的文件名及小写摘要语法。尺寸和摘要分别解析，保留坏行、重复行及仍可比较的合法值。四个回归先失败，修复后全套 16 项通过。[修前测试](evidence/v2-before.txt) · [修后测试](evidence/v2-suite.txt) · [原审探针复跑](evidence/v2-replay.txt) |
 | V3 完整工作流 | 提供混合故障样本、原生解析器对拍和可选公钥环验签。20 个测试覆盖可信样本、正文被改、未签名、缺公钥环、已签清单引用损坏工件等情形。未安装 sqv 的环境会跳过 4 项验签测试。[验签修前测试](evidence/v3-before.txt) · [完整复测](evidence/v3-suite.txt) |
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P07.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

@@ -85,3 +85,5 @@ python -B verify.py --fresh
 无可选依赖时，标准库测试读取归档来源并复核映射样例的实际结果，两个需要解析器的用例会标为跳过。`--fresh` 在当前解释器生成新的绑定及原始数据，需要 coverage.py 7.12.0；本次 7 项全部运行通过。源码资料只证明清单记录时的内容，采集环境的来源仍须由维护者核对。
 
 负责人 `/root/p06`，批次 `20261202-4870ed28`。分析器、样例运费函数及测试均为本项目编写。运行工具为 Python 标准库；独立采集使用 [coverage.py 7.12.0（Apache-2.0）](https://github.com/coveragepy/coveragepy)。本项目不分发 coverage.py 的实现，源码模式使用已安装版本的解析器。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P06.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

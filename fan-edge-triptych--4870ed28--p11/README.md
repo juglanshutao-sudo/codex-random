@@ -59,3 +59,5 @@ python -B registration.py --edition edition --out evidence
 ```
 
 可在[参照与视觉取舍](DESIGN.md)读到三份馆藏资料与构图选择。[版本记录](evidence/handoff.md)列出 早期试片、独立评审反馈与修订前后的印样。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P11.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

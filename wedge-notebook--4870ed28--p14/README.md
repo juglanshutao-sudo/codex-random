@@ -89,3 +89,5 @@ python3 -B run.py verify examples/fold.json evidence/fold-area.json
 | V3 | 加入楔积和拉回的单坐标查询、可重放的子式证书及折面算本。核对非零结果、两级抵消、源基像为零、空子式、无贡献的基片，以及篡改来源子矩阵、代入值或轨迹的证书。[集成测试](tests/test_explain.py) · [本轮运行记录](evidence/validation-v3.txt) | 单坐标查询用于楔积与拉回。更早的中间乘积可回到完整单元轨迹展开 |
 
 批次 `20261202-4870ed28` · 项目 P14 · 作者 `/root/p14`。[机器入口](project.json)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P14.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

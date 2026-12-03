@@ -70,3 +70,5 @@ python -B evidence/history_bench.py measure /tmp/byline-40000 --program /tmp/byl
 ```
 
 项目编号 20261202-4870ed28-P05，C 类，负责人 /root/p05。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P05.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

@@ -40,3 +40,5 @@ python -m unittest discover -s tests -v
 实验只描述固定 p、相互独立且每次观测都完整的伯努利序列。固定人群无放回、时变成功率、多个自适应中期决策会改变终止状态概率。
 
 插图可由 `python docs/plot_results.py` 从已提交的 CSV 重绘，验证版本 matplotlib 3.10.8。实验计算与测试均可离线运行。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P01.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

@@ -54,3 +54,5 @@ python3 boundary.py examples/precision.json --verify evidence/precision-witness.
 对于上面的精度示例，命令给出共同前缀 1+x⁴/2+O(x⁷)。延拓 A 取 f 的 x⁴ 项和 g 的 x⁵ 项都为 0，结果的 x⁷ 项为 0；延拓 B 仅把 g 的 x⁵ 项改为 1，结果的 x⁷ 项为 1。两组输入在原精度完全相符。若两个输入都只有未知尾项，如第二个示例中的 f=O(x²)、g=O(x³)，把两个新的系数同时改为 1，复合的 x⁶ 项才会出现。
 
 `boundary.py CASE --json` 导出两个完整的可编辑运算案例及共同前缀。[样例见证](evidence/precision-witness.json) 里的每个 `extensions[i].case` 都可复制为单独 JSON，交给 `series.py run`。使用 `--verify FILE` 会对照原输入重算两个延拓，并检查共同前缀和首次分歧。见证取输入所能保证的最大精度；案例即使指定更低的输出精度，也可追问真正的未知边界。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P15.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

@@ -117,3 +117,5 @@ V0 在四进制小状态机上枚举解码表，通过反查表确定何时吐�
 - Giesen 的推导把归一化区间定为 [L,bL)，示范如何在应用编码映射之前收缩状态。这里取 b=256，并把补读前后的状态同时写进回放。[rANS notes](https://fgiesen.wordpress.com/2014/02/02/rans-notes/)
 - Townsend §2.1–2.3 将消息拆成整数和后进先出的小整数栈，以空栈和最小规范状态作为种子。由此我们在末尾分别检查边流耗尽和状态复位。[A Tutorial on the Range Variant of Asymmetric Numeral Systems](https://arxiv.org/pdf/2001.09186)
 - Giesen 的字节实现采用 2²³ 下界、从尾端写入、用小端保存终态。我们采用相同的字节算术，另定义自描述模型、长度和双校验字段。[rans_byte.h](https://github.com/rygorous/ryg_rans/blob/master/rans_byte.h)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P16.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

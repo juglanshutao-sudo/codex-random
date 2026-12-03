@@ -71,3 +71,5 @@ python -B evidence/check_player.py
 - 加州大学圣塔芭芭拉分校以两个信号发生器演示差频与拍动，给出示波器包络图。本作让伴奏退至静音，把三组拍频排成曲式，再从导出母带测包络峰间距。[Beats with signal generators](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/44.54.html)
 
 录音由本目录的振荡器、包络和谱面生成。音色、动机、配器与录音均在本项目内制作。
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P10.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

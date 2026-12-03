@@ -76,3 +76,5 @@ python -B -m unittest discover -v
 1. E. J. Williams 的原始论文给出一阶前序平衡的奇偶构造。本项目复核完整排程，再测量遗漏前序时的对比偏差。论文还讨论多重前序，本实验限于一阶。[Williams, 1949](https://doi.org/10.1071/CH9490149)
 2. Oliver Sailer 的 crossdes 工具提供 Williams 方及平衡审计。这里采用相同的行列解释与有向对判据，以纯 Python 独立构造；crossdes 涵盖的其他设计族不在本实验范围。[CRAN 手册](https://cran.r-project.org/web/packages/crossdes/refman/crossdes.html)
 3. P. J. Godolphin 与 E. J. Godolphin 研究脱落后的设计连通性。本实验按实际保留的行判定一个目标对比，和论文对一类设计及全部对比给出连通性保证的研究目标有别。[Godolphin & Godolphin, 2019](https://discovery.ucl.ac.uk/id/eprint/10083383/)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P04.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

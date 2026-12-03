@@ -51,3 +51,5 @@ python3 run.py old.ti new.ti --json > report.json
 - 软件验证的是 ncurses 对条目的解释。它不验证仿真器、串口设备或 tmux 运行时设置；部署到其他 ncurses 版本时应在那里复算。名称支持以字母、数字、下划线、点、加号开头，后续也可使用连字符。
 
 [需求证据、三项外部作品与原生工具参照](docs/research.md) · [研发记录](docs/stages.md)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P08.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

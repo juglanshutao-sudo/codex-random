@@ -17,8 +17,10 @@
   ],
   "core_mechanism": "逐项计数有向前序，在等人数的奇偶交叉设计上投影处理对比，测量遗漏前序时的偏差与退出后的可估性",
   "version": "V3",
-  "status": "V2/V3 完成，待独立复验",
+  "status": "V3 完成，独立终验通过",
   "run": "python -B run.py schedule --treatments 5 --design williams",
-  "demo": "README.md",
-  "review": "../_lab/batches/20261202-4870ed28/reviews/method/P04/review.md"
+  "demo": "evidence/study/summary.csv",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P04.md",
+  "project_path": "period-braid--4870ed28--p04",
+  "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364"
 }

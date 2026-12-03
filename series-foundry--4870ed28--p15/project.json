@@ -20,7 +20,7 @@
   ],
   "project_path": "series-foundry--4870ed28--p15",
   "work_branch": "batch/20261202-4870ed28",
-  "status": "审查中",
+  "status": "V3 完成，独立终验通过",
   "last_material_progress_at": "2026-12-03T11:15:53.845818+00:00",
   "challenges": "单位与线性项可逆、截断传播",
   "uncertainty": "常数非零复合会混入未给项",
@@ -28,7 +28,7 @@
   "title": "有限幂级数工坊",
   "version": "V3",
   "run": "python3 series.py run examples/catalan.json",
-  "demo": "examples/catalan.json",
+  "demo": "evidence/v3-demo.txt",
   "keywords": [
     "形式幂级数",
     "复合逆",
@@ -47,5 +47,7 @@
     "evidence/precision-witness.json",
     "evidence/v3-tests.txt",
     "evidence/v3-demo.txt"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P15.md",
+  "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a"
 }

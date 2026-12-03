@@ -49,3 +49,5 @@ python test_almanac.py
 本版环境为 PyMuPDF 1.26.6、MuPDF 1.26.11。逐字节比对 `fitz.Font("cjk").buffer` 与后者对应标签的两个 Droid 文件，实际输入匹配 `DroidSansFallback.ttf`（3,556,308 字节，SHA-256 为 `ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2`）；同目录另有 `DroidSansFallbackFull.ttf`（5,074,864 字节），两者共用一份 NOTICE。逐份从 PDF 提取名为 `Han` 的字体流，书册、挂图、译码尺分别为 439,326、415,597、416,284 字节。[MuPDF 1.26.11 的两款字体及通知](https://github.com/ArtifexSoftware/mupdf/tree/1.26.11/resources/fonts/droid)
 
 随附通知与 MuPDF 1.26.11 上游原件的 SHA-256 同为 `38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a`。Android 源树也保存同一通知，两处的 Git blob 均为 `c5b1efa7aac764ae6d8da63476a2d5cec02a6a5d`。[MuPDF 上游 NOTICE](https://raw.githubusercontent.com/ArtifexSoftware/mupdf/1.26.11/resources/fonts/droid/NOTICE) · [Android 上游 NOTICE](https://android.googlesource.com/platform/frameworks/base/+/d405a43/data/fonts/NOTICE)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P09.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

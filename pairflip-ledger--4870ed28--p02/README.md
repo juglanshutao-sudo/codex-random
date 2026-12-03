@@ -84,3 +84,5 @@ python3 -B -m unittest discover -s tests -v
 [方法独审](../_lab/batches/20261202-4870ed28/reviews/method/P02/review.md) · [问题与文献独审](../_lab/batches/20261202-4870ed28/reviews/literature/P02.md) · [V1 独立复现](../_lab/batches/20261202-4870ed28/reviews/reproduction/P02.log) · [V2 验证记录](evidence/v2-tests.txt) · [V3 验证记录](evidence/v3-tests.txt)
 
 批次 `20261202-4870ed28`，作者 `/root/p02`。输入、证据和测试分别放在 `examples/`、`evidence/` 及 `tests/`。[机器入口](project.json)
+
+[本项目独立初审、修正与终验](../_lab/batches/20261202-4870ed28/reviews/P02.md) · [批次展览与完整性核验](../_lab/batches/20261202-4870ed28/report.md)

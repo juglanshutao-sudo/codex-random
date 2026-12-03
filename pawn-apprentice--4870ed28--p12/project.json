@@ -8,7 +8,7 @@
   "title": "卒徒 · 六卒棋学习机",
   "summary": "与会从失败里剔珠的六卒棋机对弈，逐手复盘，并比较不同训练时点和首着的精确策略胜算。",
   "version": "V3",
-  "status": "V2 盲审修订、V3 策略对照与实操复验完成，交独立终验",
+  "status": "V3 完成，独立终验通过",
   "run": "node examples/demo.mjs",
   "demo": "index.html",
   "play": "python3 -m http.server 8012 --bind 127.0.0.1",
@@ -22,5 +22,9 @@
     "evidence/v3/desktop-audit.png",
     "evidence/v3/phone-route.png",
     "evidence/v3/phone-audit.png"
-  ]
+  ],
+  "project_path": "pawn-apprentice--4870ed28--p12",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P12.md",
+  "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+  "core_mechanism": "失败回溯消除 matchbox 着法，持久训练记录与精确博弈 oracle 并列，支持重玩"
 }

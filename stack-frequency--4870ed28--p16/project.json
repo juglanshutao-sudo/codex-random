@@ -13,9 +13,12 @@
     "二进制帧"
   ],
   "version": "V3",
-  "status": "V2/V3 已验证，待独立终审",
+  "status": "V3 完成，独立终验通过",
   "run": "python3 run.py demo",
   "demo": "evidence/demo.txt",
   "test": "python3 -B -m unittest discover -s tests -p '*.py' -v",
-  "evidence": "evidence/changes.md"
+  "evidence": "evidence/changes.md",
+  "project_path": "stack-frequency--4870ed28--p16",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P16.md",
+  "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a"
 }
