@@ -62,7 +62,7 @@ class Comparison(unittest.TestCase):
                            s['peak_delta_q']) for s in segments],
                          [('02', '04', '3', '10'), ('08', '08', '1', '2'), ('10', '11', '2', '4')])
         summary = json.loads((self.out / 'summary.json').read_text())
-        self.assertEqual(summary['peak_change'], {'time_utc': '2000-06-01T04:00:00Z', 'delta_q': '10'})
+        self.assertEqual(summary['peak_change'], {'time_utc': '2000-06-01T04:00:00Z', 'delta_q': '10', 'magnitude_q': '10'})
         self.assertEqual((summary['same'], summary['changed'], summary['unavailable']), (3, 6, 3))
 
     def test_identical_versions(self):

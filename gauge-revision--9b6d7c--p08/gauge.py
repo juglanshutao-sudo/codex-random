@@ -21,11 +21,11 @@ TIMELINE = 'station edition rating from_utc until_utc table form stage_unit flow
 OBSERVATIONS = 'station time stage stage_unit datum'.split()
 METHOD = 'expanded_adjacent_linear'
 SIDES = ('old', 'new')
-SIDE_FIELDS = 'rating form status q h_lo q_lo h_hi q_hi'.split()
+SIDE_FIELDS = 'rating form status q h_lo q_lo h_hi q_hi domain_min domain_max outside_direction'.split()
 DETAIL = ['station', 'time_utc', 'stage', 'stage_unit', 'flow_unit', 'datum', 'method']
 DETAIL += [f'{side}_{k}' for side in SIDES for k in SIDE_FIELDS]
 DETAIL += ['comparison', 'delta_q', 'delta_pct', 'pct_status']
-RUN_FIELDS = 'station first_utc last_utc samples old_rating new_rating peak_time_utc peak_delta_q flow_unit method'.split()
+RUN_FIELDS = 'station first_utc last_utc samples old_rating new_rating peak_time_utc peak_delta_q peak_magnitude_q flow_unit method'.split()
 
 
 def instant(value):
@@ -200,12 +200,15 @@ def evaluate(period, height):
         result['status'] = 'no_rating'
         return result, None
     result.update(rating=period.rating, form=period.form)
+    curve = period.curve
+    result.update(domain_min=display(curve.heights[0]), domain_max=display(curve.heights[-1]))
     if height is None:
         result['status'] = 'missing_stage'
         return result, None
-    curve = period.curve
     status, q, lo, hi = curve.evaluate(height)
     result['status'] = status
+    if status == 'outside':
+        result['outside_direction'] = 'below' if height < curve.heights[0] else 'above'
     if q is not None:
         result.update(q=display(q), h_lo=display(curve.heights[lo]), q_lo=display(curve.flows[lo]),
                       h_hi=display(curve.heights[hi]), q_hi=display(curve.flows[hi]))
@@ -272,7 +275,7 @@ def run(args):
                 segment = segments[-1]
                 segment.update(last_utc=stamp(t), samples=segment['samples'] + 1)
                 if peak_magnitude is None or abs(delta) > peak_magnitude:
-                    segment.update(peak_time_utc=stamp(t), peak_delta_q=display(delta))
+                    segment.update(peak_time_utc=stamp(t), peak_delta_q=display(delta), peak_magnitude_q=display(abs(delta)))
                     peak_magnitude = abs(delta)
                 if overall_peak is None or abs(delta) > overall_peak[0]:
                     overall_peak = (abs(delta), stamp(t), display(delta))
@@ -286,7 +289,8 @@ def run(args):
                        samples=len(samples), changed=counts['changed'], same=counts['same'],
                        unavailable=counts['unavailable'], affected_runs=len(segments), method=METHOD,
                        stage_unit=settings[0], flow_unit=settings[1], datum=settings[2],
-                       peak_change=dict(time_utc=overall_peak[1], delta_q=overall_peak[2]) if overall_peak else None,
+                       peak_change=dict(time_utc=overall_peak[1], delta_q=overall_peak[2],
+                                        magnitude_q=display(overall_peak[0])) if overall_peak else None,
                        sha256=dict(timeline=timeline_hash, observations=observation_hash, tables=hashes))
         (tmp / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         tmp.rename(args.out)
@@ -296,7 +300,8 @@ def run(args):
     print(f"{args.station} | {len(samples)} samples | {counts['changed']} changed | "
           f"{len(segments)} affected runs | {counts['unavailable']} unavailable")
     if overall_peak:
-        print(f"Peak absolute change at {overall_peak[1]}: {overall_peak[2]} {settings[1]} (new minus old)")
+        print(f"Peak magnitude {display(overall_peak[0])} {settings[1]} at {overall_peak[1]} | "
+              f"signed change (new minus old) {overall_peak[2]} {settings[1]}")
     print(args.out)
 
 
