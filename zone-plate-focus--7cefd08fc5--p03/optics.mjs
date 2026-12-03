@@ -1,3 +1,5 @@
+import {sphericalField} from "./spherical.mjs";
+
 // On-axis plane-wave Fresnel diffraction, common propagation carrier removed.
 function requireRange(label, value, lower, upper, integer = false) {
   if (!Number.isFinite(value) || value < lower || value > upper ||
@@ -47,7 +49,7 @@ export function run(s) {
     evaluate(s, i === s.points-1 ? s.endMm : s.startMm + span*i/(s.points-1)));
   const max = Math.max(...samples.map(p => p.intensity));
   const min = Math.min(...samples.map(p => p.intensity));
-  const tolerance = 1e-12 * Math.max(1, max);
+  const tolerance = 64 * Number.EPSILON * max;
   const flat = max-min <= tolerance;
   const brightest = samples.filter(p => Math.abs(p.intensity - max) <= tolerance);
   const peaks = samples.filter((p,i) => i > 0 && i < samples.length-1 &&
@@ -57,11 +59,17 @@ export function run(s) {
   const phaseEdge = Math.PI * s.mask.length * alignMm;
   const maxStepPhaseRad = phaseEdge * (samples[1].zMm-s.startMm) /
     (s.startMm*samples[1].zMm);
-  const z = Math.min(s.startMm, s.probeMm);
-  const t = (radiusMm/z)**2;
-  const pathErrorMm = z*t*t/(2*(1+Math.sqrt(1+t))**2);
-  const edgePhaseErrorRad = 2*Math.PI*pathErrorMm/(s.probeNm*1e-6);
-  return {settings:s, radiusMm, probe:evaluate(s, s.probeMm, true),
+  const edgeErrorAt = z => {
+    const t = (radiusMm/z)**2;
+    const pathErrorMm = z*t*t/(2*(1+Math.sqrt(1+t))**2);
+    return 2*Math.PI*pathErrorMm/(s.probeNm*1e-6);
+  };
+  const edgePhaseErrorRad = edgeErrorAt(Math.min(s.startMm, s.probeMm));
+  const referenceEdgePhaseErrorRad = edgeErrorAt(alignMm);
+  const sphericalSamples = samples.map(p => sphericalField(s,p.zMm));
+  const spherical = {probe:sphericalField(s,s.probeMm), reference:sphericalField(s,alignMm),
+    samples:sphericalSamples, max:Math.max(...sphericalSamples.map(p=>p.intensity))};
+  return {settings:s, radiusMm, spherical, probe:evaluate(s, s.probeMm, true),
     reference:evaluate(s, alignMm), samples, peaks:flat ? [] : peaks,
-    brightest:flat ? [] : brightest, flat, max, maxStepPhaseRad, edgePhaseErrorRad};
+    brightest:flat ? [] : brightest, flat, max, peakTolerance:tolerance, maxStepPhaseRad, edgePhaseErrorRad, referenceEdgePhaseErrorRad};
 }

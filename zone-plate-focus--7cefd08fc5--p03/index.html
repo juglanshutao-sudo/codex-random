@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zone plate focus · Optics bench</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<header><div class="name"><span class="logo" aria-hidden="true"></span>WAVE OPTICS LAB</div><span class="method">SCALAR FRESNEL MODEL</span></header>
+<header><div class="name"><span class="logo" aria-hidden="true"></span>WAVE OPTICS LAB</div><span class="method">SCALAR DIFFRACTION MODELS</span></header>
 <h1>Zone plate focus</h1>
 <p class="subtitle">Switch a ring or change the illumination to measure the on-axis response.</p>
 <section class="readout" aria-label="Live measurements" aria-live="polite">
-<div><span>Probe irradiance · I/I₀</span><strong id="irr">—</strong></div>
+<div><span>Fresnel probe · I/I₀</span><strong id="irr">—</strong><span id="previous"></span></div>
 <div><span>First-order alignment</span><strong><b id="align">—</b> <small>mm</small></strong></div>
 <div><span>Brightest scan sample</span><strong id="peak">—</strong></div></section>
 <div class="bench"><section class="mask panel"><div class="panelhead"><h2>Aperture mask</h2><span id="openCount"></span></div>
@@ -15,7 +15,8 @@
 </section>
 <section class="scan panel"><div class="panelhead"><h2>Axial scan</h2><span id="gridCount"></span></div>
 <div class="chart"><canvas id="curve" role="img" aria-label="Axial irradiance sampled by propagation distance"></canvas></div>
-<div class="legend"><span><i class="blue"></i>Scan</span><span><i class="orange"></i>Probe plane</span><span><i class="dashed"></i>Alignment</span></div>
+<div class="legend"><span><i class="blue"></i>Scan</span><span><i class="orange"></i>Probe plane</span><span><i class="dashed"></i>Alignment</span><label class="fit"><input type="checkbox" id="sphere"> RS1 curve</label><label class="fit"><input type="checkbox" id="fitScale"> Fit intensity scale</label></div>
+<div id="comparison" hidden><strong>Spherical propagation · RS1</strong><span id="rsValue"></span></div>
 <form id="measurement">
 <div class="inputs"><label>Illumination (nm)<input id="probeNm" type="number" min="100" max="2000" step="any" value="532" required></label>
 <label>Probe plane (mm)<input id="probeMm" type="number" min=".1" max="2000" step="any" value="100" required></label>
@@ -28,9 +29,10 @@
 <label>Scan samples<input id="points" type="number" min="2" max="4097" step="1" value="201" required></label>
 <label>Mask · inner to outer<input id="mask" type="text" pattern="[01]{1,128}" value="1010101010101010" required></label>
 </div><p class="hint">Enter one digit per zone. 1 transmits and 0 blocks. Click Measure to apply.</p></details></form>
+<button id="fieldDemo" type="button">Load high-angle comparison</button>
 <p role="alert" id="error"></p><p id="warning" class="warning" aria-live="polite"></p>
 </section></div>
 <section class="data"><details><summary>Ring contributions at the probe plane</summary><p>Complex amplitudes use the incident field as unit and omit the common propagation phase.</p><div class="tablewrap"><table><thead><tr><th>Zone</th><th>Outer radius (mm)</th><th>Transmission</th><th>Real</th><th>Imaginary</th></tr></thead><tbody id="components"></tbody></table></div></details>
 <details><summary>Sampled peaks &amp; model diagnostics</summary><p id="peakInfo"></p><p id="diag"></p><button id="export">Download scan CSV</button></details></section>
-<footer>Uniform plane wave · Binary amplitude plate · On-axis paraxial propagation</footer>
+<footer>Uniform plane wave · Binary amplitude plate · On-axis scalar propagation</footer>
 </main><script type="module" src="app.mjs"></script></body></html>

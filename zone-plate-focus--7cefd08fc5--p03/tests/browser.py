@@ -33,6 +33,7 @@ def check(dest):
                     ring.focus(); page.keyboard.press("Space")
                     assert ring.get_attribute("aria-pressed")=="false"
                     assert page.locator("#irr").inner_text()=="196"
+                    assert page.locator("#previous").inner_text()=="Previous 256"
                     page.locator("#probeNm").fill("665")
                     page.locator("#probeMm").fill("80")
                     page.get_by_role("button",name="Measure").click()
@@ -53,13 +54,37 @@ def check(dest):
                     page.get_by_text("Sampled peaks & model diagnostics",exact=True).click()
                     with page.expect_download() as d:
                         page.locator("#export").click()
-                    assert len(Path(d.value.path()).read_text().splitlines())==202
+                    rows=Path(d.value.path()).read_text().splitlines()
+                    assert len(rows)==202 and rows[0].endswith("rs1_intensity_over_incident")
+                    for field,value in {"mask":"11","startMm":"100","endMm":"100.00001",
+                                        "points":"5","probeMm":"100.00001","probeNm":"532"}.items():
+                        page.locator("#"+field).fill(value)
+                    page.get_by_role("button",name="Measure").click()
+                    assert "100.00001" in page.locator("#peak").inner_text()
+                    assert "boundary" in page.locator("#warning").inner_text()
+                    page.locator("#fitScale").check()
+                    page.locator("#setup summary").click()
+                    page.get_by_text("Sampled peaks & model diagnostics",exact=True).click()
+                    page.evaluate("window.scrollTo(0,0)")
+                    assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+                    page.screenshot(path=dest/f"weak-{kind}.png",full_page=True)
+                    page.locator("#fieldDemo").click()
+                    page.get_by_text("Probe I/I₀ = 87.351",exact=False).wait_for()
+                    assert page.locator("#irr").inner_text()=="1024"
+                    assert page.locator("#sphere").is_checked()
+                    page.locator("#sphere").uncheck()
+                    assert not page.locator("#comparison").is_visible()
+                    page.locator("#sphere").check()
+                    assert "−936.649" in page.locator("#rsValue").inner_text().replace("-","−")
+                    assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+                    page.evaluate("window.scrollTo(0,0)")
+                    page.screenshot(path=dest/f"spherical-{kind}.png",full_page=True)
                     assert not errors, errors
                     page.close()
                 browser.close()
         finally:
             srv.shutdown()
-    print("Desktop 1320×900 + mobile 390×844: keyboard mask, detuning, flat, validation, 201-row CSV, overflow and JS error checks passed.")
+    print("Desktop 1320×900 + mobile 390×844: keyboard mask, detuning, flat, validation, two-model CSV, weak monotone endpoint, zoom and RS1 overlay passed.")
 
 if __name__ == "__main__":
     ap=argparse.ArgumentParser()
