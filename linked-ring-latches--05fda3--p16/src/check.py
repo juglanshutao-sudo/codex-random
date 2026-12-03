@@ -1,5 +1,6 @@
 """Standalone certificate verifier. No imports from the solver; literal Gray chains define all legal rod ends."""
 import argparse
+from collections import deque
 import hashlib
 import json
 from pathlib import Path
@@ -44,10 +45,10 @@ def verify(board,cert):
     for rod,ends in rods.items():
         require(isinstance(rod,str) and rod.strip() and len(rod)<=48 and isinstance(ends,list) and len(ends)==len(widths)
                 and all(type(k) is int and 0<=k<=w for k,w in zip(ends,widths)) and any(ends),"接线错误")
-    def step(state,rod):
-        rows=bits(state)
+    def projected_step(rows,rod,indices):
         after=[]
-        for row,k,order in zip(rows,rods[rod],positions):
+        for row,i in zip(rows,indices):
+            k,order=rods[rod][i],positions[i]
             if k:
                 j=len(row)-k
                 new=row[:j]+("1" if row[j]=="0" else "0")+row[j+1:]
@@ -56,14 +57,60 @@ def verify(board,cert):
                 after.append(new)
             else:
                 after.append(row)
-        return ":".join(after)
+        return tuple(after)
+    def step(state,rod):
+        nxt=projected_step(bits(state),rod,range(len(widths)))
+        return ":".join(nxt) if nxt is not None else None
     goal_rank=[p[r] for p,r in zip(positions,bits(goal))]
+    abstract=[]
     def h(state):
-        return max(abs(p[r]-g) for r,p,g in zip(bits(state),positions,goal_rank))
-    require(isinstance(cert,dict) and cert.get("format")=="rings-v1","证书格式错误")
+        rows=bits(state)
+        base=max(abs(p[r]-g) for r,p,g in zip(rows,positions,goal_rank))
+        for (i,j),table in abstract:
+            key=(rows[i],rows[j])
+            require(key in table,"下界状态落在目标投影分量外")
+            base=max(base,table[key])
+        return base
+    require(isinstance(cert,dict) and cert.get("format") in ("rings-v1","rings-pairs-v1"),"证书格式错误")
     digest=hashlib.sha256(json.dumps(board,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
     require(cert.get("board_sha256")==digest,"证书与题板摘要不符")
     status=cert.get("status")
+    if cert["format"]=="rings-pairs-v1":
+        pairs=cert.get("pair_rows")
+        require(isinstance(pairs,list) and len(pairs)>0,"缺少投影排号")
+        used=set()
+        for pair in pairs:
+            require(isinstance(pair,list) and len(pair)==2 and all(type(i) is int for i in pair)
+                    and 0<=pair[0]<pair[1]<len(widths) and tuple(pair) not in used,"无效或重复投影排号")
+            used.add(tuple(pair))
+        require(sum(1<<(widths[i]+widths[j]) for i,j in used)<=200000,"投影域容量超过格式上限")
+        if "projected_rows" in cert:
+            pair=cert["projected_rows"]
+            require(status=="unreachable" and isinstance(pair,list) and all(type(i) is int for i in pair)
+                    and pair in pairs,"无效的投影不可达声明")
+            raw=cert.get("goal_closure")
+            require(isinstance(raw,list) and all(isinstance(s,str) for s in raw),"缺少投影目标闭包")
+            closure={tuple(s.split(":")) for s in raw}
+            g=tuple(board["goal"][i] for i in pair); origin=tuple(board["start"][i] for i in pair)
+            require(len(raw)==len(closure) and g in closure and origin not in closure,"目标投影闭包端点错误")
+            for s in closure:
+                require(len(s)==2 and all(r in positions[i] for r,i in zip(s,pair)),"投影位宽错误")
+                for rod in rods:
+                    nxt=projected_step(s,rod,pair)
+                    require(nxt is None or nxt in closure,f"投影闭包漏边 {s} --{rod}--> {nxt}")
+            return f"不可达已证 · 双排 {pair} 目标闭包 {len(closure)} 个状态"
+        if status=="shortest":
+            for pair in pairs:
+                goal_pair=tuple(board["goal"][i] for i in pair)
+                dist={goal_pair:0}; todo=deque([goal_pair])
+                while todo:
+                    cur=todo.popleft()
+                    for rod in rods:
+                        nxt=projected_step(cur,rod,pair)
+                        if nxt is not None and nxt not in dist:
+                            dist[nxt]=dist[cur]+1
+                            todo.append(nxt)
+                abstract.append((pair,dist))
     if status=="unreachable":
         raw=cert.get("closure")
         require(isinstance(raw,list) and all(isinstance(s,str) for s in raw),"缺少闭包")

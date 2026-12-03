@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from heapq import heappop, heappush
 import json
+import os
+import tempfile
 from pathlib import Path
 
 def unique(pairs):
@@ -77,17 +79,46 @@ class Board:
     def label(self,state):
         return ":".join(f"{v:0{w}b}" for v,w in zip(state,self.widths))
 
-def search(board,limit):
+def search(board,limit,heuristic="rank",pair_budget=8192,total_limit=None):
     if type(limit) is not int or not 0<=limit<=200000:
         raise ValueError("limit 必须为 0–200000 的整数")
+    if heuristic not in {"rank","pairs"}:
+        raise ValueError("未知下界")
+    if total_limit is not None and (type(total_limit) is not int or not 0<=total_limit<=400000):
+        raise ValueError("total-limit 必须在 0–400000 之间")
     target = tuple(map(rank,board.goal))
-    def bound(s):
+    def rank_bound(s):
         return max(abs(rank(v)-r) for v,r in zip(s,target))
+    result={"format":"rings-v1","board_sha256":fingerprint(board.data)}
+    bound=rank_bound
+    abstract_work=0
+    if heuristic=="pairs":
+        from projections import tables
+        limit_for_tables=pair_budget if total_limit is None else min(pair_budget,total_limit)
+        if type(pair_budget) is not int or not 0<=pair_budget<=200000:
+            raise ValueError("pair-budget 必须在 0–200000 之间")
+        db=tables(board,limit_for_tables)
+        abstract_work=sum(len(d) for _,d in db)
+        result["abstract_expanded"]=abstract_work
+        result["rank_start_bound"]=rank_bound(board.start)
+        result["pair_rows"]=[list(pair) for pair,_ in db]
+        if db:
+            result["format"]="rings-pairs-v1"
+        for pair,table in db:
+            if tuple(board.start[i] for i in pair) not in table:
+                closure=[":".join(f"{v:0{board.widths[i]}b}" for i,v in zip(pair,s)) for s in sorted(table)]
+                return {**result,"status":"unreachable","expanded":0,
+                        "projected_rows":list(pair),"goal_closure":closure}
+        def pair_bound(s):
+            return max([rank_bound(s)]+[table[s[pair[0]],s[pair[1]]] for pair,table in db])
+        bound=pair_bound
+        result["start_bound"]=bound(board.start)
+    if total_limit is not None:
+        limit=min(limit,total_limit-abstract_work)
     queue=[(bound(board.start),0,board.start)]
     distance={board.start:0}
     parents={}
     expanded={}
-    result={"format":"rings-v1","board_sha256":fingerprint(board.data)}
     while queue:
         f, neg_g, state=heappop(queue)
         g=-neg_g
@@ -115,17 +146,36 @@ def search(board,limit):
     return {**result,"status":"unreachable","expanded":len(expanded),
             "closure":[board.label(s) for s in sorted(expanded)]}
 
+def write_certificate(path,text):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=path.parent,
+                                         prefix=".rings-",delete=False) as stream:
+            temporary=Path(stream.name)
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary,path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
 def main():
     p=argparse.ArgumentParser(description="共闩九连环 · 求最短杆序或不可达闭包")
     p.add_argument("board",type=Path)
     p.add_argument("--limit",type=int,default=50000,help="最多展开的联合状态数，默认 50000")
+    p.add_argument("--heuristic",choices=("rank","pairs"),default="rank",help="单排格雷秩或双排抽象距离下界")
+    p.add_argument("--pair-budget",type=int,default=8192,help="所有选用双排的笛卡尔域容量之和的上限")
+    p.add_argument("--total-limit",type=int,help="抽象展开与联合展开之和的硬上限")
     p.add_argument("--out",type=Path,help="证书或未决报告；默认打印 JSON")
     args=p.parse_args()
     try:
-        result=search(Board.parse(load(args.board)),args.limit)
+        if args.out and args.out.exists() and args.out.samefile(args.board):
+            raise ValueError("输出与输入题板是同一文件")
+        result=search(Board.parse(load(args.board)),args.limit,args.heuristic,args.pair_budget,args.total_limit)
         output=json.dumps(result,ensure_ascii=False,indent=2)+"\n"
         if args.out:
-            args.out.write_text(output)
+            write_certificate(args.out,output)
             print(f"{result['status']}  expanded={result['expanded']}  {args.out}")
         else:
             print(output,end="")
