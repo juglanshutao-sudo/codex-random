@@ -1,0 +1,28 @@
+{
+  "schema": "coupon-fold/1",
+  "name": "失败样例 · 折区重叠",
+  "unit": "mm",
+  "width": 25,
+  "material": "DC01 / lot S1",
+  "grain": "transverse",
+  "t": 1,
+  "legs": [
+    35,
+    3,
+    36
+  ],
+  "bends": [
+    {
+      "tool": "P88 / V12",
+      "r": 2,
+      "turn": 90,
+      "face": "A inside"
+    },
+    {
+      "tool": "P88 / V12",
+      "r": 1.5,
+      "turn": -60,
+      "face": "B inside"
+    }
+  ]
+}

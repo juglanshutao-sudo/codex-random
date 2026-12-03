@@ -1,0 +1,34 @@
+{
+  "slot": "P14",
+  "title": "折返行 · Bidi Run Sheet",
+  "category": "G",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P14",
+  "owner": "/root/p14",
+  "claim_event": "20261202-e4635f3d/P14/1",
+  "claim_sequence": 1657,
+  "path": "bidi-run-sheet--e4635f3d--p14",
+  "core_mechanism": "先以 Unicode UAX #9 的段落规则求方向层级，再按换行重置末尾空白并作按级翻转，输出按码点的双向位置索引及隔离区间。",
+  "purpose": "让排版工程师查看混合阿拉伯文、数字、拉丁文及括号的段落在不同换行处如何重新排列。",
+  "main_user_action": "输入双向段落、指定段落基方向和几个手动换行点；按逻辑位置选一个字符核对视觉位置与嵌入层级，修改隔离片段后导出两套可重放映射。",
+  "inputs_outputs": "UTF-8 文本、基方向和断行点 → 行内逻辑/视觉映射、字符层级、带码点标签的排版轨迹。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+  "run": "python sheet.py replay examples/after.json --pick utf16:18",
+  "demo": "evidence/after.txt",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P14-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/secondbench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P14-practical-final.md",
+      "code": "ad929225ccf95530e5fcae984234409918e73001"
+    }
+  ],
+  "scope": "检查双向文本在既定换行处的视觉次序、逻辑位置与段级/行级差异，并核验存档与独立实现。",
+  "limits": "绑定 Unicode 16.0、FriBidi 与指定 ICU 对照，覆盖双向布局；字形塑形和字体渲染另由排版系统完成。"
+}

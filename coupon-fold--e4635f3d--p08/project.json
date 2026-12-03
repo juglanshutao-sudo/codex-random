@@ -1,0 +1,34 @@
+{
+  "slot": "P08",
+  "title": "折弯试片账 · Coupon Fold",
+  "category": "C",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P08",
+  "owner": "/root/p08",
+  "claim_event": "20261202-e4635f3d/P08/1",
+  "claim_sequence": 1651,
+  "path": "coupon-fold--e4635f3d--p08",
+  "core_mechanism": "由外部虚交尖角尺寸之和减掉原坯长得到折弯扣除，按回转角及内半径换为弯曲补偿量和中性层 K；用重复试片统计离散度并向同一可用工况的截面逐折累计扣除。",
+  "purpose": "让使用直线折弯试片的钣金设计师把一次实测反算成特定材料与工装的展开参数，并给下一件截面出下料尺寸。",
+  "main_user_action": "录入同一板厚、材料、刀模和折角的数块已成形试片尺寸，核对量尺草图；逐件看反算值和异常，锁定有效工况，输入多折截面的外部尖角尺寸并导出带折线的展开样张和尺寸单。",
+  "inputs_outputs": "试片平长、两侧外部虚交尺寸、实测内半径、转角、料厚和工装标签；目标折线截面 → 工况表、逐折 BA/BD、展开长度、含切边/折线的 SVG 或 DXF 及复核单。",
+  "research": false,
+  "demand_driven": true,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+  "run": "python fold.py inspect examples/config.json examples/coupons.csv",
+  "demo": "evidence/offset/sheet.html",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P08-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/secondbench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P08-practical-final.md",
+      "code": "ad929225ccf95530e5fcae984234409918e73001"
+    }
+  ],
+  "scope": "用重复试片反算特定工况的折弯扣除，校验多折截面内面和展开尺寸，并导出可复核的下料包。",
+  "limits": "软件几何与工况检查经过复算，实际折弯回弹、机床定位和制造精度未经本批实物试验。"
+}

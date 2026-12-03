@@ -1,0 +1,218 @@
+{
+  "flag_bits": {
+    "sensor_dark": 1,
+    "sensor_light": 2,
+    "above_base": 4,
+    "output_white": 8,
+    "output_black": 16
+  },
+  "frames": [
+    {
+      "frame": "01",
+      "source": "C01.tif",
+      "status": "OK",
+      "issues": [],
+      "guidance": "",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          0,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          396,
+          399,
+          392
+        ]
+      },
+      "border": {
+        "rect": [
+          15,
+          2,
+          33,
+          10
+        ],
+        "valid": 330,
+        "seen": 330,
+        "median": [
+          0.8000457770656901,
+          0.5500343327992676,
+          0.30002288853284503
+        ],
+        "spread_OD": [
+          0.0029144651349955948,
+          0.0029177277008992646,
+          0.0029187353954441774
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          5.384389251849681e-05,
+          5.422016468930352e-05,
+          6.0746279794354105e-05
+        ],
+        "issue": ""
+      },
+      "positive": "positive-01.tif",
+      "flags": "flags-01.tif"
+    },
+    {
+      "frame": "02",
+      "source": "C02.tif",
+      "status": "CHECK",
+      "issues": [
+        "border mismatch G"
+      ],
+      "guidance": "",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          0,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          428,
+          429,
+          427
+        ]
+      },
+      "border": {
+        "rect": [
+          15,
+          2,
+          33,
+          10
+        ],
+        "valid": 330,
+        "seen": 330,
+        "median": [
+          0.8000457770656901,
+          0.31902037079423207,
+          0.30002288853284503
+        ],
+        "spread_OD": [
+          0.003087630481109472,
+          0.0030811028629260644,
+          0.003099497138058818
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          5.384389251849681e-05,
+          -0.23651716309143864,
+          6.0746279794354105e-05
+        ],
+        "issue": "border mismatch G"
+      },
+      "positive": "positive-02.tif",
+      "flags": "flags-02.tif"
+    },
+    {
+      "frame": "03",
+      "source": "C03.tif",
+      "status": "RESCAN",
+      "issues": [
+        "output_black R",
+        "sensor_light R",
+        "above_base R"
+      ],
+      "guidance": "Check film base, crop and scan exposure",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          1221,
+          0,
+          0
+        ],
+        "above_base": [
+          1221,
+          0,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          0
+        ],
+        "output_black": [
+          1647,
+          426,
+          423
+        ]
+      },
+      "border": {
+        "rect": [
+          15,
+          2,
+          33,
+          10
+        ],
+        "valid": 330,
+        "seen": 330,
+        "median": [
+          0.7998855573357748,
+          0.5499198901350424,
+          0.29996185244525825
+        ],
+        "spread_OD": [
+          0.0029271278356201593,
+          0.002930822059633731,
+          0.0029185869106911734
+        ],
+        "clipped_fraction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_OD": [
+          -3.313802143080085e-05,
+          -3.615053749149396e-05,
+          -2.7614754468426956e-05
+        ],
+        "issue": ""
+      },
+      "positive": "positive-03.tif",
+      "flags": "flags-03.tif"
+    }
+  ]
+}

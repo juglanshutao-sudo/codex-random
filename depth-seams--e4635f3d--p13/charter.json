@@ -1,0 +1,38 @@
+{
+  "slug": "depth-seams",
+  "title": "雾中插景 · Depth Seams",
+  "category": "G",
+  "purpose": "让合成人员把实心招牌插进已有的雾层，移动其深度并逐像素解释前后遮挡。",
+  "action": "载入雾、灯牌和栅栏的样本图，合并两层体积，在雾中间插入或移动牌面，用不透明前景挖去后景，展开一个像素的贡献并导出新深图及平面图。",
+  "mechanism": "逐像素按 Z、ZBack 与表面深度切开均匀介质区间，按消光系数合并共占区间，用预乘色从前向后合成表面及体样本。",
+  "io": "带格式版本的逐像素深样本 JSON（面样本和有限均匀体）与层操作 → 分段深样本 JSON、线性 RGBA、可视 PNG、像素贡献轨迹。",
+  "difference": "历史 Mirror Chamber 追踪几何镜面反射，Pullproof 分解平面油墨子集，本项接收已渲染的逐像素深样本，通过区间分割合成跨层遮挡。与同期声象引擎的扬声器方向分解也无共享核心。",
+  "hard": [
+    "不损失原体透射率地分割体样本，按系数混合重叠有色介质并处理近透明薄片。",
+    "定义恰好共深的面、端点上的面与不透明遮罩的处理，保存足以重新合并的中间深样本。"
+  ],
+  "risk": "无法仅从 alpha=1 的有限厚度体反推有限消光系数。初版明定体输入 alpha<1、可完全不透明的表面与共深面排序标识，越界输入返回像素位置。",
+  "validation": "对照独立细步长体积分、单雾中点透射 0.5 的解析案例、面前后移动、输入层顺序置换及切开再合并不变量。验收既比较浮点 RGBA，也从输出深图重开、再次插层并核对平面图。",
+  "conditions": "Python 3、NumPy、Pillow；自造或许可明确的深图，不依赖 Nuke。探查未发现 OpenEXR/OIIO Python 或 oiiotool；深样本交换格式应自说明，明确其与 EXR 生产 I/O 的边界。",
+  "value": "系统语义与合成工作流。2026-12-02 查阅 Foundry 的 DeepMerge 节点文档，看到深输入合并与前景 holdout 两项实际操作。本项目推断逐段回放有助于定位雾中插景的遮挡差异，可用修改一个深度所需的操作与结果复算检验。",
+  "refs": [
+    {
+      "name": "OpenEXR《Interpreting Deep Pixels》",
+      "url": "https://openexr.com/en/latest/InterpretingDeepPixels.html",
+      "comparison": "实读点样本、体样本、分割及合并规范。以齐次体分割后重组成相同透射和预乘色作数值标尺，先限单 alpha。"
+    },
+    {
+      "name": "OpenImageIO ImageBufAlgo",
+      "url": "https://openimageio.readthedocs.io/en/stable/imagebufalgo.html",
+      "comparison": "实读 deep_merge、deep_holdout、flatten 的接口语义。对齐可保留深结果及不透明深度门限，并明确省去辅助通道。"
+    },
+    {
+      "name": "Foundry Nuke DeepMerge",
+      "url": "https://learn.foundry.com/nuke/content/reference_guide/deep_nodes/deepmerge.html",
+      "comparison": "实读合并与遮罩示例及可选的体积遮罩。交付能在具体深度执行不透明遮罩，半透明遮罩作为成熟产品的能力差距。"
+    }
+  ],
+  "query": "deep composit|deep[_ -]merge|ZBack|深图像|深样本|深度合成|体样本",
+  "slot": "P13",
+  "path": "depth-seams--e4635f3d--p13"
+}

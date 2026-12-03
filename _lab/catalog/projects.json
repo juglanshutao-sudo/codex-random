@@ -315,6 +315,21 @@
     "path": "annulus-witness--7cefd08fc5--p15"
   },
   {
+    "title": "对跖线两侧的初始方位",
+    "summary": "用 WGS84 椭球直接问题在终点施加已知米制位移，重新求逆得到方位与距离。比较 δα≈δx横向/m12 的线性预测、球面指标与实测圆周角差，辨别同支路微分和最短支路跳变。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "antipode-bearing--e4635f3d--p04/project.json",
+    "source_sha256": "0d94305c3cdcaadfdde3964cc320de583043c7f6f8c29106d188945f17974324",
+    "project_id": "20261202-e4635f3d-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P04-acceptance.md",
+    "demo": "demo/short/short-baselines.png",
+    "run": "python bearing.py study --out new-study",
+    "batch_id": "20261202-e4635f3d",
+    "path": "antipode-bearing--e4635f3d--p04"
+  },
+  {
     "title": "Aperture Card",
     "summary": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
     "category": "C",
@@ -1090,6 +1105,21 @@
     "run": "python examples/reproduce.py",
     "batch_id": "20261201-993475da",
     "path": "bib-portage--993475da--p07"
+  },
+  {
+    "title": "折返行 · Bidi Run Sheet",
+    "summary": "先以 Unicode UAX #9 的段落规则求方向层级，再按换行重置末尾空白并作按级翻转，输出按码点的双向位置索引及隔离区间。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "bidi-run-sheet--e4635f3d--p14/project.json",
+    "source_sha256": "a02b41482f2c75db402d5286728f1eee0bb482013cc0e4f328cd278e4899b181",
+    "project_id": "20261202-e4635f3d-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P14-acceptance.md",
+    "demo": "evidence/after.txt",
+    "run": "python sheet.py replay examples/after.json --pick utf16:18",
+    "batch_id": "20261202-e4635f3d",
+    "path": "bidi-run-sheet--e4635f3d--p14"
   },
   {
     "title": "Binder Trace · 自由变量去了哪里？",
@@ -2858,6 +2888,21 @@
     "path": "catenary-bias--228c491e5f--p02"
   },
   {
+    "title": "前沿到来之前：延迟信号的拉普拉斯反演",
+    "summary": "对含 exp(−as) 的传递函数比较原样反演与显式提取时延后按 t−a 反演；测试固定 Talbot、de Hoog 加速傅里叶与 Gaver–Stehfest。以独立时域闭式值校核，并用实际复变函数调用数配平预算。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "causal-contour--e4635f3d--p01/project.json",
+    "source_sha256": "03073cfc925dbad2cb6edb8e7e5aa993cfea2053ffafd9dfab014487136cadff",
+    "project_id": "20261202-e4635f3d-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P01-acceptance.md",
+    "demo": "example/contours.png",
+    "run": "python check.py example",
+    "batch_id": "20261202-e4635f3d",
+    "path": "causal-contour--e4635f3d--p01"
+  },
+  {
     "title": "Causal Post",
     "summary": "向量时钟依赖门限、逐节点保留缓冲、幂等去重与因果广播日志",
     "category": "G",
@@ -3614,6 +3659,21 @@
       "B"
     ],
     "path": "cloudmark-rally--e013--p09"
+  },
+  {
+    "title": "临界簇的代价",
+    "summary": "在二维周期格点上运行 Wolff 单簇与随机单点 Metropolis 采样，固定更新次数间隔采样，按每百万次实际邻边检查换算有效样本数。另报计时和独立种子间波动。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "cluster-cost--e4635f3d--p02/project.json",
+    "source_sha256": "66c426c4483ae134b7007ff992f58ca41e52dcc2ea5ab7939d34963d23b20257",
+    "project_id": "20261202-e4635f3d-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P02-acceptance.md",
+    "demo": "evidence/critical-sensitivity.png",
+    "run": "python budget.py --size 24 --temperature tc --observable abs_m --budget 1000000",
+    "batch_id": "20261202-e4635f3d",
+    "path": "cluster-cost--e4635f3d--p02"
   },
   {
     "title": "岸格雨量账",
@@ -4455,6 +4515,21 @@
     "demo": "evidence/bottlenecks.json",
     "batch_id": "20261201-b7f31",
     "path": "coupon-cabinet--b7f31--p02"
+  },
+  {
+    "title": "折弯试片账 · Coupon Fold",
+    "summary": "由外部虚交尖角尺寸之和减掉原坯长得到折弯扣除，按回转角及内半径换为弯曲补偿量和中性层 K；用重复试片统计离散度并向同一可用工况的截面逐折累计扣除。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "coupon-fold--e4635f3d--p08/project.json",
+    "source_sha256": "d323676d0de66114bfe39705838322a384b9c554fa042ca5995e4c77b533106f",
+    "project_id": "20261202-e4635f3d-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P08-acceptance.md",
+    "demo": "evidence/offset/sheet.html",
+    "run": "python fold.py inspect examples/config.json examples/coupons.csv",
+    "batch_id": "20261202-e4635f3d",
+    "path": "coupon-fold--e4635f3d--p08"
   },
   {
     "title": "Coupon Observatory",
@@ -5758,6 +5833,21 @@
     "path": "depletion-passes--7cefd08fc5--p04"
   },
   {
+    "title": "雾中插景 · Depth Seams",
+    "summary": "逐像素按 Z、ZBack 与表面深度切开均匀介质区间，按消光系数合并共占区间，用预乘色从前向后合成表面及体样本。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "depth-seams--e4635f3d--p13/project.json",
+    "source_sha256": "922890e6265615b80ce7c855c5ce09815b1a32a928ce7eb33503a1679429be41",
+    "project_id": "20261202-e4635f3d-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P13-acceptance.md",
+    "demo": "evidence/fence-crossing.png",
+    "run": "python depth_seams.py trace examples/one-ray.deep.json 0 0",
+    "batch_id": "20261202-e4635f3d",
+    "path": "depth-seams--e4635f3d--p13"
+  },
+  {
     "title": "递降印契",
     "summary": "从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性",
     "category": "G",
@@ -7030,6 +7120,21 @@
     "path": "ferry-scroll-theatre--f706594b80d9--p12"
   },
   {
+    "title": "轴上的黎明 · 三孔圈声诗",
+    "summary": "积分随时间变化的每秒转数得到连续角相位；每条孔环用有限角宽的喷口与通孔的重叠度驱动空气流量包络。三环共享轴相位；改变一处孔位置可把齐整泛音列变成每转一次的脉动。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "ferry-siren--e4635f3d--p11/project.json",
+    "source_sha256": "62e8643c63d0e3066823e54c6befa4b9fb133eecb4025a399d59c1f75140b29e",
+    "project_id": "20261202-e4635f3d-P11",
+    "version": "V3.1",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P11-acceptance.md",
+    "demo": "performance/dawn.wav",
+    "run": "python siren.py score.json --out replay",
+    "batch_id": "20261202-e4635f3d",
+    "path": "ferry-siren--e4635f3d--p11"
+  },
+  {
     "title": "场序见证",
     "summary": "逐帧解码，按运动量筛选 idet 场序票，再用时间窗和连续帧定位需人工分场回看的位置。",
     "category": "C",
@@ -7511,6 +7616,21 @@
     "run": "python folder_vote.py evaluate examples/labelled.json heldout.json",
     "batch_id": "20261201-62de97",
     "path": "folder-vote--62de97--p13"
+  },
+  {
+    "title": "半张月台 · 抽片纸芝居",
+    "summary": "固定窗内，上一张图整体侧移露出下一张。原创图分开构图，指定距离时两图对接为第三幅构图；第 k 幅的台词错位印于堆尾可读的前一张背面，闭环安排始末。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "folding-wharf--e4635f3d--p12/project.json",
+    "source_sha256": "9c224f2389732d9d6e36155104afc9fb289b21a39bbf61f9028a8e94421fc8c3",
+    "project_id": "20261202-e4635f3d-P12",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P12-acceptance.md",
+    "demo": "edition/half-platform.pdf",
+    "run": "python src/rehearse.py",
+    "batch_id": "20261202-e4635f3d",
+    "path": "folding-wharf--e4635f3d--p12"
   },
   {
     "title": "褶页 Foldroom",
@@ -11026,6 +11146,21 @@
       "回放"
     ],
     "path": "last-post--a27f--p14"
+  },
+  {
+    "title": "末班验票室",
+    "summary": "六位打孔图案产生 64 张票。预设候选规则涉及镜像孔、相邻孔与行奇偶。每次查询返回两个二值判定，将候选按预测对分组，按完整真值表合并等价规则。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "last-punch-office--e4635f3d--p10/project.json",
+    "source_sha256": "dcf95a70421a60a48c45541a0416ad9a1b522394492dfc839f282cd1617eb9c3",
+    "project_id": "20261202-e4635f3d-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P10-acceptance.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261202-e4635f3d",
+    "path": "last-punch-office--e4635f3d--p10"
   },
   {
     "title": "最后一圈",
@@ -14960,6 +15095,21 @@
     "path": "pinjoint-score--d5305138--p14"
   },
   {
+    "title": "最后一班渡船 · 侧光针幕",
+    "summary": "保留每根针的离散高度，印模和滚轮只改触及的针；沿灯的投影方向累计实体针杆在白底上的投影覆盖，多个阴影取并集，独立记录压印和灯位关键帧。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "pinlight-ferry--e4635f3d--p09/project.json",
+    "source_sha256": "95de42f763fb2dffda222b5b089f8f7713e9f290d29ac252e239c1d3c5b1dd9b",
+    "project_id": "20261202-e4635f3d-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P09-acceptance.md",
+    "demo": "evidence/last-ferry.mp4",
+    "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261202-e4635f3d",
+    "path": "pinlight-ferry--e4635f3d--p09"
+  },
+  {
     "title": "等和骰子的补集对偶与循环谱",
     "summary": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
     "category": "F",
@@ -18503,6 +18653,21 @@
     "path": "proof-slice--7f42--p16"
   },
   {
+    "title": "脉冲归相 · Pulse Fold",
+    "summary": "按每个频道的物理频率计算相对最高频的冷等离子传播延迟，沿时间移位时只保留有效范围，按观测起点和固定周期累计相位箱。分子带、分子积分保留有效计数，不把失效边缘循环绕回。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "pulse-fold--e4635f3d--p07/project.json",
+    "source_sha256": "53e54a953ed1a9311167bb5f68817e535a7393a1e2967bb60f644c548d51b366",
+    "project_id": "20261202-e4635f3d-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P07-acceptance.md",
+    "demo": "evidence/full/band-agreement.png",
+    "run": "python demo.py --out run-excerpt",
+    "batch_id": "20261202-e4635f3d",
+    "path": "pulse-fold--e4635f3d--p07"
+  },
+  {
     "title": "Pulse Sieve",
     "summary": "比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别",
     "category": "F",
@@ -19539,6 +19704,21 @@
     "path": "rehearsal-sides--18dc73--p11"
   },
   {
+    "title": "档案连径 · Relation Walks",
+    "summary": "将关系路径表达式编译为含 ε 转移的 Thompson 自动机；在带正反邻接表的图节点与自动机状态的乘积空间遍历，由最少实际边数的前驱链重建有方向的边见证。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "relation-walks--e4635f3d--p15/project.json",
+    "source_sha256": "e369a2fd73cedfb78e659d7dceed497c5adbc86d51faadc74df458db21ff4b15",
+    "project_id": "20261202-e4635f3d-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P15-acceptance.md",
+    "demo": "evidence/source-correction.txt",
+    "run": "python walks.py replay examples/catalogue.json evidence/after-result.json --audit --sources",
+    "batch_id": "20261202-e4635f3d",
+    "path": "relation-walks--e4635f3d--p15"
+  },
+  {
     "title": "Relay Hex",
     "summary": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
     "category": "B",
@@ -20247,6 +20427,21 @@
       "像素中心"
     ],
     "path": "roi-overlap--ece7--p08"
+  },
+  {
+    "title": "整卷同底 · Roll Base",
+    "summary": "从有效边框像素估计通道片基及离散度，计算相对光密度 -log10(T/B)，用共同斜率或可调整的逐通道增益映为正像。标出越界和饱和像素，整卷共用基准，逐帧裁切与例外保存在独立配方。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "roll-base--e4635f3d--p05/project.json",
+    "source_sha256": "36ecdccd065fd978357a0c92a3ae78d2118728e8cd6c7576feca985fc35534c0",
+    "project_id": "20261202-e4635f3d-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P05-acceptance.md",
+    "demo": "evidence/field-trial/comparison.jpg",
+    "run": "python rollbase.py trial examples/field.json 01 new-trial",
+    "batch_id": "20261202-e4635f3d",
+    "path": "roll-base--e4635f3d--p05"
   },
   {
     "title": "布卷验收图",
@@ -22650,6 +22845,21 @@
     "path": "sparse-image-map--423832--p08"
   },
   {
+    "title": "扇区声路 · Speaker Sectors",
+    "summary": "在水平圆周上分解相邻扬声器的方向基，按目的方向求非负 VBAP 系数并作二范数归一，沿展开的角轨迹逐采样更新，保留物理箱号与文件通道顺序。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "speaker-sectors--e4635f3d--p16/project.json",
+    "source_sha256": "7c91dea943ff6f114b230fe7dfd8cc5735a3d202194adaeb1eb544f9093eb7b8",
+    "project_id": "20261202-e4635f3d-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P16-acceptance.md",
+    "demo": "demo/route.png",
+    "run": "python vbap.py inspect examples/boxes.csv",
+    "batch_id": "20261202-e4635f3d",
+    "path": "speaker-sectors--e4635f3d--p16"
+  },
+  {
     "title": "Specimen Radius",
     "summary": "按机构标识和球面距离结合定位不确定度区分可疑与待定",
     "category": "C",
@@ -22929,6 +23139,21 @@
     "run": "python3 -m http.server 4115 --bind 127.0.0.1",
     "batch_id": "20261201-a9e47c31",
     "path": "split-pot--a9e47c31--p15"
+  },
+  {
+    "title": "条纹也会通过分辨率检验吗",
+    "summary": "对带限的非负周期合成光学标靶产生泊松光子，二项分拆单帧形成两幅半剂量图。第二对曝光维持相同总剂量和传感器条纹；第三对将标靶平移后复位，使条纹相位改变。逐环估计 FRC，另统计真实无光学信号的条纹环越过 1/7 的比例。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "split-ring--e4635f3d--p03/project.json",
+    "source_sha256": "8fbc5f01d92e56de9ca2888fc8142483c6e66031501de5aaf14b764d4bffd925",
+    "project_id": "20261202-e4635f3d-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P03-acceptance.md",
+    "demo": "evidence/phase/phase-figure.png",
+    "run": "python split_ring.py examples/quick.json quick-run",
+    "batch_id": "20261202-e4635f3d",
+    "path": "split-ring--e4635f3d--p03"
   },
   {
     "title": "Spoke Fork",
@@ -23814,6 +24039,21 @@
     "demo": "evidence/cli-v3.txt",
     "batch_id": "20261201-60acf055",
     "path": "strata-witness--60acf055--p08"
+  },
+  {
+    "title": "纸条断点 · Strip Break",
+    "summary": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "strip-break--e4635f3d--p06/project.json",
+    "source_sha256": "120825c7e93f6d7124bdbb6edc23cbad3733d5d59e7b3754f85fdf3901ff8f98",
+    "project_id": "20261202-e4635f3d-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-e4635f3d/reviews/P06-acceptance.md",
+    "demo": "evidence/mixed-desktop.png",
+    "run": "python tools/demo.py new-demo",
+    "batch_id": "20261202-e4635f3d",
+    "path": "strip-break--e4635f3d--p06"
   },
   {
     "title": "条带复原 · Stripe Salvage",

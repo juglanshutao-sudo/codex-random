@@ -1,0 +1,34 @@
+{
+  "slot": "P16",
+  "title": "扇区声路 · Speaker Sectors",
+  "category": "G",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P16",
+  "owner": "/root/p16",
+  "claim_event": "20261202-e4635f3d/P16/1",
+  "claim_sequence": 1659,
+  "path": "speaker-sectors--e4635f3d--p16",
+  "core_mechanism": "在水平圆周上分解相邻扬声器的方向基，按目的方向求非负 VBAP 系数并作二范数归一，沿展开的角轨迹逐采样更新，保留物理箱号与文件通道顺序。",
+  "purpose": "让声音设计者把移动单声源按实际水平扬声器方位渲染到多声道，检查经过阵列接缝时各箱收到的信号。",
+  "main_user_action": "导入单声道 WAV 与箱位/声道映射，为声源指定跨越正负 180° 的关键帧路径，检查活跃箱对与增益；移去一只箱重新计算覆盖，再输出多声道 WAV 和箱号表。",
+  "inputs_outputs": "PCM 单声道、按输出通道命名的箱位表、带时间的方位关键帧 → 多声道 WAV、逐时刻激活箱对及增益记录、不可覆盖区报告。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python vbap.py inspect examples/boxes.csv",
+  "demo": "demo/route.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P16-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P16-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "把移动声源渲染到不等距水平箱阵列，标明覆盖缺口；逐箱点名音和独立轨迹核验用于定位接线与渲染误差。",
+  "limits": "多声道 PCM 和路由均可独立解码；现场箱位、房间声学与主观声像定位未经实物监听。"
+}

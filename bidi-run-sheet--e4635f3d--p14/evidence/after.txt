@@ -1,0 +1,76 @@
+BIDI RUN SHEET  |  Unicode 16.0.0  |  (GNU FriBidi) 1.0.16
+38 scalars  /  2 paragraphs  /  5 lines
+
+P0  [0,21)  base=1
+  LRI at 4  PDI 10  depth=1  end=11
+
+P1  [21,38)  base=0
+  RLI at 30  PDI 34  depth=1  end=35
+
+LINE 0  /  P0  /  scalars [0,8)
+  left -> right  SP | I | D | LRI | ( | SP | U+05D1 | U+05D0
+  visual -> L    7 5 6 4 3 2 1 0
+  L -> slot      7 6 5 4 3 1 2 0
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+    0  U+05D0    U+05D0   R       0..2       0..1      1 -> 1   0:7
+    1  U+05D1    U+05D1   R       2..4       1..2      1 -> 1   0:6
+    2  SP        U+0020   WS      4..5       2..3      1 -> 1   0:5
+    3  (         U+0028   ON      5..6       3..4      1 -> 1   0:4
+    4  LRI       U+2066   LRI     6..9       4..5      1 -> 1   0:3
+    5  I         U+0049   L       9..10      5..6      2 -> 2   0:1
+    6  D         U+0044   L      10..11      6..7      2 -> 2   0:2
+    7  SP        U+0020   WS     11..12      7..8      2 -> 1   0:0
+
+LINE 1  /  P0  /  scalars [8,17)
+  left -> right  SP | U+0644 | U+062C | U+0633 | SP | ) | PDI | 4 | 2
+  visual -> L    16 15 14 13 12 11 10 8 9
+  L -> slot      7 8 6 5 4 3 2 1 0
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+    8  4         U+0034   EN     12..13      8..9      2 -> 2   1:7
+    9  2         U+0032   EN     13..14      9..10     2 -> 2   1:8
+   10  PDI       U+2069   PDI    14..17     10..11     1 -> 1   1:6
+   11  )         U+0029   ON     17..18     11..12     1 -> 1   1:5
+   12  SP        U+0020   WS     18..19     12..13     1 -> 1   1:4
+   13  U+0633    U+0633   AL     19..21     13..14     1 -> 1   1:3
+   14  U+062C    U+062C   AL     21..23     14..15     1 -> 1   1:2
+   15  U+0644    U+0644   AL     23..25     15..16     1 -> 1   1:1
+   16  SP        U+0020   WS     25..26     16..17     1 -> 1   1:0
+
+LINE 2  /  P0  /  scalars [17,21)
+  left -> right  LF | U+0667 | SP | U+1F642
+  visual -> L    20 19 18 17
+  L -> slot      3 2 1 0
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+   17  U+1F642   U+1F642  ON     26..30     17..19     1 -> 1   2:3
+   18  SP        U+0020   WS     30..31     19..20     1 -> 1   2:2
+   19  U+0667    U+0667   AN     31..33     20..21     2 -> 2   2:1
+   20  LF        U+000A   B      33..34     21..22     1 -> 1   2:0
+
+LINE 3  /  P1  /  scalars [21,30)
+  left -> right  U | S | D | SP | 2 | 5 | SP | / | SP
+  visual -> L    21 22 23 24 25 26 27 28 29
+  L -> slot      0 1 2 3 4 5 6 7 8
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+   21  U         U+0055   L      34..35     22..23     0 -> 0   3:0
+   22  S         U+0053   L      35..36     23..24     0 -> 0   3:1
+   23  D         U+0044   L      36..37     24..25     0 -> 0   3:2
+   24  SP        U+0020   WS     37..38     25..26     0 -> 0   3:3
+   25  2         U+0032   EN     38..39     26..27     0 -> 0   3:4
+   26  5         U+0035   EN     39..40     27..28     0 -> 0   3:5
+   27  SP        U+0020   WS     40..41     28..29     0 -> 0   3:6
+   28  /         U+002F   CS     41..42     29..30     0 -> 0   3:7
+   29  SP        U+0020   WS     42..43     30..31     0 -> 0   3:8
+
+LINE 4  /  P1  /  scalars [30,38)
+  left -> right  RLI | U+0631 | U+0639 | U+0633 | PDI | SP | 1 | 2
+  visual -> L    30 33 32 31 34 35 36 37
+  L -> slot      0 3 2 1 4 5 6 7
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+   30  RLI       U+2067   RLI    43..46     31..32     0 -> 0   4:0
+   31  U+0633    U+0633   AL     46..48     32..33     1 -> 1   4:3
+   32  U+0639    U+0639   AL     48..50     33..34     1 -> 1   4:2
+   33  U+0631    U+0631   AL     50..52     34..35     1 -> 1   4:1
+   34  PDI       U+2069   PDI    52..55     35..36     0 -> 0   4:4
+   35  SP        U+0020   WS     55..56     36..37     0 -> 0   4:5
+   36  1         U+0031   EN     56..57     37..38     0 -> 0   4:6
+   37  2         U+0032   EN     57..58     38..39     0 -> 0   4:7

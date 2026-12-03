@@ -1,0 +1,115 @@
+{
+  "edition_sha256": "3ee8ac12d2c651c98daafbbd3c357745124d6688ac0257b71ced4af8627af856",
+  "rasterizer": "pdftoppm version 26.05.0",
+  "ocr": "tesseract 5.5.0",
+  "dpi": 101.6,
+  "rail_overlap_per_edge_mm": 6,
+  "ocr_ids_behind_rails": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "physical_id_ink": [
+    {
+      "dark_before": 786,
+      "dark_after": 786
+    },
+    {
+      "dark_before": 959,
+      "dark_after": 959
+    },
+    {
+      "dark_before": 949,
+      "dark_after": 949
+    },
+    {
+      "dark_before": 928,
+      "dark_after": 928
+    },
+    {
+      "dark_before": 964,
+      "dark_after": 964
+    },
+    {
+      "dark_before": 1019,
+      "dark_after": 1019
+    }
+  ],
+  "wrong_deck_as_read": [
+    1,
+    3,
+    2,
+    4,
+    5,
+    6
+  ],
+  "first_mismatch_turn": 2,
+  "restored_as_read": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "opening_back_after_recovery": 6,
+  "water_continuity": [
+    {
+      "pull_mm": 98,
+      "connected_area_mm2": 561.5,
+      "inspected_water_width_mm": 68.0
+    },
+    {
+      "pull_mm": 100,
+      "connected_area_mm2": 572.6875,
+      "inspected_water_width_mm": 68.0
+    },
+    {
+      "pull_mm": 102,
+      "connected_area_mm2": 579.9375,
+      "inspected_water_width_mm": 68.0
+    }
+  ],
+  "face_exposure": [
+    {
+      "pull_mm": 85,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 100,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 118,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 120,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 122,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 130,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 148,
+      "exposed_face_pixels": 0
+    },
+    {
+      "pull_mm": 160,
+      "exposed_face_pixels": 1607
+    },
+    {
+      "pull_mm": 240,
+      "exposed_face_pixels": 2299
+    }
+  ],
+  "physical_trial": false
+}

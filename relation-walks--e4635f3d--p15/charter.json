@@ -1,0 +1,38 @@
+{
+  "slug": "relation-walks",
+  "title": "档案连径 · Relation Walks",
+  "category": "G",
+  "purpose": "让档案维护者在带边类型的来源图中查找衍生版本的贡献者，并解释某个名字所循的关系。",
+  "action": "导入作品、版本、贡献者与明确的边 ID；从指定版本写一条含逆向和重复的查询，检查每个命中端点的最短边序列；更改一条馆藏关系、重新查询并复播差异。",
+  "mechanism": "将关系路径表达式编译为含 ε 转移的 Thompson 自动机；在带正反邻接表的图节点与自动机状态的乘积空间遍历，由最少实际边数的前驱链重建有方向的边见证。",
+  "io": "节点及带 ID 的有向有标号边、起点及表达式（标签、逆向、串接、并、星号等）→ 去重的可达端点与最短见证边序列、独立可重放的查询结果。",
+  "difference": "历史 Tally Transducer 在给定字符串上找最低代价转录；Relation Walks 让图的出入边决定可读输入，在环形实体图中返回端点集合与真实边 ID。与历史地标绕行的单一旅行代价也不同。",
+  "hard": [
+    "ε 闭包和反向复合子式均保留正确语言，循环及零长度路径终止。",
+    "同时保证最短实际边数、平行边 ID 可复播和稳定的等长处理；一个图节点可由多个自动机状态到达。"
+  ],
+  "risk": "以 NFA 转移次数作为距离或只给图节点打访问标记会漏解。图和自动机状态成对记录，ε 使用零权或先做闭包，通过专门反例检查。",
+  "validation": "把正则各构件另解释为布尔关系矩阵、星号作自反传递闭包，与乘积查询在小有环图逐点对照；独立验证每个见证的标签、方向和最短边数，含同名平行边、空步、自环、不可达、逆复合和坏查询。",
+  "conditions": "Python 3 标准库、人工可审查的档案来源图；RDFLib 未安装，可直接实现小图关系代数作为独立对照，不依赖在线图数据库。",
+  "value": "基础图查询系统。2026-12-02 实读 Apache Jena《ARQ Property Paths》具体查询示例，观察到在反向、层级传递关系中取端点是已有工作流；附回可复播来源边是针对档案复核的本地假设。",
+  "refs": [
+    {
+      "name": "W3C SPARQL 1.1 Query，第 9 节",
+      "url": "https://www.w3.org/TR/sparql11-query/#propertypaths",
+      "comparison": "实读属性路径表达式与可变长度示例。对齐逆向、串接、重复的可达性语义；明定只输出 DISTINCT 端点而不实现一般 SPARQL 多重集代数。"
+    },
+    {
+      "name": "Apache Jena ARQ Property Paths",
+      "url": "https://jena.apache.org/documentation/query/property_paths.html",
+      "comparison": "实读复杂路径、零步、自环和类层次示例。核对起点自身可达和有环数据集终止，不引入其语法扩展。"
+    },
+    {
+      "name": "Neo4j Cypher variable-length paths",
+      "url": "https://neo4j.com/docs/cypher-manual/current/patterns/variable-length-paths/",
+      "comparison": "实读铁路网的 ALL SHORTEST 与按里程排序例。对照实际边数的最短见证；允许匹配表达式所需的重复边，明示和 Cypher 默认路径模式的差异。"
+    }
+  ],
+  "query": "regular path quer|property paths?|正则路径查询|属性路径|关系路径表达式|图节点.{0,9}自动机状态",
+  "slot": "P15",
+  "path": "relation-walks--e4635f3d--p15"
+}

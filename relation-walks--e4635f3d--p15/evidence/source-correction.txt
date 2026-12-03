@@ -1,0 +1,40 @@
+起点 xml98  /  表达式 (^priorEdition)*/editor
+目录快照 不同
+  before 96b8c1b3bff3cddea61a1d6aeaf477a1a4ba3c4747ae9ce7713043ea56eba3cd
+  after  20495295b00d56e384bc3fa8060455d0dee53be5baa8dbc0bd7b9a85c55676b0
+端点新增 0 · 移除 0 · 已有端点的记录更正 2
+changed  maler · source
+before
+  Eve Maler [maler]  ·  2 步
+    xml98  -- -priorEdition [xml00-prior] -->  xml00
+      本地旧卡 XML-2000（尚缺原文定位）
+    xml00  -- +editor [xml00-maler] -->  maler
+      https://www.w3.org/TR/2000/REC-xml-20001006
+after
+  Eve Maler [maler]  ·  2 步
+    xml98  -- -priorEdition [xml00-prior] -->  xml00
+      https://www.w3.org/TR/2000/REC-xml-20001006
+    xml00  -- +editor [xml00-maler] -->  maler
+      https://www.w3.org/TR/2000/REC-xml-20001006
+changed  yergeau · source
+before
+  François Yergeau [yergeau]  ·  3 步
+    xml98  -- -priorEdition [xml00-prior] -->  xml00
+      本地旧卡 XML-2000（尚缺原文定位）
+    xml00  -- -priorEdition [xml04-prior] -->  xml04
+      https://www.w3.org/TR/2004/REC-xml-20040204/
+    xml04  -- +editor [xml04-yergeau] -->  yergeau
+      https://www.w3.org/TR/2004/REC-xml-20040204/
+after
+  François Yergeau [yergeau]  ·  3 步
+    xml98  -- -priorEdition [xml00-prior] -->  xml00
+      https://www.w3.org/TR/2000/REC-xml-20001006
+    xml00  -- -priorEdition [xml04-prior] -->  xml04
+      https://www.w3.org/TR/2004/REC-xml-20040204/
+    xml04  -- +editor [xml04-yergeau] -->  yergeau
+      https://www.w3.org/TR/2004/REC-xml-20040204/
+目录记录更正 1
+  edges [xml00-prior] changed
+    source: "本地旧卡 XML-2000（尚缺原文定位）" → "https://www.w3.org/TR/2000/REC-xml-20001006"
+    before 经过此记录的见证端点：maler, yergeau
+    after 经过此记录的见证端点：maler, yergeau

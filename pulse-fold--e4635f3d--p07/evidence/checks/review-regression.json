@@ -1,0 +1,137 @@
+{
+  "all_period_offsets": [
+    {
+      "input_phase": 0,
+      "peak": 0,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 1,
+      "peak": 1,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 2,
+      "peak": 2,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 3,
+      "peak": 3,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 4,
+      "peak": 4,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 5,
+      "peak": 5,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 6,
+      "peak": 6,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 7,
+      "peak": 7,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 8,
+      "peak": 8,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 9,
+      "peak": 9,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 10,
+      "peak": 10,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 11,
+      "peak": 11,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 12,
+      "peak": 12,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 13,
+      "peak": 13,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 14,
+      "peak": 14,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    },
+    {
+      "input_phase": 15,
+      "peak": 15,
+      "calibration_frames": 8192,
+      "good_channels": 8,
+      "valid": 65536
+    }
+  ],
+  "shape_control": {
+    "opposite_half_and_band_excluded_r": 1.0,
+    "shifted_band": 2,
+    "half_two_shift_bins": 8,
+    "first": 1.0,
+    "second": -0.14359872898284534,
+    "missing_bin_case": 31
+  },
+  "archive": {
+    "rejections": {
+      "constant_archive": "archive: constant profile; alignment and correlation are undefined",
+      "nan_archive": "archive: missing or non-finite phase bins",
+      "inf_archive": "archive: missing or non-finite phase bins",
+      "flat_raw_half": "first half: constant profile; alignment and correlation are undefined",
+      "missing_raw_half": "first half: missing or non-finite phase bins"
+    },
+    "unchanged_outputs": {
+      "archive-comparison.json": "776c16c1ba35d4987d89877d491e638ce9e404552ca4da8798743999e79c01ad",
+      "archive-profiles.csv": "fb9ff24e3b2caf1f8da83089e656bee2d032f3eb7df4304a671382d32f382ad5"
+    }
+  }
+}

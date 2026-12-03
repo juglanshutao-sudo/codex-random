@@ -1,0 +1,20 @@
+Paragraph-only counterexample; diff exit 0
+BEFORE -> AFTER   (unchanged scalar subsequences aligned in logical order)
+levels  L3:SP row:slot 0:3 para=0 line=0  ->  L3:SP row:slot 0:3 para=1 line=0
+levels  L4:SP row:slot 0:4 para=0 line=0  ->  L4:SP row:slot 0:4 para=1 line=0
+insert  L5:U+05D0 row:slot 1:0 para=1 line=1
+move    L5:A row:slot 1:0 para=0 line=0  ->  L6:A row:slot 1:1 para=0 line=0
+4 scalar changes
+Corrupted JSON 0 -> false; replay exit 2
+error: $.chars[0].line_level: expected int, got bool
+Original archive; replay exit 0
+REPLAY OK
+BIDI RUN SHEET  |  Unicode 16.0.0  |  (GNU FriBidi) 1.0.16
+6 scalars  /  1 paragraphs  /  2 lines
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+    0  A         U+0041   L       0..1       0..1      0 -> 0   0:0
+U+1E900; four independent lookups
+scalar:4       4  U+1E900   U+1E900  R       6..10      4..6      1 -> 1   0:7
+utf16:5       4  U+1E900   U+1E900  R       6..10      4..6      1 -> 1   0:7
+byte:9       4  U+1E900   U+1E900  R       6..10      4..6      1 -> 1   0:7
+visual:0:7       4  U+1E900   U+1E900  R       6..10      4..6      1 -> 1   0:7

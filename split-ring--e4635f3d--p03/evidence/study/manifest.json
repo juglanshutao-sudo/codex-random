@@ -1,0 +1,223 @@
+{
+  "config": {
+    "sizes": [
+      128,
+      256
+    ],
+    "doses": [
+      8,
+      30,
+      90
+    ],
+    "amplitudes": [
+      0,
+      0.03,
+      0.12
+    ],
+    "cutoff_fraction": 0.2,
+    "stripe_frequency": 0.375,
+    "shifts": [
+      2,
+      8
+    ],
+    "trials": 100,
+    "seed": 41871,
+    "primary": [
+      128,
+      30,
+      0.12
+    ],
+    "flat_control": true
+  },
+  "methods": [
+    "split",
+    "stationary",
+    "shift",
+    "repeat_shift"
+  ],
+  "threshold": 0.14285714285714285,
+  "cells": [
+    {
+      "cell": "cell-00.npz",
+      "size": 128,
+      "dose": 8,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-01.npz",
+      "size": 128,
+      "dose": 8,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-02.npz",
+      "size": 128,
+      "dose": 8,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-03.npz",
+      "size": 128,
+      "dose": 30,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-04.npz",
+      "size": 128,
+      "dose": 30,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-05.npz",
+      "size": 128,
+      "dose": 30,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-06.npz",
+      "size": 128,
+      "dose": 90,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-07.npz",
+      "size": 128,
+      "dose": 90,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-08.npz",
+      "size": 128,
+      "dose": 90,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-09.npz",
+      "size": 256,
+      "dose": 8,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-10.npz",
+      "size": 256,
+      "dose": 8,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-11.npz",
+      "size": 256,
+      "dose": 8,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-12.npz",
+      "size": 256,
+      "dose": 30,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-13.npz",
+      "size": 256,
+      "dose": 30,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-14.npz",
+      "size": 256,
+      "dose": 30,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-15.npz",
+      "size": 256,
+      "dose": 90,
+      "amplitude": 0,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-16.npz",
+      "size": 256,
+      "dose": 90,
+      "amplitude": 0.03,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-17.npz",
+      "size": 256,
+      "dose": 90,
+      "amplitude": 0.12,
+      "flat": false,
+      "stripe_ring": 96,
+      "optical_cutoff": 51
+    },
+    {
+      "cell": "cell-18.npz",
+      "size": 128,
+      "dose": 30,
+      "amplitude": 0.0,
+      "flat": true,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    },
+    {
+      "cell": "cell-19.npz",
+      "size": 128,
+      "dose": 30,
+      "amplitude": 0.12,
+      "flat": true,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    }
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5"
+}
