@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-1a2cc08d37-P15",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_path": "probe-polynomial--1a2cc0--p15",
+  "claim_event_id": "7839f554-8346-4700-ae8e-92ab8b8c41bc",
+  "slot": "P15",
+  "category": "G",
+  "purpose": "代数系统开发者从有限域上的少量黑盒采样恢复给定稀疏度上界的单变量多项式，并检查恢复能否解释额外样本。",
+  "main_user_action": "指定素域、采样元、指数范围与非零项上限，导入几何级数采样和值，重建并检验保留采样。",
+  "core_mechanism": "Ben-Or–Tiwari 路线，从几何采样的矩序列求最短线性递推，定位允许指数范围中的特征根，用有限域 Vandermonde 方程求系数，重采样核对。",
+  "inputs_outputs": "p、g、次幂范围、t、训练与保留样本 → 递推多项式、根到指数的映射、非零系数、每个复查残差或歧义诊断。",
+  "title": "采样还原式 · Probe Polynomial",
+  "owner": "/root/p15",
+  "claim_commit": "7c4a94f07264b10404333b11b5fcc7541e88faff",
+  "version": "V1",
+  "status": "V1 已冻结，待独立评审",
+  "format": "Python 标准库本地 CLI",
+  "research": false,
+  "keywords": [
+    "稀疏插值",
+    "有限域",
+    "Berlekamp–Massey",
+    "Vandermonde",
+    "留出采样"
+  ],
+  "run": "python probe.py recover examples/observations.json",
+  "demo": "evidence/v1/reading.txt",
+  "review": "STAGES.md",
+  "source_and_evidence": "evidence/v1/freeze.sha256",
+  "value_evidence": "REFERENCES.md"
+}
