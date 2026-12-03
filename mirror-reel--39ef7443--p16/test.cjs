@@ -12,8 +12,11 @@ for(const n of [8,12,16]){
    near(d.pitch*n,Math.PI*diameter);near(d.facet/(2*Math.tan(Math.PI/n)),diameter/4);
    assert(d.strip/2+6<=277 && d.facet*n+6<=277 && d.height+140<192);
    const page=MirrorArt.filmSheet(n,diameter,'marks');
-   assert(page.includes('width="297mm" height="210mm"')&&page.includes('50 mm calibration'));
-   assert.equal((page.match(/stroke-dasharray="1 1"/g)||[]).length,3);
+   assert(page.includes('width="297mm" height="210mm"')&&page.includes('50 mm 校准尺'));
+   assert.equal((page.match(/data-rule="cut"/g)||[]).length,3);
+   assert.equal((page.match(/data-rule="fold"/g)||[]).length,n-1);
+   assert.equal((page.match(/data-rule="cell"/g)||[]).length,n-2);
+   assert.equal((page.match(/data-rule="join"/g)||[]).length,3);
    assert.equal((page.match(/scale\(-/g)||[]).length,n);
  }
  for(const eye of [-.6,0,.7]){
@@ -36,6 +39,26 @@ for(const n of [8,12,16]){
   }
  }
 }
+let shifts=0;
+for(const n of [8,12,16]){
+  const step=tau/n;
+  for(let i=0;i<n;i++){
+    for(const fraction of [-.75,-.5,-.49,-.25,0,.25,.49,.5,.75]){
+      const base=solve(n,i*step);
+      const hit=solve(n,i*step,0,0,fraction*step);
+      const change=Math.floor(fraction+.5);
+      assert.equal(hit.facet,i);
+      assert.equal(hit.cell,(i+change+n)%n);
+      near(hit.u,.5-fraction+change);
+      near(hit.strip[0],base.strip[0]);near(hit.strip[1],base.strip[1]);
+      shifts++;
+    }
+  }
+}
+console.log('PASS '+shifts+' assembly offsets including both half-cell boundaries; optical rays fixed as the strip moves.');
 assert.throws(()=>dimensions(0,120));assert.throws(()=>dimensions(12,NaN));assert.throws(()=>dimensions(8,180));
-if(process.argv.includes('--sample'))fs.writeFileSync('evidence/print-120mm.svg',MirrorArt.filmSheet(12,120,'fox'));
+if(process.argv.includes('--sample')){
+  fs.writeFileSync('evidence/print-120mm.svg',MirrorArt.filmSheet(12,120,'fox'));
+  fs.writeFileSync('evidence/jig-120mm.svg',MirrorArt.registrationJig(12,120));
+}
 console.log('PASS 3 facet counts, 4 diameters, 3 viewing positions, '+rays+' traced rays and 108 centered selections; seams and reversed artwork verified.');
