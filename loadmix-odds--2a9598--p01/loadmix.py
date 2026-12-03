@@ -2,10 +2,12 @@
 import argparse
 import csv
 from dataclasses import asdict, replace
+from decimal import Decimal
 from fractions import Fraction as F
 import json
 from pathlib import Path
 
+from envelope import envelope
 from model import Case, analyze, exact_experiment, simulate
 
 WITNESS = Path(__file__).resolve().parent / "examples" / "reversal.json"
@@ -14,8 +16,19 @@ SIZES = [16, 48, 128]
 DIRECTIONS = ["lower", "tie", "higher"]
 
 
+def fraction_text(value):
+    if not isinstance(value, F):
+        raise TypeError(f"unsupported JSON value: {type(value).__name__}")
+    # Model-generated integers can exceed CPython's decimal string conversion limit.
+    # Decimal(int) preserves every digit; the JSON input parser keeps its own limit.
+    numerator = str(Decimal(value.numerator))
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + str(Decimal(value.denominator))
+
+
 def json_text(obj):
-    return json.dumps(obj, default=str, ensure_ascii=False, indent=2) + "\n"
+    return json.dumps(obj, default=fraction_text, ensure_ascii=False, indent=2) + "\n"
 
 
 def table(path, rows):
@@ -77,6 +90,10 @@ def main():
     case = sub.add_parser("inspect", help="inspect a population or sample design")
     case.add_argument("case", type=Path, nargs="?", default=WITNESS)
     case.add_argument("--n", type=int, help="fixed sample size per version")
+    region = sub.add_parser("envelope", help="sharp crude risk-difference bounds over mix ranges")
+    region.add_argument("case", type=Path, nargs="?", default=WITNESS)
+    region.add_argument("--old-range", nargs=2, default=["0","1"], metavar=("LO","HI"))
+    region.add_argument("--new-range", nargs=2, default=["0","1"], metavar=("LO","HI"))
     run = sub.add_parser("study", help="reproduce registered population and sample experiments")
     run.add_argument("output", type=Path)
     run.add_argument("--runs", type=int, default=2000, help="simulation replicates per seed and design")
@@ -84,6 +101,8 @@ def main():
     try:
         if args.action == "study":
             study(args.output, args.runs)
+        elif args.action == "envelope":
+            print(json_text(envelope(case_file(args.case), args.old_range, args.new_range)), end="")
         else:
             c = case_file(args.case)
             result = {"case": asdict(c), **analyze(c)}

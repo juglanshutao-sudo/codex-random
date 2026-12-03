@@ -1,0 +1,19 @@
+test_independent_polygon_and_extrema (test_envelope.MixEnvelope.test_independent_polygon_and_extrema) ... ok
+test_input (test_envelope.MixEnvelope.test_input) ... ok
+test_attenuation_and_decomposition (test_loadmix.LoadMix.test_attenuation_and_decomposition) ... ok
+test_boundary_classes (test_loadmix.LoadMix.test_boundary_classes) ... ok
+test_certificate (test_loadmix.LoadMix.test_certificate) ... ok
+test_sampling_by_enumerating_individual_outcomes (test_loadmix.LoadMix.test_sampling_by_enumerating_individual_outcomes) ... ok
+test_support (test_loadmix.LoadMix.test_support) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.035s
+
+OK
+reproduction identical: exact.csv 93d748e33b07ec9acb104fb65e2edf22e516ce12588c823fcb2928d0016e34df
+reproduction identical: phase.csv d2bba86331b61f08110995c8517dae71927d329aeb996f12cb5d0c51c7d96f68
+reproduction identical: simulation.csv 15859a8ab746c8caa4fa075b59e5acf489d8dbc33ff540a899528c2d0e91af37
+reproduction identical: study.json 44ef20cc294101a8c3e4b990ea57285cf26d4a0d27dbeefffd09c9c4c6535e10
+reproduction identical: envelopes.csv 6846052d3848753134e65262bf5251617fd0ffed682a3cb840ad6656fd787e19
+reproduction identical: envelopes.json 17aabedf3c27129bec2d4bc143b970b16d2cd3527d2f1af015f3efffb5dc9d89
+method and replay n=256 complete responses are archived in evidence/precision/

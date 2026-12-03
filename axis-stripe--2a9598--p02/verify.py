@@ -1,7 +1,15 @@
 """Independent dense finite differences and block solves on small grids."""
+import csv
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import numpy as np
 from scipy.linalg import solve
+from scipy.fft import dstn
+from scipy.linalg import svdvals
+from spectrum import measure
+from subspace import analyze,high_basis
+from study import study
 from axis import Grid, Relax, METHODS, mode, signed_symbol
 
 
@@ -49,6 +57,53 @@ class Checks(unittest.TestCase):
                 for q in range(1,8):
                     u=mode(7,p,q)
                     np.testing.assert_allclose(s.step(u),signed_symbol(g,name,p,q)*u,atol=3e-14)
+
+    def test_mixed_nine_cli_data(self):
+        with TemporaryDirectory() as directory:
+            study(Path(directory),sizes=[9],limit=1)
+            with (Path(directory)/"traces.csv").open() as f:
+                rows=list(csv.DictReader(f))
+            row=next(r for r in rows if r["case"]=="mesh-8" and
+                     r["method"]=="point" and r["sweep"]=="1")
+            gains=[1-(2/3)*(1-(np.cos(p*np.pi/10)+np.cos(q*np.pi/10)/64)/(1+1/64))
+                   for p,q in ((1,1),(9,1),(1,9),(9,9),(2,6),(6,2))]
+            self.assertAlmostEqual(float(row["error_ratio"]),np.sqrt(np.mean(np.square(gains))),places=14)
+            self.assertEqual(int(row["arithmetic"]),810)
+
+    def test_all_frequency_spectral_radius(self):
+        # Infer T from a dense independent Kronecker A and explicit M inverse.
+        # eigvals on the unsymmetrized iteration matrix is a separate algorithm.
+        for g in (Grid(7,8),Grid(7,1,64,22.5),Grid(5,2,40,45)):
+            A=dense_matrix(g)
+            for method in METHODS:
+                M=dense_block(A,g.n,method)
+                T=np.eye(A.shape[0])-(2/3)*solve(M,A,assume_a="pos")
+                vals=np.linalg.eigvals(T)
+                measured=measure(g,method)
+                self.assertLess(max(abs(vals.imag)),2e-13)
+                self.assertAlmostEqual(measured["spectral_radius"],max(abs(vals)),places=12)
+                self.assertAlmostEqual(measured["mu_min"],min(vals.real),places=12)
+                self.assertAlmostEqual(measured["mu_max"],max(vals.real),places=12)
+                self.assertLess(measured["replay_defect"],1e-11)
+
+    def test_high_subspace_oracle(self):
+        # Independent orthogonal high-pass projector from a multidimensional DST.
+        g=Grid(7,1,64,45)
+        n=g.n
+        eye=np.eye(n*n).reshape(n*n,n,n)
+        coefficients=dstn(eye,type=1,norm="ortho",axes=(-2,-1))
+        coefficients[:,:(n-1)//2,:(n-1)//2]=0.
+        projector=dstn(coefficients,type=1,norm="ortho",axes=(-2,-1)).reshape(n*n,n*n)
+        A=dense_matrix(g)
+        for method in METHODS:
+            M=dense_block(A,n,method)
+            T=np.eye(n*n)-(2/3)*solve(M,A,assume_a="pos")
+            true_norm=svdvals(T@projector)[0]
+            info,initial,after=analyze(Relax(g,method),high_basis(n))
+            self.assertAlmostEqual(info["subspace_norm"],true_norm,places=13)
+            self.assertAlmostEqual(info["replay_gain"],true_norm,places=13)
+            np.testing.assert_allclose(projector@initial.ravel(),initial.ravel(),atol=1e-13)
+            np.testing.assert_allclose(T@initial.ravel(),after.ravel(),atol=1e-13)
 
     def test_transpose(self):
         u=np.random.default_rng(11).normal(size=(9,9))

@@ -50,8 +50,9 @@ def study(out, sizes=(15,31,63), target=.1, limit=4096):
                         if max(p,q)*2 >= n+1:
                             observed_high=max(observed_high,gain)
                 # Fixed mixture contains both stripe orientations and the slowest sine.
+                m=(n+1)//4
                 u=sum(mode(n,p,q) for p,q in ((1,1),(1,n),(n,1),
-                      ((n+1)//4,3*(n+1)//4),(3*(n+1)//4,(n+1)//4),(n,n)))
+                      (m,3*m),(3*m,m),(n,n)))
                 initial = norm(u)
                 setup,cost=s.work()
                 checkpoints={0,1,2,4,8,16,32,64,128,256,512,1024,2048,limit}

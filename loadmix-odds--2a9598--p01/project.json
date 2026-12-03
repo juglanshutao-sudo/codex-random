@@ -10,13 +10,33 @@
   "main_user_action": "修改两档故障概率、层内优势比与三个负载构成，重算边界证书和有限样本判向分布",
   "core_mechanism": "精确有理标准化、仿射反转边界、分层二项整数卷积",
   "technology": "Python 3 standard-library CLI, optional matplotlib publication figure",
-  "keywords": ["非可折叠性", "优势比", "辛普森反转", "直接标准化", "固定设计"],
-  "version": "V1",
-  "status": "已完成 V1 实现及作者验证，待独立审查",
+  "keywords": [
+    "非可折叠性",
+    "优势比",
+    "辛普森反转",
+    "直接标准化",
+    "固定设计"
+  ],
+  "version": "V3",
+  "status": "V2 修正与 V3 扩展已完成作者验证，待独立复验",
   "exploratory": true,
   "entry": "README.md",
   "demo": "evidence/overview.png",
-  "evidence": ["evidence/inspect.json","evidence/exact.csv","evidence/phase.csv","evidence/simulation.csv","evidence/study.json","evidence/v0.txt"],
+  "evidence": [
+    "evidence/inspect.json",
+    "evidence/exact.csv",
+    "evidence/phase.csv",
+    "evidence/simulation.csv",
+    "evidence/study.json",
+    "evidence/v0.txt",
+    "evidence/precision.txt",
+    "evidence/precision/method.json",
+    "evidence/precision/replay.json",
+    "evidence/envelopes.csv",
+    "evidence/envelopes.json",
+    "evidence/v3-verification.txt"
+  ],
   "reproduce": "python loadmix.py study /tmp/loadmix-reproduction",
-  "source_version": "docs/v1.sha256"
+  "source_version": "docs/v3.sha256",
+  "run": "python loadmix.py inspect examples/reversal.json --n 16"
 }
