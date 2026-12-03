@@ -1,0 +1,203 @@
+{
+  "batch": "20261202-2ead8e54c8",
+  "release": "029c8442a2e462351f777d640f25a09f739f9d52",
+  "base": "548d79caa52c46a60913220b8a7aebbb8ce7a7c5",
+  "merge": "0f4c038fc09677f4b75c4f10a38bd078618a6749",
+  "delivery": "1bb45224fefb337505f601f276151ec5f206d003",
+  "observed_remote_main": "1bb45224fefb337505f601f276151ec5f206d003",
+  "catalog": {
+    "baseline": "548d79caa52c46a60913220b8a7aebbb8ce7a7c5",
+    "candidate": "1bb45224fefb337505f601f276151ec5f206d003",
+    "rows": 1824,
+    "added": [
+      "arc-rivals--2ead--p13",
+      "buchi-crossing--2ead--p10",
+      "clifford-notebook--2ead--p09",
+      "crystal-extinctions--2ead--p11",
+      "elimination-bags--2ead--p12",
+      "four-stroke-bench--2ead--p07",
+      "glacier-sestina--2ead--p14",
+      "hinge-rank--2ead--p02",
+      "interval-order-studio--2ead--p16",
+      "kitchen-yield-sheet--2ead--p08",
+      "reversal-ledger--2ead--p01",
+      "ring-predecessor--2ead--p03",
+      "roommate-repair--2ead--p04",
+      "spoke-passes--2ead--p06",
+      "thumbstage--2ead--p15",
+      "tone-ladder--2ead--p05"
+    ],
+    "changed_sources": [],
+    "baseline_stale": {},
+    "baseline_committed_differences": [],
+    "sha256": {
+      "projects.json": "b9e71474a667939057fbb35dcce583d397a6b1eb37de9e790fa9fcc8a6bb6466",
+      "README.md": "e5137a18afb1ca06fcd8f85f42b444dbab283e899f0beef3e65533dbbd8aad2f"
+    }
+  },
+  "remote_read_commit": "1bb45224fefb337505f601f276151ec5f206d003",
+  "catalog_count": 1824,
+  "project_trees": [
+    {
+      "slot": "P01",
+      "directory": "reversal-ledger--2ead--p01",
+      "tree": "e6eeae100d12e067ff8f86a5e55c58c3f0af037d"
+    },
+    {
+      "slot": "P02",
+      "directory": "hinge-rank--2ead--p02",
+      "tree": "51639197959289e65b0835224418dc4283c86ccf"
+    },
+    {
+      "slot": "P03",
+      "directory": "ring-predecessor--2ead--p03",
+      "tree": "aa3ee2429591c07e9c46665f87b8194918db05e7"
+    },
+    {
+      "slot": "P04",
+      "directory": "roommate-repair--2ead--p04",
+      "tree": "890166ea0adbc565c6442ae1b8d41201a242bc3a"
+    },
+    {
+      "slot": "P05",
+      "directory": "tone-ladder--2ead--p05",
+      "tree": "eb31be405a37b2ee46b7ad991ba70d59bb64b0e1"
+    },
+    {
+      "slot": "P06",
+      "directory": "spoke-passes--2ead--p06",
+      "tree": "1d57fa943390ba314d377965db69a13f7fa13f63"
+    },
+    {
+      "slot": "P07",
+      "directory": "four-stroke-bench--2ead--p07",
+      "tree": "7334bf7d7f8128bf2c70679a38093ea5914b36ce"
+    },
+    {
+      "slot": "P08",
+      "directory": "kitchen-yield-sheet--2ead--p08",
+      "tree": "48e7fc9d4f4f5b0284fe79dc1f10ddf82e0a538f"
+    },
+    {
+      "slot": "P09",
+      "directory": "clifford-notebook--2ead--p09",
+      "tree": "08d47b8ab95573ecc21eda9262014c36ae6a64d4"
+    },
+    {
+      "slot": "P10",
+      "directory": "buchi-crossing--2ead--p10",
+      "tree": "b7e36a24b89365c02ddffdd65db3a2581a5b894b"
+    },
+    {
+      "slot": "P11",
+      "directory": "crystal-extinctions--2ead--p11",
+      "tree": "9df18a059905424196a5efe258403362313093d6"
+    },
+    {
+      "slot": "P12",
+      "directory": "elimination-bags--2ead--p12",
+      "tree": "1d2dbf76c668f606f87e17a20a5964a08af024e0"
+    },
+    {
+      "slot": "P13",
+      "directory": "arc-rivals--2ead--p13",
+      "tree": "d4caf53d5a8ce348c8159b530a2aa8aa926c21ad"
+    },
+    {
+      "slot": "P14",
+      "directory": "glacier-sestina--2ead--p14",
+      "tree": "f3f6c7e2306109a95ff4ccee00662ddc2273736c"
+    },
+    {
+      "slot": "P15",
+      "directory": "thumbstage--2ead--p15",
+      "tree": "299e05f658c80eea35be1a79ce8fcf8edad0bd94"
+    },
+    {
+      "slot": "P16",
+      "directory": "interval-order-studio--2ead--p16",
+      "tree": "bd7504c0f9902fc380ffff5e9b8d4f10ee07910f"
+    }
+  ],
+  "independently_fetched_files": {
+    "README.md": "0a55638b63257ce81c9d6feb397242a2abf48f5ceff871cc7e88e30fdbcc6da6",
+    "_lab/catalog/projects.json": "b9e71474a667939057fbb35dcce583d397a6b1eb37de9e790fa9fcc8a6bb6466",
+    "_lab/catalog/README.md": "e5137a18afb1ca06fcd8f85f42b444dbab283e899f0beef3e65533dbbd8aad2f",
+    "_lab/batches/20261202-2ead8e54c8/index.html": "cb667fdc012ff46f817013fd59dc4655c16aec083124a63de5385f887420d865",
+    "_lab/batches/20261202-2ead8e54c8/report.md": "e8601925039c3db657ef6e73093f1cf0fea8d4c69e66e6a8ab7e0a2397a79ad9",
+    "_lab/batches/20261202-2ead8e54c8/verification/files.sha256": "75d81c2ece064b4984db10ae3fbb6e16d098632ced7082b2d1e163c866c5f19d",
+    "reversal-ledger--2ead--p01/project.json": "05e64f83a9ce7c2fde329bfe4510d276492be433bf33dc24ce4c2d5f73a60435",
+    "reversal-ledger--2ead--p01/README.md": "c303253ea68d524daf08e7179d1e9f2a238a800a92a0e6f2aa3346740fa434c9",
+    "reversal-ledger--2ead--p01/reviews/README.md": "eae572234e8beb037ec89d6452e63fd67992fc041a2d179a3e01fb346511b609",
+    "reversal-ledger--2ead--p01/evidence/v3/one-hole.json": "b8e29b95469175c83e039225fc6f4171b784f708cb8879df950d9fd6bd42f97d",
+    "hinge-rank--2ead--p02/project.json": "5e31f6df76aa29c225926d71769abcf0434ae2d5ac58749d9bf4e1676d599c92",
+    "hinge-rank--2ead--p02/README.md": "dcd93a0d43a33099be2d1eb2bdf94d9e0dfd0d6009fee0236f6602139149e1a6",
+    "hinge-rank--2ead--p02/reviews/README.md": "eae572234e8beb037ec89d6452e63fd67992fc041a2d179a3e01fb346511b609",
+    "hinge-rank--2ead--p02/evidence/brace-comparison.png": "01c06d39c3c72c1012469cb01b0ce6fb6cfab34e322850c3486bd4b920496702",
+    "ring-predecessor--2ead--p03/project.json": "85bb592770ec7ac034a216b6ee464637a210301ddad101b9ee371b1db6768bef",
+    "ring-predecessor--2ead--p03/README.md": "96a31d0f46ed4c606f4fe75f748d27e9726444dd3e4515103affaec5df59e96f",
+    "ring-predecessor--2ead--p03/reviews/README.md": "98bd028090c7c056c30a256fafbc7a0af7f5ba5b41aa434306cadfa145aee6cb",
+    "ring-predecessor--2ead--p03/evidence/summary.json": "8fa17c48d7e211130f1fa2819152ac9c75c7f70eb9894f59126c0bcf43961998",
+    "roommate-repair--2ead--p04/project.json": "01c065ccb414255cfe2a7518c117aba53fc25c86b73c6e12e12989fdf6aff5a5",
+    "roommate-repair--2ead--p04/README.md": "07c1a038d65fa53084359540148c2dde64f38c0567eba732512d2e0e6a464207",
+    "roommate-repair--2ead--p04/reviews/README.md": "98bd028090c7c056c30a256fafbc7a0af7f5ba5b41aa434306cadfa145aee6cb",
+    "roommate-repair--2ead--p04/evidence/two-cycles-bound.json": "0f7123d0118460955ef5570860658c6e48438c3099196839c96f7a4742339153",
+    "tone-ladder--2ead--p05/project.json": "91805064f9391803091780cbf29e93920d1f589452bdc556b717d610227dae65",
+    "tone-ladder--2ead--p05/README.md": "17898954daec64c129832ccb7a6ef3db0425bb69fcafc3df23232d3fbaacaa75",
+    "tone-ladder--2ead--p05/reviews/independent.md": "ee803f293289087aefdcec323bc2f31b242265797d791cd35fab1f1506f71bcf",
+    "tone-ladder--2ead--p05/evidence/v3-cli.txt": "6ed69bcab510ed961a5f0b6e23c7bd86dce70900cfddecdc318b79eb73daa9c7",
+    "spoke-passes--2ead--p06/project.json": "da7ee86acd43518ae0d993f71cfeb918c9b14894465920c7811200e7501aead7",
+    "spoke-passes--2ead--p06/README.md": "065829fd1d03e1fd6928a328f9855c6effccde544dff89527016c17d5392983c",
+    "spoke-passes--2ead--p06/reviews/independent.md": "7f78ba641a75e638679b0aa74b11823b25aa8f4fd99144ad157c39235060dc78",
+    "spoke-passes--2ead--p06/evidence/v3-paired.png": "3d6dc341f9dcdf5cfcd08ea8eded2a39397a32f057e482c0cc96696be17e4598",
+    "four-stroke-bench--2ead--p07/project.json": "53d02a0e6440c65857074fff8e4a1c9a5a76a8902394c6048f99818b4a825597",
+    "four-stroke-bench--2ead--p07/README.md": "2b18842c8bfaa6ecf73aa8e5ef062b56c4696ef0ef3a7e1b2976deae55897689",
+    "four-stroke-bench--2ead--p07/reviews/independent.md": "bafd261975989b911241516ba8b9034fb49d6c498b9bacd2c5db1c71dd13f138",
+    "four-stroke-bench--2ead--p07/evidence/v3/tied-selected.pdf": "e46cf1ff83cea091aac7fe7d55cfdede4043de02e3ca95342c1dddd0680666b2",
+    "kitchen-yield-sheet--2ead--p08/project.json": "dd6b570c81b59aac3e10fb640e30d978899464c2c60f69d372ca209c5f77dbcf",
+    "kitchen-yield-sheet--2ead--p08/README.md": "04db709c38d241d0ec61b7858b3492a08e2d78c780b3e19ac299867568aaa161",
+    "kitchen-yield-sheet--2ead--p08/reviews/independent.md": "d183e9eb32c0f18bf3bbca29a7de6abfcc58d820951f71a679b62ba441214cc2",
+    "kitchen-yield-sheet--2ead--p08/examples/school-order.csv": "361b14daab248288049898ec51fcd6d30569de690eb7e09dffee3583656d5df5",
+    "clifford-notebook--2ead--p09/project.json": "e67dcefe2db241a7e9f910bb755bc0ce12bac7bff414bbbd605fb499f4d47517",
+    "clifford-notebook--2ead--p09/README.md": "0a63d4ceacf3a05c5e7abf4800cb867508cd5b1a425e49811aff7bfbd044b4b9",
+    "clifford-notebook--2ead--p09/reviews/independent.md": "115a62ae0f818ac54d7a2e09d3de70610b14ccb7542ec00f5025706cd2181f9b",
+    "clifford-notebook--2ead--p09/evidence/v3-four-one.json": "eb008306abe31ba96bbbcd0700a7f6ee5440e77b3087c9a1d5e7b1237a3a2464",
+    "buchi-crossing--2ead--p10/project.json": "f50f297a7daa67caa4dc1c726d402a9f770d3ff4c66185e672b9db0c11b85a08",
+    "buchi-crossing--2ead--p10/README.md": "26b3363d578f4e9d3ee91e94552a059ad8c69ca4dd119dcc1c0f0b189317a1a6",
+    "buchi-crossing--2ead--p10/reviews/independent.md": "de1463d9a9885a8a1553d0e2c6a4d55186dfc717b8e16b18adc787e90ffbb302",
+    "buchi-crossing--2ead--p10/evidence/v3/explained.txt": "5a6abc506e2d6d9ea8fe4a9ff5cbcb6c12adc28d9da5b498d8c250279fdaac4b",
+    "crystal-extinctions--2ead--p11/project.json": "95231a77b76703ca99b9dff74805b6833697fbcca4a9cac9ddab97ab81a2c079",
+    "crystal-extinctions--2ead--p11/README.md": "a4233088d89fc3d6486c67fd57f62cc603742935181ef3a4666eec02981b350f",
+    "crystal-extinctions--2ead--p11/reviews/independent.md": "6f887611c65e703d7f9eedc7d6b4f6b97a9a99f35d47fe5a45b1ede48d6e9bdc",
+    "crystal-extinctions--2ead--p11/evidence/v3-desktop-contrast.png": "efd1f9e18abaff30d57fb2b8e69b719aa55fd19ba7bba5e86bcd1d22254c7ec8",
+    "elimination-bags--2ead--p12/project.json": "ee3c769c6a3252ca39e4485744ab272270f687d5ccd0931d4600deb1c9cc9444",
+    "elimination-bags--2ead--p12/README.md": "320ded8fc25ab5644031b9dc9a8bba049859d6b9b9dc55c7ad5d0596941c9e65",
+    "elimination-bags--2ead--p12/reviews/independent.md": "d7b325a04aa16996e4f27b070056c86a4cd71186786bea1bff46b63fac854446",
+    "elimination-bags--2ead--p12/evidence/v3/after-8.txt": "cfdd182e87f7ff68cd046f609e9f64c14404fdf6840c98720b80a65a3383b439",
+    "arc-rivals--2ead--p13/project.json": "328934b2ae52fd65803536193f2142b606b1ceee08f28048dfe2466e1ee78b91",
+    "arc-rivals--2ead--p13/README.md": "3b9c99cec1c4d004b4d07a6d48f42d71f46c5becbaa6ae04f2db938376986edc",
+    "arc-rivals--2ead--p13/reviews/independent.md": "18ce78b82de53f8e3f04f49801e339727d53e08e76044b86ab01c6c9447c468c",
+    "arc-rivals--2ead--p13/evidence/v3/mobile-comparison.png": "a4ebf19c03484ec82fa75ca903f5c18434ad54c8a358e1427d59614c37a23c29",
+    "glacier-sestina--2ead--p14/project.json": "a647f16431db40df6534ba946703c2af2232ca702a3818e2ca084693f1227268",
+    "glacier-sestina--2ead--p14/README.md": "8ef6a7638ce91860249670c5edaec028d5bac7f9376010d9588233a623150f31",
+    "glacier-sestina--2ead--p14/reviews/independent.md": "64e2c0c89f7ab73dde023cf6c83e6d7b3dc5cd817748fce5a692d1aa3c8f0d7d",
+    "glacier-sestina--2ead--p14/evidence/v3/dual-score-000.pdf": "c46ca36bb0369cacd2cc2db8948c8ffdcd36ba632ed0a9d71fed4aa641ae746f",
+    "thumbstage--2ead--p15/project.json": "8cad3f74be7fb733b3b3ff2b2d9816a52affa0cb72fd14c734ae8220aaa8be63",
+    "thumbstage--2ead--p15/README.md": "cb46a10888441fd1630e9a07e6f8fcad369e8137dc8622c8ea8d59a9325054cf",
+    "thumbstage--2ead--p15/reviews/independent.md": "9bf144511d1cd485db98d2c87383f7a5801cb549c088b5fe99d7eb05c02271f8",
+    "thumbstage--2ead--p15/thumbstage-sample-a4.pdf": "fc97eb84927fc9fa53e6feb7056600cf9194a8d8d317b7ed8612b7bb886cb334",
+    "interval-order-studio--2ead--p16/project.json": "611303af179747b87b6392782de8144b8e584797cf04d3adfb909a54b3da32c0",
+    "interval-order-studio--2ead--p16/README.md": "607190f2bf79da0f68dbb17335fe85a51718c33a9f67d32ecfdbae6b5a47b1ed",
+    "interval-order-studio--2ead--p16/reviews/independent.md": "eb6e07da5db5339fe6d6cc9ac4bbc8c58f568838f705ac90a23549e8cd2d46ad",
+    "interval-order-studio--2ead--p16/evidence/v3-obstruction.explain.json": "a32f1d6c5c4ef94c069692ec82c74b7123ac1231d44495da3a681c01ac9f2958"
+  },
+  "registration_delivery_receipt": "e46a7af4a1cdffda46ac77760ab53f14d0c0e668",
+  "reviewed_code": "c132e24815042950414401f5c70768e851711552",
+  "archive": {
+    "name": "20261202-2ead8e54c8.zip",
+    "size": 11774937,
+    "sha256": "1afafe3ef8423d050ed79af141764cb22d17e3280097fdbf85386d20b829911c",
+    "files": 756,
+    "verified_payloads": 755
+  }
+}
