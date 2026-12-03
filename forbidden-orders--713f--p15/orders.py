@@ -29,6 +29,7 @@ def basis_of(raw):
     return tuple(dict.fromkeys(permutation(p, allow_empty=False) for p in raw))
 
 
+@lru_cache(maxsize=4096)
 def relative_order(values):
     ranks = {value: i for i, value in enumerate(sorted(values), 1)}
     return tuple(ranks[v] for v in values)
@@ -62,12 +63,25 @@ def inspect_word(raw_word, raw_basis):
     return record(word, basis)
 
 
+def realizes(values, pattern):
+    return all((values[a] < values[b]) == (pattern[a] < pattern[b])
+               for a, b in combinations(range(len(pattern)), 2))
+
+
 def verify(document):
-    """使用证书给定的位置和两两大小关系，独立于搜索与标准化实现。"""
+    """核验包含见证，或独立穷举验证避免性断言。"""
     if not isinstance(document, dict):
         raise ValueError("证书必须是 JSON 对象")
     word = permutation(document.get("permutation"))
     basis = basis_of(document.get("basis"))
+    if document.get("avoids") is True:
+        if "witness" not in document or document["witness"] is not None:
+            raise ValueError("避免性断言的 witness 必须为 null")
+        for pattern in basis:
+            for sub in combinations(word, len(pattern)):
+                if realizes(sub, pattern):
+                    raise ValueError("排列包含模式基中的模式，避免性断言不成立")
+        return True
     w = document.get("witness")
     if document.get("avoids") is not False or not isinstance(w, dict):
         raise ValueError("包含证书必须给出违例位置，并标记 avoids=false")
@@ -83,9 +97,8 @@ def verify(document):
     claimed = w.get("values")
     if not isinstance(claimed, list) or any(type(v) is not int for v in claimed) or values != claimed:
         raise ValueError("证书数值与指定位点不符")
-    for a, b in combinations(range(len(pattern)), 2):
-        if (values[a] < values[b]) != (pattern[a] < pattern[b]):
-            raise ValueError("所选子序列的相对次序与模式不同")
+    if not realizes(values, pattern):
+        raise ValueError("所选子序列的相对次序与模式不同")
     return True
 
 
@@ -187,7 +200,7 @@ def main():
     for parser in (gen, ins):
         parser.add_argument("--avoid", type=parse_word, action="append", default=[],
                             help="一个禁止模式，如 2,3,1，可重复；省略代表空基")
-    ver = sub.add_parser("verify", help="独立验证一份包含证书")
+    ver = sub.add_parser("verify", help="独立验证包含证书或避免性断言")
     ver.add_argument("file", help="inspect 输出的 JSON 文件；- 读取标准输入")
     sub.add_parser("demo", help="演示枚举、非连续违例和证书复核")
     args = cli.parse_args()

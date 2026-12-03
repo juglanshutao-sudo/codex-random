@@ -115,8 +115,25 @@ class WitnessTests(unittest.TestCase):
         doc["witness"]["values"] = [3, 2, 1]
         with self.assertRaises(ValueError):
             orders.verify(doc)
+        self.assertTrue(orders.verify(orders.inspect_word((), [(1,)])))
+
+    def test_independent_avoidance_check_and_forgery(self):
+        for word in all_words(5):
+            for p in all_words(3):
+                doc = orders.inspect_word(word, [p])
+                self.assertTrue(orders.verify(doc))
+                if not doc["avoids"]:
+                    forged = {**doc, "avoids": True, "witness": None}
+                    with self.assertRaisesRegex(ValueError, "避免性断言不成立"):
+                        orders.verify(forged)
+        for modifications in [{"witness": {}}, {"avoids": 1}]:
+            doc = {**orders.inspect_word((), []), **modifications}
+            with self.assertRaises(ValueError):
+                orders.verify(doc)
+        doc = orders.inspect_word((), [])
+        del doc["witness"]
         with self.assertRaises(ValueError):
-            orders.verify(orders.inspect_word((), [(1,)]))
+            orders.verify(doc)
 
     def test_invalid_inputs(self):
         for word in ([1, 1], [0, 2], [2], [True], [1.0], list(range(1, 14))):
@@ -139,6 +156,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(good.returncode, 0)
         verified = self.call("verify", "-", stdin=good.stdout)
         self.assertEqual(json.loads(verified.stdout), {"verified": True})
+        avoiding = self.call("inspect", "1,2,3", "--avoid", "3,1,2")
+        self.assertEqual(self.call("verify", "-", stdin=avoiding.stdout).returncode, 0)
         run = self.call("enumerate", "4", "--avoid", "1,3,2", "--limit", "all")
         self.assertEqual(len(json.loads(run.stdout)["permutations"]), 14)
         self.assertTrue(json.loads(self.call("demo").stdout)["verified"])
