@@ -1,0 +1,3 @@
+preview 0 "warning: unused reference rule 'D33'\n" CPL exists False
+strict 2 "warning: unused reference rule 'D33'\nplacement error: unmatched rules block delivery: reference 'D33'; correct the keys or acknowledge individual shared rules with --allow-unused-reference NAME / --allow-unused-package NAME\n" CPL exists False
+shared 0 "warning: unused reference rule 'D33' (allowed on this board)\n" CPL exists True

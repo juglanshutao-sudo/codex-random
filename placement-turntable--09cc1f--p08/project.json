@@ -21,10 +21,10 @@
     "元件旋转",
     "drill-register"
   ],
-  "status": "V1 待独立审核",
-  "version": "V1",
-  "run": "python3 turntable.py examples/mm.csv examples/profile.json --out triangle-delivery",
-  "demo": "evidence/demo/trace.json",
+  "status": "V3 已冻结待独立复验",
+  "version": "V3",
+  "run": "python3 turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-delivery",
+  "demo": "evidence/v3/verified/trace.json",
   "stages": "STAGES.md",
   "evidence": {
     "V0": [
@@ -37,6 +37,19 @@
       "evidence/demo/cpl.csv",
       "evidence/demo/trace.json",
       "evidence/tests.txt"
+    ],
+    "V2": [
+      "evidence/v2/before.txt",
+      "evidence/v2/after.txt",
+      "evidence/v2/tests.txt"
+    ],
+    "V3": [
+      "examples/verify_native.py",
+      "examples/triangle-checkpoints.json",
+      "evidence/v3/native-recovery.txt",
+      "evidence/v3/verified/cpl.csv",
+      "evidence/v3/verified/trace.json",
+      "evidence/v3/tests.txt"
     ]
   },
   "demand_evidence": "brief.json"

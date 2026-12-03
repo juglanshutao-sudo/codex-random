@@ -49,3 +49,26 @@ python3 examples/v0_probe.py
 ```
 
 文件索引与阶段证据见 [STAGES.md](STAGES.md)。本项目目录 placement-turntable--09cc1f--p08，负责人 /root/p08。
+
+## 共享规则与严格交付
+
+预览将每个未出现的规则写到终端标准错误流，标准输出仍可作为完整 JSON 读取。导出时，拼错的 D33 会阻止生成整个交付目录。将它改回实际位号后可直接重试同一目标。若配置故意跨板复用，可逐个确认确实属于其他板的键。下例接受缺席的 U7 和 QFN32，其他未出现的规则仍需核对。
+
+```sh
+python3 turntable.py positions.csv shared-profile.json --out board-delivery \
+  --allow-unused-reference U7 --allow-unused-package QFN32
+```
+
+终端列出已确认的键，交付轨迹保留允许列表及全部未匹配键。规则键与输入的位号和封装名区分大小写。
+
+## 用固定参照点检查交付结果
+
+将定版图或校准样板的已知结果按 [参照点格式](examples/triangle-checkpoints.json) 录入，注明来源。每点包含目标 CPL 视角下的毫米坐标、层和角度。转台在写入前用最终六位小数值逐点检查层别、欧氏距离和最短圆周角差，容差包含端点。每个命中点的期望值、实际值与误差会随交付轨迹保存。对实际板件，可从封装引脚标记确定方向，并选择跨两面、远离对称轴的多个参照点；覆盖范围仅限所列元件及采样条件。
+
+```sh
+python3 turntable.py examples/mm.csv examples/profile.json \
+  --checkpoints examples/triangle-checkpoints.json --out triangle-checked
+python3 -B examples/verify_native.py triangle-regenerated
+```
+
+第二条命令调用本机 KiCad 从 PCB 重新导出。它故意先声明错误的底面 X 约定，再声明错误的角度视角，最后修正配置，用同一交付路径重试。底面 R2 在两种误配下分别出现 14 mm 的位置差和 20° 的角差。参照由 PCB 图坐标和样板约定手算得出；验证采用给定坐标系与规则，不估计旋转或平移。[重试记录](evidence/v3/native-recovery.txt) · [逐点差值](evidence/v3/verified/trace.json)

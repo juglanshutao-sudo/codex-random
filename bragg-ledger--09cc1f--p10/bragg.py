@@ -146,6 +146,12 @@ def inspect(cell, g, threshold):
             print(f"{j:>2}         {coords:20} {str(w):10} {NAMES[p]:9} ({re},{im})")
     for key, value in list(row.items())[3:]:
         print(f"{key:23} {value}")
+    # Only this verified reference setting is covered by the space-group certificate.
+    if (cell.lattice == "F" and len(cell.sites) == 2
+            and {p for p, _ in cell.sites} == {(0, 0, 0), (1, 1, 1)}
+            and cell.sites[0][1] == cell.sites[1][1]):
+        from diamond_symmetry import show
+        show(g)
 
 
 def main(argv=None):

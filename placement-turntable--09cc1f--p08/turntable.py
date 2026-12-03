@@ -120,7 +120,72 @@ def convert(row, cfg):
     return output, trace
 
 
-def run(source, config_path, destination):
+def check_unused(report, destination, allowed):
+    blocked = []
+    for kind in ('reference', 'package'):
+        missing = report[f'unmatched_{kind}_rules']
+        for key in missing:
+            accepted = key in allowed[kind]
+            note = ' (allowed on this board)' if accepted else ''
+            print(f'warning: unused {kind} rule {key!r}{note}', file=sys.stderr)
+            if not accepted:
+                blocked.append(f'{kind} {key!r}')
+    if blocked and destination is not None:
+        raise ValueError('unmatched rules block delivery: ' + ', '.join(blocked) +
+                         '; correct the keys or acknowledge individual shared rules with '
+                         '--allow-unused-reference NAME / --allow-unused-package NAME')
+    if any(allowed.values()):
+        report['allowed_unused'] = {kind: sorted(names) for kind, names in allowed.items()}
+
+
+def verify_checkpoints(path, results):
+    spec = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_keys)
+    fields = {'source', 'position_tolerance_mm', 'angle_tolerance_deg', 'checkpoints'}
+    if not isinstance(spec, dict) or spec.keys() != fields:
+        raise ValueError(f'checkpoint file requires {", ".join(sorted(fields))}')
+    if not isinstance(spec['source'], str) or not spec['source'].strip():
+        raise ValueError('checkpoint source must identify the independent reference')
+    pos_tol = finite(spec['position_tolerance_mm'], 'position_tolerance_mm')
+    angle_tol = finite(spec['angle_tolerance_deg'], 'angle_tolerance_deg')
+    points = spec['checkpoints']
+    if pos_tol < 0 or not 0 <= angle_tol <= 180:
+        raise ValueError('checkpoint tolerances require distance >= 0 and angle in [0, 180]')
+    if not isinstance(points, list) or not points:
+        raise ValueError('expected at least one checkpoint')
+    actual = {row['Designator']: row for row, _ in results}
+    seen = set()
+    checks = []
+    failures = []
+    for point in points:
+        if not isinstance(point, dict) or point.keys() != {'ref', 'x_mm', 'y_mm', 'layer', 'angle_deg'}:
+            raise ValueError('checkpoint requires ref, x_mm, y_mm, layer, angle_deg')
+        ref = point['ref']
+        if not isinstance(ref, str) or not ref or ref.strip() != ref or ref.casefold() in seen:
+            raise ValueError(f'invalid or duplicate checkpoint reference {ref!r}')
+        seen.add(ref.casefold())
+        if point['layer'] not in ('Top', 'Bottom'):
+            raise ValueError(f'{ref}: checkpoint layer must be Top or Bottom')
+        x, y, a = [finite(point[key], f'{ref} {key}') for key in ('x_mm', 'y_mm', 'angle_deg')]
+        if ref not in actual:
+            failures.append(f'{ref}: absent from CPL')
+            continue
+        row = actual[ref]
+        dx, dy = float(row['Mid X']) - x, float(row['Mid Y']) - y
+        distance = finite(math.hypot(dx, dy), f'{ref} checkpoint distance')
+        delta = math.remainder(float(row['Rotation']) - a % 360, 360)
+        if row['Layer'] != point['layer'] or distance > pos_tol or abs(delta) > angle_tol:
+            failures.append(f"{ref}: layer {row['Layer']} (expected {point['layer']}), "
+                            f"distance {distance:.9g} mm (limit {pos_tol:g}), "
+                            f"angle delta {delta:+.9g} deg (limit {angle_tol:g})")
+        checks.append(dict(expected=point, actual=row, delta_x_mm=dx, delta_y_mm=dy,
+                           distance_mm=distance, signed_angle_delta_deg=delta))
+    if failures:
+        raise ValueError('checkpoint verification failed:\n' + '\n'.join(failures))
+    return dict(source=spec['source'], position_tolerance_mm=pos_tol,
+                angle_tolerance_deg=angle_tol, checks=checks)
+
+
+def run(source, config_path, destination, allowed, checkpoints):
     cfg = load_config(config_path)
     results = [convert(row, cfg) for row in read_rows(source)]
     traces = [trace for _, trace in results]
@@ -129,6 +194,10 @@ def run(source, config_path, destination):
                                                    {t['reference'] for t in traces}),
                   unmatched_package_rules=sorted(cfg['package_offsets_deg'].keys() -
                                                  {t['package'] for t in traces}))
+    check_unused(report, destination, allowed)
+    if checkpoints is not None:
+        report['verification'] = verify_checkpoints(checkpoints, results)
+        print(f"{len(report['verification']['checks'])} checkpoints passed", file=sys.stderr)
     if destination is None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
@@ -151,9 +220,16 @@ def main():
     parser.add_argument('positions', type=Path)
     parser.add_argument('config', type=Path)
     parser.add_argument('--out', type=Path, help='new directory for cpl.csv and trace.json; omit for preview')
+    for kind in ('reference', 'package'):
+        parser.add_argument(f'--allow-unused-{kind}', action='append', default=[], metavar='NAME',
+                            help=f'acknowledge this exact unused shared {kind} rule (repeatable)')
+    parser.add_argument('--checkpoints', type=Path, metavar='JSON',
+                        help='verify final CPL against independent placement checkpoints before publishing')
     args = parser.parse_args()
     try:
-        run(args.positions, args.config, args.out)
+        run(args.positions, args.config, args.out,
+            {'reference': set(args.allow_unused_reference), 'package': set(args.allow_unused_package)},
+            args.checkpoints)
     except (ValueError, OSError, csv.Error) as err:
         parser.exit(2, f'placement error: {err}\n')
 

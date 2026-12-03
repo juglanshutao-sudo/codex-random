@@ -10,8 +10,8 @@
   "owner": "/root/p10",
   "batch": "20261202-09cc1fc359",
   "mode": "create_batch",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "form": "offline Python CLI and reproducible finite-grid study",
   "keywords": [
     "衍射",
@@ -32,8 +32,21 @@
       "evidence/sensitivity.csv.gz",
       "evidence/confusion.csv",
       "evidence/tests.txt"
+    ],
+    "V2": [
+      "boundaries.md",
+      "evidence/symmetry-operations.csv",
+      "evidence/bond-phases.csv",
+      "evidence/diamond222.txt"
+    ],
+    "V3": [
+      "evidence/ultra-raw.csv.gz",
+      "evidence/ultra-thresholds.csv",
+      "evidence/boundary.json",
+      "evidence/boundary-tests.txt"
     ]
   },
   "references": "protocol.md",
-  "independent_reviews": 0
+  "independent_reviews": 3,
+  "review_scope": "V1 initial reviews (a, b, root); V2/V3 independent recheck pending"
 }
