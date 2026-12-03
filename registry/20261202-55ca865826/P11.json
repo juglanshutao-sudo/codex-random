@@ -20,13 +20,15 @@
   "claim_event_id": "55ca865826-intake-P11",
   "claim_sequence": 1330,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-03T10:58:37.107057+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T11:07:10.744779+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立评审复验反例和深化版本；尚未作为默认分支交付",
+  "blocker_or_next_action": null,
   "source_checkpoint": "f6bc61e9ef8a43c38ad450297701f717626522f5",
-  "review_status": "independent_final_verification_pending",
-  "evidence_status": "V1_review_and_V2_V3_on_remote",
-  "progress_transaction_id": "55ca86-candidate-P09-P16",
-  "progress_based_on": "8d1b0189808ff611d8c3513a3f074df1495be1c1"
+  "review_status": "independent_retest_passed",
+  "evidence_status": "main_remote_verified",
+  "progress_transaction_id": "55ca86-final-main-5faaef18",
+  "progress_based_on": "2cb989a3b38f02c76ff96f953f48385633e0e766",
+  "delivery_commit": "5faaef18436f0504ac2bdddbf74f85615c6b7894",
+  "report": "_lab/batches/20261202-55ca865826/README.md"
 }
