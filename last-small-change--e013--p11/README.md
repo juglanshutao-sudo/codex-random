@@ -2,6 +2,12 @@
 
 47.8 秒原创立体声短作。柜台前的人点了三下零钱。三枚币接着在木桌、瓷桌和钢板桌上分别打转。它们每次都停得很急，桌面却来得及多响一下。最后一次停转后，请再等三秒。**[播放完整作品（FLAC）](audio/last-small-change.flac)**
 
+## 落稳的七秒
+
+**[连听三幕落稳](audio/settle/mix.flac)**　[只听触地](audio/settle/contact.flac)　[只听桌体与币身余响](audio/settle/resonance.flac)　[只听滚擦](audio/settle/friction.flac)
+
+四个文件均长 7.10 秒，以木、瓷、钢的顺序接续三幕的最后 1.20 秒及落稳后 0.80 秒。每段之间留 0.55 秒空白。保持播放器音量，先听一次总混，再换独奏。四个版本的落座都在 **1.20、3.75、6.30 秒**。三幕共鸣过 −60 dBFS 的时刻依次相差约 130、294、427 毫秒；滚擦在落座处收住。该阈值用于定位声音，不代表人耳在所有环境中的听阈。
+
 ## 播放与复现
 
 在本目录运行以下命令。发行音频可直接用支持 FLAC 的播放器打开。生成器需要 Python 3、NumPy 和可执行的 FFmpeg，验证另需 ffprobe。制作环境为 Python 3 和 NumPy 2.3.5。所有输入都在本目录。
@@ -56,3 +62,7 @@ python3 -B roundtrip.py
 [verify.py](verify.py) 从 FFmpeg 解码后的触地分轨独立检测起音，再和谱面比对。124 个起音全部检出，最大定位偏差 2 帧。三幕实测最后间隔分别为 4.989、3.175、3.968 ms。总混峰值 −1.366 dBFS，超过 −60 dBFS 的 50 ms 窗口中，RMS 第 95 与第 5 百分位相差 30.39 dB。三轨叠加误差为 0。重渲染的 PCM 摘要一致；把谱面第一击挪晚 80 帧时，验算因 79 帧的可测偏差失败。[完整测量](evidence/v1/audit.json) · [重渲染及反例](evidence/v1/roundtrip.txt)
 
 **回放记录。** 在有声卡的机器可直接运行上方的 FFplay 命令。制作节点尝试打开系统音频设备时，PulseAudio 无法建立连接，当前会话也无法感知工具传递的音频。另用 `python3 -B playback.py` 驱动 FFplay 从头放完整首曲至 SDL 磁盘声卡，回读首个到末个非零样本间的 2,034,449 个立体声帧，与独立解码逐帧相等。频谱图已打开核查。当前试听证据覆盖软件播放路径；人耳试听待补。[设备尝试](evidence/v1/device-playback.txt) · [回放读回](evidence/v1/playback.json)
+
+**V2 · 落稳对照。** V1 的三份独奏均从作品零秒开始，比较各幕余响需要分别定位。根据独立评审，V2 从发行文件原样截取 12 个双声道片段，按相同位置组装成上方四条短带。没有单独归一化、声像重置、交叉淡化或淡入；每条带中的 264,600 个素材帧均和原录音相应左右声道逐样本相等，另有 48,510 帧全零间隔。触地分轨的阈上余响依次为 2.56、2.56、2.59 毫秒。图像、素材说明和三份整轨仍可用作溯源。[剪辑点（采样帧）](audio/settle/cues.csv) · [V2 实测](evidence/v2/payload.json)
+
+复验命令为 `python3 -B settle.py export`、`python3 -B settle.py check`，播放命令为 `ffplay -nodisp -autoexit audio/settle/mix.flac`。V2 的四份成品均已分别通过 FFplay 实际播放至 SDL 软件声卡，并回读有效采样；仍缺少对材料身份的真人听辨。[总混回放](evidence/v2/play-mix.json) · [触地回放](evidence/v2/play-contact.json) · [共鸣回放](evidence/v2/play-resonance.json) · [滚擦回放](evidence/v2/play-friction.json) · [冻结时源码指纹](evidence/v2/source.sha256)

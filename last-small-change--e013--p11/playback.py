@@ -1,4 +1,5 @@
 """Exercise the actual SDL playback path and compare its stereo bytes to FLAC decode."""
+import argparse
 import hashlib
 import json
 import os
@@ -33,4 +34,6 @@ def playback(path):
 
 
 if __name__ == "__main__":
-    print(json.dumps(playback(Path("audio/last-small-change.flac")), indent=2))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("path", type=Path, nargs="?", default=Path("audio/last-small-change.flac"))
+    print(json.dumps(playback(cli.parse_args().path), indent=2))
