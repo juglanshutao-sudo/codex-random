@@ -6,8 +6,8 @@
   "core_mechanism": "Map NDBC's 47-band grid to the published bandwidths, integrate the typical 46 analysis bands, then audit spectral height and periods against station-specific time-matched standard observations.",
   "version": "V3",
   "status": "已通过独立复验",
-  "run": "python spectrum.py --out audit-output",
-  "demo": "examples/exact-2005/energy.svg",
+  "run": "python3 -B tools/compare_strategies.py",
+  "demo": "evidence/v3-strategies.csv",
   "review": "reviews/README.md",
   "validated_source_commit": "7d0ec43fa6506611f4586c4a60352b02a0063cb1",
   "independent_review": {

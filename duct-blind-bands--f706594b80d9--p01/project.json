@@ -10,7 +10,7 @@
   "status": "已通过独立复验",
   "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
   "verify": "python -m unittest -v && python audit.py results",
-  "demo": "results/blind-bands.png",
+  "demo": "results/placement/offset-errors.png",
   "review": "reviews/README.md",
   "reviews": [
     "reviews/final-literature.md",
