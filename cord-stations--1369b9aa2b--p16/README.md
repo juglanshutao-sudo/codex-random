@@ -15,6 +15,26 @@ python cord.py examples/hem.json --budget 3
 
 省略 `--json` 时，程序把完整 JSON 写到标准输出。下摆样本全长约 140.987 mm。20 mm 站在第一段，140 mm 站在第三段；160 mm 越界，图中只有回执行。序号从 1 开始。
 
+### 复核已保存的站点
+
+随项目附上的回执生成于 V1。使用 Python 标准库即可重算其每一项几何保证：
+
+```sh
+python audit.py examples/hem.json examples/hem.receipt.json examples/hem.proof.json
+# {"verified": true, "leaves": 378, "stations": 9}
+```
+
+自己的图稿可一次写出图、回执和证明：
+
+```sh
+python cord.py examples/hem.json --json receipt.json --svg stations.svg --proof partition.json
+python audit.py examples/hem.json receipt.json partition.json
+```
+
+交给复核者原始路径 JSON、回执、证明和独立脚本 `audit.py` 即可。证明以原文件字节的 SHA-256 绑定输入；保存时须保留其原始编码与空白。证明中每段的两行深度序列分别描述初始与最终叶划分。核验器检查完整覆盖、二进制对齐、最终划分包含初始边界，再用原三次多项式两端的值和导数重建每片控制点。随后从头累积向外舍入的双界，核对总长、各站点参数区间、位置框、见证、残差上界与状态。输出成功退出 0，字段或划分不符退出 2 并指出失败位置。核验验证给定划分的几何保证；细分发生的实际时间顺序无需传送。旧回执可按原输入和预算补生成证明，再直接核验旧文件。
+
+多个输出目的地必须各自独立于输入文件及其他输出。相同路径、符号链接和已有硬链接别名都会被检出。写入前先在各自目录预写文件并备份旧件，普通提交错误会逆序恢复旧件或移除刚生成的文件；恢复自身也出错时，错误信息列出需手动取回的备份。每个目标由同目录锁保护。进程被强制终止或断电可能留下锁及临时文件；确认没有运行的写入进程后再检查并清理。跨目录的多文件替换有短暂的逐项可见期。此恢复机制针对运行中的普通 I/O 失败。
+
 ### 准备路径
 
 `unit` 是量纲标签，`segments` 给出 1 至 256 段，每段依次为起点、两个手柄与终点，必须首尾相接。输入支持有符号整数、十进制和带引号的有理数如 `"1/3"`。坐标使用同一平面、同一单位，图中的 y 轴向下。`stations` 是最多 256 个从路径起点累计的绝对里程；保留输入顺序和重复项。`tolerance` 是正的绝对长度容差。输入对象可参见示例。仅处理普通三次多项式路径；有理数是控制点坐标，未引入有理曲线权重。外部 SVG 的变换、圆弧转三次段及拟合误差需由输入者处理。
@@ -46,7 +66,7 @@ python cord.py examples/hem.json --budget 3
 python evidence/v0.py
 python -m pip install mpmath==1.3.0  # 仅复核需要
 python -B verify.py
-python -B -m unittest -v test_cli
+python -B -m unittest -v test_cli test_outputs test_audit
 ```
 
 [V0 实验](evidence/v0.json) 对 x(t)=8t³ 表明，整段长上下界完全一致，直接按比例代入 t 仍会留下 63/64 的里程残差。V1 按真前缀区间反求。[高精度对照](evidence/v1-reference.json) 使用 50 位 mpmath 对导数模长作 Gauss–Legendre 数值积分，并独立二分反求，不调用产品的几何细分函数。它是样本对照，任意输入的保证来自上面的区间论证。含直线、回折、平面尖点、零段、复合段、远离原点的平弧、预算不足，另测尺度与反向关系。源码与结果摘要见 [版本记录](evidence/iterations.md)。
@@ -56,5 +76,7 @@ python -B -m unittest -v test_cli
 - 查阅 Gravesen 作者所在大学收录的论文摘要：子段弦长和、子段控制折线长和可夹逼总长，随细分收敛。这里保留双界并向前缀传播。论文进一步讨论估计值的渐近精度，产品未采用能量估计。[DTU 论文条目](https://orbit.dtu.dk/en/publications/adaptive-subdivision-and-the-length-and-energy-of-b%C3%A9zier-curves/)
 - 查阅 W3C SVG 2 §4.4.3 的 getTotalLength 和 getPointAtLength：绘图软件以用户单位指定沿途距离，规范的距离查询会把越界请求截到端点。本工具在回执中显式标出越界，供操作者发现错误的标记数。[SVGGeometryElement](https://www.w3.org/TR/SVG2/types.html#InterfaceSVGGeometryElement)
 - 查阅 Inkscape 扩展库的 bezierlength、beziertatlength 和圆弧转三次段精度提示。单段长度与按长度求参数是现成扩展工作方式；这里给连续段追加参数范围和绝对误差回执。未实现 Inkscape 插件或 SVG 导入。[inkex.bezier](https://inkscape.gitlab.io/extensions/documentation/source/inkex.bezier.html)
+
+[独立 V1 审查](../_lab/batches/20261202-1369b9aa2b/reviews/P16/root-v1.md) · [V2 输出恢复测试](evidence/v2-tests.txt) · [V3 篡改、尺度与历史兼容测试](evidence/v3-tests.txt)
 
 代码、示例控制点、图稿和说明均为本项目原创，采用 [MIT 许可](LICENSE)。第三方参考材料和可选测试库各自保留原许可。

@@ -3,6 +3,7 @@ import argparse
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from fractions import Fraction as F
+import hashlib
 import heapq
 import itertools
 import json
@@ -11,6 +12,16 @@ from pathlib import Path
 import re
 import sys
 from xml.etree import ElementTree as ET
+from outputs import publish
+
+
+def unique_fields(pairs):
+    result = {}
+    for key,value in pairs:
+        if key in result:
+            raise ValueError(f"输入 JSON 字段重复：{key}")
+        result[key] = value
+    return result
 
 
 def number(raw):
@@ -168,13 +179,23 @@ def locate(s, leaves, lo, hi, tol):
                 bbox=box,diameter_upper=span,witness=witness), (set() if reached else todo)
 
 
-def solve(data, budget=4096):
+def depths(leaves):
+    """完整有序二叉划分可由每个叶子的深度重建。"""
+    rows = []
+    for _,group in itertools.groupby(leaves,key=lambda leaf:leaf.seg):
+        rows.append([(leaf.b-leaf.a).denominator.bit_length()-1 for leaf in group])
+    return rows
+
+
+def solve(data, budget=4096, *, proof=None):
     curves, targets, tol, unit = parse(data)
     if type(budget) is not int or not len(curves) <= budget <= 65536:
         raise ValueError("叶预算必须介于输入段数与 65536 之间")
     grid = 10**12*budget*max(1,(tol.denominator+tol.numerator-1)//tol.numerator)
     leaves = base_partition(curves,tol,budget,grid)
     initial = len(leaves)
+    if proof is not None:
+        proof["base_depths"] = depths(leaves)
     while True:
         lo,hi = prefixes(leaves)
         stations = []
@@ -188,6 +209,8 @@ def solve(data, budget=4096):
         selected = set(sorted(todo,key=lambda i:(-leaves[i].hi,i))[:budget-len(leaves)])
         leaves = [child for i,leaf in enumerate(leaves)
                   for child in (leaf.halves(grid) if i in selected else [leaf])]
+    if proof is not None:
+        proof["final_depths"] = depths(leaves)
     return dict(unit=unit,tolerance=tol,total=[lo[-1],hi[-1]],total_width=hi[-1]-lo[-1],
                 total_certified=hi[-1]-lo[-1]<=tol,budget=budget,base_leaves=initial,
                 leaves=len(leaves),budget_reached=len(leaves)==budget,stations=stations)
@@ -234,16 +257,24 @@ def main():
     parser.add_argument("--budget",type=int,default=4096,help="最大叶数（默认 4096）")
     parser.add_argument("--json",type=Path,help="写证书到文件（默认标准输出）")
     parser.add_argument("--svg",type=Path,help="写可打印的站点校样")
+    parser.add_argument("--proof",type=Path,help="写独立核验用的细分证明")
     args = parser.parse_args()
     try:
-        data = json.loads(args.input.read_text(encoding="utf8"),parse_float=str)
-        report = solve(data,args.budget)
+        source = args.input.read_bytes()
+        data = json.loads(source.decode("utf8"),parse_float=str,object_pairs_hook=unique_fields)
+        proof = ({"format":"cord-partition/1","source_sha256":hashlib.sha256(source).hexdigest()}
+                 if args.proof else None)
+        report = solve(data,args.budget,proof=proof)
         result = json.dumps(report,ensure_ascii=False,indent=2,default=str)+"\n"
+        outputs = []
         if args.svg:
-            args.svg.write_text(drawing(data,report)+"\n",encoding="utf8")
+            outputs.append((args.svg,drawing(data,report)+"\n"))
         if args.json:
-            args.json.write_text(result,encoding="utf8")
-        else:
+            outputs.append((args.json,result))
+        if args.proof:
+            outputs.append((args.proof,json.dumps(proof,separators=(",",":"))+"\n"))
+        publish(args.input,outputs)
+        if not args.json:
             sys.stdout.write(result)
     except (ValueError,OSError) as exc:
         parser.exit(2,f"输入或输出错误：{exc}\n")
