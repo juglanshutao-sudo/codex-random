@@ -3,6 +3,7 @@ from pathlib import Path
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from forms import reduce_form
@@ -59,6 +60,27 @@ class CLITests(unittest.TestCase):
                 result = cli("verify", "-", stdin=json.dumps({**cert, field:fake}))
                 self.assertEqual(result.returncode, 2, result.stdout)
                 self.assertEqual(result.stdout, "")
+
+    def test_strict_json_file_and_pipe(self):
+        cert = (ROOT / "examples" / "reduction.json").read_text(encoding="utf-8").lstrip()
+        extra = ['"original":[1,1,1]', '"metadata":{"x":1,"x":2}',
+                 '"metadata":[NaN]', '"metadata":Infinity', '"metadata":-Infinity',
+                 '"metadata":{"x":[1,true,null,"教学样例"]}']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "certificate.json"
+            for index, field in enumerate(extra):
+                payload = "{" + field + "," + cert[1:]
+                path.write_text(payload, encoding="utf-8")
+                for mode, run in [("pipe", cli("verify", "-", stdin=payload)),
+                                  ("file", cli("verify", path))]:
+                    with self.subTest(field=field, mode=mode):
+                        if index == len(extra) - 1:
+                            self.assertEqual(run.returncode, 0, run.stderr)
+                            self.assertTrue(json.loads(run.stdout)["valid"])
+                        else:
+                            self.assertEqual(run.returncode, 2, run.stdout)
+                            self.assertEqual(run.stdout, "")
+                            self.assertTrue(run.stderr.strip())
 
     def test_seeded_unimodular_walks(self):
         rng = random.Random(71306)

@@ -1,6 +1,24 @@
 """Standalone checker. Uses polynomial evaluations, independent of the reducer."""
 
 
+import json
+
+
+def load_certificate(source):
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"JSON 对象含重复键 {key!r}")
+            result[key] = value
+        return result
+
+    def invalid_constant(token):
+        raise ValueError(f"JSON 数值常量无效：{token}")
+
+    return json.load(source, object_pairs_hook=unique_object, parse_constant=invalid_constant)
+
+
 def _int_vector(obj, length):
     return isinstance(obj, list) and len(obj) == length and all(type(i) is int for i in obj)
 

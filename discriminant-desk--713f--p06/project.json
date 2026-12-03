@@ -4,8 +4,8 @@
   "name": "Discriminant Desk · 判别式工作台",
   "directory": "discriminant-desk--713f--p06",
   "owner": "P06",
-  "version": "V1",
-  "status": "frozen_for_review",
+  "version": "V3",
+  "status": "frozen_for_reverification",
   "form": "Python 标准库 CLI",
   "purpose": "二元正定整型真等价约化及本原类枚举",
   "interaction": "reduce 生成证书，verify 验算，classes 列出代表",
@@ -25,7 +25,14 @@
   "evidence": [
     "evidence/v0.txt",
     "evidence/v1.txt",
-    "evidence/v1.sha256"
+    "evidence/v1.sha256",
+    "evidence/v2-before.txt",
+    "evidence/v2.txt",
+    "evidence/v2.sha256",
+    "evidence/v3.txt",
+    "evidence/v3-before.jsonl",
+    "evidence/v3-compare.jsonl",
+    "evidence/v3.sha256"
   ],
   "project_id": "20261202-713f199d-P06",
   "slot": "P06",

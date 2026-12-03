@@ -28,15 +28,51 @@ def reduce_form(form):
         p, q, r, s = q, -p, s, -r
 
 
+def _primes_through(limit):
+    sieve = bytearray([1]) * (limit + 1)
+    for p in range(2, isqrt(limit) + 1):
+        if sieve[p]:
+            start = p * p
+            sieve[start::p] = bytes((limit - start) // p + 1)
+    return [p for p in range(2, limit + 1) if sieve[p]]
+
+
+def _divisors(n, primes):
+    divisors = [1]
+    for prime in primes:
+        if prime * prime > n:
+            break
+        if n % prime:
+            continue
+        previous = divisors.copy()
+        power = 1
+        while n % prime == 0:
+            n //= prime
+            power *= prime
+            divisors.extend(d * power for d in previous)
+    if n > 1:
+        divisors += [d * n for d in divisors]
+    return divisors
+
+
 def classes(d):
     """Enumerate primitive reduced representatives in lexicographic order."""
     if d >= 0 or d % 4 not in (0, 1):
         raise ValueError("判别式须为负整数，且模 4 余 0 或 1")
+    bound = isqrt(-d // 3)
+    primes = _primes_through(isqrt((bound * bound - d) // 4))
     found = []
-    for a in range(1, isqrt(-d // 3) + 1):
-        start = 1 - a
-        for b in range(start + (d - start) % 2, a + 1, 2):
-            c, rem = divmod(b * b - d, 4 * a)
-            if rem == 0 and c >= a and (a != c or b >= 0) and gcd(a, b, c) == 1:
-                found.append((a, b, c))
+    for b in range(d % 2, bound + 1, 2):
+        # ac = product. A factor pair with b <= a <= c is reduced.
+        product = (b * b - d) // 4
+        for a in _divisors(product, primes):
+            if a < b or a * a > product:
+                continue
+            c = product // a
+            if gcd(a, b, c) != 1:
+                continue
+            found.append((a, b, c))
+            if 0 < b < a < c:
+                found.append((a, -b, c))
+    found.sort()
     return found

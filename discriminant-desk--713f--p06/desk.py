@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 
-from certificate import verify
+from certificate import load_certificate, verify
 from forms import classes, discriminant, reduce_form
 
 
@@ -27,10 +27,10 @@ def main():
             result = dict(discriminant=args.D, class_number=len(forms), classes=forms)
         else:
             if args.file == "-":
-                doc = json.load(sys.stdin)
+                doc = load_certificate(sys.stdin)
             else:
                 with open(args.file, encoding="utf-8") as source:
-                    doc = json.load(source)
+                    doc = load_certificate(source)
             verify(doc)
             result = dict(valid=True, discriminant=doc["discriminant"], reduced=doc["reduced"])
         print(json.dumps(result, ensure_ascii=False))
