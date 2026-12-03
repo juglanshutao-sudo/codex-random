@@ -49,6 +49,14 @@ def main():
     irrational = run([("a",D(0),D(0)),("b",D(1),D(1))], [0,0,0,0],"0")
     assert irrational["termination"] == "arithmetic_resolution"
     assert D(irrational["width_lower"]) <= D(2).sqrt() <= D(irrational["width_upper"])
+    five = read_points(ROOT/"data/five_mm.csv")
+    full = run(five,[-1,1,-1,1],"0",800)
+    partial = run(five,[-1,1,-1,1],"0",230)
+    witness = run(five,[0,0,-1,-1],"0",800)
+    assert full["termination"] == "arithmetic_resolution" and full["splits"] == 250
+    assert full["width_upper"] == witness["width_upper"] == "0.866584679537"
+    assert partial["termination"] == "budget" and partial["splits"] == 230
+    assert D(partial["width_lower"]) <= D(full["width_lower"])
     rng = random.Random(92015)
     raw = []
     for i in range(12):

@@ -2,6 +2,8 @@
 import argparse
 import csv
 import heapq
+import hashlib
+import io
 import json
 import math
 from decimal import Decimal, InvalidOperation
@@ -18,8 +20,9 @@ def number(raw):
     return value
 
 
-def read_points(path):
-    with path.open(encoding="utf-8-sig", newline="") as f:
+def read_points(path, payload=None):
+    data = path.read_bytes() if payload is None else payload
+    with io.StringIO(data.decode("utf-8-sig"), newline="") as f:
         reader = csv.DictReader(f, strict=True)
         if reader.fieldnames is None or sorted(reader.fieldnames) != ["id", "x", "y"]:
             raise ValueError("expected CSV header id,x,y")
@@ -92,27 +95,42 @@ def split(box):
     return ()
 
 
-def optimize(points, box, tolerance, budget):
+def optimize(points, box, tolerance, budget, branches=None):
     a,b,c,d = box
     candidates = [(a,c),(a,d),(b,c),(b,d),midpoint(box)]
     upper, best = min((enclosing_width(squared_radii(points, p)), p) for p in candidates)
     queue = [(bound(points, box), box)]
+    terminal_floor = upper
     used = 0
     while True:
-        lower = min(upper, queue[0][0]) if queue else upper
+        lower = min(upper, terminal_floor)
+        if queue:
+            lower = min(lower, queue[0][0])
         if upper - lower <= tolerance:
             reason = "tolerance"
             break
-        if used >= budget:
-            reason = "budget"
+        if not queue or queue[0][0] >= upper:
+            reason = "arithmetic_resolution"
             break
         local_lower, rect = queue[0]
         children = split(rect)
         if not children:
-            reason = "arithmetic_resolution"
+            heapq.heappop(queue)
+            terminal_floor = min(terminal_floor, local_lower)
+            # At most four representable corners remain; test all before parking.
+            for x in {rect[0], rect[1]}:
+                for y in {rect[2], rect[3]}:
+                    feasible = enclosing_width(squared_radii(points, (x, y)))
+                    if feasible < upper:
+                        upper, best = feasible, (x, y)
+            continue
+        if used >= budget:
+            reason = "budget"
             break
         heapq.heappop(queue)
         used += 1
+        if branches is not None:
+            branches.add(rect)
         for child in children:
             p = midpoint(child)
             feasible = enclosing_width(squared_radii(points, p))
@@ -124,7 +142,7 @@ def optimize(points, box, tolerance, budget):
     return lower, upper, best, reason, used
 
 
-def measure(rows, domain, tolerance, budget, unit):
+def measure(rows, domain, tolerance, budget, unit, branches=None):
     if domain[0] > domain[1] or domain[2] > domain[3]:
         raise ValueError("reversed center box")
     if tolerance < 0 or budget < 0:
@@ -135,7 +153,7 @@ def measure(rows, domain, tolerance, budget, unit):
         return format_ticks(t, digits)
     points = [(label, as_ticks(x,digits), as_ticks(y,digits)) for label,x,y in rows]
     box = tuple(as_ticks(v,digits) for v in domain)
-    low, high, best, reason, used = optimize(points, box, as_ticks(tolerance,digits), budget)
+    low, high, best, reason, used = optimize(points, box, as_ticks(tolerance,digits), budget, branches)
     radii = squared_radii(points, best)
     rmin, rmax = min(radii), max(radii)
     audit = []
@@ -153,6 +171,28 @@ def measure(rows, domain, tolerance, budget, unit):
             "splits":used, "budget":budget, "arithmetic_tick":fmt(1)}, audit
 
 
+def coverage(box, branches):
+    """Preorder: 1 means split, 0 means independently check this terminal box."""
+    stack = [box]
+    bits = []
+    while stack:
+        node = stack.pop()
+        if node in branches:
+            bits.append("1")
+            stack.extend(reversed(split(node)))
+        else:
+            bits.append("0")
+    return "".join(bits)
+
+
+def ensure_distinct(paths):
+    for i, path in enumerate(paths):
+        for other in paths[:i]:
+            if (path.resolve() == other.resolve() or
+                    (path.exists() and other.exists() and path.samefile(other))):
+                raise ValueError("input, audit and certificate paths must be distinct")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv",type=Path,help="UTF-8 file with columns id,x,y")
@@ -161,14 +201,21 @@ def main():
     parser.add_argument("--unit",required=True,help="length unit shared by every coordinate and threshold")
     parser.add_argument("--budget",type=int,default=50000,help="maximum number of rectangle splits")
     parser.add_argument("--audit",type=Path,help="write a per-hit radius and contact table")
+    parser.add_argument("--certificate",type=Path,help="write a portable domain coverage certificate")
     args = parser.parse_args()
     try:
-        if args.audit and (args.audit.resolve() == args.csv.resolve()
-                           or (args.audit.exists() and args.csv.samefile(args.audit))):
-            raise ValueError("audit path would overwrite input")
-        rows = read_points(args.csv)
+        ensure_distinct([path for path in (args.csv,args.audit,args.certificate) if path])
+        payload = args.csv.read_bytes()
+        rows = read_points(args.csv, payload)
+        branches = set() if args.certificate else None
         result, audit = measure(rows, list(map(number,args.box)), number(args.tol),
-                                args.budget, args.unit)
+                                args.budget, args.unit, branches)
+        if args.certificate:
+            digits = -Decimal(result["arithmetic_tick"]).as_tuple().exponent
+            root = tuple(as_ticks(number(value), digits) for value in args.box)
+            packet = {"format":"annulus-cover/1", "input_sha256":hashlib.sha256(payload).hexdigest(),
+                      "result":result, "preorder":coverage(root, branches)}
+            args.certificate.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         if args.audit:
             with args.audit.open("w", encoding="utf-8", newline="") as f:
                 writer = csv.DictWriter(f, fieldnames=list(audit[0]), lineterminator="\n")

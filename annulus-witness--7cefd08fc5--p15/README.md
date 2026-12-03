@@ -2,6 +2,19 @@
 
 计量员给出一个截面的带编号探针点和允许的圆心矩形，程序求可包住全部点的最薄同心圆环。在要求的数值误差或分割预算内，输出连续圆心域上的全局宽度区间、一个可行圆心和该圆心上的内外接触点。适合在签发测量记录前，先复核有限点的几何计算。
 
+## 生成与独立复核域覆盖证书
+
+在本目录使用 Python 3.9+。第一条命令生成证书，第二条由接收方独立核验原始 CSV、圆心域及完整宽度区间。也可以直接核验随附的 evidence/v3-cover.json。
+
+```sh
+python3 -B annulus.py data/hemisphere_xy_um.csv --box -.02 .02 -.02 .02 --tol .00001 --unit um --certificate /tmp/annulus-cover.json
+python3 -B check_cover.py data/hemisphere_xy_um.csv /tmp/annulus-cover.json --box -.02 .02 -.02 .02 --tol .00001 --unit um
+python3 -B verify.py --output /tmp/annulus-grid
+python3 -B verify_cover.py --output /tmp/annulus-certificate-check
+```
+
+半球算例的证书为 1159 字节。检查器读出 109 个完整覆盖叶，重新计算出宽度上下界，验证半径与接触点。成功输出 verified=true，证据缺失、边界值不符或输入被修改时返回码 2。接收方应自行指定委托的中心框、单位、容差，并使用原 CSV 字节。在无求解器环境中仅需复制 check_cover.py、CSV、证书。[证书示例](evidence/v3-cover.json) · [独立复核输出](evidence/v3-checked.json)
+
 ## 复现一次测算
 
 进入本目录，用 Python 3.9 或更高版本运行。仅依赖标准库，计算无需联网。
@@ -27,7 +40,7 @@ CSV 编码为 UTF-8，恰含 id、x、y 三列。不同 ID 可以拥有相同坐
 
 ## 下界的证明和算术
 
-在任一闭矩形 B 中，对每个点 i，计算到矩形的最近距离 lᵢ（逐轴投影）和最远距离 hᵢ（逐轴选远端）。该框内每个圆心上的外径向距离至少为 max lᵢ，内径向距离至多为 min hᵢ，因此宽度至少为 max(0, max lᵢ − min hᵢ)。每个测试圆心给出可行上界 U。优先队列每次取下界最小的矩形沿长边二分，两个闭子矩形并集覆盖父框。子下界取自身与父下界的较大者。下界 ≥ U 的分支可丢弃，因为已有一个宽度 ≤ U 的可行点。全局下界是队首与 U 的较小者，队列为空时取 U。终止判断发生在任意一次完整拆分之后，预算到期不会漏掉尚未处理的半框。
+在任一闭矩形 B 中，对每个点 i，计算到矩形的最近距离 lᵢ（逐轴投影）和最远距离 hᵢ（逐轴选远端）。该框内每个圆心上的外径向距离至少为 max lᵢ，内径向距离至多为 min hᵢ，因此宽度至少为 max(0, max lᵢ − min hᵢ)。每个测试圆心给出可行上界 U。优先队列每次取下界最小的矩形沿长边二分，两个闭子矩形并集覆盖父框。子下界取自身与父下界的较大者。下界 ≥ U 的分支可丢弃，因为已有一个宽度 ≤ U 的可行点。不可再分叶的界单独保留，程序继续检查其他可分叶。全局下界取可行 U、队列下界与所有不可再分叶下界的最小值；空集合不参与比较。终止判断发生在任意一次完整拆分之后，预算到期不会漏掉尚未处理的半框。
 
 十进制输入按共同小数位数再加 12 位保护位映射为任意精度整数刻度。坐标差、平方距离和判等都精确，整平方根向下取整，平方不等时加一得到向上取整。下界用“外向下 − 内向上”，上界用“外向上 − 内向下”。所有平方距相等可直接认定宽度为零。刻度只限制测试圆心和分割位置，各个矩形的下界仍覆盖连续实数域。非常紧的容差会触及刻度或预算。单个数支持最多 80 位十进制系数、十进制指数绝对值不超过 60。
 
@@ -43,4 +56,4 @@ CSV 编码为 UTF-8，恰含 id、x、y 三列。不同 ID 可以拥有相同坐
 
 ## 阶段记录
 
-[预设失败条件](stages/assumptions.md) · [V0 与 V1 记录](stages/progress.md) · [实测重建算例输出](evidence/v1-hemisphere.json) · [测点审计](evidence/v1-radii.csv) · [随机网格原始结果](evidence/random-grid.csv)
+[预设失败条件](stages/assumptions.md) · [V0 与 V1 记录](stages/progress.md) · [V2 提前终止修复](stages/v2.md) · [V3 域覆盖证书](stages/v3.md) · [实测重建算例输出](evidence/v1-hemisphere.json) · [测点审计](evidence/v1-radii.csv) · [随机网格原始结果](evidence/random-grid.csv)
