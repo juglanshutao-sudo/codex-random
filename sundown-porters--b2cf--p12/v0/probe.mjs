@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {compile,initial,step,solve} from '../engine.mjs';
+const spec={rows:['S.G','.aa','...'],posts:[[0,1,2,false],[1,1,2,false]],phase:7};
+const level=compile(spec);
+const snap=initial(level);
+const late=step(level,snap,'R');
+assert.equal(late.kind,'exposed-next');
+assert.equal(step(level,snap,'U').kind,'blocked');
+const earlier=compile({...spec,phase:6});
+assert.equal(step(earlier,initial(earlier),'R').kind,'safe');
+const push=compile({rows:['aS.aG','.....'],posts:[[2,0,2,true]],phase:4});
+const moved=step(push,initial(push),'R');
+assert.equal(moved.pushed,0);
+assert.equal(moved.after.posts[0],3);
+assert.deepEqual(moved.nowShade,[0]);
+assert.equal(moved.kind,'exposed-next');
+console.log(JSON.stringify({late:{kind:late.kind,from:late.phase,to:late.after.phase,now:late.nowShade,next:late.nextShade},earlierRoute:solve(earlier),push:{from:2,to:3,landing:2,kind:moved.kind,now:moved.nowShade}},null,2));

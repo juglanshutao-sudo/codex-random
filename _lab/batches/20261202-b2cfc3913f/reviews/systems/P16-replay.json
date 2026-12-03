@@ -1,0 +1,80 @@
+{
+  "project": "contour-field--b2cf--p16",
+  "python": "3.12.14",
+  "unittest": "Ran 12 tests",
+  "checks": {
+    "independent_decoding": [
+      {
+        "size": 12,
+        "hole_center": 2.59394,
+        "window_min_approx": 1.56018,
+        "tip_retreat": 4.35
+      },
+      {
+        "size": 24,
+        "hole_center": 0.29112,
+        "window_min_approx": -0.0678,
+        "tip_retreat": 1.1
+      },
+      {
+        "size": 48,
+        "hole_center": -0.53867,
+        "window_min_approx": -0.82266,
+        "tip_retreat": 0.7
+      },
+      {
+        "size": 96,
+        "hole_center": -1.32837,
+        "window_min_approx": -1.52645,
+        "tip_retreat": 0.4
+      }
+    ],
+    "fresh_render_identical": true,
+    "mutations": {
+      "row_order": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "traceback": false,
+        "detail": [
+          "contour: unsupported row_order: expected 'top-down', received 'bottom-up'"
+        ],
+        "same_pixels": false
+      },
+      "signed_inside": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "traceback": false,
+        "detail": [
+          "contour: unsupported signed_inside: expected 'positive', received 'negative'"
+        ],
+        "same_pixels": false
+      },
+      "linear_data": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "traceback": false,
+        "detail": [
+          "contour: unsupported linear_data: expected True, received False"
+        ],
+        "same_pixels": false
+      },
+      "height": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "traceback": false,
+        "detail": [
+          "contour: invalid field dimensions, viewport, range or texture name"
+        ],
+        "same_pixels": false
+      }
+    },
+    "self_cross": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "traceback": false,
+      "detail": [
+        "contour: touching or crossing contours at 2.5, 2.5"
+      ]
+    }
+  }
+}

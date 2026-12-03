@@ -1,0 +1,67 @@
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] project relay-map-proof--b2cf--p07
+$ python -B -m unittest -v 
+exit 0 stdout  stderr test_ambiguous_course_reference (test_proof.RelayProof.test_ambiguous_course_reference) ... ok
+test_ambiguous_punch_and_score (test_proof.RelayProof.test_ambiguous_punch_and_score) ... ok
+test_bad_data (test_proof.RelayProof.test_bad_data) ... ok
+test_different_races (test_proof.RelayProof.test_different_races) ... ok
+test_duplicate_bibs_within_group (test_proof.RelayProof.test_duplicate_bibs_within_group) ... ok
+test_missing_duplicate_leg_or_partial_team (test_proof.RelayProof.test_missing_duplicate_leg_or_partial_team) ... ok
+test_operator_base (test_proof.RelayProof.test_operator_base) ... ok
+test_parallel_or_class_splits (test_proof.RelayProof.test_parallel_or_class_splits) ... ok
+test_parallel_swap_replace (test_proof.RelayProof.test_parallel_swap_replace) ... ok
+test_real_purple (test_proof.RelayProof.test_real_purple) ... ok
+test_replay (test_proof.RelayProof.test_replay) ... ok
+test_report_escaping (test_proof.RelayProof.test_report_escaping) ... ok
+test_reverse_loop_multiplicity (test_proof.RelayProof.test_reverse_loop_multiplicity) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.052s
+
+OK
+$ python -B proof.py audit /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/pine-relay.xml --html TEMP/pine.html --json TEMP/pine.json 
+exit 0 stdout 松岭林场春季接力 · 1 组 · 4 队次
+ stderr 
+$ python -B proof.py verify /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/pine-relay.xml TEMP/pine.json 
+exit 0 stdout 证书与原始 XML 逐字段复算一致
+ stderr 
+pine Counter({'match': 2, 'baseline': 1, 'difference': 1}) third team [('31', '42', 1), ('31', '47', -1), ('42', '36', 1), ('47', '36', -1)]
+$ python -B proof.py audit /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/purple-relay.xml --html TEMP/purple.html --json TEMP/purple.json 
+exit 0 stdout variations · 3 组 · 72 队次
+ stderr 
+$ python -B proof.py verify /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/purple-relay.xml TEMP/purple.json 
+exit 0 stdout 证书与原始 XML 逐字段复算一致
+ stderr 
+public Purple Pen [{'index': 1, 'number': '', 'courses': 19}] [60, 4, 8] Counter({'match': 69, 'baseline': 3})
+IOF source SHA256 0fe2d5f571438983e6110f32abe6a8f7d85156df57dd0dd644a3e7e486acf49d
+$ python -B proof.py audit /tmp/b2cf-p07-sources/official.xml --html TEMP/official.html --json TEMP/official.json 
+exit 0 stdout Example event · 1 组 · 2 队次
+ stderr 
+$ python -B proof.py verify /tmp/b2cf-p07-sources/official.xml TEMP/official.json 
+exit 0 stdout 证书与原始 XML 逐字段复算一致
+ stderr 
+IOF Step4 [{'index': 1, 'number': '', 'courses': 3}] Counter({'baseline': 1, 'match': 1}) [[[1, 1], [2, 1], [2, 2], [2, 3], [3, 1]], [[1, 1], [2, 1], [2, 2], [2, 3], [3, 1]]]
+$ python -B proof.py audit TEMP/duplicate-order.xml --html TEMP/duplicate-order.html --json TEMP/duplicate-order.json 
+exit 0 stdout 松岭林场春季接力 · 1 组 · 4 队次
+ stderr 
+$ python -B proof.py verify TEMP/duplicate-order.xml TEMP/duplicate-order.json 
+exit 0 stdout 证书与原始 XML 逐字段复算一致
+ stderr 
+duplicate order incomplete ['第 2 棒并行序号重复或不连续']
+$ python -B proof.py verify /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/pine-relay.xml TEMP/tamper.json 
+exit 1 stdout  stderr 校样失败：复算不符：输入摘要、分派或结论已改变
+$ python -B proof.py audit /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/pine-relay.xml --base R1T3 --html TEMP/rev.html --json TEMP/rev.json 
+exit 0 stdout 松岭林场春季接力 · 1 组 · 4 队次
+ stderr 
+$ python -B proof.py verify /tmp/b2cf-practice-p07/relay-map-proof--b2cf--p07/samples/pine-relay.xml TEMP/rev.json 
+exit 0 stdout 证书与原始 XML 逐字段复算一致
+ stderr 
+R1T3 chosen as reference Counter({'difference': 3, 'baseline': 1}) [('R1T1', 'difference'), ('R1T2', 'difference'), ('R1T3', 'baseline'), ('R1T4', 'difference')]
+local desk 本机工作台 http://127.0.0.1:60113/
+standalone bytes reopened over loopback R1T3 4
+paper current R1T2 aside hidden True
+manual group before bad replacement (2, 'R1T3,R1T4', 'R1T3')
+after failed import 未生成校样单
+
+XML 读取失败：unclosed token: line 1, column 0
+
+返回并修正 (4, '', '')

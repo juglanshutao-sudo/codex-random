@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-b2cfc3913f-P01",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "path": "bragg-breadth--b2cf--p01",
+  "title": "衍射峰宽的双重来历",
+  "category": "F",
+  "core_mechanism": "六峰配对试验，在 Cauchy 积分宽度的 Williamson–Hall 反演中分离角度跨度、随机误差和共同标样偏移。",
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "run": "python -B experiment.py replay --trial 0 --span 100 --strain 400 --bias 0",
+  "demo": "evidence/span-scan.png",
+  "review": "REVIEW.md",
+  "keywords": [
+    "粉末衍射",
+    "积分宽度",
+    "微应变",
+    "相干晶畴",
+    "Williamson–Hall",
+    "配对模拟"
+  ],
+  "reference_comparison": "PREREGISTRATION.md",
+  "exploratory": true,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ],
+  "v1_commit": "a3cb69b3f27f2504d784c736513651f480b8b642"
+}

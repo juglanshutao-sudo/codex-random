@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "title": "影子搬运工 · Sundown Porters",
+  "project_id": "20261202-b2cfc3913f-P12",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "path": "sundown-porters--b2cf--p12",
+  "category": "B",
+  "core_mechanism": "在八相逐拍旋转的院图上推动遮阳柱、等待和换影，按推后柱位检验落脚点是否连续两拍遮阴。",
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "run": "python -m http.server 8712 --bind 127.0.0.1",
+  "demo": "demo.html",
+  "review": "REVIEW.md",
+  "keywords": [
+    "两拍遮阴",
+    "推柱",
+    "Sokoban",
+    "解谜",
+    "有限状态求解",
+    "逐拍复盘",
+    "无损推柱预演"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/solutions.json",
+    "evidence/v2/turn-clock.json",
+    "evidence/v3/campaign/browser.json",
+    "evidence/v3/standalone-browser.json",
+    "evidence/v3/preview.json",
+    "evidence/v3/standalone-preview.json",
+    "evidence/v3/trial-exposure.png",
+    "evidence/v3/trial-push-before.png",
+    "evidence/v3/trial-push-after.png",
+    "evidence/v3/trial-committed-route.json",
+    "evidence/v3/campaign/final-dispatch.json"
+  ],
+  "exploratory": false,
+  "v1_commit": "fe7cd8c569c8bd2621ce87e596bde1723ccdb7ba"
+}

@@ -1,0 +1,410 @@
+{
+  "format": "relay-proof/1",
+  "event": "松岭林场春季接力",
+  "sha256": "297af76ed0d8e2fe29b46a476b87f65f04c7e10667143e36c73d1a1b549c7fe7",
+  "creator": "Relay Proof · training example",
+  "selection": [],
+  "reference": null,
+  "races": [
+    {
+      "index": 1,
+      "number": "1",
+      "courses": 3
+    }
+  ],
+  "groups": [
+    {
+      "race": 1,
+      "class": "公开组",
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "families": [
+        "山脊",
+        "林缘"
+      ],
+      "base": "R1T1",
+      "manual": false,
+      "teams": [
+        {
+          "key": "R1T1",
+          "bib": "101",
+          "name": "北坡",
+          "class": "公开组",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "西叉 A",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "42",
+                "36",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "东叉 B",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "47",
+                "36",
+                "90",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "baseline",
+          "reasons": [],
+          "segments": 18,
+          "differences": []
+        },
+        {
+          "key": "R1T2",
+          "bib": "102",
+          "name": "云杉",
+          "class": "公开组",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "东叉 B",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "47",
+                "36",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "西叉 A",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "42",
+                "36",
+                "90",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "match",
+          "reasons": [],
+          "segments": 18,
+          "differences": []
+        },
+        {
+          "key": "R1T3",
+          "bib": "103",
+          "name": "赤松",
+          "class": "公开组",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "西叉 A",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "42",
+                "36",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "西叉 A",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "42",
+                "36",
+                "90",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "difference",
+          "reasons": [],
+          "segments": 18,
+          "differences": [
+            {
+              "from": "31",
+              "to": "42",
+              "expected": 1,
+              "actual": 2,
+              "delta": 1,
+              "reference_hits": [
+                {
+                  "leg": 1,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 2
+                }
+              ],
+              "team_hits": [
+                {
+                  "leg": 1,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 2
+                },
+                {
+                  "leg": 3,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 2
+                }
+              ]
+            },
+            {
+              "from": "31",
+              "to": "47",
+              "expected": 1,
+              "actual": 0,
+              "delta": -1,
+              "reference_hits": [
+                {
+                  "leg": 3,
+                  "order": 1,
+                  "course": "东叉 B",
+                  "family": "林缘",
+                  "segment": 2
+                }
+              ],
+              "team_hits": []
+            },
+            {
+              "from": "42",
+              "to": "36",
+              "expected": 1,
+              "actual": 2,
+              "delta": 1,
+              "reference_hits": [
+                {
+                  "leg": 1,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 3
+                }
+              ],
+              "team_hits": [
+                {
+                  "leg": 1,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 3
+                },
+                {
+                  "leg": 3,
+                  "order": 1,
+                  "course": "西叉 A",
+                  "family": "林缘",
+                  "segment": 3
+                }
+              ]
+            },
+            {
+              "from": "47",
+              "to": "36",
+              "expected": 1,
+              "actual": 0,
+              "delta": -1,
+              "reference_hits": [
+                {
+                  "leg": 3,
+                  "order": 1,
+                  "course": "东叉 B",
+                  "family": "林缘",
+                  "segment": 3
+                }
+              ],
+              "team_hits": []
+            }
+          ]
+        },
+        {
+          "key": "R1T4",
+          "bib": "104",
+          "name": "石径",
+          "class": "公开组",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "西叉 A",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "42",
+                "36",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "山脊",
+              "family": "山脊",
+              "route": [
+                "S",
+                "54",
+                "57",
+                "90",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "东叉 B",
+              "family": "林缘",
+              "route": [
+                "S",
+                "31",
+                "47",
+                "36",
+                "90",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "match",
+          "reasons": [],
+          "segments": 18,
+          "differences": []
+        }
+      ]
+    }
+  ]
+}

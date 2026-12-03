@@ -1,0 +1,39 @@
+python 3.12.14 x86_64 project earth-turn-sheet--b2cf--p05
+$ python -B -m unittest -v 
+exit 0 stderr test_actual_leap_second (test_sheet.HandoffTests.test_actual_leap_second) ... ok
+test_duplicate_malformed_dates_and_nonfinite (test_sheet.HandoffTests.test_duplicate_malformed_dates_and_nonfinite) ... ok
+test_final_source_values (test_sheet.HandoffTests.test_final_source_values) ... ok
+test_historical_leading_decimal (test_sheet.HandoffTests.test_historical_leading_decimal) ... ok
+test_invalid_mjd_preserves_input_rows_and_identity (test_sheet.HandoffTests.test_invalid_mjd_preserves_input_rows_and_identity) ... ok
+test_midpoint_a_b_provenance (test_sheet.HandoffTests.test_midpoint_a_b_provenance) ... ok
+test_output_atomic_and_input_protection (test_sheet.HandoffTests.test_output_atomic_and_input_protection) ... ok
+test_prediction_gate_and_exact_end (test_sheet.HandoffTests.test_prediction_gate_and_exact_end) ... ok
+test_separate_flags_and_partial_b_pair (test_sheet.HandoffTests.test_separate_flags_and_partial_b_pair) ... ok
+test_tail_placeholder_and_missing_day (test_sheet.HandoffTests.test_tail_placeholder_and_missing_day) ... ok
+test_uncovered_leap_table (test_sheet.HandoffTests.test_uncovered_leap_table) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.018s
+
+OK
+$ python -B sheet.py samples/finals2000A.daily samples/leap-seconds.list samples/exposures.csv --policy observed -o TEMP/result.csv 
+exit 0 stderr 曝光 9 ｜ 完整 4 ｜ 部分 0 ｜ 无解 5
+published CSV byte-identical True
+observed [('61287', 'ok', '0.0010332', 'B', 'B'), ('61287.5', 'ok', '0.00100810', 'B', 'B'), ('61314.5', 'ok', '-0.02279365', 'B', 'I'), ('61376', 'ok', '-0.0926548', 'I', 'I'), ('61376.5', 'unavailable', '', 'I', 'P'), ('61377', 'unavailable', '', 'P', 'P'), ('61467', 'unavailable', '', 'P', 'P'), ('61467.1', 'unavailable', '', 'P', ''), ('', 'unavailable', '', '', '')]
+SHA valid True
+$ python -B sheet.py samples/finals2016.txt samples/leap-seconds.list TEMP/custom.csv --policy final -o TEMP/result.csv 
+exit 0 stderr 曝光 3 ｜ 完整 2 ｜ 部分 0 ｜ 无解 1
+leap manual -0.4085846875 actual -0.4085846875 new-day 0.5912975 invalid invalid_mjd
+$ python -B sheet.py samples/finals2000A.daily samples/leap-seconds.list TEMP/custom.csv --policy all -o TEMP/result.csv 
+exit 2 stderr earth-turn-sheet: 曝光 CSV 第 3 行列数不符
+malformed prior preserved 2 True
+$ python -B sheet.py samples/finals2000A.daily samples/leap-seconds.list TEMP/custom.csv --policy observed -o TEMP/result.csv 
+exit 0 stderr 曝光 2 ｜ 完整 2 ｜ 部分 0 ｜ 无解 0
+CR and blank return 0
+IDs reopened [('run\r0001', '61287', 'ok', '3'), ('', '61288', 'ok', '4')]
+raw first 125 b'"run\r0001",61287,3,ok,0.0010332,0.207145,0.338025,,,61287,61287,1,1,B,B,B,B,37,37,observed,c2e45ecda147d0c65fec4792327ac460b9'
+$ python -B sheet.py samples/finals2000A.daily samples/leap-seconds.list TEMP/custom.csv --policy observed -o TEMP/result.csv 
+exit 0 stderr 曝光 1 ｜ 完整 0 ｜ 部分 0 ｜ 无解 1
+$ python -B sheet.py samples/finals2000A.daily samples/leap-seconds.list TEMP/custom.csv --policy all -o TEMP/result.csv 
+exit 0 stderr 曝光 1 ｜ 完整 1 ｜ 部分 0 ｜ 无解 0
+snapshot revision witness {'id': 'need-prediction', 'status': 'unavailable', 'ut1_reason': 'grade_excluded', 'ut1_left_grade': 'I', 'ut1_right_grade': 'P'} {'id': 'need-prediction', 'status': 'ok', 'ut1_utc_s': '-0.09345795', 'pm_x_arcsec': '0.1057305'}

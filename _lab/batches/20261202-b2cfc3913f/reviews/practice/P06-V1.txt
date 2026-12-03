@@ -1,0 +1,59 @@
+python 3.12.14 x86_64 project stableford-return--b2cf--p06
+$ python -B -m unittest -v 
+exit 0 stderr test_alternative_target_and_table_range (test_stableford.Scoring.test_alternative_target_and_table_range) ... ok
+test_bad_inputs_do_not_collapse_to_zero (test_stableford.Scoring.test_bad_inputs_do_not_collapse_to_zero) ... ok
+test_cards_and_course_can_be_unordered (test_stableford.Scoring.test_cards_and_course_can_be_unordered) ... ok
+test_cyclic_distribution_against_stroke_by_stroke (test_stableford.Scoring.test_cyclic_distribution_against_stroke_by_stroke) ... ok
+test_open_and_returned_holes (test_stableford.Scoring.test_open_and_returned_holes) ... ok
+test_published_card_every_column (test_stableford.Scoring.test_published_card_every_column) ... ok
+test_zip_roundtrip_and_tamper_detection (test_stableford.Scoring.test_zip_roundtrip_and_tamper_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.757s
+
+OK
+$ python -B stableford.py build samples/course.csv samples/cards.csv TEMP/round.zip 
+exit 0 stderr 
+$ python -B stableford.py show TEMP/round.zip 
+exit 0 stderr 
+player,handicap,phase,scored_holes,known_out,known_in,known_points,unresolved,differences,return_points
+Club-27,27,open,15,23,12,35,3,0,
+Club-Plus,+2,returned,18,17,15,32,0,1,32
+Table1,9,returned,18,17,18,35,0,0,35
+
+$ python -B stableford.py export TEMP/round.zip holes.csv TEMP/holes.csv 
+exit 0 stderr 
+paper 18 points and received shots matched 18 True
+plus (expected SI 17/18) [('17', '-1'), ('18', '-1')]
+$ python -B stableford.py build samples/course.csv TEMP/custom.csv TEMP/new.zip 
+exit 0 stderr 
+$ python -B stableford.py show TEMP/new.zip 
+exit 0 stderr 
+one empty vs pickup reopened player,handicap,phase,scored_holes,known_out,known_in,known_points,unresolved,differences,return_points
+Blank,0,open,0,0,0,0,18,0,
+Zero,0,open,1,0,0,0,17,0,
+
+$ python -B stableford.py export TEMP/new.zip summary.csv TEMP/summary.csv 
+exit 0 stderr 
+exported and parsed [{'player': 'Blank', 'handicap': '0', 'phase': 'open', 'scored_holes': '0', 'known_out': '0', 'known_in': '0', 'known_points': '0', 'unresolved': '18', 'differences': '0', 'return_points': ''}, {'player': 'Zero', 'handicap': '0', 'phase': 'open', 'scored_holes': '1', 'known_out': '0', 'known_in': '0', 'known_points': '0', 'unresolved': '17', 'differences': '0', 'return_points': ''}]
+$ python -B stableford.py build samples/course.csv TEMP/custom.csv TEMP/bad.zip 
+exit 1 stderr Error: cards.csv line 3: duplicate entry for Blank hole 1
+duplicate rejected output absent 1 True
+$ python -B stableford.py show TEMP/bad.zip 
+exit 1 stderr Error: packet failed recomputation: summary.csv
+$ python -B stableford.py --help 
+exit 0 stderr 
+two official returns cannot compare in V1 usage: stableford.py [-h] {build,show,export} ...
+
+Reconcile one 18-hole individual Stableford round, using its agreed playing
+handicaps.
+
+positional arguments:
+  {build,show,export}
+    build              import CSVs and write one review packet
+    show               recompute the packet and inspect a table
+    export             verify and copy one packet member
+
+options:
+  -h, --help           show this help message and exit
+

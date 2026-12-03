@@ -1,0 +1,140 @@
+{
+  "study": "0 µε, standard +0 mrad    supported\n0 µε, standard +0.45 mrad    supported\n0 µε, standard +1.5 mrad    not_supported\n400 µε, standard +0 mrad    supported\n400 µε, standard +0.45 mrad    not_supported\n400 µε, standard +1.5 mrad    not_supported\n1200 µε, standard +0 mrad    supported\n1200 µε, standard +0.45 mrad    not_supported\n1200 µε, standard +1.5 mrad    not_supported\nWrote <rebuilt>/summary.csv and <rebuilt>/trials.csv.gz\n",
+  "matching_sha256": {
+    "config.json": "6394277b422377450ad0c252dff2e87413b3ec3c3088f0121c9d06d8fe1cb8d1",
+    "decisions.csv": "fdd35d11d00e717595a848ff2f20b0c2cdbf8a46b778b1fa3ec8d8f30df79f1a",
+    "draws.csv": "e88096670ecce072da7cd5259c530457fe412498c414b30e0f0ef7c58cfcc7bd",
+    "first_failure_peaks.csv": "72ab1b7e970de8d385c122fe8d9ec4e700a7cc8f2ba9dea334e49435b1541fe6",
+    "summary.csv": "020b230579748a148c3d0ef771a3a8ddbceab85d55f59163cf85593cefb571f2",
+    "trials.csv.gz": "dff844d8d657272a9ef8dca1e746ba0346b7b4a53f77e5a82af99883992b225c"
+  },
+  "exact_and_new_seeds": {
+    "exact": [
+      {
+        "strain_ue": "400",
+        "bias_mrad": "0",
+        "decision": "supported",
+        "narrow_valid": "1",
+        "narrow_invalid_fraction": "0.0",
+        "narrow_d_med_nm": "1.4210854715202004e-14",
+        "narrow_e_med_ue": "2.8421709430404007e-13",
+        "wide_valid": "1",
+        "wide_invalid_fraction": "0.0",
+        "wide_d_med_nm": "0.0",
+        "wide_e_med_ue": "1.7053025658242404e-13"
+      }
+    ],
+    "alt17": [
+      {
+        "strain_ue": "400",
+        "bias_mrad": "0",
+        "decision": "supported",
+        "narrow_valid": "487",
+        "narrow_invalid_fraction": "0.026",
+        "narrow_d_med_nm": "14.380335979160492",
+        "narrow_e_med_ue": "134.7130854521797",
+        "wide_valid": "500",
+        "wide_invalid_fraction": "0.0",
+        "wide_d_med_nm": "3.5395533418192926",
+        "wide_e_med_ue": "29.897884038099278"
+      },
+      {
+        "strain_ue": "400",
+        "bias_mrad": "0.45",
+        "decision": "not_supported",
+        "narrow_valid": "492",
+        "narrow_invalid_fraction": "0.016",
+        "narrow_d_med_nm": "34.05859214682111",
+        "narrow_e_med_ue": "143.54607147435806",
+        "wide_valid": "500",
+        "wide_invalid_fraction": "0.0",
+        "wide_d_med_nm": "34.513792715524275",
+        "wide_e_med_ue": "75.26211733558281"
+      },
+      {
+        "strain_ue": "400",
+        "bias_mrad": "1.5",
+        "decision": "not_supported",
+        "narrow_valid": "221",
+        "narrow_invalid_fraction": "0.558",
+        "narrow_d_med_nm": "444.52595043564145",
+        "narrow_e_med_ue": "127.764308259784",
+        "wide_valid": "239",
+        "wide_invalid_fraction": "0.522",
+        "wide_d_med_nm": "1731.4655041686565",
+        "wide_e_med_ue": "225.62904184455033"
+      }
+    ],
+    "alt2491": [
+      {
+        "strain_ue": "400",
+        "bias_mrad": "0",
+        "decision": "supported",
+        "narrow_valid": "489",
+        "narrow_invalid_fraction": "0.022",
+        "narrow_d_med_nm": "14.259028198266847",
+        "narrow_e_med_ue": "132.79159105605765",
+        "wide_valid": "500",
+        "wide_invalid_fraction": "0.0",
+        "wide_d_med_nm": "3.2825163073767527",
+        "wide_e_med_ue": "26.86220063131279"
+      },
+      {
+        "strain_ue": "400",
+        "bias_mrad": "0.45",
+        "decision": "not_supported",
+        "narrow_valid": "491",
+        "narrow_invalid_fraction": "0.018",
+        "narrow_d_med_nm": "35.77542621609237",
+        "narrow_e_med_ue": "146.43439913302245",
+        "wide_valid": "500",
+        "wide_invalid_fraction": "0.0",
+        "wide_d_med_nm": "34.25727728697001",
+        "wide_e_med_ue": "77.94138650793619"
+      },
+      {
+        "strain_ue": "400",
+        "bias_mrad": "1.5",
+        "decision": "not_supported",
+        "narrow_valid": "216",
+        "narrow_invalid_fraction": "0.568",
+        "narrow_d_med_nm": "419.32826070906265",
+        "narrow_e_med_ue": "123.48455884003107",
+        "wide_valid": "245",
+        "wide_invalid_fraction": "0.51",
+        "wide_d_med_nm": "1836.8771536237537",
+        "wide_e_med_ue": "227.28586687211987"
+      }
+    ]
+  },
+  "independent_replay_371": {
+    "0": {
+      "intercept": 0.001887673129302089,
+      "slope": 0.0014488320877486024,
+      "status": "ok"
+    },
+    "0.45": {
+      "intercept": 0.0013666383485630637,
+      "slope": 0.0017562290598831382,
+      "status": "ok"
+    },
+    "1.5": {
+      "intercept": 0.00015089052683868142,
+      "slope": 0.002473488661530374,
+      "status": "ok"
+    }
+  },
+  "nonfinite_bias": {
+    "args": [
+      "experiment.py",
+      "replay",
+      "--bias",
+      "nan"
+    ],
+    "exit": 2,
+    "traceback": false,
+    "last_line": "error: require trial >= 0, 0 < span < 140, finite bias and finite strain >= 0"
+  },
+  "environment": "CPython 3.12.14 / Linux x86_64",
+  "tests": "test_intercept_and_strain_failures (test_bragg.MechanismTests.test_intercept_and_strain_failures) ... ok\ntest_repeated_angles (test_bragg.MechanismTests.test_repeated_angles) ... ok\ntest_single_peak (test_bragg.MechanismTests.test_single_peak) ... ok\ntest_two_peaks_in_radians (test_bragg.MechanismTests.test_two_peaks_in_radians) ... ok\ntest_zero_corrected_width (test_bragg.MechanismTests.test_zero_corrected_width) ... ok\ntest_config_rejects_negative_noise_and_nonfinite_input (test_study.StudyTests.test_config_rejects_negative_noise_and_nonfinite_input) ... ok\ntest_decision_boundaries (test_study.StudyTests.test_decision_boundaries) ... ok\ntest_noiseless_limits (test_study.StudyTests.test_noiseless_limits) ... ok\ntest_raw_width_pairing_and_standard_bias (test_study.StudyTests.test_raw_width_pairing_and_standard_bias) ... ok\ntest_streaming_study_can_be_replayed (test_study.StudyTests.test_streaming_study_can_be_replayed) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n"
+}

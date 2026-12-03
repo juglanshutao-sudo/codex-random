@@ -1,0 +1,136 @@
+{
+  "commit": "fcc6836229954c3f30a2b0da49036cf6a241fb04",
+  "browser": "156.0.8078.79",
+  "geometry": {
+    "web_0.20": {
+      "audit": "2 处风险",
+      "findings": [
+        "F01 / F02 · 底板上表面 · 孔壁融合 · (24.10, 19.80) mm",
+        "F01 / F02 · 底板下表面 · 孔壁融合 · (24.10, 19.80) mm"
+      ],
+      "markers": [
+        [
+          "merge",
+          24.1,
+          19.8
+        ],
+        [
+          "merge",
+          24.1,
+          19.8
+        ]
+      ]
+    },
+    "web_0.40": {
+      "audit": "2 处风险",
+      "findings": [
+        "F01 / F02 · 底板上表面 · 孔壁相接 · (24.20, 27.50) mm",
+        "F01 / F02 · 底板下表面 · 孔壁相接 · (24.20, 27.50) mm"
+      ],
+      "markers": [
+        [
+          "touch",
+          24.2,
+          27.5
+        ],
+        [
+          "touch",
+          24.2,
+          27.5
+        ]
+      ]
+    },
+    "web_2.00": {
+      "audit": "通过",
+      "findings": [],
+      "markers": []
+    },
+    "deep_only": {
+      "audit": "1 处风险",
+      "findings": [
+        "F03 / F04 · 底板下表面 · 孔壁融合 · (24.50, 19.29) mm"
+      ],
+      "markers": [
+        [
+          "merge",
+          24.5,
+          19.2870615760295
+        ]
+      ]
+    },
+    "edge": {
+      "audit": "1 处风险",
+      "findings": [
+        "F11 · 底板下表面 · 板边破出 · (-0.25, 18.70) mm"
+      ],
+      "markers": [
+        [
+          "boundary-break",
+          -0.24999999999999978,
+          18.7
+        ]
+      ]
+    }
+  },
+  "mirror": [
+    [
+      "F01 / F02 · 底板上表面 · 孔壁融合 · (24.10, 19.80) mm",
+      "F01 / F02 · 底板下表面 · 孔壁融合 · (24.10, 19.80) mm"
+    ],
+    [
+      "F01 / F02 · 底板上表面 · 孔壁融合 · (111.90, 19.80) mm",
+      "F01 / F02 · 底板下表面 · 孔壁融合 · (111.90, 19.80) mm"
+    ]
+  ],
+  "trials": [
+    {
+      "conditions": {
+        "baseT": 0.8,
+        "inlayT": 0.6,
+        "spacer": 0,
+        "angle": 0,
+        "kerf": 0.4,
+        "plane": "horizontal",
+        "stack": "base",
+        "slope": "out",
+        "flush": "back"
+      },
+      "observed": 0.041,
+      "predicted": 0.4,
+      "label": "QA-A (simulated)",
+      "at": "2026-12-03T13:31:59.981Z"
+    },
+    {
+      "conditions": {
+        "baseT": 0.8,
+        "inlayT": 0.6,
+        "spacer": 0,
+        "angle": 10,
+        "kerf": 0.4,
+        "plane": "horizontal",
+        "stack": "base",
+        "slope": "out",
+        "flush": "back"
+      },
+      "observed": 0.301,
+      "predicted": 0.29420381157492104,
+      "label": "QA-B (simulated)",
+      "at": "2026-12-03T13:32:00.057Z"
+    }
+  ],
+  "history": [
+    "#2 QA-B (simulated) · 残差 +0.007 mm预测 +0.294 / 实测 +0.301 mm底板 0.8 / 嵌片 0.6 / 垫片 0 mm · 底板在上 · 胶面齐平 · 10° 向外 · 水平切缝 0.4 mm2026-12-03T13:32:00.057Z",
+    "#1 QA-A (simulated) · 残差 -0.359 mm预测 +0.400 / 实测 +0.041 mm底板 0.8 / 嵌片 0.6 / 垫片 0 mm · 底板在上 · 胶面齐平 · 0° 向外 · 水平切缝 0.4 mm2026-12-03T13:31:59.981Z"
+  ],
+  "print_pages": [
+    "底板孔位稿",
+    "嵌片套准稿",
+    "校准试片 · Ø 24 mm",
+    "木皮与纹向清单",
+    "轮廓风险清单",
+    "试片测量历史"
+  ],
+  "scale_bar_mm": 49.988330120510525,
+  "legacy_observation_migrated": true,
+  "page_errors": []
+}

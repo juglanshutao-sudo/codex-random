@@ -1,0 +1,25 @@
+$ python -B pps.py --start 1/0
+exit=2
+usage: pps.py [-h] [-n N] [--all] [--start START] [--json JSON] [csv]
+pps.py: error: argument --start: 起点须为有限有理数，分母须非零
+
+$ python -B pps.py --start abc
+exit=2
+usage: pps.py [-h] [-n N] [--all] [--start START] [--json JSON] [csv]
+pps.py: error: argument --start: 起点须为有限有理数，分母须非零
+
+$ python -B pps.py --start 4
+exit=2
+清册 A → B → C → D → E → F   方差 106   零对 6
+规模升序 A → E → B → D → C → F   方差 306   零对 6
+观测升序 A → C → F → E → D → B   方差 194   零对 6
+高低交错（低值先） A → B → C → D → F → E   方差 426   零对 5
+输入错误：起点必须在 [0,4)
+
+$ python -B pps.py --start 3/2
+exit=0
+清册 A → B → C → D → E → F   方差 106   零对 6
+规模升序 A → E → B → D → C → F   方差 306   零对 6
+观测升序 A → C → F → E → D → B   方差 194   零对 6
+高低交错（低值先） A → B → C → D → F → E   方差 426   零对 5
+起点 3/2 ∈ [1,2)，样本 ('B', 'C', 'F')，HT 46
