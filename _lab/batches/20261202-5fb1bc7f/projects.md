@@ -4,14 +4,14 @@
 
 | 槽位 | 项目 | 机制 | 可体验材料 | 审查 | 当前结果 |
 |---|---|---|---|---|---|
-| P01 | [Torsion Table](../../../torsion-table--5fb1bc7f--p01/) | Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似 | [样例或演示](../../../torsion-table--5fb1bc7f--p01/results/v1/summary.json) | [独审记录](../../../torsion-table--5fb1bc7f--p01/reviews/README.md) | V1 已冻结，待终验 |
-| P02 | [Abel Rim](../../../abel-rim--5fb1bc7f--p02/) | 壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较 | [样例或演示](../../../abel-rim--5fb1bc7f--p02/examples/double.csv) | [独审记录](../../../abel-rim--5fb1bc7f--p02/reviews/README.md) | V1 已冻结，待终验 |
-| P03 | [Duct Quarter](../../../duct-quarter--5fb1bc7f--p03/) | 一维传输矩阵比较面积突变与单层四分之一波匹配 | [样例或演示](../../../duct-quarter--5fb1bc7f--p03/evidence/desktop.png) | [独审记录](../../../duct-quarter--5fb1bc7f--p03/reviews/README.md) | V1 已冻结，待终验 |
-| P04 | [Fin Tip Ledger](../../../fin-tip-ledger--5fb1bc7f--p04/) | 绝热尖端和修正长度法对流尖端解析及有限体积平衡对照 | [样例或演示](../../../fin-tip-ledger--5fb1bc7f--p04/evidence/corrected-error-atlas.png) | [独审记录](../../../fin-tip-ledger--5fb1bc7f--p04/reviews/README.md) | V1 已冻结，待终验 |
-| P05 | [Datum Pier](../../../datum-pier--5fb1bc7f--p05/) | 利用标石在两基准的高度差建立有向差值图，与官方潮位站标差闭合校验并保留路径和舍入证据 | [样例或演示](../../../datum-pier--5fb1bc7f--p05/evidence/observed-report.json) | 待终验 | V1 已冻结，待终验 |
-| P06 | [Dogleg Meridian](../../../dogleg-meridian--5fb1bc7f--p06/) | 以最小曲率和球面切向插值重建测站区间内的空间位置 | [样例或演示](../../../dogleg-meridian--5fb1bc7f--p06/evidence/queries.csv) | 待终验 | V1 已冻结，待终验 |
-| P07 | [Rating Reach](../../../rating-reach--5fb1bc7f--p07/) | 日期生效的水位偏移与分段率定表联合计算残差及越界标记 | [样例或演示](../../../rating-reach--5fb1bc7f--p07/evidence/logan.csv) | 待终验 | V1 已冻结，待终验 |
-| P08 | [Boundary Twins](../../../boundary-twins--5fb1bc7f--p08/) | 空间相邻声明与三维共面多边形、容差及反向法线配对 | [样例或演示](../../../boundary-twins--5fb1bc7f--p08/evidence/baseline.json) | 待终验 | V1 已冻结，待终验 |
+| P01 | [Torsion Table](../../../torsion-table--5fb1bc7f--p01/) | Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似 | [样例或演示](../../../torsion-table--5fb1bc7f--p01/results/v1/summary.json) | [独审记录](../../../torsion-table--5fb1bc7f--p01/reviews/README.md) | V3 待独立复验 |
+| P02 | [Abel Rim](../../../abel-rim--5fb1bc7f--p02/) | 壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较 | [样例或演示](../../../abel-rim--5fb1bc7f--p02/examples/double.csv) | [独审记录](../../../abel-rim--5fb1bc7f--p02/reviews/README.md) | V3 待独立复验 |
+| P03 | [Duct Quarter](../../../duct-quarter--5fb1bc7f--p03/) | 一维传输矩阵比较面积突变与单层四分之一波匹配 | [样例或演示](../../../duct-quarter--5fb1bc7f--p03/evidence/desktop.png) | [独审记录](../../../duct-quarter--5fb1bc7f--p03/reviews/README.md) | V3 待独立复验 |
+| P04 | [Fin Tip Ledger](../../../fin-tip-ledger--5fb1bc7f--p04/) | 绝热尖端和修正长度法对流尖端解析及有限体积平衡对照 | [样例或演示](../../../fin-tip-ledger--5fb1bc7f--p04/evidence/corrected-error-atlas.png) | [独审记录](../../../fin-tip-ledger--5fb1bc7f--p04/reviews/README.md) | V3 待独立复验 |
+| P05 | [Datum Pier](../../../datum-pier--5fb1bc7f--p05/) | 利用标石在两基准的高度差建立有向差值图，与官方潮位站标差闭合校验并保留路径和舍入证据 | [样例或演示](../../../datum-pier--5fb1bc7f--p05/evidence/observed-report.json) | [独审记录](../../../datum-pier--5fb1bc7f--p05/reviews/README.md) | V3 待独立复验 |
+| P06 | [Dogleg Meridian](../../../dogleg-meridian--5fb1bc7f--p06/) | 以最小曲率和球面切向插值重建测站区间内的空间位置 | [样例或演示](../../../dogleg-meridian--5fb1bc7f--p06/evidence/queries.csv) | [独审记录](../../../dogleg-meridian--5fb1bc7f--p06/reviews/README.md) | V3 待独立复验 |
+| P07 | [Rating Reach](../../../rating-reach--5fb1bc7f--p07/) | 日期生效的水位偏移与分段率定表联合计算残差及越界标记 | [样例或演示](../../../rating-reach--5fb1bc7f--p07/evidence/logan.csv) | [独审记录](../../../rating-reach--5fb1bc7f--p07/reviews/README.md) | V3 待独立复验 |
+| P08 | [Boundary Twins](../../../boundary-twins--5fb1bc7f--p08/) | 空间相邻声明与三维共面多边形、容差及反向法线配对 | [样例或演示](../../../boundary-twins--5fb1bc7f--p08/evidence/baseline.json) | 待终验 | V3 待独立复验 |
 | P09 | [Lift Orchard](../../../lift-orchard--5fb1bc7f--p09/) | Hensel 提升树区分单后继、整族奇异提升和消亡，预算耗尽保留可续前沿，独立检查器验证分支完整性 | [样例或演示](../../../lift-orchard--5fb1bc7f--p09/evidence/v1-reproduction.json) | 待终验 | V1 已冻结，待终验 |
 | P10 | [Overlap Forge](../../../overlap-forge--5fb1bc7f--p10/) | 严格 shortlex 定向、临界对包含与交叠枚举、有界补全和可复查路径 | [样例或演示](../../../overlap-forge--5fb1bc7f--p10/evidence/chain-report.json) | 待终验 | V1 已冻结，待终验 |
 | P11 | [Codicil Cabinet](../../../codicil-cabinet--5fb1bc7f--p11/) | 候选遗嘱的逐步分物语义与证物排除，线索预算和终局回放 | [样例或演示](../../../codicil-cabinet--5fb1bc7f--p11/evidence/desktop.png) | 待终验 | V1 已冻结，待终验 |

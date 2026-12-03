@@ -11,3 +11,4 @@
 ## 代码版本
 
 - V1，[`1d403524b3`](https://github.com/juglanshutao-sudo/codex-random/tree/1d403524b3a39d08f9bc89ac358f96e40bbb992e/fin-tip-ledger--5fb1bc7f--p04)
+- V3，[`49f707c9e3`](https://github.com/juglanshutao-sudo/codex-random/tree/49f707c9e3828c4d473888c24d01df0ab17a34b1/fin-tip-ledger--5fb1bc7f--p04)

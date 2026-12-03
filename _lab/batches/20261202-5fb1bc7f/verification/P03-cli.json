@@ -1,6 +1,6 @@
 {
   "project": "P03",
-  "tested_commit": "fc0786aa9944ebef3d2da02016482fa5a8779570",
+  "tested_commit": "19479f602d45c85667343874fd589178c9951ff3",
   "command": [
     "python",
     "duct.py",
@@ -9,5 +9,5 @@
     "demo"
   ],
   "exit": 0,
-  "stdout": "{\"design_r\": 2.109037194368237e-33, \"length_mm\": 85.75, \"middle_cm2\": 2.0, \"energy_error\": 4.440892098500626e-16, \"interface_error\": 2.482534153247273e-16, \"band\": {\"status\": \"bounded\", \"low\": 0.802093614129932, \"high\": 1.197906385870068, \"width\": 0.39581277174013607, \"left_censored\": false, \"right_censored\": false}}\n"
+  "stdout": "{\"design_r\": 2.109037194368237e-33, \"length_mm\": 85.75, \"middle_cm2\": 2.0, \"energy_error\": 4.440892098500626e-16, \"interface_error\": 2.482534153247273e-16, \"band\": {\"status\": \"bounded\", \"low\": 0.802093614129932, \"high\": 1.197906385870068, \"width\": 0.39581277174013607, \"left_censored\": false, \"right_censored\": false}, \"best\": {\"kind\": \"interior\", \"frequency\": 1.0, \"min_r\": 2.109037194368237e-33, \"band\": {\"status\": \"bounded\", \"low\": 0.802093614129932, \"high\": 1.197906385870068, \"width\": 0.39581277174013607, \"left_censored\": false, \"right_censored\": false}}}\n"
 }

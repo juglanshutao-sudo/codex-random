@@ -1,6 +1,6 @@
 {
   "project": "P01",
-  "tested_commit": "da7fa96433d707cdf5a793b7d5309c0334a7e4b5",
+  "tested_commit": "8f565fb5fa9028ab486bea2c2fe9b12326919980",
   "command": [
     "python",
     "cli.py",
@@ -10,5 +10,5 @@
     "demo"
   ],
   "exit": 0,
-  "stdout": "J = 4573.6335 mm⁴\n转角 = 0.0084094054 rad\n已写入 demo\n"
+  "stdout": "J = 4573.6335 mm⁴\n转角 = 0.0084094054 rad\nthin_strip (5%): J=outside, θ=outside\ngreen_eq10 (5%): J=within, θ=within\npolar_area_moment (5%): J=outside, θ=outside\n已写入 demo\n"
 }
