@@ -69,3 +69,5 @@ python3 "$folio_dir/folio.py" build folio.json lagrange.epub
 负责人为本批 P05，批次 `20261202-4877b1d2b9`。本目录收录的实现和示例由项目原创，按 [MIT 许可证](LICENSE) 提供。上游 Lagrange 源文件与校验器仅用于验证，各自保留其许可证，发行目录不收录其实现或验证输入。
 
 V2 根据独立审阅修正三项编辑场景。重复的清单字段会使读稿失败，外部链接的端口须为有效端口，自然书写的 Unicode 标题片段可以定位到规范锚点。已重跑原测试和三个回归情形。[回归记录](evidence/v2-regression.txt)
+
+V3 新增出版前链接清单。运行 `python3 folio.py links example/folio.json`，逐条检查源章、行号、标签、原网址、最终阅读地址及是否需要离线设备访问外部网络。清单使用编译器实际写出 XHTML 的同一次链接解析。本书的源行号、目标及标签已经逐项与成书内容核对，EPUB 字节与原版一致。[示例清单](evidence/link-map.json)

@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unicodedata
 from xml.etree import ElementTree as ET
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from capsule_links import FolioError, Target, read_origin, resolve
@@ -113,7 +113,7 @@ def parse_chapter(path, output, source):
     return chap
 
 
-def chapter_doc(chap, language, origin, catalog):
+def chapter_doc(chap, language, origin, catalog, link_entries=None):
     root, body = document(chap.title, language)
     main = element(body, "main")
     if not chap.headings:
@@ -141,6 +141,10 @@ def chapter_doc(chap, language, origin, catalog):
                 href = resolve(url, chap.path, origin, catalog)
             except FolioError as error:
                 raise FolioError(f"{chap.path}:{number}: {error} ({url!r})") from error
+            if link_entries is not None:
+                link_entries.append({"source": chap.path, "line": number, "label": label,
+                                     "original": url, "resolved": href,
+                                     "external": bool(urlsplit(href).scheme)})
             element(element(main, "p"), "a", label, href=href)
         elif value:
             element(main, "p", value)
@@ -246,7 +250,7 @@ def manifest_info(path):
     return obj, root
 
 
-def prepare(manifest_path):
+def prepare(manifest_path, link_entries=None):
     meta, root = manifest_info(manifest_path)
     try:
         origin = read_origin(meta["origin"])
@@ -269,7 +273,7 @@ def prepare(manifest_path):
 
     resources = {"nav.xhtml": nav_doc(chapters, meta), "book.css": CSS}
     for chapter in chapters:
-        resources[chapter.output] = chapter_doc(chapter, meta["language"], origin, catalog)
+        resources[chapter.output] = chapter_doc(chapter, meta["language"], origin, catalog, link_entries)
     digest = hashlib.sha256()
     digest.update(json.dumps(meta, ensure_ascii=False, sort_keys=True).encode())
     for body in resources.values():
@@ -305,14 +309,19 @@ def write_epub(files, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for key in ("check", "build"):
-        action = actions.add_parser(key, help="validate the capsule" if key == "check" else "publish the EPUB")
+    for key in ("check", "build", "links"):
+        help_text = {"check":"validate the capsule", "build":"publish the EPUB", "links":"export source-to-EPUB link witnesses"}
+        action = actions.add_parser(key, help=help_text[key])
         action.add_argument("manifest", type=Path)
         if key == "build":
             action.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        chapters, files = prepare(args.manifest)
+        link_entries = [] if args.action == "links" else None
+        chapters, files = prepare(args.manifest, link_entries)
+        if args.action == "links":
+            print(json.dumps(link_entries, indent=2, ensure_ascii=False))
+            return 0
         if args.action == "build":
             if args.output.resolve() == args.manifest.resolve():
                 raise FolioError("output would replace the manifest")
