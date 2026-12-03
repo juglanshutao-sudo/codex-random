@@ -1,15 +1,21 @@
 {
-  "batch_id":"20261202-b9067e688427",
-  "slot":"P09",
-  "project_id":"20261202-b9067e688427-P09",
-  "category":"B",
-  "title":"下一门的引球",
-  "project_path":"pioneer-lawn--b9067e--p09",
-  "core_mechanism":"在可逐杆撤销的协会槌球残局中，先碰近处活球，再以同一杆分送两球，为后续球门安排接应；顺序过门刷新活球且不累积续击。",
-  "keywords":["协会槌球","Association Croquet","引球","战术残局","四球连续过门"],
-  "version":"V1",
-  "status":"awaiting_independent_review",
-  "run":"python3 -m http.server 8000 --bind 127.0.0.1",
-  "demo":"demo/README.md",
-  "review":"reviews/README.md"
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P09",
+  "project_id": "20261202-b9067e688427-P09",
+  "category": "B",
+  "title": "下一门的引球",
+  "project_path": "pioneer-lawn--b9067e--p09",
+  "core_mechanism": "在可逐杆撤销的协会槌球残局中，先碰近处活球，再以同一杆分送两球，为后续球门安排接应；顺序过门刷新活球且不累积续击。",
+  "keywords": [
+    "协会槌球",
+    "Association Croquet",
+    "引球",
+    "战术残局",
+    "四球连续过门"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "demo/README.md",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P09/README.md"
 }

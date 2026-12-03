@@ -12,7 +12,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 先点虚线圈内的活球，或用「本杆行动」选球。贴球时先选蓝球落点，再选被借球落点，按「击出贴球杆」。两个下拉框也支持键盘。蓝球抵达当前门入口且出口空闲时，按「过第 … 门」。每场球谱自动留在当前浏览器的本地存储中，可以切场、刷新、逐步撤销或在「回看球谱」中核对任意一杆。重开会清除此场记录，其他球场保留。
 
-[两条实战路线与截图](demo/README.md)
+草场下的四球位置表可用 Tab 聚焦，随开球、贴球、通过门或交棒更新。过了非末门后，若前一杆是贴球杆，可在逐杆球谱中打开「复盘接应球」，选另一个被借球落点，查看门后三球距离和当时可借的球。原球谱始终保留，计算截至过门后的下一次选择。
+
+[两条实战路线、接应球复盘与截图](demo/README.md)
 
 ## 杆法和计分
 
@@ -31,6 +33,7 @@ node tests/v0.mjs
 python3 tests/solve.py > /tmp/pioneer-solutions.json
 cmp /tmp/pioneer-solutions.json demo/solutions.json
 node tests/check.mjs
+node tests/training.mjs
 node replay.mjs 2
 node replay.mjs 2 demo/lost.json
 ```
@@ -43,8 +46,9 @@ node replay.mjs 2 demo/lost.json
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/browser.py --out /tmp/pioneer-frames
+python3 tests/revision_browser.py --out /tmp/pioneer-comparison
 ```
 
-[浏览器实测记录](evidence/browser.json) · [规则反例原始输出](evidence/rules.jsonl) · [阶段日志](docs/stages.md) · [评审记录入口](reviews/README.md)
+[V3 实战与无障碍树](evidence/v3-browser.json) · [V1 浏览器实测记录](evidence/browser.json) · [规则反例原始输出](evidence/rules.jsonl) · [阶段日志](docs/stages.md) · [评审记录入口](reviews/README.md)
 
 程序、界面、草纹、门夹、球和截图均由本项目创作，图形来自本地 Canvas 绘制。源代码与原创美术采用 [MIT 许可](LICENSE)。字体由浏览器和操作系统提供。

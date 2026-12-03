@@ -1,7 +1,7 @@
-# 评审入口
+# 验证记录
 
-V1 已完成作者复现，等待批次主写者冻结基线并派独立评审。视觉盲审先只提供目标「让新玩家能看懂当前应打的槌球、球门和落点」与两幅原始截图。
+[批次独立评审与复验入口](../../_lab/batches/20261202-b9067e688427/reviews/P09/README.md) · [初审报告](../../_lab/batches/20261202-b9067e688427/reviews/P09/gameplay.md)
 
-[桌面](../demo/blind/desktop.png) · [手机](../demo/blind/mobile.png)
+初审要求补齐蓝球的实时坐标，并修正过门后失效的开局笔记。V2 已在同一台 Chromium 重放评审的路线。V3 增加玩家实际分送与另一个落点的接应距离比较，目前等待独立复验。
 
-规则核查可运行 `node tests/check.mjs`、`python3 tests/solve.py` 及 `python3 tests/browser.py --out /tmp/pioneer-review`。第二场的同局双线路和原始球谱见 [演示](../demo/README.md)。
+[阶段改动与结果](../docs/stages.md) · [V1 桌面盲审原图](../demo/blind/desktop.png) · [V1 手机盲审原图](../demo/blind/mobile.png) · [V3 实战与复盘](../demo/README.md)
