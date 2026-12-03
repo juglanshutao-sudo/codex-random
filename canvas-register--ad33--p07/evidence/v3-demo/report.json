@@ -1,0 +1,120 @@
+{
+  "pages": [
+    {
+      "canvas": "http://127.0.0.1:8765/canvas/fragment-first",
+      "status": "processed",
+      "file": "pages/669836e8524519dc0456dfdd60990b6131bb990399631afae52ae8f327c01463.json",
+      "lines": [
+        {
+          "index": 0,
+          "line": "line_0",
+          "xywh": null,
+          "events": [
+            "outside_crop"
+          ],
+          "status": "omitted"
+        },
+        {
+          "index": 1,
+          "line": "line_1",
+          "xywh": [
+            103,
+            92,
+            21,
+            330
+          ],
+          "events": [
+            "partial_crop"
+          ],
+          "status": "written",
+          "annotation": "http://127.0.0.1:8765/evidence/v3-demo/a/ae9612c3edbfa085c86e6e9be38a843c268f1b69a59cbec0c2c94af7ed3822c8"
+        },
+        {
+          "index": 2,
+          "line": "line_2",
+          "xywh": [
+            53,
+            94,
+            21,
+            328
+          ],
+          "events": [
+            "partial_crop"
+          ],
+          "status": "written",
+          "annotation": "http://127.0.0.1:8765/evidence/v3-demo/a/4dfab8078f5b0649a9aca6d3c6a4e6571521b3060b31c2d783617c261a600396"
+        },
+        {
+          "index": 3,
+          "line": "line_3",
+          "xywh": null,
+          "events": [
+            "outside_crop"
+          ],
+          "status": "omitted"
+        }
+      ]
+    },
+    {
+      "canvas": "http://127.0.0.1:8765/canvas/fragment-second",
+      "status": "processed",
+      "file": "pages/d291227db8fa00a4bde51f589cfea3217611e74b66a65c43625ac03dfecfa72b.json",
+      "lines": [
+        {
+          "index": 0,
+          "line": "line_0",
+          "xywh": null,
+          "events": [
+            "outside_crop"
+          ],
+          "status": "omitted"
+        },
+        {
+          "index": 1,
+          "line": "line_1",
+          "xywh": [
+            90,
+            112,
+            21,
+            330
+          ],
+          "events": [
+            "partial_crop"
+          ],
+          "status": "written",
+          "annotation": "http://127.0.0.1:8765/evidence/v3-demo/a/0315b07a3a3fc0c39212e9044ffe428a4fca704ae3f6cb42d3831da5b841ccad"
+        },
+        {
+          "index": 2,
+          "line": "line_2",
+          "xywh": [
+            40,
+            114,
+            21,
+            328
+          ],
+          "events": [
+            "partial_crop"
+          ],
+          "status": "written",
+          "annotation": "http://127.0.0.1:8765/evidence/v3-demo/a/fa65cddd658c54746334411a20bd1d2abad4589299d6f999d67546702acd9c0f"
+        },
+        {
+          "index": 3,
+          "line": "line_3",
+          "xywh": null,
+          "events": [
+            "outside_crop"
+          ],
+          "status": "omitted"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "written": 4,
+    "omitted": 4,
+    "pending_lines": 0,
+    "pending_pages": 0
+  }
+}

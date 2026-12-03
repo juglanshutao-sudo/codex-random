@@ -36,7 +36,7 @@ python -B register.py examples/manifest.json examples/unsupported.json --out def
 |`mirror`、`clockwise`|先水平镜像再顺时针旋转。镜像默认为 false，旋转允许 0、90、180、270，默认 0。|
 |`paint`|旋转后整图在 Canvas 上的绘制矩形。可省略并读取 painting target。若填写，四项都必须与 Manifest 一致。|
 
-支持 LOC ALTO v2、v3、v4 命名空间的 TextLine 轴对齐矩形。字符按 String、SP、HYP 的文档顺序读取，保留显式间隔、连字符和行粒度；部分裁切行保留原整行转录。XML 没有空格标记时不推断词界。每页须有一个内嵌的 Image painting，可描绘整张 Canvas，或用 `#xywh=x,y,w,h` 指定单矩形。若 Image 声明宽高，会核对旋转后的像素宽高。配置保留绘制矩形的缩放能力。复杂 Choice、多图拼贴、歪斜、透视修正和声明了旋转的 ALTO 版面须人工复核。
+支持 LOC ALTO v2、v3、v4 命名空间的 TextLine 轴对齐矩形。字符按 String、SP、HYP 的文档顺序读取，保留显式间隔、连字符和行粒度；部分裁切行保留原整行转录。XML 没有空格标记时不推断词界。每页须有一个内嵌的 Image painting。动机可使用字符串或字符串数组；程序统计所有含 painting 动机的标注，多图页进入待处理。绘制位置可写为整个 Canvas、带 `#xywh=x,y,w,h` 的 URI，或 SpecificResource 的像素 FragmentSelector。后者的 source 可以是 Canvas URI 或含 id、type 的 Canvas 对象。若 Image 声明宽高，会核对旋转后的像素宽高。配置保留绘制矩形的缩放能力。复杂 Choice、多图拼贴、歪斜、透视修正和声明了旋转的 ALTO 版面须人工复核。
 
 ## 坐标和诊断
 
@@ -57,6 +57,17 @@ python -B register.py examples/manifest.json examples/unsupported.json --out def
 IIIF 报刊组将 OCR 按页连到 Canvas。Image API 界定裁切、缩放与镜像旋转的顺序。Text Granularity 扩展说明行级转录的属性、上下文及其与 ALTO TextLine 的对应关系。[报刊配方](https://iiif.io/api/cookbook/recipe/0068-newspaper/) · [Image API 3](https://iiif.io/api/image/3.0/#46-order-of-implementation) · [Text Granularity](https://iiif.io/api/extension/text-granularity/) · [LOC ALTO](https://www.loc.gov/standards/alto/)
 
 Glen Robson 的 XSLT 提供比例和 Canvas 参数。本工具加入显式裁边、镜像、旋转、贴图核验及逐行诊断。Mirador Text Overlay 侧重在浏览器中叠加 ALTO/hOCR。Clover 的文本浏览和区域定位可用于发布后的读者端抽查。本项目交付范围是离线制作 AnnotationPage，未实现查看器或搜索服务。[ALTO to Annotations](https://glenrobson.github.io/iiif_stuff/alto2annotations/) · [Mirador Text Overlay](https://github.com/dbmdz/mirador-textoverlay) · [Clover Search](https://clover.iiif.library.northwestern.edu/docs/search)
+
+## 结构化绘制位置复核
+
+两页样例把同一张发布图放到 (20,12) 和 (7,32)。两种绘制位置都使用 Presentation 3 的 `SpecificResource` 和 `FragmentSelector`。转换直接从 Manifest 取绘制位置，配置中无需重填 `paint`。相同的四个 ALTO 行 ID 在两张 Canvas 上分别定位，输出四个互异的可见行标注 ID。带 `refinedBy`、时态或非像素选择器的记录会单列待复核。[Presentation 3 的 Canvas 分段](https://iiif.io/api/presentation/3.0/#53-canvas) · [W3C Media Fragments](https://www.w3.org/TR/media-frags/#naming-space)
+
+```sh
+python -B register.py examples/structured/manifest.json examples/structured/registration.json --out placements
+python -B evidence/v3_reopen.py
+```
+
+第二条是可选的 Pillow 实测。它从随附成品 Manifest 的标识符出发，在本地发布目录中读取两张 AnnotationPage 及其绘制 PNG，然后逐 Canvas 核对标注 ID、行文、墨迹与坐标。两页分别命中 2310 个深色像素，遗漏均为零。原标量输入、单图数组、多图数组的独立评审重放也已归档。尚未运行第三方查看器或公共馆藏实例。[两页成品](evidence/v3-demo/manifest.json) · [逐页坐标](evidence/v3_reopened.json) · [评审脚本重放](evidence/v3_replay.txt) · [17 项测试](evidence/v3_tests.txt)
 
 ## 许可证
 

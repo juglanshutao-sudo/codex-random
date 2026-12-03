@@ -1,0 +1,46 @@
+[
+  {
+    "canvas": "http://127.0.0.1:8765/canvas/fragment-first",
+    "painting_offset": [
+      20,
+      12
+    ],
+    "image_file": "examples/display.png",
+    "annotation_file": "evidence/v3-demo/pages/669836e8524519dc0456dfdd60990b6131bb990399631afae52ae8f327c01463.json",
+    "lines": [
+      {
+        "text": "The ferry dock opened at dawn.",
+        "xywh": "103,92,21,330",
+        "dark_pixels": 1161
+      },
+      {
+        "text": "Lanterns shine across the quay.",
+        "xywh": "53,94,21,328",
+        "dark_pixels": 1149
+      }
+    ],
+    "missed_pixels": 0
+  },
+  {
+    "canvas": "http://127.0.0.1:8765/canvas/fragment-second",
+    "painting_offset": [
+      7,
+      32
+    ],
+    "image_file": "examples/display.png",
+    "annotation_file": "evidence/v3-demo/pages/d291227db8fa00a4bde51f589cfea3217611e74b66a65c43625ac03dfecfa72b.json",
+    "lines": [
+      {
+        "text": "The ferry dock opened at dawn.",
+        "xywh": "90,112,21,330",
+        "dark_pixels": 1161
+      },
+      {
+        "text": "Lanterns shine across the quay.",
+        "xywh": "40,114,21,328",
+        "dark_pixels": 1149
+      }
+    ],
+    "missed_pixels": 0
+  }
+]

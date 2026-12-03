@@ -42,6 +42,46 @@ def token(*keys):
     return hashlib.sha256(json.dumps(keys, ensure_ascii=False).encode()).hexdigest()
 
 
+def painting_rectangle(target, canvas_id, canvas_size):
+    """Resolve a whole Canvas or a single pixel Media Fragments selector."""
+    whole_canvas = (0, 0, *canvas_size)
+    if isinstance(target, str):
+        source, separator, fragment = target.partition("#")
+        if source != canvas_id:
+            raise Pending("painting targets a different Canvas")
+        if not separator:
+            return whole_canvas
+    elif isinstance(target, dict):
+        if target.get("type") == "Canvas" and target.get("id") == canvas_id:
+            return whole_canvas
+        if target.get("type") != "SpecificResource" or set(target) - {"type", "id", "source", "selector"}:
+            raise Pending("unsupported structured painting target")
+        source = target.get("source")
+        if isinstance(source, dict) and source.get("type") == "Canvas":
+            source = source.get("id")
+        if source != canvas_id:
+            raise Pending("painting targets a different Canvas")
+        if "selector" not in target:
+            return whole_canvas
+        selector = target["selector"]
+        if (not isinstance(selector, dict) or selector.get("type") != "FragmentSelector"
+                or set(selector) - {"type", "id", "value", "conformsTo"}):
+            raise Pending("expected one unrefined painting FragmentSelector")
+        if "conformsTo" in selector and selector["conformsTo"] not in (
+            "http://www.w3.org/TR/media-frags/", "https://www.w3.org/TR/media-frags/"
+        ):
+            raise Pending("unsupported painting selector convention")
+        fragment = selector.get("value")
+    else:
+        raise Pending("unsupported painting target")
+    if not isinstance(fragment, str):
+        raise Pending("expected painting fragment text")
+    match = re.fullmatch(r"xywh=(?:pixel:)?(-?[0-9]+),(-?[0-9]+),([0-9]+),([0-9]+)", fragment)
+    if not match:
+        raise Pending("unsupported painting fragment")
+    return tuple(map(int, match.groups()))
+
+
 def painting(canvas, reg):
     canvas_size = size([canvas.get("width"), canvas.get("height")])
     if any(v.denominator != 1 for v in canvas_size):
@@ -55,23 +95,23 @@ def painting(canvas, reg):
         if not isinstance(page.get("items"), list):
             raise Pending("external or invalid painting AnnotationPage")
         for anno in page["items"]:
-            if isinstance(anno, dict) and anno.get("motivation") == "painting":
+            if not isinstance(anno, dict):
+                raise Pending("invalid annotation in painting page")
+            motives = anno.get("motivation")
+            if isinstance(motives, str):
+                motives = [motives]
+            if not isinstance(motives, list) or not motives or not all(
+                isinstance(m, str) and m for m in motives
+            ):
+                raise Pending("invalid annotation motivation")
+            if "painting" in motives:
                 images.append(anno)
     if len(images) != 1:
         raise Pending("expected one embedded painting annotation")
     body, target = images[0].get("body"), images[0].get("target")
     if not isinstance(body, dict) or body.get("type") != "Image" or body.get("id") != uri(reg.get("image")):
         raise Pending("painting Image does not match registration")
-    cid = canvas["id"]
-    if target == cid:
-        actual = (0, 0, *canvas_size)
-    elif isinstance(target, str) and target.startswith(cid+"#xywh="):
-        match = re.fullmatch(r"(?:pixel:)?(-?\d+),(-?\d+),(\d+),(\d+)", target[len(cid+"#xywh="):])
-        if not match:
-            raise Pending("unsupported painting fragment")
-        actual = tuple(map(int, match.groups()))
-    else:
-        raise Pending("unsupported painting target")
+    actual = painting_rectangle(target, canvas["id"], canvas_size)
     if "paint" in reg and vector(reg["paint"], 4) != actual:
         raise Pending("paint disagrees with Manifest target")
     mapping = Mapping.create(reg, canvas_size, actual)

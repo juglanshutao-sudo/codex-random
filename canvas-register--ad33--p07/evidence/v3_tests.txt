@@ -1,0 +1,22 @@
+test_malformed_motivation_is_pending (test_painting.PaintingCompatibility.test_malformed_motivation_is_pending) ... ok
+test_nonpainting_array_does_not_add_an_image (test_painting.PaintingCompatibility.test_nonpainting_array_does_not_add_an_image) ... ok
+test_single_painting_scalar_or_list (test_painting.PaintingCompatibility.test_single_painting_scalar_or_list) ... ok
+test_structured_geometry_rejects_ambiguity_or_unknown_source (test_painting.PaintingCompatibility.test_structured_geometry_rejects_ambiguity_or_unknown_source) ... ok
+test_structured_rectangle_variants_preserve_annotations (test_painting.PaintingCompatibility.test_structured_rectangle_variants_preserve_annotations) ... ok
+test_two_paintings_across_pages (test_painting.PaintingCompatibility.test_two_paintings_across_pages) ... ok
+test_whole_canvas_forms (test_painting.PaintingCompatibility.test_whole_canvas_forms) ... ok
+test_ambiguous_ids_skip_both (test_registration.Files.test_ambiguous_ids_skip_both) ... ok
+test_cli_pending_exit (test_registration.Files.test_cli_pending_exit) ... ok
+test_defer_missing_and_unregistered_canvases (test_registration.Files.test_defer_missing_and_unregistered_canvases) ... ok
+test_defer_unsupported_cases (test_registration.Files.test_defer_unsupported_cases) ... ok
+test_invalid_xml_and_existing_out (test_registration.Files.test_invalid_xml_and_existing_out) ... ok
+test_tesseract_manifest_and_stable_ids (test_registration.Files.test_tesseract_manifest_and_stable_ids) ... ok
+test_units_mm10_and_inch1200 (test_registration.Files.test_units_mm10_and_inch1200) ... ok
+test_eight_orientations_against_independent_pixel_raster (test_registration.GeometryTests.test_eight_orientations_against_independent_pixel_raster) ... ok
+test_fractional_outward_and_canvas_edges (test_registration.GeometryTests.test_fractional_outward_and_canvas_edges) ... ok
+test_v0_raw_replayed (test_registration.GeometryTests.test_v0_raw_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.174s
+
+OK
