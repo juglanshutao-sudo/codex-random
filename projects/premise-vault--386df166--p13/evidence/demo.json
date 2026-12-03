@@ -1,0 +1,361 @@
+[
+  {
+    "argv": [
+      "premise_vault.py",
+      "basis",
+      "examples/archive.csv"
+    ],
+    "output": {
+      "attributes": [
+        "catalogued",
+        "scan",
+        "text",
+        "search",
+        "public"
+      ],
+      "objects": 6,
+      "rules": [
+        {
+          "id": "R1",
+          "if": [],
+          "then": [
+            "catalogued"
+          ],
+          "support": 6
+        },
+        {
+          "id": "R2",
+          "if": [
+            "catalogued",
+            "scan"
+          ],
+          "then": [
+            "text"
+          ],
+          "support": 2
+        },
+        {
+          "id": "R3",
+          "if": [
+            "catalogued",
+            "search"
+          ],
+          "then": [
+            "text",
+            "public"
+          ],
+          "support": 2
+        },
+        {
+          "id": "R4",
+          "if": [
+            "catalogued",
+            "text",
+            "public"
+          ],
+          "then": [
+            "search"
+          ],
+          "support": 2
+        }
+      ]
+    }
+  },
+  {
+    "argv": [
+      "premise_vault.py",
+      "close",
+      "examples/archive.csv",
+      "--given",
+      "scan",
+      "--given",
+      "public"
+    ],
+    "output": {
+      "given": [
+        "scan",
+        "public"
+      ],
+      "closure": [
+        "catalogued",
+        "scan",
+        "text",
+        "search",
+        "public"
+      ],
+      "support": 1,
+      "matching_objects": [
+        "A-01"
+      ],
+      "vacuous": false,
+      "chain": [
+        {
+          "id": "R1",
+          "if": [],
+          "then": [
+            "catalogued"
+          ],
+          "before": [
+            "scan",
+            "public"
+          ],
+          "added": [
+            "catalogued"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "public"
+          ]
+        },
+        {
+          "id": "R2",
+          "if": [
+            "catalogued",
+            "scan"
+          ],
+          "then": [
+            "text"
+          ],
+          "before": [
+            "catalogued",
+            "scan",
+            "public"
+          ],
+          "added": [
+            "text"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "text",
+            "public"
+          ]
+        },
+        {
+          "id": "R4",
+          "if": [
+            "catalogued",
+            "text",
+            "public"
+          ],
+          "then": [
+            "search"
+          ],
+          "before": [
+            "catalogued",
+            "scan",
+            "text",
+            "public"
+          ],
+          "added": [
+            "search"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "text",
+            "search",
+            "public"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "argv": [
+      "premise_vault.py",
+      "check",
+      "examples/archive.csv",
+      "--given",
+      "scan",
+      "--given",
+      "public",
+      "--want",
+      "search"
+    ],
+    "output": {
+      "given": [
+        "scan",
+        "public"
+      ],
+      "closure": [
+        "catalogued",
+        "scan",
+        "text",
+        "search",
+        "public"
+      ],
+      "support": 1,
+      "matching_objects": [
+        "A-01"
+      ],
+      "vacuous": false,
+      "chain": [
+        {
+          "id": "R1",
+          "if": [],
+          "then": [
+            "catalogued"
+          ],
+          "before": [
+            "scan",
+            "public"
+          ],
+          "added": [
+            "catalogued"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "public"
+          ]
+        },
+        {
+          "id": "R2",
+          "if": [
+            "catalogued",
+            "scan"
+          ],
+          "then": [
+            "text"
+          ],
+          "before": [
+            "catalogued",
+            "scan",
+            "public"
+          ],
+          "added": [
+            "text"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "text",
+            "public"
+          ]
+        },
+        {
+          "id": "R4",
+          "if": [
+            "catalogued",
+            "text",
+            "public"
+          ],
+          "then": [
+            "search"
+          ],
+          "before": [
+            "catalogued",
+            "scan",
+            "text",
+            "public"
+          ],
+          "added": [
+            "search"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "text",
+            "search",
+            "public"
+          ]
+        }
+      ],
+      "want": [
+        "search"
+      ],
+      "holds": true,
+      "unproved": [],
+      "counterexample": null
+    }
+  },
+  {
+    "argv": [
+      "premise_vault.py",
+      "check",
+      "examples/archive.csv",
+      "--given",
+      "scan",
+      "--want",
+      "public"
+    ],
+    "output": {
+      "given": [
+        "scan"
+      ],
+      "closure": [
+        "catalogued",
+        "scan",
+        "text"
+      ],
+      "support": 2,
+      "matching_objects": [
+        "A-01",
+        "A-02"
+      ],
+      "vacuous": false,
+      "chain": [
+        {
+          "id": "R1",
+          "if": [],
+          "then": [
+            "catalogued"
+          ],
+          "before": [
+            "scan"
+          ],
+          "added": [
+            "catalogued"
+          ],
+          "after": [
+            "catalogued",
+            "scan"
+          ]
+        },
+        {
+          "id": "R2",
+          "if": [
+            "catalogued",
+            "scan"
+          ],
+          "then": [
+            "text"
+          ],
+          "before": [
+            "catalogued",
+            "scan"
+          ],
+          "added": [
+            "text"
+          ],
+          "after": [
+            "catalogued",
+            "scan",
+            "text"
+          ]
+        }
+      ],
+      "want": [
+        "public"
+      ],
+      "holds": false,
+      "unproved": [
+        "public"
+      ],
+      "counterexample": {
+        "object": "A-02",
+        "csv_record": 3,
+        "present": [
+          "catalogued",
+          "scan",
+          "text"
+        ],
+        "missing_from_target": [
+          "public"
+        ]
+      }
+    }
+  }
+]

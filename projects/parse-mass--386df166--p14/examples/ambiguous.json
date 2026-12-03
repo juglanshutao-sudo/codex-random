@@ -1,0 +1,9 @@
+{
+  "start": "S",
+  "tokens": ["a", "a", "a"],
+  "rules": [
+    {"id": "fork", "lhs": "S", "rhs": ["S", "S"], "p": 0.4},
+    {"id": "leaf-one", "lhs": "S", "token": "a", "p": 0.2},
+    {"id": "leaf-two", "lhs": "S", "token": "a", "p": 0.4}
+  ]
+}

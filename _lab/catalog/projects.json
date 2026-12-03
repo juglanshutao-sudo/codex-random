@@ -11313,6 +11313,21 @@
     "path": "projects/carbon-echo--8c7d55fa--p10"
   },
   {
+    "title": "Carry Quay · 进位码头",
+    "summary": "受限位值轮、每次传递的归属和封轮资源共同决定胜负，给出电脑对手与重局",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "projects/carry-quay--386df166--p09/project.json",
+    "source_sha256": "20612ff248bf5f64e647df1b73d671994ff774af26780c9190a0e6db839c38a7",
+    "project_id": "20261202-386df166-P09",
+    "version": "f8b70f93",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.gif",
+    "run": "python -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-386df166",
+    "path": "projects/carry-quay--386df166--p09"
+  },
+  {
     "title": "酒样分类边界簿",
     "summary": "离线训练可重载多类线性模型，求选择性锁定特征下跨过成对判别面的最小标准化改变量，重新预测验证候选",
     "category": "E",
@@ -11411,6 +11426,21 @@
     "path": "projects/damage-atlas--a77c75db--p01"
   },
   {
+    "title": "Datum Circuit · 高程网中的盲边",
+    "summary": "解锚定的加权图拉普拉斯系统，借助冗余数标记桥边不可检粗差，比较回路增设",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "projects/datum-circuit--386df166--p03/project.json",
+    "source_sha256": "e8e79184231eae1b1561208bf27ce7731501de52b8e39c44e234ae23a9b1f236",
+    "project_id": "20261202-386df166-P03",
+    "version": "bdff6ef",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3.json",
+    "run": "python levelnet.py examples/triangle.json",
+    "batch_id": "20261202-386df166",
+    "path": "projects/datum-circuit--386df166--p03"
+  },
+  {
     "title": "差分合唱",
     "summary": "多重集带符号增量传播到等值连接和分组计数",
     "category": "G",
@@ -11469,6 +11499,21 @@
     "run": "python drift.py analyze examples/delayed-abba.csv --sigma 1",
     "batch_id": "20261201-a77c75db",
     "path": "projects/drift-chopper--a77c75db--p03"
+  },
+  {
+    "title": "Duration Yearbook · 水文年流量历时簿",
+    "summary": "按10月至次年9月隔离完整水文年，以历时排序分别计算合并日流量与逐年同概率流量中位数，报告闰日、零流量与缺年原因",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "projects/duration-yearbook--386df166--p08/project.json",
+    "source_sha256": "e457d201e5561e579e7f0fa0077ecdb2865c18f82ef86d93347f936de6caeaef",
+    "project_id": "20261202-386df166-P08",
+    "version": "12aad9fa",
+    "review": "reviews/README.md",
+    "demo": "examples/yearbook.json",
+    "run": "python yearbook.py examples/usgs-01491000.csv --percent 0,10,50,90,100 --threshold 0,50,100",
+    "batch_id": "20261202-386df166",
+    "path": "projects/duration-yearbook--386df166--p08"
   },
   {
     "title": "Eclipse Ballot · 最强路径计票",
@@ -11602,6 +11647,21 @@
     "run": "python cut.py new-print.png --width 800",
     "batch_id": "20261201-cedar9ac7",
     "path": "projects/facet-sundry--cedar9ac7--p16"
+  },
+  {
+    "title": "Field Modulus · 地磁闭合簿",
+    "summary": "按头部定位XYZF/HDZF分量，角分转向量，区分F/G与未观测、缺测",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "projects/field-modulus--386df166--p07/project.json",
+    "source_sha256": "36aa98af97c10b8356a9112e794aecb3a12bc757e08aafac83a11aaece72ef4c",
+    "project_id": "20261202-386df166-P07",
+    "version": "12aad9fa",
+    "review": "reviews/README.md",
+    "demo": "examples/kakioka.csv",
+    "run": "python field_modulus.py examples/kakioka.min",
+    "batch_id": "20261202-386df166",
+    "path": "projects/field-modulus--386df166--p07"
   },
   {
     "title": "补帧交接单",
@@ -11810,6 +11870,21 @@
     "run": "python3 -m http.server 3000",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/lantern-ferry--3eeb--p14"
+  },
+  {
+    "title": "Lantern Limit · 面积失真的灯笼",
+    "summary": "将Schwarz灯笼三角面积极限、法向偏离与定向投影修正联系，测错配时失效域",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "projects/lantern-limit--386df166--p04/project.json",
+    "source_sha256": "d985964798d013a6770ed3c5aa6896f66954530219ec656c37c0cf6607658377",
+    "project_id": "20261202-386df166-P04",
+    "version": "84dbdba8",
+    "review": "reviews/README.md",
+    "demo": "evidence/lantern-limits.png",
+    "run": "python lantern.py scan",
+    "batch_id": "20261202-386df166",
+    "path": "projects/lantern-limit--386df166--p04"
   },
   {
     "title": "The Last Seat",
@@ -12119,6 +12194,21 @@
     "path": "projects/null-calculus--8c7d55fa--p13"
   },
   {
+    "title": "Null Spine · 天文表列提取",
+    "summary": "按FIELD格式消耗每个单元字节，依据逐行空值位图投影，提供截断位置",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "projects/null-spine-table--386df166--p05/project.json",
+    "source_sha256": "36fc2bf712fe01675c34cc303a1e9b4816ade163f3e849dff2b7a13a93072d5d",
+    "project_id": "20261202-386df166-P05",
+    "version": "53f63847",
+    "review": "reviews/README.md",
+    "demo": "examples/expected.jsonl",
+    "run": "python nullspine.py examples/survey.vot -t stars -c source_id -c flux -c snr",
+    "batch_id": "20261202-386df166",
+    "path": "projects/null-spine-table--386df166--p05"
+  },
+  {
     "title": "OCR Jury",
     "summary": "Train an offline statistical character-error model from aligned labeled data, fuse multiple OCR hypotheses and expose uncertainty and provenance.",
     "category": "E",
@@ -12220,6 +12310,36 @@
     "path": "projects/panel-rank-weighting--3b56c536--p01"
   },
   {
+    "title": "Paper Recourse · 撤回的证词",
+    "summary": "同一场景因可转移的记忆与不可恢复的撤回次数而改变选择与结局",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "projects/paper-recourse--386df166--p10/project.json",
+    "source_sha256": "681ddd810f5a80cf932d91784732bfba6154f7b593f0583b927e6cb534ee35ff",
+    "project_id": "20261202-386df166-P10",
+    "version": "830eec7c",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-386df166",
+    "path": "projects/paper-recourse--386df166--p10"
+  },
+  {
+    "title": "Parse Mass · 句法后验谱",
+    "summary": "在内外图表累积总概率与规则期望计数，将多个歧义推导的后验质量分解",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "projects/parse-mass--386df166--p14/project.json",
+    "source_sha256": "60022cbb75e591984a2ab88d8eb5f9df38aebcd934737e4a68be7b3dc2f61dfe",
+    "project_id": "20261202-386df166-P14",
+    "version": "607a731b",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-demo.json",
+    "run": "python parse_mass.py examples/ambiguous.json",
+    "batch_id": "20261202-386df166",
+    "path": "projects/parse-mass--386df166--p14"
+  },
+  {
     "title": "PCX Plane Proof · 从像素查回原文件",
     "summary": "逐扫描行展开RLE后重组平面索引，区分调色板源、行填充与截断，生成带偏移的像素证据",
     "category": "C",
@@ -12299,6 +12419,21 @@
     "run": "README.md",
     "batch_id": "20261201-3b56c536",
     "path": "projects/pigment-tutor--3b56c536--p12"
+  },
+  {
+    "title": "Pilot Strata · 先导样本的代价",
+    "summary": "对超几何先导计数积分，比较付费先导下Neyman、收缩与按规模分配的风险",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "projects/pilot-strata--386df166--p02/project.json",
+    "source_sha256": "8c2c0e8947fcde780d73c06de4172c7f2806cf0bdea8c9c62109095afa8dde5d",
+    "project_id": "20261202-386df166-P02",
+    "version": "41c86946",
+    "review": "reviews/README.md",
+    "demo": "evidence/breakdown.csv",
+    "run": "python study.py sweep",
+    "batch_id": "20261202-386df166",
+    "path": "projects/pilot-strata--386df166--p02"
   },
   {
     "title": "Pinch Recorder",
@@ -12433,6 +12568,21 @@
     "run": "README.md",
     "batch_id": "20261201-3b56c536",
     "path": "projects/portglass--3b56c536--p15"
+  },
+  {
+    "title": "Premise Vault · 属性蕴含基",
+    "summary": "计算伪意图和Duquenne–Guigues基，用规则链和反例对象检验蕴含",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "projects/premise-vault--386df166--p13/project.json",
+    "source_sha256": "41cde63ce232ab5518b30f85cd4c151852e3c7cbc6be673b32e74db68064ea94",
+    "project_id": "20261202-386df166-P13",
+    "version": "607a731b",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.json",
+    "run": "python premise_vault.py check examples/archive.csv --given scan --given public --want search",
+    "batch_id": "20261202-386df166",
+    "path": "projects/premise-vault--386df166--p13"
   },
   {
     "title": "Tint Apprentice",
@@ -12626,6 +12776,21 @@
     "path": "projects/relation-rings--88bb--p06"
   },
   {
+    "title": "Returning Words · 六节回词",
+    "summary": "六节六行终词置换及三行结尾的槽位对照，提供反查、草稿与作品输出",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "projects/returning-words--386df166--p11/project.json",
+    "source_sha256": "8b8e26c074871c1d7fd922a3dc687ac148569b2d6aa56c23785b1a14f6ffc583",
+    "project_id": "20261202-386df166-P11",
+    "version": "01dc1448",
+    "review": "reviews/README.md",
+    "demo": "editions/last-fare.html",
+    "run": "python returning.py proof examples/last-fare.rw",
+    "batch_id": "20261202-386df166",
+    "path": "projects/returning-words--386df166--p11"
+  },
+  {
     "title": "RevisitCarry",
     "summary": "Resolve WARC revisit records against their payload origins, trace dependencies, surface missing or ambiguous records and export a self-contained subset.",
     "category": "C",
@@ -12654,6 +12819,21 @@
     "run": "python3 -m http.server 8099 --bind 127.0.0.1",
     "batch_id": "20261201-cedar9ac7",
     "path": "projects/rival-posthouses--cedar9ac7--p09"
+  },
+  {
+    "title": "Room Dividends · 房租差额证明",
+    "summary": "最大权完美匹配后求价格差约束，输出逐对无嫉妒证书与可加和租金",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "projects/room-dividends--386df166--p12/project.json",
+    "source_sha256": "38ad555095c30d81ec022259391adcd9bc21b75f38bb29a4d91ea7cdf8d29782",
+    "project_id": "20261202-386df166-P12",
+    "version": "01dc1448",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "python room_dividends.py solve examples/courtyard.json",
+    "batch_id": "20261202-386df166",
+    "path": "projects/room-dividends--386df166--p12"
   },
   {
     "title": "Rounded Bootstrap Coverage",
@@ -12798,6 +12978,21 @@
     "path": "projects/shannon-cabinet--88bb--p13"
   },
   {
+    "title": "Share Ballot · 公共预算的等份账",
+    "summary": "等份法用逐层抬高的共同支付阈值计算可负担项目，精确处理平手并导出支付见证",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "projects/share-ballot--386df166--p16/project.json",
+    "source_sha256": "e4f792f97bdcc4b79a66e1493732091f0d913ea951c870ca3c239db84975c0e7",
+    "project_id": "20261202-386df166-P16",
+    "version": "4d794b43",
+    "review": "reviews/README.md",
+    "demo": "evidence/v2-replay.txt",
+    "run": "python share.py replay examples/quayside.json examples/quayside.ledger.json",
+    "batch_id": "20261202-386df166",
+    "path": "projects/share-ballot--386df166--p16"
+  },
+  {
     "title": "Shelf Life Frontier · 一件库存该留给谁？",
     "summary": "逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿",
     "category": "F",
@@ -12856,6 +13051,21 @@
     "run": "python3 -B slack_span.py examples/teaching-rig.json",
     "batch_id": "20261201-8c7d55fa",
     "path": "projects/slack-span--8c7d55fa--p16"
+  },
+  {
+    "title": "Spine Ancestry · 声部行迹",
+    "summary": "传播拆分、合并、成对交换与新增声部的来源集合，定位原始令牌",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "projects/spine-ancestry--386df166--p06/project.json",
+    "source_sha256": "f06334691f40c4268738d0878b803c38025ad8b8e6e081c98856f31b4b085ed6",
+    "project_id": "20261202-386df166-P06",
+    "version": "7c501c0d",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-reverse.json",
+    "run": "python spine.py why examples/concurrent.krn 8 2",
+    "batch_id": "20261202-386df166",
+    "path": "projects/spine-ancestry--386df166--p06"
   },
   {
     "title": "Split Journal · 拆分对账簿",
@@ -13080,6 +13290,21 @@
     "path": "projects/tile-light--8c7d55fa--p04"
   },
   {
+    "title": "Tower Lines · 钟序蓝线谱",
+    "summary": "逐变固定位置与相邻交换展开全段，按首次重复提供真实性见证，绘制铃路",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "projects/tower-lines--386df166--p15/project.json",
+    "source_sha256": "f497bdad83f157dc59b863daea4fd48dee3800c3734b04e74bfa4f4f6e10f25e",
+    "project_id": "20261202-386df166-P15",
+    "version": "a13e0982",
+    "review": "reviews/README.md",
+    "demo": "editions/turn-at-the-quay.pdf",
+    "run": "python tower.py 6 x16x16x16,12 --bell 2",
+    "batch_id": "20261202-386df166",
+    "path": "projects/tower-lines--386df166--p15"
+  },
+  {
     "title": "Tree Route Stretch",
     "summary": "比较相同端点在 Wilson 均匀树和广度优先树中的绕行。",
     "category": "F",
@@ -13205,6 +13430,21 @@
     "run": "python wheel_tags.py capture local",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/wheel-tags--3eeb--p07"
+  },
+  {
+    "title": "Wing Annulus · 星翼扣减",
+    "summary": "把有限天空环自扣的 Moffat 星翼与孔径透过率同时纳入估计，对比模型错配与校准星",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "projects/wing-annulus--386df166--p01/project.json",
+    "source_sha256": "8b0058e2ea0b5999a825726d3fd4634ce2c2655f757a86d33a28abb4bda3cb89",
+    "project_id": "20261202-386df166-P01",
+    "version": "bdff6ef",
+    "review": "reviews/README.md",
+    "demo": "evidence/flux-budget.png",
+    "run": "python experiment.py grid --out output",
+    "batch_id": "20261202-386df166",
+    "path": "projects/wing-annulus--386df166--p01"
   },
   {
     "title": "Proof Loom · 序列推演机",

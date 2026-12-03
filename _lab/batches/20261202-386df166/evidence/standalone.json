@@ -1,0 +1,114 @@
+[
+  {
+    "slot": "P01",
+    "command": "python experiment.py grid --out output",
+    "code": 0,
+    "stdout_bytes": 42,
+    "stdout_sha256": "f5d5de50667e8bca0625c89fc1337284649b0d66ad1c9d286103bf3ced532f5c"
+  },
+  {
+    "slot": "P02",
+    "command": "python study.py sweep",
+    "code": 0,
+    "stdout_bytes": 6896,
+    "stdout_sha256": "02989df6a8c1a66ef112b50ed7900e466da03450298ff1a6a77c1bad10a8177a"
+  },
+  {
+    "slot": "P03",
+    "command": "python levelnet.py examples/triangle.json",
+    "code": 0,
+    "stdout_bytes": 554,
+    "stdout_sha256": "cca1be8ff9da9d99dcaea51220e1ec20c6ccb142114002ba8479b58fe1cac756"
+  },
+  {
+    "slot": "P04",
+    "command": "python lantern.py scan",
+    "code": 0,
+    "stdout_bytes": 2795,
+    "stdout_sha256": "fb316ba1e50b94cdb2713ec3236c784133e19735063cb17dec917a9676ed086a"
+  },
+  {
+    "slot": "P05",
+    "command": "python nullspine.py examples/survey.vot -t stars -c source_id -c flux -c snr",
+    "code": 0,
+    "stdout_bytes": 130,
+    "stdout_sha256": "42b1cabc3edef000fdf93940fc0adfc2773502b697e3f82b3da53b72151f2845"
+  },
+  {
+    "slot": "P06",
+    "command": "python spine.py why examples/concurrent.krn 8 2",
+    "code": 0,
+    "stdout_bytes": 1795,
+    "stdout_sha256": "0d221576c34beed368971b896fc8a5ccbfc006b66712b21f3ea43faac984867a"
+  },
+  {
+    "slot": "P07",
+    "command": "python field_modulus.py examples/kakioka.min",
+    "code": 0,
+    "stdout_bytes": 418,
+    "stdout_sha256": "b0d44156d358605600aad8fc7cf4b105501e923bee158da03317523547eceb28"
+  },
+  {
+    "slot": "P08",
+    "command": "python yearbook.py examples/usgs-01491000.csv --percent 0,10,50,90,100 --threshold 0,50,100",
+    "code": 0,
+    "stdout_bytes": 5551,
+    "stdout_sha256": "1d8fde70a0ac3568851c6937c7e92b2ce310a2f127b695bbf7a85378565de495"
+  },
+  {
+    "slot": "P09",
+    "command": "python -B tests/verify_browser.py",
+    "code": 0,
+    "stdout_bytes": 1026,
+    "stdout_sha256": "f17d84d78e796f93c6ef44d32e864222b1902b55d6b60a62f49e8ddd91484aa0"
+  },
+  {
+    "slot": "P10",
+    "command": "python -B tests/browser.py archive-test",
+    "code": 0,
+    "stdout_bytes": 258,
+    "stdout_sha256": "ba0f3a34a08986c8eed715961ce24b3233c6dde219042fdf781cab935ec39113"
+  },
+  {
+    "slot": "P11",
+    "command": "python returning.py proof examples/last-fare.rw",
+    "code": 0,
+    "stdout_bytes": 62,
+    "stdout_sha256": "20d0567fd185f8c53419ced4f4e7a1ebdb51db218c15291f549a1facd292300c"
+  },
+  {
+    "slot": "P12",
+    "command": "python room_dividends.py solve examples/courtyard.json",
+    "code": 0,
+    "stdout_bytes": 710,
+    "stdout_sha256": "2014af72947306eddec782df5f3f5b01841343d6e7f45a52fc5442a3793c8e45"
+  },
+  {
+    "slot": "P13",
+    "command": "python premise_vault.py check examples/archive.csv --given scan --given public --want search",
+    "code": 0,
+    "stdout_bytes": 1355,
+    "stdout_sha256": "6a5f550406f0fa3d356890362f3b3d3a5cc0452f3bd5e14718097b3fdaa597c0"
+  },
+  {
+    "slot": "P14",
+    "command": "python parse_mass.py examples/ambiguous.json",
+    "code": 0,
+    "stdout_bytes": 1751,
+    "stdout_sha256": "a4f5f242ddef945dfedc63ed02e203ca96dc2f7a521069d38648f123c795e5a1"
+  },
+  {
+    "slot": "P15",
+    "command": "python tower.py 6 x16x16x16,12 --bell 2",
+    "code": 0,
+    "stdout_bytes": 2508,
+    "stdout_sha256": "bab02a14e6bafb696ae2fe6054fe9a72738e6b04b26624eb301cdc2b550bbac6"
+  },
+  {
+    "slot": "P16",
+    "command": "python share.py replay examples/quayside.json examples/quayside.ledger.json",
+    "code": 0,
+    "stdout_bytes": 572,
+    "stdout_sha256": "36d53ba76c01e4df5ab7c64fe06f276feae4b0413c0682c8b8c995137462cc38"
+  }
+]

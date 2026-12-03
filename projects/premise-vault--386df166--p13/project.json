@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P13",
+  "batch_id": "20261202-386df166",
+  "slot": "P13",
+  "title": "Premise Vault · 属性蕴含基",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "形式概念分析学习者",
+  "main_user_action": "从有限对象属性表求基，输入观察属性求闭包与解释",
+  "core_mechanism": "计算伪意图和Duquenne–Guigues基，用规则链和反例对象检验蕴含",
+  "inputs_outputs": "二值情境→蕴含基、证明链与反例",
+  "project_path": "projects/premise-vault--386df166--p13",
+  "distinct_from_related_projects": [
+    "已有一般布尔推理不由形式情境推导规范基"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "607a731b",
+  "run": "python premise_vault.py check examples/archive.csv --given scan --given public --want search",
+  "demo": "evidence/demo.json",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p14"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "REFERENCES.md",
+  "verified_scope": "对二值数据求规范蕴含基，保留逐对象反例与推导链；最坏情形仍需指数枚举。",
+  "source_baseline": "607a731b"
+}

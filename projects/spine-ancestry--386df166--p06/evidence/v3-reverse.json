@@ -1,0 +1,130 @@
+{
+  "field": {
+    "line": 8,
+    "column": 2,
+    "token": "4c",
+    "node": 9,
+    "roots": [
+      2,
+      3
+    ]
+  },
+  "events": [
+    {
+      "number": 2,
+      "roots": [
+        2
+      ],
+      "parents": [],
+      "birth": [
+        2,
+        2
+      ],
+      "event": "start",
+      "input_fields": [
+        {
+          "column": 2,
+          "token": "**kern"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "roots": [
+        3
+      ],
+      "parents": [],
+      "birth": [
+        2,
+        3
+      ],
+      "event": "start",
+      "input_fields": [
+        {
+          "column": 3,
+          "token": "**kern"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "roots": [
+        2
+      ],
+      "parents": [
+        2
+      ],
+      "birth": [
+        4,
+        2
+      ],
+      "event": "split-left",
+      "input_fields": [
+        {
+          "column": 2,
+          "token": "*^"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "roots": [
+        2
+      ],
+      "parents": [
+        2
+      ],
+      "birth": [
+        4,
+        2
+      ],
+      "event": "split-right",
+      "input_fields": [
+        {
+          "column": 2,
+          "token": "*^"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "roots": [
+        2,
+        3
+      ],
+      "parents": [
+        6,
+        7,
+        3
+      ],
+      "birth": [
+        7,
+        2
+      ],
+      "event": "join",
+      "input_fields": [
+        {
+          "column": 2,
+          "token": "*v"
+        },
+        {
+          "column": 3,
+          "token": "*v"
+        },
+        {
+          "column": 4,
+          "token": "*v"
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "line": 4,
+      "node": 3,
+      "from": 3,
+      "to": 4,
+      "operator": "*+"
+    }
+  ]
+}
