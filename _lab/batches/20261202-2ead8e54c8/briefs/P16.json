@@ -1,42 +1,45 @@
 {
-  "slug": "indigo-hinges",
-  "title": "蓝布松夹时",
-  "category": "D",
-  "reserve": true,
-  "disposition": "合格备选",
-  "purpose": "让纤维艺术创作者从折叠和夹板着手，设计解夹后显出的连续布纹。",
-  "action": "选定经纬折法，在折成的小布包上摆放、转动夹板，选一边浸入数字染槽，再逐层展开查某一朵白纹由哪一面受夹形成。",
-  "mechanism": "把每一处布面坐标映到手风琴折包的坐标、层序和正反朝向。夹板在包坐标上遮挡，浸边限定着色域；把各层的遮挡与浸边相交后逐层逆映回原布。保留重复夹染的操作次序和每格出处。",
-  "io": "布尺寸、折数与轴、夹板轮廓、浸边与颜色 → 原创布面图、逐层展开动画、可回读夹板与折叠纸样。",
+  "slot": "P16",
+  "category": "G",
+  "group": "systems",
+  "selection": "selected",
+  "slug": "interval-order-studio",
+  "directory": "interval-order-studio--2ead--p16",
+  "title": "区间序证书编译台",
+  "purpose": "给并发模型和偏序课程的作者检验声明的完整先后关系能否由一条时间轴上的闭区间恰好实现，并为第三方交付可核查的成功或失败证书。",
+  "action": "输入具名事件与先后边；编译生成整数端点，逐对查询先后或重叠，编辑一个约束并比较结果；失败时定位四个事件，另行读取导出的证书核对。",
+  "mechanism": "先检查有向环并计算严格传递闭包。对每个事件取严格前驱集；若两集互不包含，从各自差集抽出一项，同两事件组成诱导 2+2。若前驱集嵌套，按包含次序给不同前驱集编号，并把不同后继集按逆包含编号，两号组成规范闭区间。独立检查器用右端严格小于左端重建全部有序对，与原关系逐项对照。",
+  "io": "输入事件、先后边及可选外来证书 JSON。输出规范区间表和可浏览的重叠关系，或两条独立二元链的四事件证书，或带原始边的有向环。",
   "differences": [
-    "wax-ova--7c41--p10 按目标配色反推逐轮留蜡；本作将多层布折到同一夹板之下，图样的镜像和周期由层的几何朝向生成。",
-    "inverse-weave-lab 从成品纹样求综架与踏序；本作输出给成品布的折叠和夹染操作，不改变经纬交织。"
-  ],
-  "risk": "夹持压力、厚度与染液毛细扩散可改变实物色边。初版只承诺积层与夹板遮蔽几何，画面为理想校样。",
-  "validation": "用非对称三角夹与 L 形偏置夹检查相邻折层的镜像和朝向，再从原布上四个标记点反查夹板、折层和浸边。将 4×6 折包分别逐层铺开，检查每个格点恰好一次恢复且导出重开相同。",
-  "conditions": "本地 SVG 或 HTML，演算与纸样不依赖专用设备；艺术品用原创构形，实际布匹渗染结果单列。",
-  "difficulties": [
-    "正交褶与奇数卷数合成后的手性和层序要可追溯。",
-    "要在受夹、未浸和已染的不同状态之间提供可读的点选解释。"
+    "20261202-d5305138-P12 并发历史证词为对象操作搜索线性化次序，本题为整个不可比关系构造恰好重叠的区间，并保留并发。",
+    "20261201-60acf055-P08 strata-witness 从地层断言找矛盾及冗余。本题即使输入是完全无环偏序也可失败，须给出诱导 2+2 证书。",
+    "本批 P12 消元序工具对无向图给出树分解；本题对有方向的严格偏序给出一维端点对或四点障碍。"
   ],
   "refs": [
     {
-      "title": "Textile Society of America symposium – Beni Itajime",
-      "url": "https://digitalcommons.unl.edu/tsaconf/5/",
-      "observation": "研究指出折布被两块木板压紧后选择性防染，也介绍雕版夹缬。"
+      "name": "Keller & Trotter · Finding a Representation of an Interval Order",
+      "url": "https://www.appliedcombinatorics.org/book/s_posets_intervalorder_findrep.html",
+      "comparison": "教材第 6.7 节从不相容前驱集抽取四点见证，定理 6.30 以严格端点次序重建原关系。以其最少整数坐标数检验规范化。",
+      "access": "已读作者公开教材第 6.7 节。"
     },
     {
-      "title": "World Shibori Network – Conversations with Cloth",
-      "url": "https://shibori.org/ana-lisa-hedstrom-and-yoshiko-iwamoto-wada-continue-conversations-with-cloth-itajime-shibori/",
-      "observation": "讨论以连续手风琴褶、几何木板产生可重复花纹及其与折纸几何的关系。"
+      "name": "University of Illinois · A proof of Theorem 12.1.19",
+      "url": "https://kostochk.web.illinois.edu/math583/Th12-1-19.pdf",
+      "comparison": "定理 1 把 2+2 禁型、主前驱/后继集构成包含链并列；归纳证明允许相同前驱的左端重合，指导加入重端点用例。",
+      "access": "已读公开证明第 1 页。"
     },
     {
-      "title": "House of Wandering Silk – Artisans and process",
-      "url": "https://www.wanderingsilk.org/itajime-shibori-artisans-process",
-      "observation": "工坊照片记录折叠、上夹、浸染、松夹，说明布料厚度会影响最内折层的渗透。"
+      "name": "Piotr Micek · PhD thesis, Semi-orders—an overview",
+      "url": "https://piotrmicek.staff.tcs.uj.edu.pl/pubs/PhD-Thesis/Piotr-Micek-PhD.pdf#page=23",
+      "comparison": "图 2.1 与定理 2.1–2.2 对照 2+2 和 3+1，后者区分单位长度半序。将三链加孤点作为应当成功的回归样。",
+      "access": "已读作者论文第 23–24 页。"
     }
   ],
-  "group": "creative",
-  "slot": "P16",
-  "directory": "indigo-hinges--2ead--p16"
+  "risk": "事件与边声明在求传递闭包后是完整偏序；资料残缺会把未知关系误解为不可比。整数区间是序结构证书，端点无物理时间单位。",
+  "validation": "独立枚举 5 点固定拓扑顺序的 1,024 个候选边集，取闭包后用逐四点诱导检验判定。成功例以端点重建全部比较，失败例只凭四个名字复核恰有两条孤立链。两条互不相交的两链必须失败；三链加孤点必须通过；三环返回真实原始边。篡改一条端点关系，独立验证器必须拒绝。",
+  "difficulties": [
+    "先后边可含重复、冗余及环；先算闭包才能辨认诱导障碍。有向环与合法偏序中的 2+2 需要不同反例。",
+    "两闭区间的右端与左端相等时仍重叠；重端点、完全相同区间及双向不可比都必须在独立验证器保留。"
+  ],
+  "conditions": "采用完整闭世界关系，支持有限有向图；样例、证书交换与验证均可离线执行。"
 }

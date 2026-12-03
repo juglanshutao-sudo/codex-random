@@ -1021,5 +1021,264 @@
     "group": "creative",
     "slot": "P16",
     "directory": "indigo-hinges--2ead--p16"
+  },
+  {
+    "slot": "P07",
+    "category": "C",
+    "group": "needs",
+    "value": "实际需求",
+    "slug": "four-stroke-bench",
+    "directory": "four-stroke-bench--2ead--p07",
+    "title": "池边换棒单",
+    "purpose": "泳队教练给同一组别的一支四人混合泳接力排首发，在允许登记一至两名候补时，提前印好任一名首发缺席后的逐棒换人单。",
+    "action": "导入逐人逐泳姿同场制、同距离的报名参考成绩，勾选可参加本场的人和允许的候补人数，确认首发；按缺席人的名字查四棒新名单、换泳姿的原队员和增加的参考秒数。",
+    "mechanism": "首发按仰、蛙、蝶、自四棒加总百分秒求最快的四名不同队员。固定同分首发中的一组后，枚举能登记的候补集合；每一集合逐一移除四名首发中的一人，限用其余三人及该集合重排四棒。依次最大化能完赛的缺席情形数、最小化已覆盖情形的最大增时和总增时。对同秒条件保留并列数并按队员编号稳定出单。给定同一缺席者可换动多棒。",
+    "io": "输入赛事泳池种类、棒长、候补上限、参赛资格已确认的队员编号和各泳姿参考百分秒；空格代表没有合适的参考成绩。输出主队逐棒卡、建议登记的同一候补集合、四张具名缺席卡、增时/缺棒状态以及输入依据，可打印或导出 CSV。",
+    "differences": [
+      "20261201-8c7d55fa-P15 match-dual 为一张成本表输出最优指派和对偶势；这里在单次配棒以外，为四种将来缺席共选受名额约束的同一候补集合，并输出四套可用名单。",
+      "20261202-aab35e60dc-P03 matching-sensitivity 从无权匹配删除一条边并算最短改派；这里删除一名队员的全部泳姿，以能否上场和增时选择候补名额。",
+      "20261202-bd335369-P07 是缺席已经发生后修补已公布的辩论裁判表，目标是最少调任。本题在报名截止前决定有限的候补人选，评价其面对四个不同缺席者时的表现。"
+    ],
+    "refs": [
+      {
+        "name": "SwimTopia Help Center · Relay Generation and Settings",
+        "url": "https://help.swimtopia.com/hc/en-us/articles/201748126-Relay-Generation-and-Settings",
+        "comparison": "官方文档先从可用队员生成 A 队，再从剩余队员生成 B 队；生成后可人工登记候补。将同场同时上场的 B 队与仅在缺席时启用的替代阵容分开标示。",
+        "access": "已读官方文档第 79–95、128–156 行，未运行软件。"
+      },
+      {
+        "name": "HY-TEK Team Manager 8 · Declare Entries by Event",
+        "url": "https://hytek.active.com/user_guides_html/swtm8/html/declareentriesbyevent.htm",
+        "comparison": "官方手册允许四名正选和四名候补，亦可累加四人成绩，且单独标记非首棒接力分段。本项目保留报名名单和增时表，示例只采用相同出发口径的单项成绩。",
+        "access": "已读官方手册 Relay Events / Best Relay 段落，未运行软件。"
+      },
+      {
+        "name": "U.S. Masters Swimming · 2025 Rule Book 101.7.2、101.7.3A",
+        "url": "https://www.usms.org/-/media/usms/pdfs/volunteer%20central/rule%20book/compiledrulebook.pdf#page=23",
+        "comparison": "该版规则规定四棒依次仰、蛙、蝶、自，每人最多游一棒。该条直接约束演练卡顺序与身份唯一性。",
+        "access": "已读 2025 版官方规则第 101.7 节。"
+      }
+    ],
+    "demand": {
+      "source": "Woodson Y Northern Swimmers · Who is in the RELAY?",
+      "url": "https://www.gomotionapp.com/team/wswaygd/page/team/who-is-in-the-relay",
+      "evidence": "泳队向队员说明，一项泳姿最快者可能需要去游别的泳姿；若已排棒的人临时离场或生病，教练须在无法取用软件或当前最佳成绩表时替换队员。把四种应急名单印到池边就是这个环节的交付物。"
+    },
+    "difficulties": [
+      "将候补名额作为四种情形共用的预先决定；若对每次缺席任意启用另一个未登记的人会虚增覆盖。",
+      "缺席可迫使在场首发改泳姿，须重新求四棒配置；成绩并列、无成绩、不可覆盖和零可覆盖情形须得到可复算的结果。"
+    ],
+    "risk": "单项报名成绩的和只是可比较的参考量；接棒反应、当天状态和教练的判断可能改变实际表现。只覆盖一人缺席；候补资格、人数上限和变更截止时间由本场规程与教练确认。",
+    "validation": "原创手算样，未列泳姿为空：A 仰27蛙30、B 仰28蛙40、C 蝶26、D 自25、E 仰29蛙33蝶27自26。首发 B/A/C/D 为 109 秒，惟一候补 E 覆盖四位缺席；A 缺席时 B/E/C/D 为 112 秒，B 缺席时 E/A/C/D 为 110 秒。另设容量一、候补 X 只会前两棒、Y 只会后两棒且首发各只会一棒，任何单候补都只能覆盖两种情形。用独立全排列检查所有小样主队和候补评分；任一超员、重复游两棒、把未登记者写上缺席卡或覆盖数不符即失败。另测全空一棒、相同成绩、重名不同编号及异池制记录。",
+    "conditions": "一支队、一个由教练核过资格的参赛组、同距离同池制的单项参考成绩；不推定达标资格或可更改名单的时限。可用原创匿名示例离线完成演练。",
+    "requirements": [
+      "推荐和比较零、一、两名候补，按教练给定上限选择；输出同分数并明确本次采用哪组首发。",
+      "各卡保留队员唯一编号、泳姿、参考成绩和成绩来源，缺测不补零。"
+    ],
+    "selection": "selected"
+  },
+  {
+    "slot": "P13",
+    "category": "B",
+    "slug": "arc-rivals",
+    "title": "过线与套线",
+    "purpose": "两人共用一根八孔绣条。过线手想让线头交错，套线手想让一针包住另一针。打完一局后，双方能沿孔号复盘为什么有时必须主动送出一分。",
+    "action": "过线手先行，双方交替选两个未用孔缝一针。落针前可查看会形成的交错、包套和无关针；落针后两孔封住。八孔四针后比较两方得分，可换角色再赛一局，或从给定的两针棋谱接手。",
+    "mechanism": "每针是一对整数端点。两针对端点升序写为 a<b、c<d，设 a<c。a<c<b<d 给过线手一分，a<c<d<b 给套线手一分，b<c 零分。所有针属于公共棋面，分数由相对位置分配，任一方的一针都可能给两人同时得分。四针构成完美匹配，每一对针只结算一次。双方高分者胜，同分和棋。电脑可在八孔局枚举到终局并回放对手最佳应答。",
+    "io": "八个标号孔、开局或可从空板逐针重放的教学局面、玩家所选孔号 → 可双人同机或单人对电脑打完的一局、每一分对应的两针、最终胜负和可换一针重试的棋谱。",
+    "differences": [
+      "20261202-cee797083aff-P16《芽在圈里》靠同面不交叉连线、增加新点和耗尽对手机会取胜。本作固定八孔，一孔一生只用一次，已有线可以穿过，线对的相对次序直接给两席记分。",
+      "20261202-c7a91-P10《端口回环》在局部板块里配置配对，以全局连通与闭环判解。本作让两个目标相反的席位共同完成一个匹配，四个端点的次序就能决定一分的归属。",
+      "20261202-c42c47b00d5e-P10《一线两面·燕归》用连续穿针与翻面完成图样。本作的每针对端可任选，玩家围绕对方下一针制造的得分关系行动。"
+    ],
+    "refs": [
+      {
+        "title": "S. Poznanović、C. Yan，《Crossings and Nestings of Two Edges in Set Partitions》，SIAM Journal on Discrete Mathematics，第二页",
+        "url": "https://people.tamu.edu/~huafei-yan/Files/two-edges.pdf#page=2",
+        "observation": "作者把匹配画在一条有序水平线上，用四个端点严格不等式区别 crossing 和 nesting，并把各类两弧对数作为统计量。此处据此给每一分列出两个针号。",
+        "access": "已阅读作者站点论文定义。"
+      },
+      {
+        "title": "University of Cambridge NRICH，Sprouts",
+        "url": "https://nrich.maths.org/games/sprouts",
+        "observation": "示意局从三个点开始，每连线须添加新点，禁止跨越旧线，无法行动者输。教师指引让双方交换先手；本作采用换席重赛与短局教学的做法。",
+        "access": "已阅读玩法和教师指引。"
+      },
+      {
+        "title": "Dots & Boxes，完整十二手例局与判分规则",
+        "url": "https://playdotsandboxes.org/rules",
+        "observation": "九点样局展示一条线同时完成两格并说明谁能继续走；可从第六手回到局中。这里用可重放的八孔棋谱逐对列出同一针触发的多项得分，按规则固定交手。",
+        "access": "已阅读规则和完整例局，未运行外部游戏。"
+      }
+    ],
+    "risk": "八孔空板的最优结果是和棋，玩家可能误以为每一针都等价。以各席位交换后的两盘净胜分与可直接接手的战术局支持重玩；只对八孔声明完全搜索。拥挤的弧形示意须配孔号、线对名单和得分文字。",
+    "validation": "用独立纸面端点分类复核四孔的三种终局，并用全量配对枚举验证八孔恰有 105 个不同终局，所有六个针对均被归入交错、包套或分离。空局用完整极大极小值复核为 0（过线分减套线分）。教学局甲先缝 1–2、乙缝 3–4 后，甲接 5–6 可和、5–7 赢一分、5–8 输一分，余下一针强制。教学局乙在甲开 1–3 后走 2–8 当下送甲一分，但可保和；走 4–5 当下双方零分，却至少输一分。上述任一结果不符即判失败。核对重复用孔、同孔、自终局续走均拒绝且比分不变。",
+    "difficulties": [
+      "同一针可能同时给两席得分。将每个新针对的四个孔分类，记下两针编号和受益席；用终局从头计数、左右翻转棋谱、交换输入端点三种方式交叉核对。",
+      "残局提示须辨认牺牲当前分换取保和的机会。分别保留即时增分与双方最优终局分，核对 1–3 后乙方 2–8 与 4–5 的价值差和完整应答棋谱。"
+    ],
+    "conditions": "一张纸与一支笔即可双人；本地机提供完整八孔搜索和战术复盘。登记前已用八孔极大极小核对上述两个局面和空局值。原创性判断覆盖本地 1844 份登记文件与目录中 1183 个项目。",
+    "design": "数字孔位旁显示字母针号。交错、包套、分离各有独立文字标记；每一局从一个孔对开始，四针后立即显示六个针对的核账表。",
+    "reserve": false,
+    "group": "creative",
+    "directory": "arc-rivals--2ead--p13"
+  },
+  {
+    "slot": "P16",
+    "category": "G",
+    "group": "systems",
+    "selection": "selected",
+    "slug": "interval-order-studio",
+    "directory": "interval-order-studio--2ead--p16",
+    "title": "区间序证书编译台",
+    "purpose": "给并发模型和偏序课程的作者检验声明的完整先后关系能否由一条时间轴上的闭区间恰好实现，并为第三方交付可核查的成功或失败证书。",
+    "action": "输入具名事件与先后边；编译生成整数端点，逐对查询先后或重叠，编辑一个约束并比较结果；失败时定位四个事件，另行读取导出的证书核对。",
+    "mechanism": "先检查有向环并计算严格传递闭包。对每个事件取严格前驱集；若两集互不包含，从各自差集抽出一项，同两事件组成诱导 2+2。若前驱集嵌套，按包含次序给不同前驱集编号，并把不同后继集按逆包含编号，两号组成规范闭区间。独立检查器用右端严格小于左端重建全部有序对，与原关系逐项对照。",
+    "io": "输入事件、先后边及可选外来证书 JSON。输出规范区间表和可浏览的重叠关系，或两条独立二元链的四事件证书，或带原始边的有向环。",
+    "differences": [
+      "20261202-d5305138-P12 并发历史证词为对象操作搜索线性化次序，本题为整个不可比关系构造恰好重叠的区间，并保留并发。",
+      "20261201-60acf055-P08 strata-witness 从地层断言找矛盾及冗余。本题即使输入是完全无环偏序也可失败，须给出诱导 2+2 证书。",
+      "本批 P12 消元序工具对无向图给出树分解；本题对有方向的严格偏序给出一维端点对或四点障碍。"
+    ],
+    "refs": [
+      {
+        "name": "Keller & Trotter · Finding a Representation of an Interval Order",
+        "url": "https://www.appliedcombinatorics.org/book/s_posets_intervalorder_findrep.html",
+        "comparison": "教材第 6.7 节从不相容前驱集抽取四点见证，定理 6.30 以严格端点次序重建原关系。以其最少整数坐标数检验规范化。",
+        "access": "已读作者公开教材第 6.7 节。"
+      },
+      {
+        "name": "University of Illinois · A proof of Theorem 12.1.19",
+        "url": "https://kostochk.web.illinois.edu/math583/Th12-1-19.pdf",
+        "comparison": "定理 1 把 2+2 禁型、主前驱/后继集构成包含链并列；归纳证明允许相同前驱的左端重合，指导加入重端点用例。",
+        "access": "已读公开证明第 1 页。"
+      },
+      {
+        "name": "Piotr Micek · PhD thesis, Semi-orders—an overview",
+        "url": "https://piotrmicek.staff.tcs.uj.edu.pl/pubs/PhD-Thesis/Piotr-Micek-PhD.pdf#page=23",
+        "comparison": "图 2.1 与定理 2.1–2.2 对照 2+2 和 3+1，后者区分单位长度半序。将三链加孤点作为应当成功的回归样。",
+        "access": "已读作者论文第 23–24 页。"
+      }
+    ],
+    "risk": "事件与边声明在求传递闭包后是完整偏序；资料残缺会把未知关系误解为不可比。整数区间是序结构证书，端点无物理时间单位。",
+    "validation": "独立枚举 5 点固定拓扑顺序的 1,024 个候选边集，取闭包后用逐四点诱导检验判定。成功例以端点重建全部比较，失败例只凭四个名字复核恰有两条孤立链。两条互不相交的两链必须失败；三链加孤点必须通过；三环返回真实原始边。篡改一条端点关系，独立验证器必须拒绝。",
+    "difficulties": [
+      "先后边可含重复、冗余及环；先算闭包才能辨认诱导障碍。有向环与合法偏序中的 2+2 需要不同反例。",
+      "两闭区间的右端与左端相等时仍重叠；重端点、完全相同区间及双向不可比都必须在独立验证器保留。"
+    ],
+    "conditions": "采用完整闭世界关系，支持有限有向图；样例、证书交换与验证均可离线执行。"
+  },
+  {
+    "slug": "bead-cut-proof",
+    "title": "把每一种颜色平分",
+    "category": "G",
+    "purpose": "在给定的线性双色或多色珠序中求公平平分所需的最少切口，并交付逐色核账。",
+    "action": "编辑珠序和切口预算，观察最佳切口、两栏分配和不可达预算。",
+    "mechanism": "对原顺序按珠位置转移，记录上一收件人和该方各颜色已取量；收件人变化才加切口，利用首珠归甲消去甲乙对称。",
+    "io": "珠串、预算 → 最优切口坐标、各段归属、按色总数及最优值。",
+    "differences": [
+      "necklace-lex（20261201-b7f31-P13）比较循环词的旋转代表；本题保留两个端点并对不同颜色逐项平分。"
+    ],
+    "difficulties": [
+      "保持连续分段，避免同色总数相同却切口数不同的状态被误并。",
+      "首珠交换对称、奇数总量与超大状态的资源边界需要分别处理。"
+    ],
+    "risk": "多颜色动态规划状态会爆炸，需要明确支持规模并区分超限和无解。",
+    "validation": "AABBCC 每色各两颗且各成块，因此最少三刀；ABAB 只需一刀。长度不超过 12 的结果逐一与所有二进制收件人串对照。",
+    "refs": [
+      {
+        "name": "Alon, Splitting Necklaces",
+        "url": "https://web.math.princeton.edu/~nalon/PDFS/Publications2/Splitting%20necklaces.pdf",
+        "comparison": "每色整块的构造达到切口上界。"
+      },
+      {
+        "name": "Meunier, Discrete Splittings of the Necklace",
+        "url": "https://pubsonline.informs.org/doi/10.1287/moor.1080.0311",
+        "comparison": "摘要区分两人三色特例和两人一般情形的构造性证明。"
+      },
+      {
+        "name": "Necklace Bisection with One Cut Less than Needed",
+        "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1n16",
+        "comparison": "讨论色数减一刀时公平切分可能失败，适合作为预算边界。"
+      }
+    ],
+    "selection": "reserve"
+  },
+  {
+    "slug": "sett-pivots",
+    "title": "格纹的两道镜轴",
+    "category": "D",
+    "purpose": "供织样创作者编辑原创苏格兰格纹配色和纱支序列，察看每根经纬线交错与重复拼接后图样，导出自己的样卡。",
+    "action": "切换镜像半组与直重复整组，移动或改色一条色带，预览连续三个格纹单元、局部纱线和导出样卡。",
+    "mechanism": "显式声明端轴半数或全数，在两个镜轴间展开规定线数，分别循环经纬序列，用逐行相移的 2/2 斜纹决定交点露出的颜色。",
+    "io": "颜色表、色带线数、端轴记数方式、纱密 → 可重开织样、每周期根数及 SVG 样卡。",
+    "differences": [
+      "20261201-7f42d6a9-P08 Loom Lift 解析已有 WIF 织谱作提综清单；此工具编辑和还原格纹色序与镜轴，编制原创色样。"
+    ],
+    "difficulties": [
+      "把记录的半轴线数和全轴线数统一，避免拼接时轴色加倍。",
+      "纱序长度与四线斜纹相位不同步时求最小视觉重复周期。"
+    ],
+    "risk": "预览只模拟组织与配色，实际手感和染色会随材料变化。",
+    "validation": "用明确写出八根经线、八根纬线的原创测试图逐交点对色；相同色序从不同位置展开时，拼接渲染的交点应满足预定平移关系。",
+    "refs": [
+      {
+        "name": "Scottish Register · Threadcount",
+        "url": "https://www.tartanregister.gov.uk/threadcount",
+        "comparison": "镜像半组的两端以斜线标轴，非镜像全组用省略号标记。"
+      },
+      {
+        "name": "Scottish Register · FAQ",
+        "url": "https://www.tartanregister.gov.uk/faq",
+        "comparison": "传统 2/2 交错斜纹在半色区形成可辨的斜线。"
+      },
+      {
+        "name": "Scottish Register · Registration guidance",
+        "url": "https://www.tartanregister.gov.uk/registerGuidance",
+        "comparison": "图样和对应 threadcount 是登记的两项独立资料，作为导出完整性参照。"
+      }
+    ],
+    "selection": "reserve"
+  },
+  {
+    "slug": "station-circle-cards",
+    "title": "把一站天气画全",
+    "category": "C",
+    "purpose": "让气象课教师从实际或自编地面观测制作可打印台站填图题和逐字段答案，课堂上可在离线环境手工判读。",
+    "action": "导入逐站观测，选择显示字段并导出留空练习纸、对应答案及逐字段解释。",
+    "mechanism": "台站圆按八分量画云量，来向编码风杆，五十、十、五节分别绘成三角旗、长羽、短羽，海平面气压按十分位保留后三位，并保留编码前实值。",
+    "io": "地面观测 CSV，带单位或缺测标志 → 可印题卡、矢量符号和可核对答案 CSV。",
+    "differences": [
+      "20261202-cee797083aff-P07 用探空记录积分气压层水汽；本题对地面观测作空间编码，生成独立可校的填图训练题。"
+    ],
+    "demand": {
+      "source": "NOAA JetStream 台站填图教材",
+      "url": "https://prod-01-alb-www-noaa.woc.noaa.gov/jetstream/wxmaps-max",
+      "evidence": "NOAA 以逐字段解释和配图教授紧凑地面站图的读法；可替换样本的练习纸是所推断的备课环节。"
+    },
+    "difficulties": [
+      "风杆指向风的来向，静风与缺测分别表达。",
+      "气压缩写丢失高位，需要给出允许的值域和完整原值，避开误教。"
+    ],
+    "risk": "站图表示法和观测单位依地区变化，限定为美国陆地教学样式。",
+    "validation": "输入 1013.2 hPa、北风 55 节、阴天，应得 132、向北风杆上的一旗一短羽、实心圆；空风速和静风输出须可辨。",
+    "refs": [
+      {
+        "name": "NOAA WPC · Station Model Information",
+        "url": "https://www.wpc.ncep.noaa.gov/html/stationplot.shtml",
+        "comparison": "风、云量、气压、气压趋势在同图占据固定位置。"
+      },
+      {
+        "name": "NOAA JetStream · Surface Weather Plots",
+        "url": "https://prod-01-alb-www-noaa.woc.noaa.gov/jetstream/wxmaps-max",
+        "comparison": "逐项示范气压舍去前导 9/10、长羽十节与短羽五节。"
+      },
+      {
+        "name": "US Naval Academy · NOAA Weather Workbook",
+        "url": "https://www.usna.edu/Sailing/_files/documents/1345_NOAA_Weather.pdf#page=40",
+        "comparison": "训练页逐项解读单站气温、风和三小时气压倾向。"
+      }
+    ],
+    "selection": "reserve"
   }
 ]
