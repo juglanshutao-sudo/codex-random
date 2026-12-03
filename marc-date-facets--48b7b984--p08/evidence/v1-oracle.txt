@@ -1,0 +1,11 @@
+pymarc 5.4.1
+{"sha256": "811b6a588a67f07ae0039fdfc6eaab22de1e00e281036cad15f7e73758973608", "role": "any", "start": 1957, "end": 1957, "possible": "include", "unknown": "exclude", "records": 2, "selected": 1, "anomalies": 0, "verdicts": {"hit": 1, "possible": 0, "unknown": 0, "miss": 1, "not-applicable": 0}}
+1957 5637241 single hit [1957?]
+1957 12149120 multipart-or-execution miss 1994-
+{"sha256": "811b6a588a67f07ae0039fdfc6eaab22de1e00e281036cad15f7e73758973608", "role": "any", "start": 1994, "end": 1994, "possible": "include", "unknown": "exclude", "records": 2, "selected": 1, "anomalies": 0, "verdicts": {"hit": 1, "possible": 0, "unknown": 0, "miss": 1, "not-applicable": 0}}
+1994 5637241 single miss [1957?]
+1994 12149120 multipart-or-execution hit 1994-
+{"sha256": "811b6a588a67f07ae0039fdfc6eaab22de1e00e281036cad15f7e73758973608", "role": "any", "start": 2020, "end": 2020, "possible": "include", "unknown": "exclude", "records": 2, "selected": 1, "anomalies": 0, "verdicts": {"hit": 0, "possible": 1, "unknown": 0, "miss": 1, "not-applicable": 0}}
+2020 5637241 single miss [1957?]
+2020 12149120 multipart-or-execution possible 1994-
+PASS — 2 upstream records x 3 windows, exact identifiers, fixed positions, and report semantics.

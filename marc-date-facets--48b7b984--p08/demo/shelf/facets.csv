@@ -1,0 +1,25 @@
+record,id,type,date1,date2,role,kind,positions,start_min,start_max,end_min,end_max,end_state,verdict,raw008
+1,loc-r,r,1983,1857,reissue,point,07-10,1983,1983,,,single,miss,261203r19831857                         
+1,loc-r,r,1983,1857,original,point,11-14,1857,1857,,,single,miss,261203r19831857                         
+2,loc-r-unknown,r,1966,uuuu,reissue,point,07-10,1966,1966,,,single,miss,261203r1966uuuu                         
+2,loc-r-unknown,r,1966,uuuu,original,point,11-14,,,,,unknown-year,unknown,261203r1966uuuu                         
+3,loc-t,t,1982,1949,publication,point,07-10,1982,1982,,,single,miss,261203t19821949                         
+3,loc-t,t,1982,1949,copyright,point,11-14,1949,1949,,,single,miss,261203t19821949                         
+4,loc-p,p,1982,1967,distribution,point,07-10,1982,1982,,,single,miss,261203p19821967                         
+4,loc-p,p,1982,1967,production,point,11-14,1967,1967,,,single,miss,261203p19821967                         
+5,loc-q,q,1963,1966,uncertain-single,possible-single-year,07-10+11-14,1963,1963,1966,1966,bounded,possible,261203q19631966                         
+6,loc-i,i,1765,1770,collection-inclusive,coverage-span,07-10+11-14,1765,1765,1770,1770,bounded,miss,261203i17651770                         
+7,loc-i-one,i,1988,1988,collection-inclusive,coverage-span,07-10+11-14,1988,1988,1988,1988,bounded,miss,261203i19881988                         
+8,loc-k,k,1796,1896,collection-bulk,coverage-span,07-10+11-14,1796,1796,1896,1896,bounded,miss,261203k17961896                         
+9,loc-c,c,195u,9999,serial,coverage-span,07-10+11-14,1950,1959,,,open,possible,261203c195u9999                         
+10,loc-d,d,19uu,1929,serial,coverage-span,07-10+11-14,1900,1929,1929,1929,bounded,miss,261203d19uu1929                         
+11,loc-u,u,1948,uuuu,serial,coverage-span,07-10+11-14,1948,1948,,,unknown-end,possible,261203u1948uuuu                         
+12,loc-e,e,1977,05  ,detailed,point,07-10,1977,1977,,,single,miss,261203e197705                           
+13,loc-n,n,uuuu,uuuu,unassigned,dates-unknown,06+07-10+11-14,,,,,,unknown,261203nuuuuuuuu                         
+14,loc-bce,b,    ,    ,unassigned,includes-BCE,06+07-10+11-14,,,,,,unknown,261203b                                 
+15,loc-m,m,1972,1975,multipart-or-execution,coverage-span,07-10+11-14,1972,1972,1975,1975,bounded,miss,261203m19721975                         
+16,synthetic-uncoded,|,||||,||||,unassigned,type-uncoded,06+07-10+11-14,,,,,,unknown,261203|||||||||                         
+17,synthetic-wildcard,s,19u5,    ,single,point,07-10,1905,1995,,,single,miss,261203s19u5                             
+22,,s,1964,    ,single,point,07-10,1964,1964,,,single,hit,261203s1964                             
+23,synthetic-late-original,r,1955,1965,reissue,point,07-10,1955,1955,,,single,miss,261203r19551965                         
+23,synthetic-late-original,r,1955,1965,original,point,11-14,1965,1965,,,single,miss,261203r19551965                         
