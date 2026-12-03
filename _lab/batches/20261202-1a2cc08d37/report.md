@@ -1,26 +1,40 @@
-# 20261202-1a2cc08d37 · 项目与体验入口
+# 自主研发实验室 · 20261202-1a2cc08d37
 
-本批依据仓库说明书 4.1 创建。共同登记事务在提交 [7c4a94f](https://github.com/juglanshutao-sudo/codex-random/commit/7c4a94f07264b10404333b11b5fcc7541e88faff) 接纳了全部 16 个槽位，序号 1849–1864。每个项目由独立负责人承担。下表只把证据已保存到本分支的阶段列为进展。
+16 项均达到 V3 并通过独立终验，涉及六类作品。其中 4 项为探索研发，4 项为有公开需求证据的实用软件。项目负责人 16 名，独立终审责任 24 项，主智能体及最多 6 名子智能体同时工作。
 
-| 槽位 | 作品 | 类别 | 核心操作和产出 | 已保存进展 |
+**先体验**《合队之线》的两手残局，或在《灯下少一色》中拖灯、开门并导出一张剧照。关心数据来历，可从《测站无冻期年历》的方案比较点进一年的原始低温。关心计算结果能否相信，可从《浅拱的折返平衡线》的近峰假根和独立势垒积分入手。
+
+[按类别浏览](index.html) · [全仓作品索引](../../catalog/README.md) · [逐项验收版本及评审人](progress.json)
+
+| 槽位 | 源码与运行 | 类别 | 实际操作与验证所得 | 体验、审查与代码 |
 | --- | --- | --- | --- | --- |
-| P01 | [岸槛上的静水](../../../sill-balance--1a2cc0--p01/) | F | 更改底形、水深和扰动幅值，重放两种通量更新的岸线和误差。 | V1 冻结，独立评审排队或进行中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/0dfe6b064ac820a9b663f29d87d6932c64516078) |
-| P02 | [浅拱的折返平衡线](../../../arch-turn--1a2cc0--p02/) | F | 调矢高跨比和步长，逐点追踪双杆桁架平衡曲线。 | V2 修正完成，V3 深化中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/9ee8c93db223bacc4db7f37b3be028e05e7ce386) |
-| P03 | [前缀之外的载波](../../../prefix-window--1a2cc0--p03/) | F | 改前缀长度、FFT 窗起点与载波频偏，在连续符号流中测等化后 EVM。 | V1 定版，等待独立评审或复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/fecd5f6993a1b2442c6260d97f94a36439d3f8c3) |
-| P04 | [曲线移动后的久期](../../../curve-hedge--1a2cc0--p04/) | F | 输入零息现金流期限和合成即期曲线，扫描平移、扭转与凸起，比较资金匹配、久期匹配、关键期限对冲。 | 预注册冲击实验已冻结，三方评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d6cecf25e6a31d5eba7b2faef9c492446520bea8) |
-| P05 | [河流基流分割台](../../../baseflow-turns--1a2cc0--p05/) | C | 导入 USGS 测站日均流量，选定连续分析时段与分块参数，导出基流、快流、转折证据和水文过程图。 | V2 修正完成，待深化与复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/6496da0eb50766ac5a44deaaeb228b51ea34e031) |
-| P06 | [乐队变调双谱夹](../../../capo-bandbook--1a2cc0--p06/) | C | 打开 ChordPro 歌谱，指定升降半音和演奏变调夹，导出对应两份可打印/可再编辑的谱。 | 双谱生成、回读及打印 V1 已冻结 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d4aa6f48443423dac653ba41f365218255f39fb8) |
-| P07 | [电台通联方格成绩单](../../../grid-confirmed--1a2cc0--p07/) | C | 导入 ADIF，选择本台地点及波段，检查每个方格的代表 QSO、确认来源和待补记录，导出方格表。 | V1 冻结，等待独立评审 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/609f174d48659249390cdac7019c8bd3622b656c) |
-| P08 | [测站无冻期年历](../../../freeze-window--1a2cc0--p08/) | C | 导入实测站 GHCN 日最低温，指定冻结阈值和试种起止月日，导出年历并计算历史上整个试种窗口无冻结的年份比例。 | V1 冻结，等待独立评审 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/f8c4e6095a1e4c4d0c02f4a2b4fb6b67d35d5d20) |
-| P09 | [合队之线 · Gather Lines](../../../gather-lines--1a2cc0--p09/) | B | 选择行外围棋子，读出整条直线的棋子总数，按该距离跃过己子或吃掉敌子，以八邻连通全军取胜。可从定式、原创残局或常规开局挑战电脑与同机朋友。 | V1 定版，等待独立评审或复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/fecd5f6993a1b2442c6260d97f94a36439d3f8c3) |
-| P10 | [灯下少一色 · Borrowed Shadows](../../../borrowed-shadows--1a2cc0--p10/) | A | 选剧章，平移三盏分色灯，拖动前后两层原创剪影，留下一张与场景绑定的彩影剧照 | V1 冻结，独立体验评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/4e7e46082961deb9dc0dfbe215348a9bbb7ef97e) |
-| P11 | [针尖断句 · Needle Phrases](../../../needle-phrases--1a2cc0--p11/) | D | 为原创采样安排前推、回拉、停盘并写推子开合，试听、导出 WAV 和逐拍读头图 | V1 冻结，独立体验评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/b6f30b04d8ccd54e0048f805bf4b4bd92592347c) |
-| P12 | [四次开窗的信 · Quarterturn Letter](../../../quarterturn-letter--1a2cc0--p12/) | D | 为网格每个四元轨道选开孔，轮转纸窗试读，分别写入四封短消息并打印对位复核 | V1 冻结，独立评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/b91ba1c175413aac52b63a82e40156a782f90da3) |
-| P13 | [方程分块 · Equation Blocks](../../../equation-blocks--1a2cc0--p13/) | G | 输入行列名和非零位置，按置换查看三个区域、良定区中的强连通方块和块间依赖。 | V2 修正完成，待深化与复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/67a228aedbb6b1f1db1fcb3006eda3de900353a1) |
-| P14 | [宏的出生地 · Scope Spindle](../../../scope-spindle--1a2cc0--p14/) | G | 提交带一阶词法宏、let 和引用的 S 表达式，求值并逐个查看展开标识符的绑定来历。 | V1 冻结，独立评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/ba3a33e4a8379cc7df9212439576d338c03164b0) |
-| P15 | [采样还原式 · Probe Polynomial](../../../probe-polynomial--1a2cc0--p15/) | G | 指定素域、采样元、指数范围与非零项上限，导入几何级数采样和值，重建并检验保留采样。 | V1 冻结，独立评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/ca3b9a0c37dc8fe258fa0d87ce9b53fee6fa3e76) |
-| P16 | [双时钟渡口 · Gray Ferry](../../../gray-ferry--1a2cc0--p16/) | G | 给定深度、两个时钟边沿以及写入/读取请求，逐边沿观察接收状态、同步器级值、指针和弹出数据。 | V1 冻结，独立评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/b91ba1c175413aac52b63a82e40156a782f90da3) |
+| P01 | [岸槛上的静水](../../../sill-balance--1a2cc0--p01/README.md) | 工程与科研 | 在阶槛上分辨伪流与真实弱波。独立新增台阶与迟滞积分一致，另有干湿岸线、参照网格和 HLL 误差对照。 | [体验](../../../sill-balance--1a2cc0--p01/evidence/comparison.png) · [终验](../../../sill-balance--1a2cc0--p01/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/e632b078c27d29e362aa472b6973a2c3efa58421) |
+| P02 | [浅拱的折返平衡线](../../../arch-turn--1a2cc0--p02/README.md) | 工程与科研 | 区分近峰平衡分支，并从静力势能计算势垒。55 位独立积分重现约 2.419×10⁻²⁵ 的势垒。 | [体验](../../../arch-turn--1a2cc0--p02/evidence/matrix/rise-0.075/equilibrium.png) · [终验](../../../arch-turn--1a2cc0--p02/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/e632b078c27d29e362aa472b6973a2c3efa58421) |
+| P03 | [前缀之外的载波 · Prefix Window](../../../prefix-window--1a2cc0--p03/README.md) | 工程与科研 | 在同一段含噪信号上比较两种均衡器。12,288 对观测和 6,144 条零陷评分独立复算，极小增益时仍能读到有限的 MSE。 | [体验](../../../prefix-window--1a2cc0--p03/evidence/v3/noise-frontier.png) · [终验](../../../prefix-window--1a2cc0--p03/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/b575a44c824bd4681042cb6826f1f29235bd9138) |
+| P04 | [曲线移动后的久期](../../../curve-hedge--1a2cc0--p04/README.md) | 工程与科研 | 期限节点以外的冲击可逆转策略排序。冲击区间移动后，关键期限策略误差较大的配对由 48/64 变为 16/64。 | [体验](../../../curve-hedge--1a2cc0--p04/evidence/curve-shifts.png) · [终验](../../../curve-hedge--1a2cc0--p04/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/83cbc8ed3926575655a7626625d36f7067860526) |
+| P05 | [河流基流分割台](../../../baseflow-turns--1a2cc0--p05/README.md) | 实用软件 | 按五种相位分割 USGS 日流量。独立复算得到 344 个共同支撑日，孤立支点和洪峰日期可以从图表追查。 | [体验](../../../baseflow-turns--1a2cc0--p05/examples/water-year-2002/hydrograph.svg) · [终验](../../../baseflow-turns--1a2cc0--p05/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/54b75b64dc06dbc1002cec161705e2f35b5ed058) |
+| P06 | [乐队变调双谱夹](../../../capo-bandbook--1a2cc0--p06/README.md) | 实用软件 | 从一份 ChordPro 原稿生成实音谱和吉他按法谱。打印验证为 1/1/2 页，独立修改低音、和弦性质或歌词锚点均被发现。 | [体验](../../../capo-bandbook--1a2cc0--p06/demo/rehearsal/rehearsal.html) · [终验](../../../capo-bandbook--1a2cc0--p06/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/e6fff909953b39cd17b9a28eb06aea15f983c107) |
+| P07 | [电台通联方格成绩单](../../../grid-confirmed--1a2cc0--p07/README.md) | 实用软件 | 把纸卡、日志和 LoTW 确认交叉核对。官方 ADIF 样本解析出 6,191 条记录，跨文件时间差一秒和重复记录均不会误计分。 | [体验](../../../grid-confirmed--1a2cc0--p07/evidence/reconciled/grids.csv) · [终验](../../../grid-confirmed--1a2cc0--p07/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/54b75b64dc06dbc1002cec161705e2f35b5ed058) |
+| P08 | [测站无冻期年历](../../../freeze-window--1a2cc0--p08/README.md) | 实用软件 | 从 NOAA Madison 的 25 年逐日低温对比三个试种方案，分别有 20、6、16 个无冻年份，结果可追到具体站日。 | [体验](../../../freeze-window--1a2cc0--p08/examples/madison-comparison/comparison.html) · [终验](../../../freeze-window--1a2cc0--p08/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/e2e31c24d07878b2a8c05ffd07a535ac672fac2f) |
+| P09 | [合队之线 · Gather Lines](../../../gather-lines--1a2cc0--p09/README.md) | 游戏 | 从任意历史局面试走两手，再回到原谱。一个残局的 28 个候选、855 个应手中，3 个候选躲过下一手立即败局。 | [体验](../../../gather-lines--1a2cc0--p09/index.html) · [终验](../../../gather-lines--1a2cc0--p09/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/2eca051cfe0d049e0127704c9c1c30123d89ae3e) |
+| P10 | [灯下少一色 · Borrowed Shadows](../../../borrowed-shadows--1a2cc0--p10/README.md) | 视觉交互 | 用三色灯照纸偶、推开亭门、保存剧照。无字盲读辨认出推门，旧照回放的 378,400 个像素全部相符。 | [体验](../../../borrowed-shadows--1a2cc0--p10/index.html) · [终验](../../../borrowed-shadows--1a2cc0--p10/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/48a2d0ec0c65ec09af4caf8c5d4290753597b3e4) |
+| P11 | [针尖断句 · Needle Phrases](../../../needle-phrases--1a2cc0--p11/README.md) | 创作工具 | 移动十六分音符转向点，试听并导出搓盘短句。示范的首个转向推迟 5,000 帧，其后 60,000 帧保持一致。 | [体验](../../../needle-phrases--1a2cc0--p11/index.html) · [终验](../../../needle-phrases--1a2cc0--p11/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/b575a44c824bd4681042cb6826f1f29235bd9138) |
+| P12 | [四次开窗的信 · Quarterturn Letter](../../../quarterturn-letter--1a2cc0--p12/README.md) | 创作工具 | 把四段文字排入可旋转的纸窗，打印校样逐孔比对。四个方向的 36 个孔位、读序、纸上坐标和字形均已独立核准。 | [体验](../../../quarterturn-letter--1a2cc0--p12/index.html) · [终验](../../../quarterturn-letter--1a2cc0--p12/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/93274fe3413b5b4dd4f26c0bd3232d2f8088f955) |
+| P13 | [方程分块 · Equation Blocks](../../../equation-blocks--1a2cc0--p13/README.md) | 基础系统 | 从稀疏矩阵定位局部结构缺额。NIST 案例的 400 个位置与 SciPy 一致，48 对匹配均落在实际非零位置。 | [体验](../../../equation-blocks--1a2cc0--p13/evidence/demo.txt) · [终验](../../../equation-blocks--1a2cc0--p13/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/6d09ac8927017da34c2770563e74b3ad1834c74d) |
+| P14 | [宏的出生地 · Scope Spindle](../../../scope-spindle--1a2cc0--p14/README.md) | 基础系统 | 按源代码行列追查宏展开，能区分相同绑定经不同宏定义抵达的两条路径。嵌套运算溢出也保留调用位置。 | [体验](../../../scope-spindle--1a2cc0--p14/evidence/v3-routes.txt) · [终验](../../../scope-spindle--1a2cc0--p14/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/6d09ac8927017da34c2770563e74b3ad1834c74d) |
+| P15 | [采样还原式 · Probe Polynomial](../../../probe-polynomial--1a2cc0--p15/README.md) | 基础系统 | 用有限域观测恢复稀疏多项式，再由接收方独立核验证书。254 个独立证书通过，七类篡改能被定位。 | [体验](../../../probe-polynomial--1a2cc0--p15/evidence/v1/reading.txt) · [终验](../../../probe-polynomial--1a2cc0--p15/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d9ea19bd6500c09612178fce8c1c2724fc794361) |
+| P16 | [双时钟渡口 · Gray Ferry](../../../gray-ferry--1a2cc0--p16/README.md) | 基础系统 | 逐时钟沿检验异步 FIFO 数据顺序。深度 2、4 的状态闭合；独立搜索确认错址变体的最短反例为 13 个时刻。 | [体验](../../../gray-ferry--1a2cc0--p16/evidence/harbor.txt) · [终验](../../../gray-ferry--1a2cc0--p16/reviews/acceptance.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/83cbc8ed3926575655a7626625d36f7067860526) |
 
-[项目立项与备选比较](selection.json) · [完整登记回执](registration.json) · [开发和审查约定](brief.md) · [全仓作品索引](../../catalog/README.md)
+## 打开展示与复现
 
-本批研究槽位为 P01–P04，需求驱动的实用软件为 P05–P08。配额以通过适用复验并整合交付的项目计算。
+在仓库根执行 `python -m http.server 8000 --bind 127.0.0.1`，浏览器打开 `http://127.0.0.1:8000/_lab/batches/20261202-1a2cc08d37/index.html`。表中链接也可直接浏览文档、研究图、PDF、音频和项目源码。网页应用从本地服务器可直接操作。
+
+在各项目 README 查看安装依赖。综合验收以 Linux、Python 3.12、Node 24、Chromium 156、Icarus Verilog 12 执行，使用 NumPy、SciPy、Matplotlib、Playwright、Pillow 与项目注明的 PDF 工具。已安装依赖后，在本目录运行 `python -B replay.py`，亦可指定槽位如 `python -B replay.py P03 P08`。按项目复制到临时目录后逐条执行，结果见[本次完整输出](replay.txt)。
+
+## 需求、边界与归属
+
+四项实用软件的需求分别来自 [USGS 日流量分析](../../../baseflow-turns--1a2cc0--p05/evidence/references.md)、[ChordPro 变调及分谱工作](../../../capo-bandbook--1a2cc0--p06/evidence/references.md)、[ARRL/LoTW 通联确认](../../../grid-confirmed--1a2cc0--p07/research/references.md)、[NOAA 冻结风险统计](../../../freeze-window--1a2cc0--p08/evidence/references.md)。所有项目的参照作品、采用与改进点见[选题记录](selection.json)及各自 README。探索项目的结论限于其登记条件，原始负结果与终审反例均可回读。
+
+每项的验收页记载独立复验人及具体边界。纸样核到实际 PDF，搓盘核到回放和导出 PCM，FIFO 核到数字模型与 RTL；实体裁切、人耳盲听、物理器件测试均未进行。
+
+批次编号按远端登记生成。共同入口接纳序号 1849–1864，选题交易采用正常快进更新。研发、送审与交付记录均在各项目目录和本目录。[登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/7c4a94f07264b10404333b11b5fcc7541e88faff) · [16 个登记路径](registration.json) · [并发、设计与环境](brief.md)
