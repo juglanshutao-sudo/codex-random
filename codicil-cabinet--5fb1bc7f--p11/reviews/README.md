@@ -9,3 +9,4 @@
 ## 代码版本
 
 - V1，[`4967898356`](https://github.com/juglanshutao-sudo/codex-random/tree/49678983563529c483b85157e189f0593f3e4ca0/codicil-cabinet--5fb1bc7f--p11)
+- V3，[`ed65fcb497`](https://github.com/juglanshutao-sudo/codex-random/tree/ed65fcb497f2939728ea01f6a8cf53993d4796c7/codicil-cabinet--5fb1bc7f--p11)

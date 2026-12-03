@@ -12,3 +12,5 @@
 
 - V1，[`fc0786aa99`](https://github.com/juglanshutao-sudo/codex-random/tree/fc0786aa9944ebef3d2da02016482fa5a8779570/duct-quarter--5fb1bc7f--p03)
 - V3，[`19479f602d`](https://github.com/juglanshutao-sudo/codex-random/tree/19479f602d45c85667343874fd589178c9951ff3/duct-quarter--5fb1bc7f--p03)
+
+全部适用评审已在上列报告中给出最终版本的复验结果。

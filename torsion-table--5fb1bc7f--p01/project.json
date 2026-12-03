@@ -3,7 +3,7 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Torsion Table",
   "category": "F",
-  "status": "V3 待独立复验",
+  "status": "研发及独立终验通过",
   "version": "V3",
   "core_mechanism": "Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似",
   "user": "固体力学学生",
@@ -12,7 +12,7 @@
   "project_path": "torsion-table--5fb1bc7f--p01",
   "owner": "/root/p01",
   "code_commit": "8f565fb5fa9028ab486bea2c2fe9b12326919980",
-  "demo": "results/v1/summary.json",
+  "demo": "results/v3/reopened/selection.json",
   "review": "reviews/README.md",
   "run": "python cli.py solve examples/rectangle.json --out my-run"
 }
