@@ -1,0 +1,5 @@
+PASS Unicode, extensions, slash bass, annotations and lyric anchors with original capo 2
+PASS both exported files re-import to byte-identical parts
+PASS negative semitones and independent target capo
+PASS duplicate destination, invalid inputs, line diagnostics and atomic failure
+PASS published sample reproduced byte-for-byte

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Swing Low, Sweet Chariot · Capo Bandbook</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#242722;--muted:#536055;--paper:#fffef8;--green:#285547;--line:#c3c9bb}
+body{margin:0;background:#dfe5dc;color:var(--ink);font:16px/1.4 "Source Sans 3",system-ui,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#243f34;color:#fff;padding:.8rem max(1.2rem,calc((100vw - 55rem)/2));flex-wrap:wrap}
+.brand{font:600 1.1rem "Source Sans 3",system-ui,sans-serif;white-space:nowrap}
+.brand i{display:inline-block;font:1.5rem Georgia,serif;margin-right:.4rem;vertical-align:middle}
+.actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+select,button{font:inherit;padding:.45rem .75rem;border:1px solid #a1b4a3;border-radius:.25rem;min-height:44px;background:#fffef8;color:var(--ink)}
+button{cursor:pointer;background:#e2eac5;border-color:#e2eac5;font-weight:620}
+:focus-visible{outline:3px solid #ecad49;outline-offset:3px}
+main{max-width:57rem;margin:1.6rem auto 3rem;padding:0 1rem}
+article{padding:clamp(1.15rem,5.5vw,4rem) clamp(1.15rem,6.2vw,4.8rem) 1.7rem;background:var(--paper);border:1px solid #b9c1b6;margin-bottom:1.4rem;box-shadow:0 2px 6px #162c2212;overflow-wrap:anywhere}
+.part{font-size:.86rem;font-weight:750;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
+.part span{font-size:.86em;color:var(--muted)}
+h1{font:500 clamp(2.35rem,6.5vw,4rem)/1.04 "Baskervville",Georgia,serif;letter-spacing:-.04em;margin:.7rem 0}
+header p{color:var(--muted);margin:.4rem 0 1.45rem}
+dl{display:flex;flex-wrap:wrap;gap:.9rem 2.6rem;border-block:1px solid var(--line);padding:.65rem 0 .8rem;margin:0}
+dt{color:var(--muted);font-size:.78rem}
+dd{margin:0;font-weight:650;font-size:1.08rem}
+h3{font:600 1.35rem Georgia,serif;margin:1.65rem 0 .55rem;break-after:avoid}
+.line{font:1.18rem/1.35 Georgia,serif;margin:.15rem 0;break-inside:avoid}
+.cell{display:inline-grid;vertical-align:bottom;max-width:100%;grid-template-rows:auto auto}
+.cell b{font:650 .88rem/1.2 "IBM Plex Mono",monospace;color:var(--green);min-height:1.1em;padding-right:.06em}
+.cell b:empty{padding:0}
+.cell span{white-space:pre-wrap;min-height:1.35em}
+.instrumental .cell b:not(:empty){padding-right:.7em}
+.space{height:.55rem}
+.cue{color:var(--muted);border-left:2px solid #9ca98c;padding-left:.6rem;margin:1rem 0}
+.cue .line{font:.92rem/1.4 "Source Sans 3",system-ui,sans-serif}
+.cue .cell b:empty{min-height:0}
+footer{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:2.1rem;padding-top:.7rem;font-size:.8rem;color:var(--muted)}
+a{color:var(--green)}
+body[data-view=concert] #guitar,body[data-view=guitar] #concert{display:none}
+@media(max-width:520px){nav{gap:.55rem;padding:.6rem 1rem}.actions{width:100%}main{margin:.65rem auto;padding:0 .45rem}article{padding:1.3rem 1rem}dl{gap:.7rem 1.4rem}.line{font-size:1.1rem}}
+@page{size:auto;margin:14mm 16mm}
+@media print{body,article{background:white}nav,footer a{display:none}main{max-width:none;margin:0;padding:0}article{border:none;box-shadow:none;padding:0;margin:0;break-before:page}article:first-of-type{break-before:auto}h1{font-size:32pt}footer{margin-top:1.3rem}.line{orphans:2;widows:2}}
+</style><body><nav aria-label="Chart controls"><div class="brand"><i aria-hidden="true">♬</i> Capo Bandbook</div>
+<div class="actions"><label for="view">Show</label> <select id="view"><option value="both">Both parts</option><option value="concert">Concert only</option><option value="guitar">Guitar only</option></select>
+<button type="button" onclick="window.print()">Print sheets</button></div></nav>
+<main><article id="concert"><header><div class="part">Concert chart <span>／ Keys · Bass</span></div>
+<h1>Swing Low, Sweet Chariot</h1><p>Traditional spiritual · Capo Bandbook · rehearsal excerpt</p><dl><div><dt>Sounding key</dt><dd>F</dd></div><div><dt>Written key</dt><dd>F</dd></div><div><dt>Capo</dt><dd>Open</dd></div><div><dt>Time</dt><dd>4/4</dd></div></dl></header>
+<div class="music"><h3>Chorus</h3><div class="line"><span class="cell"><b></b><span>Swing</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>F</b><span>low,</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>sweet</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>B♭</b><span>chari</span></span><span class="cell"><b>F</b><span>ot,</span></span></div><div class="line"><span class="cell"><b>C7</b><span>Coming</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>for</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>to</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>carry</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>me</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>F</b><span>home.</span></span></div><div class="space"></div><h3>Instrumental turnaround</h3><div class="line instrumental"><span class="cell"><b>F/A</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>B♭6/9</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>F/C</b><span>  </span></span><span class="cell"><b>C7</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>F</b><span> </span></span><span class="cell"><b></b><span>|</span></span></div><div class="cue"><div class="line"><span class="cell"><b></b><span>Repeat</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>the</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>chorus</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>after</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>the</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>turnaround.</span></span></div></div></div><footer><span>Concert chart</span><a href="concert.cho" download>Download .cho ↓</a></footer></article><article id="guitar"><header><div class="part">Guitar chart <span>／ Capo guitar</span></div>
+<h1>Swing Low, Sweet Chariot</h1><p>Traditional spiritual · Capo Bandbook · rehearsal excerpt</p><dl><div><dt>Sounding key</dt><dd>F</dd></div><div><dt>Written key</dt><dd>D</dd></div><div><dt>Capo</dt><dd>Fret 3</dd></div><div><dt>Time</dt><dd>4/4</dd></div></dl></header>
+<div class="music"><h3>Chorus</h3><div class="line"><span class="cell"><b></b><span>Swing</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>D</b><span>low,</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>sweet</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>G</b><span>chari</span></span><span class="cell"><b>D</b><span>ot,</span></span></div><div class="line"><span class="cell"><b>A7</b><span>Coming</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>for</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>to</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>carry</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>me</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>D</b><span>home.</span></span></div><div class="space"></div><h3>Instrumental turnaround</h3><div class="line instrumental"><span class="cell"><b>D/F♯</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>G6/9</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>D/A</b><span>  </span></span><span class="cell"><b>A7</b><span> </span></span><span class="cell"><b></b><span>|</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b>D</b><span> </span></span><span class="cell"><b></b><span>|</span></span></div><div class="cue"><div class="line"><span class="cell"><b></b><span>Repeat</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>the</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>chorus</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>after</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>the</span></span><span class="cell"><b></b><span> </span></span><span class="cell"><b></b><span>turnaround.</span></span></div></div></div><footer><span>Guitar chart</span><a href="guitar.cho" download>Download .cho ↓</a></footer></article></main>
+<script>const view=document.querySelector('#view');function show(){document.body.dataset.view=view.value}view.addEventListener('change',show);show()</script></body></html>
