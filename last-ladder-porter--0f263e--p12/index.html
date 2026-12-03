@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182b29"><title>Last Ladder Porter</title><link rel="stylesheet" href="style.css"><script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="game.js"></script></head>
+<body>
+<header><div class="topline"><span class="brand"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path d="M3 28V12l8-8v16l8-8V4h10v24H3z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m6 24 8-8m1 8 9-9" stroke="currentColor" stroke-width="2"/></svg>PORTER WORKS</span><button id="rules" class="ghost">How to play <b>?</b></button></div>
+<div class="intro"><div><h1>Last Ladder <i>Porter</i></h1><p>Set the arrows. Send the passengers to their assigned exits.</p></div><div class="selector"><label for="boardSelect">SERVICE DIRECTORY</label><select id="boardSelect"></select></div></div></header>
+<main><div class="left">
+<section class="panel" aria-label="Ladder control board"><div class="panelhead"><div><span class="kicker">LADDER DIAGRAM</span><h2 id="boardTitle"></h2></div><span id="phase" class="phase"></span></div>
+<div class="diagram" id="diagram"><div class="trackArea" id="trackArea"><svg id="rails" preserveAspectRatio="none" aria-hidden="true"></svg><div id="terminals"></div><div id="switches"></div></div></div>
+<div class="readout" aria-live="polite"><span class="light"></span><span id="readout"></span></div></section>
+<nav aria-label="Route controls" class="controls"><button id="run" class="primary">Run service</button><button id="step">Step ↓</button><button id="back">← Back</button><button id="edit">Edit plan</button></nav></div>
+<aside><section class="ticket" aria-labelledby="manifestTitle"><div class="tickethead"><span class="kicker">PASSENGER MANIFEST</span><span class="service" id="service"></span></div><h2 id="manifestTitle">Boarding order</h2><div id="passengers"></div><div class="ticketfoot"><span>Plan changes <strong id="cost"></strong></span><span>Minimum <strong id="par"></strong></span></div></section>
+<div class="asideActions"><button id="hint">Hint</button><button id="undo">Undo flip</button><button id="reset">Restart</button></div>
+<div id="notice" role="status"></div><section id="result" aria-live="polite"></section>
+<details id="log"><summary>Journey log <span id="total"></span></summary><ol id="events"></ol></details>
+<div class="utility"><button id="export">↓ Export log</button><small id="saveState"></small></div></aside></main>
+<dialog id="help"><form method="dialog"><button aria-label="Close instructions" class="close">×</button><span class="kicker">PORTER’S HANDBOOK</span><h2>How to play</h2><p>Read the manifest in order. Each passenger enters at their <b>From</b> platform and needs their own <b>To</b> exit.</p><p>Before departure, tap an arrow to flip it. Enter or Space flips a focused arrow. Up and Down move between arrows.</p><p>Passengers descend one rung at a time. Meet the <b>tail of an arrow</b> and you cross it. The arrow then reverses. Reach its head, or another track, and you carry straight on.</p><p>The next passenger meets the arrows left by the previous one. Use <b>Step</b> to inspect each rung or <b>Run service</b> to dispatch everyone. Back rewinds a step. Edit plan returns to the departure setup.</p><button class="primary">Back to the board</button></form></dialog>
+</body></html>

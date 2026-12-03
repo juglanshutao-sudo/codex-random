@@ -1,0 +1,38 @@
+{
+  "configuration": {
+    "sample": "NIST SRM 640f, scan 20180612_073551",
+    "geometry": "flat-plate-bragg-brentano",
+    "spectrum": "single-line",
+    "line": "Cu Kα1 / Ge 111 incident monochromator",
+    "wavelength_nm": 0.15405929,
+    "lattice_nm": 0.5431144,
+    "reference_temperature_c": 22.5,
+    "specimen_temperature_c": 20.455,
+    "alpha_per_c": 2.6e-06,
+    "radius_mm": 217.5,
+    "positive_height": "below-axis",
+    "lattice_at_specimen_nm": 0.5431115122607352
+  },
+  "n_peaks": 11,
+  "angle_range_deg": [
+    28.441352227167744,
+    136.88309602137085
+  ],
+  "zero_only": {
+    "zero_deg": -0.0170341959081894,
+    "chi2": 3.7381140185017343
+  },
+  "status": "resolved-design",
+  "joint": {
+    "zero_deg": -0.008443027889949089,
+    "height_mm": 0.023226153468953098,
+    "zero_se_deg": 0.00583254713467543,
+    "height_se_mm": 0.01523241473047896,
+    "correlation_zero_height": 0.9660184471633942,
+    "normalized_condition": 7.606277818023818,
+    "dof": 9,
+    "chi2": 1.4131455282646121,
+    "reduced_chi2": 0.15701616980717914
+  },
+  "suspect_ids": []
+}
