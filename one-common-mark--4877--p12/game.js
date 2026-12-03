@@ -6,12 +6,16 @@ const stages=[
   {title:'全藏终审',task:'十三张牌中，分别记录一组无共有印和一组双共有印的证据。',required:2}
 ];
 const key='one-common-mark.4877.v1', num=i=>String(i+1).padStart(2,'0');
-let puzzle, notes, left, right, attempts, solved, openRepair;
+let puzzle, notes, left, right, attempts, solved, openRepair, deduction;
 const pairKey=(a,b)=>[Math.min(a,b),Math.max(a,b)].join('-');
 const marksText=ids=>ids.map(x=>stamps[x][0]).join('、');
-const describe=ids=>ids.length===0?'无共有印':(ids.length===1?'单印吻合':'双印冲突')+' · '+marksText(ids);
+function describe(ids){
+  if(!ids.length) return '无共有印';
+  const cardinal=['','单印吻合','双印冲突','三印冲突','四印冲突'];
+  return (cardinal[ids.length] || ids.length+' 印冲突')+' · '+marksText(ids);
+}
 function save(){
-  try{localStorage.setItem(key,JSON.stringify({seed:puzzle.seed,level:puzzle.level,notes,left,right,attempts,solved,openRepair}));}catch{}
+  try{localStorage.setItem(key,JSON.stringify({seed:puzzle.seed,level:puzzle.level,notes,left,right,attempts,solved,openRepair,historyOpen:el('reason-history').open,movesOpen:el('reason-moves').open}));}catch{}
 }
 function start(seed,level=0,saved={}){
   puzzle=model.make(seed,level);
@@ -28,6 +32,9 @@ function start(seed,level=0,saved={}){
   }
   openRepair=!!saved.openRepair && eligible() && !solved;
   el('verdict').textContent='';el('notice').textContent='';el('seed').value=puzzle.seed;el('seedbox').open=false;
+  deduction=model.deductions(puzzle.cards,puzzle.alphabet,witnesses());
+  el('reason-history').open=!!saved.historyOpen && !!notes.length;
+  el('reason-moves').open=!!saved.movesOpen && !!notes.length;
   render();renderForm();save();
 }
 function witnesses(){return notes.map(k=>puzzle.pairs.find(p=>pairKey(p.a,p.b)===k));}
@@ -42,6 +49,29 @@ function compareAt(slot,value){
   if(slot==='left'){if(value===right) right=left;left=value;}
   else{if(value===left) left=right;right=value;}
   render();save();
+}
+function moveText(move){
+  return num(move.card)+' 号牌「'+stamps[move.out][0]+'」换为「'+stamps[move.into][0]+'」';
+}
+function reasonText(step){
+  const prefix=num(step.a)+' × '+num(step.b)+' 将 '+step.before+' 种候选筛至 '+step.after+' 种。';
+  if (!step.example) return prefix+'此前的候选都能使这对牌恰好共有一印。';
+  const {move,marks}=step.example;
+  const outcome=marks.length?'共有 '+marks.length+' 印（'+marksText(marks)+'）':'没有共有印';
+  const suspect=step.possibleCards.length===1?'这些记录共同指向 '+num(step.possibleCards[0])+' 号牌。':'';
+  return prefix+suspect+'例如，若将 '+moveText(move)+'，这对牌'+outcome+'，故排除该替换。';
+}
+function renderReasoning(){
+  const steps=deduction.steps;
+  el('reasoning').hidden=!steps.length;
+  if(!steps.length)return;
+  el('step-number').textContent='已记录 '+steps.length+' 组';
+  el('reason-current').textContent=reasonText(steps.at(-1));
+  el('reason-steps').innerHTML=steps.map(s=>'<li>'+reasonText(s)+'</li>').join('');
+  const remaining=deduction.remaining;
+  el('reason-moves').hidden=remaining.length>12;
+  el('moves-title').textContent='查看剩余 '+remaining.length+' 种具体替换';
+  el('moves-list').innerHTML=remaining.length<=12?remaining.map(m=>'<li>'+moveText(m)+'</li>').join(''):'';
 }
 function render(){
   const level=puzzle.level, stage=stages[level], cards=solved?model.replace(puzzle.cards,solved,puzzle.alphabet):puzzle.cards;
@@ -59,7 +89,8 @@ function render(){
   el('record').disabled=observed||!!solved;el('record').textContent=solved?'已校正':observed?'此牌对已记录':'记录此牌对';
   const observedPairs=witnesses();
   el('notes').innerHTML=notes.length?observedPairs.slice().reverse().map(p=>'<div class="note"><b>'+num(p.a)+' × '+num(p.b)+'</b><span>'+describe(p.marks)+'</span></div>').join(''):'<p class="empty">尚无记录。先查看左、右两张牌。</p>';
-  const count=model.solutions(puzzle.cards,puzzle.alphabet,observedPairs).length;
+  renderReasoning();
+  const count=deduction.remaining.length;
   el('candidates').textContent=solved?'整副验印通过 · 本关已归档':notes.length?'据手记尚有 '+count+' 种单格修复'+(count===1?'。':'，可继续查证。'):'记录后显示尚存的修复候选数。';
   el('repair-open').disabled=!eligible()||!!solved;
   el('repair-open').textContent=solved?'已完成修复':eligible()?'提出修复':'提出修复（待取证）';
@@ -87,14 +118,20 @@ function renderMarks(){
 function randomSeed(){return '印-'+Math.random().toString(36).slice(2,9);}
 function download(){
   const corrected=model.replace(puzzle.cards,solved,puzzle.alphabet);
-  const data={format:'one-common-mark/1',seed:puzzle.seed,level:puzzle.level+1,alphabet:stamps.map(x=>x[0]),before:puzzle.cards,repair:solved,after:corrected,observations:witnesses(),verifiedPairs:model.inspect(corrected),indexBase:0};
+  const data={format:'one-common-mark/1',seed:puzzle.seed,level:puzzle.level+1,alphabet:stamps.map(x=>x[0]),before:puzzle.cards,repair:solved,after:corrected,observations:witnesses(),deductions:deduction.steps,verifiedPairs:model.inspect(corrected),indexBase:0};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='验印报告-'+(puzzle.level+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 el('record').onclick=()=>{
   const k=pairKey(left,right);
-  if(!solved&&!notes.includes(k)){notes.push(k);render();save();el('notice').textContent='已记录 '+num(left)+' 与 '+num(right)+'。';(eligible()?el('repair-open'):el('right')).focus({preventScroll:true});}
+  if(solved||notes.includes(k))return;
+  notes.push(k);
+  deduction=model.deductions(puzzle.cards,puzzle.alphabet,witnesses());
+  render();save();
+  el('notice').textContent='已记录。'+reasonText(deduction.steps.at(-1));
+  (eligible()?el('repair-open'):el('right')).focus({preventScroll:true});
 };
+for(const id of ['reason-history','reason-moves']) el(id).ontoggle=()=>{if(puzzle)save();};
 el('deck').onclick=e=>{const tile=e.target.closest('[data-card]');if(tile){const i=Number(tile.dataset.card);compareAt('right',i);el('right').focus();}};
 el('repair-open').onclick=()=>{if(eligible()&&!solved){openRepair=true;render();save();el('repair').focus();}};
 el('rcard').onchange=renderMarks;

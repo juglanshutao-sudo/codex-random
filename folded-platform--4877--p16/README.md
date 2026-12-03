@@ -8,6 +8,8 @@
 xdg-open art/platform-a4.pdf
 ```
 
+第一次做内折，可先单面打印[实尺试折单](art/practice-a4.pdf)。上下两对半环合成圆，中央两片钟面对出 17:42，就能换正篇；只对齐一头时，摊开检查折线两端。中栏的三幅表盘显示中折线向左或向右移 1 mm 会怎样。[展开试折单](evidence/practice-open.png) · [理想折态](evidence/practice-folded.png)
+
 先读展开的画和句子，再按上下同名标记预折。正面朝上，在 A 处把右边纸向背面折，展开；在 M 处向正面折，展开。左边按住，将中段往背后收，使 A 和 B 上下各一对三角完全重合，压平。B 是对位点，折痕只有 A 和 M 两道。如想先看效果，[六态并排图](evidence/sequence.jpg)左列为原页、右列为折后。[折态 PDF](art/folded-witness.pdf)可放大看缝。
 
 ![三幕站台图左侧展开、右侧合拢，两只钟、一只纸鸟和一把伞先后成为两个人之间的连接](evidence/sequence.jpg)
@@ -30,11 +32,13 @@ xdg-open art/platform-a4.pdf
 python -B build.py --out /tmp/folded-platform-proof && python -B verify.py --out /tmp/folded-platform-proof
 ```
 
-原始矩阵与校尺均经数字检查。四种非法几何输入会被拒绝。M 误置 1 mm 的对照会引入 2 mm 横向误差。打印机缩放、纸纹、克重、折叠手感和真实读者的视觉理解尚待实物检验。[实验协议](evidence/protocol.md) · [V0 截面数值](evidence/v0-section.json) · [V1 成品检验](evidence/v1-check.json) · [设计及自查](evidence/design.md)
+修正第三幕后，打开时两只手到各自伞柄连通墨线的最近肤色像素中心距离分别为 0.354、0.250 mm，折起后在伞下 y=95 mm 处只有一根柄。试折单的上下靶心相距 127 mm，三幅实尺钟样展示 M 的 −1、0、+1 mm 偏移。数值属于 A 固定、折线平行的数字模型。
+
+原始矩阵与校尺均经数字检查。四种非法几何输入会被拒绝。M 误置 1 mm 的对照会引入 2 mm 横向误差。打印机缩放、纸纹、克重、折叠手感和真实读者的视觉理解尚待实物检验。[实验协议](evidence/protocol.md) · [V0 截面数值](evidence/v0-section.json) · [V1 成品检验](evidence/v1-check.json) · [V1 独立评审](reviews/edition/V1.md) · [V2 握持复测](evidence/v2-grip.json) · [V3 试折及总检验](evidence/v3-check.json) · [设计及自查](evidence/design.md)
 
 ## 来源与差距
 
-- Nick Robinson 在 British Origami Society 的折法说明中区分山折、谷折、预折，并说明相反方向的两道预折可组合成褶。本作给两个折点和落点分别命名，在上下边双点对齐；参照提供了空间过程图，印本自身只用短句和标记教折。[Valley & Mountain folds](https://www.britishorigami.org/cp-resource/valley-mountain-folds/)
+- Nick Robinson 在 British Origami Society 的折法说明中区分山折、谷折、预折，并说明相反方向的两道预折可组合成褶。本作给两个折点和落点分别命名，在上下边双点对齐；参照提供了空间过程图，正篇只放短句和标记，另做一页附侧视图的实尺试折单；低厚度截面图无法传递实际纸张的触感。[Valley & Mountain folds](https://www.britishorigami.org/cp-resource/valley-mountain-folds/)
 - Smithsonian 对 Al Jaffee 的 MAD 背封 fold-in 的报道记录了折动纸页改变画意的创作实践。本作采用同一张纸容纳前后两读的叙事语法，各页用同一人物作连续故事。与藏在繁密大画里的讽刺谜面相比，本作的车票折角等轮廓在展开时更容易提前认出。[The Madcap History of Mad Magazine](https://www.smithsonianmag.com/arts-culture/madcap-history-mad-magazine-unleash-inner-class-clown-180985063/)
 - Cleveland Museum of Art 的广重《大桥安宅骤雨》藏品页记录了相逆行人、远岸和斜向细雨形成的空间层次。第三幕将远城剪影、大块伞面和不同长度的斜线分开；规则的矢量边缘与木刻的印色变化仍有距离。[Sudden Shower over Shin-Ōhashi Bridge and Atake](https://www.clevelandart.org/art/1921.318)
 

@@ -124,7 +124,7 @@ def traveler(d, x, y, facing, kind, state, scale=1):
     elif state == 1:
         end=(14,-27)
     else:
-        end=(9,-24)
+        end=(12.7,-24) if kind else (9,-24)
     u,v=end
     d.path(f"M1 -29 Q3.5 -29 4.6 -27 L6 -24 L{u-1.5} {v-1.2} L{u} {v+1} L5 {v+2.5} L.1 -24.5Z",coat,INK,.62)
     d.path(f"M{u-1.2} {v-1.2} q1 -.5 2 .1 l1.8 -.8 q.7 .1 .6 .7 l-1.6 1.7 -2.2 .5Z",skin,INK,.34)
@@ -206,7 +206,11 @@ def art(d,n):
     else:
         for x in (A,B):
             umbrella(d,x)
-            d.path(f"M{x-.7} 90 L{x-3} 104 Q{x-3.3} 106 {x-4.6} 105",stroke=INK,width=.78)
+            if x == B:
+                # The grip stays on the outer wing; the shaft tucks inside the pleat.
+                d.path(f"M{x-.8} 90 L{x-.8} 104 Q{x-.8} 106.5 {x+.85} 105",stroke=INK,width=.78)
+            else:
+                d.path(f"M{x-.7} 90 L{x-3} 104 Q{x-3.3} 106 {x-4.6} 105",stroke=INK,width=.78)
         traveler(d,75.5,129,1,0,n,.96)
         traveler(d,221.5,129,-1,1,n,.96)
     d.end()

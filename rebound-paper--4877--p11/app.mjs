@@ -1,7 +1,9 @@
 import {DIRS,start,play,rebuild,xy,legal,pointName} from './engine.mjs';
 import {setup,computer} from './strategy.mjs';
+import {teams as names,effect,effectNames,describe} from './commentary.mjs';
+import {compareMoves} from './tactics.mjs';
 const $=id=>document.getElementById(id);
-const C=['#9ad2ff','#ffaa71'],names=['蓝队','橙队'];
+const C=['#9ad2ff','#ffaa71'];
 const openings={midfield:'中场接力',finish:'门前残局',kickoff:'中圈开球'};
 const storageKey='paper-soccer-p11-v1';
 let game,frames,index,timer,notice='';
@@ -26,7 +28,7 @@ function mount(g) {
   index=g.dirs.length;notice='';save();render();schedule();
 }
 const pos=p=>{const [x,y]=xy(p);return [90+48*x,26+48*y];};
-function renderField(s,live,canMove) {
+function renderField(s,options,canMove) {
   const [bx,by]=pos(s.p);
   let drawing='<defs><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#f2f4d9" opacity=".12"/></pattern><pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#e0edcd" opacity=".35" stroke-width="1.1"/></pattern></defs><rect width="660" height="435" fill="url(#grain)"/>';
   for(let x=0;x<10;x+=2)drawing+='<rect x="'+(90+x*48)+'" y="26" width="48" height="384" fill="#c4df9a" opacity=".032"/>';
@@ -45,19 +47,17 @@ function renderField(s,live,canMove) {
     drawing+='<path d="M'+x+' '+y+'L'+q+' '+r+'" fill="none" stroke="'+C[a.turn]+'" stroke-linecap="round" stroke-width="'+(i===index?5:3.8)+'"/>';
   }
   for(let i=0;i<=index;i++){const [x,y]=pos(frames[i].p);drawing+='<circle cx="'+x+'" cy="'+y+'" r="3.1" fill="#ebedcc"/>';}
-  if(live&&canMove)for(const m of legal(s)){
-    const [x,y]=pos(m.to),[gx]=xy(m.to),bounce=s.seen.has(m.to),marker=(gx<0||gx>10)?'球门':bounce?'反弹':'换手';
-    drawing+='<path d="M'+bx+' '+by+'L'+x+' '+y+'" stroke="#f7f6c8" opacity=".4" stroke-dasharray="2 6" pointer-events="none"/><g class="target" role="button" tabindex="0" aria-label="'+DIRS[m.d][4]+'，'+pointName(m.to)+'，'+marker+'" data-d="'+m.d+'"><circle class="hit" cx="'+x+'" cy="'+y+'" r="19" fill="transparent"/>';
-    if(bounce)drawing+='<rect class="marker" x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" transform="rotate(45 '+x+' '+y+')" fill="#254939" stroke="#f1f5d4" stroke-width="2.3"/>';
+  if(canMove)for(const m of options){
+    const [x,y]=pos(m.to), marker=effectNames[m.effect];
+    drawing+='<path d="M'+bx+' '+by+'L'+x+' '+y+'" stroke="#f7f6c8" opacity=".4" stroke-dasharray="2 6" pointer-events="none"/><g class="target" data-effect="'+m.effect+'" role="button" tabindex="0" aria-label="'+DIRS[m.d][4]+'，'+pointName(m.to)+'，'+marker+'" data-d="'+m.d+'"><circle class="hit" cx="'+x+'" cy="'+y+'" r="19" fill="transparent"/>';
+    if(m.effect==='goal')drawing+='<path class="marker" transform="translate('+x+' '+y+')" d="m0-10 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffdf73" stroke="#173c30" stroke-width="1.5"/>';
+    else if(m.effect==='own'||m.effect==='stuck')drawing+='<path class="marker" transform="translate('+x+' '+y+')" d="m-5-8 5 5 5-5 3 3-5 5 5 5-3 3-5-5-5 5-3-3 5-5-5-5z" fill="#ffaf93" stroke="#173c30" stroke-width="1.2"/>';
+    else if(m.effect==='bounce')drawing+='<rect class="marker" x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" transform="rotate(45 '+x+' '+y+')" fill="#254939" stroke="#f1f5d4" stroke-width="2.3"/>';
     else drawing+='<circle class="marker" cx="'+x+'" cy="'+y+'" r="6" fill="#254939" stroke="#f1f5d4" stroke-width="2.3"/>';
     drawing+='</g>';
   }
   drawing+='<g pointer-events="none" transform="translate('+bx+' '+by+')"><circle r="16" fill="none" stroke="#ffdf73" opacity=".55"/><circle r="11" fill="#ffdf73" stroke="#203e2c" stroke-width="2"/><path d="m0-5 5 3-2 6h-6l-2-6z" fill="#4b4b2b"/><path d="M0-5v-5m5 8 5-1m-7 7 3 5m-9-5-3 5m1-11-5-1" stroke="#4b4b2b" stroke-width="1.5"/></g>';
   $('pitch').innerHTML=drawing;
-}
-function outcome(s){
-  if(s.result.reason==='stuck')return '无路可走，对方封住了最后的出口。';
-  return s.result.reason==='own'?'乌龙球，得分归球门的进攻方。':'皮球越过球门线，本场结束。';
 }
 function render(){
   const s=frames[index],live=index===game.dirs.length;
@@ -69,16 +69,25 @@ function render(){
   const side=s.result?s.result.winner:s.turn;
   $('shirt').className=side===1?'orange':'';
   $('turn').textContent=s.result?names[side]+'获胜':!live?names[side]+'待出球':canMove?names[side]+'出球':'电脑出球';
+  const last=index>0?describe(frames[index-1],s):'中圈 F5 开球，蓝队先行。';
   const rebound=index>0&&!s.result&&frames[index-1].turn===s.turn;
-  let msg=!live?'正在回看第 '+index+' 步。':s.result?outcome(s):!canMove?'橙队正在选择线路。':rebound?'触及旧点，继续出球。':'选一枚标记，延伸球路。';
+  let msg=!live?'第 '+index+' 笔 · '+last:s.result?last:!canMove?'橙队正在选择线路。':rebound?'触及旧点，继续出球。':'选一枚标记，延伸球路。';
   if(live&&canMove)msg+=' 攻'+(side===0?'右侧东门。':'左侧西门。');
   $('status').textContent=notice||msg;
-  const available=legal(s).map(m=>m.d);
-  document.querySelectorAll('#pad button').forEach(b=>b.disabled=!canMove||!available.includes(Number(b.dataset.d)));
+  const options=legal(s).map(m=>({...m,effect:effect(s,play(s,m.d))}));
+  document.querySelectorAll('#pad button').forEach(b=>{
+    const d=Number(b.dataset.d), choice=options.find(m=>m.d===d);
+    const label=choice?effectNames[choice.effect]:'封闭';
+    b.disabled=!canMove||!choice;
+    b.dataset.effect=choice?.effect||'closed';
+    b.querySelector('small').textContent=canMove&&choice?label:'';
+    b.setAttribute('aria-label',DIRS[d][4]+'（'+DIRS[d][3]+'），'+label);
+  });
   $('scrub').max=game.dirs.length;$('scrub').value=index;$('scrub').disabled=!game.dirs.length;
   $('prev').disabled=index===0;$('next').disabled=live;$('rejoin').disabled=live;
   $('count').textContent=index+' / '+game.dirs.length+' 步';
-  renderField(s,live,canMove);
+  $('analyze').disabled=Boolean(s.result);
+  renderField(s,options,canMove);
 }
 function schedule(){
   clearTimeout(timer);
@@ -100,10 +109,45 @@ function seek(n){index=Math.max(0,Math.min(game.dirs.length,n));notice='';render
 const pad=$('pad');
 for(let i=0;i<9;i++){
   if(i===4){const ball=document.createElement('span');ball.textContent='●';ball.setAttribute('aria-hidden','true');pad.append(ball);continue;}
-  const d=i<4?i:i-1,b=document.createElement('button');b.dataset.d=d;b.textContent=DIRS[d][2];b.title=DIRS[d][4]+' ('+DIRS[d][3]+')';b.setAttribute('aria-label',b.title);pad.append(b);
+  const d=i<4?i:i-1,b=document.createElement('button');b.dataset.d=d;b.innerHTML='<i>'+DIRS[d][2]+'</i><small></small>';b.title=DIRS[d][4]+' ('+DIRS[d][3]+')';b.setAttribute('aria-label',b.title);pad.append(b);
 }
 for(const element of [pad,$('pitch')])element.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(t)attempt(Number(t.dataset.d));});
 $('scrub').oninput=e=>seek(Number(e.target.value));$('prev').onclick=()=>seek(index-1);$('next').onclick=()=>seek(index+1);$('rejoin').onclick=()=>seek(game.dirs.length);
+function openAnalysis(){
+  clearTimeout(timer);
+  const base=frames[index], {moves}=compareMoves(base);
+  if(!moves.length)return;
+  const recorded=game.dirs[index];
+  $('analysis-location').textContent='第 '+index+' 笔后 · '+pointName(base.p)+' · '+names[base.turn]+'出球';
+  const list=$('candidates');
+  list.replaceChildren();
+  function display(choice){
+    for(const button of list.children)button.setAttribute('aria-pressed',String(Number(button.dataset.d)===choice.d));
+    $('line-heading').textContent=DIRS[choice.d][4]+' · 后续走法示例';
+    const steps=$('line-steps');steps.replaceChildren();
+    let current=base;
+    for(const d of choice.line){
+      const next=play(current,d), item=document.createElement('li');
+      const arrow=document.createElement('b');
+      arrow.textContent=DIRS[d][2]+' '+DIRS[d][4];
+      const text=document.createElement('span');
+      text.textContent=describe(current,next);
+      item.append(arrow,text);steps.append(item);current=next;
+    }
+  }
+  for(const choice of moves){
+    const button=document.createElement('button');button.type='button';button.dataset.d=choice.d;
+    const move=document.createElement('b'), verdict=document.createElement('span');
+    move.textContent=DIRS[choice.d][2]+' '+DIRS[choice.d][4]+(recorded===choice.d?' · 实战':'');
+    verdict.textContent=choice.value>0?names[base.turn]+'可锁胜':choice.value<0?names[1-base.turn]+'可锁胜':'三笔未定';
+    button.append(move,verdict);button.onclick=()=>display(choice);list.append(button);
+  }
+  display(moves.find(choice=>choice.d===recorded)||moves[0]);
+  $('tactics').showModal();
+}
+$('analyze').onclick=openAnalysis;
+$('close-tactics').onclick=()=>$('tactics').close();
+$('tactics').onclose=schedule;
 $('help').onclick=()=>{clearTimeout(timer);$('rules').showModal();};
 $('new').onclick=()=>{clearTimeout(timer);$('mode').value=game.mode;$('kind').value=game.kind;$('seed').value=game.seed;$('setup').showModal();};
 $('rules').onclose=schedule;$('setup').onclose=schedule;$('cancel').onclick=()=>$('setup').close();

@@ -57,10 +57,32 @@
     });
     return fits;
   }
+  // Walk the notebook in the player's order. Only the newly witnessed pair
+  // can rule out a move which was compatible with every previous entry.
+  function deductions(cards, alphabet, evidence) {
+    let remaining=solutions(cards,alphabet,[]);
+    const steps=[];
+    for (const pair of evidence) {
+      const before=remaining.length, next=[];
+      let example=null;
+      for (const move of remaining) {
+        const adjusted=index=>index===move.card
+          ? cards[index].map(mark=>mark===move.out?move.into:mark)
+          : cards[index];
+        const marks=intersection(adjusted(pair.a),adjusted(pair.b));
+        if (marks.length===1) next.push(move);
+        else if (!example) example={move,marks};
+      }
+      remaining=next;
+      steps.push({a:pair.a,b:pair.b,before,after:next.length,example,
+        possibleCards:[...new Set(next.map(m=>m.card))]});
+    }
+    return {steps,remaining};
+  }
   function make(seed,level=0) {
-    if (typeof seed!=='string' || !seed.trim() || [...seed].length>40 || ![0,1,2].includes(level))
+    seed=typeof seed==='string' ? seed.trim() : '';
+    if (!seed || [...seed].length>40 || ![0,1,2].includes(level))
       throw Error('种子需要 1 至 40 个字符；关卡范围为 1 至 3。');
-    seed=seed.trim();
     const order=level===2?3:2, rand=random(seed+'|'+level), clean=plane(order);
     const alphabet=shuffle(range(13),rand).slice(0,clean.length).sort((a,b)=>a-b);
     const mapping=shuffle(alphabet,rand);
@@ -72,7 +94,7 @@
     if (solutions(cards,alphabet,pairs).length!==1) throw Error('此案没有唯一修复。');
     return {cards,alphabet,pairs,order,seed,level};
   }
-  const api={make,plane,inspect,replace,solutions,intersection};
+  const api={make,plane,inspect,replace,solutions,intersection,deductions};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Imprint=api;
 })(globalThis);

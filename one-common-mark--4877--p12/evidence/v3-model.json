@@ -1,0 +1,75 @@
+{
+  "seededCases": 51,
+  "prefixes": 512,
+  "rejectedExamples": 337,
+  "unchanged": 175,
+  "defaultCase": {
+    "steps": [
+      {
+        "a": 0,
+        "b": 6,
+        "before": 84,
+        "after": 12,
+        "example": {
+          "move": {
+            "card": 0,
+            "out": 2,
+            "into": 10
+          },
+          "marks": [
+            10,
+            9
+          ]
+        },
+        "possibleCards": [
+          0,
+          6
+        ]
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "before": 12,
+        "after": 2,
+        "example": {
+          "move": {
+            "card": 0,
+            "out": 2,
+            "into": 0
+          },
+          "marks": [
+            10,
+            9
+          ]
+        },
+        "possibleCards": [
+          6
+        ]
+      },
+      {
+        "a": 3,
+        "b": 6,
+        "before": 2,
+        "after": 1,
+        "example": {
+          "move": {
+            "card": 6,
+            "out": 9,
+            "into": 3
+          },
+          "marks": []
+        },
+        "possibleCards": [
+          6
+        ]
+      }
+    ],
+    "remaining": [
+      {
+        "card": 6,
+        "out": 9,
+        "into": 0
+      }
+    ]
+  }
+}

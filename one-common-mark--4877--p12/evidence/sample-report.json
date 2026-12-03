@@ -197,6 +197,46 @@
       ]
     }
   ],
+  "deductions": [
+    {
+      "a": 1,
+      "b": 12,
+      "before": 468,
+      "after": 32,
+      "example": {
+        "move": {
+          "card": 0,
+          "out": 12,
+          "into": 0
+        },
+        "marks": []
+      },
+      "possibleCards": [
+        1,
+        12
+      ]
+    },
+    {
+      "a": 0,
+      "b": 12,
+      "before": 32,
+      "after": 6,
+      "example": {
+        "move": {
+          "card": 1,
+          "out": 6,
+          "into": 1
+        },
+        "marks": [
+          4,
+          1
+        ]
+      },
+      "possibleCards": [
+        12
+      ]
+    }
+  ],
   "verifiedPairs": [
     {
       "a": 0,

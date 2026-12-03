@@ -9,7 +9,42 @@ import fitz
 from PIL import Image, ImageChops, ImageStat
 from build import PT, image_of
 from experiment import section
+from inspect_grips import measure
 from plates import STORIES
+
+
+def practice_checks(project, artwork):
+    def crop(picture,x,y,w,h):
+        return picture.crop(tuple(round(v*4) for v in (x,y,x+w,y+h)))
+    with fitz.open(project/"art/practice-a4.pdf") as practice:
+        assert len(practice)==1
+        page=practice[0]
+        assert abs(page.rect.width/PT-297)<.01 and abs(page.rect.height/PT-210)<.01
+        guide=image_of(page)
+        assert ImageChops.difference(guide,Image.open(project/"evidence/practice-open.png")).getbbox() is None
+        lengths=[(line[2].x-line[1].x)/PT for shape in page.get_drawings() for line in shape["items"]
+                 if line[0]=="l" and abs(line[1].y/PT-198)<.02 and abs(line[1].x/PT-10)<.02
+                 and abs(line[2].y-line[1].y)<.01]
+        assert len(lengths)==1 and abs(lengths[0]-50)<.01
+    readings=[]
+    for center,actual_m in ((114,147.5),(148.5,148.5),(183,149.5)):
+        entry=2*actual_m-90
+        errors=[]
+        for x,u in ((center-12,78),(center,entry)):
+            delta=ImageStat.Stat(ImageChops.difference(crop(guide,x,121,12,24),crop(artwork,u,56,12,24)))
+            errors.append(max(delta.mean))
+        assert max(errors)<.05, errors
+        readings.append({"middle_mm":actual_m,"right_source_mm":entry,"max_channel_mean_error":round(max(errors),5)})
+    folded=Image.open(project/"evidence/practice-folded.png")
+    for x,u in ((0,0),(90,207)):
+        assert ImageChops.difference(crop(folded,x,0,90,210),crop(guide,u,0,90,210)).getbbox() is None
+    # Sample both lateral extrema and the crown/base of the two rings on the folded rehearsal.
+    for y,rgb in ((48,(192,70,49)),(175,(32,47,57))):
+        for dx,dy in ((-3.8,0),(3.8,0),(0,-3.8),(0,3.8)):
+            area=crop(folded,90+dx-.5,y+dy-.5,1,1)
+            assert any(max(abs(a-b) for a,b in zip(area.getpixel((i,j)),rgb))<10
+                       for j in range(area.height) for i in range(area.width))
+    return {"ruler_mm":round(lengths[0],4),"clock_samples":readings,"ring_centers_y_mm":[48,175]}
 
 
 def validate(project):
@@ -52,7 +87,11 @@ def validate(project):
             continue
         raise AssertionError(f"accepted out-of-range inputs {args}")
     assert section(90,149.5,207,180)[2]==[88,0]
-    return {"pages":records,"invalid_cases_rejected":4,"m_plus_one_mm_final_target_x":88}
+    grips=measure(Image.open(project/"evidence/open-3.png"),Image.open(project/"evidence/folded-3.png"))
+    assert max(grips["left_grip_mm"],grips["right_grip_mm"]) <= .5
+    assert grips["open_shaft_counts"]==[1,1] and grips["folded_shaft_count"]==1
+    practice=practice_checks(project,Image.open(project/"evidence/open-1.png"))
+    return {"grips":grips,"practice":practice,"pages":records,"invalid_cases_rejected":4,"m_plus_one_mm_final_target_x":88}
 
 
 if __name__=="__main__":

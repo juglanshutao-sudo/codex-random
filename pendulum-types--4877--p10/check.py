@@ -11,7 +11,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from edition import validate
+from motion import Motion
 from probe import measure, xy
 
 ROOT=Path(__file__).resolve().parent
@@ -36,8 +36,10 @@ def main():
         kxx,kxy,kyy = a*c*c+b*s*s,(a-b)*s*c,a*s*s+b*c*c
         worst=0.
         h=1e-4
+        motion=Motion(m)
         for t in (.2,3.49,15.32,30.75):
-            before,now,after=[xy(m,t+u) for u in (-h,0,h)]
+            before,now,after=[motion.point(t+u) for u in (-h,0,h)]
+            assert math.dist(now,xy(m,t))<1e-13
             stiffness=(kxx*now[0]+kxy*now[1],kxy*now[0]+kyy*now[1])
             for i in range(2):
                 residual=(after[i]+before[i]-2*now[i])/h**2+d*(after[i]-before[i])/h+stiffness[i]
@@ -68,6 +70,26 @@ def main():
             events=[float(r["time_s"]) for r in rows if r["movement"]==m["name"]]
             assert events==sorted(events)
             assert all(abs(xy(m,t)[0])<.0004 for t in events)
+        with (out/"first"/"registration.csv").open() as f:
+            proofs=list(csv.DictReader(f))
+        assert len(proofs)==9
+        for r in proofs:
+            m=SCORE["movements"][int(r["plate"])-1]
+            delta=math.radians(float(r["relative_phase_deg"]))
+            hz=SCORE["sample_hz"]
+            duration=int(r["window_s"])
+            scale=float(r["mm_per_world"])
+            def reference_gap(i):
+                t=i/hz
+                b=math.tau*m["frequency_hz"][1]*t+math.radians(m["phase_deg"][1])
+                return scale*m["amplitude"][1]*math.exp(-m["decay_per_s"]*t)*abs(math.cos(b+delta)-math.cos(b))
+            idx=max(range(duration*hz+1),key=reference_gap)
+            assert abs(reference_gap(idx)-float(r["peak_gap_mm"]))<1e-7
+            assert abs(idx/hz-float(r["time_s"]))<1e-8
+            p=(float(r["ref_x"]),float(r["ref_y"]))
+            q=(float(r["shifted_x"]),float(r["shifted_y"]))
+            assert abs(math.dist(p,q)*scale-reference_gap(idx))<1e-7
+        print("9 registration cells match separately evaluated modal gaps, timestamps and world coordinates.")
         assert invoke("--phase","nan","--out",out/"bad").returncode!=0
         bad=copy.deepcopy(SCORE)
         bad["movements"][0]["frequency_hz"]=[999,1]
@@ -86,3 +108,4 @@ def main():
 
 if __name__=="__main__":
     main()
+    subprocess.run([sys.executable,"-B",str(ROOT/"review_check.py")],check=True)

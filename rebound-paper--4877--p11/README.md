@@ -31,11 +31,12 @@ python3 -m http.server 8111 --bind 127.0.0.1
 
 ## 复现与实际证据
 
-Node.js 需支持 ES modules。浏览器验收另需 Python Playwright 和 Chromium，可用 CHROMIUM 环境变量指定浏览器路径。浏览器脚本启动临时本地服务，从正常入口操作并重新生成三张截图。
+Node.js 需支持 ES modules。浏览器验收另需 Python Playwright 和 Chromium，可用 CHROMIUM 环境变量指定浏览器路径。浏览器脚本启动临时本地服务，从正常入口操作并重新生成比赛、射门与推演截图。
 
 ```sh
 node tests/v0.mjs
 node tests/strategy.mjs
+node tests/tactics.mjs
 python3 tests/browser.py
 ```
 
@@ -54,3 +55,13 @@ V0 的 64 场随机实战分别出现 39 次封死、13 次进球、12 次乌龙
 | [Radiska 的 Paper Soccer](https://radiska.eu/en/games/paper-soccer/) | 参考双色轨迹、可行点提示与保留未完局。本作有单档和单一电脑水平；对方列有多档难度、双设备模式及统计。 |
 
 2026-12-02 阅读参照。代码、矢量球场、队徽、局面与示例均为原创，采用 [MIT 许可证](LICENSE)。未嵌入第三方素材；字体使用设备已有字体。设计方法另阅读指定分支 SKILL.md、design-methodology.md、craft-patterns.md 及纸面排版示例，固定版本为 8485e3bc873d5c6395afc0cfbcbae52560ca8ce3。
+
+## 回看转折与比较另一条线路
+
+方向盘逐格注明换手、反弹、进球、乌龙或受困。球场以星形标记直接得分，以叉形标记立即失分的方向。回看任一步会显示行动方、落点、换手或反弹的依据与终局原因。
+
+在种子 1 的门前残局第一次出球前点“比较出球”。右上能经 J5、K5 连续攻门，左上在同样的三笔范围内胜负未定。点不同首笔可以查看双方的后续应对；历史帧会标出实战实际选的方向。推演会暂停电脑，关闭后仍停在原来的球位和步数。
+
+推演穷举从该局面起至多三笔的合法后继，有连续反弹时三笔可能都属同一队。若无论对手如何应对都能在窗口内取胜，标明该队可锁胜；其余标“三笔未定”。展示的线路只是同结论下的一种走法。相比电脑使用的推进评分，推演的判定仅使用真实终局。重跑独立布尔递归交叉验证可用 `node tests/tactics.mjs`。
+
+[独立 V1 评审](reviews/game/V1.md) · [V2 复验](evidence/V2-browser.json) · [V3 推演原始结果](evidence/V3-tactics.json) · [V3 浏览器记录](evidence/V3-browser.json) · [手机射门前](evidence/chance-small.png) · [推演界面](evidence/tactics.png)

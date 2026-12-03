@@ -8,8 +8,9 @@ import sys
 from tempfile import TemporaryDirectory
 sys.dont_write_bytecode = True
 import fitz
-from PIL import Image, ImageDraw
+from PIL import Image
 from plates import A, B, H, W, plate
+from practice import guide_svg, add_clock_clips
 
 ROOT = Path(__file__).resolve().parent
 PT = 72 / 25.4
@@ -41,6 +42,21 @@ def build(dest):
         original.set_metadata({"title":"折起站台 / The Folded Platform","subject":"Three single-sided A4 landscape fold-in prints"})
         original.save(art/"platform-a4.pdf", garbage=4, deflate=True)
         original.close()
+        guidesrc = tmp / "practice.svg"
+        guidesrc.write_text(guide_svg(), encoding="utf-8")
+        guidepdf = tmp / "practice.pdf"
+        subprocess.run(["inkscape",str(guidesrc),f"--export-filename={guidepdf}"],check=True,env=env)
+        with fitz.open(guidepdf) as guide, fitz.open(art/"platform-a4.pdf") as actual:
+            add_clock_clips(guide[0],actual)
+            guide.set_metadata({"title":"折起站台 / 试折单","subject":"A4 registration rehearsal with actual-size clock samples"})
+            guide.save(art/"practice-a4.pdf",garbage=4,deflate=True)
+        with fitz.open(art/"practice-a4.pdf") as done:
+            guide_image=image_of(done[0])
+            guide_image.save(ev/"practice-open.png")
+            folded_guide=Image.new("RGB",(720,840))
+            folded_guide.paste(guide_image.crop((0,0,360,840)),(0,0))
+            folded_guide.paste(guide_image.crop((828,0,1188,840)),(360,0))
+            folded_guide.save(ev/"practice-folded.png")
 
     # Both states must come from the exported master. There is no second drawing.
     with fitz.open(art/"platform-a4.pdf") as full:

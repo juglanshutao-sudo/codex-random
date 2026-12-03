@@ -55,7 +55,59 @@ with sync_playwright() as w:
     reset(small,'kickoff','local',0)
     b=small.locator('#pad button[data-d="4"]');box=b.bounding_box();assert min(box['width'],box['height'])>=44
     b.tap();assert count(small)=='1 / 1 步';small.locator('#pitch .target').first.tap();assert count(small)=='2 / 2 步'
+    marker_cases=[]
+    for route, direction, effect, word, winner in [('dddec',4,'own','乌龙','蓝队'),('aaaqz',3,'goal','进球','橙队'),('qqqa',0,'stuck','受困','橙队')]:
+        reset(p,'kickoff','local',1);press(p,route)
+        marker=p.locator(f'#pitch .target[data-d="{direction}"]')
+        button=p.locator(f'#pad button[data-d="{direction}"]')
+        assert marker.get_attribute('data-effect')==effect and word in button.inner_text()
+        assert marker.locator('path.marker').count()==1
+        button.click();assert winner+'获胜' in p.locator('#status').inner_text()
+        marker_cases.append(effect)
+    for surface,touch in [(p,False),(small,True)]:
+        reset(surface,'finish','local',1)
+        for d,key in [(2,'e'),(4,'d')]:
+            b=surface.locator(f'#pad button[data-d="{d}"]');assert '反弹' in b.inner_text()
+            if touch: b.tap()
+            else: surface.keyboard.press(key)
+        assert surface.locator('#pitch [data-effect=goal]').count()==3
+        assert '进球' in surface.locator('#pad button[data-d="2"]').inner_text()
+        if touch:surface.locator('#pad button[data-d="2"]').tap()
+        else:surface.keyboard.press('e')
+        assert '蓝队获胜' in surface.locator('#status').inner_text()
+        surface.locator('#prev').click();assert '已访点 K5' in surface.locator('#status').inner_text()
+        surface.locator('#prev').click();assert '已访点 J5' in surface.locator('#status').inner_text()
+        assert count(surface)=='14 / 16 步'
+        surface.locator('#scrub').focus();surface.keyboard.press('Home');assert '中圈 F5' in surface.locator('#status').inner_text()
+        surface.locator('#next').click();assert '新点' in surface.locator('#status').inner_text()
+        assert surface.locator('#scrub').get_attribute('max')=='16'
+    reset(p,'kickoff','local',0);press(p,'qqqqz')
+    p.locator('#prev').click();assert '边线点 B1' in p.locator('#status').inner_text()
+    for surface,touch in [(p,False),(small,True)]:
+        reset(surface,'finish','ai',1)
+        if touch:surface.locator('#analyze').tap()
+        else:surface.locator('#analyze').focus();surface.keyboard.press('Enter')
+        choice=surface.locator('#candidates button[data-d="2"]')
+        assert '蓝队可锁胜' in choice.inner_text() and choice.get_attribute('aria-pressed')=='true'
+        assert '东门球门线' in surface.locator('#line-steps li').last.inner_text()
+        if touch: surface.screenshot(path=str(root/'evidence/tactics-small.png'))
+        else: surface.screenshot(path=str(root/'evidence/tactics.png'))
+        other=surface.locator('#candidates button[data-d="0"]')
+        if touch:other.tap()
+        else:other.focus();surface.keyboard.press('Enter')
+        assert '三笔未定' in other.inner_text() and other.get_attribute('aria-pressed')=='true'
+        assert '东门球门线' not in surface.locator('#line-steps').inner_text()
+        surface.locator('#close-tactics').click();assert count(surface)=='13 / 13 步'
+        surface.locator('#pad button[data-d="2"]').click();surface.locator('#pad button[data-d="4"]').click()
+        if touch:surface.screenshot(path=str(root/'evidence/chance-small.png'))
+        press(surface,'e');assert surface.locator('#analyze').is_disabled()
+        surface.locator('#prev').click();surface.locator('#analyze').click()
+        assert '实战' in surface.locator('#candidates [aria-pressed=true]').inner_text()
+        surface.locator('#close-tactics').click();assert count(surface)=='15 / 16 步'
+    reset(p,'kickoff','ai',12)
+    p.keyboard.press('d');p.locator('#analyze').click();p.wait_for_timeout(550);assert count(p)=='1 / 1 步'
+    p.keyboard.press('Escape');p.wait_for_function("document.querySelector('#scrub').max==='2'")
     assert not errors,errors
-    print(json.dumps({'browser':browser.version,'initial':before,'desktop':[1366,900],'small':[390,844],'touchPad':box,'reducedMotion':True,'actualFlows':['board click','keyboard bounce','illegal reverse','reload','goal','own goal','corner','seeded finish','AI response','step replay','resume','touch pad and pitch'],'pageErrors':errors},ensure_ascii=False,indent=2))
+    print(json.dumps({'browser':browser.version,'initial':before,'desktop':[1366,900],'small':[390,844],'touchPad':box,'reducedMotion':True,'tactics':['keyboard and touch alternatives','different continuation','AI pause/resume','actual move in replay','terminal disabled','no history mutation'],'markers':marker_cases+['blue east goal'],'replayChecks':['new point','visited J5 and K5','boundary B1','zero','unchanged length','terminal explanations'],'actualFlows':['board click','keyboard bounce','illegal reverse','reload','goal','own goal','corner','seeded finish','AI response','step replay','resume','touch pad and pitch'],'pageErrors':errors},ensure_ascii=False,indent=2))
     browser.close()
 server.shutdown()
