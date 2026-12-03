@@ -88,9 +88,14 @@
     "owner": "/root/p05",
     "run": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts",
     "demo": "examples/dc_contrast_result/contrasts.csv",
-    "review": "reviews/product.md",
+    "review": "reviews/README.md",
     "source_commit": "94873e8a06991512aa8d0978950d08de27a9fe32",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      "/root/data_review"
+    ],
+    "highlights": "DC 人口微数据的 80 个副本逐对估计重叠人群的占比差。示例差 −0.960 个百分点，90% 误差界 ±0.285 个百分点。"
   },
   {
     "slot": "P06",
@@ -101,9 +106,14 @@
     "owner": "/root/p06",
     "run": "python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown",
     "demo": "examples/output/zambia-diff.md",
-    "review": "reviews/product.md",
+    "review": "reviews/README.md",
     "source_commit": "987bff9cde08ef3fd38d51d8d3b8ad11598d202b",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      "/root/data_review"
+    ],
+    "highlights": "按历史公告重建采购日期快照。赞比亚公开例的金额由 13,363.23 变为 13,452.00 ZMW，10 项净变化都能定位源公告。"
   },
   {
     "slot": "P07",
@@ -114,9 +124,14 @@
     "owner": "/root/p07",
     "run": "python spectrum.py --out audit-output",
     "demo": "examples/exact-2005/energy.svg",
-    "review": "reviews/product.md",
+    "review": "reviews/README.md",
     "source_commit": "7d0ec43fa6506611f4586c4a60352b02a0063cb1",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      "/root/data_review"
+    ],
+    "highlights": "用 NDBC 原始频带能量核对波高。2023 年样本中，保序一对一配对使 12 对观测的波高平均绝对差由 0.16812 降至 0.00234 m。"
   },
   {
     "slot": "P08",
@@ -129,7 +144,7 @@
     "demo": "examples/field-notes.zip",
     "review": "reviews/product.md",
     "source_commit": "96d09497de6ca57c8d45e53846b9243e220e9555",
-    "state": "V3 已冻结，待独立复验"
+    "state": "第三方小数评分复验找到尾差误判，正在修订"
   },
   {
     "slot": "P09",
@@ -153,9 +168,14 @@
     "owner": "/root/p10",
     "run": "python3 -B compare.py examples/repack-shift.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --from 2024-01-02T08:00:00Z --to 2024-01-02T14:00:00Z --format csv",
     "demo": "examples/repack-difference.json",
-    "review": "reviews/product.md",
+    "review": "reviews/README.md",
     "source_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      "/root/data_review"
+    ],
+    "highlights": "用 GS1 EPCIS 事件重建托盘。样例两个截点均为 5 件，区间审计仍检出 8 个序列号、11 个有来源的事件及离开后回装。"
   },
   {
     "slot": "P11",
@@ -190,11 +210,11 @@
     "title": "借来的名字",
     "category": "G",
     "owner": "/root/p13",
-    "run": "python3 -B atoms.py solve examples/rebind.nom --trace",
-    "demo": "examples/rebind.certificate.json",
-    "review": null,
-    "source_commit": "e3b9334ca6e4039bbf50ce9892f97035129e4421",
-    "state": "V1 已冻结，待独立审查"
+    "run": "python3 -B atoms.py replay examples/cores/borrowed-name.nom examples/cores/borrowed-name.core.json",
+    "demo": "examples/cores/borrowed-name.core.json",
+    "review": "reviews/product.md",
+    "source_commit": "bfe329f1b23a6149953fe0a2483846ec45359012",
+    "state": "V3 已冻结，待独立复验"
   },
   {
     "slot": "P14",
@@ -205,9 +225,9 @@
     "owner": "/root/p14",
     "run": "python3 -B play.py",
     "demo": "editions/letters.pdf",
-    "review": null,
-    "state": "V1 已冻结，独立评审中",
-    "source_commit": "5405c38ecb59f8a94b54a8e59b1bc825916d52be"
+    "review": "reviews/product.md",
+    "state": "V3 已冻结，待独立复验",
+    "source_commit": "1663796c47561662c274a764ee48b56d27a6dd1c"
   },
   {
     "slot": "P15",
@@ -230,9 +250,9 @@
     "category": "B",
     "owner": "/root/p16",
     "run": "python3 -B play.py",
-    "demo": "evidence/desktop-relay.png",
-    "review": null,
-    "state": "V1 已冻结，独立评审中",
-    "source_commit": "133fabcaeb2074fb1fc7baf899a19e8770226f30"
+    "demo": "evidence/classroom-win.png",
+    "review": "reviews/product.md",
+    "state": "V3 已冻结，待独立复验",
+    "source_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36"
   }
 ]
