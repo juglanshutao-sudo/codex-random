@@ -1,2 +1,5 @@
-# 独立评审
-此处预留独立评审记录。作者的试读、印样和实验见 ../evidence/。
+# 独立审查记录
+
+[对折以后，夜蛾醒了 · V3 独立验收索引](acceptance.md)
+
+[初审问题与复现](product-initial.md) · [修订后复验与结论](product-final.md)

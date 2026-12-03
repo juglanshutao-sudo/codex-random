@@ -1,3 +1,5 @@
-# 独立评审记录
+# 独立审查记录
 
-本目录预留给独立评审。作者的实际运行结果见项目根目录下的 `evidence/`。
+[路标说明卡排版台 · V3 独立验收索引](acceptance.md)
+
+[初审问题与复现](product-initial.md) · [修订后复验与结论](product-final.md)

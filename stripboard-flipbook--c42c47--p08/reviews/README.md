@@ -1,3 +1,5 @@
-# 独立评审
+# 独立审查记录
 
-V1 冻结工件与作者实测记录见 ../evidence/，此处供独立评审记录意见。
+[条板正反面工单 · V3 独立验收索引](acceptance.md)
+
+[初审问题与复现](product-initial.md) · [修订后复验与结论](product-final.md)

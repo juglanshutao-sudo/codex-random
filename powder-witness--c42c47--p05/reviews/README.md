@@ -1,3 +1,5 @@
 # 独立审查记录
 
-独立评审在本目录记录其被审版本、复现和复验结果。
+[粉晶对峰台 · V4 独立验收索引](acceptance.md)
+
+[初审问题与复现](product-initial.md) · [修订后复验与结论](product-final.md)

@@ -1,3 +1,5 @@
-# 独立评审记录
+# 独立审查记录
 
-待评审。作者的试玩与印样证据收在 ../evidence/。
+[一线两面 · 燕归 · V3 独立验收索引](acceptance.md)
+
+[初审问题与复现](product-initial.md) · [修订后复验与结论](product-final.md)
