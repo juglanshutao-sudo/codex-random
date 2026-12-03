@@ -21,12 +21,12 @@
   ],
   "project_path": "clock-fold--d79ca99cb0--p06",
   "work_branch": "batch/20261202-d79ca99cb0",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T18:47:40.980856+00:00",
+  "status": "reviewed_on_work_branch",
+  "last_material_progress_at": "2026-12-03T11:22:56.628303+00:00",
   "risks": "Ambiguous wall times and cross-midnight union; files can contain open clocks.",
   "validation": "Midnight, DST and nested-overlap examples with hand totals.",
   "replaces_claim_event": null,
-  "verified_source_commit": "97116dd09eede742da78bb6a97c09d23a8f444c8",
-  "blocker_or_next_action": "V1 author evidence saved; independent checks and subsequent development pending",
-  "progress_based_on": "c3f9c4dc9448d6b50a1e28bf5bfe849b5bb11c7a"
+  "verified_source_commit": "5b85282de57d32145fd4a1fa0202e6745be1af12",
+  "blocker_or_next_action": "Independent verification complete; awaiting default-branch integration",
+  "progress_based_on": "3dcbe25bc5709325a79f69c32f2a4c71576aa618"
 }
