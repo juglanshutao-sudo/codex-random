@@ -1,0 +1,79 @@
+# 磷光检片 · Phosphor Cue
+
+用一个时间位置取回卡拉 OK 字幕图像，再从时间表追到改变它的 24 字节包。输入是已经提取的原始 `.cdg` 图形轨。主程序只需要 Python 3.9+ 标准库。负责人为本批 P07。
+
+```sh
+python3 phosphor.py frame examples/night-line.cdg --at 00:04.5 -o dusk.png
+python3 phosphor.py scan examples/night-line.cdg > commands.tsv
+python3 phosphor.py frame examples/night-line.cdg --packet 2070 --view tv -o fine-scroll.png
+python3 -B -m unittest -v
+```
+
+**演示路径**　先看 [4.5 秒的暮色站台](evidence/v1/dusk.png) 与 [12.5 秒的日出站台](evidence/v1/dawn.png)。每个场景第一行已变金色，第二行仍待唱。在 [时间表](evidence/v1/timeline.tsv) 搜索 `2070`，可找到 6.900000 秒处的细滚指令和源文件字节位置 49680。再打开 [7.1 秒电视画面](evidence/v1/scroll.png)，可看到画面已粗滚一格和固定外框。末尾的[透明度导出](evidence/v1/fade.png)保留半透明金色字幕。[16 秒带声播放示范](evidence/v1/night-line.mp4)使用 FFmpeg 自己的 CDGraphics 解码器，滚屏时可与本程序对照。
+
+## 检片时怎样读结果
+
+- 时间从 0 起，每秒 300 包。第 `n` 包在 `n/300` 秒起生效，命令行支持十进制秒、精确分数和 `MM:SS.s`。时长端点取最后一包，超出时报错。若省略时间则导出末帧。
+- `--view display` 导出 288 × 192 的可见区。`tv` 加上 6 × 12 像素厚的左右、上下边框，输出 300 × 216。`memory` 导出完整 50 × 18 字块内存，便于查滚入屏幕前暂存的像素。PNG 保留 16 项调色表和每项 alpha。
+- `scan` 每行含包序、秒、十进制字节偏移、指令、状态和操作数。`--format jsonl` 便于脚本读入，`--all-packets` 显示其它模式或空位。即使省略空位，它们仍占用时钟。摘要写到标准错误。
+- 通道默认绘制 0 和 1。可用 `--channel 0,3` 选择语言或图层，或用 `--channel all` 调查叠印。调色与滚屏为共享状态。
+- 返回 0 表示成功；1 表示仍有可读输出，但已跳过未知指令、越界字块或保留滚屏值；2 表示时间/路径/文件长度等错误。运行 `python3 phosphor.py scan examples/diagnostic.cdg --format jsonl` 可查到第 2、3、4 包的三种异常，后面的边框指令仍会解码。结尾半包的文件在开始写帧前即被拒绝。
+
+## 需求与设计取舍
+
+2026-12-03 记录。直接需求来自本批归档者检片工单，未做访谈。归档者收到图形与音频分离的文件，在某句歌词变色过早、某帧闪边或需要归档截图时，需要把所见现象对应到原始图形包。观察到的做法是通过抓轨程序取得 CDG，在播放器中跳转或暂停。推断的改善是从相同的时间戳反查字节位置，在比较重新抓取的轨道时可以重复操作。成功条件为两处歌词时点与独立解码一致，滚屏方位与预置坐标一致，错误包可定位，导出的 PNG 和原始时间表能被其它程序重读。
+
+难点是把 4 位颜色索引、调色表、暂存边缘、电视边框与细滚指针分开。XOR 作用于当前索引，因此重新载入调色表即可给已绘像素换色。粗滚在 300 × 216 内存上平移，Copy 将越界像素循环放回，Preset 用指定色补边。细滚只改取景起点 `(6 + PH, 12 + PV)`。画面预置复位两个指针，可靠流中的重复预置包记录为 `repeat`。解码表、CLI 和标准库 PNG 写出均在 [phosphor.py](phosphor.py)。
+
+已执行九类指令，含两半调色表、正常/XOR 字块、两类滚屏、画面和边框预置、透明度。透明度默认按 IEC 的 16 个 6 位值映射 alpha，`--transparency index` 可对照单色键播放器的解释。适用的是解交织后的 TV-GRAPHICS 图形轨；本版跳过其它模式，不做纠错、光驱抓轨、容器解包、现场叠加或音频解码。错误诊断针对结构与已知操作数，无法据此证明音画同步或无读取损伤。
+
+## 对照过的作品与资料
+
+2026-12-03 实际打开以下文档和源码。未安装 cdgtools 或商业播放器。
+
+| 参照 | 观察到的具体能力 | 本项目选择与差距 |
+| --- | --- | --- |
+| [cdgtools 使用说明](https://kibosh.org/cdgtools/usage.html) | 从 cdrdao 的 TOC/BIN 读取 R–W 子通道，导出成对的 CDG/MP3；原始抓取可能带图形错误 | 从其产出的独立 CDG 接续检片，文件级重放不能测试光驱或纠正物理读取错误 |
+| [Siglos 播放操作](https://docs.powerkaraoke.com/books/siglos-karaoke-playerrecorder-2/page/playing) | 打开 CDG 可加载同名 MP3；支持暂停以及文件前后跳十秒 | 本工具用精确包号定位，支持脚本归档；样本保留同名配对，本机验证使用 FFmpeg |
+| [FFmpeg CDGraphics 解码器](https://ffmpeg.org/doxygen/trunk/cdgraphics_8c_source.html) | 阅读调色表、XOR、滚屏、透明度代码，在本机运行 7.1.5 做像素对照 | 它把边框写进光栅，水平细偏移的方向也与本工具不同。下表公开差异，不把该解码器当作所有指令的裁判 |
+| [IEC 60908 转录，第 19、22 节](https://decode-orc.github.io/analogue-video-specifications/efm/IEC-60908-1999/IEC-60908-1999/) 与 [CD+G Revealed](https://jbum.com/cdg_revealed.html) | 对照可见的 48 × 16 字块、屏幕指针、边框、透明度级与 RS 校验式；早期播放器笔记给出常见单透明索引描述 | 以 IEC 的取景指针、独立边框和透明度表为默认；保留单色键开关供兼容性调查，未用硬件播放器复验 |
+
+## 阶段证据
+
+**V0 · 字块和调色是否能由独立解码器复核。** [四包实验](evidence/v0/probe.py) 先造红底，再写绿列并用索引 XOR 改成蓝列。执行 `python3 evidence/v0/probe.py`，FFmpeg 的 194,400 个 RGB 字节均与手工构造的 300 × 216 栅格一致。[原始输入](evidence/v0/probe.cdg) · [输出摘要](evidence/v0/result.json)。此时尚无滚屏、CLI 或多场景路径。
+
+**V1 · 从文件到帧、时间表和回放。** 增加 [检片 CLI](phosphor.py)、[样本生成器](examples/make_track.py)、[坐标与边界测试](test_phosphor.py)、[独立复核](verify.py)。原始样本 4,800 包，其中 1,386 个绘图包，包含九类指令。八项测试通过，涵盖 18 种粗滚组合、极限细偏移、边框隔离、通道、调色、透明度、PNG CRC 与原始样本全部非空包的 P/Q 校验方程。[测试输出](evidence/v1/tests.txt) · [逐帧 RGB 哈希、错误与媒体探测](evidence/v1/comparison.json)
+
+| 目标包 | 操作后状态 | 与 FFmpeg 相异的可见像素 / 55,296 |
+| ---: | --- | ---: |
+| 1350 | 第一场第一句已高亮 | 0 |
+| 2070 | PH=2、PV=3 | 5,484 |
+| 2090 | 对角粗滚，指针归零 | 4,536 |
+| 2170 | 向右预置滚动 | 3,456 |
+| 3750 | 第二场第一句已高亮 | 0 |
+| 4580 | 修改透明度，仅比较 RGB | 0 |
+
+第 2070 包使同一金色车窗起点在本程序及 FFmpeg 的横坐标分别为 58、62，纵坐标均为 65。第 2170 包的差异只在最后 12 行，正是软件播放器各自处理边框与暂存区的部位。最后一包后另用 Pillow 确认 PNG alpha 集合为 174、255。FFmpeg 导出的有声 MP4 有 240 帧，两个流皆已重新解码；实际打开检查了暮色、黎明、滚屏及 [FFmpeg 回放截图](evidence/v1/playback-dusk.png)。V1 的外部验证覆盖人工编写的检片轨；对历史商业盘、光驱差异与真实播放设备的覆盖仍为空白。
+
+## 重建样本与验证
+
+随仓样本由本项目创作。点阵字、站台图、两句歌词与合成短旋律均在 [生成脚本](examples/make_track.py) 中描述，无需下载歌曲或字库。图形包生成 GF(64) 的 Q/P 校验；异常样本特意含越界操作数。主程序使用 Python 标准库。复核和重新作图另需 Pillow 与 PATH 中的 FFmpeg / ffprobe。
+
+```sh
+python3 -m pip install Pillow
+python3 -B examples/make_track.py --audio
+python3 -B evidence/v0/probe.py
+python3 -B -m unittest -v
+python3 -B verify.py
+```
+
+重新制作 FFmpeg 对照视频：
+
+```sh
+ffmpeg -y -f cdg -i examples/night-line.cdg -i examples/night-line.mp3 \
+  -map 0:v:0 -map 1:a:0 -vf 'fps=15,crop=288:192:6:12,scale=576:384:flags=neighbor,setsar=1' \
+  -t 16 -c:v libx264 -preset fast -pix_fmt yuv420p -c:a aac -b:a 64k \
+  -movflags +faststart evidence/v1/night-line.mp4
+```
+
+本项目原创代码、示例、图片及配乐按 [MIT 许可](LICENSE) 提供。外部资料仅作技术参考；软件不复制其源文件或资源。Python、Pillow 和 FFmpeg 分别使用其各自许可证，FFmpeg 发行构建与所启用的编解码器决定其分发许可。仓库不捆绑这些运行时。
