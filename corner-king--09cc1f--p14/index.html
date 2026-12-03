@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193e33"><title>四角归王 · Corner King</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="headin">
+  <div class="brand"><div class="seal" aria-hidden="true"><i></i></div><div><b>四角归王</b><span>Corner King</span></div></div>
+  <nav aria-label="对局操作"><button id="rulesbtn" class="link">规则手册</button><button id="setupbtn" class="new"><span aria-hidden="true">＋</span> 新对局</button></nav>
+</div></header>
+<main>
+ <div class="heading"><div><div class="eyebrow">FETLAR HNEFATAFL <i></i> 11 × 11</div><h1 id="scenario"></h1></div><div id="modeTag" class="mode"></div></div>
+ <div class="layout">
+ <section class="play" aria-label="棋盘"><div class="boardcase"><div class="letters north" aria-hidden="true"></div><div class="numbers west" aria-hidden="true"></div><div id="board" aria-label="棋盘，方向键移动焦点，回车选择和落子"></div><div class="numbers east" aria-hidden="true"></div><div class="letters south" aria-hidden="true"></div></div>
+ <div class="legend"><span><i class="token A"></i>攻军</span><span><i class="token D"></i>守军</span><span><i class="token K"></i>王</span><span><i class="fortmark"></i>角堡</span></div>
+ </section>
+ <aside>
+ <section class="turn" aria-live="polite"><div class="turnlabel"><span id="turnsub"></span><span id="ply"></span></div><div class="turntitle"><i id="turnpiece" aria-hidden="true"></i><h2 id="status"></h2></div><p id="cue"></p></section>
+ <div class="forces"><div><span><i class="disc a"></i>攻方在场</span><strong id="acount"></strong></div><div><span><i class="disc d"></i>守方在场</span><strong id="dcount"></strong></div></div>
+ <section class="record"><div class="rec-head"><h2>行棋记录</h2><span class="lat">MOVES</span></div><div id="log"></div>
+ <div class="replay"><button id="back" aria-label="回放上一步">‹ 上一步</button><span id="position"></span><button id="forward" aria-label="回放下一步">下一步 ›</button></div></section>
+ <div class="gameactions"><button id="switchbtn">换边重玩</button><button id="drawbtn">提议和局</button><button id="savebtn">导出棋谱 ↓</button><button id="loadbtn">导入棋谱 ↑</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+ <p id="notice" role="status"></p>
+ </aside></div>
+ <footer><span>四角归王</span><span>FETLAR · 11 × 11</span></footer>
+</main>
+<dialog id="setup"><form id="config"><div class="dialoghead"><div><small>SET UP</small><h2>新对局</h2></div><button type="button" class="close" aria-label="关闭">×</button></div>
+ <label for="start">起始局面</label><select id="start"></select><p id="desc"></p><label for="opponent">对弈方式</label><select id="opponent"><option value="duo">同机双人</option><option value="soloA">单人练习 · 我执攻方</option><option value="soloD">单人练习 · 我执守方</option></select><p class="small">开启新局会替换当前棋局。可先导出棋谱留存。</p><button class="primary">开始对局</button></form></dialog>
+<dialog id="rulebook"><div class="dialoghead"><div><small>RULEBOOK</small><h2>Fetlar 规则手册</h2></div><button class="close" aria-label="关闭">×</button></div>
+ <h3>走子与夹吃</h3><p>黑方先行。所有棋子沿行列滑动，不能越子。落子后若敌方普通子被两枚己子夹住，即移出棋盘。一手可多吃，王也可参与。主动走进夹缝是安全的。</p>
+ <h3>角堡与王座</h3><p>四角与中央王座只有王可停驻。所有棋子可穿越空王座。四角和空王座能成为夹吃支点，有王的王座仅对攻军有敌性。</p>
+ <h3>王如何取胜或被擒</h3><p>王到任一角堡即胜。仅到边线仍须继续。盘内王须四面被攻军围住，紧邻王座时其余三面即可。边上的王仅在白方只剩王且被彻底封死时可被擒。</p>
+ <h3>围城与和局</h3><p>若王和全体守军都被黑子隔绝在无法通往边线的闭环内，攻方即胜。轮到走子的一方无合法步则负。同一棋面并由同方走棋出现三次自动和局，同机双方也可协议和局。</p>
+ <p class="source">本作采用 Aage Nielsen 整理的 Fetlar 第 1–9 条，重复次数参照 2018 图册。2018 图册另把无步记作和局。<a href="https://aagenielsen.dk/fetlar_rules_en.php" target="_blank" rel="noreferrer">查看规则原文 ↗</a></p></dialog>
+<dialog id="confirm"><div class="dialoghead"><h2 id="confirmTitle"></h2><button class="close" aria-label="关闭">×</button></div><p id="confirmMsg"></p><button class="primary" id="confirmAction"></button></dialog>
+<script type="module" src="app.mjs"></script></body></html>
