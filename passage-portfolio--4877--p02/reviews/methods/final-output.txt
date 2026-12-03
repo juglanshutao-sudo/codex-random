@@ -1,0 +1,53 @@
++ python3 -B experiment.py --out reproduction
+{
+  "cases": 144,
+  "positive_optimal_gain": 144,
+  "oracle_exact_matches": 144,
+  "zero_and_full_budget_controls_each": 72,
+  "greedy_optimal": 121,
+  "loss_at_least_10pct": 16,
+  "median_loss": 0.0,
+  "worst_loss": 0.4841152956027772,
+  "witness": {
+    "shape": "chain",
+    "seed": 7,
+    "cost_mode": "varied",
+    "budget_fraction": "1/4",
+    "budget": 5,
+    "baseline_dci": "24.985127900",
+    "greedy_dci": "34.101725164",
+    "exact_dci": "42.656900654",
+    "oracle_dci": "42.656900654",
+    "greedy_spend": 5,
+    "exact_spend": 5,
+    "greedy_ids": "B1 B3 B5",
+    "exact_ids": "B4 B5",
+    "loss_fraction": "0.484115296"
+  }
+}
++ python3 -B plan.py evidence/witness.json --curve --verify
++ cmp budget.json evidence/budget-curve.json
++ python3 -B -m unittest -v
+test_budget_breakpoints_against_oracle (test_passage.PassageTests.test_budget_breakpoints_against_oracle) ... ok
+test_closed_pair_by_hand (test_passage.PassageTests.test_closed_pair_by_hand) ... ok
+test_decimal_is_exact (test_passage.PassageTests.test_decimal_is_exact) ... ok
+test_invalid_inputs (test_passage.PassageTests.test_invalid_inputs) ... ok
+test_normal_entry_and_witness (test_passage.PassageTests.test_normal_entry_and_witness) ... ok
+test_positive_gain_below_display_precision (test_passage.PassageTests.test_positive_gain_below_display_precision) ... ok
+test_singleton_and_ties (test_passage.PassageTests.test_singleton_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.183s
+
+OK
++ PYTHONPATH=.
++ python3 -B reviews/methods/v1_probe.py
+equal-cost chain ['distractor', 'right'] ['left', 'right'] 0.950588235
+independent component sums 20017 21025 40417 lost 0.9505882352941176
+weight imbalance {'budget': 1, 'baseline_dci': 100.0, 'baseline_dci_exact': '10000000000000000000000000000000100/100000000000000020000000000000001', 'exact': {'ids': ['open'], 'spent': 1, 'dci': 100.0, 'gain_points': 0.0, 'dci_exact': '100', 'gain_points_exact': '2000000000000000000/100000000000000020000000000000001'}, 'greedy': {'ids': ['open'], 'spent': 1, 'dci': 100.0, 'gain_points': 0.0, 'dci_exact': '100', 'gain_points_exact': '2000000000000000000/100000000000000020000000000000001'}, 'greedy_steps': [{'id': 'open', 'cost': 1, 'marginal_points': 0.0, 'marginal_points_exact': '2000000000000000000/100000000000000020000000000000001', 'points_per_cost_exact': '2000000000000000000/100000000000000020000000000000001', 'points_per_cost': 0.0}], 'lost_gain_fraction': 0.0, 'lost_gain_fraction_exact': '0', 'oracle_dci_exact': '100', 'oracle_dci': 100.0}
+exact gain 1.9999999999999997e-14
+
++ python3 -B reviews/methods/final_probe.py
+evidence/witness.json all integer budgets verified 6 breakpoints [(0, '42000/1681'), (1, '43800/1681'), (2, '53550/1681'), (3, '1350/41'), (4, '55525/1681'), (5, '286825/6724')]
+examples/fork.json all integer budgets verified 6 breakpoints [(0, '13025/361'), (2, '14750/361'), (3, '18900/361'), (5, '23500/361')]
+examples/paired-directions.json all integer budgets verified 1 breakpoints [(0, '125/2')]
