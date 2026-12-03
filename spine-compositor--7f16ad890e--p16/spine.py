@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 from engine import Score, clean_spine, clear, forbidden, tokenize
 
 FORMAT = "ordered-mesostic/1"
+WING_FORMAT = "ordered-mesostic/2"
 
 
 def fingerprint(source):
@@ -35,8 +36,13 @@ def write_new(path, text):
             temp.unlink(missing_ok=True)
 
 
+def bounds(row):
+    offsets = [row["start"], *row.get("wings", [])]
+    return min(offsets), max(offsets)
+
+
 def check(book):
-    if not isinstance(book, dict) or book.get("format") != FORMAT:
+    if not isinstance(book, dict) or book.get("format") not in (FORMAT, WING_FORMAT):
         raise ValueError("unknown score format")
     for key in ("title", "source_name", "spine"):
         if not single_line(book.get(key)):
@@ -51,7 +57,7 @@ def check(book):
     rows = book.get("lines")
     if not isinstance(rows, list) or len(rows) != len(spine):
         raise ValueError("line count does not match spine")
-    words = {(w.start, w.end) for w in tokenize(source)}
+    words = {w.start: w for w in tokenize(source)}
     pieces = []
     previous_end = 0
     for i, row in enumerate(rows):
@@ -59,15 +65,30 @@ def check(book):
                                             for k in ("start", "anchor", "end")):
             raise ValueError(f"line {i+1}: invalid source offsets")
         lo, at, hi = (row[k] for k in ("start", "anchor", "end"))
-        if (lo, hi) not in words or not previous_end <= lo <= at < hi:
+        if lo not in words or hi != words[lo].end or not lo <= at < hi:
             raise ValueError(f"line {i+1}: word boundary, anchor or source order mismatch")
         if source[at].upper() != spine[i]:
             raise ValueError(f"line {i+1}: wrong spine letter at offset {at}")
         left, right = source[lo:at].lower(), source[at+1:hi].lower()
+        offsets = row.get("wings", [])
+        if ("wings" in row and book["format"] != WING_FORMAT or
+                not isinstance(offsets, list) or
+                any(type(k) is not int or k not in words for k in offsets) or
+                offsets != sorted(set(offsets)) or lo in offsets):
+            raise ValueError(f"line {i+1}: invalid wing word offsets")
+        before = [words[k].text.lower() for k in offsets if k < lo]
+        after = [words[k].text.lower() for k in offsets if k > lo]
+        if before:
+            left = " ".join(before + [left])
+        if after:
+            right = " ".join([right] + after)
+        first, last = bounds(row)
+        if first < previous_end:
+            raise ValueError(f"line {i+1}: overlapping or out-of-order source words")
         if i and not clear(pieces[-1][2] + left, forbidden(spine[i-1], spine[i], rule)):
             raise ValueError(f"lines {i}–{i+1}: forbidden letter between anchors")
         pieces.append((left, spine[i], right))
-        previous_end = hi
+        previous_end = words[last].end
     return pieces
 
 
@@ -85,11 +106,17 @@ def audit(book):
     report = [f"Verified {len(pieces)} lines · {book['rule']}% · {book['spine']}",
               f"Source {book['source_name']} · SHA-256 {book['sha256']}",
               "Offsets are zero-based Unicode code points; line and column are one-based."]
+    words = {w.start: w for w in tokenize(source)}
     for i, (row, (left, mark, right)) in enumerate(zip(book["lines"], pieces)):
         at = row["anchor"]
         line = bisect.bisect_right(line_starts, at)
         report.append(f"{i+1:02}  {mark}  {source[row['start']:row['end']]}  "
                       f"[{row['start']},{row['end']})  @{at}  L{line} C{at-line_starts[line-1]+1}")
+        for offset in row.get("wings", []):
+            w = words[offset]
+            wl = bisect.bisect_right(line_starts, offset)
+            side = "left" if offset < row["start"] else "right"
+            report.append(f"    {side} wing  {w.text}  [{offset},{w.end})  L{wl} C{offset-line_starts[wl-1]+1}")
         if i:
             previous = pieces[i-1]
             banned = "".join(sorted(forbidden(previous[1], mark, book["rule"])))
@@ -106,8 +133,15 @@ def replacements(book, number):
     spine, rule = book["spine"], book["rule"]
     previous = rows[i-1] if i else None
     following = rows[i+1] if i+1 < len(rows) else None
+    own = rows[i]
+    lower, upper = editing_window(book, i)
+    for k in own.get("wings", []):
+        if k < own["start"]:
+            lower = max(lower, k)
+        else:
+            upper = min(upper, k)
     for w in tokenize(book["source"]):
-        if previous and w.start < previous["end"] or following and w.end > following["start"]:
+        if not lower < w.start < upper:
             continue
         for pos, char in enumerate(w.text.upper()):
             if char != spine[i]:
@@ -116,7 +150,62 @@ def replacements(book, number):
                 continue
             if following and not clear(w.text[pos+1:] + pieces[i+1][0], forbidden(char, spine[i+1], rule)):
                 continue
-            yield {"start": w.start, "anchor": w.start+pos, "end": w.end}
+            yield {**own, "start": w.start, "anchor": w.start+pos, "end": w.end}
+
+
+def editing_window(book, i):
+    rows = book["lines"]
+    lower = bounds(rows[i-1])[1] if i else -1
+    upper = bounds(rows[i+1])[0] if i+1 < len(rows) else len(book["source"])
+    return lower, upper
+
+
+def wing_candidates(book, number):
+    check(book)
+    rows = book["lines"]
+    if not 1 <= number <= len(rows):
+        raise ValueError(f"line must be within 1..{len(rows)}")
+    i = number-1
+    center = rows[i]["start"]
+    lower, upper = editing_window(book, i)
+    spine, rule = book["spine"], book["rule"]
+    bans_left = forbidden(spine[i-1], spine[i], rule) if i else set()
+    bans_right = forbidden(spine[i], spine[i+1], rule) if i+1 < len(rows) else set()
+    for w in tokenize(book["source"]):
+        if lower < w.start < upper and w.start != center:
+            banned = bans_left if w.start < center else bans_right
+            if clear(w.text, banned):
+                yield w
+
+
+def edit_wings(book, args):
+    choices = wing_candidates(book, args.line)
+    # Advance the generator before accessing the requested row: this validates the book and line.
+    candidates = {w.start: w for w in choices}
+    row = book["lines"][args.line-1]
+    offsets = row.get("wings", [])
+    if args.cmd == "wings":
+        for k, w in candidates.items():
+            mark = "*" if k in offsets else " "
+            side = "left" if k < row["start"] else "right"
+            print(f"{mark} {k:6}  {side:5} {w.text}")
+        if not candidates:
+            print("No eligible wing words within neighboring lines.")
+        return
+    if args.offset not in candidates:
+        raise ValueError("wing must be an eligible whole word in source order; see wings")
+    if args.remove:
+        if args.offset not in offsets:
+            raise ValueError("wing is not in this line")
+        row["wings"] = [k for k in offsets if k != args.offset]
+    else:
+        if args.offset in offsets:
+            raise ValueError("wing already present")
+        row["wings"] = sorted([*offsets, args.offset])
+    book["format"] = WING_FORMAT
+    poem = render(book)
+    save(args.output, book)
+    print(poem, end="")
 
 
 def save(path, book):
@@ -137,14 +226,18 @@ def main():
     compose.add_argument("--rule", choices=(50, 100), type=int, default=100)
     compose.add_argument("--edition", type=int, default=1, help="one-based path rank")
     compose.add_argument("--title", default="Untitled")
-    for name in ("read", "verify", "export", "choices", "revise"):
+    for name in ("read", "verify", "export", "choices", "revise", "wings", "wing"):
         sub = cmds.add_parser(name)
         sub.add_argument("score", type=Path)
-        if name in ("choices", "revise"):
+        if name in ("choices", "revise", "wings", "wing"):
             sub.add_argument("line", type=int, help="one-based poem line")
         if name == "revise":
             sub.add_argument("anchor", type=int, help="source character offset from choices")
             sub.add_argument("output", type=Path)
+        if name == "wing":
+            sub.add_argument("offset", type=int, help="source word start from wings")
+            sub.add_argument("output", type=Path)
+            sub.add_argument("--remove", action="store_true")
         if name == "verify":
             sub.add_argument("--source", type=Path, help="compare the original UTF-8 file")
         if name == "export":
@@ -168,6 +261,8 @@ def main():
             if args.source and hashlib.sha256(args.source.read_bytes()).hexdigest() != book["sha256"]:
                 raise ValueError("external source checksum mismatch")
             print(report, end="")
+        elif args.cmd in ("wings", "wing"):
+            edit_wings(book, args)
         elif args.cmd in ("choices", "revise"):
             choices = replacements(book, args.line)
             if args.cmd == "choices":

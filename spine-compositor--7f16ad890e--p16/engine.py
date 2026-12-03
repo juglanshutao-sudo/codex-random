@@ -1,10 +1,13 @@
 """Ordered central words for 50% and 100% mesostics."""
 import re
+import unicodedata
 from dataclasses import dataclass
 
-# Read whole words, including internal apostrophes or hyphens; never take a
-# substring of an accented word as an English source token.
-WORDS = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*", re.UNICODE)
+JOINERS = {"'", "’", "-"}
+
+
+def word_character(char):
+    return char.isalpha() or unicodedata.category(char).startswith("M")
 
 
 @dataclass(frozen=True)
@@ -26,8 +29,25 @@ class NoSolution(ValueError):
 
 
 def tokenize(source):
-    return [Word(m.start(), m.end(), m.group()) for m in WORDS.finditer(source)
-            if m.group().replace("’", "'").isascii()]
+    words = []
+    i = 0
+    while i < len(source):
+        if not word_character(source[i]):
+            i += 1
+            continue
+        start = i
+        i += 1
+        while i < len(source):
+            if word_character(source[i]):
+                i += 1
+            elif source[i] in JOINERS and i+1 < len(source) and word_character(source[i+1]):
+                i += 2
+            else:
+                break
+        value = source[start:i]
+        if value.replace("’", "'").isascii():
+            words.append(Word(start, i, value))
+    return words
 
 
 def clean_spine(value):
