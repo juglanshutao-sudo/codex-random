@@ -1,0 +1,55 @@
+prior
+m=6, groups=3, N=36, radius levels=5
+diagnostic alerts=0, adjusted upper bounds below zero=0/0
+
+prior-numeric
+0.15 reference mean/variance: 0.353429174 0.571035699 empirical: 0.356216431 0.576031058 variance difference: 0.004995359
+0.25 reference mean/variance: 0.981747704 1.353285781 empirical: 0.983901978 1.357503600 variance difference: 0.004217819
+0.45 reference mean/variance: 3.180862562 1.646967987 empirical: 3.182266235 1.647456996 variance difference: 0.000489009
+0.5 reference mean/variance: 3.926990817 1.357498159 empirical: 3.924758911 1.355275345 variance difference: -0.002222814
+Bounds recalculated from sum/square sums: 8 8 max abs difference: 5.684341886080802e-14
+
+additional
+0.15 analytical 0.571035699 midpoint 801 / 1401 0.5708962014078723 0.5710973481085045 fine difference 6.164910850459115e-05
+0.25 analytical 1.353285781 midpoint 801 / 1401 1.3533976430076788 1.3533200682478557 fine difference 3.428724785559112e-05
+0.45 analytical 1.646967987 midpoint 801 / 1401 1.6472933863650747 1.6471026739991974 fine difference 0.00013468699919738647
+0.5 analytical 1.357498159 midpoint 801 / 1401 1.3573796794082778 1.3576087471528573 fine difference 0.00011058815285736046
+
+scan
+m=12, groups=32, N=144, radius levels=8
+m=24, groups=32, N=576, radius levels=8
+m=48, groups=32, N=2304, radius levels=8
+diagnostic alerts=0, adjusted upper bounds below zero=8/8
+
+lens.log
+uniform, r=0.012500, n=8, mean_error=0.000264, SE=0.003894, alert=False
+uniform, r=0.041667, n=8, mean_error=-0.025798, SE=0.014474, alert=False
+uniform, r=0.083333, n=8, mean_error=-0.091997, SE=0.073145, alert=False
+uniform, r=0.125000, n=8, mean_error=-0.095016, SE=0.130458, alert=False
+uniform, r=0.166667, n=8, mean_error=-0.375853, SE=0.168101, alert=False
+uniform, r=0.250000, n=8, mean_error=0.166970, SE=0.203136, alert=False
+uniform, r=0.450000, n=8, mean_error=-0.642295, SE=0.393362, alert=False
+uniform, r=0.500000, n=8, mean_error=-0.061287, SE=0.206785, alert=False
+jitter, r=0.012500, n=8, mean_error=-0.002249, SE=0.003398, alert=False
+jitter, r=0.041667, n=8, mean_error=0.003102, SE=0.007832, alert=False
+jitter, r=0.083333, n=8, mean_error=-0.015926, SE=0.016023, alert=False
+jitter, r=0.125000, n=8, mean_error=0.046010, SE=0.030607, alert=False
+jitter, r=0.166667, n=8, mean_error=-0.011764, SE=0.031636, alert=False
+jitter, r=0.250000, n=8, mean_error=-0.011529, SE=0.037931, alert=False
+jitter, r=0.450000, n=8, mean_error=0.233589, SE=0.073861, alert=False
+jitter, r=0.500000, n=8, mean_error=0.185829, SE=0.105329, alert=False
+
+tests
+test_coincident_points (test_overlap.Overlap.test_coincident_points) ... ok
+test_large_periodic_images (test_overlap.Overlap.test_large_periodic_images) ... ok
+test_model_sizes_zero_jitter (test_window.WindowTests.test_model_sizes_zero_jitter) ... ok
+test_periodic_seam_and_clipping (test_window.WindowTests.test_periodic_seam_and_clipping) ... ok
+test_rejects_bad_inputs (test_window.WindowTests.test_rejects_bad_inputs) ... ok
+test_single_point_and_seam_lens (test_window.WindowTests.test_single_point_and_seam_lens) ... ok
+test_summary_keeps_groups_as_replicates (test_window.WindowTests.test_summary_keeps_groups_as_replicates) ... ok
+test_torus_shift_invariance_and_nine_tile_count (test_window.WindowTests.test_torus_shift_invariance_and_nine_tile_count) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.113s
+
+OK
