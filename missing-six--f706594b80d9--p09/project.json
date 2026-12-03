@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P09",
+  "title": "缺号前锋 · The Missing Six",
+  "category": "B",
+  "core_mechanism": "骰面指定棋子身份。缺号时可选仍在场的上下相邻编号；收掉己棋会重新分配可选骰面。",
+  "version": "V1",
+  "status": "ready_for_review",
+  "run": "python -m http.server 8009 --bind 127.0.0.1",
+  "demo": "examples/match.json",
+  "review": null
+}
