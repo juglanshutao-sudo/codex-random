@@ -9,10 +9,11 @@
   "inputs_outputs": "费用矩阵与边际→运输表、代价差和证据",
   "nearest_difference": "Mass Ruler 比较直方图候选排名；不检查局部费用违反与固定边际失优",
   "owner": "/root/p03",
-  "status": "V1 已完成，等待独立审查",
-  "version": "V1",
+  "status": "循环重放改进已验证，等待终审",
+  "version": "V2",
   "entry": "freight.py",
   "demo": "examples/tariff.json",
   "evidence": "evidence/summary.json",
-  "verify": "python3 -B verify.py"
+  "verify": "python3 -B verify.py",
+  "run": "python3 -B freight.py examples/four-cycle.json"
 }

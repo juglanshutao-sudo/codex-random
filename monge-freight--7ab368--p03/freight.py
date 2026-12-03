@@ -91,6 +91,43 @@ def optimal_dual(costs, x):
     return [-v for v in dist[:rows]], dist[rows:]
 
 
+def cycle_path(costs, start, optimum):
+    """Decompose optimum−start into signed simple cycles on rows and columns."""
+    m, n = len(costs), len(costs[0])
+    table = [list(row) for row in start]
+    steps = []
+    while table != [list(row) for row in optimum]:
+        arcs = [[] for _ in range(m+n)]
+        for i in range(m):
+            for j in range(n):
+                diff = optimum[i][j] - table[i][j]
+                if diff > 0:
+                    arcs[i].append(m+j)
+                elif diff < 0:
+                    arcs[m+j].append(i)
+        # Balance ensures an outgoing edge at every vertex reached.
+        vertex = next(k for k, edges in enumerate(arcs) if edges)
+        path, seen = [], {}
+        while vertex not in seen:
+            seen[vertex] = len(path)
+            path.append(vertex)
+            vertex = arcs[vertex][0]
+        cycle = path[seen[vertex]:]
+        cells = []
+        for u, v in zip(cycle, cycle[1:]+cycle[:1]):
+            cells.append((u, v-m, 1) if u<m else (v, u-m, -1))
+        units = min(abs(optimum[i][j] - table[i][j]) for i,j,_ in cells)
+        before = price(costs, table)
+        for i,j,change in cells:
+            table[i][j] += change*units
+        after = price(costs, table)
+        if after > before:
+            raise ArithmeticError("positive-cost cycle can be reversed from alleged optimum")
+        steps.append({"cells": [{"row":i,"col":j,"change_per_unit":d} for i,j,d in cells],
+                      "units":units, "cost_before":before, "cost_after":after})
+    return steps
+
+
 def analyze(costs, a, b):
     nw = northwest(a, b)
     best_cost, best, count, optimum_count = None, None, 0, 0
@@ -124,7 +161,8 @@ def analyze(costs, a, b):
             "sparse_witnesses": witnesses, "northwest": {"table": nw, "cost": price(costs, nw)},
             "optimum": {"table": best, "cost": best_cost, "equal_best_tables": optimum_count},
             "dual": {"row": u, "col": v, "value": dual}, "feasible_tables": count,
-            "gap": price(costs, nw) - best_cost, "improving_rectangles": savings}
+            "gap": price(costs, nw) - best_cost, "improving_rectangles": savings,
+            "cycle_path": cycle_path(costs, nw, best)}
 
 
 def main():

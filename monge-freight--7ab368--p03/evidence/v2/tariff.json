@@ -1,0 +1,227 @@
+{
+  "input": {
+    "costs": [
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        0
+      ]
+    ],
+    "supply": [
+      2,
+      2,
+      3
+    ],
+    "demand": [
+      1,
+      2,
+      4
+    ]
+  },
+  "all_margins_monge": false,
+  "adjacent_deltas": [
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "cols": [
+        0,
+        1
+      ],
+      "delta": -6
+    },
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "cols": [
+        1,
+        2
+      ],
+      "delta": 2
+    },
+    {
+      "rows": [
+        1,
+        2
+      ],
+      "cols": [
+        0,
+        1
+      ],
+      "delta": -2
+    },
+    {
+      "rows": [
+        1,
+        2
+      ],
+      "cols": [
+        1,
+        2
+      ],
+      "delta": -2
+    }
+  ],
+  "sparse_witnesses": [
+    {
+      "supply": [
+        1,
+        1,
+        0
+      ],
+      "demand": [
+        0,
+        1,
+        1
+      ],
+      "nw": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "optimum": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "gap": 2
+    }
+  ],
+  "northwest": {
+    "table": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "cost": 6
+  },
+  "optimum": {
+    "table": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "cost": 4,
+    "equal_best_tables": 1
+  },
+  "dual": {
+    "row": [
+      4,
+      0,
+      0
+    ],
+    "col": [
+      -4,
+      0,
+      0
+    ],
+    "value": 4
+  },
+  "feasible_tables": 16,
+  "gap": 2,
+  "improving_rectangles": [
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "cols": [
+        1,
+        2
+      ],
+      "units": 1,
+      "delta": 2,
+      "saving": 2
+    }
+  ],
+  "cycle_path": [
+    {
+      "cells": [
+        {
+          "row": 0,
+          "col": 2,
+          "change_per_unit": 1
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "change_per_unit": -1
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "change_per_unit": 1
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "change_per_unit": -1
+        }
+      ],
+      "units": 1,
+      "cost_before": 6,
+      "cost_after": 4
+    }
+  ]
+}

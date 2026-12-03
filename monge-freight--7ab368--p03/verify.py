@@ -30,6 +30,24 @@ def check_certificate(result):
         assert list(map(sum, zip(*t))) == list(b)
         assert all(type(x) is int and x >= 0 for row in t for x in row)
         assert sum(t[i][j]*c for i, row in enumerate(costs) for j, c in enumerate(row)) == result[key]["cost"]
+    t = [list(row) for row in result["northwest"]["table"]]
+    total = result["northwest"]["cost"]
+    for step in result["cycle_path"]:
+        assert step["cost_before"] == total
+        cells = step["cells"]
+        assert 4 <= len(cells) <= 2*min(len(a),len(b)) and len(cells)%2==0
+        assert len(set((v["row"],v["col"]) for v in cells))==len(cells)
+        assert step["units"]>0
+        for cell in cells:
+            i,j,d = cell["row"],cell["col"],cell["change_per_unit"]
+            assert d in (-1,1)
+            t[i][j] += d*step["units"]
+            assert t[i][j]>=0
+        assert list(map(sum,t))==list(a) and list(map(sum,zip(*t)))==list(b)
+        new = sum(q*c for row,rate in zip(t,costs) for q,c in zip(row,rate))
+        assert new==step["cost_after"] and new<=total
+        total = new
+    assert t == [list(row) for row in result["optimum"]["table"]]
     u, v = result["dual"]["row"], result["dual"]["col"]
     assert all(u[i]+v[j] <= c for i, row in enumerate(costs) for j, c in enumerate(row))
     assert sum(x*y for x, y in zip(a, u)) + sum(x*y for x, y in zip(b, v)) == result["optimum"]["cost"] == result["dual"]["value"]
@@ -41,11 +59,15 @@ def verify():
         result = json.loads(cli("freight.py", "examples/tariff.json", "--supply", *new).stdout)
         assert result["gap"] == gap
         check_certificate(result)
-    for example in ("tariff", "cycle"):
+    for example in ("tariff", "cycle", "four-cycle"):
         output = cli("freight.py", f"examples/{example}.json").stdout
-        assert output == (ROOT / f"evidence/{example}.json").read_text()
+        assert output == (ROOT / f"evidence/v2/{example}.json").read_text()
     cycle = json.loads((ROOT / "evidence/cycle.json").read_text())
     assert cycle["gap"] == 3 and cycle["improving_rectangles"] == []
+    four = json.loads((ROOT/"evidence/v2/four-cycle.json").read_text())
+    assert four["gap"]==12 and not four["improving_rectangles"]
+    assert len(four["cycle_path"])==1 and len(four["cycle_path"][0]["cells"])==8
+    check_certificate(four)
     assert "供需总量" in cli("freight.py", "examples/unbalanced.json", code=2).stderr
     for bad in ({"demand": []}, {"supply": [True, 2, 4]}, {"supply": [-1, 4, 4]},
                 {"costs": [[0], [0], [0]]}, {"demand": [1, 2, 4.0]}, {"unexpected": 1},
@@ -77,7 +99,7 @@ def verify():
         expected = comb(n+2, 2)**2 if r["stratum"] == "all" else comb(n-1, 2)**2
         assert int(r["cases"]) == expected
     assert cli("evidence/v0_probe.py").stdout == (ROOT/"evidence/v0.json").read_text()
-    print("PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual certificates, full sweep (309141 cases; 882 strata)")
+    print("PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual and stepwise cycle certificates, full sweep (309141 cases; 882 strata)")
 
 
 if __name__ == "__main__":
