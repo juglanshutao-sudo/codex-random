@@ -1,0 +1,116 @@
+{
+  "plans": [
+    {
+      "cli": {
+        "independent_batches": 3,
+        "content": 0.2,
+        "requested_confidence": 0.8959999999999999,
+        "minimum_batches": 2,
+        "additional_batches": 0,
+        "maximum_order_confidence": 0.992,
+        "rank": 2,
+        "confidence_floor": 0.8959999999999999
+      },
+      "exact_cdfs": [
+        "64/125",
+        "112/125",
+        "124/125"
+      ],
+      "tight_rank": 2
+    },
+    {
+      "cli": {
+        "independent_batches": 3,
+        "content": 0.2,
+        "requested_confidence": 0.896,
+        "minimum_batches": 2,
+        "additional_batches": 0,
+        "maximum_order_confidence": 0.992,
+        "rank": 3,
+        "confidence_floor": 0.992
+      },
+      "exact_cdfs": [
+        "64/125",
+        "112/125",
+        "124/125"
+      ],
+      "tight_rank": 2
+    },
+    {
+      "cli": {
+        "independent_batches": 3,
+        "content": 0.2,
+        "requested_confidence": 0.8960000000000001,
+        "minimum_batches": 2,
+        "additional_batches": 0,
+        "maximum_order_confidence": 0.992,
+        "rank": 3,
+        "confidence_floor": 0.992
+      },
+      "exact_cdfs": [
+        "64/125",
+        "112/125",
+        "124/125"
+      ],
+      "tight_rank": 3
+    },
+    {
+      "cli": {
+        "independent_batches": 3,
+        "content": 0.1,
+        "requested_confidence": 0.7290000000000001,
+        "minimum_batches": 1,
+        "additional_batches": 0,
+        "maximum_order_confidence": 0.999,
+        "rank": 1,
+        "confidence_floor": 0.729
+      },
+      "exact_cdfs": [
+        "729/1000",
+        "243/250",
+        "999/1000"
+      ],
+      "tight_rank": 2
+    }
+  ],
+  "audit": {
+    "design": {
+      "independent_batches": 3,
+      "content": 0.2,
+      "requested_confidence": 0.896,
+      "minimum_batches": 2,
+      "additional_batches": 0,
+      "maximum_order_confidence": 0.992,
+      "rank": 3,
+      "confidence_floor": 0.992
+    },
+    "target": "latent",
+    "position": "A",
+    "rounding": "none",
+    "grid_step": "0",
+    "grid_origin": "0",
+    "rows": 3,
+    "repeats_range": [
+      1,
+      1
+    ],
+    "cell_upper_adjustment": "0",
+    "upper_limit": "100",
+    "decision": "available"
+  },
+  "expected_audit_limit": 2,
+  "custom_study_stdout": "48 attainment estimates written to /tmp/tmpxeshnazn\n",
+  "rho_cell_labels": [
+    [
+      "0.5000001",
+      "b60_m3_rho0.5"
+    ],
+    [
+      "0.5000002",
+      "b60_m3_rho0.5"
+    ]
+  ],
+  "npz_keys": [
+    "b60_m3_rho0.5"
+  ]
+}
