@@ -62,3 +62,13 @@ with (out/'editions.csv').open('w',encoding='utf-8',newline='') as stream:
     writer.writerows(rows)
 sample={'xml':xml,'csv':(out/'editions.csv').read_text(encoding='utf-8')}
 (base/'sample.js').write_text('const teachingSample = ' + json.dumps(sample,ensure_ascii=False) + ';\n',encoding='utf-8')
+
+# Second press proof: the designer regenerated both Coast EANs after the first audit.
+with (out/'editions.csv').open(encoding='utf-8',newline='') as src:
+    revised=list(csv.DictReader(src))
+for row in revised[:2]:
+    row['scan_ean']=row['registered_isbn']
+with (out/'editions-revised.csv').open('w',encoding='utf-8',newline='') as dst:
+    export=csv.DictWriter(dst,fieldnames=list(revised[0]),lineterminator='\n')
+    export.writeheader()
+    export.writerows(revised)

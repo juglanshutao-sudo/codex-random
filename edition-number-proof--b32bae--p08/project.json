@@ -5,9 +5,9 @@
   "slot": "P08",
   "title": "封底书号校样 · Edition Number Proof",
   "category": "C",
-  "core_mechanism": "按 ISBN 范围 XML 的两级闭区间确定分段，关联出版社版次登记、封底展示号与 EAN 主码，定位校验位正确的跨 SKU 错配。",
-  "status": "V1",
-  "version": "V1",
+  "core_mechanism": "ISBN 范围 XML 两层闭区间分段，登记、封底与 EAN 的跨 SKU 错配定位，以及同快照下按 SKU 联结初稿和改稿的逐项交接。",
+  "status": "V3_pending_independent_retest",
+  "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 48108 --bind 127.0.0.1",
   "keywords": [
@@ -19,9 +19,26 @@
     "版次错配"
   ],
   "evidence": {
-    "desktop": "evidence/desktop.png",
-    "mobile": "evidence/mobile.png",
-    "test_results": "evidence/v1-results.json",
-    "report": "evidence/proof.html"
-  }
+    "desktop": "evidence/v3/handoff-desktop.png",
+    "mobile": "evidence/v3/handoff-mobile.png",
+    "test_results": "evidence/v3/results.json",
+    "report": "evidence/v3/handoff.html",
+    "v1_reproduction": "evidence/v1-repro/results.json",
+    "v2": "evidence/v2/results.json",
+    "machine_handoff": "evidence/v3/handoff.json"
+  },
+  "feedback_sources": {
+    "version": "V1",
+    "frozen_commit": "dd083109713357a9e4ab0c84b5629c9f3d8439bf",
+    "records": [
+      "reviews/P08/blind-v1.md",
+      "reviews/P08/product-v1.md"
+    ]
+  },
+  "sources": [
+    "https://www.isbn-international.org/range_file_generation",
+    "https://www.loc.gov/marc/bibliographic/bd020.html",
+    "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry",
+    "https://isbnlib.readthedocs.io/en/latest/info.html"
+  ]
 }

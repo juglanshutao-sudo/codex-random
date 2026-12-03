@@ -12,9 +12,12 @@ python -m http.server 48108 --bind 127.0.0.1
 
 1. 用出版社登记簿准备 UTF-8 CSV。每个 SKU 一行，复制登记 ISBN，另行录入封底排字和扫描枪输出，两条封底来源应独立取得。可从「文件说明」下载模板。ISBN、主码和附加码都应在电子表格中设为文本，以保留前导零。
 2. 为正式校样从机构官网下载 XML。点「导入文件」同时选择 XML 与 CSV。快照、清单、结果整批替换；导入失败保留原批次，修正文件后可在同一窗口重试。[国际 ISBN 机构范围文件](https://www.isbn-international.org/range_file_generation)
-3. 选「待复核」或按 SKU、书名、装帧检索。每张校样并排显示登记与扫描主码，标出变化的数字和扫描号归属。下表保留来源数据，「查看范围依据与问题明细」可追溯两次查询。窄屏清单可横向滑动。
+3. 选「待复核」或按 SKU、书名、装帧检索。每张校样并排显示登记与扫描主码，标出变化的数字和扫描号归属。下表保留来源数据，「查看范围依据与问题明细」可追溯两次查询。窄屏清单可横向滑动，也可用「上一个」「下一个」逐版浏览。每张目录卡直接显示复核状态。
 4. 「下载问题清单」导出整批 JSON，含逐项问题、输入原值、规范号、各字段匹配 SKU、分段与命中规则。「导出打印校样」生成可离线重开的独立 HTML，打开后可打印或保存 PDF。两种导出都带范围消息序号、日期与两份输入的 SHA-256。
-5. 在排版文件中纠正错换，重新扫码，更新 CSV，再用同一快照复校。页面刷新回到教学样本；原 XML、源 CSV、交付校样请自行归档。
+5. 在排版文件里改正主码，重新扫描，取得完整的回稿 CSV。在「复校改稿」中选择它，工具自动沿用初校范围快照。展开「逐版改动与未交回记录」查看各字段的旧值、新值、消失的问题与新检出的问题。初校单始终作为本次会话的基准，多次复校可以比较不同稿次。
+6. 下载本轮 JSON 或打印校样交给制作负责人。报告附初校 CSV、改稿 CSV 和范围文件的 SHA-256，并把未交回版次保留在交接记录内。书名、装帧或规范登记号改变时须核对原登记簿。刷新页面会重载教学样本，正式归档应保存两份 CSV、XML 和报告；重做旧交接时先导入初校资料。
+
+要立即体验改稿交接，在默认教学样本中选择「复校改稿」，载入 [第二稿示例](examples/editions-revised.csv)。两条错误扫描主码消项，三版仍待复核，两版持续相符。[已重开的交接样张](evidence/v3/handoff.html) · [交接 JSON](evidence/v3/handoff.json) · [交付 PDF](evidence/v3/handoff.pdf)
 
 ### 输入字段
 
@@ -26,7 +29,7 @@ python -m http.server 48108 --bind 127.0.0.1
 | `scan_ean` | 扫描枪给出的十三位主码；缺失、格式、非书号前缀与校验位错误分别记录 |
 | `price_addon` | 可选列，五位 ASCII 数字或空。独立保留，不进行价格解码 |
 
-CSV 支持 BOM、不同列顺序、双引号、引号内换行和逗号。缺少必需列、无数据、重号 SKU 或畸形引号会拒绝整份清单。同一有效书号登记在多个 SKU 时保留所有候选；缺失有效登记号的 SKU 进入复核。
+CSV 支持 BOM、不同列顺序、双引号、引号内换行和逗号。每行 JSON 的 `raw` 保存七个支持字段的 CSV 解码原值，包括引号包裹内容内的首尾空白。顶层书号、主码和附加码也保留原串；`numbers` 保存独立计算结果。标题、装帧和 SKU 的顶层值去除首尾空白用于检索，原串可在 `raw` 找回。文件 SHA-256 可核对整份原字节。缺少必需列、无数据、重号 SKU 或畸形引号会拒绝整份清单。同一有效书号登记在多个 SKU 时保留所有候选；缺失有效登记号的 SKU 进入复核。
 
 ## 两个难点
 
@@ -50,15 +53,17 @@ CSV 支持 BOM、不同列顺序、双引号、引号内换行和逗号。缺少
 ```sh
 node tests/v0.cjs
 python tests/verify.py
-python tests/verify.py --official --evidence evidence
+python tests/verify.py --official
+python -B tests/rounds.py v3
 ```
 
-界面验证使用 Python 3、Playwright 与 Chromium。可用环境变量 `CHROMIUM` 指定浏览器可执行文件。普通验证无外网依赖，脚本启动随机回环端口；`--official` 会从官网获取一次原始 XML，在内存中验证。指定 `--evidence` 会写入该目录。运行 `python tests/make_fixture.py` 可重新生成全部自制输入和演示脚本。
+界面验证使用 Python 3、Playwright 与 Chromium。为单次复验加 `--evidence 新目录` 即可保留下载与截图，历史文件已按阶段归档。可用环境变量 `CHROMIUM` 指定浏览器可执行文件。普通验证无外网依赖，脚本启动随机回环端口；`--official` 会从官网获取一次原始 XML，在内存中验证。指定 `--evidence` 会写入该目录。运行 `python tests/make_fixture.py` 可重新生成全部自制输入和演示脚本。
 
 - [V0 原始结果](evidence/v0.txt) 和 [阶段记录](STAGES.md) 记录区间两端、相邻号、非定义号段、右补零及 X 转换。
 - [V1 浏览器结果](evidence/v1-results.json) 含浏览器版本、真实 XML 消息元数据与 SHA-256、编辑后再导入、筛选、导出重开及错误恢复的断言结果。
 - [输入清单](examples/editions.csv) 与 [教学 XML](examples/teaching-ranges.xml) 生成 [机器问题清单](evidence/issues.json)、[打印 HTML](evidence/proof.html) 和 [A4 PDF](evidence/proof.pdf)。演示七个 SKU 有五个待复核，修正两行扫描串后剩三个，分别是号段待核、缺主码与错误校验位。
-- [桌面截图](evidence/desktop.png) 与 [390 像素宽截图](evidence/mobile.png) 来自上述真实 Chromium 流程。
+- 原值回归有 [V1 复现](evidence/v1-repro/results.json) 和 [V2 改后实测](evidence/v2/results.json)，可对照同一带空格封底串。当前 [V3 复校实测](evidence/v3/results.json) 验证新增、漏交、登记基准变更、错误回稿重试与多次对比。
+- [桌面复校工作台](evidence/v3/handoff-desktop.png) 与 [390 像素宽复校截图](evidence/v3/handoff-mobile.png) 来自真实 Chromium 操作。[混合回稿的机器记录](evidence/v3/mixed-return.json) 包含未交回版次的初校原文与问题；其本轮问题值为 null。
 
 ## 数据来源、作者与使用范围
 

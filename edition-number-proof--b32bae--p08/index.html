@@ -6,20 +6,26 @@
 <button class="ink" id="import">导入文件 <span aria-hidden="true">↗</span></button></div></header>
 <main><section class="mast"><div><div class="meta mast-meta" id="dataset"></div><h1>封底书号校样</h1><p id="summary"></p></div>
 <div class="snapshot"><span class="caption">范围快照</span><strong id="serial"></strong><span id="date"></span></div></section>
+<section id="handoff" class="handoff" aria-live="polite" hidden></section>
 <div class="workspace"><aside><div class="aside-title"><h2>版次清单</h2><span class="count" id="total"></span></div>
 <div class="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="搜索 SKU 或书名" placeholder="搜索 SKU 或书名"></div>
 <div class="filters" id="filters" aria-label="筛选版次"></div>
+<div class="stepper"><span id="position" aria-live="polite"></span><button id="prev-edition" aria-label="上一个版次">← 上一个</button><button id="next-edition" aria-label="下一个版次">下一个 →</button></div>
 <div id="rows" aria-label="选择版次"></div><p id="empty" hidden>没有符合条件的版次。</p></aside>
 <section id="detail" class="detail" aria-label="当前版次"></section></div>
 <section class="exports"><div><strong>交付校样</strong><span>导出范围为整份清单</span></div><div class="actions">
-<button id="json">下载问题清单 <span aria-hidden="true">↓</span></button><button id="print">导出打印校样 <span aria-hidden="true">↓</span></button></div></section></main>
+<button id="revision-open" class="rev-button">复校改稿</button><button id="json">下载问题清单 <span aria-hidden="true">↓</span></button><button id="print">导出打印校样 <span aria-hidden="true">↓</span></button></div></section></main>
 <dialog id="importer"><form id="import-form"><div class="dialog-head"><h2>导入校样资料</h2><button type="button" class="close" aria-label="关闭">×</button></div><p>选择同一批次的机构范围快照与出版社清单。两个文件都在本机读取。</p>
 <label>机构范围快照 <small>XML</small><input id="xmlfile" type="file" required accept=".xml,application/xml"></label>
 <label>版次与封底清单 <small>UTF-8 CSV</small><input id="csvfile" type="file" required accept=".csv,text/csv"></label>
 <p id="failure" role="alert"></p><button class="ink" id="submit">开始校对</button></form></dialog>
+<dialog id="revision-dialog"><form id="revision-form"><div class="dialog-head"><h2>复校改稿</h2><button type="button" class="close" aria-label="关闭">×</button></div>
+<p id="revision-base"></p><label>本轮完整版次清单 <small>UTF-8 CSV</small><input type="file" required id="revision-file" accept=".csv,text/csv"></label>
+<p>用初校的同一范围快照重新检查，按 SKU 对读前后原文。未交回的版次也会进入交接记录。</p>
+<p id="revision-error" role="alert"></p><button id="revision-submit" class="ink">生成复校记录</button></form></dialog>
 <dialog id="guide"><div class="dialog-head"><h2>文件说明</h2><button class="close" aria-label="关闭">×</button></div>
 <p>从国际 ISBN 机构取得本次使用的 XML，保留原文件。清单每行填一个在制版次，SKU 必须唯一。</p>
 <p>按示例 CSV 提供书名、装帧、登记 ISBN、封底排字和扫描枪输出。扫描主码单独填十三位数字；价格附加码可留空或填五位。</p>
-<div class="help-links"><a href="examples/editions.csv" download>下载 CSV 示例</a><a href="examples/teaching-ranges.xml" download>下载教学 XML</a><a href="https://www.isbn-international.org/range_file_generation" target="_blank" rel="noopener">机构范围文件 ↗</a></div>
-<p>当前页面关闭后不保留导入文件。打印校样可离线重开并打印。修改源清单后重新导入两份文件即可复校。</p><button id="reset">载入教学样本</button></dialog>
-<script src="isbn.js"></script><script src="proof.js"></script><script src="sample.js"></script><script src="app.js"></script></body></html>
+<div class="help-links"><a href="examples/editions.csv" download>下载 CSV 示例</a><a href="examples/editions-revised.csv" download>下载改稿示例</a><a href="examples/teaching-ranges.xml" download>下载教学 XML</a><a href="https://www.isbn-international.org/range_file_generation" target="_blank" rel="noopener">机构范围文件 ↗</a></div>
+<p>当前页面关闭后不保留导入文件。打印校样可离线重开并打印。在「复校改稿」中提交改好的整份 CSV，记录会保留首轮依据和两次文件摘要。</p><button id="reset">载入教学样本</button></dialog>
+<script src="isbn.js"></script><script src="proof.js"></script><script src="revision.js"></script><script src="sample.js"></script><script src="app.js"></script></body></html>

@@ -78,7 +78,8 @@ function parseManifest(text) {
   const ids = new Set();
   return records.map((cells,i) => {
     if (cells.length !== header.length) throw Error("第 " + (i+2) + " 条 CSV 记录列数不一致。");
-    const row = Object.fromEntries(fields.map(k => [k,(cells[header.indexOf(k)] ?? "").trim()]));
+    const raw = Object.fromEntries(fields.map(k => [k,cells[header.indexOf(k)] ?? ""]));
+    const row = {...raw,raw,sku:raw.sku.trim(),title:raw.title.trim(),binding:raw.binding.trim()};
     if (!row.sku || !row.title || !row.binding) throw Error("第 " + (i+2) + " 条记录缺少 SKU、书名或装帧。");
     if (ids.has(row.sku)) throw Error("SKU 重复：" + row.sku);
     ids.add(row.sku);
@@ -123,12 +124,12 @@ function reconcile(manifest, snapshot) {
       if (field === "cover_isbn" && number.sourceLength === 10)
         issue("legacy_display",field,"封底为旧式十位书号，请核对本次印制的十三位展示号。");
       if (field === "cover_isbn" && number.sourceLength === 13 && number.range.parts) {
-        const printed = row[field].replace(/^ISBN(?:-13)?\s*[:：]?\s*/i,"").trim().replace(/[‐‑]/g,"-");
+        const printed = row[field].trim().replace(/^ISBN(?:-13)?\s*[:：]?\s*/i,"").trim().replace(/[‐‑]/g,"-");
         if (printed.includes("-") && printed.replace(/\s+/g,"") !== number.range.parts.join("-"))
           issue("display_hyphens",field,"封底连字符与快照分段不同。");
       }
     }
-    if (row.price_addon && !/^[0-9]{5}$/.test(row.price_addon))
+    if (row.price_addon.trim() && !/^[0-9]{5}$/.test(row.price_addon.trim()))
       issue("addon_format","price_addon","价格附加码应独立填写五位数字。");
     return {...row, numbers, issues};
   });
