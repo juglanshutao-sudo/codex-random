@@ -17,7 +17,7 @@ READINGS = "observation well point measured reading unit direction release sourc
 LEDGER = "entry well point start end recorded policy datum lsd offset unit source".split()
 TIES = "entry well from_datum to_datum start end shift_m source".split()
 SIDE = "entry source start end recorded policy datum lsd_m offset_m depth_lsd_m elevation_m".split()
-COMPARE = "transform_entry transform_source shift_m old_in_new_datum_m delta_m later_prospective_entry status reason".split()
+COMPARE = "transform_entry transform_source shift_m old_in_new_datum_m delta_m later_prospective_entry prospective_state status reason".split()
 OUTPUT = READINGS + [f"{prefix}_{field}" for prefix in ("old", "new") for field in SIDE] + COMPARE
 UNITS = {"m": Decimal(1), "cm": Decimal(".01"), "ft": Decimal(".3048")}
 TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)")
@@ -109,7 +109,11 @@ class Periods:
     def upcoming(self, key, when):
         candidates = [(start, row["entry"]) for start, _, row in self.by_key.get(key, ())
                       if row["policy"] == "prospective" and start > when]
-        return min(candidates)[1] if candidates else ""
+        if not candidates:
+            return "", ""
+        nearest = min(start for start, _ in candidates)
+        entries = sorted(entry for start, entry in candidates if start == nearest)
+        return "|".join(entries), "multiple" if len(entries) > 1 else "single"
 
 
 def calculate(row, distance):
@@ -133,9 +137,11 @@ def replay(obs, old, new, ties):
     try:
         if not obs["well"] or not obs["point"]:
             raise Issue("missing_well_or_point")
+        when = instant(obs["measured"])
+        key = (obs["well"], obs["point"])
+        out["later_prospective_entry"], out["prospective_state"] = new.upcoming(key, when)
         if not obs["source"]:
             raise Issue("missing_observation_source")
-        when = instant(obs["measured"])
         if obs["direction"] not in {"up", "down"}:
             raise Issue("unknown_direction")
         distance = metres(obs["reading"], obs["unit"])
@@ -143,7 +149,6 @@ def replay(obs, old, new, ties):
             raise Issue("negative_unsigned_reading")
         if obs["direction"] == "up":
             distance = -distance
-        key = (obs["well"], obs["point"])
         reasons = []
         for side, periods in (("old", old), ("new", new)):
             try:
@@ -156,7 +161,6 @@ def replay(obs, old, new, ties):
                 reasons.append(f"{side}:{error}")
         if reasons:
             raise Issue("/".join(reasons))
-        out["later_prospective_entry"] = new.upcoming(key, when)
         shift = Decimal(0)
         if out["old_datum"] != out["new_datum"]:
             transform = ties.select((obs["well"], out["old_datum"], out["new_datum"]), when, "datum_tie")
