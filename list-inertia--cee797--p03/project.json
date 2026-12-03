@@ -2,10 +2,10 @@
   "title": "同样的请求频率会颠倒自组织列表的平均查找代价吗？",
   "category": "F",
   "core_mechanism": "生成留在上次请求或按固定边际重新抽样的平稳序列，在同一请求上累计位置代价；小列表上按排列与上次请求联合状态作逐步概率递推，得到有限时域期望。",
-  "status": "待独立评审",
+  "status": "待独立复验",
   "project_id": "20261202-cee797083aff-P03",
   "batch_id": "20261202-cee797083aff",
-  "version": "V1",
+  "version": "V3",
   "owner": "/root/p03",
   "path": "list-inertia--cee797--p03",
   "run": "python3 -B reproduce.py",
@@ -16,6 +16,8 @@
     "相邻交换",
     "马尔可夫请求",
     "有限时域",
-    "配对模拟"
+    "配对模拟",
+    "Bernstein 多项式",
+    "交点认证"
   ]
 }

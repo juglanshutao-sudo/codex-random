@@ -68,6 +68,36 @@ class Oracles(unittest.TestCase):
         self.assertEqual(max(counts),50)
         self.assertEqual(repeats,49)
 
+    def test_constant_sample_and_proved_constant_paths(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+            for mode in ("both", "sample"):
+                for weights, expected in [("9998,1,1","no_sample_variation"),("3,1","proved_constant"),
+                                          ("0,0,1","proved_constant")]:
+                    out = Path(temp)/(mode+weights)
+                    cmd = [sys.executable,"-B",str(ROOT/"experiment.py"),"--out",str(out),
+                           "--mode",mode,"--weights",weights,"--rho","1","--steps","3",
+                           "--replicates","512","--seed","8306"]
+                    subprocess.run(cmd,check=True,capture_output=True)
+                    with (out/"summary.csv").open() as stream:
+                        row = next(csv.DictReader(stream))
+                    self.assertEqual(row["ci_status"],expected)
+                    if expected == "no_sample_variation":
+                        self.assertEqual(row["approx_ci95_low"],"")
+                        self.assertEqual(row["approx_ci95_high"],"")
+                        self.assertEqual(float(row["paired_se"]),0)
+                        self.assertLess(float(row["bounded_ci95_low"]),-1/30000)
+                        self.assertGreater(float(row["bounded_ci95_high"]),0)
+                    else:
+                        truth = 0 if weights == "3,1" else -1/3
+                        self.assertEqual(float(row["bounded_ci95_low"]),truth)
+                        self.assertEqual(float(row["bounded_ci95_high"]),truth)
+
+    def test_literature_stationary_baseline(self):
+        for rho, expected in [(F(0),(F(241,140),F(67,40))),
+                              (F(1,2),(F(381,280),F(377,270)))]:
+            _, values = finite((6,3,1),rho,(0,1,2),60,True)
+            self.assertEqual((values["mtf"],values["transpose"]),expected)
+
     def test_cli_roundtrip(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             out = Path(temp)/"case"
