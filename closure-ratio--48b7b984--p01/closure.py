@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 from decimal import Decimal, InvalidOperation, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 D = Decimal
@@ -68,7 +69,7 @@ def pearson(xs, ys, names, tolerance):
     return dict(value=float(gram/scale), status='defined')
 
 
-def summarize(rows, ids, keep, pair, tolerance):
+def summarize(rows, ids, keep, pair, tolerance, proportional):
     records, ratios, xs, ys = [], [], [], []
     a,b = pair
     for sample, row in zip(ids, rows):
@@ -77,11 +78,12 @@ def summarize(rows, ids, keep, pair, tolerance):
         x,y = percentages[a],percentages[b]
         xs.append(x)
         ys.append(y)
-        ratios.append((x/y).ln())
+        if not proportional:
+            ratios.append((x/y).ln())
         records.append(dict(sample=sample, denominator=str(total),
                             percent={k:format(v,'.16g') for k,v in percentages.items()}))
     return dict(keep=keep, pearson=pearson(xs,ys,pair,tolerance),
-                vlr=float(sample_variance(ratios)),rows=records)
+                vlr=0.0 if proportional else float(sample_variance(ratios)),rows=records)
 
 
 def audit(path, pair, requested=None, scales=None, tolerance='1e-12'):
@@ -104,21 +106,24 @@ def audit(path, pair, requested=None, scales=None, tolerance='1e-12'):
         if ordered not in views:
             views.append(ordered)
     with localcontext() as ctx:
-        ctx.prec = 64
+        # Allow cancellation between log ratios of adjacent 40-digit fractions.
+        ctx.prec = 128
         factors = [positive(s,'scale') for s in scales] if scales is not None else [D(1)]*len(ids)
         if len(factors)!=len(ids):
             raise ValueError("one scale per row required")
         rows_scaled = [{k:v*f for k,v in row.items()} for row,f in zip(rows,factors)]
         a,b = pair
-        direct = sample_variance([r[a].ln()-r[b].ln() for r in rows])
+        ratio = Fraction(rows[0][a]) / Fraction(rows[0][b])
+        proportional = all(Fraction(r[a]) == ratio * Fraction(r[b]) for r in rows)
+        direct = D(0) if proportional else sample_variance([r[a].ln()-r[b].ln() for r in rows])
         result = dict(pair=list(pair), samples=ids, row_scales=list(map(str,factors)),
                       relative_span_tolerance=str(tol), log_base='e', ddof=1,
                       raw_pearson=pearson([r[a] for r in rows],[r[b] for r in rows], pair,tol),
                       scaled_raw_pearson=pearson([r[a] for r in rows_scaled],[r[b] for r in rows_scaled],pair,tol),
                       raw_log_difference_vlr=float(direct), views=[])
         for keep in views:
-            view = summarize(rows,ids,keep,pair,tol)
-            scaled = summarize(rows_scaled,ids,keep,pair,tol)
+            view = summarize(rows,ids,keep,pair,tol,proportional)
+            scaled = summarize(rows_scaled,ids,keep,pair,tol,proportional)
             view.update(scaled_pearson=scaled['pearson'], scaled_vlr=scaled['vlr'],
                         vlr_minus_raw=view['vlr']-float(direct))
             result['views'].append(view)
