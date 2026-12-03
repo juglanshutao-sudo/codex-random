@@ -69,6 +69,24 @@ class Diagram:
         else:
             raise ValueError(f"未知投影动作 {command}")
 
+    def match_holders(self, holders):
+        """Relabel a representative using actual people at its fixed stations."""
+        if set(holders) != set(STATIONS) or set(holders.values()) != set(START):
+            raise ValueError("四个站位需分别对应 A、B、C、D")
+        rename = {self.holders[s]: holders[s] for s in STATIONS}
+        recolor = {}
+        for pair in ("AD", "BC"):
+            first, second = (ROPE[rename[end]] for end in pair)
+            if first != second:
+                raise ValueError("标准图与原图的绳端配对不一致")
+            recolor[pair] = first
+        for strand in self.strands:
+            strand.rope = recolor[strand.rope]
+        for crossing in self.crossings:
+            crossing.over = rename[crossing.over]
+            crossing.under = rename[crossing.under]
+        self.holders = dict(holders)
+
     def svg(self):
         # Use physical dimensions to preserve detail when opening the SVG on its own.
         w, h = self.width, self.height

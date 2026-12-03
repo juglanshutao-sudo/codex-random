@@ -1,7 +1,8 @@
 """Self-contained printable HTML worksheets. No JavaScript or network resources."""
 from html import escape
 from conway import move, show, representative
-from drawing import Diagram, draw, STATIONS
+from drawing import Diagram, draw, STATIONS, ROPE
+from cues import ACTION_DIAGRAMS, STOP_DIAGRAM
 
 
 CSS = """
@@ -21,6 +22,9 @@ footer { border-top: 1px solid #91a49b; margin-top: 18px; padding-top: 7px; font
 table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 16px }
 th,td { text-align:left; padding:5px 7px; border-bottom:1px solid #cbd6cf }
 th { color:#11555b } thead { display:table-header-group } tr { break-inside:avoid }
+.cue svg { display:block; width:100%; height:100px; margin:5px 0 }
+.stop { display:flex; align-items:center; gap:15px; padding:6px 0 }
+.stop svg { width:145px; flex-shrink:0 }
 .cue strong { display:block; color:#11555b } .note { border-left: 3px solid #ae643a; padding-left:10px }
 @media print { body { padding:0; margin:0; max-width:none; font-size:11pt }
  h1 { font-size: 27pt } h2 { font-size:15pt; break-after:avoid } figure svg { height:55mm }
@@ -28,7 +32,8 @@ th { color:#11555b } thead { display:table-header-group } tr { break-inside:avoi
 @media (max-width:530px) { body { margin:15px auto; padding:0 12px } h1 {font-size:28px}
  .two { grid-template-columns:1fr } table {font-size:12px} td,th {padding:4px 2px} }
 """
-SETUP = ("四人俯视方场，从左上起逆时针标 A、B、C、D。A 与 D 持同一根绳，B 与 C 持另一根。"
+VIEW = "指挥站在南侧，面向北。从上方俯视，纸面上北下南、左西右东；“右侧”是场地东边。"
+SETUP = ("从左上起逆时针标 A、B、C、D。A 与 D 持同一根绳，B 与 C 持另一根。"
          "站位 NW、NE、SE、SW 固定在地上，字母随人移动。")
 CUES = ('<div class="two"><div class="cue"><strong>S · SWAP　右侧换位</strong>'
         '当前右上举绳跨过右下，两人互换位置。左侧两人原地持绳。</div>'
@@ -57,19 +62,22 @@ def table(headings, rows):
 
 def blind_sheet(value, commands):
     pages = []
-    spans = [commands[i:i+14] for i in range(0, len(commands), 14)] or [[]]
+    per_page = 8
+    spans = [commands[i:i+per_page] for i in range(0, len(commands), per_page)] or [[]]
     for j, block in enumerate(spans):
         out = header("指挥卡", "只看分数，指挥解缠")
-        out += f'<p>把舞步历史交给另一组。本页起始分数 <b>{show(value)}</b>，从当前站位继续。</p>' + CUES
+        out += f'<p>把舞步历史交给另一组。本页起始分数 <b>{show(value)}</b>，从当前站位继续。</p>'
+        out += f'<p>{VIEW}</p>' + ACTION_DIAGRAMS
         rows = []
-        for k, command in enumerate(block, j*14+1):
+        for k, command in enumerate(block, j*per_page+1):
             after = move(value, command)
             rows.append((k, show(value), NAMES[command], show(after)))
             value = after
         if rows:
             out += table(["步", "喊前", "口令", "喊后"], rows)
         if j == len(spans)-1:
-            out += f'<p class="note"><b>STOP</b>　{ENDING}</p>'
+            out += (f'<div class="stop">{STOP_DIAGRAM}<div><b>STOP · 固定四角</b><br>{ENDING}'
+                    '沿上排绳从 NW 摸到 NE，再沿下排绳从 SW 摸到 SE，核对两条绳的终点。</div></div>')
         out += (f'<footer>正数或无穷时转位，负数时换位，零时停。'
                 f'这张卡只根据起始分数生成。　{j+1} / {len(spans)}</footer>')
         pages.append(out)
@@ -96,7 +104,7 @@ def replay_sheet(commands, hide=False):
         frames.append(plate(diagram.svg(), f"<b>{i:02d}　{desc}</b>　{fraction}<br>站位 NW / NE / SE / SW　{who}"))
     for i in range(0, len(frames), 4):
         out = header("持绳者图谱", "按图复演两绳舞步")
-        out += f"<p>{SETUP}</p>" + CUES
+        out += f"<p>{VIEW}{SETUP}</p>" + CUES
         out += '<div class="two">' + "".join(frames[i:i+4]) + "</div>"
         out += (f'<footer>线条断口表示从下方通过。连续线在上。青色 AD，赭色 BC，'
                 f'每个端点另标持绳者字母。　舞步图谱 {i//4+1} / {(len(frames)+3)//4}</footer>')
@@ -104,12 +112,18 @@ def replay_sheet(commands, hide=False):
     if not hide:
         final = header("教师核对页", f"终场分数　{show(value)}")
         ref = draw(representative(value))
+        ref.match_holders(diagram.holders)
         final += '<div class="two">' + plate(diagram.svg(), f'本次原始投影 · {len(diagram.crossings)} 处交叉') + plate(
             ref.svg(), f'连分数标准代表 · {len(ref.crossings)} 处交叉') + "</div>"
-        final += ("<p>比较两图的固定站位与绳路。代表图从水平态重新构造，持绳者字母和绳色"
-                  "只用来追踪各自演示中的绳子。相同分数表示遗忘这些身份后，两条绳能保持端点位置整理成同一形状。</p>")
+        final += (f"<p>{VIEW}请按两图四角的同一组人名和绳色核对，左图是停下时的投影，"
+                  "右图是保持这些绳端位置可以整理出的标准代表。</p>")
         if value == (0, 1):
-            final += f'<p class="note">{ENDING}</p>'
+            h = diagram.holders
+            lines = []
+            for side, left, right in [("上排","NW","NE"), ("下排","SW","SE")]:
+                rope = "青绳" if ROPE[h[left]] == "AD" else "赭绳"
+                lines.append(f"{side}{rope}从 {left}·{h[left]} 到 {right}·{h[right]}")
+            final += f'<p class="note">{ENDING}{"，".join(lines)}。</p>'
         final += "<h2>核对交叉</h2>"
         rows = [(x.step, f"{x.over} 上跨 {x.under}") for x in diagram.crossings]
         final += table(["首次形成的步号", "当步持绳者"], rows) if rows else "<p>本轮没有换位。</p>"

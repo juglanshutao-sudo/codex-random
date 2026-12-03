@@ -9,7 +9,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from conway import fraction, move, reduced, representative, untangle
-from drawing import draw, STATIONS
+from drawing import draw, STATIONS, ROPE, INK
 
 HERE = Path(__file__).resolve().parent
 
@@ -61,6 +61,30 @@ class AlgebraAndDiagram(unittest.TestCase):
                     v=move(v,cmd)
                 self.assertEqual(reduced(b-a,a-c),v)
 
+    def test_canonical_projection_preserves_people_and_ropes(self):
+        permutations, signs = set(), set()
+        for length in range(9):
+            for commands in product(["SWAP", "ROTATE"], repeat=length):
+                original = draw(commands)
+                value = (0, 1)
+                for command in commands:
+                    value = move(value, command)
+                ref = draw(representative(value))
+                ref.match_holders(original.holders)
+                self.assertEqual(ref.holders, original.holders)
+                permutations.add(tuple(ref.holders[s] for s in STATIONS))
+                signs.add(0 if not value[0] else 1 if value[0]>0 else -1)
+                for station, point in zip(STATIONS, [(0,0), (ref.width,0),
+                                          (ref.width,ref.height), (0,ref.height)]):
+                    touching = [s.rope for s in ref.strands if point in (s.points[0],s.points[-1])]
+                    self.assertEqual(touching, [ROPE[original.holders[station]]])
+                xml = ET.fromstring(ref.svg())
+                circles = xml.findall("{*}circle")
+                self.assertEqual([node.get("fill") for node in circles],
+                                 [INK[ROPE[original.holders[s]]] for s in STATIONS])
+        self.assertEqual(len(permutations),24)
+        self.assertEqual(signs,{-1,0,1})
+
     def test_physical_half_turn(self):
         self.assertEqual(draw(["ROTATE"]*2).holders,dict(zip(STATIONS,"CBAD")))
         self.assertEqual(draw(["ROTATE"]*4).svg(),draw([]).svg())
@@ -93,7 +117,14 @@ class BlackBox(unittest.TestCase):
             self.assertEqual(len(ET.parse(model).findall("{*}polyline")),8)
             self.assertEqual(run.returncode,0,run.stderr)
             self.assertEqual([line.split()[1] for line in run.stdout.splitlines()[1:-1]],["ROTATE","SWAP","SWAP"])
-            self.assertNotIn("SSRS",card.read_text())
+            content = card.read_text()
+            self.assertNotIn("SSRS",content)
+            self.assertIn("站在南侧",content)
+            self.assertIn("从上方俯视",content)
+            for labeled_diagram in ["右侧换位顺序图","全场逆时针站位图","停止后水平理绳的参照"]:
+                self.assertIn(labeled_diagram,content)
+            self.assertNotIn("NW·B",content)
+            self.assertNotIn("NW·A",content)
             self.assertEqual(cli("replay","SSRS","--sheet",card,"--hide-values").returncode,0)
             html=card.read_text()
             self.assertNotIn("教师核对页",html)
