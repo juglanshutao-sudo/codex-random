@@ -1,5 +1,5 @@
 {
-  "format": "trigger-folio/1",
+  "format": "trigger-folio/3",
   "station": "Bench",
   "device": "Logger",
   "start": "2026-12-01T12:00:00",
@@ -29,7 +29,9 @@
       "skew_us": "0",
       "primary": "1",
       "secondary": "1",
-      "side": "P"
+      "side": "P",
+      "raw_min": "-32767",
+      "raw_max": "32767"
     }
   ],
   "digital": [
@@ -60,5 +62,19 @@
       "time_ms_exact": "-1/20"
     }
   ],
-  "selected_count": 2
+  "selected_count": 2,
+  "analog_exceptions": [
+    {
+      "sample": 4,
+      "channel": "A1",
+      "raw": 99999,
+      "quality": "missing"
+    }
+  ],
+  "sha256": {
+    "cfg": "790002e37b9e7faa98548fc9cdd3b130aa7c9aadba5ed5ae90e2014b735b3585",
+    "dat": "49242920e83d18596d612bddb91db7a69d56ca7b0170776902b9556708a52a94",
+    "waveform.csv": "f56cf2bf0ad6c8a9c613af027caec7e837594e918bb405a0778018bddf143bf8"
+  },
+  "metadata_sha256": "2614a086ae7507e5a987743aa6f4e8662bc99967820da905b1d724e17e4f0b16"
 }

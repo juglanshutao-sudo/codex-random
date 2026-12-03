@@ -5,10 +5,15 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P08",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["COMTRADE", "录波", "数字边沿", "触发窗"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "COMTRADE",
+    "录波",
+    "数字边沿",
+    "触发窗"
+  ],
   "demo": "examples/window/waveform.csv",
   "run": "python demo.py",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "V1 由批次负责人独立复核，TF-01、TF-02 已修正，V3 待独立复验"
 }

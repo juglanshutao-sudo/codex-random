@@ -1,0 +1,25 @@
+test_all_quality_states (test_quality.RawLimits.test_all_quality_states) ... ERROR
+test_invalid_limits (test_quality.RawLimits.test_invalid_limits) ... FAIL
+
+======================================================================
+ERROR: test_all_quality_states (test_quality.RawLimits.test_all_quality_states)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_quality.py", line 27, in test_all_quality_states
+    self.assertEqual([r["A1_quality"] for r in rows],
+                      ~^^^^^^^^^^^^^^
+KeyError: 'A1_quality'
+
+======================================================================
+FAIL: test_invalid_limits (test_quality.RawLimits.test_invalid_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_quality.py", line 41, in test_invalid_limits
+    with self.assertRaisesRegex(ValueError, "raw range"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=1, errors=1)

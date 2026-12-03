@@ -5,10 +5,16 @@
   "category": "B",
   "project_id": "20261202-f3af00c7-P09",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["惯性竞速", "方格纸", "向量", "分数几何", "最短路径"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "惯性竞速",
+    "方格纸",
+    "向量",
+    "分数几何",
+    "最短路径"
+  ],
   "demo": "index.html",
   "run": "python3 -m http.server 43109 --bind 127.0.0.1",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "P09/root-v1.md · SP-01 / SP-02 已实施，候选版本待独立复验"
 }

@@ -15,7 +15,7 @@ RAW = [-4,-2,0,2,4,2,0,-2,-2,-2,8,18]
 
 
 def table(body, count, *, first=0, last=None):
-    header = SAMPLE.split("##XFACTOR=")[0]
+    header = SAMPLE.split("##XFACTOR=")[0] + "##XFACTOR=1\n##YFACTOR=1\n"
     return (header + f"##FIRSTX={first}\n##LASTX={count-1 if last is None else last}\n"
             f"##NPOINTS={count}\n##XYDATA=(X++(Y..Y))\n{body}\n##END=\n")
 
@@ -76,6 +76,31 @@ class RelayTests(unittest.TestCase):
         s = decode(table("0.0 +2.5E-01 -1E+00\n0.67E1\n1.00@","4",last=1))
         self.assertEqual([v for v,_ in s.samples],[F(1,4),-1,51,0])
         self.invalid(table("0.0 A\n0.5 B\n1 C",3).replace("0.5 B","1 B"),"X_CHECK")
+
+    def test_explicit_calibration_and_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/"source.jdx"
+            out = Path(tmp)/"delivery"
+            cmd = [sys.executable, str(ROOT/"ordinate_relay.py"), str(src), "--out", str(out)]
+            for removed in (["##XFACTOR=2"], ["##YFACTOR=0.025"],
+                            ["##XFACTOR=2", "##YFACTOR=0.025"]):
+                with self.subTest(removed=removed):
+                    text = SAMPLE.replace("##FIRSTY=-0.1\n", "")
+                    for record in removed:
+                        text = text.replace(record + "\n", "")
+                    src.write_text(text)
+                    failure = subprocess.run(cmd, capture_output=True, text=True)
+                    self.assertEqual(failure.returncode, 2)
+                    self.assertEqual(json.loads(failure.stderr)["code"], "MISSING_FACTOR")
+                    self.assertFalse(out.exists())
+            src.write_text(SAMPLE)
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads((out/"checks.json").read_text())
+            self.assertEqual(report["factor_sources"], {
+                "XFACTOR": {"text": "2", "line": 8},
+                "YFACTOR": {"text": "0.025", "line": 9},
+            })
 
     def test_cli_publish_and_recover(self):
         with tempfile.TemporaryDirectory() as tmp:

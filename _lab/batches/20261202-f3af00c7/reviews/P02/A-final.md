@@ -1,0 +1,11 @@
+# P02 final independent review
+
+2026-12-03 UTC. Original reviewer A, `/root/review_a`, independent problem, prior-work and inference-scope review. I extracted this project from immutable commit `c381cbe031ff7be922a52cc5c35f2910707b4caf` using `python -B /tmp/f3-freeze.py c381cbe0 P02`. New outputs went to temporary paths. The commands below ran from the extracted project directory.
+
+**PASS.** The authors supply the requested control at fixed mean and variance, identify its remaining fourth-moment difference, and retain the registered two-scale verdict.
+
+I ran `python -B dimer.py study --out /tmp/f3-a-final-reg02`, `python -B dimer.py explore --out /tmp/f3-a-final-ex02` and `python -B -m unittest discover -s tests -q`. Recursive directory diffs against examples/registered and examples/exploratory returned 0, covering all 4,800 primary and 10,800 exploratory trials. All 10 tests passed. I read the finite-segment PMF method and checked the resulting exact distributions with a separate algorithm. For each gap length used, including length 10, I enumerated every permutation of its path edges, tracked occupied ends with integer masks, accumulated a histogram divided by (n−1)!, and convolved the gap histograms. The complete rational probability tables agreed for every one of the nine rings. Each had unit mass and the archived mean.
+
+Primary uniform-minus-odd differences were 25/3 and 20/27 percentage points, respectively supporting and rejecting the specified five-point threshold at m=4 and m=6. The exploratory matched-even-minus-odd differences were 55/6, 185/189 and 5/81 points at m=4,6,8, while uniform-minus-odd at m=8 was 5/126. The signs, denominators and use of analytic results for threshold decisions are consistent. The README preserves the Monte Carlo fluctuations and gives direct attribution to Flory.
+
+PREREGISTRATION.md retained SHA-256 5fb84ea59029cff299cbdc8a4d20b5c0eb234fe99a24288c459e7dcb0a3a824a. The exploratory design states that the reviewer had already seen the m=8 contrast. It does not present this as a blind prediction. Matching the first two moments leaves different fourth moments, which the report explicitly gives as 4 versus 1. The project supports distribution-specific finite-ring effects. No open role-A finding.

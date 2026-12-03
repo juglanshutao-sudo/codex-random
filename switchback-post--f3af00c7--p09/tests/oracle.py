@@ -92,3 +92,18 @@ tiny={'start':[1,1],'roads':[[0,0,4,2],[3,0,5,4]],'gates':[
 official=js("let c=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(require('./engine').solve(c).actions.length)",tiny)
 assert small_search(tiny)==official
 print(f'Fraction oracle: {len(cases)} segment/gate results, 3 winning traces and tiny optimality ({official} strokes) agree.')
+
+# Verify the real browser's downloaded practice sheet without using its state or
+# move validator. Recover velocity/acceleration from successive paper points.
+course=next(c for c in courses if c['id']=='exchange')
+points=[tuple(map(int,l.split(','))) for l in (ROOT/'evidence/branch-points.txt').read_text().splitlines()]
+assert points[0]==tuple(course['start'])
+v=(0,0); passed=0
+for p,q in zip(points,points[1:]):
+    new_v=tuple(b-a for a,b in zip(p,q))
+    assert all(abs(b-a)<=1 for a,b in zip(v,new_v))
+    passed=advance(course,p,q,passed)
+    assert passed is not None
+    v=new_v
+assert (len(points)-1,points[-1],v,passed)==(13,(15,13),(3,0),3)
+print('Browser-exported paper branch: 13 strokes, final (15,13), velocity (3,0), three forward stamps. PASS')

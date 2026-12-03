@@ -12,7 +12,21 @@ python folio.py examples/relay.cfg examples/relay.dat --start-ms=-.25 --end-ms=.
 python -m unittest discover -s tests -v
 ```
 
-直接打开 [波形 CSV](examples/window/waveform.csv)、[通道和边沿 JSON](examples/window/window.json) 或 [演示会话](evidence/v1/session.txt)。另有[不等间隔记录](examples/irregular-window/window.json)。输出路径已存在时会提示改名。起止允许负数、小数或分数，负的分数建议使用等号，例如 `--start-ms=-1/3`。无命中时仍生成只有标题的 CSV 与空边沿列表。
+直接打开 [波形 CSV](examples/window/waveform.csv)、[通道和边沿 JSON](examples/window/window.json) 或 [V3 重开会话](evidence/v3/session.txt)。另有[不等间隔记录](examples/irregular-window/window.json)。输出路径已存在时会提示改名。起止允许负数、小数或分数，负的分数建议使用等号，例如 `--start-ms=-1/3`。无命中时仍生成只有标题的 CSV 与空边沿列表。
+
+## 复核人如何重开交换件
+
+把 `waveform.csv`、`window.json` 放在同一目录。复核人使用本项目的 Python 源码，在任意工作目录传入该目录路径即可。以下从本项目目录运行。
+
+```sh
+python reopen.py examples/window
+python reopen.py examples/window --sample 4
+python reopen.py examples/window --cfg examples/relay.cfg --dat examples/relay.dat
+```
+
+接收端先检验 JSON 的语义内容摘要以及 CSV 全部字节的 SHA-256，核对行数，再展示样号、确切时间、通道计量值、原始码、质量状态及边沿区间。默认列出前八行，可指定原始样号。提供 CFG 或 DAT 时还会逐字节核对对应来源文件；只携带交换件时原始文件摘要供追溯。CSV 换行转换也会改变摘要。检测到混配、位翻转或缺件时返回退出码 2；重新复制原始的一对文件即可恢复。旧版 JSON 缺少摘要，要使用完整校验须重新导出。
+
+交换校验可发现意外更换或损坏。JSON 摘要按 UTF-8 键排序且紧凑序列化后计算，排除摘要字段自身，因此缩进和键排序可以改变。两文件由发送方一起生成，身份认证需要外部可信签名。实际重开、错配、翻位及恢复的输出见[交换对照](evidence/v3/exchange-controls.txt)。
 
 ## 怎样复算一行
 
@@ -23,6 +37,7 @@ python -m unittest discover -s tests -v
 - `auto` 优先采用可用的显式时基，然后尝试名义时基；最终选择和缺失原因写入 JSON。点选失效的时基会报错。不会在同一份窗口里拼接两种时基。
 - 所有选点和边界比较用有理数，包含两端。CSV 的 `time_ms_exact` 保留选择依据下的精确值，便于直接把分数复制到后续查询。十进制展示最多 30 位有效数字。所有 `*_ms` 时间列相对触发，偏差列为显式值减名义值。
 - JSON 给出每个 A/D 列的通道号、原名与回路。A 列记录量程系数换算后的量，单位及 P/S 侧见 JSON。ASCII 模拟样值 `99999` 留空。数字状态原样保留，正常位仅作说明。通道偏斜 `skew_us` 作为元数据保留，各列对应采样行，未重采样。
+- CSV 中的 `A1_raw` 等列保留原始码，`A1_quality` 等列按 CFG 的 `raw_min`、`raw_max` 判定。边界计入 `ok`，区间外分别记为 `below_min` 或 `above_max`，保留换算值供复查。缺测码 99999 优先记为 `missing`，物理值留空。每个窗内异常也按样号、通道和原始码列在 JSON 的 `analog_exceptions`，不会将窗外异常误计入本次交付。若厂商填入不可靠的量程，标记仅描述与该文件声明的关系。
 - 窗内首样点若有实际前样，前样的数字状态可触发边沿。记录首样没有观测前态，即便与标称正常位不符也不推断变化。空窗不生成前态。
 
 ## 输入范围与异常恢复
@@ -43,6 +58,10 @@ python -m unittest discover -s tests -v
 | 版本 | 改进目标与实际产物 | 验证与剩余问题 |
 | --- | --- | --- |
 | V0 | 独立验证跨段且触发落在采样之间、窗边沿依赖前样。[可执行探针](evidence/v0/probe.py) | 得到第 4 样 0→1 的唯一变化。[输出](evidence/v0/result.txt)；尚无 CFG/DAT 读取。 |
-| V1 | 加入原生读取、单位换算、两套时基、导出事务、外部文件用例与人工造例。 | 8 项单元测试包含逐行手算真值、数字前态、无采样率、失效轴回退、字数与行数错误、公开数据、重开输出。[原始结果](evidence/v1/test.log)。V1 等待独立审查。 |
+| V1 | 加入原生读取、单位换算、两套时基、导出事务、外部文件用例与人工造例。 | 8 项单元测试包含逐行手算真值、数字前态、无采样率、失效轴回退、字段数与行数错误、公开数据、重开输出。[原始结果](evidence/v1/test.log)。V1 已由批次负责人独立运行并提出 TF-01 与 TF-02。 |
+| V2 | 针对 TF-01 保留 CFG 原始上下限；同列发送原始样码、超限方向与缺测原因。保留当时的[实现差异](evidence/v2/implementation.patch)。 | 对照上限、下限、越界、正常与缺失；样点 4 的 40000 仍可核查 9998 A，同时标为 above_max。[异常 CSV](evidence/v2/anomaly.csv) 和 [10 项测试](evidence/v2/after.log)。仍需接收端识别错配。 |
+| V3 | 针对 TF-02，将 CFG、DAT、波形和元数据绑定进两文件交换件。增加无需原始文件的接收端核查与按样点重开。 | 16 项作者测试通过，包括替换整张 CSV、单比特变更、改单位、旧包、空窗与可选来源核验。[原始结果](evidence/v3/tests.log)。V3 待独立复验。 |
+
+V1 被审提交为 `0597269dfb5246a2452f9a18b28dbab1d8dde377`。独立审查先复核名义窗口、物理量及 Trip 前态，随后用 40000 原始电流构造超界，发现 V1 将 9998 A 直接发给复核人且两次 JSON 完全相同。V2/V3 分别保留质量数据并将接收端验证纳入正常重开动作。上游 COMTRADE.jl 公开样本仍有负时戳与声明范围外的码值，已实测回退及标记行为，无法据此确认采集装置的时基或量程。
 
 作者验收目标为示例全部 6 行与人工真值相符、两个时基在 +0.25 ms 单点窗分歧可复算、无前态时不虚报边沿、错误输入不破坏现有结果。验收命令见上。本项目代码与原创示例按 [MIT](LICENSE) 许可。演示和测试使用 Python 标准库 `fractions`、`datetime`、`csv`、`unittest`；记录了[测试解释器版本](evidence/v1/python.txt)。

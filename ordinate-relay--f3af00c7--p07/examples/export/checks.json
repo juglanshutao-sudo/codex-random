@@ -6,6 +6,17 @@
   "y_unit": "ABSORBANCE",
   "x_factor": "2",
   "y_factor": "0.025",
+  "bundle_schema": "ordinate-relay/1",
+  "factor_sources": {
+    "XFACTOR": {
+      "text": "2",
+      "line": 8
+    },
+    "YFACTOR": {
+      "text": "0.025",
+      "line": 9
+    }
+  },
   "first_x": "4000",
   "last_x": "3978",
   "delta_x": "-2",

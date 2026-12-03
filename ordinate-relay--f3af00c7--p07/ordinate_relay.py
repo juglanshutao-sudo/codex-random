@@ -143,8 +143,8 @@ def decode(content):
     hdr, rows = read_block(content)
     def raw(key):
         return hdr[key][0]
-    def num(key, default=None):
-        return number(*hdr[key]) if key in hdr else default
+    def num(key):
+        return number(*hdr[key])
 
     for key, expected in (("JCAMPDX","4.24"), ("DATATYPE","INFRAREDSPECTRUM"), ("XYDATA","(X++(Y..Y))")):
         if "".join(raw(key).upper().split()) != expected:
@@ -157,7 +157,12 @@ def decode(content):
     if (first == last) != (count == 1):
         raise Invalid(hdr["LASTX"][1], "AXIS", "轴端点与点数矛盾")
     step = (last-first)/(count-1) if count > 1 else Fraction(0)
-    xfactor, yfactor = num("XFACTOR", Fraction(1)), num("YFACTOR", Fraction(1))
+    factor_labels = ("XFACTOR", "YFACTOR")
+    missing_factors = [key for key in factor_labels if key not in hdr or not raw(key)]
+    if missing_factors:
+        raise Invalid(hdr["XYDATA"][1], "MISSING_FACTOR",
+                      f"谱表缺少明确的比例因子 {', '.join(missing_factors)}；请核对原始标定")
+    xfactor, yfactor = num("XFACTOR"), num("YFACTOR")
     for key, value in (("XFACTOR", xfactor), ("YFACTOR", yfactor)):
         if value == 0:
             raise Invalid(hdr[key][1], "FACTOR", f"{key} 为零")
@@ -222,6 +227,8 @@ def decode(content):
         raise Invalid(hdr["FIRSTY"][1], "FIRST_Y", "谱表首值与 FIRSTY 冲突")
     report = dict(title=raw("TITLE"), version=raw("JCAMPDX"), points=count, x_unit=raw("XUNITS"),
                   y_unit=raw("YUNITS"), x_factor=display(xfactor), y_factor=display(yfactor),
+                  bundle_schema="ordinate-relay/1",
+                  factor_sources={key: dict(text=raw(key), line=hdr[key][1]) for key in factor_labels},
                   first_x=display(first), last_x=display(last), delta_x=display(step),
                   missing=sum(y is None for y,_ in samples),
                   y_checks=sum(r["raw_y_check"] is not None for r in records), records=records)
@@ -246,11 +253,116 @@ def save(spectrum, out):
         os.rename(stage,out)
 
 
+class BundleMismatch(ValueError):
+    def __init__(self, code, location, message):
+        self.code, self.location = code, location
+        super().__init__(message)
+
+
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"重复字段 {key[:80]}")
+        result[key] = value
+    return result
+
+
+def first_difference(expected, actual, path):
+    """Find the first changed JSON field, including type, presence and array order."""
+    if type(expected) is not type(actual):
+        return path
+    if isinstance(expected, dict):
+        for key in expected:
+            if key not in actual:
+                return f"{path}.{key}"
+            changed = first_difference(expected[key], actual[key], f"{path}.{key}")
+            if changed:
+                return changed
+        extra = next((key for key in actual if key not in expected), None)
+        return None if extra is None else f"{path}.{extra}"
+    if isinstance(expected, list):
+        if len(actual) != len(expected):
+            return path + ".length"
+        for i, (left, right) in enumerate(zip(expected,actual)):
+            changed = first_difference(left,right,f"{path}[{i}]")
+            if changed:
+                return changed
+        return None
+    return None if expected == actual else path
+
+
+def verify_bundle(spectrum, folder, allow_legacy=False):
+    report = spectrum.report
+    json_path = folder / "checks.json"
+    csv_path = folder / "spectrum.csv"
+    try:
+        with json_path.open(encoding="utf-8") as f:
+            actual = json.load(f, object_pairs_hook=unique_fields)
+    except (OSError, ValueError, RecursionError) as exc:
+        raise BundleMismatch("REPORT_READ", "checks.json", str(exc)) from exc
+    if not isinstance(actual, dict):
+        raise BundleMismatch("REPORT_CONTENT", "checks.json", "根节点需要是对象")
+    if actual.get("input_sha256") != report["input_sha256"]:
+        raise BundleMismatch("SOURCE_DIGEST", "checks.json.input_sha256",
+                             "此源文件的 SHA-256 与交接报告不符，请核对文件版本")
+    # Historical receipts lack the schema marker. Explicitly label the fields verified.
+    expected = dict(report)
+    receipt_version = "V3"
+    if "bundle_schema" not in actual:
+        if not allow_legacy:
+            raise BundleMismatch("REPORT_SCHEMA", "checks.json.bundle_schema",
+                                 "缺少报告版本；确认收到旧版报告后可用 --legacy-receipt 复核")
+        expected.pop("bundle_schema")
+        receipt_version = "V2"
+        if "factor_sources" not in actual:
+            expected.pop("factor_sources")
+            receipt_version = "V1"
+    field = first_difference(expected, actual, "checks.json")
+    if field is not None:
+        raise BundleMismatch("REPORT_CONTENT", field, "报告字段与重新解码的源谱不一致")
+
+    header = ["point", f"x [{report['x_unit']}]", f"y [{report['y_unit']}]", "raw_y", "source_line"]
+    row_number = 1
+    try:
+        with csv_path.open(encoding="utf-8-sig", newline="") as f:
+            reader = csv.reader(f, strict=True)
+            if next(reader, None) != header:
+                raise BundleMismatch("CSV_HEADER", "spectrum.csv:1", "列名、单位或顺序不符")
+            for point, (raw_y, source_line) in enumerate(spectrum.samples, 1):
+                row_number = point + 1
+                row = next(reader, None)
+                if row is None:
+                    raise BundleMismatch("CSV_COUNT", f"spectrum.csv:{row_number}", f"从样点 {point} 开始缺行")
+                if len(row) != len(header):
+                    raise BundleMismatch("CSV_COLUMNS", f"spectrum.csv:{row_number}", f"应有 {len(header)} 列")
+                x = spectrum.first + (point - 1) * spectrum.step
+                y = None if raw_y is None else raw_y * spectrum.yfactor
+                expected_cells = [str(point), display(x), display(y), display(raw_y), str(source_line)]
+                for label, value, observed in zip(header, expected_cells, row):
+                    if value != observed:
+                        raise BundleMismatch("CSV_VALUE", f"spectrum.csv:{row_number}:{label}",
+                                             f"源谱第 {source_line} 行对应 {value!r}，表内为 {observed[:80]!r}")
+            row_number += 1
+            if next(reader, None) is not None:
+                raise BundleMismatch("CSV_COUNT", f"spectrum.csv:{row_number}", "存在多余样点或空行")
+    except (OSError, csv.Error, UnicodeError) as exc:
+        raise BundleMismatch("CSV_READ", f"spectrum.csv:{row_number}", str(exc)) from exc
+    return dict(result="verified", receipt_version=receipt_version, source_sha256=report["input_sha256"],
+                verified_points=report["points"], verified_records=len(report["records"]),
+                verified_y_checks=report["y_checks"])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="JCAMP-DX 4.24 .jdx")
-    parser.add_argument("--out", type=Path, help="新目录，包含 spectrum.csv 与 checks.json；省略时只校验")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--verify", type=Path, metavar="DIR", help="用原始谱重新核验接收的 CSV 与报告")
+    action.add_argument("--out", type=Path, help="新目录，包含 spectrum.csv 与 checks.json；省略时只校验")
+    parser.add_argument("--legacy-receipt", action="store_true", help="明确允许复核缺少版本标记的 V1/V2 报告")
     args = parser.parse_args(argv)
+    if args.legacy_receipt and args.verify is None:
+        parser.error("--legacy-receipt 需配合 --verify")
     try:
         with args.input.open("rb") as f:
             data = f.read(MAX_BYTES+1)
@@ -258,10 +370,16 @@ def main(argv=None):
             raise Invalid(1, "SIZE", "文件超过 32 MiB")
         spectrum = decode(data.decode("utf-8-sig"))
         spectrum.report["input_sha256"] = hashlib.sha256(data).hexdigest()
-        if args.out:
+        result = spectrum.report
+        if args.out is not None:
             save(spectrum,args.out)
-        print(json.dumps(spectrum.report,ensure_ascii=False,indent=2))
+        elif args.verify is not None:
+            result = verify_bundle(spectrum,args.verify,args.legacy_receipt)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
         return 0
+    except BundleMismatch as exc:
+        print(json.dumps(dict(code=exc.code,location=exc.location,message=str(exc)),ensure_ascii=False),file=sys.stderr)
+        return 3
     except Invalid as exc:
         print(json.dumps(dict(code=exc.code,line=exc.line,message=str(exc)),ensure_ascii=False),file=sys.stderr)
         return 2

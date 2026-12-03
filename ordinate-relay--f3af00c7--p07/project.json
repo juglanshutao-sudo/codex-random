@@ -5,10 +5,16 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P07",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["红外光谱", "JCAMP-DX", "DIFDUP", "数据交换", "CLI"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "红外光谱",
+    "JCAMP-DX",
+    "DIFDUP",
+    "数据交换",
+    "CLI"
+  ],
   "demo": "examples/export/spectrum.csv",
   "run": "python3 -B ordinate_relay.py examples/difdup.jdx",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "../_lab/batches/20261202-f3af00c7/reviews/P07/root-v1.md"
 }

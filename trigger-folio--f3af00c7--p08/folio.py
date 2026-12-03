@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from exchange import digest, seal
 import json
 from pathlib import Path
 import shutil
@@ -27,8 +28,9 @@ def decimal(value):
         return format(Decimal(value.numerator) / Decimal(value.denominator), "f")
 
 
-def records(path):
-    contents = path.read_text(encoding="utf-8-sig").rstrip(" \t\r\n\x1a")
+def records(source):
+    data = source.read_bytes() if isinstance(source, Path) else source
+    contents = data.decode("utf-8-sig").rstrip(" \t\r\n\x1a")
     return [[part.strip() for part in row] for row in csv.reader(contents.splitlines()) if row]
 
 
@@ -78,9 +80,10 @@ def parse_cfg(path):
     for i in range(1, na + 1):
         idx, name, phase, circuit, unit, gain, bias, skew, low, high, primary, secondary, side = row(13)
         require(int(idx) == i and side.upper() in ("P", "S"), "invalid analog channel index or side")
+        require(F(low) <= F(high), f"CFG channel A{i}: inverted raw range")
         analog.append(dict(key=f"A{i}", name=name, phase=phase, circuit=circuit, unit=unit,
                            gain=gain, bias=bias, skew_us=skew, primary=primary, secondary=secondary,
-                           side=side.upper()))
+                           side=side.upper(), raw_min=low, raw_max=high))
     for i in range(1, nd + 1):
         idx, name, phase, circuit, normal = row(5)
         require(int(idx) == i and normal in ("0", "1"), "invalid digital channel index or normal state")
@@ -109,7 +112,7 @@ class Sample:
     number: int
     tick: int | None
     nominal: Fraction | None
-    values: list
+    raw: list
     states: list
 
 
@@ -117,8 +120,7 @@ def parse_dat(path, cfg):
     samples = []
     seg = 0
     t = F(0)
-    gains = [(F(ch["gain"]), F(ch["bias"])) for ch in cfg.analog]
-    width = 2 + len(gains) + len(cfg.digital)
+    width = 2 + len(cfg.analog) + len(cfg.digital)
     for n, row in enumerate(records(path), 1):
         require(len(row) == width, f"DAT sample {n}: expected {width} fields, got {len(row)}")
         require(int(row[0]) == n and n <= cfg.end, f"DAT expected consecutive sample {n} within CFG end")
@@ -127,11 +129,10 @@ def parse_dat(path, cfg):
                 seg += 1
             t += F(1000) / cfg.rates[seg][0]
         tick = int(row[1]) if row[1] else None
-        values = [None if raw == "99999" else gain * int(raw) + bias
-                  for raw, (gain, bias) in zip(row[2:], gains)]
-        states = row[2+len(gains):]
+        raw = [int(value) for value in row[2:2+len(cfg.analog)]]
+        states = row[2+len(cfg.analog):]
         require(all(bit in ("0", "1") for bit in states), f"DAT sample {n}: expected digital 0 or 1")
-        samples.append(Sample(n, tick, t if cfg.rates else None, values, list(map(int, states))))
+        samples.append(Sample(n, tick, t if cfg.rates else None, raw, list(map(int, states))))
     require(len(samples) == cfg.end, f"CFG declares {cfg.end} samples, DAT contains {len(samples)}")
     return samples
 
@@ -149,6 +150,16 @@ def timestamp_issue(samples):
     return None
 
 
+def analog_quality(raw, low, high):
+    if raw == 99999:
+        return "missing"
+    if raw < low:
+        return "below_min"
+    if raw > high:
+        return "above_max"
+    return "ok"
+
+
 def extract(cfg, samples, lo, hi, basis, dest):
     require(lo <= hi, "window start must be <= end")
     issue = timestamp_issue(samples)
@@ -156,15 +167,20 @@ def extract(cfg, samples, lo, hi, basis, dest):
     chosen = ("recorded" if not issue else "nominal") if basis == "auto" else basis
     require(issues[chosen] is None, f"unavailable {chosen} axis: {issues[chosen]}; axes: {issues}")
     offset = cfg.trigger_ms
-    report = dict(format="trigger-folio/1", station=cfg.station, device=cfg.device,
+    report = dict(format="trigger-folio/3", station=cfg.station, device=cfg.device,
                   start=cfg.start.isoformat(), trigger=cfg.trigger.isoformat(),
                   trigger_offset_ms=decimal(offset), timemult_us=decimal(cfg.mult),
                   rate_segments=[{"hz": decimal(r), "end_sample": n} for r, n in cfg.rates],
                   requested_basis=basis, chosen_basis=chosen, unavailable_reason=issues,
                   closed_window_ms=[str(lo), str(hi)], analog=cfg.analog, digital=cfg.digital,
-                  predecessor=None, edges=[], selected_count=0)
+                  predecessor=None, edges=[], selected_count=0, analog_exceptions=[])
     header = ["sample", "tick", "time_ms", "time_ms_exact", "recorded_ms", "nominal_ms",
               "recorded_minus_nominal_ms", *[c["key"] for c in cfg.analog + cfg.digital]]
+    analog_parameters = []
+    for ch in cfg.analog:
+        key = ch["key"]
+        header.extend([f"{key}_raw", f"{key}_quality"])
+        analog_parameters.append((key, F(ch["gain"]), F(ch["bias"]), F(ch["raw_min"]), F(ch["raw_max"])))
     previous = None
     with (dest/"waveform.csv").open("w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
@@ -179,8 +195,15 @@ def extract(cfg, samples, lo, hi, basis, dest):
                     report["predecessor"] = dict(sample=prev_sample.number, time_ms_exact=str(prev_time),
                                                  states=dict(zip([c["key"] for c in cfg.digital], prev_sample.states)))
                 delta = None if recorded is None or nominal is None else recorded - nominal
+                values, quality_fields = [], []
+                for raw, (key, gain, bias, low, high) in zip(s.raw, analog_parameters):
+                    quality = analog_quality(raw, low, high)
+                    values.append("" if quality == "missing" else decimal(gain * raw + bias))
+                    quality_fields.extend([raw, quality])
+                    if quality != "ok":
+                        report["analog_exceptions"].append(dict(sample=s.number, channel=key, raw=raw, quality=quality))
                 writer.writerow([s.number, s.tick, decimal(time), str(time), decimal(recorded), decimal(nominal),
-                                 decimal(delta), *map(decimal, s.values), *s.states])
+                                 decimal(delta), *values, *s.states, *quality_fields])
                 if previous:
                     prev_sample, prev_time = previous
                     for channel, old, new in zip(cfg.digital, prev_sample.states, s.states):
@@ -190,18 +213,23 @@ def extract(cfg, samples, lo, hi, basis, dest):
                                 from_time_ms_exact=str(prev_time), sample=s.number, time_ms_exact=str(time)))
                 report["selected_count"] += 1
             previous = s, time
-    (dest/"window.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     return report
 
 
 def run(cfgpath, datpath, lo, hi, basis, output):
-    cfg = parse_cfg(cfgpath)
-    samples = parse_dat(datpath, cfg)
+    cfg_bytes, dat_bytes = cfgpath.read_bytes(), datpath.read_bytes()
+    cfg = parse_cfg(cfg_bytes)
+    samples = parse_dat(dat_bytes, cfg)
+    source_digests = {"cfg": digest(cfg_bytes), "dat": digest(dat_bytes)}
+    del cfg_bytes, dat_bytes
     require(not output.exists(), f"output exists: {output} (choose a new directory)")
     output.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(dir=output.parent, prefix=".folio-"))
     try:
         report = extract(cfg, samples, F(lo), F(hi), basis, stage)
+        report["sha256"] = {**source_digests, "waveform.csv": digest((stage/"waveform.csv").read_bytes())}
+        report["metadata_sha256"] = seal(report)
+        (stage/"window.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
         stage.rename(output)
     finally:
         if stage.exists():
