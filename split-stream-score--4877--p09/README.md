@@ -57,3 +57,5 @@ python3 verify.py
 - 整曲已实际用 ffplay 播放至 SDL 磁盘音频设备。回读输出包含全部 1,525,632 帧，与另一条 FFmpeg 解码路径逐字节相同。环境没有物理音频设备，未进行耳机监听或人体感知验证。可运行 `python3 evidence/playback/check.py` 复验该播放路径，约需 64 秒。[播放实测](evidence/playback/v1.json)
 
 V2 将「灯号」中的基准低音锁定为 MIDI 57（220 Hz）。独立评审给出的 MIDI 69 变形现在会在写音频前退出并注明条件。预制九个 FLAC 的解码和重建均已复验。[校正记录](evidence/v2-reference.txt)
+
+V3 可生成不透露条件名的个人听辨夹。运行 `python3 listening.py 1 my-listening`，按 play.m3u 顺序听八段，在 notes.csv 记下每段最后两秒听到的组织方式。两轮之间自行暂停，完成后打开 open-after-listening.csv 对照。将场次号 1 至 4 分给四次不同记录，第一轮的首位和相邻次序均衡，第二轮逆序重听。每段均从发行对照卡逐字节复制，空记录不会产生听感结论。[四种次序实测](evidence/listening-orders.txt)
