@@ -1,7 +1,9 @@
 """Exact finite booking decisions for independent groups with exchangeable members."""
 from dataclasses import dataclass, replace
-from decimal import Context, Decimal, localcontext
-from math import isfinite
+from decimal import Context, Decimal, getcontext, localcontext
+from fractions import Fraction
+from functools import cache
+from math import isfinite, prod
 
 
 @dataclass(frozen=True)
@@ -122,6 +124,88 @@ def solve(s):
         return _solve(s)
 
 
+def _exact_near_regrets(s, rows):
+    """Recover differences before rounding to Decimal. Only evaluate ambiguous rows.
+
+    Use a common integer denominator per block and keep just the shorter tail
+    needed for expected shortfall. The loss of a completed prefix is invariant
+    to ordering of its completed groups, so their block polynomials can be reused.
+    """
+    p, rho, empty, excess = (Fraction(str(v)) for v in (s.p, s.rho, s.empty, s.excess))
+    capacity = s.capacity
+    last = rows[-1]["bookings"]
+    use_arrivals = capacity <= last - capacity
+    cutoff = capacity if use_arrivals else max(0, last - capacity)
+    probability = p if use_arrivals else 1-p
+    a, b = probability.as_integer_ratio()
+    r, d = rho.as_integer_ratio()
+
+    @cache
+    def block(n):
+        """Integer PMF numerators for k < cutoff and their common denominator."""
+        if n == 1 or r == d:
+            weights = [b-a] + [0]*min(n, cutoff-1)
+            if n < cutoff:
+                weights[n] = a
+            return weights, b
+        shared = s.family == "shared" and r != 0
+        if shared or r == 0:
+            # Binomial term; the shared model then adds a mass at each endpoint.
+            left, right, step = a, b-a, 0
+            denominator = b**n
+            first = right**n
+        else:
+            # Cleared-denominator rising factorials of the beta-binomial.
+            left, right, step = a*(d-r), (b-a)*(d-r), b*r
+            denominator = prod(left+right+j*step for j in range(n))
+            first = prod(right+j*step for j in range(n))
+        weights = [first]
+        for k in range(min(n,cutoff-1)):
+            weights.append(weights[-1]*(n-k)*(left+k*step) //
+                           ((k+1)*(right+(n-k-1)*step)))
+        if shared:
+            weights = [w*(d-r) for w in weights]
+            unit = denominator//b
+            weights[0] += r*(b-a)*unit
+            if n < cutoff:
+                weights[n] += r*a*unit
+            denominator *= d
+        return weights, denominator
+
+    @cache
+    def prefix(sizes):
+        if not sizes:
+            return [1], 1
+        prev, den = prefix(sizes[:-1])
+        weights, divisor = block(sizes[-1])
+        out = [0]*min(cutoff,len(prev)+len(weights)-1)
+        for i,v in enumerate(prev):
+            if v:
+                for j in range(min(len(weights), len(out)-i)):
+                    out[i+j] += v*weights[j]
+        return out, den*divisor
+
+    losses = []
+    for row in rows:
+        n = row["bookings"]
+        mean = n*p
+        if n <= capacity:
+            loss = empty*(capacity-mean)
+        elif capacity == 0:
+            loss = excess*mean
+        else:
+            limit = capacity if use_arrivals else n-capacity
+            pmf, den = prefix(tuple(row["sizes"]))
+            shortfall = Fraction(sum((limit-k)*w for k,w in enumerate(pmf[:limit])),den)
+            linear = excess*(mean-capacity) if use_arrivals else empty*(capacity-mean)
+            loss = linear+(empty+excess)*shortfall
+        losses.append(loss)
+    minimum = min(losses)
+    for row, loss in zip(rows, losses):
+        difference = loss-minimum
+        row["policy_regret"] = Decimal(difference.numerator)/Decimal(difference.denominator)
+
+
 def _solve(s):
     rows = []
     for n, pmf, indie, sizes in sequence(s):
@@ -142,9 +226,16 @@ def _solve(s):
     true_indie = rows[independent_best[0]-s.low]["loss"]
     for row in rows:
         row["policy_regret"] = row["loss"] - minimum
+    # Treat very close nonzero *absolute losses* as ambiguous even if their
+    # Decimal encodings differ slightly. Leave the documented relative tie rule intact.
+    if minimum and 0 < s.p < 1:
+        ambiguity = minimum.scaleb(22-getcontext().prec)
+        ambiguous = [row for row in rows if row["policy_regret"] <= ambiguity]
+        if len(ambiguous) > 1:
+            _exact_near_regrets(s, ambiguous)
     return dict(rows=[public_row(row) for row in rows], best=best, independent_best=independent_best,
                 best_loss=public_number(minimum), independent_true_loss=public_number(true_indie),
-                regret=public_number(true_indie-minimum), full=public_row(full))
+                regret=public_number(rows[independent_best[0]-s.low]["policy_regret"]), full=public_row(full))
 
 def cross_scores(s, solved=None):
     """Evaluate the smallest tied choice from each family under BOTH true families."""

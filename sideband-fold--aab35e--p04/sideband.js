@@ -156,12 +156,33 @@ function rmse(a,b,trim=0) {
   return Math.sqrt(e/(a.length-2*trim));
 }
 
+// Reduce the supplied decimal frequencies modulo one cycle before converting
+// to binary64, so a late record origin retains its fractional cycle.
+function decimalParts(value) {
+  const [mantissa, exponent = "0"] = String(value).split("e");
+  const [integer, fraction = ""] = mantissa.split(".");
+  return [BigInt(integer + fraction), Number(exponent) - fraction.length];
+}
+function originCycles(frequency, sampleRate, start) {
+  if (!start || !frequency) return 0;
+  const [f, ef] = decimalParts(frequency);
+  const [r, er] = decimalParts(sampleRate);
+  const shift = ef - er;
+  const numerator = BigInt(start)*f*(shift>0 ? 10n**BigInt(shift) : 1n);
+  const denominator = r*(shift<0 ? 10n**BigInt(-shift) : 1n);
+  const remainder = numerator % denominator;
+  if (Number.isFinite(Number(denominator))) return Number(remainder)/Number(denominator);
+  return Number((remainder << 60n)/denominator)/2**60;
+}
+
 function run(input = {}) {
   const p=config(input), n=p.n;
   const samples=Array.from({length:n},(_,j)=>p.start+j);
   const t=samples.map(j=>j/p.fs);
   // Remove whole cycles of the record origin before evaluating local phases.
-  const phase=(freq,j,phi=0)=>TAU*((p.start*(freq/p.fs))%1+(freq/p.fs)*j)+phi;
+  const origins = new Map([p.fc,p.fm,p.fitFc,p.fitFm].map(freq =>
+    [freq, originCycles(freq,p.fs,p.start)]));
+  const phase=(freq,j,phi=0)=>TAU*((origins.get(freq) || 0)+(freq/p.fs)*j)+phi;
   const modelPhase=(freq,j,phi=0)=>phase(freq,j,phi)+TAU*((freq*p.fitDelay)%1);
   const carrier=t.map((_,j)=>Math.cos(phase(p.fc,j,p.pc)));
   const truth=t.map((_,j)=>1+p.m*Math.cos(phase(p.fm,j,p.pm)));

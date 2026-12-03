@@ -47,6 +47,6 @@ python scripts/browser_check.py --out /tmp/tidal-rim-evidence
 
 [设计与验证记录](docs/design.md) · [原始 brief](docs/brief.json)
 
-纸样与效果图均由本项目的轮廓数据生成。已完成数字几何、导出和事件逻辑验证。浏览器截图取决于上述脚本的实际运行。尚未打印试装，成品的折痕精度、粘缝、纸张受潮、辨形率与双眼视差均未做实物验证。
+纸样与效果图均由本项目的轮廓数据生成。已完成数字几何、导出和事件逻辑验证。最终桌面、手机和三份纸样的打印截图已保存至 [evidence/v3](evidence/v3/)。尚未打印试装，成品的折痕精度、粘缝、纸张受潮、辨形率与双眼视差均未做实物验证。
 
 [装配方向复核 V2](docs/assembly-v2.md) · [底舌与定位规复核 V3](docs/assembly-v3.md)

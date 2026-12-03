@@ -84,3 +84,5 @@ Shahriar、Borghesani、Randall 与 Tan 在 2017 年已研究载波和调制频�
 同库的 Alias Observatory 通过选择非均匀观测时隙鉴别竞争频率，Gap Estuary 比较采样日历，Carrier Letters 用多频带声码器合成声音。这里固定均匀采样并控制上侧带低于 Nyquist，所研究的“折叠”指解析信号对负频谱线取正频表示。[相近项目及源码链接](docs/brief.json)
 
 代码、图和数据均为此项目新写或由给定公式生成。外部资料用于方法核对，未打包文献全文、第三方实现或录音。可选的 SciPy 和 NumPy 均采用 BSD-3-Clause。原创实现与合成数据的授权见 [LICENSE](LICENSE)。
+
+长记录起点按输入频率的十进制表示先作有理数整周约化。fc=347.71、fm=59.97、start=9999999 的三点回归与独立有理取模对照，三线合成复用同一载波与调制原点。

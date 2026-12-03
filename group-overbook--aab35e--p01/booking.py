@@ -117,6 +117,7 @@ def main():
                     writer(stream,result["rows"])
         if args.inspect is not None:
             row = result["rows"][args.inspect-s.low]
+            print("该订位相对最低损失的后悔",format(row["policy_regret"],".9g"))
             write_rows(sys.stdout,[row])
             print("arrivals,probability,weighted_loss")
             for k,m in enumerate(row["pmf"]):

@@ -10,6 +10,10 @@ function tests() {
   }
   const difference=(a,b)=>Math.max(...Array.from(a,(v,j)=>Math.abs(v-b[j])));
   const late=run({fc:347.71,fm:59.97,n:64,start:9999999});
+  // Independently computed with rational cycles at three sample positions.
+  const epochReference=[0.21477978548078278, -0.26506130532066574, -1.0853123719306417];
+  check('Late epoch samples agree with rational phase reduction',
+    [0,31,63].every((j,i)=>Math.abs(late.x[j]-epochReference[i])<1e-13),epochReference);
   const residual=Math.max(...late.x.map((sample,j)=>Math.abs(sample-late.terms.reduce((sum,t)=>sum+t.re[j],0))));
   check('Fractional carriers at a long epoch preserve sideband reconstruction',residual<1e-12 && late.errors.line.all<1e-12,{residual,line:late.errors.line.all});
   const v0=spike(); check('Independent literal DFT passes recorded thresholds',v0.every(r=>r.pass),v0.map(r=>r.rmse));

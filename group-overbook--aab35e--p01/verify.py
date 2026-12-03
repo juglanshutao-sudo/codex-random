@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from experiment import grid, run
-from model import Scenario, cross_scores, solve
+from model import Scenario, _exact_near_regrets, cross_scores, solve
 from comparison import run as run_comparison
 
 ROOT = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def near(x,y,atol=3e-11):
     assert math.isclose(float(x),float(y),abs_tol=atol,rel_tol=2e-10), (x,y)
 
 
-def exact(sizes,p,rho):
+def exact(sizes,p,rho,family="beta"):
     """Exact rising-factorial masses plus enumeration over group totals."""
     def rising(x,n):
         return math.prod(x+i for i in range(n))
@@ -35,6 +35,9 @@ def exact(sizes,p,rho):
             return comb(n,k)*p**k*(1-p)**(n-k)
         if rho == 1:
             return (1-p if k==0 else 0)+(p if k==n else 0)
+        if family == "shared":
+            common = (1-p if k==0 else 0) + (p if k==n else 0)
+            return rho*common + (1-rho)*comb(n,k)*p**k*(1-p)**(n-k)
         a,b = p*(1-rho)/rho,(1-p)*(1-rho)/rho
         return comb(n,k)*rising(a,k)*rising(b,n-k)/rising(a+b,n)
     blocks = [[mass(n,k) for k in range(n+1)] for n in sizes]
@@ -223,11 +226,43 @@ def check_flow():
 
 
 def precision_regression():
-    from model import Scenario, solve
     result = solve(Scenario(capacity=1, low=0, high=1, p=1e-100, group=1, rho=0, empty=1, excess=1))
     assert result["best"] == [0, 1]  # tied under the public relative tolerance
     assert result["rows"][0]["policy_regret"] == 1e-100
     assert result["regret"] == 1e-100
+
+
+    # With rho=1/2, P(both)=(p+p²)/2. Costs 1 each cancel the linear
+    # term in loss(2)-loss(1), leaving p² on top of a unit-scale loss.
+    pair = Scenario(capacity=1, low=1, high=2, p=1e-100, group=2,
+                    rho=.5, empty=1, excess=1, family="shared")
+    for family, rate in product(("beta","shared"), (1e-45,1e-100,1e-162)):
+        solved = solve(replace(pair,family=family,p=rate))
+        assert solved["best"] == [1,2]
+        assert solved["rows"][0]["policy_regret"] == 0
+        assert Decimal(str(solved["rows"][1]["policy_regret"])) == Decimal(str(rate))**2
+    tied = solve(replace(pair,rho=1,excess=0))
+    assert tied["best"] == [1,2] and all(r["policy_regret"]==0 for r in tied["rows"])
+    output = cli("scan","--capacity",1,"--low",1,"--high",2,"--p","1e-100",
+                 "--rho",.5,"--group",2,"--empty",1,"--excess",1,"--family","shared","--inspect",2)
+    assert "该订位相对最低损失的后悔 1e-200" in output.stdout
+
+    # Direct checks of the fallback against independent rational enumeration,
+    # including both truncated tail orientations and an incomplete second group.
+    for family, capacity, rho in product(("beta","shared"),(2,5),(0,.4,1)):
+        s = Scenario(capacity=capacity,low=1,high=7,groups=(3,4),
+                     p=.25,rho=rho,empty=2,excess=3,family=family)
+        rows = solve(s)["rows"]
+        losses = []
+        for row in rows:
+            masses = exact(row["sizes"], F(1,4), F(str(rho)), family)
+            losses.append(sum(m*(2*max(capacity-k,0)+3*max(k-capacity,0))
+                              for k,m in enumerate(masses)))
+        _exact_near_regrets(s,rows)
+        for row,loss in zip(rows,losses):
+            expected=loss-min(losses)
+            assert row["policy_regret"] == Decimal(expected.numerator)/Decimal(expected.denominator)
+
 
 if __name__=="__main__":
     precision_regression()

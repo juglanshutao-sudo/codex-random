@@ -54,7 +54,7 @@ python spike.py
 python browser_check.py --out evidence/screens
 ```
 
-V0 的 spike 单独需要 SciPy。浏览器验收脚本单独需要 Python Playwright 与 Chromium，可通过 `--chromium /path/to/chrome` 指定。它启动本机临时端口，测试两种视口的三类撤销、滑杆边界、候补、键盘和溢出，并生成四张截图。V1 的实际宽屏和窄屏操作已在批次 Ubuntu 复核。各修订版请重新输出对应图。[V0 与界面选择](docs/V0.md)
+V0 的 spike 单独需要 SciPy。浏览器验收脚本单独需要 Python Playwright 与 Chromium，可通过 `--chromium /path/to/chrome` 指定。它启动本机临时端口，测试两种视口的三类撤销、滑杆边界、候补、键盘和溢出，并生成六张截图。V1 的实际宽屏和窄屏操作已在批次 Ubuntu 复核。各修订版请重新输出对应图。[V0 与界面选择](docs/V0.md)
 
 ## V2 · 谁是同一个可改派子群
 
