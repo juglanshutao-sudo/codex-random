@@ -8,6 +8,9 @@
   "main_user_action": "编辑原创双岸词库与隐藏字句，在一首诗中同时保留首尾两重读序",
   "inputs_outputs": "词行库、两道暗句、锁行→成诗、备选、冲突证据及可重开创作文件",
   "title": "双岸书简",
-  "status": "立项",
-  "version": "V0"
+  "status": "awaiting independent review",
+  "version": "V1",
+  "demo": "demo/south-bank/letter.pdf",
+  "review": "REVIEW.md",
+  "run": "python letters.py show examples/south-bank.json"
 }
