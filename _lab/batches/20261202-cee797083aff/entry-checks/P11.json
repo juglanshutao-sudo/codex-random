@@ -1,0 +1,24 @@
+{
+  "source_commit": "610a5fa806e368d6d094f130320dfa4dab9fc5bf",
+  "slot": "P11",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "shared_offset.py",
+        "examples/equal-offsets.json",
+        "--probe-aliases"
+      ],
+      "status": 0,
+      "stdout_bytes": 2313,
+      "stdout_sha256": "76fb222b8dc58d99a20e4b1f0ee29a0e47f6ddcf6c67e1a339027b4087e720f2",
+      "excerpt": "  1  parent  open fd=\"stream\" path=\"x\"  →  ok\n     parent: stream=d1@0\n     kernel cursor groups: [[[\"parent\", \"stream\"]]]\n  2  parent  open fd=\"other\" path=\"x\"  →  ok\n     parent: stream=d1@0, other=d2@0\n     kernel cursor groups: [[[\"parent\", \"other\"]], [[\"parent\", \"stream\"]]]\n  3  parent  dup fd=\"stream\" to=\"alias\"  →  ok\n     parent: stream=d1@0, other=d2@0, alias=d1@0\n     kernel cursor groups: [[[\"parent\", \"alias\"], [\"parent\", \"stream\"]], [[\"parent\", \"other\"]]]\n  4  parent  fork child=\"child\"  →  ok\n     parent: stream=d1@0, other=d2@0, alias=d1@0\n     child: stream=d1@0, other=d2@0, alias=d1@0\n     kernel cursor groups: [[[\"child\", \"al",
+      "stderr": ""
+    }
+  ],
+  "demo": "examples/equal-offsets.json",
+  "demo_size": 620,
+  "demo_sha256": "e6522104c438e1215b298cd116068c4225f5f78a3ef2246f8485e71c11024487"
+}

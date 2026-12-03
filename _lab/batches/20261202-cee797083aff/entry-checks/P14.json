@@ -1,0 +1,32 @@
+{
+  "source_commit": "b44cc24bf950da34adbba7c7f97d0be6173f0e96",
+  "slot": "P14",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "build.py"
+      ],
+      "status": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "excerpt": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "status": 0,
+      "stdout_bytes": 139,
+      "stdout_sha256": "af5a7898cbd33481c1f669ac2bb206e1e9fbd319d4306de3e876ee5660ccab53",
+      "excerpt": "8 页；3 首 × 16 行；4 项反例触发；2 款嵌入字体。\n3 张分谱核对正文、换声、实际墨迹和三个声部反例。\n",
+      "stderr": ""
+    }
+  ],
+  "demo": "edition/last-laundry.pdf",
+  "demo_size": 445554,
+  "demo_sha256": "b11e3fc1142eb4bea1ce81b799d8f1d9f23054163b57c6d17ea823ef344d01c8"
+}
