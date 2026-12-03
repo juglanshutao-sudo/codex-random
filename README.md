@@ -83,6 +83,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[弦模色散尺、夜蛾小志、燕归穿线卡等 16 项作品与独立复验](_lab/batches/20261202-c42c47b00d5e/report.md)
+
 [化石末现、换装工作单及同批 16 项作品的运行与独立复验](_lab/batches/20261202-4e21931763/report.md)
 
 [本批 16 项作品、运行入口与独立复验（ad336fbe1d）](_lab/batches/20261202-ad336fbe1d/README.md)

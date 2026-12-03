@@ -1,0 +1,63 @@
+{
+  "slug": "stripboard-flipbook",
+  "title": "条板正反面工单",
+  "category": "D",
+  "purpose": "做一两块小型音频原型的制作者，把原理图网络落到连续铜条上，打印正面放件和背面切铜两张实尺工单。",
+  "action": "放置元件、移动引脚、添加跨线与切口，翻看板底并点选冲突路径；撤销、存读工程并输出带共用定位孔的施工页。",
+  "mechanism": "把完整铜条按切孔分成连续导体，用跳线端点合并连通分量，对照设计引脚网络，给出短接路径或断开的岛；用单一孔坐标定义将底面镜像到基准孔。",
+  "io": "孔距和板面、封装/引脚网络及操作 → 可编辑工程、冲突见证、带校准尺的实尺 PDF 正/反模板与切口清单。",
+  "related": [
+    "current-weave--8fd9--p03（20261202-8fd9f3ac07-P03）求理想电阻网络节点分流；ladder-fit--af1d--p08 从库存选分压电阻。本题以物理条板上的切孔/跳线导通及镜像工单校验为成品。"
+  ],
+  "difficulties": [
+    "不同铜区、切孔占位与导线跨越/焊接端点的连通语义要一致。",
+    "边框全对称时正反模板镜像错误难以看出；孔标和非对称基准须可单独校验。"
+  ],
+  "unknown": "能否让作者仅凭报告定位跨多根跳线的短接？V0 将两处错切与一根错跳线注入同一板，验证每条故障见证都有可复算坐标。",
+  "validation": "制作无源混音/分压小样，独立逐孔 BFS 与软件网络分解比对；移除必要切口、移除一条跳线和跨线不相接各跑反例；将背面页再镜像后与所有正面孔心对齐，测量 2.54 mm 孔距、打印校准尺和文件恢复。",
+  "requirements": "离线编辑、SVG/PDF 导出。作者的 VeeCAD-files 仓库给出 MIT 授权的真实 Arduino Mega 试制板走铜布局 arduinoMega2560protoShield.per，可按图录入选段并携带 MIT 声明；另建原创无源小电路用作故障金标。无需把理想网络结果当作实物焊接测试。",
+  "value": "直接观察：2021-11-13 的制作者记录了在板背贴模板切铜、用定位孔校准双面、用通断表复核的操作及手工定位麻烦。推断：同源可翻面模板与断短路见证能减少放错面的风险；可比较已知错位被发现的位置及次数。",
+  "refs": [
+    {
+      "title": "VeroRoute",
+      "url": "https://sourceforge.net/projects/veroroute/",
+      "accessed": "2026-12-02",
+      "observed": "阅读网表导入、连通显示和 1:1 PDF 功能表。",
+      "target": "核对同一正反板坐标与导通结果。"
+    },
+    {
+      "title": "PerfBoard stripboard planner",
+      "url": "https://perfboard.app/stripboard",
+      "accessed": "2026-12-02",
+      "observed": "阅读切铜、跳线、共网误接及切口清单的规则。",
+      "target": "导出可归因到原孔位的错误路径。"
+    },
+    {
+      "title": "DIY Layout Creator",
+      "url": "https://bancika.github.io/diy-layout-creator/",
+      "accessed": "2026-12-02",
+      "observed": "查阅社区用来布置电路板、机箱、吉他接线的设计工作流。",
+      "target": "正常作者入口包括拖放、保存和导出。"
+    },
+    {
+      "title": "实际手工制板记录",
+      "url": "https://bigdanzblog.wordpress.com/2021/11/13/veecad-stripboard-revisited/",
+      "accessed": "2026-12-02",
+      "observed": "阅读作者双面贴纸、对准参考孔和用通断表复核步骤。",
+      "target": "以非对称孔位交叉检查翻面。"
+    },
+    {
+      "title": "VeeCAD 公开设计样本",
+      "url": "https://github.com/per1234/VeeCAD-files",
+      "accessed": "2026-12-02",
+      "observed": "查看 .per 板型用途及 MIT 许可。",
+      "target": "真实板型与自制网络分别验收。"
+    }
+  ],
+  "backup": false,
+  "pool": "utility",
+  "slot": "P08",
+  "project_id": "20261202-c42c47b00d5e-P08",
+  "project_path": "stripboard-flipbook--c42c47--p08",
+  "owner": "/root/p08"
+}

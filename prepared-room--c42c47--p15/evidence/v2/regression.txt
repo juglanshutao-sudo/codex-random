@@ -1,0 +1,21 @@
+test_branch_from_manual_cut (test_lab.LabTests.test_branch_from_manual_cut) ... ok
+test_checker_independent_oracle (test_lab.LabTests.test_checker_independent_oracle) ... ok
+test_export_reopen_refuse_overwrite_and_detect_tampering (test_lab.LabTests.test_export_reopen_refuse_overwrite_and_detect_tampering) ... ok
+test_witness_requires_full_local_projection (test_lab.LabTests.test_witness_requires_full_local_projection) ... ok
+test_duplicate_mark_then_save_and_reopen (test_revision.RevisionTests.test_duplicate_mark_then_save_and_reopen) ... ok
+test_every_reported_append_matches_actual_delta (test_revision.RevisionTests.test_every_reported_append_matches_actual_delta) ... ok
+test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) ... ok
+test_timeout_and_append_claim_match_disks (test_revision.RevisionTests.test_timeout_and_append_claim_match_disks) ... ok
+test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) ... ok
+test_before_prepare_crash (test_room.PreparedRoomTests.test_before_prepare_crash) ... ok
+test_commit_after_all_durable_yes_and_partial_broadcast (test_room.PreparedRoomTests.test_commit_after_all_durable_yes_and_partial_broadcast) ... ok
+test_decision_in_memory_closes_voting (test_room.PreparedRoomTests.test_decision_in_memory_closes_voting) ... ok
+test_old_transaction_cannot_apply (test_room.PreparedRoomTests.test_old_transaction_cannot_apply) ... ok
+test_prepared_timeout_and_crash (test_room.PreparedRoomTests.test_prepared_timeout_and_crash) ... ok
+test_refuse_early_vote_and_commit (test_room.PreparedRoomTests.test_refuse_early_vote_and_commit) ... ok
+test_unknown_member_and_empty_transactions (test_room.PreparedRoomTests.test_unknown_member_and_empty_transactions) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.615s
+
+OK

@@ -1,0 +1,149 @@
+{
+  "result": "COMPLETE",
+  "states": 6197,
+  "transitions": 22824,
+  "recovery": {
+    "can_finish": 6197,
+    "without_path": 0,
+    "goal_states": 97,
+    "max_min_steps": 10,
+    "longest_minimum": {
+      "prefix": [
+        "request A",
+        "deliver C A PREPARE",
+        "vote A YES",
+        "ballot A",
+        "crash A",
+        "request B",
+        "deliver C B PREPARE",
+        "vote B YES",
+        "ballot B"
+      ],
+      "suffix": [
+        "timeout C",
+        "deliver A C YES",
+        "deliver B C YES",
+        "restart A",
+        "tell A",
+        "deliver C A ABORT",
+        "apply A",
+        "tell B",
+        "deliver C B ABORT",
+        "apply B"
+      ]
+    }
+  },
+  "permanent_coordinator_failure": {
+    "A": {
+      "examined": 190,
+      "blocked": 78,
+      "can_finish_locally": 112,
+      "by_coordinator_disk": {
+        "BEGIN": {
+          "blocked": 22,
+          "can_finish_locally": 0
+        },
+        "ABORT": {
+          "blocked": 52,
+          "can_finish_locally": 104
+        },
+        "COMMIT": {
+          "blocked": 4,
+          "can_finish_locally": 8
+        }
+      }
+    },
+    "B": {
+      "examined": 190,
+      "blocked": 78,
+      "can_finish_locally": 112,
+      "by_coordinator_disk": {
+        "BEGIN": {
+          "blocked": 22,
+          "can_finish_locally": 0
+        },
+        "ABORT": {
+          "blocked": 52,
+          "can_finish_locally": 104
+        },
+        "COMMIT": {
+          "blocked": 4,
+          "can_finish_locally": 8
+        }
+      }
+    }
+  },
+  "witnesses": {
+    "blocked": {
+      "prefix": [
+        "request A",
+        "deliver C A PREPARE",
+        "vote A YES",
+        "ballot A",
+        "deliver A C YES",
+        "request B",
+        "deliver C B PREPARE",
+        "vote B YES",
+        "ballot B",
+        "deliver B C YES",
+        "decide",
+        "crash C"
+      ],
+      "a_disk": [
+        "PREPARED"
+      ],
+      "c_disk": [
+        "BEGIN",
+        "COMMIT"
+      ],
+      "network": [],
+      "timeout_is_self_loop": true,
+      "suffix": [
+        "restart C",
+        "tell A",
+        "deliver C A COMMIT",
+        "apply A",
+        "tell B",
+        "deliver C B COMMIT",
+        "apply B"
+      ]
+    },
+    "in_flight": {
+      "prefix": [
+        "request A",
+        "deliver C A PREPARE",
+        "vote A YES",
+        "ballot A",
+        "deliver A C YES",
+        "request B",
+        "deliver C B PREPARE",
+        "vote B YES",
+        "ballot B",
+        "deliver B C YES",
+        "decide",
+        "tell A",
+        "crash C"
+      ],
+      "a_disk": [
+        "PREPARED"
+      ],
+      "c_disk": [
+        "BEGIN",
+        "COMMIT"
+      ],
+      "network": [
+        [
+          "M",
+          "C",
+          "A",
+          "COMMIT"
+        ]
+      ],
+      "timeout_is_self_loop": true,
+      "suffix": [
+        "deliver C A COMMIT",
+        "apply A"
+      ]
+    }
+  }
+}

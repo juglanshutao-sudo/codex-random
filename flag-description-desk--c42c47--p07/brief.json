@@ -1,0 +1,63 @@
+{
+  "slug": "flag-description-desk",
+  "title": "路标说明卡排版台",
+  "category": "D",
+  "purpose": "定向越野赛事设线员从各路线共享的检查点生成选手可携带的符号卡与新手文字卡，审查改线后的多卡一致性。",
+  "action": "导入 Purple Pen 路线或建立路线，编辑共用检查点的地物、相对位置和旗标位置；预览各组卡、撤销修改、保存工程并按实尺打印。",
+  "mechanism": "按实体区分检查点和路线访问，符号数据按 IOF 列及版本筛选；重访独立编号，跨路线共享说明；根据格宽、装订方向和纸张分页，重新排版两种语言/符号视图。",
+  "io": "支持范围内的线性 .ppen、俱乐部词表与预设 → 可保存的路线工程、同序文字/符号卡 PDF、跨组修改差异。",
+  "related": [
+    "control-splits--c792--p07（20261201-c79237b0b4-P07）从赛后打卡序列计算分段，forkleg--6f39c2--p06 分析叉线成绩；本题由设线员在赛前编辑说明和纸卡。"
+  ],
+  "difficulties": [
+    "多路线共用点与同一路线重访的身份不同。",
+    "符号和自然语言列不总是一对一，窄幅卡跨页时仍须保留标头、路线及比例。"
+  ],
+  "unknown": "真实 .ppen 的接力分岔、换图和不同标准字段复杂。V0 先验证 2018 线性路线，明确显示遇到的不支持元素；符号版本必须随工程保存。",
+  "validation": "用 Purple Pen 的 Sample Event.ppen 对读 31 号点（D 栏 2.6、G 栏 11.1NW）并核对路线序列；另建两路线共享点与重访金标，改共享记录后核对两卡、撤销、存读和 PDF 物理格宽；对分岔输入验证诊断。",
+  "requirements": "可直接读上游 doc/userdocs/Sample/Sample Event.ppen，已读取 XML（含 2018 描述标准）。读取 src/PurplePenCore/symbols.xml 的 200 单位坐标定义。上游软件附三条款 BSD 告示；仅按明确授权复用相应软件资料并保留声明。赛事地图和官方规格 PDF 作为外部参考，随包采用自制赛事；官方说明书的外部分发适用 CC BY-ND 4.0。",
+  "value": "直接观察：昆士兰定向联合会现场发行清单要求检查格宽 5–7 mm，并分别印符号及文字说明。推断：同一数据源编辑后可减少两类卡的点号或顺序错配，可通过两次改线及逐格对照测出。",
+  "refs": [
+    {
+      "title": "昆士兰定向联合会赛事定稿清单",
+      "url": "https://oq.orienteering.asn.au/purple-pen-pre-finalisation-checklist/",
+      "accessed": "2026-12-02",
+      "observed": "阅读现场定稿检查项，含说明盒大小、黑色及分印符号与文字。",
+      "target": "将可实测格宽和双卡一致性列入验收。"
+    },
+    {
+      "title": "Purple Pen",
+      "url": "https://www.purple-pen.org/",
+      "accessed": "2026-12-02",
+      "observed": "查看课程及说明联动编辑、导出 PDF/IOF 的文档，并直接读上游示例 .ppen。",
+      "target": "支持可审阅的线性路线往返。"
+    },
+    {
+      "title": "Condes 控制点编辑说明",
+      "url": "https://www.condes.net/onlinehelp/HIDD_CONTROL_DIALOG.html",
+      "accessed": "2026-12-02",
+      "observed": "阅读字段选中后激活符号盘、删除、同格双符号与文字操作。",
+      "target": "限定合法列及保存复合字段。"
+    },
+    {
+      "title": "IOF Control Descriptions",
+      "url": "https://orienteering.sport/iof/rules/control-descriptions/",
+      "accessed": "2026-12-02",
+      "observed": "查阅 2018 与 2024 版本入口以及原规范 CC BY-ND 条件。",
+      "target": "保存标准版本，支持范围随结果可见。"
+    },
+    {
+      "title": "正式软件示例",
+      "url": "https://github.com/petergolde/PurplePen/blob/master/doc/userdocs/Sample/Sample%20Event.ppen",
+      "accessed": "2026-12-02",
+      "observed": "读取标准属性、检查点 31 和对应符号栏。",
+      "target": "提供输入指针和基准值，无需原地图。"
+    }
+  ],
+  "backup": false,
+  "pool": "utility",
+  "slot": "P07",
+  "project_id": "20261202-c42c47b00d5e-P07",
+  "project_path": "flag-description-desk--c42c47--p07",
+  "owner": "/root/p07"
+}

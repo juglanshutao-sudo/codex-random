@@ -1,0 +1,210 @@
+{
+  "format": "prepared-room/replay/2",
+  "scenario": {
+    "format": 1,
+    "title": "ABORT 已送达但尚未落盘",
+    "tx": "T",
+    "participants": [
+      "A",
+      "B"
+    ],
+    "events": [
+      "timeout C",
+      "tell A",
+      "deliver C A ABORT",
+      "timeout A",
+      "mark BEFORE",
+      "apply A",
+      "mark AFTER"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "event": "timeout C",
+      "result": "C · 超时，追加 ABORT",
+      "writes": {
+        "C": [
+          "ABORT"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "event": "tell A",
+      "result": "C · 发 ABORT → A",
+      "writes": {}
+    },
+    {
+      "step": 3,
+      "event": "deliver C A ABORT",
+      "result": "A · 收 ABORT ← C",
+      "writes": {}
+    },
+    {
+      "step": 4,
+      "event": "timeout A",
+      "result": "A · 超时，已收 ABORT，等待 apply 落盘",
+      "writes": {}
+    },
+    {
+      "step": 5,
+      "event": "mark BEFORE",
+      "result": "观察点 BEFORE",
+      "writes": {}
+    },
+    {
+      "step": 6,
+      "event": "apply A",
+      "result": "A · 追加 ABORT",
+      "writes": {
+        "A": [
+          "ABORT"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "event": "mark AFTER",
+      "result": "观察点 AFTER",
+      "writes": {}
+    }
+  ],
+  "cuts": {
+    "BEFORE": {
+      "transaction": "T",
+      "members": [
+        "A",
+        "B"
+      ],
+      "nodes": {
+        "C": {
+          "online": true,
+          "log": [
+            "BEGIN",
+            "ABORT"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "超时，追加 ABORT",
+            "发 ABORT → A"
+          ]
+        },
+        "A": {
+          "online": true,
+          "log": [],
+          "invited": false,
+          "pending": "ABORT",
+          "votes": {},
+          "history": [
+            "收 ABORT ← C",
+            "超时，已收 ABORT，等待 apply 落盘"
+          ]
+        },
+        "B": {
+          "online": true,
+          "log": [],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": []
+        }
+      },
+      "network": []
+    },
+    "AFTER": {
+      "transaction": "T",
+      "members": [
+        "A",
+        "B"
+      ],
+      "nodes": {
+        "C": {
+          "online": true,
+          "log": [
+            "BEGIN",
+            "ABORT"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "超时，追加 ABORT",
+            "发 ABORT → A"
+          ]
+        },
+        "A": {
+          "online": true,
+          "log": [
+            "ABORT"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "收 ABORT ← C",
+            "超时，已收 ABORT，等待 apply 落盘",
+            "追加 ABORT"
+          ]
+        },
+        "B": {
+          "online": true,
+          "log": [],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": []
+        }
+      },
+      "network": []
+    }
+  },
+  "final": {
+    "transaction": "T",
+    "members": [
+      "A",
+      "B"
+    ],
+    "nodes": {
+      "C": {
+        "online": true,
+        "log": [
+          "BEGIN",
+          "ABORT"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "超时，追加 ABORT",
+          "发 ABORT → A"
+        ]
+      },
+      "A": {
+        "online": true,
+        "log": [
+          "ABORT"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "收 ABORT ← C",
+          "超时，已收 ABORT，等待 apply 落盘",
+          "追加 ABORT"
+        ]
+      },
+      "B": {
+        "online": true,
+        "log": [],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": []
+      }
+    },
+    "network": []
+  }
+}

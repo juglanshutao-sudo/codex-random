@@ -1,0 +1,213 @@
+{
+  "format": "text-anchor-ledger-v3",
+  "summary": {
+    "method": "winnow",
+    "k": 3,
+    "w": 5,
+    "selection_bits": 64,
+    "join_bits": 64,
+    "tokens": [
+      20,
+      17
+    ],
+    "anchors": [
+      4,
+      4
+    ],
+    "candidates": 1,
+    "verified": 1,
+    "false_collisions": 0,
+    "examples": [
+      [
+        6,
+        9,
+        [
+          "warmed",
+          "the",
+          "last"
+        ]
+      ]
+    ],
+    "collision_examples": [],
+    "group_work": {
+      "shared_join_buckets": 1,
+      "distinct_grams": [
+        4,
+        4
+      ],
+      "gram_lookups_in_shared_buckets": 1
+    },
+    "injection": {
+      "start_left": 3,
+      "start_right": 6,
+      "length": 7,
+      "same_selection_value": true,
+      "same_join_key": true,
+      "same_gram": true,
+      "relative_anchors": [
+        3
+      ],
+      "classic_theorem_applies": true
+    }
+  },
+  "left": {
+    "tokens": [
+      "铜",
+      "灯",
+      "微",
+      "the",
+      "brass",
+      "lamp",
+      "warmed",
+      "the",
+      "last",
+      "blue",
+      "亮",
+      "。",
+      "the",
+      "harbour",
+      "bell",
+      "went",
+      "quiet",
+      "before",
+      "dawn",
+      "."
+    ],
+    "selection_hashes": [
+      "0x8e81467048333eea",
+      "0x23bc3584d2183a97",
+      "0x22620c3711780a56",
+      "0xa304d921fb83353b",
+      "0xb3b60195b452c881",
+      "0x9eae0e7148a3a9aa",
+      "0x1d3617a3fdb6910c",
+      "0xa27293c371aa9e62",
+      "0xf4f724a4c81d778d",
+      "0xd38caf572523cfbd",
+      "0x7168df76c3655b2d",
+      "0x9256567b5e09085c",
+      "0xc06f21f3fbcf1f2e",
+      "0x7c0d5755136f640f",
+      "0x358ab6efdebefb88",
+      "0xbbe944d1d0e9c11e",
+      "0xf466af2dc80264f9",
+      "0x4268a34f2b45b8a8"
+    ],
+    "join_hashes": [
+      "0x8e81467048333eea",
+      "0x23bc3584d2183a97",
+      "0x22620c3711780a56",
+      "0xa304d921fb83353b",
+      "0xb3b60195b452c881",
+      "0x9eae0e7148a3a9aa",
+      "0x1d3617a3fdb6910c",
+      "0xa27293c371aa9e62",
+      "0xf4f724a4c81d778d",
+      "0xd38caf572523cfbd",
+      "0x7168df76c3655b2d",
+      "0x9256567b5e09085c",
+      "0xc06f21f3fbcf1f2e",
+      "0x7c0d5755136f640f",
+      "0x358ab6efdebefb88",
+      "0xbbe944d1d0e9c11e",
+      "0xf466af2dc80264f9",
+      "0x4268a34f2b45b8a8"
+    ],
+    "window_winners": [
+      2,
+      2,
+      6,
+      6,
+      6,
+      6,
+      6,
+      10,
+      10,
+      10,
+      14,
+      14,
+      14,
+      14
+    ],
+    "selected_positions": [
+      2,
+      6,
+      10,
+      14
+    ]
+  },
+  "right": {
+    "tokens": [
+      "at",
+      "noon",
+      ",",
+      "the",
+      "second",
+      "lantern",
+      "the",
+      "brass",
+      "lamp",
+      "warmed",
+      "the",
+      "last",
+      "blue",
+      "faced",
+      "the",
+      "sea",
+      "."
+    ],
+    "selection_hashes": [
+      "0x7e61945d1183122",
+      "0x42dd8df5daf8e014",
+      "0xfb6e74daa2f08bdd",
+      "0xc180aa79a78f3937",
+      "0x9faea93c005c8a94",
+      "0x1b908d4cedeeed99",
+      "0xa304d921fb83353b",
+      "0xb3b60195b452c881",
+      "0x9eae0e7148a3a9aa",
+      "0x1d3617a3fdb6910c",
+      "0xa27293c371aa9e62",
+      "0xaaa27cd21adac799",
+      "0x81a9ecf6da513146",
+      "0xadc36cc8475a5130",
+      "0x468f6f3561c68d95"
+    ],
+    "join_hashes": [
+      "0x7e61945d1183122",
+      "0x42dd8df5daf8e014",
+      "0xfb6e74daa2f08bdd",
+      "0xc180aa79a78f3937",
+      "0x9faea93c005c8a94",
+      "0x1b908d4cedeeed99",
+      "0xa304d921fb83353b",
+      "0xb3b60195b452c881",
+      "0x9eae0e7148a3a9aa",
+      "0x1d3617a3fdb6910c",
+      "0xa27293c371aa9e62",
+      "0xaaa27cd21adac799",
+      "0x81a9ecf6da513146",
+      "0xadc36cc8475a5130",
+      "0x468f6f3561c68d95"
+    ],
+    "window_winners": [
+      0,
+      5,
+      5,
+      5,
+      5,
+      5,
+      9,
+      9,
+      9,
+      9,
+      14
+    ],
+    "selected_positions": [
+      0,
+      5,
+      9,
+      14
+    ]
+  }
+}

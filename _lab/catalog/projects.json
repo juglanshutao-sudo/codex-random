@@ -3676,6 +3676,21 @@
     "path": "cluster-cost--e4635f3d--p02"
   },
   {
+    "title": "近重根的方向",
+    "summary": "在三阶实对称谱中独立改变内外间隙与等范数扰动方向，由主角、投影差和残差测定秩序互换与簇倾转。",
+    "category": "F",
+    "status": "研发完成，独立复验通过",
+    "source": "cluster-subspace--c42c47--p04/project.json",
+    "source_sha256": "86cda1177979bc483f720f930bec27ccc4ba3a0ade7493327747a0ca54c609c5",
+    "project_id": "20261202-c42c47b00d5e-P04",
+    "version": "V4",
+    "review": "reviews/acceptance.md",
+    "demo": "results/v4/figure.png",
+    "run": "python experiment.py case examples/mixed.json",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "cluster-subspace--c42c47--p04"
+  },
+  {
     "title": "岸格雨量账",
     "summary": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
     "category": "F",
@@ -4406,6 +4421,21 @@
     "path": "corner-king--09cc1f--p14"
   },
   {
+    "title": "墙角那一格 · Corner Sight",
+    "summary": "整数交叉乘法比较格边到达时间，同刻按开闭方格约定保留完整阻挡集合，并用独立有理数矩形裁剪复核。",
+    "category": "G",
+    "status": "研发完成，独立复验通过",
+    "source": "corner-sight--c42c47--p13/project.json",
+    "source_sha256": "583225b2446092b73b6641ed1529fc8725e35b254d8a4f9592405840417c6e52",
+    "project_id": "20261202-c42c47b00d5e-P13",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/corner-difference.svg",
+    "run": "python3 sight.py run examples/gallery.json",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "corner-sight--c42c47--p13"
+  },
+  {
     "title": "等努力计数林 · Count Canopy",
     "summary": "把两张有限计数表稀释到相同个体数，精确计算类别数期望，扫描排序翻转，并用逐次成对抽样复核。",
     "category": "F",
@@ -5061,6 +5091,21 @@
     "run": "python evidence/workflow.py",
     "batch_id": "20261201-55f5acddbf",
     "path": "cultivar-desk--55f5--p15"
+  },
+  {
+    "title": "一杯到站",
+    "summary": "逐拍编排加速度，固定步长推进液面阻尼振荡、越沿扣量与停车观察窗，按桌位、车速、余茶及连续停稳时间交付。",
+    "category": "B",
+    "status": "研发完成，独立复验通过",
+    "source": "cup-to-platform--c42c47--p11/project.json",
+    "source_sha256": "15f57582f115b8544daa0f587a966d2a77b6434e4b7b44f885107c6c9e354d69",
+    "project_id": "20261202-c42c47b00d5e-P11",
+    "version": "V4",
+    "review": "reviews/acceptance.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "cup-to-platform--c42c47--p11"
   },
   {
     "title": "十二只杯子的冲刺 · Cupyard Sprint",
@@ -6133,6 +6178,21 @@
       "精确有理数"
     ],
     "path": "divide-once--2a9598--p11"
+  },
+  {
+    "title": "折在哪里 · Doc Layout",
+    "summary": "带来源的文档代数；平铺探测沿待输出后缀扫描，保留首个溢出或硬换行见证，用独立枚举器核对。",
+    "category": "G",
+    "status": "研发完成，独立复验通过",
+    "source": "doc-layout--c42c47--p14/project.json",
+    "source_sha256": "811e0817dfa7bea7ce415489609034b931fd7b1ad6a3c82ce37410fa39a17eed",
+    "project_id": "20261202-c42c47b00d5e-P14",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/field-guide.txt",
+    "run": "python3 doclayout.py examples/closing-suffix.json -w 1..8 -f table",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "doc-layout--c42c47--p14"
   },
   {
     "title": "码头换班 · Dockshift",
@@ -7297,6 +7357,21 @@
     "path": "flac-cuesmith--a9e47c31--p07"
   },
   {
+    "title": "路标说明卡排版台",
+    "summary": "每条线性路线保存按序的访问引用，检查点独立存储 IOF 栏位。改动共享实体后同时重排符号卡和中英文文字卡，按实体列出受影响的路线和序号，依物理格宽分页。",
+    "category": "D",
+    "status": "研发完成，独立复验通过",
+    "source": "flag-description-desk--c42c47--p07/project.json",
+    "source_sha256": "52bc266ad010291963f492209677179f3069ed50be25b37267b6f6792a5f6516",
+    "project_id": "20261202-c42c47b00d5e-P07",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "demo/双卡印样.pdf",
+    "run": "python3 tools/serve.py",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "flag-description-desk--c42c47--p07"
+  },
+  {
     "title": "焰针图纸",
     "summary": "用逐列有向长针段与垂直带移位编译图样，按布孔裁切、统计针长和冲突",
     "category": "D",
@@ -7601,6 +7676,21 @@
     "run": "python3 -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261202-55ca865826",
     "path": "foldback-cloth--55ca86--p09"
+  },
+  {
+    "title": "对折以后，夜蛾醒了",
+    "summary": "整数湿墨在折轴两侧分摊。局部纸纹与压力决定受印空隙，六套独立翼形、墨色与手记构成整册。",
+    "category": "A",
+    "status": "研发完成，独立复验通过",
+    "source": "folded-night-moths--c42c47--p09/project.json",
+    "source_sha256": "042ed298321410e0aa487242fd4ec83d64eb16d207d57ecb7fbc7deba10c7f97",
+    "project_id": "20261202-c42c47b00d5e-P09",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 0 --bind 127.0.0.1",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "folded-night-moths--c42c47--p09"
   },
   {
     "title": "归档建议台",
@@ -12276,6 +12366,21 @@
     "path": "margin-tagger--c1d9afb7--p13"
   },
   {
+    "title": "遮挡帧修复台",
+    "summary": "C3D 残差判缺、无反射刚体拟合、双侧误差与漂移筛选、同长伪缺口对照、手选区间 TRC 导出",
+    "category": "C",
+    "status": "研发完成，独立复验通过",
+    "source": "marker-occlusion--c42c47--p06/project.json",
+    "source_sha256": "009ad55894b73770252bfd9e9e3e88ace9bfe4aa2c8372d59c9412d21ff10858",
+    "project_id": "20261202-c42c47b00d5e-P06",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "demo/v3-selected/review.png",
+    "run": "python repair.py samples/masked.c3d --list",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "marker-occlusion--c42c47--p06"
+  },
+  {
     "title": "附标落点师",
     "summary": "从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线",
     "category": "E",
@@ -13875,6 +13980,21 @@
     "path": "overlap-census--789b--p03"
   },
   {
+    "title": "相干阈线",
+    "summary": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
+    "category": "F",
+    "status": "研发完成，独立复验通过",
+    "source": "overlap-coherence--c42c47--p02/project.json",
+    "source_sha256": "a32244e202a646675f22cd7430c94062dc31c9b7552ce7d5632a1790e6571341",
+    "project_id": "20261202-c42c47b00d5e-P02",
+    "version": "V5",
+    "review": "reviews/acceptance.md",
+    "demo": "results/heldout/heldout.png",
+    "run": "python -B coherence_lab.py measure examples/pair.csv --fs 128",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "overlap-coherence--c42c47--p02"
+  },
+  {
     "title": "改写歧路",
     "summary": "计算重叠与包含双方一步分叉，用有限后继搜索求公共后代或不可汇合证据",
     "category": "G",
@@ -14375,6 +14495,21 @@
       "unranking"
     ],
     "path": "partition-tilt-window--09cc1f--p01"
+  },
+  {
+    "title": "左右棋值册 · Partizan Desk",
+    "summary": "短有偏常规制游戏的递归偏序、析取和、取负与带证据的规范化，显式双盘树独立校验",
+    "category": "G",
+    "status": "研发完成，独立复验通过",
+    "source": "partizan-desk--c42c47--p16/project.json",
+    "source_sha256": "190db774132c8f5cfa14e5e3d4017ee2475fcaf47e6f97419274fd9b79860935",
+    "project_id": "20261202-c42c47b00d5e-P16",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/ruling.txt",
+    "run": "python3 -B demo.py",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "partizan-desk--c42c47--p16"
   },
   {
     "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
@@ -15650,6 +15785,21 @@
     "path": "poule-proof--28a1--p11"
   },
   {
+    "title": "粉晶对峰台",
+    "summary": "按倒易晶格、占位及结构因子生成粉末反射，合并同角等价族；对有序峰列作一对一容差匹配，保留同一实测峰兼容的不同相及单相拟合的剩余证据。",
+    "category": "C",
+    "status": "研发完成，独立复验通过",
+    "source": "powder-witness--c42c47--p05/project.json",
+    "source_sha256": "5725be45b65af26bc112170017fa49dca4b2d7484583663807d463d51be8d406",
+    "project_id": "20261202-c42c47b00d5e-P05",
+    "version": "V4",
+    "review": "reviews/acceptance.md",
+    "demo": "review-demo/overlay.png",
+    "run": "python powder.py examples/review.json my-result",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "powder-witness--c42c47--p05"
+  },
+  {
     "title": "半词客厅",
     "summary": "有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
     "category": "B",
@@ -15743,6 +15893,21 @@
       "频偏"
     ],
     "path": "prefix-window--1a2cc0--p03"
+  },
+  {
+    "title": "准备之后 · Prepared Room",
+    "summary": "分步两阶段提交、按磁盘差分复算的故障回放、局部等价见证及安全性与恢复路径的有界枚举",
+    "category": "G",
+    "status": "研发完成，独立复验通过",
+    "source": "prepared-room--c42c47--p15/project.json",
+    "source_sha256": "024b43bff78f537b1f99fc53979562845c396389cd09cb63ddb58b6bef38a8e9",
+    "project_id": "20261202-c42c47b00d5e-P15",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "DEMO.md",
+    "run": "python3 -B reachability.py",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "prepared-room--c42c47--p15"
   },
   {
     "title": "Preservetrace",
@@ -24041,6 +24206,21 @@
     "path": "strata-witness--60acf055--p08"
   },
   {
+    "title": "弦模色散尺",
+    "summary": "固定端 P1 单元逐单元装配、混合质量广义本征频率、全谱与跨网格误差阶比较",
+    "category": "F",
+    "status": "研发完成，独立复验通过",
+    "source": "string-dispersion--c42c47--p01/project.json",
+    "source_sha256": "3f1e8615b5a0755dacb4ba9ca069bace8911fdf17c731331f337434ddece06c6",
+    "project_id": "20261202-c42c47b00d5e-P01",
+    "version": "V5",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/boundaries/boundary.png",
+    "run": "OPENBLAS_NUM_THREADS=1 python lab.py audit --out run-boundaries",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "string-dispersion--c42c47--p01"
+  },
+  {
     "title": "纸条断点 · Strip Break",
     "summary": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
     "category": "C",
@@ -24054,6 +24234,21 @@
     "run": "python tools/demo.py new-demo",
     "batch_id": "20261202-e4635f3d",
     "path": "strip-break--e4635f3d--p06"
+  },
+  {
+    "title": "条板正反面工单",
+    "summary": "连续铜条按切孔分段，合并跨线端点，与引脚网络核对并给出逐孔路径；以同一坐标镜像生成实尺工单。",
+    "category": "D",
+    "status": "研发完成，独立复验通过",
+    "source": "stripboard-flipbook--c42c47--p08/project.json",
+    "source_sha256": "2437c403e5c453474eb5eabe4818b8d82faaf217e3cbfb734e837657c35e215c",
+    "project_id": "20261202-c42c47b00d5e-P08",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/v3/three-faults/workorder.pdf",
+    "run": "打开 index.html，或运行 python3 -m http.server 0 --bind 127.0.0.1",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "stripboard-flipbook--c42c47--p08"
   },
   {
     "title": "条带复原 · Stripe Salvage",
@@ -24292,6 +24487,21 @@
     "run": "python3 -m http.server 4178 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "svg-viewport-lens--7e32a9--p08"
+  },
+  {
+    "title": "一线两面 · 燕归",
+    "summary": "一根线在镜像的正反面孔图交替行走，玩家依据下一面的出路决定岔口，覆盖两面必走线。",
+    "category": "B",
+    "status": "研发完成，独立复验通过",
+    "source": "swallow-stitch-card--c42c47--p10/project.json",
+    "source_sha256": "b8803e29da8bfed479ec8d32d68e2358d7da4bb34f29c8493129675480499909",
+    "project_id": "20261202-c42c47b00d5e-P10",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "index.html",
+    "run": "python tools/open.py",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "swallow-stitch-card--c42c47--p10"
   },
   {
     "title": "色差账本 · Swatch Ledger",
@@ -24553,6 +24763,21 @@
       "秘密选帆令再同时结算"
     ],
     "path": "tack-signals--1cb6--p10"
+  },
+  {
+    "title": "凸线图净距尺",
+    "summary": "将毫米页幅上的圆盘和圆端线段计算为轮廓最近点对，按点符号或同族网格的规则生成矢量见证",
+    "category": "D",
+    "status": "研发完成，独立复验通过",
+    "source": "tactile-clearance-proof--c42c47--p12/project.json",
+    "source_sha256": "22721604e815e3e3083cf0f5f92ffdd8314a1d09a285468556a1cc07a3fcca69",
+    "project_id": "20261202-c42c47b00d5e-P12",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/comparison/index.html",
+    "run": "python compare.py examples/before.svg examples/after.svg new-comparison",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "tactile-clearance-proof--c42c47--p12"
   },
   {
     "title": "Tag Loom",
@@ -27342,6 +27567,21 @@
       "bounded-verification"
     ],
     "path": "window-courier--d5305138--p09"
+  },
+  {
+    "title": "摘句留印",
+    "summary": "最右最小值选局部文本指纹，按注入段相对位置验证长度保证，分计重复出现与哈希碰撞的代价。",
+    "category": "G",
+    "status": "研发完成，独立复验通过",
+    "source": "window-fingerprints--c42c47--p03/project.json",
+    "source_sha256": "480e71727b43e86609025c1ae5946d06adb7d401715de060cce703ee89c36cfe",
+    "project_id": "20261202-c42c47b00d5e-P03",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "DEMO.md",
+    "run": "python ledger.py examples/left.txt examples/right.txt --passage examples/passage.txt --at 3 6 --take 7",
+    "batch_id": "20261202-c42c47b00d5e",
+    "path": "window-fingerprints--c42c47--p03"
   },
   {
     "title": "Window Gauge",

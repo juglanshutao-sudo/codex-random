@@ -1,0 +1,307 @@
+{
+  "format": "prepared-room/replay/2",
+  "scenario": {
+    "format": 1,
+    "title": "C 离线后回放决定",
+    "tx": "M",
+    "participants": [
+      "A",
+      "B"
+    ],
+    "events": [
+      "request A",
+      "deliver C A PREPARE",
+      "vote A YES",
+      "ballot A",
+      "deliver A C YES",
+      "request B",
+      "deliver C B PREPARE",
+      "vote B YES",
+      "ballot B",
+      "deliver B C YES",
+      "decide",
+      "crash C",
+      "mark CUT",
+      "timeout A",
+      "restart C",
+      "tell A",
+      "deliver C A COMMIT",
+      "apply A",
+      "tell B",
+      "deliver C B COMMIT",
+      "apply B"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "event": "request A",
+      "result": "C · 发 PREPARE → A",
+      "writes": {}
+    },
+    {
+      "step": 2,
+      "event": "deliver C A PREPARE",
+      "result": "A · 收 PREPARE ← C",
+      "writes": {}
+    },
+    {
+      "step": 3,
+      "event": "vote A YES",
+      "result": "A · 追加 PREPARED",
+      "writes": {
+        "A": [
+          "PREPARED"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "event": "ballot A",
+      "result": "A · 发 YES → C",
+      "writes": {}
+    },
+    {
+      "step": 5,
+      "event": "deliver A C YES",
+      "result": "C · 收 YES ← A",
+      "writes": {}
+    },
+    {
+      "step": 6,
+      "event": "request B",
+      "result": "C · 发 PREPARE → B",
+      "writes": {}
+    },
+    {
+      "step": 7,
+      "event": "deliver C B PREPARE",
+      "result": "B · 收 PREPARE ← C",
+      "writes": {}
+    },
+    {
+      "step": 8,
+      "event": "vote B YES",
+      "result": "B · 追加 PREPARED",
+      "writes": {
+        "B": [
+          "PREPARED"
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "event": "ballot B",
+      "result": "B · 发 YES → C",
+      "writes": {}
+    },
+    {
+      "step": 10,
+      "event": "deliver B C YES",
+      "result": "C · 收 YES ← B",
+      "writes": {}
+    },
+    {
+      "step": 11,
+      "event": "decide",
+      "result": "C · 追加 COMMIT",
+      "writes": {
+        "C": [
+          "COMMIT"
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "event": "crash C",
+      "result": "C · 宕机，易失内存清空",
+      "writes": {}
+    },
+    {
+      "step": 13,
+      "event": "mark CUT",
+      "result": "观察点 CUT",
+      "writes": {}
+    },
+    {
+      "step": 14,
+      "event": "timeout A",
+      "result": "A · 超时，保留 PREPARED",
+      "writes": {}
+    },
+    {
+      "step": 15,
+      "event": "restart C",
+      "result": "C · 重启，回放 COMMIT",
+      "writes": {}
+    },
+    {
+      "step": 16,
+      "event": "tell A",
+      "result": "C · 发 COMMIT → A",
+      "writes": {}
+    },
+    {
+      "step": 17,
+      "event": "deliver C A COMMIT",
+      "result": "A · 收 COMMIT ← C",
+      "writes": {}
+    },
+    {
+      "step": 18,
+      "event": "apply A",
+      "result": "A · 追加 COMMIT",
+      "writes": {
+        "A": [
+          "COMMIT"
+        ]
+      }
+    },
+    {
+      "step": 19,
+      "event": "tell B",
+      "result": "C · 发 COMMIT → B",
+      "writes": {}
+    },
+    {
+      "step": 20,
+      "event": "deliver C B COMMIT",
+      "result": "B · 收 COMMIT ← C",
+      "writes": {}
+    },
+    {
+      "step": 21,
+      "event": "apply B",
+      "result": "B · 追加 COMMIT",
+      "writes": {
+        "B": [
+          "COMMIT"
+        ]
+      }
+    }
+  ],
+  "cuts": {
+    "CUT": {
+      "transaction": "M",
+      "members": [
+        "A",
+        "B"
+      ],
+      "nodes": {
+        "C": {
+          "online": false,
+          "log": [
+            "BEGIN",
+            "COMMIT"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "发 PREPARE → A",
+            "收 YES ← A",
+            "发 PREPARE → B",
+            "收 YES ← B",
+            "追加 COMMIT",
+            "宕机，易失内存清空"
+          ]
+        },
+        "A": {
+          "online": true,
+          "log": [
+            "PREPARED"
+          ],
+          "invited": true,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "收 PREPARE ← C",
+            "追加 PREPARED",
+            "发 YES → C"
+          ]
+        },
+        "B": {
+          "online": true,
+          "log": [
+            "PREPARED"
+          ],
+          "invited": true,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "收 PREPARE ← C",
+            "追加 PREPARED",
+            "发 YES → C"
+          ]
+        }
+      },
+      "network": []
+    }
+  },
+  "final": {
+    "transaction": "M",
+    "members": [
+      "A",
+      "B"
+    ],
+    "nodes": {
+      "C": {
+        "online": true,
+        "log": [
+          "BEGIN",
+          "COMMIT"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "发 PREPARE → A",
+          "收 YES ← A",
+          "发 PREPARE → B",
+          "收 YES ← B",
+          "追加 COMMIT",
+          "宕机，易失内存清空",
+          "重启，回放 COMMIT",
+          "发 COMMIT → A",
+          "发 COMMIT → B"
+        ]
+      },
+      "A": {
+        "online": true,
+        "log": [
+          "PREPARED",
+          "COMMIT"
+        ],
+        "invited": true,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "收 PREPARE ← C",
+          "追加 PREPARED",
+          "发 YES → C",
+          "超时，保留 PREPARED",
+          "收 COMMIT ← C",
+          "追加 COMMIT"
+        ]
+      },
+      "B": {
+        "online": true,
+        "log": [
+          "PREPARED",
+          "COMMIT"
+        ],
+        "invited": true,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "收 PREPARE ← C",
+          "追加 PREPARED",
+          "发 YES → C",
+          "收 COMMIT ← C",
+          "追加 COMMIT"
+        ]
+      }
+    },
+    "network": []
+  }
+}

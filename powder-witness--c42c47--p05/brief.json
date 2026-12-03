@@ -1,0 +1,56 @@
+{
+  "slug": "powder-witness",
+  "title": "粉晶对峰台",
+  "category": "C",
+  "purpose": "粉末衍射实验员将已拾取的实测峰与几种已知候选相逐峰核对，决定哪些反射仍需复测。",
+  "action": "导入候选结构和实测峰表，指定波长、角度范围与仪器容差，比较候选，保存有残差和未分配峰的对照单。",
+  "mechanism": "按倒易晶格、占位及结构因子生成粉末反射，合并同角等价族；对有序峰列作一对一容差匹配，保留同一实测峰兼容的不同相及单相拟合的剩余证据。",
+  "io": "CIF、含 2θ／强度的 CSV、波长 Å → 候选峰叠图、逐峰 hkl/残差/歧义与未配列表、可重跑配置。",
+  "related": [
+    "star-section-ledger--fen--p05（20261201-fen-781d-P05）从 STAR loop_ 恢复单元格出处。此题要从结构算衍射条件，再对仪器峰列作一对一指认。"
+  ],
+  "difficulties": [
+    "空间群等价位置、系统消光和重叠反射不可重复计数。",
+    "相邻候选、多相重叠、晶格温度与仪器零偏都会改变峰位；证据不足时必须保留歧义。"
+  ],
+  "unknown": "校准偏移可以同时改善错误候选。V0 先在同波长单晶型标样上锁定零偏，再以缺峰、假峰及两相共享峰试验容差敏感性。",
+  "validation": "转录 NBS 硅表头与三个独立峰，Cu Kα1 1.540598 Å 对应 111/28.443°、220/47.303°、311/56.123°。以表列晶格和独立 Bragg 公式复算，比较候选强度排序与消光；将两条理论线置于单一观测容差内，检查单相匹配不重复使用观测，跨相歧义明示。",
+  "requirements": "可用 pymatgen 作为反射引擎；锁定版本和波长。NIST 原始表为已公开的美国政府实验数字，随包只附独立录入的数值、表头、页码与来源。Avogadro 的 COD 9008566 硅 CIF 文件头声明公有领域并要求原文归属；保留作者与来源。其记录温度为 1573 K，不能用作室温晶格验收真值。",
+  "value": "直接观察：XRDlicious 作者描述从多个 CIF 比较模拟谱的工作，NBS 标准表并列实测 d、强度、hkl 与角度。推断：实验员复核候选时需要按行辨明哪些峰可支撑候选。可观察改善为逐条追溯及显式未匹配数；未作访谈或测量节时。",
+  "refs": [
+    {
+      "title": "pymatgen XRDCalculator",
+      "url": "https://pymatgen.org/pymatgen.analysis.diffraction.html",
+      "accessed": "2026-12-02",
+      "observed": "阅读 XRD 模块文档，核对波长、倒易球枚举、原子散射因子和峰族输出。",
+      "target": "以独立硅表检验峰位与消光。"
+    },
+    {
+      "title": "XRDlicious 原作者论文",
+      "url": "https://journals.iucr.org/j/issues/2025/05/00/hat5006/",
+      "accessed": "2026-12-02",
+      "observed": "阅读摘要与工作流，在网页上传多个晶体结构，并检索 COD 比较模拟谱。",
+      "target": "把比较落实成能逐行说明未配峰的离线审阅。"
+    },
+    {
+      "title": "NBS Monograph 25-13，Silicon 表",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-13.pdf#page=41",
+      "accessed": "2026-12-02",
+      "observed": "读取辐射波长、温度以及成对列出的前三个 hkl 与 2θ 的实测值。",
+      "target": "将外部实测表与同温晶格计算分开验证。"
+    },
+    {
+      "title": "COD 硅记录镜像",
+      "url": "https://github.com/cryos/avogadro/blob/master/crystals/elements/Si-Silicon.cif",
+      "accessed": "2026-12-02",
+      "observed": "查看 9008566 的空间群 227、温度、结构作者和文件头复用说明。",
+      "target": "保存原始条件和归属。"
+    }
+  ],
+  "backup": false,
+  "pool": "utility",
+  "slot": "P05",
+  "project_id": "20261202-c42c47b00d5e-P05",
+  "project_path": "powder-witness--c42c47--p05",
+  "owner": "/root/p05"
+}

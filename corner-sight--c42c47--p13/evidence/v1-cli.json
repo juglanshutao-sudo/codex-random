@@ -1,0 +1,284 @@
+[
+  {
+    "args": [
+      "run",
+      "scene.json",
+      "--report",
+      "report.json"
+    ],
+    "exit": 0,
+    "output": "PASS  twin-corner / open    可见  预期 可见\nPASS  twin-corner / closed  遮挡 t=1/2 (1,2) (2,1)  预期 遮挡\nPASS  single-corner / open    可见  预期 可见\nPASS  single-corner / closed  遮挡 t=1/2 (1,2)  预期 遮挡\nPASS  partition / open    遮挡 t=1/2 (4,3)  预期 遮挡\nPASS  partition / closed  遮挡 t=1/2 (4,3)  预期 遮挡\nPASS  window / open    可见  预期 可见\nPASS  window / closed  可见  预期 可见\nPASS  back-slope / open    遮挡 t=5/8 (4,2)  预期 遮挡\nPASS  back-slope / closed  遮挡 t=5/8 (4,2) (4,3)  预期 遮挡\nPASS  self / open    可见  预期 可见\nPASS  self / closed  可见  预期 可见\n共 12 条策略断言，0 条失败"
+  },
+  {
+    "args": [
+      "run",
+      "scene.json",
+      "--report",
+      "report.json"
+    ],
+    "exit": 2,
+    "output": "错误：[Errno 17] File exists: 'report.json'"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "twin-corner",
+      "--policy",
+      "open",
+      "--step",
+      "2",
+      "--svg",
+      "open.svg"
+    ],
+    "exit": 0,
+    "output": "twin-corner / open  事件 2/3  t=1/2  点 (2,2)\n进入 (2,2)  擦角 (1,2) (2,1)  本刻挡墙 —\n全段首挡 无"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "twin-corner",
+      "--policy",
+      "closed",
+      "--step",
+      "2",
+      "--svg",
+      "closed.svg"
+    ],
+    "exit": 0,
+    "output": "twin-corner / closed  事件 2/3  t=1/2  点 (2,2)\n进入 (2,2)  擦角 (1,2) (2,1)  本刻挡墙 (1,2) (2,1)\n全段首挡 t=1/2 (1,2) (2,1)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "single-corner",
+      "--policy",
+      "open",
+      "--step",
+      "1",
+      "--svg",
+      "single-corner-open.svg"
+    ],
+    "exit": 0,
+    "output": "single-corner / open  事件 1/1  t=1/2  点 (1,3)\n进入 (1,3)  擦角 (0,3) (1,2)  本刻挡墙 —\n全段首挡 无"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "single-corner",
+      "--policy",
+      "closed",
+      "--step",
+      "1",
+      "--svg",
+      "single-corner-closed.svg"
+    ],
+    "exit": 0,
+    "output": "single-corner / closed  事件 1/1  t=1/2  点 (1,3)\n进入 (1,3)  擦角 (0,3) (1,2)  本刻挡墙 (1,2)\n全段首挡 t=1/2 (1,2)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "partition",
+      "--policy",
+      "open",
+      "--step",
+      "1",
+      "--svg",
+      "partition-open.svg"
+    ],
+    "exit": 0,
+    "output": "partition / open  事件 1/7  t=1/14  点 (1,7/2)\n进入 (1,3)  擦角 —  本刻挡墙 —\n全段首挡 t=1/2 (4,3)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "partition",
+      "--policy",
+      "closed",
+      "--step",
+      "1",
+      "--svg",
+      "partition-closed.svg"
+    ],
+    "exit": 0,
+    "output": "partition / closed  事件 1/7  t=1/14  点 (1,7/2)\n进入 (1,3)  擦角 —  本刻挡墙 —\n全段首挡 t=1/2 (4,3)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "twin-corner",
+      "--policy",
+      "closed",
+      "--step",
+      "0"
+    ],
+    "exit": 0,
+    "output": "twin-corner / closed  事件 0/3  t=0  点 (1/2,1/2)\n进入 (0,0)  擦角 —  本刻挡墙 —\n全段首挡 t=1/2 (1,2) (2,1)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "twin-corner",
+      "--policy",
+      "closed",
+      "--step",
+      "3"
+    ],
+    "exit": 0,
+    "output": "twin-corner / closed  事件 3/3  t=5/6  点 (3,3)\n进入 (3,3)  擦角 (2,3) (3,2)  本刻挡墙 —\n全段首挡 t=1/2 (1,2) (2,1)"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "self",
+      "--policy",
+      "open",
+      "--step",
+      "0"
+    ],
+    "exit": 0,
+    "output": "self / open  事件 0/0  t=0  点 (1/2,11/2)\n进入 (0,5)  擦角 —  本刻挡墙 —\n全段首挡 无"
+  },
+  {
+    "args": [
+      "run",
+      "closed-window.json",
+      "--report",
+      "changed.json"
+    ],
+    "exit": 1,
+    "output": "PASS  twin-corner / open    可见  预期 可见\nPASS  twin-corner / closed  遮挡 t=1/2 (1,2) (2,1)  预期 遮挡\nPASS  single-corner / open    可见  预期 可见\nPASS  single-corner / closed  遮挡 t=1/2 (1,2)  预期 遮挡\nPASS  partition / open    遮挡 t=1/2 (4,3)  预期 遮挡\nPASS  partition / closed  遮挡 t=1/2 (4,3)  预期 遮挡\nFAIL  window / open    遮挡 t=1/2 (4,4)  预期 可见\nFAIL  window / closed  遮挡 t=1/2 (4,4)  预期 可见\nPASS  back-slope / open    遮挡 t=5/8 (4,2)  预期 遮挡\nPASS  back-slope / closed  遮挡 t=5/8 (4,2) (4,3)  预期 遮挡\nPASS  self / open    可见  预期 可见\nPASS  self / closed  可见  预期 可见\n共 12 条策略断言，2 条失败"
+  },
+  {
+    "args": [
+      "replay",
+      "changed.json",
+      "--query",
+      "window",
+      "--policy",
+      "closed"
+    ],
+    "exit": 0,
+    "output": "window / closed  事件 4/7  t=1/2  点 (4,9/2)\n进入 (4,4)  擦角 —  本刻挡墙 (4,4)\n全段首挡 t=1/2 (4,4)"
+  },
+  {
+    "args": [
+      "run",
+      "outside.json"
+    ],
+    "exit": 2,
+    "output": "错误：queries[0].from [-1, 0] 越界，地图宽 8 高 6"
+  },
+  {
+    "args": [
+      "run",
+      "wall.json"
+    ],
+    "exit": 2,
+    "output": "错误：queries[0].to [3, 0] 位于墙格，端点须为地板"
+  },
+  {
+    "args": [
+      "run",
+      "bad-axis.json"
+    ],
+    "exit": 2,
+    "output": "错误：queries[0].to 须为两个整数 [x,y]"
+  },
+  {
+    "args": [
+      "run",
+      "bad-expect.json"
+    ],
+    "exit": 2,
+    "output": "错误：queries[0].expect 须含 open、closed 两个布尔值"
+  },
+  {
+    "args": [
+      "run",
+      "ragged.json"
+    ],
+    "exit": 2,
+    "output": "错误：grid[1] 宽 1，第一行宽 8"
+  },
+  {
+    "args": [
+      "run",
+      "bad-cell.json"
+    ],
+    "exit": 2,
+    "output": "错误：grid[1][3] 含未知格 'x'，应为 . 或 #"
+  },
+  {
+    "args": [
+      "run",
+      "invalid.json"
+    ],
+    "exit": 2,
+    "output": "错误：invalid.json 第 2 行第 1 列：Expecting property name enclosed in double quotes"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "absent",
+      "--policy",
+      "open"
+    ],
+    "exit": 2,
+    "output": "错误：无此断言 'absent'"
+  },
+  {
+    "args": [
+      "replay",
+      "report.json",
+      "--query",
+      "self",
+      "--policy",
+      "open",
+      "--step",
+      "1"
+    ],
+    "exit": 2,
+    "output": "错误：--step 1 越界，可用 0…0"
+  },
+  {
+    "args": [
+      "replay",
+      "tampered.json",
+      "--query",
+      "twin-corner",
+      "--policy",
+      "open"
+    ],
+    "exit": 2,
+    "output": "错误：见证与内嵌地图重算结果不符，请重新导出"
+  },
+  {
+    "args": [
+      "run",
+      "libtcod.json"
+    ],
+    "exit": 0,
+    "output": "PASS  through-window / open    可见  预期 可见\nPASS  through-window / closed  可见  预期 可见\nPASS  pillar-row / open    遮挡 t=3/10 (29,8)  预期 遮挡\nPASS  pillar-row / closed  遮挡 t=3/10 (29,8)  预期 遮挡\nPASS  diagonal-edge / open    可见  预期 可见\nPASS  diagonal-edge / closed  遮挡 t=1/2 (29,8)  预期 遮挡\n共 6 条策略断言，0 条失败"
+  }
+]

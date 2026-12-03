@@ -1,0 +1,2900 @@
+{
+  "pairs": [
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        0,
+        {
+          "ids": [
+            "nc73983786",
+            "W123-0"
+          ],
+          "gap_mm": 0.0,
+          "limit_mm": 3,
+          "shortfall_mm": 3.0,
+          "below": true,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              17.228,
+              19.028
+            ],
+            [
+              17.228,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        2,
+        {
+          "ids": [
+            "nc73983786",
+            "W123-1"
+          ],
+          "gap_mm": 4.100311242431854,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              18.531783858125795,
+              20.902908820128005
+            ],
+            [
+              17.104432421281132,
+              24.746763676980763
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 4.100311242431854
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        1,
+        {
+          "ids": [
+            "nc73983666",
+            "W121-0"
+          ],
+          "gap_mm": 0.0,
+          "limit_mm": 3,
+          "shortfall_mm": 3.0,
+          "below": true,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              41.0,
+              61.294
+            ],
+            [
+              41.0,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        0,
+        {
+          "ids": [
+            "nc73983666",
+            "W121-0"
+          ],
+          "gap_mm": 3.842197587183322,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              41.886140107396784,
+              59.34030199050581
+            ],
+            [
+              41.064178983890486,
+              55.587055101424085
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 3.842197587183322
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        2,
+        {
+          "ids": [
+            "ci40453639",
+            "W119-0"
+          ],
+          "gap_mm": 1.925999999999999,
+          "limit_mm": 3,
+          "shortfall_mm": 1.074000000000001,
+          "below": true,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              62.774,
+              74.106
+            ],
+            [
+              64.7,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        4,
+        {
+          "ids": [
+            "ci40453639",
+            "W119-1"
+          ],
+          "gap_mm": 5.038873973573882,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              61.92567531564574,
+              75.74112811954669
+            ],
+            [
+              64.82724870265314,
+              79.86073038206798
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 3.1128739735738824
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        3,
+        {
+          "ids": [
+            "ci40453591",
+            "W118-0"
+          ],
+          "gap_mm": 2.144000000000003,
+          "limit_mm": 3,
+          "shortfall_mm": 0.8559999999999972,
+          "below": true,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              74.556,
+              82.042
+            ],
+            [
+              76.7,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        6,
+        {
+          "ids": [
+            "ci40453591",
+            "W118-0"
+          ],
+          "gap_mm": 5.166534082156177,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              73.74637828023057,
+              80.43482871169395
+            ],
+            [
+              76.82144325796541,
+              76.28307609324594
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 3.0225340821561746
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        4,
+        {
+          "ids": [
+            "ci40453591",
+            "W119-0"
+          ],
+          "gap_mm": 5.255999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              65.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        8,
+        {
+          "ids": [
+            "ci40453591",
+            "W119-1"
+          ],
+          "gap_mm": 5.255999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              65.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        5,
+        {
+          "ids": [
+            "ci40453639",
+            "W120-0"
+          ],
+          "gap_mm": 5.474000000000001,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              53.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        9,
+        {
+          "ids": [
+            "ci40453639",
+            "W120-0"
+          ],
+          "gap_mm": 5.474000000000001,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              53.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        6,
+        {
+          "ids": [
+            "nc73983786",
+            "W122-0"
+          ],
+          "gap_mm": 7.471999999999999,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              28.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        10,
+        {
+          "ids": [
+            "nc73983786",
+            "W122-0"
+          ],
+          "gap_mm": 7.471999999999999,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              28.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        7,
+        {
+          "ids": [
+            "nc73983666",
+            "W120-0"
+          ],
+          "gap_mm": 8.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              52.7,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        11,
+        {
+          "ids": [
+            "nc73983666",
+            "W120-0"
+          ],
+          "gap_mm": 8.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              52.7,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "ci40453591"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        8,
+        {
+          "ids": [
+            "ci40453591",
+            "ci40453639"
+          ],
+          "gap_mm": 10.205478520627175,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.89720336278826,
+              80.9246845940492
+            ],
+            [
+              62.432796637211744,
+              75.2233154059508
+            ]
+          ]
+        }
+      ],
+      "after": [
+        12,
+        {
+          "ids": [
+            "ci40453591",
+            "ci40453639"
+          ],
+          "gap_mm": 10.205478520627175,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.89720336278826,
+              80.9246845940492
+            ],
+            [
+              62.432796637211744,
+              75.2233154059508
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        9,
+        {
+          "ids": [
+            "nc73983666",
+            "W122-0"
+          ],
+          "gap_mm": 11.014,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              40.314,
+              61.294
+            ],
+            [
+              29.3,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        13,
+        {
+          "ids": [
+            "nc73983666",
+            "W122-0"
+          ],
+          "gap_mm": 11.014,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              40.314,
+              61.294
+            ],
+            [
+              29.3,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ]
+      ],
+      "before": [
+        10,
+        {
+          "ids": [
+            "W123-0",
+            "W122-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              28.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        14,
+        {
+          "ids": [
+            "W123-0",
+            "W122-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              28.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ]
+      ],
+      "before": [
+        11,
+        {
+          "ids": [
+            "W122-0",
+            "W121-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              40.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        16,
+        {
+          "ids": [
+            "W122-0",
+            "W121-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              40.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ]
+      ],
+      "before": [
+        12,
+        {
+          "ids": [
+            "W121-0",
+            "W120-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        18,
+        {
+          "ids": [
+            "W121-0",
+            "W120-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ]
+      ],
+      "before": [
+        13,
+        {
+          "ids": [
+            "W120-0",
+            "W119-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              53.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        20,
+        {
+          "ids": [
+            "W120-0",
+            "W119-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              53.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ]
+      ],
+      "before": [
+        14,
+        {
+          "ids": [
+            "W119-0",
+            "W118-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              65.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        22,
+        {
+          "ids": [
+            "W119-0",
+            "W118-0"
+          ],
+          "gap_mm": 11.399999999999999,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              65.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        15,
+        {
+          "ids": [
+            "ci40453639",
+            "W118-0"
+          ],
+          "gap_mm": 13.925999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              62.774,
+              74.106
+            ],
+            [
+              76.7,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        26,
+        {
+          "ids": [
+            "ci40453639",
+            "W118-0"
+          ],
+          "gap_mm": 13.925999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              62.774,
+              74.106
+            ],
+            [
+              76.7,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        16,
+        {
+          "ids": [
+            "ci40453591",
+            "W120-0"
+          ],
+          "gap_mm": 17.255999999999997,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              53.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        27,
+        {
+          "ids": [
+            "ci40453591",
+            "W120-0"
+          ],
+          "gap_mm": 17.255999999999997,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              53.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        17,
+        {
+          "ids": [
+            "ci40453639",
+            "W121-0"
+          ],
+          "gap_mm": 17.474,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              41.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        28,
+        {
+          "ids": [
+            "ci40453639",
+            "W121-1"
+          ],
+          "gap_mm": 17.474,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              41.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "ci40453639"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        18,
+        {
+          "ids": [
+            "nc73983666",
+            "ci40453639"
+          ],
+          "gap_mm": 18.47040150954139,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              43.957050302609105,
+              62.434344554551885
+            ],
+            [
+              59.130949697390896,
+              72.9656554454481
+            ]
+          ]
+        }
+      ],
+      "after": [
+        29,
+        {
+          "ids": [
+            "nc73983666",
+            "ci40453639"
+          ],
+          "gap_mm": 18.47040150954139,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              43.957050302609105,
+              62.434344554551885
+            ],
+            [
+              59.130949697390896,
+              72.9656554454481
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        19,
+        {
+          "ids": [
+            "nc73983786",
+            "W121-0"
+          ],
+          "gap_mm": 19.471999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              40.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        31,
+        {
+          "ids": [
+            "nc73983786",
+            "W121-0"
+          ],
+          "gap_mm": 19.471999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              40.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        20,
+        {
+          "ids": [
+            "nc73983666",
+            "W119-0"
+          ],
+          "gap_mm": 20.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              64.7,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        32,
+        {
+          "ids": [
+            "nc73983666",
+            "W119-0"
+          ],
+          "gap_mm": 20.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              64.7,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        21,
+        {
+          "ids": [
+            "nc73983666",
+            "W123-0"
+          ],
+          "gap_mm": 23.014,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              40.314,
+              61.294
+            ],
+            [
+              17.3,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        34,
+        {
+          "ids": [
+            "nc73983666",
+            "W123-1"
+          ],
+          "gap_mm": 23.014,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              40.314,
+              61.294
+            ],
+            [
+              17.3,
+              61.294000000000004
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ]
+      ],
+      "before": [
+        22,
+        {
+          "ids": [
+            "W123-0",
+            "W121-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              40.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        35,
+        {
+          "ids": [
+            "W123-0",
+            "W121-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              40.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ]
+      ],
+      "before": [
+        23,
+        {
+          "ids": [
+            "W122-0",
+            "W120-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        38,
+        {
+          "ids": [
+            "W122-0",
+            "W120-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ]
+      ],
+      "before": [
+        24,
+        {
+          "ids": [
+            "W121-0",
+            "W119-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        39,
+        {
+          "ids": [
+            "W121-0",
+            "W119-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ]
+      ],
+      "before": [
+        25,
+        {
+          "ids": [
+            "W120-0",
+            "W118-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              53.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        42,
+        {
+          "ids": [
+            "W120-0",
+            "W118-0"
+          ],
+          "gap_mm": 23.4,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              53.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        26,
+        {
+          "ids": [
+            "ci40453591",
+            "W121-0"
+          ],
+          "gap_mm": 29.255999999999997,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              41.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        46,
+        {
+          "ids": [
+            "ci40453591",
+            "W121-1"
+          ],
+          "gap_mm": 29.255999999999997,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              41.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        27,
+        {
+          "ids": [
+            "ci40453639",
+            "W122-0"
+          ],
+          "gap_mm": 29.474,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              29.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        47,
+        {
+          "ids": [
+            "ci40453639",
+            "W122-0"
+          ],
+          "gap_mm": 29.474,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              29.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        28,
+        {
+          "ids": [
+            "nc73983786",
+            "W120-0"
+          ],
+          "gap_mm": 31.471999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              52.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        48,
+        {
+          "ids": [
+            "nc73983786",
+            "W120-0"
+          ],
+          "gap_mm": 31.471999999999998,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              52.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        29,
+        {
+          "ids": [
+            "nc73983666",
+            "W118-0"
+          ],
+          "gap_mm": 32.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              76.7,
+              61.294
+            ]
+          ]
+        }
+      ],
+      "after": [
+        49,
+        {
+          "ids": [
+            "nc73983666",
+            "W118-0"
+          ],
+          "gap_mm": 32.386,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              44.314,
+              61.294
+            ],
+            [
+              76.7,
+              61.29399999999999
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "ci40453591"
+        ],
+        [
+          "point",
+          "nc73983666"
+        ]
+      ],
+      "before": [
+        30,
+        {
+          "ids": [
+            "ci40453591",
+            "nc73983666"
+          ],
+          "gap_mm": 32.67503330605168,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.90681267697119,
+              80.91054908477608
+            ],
+            [
+              43.96318732302881,
+              62.42545091522392
+            ]
+          ]
+        }
+      ],
+      "after": [
+        50,
+        {
+          "ids": [
+            "ci40453591",
+            "nc73983666"
+          ],
+          "gap_mm": 32.67503330605168,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.90681267697119,
+              80.91054908477608
+            ],
+            [
+              43.96318732302881,
+              62.42545091522392
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W120"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ]
+      ],
+      "before": [
+        31,
+        {
+          "ids": [
+            "W123-0",
+            "W120-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        52,
+        {
+          "ids": [
+            "W123-0",
+            "W120-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              52.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ]
+      ],
+      "before": [
+        32,
+        {
+          "ids": [
+            "W122-0",
+            "W119-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        54,
+        {
+          "ids": [
+            "W122-0",
+            "W119-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W121"
+        ]
+      ],
+      "before": [
+        33,
+        {
+          "ids": [
+            "W121-0",
+            "W118-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        56,
+        {
+          "ids": [
+            "W121-0",
+            "W118-0"
+          ],
+          "gap_mm": 35.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              41.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        34,
+        {
+          "ids": [
+            "ci40453591",
+            "W122-0"
+          ],
+          "gap_mm": 41.256,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              29.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        60,
+        {
+          "ids": [
+            "ci40453591",
+            "W122-0"
+          ],
+          "gap_mm": 41.256,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              29.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ],
+        [
+          "point",
+          "ci40453639"
+        ]
+      ],
+      "before": [
+        35,
+        {
+          "ids": [
+            "ci40453639",
+            "W123-0"
+          ],
+          "gap_mm": 41.474000000000004,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              17.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "after": [
+        61,
+        {
+          "ids": [
+            "ci40453639",
+            "W123-1"
+          ],
+          "gap_mm": 41.474000000000004,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              58.774,
+              74.106
+            ],
+            [
+              17.3,
+              74.106
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        36,
+        {
+          "ids": [
+            "nc73983786",
+            "W119-0"
+          ],
+          "gap_mm": 43.472,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              64.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        63,
+        {
+          "ids": [
+            "nc73983786",
+            "W119-0"
+          ],
+          "gap_mm": 43.472,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              64.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "nc73983666"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        37,
+        {
+          "ids": [
+            "nc73983786",
+            "nc73983666"
+          ],
+          "gap_mm": 44.15992267435652,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              20.18672246955631,
+              20.78323537634354
+            ],
+            [
+              41.35527753044369,
+              59.538764623656455
+            ]
+          ]
+        }
+      ],
+      "after": [
+        64,
+        {
+          "ids": [
+            "nc73983786",
+            "nc73983666"
+          ],
+          "gap_mm": 44.15992267435652,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              20.18672246955631,
+              20.78323537634354
+            ],
+            [
+              41.35527753044369,
+              59.538764623656455
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W119"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ]
+      ],
+      "before": [
+        38,
+        {
+          "ids": [
+            "W123-0",
+            "W119-0"
+          ],
+          "gap_mm": 47.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        65,
+        {
+          "ids": [
+            "W123-0",
+            "W119-0"
+          ],
+          "gap_mm": 47.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              64.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W122"
+        ]
+      ],
+      "before": [
+        39,
+        {
+          "ids": [
+            "W122-0",
+            "W118-0"
+          ],
+          "gap_mm": 47.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        68,
+        {
+          "ids": [
+            "W122-0",
+            "W118-0"
+          ],
+          "gap_mm": 47.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              29.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ],
+        [
+          "point",
+          "ci40453591"
+        ]
+      ],
+      "before": [
+        40,
+        {
+          "ids": [
+            "ci40453591",
+            "W123-0"
+          ],
+          "gap_mm": 53.256,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              17.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "after": [
+        73,
+        {
+          "ids": [
+            "ci40453591",
+            "W123-1"
+          ],
+          "gap_mm": 53.256,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              70.556,
+              82.042
+            ],
+            [
+              17.3,
+              82.042
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        41,
+        {
+          "ids": [
+            "nc73983786",
+            "W118-0"
+          ],
+          "gap_mm": 55.472,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              76.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "after": [
+        74,
+        {
+          "ids": [
+            "nc73983786",
+            "W118-0"
+          ],
+          "gap_mm": 55.472,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              21.228,
+              19.028
+            ],
+            [
+              76.7,
+              19.028
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "grid",
+          "longitude",
+          "W118"
+        ],
+        [
+          "grid",
+          "longitude",
+          "W123"
+        ]
+      ],
+      "before": [
+        42,
+        {
+          "ids": [
+            "W123-0",
+            "W118-0"
+          ],
+          "gap_mm": 59.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "after": [
+        76,
+        {
+          "ids": [
+            "W123-0",
+            "W118-0"
+          ],
+          "gap_mm": 59.400000000000006,
+          "limit_mm": 10,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.9",
+          "strength": "推荐",
+          "witness": [
+            [
+              17.3,
+              6.0
+            ],
+            [
+              76.7,
+              6.0
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "ci40453639"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        43,
+        {
+          "ids": [
+            "nc73983786",
+            "ci40453639"
+          ],
+          "gap_mm": 64.9902616316245,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              20.43240186824732,
+              20.62468911806975
+            ],
+            [
+              59.56959813175268,
+              72.50931088193025
+            ]
+          ]
+        }
+      ],
+      "after": [
+        79,
+        {
+          "ids": [
+            "nc73983786",
+            "ci40453639"
+          ],
+          "gap_mm": 64.9902616316245,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              20.43240186824732,
+              20.62468911806975
+            ],
+            [
+              59.56959813175268,
+              72.50931088193025
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    },
+    {
+      "members": [
+        [
+          "point",
+          "ci40453591"
+        ],
+        [
+          "point",
+          "nc73983786"
+        ]
+      ],
+      "before": [
+        44,
+        {
+          "ids": [
+            "ci40453591",
+            "nc73983786"
+          ],
+          "gap_mm": 78.55083149187536,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              71.26399605440076,
+              80.51532852107731
+            ],
+            [
+              20.52000394559923,
+              20.5546714789227
+            ]
+          ]
+        }
+      ],
+      "after": [
+        82,
+        {
+          "ids": [
+            "ci40453591",
+            "nc73983786"
+          ],
+          "gap_mm": 78.55083149187536,
+          "limit_mm": 3,
+          "shortfall_mm": 0,
+          "below": false,
+          "rule": "3.4.3.11",
+          "strength": "必须",
+          "witness": [
+            [
+              71.26399605440076,
+              80.51532852107731
+            ],
+            [
+              20.52000394559923,
+              20.5546714789227
+            ]
+          ]
+        }
+      ],
+      "delta_mm": 0.0
+    }
+  ],
+  "manual_before": [],
+  "manual_after": [
+    "W123-0 / W123-1 · 异向网格或同一网线分段，人工确认连接",
+    "W121-0 / W121-1 · 异向网格或同一网线分段，人工确认连接",
+    "W119-0 / W119-1 · 异向网格或同一网线分段，人工确认连接",
+    "W118-0 / W118-1 · 异向网格或同一网线分段，人工确认连接"
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "width": 6,
+    "text": "(aa\nbb)",
+    "groups": [
+      {
+        "source": "args",
+        "path": "#/items/1",
+        "mode": "break",
+        "inherited": false,
+        "line": 1,
+        "column": 2,
+        "remaining": 5,
+        "witness": {
+          "fits": false,
+          "reason": "overflow",
+          "source": "close",
+          "scope": "suffix",
+          "column": 7,
+          "token_offset": 0,
+          "token_start": 7
+        }
+      }
+    ],
+    "overflows": []
+  },
+  {
+    "width": 7,
+    "text": "(aa bb)",
+    "groups": [
+      {
+        "source": "args",
+        "path": "#/items/1",
+        "mode": "flat",
+        "inherited": false,
+        "line": 1,
+        "column": 2,
+        "remaining": 6,
+        "witness": {
+          "fits": true,
+          "reason": "end",
+          "column": 8
+        }
+      }
+    ],
+    "overflows": []
+  }
+]
