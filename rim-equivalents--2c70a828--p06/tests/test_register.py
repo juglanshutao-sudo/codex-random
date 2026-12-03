@@ -69,6 +69,23 @@ class Workflow(unittest.TestCase):
         self.assertEqual(audit['source_minus_appendix'], {'sherds':3,'grams':37})
         self.assertEqual(audit['source_positive_single_sherds']['grams'], 295)
 
+    def test_group_audit_changes_with_grouping_and_keeps_local_arcs(self):
+        for grouping, local, repeats in [('context','5',1), ('form','4',0)]:
+            with self.subTest(grouping=grouping):
+                self.dest = Path(self.tmp.name)/grouping
+                self.assertEqual(self.run_report(None, '--by', grouping).returncode, 0)
+                rows = read_rows(self.dest/'component-groups.csv')
+                tally = json.loads((self.dest/'report.json').read_text())['grouping_audit']
+                self.assertEqual(tally['sum_of_local_maxima'], int(local))
+                self.assertEqual(tally['repeated_group_appearances'], repeats)
+                entries = [r for r in rows if r['component']=='T01']
+                if grouping=='context':
+                    self.assertEqual([(r['local_eve'],r['unmeasured_rims']) for r in entries],
+                                     [('0.6','0'),('','1')])
+                    self.assertEqual(json.loads(entries[0]['confirmed_boundary_pairs']),[['T02','T03']])
+                else:
+                    self.assertEqual(json.loads(entries[0]['confirmed_boundary_pairs']),[])
+
     def test_transitive_contradiction(self):
         self.append('joins.csv', 'T01,T03,different,Distinct profile')
         self.assertIn('contradictory', self.run_report().stderr)

@@ -25,3 +25,9 @@
 独立评审指出 V1 核对只从九行摘录开始，且脱离目录的导出缺乏取样说明。复现 V1 的 `archive_rows=9` 和无 sample_scope 的 report.json 后，从有许可的 57 行原档重建所有筛选和逐片映射，接受外部 CSV 参数。新增对 51/1153 与发表 48/1116 的口径核对，列出两条可对应差额的档案行，保留归类原因未明。导出嵌入用户的取样范围，项目元数据已补齐。
 
 实测 `python3 evidence/check_claverham.py`、`python3 rim.py examples/claverham 新目录 --by fabric,form` 与 9 项回归。移去原档行会中止对照；导出重开可读到样本、整批、发表三组分母。[原始结果](evidence/v2/reconciliation.json) · [脱离项目也可读的导出](evidence/v2/claverham/report.json) · [测试记录](evidence/v2/tests.txt) · [版本哈希](evidence/v2/files.sha256)
+
+## V3 · 顺着接合证据解释分组计数
+
+V2 的跨单元清单按固定的 context 展示，仍需分析员手工解释任意 `--by` 组合的重复出现。V3 把每个分量投影到实际选择的分组，导出组内片号、可量/未知口缘、局部 EVE 与直接穿越边界的确认接合；给出局部上限相加与全局上限的差值。可能接合和异器判断均不构成跨组证据。领域解释及筛选边界沿用 V2。
+
+实测 README 的按层、按器形命令及 Claverham 胎质/器形案例。按层出现 5 次、全局 4；按器形 4 次、全局 4；Claverham 7 次、全局 7。T02–T03 的跨层证据只在按层查询出现。[分组演示](evidence/v3/training/component-groups.csv) · [原始输出](evidence/v3/by-form/report.json) · [Claverham 导出](evidence/v3/claverham/report.json) · [10 项回归](evidence/v3/tests.txt)。现场取样与同器判定仍依赖记录人的观察，独立终验待进行。

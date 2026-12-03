@@ -55,3 +55,14 @@ python3 -B -m unittest discover -v -s tests
 [阶段记录](STAGES.md) · [研究、取材与权利](SOURCES.md)
 
 任何登记目录都可添加 UTF-8 `scope.txt`，写明取样范围、筛选条件、母体和来源；工具把原文嵌入 report.json 的 sample_scope 并记录文件哈希。Claverham 的 7/7 仅代表按正读数且单片筛选的七行。完整档案中两时期共有 51 片、1153 g，同期发表文字给出 48 片、1116 g；两处均为 0.92 EVE。[原表与四级分母](SOURCES.md#原表报告与筛选分母)
+
+## 哪个接合导致局部器数不能相加？
+
+打开 `component-groups.csv`，按 `groups_touched > 1` 找到跨越本次分组边界的接合分量。每行给出此组成员、局部 EVE、未量口片和穿过这组边界的已确认接合片号对。用这对片号在 `joins.csv` 查原始证据。分量跨三组时会在三行出现，对局部上限和贡献两个重复出现。report.json 的 grouping_audit 提供局部上限之和、全局上限及其差值。
+
+```sh
+python3 rim.py examples/training out-context --by context
+python3 rim.py examples/training out-form --by form
+```
+
+按出土单元，T01 分量跨两组，直接边 T02–T03 见 J02；101 的 0.60 EVE 和 102 的缺测分别留在原组。按器形，三件成员同属 jar，局部计数合计由 5 变为 4，全档计数始终为 4。[按单元查重](evidence/v3/training/component-groups.csv) · [按器形查重](evidence/v3/by-form/component-groups.csv)

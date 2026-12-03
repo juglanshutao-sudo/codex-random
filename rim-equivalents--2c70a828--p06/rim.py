@@ -114,6 +114,37 @@ def write_table(path, fields, rows):
         writer.writeheader()
         writer.writerows(rows)
 
+def audit_group_membership(sherds, joins, membership, components, dimensions):
+    """Trace each local appearance back to one global component and its boundary links."""
+    group_of = {sid: tuple(row[field] for field in dimensions) for sid, row in sherds.items()}
+    boundary = defaultdict(list)
+    for link in joins:
+        left, right = link['left'], link['right']
+        if link['status'] != 'confirmed' or group_of[left] == group_of[right]:
+            continue
+        pair = sorted((left, right))
+        for sid in (left, right):
+            boundary[membership[sid], group_of[sid]].append(pair)
+    rows = []
+    shared = 0
+    for component, ids in sorted(components.items()):
+        parts = defaultdict(list)
+        for sid in ids:
+            parts[group_of[sid]].append(sid)
+        shared += int(len(parts) > 1)
+        for group, members in sorted(parts.items()):
+            values = metrics(sherds, membership, members)
+            rows.append(dict(**dict(zip(dimensions, group)), component=component,
+                             group_members=as_list(members), groups_touched=len(parts),
+                             measured=values['measured'], unmeasured_rims=values['unmeasured_rims'],
+                             local_eve=values['eve'],
+                             confirmed_boundary_pairs=json.dumps(sorted(boundary[component, group]),
+                                                                 ensure_ascii=False)))
+    summary = dict(sum_of_local_maxima=len(rows), global_maximum=len(components),
+                   repeated_group_appearances=len(rows)-len(components),
+                   components_in_multiple_groups=shared)
+    return rows, summary
+
 def export(source, destination, dimensions):
     if destination.exists():
         raise Invalid(f'{destination}: output exists; choose a new directory')
@@ -164,7 +195,9 @@ def export(source, destination, dimensions):
                 crossing.append(unit)
         write_table(out/'components.csv', units[0].keys(), units)
         write_table(out/'cross-context.csv', units[0].keys(), crossing)
-        manifest = dict(format_version=2, sample_scope=sample_scope, grouped_by=dimensions, whole_register=total,
+        audit_rows, audit_summary = audit_group_membership(sherds, joins, membership, components, dimensions)
+        write_table(out/'component-groups.csv', audit_rows[0].keys(), audit_rows)
+        manifest = dict(format_version=3, grouping_audit=audit_summary, sample_scope=sample_scope, grouped_by=dimensions, whole_register=total,
                         cross_context_components=len(crossing), hashes_sha256=before, scope=SCOPE,
                         coverage='Measured rim rows / all rim rows. Empty result means no denominator.',
                         eve='Sum of measured rim percentages / 100. Empty means no measurement.')

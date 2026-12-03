@@ -1,0 +1,34 @@
+{
+  "format_version": 3,
+  "grouping_audit": {
+    "sum_of_local_maxima": 7,
+    "global_maximum": 7,
+    "repeated_group_appearances": 0,
+    "components_in_multiple_groups": 0
+  },
+  "sample_scope": "Claverham Works • Cotswold Archaeology • ADS object 3077554 • CC BY 4.0\nOnly Date=Roman, EVEs>0, Count=1 source records enter this register.\nThe 7/7 coverage and upper bound 7 describe seven preselected single-sherd records, 295 g, 0.39 EVE. Source rows have no link data.\nAll nine positive Roman batches contain 14 sherds, 580 g, 0.92 EVE. Two multi-sherd batches cannot be split into individually measured arcs.\nAll 30 archive rows dated Roman or Late Prehistoric contain 51 sherds, 1153 g and 0.92 EVE. Appendix B reports 48 sherds, 1116 g and 0.92 EVE; its counting decisions are not recoverable here.\nArchive: https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=3077554\nReport: https://reports.cotswoldarchaeology.co.uk/wp/content/uploads/2023/12/CR1432_1-Claverham-Works-Excavation-Report.pdf#page=43",
+  "grouped_by": [
+    "fabric",
+    "form"
+  ],
+  "whole_register": {
+    "sherds": 7,
+    "rims": 7,
+    "measured": 7,
+    "unmeasured_rims": 0,
+    "non_rims": 0,
+    "coverage_percent": "100.00",
+    "sum_rim_percent": "39",
+    "eve": "0.39",
+    "maximum_vessels": 7
+  },
+  "cross_context_components": 0,
+  "hashes_sha256": {
+    "sherds.csv": "4480d2b222c64350dc9a52faeb15eecf1e938042113ea00bbeafed262fa0c35a",
+    "joins.csv": "0e8f1b166c222f2f74f9b5291fad19082ec85568451d7ecedd83bd3acabd9cf9",
+    "scope.txt": "259b54c4e3feae418abc1d5cf19b7c794eb3ac81e40cd62039d1a4803f9b3b26"
+  },
+  "scope": "Maximum vessels = distinct connected components represented by the registered sherds in this scope, after all confirmed same-vessel links. Includes isolated and non-rim sherds. A component can occur in multiple groups. Never add local component counts. Minimum number of vessels (MNV) was not assessed.",
+  "coverage": "Measured rim rows / all rim rows. Empty result means no denominator.",
+  "eve": "Sum of measured rim percentages / 100. Empty means no measurement."
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": 3,
+  "grouping_audit": {
+    "sum_of_local_maxima": 5,
+    "global_maximum": 4,
+    "repeated_group_appearances": 1,
+    "components_in_multiple_groups": 1
+  },
+  "sample_scope": "All rows in the supplied sherd register; parent assemblage and selection unspecified.",
+  "grouped_by": [
+    "context"
+  ],
+  "whole_register": {
+    "sherds": 6,
+    "rims": 4,
+    "measured": 3,
+    "unmeasured_rims": 1,
+    "non_rims": 2,
+    "coverage_percent": "75.00",
+    "sum_rim_percent": "60",
+    "eve": "0.6",
+    "maximum_vessels": 4
+  },
+  "cross_context_components": 1,
+  "hashes_sha256": {
+    "sherds.csv": "ede380706a18551f8455152d93cd5aa10c2072555bbe12a1c239af98d2a0e519",
+    "joins.csv": "1b0da80aba8cb150da845c5e43880ab82c0c68a7770e97fd656b8a4e5032f2a5"
+  },
+  "scope": "Maximum vessels = distinct connected components represented by the registered sherds in this scope, after all confirmed same-vessel links. Includes isolated and non-rim sherds. A component can occur in multiple groups. Never add local component counts. Minimum number of vessels (MNV) was not assessed.",
+  "coverage": "Measured rim rows / all rim rows. Empty result means no denominator.",
+  "eve": "Sum of measured rim percentages / 100. Empty means no measurement."
+}
