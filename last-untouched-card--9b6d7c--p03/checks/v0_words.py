@@ -34,9 +34,10 @@ def main():
         sep = 1 - min(probs) / uniform
         tail_two = Fraction(touches[0] + touches[1], total)
         tail_three = 1 - Fraction(touches[3], total)
-        assert sum(probs) == 1 and sep == tail_two
-        if t == 2:
-            assert (tv, sep, tail_three) == (Fraction(1, 6), Fraction(1, 3), 1)
+        if sum(probs) != 1 or sep != tail_two:
+            raise ValueError(f"逐词计数核对失败 (t={t})")
+        if t == 2 and (tv, sep, tail_three) != (Fraction(1, 6), Fraction(1, 3), 1):
+            raise ValueError("两步手算基准核对失败")
         for order in orders:
             writer.writerow([t, ''.join(order), counts[order], total, tv, sep, tail_two, tail_three])
 

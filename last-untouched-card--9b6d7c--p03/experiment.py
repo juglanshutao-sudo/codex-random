@@ -28,7 +28,8 @@ def run(out):
         rank = {card: i for i, card in enumerate(deck)}
         prefixes = [required_prefix(order, rank) for order in chain.orders]
         sizes = factorial(n)
-        assert chain.advance_orders([1] * sizes) == [n] * sizes
+        if chain.advance_orders([1] * sizes) != [n] * sizes:
+            raise ValueError(f"平稳性核对失败 (n={n})")
         first = dict.fromkeys(fields)
         for stage in chain.stages(24):
             t = stage.step
@@ -37,9 +38,14 @@ def run(out):
             oracle = tuple(prefix_totals[k] for k in prefixes)
             touch_oracle = tuple(perm(n, k) * parts[k] for k in range(n + 1))
             row = chain.metrics(stage)
-            assert sum(stage.order_counts) == sum(stage.touch_counts) == stage.words == n**t
-            assert oracle == stage.order_counts and touch_oracle == stage.touch_counts
-            assert row['reverse_words'] == row['min_words']
+            if not (sum(stage.order_counts) == sum(stage.touch_counts) == stage.words == n**t):
+                raise ValueError(f"历史总数核对失败 (n={n}, t={t})")
+            if oracle != stage.order_counts:
+                raise ValueError(f"逐排列独立计数核对失败 (n={n}, t={t})")
+            if touch_oracle != stage.touch_counts:
+                raise ValueError(f"触牌计数独立核对失败 (n={n}, t={t})")
+            if row['reverse_words'] != row['min_words']:
+                raise ValueError(f"逆序最小值核对失败 (n={n}, t={t})")
             checks.append(dict(n=n, step=t, orders_compared=sizes, touch_bins_compared=n+1,
                                order_count_sum=sum(stage.order_counts),
                                touch_count_sum=sum(stage.touch_counts), expected_words=n**t))
