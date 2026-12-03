@@ -1,5 +1,7 @@
 """Black-box checks against persisted reports; each invocation runs the public CLI."""
 import csv
+import hashlib
+from fractions import Fraction
 import json
 import subprocess
 import sys
@@ -111,6 +113,39 @@ class ReportTests(unittest.TestCase):
             with self.subTest(reason=reason):
                 self.assertIn(reason,self.run_cli(as_of,tail,source=self.sample(body),success=False))
                 self.assertFalse((self.work/"out").exists())
+
+    def test_half_cent_reconciliation(self):
+        source = ROOT/"examples/rounding.csv"
+        for year in (2020, 2021):
+            out = self.run_cli(year, "1.5", source=source, out=str(year))
+            rows = self.rows(out,"reserves")
+            summary = json.loads((out/"summary.json").read_text())
+            totals = summary["totals"]
+            for r in rows + [totals]:
+                self.assertEqual(Fraction(r["ultimate"]) - Fraction(r["latest"]) - Fraction(r["outstanding"]),
+                                 Fraction(r["display_adjustment"]))
+                self.assertEqual(Fraction(r["ultimate_exact"]) - Fraction(r["latest"]),
+                                 Fraction(r["outstanding_exact"]))
+            self.assertEqual(rows[0]["display_adjustment"],"0.01")
+            for column in ("ultimate","outstanding"):
+                display_sum = sum(Fraction(r[column]) for r in rows)
+                self.assertEqual(display_sum + Fraction(totals[column+"_row_sum_adjustment"]),
+                                 Fraction(totals[column]))
+            if year == 2021:
+                self.assertEqual(totals["ultimate_row_sum_adjustment"],"-0.01")
+                self.assertEqual(totals["outstanding_row_sum_adjustment"],"0.01")
+
+    def test_source_identity_tracks_embargoed_data(self):
+        original = self.sample("origin,1,2,3\n2020,10,12,15\n2021,5,7,9\n")
+        before = self.run_cli(2020, source=original)
+        h1 = json.loads((before/"summary.json").read_text())["source_sha256"]
+        self.assertEqual(h1, hashlib.sha256(original.read_bytes()).hexdigest())
+        original.write_text(original.read_text().replace(",15",",16"))
+        after = self.run_cli(2020, source=original, out="after")
+        h2 = json.loads((after/"summary.json").read_text())["source_sha256"]
+        self.assertNotEqual(h1, h2)
+        for p in before.glob("*.csv"):
+            self.assertEqual(p.read_bytes(),(after/p.name).read_bytes())
 
     def test_output_preserved_on_retry(self):
         first = self.run_cli(1990)

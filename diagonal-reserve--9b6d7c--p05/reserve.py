@@ -1,6 +1,8 @@
 """Annual volume-weighted chain ladder. Money and factors stay rational internally."""
 import argparse
 import csv
+import hashlib
+import io
 import json
 import re
 from fractions import Fraction
@@ -24,7 +26,8 @@ def fmt(value, places=2):
 
 
 def load_csv(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    raw = path.read_bytes()
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
         rows = csv.reader(stream, strict=True)
         header = next(rows, [])
         width = len(header) - 1
@@ -46,7 +49,7 @@ def load_csv(path):
             triangle[origin] = amounts
         if not triangle:
             raise ValueError("triangle has no rows")
-    return dict(sorted(triangle.items())), width
+    return dict(sorted(triangle.items())), width, hashlib.sha256(raw).hexdigest()
 
 
 def observed_at(triangle, as_of):
@@ -86,10 +89,17 @@ def fit(observed, width):
     return links, totals, pairs
 
 
+def reconciliation(latest, ultimate):
+    if ultimate is None:
+        return None
+    return round(ultimate, 2) - latest - round(ultimate - latest, 2)
+
+
 def project(observed, links, width, tail):
     cells = []
     reserves = []
     ultimates = []
+    displayed_outstanding = Fraction(0)
     for origin, row in observed.items():
         value = row[-1]
         status = "observed"
@@ -104,15 +114,28 @@ def project(observed, links, width, tail):
         ultimate = value * tail if value is not None else None
         outstanding = ultimate - row[-1] if ultimate is not None else None
         reserves.append((origin, len(row), fmt(row[-1]), fmt(ultimate), fmt(outstanding),
-                         "ok" if ultimate is not None else status))
+                         "ok" if ultimate is not None else status,
+                         fmt(reconciliation(row[-1], ultimate)),
+                         str(ultimate) if ultimate is not None else "",
+                         str(outstanding) if outstanding is not None else ""))
         if ultimate is not None:
             ultimates.append(ultimate)
+            displayed_outstanding += round(outstanding, 2)
     latest = sum(row[-1] for row in observed.values())
     total = sum(ultimates) if len(ultimates) == len(reserves) else None
     return cells, reserves, {
         "origins": len(reserves), "estimable_origins": len(ultimates),
         "latest": fmt(latest), "ultimate": fmt(total) or None,
-        "outstanding": fmt(total-latest) if total is not None else None
+        "outstanding": fmt(total-latest) if total is not None else None,
+        "display_adjustment": fmt(reconciliation(latest, total)) or None,
+        "ultimate_exact": str(total) if total is not None else None,
+        "outstanding_exact": str(total-latest) if total is not None else None,
+        "ultimate_row_sum_adjustment": (
+            fmt(round(total, 2)-sum(round(u, 2) for u in ultimates)) if total is not None else None
+        ),
+        "outstanding_row_sum_adjustment": (
+            fmt(round(total-latest, 2)-displayed_outstanding) if total is not None else None
+        )
     }
 
 
@@ -165,17 +188,17 @@ def run(path, as_of, tail_text, output):
         raise ValueError("tail factor must be positive")
     if output.exists():
         raise ValueError(f"output already exists: {output}; choose a new directory")
-    triangle, width = load_csv(path)
+    triangle, width, source_hash = load_csv(path)
     observed = observed_at(triangle, as_of)
     links, factors, pairs = fit(observed, width)
     cells, reserves, totals = project(observed, links, width, tail)
     scores, coverage = score_next(triangle, observed, links, width, as_of)
-    summary = dict(as_of=as_of, tail=tail_text, totals=totals, next_diagonal=coverage)
+    summary = dict(as_of=as_of, tail=tail_text, source_sha256=source_hash, totals=totals, next_diagonal=coverage)
     tables = [
         ("factors", "from_age,to_age,pairs,denominator,numerator,factor,status", factors),
         ("pairs", "from_age,to_age,origin,from_calendar,to_calendar,start,end,increment", pairs),
         ("triangle", "origin,age,calendar,cumulative,status", cells),
-        ("reserves", "origin,latest_age,latest,ultimate,outstanding,status", reserves),
+        ("reserves", "origin,latest_age,latest,ultimate,outstanding,status,display_adjustment,ultimate_exact,outstanding_exact", reserves),
         ("holdout", "calendar,origin,age,baseline,predicted,actual,pred_minus_actual,baseline_minus_actual,status", scores)
     ]
     # Publish only after all files are complete, on the same filesystem.
