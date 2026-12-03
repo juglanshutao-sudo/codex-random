@@ -15,6 +15,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ufoLib.glifLib import readGlyphFromString
 from fontTools.varLib import build
+from fontTools.varLib.interpolatable import test as check_interpolation
 from fontTools.varLib.instancer import instantiateVariableFont
 
 
@@ -80,6 +81,12 @@ def verify(bundle):
         for src,raw,weight in zip(doc.sources,(a,fixed),(400,700)):
             src.path = str(temp/(src.name+".ttf"))
             master(raw,src.path,src.name,weight)
+        master(b,temp/"unaligned.ttf","Original",700)
+        with TTFont(doc.sources[0].path) as first, TTFont(doc.sources[1].path) as last, TTFont(temp/"unaligned.ttf") as original:
+            before = check_interpolation([first.getGlyphSet(),original.getGlyphSet()],glyphs=["B"],upem=2048)
+            after = check_interpolation([first.getGlyphSet(),last.getGlyphSet()],glyphs=["B"],upem=2048)
+            baseline = Counter(issue["type"] for issue in before["B"])
+            assert baseline["contour_order"] and not after.get("B")
         variable,_,_ = build(doc)
         variable.save(temp/"study.ttf")
         with TTFont(temp/"study.ttf") as reopened:
@@ -98,6 +105,7 @@ def verify(bundle):
                         "points":sum(map(len,gold)),"fixed_contours_cyclically_equal":True,
                         "glif_midpoint_error":0,"variable_tables":["fvar","gvar"],"weight":550,
                         "compiled_max_error_font_units":error,
+                        "interpolatable_before":dict(baseline),"interpolatable_after":{},
                         "advance":instance["hmtx"]["B"][0]}
 
 

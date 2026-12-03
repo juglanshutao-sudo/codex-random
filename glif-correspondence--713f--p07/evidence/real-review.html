@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮廓对位 · 母版复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:#222a28;font:16px/1.5 "Source Sans 3","Noto Sans CJK SC",sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 24px 60px}header{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid #354944;margin-bottom:20px}
+h1{font-family:"Source Serif 4",serif;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;margin:6px 0 16px}header p{margin:0;color:#47625a}
+section{margin-top:24px}h2{font-size:21px;margin:0 0 8px}.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure{margin:0;padding:12px;background:#fffdf8;border:1px solid #b9beb5;border-radius:4px}
+figcaption{font-weight:650;color:#344f48}figure.middle{border-top:3px solid #316a59;padding-top:10px}svg{display:block;width:100%;height:clamp(165px,24vw,270px);overflow:visible}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.controls input{accent-color:#316a59;width:clamp(160px,40vw,400px)}.num{font:15px ui-monospace,monospace}
+label,select,output{font-size:15px}.entry{display:grid;grid-template-columns:1fr minmax(200px,2fr);gap:16px;align-items:center;padding:9px 12px;border-top:1px solid #d3d4c8}.entry:last-child{border-bottom:1px solid #d3d4c8}select,textarea{background:#fffdf8;color:inherit;border:1px solid #9fa9a0;border-radius:3px;padding:7px 10px}textarea{width:100%;min-height:42px;font:14px ui-monospace,monospace}
+p{margin:6px 0 10px}.note{font-size:14px;color:#4c5c53}.message{border-left:4px solid #ad762e;padding:6px 12px;background:#f0e7d3}.message[data-valid=true]{border-color:#316a59;background:#deede5}
+@media(max-width:640px){main{padding:18px 12px}header{display:block}header p{margin-bottom:10px}.panels{gap:4px}figure{padding:4px}figure.middle{padding-top:2px}figcaption{font-size:12px}svg{height:145px}.entry{grid-template-columns:1fr;gap:3px}}
+button{font:inherit;cursor:pointer}.inspect{display:block;margin:0 auto;border:0;border-bottom:1px solid #708e81;background:transparent;color:#245a4b;padding:4px 7px;font-size:13px}.inspect:focus-visible,button:focus-visible{outline:3px solid #b96328;outline-offset:2px}
+dialog{border:1px solid #83948c;background:#fffdf8;color:inherit;border-radius:5px;padding:16px;width:min(740px,calc(100vw - 18px));max-width:calc(100vw - 18px)}dialog::backdrop{background:#192922aa}dialog h2{margin:0}dialog svg{height:min(64vh,620px)}.dialogbar{display:flex;justify-content:space-between;align-items:center}.dialogbar button{padding:6px 12px;background:#e5ece3;border:1px solid #84988c;border-radius:3px}
+</style>
+<main>
+<header><h1>轮廓对位</h1><p id="glyph"></p></header>
+<div class="panels">
+<figure><figcaption>母版 A · 原顺序</figcaption><svg id="a" role="img" aria-label="参考母版及轮廓起点"></svg><button type="button" class="inspect" data-panel="a" aria-label="放大母版 A">放大</button></figure>
+<figure class="middle"><figcaption>插值试排 · <span id="weight"></span></figcaption><svg id="m" role="img" aria-label="当前选择组成的中间字形"></svg><button type="button" class="inspect" data-panel="m" aria-label="放大插值试排">放大</button></figure>
+<figure><figcaption>母版 B · 候选起点</figcaption><svg id="b" role="img" aria-label="目标母版及候选的起点"></svg><button type="button" class="inspect" data-panel="b" aria-label="放大母版 B">放大</button></figure>
+</div>
+<section class="controls"><label for="slider">插值位置</label><input id="slider" type="range" min="0" max="10" value="5" step="1"><output for="slider" id="position" class="num"></output></section>
+<section><h2>轮廓对应</h2><p class="note">颜色跟随母版 A 的轮廓。圆点标出起点，右图编号是母版 B 的原轮廓号。待选行先预览第一项。</p><div id="rows"></div></section>
+<section><h2>写回选择</h2><p id="status" class="message" role="status"></p><label for="flags">可追加到 apply 命令的参数</label><textarea readonly id="flags" spellcheck="false"></textarea></section>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialogbar"><h2 id="detail-title"></h2><button type="button" id="close">关闭</button></div><svg id="detail-plot" role="img" aria-label="全宽轮廓和起点"></svg></dialog>
+<script id="data" type="application/json">{"glyph":"B","best":0.012209970360553856,"tolerance":1e-08,"view":[-6.090000000000003,-1687.09,1617.18,1881.18],"span":1493.0,"left":[{"d":"M403.0 713.0V166.0H727.0Q890.0 166.0 968.5 233.5Q1047.0 301.0 1047.0 440.0Q1047.0 580.0 968.5 646.5Q890.0 713.0 727.0 713.0Z","start":[403.0,713.0]},{"d":"M403.0 1327.0V877.0H702.0Q850.0 877.0 922.5 932.5Q995.0 988.0 995.0 1102.0Q995.0 1215.0 922.5 1271.0Q850.0 1327.0 702.0 1327.0Z","start":[403.0,1327.0]},{"d":"M201.0 1493.0H717.0Q948.0 1493.0 1073.0 1397.0Q1198.0 1301.0 1198.0 1124.0Q1198.0 987.0 1134.0 906.0Q1070.0 825.0 946.0 805.0Q1095.0 773.0 1177.5 671.5Q1260.0 570.0 1260.0 418.0Q1260.0 218.0 1124.0 109.0Q988.0 0.0 737.0 0.0H201.0Z","start":[201.0,1493.0]}],"right":[{"d":"M786.0 915.0Q877.0 915.0 924.0 955.0Q971.0 995.0 971.0 1073.0Q971.0 1150.0 924.0 1190.5Q877.0 1231.0 786.0 1231.0H573.0V915.0Z","start":[786.0,915.0]},{"d":"M799.0 262.0Q915.0 262.0 973.5 311.0Q1032.0 360.0 1032.0 459.0Q1032.0 556.0 974.0 604.5Q916.0 653.0 799.0 653.0H573.0V262.0Z","start":[799.0,262.0]},{"d":"M1157.0 799.0Q1281.0 763.0 1349.0 666.0Q1417.0 569.0 1417.0 428.0Q1417.0 212.0 1271.0 106.0Q1125.0 0.0 827.0 0.0H188.0V1493.0H766.0Q1077.0 1493.0 1216.5 1399.0Q1356.0 1305.0 1356.0 1098.0Q1356.0 989.0 1305.0 912.5Q1254.0 836.0 1157.0 799.0Z","start":[1157.0,799.0]}],"rows":[{"source":0,"point_count":9,"choices":[{"target":1,"shift":7,"cost":0.004441655013715115,"total_if_chosen":0.012209970360553856,"frames":[{"d":"M403.0 713.0V166.0H727.0Q890.0 166.0 968.5 233.5Q1047.0 301.0 1047.0 440.0Q1047.0 580.0 968.5 646.5Q890.0 713.0 727.0 713.0Z","start":[403.0,713.0]},{"d":"M420.0 707.0V175.60000000000002H734.2Q892.5 175.60000000000002 969.0 241.25000000000003Q1045.5 306.90000000000003 1045.5 441.9Q1045.5 577.6 969.05 642.3Q892.6 707.0 734.2 707.0Z","start":[420.0,707.0]},{"d":"M437.00000000000006 701.0V185.20000000000002H741.4000000000001Q895.0 185.20000000000002 969.5 249.0Q1044.0 312.8 1044.0 443.8Q1044.0 575.2 969.6 638.1Q895.2 701.0 741.4000000000001 701.0Z","start":[437.00000000000006,701.0]},{"d":"M454.0 695.0V194.79999999999998H748.5999999999999Q897.5 194.79999999999998 970.0 256.75Q1042.5 318.7 1042.5 445.7Q1042.5 572.8 970.15 633.9Q897.8 695.0 748.5999999999999 695.0Z","start":[454.0,695.0]},{"d":"M471.0 689.0V204.4H755.8Q900.0 204.4 970.5 264.5Q1041.0 324.6 1041.0 447.6Q1041.0 570.4 970.7 629.7Q900.4000000000001 689.0 755.8 689.0Z","start":[471.0,689.0]},{"d":"M488.0 683.0V214.0H763.0Q902.5 214.0 971.0 272.25Q1039.5 330.5 1039.5 449.5Q1039.5 568.0 971.25 625.5Q903.0 683.0 763.0 683.0Z","start":[488.0,683.0]},{"d":"M505.0 677.0V223.6H770.2Q905.0 223.6 971.5 280.0Q1038.0 336.4 1038.0 451.4Q1038.0 565.5999999999999 971.8 621.3Q905.6 677.0 770.2 677.0Z","start":[505.0,677.0]},{"d":"M522.0 671.0V233.2H777.4Q907.5 233.2 972.0 287.75Q1036.5 342.29999999999995 1036.5 453.29999999999995Q1036.5 563.2 972.35 617.1Q908.2 671.0 777.4 671.0Z","start":[522.0,671.0]},{"d":"M539.0 665.0V242.8H784.6Q910.0 242.8 972.5 295.5Q1035.0 348.2 1035.0 455.20000000000005Q1035.0 560.8 972.9000000000001 612.9Q910.8000000000001 665.0 784.6 665.0Z","start":[539.0,665.0]},{"d":"M556.0 659.0V252.4H791.8Q912.5 252.4 973.0 303.25Q1033.5 354.1 1033.5 457.1Q1033.5 558.4 973.45 608.7Q913.4 659.0 791.8 659.0Z","start":[556.0,659.0]},{"d":"M573.0 653.0V262.0H799.0Q915.0 262.0 973.5 311.0Q1032.0 360.0 1032.0 459.0Q1032.0 556.0 974.0 604.5Q916.0 653.0 799.0 653.0Z","start":[573.0,653.0]}]}]},{"source":1,"point_count":9,"choices":[{"target":0,"shift":7,"cost":0.004400930122616813,"total_if_chosen":0.012209970360553856,"frames":[{"d":"M403.0 1327.0V877.0H702.0Q850.0 877.0 922.5 932.5Q995.0 988.0 995.0 1102.0Q995.0 1215.0 922.5 1271.0Q850.0 1327.0 702.0 1327.0Z","start":[403.0,1327.0]},{"d":"M420.0 1317.3999999999999V880.8000000000001H710.4000000000001Q852.7 880.8000000000001 922.6500000000001 934.75Q992.6 988.7 992.6 1099.1000000000001Q992.6 1208.5 922.6500000000001 1262.9499999999998Q852.7 1317.3999999999999 710.4000000000001 1317.3999999999999Z","start":[420.0,1317.3999999999999]},{"d":"M437.00000000000006 1307.8000000000002V884.6H718.8000000000001Q855.4 884.6 922.8 937.0Q990.2 989.4000000000001 990.2 1096.2Q990.2 1202.0 922.8 1254.9Q855.4 1307.8000000000002 718.8000000000001 1307.8000000000002Z","start":[437.00000000000006,1307.8000000000002]},{"d":"M454.0 1298.2V888.4H727.1999999999999Q858.0999999999999 888.4 922.9499999999999 939.25Q987.8 990.0999999999999 987.8 1093.3Q987.8 1195.5 922.9499999999999 1246.85Q858.0999999999999 1298.2 727.1999999999999 1298.2Z","start":[454.0,1298.2]},{"d":"M471.0 1288.6V892.1999999999999H735.6Q860.8 892.1999999999999 923.1 941.5Q985.4000000000001 990.8 985.4000000000001 1090.4Q985.4000000000001 1189.0 923.1 1238.8Q860.8 1288.6 735.6 1288.6Z","start":[471.0,1288.6]},{"d":"M488.0 1279.0V896.0H744.0Q863.5 896.0 923.25 943.75Q983.0 991.5 983.0 1087.5Q983.0 1182.5 923.25 1230.75Q863.5 1279.0 744.0 1279.0Z","start":[488.0,1279.0]},{"d":"M505.0 1269.4V899.8H752.4Q866.1999999999999 899.8 923.4 946.0Q980.6 992.2 980.6 1084.6Q980.6 1176.0 923.4 1222.7Q866.1999999999999 1269.4 752.4 1269.4Z","start":[505.0,1269.4]},{"d":"M522.0 1259.8V903.6H760.8Q868.9 903.6 923.55 948.25Q978.2 992.9000000000001 978.2 1081.6999999999998Q978.2 1169.5 923.55 1214.65Q868.9 1259.8 760.8 1259.8Z","start":[522.0,1259.8]},{"d":"M539.0 1250.2V907.4H769.2Q871.6 907.4 923.7 950.5Q975.8 993.5999999999999 975.8 1078.8Q975.8 1163.0 923.7 1206.6Q871.6 1250.2 769.2 1250.2Z","start":[539.0,1250.2]},{"d":"M556.0 1240.6000000000001V911.1999999999999H777.5999999999999Q874.3000000000001 911.1999999999999 923.85 952.75Q973.4 994.3 973.4 1075.9Q973.4 1156.5 923.85 1198.5500000000002Q874.3000000000001 1240.6000000000001 777.5999999999999 1240.6000000000001Z","start":[556.0,1240.6000000000001]},{"d":"M573.0 1231.0V915.0H786.0Q877.0 915.0 924.0 955.0Q971.0 995.0 971.0 1073.0Q971.0 1150.0 924.0 1190.5Q877.0 1231.0 786.0 1231.0Z","start":[573.0,1231.0]}]}]},{"source":2,"point_count":15,"choices":[{"target":2,"shift":8,"cost":0.0033673852242219284,"total_if_chosen":0.012209970360553856,"frames":[{"d":"M201.0 1493.0H717.0Q948.0 1493.0 1073.0 1397.0Q1198.0 1301.0 1198.0 1124.0Q1198.0 987.0 1134.0 906.0Q1070.0 825.0 946.0 805.0Q1095.0 773.0 1177.5 671.5Q1260.0 570.0 1260.0 418.0Q1260.0 218.0 1124.0 109.0Q988.0 0.0 737.0 0.0H201.0Z","start":[201.0,1493.0]},{"d":"M199.70000000000002 1493.0H721.9000000000001Q960.9000000000001 1493.0 1087.35 1397.2Q1213.8 1301.4 1213.8 1121.4Q1213.8 987.2 1151.1 906.6500000000001Q1088.4 826.1 967.1 804.4Q1113.6 772.0 1194.65 670.95Q1275.7 569.9 1275.7 419.0Q1275.7 217.40000000000003 1138.7 108.70000000000002Q1001.7 0.0 746.0000000000001 0.0H199.70000000000002Z","start":[199.70000000000002,1493.0]},{"d":"M198.4 1493.0H726.8000000000001Q973.8000000000001 1493.0 1101.7 1397.4Q1229.6000000000001 1301.8 1229.6000000000001 1118.8000000000002Q1229.6000000000001 987.4000000000001 1168.2 907.3000000000001Q1106.8 827.2 988.2 803.8Q1132.2 771.0000000000001 1211.8000000000002 670.4000000000001Q1291.4 569.8 1291.4 420.00000000000006Q1291.4 216.8 1153.4 108.4Q1015.4000000000001 0.0 755.0 0.0H198.4Z","start":[198.4,1493.0]},{"d":"M197.1 1493.0H731.6999999999999Q986.6999999999998 1493.0 1116.0499999999997 1397.6Q1245.3999999999999 1302.1999999999998 1245.3999999999999 1116.1999999999998Q1245.3999999999999 987.5999999999999 1185.3 907.9499999999999Q1125.2 828.3 1009.3 803.2Q1150.8 769.9999999999999 1228.9499999999998 669.8499999999999Q1307.1 569.7 1307.1 421.0Q1307.1 216.2 1168.1 108.1Q1029.1 0.0 764.0 0.0H197.1Z","start":[197.1,1493.0]},{"d":"M195.8 1493.0H736.6Q999.5999999999999 1493.0 1130.3999999999999 1397.8Q1261.1999999999998 1302.6 1261.1999999999998 1113.6Q1261.1999999999998 987.8 1202.3999999999999 908.6Q1143.6 829.4000000000001 1030.4 802.6Q1169.4 769.0 1246.1000000000001 669.3Q1322.8000000000002 569.6 1322.8000000000002 422.0Q1322.8000000000002 215.6 1182.8000000000002 107.8Q1042.8 0.0 773.0 0.0H195.8Z","start":[195.8,1493.0]},{"d":"M194.5 1493.0H741.5Q1012.5 1493.0 1144.75 1398.0Q1277.0 1303.0 1277.0 1111.0Q1277.0 988.0 1219.5 909.25Q1162.0 830.5 1051.5 802.0Q1188.0 768.0 1263.25 668.75Q1338.5 569.5 1338.5 423.0Q1338.5 215.0 1197.5 107.5Q1056.5 0.0 782.0 0.0H194.5Z","start":[194.5,1493.0]},{"d":"M193.2 1493.0H746.4Q1025.4 1493.0 1159.1000000000001 1398.2Q1292.8000000000002 1303.4 1292.8000000000002 1108.4Q1292.8000000000002 988.2 1236.6000000000001 909.9Q1180.4 831.5999999999999 1072.6 801.4Q1206.6 767.0 1280.3999999999999 668.2Q1354.1999999999998 569.4 1354.1999999999998 424.0Q1354.1999999999998 214.39999999999998 1212.1999999999998 107.19999999999999Q1070.2 0.0 791.0 0.0H193.2Z","start":[193.2,1493.0]},{"d":"M191.9 1493.0H751.3Q1038.3 1493.0 1173.4499999999998 1398.4Q1308.6 1303.8 1308.6 1105.8Q1308.6 988.4 1253.6999999999998 910.55Q1198.8 832.6999999999999 1093.7 800.8Q1225.2 766.0 1297.5500000000002 667.65Q1369.9 569.3 1369.9 425.0Q1369.9 213.79999999999998 1226.9 106.89999999999999Q1083.9 0.0 800.0 0.0H191.9Z","start":[191.9,1493.0]},{"d":"M190.6 1493.0H756.2Q1051.2 1493.0 1187.8 1398.6Q1324.3999999999999 1304.1999999999998 1324.3999999999999 1103.2Q1324.3999999999999 988.6 1270.8 911.2Q1217.2 833.8000000000001 1114.8 800.2Q1243.8 765.0 1314.7 667.1Q1385.6000000000001 569.2 1385.6000000000001 426.0Q1385.6000000000001 213.20000000000002 1241.6 106.60000000000001Q1097.6 0.0 809.0 0.0H190.6Z","start":[190.6,1493.0]},{"d":"M189.3 1493.0H761.0999999999999Q1064.1000000000001 1493.0 1202.15 1398.8Q1340.2 1304.6 1340.2 1100.6Q1340.2 988.8 1287.9 911.8499999999999Q1235.6000000000001 834.9 1135.8999999999999 799.6Q1262.4 764.0 1331.85 666.55Q1401.3 569.1 1401.3 427.0Q1401.3 212.6 1256.3 106.3Q1111.3 0.0 818.0 0.0H189.3Z","start":[189.3,1493.0]},{"d":"M188.0 1493.0H766.0Q1077.0 1493.0 1216.5 1399.0Q1356.0 1305.0 1356.0 1098.0Q1356.0 989.0 1305.0 912.5Q1254.0 836.0 1157.0 799.0Q1281.0 763.0 1349.0 666.0Q1417.0 569.0 1417.0 428.0Q1417.0 212.0 1271.0 106.0Q1125.0 0.0 827.0 0.0H188.0Z","start":[188.0,1493.0]}]}]}]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const get=id=>document.getElementById(id);
+const ns="http://www.w3.org/2000/svg";
+const ink=["#146568","#b95336","#75578c","#467548","#875321","#456b94"];
+const selected=[];
+const snapshots=new Map();
+function svgElement(tag,attrs){
+  const node=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  return node;
+}
+function paint(id,paths,marks){
+  const svg=get(id);
+  if(id!=="detail-plot")snapshots.set(id,{paths,marks});
+  const bounds=svg.getBoundingClientRect();
+  const unitsPerPixel=Math.max(data.view[2]/Math.max(1,bounds.width),data.view[3]/Math.max(1,bounds.height));
+  const labelSize=Math.max(data.span*.061,unitsPerPixel*11);
+  svg.replaceChildren();
+  svg.setAttribute("viewBox",data.view.join(" "));
+  const group=svgElement("g",{transform:"scale(1 -1)"});
+  group.append(svgElement("path",{d:paths.map(p=>p.d).join(" "),fill:"#dde1d7"}));
+  for(const mark of marks){
+    const color=ink[mark.source%ink.length];
+    group.append(svgElement("path",{d:mark.path.d,fill:"none",stroke:color,"stroke-width":data.span*.006}));
+  }
+  svg.append(group);
+  for(const mark of marks){
+    const [x,y]=mark.path.start;
+    const color=ink[mark.source%ink.length];
+    svg.append(svgElement("circle",{cx:x,cy:-y,r:Math.max(data.span*.014,unitsPerPixel*2.2),fill:color,stroke:"#fffdf8","stroke-width":data.span*.004}));
+    const label=svgElement("text",{x:x+Math.max(data.span*.021,unitsPerPixel*3),y:-y-Math.max(data.span*.014,unitsPerPixel*2),fill:color,"font-size":labelSize,
+      "font-family":"sans-serif","font-weight":"bold",stroke:"#fffdf8","stroke-width":data.span*.012,"paint-order":"stroke"});
+    label.textContent=mark.label;
+    svg.append(label);
+  }
+}
+function refresh(){
+  const k=Number(get("slider").value), choices=[], flags=[], mids=[], ends=[];
+  let missing=0, total=0;
+  data.rows.forEach((row,i)=>{
+    const idx=selected[i].value;
+    if(idx==="")missing++;
+    const option=row.choices[idx===""?0:Number(idx)];
+    choices.push(option.target);
+    total+=option.cost;
+    mids.push({source:i,label:i,path:option.frames[k]});
+    ends.push({source:i,label:option.target,path:option.frames[10]});
+    if(row.choices.length>1&&idx!=="")flags.push("--choose "+i+":"+option.target+":"+option.shift);
+  });
+  const position=(k/10).toFixed(1);
+  get("position").textContent=position;
+  get("weight").textContent=position;
+  paint("a",data.left,data.left.map((path,i)=>({source:i,label:i,path})));
+  paint("m",mids.map(m=>m.path),mids);
+  paint("b",data.right,ends);
+  let valid=false, message;
+  if(missing)message="还有 "+missing+" 条轮廓需要确认。选择每行的目标与起点后可生成写回参数。";
+  else if(new Set(choices).size!==choices.length)message="两个源轮廓选中了同一个目标，请更改一行。";
+  else if(total>data.best+data.tolerance+1e-14)message="组合总成本超过补丁容差，请调整候选。";
+  else{valid=true;message="当前组合通过一一对应和总成本检查。"+(flags.length?"复制下方参数即可按此方案写回。":"所有对应唯一，可直接运行 apply。");}
+  get("status").dataset.valid=valid;
+  get("status").textContent=message;
+  get("flags").value=valid?flags.join(" "):"";
+}
+get("glyph").textContent="字形 "+data.glyph+" · "+data.rows.length+" 条闭合轮廓";
+data.rows.forEach((row,i)=>{
+  const box=document.createElement("div");box.className="entry";
+  const label=document.createElement("label");label.htmlFor="choice"+i;label.textContent="母版 A · "+i+"　／　"+row.point_count+" 点";
+  const select=document.createElement("select");select.id=label.htmlFor;
+  if(row.choices.length>1)select.add(new Option("请选择目标及起点",""));
+  row.choices.forEach((opt,j)=>select.add(new Option("目标 "+opt.target+"　·　起点 "+opt.shift,j)));
+  if(row.choices.length===1) select.disabled=true;
+  selected.push(select);select.addEventListener("change",refresh);
+  box.append(label,select);get("rows").append(box);
+});
+document.querySelectorAll(".inspect").forEach(button=>button.addEventListener("click",()=>{
+  const id=button.dataset.panel, snapshot=snapshots.get(id);
+  get("detail-title").textContent=button.closest("figure").querySelector("figcaption").textContent;
+  get("detail").showModal();
+  paint("detail-plot",snapshot.paths,snapshot.marks);
+}));
+get("close").addEventListener("click",()=>get("detail").close());
+window.addEventListener("resize",refresh);
+get("slider").addEventListener("input",refresh);
+refresh();
+</script>
+</html>

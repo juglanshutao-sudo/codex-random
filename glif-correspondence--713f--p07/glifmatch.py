@@ -16,7 +16,6 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from fontTools.designspaceLib import DesignSpaceDocument, DesignSpaceDocumentError
 from fontTools.pens.areaPen import AreaPen
-from fontTools.pens.pointPen import PointToSegmentPen
 from fontTools.pens.recordingPen import RecordingPointPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ufoLib import UFOReader
@@ -24,12 +23,7 @@ from fontTools.ufoLib.errors import UFOLibError
 from fontTools.ufoLib.glifLib import readGlyphFromString
 
 
-def ring_to_pen(points, pen):
-    adapter = PointToSegmentPen(pen)
-    adapter.beginPath()
-    for point in points:
-        adapter.addPoint((float(point.get("x")), float(point.get("y"))), point.get("type"))
-    adapter.endPath()
+from proofsheet import blend_ring, review_html, ring_to_pen
 
 
 def parse(raw):
@@ -187,18 +181,9 @@ def render(a, b, mapping, t):
         pts = list(contour)
         contour[:] = pts[shift:]+pts[:shift]
         outline[i] = contour
-        ring = ET.SubElement(mo, "contour")
-        for ap,bp in zip(left.find("outline")[i], contour):
-            pt = ET.SubElement(ring, "point")
-            if ap.get("type"):
-                pt.set("type",ap.get("type"))
-            coords = []
-            for key in ("x","y"):
-                x, y = float(ap.get(key)), float(bp.get(key))
-                value = (1-t)*x+t*y
-                pt.set(key,number(value))
-                coords.append(value)
-            xy.append(coords)
+        ring = blend_ring(left.find("outline")[i],contour,t)
+        mo.append(ring)
+        xy.extend((float(p.get("x")),float(p.get("y"))) for p in ring)
     flat = np.array(xy)
     x0,y0 = flat.min(axis=0)
     x1,y1 = flat.max(axis=0)
@@ -229,11 +214,19 @@ def load_pair(args):
                 sources.append(matches[0])
         if len(sources) != 2 or sources[0] is sources[1]:
             raise ValueError("需要两份不同的来源；多母版时用 --sources 选择两个名称")
-        pair = []
+        pair, upms = [], []
         for src in sources:
             with UFOReader(src.path) as ufo:
+                info = SimpleNamespace()
+                ufo.readInfo(info)
+                upm = getattr(info, "unitsPerEm", None)
+                if not isinstance(upm, (int, float)) or not math.isfinite(upm) or upm <= 0:
+                    raise ValueError(f"来源 {src.name} 缺少有效的 unitsPerEm")
+                upms.append(upm)
                 with ufo.getGlyphSet(layerName=src.layerName) as glyphs:
                     pair.append(glyphs.getGLIF(args.glyph))
+        if upms[0] != upms[1]:
+            raise ValueError(f"两母版 UPM 不同（{upms[0]:g} / {upms[1]:g}），请先统一字体单位")
         return pair
     if len(args.glifs) != 2 or args.glyph or args.sources:
         raise ValueError("请给出两个 GLIF 路径，或给出 designspace 与字形名")
@@ -246,13 +239,20 @@ def write_report(path, report):
         f.write("\n")
 
 
-def apply_patch(a,b,patch_path,out,t,choices):
+def verified_report(a,b,patch_path):
     patch = json.loads(patch_path.read_text(encoding="utf-8"))
+    if not isinstance(patch, dict):
+        raise ValueError("补丁顶层应是 JSON 对象，请重新分析")
     if patch.get("format") != "glif-correspondence/1" or patch.get("sha256") != [digest(a),digest(b)]:
         raise ValueError("补丁格式或母版 SHA-256 不符，请重新分析")
     report = analyze(a,b,patch["tolerance"])
     if patch != report:
         raise ValueError("候选补丁已发生变化，请重新分析；用 --choose 提交选择")
+    return report
+
+
+def apply_patch(a,b,patch_path,out,t,choices):
+    report = verified_report(a,b,patch_path)
     mapping = resolve(report,choices)
     fixed,mid,svg = render(a,b,mapping,t)
     if out.exists():
@@ -274,7 +274,7 @@ def apply_patch(a,b,patch_path,out,t,choices):
 def main():
     parser = argparse.ArgumentParser(description="轮廓对位 · 为两份母版生成并复核轮廓对应补丁")
     actions = parser.add_subparsers(dest="action", required=True)
-    for name in ("analyze","apply"):
+    for name in ("analyze","review","apply"):
         p = actions.add_parser(name)
         p.add_argument("glifs",nargs="*")
         p.add_argument("--designspace", type=Path)
@@ -285,6 +285,8 @@ def main():
             p.add_argument("--patch",type=Path,required=True)
             p.add_argument("--choose",action="append",default=[])
             p.add_argument("--t",type=float,default=0.5)
+        elif name == "review":
+            p.add_argument("--patch",type=Path,required=True)
         else:
             p.add_argument("--tolerance",type=float,default=1e-8)
     args = parser.parse_args()
@@ -295,6 +297,13 @@ def main():
             write_report(args.out,report)
             print(report["status"],args.out)
             return 2 if report["status"] == "incompatible" else 0
+        if args.action == "review":
+            report = verified_report(a,b,args.patch)
+            page = review_html(a,b,report)
+            with args.out.open("x",encoding="utf-8") as handle:
+                handle.write(page)
+            print(args.out)
+            return 0
         apply_patch(a,b,args.patch,args.out,args.t,args.choose)
         print(args.out/"aligned.glif", args.out/"preview.svg")
     except (ValueError, OSError, ET.ParseError, UFOLibError, DesignSpaceDocumentError, KeyError, TypeError) as exc:

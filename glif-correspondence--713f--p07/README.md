@@ -55,3 +55,25 @@ python verify_demo.py output
 V0 的五组测试包含已知轮廓置换加起点偏移、重复轮廓歧义、曲线写回与手算中点、不兼容方向或节点数、组件及开放路径。[V0 原始结果](evidence/v0-tests.txt)
 
 V1 使用原始设计空间执行完整 CLI。独立脚本重新调用 GLIF 点笔解析器，用已知 B 的对应表逐点核验中点，循环规范化核验目标曲线几何等价。再以 FontBuilder 编译两份最小 TrueType，通过 varLib 生成可变字体，重新打开后取得 wght=550 实例。33 点 GLIF 误差为零，实例与整数字体中点间的最大误差为半个字体单位，字宽 1483。[独立读回脚本](verify_demo.py) · [编译读回记录](evidence/v1-compile.json) · [复核表](evidence/result/review.tsv)
+
+## 歧义复核台
+
+用 `review` 将任意兼容母版的补丁转换成自包含 HTML，浏览器直接打开即可。在三个面板比较原图、试排和目标，滑块有从 0.0 到 1.0 的 11 个位置。点击任一面板下的「放大」可单独检查该面的编号和起点，按 Esc 或「关闭」回到当前选择。浏览器在确认全部歧义、目标唯一且总成本允许后给出写回参数。
+
+```sh
+python glifmatch.py analyze samples/ambiguity-a.glif samples/ambiguity-b.glif -o cross.json
+python glifmatch.py review samples/ambiguity-a.glif samples/ambiguity-b.glif --patch cross.json -o cross.html
+python glifmatch.py apply samples/ambiguity-a.glif samples/ambiguity-b.glif --patch cross.json --choose 0:1:0 --choose 1:0:0 -o cross-result
+```
+
+两个分开的方框从水平排列移动到竖直排列，两种一一对应有相同成本。点击候选可试排两条不同的中间轨迹。[离线歧义复核台](evidence/ambiguity-review.html) · [真实字形复核台](evidence/real-review.html)
+
+### V2 与 V3
+
+独立审查在 V1 冻结快照 f9edf348 上复现两个问题。设计空间中的 1000 与 2048 UPM 被当成相同单位，且 JSON 顶层为列表时出现堆栈。V2 从各 UFO 的 fontinfo 读取有限正数 unitsPerEm，数值不同或欠缺时给出来源诊断并拒绝生成补丁。用同单位来源另测错误 JSON，程序退出码为 2，显示「补丁顶层应是 JSON 对象」。[独立反例复跑](evidence/v2-probe.txt) · [回归测试](test_workflow.py)
+
+V3 增加可试排的图形复核台与两组不重叠的对称轮廓。浏览器校验选项生成的参数可真实送入 apply，独立回读的第一个中点为 (−35, 15)。将同一 DejaVu B 的未经修复和修复母版分别送入 fontTools interpolatable，诊断从 8 个节点类型问题、1 个节点数问题、1 个轮廓顺序问题降至空集。[浏览器操作记录](evidence/v3-browser.json) · [编译对照](evidence/v3-compile.json)
+
+Wish 设计比较考虑了四种结构。叠色灯箱能在单一大画布检查细小形变，但同处的双起点容易混淆。连接矩阵适合迅速审核几十条对应，却需要另设图形窗口。逐轮廓翻页卡使触屏单项操作较大，但隐藏了两个轮廓抢占同一目标的情形。最终采用三联印样，将 A、插值、B 保持在同一坐标框内，下方用行内选择逐项修正。纸色衬底、轮廓专色和起点编号均用于识别路径。桌面盲审确认状态与命令清楚，手机盲审发现三联概览缩小时起点编号难读；终版为每一面增加全宽检查并设定最小屏幕字号。[设计方法](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native) · [桌面截图](evidence/ambiguity-review.png) · [手机概览](evidence/ambiguity-review-mobile.png) · [手机全宽检查](evidence/ambiguity-review-detail.png)
+
+浏览器验收脚本需要 Playwright 与本机 Chromium，可用 `python verify_review.py --screenshot proof.png` 重现。运行主程序及 HTML 成品只需前述 Python 包和普通浏览器。研发时实际使用 Python 3.12、fontTools 4.61.1、NumPy 2.3.5、SciPy 1.17.0，依照 Superpowers 的测试先行与完成前复核方法运行回归，按 Wish 的设计与盲审方法检查真实截图。

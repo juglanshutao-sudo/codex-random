@@ -1,0 +1,49 @@
+{
+  "format": "glif-correspondence/1",
+  "glyph": "cross",
+  "sha256": [
+    "6a6bd69a26ac0ce56992ced274042536bb5e99008c19ca13c629b6bf6c580ea1",
+    "6ffe8ee27d28e7ceb8f30cfbe197121df5faefa6999f8d86494ecc57f70acd39"
+  ],
+  "tolerance": 1e-08,
+  "status": "ambiguous",
+  "rows": [
+    {
+      "source": 0,
+      "point_count": 4,
+      "choices": [
+        {
+          "target": 0,
+          "shift": 0,
+          "cost": 0.3472222222222222,
+          "total_if_chosen": 0.6944444444444444
+        },
+        {
+          "target": 1,
+          "shift": 0,
+          "cost": 0.3472222222222222,
+          "total_if_chosen": 0.6944444444444444
+        }
+      ]
+    },
+    {
+      "source": 1,
+      "point_count": 4,
+      "choices": [
+        {
+          "target": 0,
+          "shift": 0,
+          "cost": 0.3472222222222222,
+          "total_if_chosen": 0.6944444444444444
+        },
+        {
+          "target": 1,
+          "shift": 0,
+          "cost": 0.3472222222222222,
+          "total_if_chosen": 0.6944444444444444
+        }
+      ]
+    }
+  ],
+  "best_cost": 0.6944444444444444
+}

@@ -2,10 +2,13 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import re
 import tempfile
 
+from PIL import Image, ImageOps
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from registration import W,H,CW,CH,TARGETS,fit,reflect,rigid,compensate,back_slot,slot_origin
 from plates import calibration,deck_pdf,make_pdf,page,ink,label,poly,BLACK,GREEN,ORANGE,MUTED
@@ -69,14 +72,33 @@ def printable(s, maximum):
     return isinstance(s,str) and s.strip() == s and bool(s) and all(32 <= ord(c) < 127 for c in s) and len(s) <= maximum
 
 
-def expand(data):
+def load_art(filename, base, cache):
+    if not isinstance(filename,str) or not filename.strip():
+        raise ValueError("image path must be a nonempty filename")
+    path=(base/filename).resolve()
+    if path not in cache:
+        try:
+            with Image.open(path) as img:
+                if img.format not in ("PNG","JPEG") or getattr(img,"n_frames",1)!=1:
+                    raise ValueError("use a single-frame PNG or JPEG")
+                if img.width*img.height>32_000_000:
+                    raise ValueError("image exceeds 32 megapixels")
+                oriented=ImageOps.exif_transpose(img)
+                alpha="A" in oriented.getbands() or "transparency" in oriented.info
+                cache[path]=ImageReader(oriented.convert("RGBA" if alpha else "RGB"))
+        except (OSError,ValueError,Image.DecompressionBombError) as err:
+            raise ValueError(f"image {filename}: {err}") from err
+    return cache[path]
+
+
+def expand(data, base):
     title = data.get("title")
     if not printable(title,60) or stringWidth(title, "Helvetica-Bold",3.4)>132:
         raise ValueError("title must fit the header in printable ASCII (up to 60 characters)")
     records = data.get("cards")
     if not isinstance(records,list) or not records:
         raise ValueError("cards must be a nonempty array")
-    ids, cards = set(), []
+    ids, cards, image_cache = set(), [], {}
     for i,record in enumerate(records,1):
         if not isinstance(record,dict):
             raise ValueError(f"card {i} must be an object")
@@ -85,9 +107,16 @@ def expand(data):
             raise ValueError(f"card {i}: duplicate or invalid id")
         ids.add(tag)
         for field in ("front","back"):
+            image_field=field+"_image"
+            if image_field in record:
+                record[image_field]=load_art(record[image_field],base,image_cache)
+                continue
             value = record.get(field)
             if not printable(value,40) or stringWidth(value,"Times-Bold",5.2) > CW-8:
                 raise ValueError(f"{tag}: {field} must fit in 54 mm in printable ASCII")
+        if all(name in record for name in ("front_image","back_image")):
+            record.setdefault("ink","#000000")
+            record.setdefault("motif",1)
         if not isinstance(record.get("ink"),str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}",record["ink"]):
             raise ValueError(f"{tag}: ink must be #RRGGBB")
         if type(record.get("motif")) is not int or not 1<=record["motif"]<=99:
@@ -172,7 +201,12 @@ def build(args):
             tmp=Path(f.name)
         try:
             save(tmp,result)
-            tmp.replace(args.out)
+            # Publish the fully written inode only if the destination name is free.
+            # This also protects the input, symlinks and concurrent first writers.
+            try:
+                os.link(tmp,args.out)
+            except FileExistsError:
+                raise ValueError(f"output already exists: {args.out}; choose a new filename") from None
         finally:
             tmp.unlink(missing_ok=True)
         return
@@ -188,7 +222,7 @@ def build(args):
             save(out/"readings.json",{"edge":args.edge,"purpose":"verification" if prof else "baseline",
                 "source":"","offsets_mm":{tag:[None,None] for tag in TARGETS}})
         else:
-            title,sheets = expand(read(args.deck))
+            title,sheets = expand(read(args.deck),args.deck.parent)
             rows=preflight(sheets,args.edge,transform)
             deck_pdf(out/"cards.pdf",title,sheets,args.edge,transform)
             overlay(out/"overlay.pdf",rows,args.edge,prof)

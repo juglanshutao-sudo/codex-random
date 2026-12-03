@@ -155,6 +155,16 @@ def draw_card(c, card, position, back):
         cuts(c, x, y)
     c.saveState()
     c.translate(x,y)
+    art = card.get("back_image" if back else "front_image")
+    if art is not None:
+        width,height=art.getSize()
+        scale=min(CW/width,CH/height)
+        w,h=width*scale,height*scale
+        c.translate((CW-w)/2,(CH+h)/2)
+        c.scale(1,-1)
+        c.drawImage(art,0,0,w,h,mask="auto")
+        c.restoreState()
+        return
     ink(c, card["ink"])
     c.setLineWidth(.23)
     c.rect(1.1,1.1,CW-2.2,CH-2.2)

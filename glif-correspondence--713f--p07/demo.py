@@ -16,7 +16,9 @@ else:
     output.mkdir(parents=True,exist_ok=False)
 pair = ["--designspace",str(base/"samples/Study.designspace"),"--glyph","B"]
 subprocess.run([sys.executable,str(base/"glifmatch.py"),"analyze",*pair,"-o",output/"patch.json"],check=True)
+subprocess.run([sys.executable,str(base/"glifmatch.py"),"review",*pair,"--patch",output/"patch.json",
+                "-o",output/"review.html"],check=True)
 subprocess.run([sys.executable,str(base/"glifmatch.py"),"apply",*pair,"--patch",output/"patch.json",
                 "-o",output/"result"],check=True)
 subprocess.run([sys.executable,str(base/"verify_demo.py"),output/"result"],check=True)
-print(output/"result/preview.svg")
+print(output/"review.html",output/"result/preview.svg")

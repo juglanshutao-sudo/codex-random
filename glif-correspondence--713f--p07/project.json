@@ -8,16 +8,21 @@
   "title": "轮廓对位",
   "summary": "字体设计者修复两母版的点与轮廓对应",
   "core_mechanism": "匹配兼容闭合轮廓及循环起点，保留曲线拓扑且将不唯一映射显式呈现",
-  "version": "V1",
-  "status": "V1 冻结待独立审查",
+  "version": "V3",
+  "status": "V2 审查修正与 V3 歧义复核台完成，待独立终验",
   "run": "python glifmatch.py --help",
   "demo": "python demo.py",
   "tests": "python -m unittest -v",
   "evidence": [
     "evidence/v0-tests.txt",
-    "evidence/real.patch.json",
-    "evidence/result/review.tsv",
-    "evidence/v1-compile.json"
+    "evidence/v1-compile.json",
+    "evidence/v2-probe.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-compile.json",
+    "evidence/v3-browser.json",
+    "evidence/ambiguity-review.png",
+    "evidence/ambiguity-review-mobile.png",
+    "evidence/ambiguity-review-detail.png"
   ],
   "keywords": [
     "GLIF",
@@ -25,5 +30,7 @@
     "designspace",
     "字体插值",
     "轮廓配对"
-  ]
+  ],
+  "preview": "evidence/real-review.html",
+  "browser_demo": "evidence/ambiguity-review.html"
 }
