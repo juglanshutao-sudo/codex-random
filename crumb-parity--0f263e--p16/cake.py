@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 from audit import audit
 from model import Cake, PEOPLE, encoded, read_json
 from protocol import allocate
+from pairproof import comparison, render
 
 
 def describe(event):
@@ -44,12 +45,16 @@ def main():
     divide = subs.add_parser("divide", help="produce an exact JSON certificate")
     divide.add_argument("input", type=Path)
     divide.add_argument("-o", "--output", type=Path, help="write certificate to this file (default: stdout)")
-    for command in ("verify", "replay"):
+    for command in ("verify", "replay", "why"):
         p = subs.add_parser(command)
         p.add_argument("input", type=Path)
         p.add_argument("certificate", type=Path)
         if command == "replay":
             p.add_argument("--step", type=int, help="show one numbered event")
+        if command == "why":
+            p.add_argument("observer", choices=PEOPLE, help="whose valuation to use")
+            p.add_argument("rival", choices=PEOPLE, help="whose plate to compare")
+            p.add_argument("--json", action="store_true", help="emit a structured pairwise proof")
     args = parser.parse_args()
     try:
         cake = Cake.parse(read_json(args.input))
@@ -67,6 +72,10 @@ def main():
             result = audit(cake, cert)
             if args.command == "verify":
                 print(result)
+                return 0
+            if args.command == "why":
+                proof = comparison(cake, cert, args.observer, args.rival)
+                print(encoded(proof).rstrip() if args.json else render(proof))
                 return 0
             events = cert["events"]
             if args.step is not None:

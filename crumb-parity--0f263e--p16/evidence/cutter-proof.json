@@ -1,0 +1,47 @@
+{
+  "profile_sha256": "86f17c3facd65e25a62c7a878b51f249e121fb1f1281104b88dcdeb2da4d81ba",
+  "observer": "A",
+  "rival": "C",
+  "parts": {
+    "main": {
+      "own": {
+        "id": "M3",
+        "value": "1/3"
+      },
+      "other": {
+        "id": "M1",
+        "value": "1/6"
+      },
+      "margin": "1/6"
+    },
+    "tail": {
+      "own": {
+        "id": "T1",
+        "value": "1/27"
+      },
+      "other": {
+        "id": "T3",
+        "value": "5/54"
+      },
+      "margin": "-1/18"
+    }
+  },
+  "own_total": "10/27",
+  "rival_total": "7/27",
+  "margin": "1/9",
+  "reason": "cutter_dominates_holder",
+  "reconstruction": {
+    "holder": "C",
+    "trimmings_value": "1/6",
+    "restored_main_value": "1/3"
+  },
+  "steps": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+  ]
+}

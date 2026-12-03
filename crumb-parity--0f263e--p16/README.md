@@ -43,9 +43,20 @@ A 首先将整个蛋糕按自己的价值平分成三份。在 B 看来，若有
 ```sh
 python3 evidence/v0_probe.py
 python3 -B -m unittest -v
-sha256sum -c evidence/v2.sha256
+sha256sum -c evidence/v3.sha256
 ```
 
 生产者逐段累积求刀位。验证器用端点累计积分之差核算目标，并检查刀位左侧是否存在正密度，以复核最左选择；覆盖、逐次合法选择和九项比较分别检查。测试还在原始边界与成品区间端点的共同细分上取中点，独立核对所有权和值。
 
 自编示例、测试和程序采用 [MIT 许可](LICENSE)，无第三方运行依赖。算法出处、相近工具比较、实验边界和阶段记录见 [研究笔记](RESEARCH.md) 与 [阶段记录](STAGES.md)。
+
+## 为什么 A 更喜欢 C 的余料，仍愿意保留自己的餐盘？
+
+```sh
+python3 cake.py why examples/cutter-advantage.json examples/cutter-advantage.cert.json A C
+python3 cake.py why examples/cutter-advantage.json examples/cutter-advantage.cert.json A C --json
+```
+
+前一个人给两个餐盘打分。对照示例中，A 看自己的余料值 1/27，C 的值 5/54；这一项落后 1/18。A 的主块值 1/3，C 的只有 1/6，合计 A 仍多得 1/9。把所有余料都放到 C 的主块上，便精确还原 A 初切的一份，价值 1/3。这是 A 对修剪主块持有者的保证。
+
+将最后两个参数换成 B C，验证器会解释 B 亲自等分余料的依据。用 C B 可以看到先选余料者的保证。任何两个不同角色均可比较；结果含分项差、总差、支撑的协议步骤和适用的证明理由。命令先审完整证书。可用 `--json` 导出给定输入与有向人物对的数值见证。[分项见证](evidence/cutter-proof.txt) · [可复算 JSON](evidence/cutter-proof.json)
