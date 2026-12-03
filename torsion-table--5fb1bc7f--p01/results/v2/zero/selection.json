@@ -1,0 +1,27 @@
+{
+  "aspect_ratio": 12.8,
+  "torque_nm": 0,
+  "tolerance_pct": 5.0,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "signed_error": 0.051788148324286354,
+        "status": "outside"
+      },
+      "twist": {
+        "signed_error": null,
+        "status": "undefined_zero_torque"
+      }
+    },
+    "polar_area_moment": {
+      "J": {
+        "signed_error": 42.344189592443854,
+        "status": "outside"
+      },
+      "twist": {
+        "signed_error": null,
+        "status": "undefined_zero_torque"
+      }
+    }
+  }
+}

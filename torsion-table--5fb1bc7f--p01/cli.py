@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from torsion import Case, analyze, crossing, series_J
+from selection import approximation_J, point, supplemental_study, tolerance_fraction
 
 ROOT = Path(__file__).resolve().parent
 PROTOCOL = ROOT/"protocol.json"
@@ -22,10 +23,11 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def run_case(input_path, output):
+def run_case(input_path, output, tolerance_pct=5.0):
+    tolerance_fraction(tolerance_pct)
     case = Case.parse(json.loads(input_path.read_text(encoding="utf-8")))
     report, u = analyze(case)
-    if any(input_path.resolve() == (output/name).resolve() for name in ("solution.json", "field.csv")):
+    if any(input_path.resolve() == (output/name).resolve() for name in ("solution.json", "field.csv", "selection.json")):
         raise ValueError("输出文件与输入重名；请指定其他 --out 目录")
     output.mkdir(parents=True, exist_ok=True)
     if input_path.resolve() != (output/"case.json").resolve():
@@ -37,14 +39,23 @@ def run_case(input_path, output):
         for row in range(case.ny+1):
             for col in range(case.nx+1):
                 writer.writerow([col*case.side_x_mm/case.nx, row*case.side_y_mm/case.ny, u[row, col]])
-    return report
+    selected = point(report["aspect_ratio"],case.torque_nm,tolerance_pct)
+    selected["predictions"] = {}
+    for method in selected["methods"]:
+        j_mm4 = case.short**4*approximation_J(report["aspect_ratio"],method)
+        stiffness = case.shear_gpa*j_mm4/case.length_mm
+        selected["predictions"][method] = {
+            "J_mm4":j_mm4,"stiffness_Nm_per_rad":stiffness,"twist_rad":case.torque_nm/stiffness}
+    write_json(output/"selection.json", selected)
+    return {**report, "selection": selected}
 
 
-def run_sweep(output):
+def run_sweep(output, tolerance_pct=5.0, selection_torque_nm=1.0):
     raw = PROTOCOL.read_bytes()
     p = json.loads(raw)
     grid = p["grid"]
     ratios = grid["aspect_ratio"]
+    envelope, decisions_rows = supplemental_study(ratios,selection_torque_nm,tolerance_pct)
     intervals = grid["short_side_intervals"]
     terms = p["reference"]["terms"]
     thin, polar, fine, rows = {}, {}, {}, []
@@ -85,7 +96,9 @@ def run_sweep(output):
     output.mkdir(parents=True, exist_ok=True)
     table(output/"raw.csv", rows)
     write_json(output/"summary.json", report)
-    return report
+    write_json(output/"tolerance.json", envelope)
+    table(output/"decisions.csv", decisions_rows)
+    return {**report, "selection": envelope}
 
 
 def main():
@@ -93,18 +106,33 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     one = sub.add_parser("solve", help="读取单个 JSON 截面，导出应力函数网格、J 与转角")
     one.add_argument("input", type=Path)
-    one.add_argument("--out", required=True, type=Path, help="写入 case.json、solution.json、field.csv")
+    one.add_argument("--out", required=True, type=Path, help="写入 case.json、solution.json、field.csv、selection.json")
     many = sub.add_parser("sweep", help="按冻结 protocol.json 扫描全部参数")
     many.add_argument("--out", required=True, type=Path)
+    for command in (one, many):
+        command.add_argument("--tolerance-pct", type=float, default=5.0, help="单独评估 J 和转角的百分比容差，默认 5")
+    many.add_argument("--torque-nm", type=float, default=1.0, help="附加选型的扭矩，原协议始终使用 1 N·m")
     args = parser.parse_args()
     try:
         if args.command == "solve":
-            result = run_case(args.input, args.out)
+            result = run_case(args.input, args.out, args.tolerance_pct)
             print(f"J = {result['methods']['series']['J_mm4']:.8g} mm⁴")
             print(f"转角 = {result['methods']['series']['twist_rad']:.8g} rad")
+            for method, values in result["selection"]["methods"].items():
+                print(f"{method} ({args.tolerance_pct:g}%): J={values['J']['status']}, θ={values['twist']['status']}")
         else:
-            result = run_sweep(args.out)
+            result = run_sweep(args.out, args.tolerance_pct, args.torque_nm)
             print(json.dumps(result["decisions"], ensure_ascii=False))
+            for method, quantities in result["selection"]["methods"].items():
+                for name, finding in quantities.items():
+                    intervals = finding["within_intervals"]
+                    if intervals is None:
+                        desc = "零扭矩，相对转角未定义"
+                    elif intervals:
+                        desc = " ∪ ".join(f"[{lo:.8g}, {hi:.8g}]" for lo,hi in intervals)
+                    else:
+                        desc = "扫描域内无满足条件的宽厚比"
+                    print(f"{method} · {name} · {args.tolerance_pct:g}% 合格宽厚比 {desc}")
         print(f"已写入 {args.out}")
     except (ValueError, OSError, OverflowError) as exc:
         parser.exit(2, f"输入或输出错误：{exc}\n")

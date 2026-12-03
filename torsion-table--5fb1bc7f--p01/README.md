@@ -28,6 +28,31 @@ python cli.py solve my-run/case.json --out reopened
 
 `case.json` 保存本次输入，可重新打开。`solution.json` 列出四种方法的 J、无量纲形状系数 β、整杆扭转刚度 N·m/rad、转角 rad 及相对误差。`field.csv` 逐点导出 x、y 和归一化 Prandtl 应力函数 φ，包含边界零值。φ 的物理量纲为 mm²。需要材料应力时还要对它求空间导数并乘以剪切模量与单位长度转角。[示例截面场](results/demo/field.csv)
 
+## 按用途选择近似公式
+
+如果关心定扭矩下的转角，用转角相对误差选型。宽厚比 12.8 时，薄带近似给出的 J 高出 **5.1788%**，转角低了 **4.9238%**。以 5% 为容差，同一根杆在刚度一栏超限，在转角一栏合格。固定 G、L 时，刚度和 J 的相对误差相同。将扭矩改为零，转角为零，转角相对误差的分母也变为零，程序显示 `undefined_zero_torque`。
+
+```sh
+python cli.py solve examples/split-decision.json --out selection
+python cli.py solve examples/unloaded.json --out unloaded
+python cli.py sweep --out five-percent
+python cli.py sweep --tolerance-pct 0.002 --out tight
+python cli.py sweep --torque-nm 0 --out unloaded-scan
+```
+
+`solve` 与 `sweep` 均接受 `--tolerance-pct`，默认 5，输入值表示百分数，支持 10⁻⁶ 至 10⁸。每一项按 |误差|≤容差判定，结果中的 signed_error 以小数表示。单例附加输出 `selection.json`，记录三种近似各自的 J、物理转角、两项误差与合格决定。扫描附加输出 `decisions.csv`，含 12 个登记形状和 1 个独审形状 × 3 种近似 × 2 个观测量，共 78 条。薄带和 Green 修正式的连续合格区间、跨界方向和两端夹界值在 `tolerance.json` 中。极矩作为逐形状对照列入表格。[12.8∶1 单例](results/v3/split/selection.json) · [5% 逐形状决策](results/v3/default/decisions.csv)
+
+Green 等第 4.3 节式 (10) 的工程近似为 Jₑ = (ab³/3)(1−0.63b/a)。对于 2∶1 截面，它把薄带公式的 **+45.7630%** J 误差减至 **−0.1523%**；在正方形上仍有 **−12.2664%** 的误差。以下给出连续域 1≤r≤32 内通过 5% 容差的起点，域内更大的 r 均满足该行条件。[公式来源](https://proceedings.challengingglass.com/index.php/cgc/article/download/599/429/2028#page=10)
+
+| 近似方法 | J 与刚度 | 定扭矩转角，载荷非零 |
+|---|---:|---:|
+| 薄带 | 13.2352264 | 12.6049775 |
+| Green 式 (10) | 1.1860451 | 1.1965624 |
+
+限值收紧为 **0.002%** 时，Green 公式的 J 在约 **[2.66547, 2.77390]** 和 **[13.07406, 32]** 两段合格，中间一段超限。只寻找单个首次交点会误判中段。令 c(r) 为归一化级数的端部修正，使 3J/b⁴=r−c(r)，Green 公式对应 r−0.63。相对误差导数与 (r−0.63)c′−c+0.63 同号，该表达式的导数为 (r−0.63)c″<0。程序按有符号误差的零点与极值切开区间，在各单调段求容差边界。转角与 J 满足 eθ=−eJ/(1+eJ)，共享零点和导数驻点。每个跨界均保留宽度不超过 10⁻⁷ 的宽厚比区间；合格区间端点取已确认通过的一侧。[0.002% 完整区间](results/v3/tight/tolerance.json)
+
+选型扫描的命令行扭矩和容差仅作用于附加报告。原 `raw.csv`、`summary.json` 仍按冻结方案生成。附加判定使用 1024 个奇数项。验证时发现 128 项在平坦误差曲线上的交点与另一套 512 项计算相差约 9.27×10⁻⁷ 个宽厚比单位；更细的参考级数通过了同一套独立细采样与求根检查。附加计算只描述截面模型误差，0.002% 的数值容差不能用来认证实物精度。[截断敏感性记录](results/v3/truncation-witness.txt) · [最终区间校核](results/v3/engineering-checks.txt)
+
 ## 预注册实验
 
 设 a 为长边、b 为短边、r=a/b。假设 H1 要求薄带公式的 J 相对误差在登记的 12 个 r 上逐点下降，且 r=10 时超过 5%、r=20 时低于 5%。H2 要求用面积极惯性矩代入扭转公式时，每个 r 的 J 都至少被高估 15%。独立数值门槛 Q1 要求短边 64 段时，每个 r 的有限差分 J 相对参考级数的绝对误差小于 0.2%。任何违例都进入汇总文件的 exceptions 数组。
@@ -38,6 +63,8 @@ python cli.py solve my-run/case.json --out reopened
 python stages/v0.py
 python cli.py sweep --out my-sweep
 python verify.py
+python verify_selection.py
+python verify_engineering.py
 ```
 
 | 宽厚比 | 薄带 J 相对误差 | 薄带转角相对误差 | 面积极矩 J 相对误差 | 64 段差分 J 相对误差 |
@@ -80,3 +107,5 @@ I_p      = a b(a² + b²)/12
 |---|---|---|
 | V0 | 用直接组装的稠密 Poisson 系统检查符号、归一化和 J 的积分系数。 | 单内点单位正方形得 φ=1/8、J=1/16；4、8、16 段的 J 向文献值收敛。此时只验证方形。[源码](stages/v0.py) · [实测](results/v0.json) |
 | V1 | 加入矩形双向网格、级数基准、两种近似、物理单位、自定义输入与批量扫描。 | 完成 48 组，支持 H1/H2/Q1。6 项自检覆盖级数尾界、转置缩放、正负载荷、非法参数、导出重开与整套扫描。保留截断、网格及模型适用界限。[自检](verify.py) · [运行记录](results/v1/selfcheck.txt) |
+| V2 | 三份独审确认原预注册结论，并复现 12.8∶1 的反向容差判断。新增按刚度和转角分别决定、用户容差、负载与零载处理。 | 新增回归在 V1 缺失两类输出和一个 CLI 参数，V2 新增 3 项与原 6 项全部通过。该阶段仅对薄带连续求交。[冻结源码和哈希](stages/v2/README.md) · [运行见证](results/v2/terminal.txt) |
+| V3 | 加入 Green 式 (10)、多段合格区间和每个交点的进出方向，以更细的参考级数校验窄容差。 | 三种近似共 78 条逐点判定。两种载荷状态与自定义容差均通过公开入口复跑，导出后重新读入得到相同结果。原预注册数据和汇总逐字节复现。数值结论限定在已说明的连续域和边界条件。[附加实验计划](stages/v3-plan.md) · [终端结果](results/v3/terminal.txt) · [原协议输出哈希](results/v3/preregistered-sha256.txt) |

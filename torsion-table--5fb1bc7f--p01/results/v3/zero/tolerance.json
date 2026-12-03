@@ -1,0 +1,70 @@
+{
+  "role": "supplemental",
+  "reference_terms": 1024,
+  "ratio_domain": [
+    1,
+    32
+  ],
+  "torque_nm": 0.0,
+  "tolerance_pct": 5.0,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              13.235226392745972,
+              13.235226452350616
+            ],
+            "search_segment": [
+              12,
+              16
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            13.235226452350616,
+            32
+          ]
+        ]
+      },
+      "twist": {
+        "status": "undefined_zero_torque",
+        "crossings": [],
+        "within_intervals": null
+      }
+    },
+    "green_eq10": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              1.1860450506210327,
+              1.1860451102256775
+            ],
+            "search_segment": [
+              1,
+              1.25
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            1.1860451102256775,
+            32
+          ]
+        ]
+      },
+      "twist": {
+        "status": "undefined_zero_torque",
+        "crossings": [],
+        "within_intervals": null
+      }
+    }
+  }
+}
