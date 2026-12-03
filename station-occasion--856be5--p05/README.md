@@ -33,7 +33,7 @@ python3 -B station.py explain evidence/wetland reed 1
 | outages.csv（可省略） | deploymentID, start, end, reason | 故障时间必须包含在所属部署内；多条重叠记录可保留不同原因。 |
 | settings.json | species, survey_start 或 station_starts, occasion_hours, occasions, partial, level | 复制示例改为目标物种、带时区的起点、正整数窗长（小时）和窗数。partial 选 any 或 full，level 选 event 或 media。 |
 
-时间用带 T、秒及 Z 或 ±hh:mm 的 ISO 时间戳，可到微秒。全部转换为 UTC 进行计算，报告也采用 UTC。窗长按经过的小时数计算，因此跨夏令时后当地钟面起点可能改变。部署、调查窗口、故障均为左闭右开区间；事件结束时间是最后一个观察时刻，若恰好落在设备退出或故障开始时刻，则整行进入异常清单。部署最后一刻的媒体应按项目的取回时间定义复查。
+时间用带 T、秒及 Z 或 ±hh:mm 的 ISO 时间戳，可到微秒。UTC 偏移小时范围为 00–23、分钟为 00–59，支持半小时和四分之三小时偏移。全部转换为 UTC 进行计算，报告也采用 UTC。窗长按经过的小时数计算，因此跨夏令时后当地钟面起点可能改变。部署、调查窗口、故障均为左闭右开区间；事件结束时间是最后一个观察时刻，若恰好落在设备退出或故障开始时刻，则整行进入异常清单。部署最后一刻的媒体应按项目的取回时间定义复查。
 
 共同起点用 survey_start。错峰调查可改用 station_starts 对象，逐一写入每个 locationID 及其带时区的起算时刻。两项择一，逐站配置须恰好覆盖部署表中的全部地点。同列 O1 表示各站从自身起点开始的第一窗，绝对时间可在 cells.jsonl 中查询。三站的完整示范见 [错峰设定](examples/camtrapr-staggered/settings.json)。该例按当地布设日零点分窗，相机从当日中午投入使用。
 

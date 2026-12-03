@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from station import build, explain
-from station_io import InputError
+from station_io import InputError, instant
 
 
 def csv_rows(path):
@@ -101,6 +101,37 @@ class SurveyChecks(unittest.TestCase):
                        {"survey_start": "2009-04-01T00:00:00Z"}]:
             with self.subTest(change=change), self.assertRaises(InputError):
                 self.run_example("camtrapr-staggered", **change)
+
+    def test_offset_minutes_checked_in_both_anchor_modes(self):
+        for example, key in [("camtrapr", "survey_start"), ("camtrapr-staggered", "station_starts")]:
+            src = ROOT / "examples" / example
+            cfg = json.loads((src / "settings.json").read_text())
+            bad = "2009-04-02T00:00:00+07:60"
+            if key == "station_starts":
+                cfg[key]["StationA"] = bad
+            else:
+                cfg[key] = bad
+            settings = self.temp / (example + ".json")
+            settings.write_text(json.dumps(cfg))
+            with self.subTest(key=key), self.assertRaisesRegex(InputError, "UTC offset"):
+                build(src, self.temp / example, settings)
+
+    def test_offset_minutes_checked_in_each_input_table(self):
+        for table in ["deployments", "observations", "outages"]:
+            src = self.temp / table
+            shutil.copytree(ROOT / "examples/wetland", src)
+            path = src / (table + ".csv")
+            path.write_text(path.read_text().replace("Z,", "+00:60,", 1))
+            with self.subTest(table=table):
+                with self.assertRaisesRegex(InputError, table + r"\.csv:2.*UTC offset"):
+                    build(src, src / "results")
+                self.assertFalse((src / "results").exists())
+
+    def test_valid_fractional_hour_offsets(self):
+        utc = instant("2025-03-01T00:00:00Z", "UTC")
+        for clock in ("05:30:00+05:30", "05:45:00+05:45"):
+            self.assertEqual(instant("2025-03-01T" + clock, "offset"), utc)
+        self.assertEqual(instant("2025-02-28T20:30:00-03:30", "offset"), utc)
 
     def test_published_camtrapr_matrix(self):
         cells = self.run_example("camtrapr")
