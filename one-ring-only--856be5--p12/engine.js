@@ -69,7 +69,49 @@
     for (let step = best; step.parent; step = step.parent) score.push(step.action)
     return {score: score.reverse().slice(0, level.slots), cost: best.a + best.b}
   }
-  const api = {validate, length, arrivals, render, usage, isScore, solve}
+  function firstStrike(score) {
+    const beat = score.findIndex(mask => mask !== 0)
+    return {beat, action: score[beat] || 0}
+  }
+  // Both kernels contain the immediate strike. Once wood is chosen the target
+  // fixes brass on this beat, so the full 12-slot search has at most 4096 leaves.
+  function optimalFamily(level, preference) {
+    const best = solve(level, preference)
+    if (!best) return null
+    const primary = best.score, family = {cost:best.cost, primary, alternate:null, count:0, firstCount:0}
+    const starts = new Set(), first = firstStrike(primary)
+    const masks = level.kernels.map(kernel => kernel.reduce((mask,d) => mask | (1 << d),0))
+    const score = Array(level.slots).fill(0)
+    let alternateHasDifferentStart = false
+    function visit(t,pending,wood,brass,changed) {
+      if (t === level.slots) {
+        if (wood + brass !== best.cost) return
+        for (let b = t; b < level.target.length; b++,pending >>= 1)
+          if ((pending & 1) !== Number(level.target[b])) return
+        family.count++
+        const start = firstStrike(score)
+        starts.add(start.beat * 4 + start.action)
+        const differentStart = start.beat !== first.beat || start.action !== first.action
+        if (changed && (!family.alternate || (differentStart && !alternateHasDifferentStart))) {
+          family.alternate = score.slice()
+          alternateHasDifferentStart = differentStart
+        }
+        return
+      }
+      for (let a = 0; a <= 1; a++) {
+        const b = (pending & 1) ^ a ^ Number(level.target[t])
+        if (wood + a > level.stock[0] || brass + b > level.stock[1] || wood + brass + a + b > best.cost) continue
+        const action = a + 2*b
+        score[t] = action
+        const parity = pending ^ (a ? masks[0] : 0) ^ (b ? masks[1] : 0)
+        visit(t + 1, parity >> 1, wood + a, brass + b, changed || action !== primary[t])
+      }
+    }
+    visit(0,0,0,0,false)
+    family.firstCount = starts.size
+    return family
+  }
+  const api = {validate, length, arrivals, render, usage, isScore, solve, firstStrike, optimalFamily}
   if (typeof module !== 'undefined') module.exports = api
   else root.Echo = api
 })(globalThis)

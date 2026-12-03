@@ -18,7 +18,27 @@ function persist() {
   Object.assign(archive,{index, custom, muted, bpm})
   try {localStorage.setItem(storageKey, JSON.stringify(archive))} catch {unsaved = true}
 }
-const keyOf = () => JSON.stringify([level.slots,level.kernels,level.stock,level.target])
+const definition = l => JSON.stringify([l.slots,l.kernels,l.stock,l.target])
+const archiveKey = (i,l) => i === 6 ? 'custom:'+definition(l) : 'chapter:'+i
+const keyOf = () => archiveKey(index,level)
+// V1 stored by content only. If the old archive explicitly held an identical
+// custom level, both possible owners inherit a snapshot, then diverge.
+if (!archive.separateDrafts) {
+  const known = [...EchoLevels,...(custom?[custom]:[])]
+  for (const values of [archive.drafts,archive.wins]) {
+    known.forEach((l,i)=>{
+      const legacy = values[definition(l)], key = archiveKey(i,l)
+      if (!Object.hasOwn(values,key) && E.isScore(l,legacy)) values[key]=legacy.slice()
+    })
+    for (const key of Object.keys(values)) {
+      if (key.startsWith('[')) {
+        if (!Object.hasOwn(values,'custom:'+key) && !EchoLevels.some(l=>definition(l)===key)) values['custom:'+key]=values[key]
+        delete values[key]
+      }
+    }
+  }
+  archive.separateDrafts=true
+}
 const empty = () => Array(level.slots).fill(0)
 const pad = n => String(n).padStart(2,'0')
 const viewScore = () => playingScore || score
@@ -68,11 +88,12 @@ function update(save = false) {
   $('replay').disabled = !savedWin() || playing
   $('hint').disabled = !result || playing
   $('reset').disabled = score.every(n=>!n) || playing
-  $('answer').disabled = !result || playing
+  $('compare').disabled = $('answer').disabled = !result || playing
   $('play').textContent = playing ? '■ 停止' : '▶ 试听'
   $('mute').textContent = muted ? '已静音' : '声音开'
   $('mute').setAttribute('aria-pressed',String(muted))
   $('speed').value=String(bpm)
+  clearTrace()
   draw(visible,hits)
   beatInfo(hits)
 }
@@ -121,14 +142,44 @@ function draw(visible,hits) {
   zone.replaceChildren(fragment)
   if (focused) zone.querySelector('[data-beat="'+focused.beat+'"][data-row="'+focused.row+'"]')?.focus({preventScroll:true})
 }
+function clearTrace() {
+  $('score').querySelector('.traced')?.classList.remove('traced')
+  $('return-beat').hidden=true
+}
+function originLabel(a) {
+  return tracks[a.track]+' '+pad(a.origin+1)+(a.delay?' 回声 +'+a.delay:' 即时')
+}
 function beatInfo(hits) {
   const arrivals=hits[selected]
   $('beat-num').textContent=pad(selected+1)
   $('beat-summary').textContent=arrivals.length+' 次到达 · '+(arrivals.length%2?'亮灯':'熄灯')+'　/　目标'+(level.target[selected]==='1'?'亮':'灭')
-  $('origins').textContent=arrivals.length?arrivals.map(a=>tracks[a.track]+' '+pad(a.origin+1)+(a.delay?' 回声 +'+a.delay:' 即时')).join(' ｜ '):'两座声廊在此拍都没有到达。'
+  const origins=$('origins')
+  origins.replaceChildren()
+  if (!arrivals.length) origins.textContent='两座声廊在此拍都没有到达。'
+  for (const a of arrivals) {
+    const link=button('source',originLabel(a),'定位原敲击：'+originLabel(a),{})
+    link.disabled=playing
+    link.onclick=()=>{
+      clearTrace()
+      const cell=$('score').querySelector('[data-track="'+a.track+'"][data-beat="'+a.origin+'"]')
+      cell.classList.add('traced')
+      cell.focus({preventScroll:true})
+      cell.scrollIntoView({block:'center',inline:'nearest'})
+      $('return-beat').textContent='返回'+(selected>=level.slots?'尾拍 ':'第 ')+pad(selected+1)+(selected>=level.slots?'':' 拍')+' ↑'
+      $('return-beat').hidden=false
+    }
+    origins.append(link)
+  }
+}
+$('return-beat').onclick=()=>{
+  clearTrace()
+  const beat=$('score').querySelector('.number.selected')
+  beat.focus({preventScroll:true})
+  beat.scrollIntoView({block:'center',inline:'nearest'})
 }
 function selectBeat(t) {
   if(t<0||t>=level.target.length) return
+  clearTrace()
   const prior=$('score').querySelector('.selected'); if(prior) prior.classList.remove('selected')
   selected=t
   const selectedButton=$('score').querySelector('[data-row="0"][data-beat="'+t+'"]')
@@ -239,6 +290,41 @@ $('answer').onclick=()=>{
   const best=E.solve(level,score);if(!best)return
   $('io-status').textContent='最省 '+best.cost+' 击。从第 1 拍起依次为 '+best.score.map(x=>['空','木','铜','木铜'][x]).join('、')+'。'
 }
+const strikeNames=['空','木','铜','木铜']
+function scoreCard(title,sequence) {
+  const card=element('section','solution','')
+  const first=E.firstStrike(sequence)
+  const start=first.beat<0?'全谱静默':'首击 · 第 '+pad(first.beat+1)+' 拍'+strikeNames[first.action]
+  card.append(element('h3','',title),element('strong','',start))
+  const strikes=sequence.flatMap((x,i)=>x?[pad(i+1)+' '+strikeNames[x]]:[])
+  card.append(element('p','scoreline',strikes.join('　') || '零击'))
+  return card
+}
+$('compare').onclick=()=>{
+  const f=E.optimalFamily(level,score)
+  if (!f) return
+  $('family-count').textContent='最省 '+f.cost+' 击，共 '+f.count+' 份最省谱。'+(f.cost?'有 '+f.firstCount+' 种首击。':'全程无需敲击。')
+  const scores=[f.primary,...(f.alternate?[f.alternate]:[])]
+  $('solutions').replaceChildren(...scores.map((s,i)=>scoreCard(i?'备选谱':'贴近草稿的谱',s)))
+  const sources=scores.map(s=>E.arrivals(level,s))
+  const beats=[...level.target].map((_,i)=>i).filter(t=>!f.alternate || JSON.stringify(sources[0][t])!==JSON.stringify(sources[1][t]))
+  const select=$('difference')
+  select.replaceChildren(...beats.map(t=>new Option((t>=level.slots?'尾 ':'第 ')+pad(t+1)+' 拍',String(t))))
+  $('difference-label').textContent=f.alternate?'比较来源不同的拍位':'查看每一拍的来源'
+  function explain(){
+    const t=Number(select.value), lit=level.target[t]==='1'?'亮':'灭'
+    $('explain').replaceChildren(...sources.map((events,i)=>{
+      const row=element('div','explain-row','')
+      row.append(element('strong','',i?'备选谱':'贴近谱'),element('span','',events[t].length+' 次到达 → '+lit),
+        element('small','',events[t].map(originLabel).join('、') || '两轨在这一拍都没有声音到达。'))
+      return row
+    }))
+  }
+  select.onchange=explain
+  explain()
+  $('analysis').showModal()
+}
+$('close-analysis').onclick=()=>$('analysis').close()
 let lastGroup=groupSize()
 window.addEventListener('resize',()=>{const now=groupSize();if(now!==lastGroup){lastGroup=now;update()}})
 loadLevel(index)

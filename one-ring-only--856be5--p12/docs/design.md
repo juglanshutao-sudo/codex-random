@@ -26,3 +26,15 @@ V0 预算是一个纯逻辑原型和一套独立穷举脚本。假设逐拍前�
 - Google Creative Lab《Song Maker》的官方演示让玩家直接点网格、播放并更换节奏。借鉴“先动手、立刻听”，叠加库存、尾拍和目标；未复用其音色或界面资产。[官方演示](https://www.youtube.com/watch?v=qwKr8HJrKck) · [项目资料](https://experiments.withgoogle.com/song-maker)
 
 四项取舍依据本批固定的 [Wish 设计方法](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/design-methodology.md) 和 [交付检查](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/delivery.md)。已选题相对近邻的机制差异见 brief.json；这里检验的是离散事件奇偶逻辑，连续波声压和声场并未建模。
+
+## V2 · 各自重排
+
+独立交互评审把第一幕通关后导成同内容空谱副本，再切回内置幕，发现六拍吻合变成两拍。V1 的内容键相同，草稿和通关谱都可能串用。内置关现按幕号、自编关按规则内容分别保存。重新导入显式谱、重新导入无谱、只清空当前草稿、刷新与回放均走同一对身份。档案升级保留现存快照，已有覆盖只能恢复最后记录。[现场复核](../reviews/interaction.md) · [桌面与触屏记录](../evidence/v3-browser.json)
+
+## V3 · 从灯追到声音，从一份谱看到另一份
+
+Song Maker 沿时间轴呈现声部。本作原来只能读来源文字。在窄屏跨段追尾音时，新版本可点来源，聚焦并高亮发声的原格，同时保留结果拍的标记并可一键返回。盲审中较难看清的实响不符格改为加粗虚线和底色。[手机定位](../evidence/source-jump-mobile.png) · [盲审](../reviews/visual.md)
+
+原解算器只保留与草稿最接近的一份最省谱。V3 先用原算法求最少击数，再按「木廊敲或不敲」遍历。两轨均有即时声，当拍的目标及积累回声唯一决定铜廊敲或不敲。按两轨库存和最少总击数剪枝，最后核对全部尾拍。最长 12 个可敲拍至多有 4,096 个候选叶。完整计数后给出不同首击（拍位与当拍轨组合）种数，还有两份代表谱；存在不同首击时优先挑出一对。比较菜单只列来源或敲击轨不同的拍位，含即时、回声和零到达。只有一种方案时则显示全谱每一拍。
+
+第二幕两份最省谱均只需三击，第 4 拍分别有两次到达和零次到达。第三幕有三份最省谱，第六幕有两份。独立穷举以逐次加法遍历所有双轨输入，验证代表谱、份数、最少击数和首击优先。230 个校验覆盖六幕、重复延迟核、空谱、无解、同首击与异首击，比较窗口不会将示例写入当前草稿。[穷举结果](../evidence/v3-families.json) · [桌面对照](../evidence/alternate-scores.png)
