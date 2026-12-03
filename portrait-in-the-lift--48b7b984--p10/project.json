@@ -5,15 +5,16 @@
   "project_id": "20261202-48b7b984-P10",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "研发通过独立复验",
   "run": "/usr/bin/python3 src/render.py --out ./rebuilt",
   "demo": "film/three-nods.mp4",
-  "review": "reviews/visual-v1.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "剪辑",
     "库里肖夫效应",
     "原创动画",
     "点头帧序",
     "无对白短片"
-  ]
+  ],
+  "verified_commit": "7d2e4ffd4ff2692733852cd8500933a827d77258"
 }

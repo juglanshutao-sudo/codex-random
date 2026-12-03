@@ -60,3 +60,5 @@ ffplay -nodisp -autoexit rebuild/audio/bridge.wav
 ## 带去聆听会
 
 可先放[桥尾四遍](audio/audition/bridge-tail-study.wav)，在 0.53 秒缺口前后听原位刷声渐弱的句子。也可为一至四人准备[分开保管答案的听记材料](LISTEN.md#听记会的第二组录音)。同一乐句在每份材料里出现四遍，填好听记后再比较自己听到和实际录入的声音。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

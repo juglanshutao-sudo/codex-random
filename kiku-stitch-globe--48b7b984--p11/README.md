@@ -66,3 +66,5 @@ python tests/title.py --out /tmp/kiku-title-check
 V3 将所选圈的球面线长带入工作台与可打印针路卡。以球半径乘节点夹角逐段求和，示例 16 圈共 4791.37 mm；实际需另留固定、藏线和线头。240 mm 球周的独立四分之一圆例为 60 mm，球周加倍时线长加倍。各圈和与总长相差小于 1e−9 mm，17 页 PDF 回读通过，浏览器导出与示例逐字节相同。[V2 状态改进](evidence/V2.md) · [长度验算](evidence/V3-length.json) · [V3 浏览器验证](evidence/V3-browser.json)
 
 V4 修复了删除、重排和重新打开设计后的圈选同步。打印件内嵌设备所绘的图样名字形并附中文可搜索文本，读者可将单独一张针路卡归回原工程。[V3 独立复验](reviews/visual-final.md) · [V4 缺陷复现、修正与打印实证](evidence/V4.md)
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

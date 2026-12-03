@@ -8,10 +8,10 @@
   "owner": "/root/p11",
   "project_path": "kiku-stitch-globe--48b7b984--p11",
   "version": "V4",
-  "status": "V4 作者复测完成，待独立复验",
+  "status": "研发通过独立复验",
   "run": "python -m http.server 8811 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "evidence/V4.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "手鞠",
     "菊绣",
@@ -19,5 +19,6 @@
     "球面针路",
     "工艺排样",
     "等比纸尺"
-  ]
+  ],
+  "verified_commit": "18dcf25b655e534a7be378db020c75b455a59dce"
 }
