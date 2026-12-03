@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e9"><title>Kōnane · 隔石跳棋</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="navwrap"><a class="brand" href="#" id="home"><i class="emblem" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Kōnane</span></a><nav aria-label="功能"><button id="navPlay" class="nav-on">对局</button><button id="navStudy">残局研习</button><button id="navRules">玩法</button></nav></div></header>
+<main><div class="heading"><div><p class="kicker">HAWAIʻI <span></span> STRATEGY GAME</p><h1>Kōnane<span>隔石跳棋</span></h1></div><button class="outline" id="newGame"><b aria-hidden="true">＋</b> 新对局</button></div>
+<div class="layout"><section class="board-section" aria-label="棋盘"><div class="boardtop"><span id="mode"></span><span id="size"></span></div>
+<div class="mobilecue" id="mobileCue"></div>
+<div class="table"><div class="slab"><div id="columns" class="columns" aria-hidden="true"></div><div class="boardrow"><div id="rows" class="rows" aria-hidden="true"></div><div id="board" role="group" aria-label="对局棋盘"></div></div></div></div>
+<div class="legend"><span><i class="ring"></i>可选棋子</span><span><i class="target"></i>可落位置</span><span id="boardCaption"></span></div>
+</section><aside>
+<section class="turnpanel"><div class="turnmeta"><span><i id="turnStone"></i><span id="turnLabel"></span></span><span id="counter"></span></div><h2 id="actionTitle"></h2><p id="instruction" role="status" aria-live="polite"></p><button id="contextAction" class="panel-link" hidden></button></section>
+<section class="journal"><div class="sectionhead"><h2>走谱</h2><button id="records" title="导入或导出棋谱">棋谱文件 ↗</button></div><ol id="log"></ol><div class="replay"><button id="back" aria-label="上一步">←</button><output id="progress"></output><button id="next" aria-label="下一步">→</button></div></section>
+<button class="studycard" id="studyCard"><span class="studyfig" aria-hidden="true">●<i></i>○</span><span><small>残局研习</small><strong>一跳，还是两跳？</strong></span><span class="arrow">↗</span></button>
+</aside></div></main>
+<dialog id="dialog"><div id="dialogContent"></div></dialog><input type="file" id="file" accept=".json,application/json" hidden><div class="sr" id="notice" aria-live="polite"></div>
+</body></html>
