@@ -4,9 +4,9 @@
   "title": "词尾共享能省下多少状态",
   "category": "G",
   "core_mechanism": "有序 UTF-8 字节流增量构造最小无环接受器，以同格式 trie 和独立前缀余串 oracle 进行配对字节实验",
-  "version": "V1",
+  "version": "V3",
   "status": "ready_for_independent_review",
   "run": "python3 lexicon.py demo",
   "demo": "examples/demo.txt",
-  "review": null
+  "review": "reviews/reproduction.md"
 }

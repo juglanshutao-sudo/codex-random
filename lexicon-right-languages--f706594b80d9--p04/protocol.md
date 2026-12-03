@@ -19,3 +19,9 @@
 - Daciuk 等，2000，§2–3。文中以可达状态的右语言互异判定最小性。按字典序输入时，新词与旧词的公共前缀仍可变化，旧词剩余部分自叶向上登记。这里采用其有序输入算法；通用乱序增量插入超出研究范围。[论文](https://aclanthology.org/J00-1002.pdf)
 - Morfologik。`FSABuilder` 使用无符号字节序、可变活动路径和登记表，`CFSA2Serializer` 另行安排节点次序并把常用标签编码进标记。本项目据此将构图与写盘分开，两组共同使用朴素编码；该实验的字节数无法直接预测 CFSA2 的文件大小。[构造器](https://github.com/morfologik/morfologik-stemming/blob/master/morfologik-fsa-builders/src/main/java/morfologik/fsa/builders/FSABuilder.java) · [序列化器](https://github.com/morfologik/morfologik-stemming/blob/master/morfologik-fsa-builders/src/main/java/morfologik/fsa/builders/CFSA2Serializer.java)
 - BurntSushi `fst` 0.4.7。文档的文件构造与内存映射示例将构造和查询分开，另外展示模糊查询及多个集合的归并。这里从磁盘重读文件执行精确匹配，研究范围限于静态集合，未测 `fst` 的构造内存、键值映射或模糊查询。[库文档与示例](https://docs.rs/fst/0.4.7/fst/)
+
+## V3 独立于合成词族的外部检验 · 2026-12-03
+
+固定 CMUdict 的 8,192 个拼写。H2 是该样本的 DFA 相对 trie 的文件节省率高于三个对照的每一个；任一对照的节省率达到或超过该样本即推翻该命题。每个对照保留词数、词长直方图及每个长度内每个字节位置上的字符频数。以种子 11、29、47 分别进行受限字符交换，破坏真实拼写中的跨位置关联。每个长度为 L 的分组（n 个词）尝试 12 × L × n 次，两行同一列换字母，产生重复词或字符相同则略过。保存交换数及原词在对照中保留的数量。这是有界随机过程，三个对照仅代表这些种子生成的集合。
+
+每种语料从已读入的同一词表分别构造两个索引、写盘、重新打开并解析、执行相同的乱序命中与拒绝查询。每个实际词生成一个同长度、相差一个字母的缺失串，以输入集合验证所有返回值。计时五轮，循环中交替先测 trie/DFA，另存逐轮纳秒；不对计时的优劣设假设。首次测量后再作无计时的完整词集与逐状态余串验收。磁盘文件字节及散列应逐轮相同。研判 H2 的依据仅为成对文件大小。
