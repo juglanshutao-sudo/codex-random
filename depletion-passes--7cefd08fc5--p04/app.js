@@ -3,10 +3,17 @@ const el = id => document.getElementById(id);
 const form = el("survey"), counts = el("counts"), cap = el("cap"), sample = el("sample");
 const statusText = {
   interior: "Peak and support endpoints lie inside the scanned upper bound.",
-  "support-at-cap": "Support reaches the search cap. Its upper endpoint is unresolved.",
-  "peak-at-cap": "The best scanned abundance hits the cap. A finite peak and upper endpoint are unresolved.",
+  "support-at-cap": "The scanned support reaches the search cap.",
+  "peak-at-cap": "The best scanned abundance hits the cap. The scan alone leaves the peak unresolved.",
   unidentified: "Zero catches fit every scanned abundance. At N = 0, any detection probability fits."
 };
+function formatPercent(p) {
+  if (p === 0 || p === 1) return (100*p)+"%";
+  const percent = 100*p;
+  if (percent < 0.1) return Number(percent.toPrecision(3))+"%";
+  if (percent > 99.9) return ">99.9%";
+  return percent.toFixed(1)+"%";
+}
 function chart(result) {
   const svg = el("chart");
   const ns = "http://www.w3.org/2000/svg";
@@ -50,17 +57,29 @@ function run() {
     el("total").textContent=result.total+" caught · "+tokens.length+" passes";
     const clipped=result.status==="peak-at-cap";
     el("estimate").textContent=!result.best?"Unidentified":clipped?"Cap "+result.cap:result.best.n;
-    el("prob").textContent=result.best?(100*result.best.p).toFixed(1)+"%"+(clipped?" at cap":""):"Unidentified";
+    el("prob").textContent=result.best?formatPercent(result.best.p)+(clipped?" at cap":""):"Unidentified";
     el("bounds").textContent=result.ranges.map(([a,b])=>a+(a===b?"":"–"+b)).join(", ")+(result.open?" (cap reached)":" individuals");
     el("meaning").textContent=statusText[result.status];
     el("meaning").classList.toggle("warn",result.open);
-    el("message").textContent=clipped?"Peak at cap · upper endpoint unresolved":!result.best?"Abundance unidentified":result.open?"Fitted · support reaches cap":"Fitted · initial abundance "+result.best.n;
-    el("fitted").textContent="Fitted catches: "+tokens.join(", ")+". Scanned N = "+result.total+" through "+result.cap+".";
+    el("message").textContent=clipped?"Peak at cap · see tail test":!result.best?"Abundance unidentified":result.open?"Fitted · support reaches cap":"Fitted · initial abundance "+result.best.n;
+    el("fitted").textContent="Observed catches: "+tokens.join(", ")+". Scanned N = "+result.total+" through "+result.cap+".";
+    const tail = result.tail;
+    const tailText = {
+      supported: "All sufficiently large abundances remain within likelihood support.",
+      excluded: "All sufficiently large abundances fall outside likelihood support.",
+      undetermined: "The tail bounds span the cutoff. Increase the cap to refine them.",
+      unidentified: "Every abundance fits the zero catches equally well."
+    };
+    el("tail").textContent=tailText[tail.status];
+    el("tail-numbers").textContent="Limiting log likelihood "+tail.logLimit.toFixed(5)+
+      ". Limiting deviance relative to the global best lies between "+
+      tail.devianceBounds.map(value=>value.toPrecision(5)).join(" and ")+".";
     chart(result);
   } catch(error) {
     el("message").textContent=error.message;
     el("results").hidden=true;
     el("fitted").textContent="";
+    el("tail-numbers").textContent="";
   }
 }
 form.addEventListener("submit",event=>{event.preventDefault();run();});
@@ -69,6 +88,7 @@ form.addEventListener("input",event=>{
   el("message").textContent="Inputs changed. Fit survey to update.";
   el("results").hidden=true;
   el("fitted").textContent="";
+    el("tail-numbers").textContent="";
 });
 sample.addEventListener("change",()=>{
   if(!sample.value) return;

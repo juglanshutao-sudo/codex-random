@@ -25,6 +25,31 @@ with ThreadingHTTPServer(("127.0.0.1",0),handler) as server, sync_playwright() a
         assert page.locator("#estimate").inner_text()=="21"
         page.select_option("#sample","3,5,12")
         assert "cap" in page.locator("#message").inner_text()
+        assert "remain within" in page.locator("#tail").inner_text()
+        page.locator("summary").click()
+        assert "Observed catches: 3, 5, 12" in page.locator("#fitted").inner_text()
+        page.locator("summary").click()
+        page.fill("#counts","0,0,2")
+        page.fill("#cap","50000")
+        page.locator("#cap").press("Enter")
+        assert page.locator("#prob").inner_text()=="0.00133% at cap"
+        assert "remain within" in page.locator("#tail").inner_text()
+        if name=="mobile":
+            page.screenshot(path=str(out/"small-detection.png"),full_page=True)
+        assert page.evaluate("formatPercent(0)")=="0%"
+        page.select_option("#sample","7,0,0")
+        assert page.locator("#prob").inner_text()=="100%"
+        page.select_option("#sample","0,0,0")
+        assert page.locator("#prob").inner_text()=="Unidentified"
+        assert "Every abundance" in page.locator("#tail").inner_text()
+        page.select_option("#sample","77,50,37")
+        page.fill("#cap","164")
+        page.locator("#cap").press("Enter")
+        assert "span the cutoff" in page.locator("#tail").inner_text()
+        page.fill("#cap","800")
+        page.locator("#cap").press("Enter")
+        assert "outside" in page.locator("#tail").inner_text()
+        print(name,"observed-label OK; tiny 0.00133% at cap; exact 0%, 100%; all-zero unidentified.")
         page.fill("#counts","-1, 0")
         page.locator("#counts").press("Enter")
         assert page.locator("#results").is_hidden()
@@ -35,6 +60,6 @@ with ThreadingHTTPServer(("127.0.0.1",0),handler) as server, sync_playwright() a
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors,errors
         page.screenshot(path=str(out/(name+".png")),full_page=True)
-        print(name,page.locator("#message").inner_text(),page.locator("#bounds").inner_text())
+        print(name,page.locator("#message").inner_text(),page.locator("#bounds").inner_text(),page.locator("#tail").inner_text())
         page.close()
     browser.close()
