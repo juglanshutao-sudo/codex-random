@@ -1,0 +1,83 @@
+{
+  "analysis": "exploratory; intervals pointwise across 32 paired holdout days",
+  "start_s": 0,
+  "stop_s": 60,
+  "step_s": 1,
+  "jitter_radius_s": 7,
+  "jitter_seed": 731,
+  "comparator": "adjusted",
+  "intervals": {
+    "aligned": {
+      "point": [
+        {
+          "from_s": 0,
+          "through_s": 15,
+          "classification": "saving"
+        },
+        {
+          "from_s": 16,
+          "through_s": 60,
+          "classification": "cost"
+        }
+      ],
+      "pointwise": [
+        {
+          "from_s": 0,
+          "through_s": 15,
+          "classification": "saving"
+        },
+        {
+          "from_s": 16,
+          "through_s": 38,
+          "classification": "unresolved"
+        },
+        {
+          "from_s": 39,
+          "through_s": 60,
+          "classification": "cost"
+        }
+      ]
+    },
+    "jittered": {
+      "point": [
+        {
+          "from_s": 0,
+          "through_s": 18,
+          "classification": "saving"
+        },
+        {
+          "from_s": 19,
+          "through_s": 60,
+          "classification": "cost"
+        }
+      ],
+      "pointwise": [
+        {
+          "from_s": 0,
+          "through_s": 11,
+          "classification": "saving"
+        },
+        {
+          "from_s": 12,
+          "through_s": 35,
+          "classification": "unresolved"
+        },
+        {
+          "from_s": 36,
+          "through_s": 36,
+          "classification": "cost"
+        },
+        {
+          "from_s": 37,
+          "through_s": 38,
+          "classification": "unresolved"
+        },
+        {
+          "from_s": 39,
+          "through_s": 60,
+          "classification": "cost"
+        }
+      ]
+    }
+  }
+}

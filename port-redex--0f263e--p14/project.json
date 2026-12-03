@@ -1,0 +1,32 @@
+{
+  "title": "双端口算术台",
+  "project_id": "20261202-0f263ef70aef-P14",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "G",
+  "status": "独立终验通过",
+  "version": "V3",
+  "summary": "逐步验证交互网归约，在中间图跟踪 Peano 输出与局部接线，识别开放通路及纯线圈。",
+  "core_mechanism": "主端口匹配、线性边界拼接、逐步规则回放和上下文/替换线段跟踪",
+  "keywords": [
+    "交互网",
+    "Peano",
+    "图归约",
+    "开放端口"
+  ],
+  "run": "python3 port_redex.py demo/two-sums.json",
+  "demo": "demo/circle-before.txt",
+  "review": "reviews/accepted.md",
+  "author": "/root/p14",
+  "evidence": [
+    "evidence/worklog.md",
+    "evidence/v0.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-budget.txt",
+    "evidence/v3.sha256"
+  ],
+  "independent_reviewers": [
+    "/root/p13"
+  ],
+  "reviewed_source": "41a6c0d443e3fddfbcadb8754df21a60daad581f"
+}

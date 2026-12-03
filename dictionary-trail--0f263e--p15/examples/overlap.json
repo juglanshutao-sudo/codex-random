@@ -1,0 +1,7 @@
+{
+  "goal": "Render(Pair(Int,Int))",
+  "instances": [
+    {"id":"samePair", "head":"Render(Pair(?a,?a))", "requires":[]},
+    {"id":"leftInt", "head":"Render(Pair(Int,?b))", "requires":["Tag(?b)"]}
+  ]
+}

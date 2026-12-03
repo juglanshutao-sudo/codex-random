@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "sample": "NIST SRM 640g",
+    "geometry": "flat-plate-bragg-brentano",
+    "spectrum": "single-line",
+    "line": "Cu Kα1",
+    "wavelength_nm": 0.15405929,
+    "lattice_nm": 0.5431109,
+    "reference_temperature_c": 22.5,
+    "specimen_temperature_c": 22.5,
+    "radius_mm": 217.0,
+    "positive_height": "below-axis",
+    "lattice_at_specimen_nm": 0.5431109
+  },
+  "n_peaks": 11,
+  "angle_range_deg": [
+    28.44138496473501,
+    136.88342299044632
+  ],
+  "zero_only": {
+    "zero_deg": 0.4120738802268838,
+    "chi2": 14550374.573353818
+  },
+  "status": "resolved-design",
+  "joint": {
+    "zero_deg": -0.1371785957721509,
+    "height_mm": -1.4667962748365961,
+    "zero_se_deg": 0.0021269391385559107,
+    "height_se_mm": 0.00547455237065892,
+    "correlation_zero_height": 0.9638196510896836,
+    "normalized_condition": 7.367402979637347,
+    "dof": 9,
+    "chi2": 14478588.141489599,
+    "reduced_chi2": 1608732.0157210666
+  },
+  "suspect_ids": [
+    "111",
+    "220",
+    "311",
+    "400",
+    "331",
+    "misindexed-422",
+    "511",
+    "440",
+    "531",
+    "620",
+    "533"
+  ],
+  "loo_coverage": {
+    "tested": 11,
+    "total": 11,
+    "untested": []
+  }
+}

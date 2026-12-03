@@ -1,0 +1,55 @@
+{
+  "format": "porter-log/1",
+  "service": 1,
+  "name": "First crossing",
+  "trackLabels": [
+    "A",
+    "B"
+  ],
+  "rungs": [
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "departureArrows": [
+    "→"
+  ],
+  "passengers": [
+    {
+      "name": "Ada",
+      "from": "A",
+      "target": "B",
+      "actual": "B"
+    },
+    {
+      "name": "Kit",
+      "from": "B",
+      "target": "A",
+      "actual": "A"
+    }
+  ],
+  "step": 2,
+  "total": 2,
+  "result": "matched",
+  "events": [
+    {
+      "name": "Ada",
+      "rung": 1,
+      "from": "A",
+      "to": "B",
+      "before": "→",
+      "after": "←",
+      "crossed": true
+    },
+    {
+      "name": "Kit",
+      "rung": 1,
+      "from": "B",
+      "to": "A",
+      "before": "←",
+      "after": "→",
+      "crossed": true
+    }
+  ]
+}

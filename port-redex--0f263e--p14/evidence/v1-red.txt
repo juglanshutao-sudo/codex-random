@@ -1,0 +1,60 @@
+======================================================================
+FAIL: test_bounded_and_boundary_exact (test_port_redex.ReducerTests.test_bounded_and_boundary_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_port_redex.py", line 112, in test_bounded_and_boundary_exact
+    self.assertEqual(self.good(data, "--steps", "0")["status"], "step-limit")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_port_redex.py", line 94, in good
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file 'port_redex.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_invalid_wiring (test_port_redex.ReducerTests.test_invalid_wiring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_port_redex.py", line 140, in test_invalid_wiring
+    self.assertIn("error", failure.stderr)
+AssertionError: 'error' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file 'port_redex.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_open_arithmetic_both_orders_and_trace (test_port_redex.ReducerTests.test_open_arithmetic_both_orders_and_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_port_redex.py", line 101, in test_open_arithmetic_both_orders_and_trace
+    out = self.good(data, "--strategy", strategy)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_port_redex.py", line 94, in good
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file 'port_redex.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_unmatched_pair (test_port_redex.ReducerTests.test_unmatched_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_port_redex.py", line 127, in test_unmatched_pair
+    result = self.good(data)
+             ^^^^^^^^^^^^^^^
+  File "test_port_redex.py", line 94, in good
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file 'port_redex.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_wire_circle (test_port_redex.ReducerTests.test_wire_circle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_port_redex.py", line 121, in test_wire_circle
+    result = self.good(data)
+             ^^^^^^^^^^^^^^^
+  File "test_port_redex.py", line 94, in good
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file 'port_redex.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.087s
+
+FAILED (failures=5)

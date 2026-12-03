@@ -1,0 +1,6 @@
+10 independent head comparisons over nine ground pairs: ["diagonal is strictly more specific than general", "diagonal and left are incomparable", "diagonal and right are incomparable", "diagonal and twin are equivalent up to variable renaming", "left is strictly more specific than general", "right is strictly more specific than general", "twin is strictly more specific than general", "left and right are incomparable", "left and twin are incomparable", "right and twin are incomparable"]
+5 generated commands replayed with a space in the input filename: [('diagonal', 'diagonal(works)'), ('general', 'general'), ('left', 'left'), ('right', 'missing'), ('twin', 'twin')]
+nested finite proof: {'verified': True, 'policy': 'guided', 'goal': 'K(Byte)', 'nodes': 5, 'dictionary': 'wrap(wrap(end,leaf),leaf)'}
+bounded branch: ['--depth', '1'] {'root.0.0': 'depth_limit'}
+bounded branch: ['--nodes', '2'] {'root.0.0': 'node_limit'}
+off-path corruption rejected at root.1 during root.0.0 explanation

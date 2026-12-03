@@ -1,0 +1,7 @@
+{
+  "memory": {"x": 0, "y": 0},
+  "threads": [
+    [["write", "x", 1], ["read", "y", "rax"]],
+    [["write", "y", 1], ["read", "x", "rax"]]
+  ]
+}

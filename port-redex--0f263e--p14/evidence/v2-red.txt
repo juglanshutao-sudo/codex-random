@@ -1,0 +1,65 @@
+test_open_wire_and_circle_edits_replayed_and_tamper_evident (test_replay.ReplayTests.test_open_wire_and_circle_edits_replayed_and_tamper_evident) ... FAIL
+test_self_contained_both_strategies_and_old_traces (test_replay.ReplayTests.test_self_contained_both_strategies_and_old_traces) ... FAIL
+test_stopping_limit_and_invalid_final_claims (test_replay.ReplayTests.test_stopping_limit_and_invalid_final_claims) ... FAIL
+test_utf16_rejected_and_canonical_id (test_replay.ReplayTests.test_utf16_rejected_and_canonical_id) ... FAIL
+
+======================================================================
+FAIL: test_open_wire_and_circle_edits_replayed_and_tamper_evident (test_replay.ReplayTests.test_open_wire_and_circle_edits_replayed_and_tamper_evident)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_replay.py", line 50, in test_open_wire_and_circle_edits_replayed_and_tamper_evident
+    result = self.good(self.check_record(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_replay.py", line 34, in good
+    self.assertEqual(reply.returncode, 0, reply.stderr)
+AssertionError: 2 != 0 : usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]
+                     [--nodes NODES]
+                     input
+port_redex.py: error: unrecognized arguments: /tmp/tmp8mullh31/record.json
+
+
+======================================================================
+FAIL: test_self_contained_both_strategies_and_old_traces (test_replay.ReplayTests.test_self_contained_both_strategies_and_old_traces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_replay.py", line 40, in test_self_contained_both_strategies_and_old_traces
+    replay = self.good(self.check_record(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_replay.py", line 34, in good
+    self.assertEqual(reply.returncode, 0, reply.stderr)
+AssertionError: 2 != 0 : usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]
+                     [--nodes NODES]
+                     input
+port_redex.py: error: unrecognized arguments: /tmp/tmp2bw_a_td/record.json
+
+
+======================================================================
+FAIL: test_stopping_limit_and_invalid_final_claims (test_replay.ReplayTests.test_stopping_limit_and_invalid_final_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_replay.py", line 64, in test_stopping_limit_and_invalid_final_claims
+    self.assertEqual(self.good(self.check_record(record))["status"],record["status"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_replay.py", line 34, in good
+    self.assertEqual(reply.returncode, 0, reply.stderr)
+AssertionError: 2 != 0 : usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]
+                     [--nodes NODES]
+                     input
+port_redex.py: error: unrecognized arguments: /tmp/tmpeq0qfciw/record.json
+
+
+======================================================================
+FAIL: test_utf16_rejected_and_canonical_id (test_replay.ReplayTests.test_utf16_rejected_and_canonical_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_replay.py", line 73, in test_utf16_rejected_and_canonical_id
+    self.assertEqual(json.loads((HERE/"project.json").read_text())["project_id"],
+AssertionError: 'port-redex--0f263e--p14' != '20261202-0f263ef70aef-P14'
+- port-redex--0f263e--p14
++ 20261202-0f263ef70aef-P14
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.318s
+
+FAILED (failures=4)

@@ -1,0 +1,13 @@
+frame 0/1 | running | 2 nodes | 3 wire circles
+  @u: 0 S, pending at one:2
+  @v: 0 S, pending at two:1
+  @keep: 0 S, interface at @still
+  @still: 0 S, interface at @keep
+  probe @u <-> one:2
+    port 0 <-> two:0
+    port 1 <-> two:2
+    port 2 <-> @u
+next: two >< one by B/A
+  bindings: L=two, R=one
+  wire: @u --context--> one:2 --rule--> two:1 --context--> @v
+  circle: one:1 --context--> two:2 --rule--> one:1

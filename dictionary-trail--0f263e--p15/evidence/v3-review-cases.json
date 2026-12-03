@@ -1,0 +1,111 @@
+[
+  {
+    "case": "Rel(A,A)",
+    "observed": [
+      1,
+      "unsatisfied"
+    ]
+  },
+  {
+    "case": "Rel(B,B)",
+    "observed": [
+      1,
+      "ambiguous"
+    ]
+  },
+  {
+    "case": "Rel(B,A)",
+    "observed": [
+      1,
+      "missing"
+    ]
+  },
+  {
+    "case": "Rel(A,B)",
+    "observed": [
+      1,
+      "unsatisfied"
+    ]
+  },
+  {
+    "case": "overlap with proved prerequisite",
+    "observed": [
+      0,
+      "common(pB)"
+    ]
+  },
+  {
+    "case": "matching but failing prerequisite",
+    "observed": [
+      1,
+      "Paint(B)",
+      "missing"
+    ]
+  },
+  {
+    "case": "non-ground input",
+    "observed": 2
+  },
+  {
+    "case": "unbound prerequisite",
+    "observed": 2
+  },
+  {
+    "case": "substitution flips arguments; repeated sibling",
+    "observed": [
+      0,
+      "cook(b,a,b)"
+    ]
+  },
+  {
+    "case": "reorder prerequisite children",
+    "observed": 2
+  },
+  {
+    "case": "omit prerequisite",
+    "observed": 2
+  },
+  {
+    "case": "silently change substitutions",
+    "observed": 2
+  },
+  {
+    "case": "fabricate head candidates",
+    "observed": 2
+  },
+  {
+    "case": "graft sibling goal",
+    "observed": 2
+  },
+  {
+    "case": "insufficient global node budget",
+    "observed": [
+      1,
+      "node_limit",
+      2
+    ]
+  },
+  {
+    "case": "recursive overlap with no child choice",
+    "exit": 1,
+    "observed": [
+      {
+        "path": "root.0",
+        "goal": "Keep(Int)",
+        "status": "cycle",
+        "ancestor": "root"
+      }
+    ]
+  },
+  {
+    "case": "finite path-specific proof wrap(end)",
+    "exit": 0,
+    "observed": {
+      "verified": true,
+      "policy": "guided",
+      "goal": "Keep(Int)",
+      "nodes": 2,
+      "dictionary": "wrap(end)"
+    }
+  }
+]

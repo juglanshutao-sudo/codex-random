@@ -1,0 +1,226 @@
+{
+  "configuration": {
+    "sample": "NIST SRM 640f, scan 20180612_073551",
+    "geometry": "flat-plate-bragg-brentano",
+    "spectrum": "single-line",
+    "line": "Cu Kα1 / Ge 111 incident monochromator",
+    "wavelength_nm": 0.15405929,
+    "lattice_nm": 0.5431144,
+    "reference_temperature_c": 22.5,
+    "specimen_temperature_c": 20.455,
+    "alpha_per_c": 2.6e-06,
+    "radius_mm": 217.5,
+    "positive_height": "below-axis",
+    "lattice_at_specimen_nm": 0.5431115122607352
+  },
+  "n_peaks": 3,
+  "angle_range_deg": [
+    28.441352227167744,
+    56.12023613049792
+  ],
+  "zero_only": {
+    "zero_deg": -0.01897189967125949,
+    "chi2": 0.2093487534308192
+  },
+  "status": "weak-separation",
+  "joint": {
+    "zero_deg": 0.014465414521252402,
+    "height_mm": 0.06878936610606157,
+    "zero_se_deg": 0.07448598855880857,
+    "height_se_mm": 0.15312218133209748,
+    "correlation_zero_height": 0.9992487183943937,
+    "normalized_condition": 51.58602155795559,
+    "dof": 1,
+    "chi2": 0.007527731794473462,
+    "reduced_chi2": 0.007527731794473462
+  },
+  "suspect_ids": [],
+  "loo_coverage": {
+    "tested": 3,
+    "total": 3,
+    "untested": []
+  },
+  "prospective_scan": [
+    {
+      "id": "repeat-111",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "bragg_2theta_deg": 28.441352227167744,
+      "proposed_sigma_deg": 0.005,
+      "zero_se_deg": 0.06315186808163868,
+      "height_se_mm": 0.12819424479263633,
+      "condition": 50.50169314900557,
+      "untestable_after": []
+    },
+    {
+      "id": "add-400",
+      "hkl": [
+        4,
+        0,
+        0
+      ],
+      "bragg_2theta_deg": 69.12724637058174,
+      "proposed_sigma_deg": 0.005,
+      "zero_se_deg": 0.04247616056901121,
+      "height_se_mm": 0.08964055800648198,
+      "condition": 33.95147465356401,
+      "untestable_after": []
+    },
+    {
+      "id": "add-533",
+      "hkl": [
+        5,
+        3,
+        3
+      ],
+      "bragg_2theta_deg": 136.88309602137085,
+      "proposed_sigma_deg": 0.005,
+      "zero_se_deg": 0.008462338847388146,
+      "height_se_mm": 0.019577240453855057,
+      "condition": 6.618785968842566,
+      "untestable_after": []
+    },
+    {
+      "id": "noisy-533",
+      "hkl": [
+        5,
+        3,
+        3
+      ],
+      "bragg_2theta_deg": 136.88309602137085,
+      "proposed_sigma_deg": 0.035,
+      "zero_se_deg": 0.045831075099217855,
+      "height_se_mm": 0.09448479371867625,
+      "condition": 31.82910179248046,
+      "untestable_after": []
+    }
+  ],
+  "held_out": {
+    "status": "checked",
+    "peaks": [
+      {
+        "id": "400",
+        "hkl": [
+          4,
+          0,
+          0
+        ],
+        "reference_deg": 69.12724637058174,
+        "observed_deg": 69.11072953,
+        "sigma_deg": 0.005,
+        "predicted_deg": 69.1118664437828,
+        "prediction_se_deg": 0.00986218008645111,
+        "discrepancy_deg": -0.001136913782802472,
+        "standardized_discrepancy": -0.11528016856682533
+      },
+      {
+        "id": "331",
+        "hkl": [
+          3,
+          3,
+          1
+        ],
+        "reference_deg": 76.37307864749098,
+        "observed_deg": 76.3547831,
+        "sigma_deg": 0.005,
+        "predicted_deg": 76.3590576066965,
+        "prediction_se_deg": 0.012441163258587165,
+        "discrepancy_deg": -0.004274506696483198,
+        "standardized_discrepancy": -0.3435777352678689
+      },
+      {
+        "id": "422",
+        "hkl": [
+          4,
+          2,
+          2
+        ],
+        "reference_deg": 88.02631080034723,
+        "observed_deg": 88.00717784,
+        "sigma_deg": 0.005,
+        "predicted_deg": 88.01471153187244,
+        "prediction_se_deg": 0.017397113060916014,
+        "discrepancy_deg": -0.007533691872432538,
+        "standardized_discrepancy": -0.4330426459869121
+      },
+      {
+        "id": "511",
+        "hkl": [
+          5,
+          1,
+          1
+        ],
+        "reference_deg": 94.94815974199415,
+        "observed_deg": 94.92994946,
+        "sigma_deg": 0.005,
+        "predicted_deg": 94.93812818858828,
+        "prediction_se_deg": 0.020721396579857485,
+        "discrepancy_deg": -0.008178728588280903,
+        "standardized_discrepancy": -0.39469967947194967
+      },
+      {
+        "id": "440",
+        "hkl": [
+          4,
+          4,
+          0
+        ],
+        "reference_deg": 106.7031143852675,
+        "observed_deg": 106.68498761,
+        "sigma_deg": 0.005,
+        "predicted_deg": 106.69594670012988,
+        "prediction_se_deg": 0.026902499308307508,
+        "discrepancy_deg": -0.010959090129881041,
+        "standardized_discrepancy": -0.40736327150455004
+      },
+      {
+        "id": "531",
+        "hkl": [
+          5,
+          3,
+          1
+        ],
+        "reference_deg": 114.08600703086616,
+        "observed_deg": 114.06910627,
+        "sigma_deg": 0.005,
+        "predicted_deg": 114.08075634184772,
+        "prediction_se_deg": 0.031083719405039817,
+        "discrepancy_deg": -0.011650071847704956,
+        "standardized_discrepancy": -0.3747965838932406
+      },
+      {
+        "id": "620",
+        "hkl": [
+          6,
+          2,
+          0
+        ],
+        "reference_deg": 127.5364292980577,
+        "observed_deg": 127.52256884,
+        "sigma_deg": 0.005,
+        "predicted_deg": 127.53487552714346,
+        "prediction_se_deg": 0.03919951475298772,
+        "discrepancy_deg": -0.012306687143448517,
+        "standardized_discrepancy": -0.31394998690667525
+      },
+      {
+        "id": "533",
+        "hkl": [
+          5,
+          3,
+          3
+        ],
+        "reference_deg": 136.88309602137085,
+        "observed_deg": 136.87367919,
+        "sigma_deg": 0.005,
+        "predicted_deg": 136.88424422747764,
+        "prediction_se_deg": 0.045157095975485576,
+        "discrepancy_deg": -0.01056503747765277,
+        "standardized_discrepancy": -0.23396184474281098
+      }
+    ]
+  }
+}

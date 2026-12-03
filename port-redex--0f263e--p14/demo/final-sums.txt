@@ -1,0 +1,6 @@
+frame 5/5 | normal | 9 nodes | 0 wire circles
+  @a: 5 S, number at ayz:0
+  @b: 2 S, number at byz:0
+  probe @a <-> g1_0:0
+    port 0 <-> @a
+    port 1 <-> g2_0:0

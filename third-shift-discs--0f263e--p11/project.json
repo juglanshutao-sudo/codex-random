@@ -1,0 +1,46 @@
+{
+  "project_id": "20261202-0f263ef70aef-P11",
+  "batch_id": "20261202-0f263ef70aef",
+  "directory": "third-shift-discs--0f263e--p11",
+  "title": "夜班第三圈 · The Third Shift",
+  "category": "A",
+  "status": "独立终验通过",
+  "version": "V3",
+  "author": "/root/p11",
+  "summary": "三张十二相原创费纳奇镜同时展示印面、镜窗与蜡印轨迹，可按动作或盘面扇区逐格定位，并打印带情节索引的实尺寸圆盘。",
+  "core_mechanism": "用单独修形的 36 个姿势组成三张预镜像十二相盘，固定镜窗在切缝过顶时采样整盘，恢复正向动作。",
+  "keywords": [
+    "原创短动画",
+    "费纳奇镜",
+    "纸上动画",
+    "逐格采样",
+    "镜窗"
+  ],
+  "run": "python -m http.server 8111 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/accepted.md",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/design.md",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "editions/contact.svg",
+    "editions/plate-1.svg",
+    "editions/plate-2.svg",
+    "editions/plate-3.svg",
+    "tests/verify.py",
+    "evidence/stages.md",
+    "evidence/v2.txt",
+    "evidence/v2-mobile.png",
+    "evidence/v3.txt",
+    "evidence/v3/desktop.png",
+    "evidence/v3/mobile.png",
+    "evidence/v3/print-proof.png",
+    "evidence/v3-source.sha256"
+  ],
+  "independent_reviewers": [
+    "/root/p12"
+  ],
+  "reviewed_source": "3008988502fffeba899c44cf111c74ed6ea019d3"
+}

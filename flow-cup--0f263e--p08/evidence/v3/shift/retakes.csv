@@ -1,0 +1,5 @@
+sample,test,issue,measurement_lines,context_lines,tins,evidence,action
+CUT-5,LL,EXTRAPOLATION,7 8 9,,C11 | C12 | C13,C11 / 26 击；C12 / 30 击；C13 / 35 击,调整含水量，补测 25 击另一侧的不同击数。
+CUT-5,LL,COUNT_RANGE,7 8 9,,C11 | C12 | C13,C11 / 26 击；C12 / 30 击；C13 / 35 击,用 15–35 击的独立测次覆盖至少 10 击的跨度。
+CUT-5,LL,COUNT_BANDS,7 8 9,,C11 | C12 | C13,C11 / 26 击；C12 / 30 击；C13 / 35 击,分别核对 15–25、20–30、25–35 三个区间的独立测次。
+CUT-5,PL,PL_SPREAD,10 11,,C14 | C15,C14=20.000%，C15=24.000%，极差 4.000 pp，门槛 2 pp,核对极端测值的罐号，再以独立试份复测塑限。

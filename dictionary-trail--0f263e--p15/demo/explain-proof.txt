@@ -1,0 +1,14 @@
+root.0  Keep(Int)  [proved]
+Policy: guided. Argument positions and premise paths start at 0.
+Verified complete dictionary: wrap(end)
+Selected instance: end
+Heads for class Keep:
+  end: Keep(Int)  matches; no variables
+    dictionary leaf
+  wrap: Keep(?t)  matches; ?t = Int
+    root.0.0: Keep(?t) => Keep(Int)
+Head generality (strict resolution still reports overlap):
+  end is strictly more specific than wrap
+Reproduce a branch:
+  python3 trail.py solve examples/recursive.json --depth 24 --nodes 512 --select root=wrap --select root.0=end
+  python3 trail.py solve examples/recursive.json --depth 24 --nodes 512 --select root=wrap --select root.0=wrap

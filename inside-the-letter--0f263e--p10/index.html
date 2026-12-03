@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>字中的器物 · Inside the Letter</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 7h26v26H7z M13 13h14v14H13z M7 20h6m14 0h6M20 7v6m0 14v6"/></svg><div><h1>字中的器物</h1><span>INSIDE THE LETTER</span></div></div>
+<nav aria-label="工程"><button id="undo" title="撤销上次修改">↶ 撤销</button><button id="redo" title="重做修改">↷ 重做</button><button id="files" class="file-btn">工程文件</button></nav></header>
+<main><section class="studio" aria-label="器形校样">
+<div class="canvas-heading"><div><span class="kicker">COMPOSITION</span><h2>器形校样</h2></div><div class="toggle" aria-label="查看模式"><button id="proof" aria-pressed="true">看样</button><button id="reading" aria-pressed="false">校读</button><button id="shape" aria-pressed="false">编辑轮廓</button></div></div>
+<div class="desk"><svg id="paper" viewBox="0 0 600 530" role="img" aria-label="作品实时校样"></svg></div>
+<div class="statusline"><span id="fit-indicator"></span><span id="counts"></span></div>
+<section id="proof-reader" hidden aria-label="逐段校读"><div class="reader-head"><h3>逐段校读</h3><span id="segment-label"></span></div>
+<p id="segment-text"></p><p id="segment-next"></p><label for="segment">选择已排片段</label><input id="segment" type="range" min="1" value="1"><div class="toolrow"><button id="previous">上一段</button><button id="next">下一段</button><button id="to-source">在原稿中选中</button></div></section>
+<button id="jump-back" hidden>返回编辑位置 ↓</button><section id="geometry" hidden><div class="toolrow"><button id="outline">重画外缘</button><button id="hole">绘制孔洞</button><button id="finish">完成绘制</button><button id="cancel">退出绘制</button></div>
+<p id="draw-guide"></p><div id="coords" class="node-controls" hidden><label>X <input id="cx" type="number" min="0" max="480" value="180"></label><label>Y <input id="cy" type="number" min="0" max="360" value="160"></label><button id="add-coordinate">按坐标加点</button></div><div class="node-controls"><label>顶点 <select id="node"></select></label><button id="add-node">插入中点</button><button id="del-node">删除此点</button><button id="del-hole">删除此孔</button></div><div class="nudge" aria-label="微移选中顶点"><button data-x="-2" data-y="0" aria-label="左移顶点">←</button><button data-x="2" data-y="0" aria-label="右移顶点">→</button><button data-x="0" data-y="-2" aria-label="上移顶点">↑</button><button data-x="0" data-y="2" aria-label="下移顶点">↓</button></div></section>
+</section>
+<aside><div class="aside-heading"><span class="kicker">MANUSCRIPT</span><h2>排字手记</h2></div>
+<label for="preset">载入器物诗</label><select id="preset"><option value="-1" disabled>自订器物诗</option><option value="0">提梁壶 · 隔夜的茶</option><option value="1">玻璃瓶 · 瓶中的潮汐</option><option value="2">阅读灯 · 灯，等一扇窗</option></select>
+<div class="field"><label for="title">作品题名</label><input id="title" maxlength="40"></div>
+<div class="field"><details class="subtitle-edit"><summary>编辑器形副题</summary><label for="subtitle">纸样上方的短标题</label><input id="subtitle" maxlength="80"></details><label for="poem">诗文 <small id="length"></small></label><textarea id="poem" maxlength="16000" spellcheck="false"></textarea></div>
+<div class="setting-head"><h3>字行设置</h3><button id="fit">适配字号</button></div>
+<div class="range"><label for="size">字号 <output id="sizeval"></output></label><input type="range" min="6" max="26" id="size"></div>
+<div class="range"><label for="leading">行间距 <output id="leadval"></output></label><input type="range" min="0" max="14" id="leading"></div>
+<label for="order">同一行遇孔后</label><select id="order"><option value="left">从左段读到右段</option><option value="right">从右段读到左段</option></select>
+<details id="overflow-details"><summary id="overflow-label">待排尾稿</summary><pre id="tail"></pre></details>
+<small id="export-note" role="status"></small><button id="export" class="primary">导出印刷 SVG <span>↗</span></button>
+</aside></main>
+<button id="jump-paper" hidden><span id="jump-text"></span></button><dialog id="file-dialog"><form method="dialog"><div class="modal-head"><h2>工程文件</h2><button aria-label="关闭">×</button></div></form><p>工程与新版印刷 SVG 均保存原文、轮廓和排字设置，可重新打开编辑。</p><div class="actions"><button id="save">保存工程 JSON</button><button id="open">打开 JSON 或 SVG</button><button id="read">导出顺读 TXT</button></div><input id="file-input" type="file" accept=".json,.svg,application/json,image/svg+xml" hidden></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script src="assets/font.js"></script><script src="core.js"></script><script src="works.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182d25"><title>底片翻身 · Understory Columns</title><link rel="stylesheet" href="style.css">
+<header><div class="top wrap"><a class="brand" href="#board-title"><span class="tree" aria-hidden="true">▲</span>林间棋社</a><nav aria-label="游戏导航"><button id="studies">残局手册</button><button id="matches">自由对弈</button><button id="records">棋谱</button></nav></div></header>
+<main class="wrap"><section class="hero"><div><div class="kicker">底片翻身 <span> / </span> 双人叠柱棋</div><h1>Understory<br><em>Columns</em></h1></div></section>
+<div class="game"><section class="play"><div class="sectionhead"><h2 id="board-title">棋盘</h2><span id="turn" role="status"></span></div>
+<div class="frame"><div class="ranks" aria-hidden="true"> <span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="board" aria-label="棋盘，方向键查看，回车选择"></div><div class="files" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></div>
+<div class="outcome"><div id="guide" role="status"></div><button id="board-review" hidden>逐跳回放</button></div><div id="playback" class="actions" hidden></div><div class="legend"><span><i class="mark F"></i>冷杉</span><span><i class="mark A"></i>琥珀</span><span><i class="landing"></i>落点</span></div><div id="mobile-capture"></div></section>
+<aside><div class="brief"><div class="eyeline"><small id="chapter"></small><span id="progress"></span></div><h2 id="name"></h2><div class="eng" id="en"></div><p id="tip"></p><div id="objective"></div><div id="actions" class="actions"></div></div>
+<div id="desktop-capture"><section id="capture" class="capture" hidden></section></div><section class="inspect"><div class="sectionhead"><h3>柱层剖面</h3><span id="site"></span></div><div id="layers"></div></section>
+<div class="tools"><button id="undo">撤回一手</button><button id="restart">重开</button><button id="rules">棋规 ↗</button></div></aside></div>
+</main><dialog id="dialog"><div class="dhead"><h2 id="dialog-title"></h2><button aria-label="关闭" id="close">×</button></div><div id="content"></div></dialog>
+<script src="engine.js"></script><script src="studies.js"></script><script src="record.js"></script><script src="sample.js"></script><script src="app.js"></script>
+</html>
