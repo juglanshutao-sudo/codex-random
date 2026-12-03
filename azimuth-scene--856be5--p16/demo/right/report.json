@@ -1,0 +1,52 @@
+{
+  "rate_hz": 22050,
+  "source_frames": 132300,
+  "tail_frames": 47,
+  "output_frames": 132347,
+  "peak_before_pcm_lr": [
+    0.22312659844756128,
+    0.4451423043012619
+  ],
+  "clipped_channel_samples": 0,
+  "active_output_frames_by_degree": {
+    "0.0": 0,
+    "45.0": 0,
+    "90.0": 132347,
+    "135.0": 0,
+    "180.0": 0,
+    "225.0": 0,
+    "270.0": 0,
+    "315.0": 0
+  },
+  "provenance": "synthetic",
+  "credit": "Azimuth Scene · original analytic demonstration, MIT",
+  "block": 1024,
+  "scene": {
+    "title": "Porcelain rain / right",
+    "source": "dry.wav",
+    "bank": "bank.json",
+    "keyframes": [
+      {
+        "time": 0,
+        "deg": 90,
+        "gain": 0.88
+      }
+    ]
+  },
+  "input_sha256": {
+    "right.json": "8e5137bee1ec9b4375b3455f310a97d5e001bc09208a1667e99f70992479c60a",
+    "dry.wav": "e31c38b47c69e72219e4bcaac50d37e2cb1ac1ab32ca7baa6977953b4bce1acd",
+    "bank.json": "122d7e60afa307099c0d69d69c1896218a4d7096710fa7714c3898f430e6c599",
+    "ir/000.wav": "d4d98e1eae24fe45e359ee6d7ce088ecd9322d69cfcd98ae60d7114bfa0eb3e4",
+    "ir/045.wav": "f6aba95cd085791456a78072dcd14c95afcaec8af285773ddaee0dffac393aff",
+    "ir/090-L.wav": "e44210c077ce08c0c7c21cf62ac57c7224093da23e1608afe201aa073288efa8",
+    "ir/090-R.wav": "f3ab883b27b4dc82cfeaaaf44f4f78d65673999e911b05e4f4bd848d4a8c23d3",
+    "ir/135.wav": "2349a15c80423a4f66f180bc70cb3af17293acda4985ca4ea830013a4a775fb3",
+    "ir/180.wav": "95f150209fd22e07018bc5c47db1611ce99effb0478d0103d53e6f35f0d1f9e1",
+    "ir/225.wav": "3ac1fef365c66b545d7c04e2810282e359a79650957225391ce59d306938ff47",
+    "ir/270-L.wav": "f3ab883b27b4dc82cfeaaaf44f4f78d65673999e911b05e4f4bd848d4a8c23d3",
+    "ir/270-R.wav": "e44210c077ce08c0c7c21cf62ac57c7224093da23e1608afe201aa073288efa8",
+    "ir/315.wav": "c127217ca89af234317f2539f4365863e93fc91d7e9fae781d189d17fbb1838a"
+  },
+  "stereo_sha256": "c1ad7723a4c1e6398ed0766ac5bfccaa756b4b5d2c914db9553797e4d9f520b9"
+}

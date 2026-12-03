@@ -1,0 +1,60 @@
+{
+  "slug": "ground-cut",
+  "mechanism": "接受有限红蓝边、指定地面。每步只能剪自己的颜色，删除所有失去地面路径的边。记忆化枚举所得有限博弈 DAG，逐局面从最优左右选项的开区间取最简单二进有理数，给出数值、边的消失链与局值界。",
+  "action": "调换同一枝上红蓝两段的顺序，或给悬枝加一条地面支撑；剪边后看掉落结果，并检验为何红蓝边数相同仍能相差整整一步。",
+  "io": "有固定边 ID 的小型着色无向图、地面节点和指定剪法 → 有理数局值、双方合法着与掉落集合、最优左右选项界、先后手输赢以及可重演局面证书。",
+  "difference": "pinbreak--d389ba24--p09 和 kayles-stage--423832--p10 在双方共享着法的列上做 Grundy 异或；faultline-duel--8fd9--p10 受限拆堆。此处双方剪不同色边，支撑是否还有通路决定掉落，输出有符号分数并以异色倒置检验互为相反数。",
+  "risks": "误删有第二支撑路径的边，或将整数之间的最简单数误写作中点。保留环、平行边、单色和空局面例子，明确未接地的初始边如何处理；状态上限内精确计算。",
+  "unknown": "几条边的局面已经足以驳倒“红蓝计数决定输赢”和“剪断端点上方总会掉落”？枚举短树和带环图找到极小反例，展示边数上限与实际访问状态数。",
+  "verify": "自底向上 BR=1/2、RB=-1/2、BRR=1/4，交换颜色为负；两个互不接触的接地分量之和等于分量数值和；制造备用接地路径后的掉落集合必须变化。独立先后手 minimax 验证数值符号，短单茎用二进编码做第二套精确值对照。",
+  "value": "以数看游戏的数学教学，而非对任意大型图的快速通用求解。IIT Bombay 课程列出枝、叉、回路的不同局值；此题将每条边如何影响最优选项区间与结论连接起来。",
+  "refs": [
+    {
+      "name": "Hackenbush 教学讲义，University of Alberta 镜像",
+      "url": "https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/hackenbush.pdf",
+      "observation": "例局示范剪支撑边使三角和回路同时掉落，后续用 {0|1}=1/2、{0|1/2}=1/4 推导短茎。"
+    },
+    {
+      "name": "IIT Bombay IE619 组合博弈讲义",
+      "url": "https://www.ieor.iitb.ac.in/sites/default/files/LectureNotesCombGameIE619_Spring2025_OrganizedSections5April_0.pdf",
+      "observation": "第19页图4给六种手算局值，含单枝 1/2、分叉 -1/4 以及有环 -1/2，可做外部金标准。"
+    },
+    {
+      "name": "E. R. Berlekamp，The Hackenbush Number System",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1972/ERL-m-360.pdf",
+      "observation": "技术报告把整数部分的一进制与分数部分的二进制合成表示；短单茎可用独立编码对照递归答案。"
+    }
+  ],
+  "terms": [
+    "Hackenbush",
+    "red blue grounded graph",
+    "partizan game",
+    "dyadic rationals",
+    "Conway simplicity rule",
+    "disjunctive sum",
+    "grounded edge cutting",
+    "Kayles",
+    "Grundy"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P16",
+  "slot": "P16",
+  "name": "ground-cut",
+  "title": "一剪值半步 · 红蓝 Hackenbush 的接地局值",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261203-28a1b902efaa/P16/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1799,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "以数看游戏的数学教学，而非对任意大型图的快速通用求解。IIT Bombay 课程列出枝、叉、回路的不同局值；此题将每条边如何影响最优选项区间与结论连接起来。",
+  "main_user_action": "调换同一枝上红蓝两段的顺序，或给悬枝加一条地面支撑；剪边后看掉落结果，并检验为何红蓝边数相同仍能相差整整一步。",
+  "core_mechanism": "接受有限红蓝边、指定地面。每步只能剪自己的颜色，删除所有失去地面路径的边。记忆化枚举所得有限博弈 DAG，逐局面从最优左右选项的开区间取最简单二进有理数，给出数值、边的消失链与局值界。",
+  "inputs_outputs": "有固定边 ID 的小型着色无向图、地面节点和指定剪法 → 有理数局值、双方合法着与掉落集合、最优左右选项界、先后手输赢以及可重演局面证书。",
+  "distinct_from_related_projects": "pinbreak--d389ba24--p09 和 kayles-stage--423832--p10 在双方共享着法的列上做 Grundy 异或；faultline-duel--8fd9--p10 受限拆堆。此处双方剪不同色边，支撑是否还有通路决定掉落，输出有符号分数并以异色倒置检验互为相反数。",
+  "project_path": "ground-cut--28a1--p16",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

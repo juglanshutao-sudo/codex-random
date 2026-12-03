@@ -1,0 +1,5 @@
+Python 3.12.14 seed 713, three runs per profile, seconds
+{"n": 64, "result": "stable", "rotations": 5, "deleted_edges": 1984, "seconds": [0.003452, 0.002679, 0.002666], "median": 0.002679}
+{"n": 128, "result": "impossible", "rotations": 12, "deleted_edges": 8063, "seconds": [0.011377, 0.011746, 0.011004], "median": 0.011377}
+{"n": 256, "result": "stable", "rotations": 24, "deleted_edges": 32512, "seconds": [0.070101, 0.091572, 0.069878], "median": 0.070101}
+{"n": 512, "result": "impossible", "rotations": 41, "deleted_edges": 130577, "seconds": [0.444369, 0.458842, 0.441674], "median": 0.444369}

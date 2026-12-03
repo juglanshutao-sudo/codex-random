@@ -1,0 +1,24 @@
+Bounded reconstruction   |n| <= 7,  1 <= d <= 11
+
+Image   congruence         gcd   gain   canonical residue / effective modulus
+    1   11 mod 16           1     16   11 / 16
+    2   19 mod 24           8      3   43 / 48
+    3   3 mod 8             8     1*   43 / 48
+    4   13 mod 25           1     25   763 / 1200
+gain = multiplier in the effective modulus; 1* = redundant consistent observation
+
+Strict uniqueness threshold   M > 154
+Euclidean divisions          [quotient, remainder, residue coefficient]
+                             [1, 437, -1]
+                             [1, 326, 2]
+                             [1, 111, -3]
+                             [2, 104, 8]
+                             [1, 7, -11]
+Stopped at                   -7/11
+gcd(n,d), gcd(d,M)           1, 1
+Holdouts checked             2 of 2
+  mod 13: observed 10, predicted 10, gcd(d,m)=1 [match]
+  mod 19: observed 8, predicted 8, gcd(d,m)=1 [match]
+
+CERTIFIED   unique_in_bounds
+Recovered fraction: -7/11

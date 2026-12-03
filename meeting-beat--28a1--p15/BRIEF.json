@@ -1,0 +1,61 @@
+{
+  "slug": "meeting-beat",
+  "mechanism": "每声部按有理数秒/拍积分分段速度表，将同主题指定拍点必须相遇写成入场时差方程。在声部约束图上解各自起点并用有向和非零的闭环解释矛盾；可行谱生成音符表、会聚前后的回声时差和实际音轨。",
+  "action": "在有三个可辨声部的原创小品中，把三人碰面的位置从主题中段挪到句尾，再加一个不可能的汇合；分别听速度交错的变化、检查哪几个约束不可能同时成立。",
+  "io": "原创动机、每声部速度段、拍号位置的会合指令（明确使用主题起拍或释放点）→ 各声部入场时刻、带主题索引及采样位置的事件谱、立体声 WAV 和标尺图；无解返回可加总的时差圈。统一平移把最早入场设为 0；脱离约束的群分别标明自由度。",
+  "difference": "retrograde-room--423832--p14 是先指定逆行、增值与延迟再导出 MIDI；sundial-choir--c792--p10 用质数周期控制钟音。此题的入场时差是由多条独立会合要求逆求出来的，错误结论能以非零时差之和推翻。原创主题不取自参照作品。",
+  "risks": "同一瞬间出现不同主题拍号的巧合不等于会聚；音长叠响可能掩盖会合；浮点逐拍累加导致长谱偏移。将主题拍号/精确时间/各声部采样起点同时公开，每个事件只量化一次。",
+  "unknown": "如何用音区、重音和配器让听者在前后错位的背景里听见真正重合？比较原配器/分轨和轻微移时版，附可供盲听的条件与样段，不预报受众识别率。",
+  "verify": "秒/拍 1、3/4、1/2 三声部在主题第 4 拍相会应得入场 0、1、2 秒；再规定它们同时在第 8 拍相会在匀速版必矛盾。增加速度互换样例让第二次相会可解。独立用事件表代回等式，并从 WAV 各隔离声部对齐起音，允许一采样取整；移时一个声部后的证书必须失效。",
+  "value": "速度卡农的会合有明确的作曲与分析依据。现有分析区分同一材料位置的会合、时间上的偶然重合以及速度交换；本项把这些关系写成可听、可反驳的原创谱面实验。",
+  "refs": [
+    {
+      "name": "Julie Nemire，Convergence Points in Conlon Nancarrow’s Tempo Canons",
+      "url": "https://mtosmt.org/issues/mto.14.20.1/mto.14.20.1.nemire.html",
+      "observation": "文章按发生部位和可感知程度分析会聚，区分进入间隔、时值比与速度比，并举第19号说明声部不必从会聚周期起点进入。"
+    },
+    {
+      "name": "IRCAM，Conlon Nancarrow 作品论",
+      "url": "https://brahms.ircam.fr/en/composer/conlon-nancarrow/workcourse",
+      "observation": "定义不同速度声部到达同一旋律材料的会聚点及交换速度的转换点，分析会聚前后回声距离的收缩与扩张。"
+    },
+    {
+      "name": "Paul Sacher Stiftung，Conlon Nancarrow: Towards a Critical Edition",
+      "url": "https://www.paul-sacher-stiftung.ch/en/research/1-2-Conlon-Nancarrow-Edition-project.html",
+      "observation": "校勘项目将手稿、打孔卷、手制速度模板及录音并用，为谱面时间与机械演奏时间的交叉验证提供实物参照。"
+    }
+  ],
+  "terms": [
+    "tempo canon",
+    "convergence point",
+    "proportional canon",
+    "mensuration canon",
+    "polytempo",
+    "player piano",
+    "tempo switch",
+    "augmentation canon",
+    "retrograde room",
+    "sundial choir"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P15",
+  "slot": "P15",
+  "name": "meeting-beat",
+  "title": "三线相会 · 给速度卡农指定碰面的那一拍",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261203-28a1b902efaa/P15/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1798,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "速度卡农的会合有明确的作曲与分析依据。现有分析区分同一材料位置的会合、时间上的偶然重合以及速度交换；本项把这些关系写成可听、可反驳的原创谱面实验。",
+  "main_user_action": "在有三个可辨声部的原创小品中，把三人碰面的位置从主题中段挪到句尾，再加一个不可能的汇合；分别听速度交错的变化、检查哪几个约束不可能同时成立。",
+  "core_mechanism": "每声部按有理数秒/拍积分分段速度表，将同主题指定拍点必须相遇写成入场时差方程。在声部约束图上解各自起点并用有向和非零的闭环解释矛盾；可行谱生成音符表、会聚前后的回声时差和实际音轨。",
+  "inputs_outputs": "原创动机、每声部速度段、拍号位置的会合指令（明确使用主题起拍或释放点）→ 各声部入场时刻、带主题索引及采样位置的事件谱、立体声 WAV 和标尺图；无解返回可加总的时差圈。统一平移把最早入场设为 0；脱离约束的群分别标明自由度。",
+  "distinct_from_related_projects": "retrograde-room--423832--p14 是先指定逆行、增值与延迟再导出 MIDI；sundial-choir--c792--p10 用质数周期控制钟音。此题的入场时差是由多条独立会合要求逆求出来的，错误结论能以非零时差之和推翻。原创主题不取自参照作品。",
+  "project_path": "meeting-beat--28a1--p15",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

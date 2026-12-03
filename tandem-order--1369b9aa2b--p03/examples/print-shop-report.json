@@ -1,0 +1,334 @@
+{
+  "scale": 1,
+  "budget": 24,
+  "move_seed": 47,
+  "exact": {
+    "makespan": 44,
+    "witness": [
+      "柚皮-110",
+      "柚皮-075",
+      "海盐-180",
+      "海盐-060",
+      "岩茶-050",
+      "岩茶-120"
+    ],
+    "ties": 2,
+    "calls": 720
+  },
+  "runs": {
+    "johnson": {
+      "start": [
+        "岩茶-050",
+        "海盐-180",
+        "柚皮-110",
+        "岩茶-120",
+        "柚皮-075",
+        "海盐-060"
+      ],
+      "start_makespan": 52,
+      "end": [
+        "柚皮-110",
+        "岩茶-120",
+        "岩茶-050",
+        "柚皮-075",
+        "海盐-180",
+        "海盐-060"
+      ],
+      "end_makespan": 47,
+      "calls": 24,
+      "accepted_moves": [
+        {
+          "call": 5,
+          "from": 1,
+          "to": 4,
+          "makespan": 51
+        },
+        {
+          "call": 10,
+          "from": 0,
+          "to": 2,
+          "makespan": 47
+        }
+      ],
+      "schedule": {
+        "makespan": 47,
+        "operations": [
+          {
+            "job": "柚皮-110",
+            "family": "橙",
+            "m1": {
+              "setup_start": 0,
+              "start": 0,
+              "end": 4,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 4,
+              "start": 4,
+              "end": 12,
+              "setup": 0,
+              "idle_before": 4
+            }
+          },
+          {
+            "job": "岩茶-120",
+            "family": "黑",
+            "m1": {
+              "setup_start": 4,
+              "start": 5,
+              "end": 13,
+              "setup": 1,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 13,
+              "start": 15,
+              "end": 20,
+              "setup": 2,
+              "idle_before": 1
+            }
+          },
+          {
+            "job": "岩茶-050",
+            "family": "黑",
+            "m1": {
+              "setup_start": 13,
+              "start": 13,
+              "end": 15,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 20,
+              "start": 20,
+              "end": 26,
+              "setup": 0,
+              "idle_before": 0
+            }
+          },
+          {
+            "job": "柚皮-075",
+            "family": "橙",
+            "m1": {
+              "setup_start": 15,
+              "start": 19,
+              "end": 26,
+              "setup": 4,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 26,
+              "start": 28,
+              "end": 32,
+              "setup": 2,
+              "idle_before": 0
+            }
+          },
+          {
+            "job": "海盐-180",
+            "family": "蓝",
+            "m1": {
+              "setup_start": 26,
+              "start": 28,
+              "end": 31,
+              "setup": 2,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 32,
+              "start": 35,
+              "end": 44,
+              "setup": 3,
+              "idle_before": 0
+            }
+          },
+          {
+            "job": "海盐-060",
+            "family": "蓝",
+            "m1": {
+              "setup_start": 31,
+              "start": 31,
+              "end": 40,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 44,
+              "start": 44,
+              "end": 47,
+              "setup": 0,
+              "idle_before": 0
+            }
+          }
+        ],
+        "machine_totals": {
+          "m1": {
+            "processing": 33,
+            "setup": 7,
+            "idle_before_jobs": 0,
+            "idle_after_last_job": 7
+          },
+          "m2": {
+            "processing": 35,
+            "setup": 7,
+            "idle_before_jobs": 5,
+            "idle_after_last_job": 0
+          }
+        }
+      },
+      "gap_pct": 6.818181818181818
+    },
+    "family": {
+      "start": [
+        "岩茶-050",
+        "岩茶-120",
+        "海盐-180",
+        "海盐-060",
+        "柚皮-110",
+        "柚皮-075"
+      ],
+      "start_makespan": 46,
+      "end": [
+        "岩茶-050",
+        "岩茶-120",
+        "海盐-180",
+        "海盐-060",
+        "柚皮-110",
+        "柚皮-075"
+      ],
+      "end_makespan": 46,
+      "calls": 24,
+      "accepted_moves": [],
+      "schedule": {
+        "makespan": 46,
+        "operations": [
+          {
+            "job": "岩茶-050",
+            "family": "黑",
+            "m1": {
+              "setup_start": 0,
+              "start": 0,
+              "end": 2,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 2,
+              "start": 2,
+              "end": 8,
+              "setup": 0,
+              "idle_before": 2
+            }
+          },
+          {
+            "job": "岩茶-120",
+            "family": "黑",
+            "m1": {
+              "setup_start": 2,
+              "start": 2,
+              "end": 10,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 10,
+              "start": 10,
+              "end": 15,
+              "setup": 0,
+              "idle_before": 2
+            }
+          },
+          {
+            "job": "海盐-180",
+            "family": "蓝",
+            "m1": {
+              "setup_start": 10,
+              "start": 14,
+              "end": 17,
+              "setup": 4,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 17,
+              "start": 21,
+              "end": 30,
+              "setup": 4,
+              "idle_before": 2
+            }
+          },
+          {
+            "job": "海盐-060",
+            "family": "蓝",
+            "m1": {
+              "setup_start": 17,
+              "start": 17,
+              "end": 26,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 30,
+              "start": 30,
+              "end": 33,
+              "setup": 0,
+              "idle_before": 0
+            }
+          },
+          {
+            "job": "柚皮-110",
+            "family": "橙",
+            "m1": {
+              "setup_start": 26,
+              "start": 28,
+              "end": 32,
+              "setup": 2,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 33,
+              "start": 34,
+              "end": 42,
+              "setup": 1,
+              "idle_before": 0
+            }
+          },
+          {
+            "job": "柚皮-075",
+            "family": "橙",
+            "m1": {
+              "setup_start": 32,
+              "start": 32,
+              "end": 39,
+              "setup": 0,
+              "idle_before": 0
+            },
+            "m2": {
+              "setup_start": 42,
+              "start": 42,
+              "end": 46,
+              "setup": 0,
+              "idle_before": 0
+            }
+          }
+        ],
+        "machine_totals": {
+          "m1": {
+            "processing": 33,
+            "setup": 6,
+            "idle_before_jobs": 0,
+            "idle_after_last_job": 7
+          },
+          "m2": {
+            "processing": 35,
+            "setup": 5,
+            "idle_before_jobs": 6,
+            "idle_after_last_job": 0
+          }
+        }
+      },
+      "gap_pct": 4.545454545454546
+    }
+  },
+  "delta_time": 1
+}

@@ -1,0 +1,43 @@
+{
+  "format": "pixel-path/1",
+  "source_sha256": "f5863e2788f64b7b5b2945479db6502ce3c221b4762d9291817273390ef8296a",
+  "pins": [
+    "2,0"
+  ],
+  "steps": [
+    {
+      "want": "0,0=b",
+      "pick": "fork/b",
+      "sha256": "643d5c3730c70ff31d299f73360f45811b713f1befedecb94ca058b6086df13f",
+      "after": [
+        "baaaaa"
+      ],
+      "delta": [
+        [
+          0,
+          0,
+          "a",
+          "b"
+        ]
+      ],
+      "source_lines": 4
+    },
+    {
+      "want": "4,0=c",
+      "pick": "fork/c",
+      "sha256": "f4d77ebf0b7ed4124d6b81d6bdc257a0a9bd3cc7e32a294e228496767a020dc3",
+      "after": [
+        "baaaca"
+      ],
+      "delta": [
+        [
+          4,
+          0,
+          "a",
+          "c"
+        ]
+      ],
+      "source_lines": 4
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "conflict",
+  "cycle": [
+    {
+      "source": "A",
+      "target": "B",
+      "delta_s": "1",
+      "meeting": "middle-A-B"
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "delta_s": "-2",
+      "meeting": "end-A-B"
+    }
+  ],
+  "sum_s": "-1"
+}

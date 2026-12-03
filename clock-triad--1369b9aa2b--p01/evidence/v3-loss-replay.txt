@@ -1,0 +1,10 @@
+stable population comparison 200.0
+same raw paired loss mean, SE and 95% interval 198.00478618753797 2.4032765128781515 [193.2943642222968, 202.71520815277916]
+run.py JSON MC delta and 95% interval 0.0 [0.0, 0.0]
+common_all      96      0.000 [    0.000,     0.000]      0.000       0.0%
+sensitivity.py B analytic and paired delta 0.0 0.0
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/clock-triad--1369b9aa2b--p01/../_lab/batches/20261202-1369b9aa2b/reviews/P01/method-common-loss-check.py", line 40, in <module>
+    assert math.isclose(clock['loss_delta'],mu,rel_tol=1e-10)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

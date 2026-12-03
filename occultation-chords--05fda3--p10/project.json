@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P10",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P10",
+  "category": "C",
+  "purpose": "业余天文观测归算者",
+  "core_mechanism": "在明确的天球切平面和影速下由站位与遮掩时段恢复弦端点，以阴性观测窗口约束允许轮廓",
+  "main_user_action": "汇总观测站正负报告并比较天体边缘模型",
+  "inputs_outputs": "投影站坐标、时窗和影速→弦图、模型一致性与排除理由",
+  "project_path": "occultation-chords--05fda3--p10",
+  "title": "掩星弦册",
+  "version": "V4",
+  "status": "已通过独立复验",
+  "owner": "/root/p10",
+  "demo": "demo/projection/summary.json",
+  "run": "python projection_compare.py examples/chariklo.json examples/sora-contacts.csv /tmp/chariklo-projections",
+  "verified_code_commit": "3d4de54aa52edfdf95e2631fde5b53fd46283358",
+  "claim_event": "20261202-05fda3b412/P10/1",
+  "review": "reviews/README.md"
+}

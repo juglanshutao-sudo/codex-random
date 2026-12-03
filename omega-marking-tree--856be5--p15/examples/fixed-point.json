@@ -1,0 +1,10 @@
+{
+  "places": ["a", "b", "c"],
+  "initial": [0, 2, 2],
+  "transitions": [
+    {"name": "x", "pre": [0, 1, 1], "post": [2, 3, 0]},
+    {"name": "y", "pre": [2, 3, 0], "post": [1, 0, 1]},
+    {"name": "z", "pre": [0, 1, 1], "post": [0, 3, 1]}
+  ],
+  "targets": [[2, 3, 2]]
+}

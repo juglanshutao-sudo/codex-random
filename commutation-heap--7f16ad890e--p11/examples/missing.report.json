@@ -1,0 +1,41 @@
+{
+  "format": "heaptrace/2",
+  "equivalent": false,
+  "left_layers": [
+    [
+      "read:amber",
+      "read:blue"
+    ],
+    [
+      "read:blue"
+    ]
+  ],
+  "right_layers": [
+    [
+      "read:amber",
+      "read:blue"
+    ]
+  ],
+  "proof": {
+    "kind": "projection",
+    "letters": [
+      "read:blue"
+    ],
+    "left": [
+      "read:blue",
+      "read:blue"
+    ],
+    "right": [
+      "read:blue"
+    ],
+    "first_difference": 1,
+    "source_events": [
+      {
+        "letter": "read:blue",
+        "occurrence": 2,
+        "left_index": 2,
+        "right_index": null
+      }
+    ]
+  }
+}

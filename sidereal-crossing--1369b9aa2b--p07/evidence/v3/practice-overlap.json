@@ -1,0 +1,179 @@
+{
+  "schema": "sidereal-crossing/3",
+  "input_sha256": "4384fbf40f2dbb5e95145b94f220613d4f7fff653b4826bf69d0cf82af7b8c44",
+  "sidereal_day_s": 86164.0905,
+  "units": "arcmin",
+  "center_bound_arcmin": 2.0,
+  "geometry_assumptions": "圆形视场、固定光轴、恒星恒赤纬、入口出口关于光轴时角对称；计时与赤纬视为已知。中心偏差为时段中点时光轴与恒星的赤纬差绝对值。",
+  "caution": "重复性只描述已采纳各次结果的散布。持续偏心、钟差、折射或赤纬误差仍可使视场估计偏移。",
+  "cards": [
+    {
+      "setup": {
+        "telescope": "练习用 1200 mm 牛顿镜",
+        "eyepiece": "10 mm Plössl",
+        "accessories": "无"
+      },
+      "rows": [
+        {
+          "raw": {
+            "id": "E1",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "赤道模拟星",
+            "dec_deg": "0",
+            "seconds": "120.0",
+            "decision": "keep",
+            "note": "已确认过中心"
+          },
+          "csv_end_line": 2,
+          "state": "used",
+          "reason": "已确认过中心",
+          "width_arcmin": 30.082137291288415,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 30.082137291288408,
+            "linear_minus_centered_arcsec": 4.263256414560601e-13,
+            "offset_interval_arcmin": [
+              30.082137291288408,
+              30.346908935110367
+            ],
+            "status": "bounded"
+          }
+        },
+        {
+          "raw": {
+            "id": "E2",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "赤道模拟星",
+            "dec_deg": "0",
+            "seconds": "119.5",
+            "decision": "keep",
+            "note": "已确认过中心"
+          },
+          "csv_end_line": 3,
+          "state": "used",
+          "reason": "已确认过中心",
+          "width_arcmin": 29.956795052574712,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 29.956795052574712,
+            "linear_minus_centered_arcsec": 0.0,
+            "offset_interval_arcmin": [
+              29.956795052574712,
+              30.22266481591175
+            ],
+            "status": "bounded"
+          }
+        },
+        {
+          "raw": {
+            "id": "N1",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "北天模拟星",
+            "dec_deg": "+60",
+            "seconds": "240.4",
+            "decision": "keep",
+            "note": "同一镜组更换星体"
+          },
+          "csv_end_line": 4,
+          "state": "used",
+          "reason": "同一镜组更换星体",
+          "width_arcmin": 30.132274186773905,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 30.13220184344164,
+            "linear_minus_centered_arcsec": 0.004340599936014655,
+            "offset_interval_arcmin": [
+              30.131984812402745,
+              30.4115832731163
+            ],
+            "status": "bounded"
+          }
+        },
+        {
+          "raw": {
+            "id": "S1",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "南天模拟星",
+            "dec_deg": "-60",
+            "seconds": "240.1",
+            "decision": "keep",
+            "note": "更换星体并复核中心"
+          },
+          "csv_end_line": 5,
+          "state": "used",
+          "reason": "更换星体并复核中心",
+          "width_arcmin": 30.094671515159792,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 30.094599442326007,
+            "linear_minus_centered_arcsec": 0.004324370027077862,
+            "offset_interval_arcmin": [
+              30.094383222789027,
+              30.37428917772399
+            ],
+            "status": "bounded"
+          }
+        },
+        {
+          "raw": {
+            "id": "E3",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "赤道模拟星",
+            "dec_deg": "0",
+            "seconds": "98.7",
+            "decision": "exclude",
+            "note": "从象限边缘穿越，明显偏心"
+          },
+          "csv_end_line": 6,
+          "state": "excluded",
+          "reason": "从象限边缘穿越，明显偏心",
+          "width_arcmin": 24.74255792208472,
+          "cautions": []
+        },
+        {
+          "raw": {
+            "id": "E4",
+            "telescope": "练习用 1200 mm 牛顿镜",
+            "eyepiece": "10 mm Plössl",
+            "accessories": "无",
+            "star": "赤道模拟星",
+            "dec_deg": "0",
+            "seconds": "0",
+            "decision": "keep",
+            "note": "计时未启动"
+          },
+          "csv_end_line": 7,
+          "state": "invalid",
+          "reason": "时长应为正；复核秒表或重新观测",
+          "width_arcmin": null,
+          "cautions": []
+        }
+      ],
+      "state": "repeat",
+      "used": 4,
+      "total": 6,
+      "common_diameter": {
+        "status": "compatible",
+        "interval_arcmin": [
+          30.131984812402745,
+          30.22266481591175
+        ]
+      },
+      "mean_arcmin": 30.066469511449206,
+      "sample_sd_arcmin": 0.0761568000080185,
+      "min_arcmin": 29.956795052574712,
+      "max_arcmin": 30.132274186773905
+    }
+  ],
+  "unassigned": []
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "stable",
+  "macros": [
+    {
+      "index": 0,
+      "external": null,
+      "before": [],
+      "steps": [
+        {
+          "kind": "initial",
+          "event": null,
+          "before": [],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "enter",
+              "state": "idle"
+            }
+          ],
+          "after": [
+            "idle"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "idle"
+      ]
+    },
+    {
+      "index": 1,
+      "external": "restore",
+      "before": [
+        "idle"
+      ],
+      "steps": [
+        {
+          "kind": "external",
+          "event": "restore",
+          "before": [
+            "idle"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "idle"
+            },
+            {
+              "op": "take",
+              "transition": "idle/t1"
+            },
+            {
+              "op": "enter",
+              "state": "press"
+            },
+            {
+              "op": "enter",
+              "state": "ink"
+            },
+            {
+              "op": "enter",
+              "state": "inkReady"
+            },
+            {
+              "op": "enter",
+              "state": "plate"
+            },
+            {
+              "op": "enter",
+              "state": "plateReady"
+            },
+            {
+              "op": "enter",
+              "state": "bell"
+            },
+            {
+              "op": "enter",
+              "state": "quiet"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "idle/t1",
+              "source": "idle",
+              "target": [
+                "inkReady",
+                "plateReady"
+              ],
+              "line": 2,
+              "selected_by": [
+                "idle"
+              ],
+              "exit_set": [
+                "idle"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "idle/t1"
+          ],
+          "after": [
+            "inkReady",
+            "plateReady",
+            "quiet"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "inkReady",
+        "plateReady",
+        "quiet"
+      ]
+    }
+  ],
+  "unconsumed": [],
+  "leaves": [
+    "inkReady",
+    "plateReady",
+    "quiet"
+  ],
+  "pending_internal": []
+}

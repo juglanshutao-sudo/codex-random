@@ -1,0 +1,153 @@
+批次 20261202-7ab3684e07cb 交付入口实跑
+独立执行 /root/workflowcheck；新建项目副本，不写冻结归档。输出 SHA-256 取前 12 位；有时间或临时路径的程序在复跑时可能得出不同输出散列。
+
+[P01 双突发交织台] V3 commit 39df1a9f778acf43e24a2c52a0293ca89923a9eb tree d9f15647128f330f4e67943f4514c4368e6f1181
+entry=loom.py EXISTS
+demo=examples/resonance.json EXISTS
+rc=0 lines=10 stdout_sha256_prefix=de318b85bdcc  $ python3 loom.py stream output --distance 6  | layout region phases failed unknown_sum | shifted all 30 15 30
+rc=0 lines=577 stdout_sha256_prefix=0a91e1099694  $ python3 -B loom.py replay examples/resonance.json  | { | }
+rc=0 lines=12 stdout_sha256_prefix=ad0b923af227  $ python3 verify.py  | test_equation_oracle_all_masks (test_loom.Recovery.test_equation_oracle_all_masks) ... ok | Reproduction passed.
+
+[P02 窗移噪声显微镜] V3 commit f37ddff4d585499be23c96a0d4bd2d388bbca4cf tree a96391d6cfc38d76853b87f2b4944411f5f7e80c
+entry=frame_noise.py EXISTS
+demo=examples/registered.json EXISTS
+rc=0 lines=13 stdout_sha256_prefix=b24e52bfb770  $ python phase_scan.py examples/registered.json --output result.json  | window floor hop  min_gain  max_gain  pooled_rms  expected_rms | hann 0.01 32 0.614420059 62.0564259 14.0802704 14.0802704
+rc=0 lines=13 stdout_sha256_prefix=b7fd1fcb418e  $ python -B frame_noise.py examples/registered.json --output study.json  | window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check | hann          0.01   32    14.0803/14.0060     62.0564/62.0564     pass
+rc=0 lines=8 stdout_sha256_prefix=3e832d3e0da7  $ python verify.py  | 1e-80: 2.0684584966324968e+158 clean error: 7.774132243925554e+62 passed: False | 12 registered cases reproduced, 11000 raw trial energies checked; rejected invalid inputs
+
+[P03 四格运费实验场] V3 commit 519c741ce3a6651fbaa963f5d948e030f121d1a3 tree f24da748009284f0921fa13be1ed4a5c972debf6
+entry=freight.py EXISTS
+demo=README.md EXISTS
+rc=0 lines=126 stdout_sha256_prefix=0b03b30cdf8a  $ python3 -B tariffs.py examples/sensitivity.json --cell 2 2 --at 5/2  | { | }
+rc=0 lines=227 stdout_sha256_prefix=6a525f4857d2  $ python3 -B freight.py examples/tariff.json  | { | }
+rc=0 lines=1 stdout_sha256_prefix=f24b085d8064  $ python3 -B verify.py  | PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual and stepwise cycle certificates, full sweep (309141 cases; 882 strata
+
+[P04 重根误差账] V3 commit 82e59f715b8d2ae7dfa594f1389d7fee9ab72351 tree 2c35a1496bfaacbf659bbd228da86e009d9f80b7
+entry=ledger.py EXISTS
+demo=README.md EXISTS
+rc=0 lines=34 stdout_sha256_prefix=4ac4cd812bbb  $ python -B ledger.py point --root 2/7 --degree 7 --t-hex 0x1.2592492492492p-2  | { | }
+rc=0 lines=25 stdout_sha256_prefix=c25d37b0d0bd  $ python -B ledger.py sweep --grid examples/grid.json --out run  | { | }
+rc=0 lines=8 stdout_sha256_prefix=92e84abece14  $ python -B tests/verify.py  | test_pilot_root_and_domain_edges (__main__.Study.test_pilot_root_and_domain_edges) ... ok | OK
+
+[P05 岩芯取样回溯簿] V3 commit 5241b63a0ecfea4be2cc5c1aba90196df74fcf4c tree a4496a101ab96fc49656ff076d5a69b317eaa6ac
+entry=recall.py EXISTS
+demo=evidence/v3-sample.json EXISTS
+rc=0 lines=41 stdout_sha256_prefix=78af2b7e97b3  $ python3 recall.py examples/u1488/case evidence/demo --check --sample U1488A-14H-3-113-115  | { | }
+rc=0 lines=2 stdout_sha256_prefix=e5a01e9e6bcc  $ python3 -B recall.py examples/u1488/case my-report  | U1488 | Rosenthal et al. 2018 • shipboard → Drury et al. 2021 • revised | 103 samples, 106 pieces | {"gained": 2, "lost": 2, "moved": 96, "same": 3}
+rc=0 lines=14 stdout_sha256_prefix=23c20cac1029  $ python3 -B -m unittest discover -v -s tests  | test_bad_interval_and_duplicate_header_fail_without_partial_output (test_recall.Recall.test_bad_interval_and_duplicate_header_fail_without_p | OK
+
+[P06 有声书补录单] V3 commit ec79ac55b33cae85eb73e842bd9c5a323564b0cf tree aee1d725c8526bb67fa257309308dd6a50ddaa70
+entry=retake.py EXISTS
+demo=evidence/v3-demo/draft.epub EXISTS
+rc=0 lines=1 stdout_sha256_prefix=1529f6f48ca4  $ python retake.py examples/narrated.epub examples/revised.epub finished --decisions examples/editor/decisions.json  | {"counts": {"REUSE": 10, "RECORDED": 4}, "reused_seconds": "11.685", "output": "finished"}
+rc=0 lines=1 stdout_sha256_prefix=02a00f3ecee4  $ python -B retake.py examples/narrated.epub examples/revised.epub my-job  | {"counts": {"REUSE": 8, "RECORD": 2, "REVIEW": 4}, "reused_seconds": "9.545", "output": "my-job"}
+rc=0 lines=13 stdout_sha256_prefix=a9301fa5edfa  $ PYTHONDONTWRITEBYTECODE=1 python tests/verify.py  | test_complete_edition_and_stale_take (__main__.Workflow.test_complete_edition_and_stale_take) ... ok | OK
+
+[P07 双人语料合稿台] V3 commit ff071a504c7b6ffa58c3826bc5a71b5d14a71208 tree 64369aa5e0ccdfb2f9d2cae5445a2195db5a50e2
+entry=accord.py EXISTS
+demo=evidence/v3-publication/merged.eaf EXISTS
+rc=0 lines=42 stdout_sha256_prefix=fb7a7701a92f  $ python accord.py trace evidence/v3-publication/case.json slot/ts4_B  | { | }
+rc=0 lines=50 stdout_sha256_prefix=484a0ed8a50e  $ python -B accord.py start examples/base.eaf examples/A.eaf examples/B.eaf -o river.case.json  | { | }
+rc=0 lines=11 stdout_sha256_prefix=73392b706df0  $ python -B accord.py choose river.case.json ann/a1/value A -o river.reviewed.json  | { | }
+rc=0 lines=1 stdout_sha256_prefix=51605978e146  $ python -B accord.py export river.reviewed.json -o river-publication  | Exported river-publication/merged.eaf
+rc=0 lines=93 stdout_sha256_prefix=637612eef3cb  $ python -B accord.py inspect river-publication/merged.eaf  | { | }
+rc=0 lines=12 stdout_sha256_prefix=f5f9e3599366  $ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v  | test_branch_collisions_keep_two_chains_and_intervals (test_accord.ReviewTests.test_branch_collisions_keep_two_chains_and_intervals) ... ok | OK
+
+[P08 井口基点修订簿] V3 commit 362faa6a740d6818c4c3e0e9c445f90f43e32004 tree 040b779f7d09de0fbcb03338b384d0a23fbd03aa
+entry=well_datum.py EXISTS
+demo=evidence/v3/with-tie/releases.csv EXISTS
+rc=0 lines=1 stdout_sha256_prefix=1718536d87f0  $ sh demo.sh my-well-report  | {"counts": {"affected": 3, "review": 1, "unchanged": 4}, "input_sha256": {"published": "6bcbfd28deff3f3841e690aaf570906786f51a2e18d693f2b75e
+rc=0 lines=1 stdout_sha256_prefix=1718536d87f0  $ sh demo.sh copy-report  | {"counts": {"affected": 3, "review": 1, "unchanged": 4}, "input_sha256": {"published": "6bcbfd28deff3f3841e690aaf570906786f51a2e18d693f2b75e
+rc=0 lines=9 stdout_sha256_prefix=6551516e480c  $ python3 -B -m unittest discover -s tests -v  | test_partitions_and_pending_warrants (test_release.PublicationImpact.test_partitions_and_pending_warrants) ... ok | OK
+
+[P09 末线跳球] V3 commit b82c780bd668c4b8f966357720a4b05a14bb72a6 tree 2dcced0c96265aec59c8455bdc46fef9942f6c92
+entry=index.html EXISTS
+demo=index.html EXISTS
+rc=0 lines=188 stdout_sha256_prefix=ccbe26584409  $ node tests/verify.mjs && python3 -B tests/browser.py  | { | ]
+HTTP run=python3 -m http.server 8000, title=末线跳球 · Endline, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /app.mjs
+  200 /engine.mjs
+
+[P10 借远看我] V3 commit cefe9bf8c60d84e23077dc55899463f104ca4ca5 tree 15adee590fea589d138162ab6f1ec88ea4cb85a5
+entry=index.html EXISTS
+demo=index.html EXISTS
+rc=0 lines=1 stdout_sha256_prefix=5f6da3f5149c  $ python tools/verify.py  | {"browser": "156.0.8078.79", "plates": [{"plate": 1, "near_width": 588, "far_width": 47, "max_area_sample_error": 0.49985351562483515, "png_
+HTTP run=python3 -m http.server 8000, title=借远看我 · 双频版画册, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /engine.js
+  200 /app.js
+  200 /readings.js
+  200 /sources/hourglass.svg
+  200 /sources/moth.svg
+  200 /sources/jelly.svg
+  200 /sources/bulb.svg
+  200 /sources/fish.svg
+  200 /sources/boat.svg
+
+[P11 四孔经纬] V3 commit 2d42a29bf62c71fe199b85bf344ec97349919856 tree 496bd8ee638dd7bdc3e954bdb8974f7f1dfa1bb6
+entry=index.html EXISTS
+demo=examples/ravine.score.html EXISTS
+rc=0 lines=10 stdout_sha256_prefix=7be5758d2eea  $ node tests/v0.cjs && node tests/verify.cjs  | S FFFF DCBA 3 4 4 | {"maxRounds":999,"lastPick":4995,"finalNet":[999,-999,2997,-999]}
+HTTP run=python3 -m http.server 8000, title=四孔经纬 · 卡织工作台, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /draft.js
+  200 /engine.js
+  200 /render.js
+  200 /app.js
+rc=0 additional browser flow stdout_sha256_prefix=3315d8374d0c  $ python -B tests/browser.py
+
+[P12 错洗牌局] V3 commit ff96d07e639c3dcb0e5916c0771eb263810b4372 tree 7e37863842f05d7992a92e4ba87c5c7308b3da41
+entry=index.html EXISTS
+demo=examples/salon.json EXISTS
+rc=0 lines=68 stdout_sha256_prefix=04fccebed73a  $ node tests/verify.mjs  | { | {"innocentMoves":"LLLLLRRRRRRR","distance":2,"witness":"LLLLRRLRRRRR","firstFailure":2}
+HTTP run=python3 -m http.server 8000, title=错洗牌局 · 近景魔术室, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /app.mjs
+  200 /engine.mjs
+  200 /card-back.svg
+rc=0 additional browser flow stdout_sha256_prefix=c3db4e946152  $ python -B tests/browser.py
+
+[P13 像素反求语言] V3 commit 68a7c6b89a66bbf2f98a9ee2c36416923571dbb5 tree de01b7dec8405e2bde616f02ffe4fb8304b1a6ce
+entry=retrace.py EXISTS
+demo=README.md EXISTS
+rc=0 lines=161 stdout_sha256_prefix=63c7abec71e8  $ python3 search.py examples/ribbons.loom --want 0,0=b --want 4,0=c --pin 2,0  | { | }
+rc=0 lines=8 stdout_sha256_prefix=aba10fb74669  $ python3 -B retrace.py render examples/lanterns.loom  | nnnknnnnnknnnnnknnn | nnnnnnnnnnnnnnnnnnn
+rc=0 lines=44 stdout_sha256_prefix=0cd10b95bf07  $ python3 -B retrace.py solve examples/lanterns.loom --want 9,2=b --pin 15,2 --pick fork/b --write my-lantern.loom  | 12 proposals; 2 valid. | nnnnnnnnnnnnnnnnnnn
+rc=0 lines=8 stdout_sha256_prefix=14f06d4c31ab  $ python3 -B retrace.py render my-lantern.loom --svg my-lantern.svg  | nnnknnnnnknnnnnknnn | nnnnnnnnnnnnnnnnnnn
+rc=0 lines=18 stdout_sha256_prefix=e5bdb7089eac  $ sh verify.sh  | nnnknnnnnknnnnnknnn | 8/8 ranked source paths replayed; 0, 1 and 2 steps; budget and depth distinguished; tamper and CRLF rejected.
+
+[P14 无撞击卡农] V3 commit dafca8f95800e675a126c271382f2300c081c938 tree dfc6f021c292937dd3e4ace3c47c85014fabd4ef
+entry=index.html EXISTS
+demo=examples/beech/mix.wav EXISTS
+rc=0 lines=11 stdout_sha256_prefix=a7223109037f  $ node tests/verify.cjs  | Exact solutions and rotation counts agree with combinations oracle: 2035 motifs | {"repairOracleCases":452,"unanchoredBest":{"phases":[1,4,7,10],"moved":[3]}}
+HTTP run=python3 -m http.server 8000, title=Interlock · 无撞击卡农, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /canon.js
+  200 /app.js
+rc=0 additional browser flow stdout_sha256_prefix=f154fe863b11  $ python -B tests/browser.py
+
+[P15 焰针图纸] V3 commit 9f6b8d5c7eceb9517918a9c6196451266c7709a8 tree ee800074fcf8b3f21d0281c58f771f095801a1ed
+entry=index.html EXISTS
+demo=index.html EXISTS
+rc=0 lines=26 stdout_sha256_prefix=79000a051846  $ node tests/verify.mjs && python tests/browser.py  | {"scanned_charts":405,"ledger_stitches":160328,"invalid_cases":6,"coverage":"every cell exactly once"} | ]
+HTTP run=python -m http.server 8000, title=焰针图纸 · Bargello 制谱室, errors=0 external=0 broken_images=0
+  200 /index.html
+  200 /style.css
+  200 /app.mjs
+  200 /progress.mjs
+  200 /pattern.mjs
+
+[P16 比较器修理间] V3 commit 1afd32185189ae09dfa26c40eb33878dd63d2323 tree 09f95d7533e5125fca1fe02e2d524a345cba0106
+entry=ward.py EXISTS
+demo=examples/repair-ticket.svg EXISTS
+rc=0 lines=50 stdout_sha256_prefix=8d877f0a9141  $ python ward.py inspect examples/01-middle.json  | { | }
+rc=0 lines=39 stdout_sha256_prefix=8741fb8dfb48  $ python -B ward.py trace examples/01-middle.json 0101  | { | }
+rc=0 lines=95 stdout_sha256_prefix=bda603ed7a98  $ python -B ward.py submit examples/01-middle.json 0101 M=2 --save my-ticket.json  | { | }
+rc=0 lines=4 stdout_sha256_prefix=01a3ecde943e  $ python -B ward.py verify examples/01-middle.json my-ticket.json  | { | }
+rc=0 lines=204 stdout_sha256_prefix=ed9c75260c9d  $ python -m unittest -v && python exam.py && python tests_range.py  | test_budget_diagnosis_vs_scalar (test_ward.WardTest.test_budget_diagnosis_vs_scalar) ... ok | ]

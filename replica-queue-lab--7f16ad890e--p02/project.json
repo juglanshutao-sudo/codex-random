@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P02",
+  "slot": "P02",
+  "title": "双发队列",
+  "category": "F",
+  "core_mechanism": "两台FCFS并行取先完成即取消，共享潜在服务样本和到达，扫描相关性",
+  "user_action": "系统研究者判断何时值得复制请求",
+  "inputs_outputs": "到达服务流 → 延迟、工时、稳定边界",
+  "directory": "replica-queue-lab--7f16ad890e--p02",
+  "owner": "/root/p02",
+  "keywords": [
+    "服务台",
+    "复制",
+    "排队"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "6139dbf926a92273af8afea07ba01fe769daeb22",
+  "run": "python demo.py",
+  "demo": "evidence/latency-grid.svg",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P02-final.md"
+}

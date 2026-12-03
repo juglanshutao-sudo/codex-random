@@ -1,0 +1,517 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "operator": "/root/release_checks",
+  "method": "先从指定 Git 提交逐 blob 提取项目跟踪文件至独立空目录，再在项目根目录按顺序执行所列命令。浏览器以 127.0.0.1 临时端口访问实际页面并操作。运行产生的文件保留在临时副本。命令退出码来自子进程，输出为 stdout 和 stderr 合并，超过 4200 字符时保留首尾和原字节 SHA-256。",
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "playwright": "1.62.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "project": "miscibility-tangent--856be5--p01",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "bddde4765044ccdc46208883d36b16ac7ff177d0",
+      "checks": [
+        {
+          "command": "python phase.py query --chi 2.5 --nodes 51 --bulk 0.2",
+          "exit": 0,
+          "output_bytes": 1222,
+          "output_sha256": "3aafe32b454f00cd821fd0e1d1b877d7bc0b4e528de0d6b6281db118608556cf",
+          "output": "{\n  \"boundaries\": {\n    \"chi\": 2.5,\n    \"nodes\": 51,\n    \"binodal_left\": 0.1447941082560648,\n    \"binodal_right\": 0.8552058917439351,\n    \"spinodal_left\": 0.276393202250021,\n    \"spinodal_right\": 0.7236067977499789,\n    \"grid_left\": 0.14,\n    \"grid_right\": 0.86,\n    \"grid_status\": \"resolved\",\n    \"endpoint_error\": 0.004794108256064855,\n    \"missed_width\": 0.2631981879879124,\n    \"missed_fraction\": 0.3704867994949386\n  },\n  \"chi\": 2.5,\n  \"nodes\": 51,\n  \"bulk\": 0.2,\n  \"homogeneous_state\": \"metastable\",\n  \"grid\": {\n    \"phases\": 2,\n    \"x_left\": 0.14,\n    \"x_right\": 0.86,\n    \"fraction_left\": 0.9166666666666666,\n    \"fraction_right\": 0.08333333333333333,\n    \"f_hom\": -0.10040242353818785,\n    \"f_equilibrium\": -0.10396348506393849,\n    \"gain\": 0.0035610615257506417,\n    \"gain_precision\": \"binary64\",\n    \"mass_residual\": 2.7755575615628914e-17\n  },\n  \"continuous\": {\n    \"phases\": 2,\n    \"x_left\": 0.1447941082560648,\n    \"x_right\": 0.8552058917439351,\n    \"fraction_left\": 0.9222902927188316,\n    \"fraction_right\": 0.07770970728116842,\n    \"f_hom\": -0.10040242353818785,\n    \"f_equilibrium\": -0.10399969551381727,\n    \"gain\": 0.0035972719756294236,\n    \"gain_precision\": \"binary64\",\n    \"mass_residual\": 0.0\n  }\n}\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 442,
+          "output_sha256": "b50b82275ae6c29e865c9487b3de026732d988fafe1d10edfa30301bf098d64c",
+          "output": "{\n  \"queries\": 1113,\n  \"exhaustive_max_error\": 1.7763568394002505e-15,\n  \"max_mass_residual\": 2.220446049250313e-16,\n  \"max_phase_sum_error\": 0.0,\n  \"min_accepted_gain\": 0.0,\n  \"invalid_cli_cases\": 4,\n  \"positive_missed_width\": [\n    0.15248784233393564,\n    0.2631981879879124,\n    0.26959847033199247\n  ],\n  \"worst_endpoint_error\": {\n    \"51\": 0.0053528662849641195,\n    \"201\": 0.002126070519984813,\n    \"801\": 0.00037392948001524484\n  }\n}\n"
+        },
+        {
+          "command": "python path_scan.py --bulk 0.2",
+          "exit": 0,
+          "output_bytes": 2936,
+          "output_sha256": "433f9c43df972608f863cb0916474aa033a2978d447d0a5e3fd1263e4d234054",
+          "output": "chi,bulk,coexistence_onset,local_instability,phases,composition_a,composition_b,fraction_b,grid_phases,gain,mass_residual\n1.8,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n1.9000000000000001,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.0,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.1,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.2,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.3,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.3104906018664844,0.2,2.3104906018664844,3.1249999999999996,1,0.2,,0.0,1,0.0,0.0\n2.4,0.2,2.3104906018664844,3.1249999999999996,2,0.170715169797123,0.829284830202877,0.044467323600717056,2,0.0008443703680690307,0.0\n2.5,0.2,2.3104906018664844,3.1249999999999996,2,0.1447941082560648,0.8552058917439351,0.07770970728116842,2,0.0035972719756294236,0.0\n2.6,0.2,2.3104906018664844,3.1249999999999996,2,0.12397118167218453,0.8760288183278154,0.10109440370277002,2,0.00799484731266642,0.0\n2.6999999999999997,0.2,2.3104906018664844,3.1249999999999996,2,0.10691275969934566,0.8930872403006543,0.11840531917222269,2,0.013806672729746866,0.0\n2.8,0.2,2.3104906018664844,3.1249999999999996,2,0.09273573439374977,0.9072642656062502,0.13168877638525142,2,0.02083931945246431,0.0\n2.9,0.2,2.3104906018664844,3.1249999999999996,2,0.08082176330176609,0.919178236698234,0.14215699464382048,2,0.02892954901331346,0.0\n3.0,0.2,2.3104906018664844,3.1249999999999996,2,0.07072018167994482,0.9292798183200552,0.15057756363434366,2,0.037938925903252096,0.0\n3.0999999999999996,0.2,2.3104906018664844,3.1249999999999996,2,0.06209246548896513,0.9379075345110348,0.1574619339046332,2,0.047749518338585706,0.0\n3.1249999999999996,0.2,2.3104906018664844,3.1249999999999996,2,0.06013394813983989,0.9398660518601601,0.1589870953540029,2,0.0503152017332979,2.7755575615628914e-17\n3.2,0.2,2.3104906018664844,3.1249999999999996,2,0.054678260719449735,0.9453217392805503,0.16316488334403811,2,0.05826044202309438,2.7755575615628914e-17\n3.3,0.2,2.3104906018664844,3.1249999999999996,2,0.0482735031485741,0.9517264968514259,0.16794066532401042,2,0.06938506250190318,0.0\n3.4,0.2,2.3104906018664844,3.1249999999999996,2,0.04271573666737931,0.9572842633326207,0.17197646622076607,2,0.08104871608143432,2.7755575615628914e-17\n3.5,0.2,2.3104906018664844,3.1249999999999996,2,0.03787392948001521,0.9621260705199848,0.1754132485293032,2,0.09318684205812627,2.7755575615628914e-17\n3.5999999999999996,0.2,2.3104906018664844,3.1249999999999996,2,0.03364121390195265,0.9663587860980474,0.17835922797761125,2,0.10574344342636163,2.7755575615628914e-17\n3.6999999999999997,0.2,2.3104906018664844,3.1249999999999996,2,0.029929589976011806,0.9700704100239882,0.18089886791141493,2,0.11866981160959178,2.7755575615628914e-17\n3.8,0.2,2.3104906018664844,3.1249999999999996,2,0.02666598531548373,0.9733340146845163,0.1830990477200818,2,0.1319234646948244,0.0\n"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "project": "reversal-threshold--856be5--p02",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "427730a38963064bb59ed933f1d78eb501faf57e",
+      "checks": [
+        {
+          "command": "python lab.py trace --seed 20263902 --out output/trace",
+          "exit": 0,
+          "output_bytes": 2204,
+          "output_sha256": "4d4127c73a799bc55c151c98a933f68e368a45ea3e0db411e516468bef7c5b1f",
+          "output": "mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'\nMatplotlib created a temporary cache directory at /tmp/matplotlib-mztcx0na because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n{\n  \"seed\": 20263902,\n  \"design\": {\n    \"low\": 0.0,\n    \"high\": 8.0,\n    \"start\": 4.0,\n    \"step\": 1.0,\n    \"threshold\": 7.5,\n    \"slope\": 0.9,\n    \"guess\": 0.5,\n    \"lapse\": 0.02,\n    \"trials\": 40,\n    \"discard\": 2\n  },\n  \"fit_slope\": 0.9,\n  \"reversals\": 11,\n  \"reversal_est\": 6.555555555555555,\n  \"mle_est\": 7.18,\n  \"mle_status\": \"interior\"\n}\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 370,
+          "output_sha256": "f8c8c4c814b97db226cc618e4fecbebe7b6bbb5876ca290fc28e846cd0bd07d0",
+          "output": "manual 1111000110: levels [1, 1, 0, 0, 0, 1, 2, 2, 2, 1] blocked [4,7], turns [5,9], unavailable after discarding two\nthree cycle paths and balance checked: P(down)=0.50000000 P(up)=0.50000000 p(theta)=0.70710678\nfixed x=4, 75/100 correct: analytic theta 3.600858, grid 3.600000; all-correct lower, all-error upper\nsame-seed equality for all fields of 100 presentations\n"
+        },
+        {
+          "command": "python fit_window.py --threshold 7.5 --repeats 300",
+          "exit": 0,
+          "output_bytes": 318,
+          "output_sha256": "52dc0535a7b5bfb440a408717bcb6191484bdfd57eef0538cfbaa9e84a771fad",
+          "output": "search_low,search_high,presented_low,presented_high,replicates,resolved,tied,lower,upper,mean_error,rmse\n0.0,8.0,0.0,8.0,300,300,0,0,70,-0.3530666666666666,0.9320876210600231\n-2.0,10.0,0.0,8.0,300,300,0,0,3,-0.2134999999999998,1.0734702293651806\n-4.0,12.0,0.0,8.0,300,300,0,0,0,-0.21059999999999976,1.0806942213225719\n"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "project": "transect-shoulder--856be5--p03",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "2d781b1c30a39fac68733f352ceb2fff082c122b",
+      "checks": [
+        {
+          "command": "python transect.py survey --out run/one",
+          "exit": 0,
+          "output_bytes": 2031,
+          "output_sha256": "8e4004c321e939781a952a7f8a07348c75099e3970cff2b7ebbc7b0d36b5af3c",
+          "output": "mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'\nMatplotlib created a temporary cache directory at /tmp/matplotlib-4dodblgh because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n{\n  \"n\": 215,\n  \"status\": \"interior\",\n  \"sigma_m\": 49.1741908641919,\n  \"esw_m\": 59.042635219323806,\n  \"strip_per_km2\": 13.4375,\n  \"corrected_per_km2\": 22.758977389955827\n}\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 324,
+          "output_sha256": "69ba65d570c7d339fa09cec97882a50fcb754fbfd3f18a2e3f966fa8a85da12c",
+          "output": "'distance_m\\n' -> exit 0, empty survey accepted\n'distance_m\\n-3\\n' -> exit 2, input/output error: distance_m must be finite and in [0,width_m]\n'other\\n3\\n' -> exit 2, input/output error: CSV requires the distance_m column in metres\n8 count checks, 87 replayed replicates, 5 equivalent likelihoods, independent CSV refit: OK\n"
+        },
+        {
+          "command": "python checks.py",
+          "exit": 0,
+          "output_bytes": 546,
+          "output_sha256": "ef45df2d50e3c42b814474ff746e02d8ab3b2859ec7ebb8ed2075db01a445178",
+          "output": "test_bad_data (__main__.ModelChecks.test_bad_data) ... ok\ntest_equal_intensity (__main__.ModelChecks.test_equal_intensity) ... ok\ntest_grid_moment (__main__.ModelChecks.test_grid_moment) ... ok\ntest_integral (__main__.ModelChecks.test_integral) ... ok\ntest_likelihood_maximum (__main__.ModelChecks.test_likelihood_maximum) ... ok\ntest_seed_replay (__main__.ModelChecks.test_seed_replay) ... ok\ntest_status (__main__.ModelChecks.test_status) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.050s\n\nOK\n"
+        },
+        {
+          "command": "python calibrate.py",
+          "exit": 0,
+          "output_bytes": 41500,
+          "output_sha256": "1e5e7504903408aad0e9075ba06d6931d4b1a17384f65f8ef4c46df86910cbd2",
+          "output_excerpt": "seed,shared_availability,n_b,n_both,estimated_g0,single,calibrated\n0,1.0,117,81,0.6923076923076923,18.514756698074578,26.74353745277439\n1,1.0,112,67,0.5982142857142857,16.56224052992436,27.686133423157138\n2,1.0,110,78,0.7090909090909091,21.482482057686045,30.295808030070063\n3,1.0,133,98,0.7368421052631579,17.291438265755396,23.46695193209661\n4,1.0,131,93,0.7099236641221374,17.81813789344307,25.098667355280025\n5,1.0,123,82,0.6666666666666666,18.708416625033824,28.062624937550737\n6,1.0,117,68,0.5811965811965812,20.888173892331107,35.939946255922635\n7,1.0,112,62,0.5535714285714286,18.704142622420136,33.78812860824282\n8,1.0,125,91,0.728,18.07823708022529,24.832743242067707\n9,1.0,122,86,0.7049180327868853,20.443755298858388,29.001606354194458\n10,1.0,122,84,0.6885245901639344,22.402057732066176,32.53632194419135\n11,1.0,117,77,0.6581196581196581,16.672422355559554,25.333420981824258\n12,1.0,121,82,0.6776859504132231,18.064035997217392,26.65546775199152\n13,1.0,121,78,0.6446280991735537,17.24499490244828,26.751851066618485\n14,1.0,116,75,0.646551724137931,20.346492186846962,31.469241248989967\n15,1.0,116,77,0.6637931034482759,21.547613250989254,32.46133944304874\n16,1.0,129,83,0.6434108527131783,20.33586585619322,31.606345728300305\n17,1.0,128,83,0.6484375,19.72463682183273,30.418717026440834\n18,1.0,116,85,0.7327586206896551,19.81753601983095,27.04510798000459\n19,1.0,123,78,0.6341463414634146,21.371175502516323,33.700699830891125\n20,1.0,129,84,0.6511627906976745,21.28263611560468,32.684048320392904\n21,1.0,116,75,0.646551724137931,20.190173284738375,31.227468013728686\n22,1.0,118,74,0.6271186440677966,19.243176228478717,30.68506479676336\n23,1.0,123,83,0.6747967479674797,20.477966133429682,30.346865474841575\n24,1.0,124,86,0.6935483870967742,17.633190156531654,25.424599760580524\n25,1.0,109,64,0.5871559633027523,21.06402564337549,35.87466867387388\n26,1.0,116,81,0.6982758620689655,18.844579031121608,26.98729836555687\n27,1.0,116,77,0.6637931034482759,22.79958523807746,34.3474271119089\n28,1.0,115,73,0.6347826086956522,19.74885790481315,31.11121450758236\n29,1.0,114,64,0.5614035087719298\n…\n540972422746\n270,0.8,95,80,0.8421052631578947,18.97953529749102,22.538198165770584\n271,0.8,100,83,0.83,19.231709701148983,23.17073457969757\n272,0.8,95,79,0.8315789473684211,20.70861019609998,24.902759096575924\n273,0.8,102,80,0.7843137254901961,22.171582957382256,28.268768270662378\n274,0.8,99,81,0.8181818181818182,18.979479863142934,23.197142054952472\n275,0.8,99,78,0.7878787878787878,19.498772653349402,24.74844221386655\n276,0.8,97,77,0.7938144329896907,20.1068537515062,25.32941316748184\n277,0.8,89,74,0.8314606741573034,20.808748998785102,25.026738660701\n278,0.8,99,87,0.8787878787878788,19.77442355088269,22.501930247556167\n279,0.8,81,68,0.8395061728395061,21.352435491699236,25.43451874746527\n280,0.8,94,77,0.8191489361702128,21.718663032061396,26.51369253264638\n281,0.8,105,86,0.819047619047619,21.937863341954827,26.784600591921592\n282,0.8,99,74,0.7474747474747475,20.300341834676384,27.15856542747246\n283,0.8,94,72,0.7659574468085106,21.088580858429324,27.532313898504952\n284,0.8,93,79,0.8494623655913979,16.96233565569831,19.968319189619532\n285,0.8,93,74,0.7956989247311828,24.2325763191451,30.454454022709385\n286,0.8,90,76,0.8444444444444444,19.25413936594322,22.800954512301182\n287,0.8,98,78,0.7959183673469388,19.485150158913683,24.48134250735309\n288,0.8,104,86,0.8269230769230769,18.31995087195251,22.154359193989084\n289,0.8,103,85,0.8252427184466019,20.082879626275254,24.335724723604134\n290,0.8,98,84,0.8571428571428571,20.328164738461922,23.716192194872242\n291,0.8,106,84,0.7924528301886793,19.612914220705488,24.749629849937875\n292,0.8,96,78,0.8125,22.41437819594572,27.58692701039473\n293,0.8,107,85,0.794392523364486,16.684945278922385,21.00340170405524\n294,0.8,105,92,0.8761904761904762,21.04413342927866,24.017760979068036\n295,0.8,101,77,0.7623762376237624,17.115185634513715,22.44978894916734\n296,0.8,107,89,0.8317757009345794,18.345870039873354,22.056270722094933\n297,0.8,97,81,0.8350515463917526,19.043432922321124,22.805098684754924\n298,0.8,105,83,0.7904761904761904,23.79405150073763,30.100908525029535\n299,0.8,103,78,0.7572815533980582,20.47813489399218,27.041639667707624\n"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "project": "assemblage-seriation--856be5--p04",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "fdc05028ec1a29538d07e315ca3e757d432abb50",
+      "checks": [
+        {
+          "command": "python seriate.py solve examples/chain.csv --anchor Mica Ochre",
+          "exit": 0,
+          "output_bytes": 396,
+          "output_sha256": "7b93e2638a65a682d62970faa16b2bc74847b7ba7b04285e0bc0f22d5baa7b8d",
+          "output": "{\n  \"assemblages\": 4,\n  \"types\": 3,\n  \"minimum_gaps\": 0,\n  \"classes\": 1,\n  \"representative\": [\n    \"Mica\",\n    \"Fern\",\n    \"North\",\n    \"Ochre\"\n  ],\n  \"baseline\": [\n    \"Mica\",\n    \"Fern\",\n    \"North\",\n    \"Ochre\"\n  ],\n  \"baseline_gaps\": 0,\n  \"selection\": \"lexicographic canonical representative; truth excluded\",\n  \"anchor\": [\n    \"Mica\",\n    \"Ochre\"\n  ],\n  \"direction\": \"externally anchored\"\n}\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 481,
+          "output_sha256": "39bc629160462a896fe5a335bb3f926d8a20455cc5f7c5a961297fc520143d47",
+          "output": "test_errors (__main__.Verification.test_errors) ... ok\ntest_exhaustive_reference (__main__.Verification.test_exhaustive_reference) ... ok\ntest_external_truth (__main__.Verification.test_external_truth) ... ok\ntest_known_anchors (__main__.Verification.test_known_anchors) ... ok\ntest_max_empty_and_single_occurrence (__main__.Verification.test_max_empty_and_single_occurrence) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.629s\n\nOK\n"
+        },
+        {
+          "command": "python next_pair.py examples/compiegne.csv --before S-KU S-VA",
+          "exit": 0,
+          "output_bytes": 1076,
+          "output_sha256": "ae8646ecbf306531203437a360401cd3cdfd174b37c7a1b138bc231df4c5297d",
+          "output": "{\n  \"status\": \"ambiguous\",\n  \"minimum_gaps\": 0,\n  \"survivors\": 12,\n  \"best\": {\n    \"pair\": [\n      \"S-BO\",\n      \"S-EM\"\n    ],\n    \"a_before_b\": 6,\n    \"b_before_a\": 6,\n    \"worst_remaining\": 6\n  },\n  \"alternatives\": [\n    {\n      \"pair\": [\n        \"S-BO\",\n        \"S-EM\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    },\n    {\n      \"pair\": [\n        \"S-BO\",\n        \"S-KU\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    },\n    {\n      \"pair\": [\n        \"S-BO\",\n        \"S-NI\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    },\n    {\n      \"pair\": [\n        \"S-EM\",\n        \"S-KU\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    },\n    {\n      \"pair\": [\n        \"S-EM\",\n        \"S-NI\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    },\n    {\n      \"pair\": [\n        \"S-KU\",\n        \"S-NI\"\n      ],\n      \"a_before_b\": 6,\n      \"b_before_a\": 6,\n      \"worst_remaining\": 6\n    }\n  ]\n}\n"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "project": "station-occasion--856be5--p05",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "c6228531da02b1b6ea22345e1cae4d19a9e99615",
+      "checks": [
+        {
+          "command": "python station.py build examples/wetland results-01",
+          "exit": 0,
+          "output_bytes": 61,
+          "output_sha256": "6d58247d68a4b21f8b0efc6032426ae7adb186a801d51737b7ba5ba32a95881d",
+          "output": "3 stations × 3 occasions; 7 observation rows; 4 exceptions.\n"
+        },
+        {
+          "command": "python station.py build examples/camtrapr-staggered staggered-results",
+          "exit": 0,
+          "output_bytes": 61,
+          "output_sha256": "358bc127d8614f7931e79f3099be987b5446bbcfce3b4b7280c1a84d613aa4ef",
+          "output": "3 stations × 7 occasions; 5 observation rows; 0 exceptions.\n"
+        },
+        {
+          "command": "python station.py explain staggered-results StationC 3",
+          "exit": 0,
+          "output_bytes": 978,
+          "output_sha256": "9e975a49adcc0854f5c077460b6fefa500b4f39f9e24657c04b698454123e553",
+          "output": "{\n  \"locationID\": \"StationC\",\n  \"occasion\": 3,\n  \"start_utc\": \"2009-04-17T16:00:00Z\",\n  \"end_utc\": \"2009-04-24T16:00:00Z\",\n  \"detection\": \"1\",\n  \"reason\": \"detected\",\n  \"station_days\": 7.0,\n  \"device_days\": 7.0,\n  \"station_microseconds\": 604800000000,\n  \"device_microseconds\": 604800000000,\n  \"segments\": [\n    {\n      \"deploymentID\": \"C\",\n      \"cameraID\": \"\",\n      \"deployment_row\": 4,\n      \"start_utc\": \"2009-04-17T16:00:00Z\",\n      \"end_utc\": \"2009-04-24T16:00:00Z\",\n      \"state\": \"active\",\n      \"outage_rows\": [],\n      \"outage_reasons\": []\n    }\n  ],\n  \"observations\": [\n    {\n      \"locationID\": \"StationC\",\n      \"occasion\": 3,\n      \"observationID\": \"r39\",\n      \"observations_row\": 6,\n      \"deploymentID\": \"C\",\n      \"eventID\": \"\",\n      \"eventStart\": \"2009-04-23T18:57:00Z\",\n      \"eventEnd\": \"2009-04-23T18:57:00Z\",\n      \"observationLevel\": \"event\",\n      \"observationType\": \"animal\",\n      \"scientificName\": \"VTA\",\n      \"disposition\": \"detected\"\n    }\n  ]\n}\n"
+        },
+        {
+          "command": "python -m unittest discover -s tests -v",
+          "exit": 0,
+          "output_bytes": 1712,
+          "output_sha256": "3ca1b94815303f279f92d89a59189c8e3caa1689009415a55b686082d22379ae",
+          "output": "test_anchor_map_rejects_missing_extra_or_ambiguous_stations (test_station.SurveyChecks.test_anchor_map_rejects_missing_extra_or_ambiguous_stations) ... ok\ntest_bad_input_preserves_existing_publication (test_station.SurveyChecks.test_bad_input_preserves_existing_publication) ... ok\ntest_cross_window_event_uses_start_once (test_station.SurveyChecks.test_cross_window_event_uses_start_once) ... ok\ntest_full_policy_keeps_auditable_detection (test_station.SurveyChecks.test_full_policy_keeps_auditable_detection) ... ok\ntest_invalid_rows_cannot_establish_classification_coverage (test_station.SurveyChecks.test_invalid_rows_cannot_establish_classification_coverage) ... ok\ntest_mica_raw_standard_example (test_station.SurveyChecks.test_mica_raw_standard_example) ... ok\ntest_offset_minutes_checked_in_both_anchor_modes (test_station.SurveyChecks.test_offset_minutes_checked_in_both_anchor_modes) ... ok\ntest_offset_minutes_checked_in_each_input_table (test_station.SurveyChecks.test_offset_minutes_checked_in_each_input_table) ... ok\ntest_overlap_fault_clock_and_day_boundary (test_station.SurveyChecks.test_overlap_fault_clock_and_day_boundary) ... ok\ntest_published_camtrapr_matrix (test_station.SurveyChecks.test_published_camtrapr_matrix) ... ok\ntest_staggered_camtrapr_published_three_station_matrices (test_station.SurveyChecks.test_staggered_camtrapr_published_three_station_matrices) ... ok\ntest_unusable_level_is_missing_effort (test_station.SurveyChecks.test_unusable_level_is_missing_effort) ... ok\ntest_valid_fractional_hour_offsets (test_station.SurveyChecks.test_valid_fractional_hour_offsets) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.060s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "project": "brevet-window--856be5--p06",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "198d6a70d36ba8aec0c97453eee619b098534d41",
+      "checks": [
+        {
+          "command": "python main.py examples/event.json examples/route.csv --shifts examples/shifts.csv --print stations --station MILL",
+          "exit": 0,
+          "output_bytes": 1106,
+          "output_sha256": "fc19f56caa67355e76cc359e52dc53bcc399bfe6ab1e55adc25b24e7c016169e",
+          "output": "BREVET WINDOW  /  STATION DUTY SHEET\nJuly 600 / Training worksheet | ACP 600 km | route 603 km\nOfficial start   2026-07-06 05:00-04:00 (America/New_York)\n\nMILL   Mill Store   |   Advisory pacing\n92 km cumulative | 12 Mill Lane\nLocal zone   America/New_York\nOpens        2026-07-06 07:42-04:00   (+02:42)\nCloses       2026-07-06 11:08-04:00   (+06:08)\nProof        Collect a timestamped receipt or answer the posted millstone question.\n\nSTAFF ROSTER  /  Full scheduled shifts\n2026-07-06 07:30-04:00 to 2026-07-06 09:00-04:00  Rae | Water and staffed receipt desk\n2026-07-06 09:30-04:00 to 2026-07-06 11:00-04:00  Kim | Water and staffed receipt desk\n\nWINDOW COVERAGE  /  168 min staffed, 38 min uncovered\nSTAFFED  2026-07-06 07:42-04:00 to 2026-07-06 09:00-04:00  (78 min)\nGAP      2026-07-06 09:00-04:00 to 2026-07-06 09:30-04:00  (30 min)\nSTAFFED  2026-07-06 09:30-04:00 to 2026-07-06 11:00-04:00  (90 min)\nGAP      2026-07-06 11:00-04:00 to 2026-07-06 11:08-04:00  (8 min)\n\nHandover / notes ______________________________________________________\nRule references   PACE KM BANDS SUPPORT   (see rules.csv)\n"
+        },
+        {
+          "command": "python tests/probe.py",
+          "exit": 0,
+          "output_bytes": 582,
+          "output_sha256": "c199fb1808cb9a24b537fa4d67aa313ea336a09345a24548a77e03554c99bf22",
+          "output": "Historical integer-km anchor 92: (162, 368) min\nHistorical integer-km anchor 307: (554, 1228) min\nHistorical integer-km anchor 600: (1128, 2400) min\n204 km: one final rounding 360 min; per-segment rounding 361 min\nOne elapsed hour from 2026-03-08T01:30-05:00 lands on 03:30 -0400\nOne elapsed hour from 2026-11-01T01:30-04:00 lands on 01:30 -0500\nStart +0h 0m +1h 0m\n55.1 miles +2h 35m +5h 52m\n55.9 miles +2h 37m +5h 56m\n92km +2h 42m +6h 8m\n199.5km +5h 51m +13h 16m\n204km +6h 0m +13h 36m\n307km +9h 14m +20h 28m\n401km +12h 10m +27h 0m\n497.5km +15h 22m +33h 8m\nFinish +18h 48m +40h 0m\n"
+        },
+        {
+          "command": "python tests/test_brevet.py",
+          "exit": 0,
+          "output_bytes": 846,
+          "output_sha256": "384a71bd4fa2579d7ec2db8ca3c02f5cdcaf8be5d430dbfd41e59c59a6957d31",
+          "output": "test_boundaries_and_fixed_limits (__main__.Planning.test_boundaries_and_fixed_limits) ... ok\ntest_coverage_and_staff_identity (__main__.Planning.test_coverage_and_staff_identity) ... ok\ntest_dst_and_cross_zone (__main__.Planning.test_dst_and_cross_zone) ... ok\ntest_modern_calculator_observations (__main__.Planning.test_modern_calculator_observations) ... ok\ntest_multi_service_conflicts_measure_unique_time (__main__.Planning.test_multi_service_conflicts_measure_unique_time) ... ok\ntest_operational_inputs_and_revision (__main__.Planning.test_operational_inputs_and_revision) ... ok\ntest_public_600km_clock_anchors (__main__.Planning.test_public_600km_clock_anchors) ... ok\ntest_route_rejections (__main__.Planning.test_route_rejections) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.502s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "project": "pollen-sumbook--856be5--p07",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "85f4bfedfd44a06b66bbde46e299ddab647e6541",
+      "checks": [
+        {
+          "command": "python demo/run.py",
+          "exit": 0,
+          "output_bytes": 665,
+          "output_sha256": "55f2ccfb7cbacea209381da5100d4fcddc751dec028a267bdaae8ef202a21174",
+          "output": "POLLEN SUMBOOK  /  训练岩芯 · Pinus 分层核算\n深度 cm  制样  百分比 %  浓度 grains/cm³   备注\n    12    A        50           25000   \n    12    B       100           18000   \n    20    C        75               —   marker_unobserved\n    30    D        50               —   marker_zero\n    35    E         —           20000   pollen_sum_incomplete\nprofile: 100 / 200 × 100 = 50% | 100 / 40 × 20000 / 2 = 25000 grains/cm³\nwith-sedges: 100 / 250 × 100 = 40% | 100 / 40 × 20000 / 2 = 25000 grains/cm³\nFüramoos 12 cm · FU-1 · Picea / (Picea + Pinus) = 80.8219178082192%\nmarker count 65, batch Lund-1031, concentration: volume_unknown\n"
+        },
+        {
+          "command": "python tests/test_ledger.py",
+          "exit": 0,
+          "output_bytes": 892,
+          "output_sha256": "20dad792d332d1ec23b1b84bc6396a8f95eee4cd2e51556974027ea8211a21af",
+          "output": "test_absent_zero_and_target (__main__.LedgerTests.test_absent_zero_and_target) ... ok\ntest_bad_inputs_never_publish (__main__.LedgerTests.test_bad_inputs_never_publish) ... ok\ntest_exact_and_change_sum (__main__.LedgerTests.test_exact_and_change_sum) ... ok\ntest_missing_partial_scope (__main__.LedgerTests.test_missing_partial_scope) ... ok\ntest_overlapping_ranges_and_aggregate (__main__.LedgerTests.test_overlapping_ranges_and_aggregate) ... ok\ntest_real_fractional_grains_and_unknown_volume (__main__.LedgerTests.test_real_fractional_grains_and_unknown_volume) ... ok\ntest_save_reopen_and_recalculate (__main__.LedgerTests.test_save_reopen_and_recalculate) ... ok\ntest_zero_sum_does_not_hide_valid_concentration (__main__.LedgerTests.test_zero_sum_does_not_hide_valid_concentration) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.924s\n\nOK\n"
+        },
+        {
+          "command": "python compare_sums.py examples/core examples/core/with-sedges.csv",
+          "exit": 0,
+          "output_bytes": 933,
+          "output_sha256": "c51c1890429d4fb7b16439e8c1f1206c1823d12dd2281345892ea4a22573663a",
+          "output": "prep,taxon,old_sum,new_sum,old_percent,new_percent,old_status,new_status,added_taxa,removed_taxa,unknown_changed_counts\nA,Pinus,200,250,50,40,ok,ok,Cyperaceae,,\nA,Betula,200,250,50,40,ok,ok,Cyperaceae,,\nA,Cyperaceae,200,250,25,20,ok,ok,Cyperaceae,,\nB,Pinus,10,15,100,66.6666666666667,ok,ok,Cyperaceae,,\nB,Betula,10,15,0,0,ok,ok,Cyperaceae,,\nB,Cyperaceae,10,15,50,33.3333333333333,ok,ok,Cyperaceae,,\nC,Pinus,40,42,75,71.4285714285714,ok,ok,Cyperaceae,,\nC,Betula,40,42,25,23.8095238095238,ok,ok,Cyperaceae,,\nC,Cyperaceae,40,42,5,4.76190476190476,ok,ok,Cyperaceae,,\nD,Pinus,20,20,50,50,ok,ok,Cyperaceae,,\nD,Betula,20,20,50,50,ok,ok,Cyperaceae,,\nD,Cyperaceae,20,20,0,0,ok,ok,Cyperaceae,,\nE,Pinus,,,,,pollen_sum_incomplete,pollen_sum_incomplete,Cyperaceae,,\nE,Betula,,,,,target_unobserved|pollen_sum_incomplete,target_unobserved|pollen_sum_incomplete,Cyperaceae,,\nE,Cyperaceae,,,,,pollen_sum_incomplete,pollen_sum_incomplete,Cyperaceae,,\n"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "project": "plutonic-fieldcard--856be5--p08",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "a7330cdf8ec5e03cfc9c1de12a67e3d21e7a865c",
+      "checks": [
+        {
+          "command": "python fieldcard.py modal examples/chelmsford.csv",
+          "exit": 0,
+          "output_bytes": 9824,
+          "output_sha256": "25bf2c4fd2d33a1f2ef44c215c8a67bc2b621d0dc9436e28eb2280d595086872",
+          "output_excerpt": "{\n  \"schema\": \"fieldcard/2\",\n  \"mode\": \"modal\",\n  \"summary\": {\n    \"field\": 6\n  },\n  \"samples\": [\n    {\n      \"line\": 2,\n      \"sample_id\": \"NS-051\",\n      \"raw\": {\n        \"sample_id\": \"NS-051\",\n        \"Q\": \"28.8\",\n        \"A\": \"41.0\",\n        \"P\": \"23.6\",\n        \"M\": \"6.6\",\n        \"F\": \"0.0\",\n        \"resolution\": \"0.1\",\n        \"points_counted\": \"212\",\n        \"trace_limit\": \"0.1\",\n        \"zircon_percent\": \"tr\",\n        \"reported_root\": \"monzogranite\"\n      },\n      \"status\": \"field\",\n      \"reason\": \"\",\n      \"fields\": [\n        \"3b\"\n      ],\n      \"names\": [\n        \"monzogranite\"\n      ],\n      \"next_observation\": [],\n      \"rounding\": {\n        \"component_intervals_percent\": {\n          \"Q\": {\n            \"low\": \"115/4\",\n            \"high\": \"577/20\",\n            \"open\": false\n          },\n          \"A\": {\n            \"low\": \"819/20\",\n            \"high\": \"821/20\",\n            \"open\": false\n          },\n          \"P\": {\n            \"low\": \"471/20\",\n            \"high\": \"473/20\",\n            \"open\": false\n          },\n          \"M\": {\n            \"low\": \"131/20\",\n            \"high\": \"133/20\",\n            \"open\": false\n          },\n          \"F\": {\n            \"low\": \"0\",\n            \"high\": \"0\",\n            \"open\": false\n          }\n        },\n        \"possible_fields\": [\n          \"3b\"\n        ],\n        \"crosses_boundary\": false,\n        \"possible_out_of_scope\": [],\n        \"crosses_scope_boundary\": false\n      },\n      \"M_percent\": \"33/5\",\n      \"QAP_percent_exact\": {\n        \"Q\": \"14400/467\",\n        \"A\": \"20500/467\",\n        \"P\": \"11800/467\"\n      },\n      \"A_of_feldspars_percent_exact\": \"20500/323\",\n      \"barycentric_xy\": [\n        0.406852248,\n        0.267039953\n      ]\n    },\n    {\n      \"line\": 3,\n      \"sample_id\": \"NS-088\",\n      \"raw\": {\n        \"sample_id\": \"NS-088\",\n        \"Q\": \"16.7\",\n        \"A\": \"38.6\",\n        \"P\": \"21.2\",\n        \"M\": \"23.5\",\n        \"F\": \"0.0\",\n        \"resolution\": \"0.1\",\n        \"points_counted\": \"396\",\n        \"trace_limit\": \"0.1\",\n        \"zircon_percent\": \"tr\",\n        \"reported_root\": \"monzogranite\"\n      },\n   \n…\n          }\n        },\n        \"possible_fields\": [\n          \"3a\"\n        ],\n        \"crosses_boundary\": false,\n        \"possible_out_of_scope\": [],\n        \"crosses_scope_boundary\": false\n      },\n      \"M_percent\": \"25/2\",\n      \"QAP_percent_exact\": {\n        \"Q\": \"1452/35\",\n        \"A\": \"1436/35\",\n        \"P\": \"612/35\"\n      },\n      \"A_of_feldspars_percent_exact\": \"8975/128\",\n      \"barycentric_xy\": [\n        0.382285714,\n        0.359276825\n      ]\n    },\n    {\n      \"line\": 7,\n      \"sample_id\": \"NS-029\",\n      \"raw\": {\n        \"sample_id\": \"NS-029\",\n        \"Q\": \"30.1\",\n        \"A\": \"45.9\",\n        \"P\": \"14.1\",\n        \"M\": \"9.9\",\n        \"F\": \"0.0\",\n        \"resolution\": \"0.1\",\n        \"points_counted\": \"475\",\n        \"trace_limit\": \"0.1\",\n        \"zircon_percent\": \"0.2\",\n        \"reported_root\": \"syenogranite\"\n      },\n      \"status\": \"field\",\n      \"reason\": \"\",\n      \"fields\": [\n        \"3a\"\n      ],\n      \"names\": [\n        \"syenogranite\"\n      ],\n      \"next_observation\": [],\n      \"rounding\": {\n        \"component_intervals_percent\": {\n          \"Q\": {\n            \"low\": \"601/20\",\n            \"high\": \"603/20\",\n            \"open\": false\n          },\n          \"A\": {\n            \"low\": \"917/20\",\n            \"high\": \"919/20\",\n            \"open\": false\n          },\n          \"P\": {\n            \"low\": \"281/20\",\n            \"high\": \"283/20\",\n            \"open\": false\n          },\n          \"M\": {\n            \"low\": \"197/20\",\n            \"high\": \"199/20\",\n            \"open\": false\n          },\n          \"F\": {\n            \"low\": \"0\",\n            \"high\": \"0\",\n            \"open\": false\n          }\n        },\n        \"possible_fields\": [\n          \"3a\"\n        ],\n        \"crosses_boundary\": false,\n        \"possible_out_of_scope\": [],\n        \"crosses_scope_boundary\": false\n      },\n      \"M_percent\": \"99/10\",\n      \"QAP_percent_exact\": {\n        \"Q\": \"30100/901\",\n        \"A\": \"2700/53\",\n        \"P\": \"14100/901\"\n      },\n      \"A_of_feldspars_percent_exact\": \"153/2\",\n      \"barycentric_xy\": [\n        0.323529412,\n        0.289315923\n      ]\n    }\n  ]\n}\nfield 6\n"
+        },
+        {
+          "command": "python fieldcard.py modal examples/rounding.csv --json release.json --svg release.svg",
+          "exit": 0,
+          "output_bytes": 55,
+          "output_sha256": "ecc35660c3a13584119286b3b90dc9bf64b054f400dcde80c792685d474847b5",
+          "output": "field 1 | boundary 2 | out_of_scope 1 | needs_review 2\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 1053,
+          "output_sha256": "08cad2ac0643799378e0abd0eb6626b15227eba46b34cb1f0297197cdd3502c2",
+          "output": "test_batch_schema_duplicate_and_output_collision (__main__.Verification.test_batch_schema_duplicate_and_output_collision) ... ok\ntest_counts_mixed_rows (__main__.Verification.test_counts_mixed_rows) ... ok\ntest_field_interiors_and_crossings (__main__.Verification.test_field_interiors_and_crossings) ... ok\ntest_joint_rounding_regions (__main__.Verification.test_joint_rounding_regions) ... ok\ntest_late_rename_failure_restores_or_removes_first_output (__main__.Verification.test_late_rename_failure_restores_or_removes_first_output) ... fieldcard: busy second target\nfieldcard: busy second target\nok\ntest_output_pair_preflight_and_success (__main__.Verification.test_output_pair_preflight_and_success) ... ok\ntest_pole_and_scale (__main__.Verification.test_pole_and_scale) ... ok\ntest_real_samples_and_artifacts (__main__.Verification.test_real_samples_and_artifacts) ... ok\ntest_reported_precision (__main__.Verification.test_reported_precision) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.983s\n\nOK\n"
+        },
+        {
+          "command": "python evidence/check_rounding_lp.py",
+          "exit": 0,
+          "output_bytes": 71,
+          "output_sha256": "aea4fdaf4c76aeb8ccfe8cd6af4f4f20cdd4e9eb2a39677d86cb9090960c66ed",
+          "output": "70 compositions × 17 fields = 1190 independent LP comparisons matched\n"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "project": "borrowed-stride--856be5--p09",
+      "commit": "aa8fbbe15e962909e5ecd54fbfe29146226965b6",
+      "tree": "f30018fc136cf939e03afa99230ab2c867c603ef",
+      "checks": [
+        {
+          "command": "node tests/rules.cjs",
+          "exit": 0,
+          "output_bytes": 530,
+          "output_sha256": "be9d0aa117ecb1f9f40699e860b35bed56e783b283e0e3a926c9a1fbff79f442",
+          "output": "PASS B5 sprint hits B3 at second tile and cancels even the first tile\nPASS opposite facing and blocked loan at flower lane opening\nPASS forced arrival ends immediately; no extra choice may be appended\nPASS own arrival suppresses an otherwise winning forced reply\nPASS a borrowed move is applied before the player's chosen move\nPASS equal walking distance at final bell gives draw; unused card expires\nPASS out-of-range, non-integer choices and overlong transcript fail\nPASS replaying three fixed wins reproduces the CPU's replies\n"
+        },
+        {
+          "command": "node tests/risk.cjs",
+          "exit": 0,
+          "output_bytes": 1288,
+          "output_sha256": "7911eb2ea4e91ddd69553dd3fea839638f96ec389129d229509b6ffa137aaf44",
+          "output": "{\n  \"map\": \"花砖巷\",\n  \"greedyReversals\": 13,\n  \"example\": {\n    \"path\": [],\n    \"acting\": 0,\n    \"options\": [\n      {\n        \"k\": 0,\n        \"own\": \"B4\",\n        \"rem\": 4,\n        \"forced\": \"C2\",\n        \"result\": -1,\n        \"without\": 1\n      },\n      {\n        \"k\": 1,\n        \"own\": \"C4\",\n        \"rem\": 5,\n        \"forced\": \"D1\",\n        \"result\": 0,\n        \"without\": 0\n      }\n    ]\n  },\n  \"winningTranscript\": [\n    1,\n    1,\n    0,\n    0,\n    0,\n    0,\n    1,\n    0,\n    1,\n    0,\n    0\n  ]\n}\n{\n  \"map\": \"钟楼街\",\n  \"greedyReversals\": 1,\n  \"example\": {\n    \"path\": [\n      0,\n      1,\n      0,\n      1,\n      1,\n      1,\n      0,\n      1,\n      0\n    ],\n    \"acting\": 1,\n    \"options\": [\n      {\n        \"k\": 0,\n        \"own\": \"C5\",\n        \"rem\": 1,\n        \"forced\": \"B1\",\n        \"result\": -1,\n        \"without\": 0\n      },\n      {\n        \"k\": 1,\n        \"own\": \"C4\",\n        \"rem\": 2,\n        \"forced\": \"C1\",\n        \"result\": 0,\n        \"without\": 0\n      }\n    ]\n  },\n  \"winningTranscript\": [\n    0,\n    0,\n    1,\n    0,\n    0,\n    0,\n    1,\n    1,\n    1,\n    0,\n    0,\n    0\n  ]\n}\n{\n  \"map\": \"码头里\",\n  \"greedyReversals\": 0,\n  \"example\": null,\n  \"winningTranscript\": [\n    0,\n    0,\n    1,\n    0,\n    0,\n    0,\n    0,\n    1,\n    1,\n    0,\n    1,\n    0\n  ]\n}\n"
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "output_bytes": 2312,
+          "output_sha256": "205da427baf7aeba347107aefdb8614d16346d4dcac50d43ae83c1ae51b62824",
+          "output": "127.0.0.1 - - [03/Dec/2026 10:37:38] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:38] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:38] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:38] \"GET /board.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:38] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:41] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:41] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:41] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:41] \"GET /board.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:41] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:49] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:49] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:49] \"GET /board.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:49] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:49] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:50] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:50] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:50] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:50] \"GET /board.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:50] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:51] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:51] \"GET /board.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:51] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:51] \"GET /app.js HTTP/1.1\" 200 -\n127.0.0.1 - - [03/Dec/2026 10:37:51] \"GET /engine.js HTTP/1.1\" 200 -\n{\n  \"chromium\": \"156.0.8078.79\",\n  \"offline\": \"local loopback HTTP only\",\n  \"desktop\": \"1366x868\",\n  \"mobile\": \"390x844 touch emulation\",\n  \"reduced_motion\": true,\n  \"keyboard\": \"Tab, Enter, Escape, 2 and Space\",\n  \"full_solo\": \"red wins on move 11\",\n  \"replay\": \"turn 9 immediate win and the unchosen blocked move, turn 1 divergent optimal outcomes in touch replay; archive unchanged\",\n  \"preview_endings\": [\n    \"自走进站\",\n    \"借步进站\",\n    \"末班钟响\"\n  ],\n  \"undo\": \"entire solo pair\",\n  \"restored\": true,\n  \"invalid_storage\": \"recovered\",\n  \"local_duo\": \"blue turn after first move\",\n  \"page_errors\": [],\n  \"external_requests\": []\n}\n"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "project": "cue-cut-duet--856be5--p10",
+      "commit": "e3764a319a246a660cb4183e5cf15f1e145e63c2",
+      "tree": "9c81f1d796ed6200a49bf93695185f7c0958333c",
+      "checks": [
+        {
+          "command": "node tests/spike.mjs",
+          "exit": 0,
+          "output_bytes": 123,
+          "output_sha256": "8e674fbc58a354798201631d5f753eaedc2176f4243db7cce2d42860a299a522",
+          "output": "{\"rate\":8000,\"observedPeaks\":[2000,6000,1000],\"closedFramesZero\":770,\"wrapRadians\":0.01999999999999982,\"stillSilent\":true}\n"
+        },
+        {
+          "command": "node tests/phrases.mjs",
+          "exit": 0,
+          "output_bytes": 202,
+          "output_sha256": "d3ff3146bd5daefcdbf17073126e8ac0f53f68a7977bf9139a37b527b57190f2",
+          "output": "{\n  \"cases\": 278,\n  \"probes\": 444800,\n  \"unchangedSource\": true,\n  \"otherTrackPreserved\": true,\n  \"localSpliceMilliseconds\": 12,\n  \"changedPcmFrames\": 31979,\n  \"changedOutsideWindowAndGateRelease\": 0\n}\n"
+        },
+        {
+          "command": "node tests/audio.mjs",
+          "exit": 0,
+          "output_bytes": 537,
+          "output_sha256": "c42f783882a89228fdc7556883cb85600671ef222f95f6d44ef8281de8f87dc8",
+          "output": "{\n  \"sampleRate\": 32000,\n  \"frames\": 160000,\n  \"seconds\": 5,\n  \"writtenWavBytes\": 320044,\n  \"maximumDecodedError\": 0.00001525906737637195,\n  \"sampleHashes\": [\n    \"75fd279304c92f1d74624a993b3eb29cc07dcb340dafa6bba0aec1eb7ae65589\",\n    \"06dd1ed9c1cbb35424558965bf9766f0f3213948929634a345f327812e57be34\",\n    \"c42ece5443f1f8cec165d42e2da408ddf47d9533be63ce5d3bfb120615194c8d\"\n  ],\n  \"originalRms\": 0.2006316386179612,\n  \"alternateRms\": 0.19491596861077556,\n  \"changedFrames\": 12292,\n  \"unexpectedChangedFrames\": 0,\n  \"rejectedScores\": 8\n}\n"
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "output_bytes": 780,
+          "output_sha256": "ede9f0a80305c1fa1c84f13e9461211e814a27ce9cffd969256f4ef1345e6f14",
+          "output": "{\"browser\": \"156.0.8078.79\", \"desktop\": [1280, 900], \"touch\": [390, 844], \"monitorPeak\": {\"free-default-closed\": 0, \"free-held-open\": 0.8298301100730896, \"free-released-closed\": 0, \"free-window-blur\": 0, \"phrase\": 0.8273453712463379, \"record-disc\": 0.8295075297355652, \"record-gate\": 0.6745351552963257}, \"discPoints\": 54, \"gatePoints\": [[0, 0], [0.03250793650793469, 1], [0.4504671201814062, 0], [0.7198185941043078, 1], [1.0866938775510193, 0]], \"desktopKeyboard\": true, \"touchDiscAndGate\": true, \"loopPastFiveSeconds\": true, \"invalidImportKeepsScore\": true, \"reloadRestoresScore\": true, \"cancelRestoresTake\": true, \"reducedMotionTested\": true, \"cutPreviewNonDestructive\": true, \"reverseThenUndo\": true, \"touchGateCopy\": true, \"eighthBeatDiffIntervals\": true, \"pageErrors\": []}\n"
+        },
+        {
+          "command": "node tests/audio.mjs evidence/browser-score.json evidence/browser.wav",
+          "exit": 0,
+          "output_bytes": 672,
+          "output_sha256": "0b5f3c560576234afbd689cafd47612ea7e89a5e7592aced0eb2779ecb74a3cc",
+          "output": "{\n  \"sampleRate\": 32000,\n  \"frames\": 160000,\n  \"seconds\": 5,\n  \"writtenWavBytes\": 320044,\n  \"maximumDecodedError\": 0.00001525906737637195,\n  \"sampleHashes\": [\n    \"75fd279304c92f1d74624a993b3eb29cc07dcb340dafa6bba0aec1eb7ae65589\",\n    \"06dd1ed9c1cbb35424558965bf9766f0f3213948929634a345f327812e57be34\",\n    \"c42ece5443f1f8cec165d42e2da408ddf47d9533be63ce5d3bfb120615194c8d\"\n  ],\n  \"originalRms\": 0.2006316386179612,\n  \"alternateRms\": 0.19491596861077556,\n  \"changedFrames\": 12292,\n  \"unexpectedChangedFrames\": 0,\n  \"rejectedScores\": 8,\n  \"browserExportError\": 0.00001525879986307918,\n  \"browserWavSha\": \"fb273c05a9dc0308fbbe493dd6671b83c515c3f8f99b1d25565bb74274d4b012\"\n}\n"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "project": "dictionary-night-shift--856be5--p11",
+      "commit": "aa8fbbe15e962909e5ecd54fbfe29146226965b6",
+      "tree": "a93d38a620920e0e2e9c54c0b2f7ad94452056da",
+      "checks": [
+        {
+          "command": "node tests/engine.test.js",
+          "exit": 0,
+          "output_bytes": 1099,
+          "output_sha256": "af5a7a5c3ef30d5de7c9b17575e95c9c865474a1e163549f2df2ccf24149b104",
+          "output": "雨停在掌心\n雨跟着最后一个人上车。\n我在起雾的玻璃上描出掌纹，\n用袖口轻轻擦去呼吸。\n到了桥头，灯影还在，\n像有人把回程也买了票。\n江声倒着走\n江走它的，车走它的。\n每逢换挡，口信便轻轻一颤。\n她把空座让给邮戳，\n自己站着，听旧址往后退。\n一声轮响，把两岸缝在一起。\n捎给旧地址\n下桥时，雨留在了另一岸。\n车灯把口信送到巷口，\n我的口袋里还压着桥墩。\n母亲问一路怎样。我说，桥墩，\n说完才发觉，那是上一站的名字。\nPASS three distinct complete originals and expected fixed readings\nPASS all signed whole shifts -99 through +99, across 3 banks × 3 stations\nPASS pin holds an occurrence, remembers its book and signed step, independent station edits\nPASS unmarked starting score and whitespace on folded paper\nPASS invalid or oversized inputs fail\nPASS 4096 steps fit file and paper limits, preserving operation order\nPASS occurrence adoption preserves source and independently replays both score generations\n7 test groups passed\n"
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "output_bytes": 705,
+          "output_sha256": "72160c174e03d8e059c5e6c9a2046748972df1cb109751db6f3232f69626612a",
+          "output": "Chromium 156.0.8078.79\nSaved reader score → two author scores → reload → return twice across reloads; full history restored\nDesktop 1280×900 keyboard, focus, per-line change, pin, comparison, station navigation, JSON download/reopen and bad input retention passed\nA5 single page: DOM→PDF→extracted paper score→reader; all 7 events retained, final station and last shift individually reversible\nRead-only four-step author replay; occurrence-level adoption, independent return codes, frozen draft after reload, undo and A5 landscape parallel PDF roundtrip passed.\nTouch 390×844 / 320×700 width, reduced motion, pinned cross-bank word and line step passed\nPage errors: 0; external requests: 0\n"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "project": "one-ring-only--856be5--p12",
+      "commit": "aa8fbbe15e962909e5ecd54fbfe29146226965b6",
+      "tree": "cbc5091e8d98b781d1c5e071c72f7344c38ec9a6",
+      "checks": [
+        {
+          "command": "node tests/oracle.js",
+          "exit": 0,
+          "output_bytes": 154,
+          "output_sha256": "f826853b1d4592f4687e65fc4aa8a855881f5c8dd2e5ba70a8118b88421ac530",
+          "output": "{\"targetsChecked\":2240,\"impossible\":1355,\"mismatches\":0,\"coverage\":\"15 inventory/kernel configurations, 4 input beats, full target space including tail\"}\n"
+        },
+        {
+          "command": "node tests/levels.js",
+          "exit": 0,
+          "output_bytes": 1460,
+          "output_sha256": "916935c38dd135be928c92b0853792a547d6e1deca8b5683dfe03fcc1e8e7977",
+          "output": "{\n  \"checked\": [\n    {\n      \"name\": \"两声过廊\",\n      \"enumeratedScores\": 256,\n      \"checkedTail\": \"10\",\n      \"minimumStrikes\": 2,\n      \"example\": [\n        1,\n        0,\n        2,\n        0\n      ]\n    },\n    {\n      \"name\": \"折返的短句\",\n      \"enumeratedScores\": 1024,\n      \"checkedTail\": \"01\",\n      \"minimumStrikes\": 3,\n      \"example\": [\n        0,\n        1,\n        0,\n        2,\n        1\n      ]\n    },\n    {\n      \"name\": \"同拍入场\",\n      \"enumeratedScores\": 4096,\n      \"checkedTail\": \"001\",\n      \"minimumStrikes\": 4,\n      \"example\": [\n        1,\n        0,\n        0,\n        0,\n        2,\n        3\n      ]\n    },\n    {\n      \"name\": \"三重拱券\",\n      \"enumeratedScores\": 4096,\n      \"checkedTail\": \"001\",\n      \"minimumStrikes\": 4,\n      \"example\": [\n        0,\n        0,\n        2,\n        3,\n        0,\n        1\n      ]\n    },\n    {\n      \"name\": \"黑场起奏\",\n      \"enumeratedScores\": 16384,\n      \"checkedTail\": \"0101\",\n      \"minimumStrikes\": 5,\n      \"example\": [\n        3,\n        2,\n        0,\n        2,\n        0,\n        0,\n        1\n      ]\n    },\n    {\n      \"name\": \"末班谢幕\",\n      \"enumeratedScores\": 65536,\n      \"checkedTail\": \"1001\",\n      \"minimumStrikes\": 6,\n      \"example\": [\n        0,\n        3,\n        3,\n        0,\n        2,\n        0,\n        0,\n        1\n      ]\n    }\n  ],\n  \"invalidDefinitions\": 10,\n  \"invalidScores\": 3,\n  \"impossibleTail\": true,\n  \"zeroStockEmpty\": true\n}\n"
+        },
+        {
+          "command": "node tests/families.js",
+          "exit": 0,
+          "output_bytes": 570,
+          "output_sha256": "b850df05deacb4d87a660d847c5012cd7b93e6da06374217dbd7b2001a77119f",
+          "output": "{\n  \"cases\": 230,\n  \"chapters\": [\n    {\n      \"chapter\": \"两声过廊\",\n      \"cost\": 2,\n      \"optimalScores\": 1\n    },\n    {\n      \"chapter\": \"折返的短句\",\n      \"cost\": 3,\n      \"optimalScores\": 2\n    },\n    {\n      \"chapter\": \"同拍入场\",\n      \"cost\": 4,\n      \"optimalScores\": 3\n    },\n    {\n      \"chapter\": \"三重拱券\",\n      \"cost\": 4,\n      \"optimalScores\": 1\n    },\n    {\n      \"chapter\": \"黑场起奏\",\n      \"cost\": 5,\n      \"optimalScores\": 1\n    },\n    {\n      \"chapter\": \"末班谢幕\",\n      \"cost\": 6,\n      \"optimalScores\": 2\n    }\n  ]\n}\n"
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "output_bytes": 3789,
+          "output_sha256": "26fe2d107827bcdedbbca0b900dcfe19976dc75c3faa752d854f4a743181ea9d",
+          "output": "{\n  \"chromium\": \"156.0.8078.79\",\n  \"checks\": [\n    \"loopback-only entry loads the opening puzzle\",\n    \"rules dialog opens\",\n    \"keyboard toggles and moves focus\",\n    \"inventory refusal preserves original score\",\n    \"draft restores after offline reload\",\n    \"hint locates first remaining correction\",\n    \"opening puzzle solved via normal controls\",\n    \"real Web Audio output lamp / 4 oscillators\",\n    \"real Web Audio output A / 2 oscillators\",\n    \"real Web Audio output B / 2 oscillators\",\n    \"real Web Audio output both / 4 oscillators\",\n    \"muted replay advances through tails and restores edited draft\",\n    \"chapter 2 solved including tail beats at optimum 3\",\n    \"coincident arrivals display both origins and extinguish the lamp\",\n    \"chapter 3 solved including tail beats at optimum 4\",\n    \"chapter 4 solved including tail beats at optimum 4\",\n    \"chapter 5 solved including tail beats at optimum 5\",\n    \"chapter 6 solved including tail beats at optimum 6\",\n    \"export includes authored puzzle and current score\",\n    \"invalid JSON yields a recoverable error\",\n    \"invalid score rejected\",\n    \"custom tail-only impossible challenge detected\",\n    \"imported score is playable and answer can be inspected\",\n    \"custom puzzle and solved replay restored after reload\",\n    \"new custom copy starts with independent personal record\",\n    \"opening a same-content custom copy preserves authored draft\",\n    \"authored draft survives reload after copy\",\n    \"reimport without score resumes only the custom draft\",\n    \"restart of imported draft persists\",\n    \"two optimum scores are counted\",\n    \"alternative optimal first track identified\",\n    \"two strikes cancel vs silence on beat four\",\n    \"studying both optimum scores leaves personal draft intact\",\n    \"first of two sources locates the original wooden strike\",\n    \"second of two sources locates the brass strike\",\n    \"V1 last known custom snapshot migrates\",\n    \"migration protects the recoverable original after restarting its copy\",\n    \"unique optimum has one score and includes tail-source inspection\",\n    \"unique optimal score shows a delayed tail even without an alternative\",\n    \"touch, mute and hint work at 390px with reduced motion\",\n    \"390px viewport has no horizontal overflow\",\n    \"touch-only play completes a level\",\n    \"320px viewport has no horizontal overflow\",\n    \"tail-to-origin touch jump preserves tail selection across mobile grid groups\",\n    \"320px optimal comparison fits dialog\",\n    \"no browser exceptions\"\n  ],\n  \"browserErrors\": [],\n  \"desktop\": [\n    1366,\n    900\n  ],\n  \"touch\": [\n    390,\n    844\n  ],\n  \"origins\": \"127.0.0.1 static server; all external requests blocked\",\n  \"measurements\": {\n    \"lamp\": {\n      \"events\": [\n        [\n          \"sine\",\n          660\n        ],\n        [\n          \"sine\",\n          660\n        ],\n        [\n          \"sine\",\n          660\n        ],\n        [\n          \"sine\",\n          660\n        ]\n      ],\n      \"peak\": 0.14703096449375153\n    },\n    \"A\": {\n      \"events\": [\n        [\n          \"sine\",\n          174.6\n        ],\n        [\n          \"sine\",\n          174.6\n        ]\n      ],\n      \"peak\": 0.1418575942516327\n    },\n    \"B\": {\n      \"events\": [\n        [\n          \"triangle\",\n          392\n        ],\n        [\n          \"triangle\",\n          392\n        ]\n      ],\n      \"peak\": 0.14393089711666107\n    },\n    \"both\": {\n      \"events\": [\n        [\n          \"sine\",\n          174.6\n        ],\n        [\n          \"sine\",\n          174.6\n        ],\n        [\n          \"triangle\",\n          392\n        ],\n        [\n          \"triangle\",\n          392\n        ]\n      ],\n      \"peak\": 0.14393089711666107\n    }\n  },\n  \"audio\": \"real AudioContext graph, analyser peak > 0.001; emitted oscillator count by mode\"\n}\n"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "project": "rational-word-witness--856be5--p13",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "798888fd468f705556f0904271c67df2d5b5606f",
+      "checks": [
+        {
+          "command": "python demo/run.py",
+          "exit": 0,
+          "output_bytes": 594,
+          "output_sha256": "3cd008d2ec5023a8440df7f60353431497a5286fc97f188d0bd40f1d0f0435e1",
+          "output": "account-equivalent: equivalent; basis dimension=2 [verified]\naccount-regression: word=['deposit', 'tick'] left=3/4 right=1 difference=-1/4 [verified]\ncancel: equivalent; basis dimension=2 [verified]\nfourth-difference: word=['t', 't', 't', 't'] left=352 right=328 difference=24 [verified]\nempty-witness: word=[] left=2 right=1/2 difference=3/2 [verified]\nfirst-token: word=['z'] left=2 right=1 difference=1 [verified]\ninvalid_proof: closure mismatch for 'deposit'\ninvalid_input: left.final[0]: expected integer or signed 'p/q' with positive denominator\ninconclusive: scalar work budget exceeded\n"
+        },
+        {
+          "command": "python -m unittest -v",
+          "exit": 0,
+          "output_bytes": 1506,
+          "output_sha256": "3ba52f129179ed76ca5f0ac6e43bec4c08c6e7e8530fbefc1d9427ee863a0ca1",
+          "output": "test_errors_and_budget (test_rww.CommandLine.test_errors_and_budget) ... ok\ntest_exact_numeric_limit (test_rww.CommandLine.test_exact_numeric_limit) ... ok\ntest_exchange_from_files (test_rww.CommandLine.test_exchange_from_files) ... ok\ntest_account_replacement_trace (test_rww.ProofChecks.test_account_replacement_trace) ... ok\ntest_basis_change_and_signed_cancellation (test_rww.ProofChecks.test_basis_change_and_signed_cancellation) ... ok\ntest_hand_checked_bound_empty_and_order (test_rww.ProofChecks.test_hand_checked_bound_empty_and_order) ... ok\ntest_invalid_shapes_token_and_weight (test_rww.ProofChecks.test_invalid_shapes_token_and_weight) ... ok\ntest_mutated_proofs (test_rww.ProofChecks.test_mutated_proofs) ... ok\ntest_seeded_path_oracle (test_rww.ProofChecks.test_seeded_path_oracle) ... ok\ntest_witness_minimality_order_and_trace (test_rww.ProofChecks.test_witness_minimality_order_and_trace) ... ok\ntest_zero_initial_and_empty_alphabet (test_rww.ProofChecks.test_zero_initial_and_empty_alphabet) ... ok\ntest_empty_alphabet_and_reachable_zero_series_by_cancellation (test_trim.TrimTests.test_empty_alphabet_and_reachable_zero_series_by_cancellation) ... ok\ntest_projection_preserves_each_series (test_trim.TrimTests.test_projection_preserves_each_series) ... ok\ntest_reject_substituted_map_coefficient_and_source (test_trim.TrimTests.test_reject_substituted_map_coefficient_and_source) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.258s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "project": "region-step--856be5--p14",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "e375e9607aff0158eed67d6b08382735a414daec",
+      "checks": [
+        {
+          "command": "python region_step.py examples/release.scxml --script examples/release.json",
+          "exit": 0,
+          "output_bytes": 1432,
+          "output_sha256": "5b22a71b4848e3994bfeda3e11174230522d8aca2502c7003f18c5f9f2bff476",
+          "output": "#0 (startup)\n  initial · | enter desk → enter picture → enter p_wait → enter caption → enter c_wait\n  leaves = p_wait, c_wait\n#1 go\n  external go | exit c_wait → +audit.caption.left@c_wait/onexit → exit p_wait → +audit.picture.left@p_wait/onexit → take p_wait/t1 → +audit.picture.go@p_wait/t1/transition → take c_wait/t1 → +audit.caption.go@c_wait/t1/transition → enter p_stage → +picture.loaded@p_stage/onentry → enter c_load\n  eventless · | exit p_stage → take p_stage/t1 → enter p_check\n  internal audit.caption.left | (ignored)\n  internal audit.picture.left | (ignored)\n  internal audit.picture.go | (ignored)\n  internal audit.caption.go | (ignored)\n  internal picture.loaded | exit c_load → take c_load/t1 → enter c_check\n  leaves = p_check, c_check\n#2 advance\n  external advance | exit c_check → take c_check/t1 → enter c_ok → +done.state.caption@caption/completion\n    c_check/t1 preempts desk/t1 (descendant-source, shared c_check)\n  internal done.state.caption | (ignored)\n  leaves = p_check, c_ok\n#3 finish\n  external finish | exit p_check → take p_check/t1 → enter p_ok → +done.state.picture@picture/completion → +done.state.desk@desk/completion\n  internal done.state.picture | (ignored)\n  internal done.state.desk | exit c_ok → exit caption → exit p_ok → exit picture → exit desk → take desk/t2 → enter published\n  leaves = published\ncompleted | published\n"
+        },
+        {
+          "command": "python -m unittest discover -s tests -v",
+          "exit": 0,
+          "output_bytes": 2635,
+          "output_sha256": "857497e2cba77a600f527503d2baeee069b79b2896037448acc58d19cff4540c",
+          "output": "test_both_regions_move_in_one_microstep (test_region.MacroTests.test_both_regions_move_in_one_microstep) ... ok\ntest_deep_target_omits_ancestor_initial_action_and_fills_sibling_region (test_region.MacroTests.test_deep_target_omits_ancestor_initial_action_and_fills_sibling_region) ... ok\ntest_event_descriptors_and_same_source_document_order (test_region.MacroTests.test_event_descriptors_and_same_source_document_order) ... ok\ntest_eventless_before_fifo_and_ignored_event_receipts (test_region.MacroTests.test_eventless_before_fifo_and_ignored_event_receipts) ... ok\ntest_internal_limit_does_not_consume_pending_event (test_region.MacroTests.test_internal_limit_does_not_consume_pending_event) ... ok\ntest_internal_vs_external_compound_source (test_region.MacroTests.test_internal_vs_external_compound_source) ... ok\ntest_later_child_preempts_earlier_parent (test_region.MacroTests.test_later_child_preempts_earlier_parent) ... ok\ntest_limit_preserves_pending_selection (test_region.MacroTests.test_limit_preserves_pending_selection) ... ok\ntest_region_done_before_parallel_done (test_region.MacroTests.test_region_done_before_parallel_done) ... ok\ntest_stable_boundaries (test_region.MacroTests.test_stable_boundaries) ... ok\ntest_targetless_transition_can_coexist_with_global_exit (test_region.MacroTests.test_targetless_transition_can_coexist_with_global_exit) ... ok\ntest_terminal_retains_unconsumed_external_and_internal (test_region.MacroTests.test_terminal_retains_unconsumed_external_and_internal) ... ok\ntest_unrelated_conflicts_use_earlier_selecting_leaf (test_region.MacroTests.test_unrelated_conflicts_use_earlier_selecting_leaf) ... ok\ntest_w3c_null_harness_models (test_region.MacroTests.test_w3c_null_harness_models) ... ok\ntest_whole_parallel_exit_and_inherited_dedup (test_region.MacroTests.test_whole_parallel_exit_and_inherited_dedup) ... ok\ntest_cli_json_human_and_error_codes (test_region.ProfileTests.test_cli_json_human_and_error_codes) ... ok\ntest_empty_transition_is_an_invalid_model (test_region.ProfileTests.test_empty_transition_is_an_invalid_model) ... ok\ntest_malformed_dtd_and_invalid_version (test_region.ProfileTests.test_malformed_dtd_and_invalid_version) ... ok\ntest_rejections_include_line_and_cause (test_region.ProfileTests.test_rejections_include_line_and_cause) ... ok\ntest_restore_disjoint_targets_and_fill_remaining_region (test_region.ProfileTests.test_restore_disjoint_targets_and_fill_remaining_region) ... ok\ntest_script_validation (test_region.ProfileTests.test_script_validation) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.309s\n\nOK\n"
+        },
+        {
+          "command": "python -O -m unittest discover -s tests -v",
+          "exit": 0,
+          "output_bytes": 2635,
+          "output_sha256": "5227e91460cb65576e3c627373f844af816e87bdca47c765b7bf7727af0abc85",
+          "output": "test_both_regions_move_in_one_microstep (test_region.MacroTests.test_both_regions_move_in_one_microstep) ... ok\ntest_deep_target_omits_ancestor_initial_action_and_fills_sibling_region (test_region.MacroTests.test_deep_target_omits_ancestor_initial_action_and_fills_sibling_region) ... ok\ntest_event_descriptors_and_same_source_document_order (test_region.MacroTests.test_event_descriptors_and_same_source_document_order) ... ok\ntest_eventless_before_fifo_and_ignored_event_receipts (test_region.MacroTests.test_eventless_before_fifo_and_ignored_event_receipts) ... ok\ntest_internal_limit_does_not_consume_pending_event (test_region.MacroTests.test_internal_limit_does_not_consume_pending_event) ... ok\ntest_internal_vs_external_compound_source (test_region.MacroTests.test_internal_vs_external_compound_source) ... ok\ntest_later_child_preempts_earlier_parent (test_region.MacroTests.test_later_child_preempts_earlier_parent) ... ok\ntest_limit_preserves_pending_selection (test_region.MacroTests.test_limit_preserves_pending_selection) ... ok\ntest_region_done_before_parallel_done (test_region.MacroTests.test_region_done_before_parallel_done) ... ok\ntest_stable_boundaries (test_region.MacroTests.test_stable_boundaries) ... ok\ntest_targetless_transition_can_coexist_with_global_exit (test_region.MacroTests.test_targetless_transition_can_coexist_with_global_exit) ... ok\ntest_terminal_retains_unconsumed_external_and_internal (test_region.MacroTests.test_terminal_retains_unconsumed_external_and_internal) ... ok\ntest_unrelated_conflicts_use_earlier_selecting_leaf (test_region.MacroTests.test_unrelated_conflicts_use_earlier_selecting_leaf) ... ok\ntest_w3c_null_harness_models (test_region.MacroTests.test_w3c_null_harness_models) ... ok\ntest_whole_parallel_exit_and_inherited_dedup (test_region.MacroTests.test_whole_parallel_exit_and_inherited_dedup) ... ok\ntest_cli_json_human_and_error_codes (test_region.ProfileTests.test_cli_json_human_and_error_codes) ... ok\ntest_empty_transition_is_an_invalid_model (test_region.ProfileTests.test_empty_transition_is_an_invalid_model) ... ok\ntest_malformed_dtd_and_invalid_version (test_region.ProfileTests.test_malformed_dtd_and_invalid_version) ... ok\ntest_rejections_include_line_and_cause (test_region.ProfileTests.test_rejections_include_line_and_cause) ... ok\ntest_restore_disjoint_targets_and_fill_remaining_region (test_region.ProfileTests.test_restore_disjoint_targets_and_fill_remaining_region) ... ok\ntest_script_validation (test_region.ProfileTests.test_script_validation) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.354s\n\nOK\n"
+        },
+        {
+          "command": "python region_step.py examples/paired-targets.scxml --event restore",
+          "exit": 0,
+          "output_bytes": 307,
+          "output_sha256": "364553a5b19d47255ad397fcff53f5c1aeb082b97d9342a0f646385e090222a1",
+          "output": "#0 (startup)\n  initial · | enter idle\n  leaves = idle\n#1 restore\n  external restore | exit idle → take idle/t1 → enter press → enter ink → enter inkReady → enter plate → enter plateReady → enter bell → enter quiet\n  leaves = inkReady, plateReady, quiet\nstable | inkReady, plateReady, quiet\n"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "project": "omega-marking-tree--856be5--p15",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "945df9395a1111628cff45c121ab2a170081566b",
+      "checks": [
+        {
+          "command": "sh demo.sh",
+          "exit": 0,
+          "output_bytes": 5102,
+          "output_sha256": "96811dde2e3fe8f2c8d6f1414cfb1abb3243e64fd2b4770fae270923fb04f5d5",
+          "output_excerpt": "\nring\nPLACES idle | busy\nTREE complete • 5 nodes\n  #0    root  [2, 0]\n  #1    #0 --start--> #1  [1, 1]\n  #2    #1 --start--> #2  [0, 2]\n  #3    #1 --finish--> #3  [2, 0]\n        closes on #0\n  #4    #2 --finish--> #4  [1, 1]\n        closes on #1\nTARGETS\n  [0, 2]  covered at #2\n    concrete ['start', 'start'] → [0, 2]\n  [1, 2]  uncoverable\n  [1, 1]  covered at #1\n    concrete ['start'] → [1, 1]\nBOUNDS\n  idle  bounded (max 2)\n  busy  bounded (max 2)\n{\n  \"verified\": true,\n  \"complete\": true,\n  \"nodes_checked\": 5,\n  \"edges_checked\": 4,\n  \"accelerations_checked\": 0,\n  \"traces_replayed\": 2,\n  \"open_edges\": 0\n}\n\npipeline\nPLACES raw | finished\nTREE complete • 6 nodes\n  #0    root  [0, 0]\n  #1    #0 --supply--> #1  ['ω', 0]\n        after firing [2, 0]\n        compare ancestor #0 → ω in raw\n  #2    #1 --supply--> #2  ['ω', 0]\n        closes on #1\n  #3    #1 --assemble--> #3  ['ω', 'ω']\n        after firing ['ω', 1]\n        compare ancestor #1 → ω in finished\n  #4    #3 --supply--> #4  ['ω', 'ω']\n        closes on #3\n  #5    #3 --assemble--> #5  ['ω', 'ω']\n        closes on #3\nTARGETS\n  [0, 3]  covered at #3\n    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble', 'assemble'] → [1, 3]\n  [4, 2]  covered at #3\n    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble'] → [4, 2]\nBOUNDS\n  raw  unbounded (first ω at #1)\n  finished  unbounded (first ω at #3)\n{\n  \"verified\": true,\n  \"complete\": true,\n  \"nodes_checked\": 6,\n  \"edges_checked\": 5,\n  \"accelerations_checked\": 2,\n  \"traces_replayed\": 2,\n  \"open_edges\": 0\n}\n\nexclusive\nPLACES idle | mode_a | mode_b | stock_a | stock_b\nTREE complete • 7 nodes\n  #0    root  [1, 0, 0, 0, 0]\n  #1    #0 --choose_a--> #1  [0, 1, 0, 0, 0]\n  #2    #0 --choose_b--> #2  [0, 0, 1, 0, 0]\n  #3    #1 --make_a--> #3  [0, 1, 0, 'ω', 0]\n        after firing [0, 1, 0, 1, 0]\n        compare ancestor #1 → ω in stock_a\n  #4    #2 --make_b--> #4  [0, 0, 1, 0, 'ω']\n        after firing [0, 0, 1, 0, 1]\n        compare ancestor #2 → ω in stock_b\n  #5    #3 --make_a--> #5  [0, 1, 0, 'ω', 0]\n        closes on\n…\n #2    #1 --duplicate--> #2  ['ω']\n        closes on #1\nTARGETS\n  [5]  covered at #1\n    concrete ['duplicate', 'duplicate', 'duplicate', 'duplicate'] → [5]\n  [1000000]  covered at #1\n    symbolic proof only (no sampled trace)\nBOUNDS\n  buffer  unbounded (first ω at #1)\n{\n  \"verified\": true,\n  \"complete\": true,\n  \"nodes_checked\": 3,\n  \"edges_checked\": 2,\n  \"accelerations_checked\": 1,\n  \"traces_replayed\": 1,\n  \"open_edges\": 0\n}\n\nnode budget = 2\nPLACES raw | finished\nTREE partial (node budget) • 2 nodes\n  #0    root  [0, 0]\n  #1    #0 --supply--> #1  ['ω', 0]\n        after firing [2, 0]\n        compare ancestor #0 → ω in raw\n        open transitions: supply, assemble\nTARGETS\n  [0, 3]  covered\n    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble', 'assemble'] → [1, 3]\n  [4, 2]  covered\n    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble'] → [4, 2]\nBOUNDS\n  raw  unbounded (first ω at #1)\n  finished  unknown\n{\n  \"verified\": true,\n  \"complete\": false,\n  \"nodes_checked\": 2,\n  \"edges_checked\": 1,\n  \"accelerations_checked\": 1,\n  \"traces_replayed\": 2,\n  \"open_edges\": 2\n}\n\nunsupported reset arc\ninvalid: transitions[0]: unsupported ['reset'] / missing [] keys\ndiagnosed, exit 2\n\nreopen a one-node proof for six new targets without fresh sampling\nPLACES outbox | inbox\nTREE partial (node budget) • 1 nodes\n  #0    root  [1, 0]\n        open transitions: send\nTARGETS\n  [0, 1]  covered\n    concrete ['send'] → [0, 1]\n  [9, 9]  unknown\nBOUNDS\n  outbox  unknown\n  inbox  unknown\nPLACES outbox | inbox\nTREE partial (node budget) • 1 nodes\n  #0    root  [1, 0]\n        open transitions: send\nTARGETS\n  [1, 0]  covered at #0\n    concrete [] → [1, 0]\n  [0, 0]  covered at #0\n    concrete [] → [1, 0]\n  [0, 1]  covered\n    concrete ['send'] → [0, 1]\n  [1, 1]  unknown\n  [0, 2]  unknown\n  [0, 1]  covered\n    concrete ['send'] → [0, 1]\nBOUNDS\n  outbox  unknown\n  inbox  unknown\n{\n  \"verified\": true,\n  \"complete\": false,\n  \"nodes_checked\": 1,\n  \"edges_checked\": 0,\n  \"accelerations_checked\": 0,\n  \"traces_replayed\": 4,\n  \"open_edges\": 1\n}\n"
+        },
+        {
+          "command": "python tests/validate.py",
+          "exit": 0,
+          "output_bytes": 1526,
+          "output_sha256": "8959912b32d5044f044119981d94349c564635ff0dabeea518e2be6fd9b1190f",
+          "output": "gold ring: 5 nodes, [True, False, True], 2 traces replayed\ngold producer: 3 nodes, [True, True], 1 traces replayed\ngold pipeline: 6 nodes, [True, True], 2 traces replayed\ngold exclusive: 7 nodes, [True, True, False], 2 traces replayed\nmulti-pass acceleration: node 10, raw [1,3,2], ancestors #4, #0, #1, three omega coordinates\ncomplete BFS: 64 conservative nets, 4800 targets, all maxima agree\nbackward antichain: 48 weighted nets (26 with unbounded places), 768 targets agree\nreject sibling ancestor: nodes[3]: acceleration outside ancestor chain\nreject missing enabled edge: nodes[4]: enabled branches mismatch\nreject unjustified omega: nodes[1].mark: expected [0, 1, 0, 0, 0], received [0, 1, 0, 0, 'ω']\nreject wrong raw firing: nodes[3].raw: expected [0, 1, 0, 1, 0], received [0, 1, 0, 9, 0]\nreject wrong growth coordinate: nodes[3]: accelerated coordinates: expected [3], received [4]\nreject merged exclusive targets: queries[2].node: expected None, received 3\nreject invalid concrete trace: queries[0]: disabled witness transition\nreject invented closure: nodes[1].repeat: expected None, received 0\nreject premature partial: nodes[4]: open branch before budget\nreject boolean index: nodes[3]: acceleration outside ancestor chain\nreject changed model digest: input digest: expected 'a76d62096670100c3ac818d7d15124c1497567d7dbaf45fb55a6d261545aca42', received 'bad'\nboundaries: partial budgets 1/2, exact budget completion, deadlock, empty trace, self-loop, large integers, unsupported arcs and non-natural counts\nPASS\n"
+        },
+        {
+          "command": "python tests/requery.py",
+          "exit": 0,
+          "output_bytes": 687,
+          "output_sha256": "2cecd45166987257caee455ed4d5cc6fc6c6be6ae72f4d321998817ae91474d0",
+          "output": "test_cached_partial_query_without_fresh_search (__main__.RequeryTests.test_cached_partial_query_without_fresh_search) ... ok\ntest_complete_tree_queries_and_prior_certificate (__main__.RequeryTests.test_complete_tree_queries_and_prior_certificate) ... ok\ntest_distinct_evidence_budgets (__main__.RequeryTests.test_distinct_evidence_budgets) ... ok\ntest_files_can_travel_between_processes (__main__.RequeryTests.test_files_can_travel_between_processes) ... ok\ntest_tampered_source_and_reissued_claims_rejected (__main__.RequeryTests.test_tampered_source_and_reissued_claims_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.387s\n\nOK\n"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "project": "azimuth-scene--856be5--p16",
+      "commit": "c9743910bcc7969d0c2f48ff96243b317686389d",
+      "tree": "619a922674b9c7094d6cb3dcaf2ec1adf95b13e1",
+      "checks": [
+        {
+          "command": "python azimuth.py demo/travel.json renders/my-travel",
+          "exit": 0,
+          "output_bytes": 93,
+          "output_sha256": "e5241e5ca9d5d230bd27495e12331a36c9a32bb29316de1860ce22f31a36e1ea",
+          "output": "renders/my-travel/stereo.wav | 22050 Hz | 132347 frames | peak L/R 0.4451/0.3312 | clipped 0\n"
+        },
+        {
+          "command": "python replay.py demo/travel.json renders/my-travel",
+          "exit": 0,
+          "output_bytes": 144,
+          "output_sha256": "014857b82152719ce283d8c5a66b8c5a975f2a973b03e1abe76376899343ac42",
+          "output": "{\n  \"verified\": true,\n  \"input_files\": 13,\n  \"frames\": 132347,\n  \"sha256\": \"330c39d9deae50e2bae80fcac9dbb9be6b52fdd065dbc9785a3157c717aea277\"\n}\n"
+        },
+        {
+          "command": "python verify.py",
+          "exit": 0,
+          "output_bytes": 794,
+          "output_sha256": "b952443e07c6a1bc13523f9a1e471004ff5fb00fb7bd73cd3ac65857977a9021",
+          "output": "moving oracle: block=1 frames=55 max_abs_error=5.55e-17\nmoving oracle: block=7 frames=55 max_abs_error=8.33e-17\nmoving oracle: block=18 frames=55 max_abs_error=5.55e-17\nmoving oracle: block=53 frames=55 max_abs_error=1.11e-16\nstatic unit impulse, silent source, 180-degree tie: PASS\ntravel: 22050 Hz x 132347 frames; RMS L/R 0.061586/0.058375\nleft: 22050 Hz x 132347 frames; RMS L/R 0.079301/0.041945\nright: 22050 Hz x 132347 frames; RMS L/R 0.041945/0.079301\nstored PCM, 1024 versus 137 frames/block: max delta 0 LSB\nstereo source: exit=2 scene error: stereo.wav: expected 1 channel(s)\nmismatched rate: exit=2 scene error: 000.wav: sample rate 22050 differs from source 8000\nsame keyframe time: exit=2 scene error: keyframe times must increase from >=0 and linear gains must be in [0,16]\nPASS\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "return-bus/1",
+  "patch_sha256": "51609c9ee0ce398afce219450721efe947767710c2f240a15055bc05141bdbf6",
+  "inputs": [
+    "studio",
+    "theme",
+    "london",
+    "accra"
+  ],
+  "matrix": {
+    "to-london": {
+      "studio": "1",
+      "theme": "0",
+      "london": "1",
+      "accra": "1/2"
+    },
+    "to-accra": {
+      "studio": "1/2",
+      "theme": "0",
+      "london": "1/2",
+      "accra": "0"
+    }
+  },
+  "max_sum_abs": {
+    "to-london": "5/2",
+    "to-accra": "1"
+  },
+  "routing_ok": false,
+  "findings": [
+    {
+      "code": "DUPLICATE",
+      "output": "to-london",
+      "source": "studio",
+      "net": "1",
+      "paths": 2,
+      "witnesses": [
+        "studio -[#1 ×1/2]-> floor -[#2 ×1]-> to-london",
+        "studio -[#7 ×1/2]-> bridge -[#8 ×1]-> to-london"
+      ]
+    },
+    {
+      "code": "MISSING",
+      "output": "to-london",
+      "source": "theme",
+      "net": "0",
+      "paths": 0,
+      "witnesses": []
+    },
+    {
+      "code": "SELF_RETURN",
+      "output": "to-london",
+      "source": "london",
+      "net": "1",
+      "paths": 1,
+      "witnesses": [
+        "london -[#6 ×1]-> bridge -[#8 ×1]-> to-london"
+      ]
+    },
+    {
+      "code": "MISSING",
+      "output": "to-accra",
+      "source": "theme",
+      "net": "0",
+      "paths": 0,
+      "witnesses": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+击剑小组赛签表复核
+五分制个人循环小组 / FIE 组织规则 2025-12 o.73
+
+输入：roster=examples/alberta/roster.csv  bouts=examples/errors/reversed.csv  paper=examples/alberta/paper.csv
+纸表核对：逐格复录
+参赛者 5 人 · 有效场次 10 · 待查 2 项
+
+组 C · pool-01.csv · 10/10 场 · 总 TS/TR 68/68
+
+封存排位 · 完成更正后，重新对全体小组计算。
+  MISMATCH  paper:2  C[1,2] C1 对 C2：纸表 V5，逐场重建 D4（bouts:2/left_score）
+  MISMATCH  paper:6  C[2,1] C2 对 C1：纸表 D4，逐场重建 V5（bouts:2/right_score）
+
+待查一场 · 两种记录涉及 3 名选手，查证依据见 comparison.csv。
+两边按各自记录演算；决定赛果需核对裁判签表。
+
+逐格来源见 cells.csv；交叉表行代表得分方，列为对手的纸表座号。

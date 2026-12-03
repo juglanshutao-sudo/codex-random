@@ -1,0 +1,29 @@
+test_budget (test_cli.CliTests.test_budget) ... ok
+test_invalid_file (test_cli.CliTests.test_invalid_file) ... ok
+test_malformed (test_cli.CliTests.test_malformed) ... ok
+test_plateau_and_duplicates (test_cli.CliTests.test_plateau_and_duplicates) ... ok
+test_product (test_cli.CliTests.test_product) ... ok
+test_missing_second_parent (test_outputs.OutputTests.test_missing_second_parent) ... ok
+test_output_aliases (test_outputs.OutputTests.test_output_aliases) ... ok
+test_same_path (test_outputs.OutputTests.test_same_path) ... ok
+test_second_replace_failure (test_outputs.OutputTests.test_second_replace_failure) ... ok
+test_separate_pair_matches_v1 (test_outputs.OutputTests.test_separate_pair_matches_v1) ... ok
+test_source_aliases (test_outputs.OutputTests.test_source_aliases) ... ok
+test_ambiguous_source (test_audit.AuditTests.test_ambiguous_source) ... ok
+test_forged_partition (test_audit.AuditTests.test_forged_partition) ... ok
+test_forged_receipt (test_audit.AuditTests.test_forged_receipt) ... ok
+test_historical_receipt_standalone (test_audit.AuditTests.test_historical_receipt_standalone) ... ok
+test_plateau_boundaries (test_audit.AuditTests.test_plateau_boundaries) ... ok
+test_proof_path_is_protected (test_audit.AuditTests.test_proof_path_is_protected) ... ok
+test_scales_and_failure_status (test_audit.AuditTests.test_scales_and_failure_status) ... ok
+test_full_point_centered (test_svg.SvgCoordinates.test_full_point_centered) ... ok
+test_large_translation_tiny_span (test_svg.SvgCoordinates.test_large_translation_tiny_span) ... ok
+test_nearly_flat_reliable_rounding (test_svg.SvgCoordinates.test_nearly_flat_reliable_rounding) ... ok
+test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) ... ok
+test_permutations_on_one_axis (test_svg_order.Orders.test_permutations_on_one_axis) ... ok
+test_rectangles_with_both_extents_and_uncertain_tail (test_svg_order.Orders.test_rectangles_with_both_extents_and_uncertain_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.222s
+
+OK

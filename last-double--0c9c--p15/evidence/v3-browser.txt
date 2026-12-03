@@ -1,0 +1,4 @@
+PASS detached line comparison: 6-2, 4-4 and 2-6; complete playback without changing game
+PASS both exact endings switch 4-4 / 6-2 after a fork and reload
+PASS desktop 1280x850: exact handout 6-2, settled reload, undo, replay, branch, local keyboard move, rules Escape
+PASS touch 390x844: analysis, tapped handout, CPU double closure; no horizontal overflow

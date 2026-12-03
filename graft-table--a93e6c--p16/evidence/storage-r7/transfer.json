@@ -1,0 +1,77 @@
+{
+  "offline_memory_exported": true,
+  "stale_tab_preserved": [
+    {
+      "face": 1,
+      "rot": 0,
+      "pos": 17,
+      "contract": 1
+    },
+    {
+      "rest": true
+    }
+  ],
+  "simultaneous_requests": 2,
+  "committed_requests": 1,
+  "races": [
+    {
+      "request_order": [
+        "A",
+        "B"
+      ],
+      "winner": "A",
+      "loser": "B",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    },
+    {
+      "request_order": [
+        "B",
+        "A"
+      ],
+      "winner": "B",
+      "loser": "A",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    }
+  ],
+  "failed_persistence_exported": [
+    "missing_locks",
+    "indexeddb_denied",
+    "lock_rejected",
+    "transaction_aborted"
+  ],
+  "stale_mirror_ignored": true,
+  "prior_v3_migrated": true,
+  "handoff": {
+    "format": "graft-table/3",
+    "seed": 1601,
+    "log": [
+      {
+        "face": 1,
+        "rot": 0,
+        "pos": 17,
+        "contract": 1
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      }
+    ]
+  },
+  "continued_on_receiver": 5,
+  "rejected_imports": 4,
+  "cancelled_import_preserved": true,
+  "legacy_prefix_migrated": 11,
+  "legacy_original_preserved": true,
+  "full_sap_display": "已满 +0"
+}

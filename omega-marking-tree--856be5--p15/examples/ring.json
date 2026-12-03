@@ -1,0 +1,9 @@
+{
+  "places": ["idle", "busy"],
+  "initial": [2, 0],
+  "transitions": [
+    {"name": "start", "pre": [1, 0], "post": [0, 1]},
+    {"name": "finish", "pre": [0, 1], "post": [1, 0]}
+  ],
+  "targets": [[0, 2], [1, 2], [1, 1]]
+}

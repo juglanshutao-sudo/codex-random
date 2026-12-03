@@ -1,0 +1,18 @@
+{"sample": "even-cycle", "pairs": [["A", "B"], ["C", "D"]], "first_block": null}
+{"sample": "even-cycle", "pairs": [["A", "C"], ["B", "D"]], "first_block": {"pair": ["A", "B"], "current": ["C", "D"], "preferred_ranks": [1, 2], "current_ranks": [3, 3]}}
+{"sample": "even-cycle", "pairs": [["A", "D"], ["B", "C"]], "first_block": null}
+{"sample": "odd-cycles", "pairs": [["A", "B"], ["C", "D"], ["E", "F"]], "first_block": {"pair": ["B", "C"], "current": ["A", "D"], "preferred_ranks": [1, 2], "current_ranks": [2, 4]}}
+{"sample": "odd-cycles", "pairs": [["A", "B"], ["C", "E"], ["D", "F"]], "first_block": {"pair": ["B", "C"], "current": ["A", "E"], "preferred_ranks": [1, 2], "current_ranks": [2, 5]}}
+{"sample": "odd-cycles", "pairs": [["A", "B"], ["C", "F"], ["D", "E"]], "first_block": {"pair": ["B", "C"], "current": ["A", "F"], "preferred_ranks": [1, 2], "current_ranks": [2, 3]}}
+{"sample": "odd-cycles", "pairs": [["A", "C"], ["B", "D"], ["E", "F"]], "first_block": {"pair": ["A", "B"], "current": ["C", "D"], "preferred_ranks": [1, 2], "current_ranks": [2, 4]}}
+{"sample": "odd-cycles", "pairs": [["A", "C"], ["B", "E"], ["D", "F"]], "first_block": {"pair": ["A", "B"], "current": ["C", "E"], "preferred_ranks": [1, 2], "current_ranks": [2, 3]}}
+{"sample": "odd-cycles", "pairs": [["A", "C"], ["B", "F"], ["D", "E"]], "first_block": {"pair": ["A", "B"], "current": ["C", "F"], "preferred_ranks": [1, 2], "current_ranks": [2, 5]}}
+{"sample": "odd-cycles", "pairs": [["A", "D"], ["B", "C"], ["E", "F"]], "first_block": {"pair": ["A", "C"], "current": ["D", "B"], "preferred_ranks": [2, 1], "current_ranks": [3, 2]}}
+{"sample": "odd-cycles", "pairs": [["A", "D"], ["B", "E"], ["C", "F"]], "first_block": {"pair": ["A", "B"], "current": ["D", "E"], "preferred_ranks": [1, 2], "current_ranks": [3, 3]}}
+{"sample": "odd-cycles", "pairs": [["A", "D"], ["B", "F"], ["C", "E"]], "first_block": {"pair": ["A", "B"], "current": ["D", "F"], "preferred_ranks": [1, 2], "current_ranks": [3, 5]}}
+{"sample": "odd-cycles", "pairs": [["A", "E"], ["B", "C"], ["D", "F"]], "first_block": {"pair": ["A", "C"], "current": ["E", "B"], "preferred_ranks": [2, 1], "current_ranks": [4, 2]}}
+{"sample": "odd-cycles", "pairs": [["A", "E"], ["B", "D"], ["C", "F"]], "first_block": {"pair": ["A", "B"], "current": ["E", "D"], "preferred_ranks": [1, 2], "current_ranks": [4, 4]}}
+{"sample": "odd-cycles", "pairs": [["A", "E"], ["B", "F"], ["C", "D"]], "first_block": {"pair": ["A", "B"], "current": ["E", "F"], "preferred_ranks": [1, 2], "current_ranks": [4, 5]}}
+{"sample": "odd-cycles", "pairs": [["A", "F"], ["B", "C"], ["D", "E"]], "first_block": {"pair": ["A", "C"], "current": ["F", "B"], "preferred_ranks": [2, 1], "current_ranks": [5, 2]}}
+{"sample": "odd-cycles", "pairs": [["A", "F"], ["B", "D"], ["C", "E"]], "first_block": {"pair": ["A", "B"], "current": ["F", "D"], "preferred_ranks": [1, 2], "current_ranks": [5, 4]}}
+{"sample": "odd-cycles", "pairs": [["A", "F"], ["B", "E"], ["C", "D"]], "first_block": {"pair": ["A", "B"], "current": ["F", "E"], "preferred_ranks": [1, 2], "current_ranks": [5, 3]}}

@@ -1,0 +1,16 @@
+axis x sign -1 k 1/10000000000000000000000000000 markers [[655.0, 60.0], [577.5, 60.0], [35.0, 60.0]]
+axis x sign 1 k 1/10000000000000000000000000000 markers [[35.0, 60.0], [112.5, 60.0], [655.0, 60.0]]
+axis y sign -1 k 1/10000000000000000000000000000 markers [[35.0, 470.0], [35.0, 418.75], [35.0, 60.0]]
+axis y sign 1 k 1/10000000000000000000000000000 markers [[35.0, 60.0], [35.0, 111.25], [35.0, 470.0]]
+axis x sign -1 k 1 markers [[655.0, 60.0], [577.5, 60.0], [35.0, 60.0]]
+axis x sign 1 k 1 markers [[35.0, 60.0], [112.5, 60.0], [655.0, 60.0]]
+axis y sign -1 k 1 markers [[35.0, 470.0], [35.0, 418.75], [35.0, 60.0]]
+axis y sign 1 k 1 markers [[35.0, 60.0], [35.0, 111.25], [35.0, 470.0]]
+axis x sign -1 k 10000000000000000000000000000 markers [[655.0, 60.0], [577.5, 60.0], [35.0, 60.0]]
+axis x sign 1 k 10000000000000000000000000000 markers [[35.0, 60.0], [112.5, 60.0], [655.0, 60.0]]
+axis y sign -1 k 10000000000000000000000000000 markers [[35.0, 470.0], [35.0, 418.75], [35.0, 60.0]]
+axis y sign 1 k 10000000000000000000000000000 markers [[35.0, 60.0], [35.0, 111.25], [35.0, 470.0]]
+two point segments [0, 0] center [345,265], full [0,1] x2 verified
+two point segments ['-7e80', '8e90'] center [345,265], full [0,1] x2 verified
+mixed coarse/certified axis x matches False actual centers [345.0, 655.0, 965.0, 345.0, 655.0] expected [345.0, 345.0, 655.0, 35.0, 345.0] actual box spans [620.0, 620.0] expected [310.0, 310.0]
+mixed coarse/certified axis y matches False actual centers [265.0, 470.0, 675.0, 265.0, 470.0] expected [265.0, 265.0, 470.0, 60.0, 265.0] actual box spans [410.0, 410.0] expected [205.0, 205.0]

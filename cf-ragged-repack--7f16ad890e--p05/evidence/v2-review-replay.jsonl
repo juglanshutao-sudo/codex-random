@@ -1,0 +1,6 @@
+{"case": "implicit_int_fill", "command": "audit", "exit": 2, "error": "cf-ragged-repack: clock: assigned observations contain the fill value", "output_exists": false, "temp_files": 0}
+{"case": "implicit_int_fill", "command": "repack", "exit": 2, "error": "cf-ragged-repack: clock: assigned observations contain the fill value", "output_exists": false, "temp_files": 0}
+{"case": "valid_range", "command": "audit", "exit": 2, "error": "cf-ragged-repack: clock: assigned time outside its stored valid range", "output_exists": false, "temp_files": 0}
+{"case": "valid_range", "command": "repack", "exit": 2, "error": "cf-ragged-repack: clock: assigned time outside its stored valid range", "output_exists": false, "temp_files": 0}
+{"case": "inclusive_endpoints", "command": "audit", "exit": 0, "error": "", "output_exists": false, "temp_files": 0}
+{"case": "inclusive_endpoints", "command": "repack", "exit": 0, "error": "", "output_exists": true, "temp_files": 0}

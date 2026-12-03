@@ -1,0 +1,105 @@
+{
+  "displacement_px": 32,
+  "same_noise_seed": 17,
+  "noiseless_visibility_difference": 4.987361067513564e-15,
+  "observed_visibility_difference": 4.956371820863329e-15,
+  "dirty_difference": 7.355227538141662e-16,
+  "worlds": [
+    {
+      "sky": "as_generated",
+      "truth_yx": [
+        [
+          9,
+          10
+        ]
+      ],
+      "methods": {
+        "dirty": {
+          "catalog": [
+            {
+              "yx": [
+                9,
+                10
+              ],
+              "peak_jy": 1.0150279782924323
+            },
+            {
+              "yx": [
+                9,
+                42
+              ],
+              "peak_jy": 1.0150279782924323
+            }
+          ],
+          "matched": [
+            true
+          ],
+          "false_peaks": 1
+        },
+        "clean": {
+          "catalog": [
+            {
+              "yx": [
+                9,
+                10
+              ],
+              "peak_jy": 1.0077782433736981
+            }
+          ],
+          "matched": [
+            true
+          ],
+          "false_peaks": 0
+        }
+      }
+    },
+    {
+      "sky": "half_period_shift",
+      "truth_yx": [
+        [
+          9,
+          42
+        ]
+      ],
+      "methods": {
+        "dirty": {
+          "catalog": [
+            {
+              "yx": [
+                9,
+                10
+              ],
+              "peak_jy": 1.0150279782924323
+            },
+            {
+              "yx": [
+                9,
+                42
+              ],
+              "peak_jy": 1.0150279782924323
+            }
+          ],
+          "matched": [
+            true
+          ],
+          "false_peaks": 1
+        },
+        "clean": {
+          "catalog": [
+            {
+              "yx": [
+                9,
+                10
+              ],
+              "peak_jy": 1.0077782433736981
+            }
+          ],
+          "matched": [
+            false
+          ],
+          "false_peaks": 1
+        }
+      }
+    }
+  ]
+}

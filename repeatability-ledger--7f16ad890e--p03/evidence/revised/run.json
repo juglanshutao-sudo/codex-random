@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    73,
+    194
+  ],
+  "trials_per_seed": 500,
+  "bootstrap_draws": 399,
+  "method_order": [
+    "iid_rows",
+    "cluster_rows",
+    "cluster_parts"
+  ],
+  "endpoints_um": [
+    -1.5599639845400537,
+    2.3599639845400535
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "protocol_sha256": "d25c4bbbe3b558ba75c5c75d63130a1aa68db317f94c2dc1e76fa589e2dc648e"
+}

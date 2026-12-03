@@ -1,0 +1,40 @@
+{
+  "reviewer_loop": {
+    "valid": true,
+    "closed_at": "x",
+    "edges_covered": 1,
+    "steps": 2,
+    "cost": {
+      "base": 0,
+      "extra": 0,
+      "total": 0
+    },
+    "zero_cost_detour_steps": 1
+  },
+  "triangle": {
+    "valid": true,
+    "closed_at": "a",
+    "edges_covered": 3,
+    "steps": 6,
+    "cost": {
+      "base": 0,
+      "extra": 0,
+      "total": 0
+    },
+    "zero_cost_detour_steps": 3
+  },
+  "odd_and_free_out_back": {
+    "valid": true,
+    "closed_at": "a",
+    "edges_covered": 2,
+    "steps": 6,
+    "cost": {
+      "base": 1,
+      "extra": 1,
+      "total": 2
+    },
+    "zero_cost_detour_steps": 2
+  },
+  "positive_detour_rejected": "unmatched repeat has positive cost on 'e0'",
+  "phantom_zero_copies_rejected": "walk lacks a claimed copy of 'e0'"
+}

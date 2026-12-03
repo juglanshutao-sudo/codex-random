@@ -1,0 +1,112 @@
+{
+  "schema": "sandcone/1",
+  "description": "SDDOT 2024 Materials Manual，SD 105 图 1、2。未载的砂批、器具号以逐表占位绑定（非实物编号），有效期只取表上当天。原表含水盒皮空白；按已有干基报告值转录。",
+  "calibrations": [
+    {
+      "id": "DOT41-reported-fig1",
+      "cone_id": "unreported:fig1",
+      "plate_id": "unreported:fig1",
+      "sand_lot": "unreported:fig1",
+      "mode": "reported",
+      "from": "2021-06-21",
+      "to": "2021-06-21",
+      "mass_unit": "lb",
+      "density_unit": "lb/ft3",
+      "sand_density": "96.4",
+      "cone_plate": "3.66",
+      "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=182"
+    },
+    {
+      "id": "DOT41-reported-fig2",
+      "cone_id": "unreported:fig2",
+      "plate_id": "unreported:fig2",
+      "sand_lot": "unreported:fig2",
+      "mode": "reported",
+      "from": "2021-06-21",
+      "to": "2021-06-21",
+      "mass_unit": "lb",
+      "density_unit": "lb/ft3",
+      "sand_density": "96.4",
+      "cone_plate": "3.66",
+      "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=183"
+    }
+  ],
+  "holes": [
+    {
+      "id": "2204846",
+      "cone_id": "unreported:fig1",
+      "plate_id": "unreported:fig1",
+      "sand_lot": "unreported:fig1",
+      "date": "2021-06-21",
+      "calibration_id": "DOT41-reported-fig1",
+      "conditions": "unreported",
+      "material": "base course",
+      "mass_unit": "lb",
+      "sand": {
+        "before": "16.96",
+        "after": "5.35"
+      },
+      "soil": {
+        "net": "11.98"
+      },
+      "moisture": {
+        "mode": "reported",
+        "hole_id": "2204846",
+        "basis": "dry",
+        "percent": "8.8",
+        "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=182",
+        "transcription_g": {
+          "wet_gross": "829.9",
+          "dry_gross": "762.7",
+          "tare": null,
+          "water": "67.2",
+          "dry_net": "762.7"
+        }
+      },
+      "reference": {
+        "id": "Ohio-d",
+        "material": "base course",
+        "density": "133.0",
+        "unit": "lb/ft3"
+      }
+    },
+    {
+      "id": "2204843",
+      "cone_id": "unreported:fig2",
+      "plate_id": "unreported:fig2",
+      "sand_lot": "unreported:fig2",
+      "date": "2021-06-21",
+      "calibration_id": "DOT41-reported-fig2",
+      "conditions": "unreported",
+      "material": "embankment",
+      "mass_unit": "lb",
+      "sand": {
+        "before": "13.68",
+        "after": "6.86"
+      },
+      "soil": {
+        "net": "3.91"
+      },
+      "moisture": {
+        "mode": "reported",
+        "hole_id": "2204843",
+        "basis": "dry",
+        "percent": "21.1",
+        "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=183",
+        "transcription_g": {
+          "wet_gross": "156.4",
+          "dry_gross": "129.2",
+          "tare": null,
+          "water": "27.2",
+          "dry_net": "129.2"
+        }
+      },
+      "reference": {
+        "id": "Ohio-Q",
+        "material": "embankment",
+        "density": "102.4",
+        "unit": "lb/ft3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "euler-crossover",
+  "slug": "euler-crossover",
+  "title": "交错级数的加速分界",
+  "category": "F",
+  "core_mechanism": "用同一前 N 项在有理数和 binary64 上分别计算普通交错部分和与 Euler 差分三角形；以精确余项和十进高精度真值分开截断误差、舍入误差。",
+  "owner": "/root/p01",
+  "project_id": "20261203-28a1b902efaa-P01",
+  "slot": "P01",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "euler-crossover--28a1--p01",
+  "keywords": [
+    "Euler series transformation",
+    "alternating series",
+    "forward difference",
+    "convergence acceleration",
+    "Euler van Wijngaarden",
+    "compensated summation"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
+  "demo": "evidence/v3-log-budgets.csv",
+  "review": "REVIEW.md",
+  "research": true,
+  "path": "euler-crossover--28a1--p01",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  }
+}

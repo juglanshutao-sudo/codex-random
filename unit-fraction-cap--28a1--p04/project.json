@@ -1,0 +1,57 @@
+{
+  "project_id": "20261203-28a1b902efaa-P04",
+  "slot": "P04",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "unit-fraction-cap--28a1--p04",
+  "name": "unit-fraction-cap",
+  "title": "分母封顶的单位分数",
+  "category": "F",
+  "core_mechanism": "从同一组有限候选分母中按项数做完整搜索，用剩余值和可选倒数总和剪枝；与每步取最大可行单位分数的贪心法进行配对。",
+  "owner": "/root/p04",
+  "keywords": [
+    "Egyptian fraction",
+    "unit fraction",
+    "Sylvester greedy",
+    "restricted denominators",
+    "shortest decomposition",
+    "denominator bound"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python3 -B lab.py solve 5/12 --cap 6 --terms 2",
+  "demo": "evidence/witness.txt",
+  "review": "REVIEW.md",
+  "research": true,
+  "path": "unit-fraction-cap--28a1--p04",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  },
+  "demonstrations": [
+    "evidence/witness.txt",
+    "evidence/pairs.csv",
+    "evidence/flips.csv",
+    "evidence/v1-scan.txt",
+    "evidence/v2-boundaries.txt",
+    "evidence/v3-audit.txt"
+  ]
+}

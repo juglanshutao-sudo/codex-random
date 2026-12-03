@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-0c9c263bc407-P10",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "title": "Missing Strand · 缺掉的线",
+  "name": "missing-strand",
+  "category": "A",
+  "purpose": "声音作品听众",
+  "main_user_action": "比较旋律在静默、噪声和真实连续三种段落中的消失",
+  "core_mechanism": "原创分层乐句与掩蔽片段构成听觉连续错觉，随谱指示实际发声区间",
+  "technical_form": "原创声音三联、无损 PCM WAV、逐样本事件表、带现场游标的 MP4 时频谱",
+  "keywords": [
+    "听觉连续",
+    "原创音乐",
+    "时频谱",
+    "物理剪切",
+    "遮蔽",
+    "对照干声"
+  ],
+  "project_path": "missing-strand--0c9c--p10",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "development_stage": "V3",
+  "run": "python -B verify.py",
+  "demo": "release/moving-score.mp4",
+  "evidence": "evidence/verification.json",
+  "source": "render.py",
+  "review": "reviews/acceptance.md",
+  "entry": "README.md",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p15"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "133eedc5af494ac8ca0a8afc6f7ee189231157d8"
+}

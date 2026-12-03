@@ -1,0 +1,454 @@
+{
+  "edit": {
+    "operation": "add",
+    "edge": [
+      "有顶棚",
+      "雨天质疑"
+    ]
+  },
+  "before": {
+    "graph": {
+      "arguments": [
+        "应开放",
+        "有顶棚",
+        "雨天质疑"
+      ],
+      "attacks": [
+        [
+          "雨天质疑",
+          "应开放"
+        ]
+      ]
+    },
+    "grounded_rounds": [
+      {
+        "from": [],
+        "to": [
+          "有顶棚",
+          "雨天质疑"
+        ],
+        "added": [
+          "有顶棚",
+          "雨天质疑"
+        ],
+        "fixed": false
+      },
+      {
+        "from": [
+          "有顶棚",
+          "雨天质疑"
+        ],
+        "to": [
+          "有顶棚",
+          "雨天质疑"
+        ],
+        "added": [],
+        "fixed": true
+      }
+    ],
+    "semantics": {
+      "grounded": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "有顶棚",
+            "雨天质疑"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "none",
+          "credulous": false,
+          "skeptical": false,
+          "forall_logical": false,
+          "positive_count": 0,
+          "negative_count": 1,
+          "positive": [],
+          "negative": [
+            {
+              "extension": [
+                "有顶棚",
+                "雨天质疑"
+              ],
+              "label": "out",
+              "attacks_from_extension": [
+                [
+                  "雨天质疑",
+                  "应开放"
+                ]
+              ],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "preferred": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "有顶棚",
+            "雨天质疑"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "none",
+          "credulous": false,
+          "skeptical": false,
+          "forall_logical": false,
+          "positive_count": 0,
+          "negative_count": 1,
+          "positive": [],
+          "negative": [
+            {
+              "extension": [
+                "有顶棚",
+                "雨天质疑"
+              ],
+              "label": "out",
+              "attacks_from_extension": [
+                [
+                  "雨天质疑",
+                  "应开放"
+                ]
+              ],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "stable": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "有顶棚",
+            "雨天质疑"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "none",
+          "credulous": false,
+          "skeptical": false,
+          "forall_logical": false,
+          "positive_count": 0,
+          "negative_count": 1,
+          "positive": [],
+          "negative": [
+            {
+              "extension": [
+                "有顶棚",
+                "雨天质疑"
+              ],
+              "label": "out",
+              "attacks_from_extension": [
+                [
+                  "雨天质疑",
+                  "应开放"
+                ]
+              ],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "graph": {
+      "arguments": [
+        "应开放",
+        "有顶棚",
+        "雨天质疑"
+      ],
+      "attacks": [
+        [
+          "有顶棚",
+          "雨天质疑"
+        ],
+        [
+          "雨天质疑",
+          "应开放"
+        ]
+      ]
+    },
+    "grounded_rounds": [
+      {
+        "from": [],
+        "to": [
+          "有顶棚"
+        ],
+        "added": [
+          "有顶棚"
+        ],
+        "fixed": false
+      },
+      {
+        "from": [
+          "有顶棚"
+        ],
+        "to": [
+          "应开放",
+          "有顶棚"
+        ],
+        "added": [
+          "应开放"
+        ],
+        "fixed": false
+      },
+      {
+        "from": [
+          "应开放",
+          "有顶棚"
+        ],
+        "to": [
+          "应开放",
+          "有顶棚"
+        ],
+        "added": [],
+        "fixed": true
+      }
+    ],
+    "semantics": {
+      "grounded": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "应开放",
+            "有顶棚"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "all",
+          "credulous": true,
+          "skeptical": true,
+          "forall_logical": true,
+          "positive_count": 1,
+          "negative_count": 0,
+          "positive": [
+            {
+              "extension": [
+                "应开放",
+                "有顶棚"
+              ],
+              "label": "in",
+              "attacks_from_extension": [],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": [
+                    [
+                      "有顶棚",
+                      "雨天质疑"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "negative": []
+        }
+      },
+      "preferred": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "应开放",
+            "有顶棚"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "all",
+          "credulous": true,
+          "skeptical": true,
+          "forall_logical": true,
+          "positive_count": 1,
+          "negative_count": 0,
+          "positive": [
+            {
+              "extension": [
+                "应开放",
+                "有顶棚"
+              ],
+              "label": "in",
+              "attacks_from_extension": [],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": [
+                    [
+                      "有顶棚",
+                      "雨天质疑"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "negative": []
+        }
+      },
+      "stable": {
+        "extension_count": 1,
+        "extensions": [
+          [
+            "应开放",
+            "有顶棚"
+          ]
+        ],
+        "query": {
+          "argument": "应开放",
+          "status": "all",
+          "credulous": true,
+          "skeptical": true,
+          "forall_logical": true,
+          "positive_count": 1,
+          "negative_count": 0,
+          "positive": [
+            {
+              "extension": [
+                "应开放",
+                "有顶棚"
+              ],
+              "label": "in",
+              "attacks_from_extension": [],
+              "defence_obligations": [
+                {
+                  "attack": [
+                    "雨天质疑",
+                    "应开放"
+                  ],
+                  "counterattacks": [
+                    [
+                      "有顶棚",
+                      "雨天质疑"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "negative": []
+        }
+      }
+    }
+  },
+  "delta": {
+    "grounded": {
+      "removed": [
+        [
+          "有顶棚",
+          "雨天质疑"
+        ]
+      ],
+      "added": [
+        [
+          "应开放",
+          "有顶棚"
+        ]
+      ],
+      "query_change": {
+        "status": [
+          "none",
+          "all"
+        ],
+        "credulous": [
+          false,
+          true
+        ],
+        "skeptical": [
+          false,
+          true
+        ]
+      }
+    },
+    "preferred": {
+      "removed": [
+        [
+          "有顶棚",
+          "雨天质疑"
+        ]
+      ],
+      "added": [
+        [
+          "应开放",
+          "有顶棚"
+        ]
+      ],
+      "query_change": {
+        "status": [
+          "none",
+          "all"
+        ],
+        "credulous": [
+          false,
+          true
+        ],
+        "skeptical": [
+          false,
+          true
+        ]
+      }
+    },
+    "stable": {
+      "removed": [
+        [
+          "有顶棚",
+          "雨天质疑"
+        ]
+      ],
+      "added": [
+        [
+          "应开放",
+          "有顶棚"
+        ]
+      ],
+      "query_change": {
+        "status": [
+          "none",
+          "all"
+        ],
+        "credulous": [
+          false,
+          true
+        ],
+        "skeptical": [
+          false,
+          true
+        ]
+      }
+    }
+  }
+}

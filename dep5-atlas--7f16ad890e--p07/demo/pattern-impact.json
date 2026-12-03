@@ -1,0 +1,61 @@
+{
+  "type": "impact",
+  "source": {
+    "id": 1,
+    "line": 4,
+    "patterns": [
+      "src/*",
+      "docs/*"
+    ],
+    "copyright": "2026 North Quay",
+    "license": "Local-Grant"
+  },
+  "pattern_number": 1,
+  "pattern": "src/*",
+  "matched": 2,
+  "counts": {
+    "later_winner": 1,
+    "same_paragraph": 0,
+    "reassigned": 0,
+    "uncovered": 1
+  },
+  "paths": [
+    {
+      "path": "src/detail/glyph.c",
+      "outcome": "later_winner",
+      "before": {
+        "id": 2,
+        "line": 9,
+        "patterns": [
+          "src/detail/*.c"
+        ],
+        "copyright": "2025 Harbour Lab",
+        "license": "Local-Grant"
+      },
+      "after": {
+        "id": 2,
+        "line": 9,
+        "patterns": [
+          "src/detail/*.c"
+        ],
+        "copyright": "2025 Harbour Lab",
+        "license": "Local-Grant"
+      }
+    },
+    {
+      "path": "src/line.c",
+      "outcome": "uncovered",
+      "before": {
+        "id": 1,
+        "line": 4,
+        "patterns": [
+          "src/*",
+          "docs/*"
+        ],
+        "copyright": "2026 North Quay",
+        "license": "Local-Grant"
+      },
+      "after": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict')
+const E = require('../engine')
+const levels = require('../levels')
+const {catalogue} = require('./oracle')
+const checked = levels.map(level => {
+  const {name, slots, kernels, stock, target} = level
+  const best = catalogue(slots,kernels,stock).get(target)
+  assert.notEqual(best,undefined)
+  const solution = E.solve(level)
+  assert.equal(solution.cost,best)
+  assert.equal(E.render(level,solution.score),target)
+  assert(E.isScore(level,solution.score))
+  assert.deepEqual(E.solve(level,solution.score),solution)
+  return {name,enumeratedScores:4**slots,checkedTail:target.slice(slots),minimumStrikes:best,example:solution.score}
+})
+const base = levels[0]
+for (const changed of [{slots:1},{slots:13},{kernels:[[0],[0,1]]},{kernels:[[0,1],[0,0]]},{kernels:[[0,1],[0,5]]},{kernels:[[1,2],[0,1]]},{stock:[-1,1]},{stock:[1,9]},{target:'1110'},{target:'11101X'}])
+  assert.throws(()=>E.validate({...base,...changed}))
+assert.equal(E.isScore(base,[1,1,0,0]),false)
+assert.equal(E.isScore(base,[1,0,2,4]),false)
+assert.equal(E.isScore(base,[1,0]),false)
+assert.equal(E.solve({...base,stock:[0,0],target:'000001'}),null)
+const empty = E.solve({...base,stock:[0,0],target:'000000'})
+assert.deepEqual(empty,{score:[0,0,0,0],cost:0})
+console.log(JSON.stringify({checked,invalidDefinitions:10,invalidScores:3,impossibleTail:true,zeroStockEmpty:true},null,2))

@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P08",
+  "slot": "P08",
+  "title": "连字光标尺",
+  "category": "C",
+  "core_mechanism": "读真实OpenType GDEF LigCaretList和GSUB连字来源；定位缺失/歧义并给出字形级证据",
+  "user_action": "字体工程师检查连字内部插入点",
+  "inputs_outputs": "字体 → 带来源的连字光标清单",
+  "directory": "caret-folio--7f16ad890e--p08",
+  "owner": "/root/p08",
+  "keywords": [
+    "OpenType",
+    "连字",
+    "光标"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "4d7e013be6a6a35f20c8d94c99f348fcaf37ff3d",
+  "run": "python caret_folio.py samples/AxisProof.ttf --glyph fi --harfbuzz ltr --axis wght=650",
+  "demo": "evidence/axis-650.json",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P08-final.md"
+}

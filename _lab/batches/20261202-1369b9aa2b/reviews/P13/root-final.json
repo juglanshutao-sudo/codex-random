@@ -1,0 +1,47 @@
+{
+  "tests": {
+    "args": [
+      "test_rotor.py"
+    ],
+    "code": 0,
+    "out": "",
+    "err": "test_acts_reference_to_measured (__main__.RotorChecks.test_acts_reference_to_measured) ... ok\ntest_bad_direction (__main__.RotorChecks.test_bad_direction) ... ok\ntest_duplicate_field_stdin_and_file (__main__.RotorChecks.test_duplicate_field_stdin_and_file) ... ok\ntest_omission_predicts_heldout_and_recovers_from_dominant_weight (__main__.RotorChecks.test_omission_predicts_heldout_and_recovers_from_dominant_weight) ... ok\ntest_single_axis_witness (__main__.RotorChecks.test_single_axis_witness) ... ok\ntest_single_leaveout_explains_empty_remainder (__main__.RotorChecks.test_single_leaveout_explains_empty_remainder) ... ok\ntest_weak_geometry (__main__.RotorChecks.test_weak_geometry) ... ok\ntest_weighted_reflection_and_svd (__main__.RotorChecks.test_weighted_reflection_and_svd) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.353s\n\nOK\n"
+  },
+  "fixture": {
+    "args": [
+      "rotor.py",
+      "examples/fixture.json",
+      "--json",
+      "--leave-one-out"
+    ],
+    "code": 0,
+    "out": "{\n  \"status\": \"resolved\",\n  \"rotation_matrix\": [\n    [\n      0.010593898916964384,\n      -0.9998627294653039,\n      0.012739369369360903\n    ],\n    [\n      0.9999237400432365,\n      0.01067369059159784,\n      0.006211797413017481\n    ],\n    [\n      -0.006346920803245808,\n      0.012672590711717438,\n      0.9998995559759843\n    ]\n  ],\n  \"quaternion_xyzw\": [\n    0.0022722428007519893,\n    0.006712594480695691,\n    0.7033192672015004,\n    0.7108387907051333\n  ],\n  \"mean_loss\": 0.000675592960830098,\n  \"spectral_minimum\": 0.0006755929608299738,\n  \"eigenvalues\": [\n    -0.5545250021527302,\n    -0.30513346392126783,\n    -0.13966594096517207,\n    0.99932440703917\n  ],\n  \"normalized_gap\": 1.1389903480043422,\n  \"resolved_top_dimension\": 1,\n  \"alternate\": null,\n  \"convention\": \"measured = R @ reference (unit directions, xyzw, active)\",\n  \"observations\": [\n    {\n      \"id\": \"基座刻线\",\n      \"weight_fraction\": 0.3076923076923077,\n      \"angle_deg\": 0.5820857496462349,\n      \"predicted\": [\n        0.010593898916964384,\n        0.9999237400432365,\n        -0.006346920803245808\n      ],\n      \"weighted_loss\": 1.5878576934714354e-05\n    },\n    {\n      \"id\": \"横向定位销\",\n      \"weight_fraction\": 0.3076923076923077,\n      \"angle_deg\": 0.6635428751352237,\n      \"predicted\": [\n        -0.9998627294653039,\n        0.01067369059159784,\n        0.012672590711717438\n      ],\n      \"weighted_loss\": 2.0633576147784155e-05\n    },\n    {\n      \"id\": \"铅垂标线\",\n      \"weight_fraction\": 0.15384615384615385,\n      \"angle_deg\": 0.8550002656226334,\n      \"predicted\": [\n        0.012739369369360903,\n        0.006211797413017481,\n        0.9998995559759843\n      ],\n      \"weighted_loss\": 1.7129150413758202e-05\n    },\n    {\n      \"id\": \"斜面准直杆\",\n      \"weight_fraction\": 0.15384615384615385,\n      \"angle_deg\": 1.2995863204304205,\n      \"predicted\": [\n        0.016499112232505622,\n        0.7114452613280887,\n        0.7025478057964073\n      ],\n      \"weighted_loss\": 3.957336910938601e-05\n    },\n    {\n      \"id\": \"偏置光条\",\n      \"weight_fraction\": 0.07692307692307693,\n      \"angle_deg\": 7.054825498772793,\n      \"predicted\": [\n        -0.6980016217914914,\n        0.011939843071707599,\n        0.7159966313634933\n      ],\n      \"weighted_loss\": 0.0005823782882244553\n    }\n  ],\n  \"leave_one_out\": [\n    {\n      \"removed\": \"基座刻线\",\n      \"status\": \"resolved\",\n      \"gap\": 0.9444543705206053,\n      \"rotation_shift_deg\": 0.42476073237938156,\n      \"held_out_angle_deg\": 1.0035287279257477\n    },\n    {\n      \"removed\": \"横向定位销\",\n      \"status\": \"resolved\",\n      \"gap\": 0.7677130875105908,\n      \"rotation_shift_deg\": 0.46949278735670613,\n      \"held_out_angle_deg\": 1.1292687911929453\n    },\n    {\n      \"removed\": \"铅垂标线\",\n      \"status\": \"resolved\",\n      \"gap\": 1.0335324994615722,\n      \"rotation_shift_deg\": 0.28588342028206487,\n      \"held_out_angle_deg\": 1.138674762094135\n    },\n    {\n      \"removed\": \"斜面准直杆\",\n      \"status\": \"resolved\",\n      \"gap\": 1.1642353685990696,\n      \"rotation_shift_deg\": 0.39719235232864114,\n      \"held_out_angle_deg\": 1.6957506100495048\n    },\n    {\n      \"removed\": \"偏置光条\",\n      \"status\": \"resolved\",\n      \"gap\": 1.1005979968032968,\n      \"rotation_shift_deg\": 0.8158867984709396,\n      \"held_out_angle_deg\": 7.866778327320207\n    }\n  ],\n  \"leave_one_out_status\": \"complete\"\n}\n",
+    "err": ""
+  },
+  "independent_scipy_refits": [
+    1.0035287279257223,
+    1.1292687911929313,
+    1.138674762094158,
+    1.6957506100494872,
+    7.866778327320173
+  ],
+  "repeated_key": {
+    "args": [
+      "rotor.py",
+      "-"
+    ],
+    "code": 2,
+    "out": "",
+    "err": "输入错误：重复 JSON 字段 'measured'\n"
+  },
+  "single": {
+    "args": [
+      "rotor.py",
+      "-",
+      "--leave-one-out"
+    ],
+    "code": 0,
+    "out": "校准转台  ·  reference → measured\n数值精度下有多解   谱间隙 1.110223e-16   加权平均损失 2.7977142e-32\n右手旋转矩阵（左乘参考方向列向量）\n  0.0010010   0.9999950  -0.0030030\n  0.9999950  -0.0010100  -0.0030000\n -0.0030030  -0.0030000  -0.9999910\n观测残差\n  基座刻线                   0.00000°   权重份额 1.0000\n备选旋转相距 180.00000°；它的加权平均损失为 1.1059813e-31\n逐条剔除后的方向变化与留出预测误差\n  只有一条观测，剔除后没有剩余观测可供拟合。\n",
+    "err": ""
+  }
+}

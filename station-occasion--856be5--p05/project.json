@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P05",
+  "title": "Station Occasion · 红外相机检出历史整理器",
+  "category": "C",
+  "core_mechanism": "按部署扣除重叠停机段，合并同站工作机会，依有效覆盖、目标层级与观察行生成逐窗检出历史。",
+  "keywords": [
+    "Camtrap DP",
+    "占域调查",
+    "采样努力量",
+    "相机故障",
+    "检出历史"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python3 -B station.py build examples/wetland results-01",
+  "demo": "evidence/wetland/history.csv",
+  "review": "reviews/README.md",
+  "reviewed_commit": "0a2365b96c5da69608ca288e01878fad2a58b4f7"
+}

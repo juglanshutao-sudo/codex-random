@@ -1,0 +1,31 @@
+{
+  "task": "dot-v4-70-228c491e5f/r7",
+  "type": "execution-session acceptance replay, pending Dot independent review",
+  "original_review_pin": "4357f53ef9a76c543b5d19905e73d88f16089ff1",
+  "candidate_files": {
+    "app.js": "30abfad2f1e222d30c83281d5618cc70d92ddf2730b0c3bfa4d383e758228e7a",
+    "archive.js": "a0c1e44c58aa17608214ce02e80400fbe40c00d37fdb6fcd4fd487fdd6528ed2",
+    "index.html": "b2a637b77845cf8ebbf6c28ab7743abff6caf0ce7c4536c98cde02da6f12f0fa",
+    "style.css": "d63185ee69d8d5638b6cb67fa9651558b4838c88ac33e731c939b557daf719c2"
+  },
+  "chromium": "156.0.8078.79",
+  "statuses": [
+    [
+      "A",
+      "定点已更新 · 已存本机"
+    ],
+    [
+      "B",
+      "草稿冲突 · 本页修改尚未写入本机草稿。关闭本页前可导出副本，或取回已存稿。"
+    ]
+  ],
+  "after_closing_both_tabs": "confirmed A recovered byte-for-byte",
+  "exports": "A and B each matched the corresponding download from the original independent case, and reopened byte-for-byte in distinct fresh contexts",
+  "sha256": {
+    "A-local.json": "74d72e6760a2b1e2445b5d6eb0d8317270a1f3fb0e0507a560d9a7e39c72eede",
+    "B-local.json": "3c5c3253e74f29f5c736349244be6d22c2adad616231d91b8d775e42f410f06b",
+    "recovered.json": "74d72e6760a2b1e2445b5d6eb0d8317270a1f3fb0e0507a560d9a7e39c72eede",
+    "A-roundtrip.json": "74d72e6760a2b1e2445b5d6eb0d8317270a1f3fb0e0507a560d9a7e39c72eede",
+    "B-roundtrip.json": "3c5c3253e74f29f5c736349244be6d22c2adad616231d91b8d775e42f410f06b"
+  }
+}

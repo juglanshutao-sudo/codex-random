@@ -1,0 +1,45 @@
+{
+  "name": "serial-runs",
+  "slug": "serial-runs",
+  "title": "期刊卷期馆藏单 · Serial Runs",
+  "category": "C",
+  "core_mechanism": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+  "owner": "/root/p07",
+  "project_id": "20261203-28a1b902efaa-P07",
+  "slot": "P07",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "serial-runs--28a1--p07",
+  "claim_event_id": "20261203-28a1b902efaa/P07/1",
+  "keywords": [
+    "serial-runs",
+    "MARC holdings",
+    "serials holdings",
+    "863 enumeration",
+    "853 captions",
+    "MARCXML",
+    "serial holdings statement",
+    "textual holdings"
+  ],
+  "version": "3.0.0",
+  "status": "已通过独立终审",
+  "run": "python3 serial_runs.py examples/desk.xml",
+  "demo": "demo/report.txt",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "serial-runs--28a1--p07",
+  "validated_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "b8b398783c95178b73df86ac418d54c9f5c891ec"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "2020-05-29 提交 MARC 社群的 2020-DP09 专文记录仅有日期标识的连续出版物在馆藏系统中的处理问题；2009 年馆藏培训材料给出现场可用的显示示例。",
+    "sources": "BRIEF.json"
+  }
+}

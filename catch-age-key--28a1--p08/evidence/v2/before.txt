@@ -1,0 +1,33 @@
+test_parse_error_locates_file_and_physical_lines (test_catch_age.CatchAgeTests.test_parse_error_locates_file_and_physical_lines) ... 
+  test_parse_error_locates_file_and_physical_lines (test_catch_age.CatchAgeTests.test_parse_error_locates_file_and_physical_lines) (name='a.csv') ... FAIL
+  test_parse_error_locates_file_and_physical_lines (test_catch_age.CatchAgeTests.test_parse_error_locates_file_and_physical_lines) (name='l.csv') ... FAIL
+test_prepare_rerun_diagnostics_and_recovery (test_catch_age.CatchAgeTests.test_prepare_rerun_diagnostics_and_recovery) ... FAIL
+
+======================================================================
+FAIL: test_parse_error_locates_file_and_physical_lines (test_catch_age.CatchAgeTests.test_parse_error_locates_file_and_physical_lines) (name='a.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/test_catch_age.py", line 101, in test_parse_error_locates_file_and_physical_lines
+    self.assertIn(f"{path} 第 3–4 行", result.stderr)
+AssertionError: '/tmp/tmp70b4kihc/a.csv 第 3–4 行' not found in '输入或输出错误：unexpected end of data\n'
+
+======================================================================
+FAIL: test_parse_error_locates_file_and_physical_lines (test_catch_age.CatchAgeTests.test_parse_error_locates_file_and_physical_lines) (name='l.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/test_catch_age.py", line 101, in test_parse_error_locates_file_and_physical_lines
+    self.assertIn(f"{path} 第 3–4 行", result.stderr)
+AssertionError: '/tmp/tmp70b4kihc/l.csv 第 3–4 行' not found in '输入或输出错误：unexpected end of data\n'
+
+======================================================================
+FAIL: test_prepare_rerun_diagnostics_and_recovery (test_catch_age.CatchAgeTests.test_prepare_rerun_diagnostics_and_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/test_catch_age.py", line 114, in test_prepare_rerun_diagnostics_and_recovery
+    self.assertEqual(result.returncode, 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.251s
+
+FAILED (failures=3)

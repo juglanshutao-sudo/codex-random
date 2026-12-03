@@ -1,0 +1,48 @@
+{
+  "manual_n97_F16_R6_prime": "Verified prime 97\n",
+  "tampered": "Rejected: $.proof.factors[0].a: expected integer in [2, 96]\n",
+  "outer47": {
+    "format": "prime-affidavit/1",
+    "n": 47,
+    "status": "inconclusive",
+    "reason": "insufficient-factorization",
+    "F": 2,
+    "R": 23,
+    "factors": [
+      {
+        "q": 2,
+        "e": 1
+      }
+    ],
+    "minimum_F": 7,
+    "additional_F_needed": 5,
+    "budget": {
+      "trial_limit": 10,
+      "bases_per_q": 0,
+      "nodes": 512,
+      "visited": 8
+    }
+  },
+  "inner23": {
+    "format": "prime-affidavit/1",
+    "n": 23,
+    "status": "inconclusive",
+    "reason": "insufficient-factorization",
+    "F": 2,
+    "R": 11,
+    "factors": [
+      {
+        "q": 2,
+        "e": 1
+      }
+    ],
+    "minimum_F": 5,
+    "additional_F_needed": 3,
+    "budget": {
+      "trial_limit": 10,
+      "bases_per_q": 0,
+      "nodes": 512,
+      "visited": 6
+    }
+  }
+}

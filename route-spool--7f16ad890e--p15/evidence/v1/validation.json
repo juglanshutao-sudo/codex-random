@@ -1,0 +1,56 @@
+{
+  "oracle_equal": 235,
+  "largest_settled_state_count": 851,
+  "max_odd_star_total": 420,
+  "tampering_rejected": {
+    "edge": "unknown edge id: 'missing'",
+    "to": "wrong endpoints at step 1",
+    "repeat": "wrong repeat flag at step 1",
+    "weight": "wrong weight at step 1",
+    "pair_cost": "wrong pair path or cost",
+    "open": "walk is open",
+    "greedy": "walk is not optimal"
+  },
+  "invalid_cli": {
+    "disconnected": {
+      "exit": 2,
+      "stderr": "route-spool: graph disconnected from start"
+    },
+    "unknown_start": {
+      "exit": 2,
+      "stderr": "route-spool: graph disconnected from start"
+    },
+    "negative": {
+      "exit": 2,
+      "stderr": "route-spool: weight must be a nonnegative integer on 'e0'"
+    },
+    "fraction": {
+      "exit": 2,
+      "stderr": "route-spool: weight must be a nonnegative integer on 'e0'"
+    },
+    "boolean": {
+      "exit": 2,
+      "stderr": "route-spool: weight must be a nonnegative integer on 'e0'"
+    },
+    "odd_limit": {
+      "exit": 2,
+      "stderr": "route-spool: 22 odd vertices exceeds exact limit 20"
+    },
+    "directed": {
+      "exit": 2,
+      "stderr": "route-spool: only undirected graphs are supported"
+    },
+    "optional": {
+      "exit": 2,
+      "stderr": "route-spool: unsupported fields: ['required']"
+    },
+    "duplicate_id": {
+      "exit": 2,
+      "stderr": "route-spool: duplicate edge id: 'e0'"
+    },
+    "duplicate_key": {
+      "exit": 2,
+      "stderr": "route-spool: duplicate JSON key: 'start'"
+    }
+  }
+}

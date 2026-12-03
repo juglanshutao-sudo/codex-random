@@ -1,0 +1,21 @@
+V0 reproducibility: python3 -B experiments/v0_finite.py
+V1 checks: python3 -B -m unittest -v
+End-to-end case: examples/relay-window.json, shared examples/relay-model.json
+Malformed case: examples/relay-reserved.pp, expected exit 2 at frame bit 32
+test_all_sources (test_packets.TestPackets.test_all_sources) ... ok
+test_bad_model_or_source (test_packets.TestPackets.test_bad_model_or_source) ... ok
+test_handbook (test_packets.TestPackets.test_handbook) ... ok
+test_malformed_frames (test_packets.TestPackets.test_malformed_frames) ... ok
+test_optimum_by_enumeration (test_packets.TestPackets.test_optimum_by_enumeration) ... ok
+test_tie_order (test_packets.TestPackets.test_tie_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.033s
+
+OK
+1ecc977782ac692ac74016fcf076472f0f026ba974420721d5418e6c07face3c  experiments/v0_finite.py
+e24999101c802ebecb43c1394e4b678efc7ad6cbc1f580dc35a815a8a8fae6f0  evidence/v0_finite.json
+cd7288f4d3756c969e086bb742d33baf8664c47819e62799e3bb55f253a49bb8  packets.py
+4cc091b5a31dbee9e285bed76d8be900aacbd668cf244f61d1d200f1554badea  test_packets.py
+a7830c51bbc8bba015d3b4b5002b561f463e41f520ae39c7c941e6fa3c642e11  examples/relay-reserved.pp
+d6b1b846dc7ecd3495ae50192f8ec3516a01e5f25339a94e312b63d64f557662  examples/relay-window.pp

@@ -1,0 +1,43 @@
+node tests/addresses.js
+exact groups = 2591 ; all ordered addresses checked = 5461
+100 repeated 夜, 50 per poem; paths = 100891344545564193334812497256 ; first, middle and last rank round-tripped
+literal wildcard, impossible lengths, invalid masks and out-of-range ranks verified
+node tests/collection.js
+退潮以前 等水落 字位 25 题签地址解 1 
+  我把船票藏进袖口。／等潮退。 | 你把潮声寄给码头。／等我。
+退潮以前 等一个人 字位 25 题签地址解 1 
+  我把船票藏进袖口。／你等我。 | 把潮声寄给码头。／等潮退。
+给晚归的人 守灯 字位 28 题签地址解 2 
+  把灯留给晚归的人。／夜，我醒着。 | 把门留给过路的风。／夜雪落。
+给晚归的人 借门 字位 28 题签地址解 1 
+  把灯留给晚归的人。／风雪落。 | 把门留给过路的。／夜夜，我醒着。
+绿的回信 报春 字位 31 题签地址解 1 
+  母亲写道：春天到了。／等一封绿的回信。 | 信里躺着一粒豆。／我松了土。
+绿的回信 报信 字位 31 题签地址解 1 
+  母亲写道：信里躺着一粒豆。／等一封绿的回信。 | 春天到了。／我松了土。
+重复地址交换、通配符、无解及自由断行均通过。
+python -B tests/browser.py --screens /tmp/05f-indep-visual-final/shots14
+1280x900 original box = {'x': 146, 'y': 385.125, 'width': 812, 'height': 91}
+solved 退潮以前 1
+solved 退潮以前 2
+SVG address reconstruction = 28 positions in two layers, edition 2 of 2
+SVG address reconstruction = 28 positions in two layers, edition 1 of 2
+SVG address reconstruction = 28 positions in two layers, edition 2 of 2
+相同双诗，配字号 2 → 1 → 2 ; 两个原稿地址 = [19, 20] ; 原选法及两份 SVG 已核对
+solved 给晚归的人 1
+solved 给晚归的人 2
+solved 绿的回信 1
+solved 绿的回信 2
+SVG address reconstruction = 31 positions in two layers, edition 1 of 1
+free lines, empty-side rejection, reload, reset, undo, alternate reading verified
+390x844 original box = {'x': 25, 'y': 328.46875, 'width': 340, 'height': 176}
+visible V2 landmarks: 22→朱, 第 14 位「寄」 → 青笺第 5 字 ; unread color = rgb(98, 99, 80)
+SVG address reconstruction = 25 positions in two layers, edition 1 of 1
+SVG address reconstruction = 28 positions in two layers, edition 1 of 2
+SVG address reconstruction = 28 positions in two layers, edition 2 of 2
+SVG address reconstruction = 28 positions in two layers, edition 1 of 2
+相同双诗，配字号 1 → 2 → 1 ; 两个原稿地址 = [19, 20] ; 原选法及两份 SVG 已核对
+SVG address reconstruction = 28 positions in two layers, edition 1 of 2
+SVG address reconstruction = 28 positions in two layers, edition 2 of 2
+自由断行在换稿后保留： 把灯夜／我
+JS errors = 0; external HTTP(S) requests = 0

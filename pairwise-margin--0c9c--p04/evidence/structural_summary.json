@@ -1,0 +1,25 @@
+{
+  "cases": {
+    "redundant": 3087,
+    "infeasible": 1134,
+    "restrictive": 2835
+  },
+  "baseline_minus_optimal": {
+    "redundant_margin": {
+      "0": 3087
+    },
+    "redundant_feasible_span": {
+      "0": 3087
+    },
+    "restrictive_margin": {
+      "0": 2327,
+      "1": 492,
+      "2": 16
+    },
+    "restrictive_feasible_span": {
+      "0": 2667,
+      "1": 164,
+      "2": 4
+    }
+  }
+}

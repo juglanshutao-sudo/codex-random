@@ -1,0 +1,39 @@
+.FFF
+======================================================================
+FAIL: test_record_errors_preserve_completed_prefix (test_cli.CaptureCLI.test_record_errors_preserve_completed_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/test_cli.py", line 35, in test_record_errors_preserve_completed_prefix
+    self.assertEqual(result.returncode,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_records_preserve_empty_and_multiple_payloads (test_cli.CaptureCLI.test_records_preserve_empty_and_multiple_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/test_cli.py", line 26, in test_records_preserve_empty_and_multiple_payloads
+    self.assertEqual((decoded.returncode,decoded.stdout,decoded.stderr),(0,archive,b''))
+AssertionError: Tuples differ: (2, b'', b'usage: framejetty.py [-h] {enco[78 chars]s\n') != (0, b'\x00\x00\x00\x02\xff\n\x00\x00\x00\x[26 chars] b'')
+
+First differing element 0:
+2
+0
+
++ (0, b'\x00\x00\x00\x02\xff\n\x00\x00\x00\x00\x00\x00\x00\x03B\x00C', b'')
+- (2,
+-  b'',
+-  b'usage: framejetty.py [-h] {encode,decode,inspect} ...\nframejetty.py: err'
+-  b'or: unrecognized arguments: --records\n')
+
+======================================================================
+FAIL: test_recovery_to_archive (test_cli.CaptureCLI.test_recovery_to_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/test_cli.py", line 43, in test_recovery_to_archive
+    self.assertEqual(result.returncode,1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.454s
+
+FAILED (failures=3)

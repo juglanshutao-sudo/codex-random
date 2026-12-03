@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P09",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P09",
+  "category": "C",
+  "purpose": "道路纵断面数据编辑",
+  "core_mechanism": "标准黄金车四分之一车状态沿里程连续传播，累计悬架相对行程，明示里程断裂与分段政策",
+  "main_user_action": "输入有量纲纵断面并指定分段界线",
+  "inputs_outputs": "实测或标准纵断面→按段 IRI、里程覆盖和可审计算记录",
+  "project_path": "profile-quartercar--05fda3--p09",
+  "title": "里程平整度",
+  "version": "V4",
+  "status": "已通过独立复验",
+  "owner": "/root/p09",
+  "demo": "examples/report.json",
+  "run": "python roadiri.py examples/job.json examples/survey-a.csv examples/survey-b.csv --output /tmp/iri.json --audit /tmp/iri.csv",
+  "verified_code_commit": "bdaf0c286c1de9af158e23ffb038692a4efbb66d",
+  "claim_event": "20261202-05fda3b412/P09/1",
+  "review": "reviews/README.md"
+}

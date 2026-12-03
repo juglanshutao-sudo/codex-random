@@ -1,0 +1,37 @@
+{
+  "assemblages": 5,
+  "types": 16,
+  "minimum_gaps": 0,
+  "classes": 12,
+  "representative": [
+    "S-BO",
+    "S-EM",
+    "S-KU",
+    "S-NI",
+    "S-VA"
+  ],
+  "baseline": [
+    "S-BO",
+    "S-EM",
+    "S-KU",
+    "S-NI",
+    "S-VA"
+  ],
+  "baseline_gaps": 0,
+  "selection": "lexicographic canonical representative; truth excluded",
+  "anchor": [
+    "S-KU",
+    "S-VA"
+  ],
+  "direction": "externally anchored",
+  "truth": [
+    "S-KU",
+    "S-BO",
+    "S-EM",
+    "S-NI",
+    "S-VA"
+  ],
+  "exact_distance": 2,
+  "greedy_distance": 2,
+  "truth_is_optimal": true
+}
