@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P16",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "待独立复验",
+  "status": "研发完成，独立复验通过",
   "run": "python3 -B demo.py",
   "demo": "examples/ruling.txt",
-  "review": "reviews/product-initial.md"
+  "review": "reviews/acceptance.md",
+  "summary": "比较、相加和化简短有偏游戏，用可以独立核对的局面树判断棋值和先后手结果。",
+  "verified_code_commit": "1faa0bdfa05c0ae3716a6c4d58d0a1feda1686da",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "review_count": 1
 }

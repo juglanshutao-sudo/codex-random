@@ -6,9 +6,15 @@
   "batch_id": "20261202-c42c47b00d5e",
   "registration": "bf19e9e7",
   "version": "V3",
-  "status": "awaiting_independent_revalidation",
+  "status": "研发完成，独立复验通过",
   "run": "python3 sight.py run examples/gallery.json",
   "demo": "examples/corner-difference.svg",
-  "review": "reviews/README.md",
-  "initial_review": "reviews/product-initial.md"
+  "review": "reviews/acceptance.md",
+  "initial_review": "reviews/product-initial.md",
+  "summary": "给方格关卡指定射线和擦角规则，沿事件回放解释首个挡墙及预期是否成立。",
+  "verified_code_commit": "1faa0bdfa05c0ae3716a6c4d58d0a1feda1686da",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "review_count": 1
 }

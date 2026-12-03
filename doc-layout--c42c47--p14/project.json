@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P14",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "研发完成，独立复验通过",
   "run": "python3 doclayout.py examples/closing-suffix.json -w 1..8 -f table",
   "demo": "examples/field-guide.txt",
-  "review": "reviews/README.md"
+  "review": "reviews/acceptance.md",
+  "summary": "逐列改变文档可用宽度，追溯是哪一个词或组外后缀让一组文字折行。",
+  "verified_code_commit": "1faa0bdfa05c0ae3716a6c4d58d0a1feda1686da",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "review_count": 1
 }
