@@ -3,7 +3,6 @@ import argparse
 import csv
 import json
 import math
-import os
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -12,7 +11,8 @@ from itertools import combinations
 from xml.etree import ElementTree as ET
 
 from geometry import rotate, rectangle, classify, EPS
-from sheets import write_pdf, tile_grid
+from publish import publish
+from sheets import write_pdf, tile_grid, sheet_plan, OVERLAP
 
 
 @dataclass
@@ -121,10 +121,11 @@ def export(source, output, pitch, width, height):
     grid = tile_grid(bounds)
     events = pairs(keys)
     bad = {v for e in events for v in (e['a'],e['b'])}
+    sheets = sheet_plan(keys,bad,bounds,grid)
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         d = Path(tmp)
-        write_pdf(d/'proof.pdf', keys, bad, bounds, grid, pitch, width, height)
+        write_pdf(d/'proof.pdf', keys, bad, sheets, grid, pitch, width, height)
         write_svg(d/'plate.svg',keys,bad,bounds)
         with (d/'coordinates.csv').open('w',encoding='utf-8',newline='') as f:
             table = csv.writer(f)
@@ -134,10 +135,10 @@ def export(source, output, pitch, width, height):
                 table.writerow([key.id,key.source,key.label]+[f'{v:.6f}' for v in
                                (key.x,key.y,key.angle,*(v for p in key.corners for v in p))])
         summary = dict(switches=len(keys), page_grid_columns_rows=grid, pitch_mm=pitch,
-                       hole_mm=[width,height], bounds_mm=bounds, tolerance_mm=EPS, contacts=events)
+                       hole_mm=[width,height], bounds_mm=bounds, tolerance_mm=EPS, contacts=events,
+                       overlap_mm=OVERLAP, sheets=sheets)
         (d/'report.json').write_text(json.dumps(summary,indent=2)+'\n')
-        for file in d.iterdir():
-            os.replace(file,output/file.name)
+        publish(d,output)
     return len(keys), len(events), grid
 
 

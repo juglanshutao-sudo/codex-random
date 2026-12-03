@@ -1,0 +1,91 @@
+{
+  "switches": 3,
+  "page_grid_columns_rows": [
+    2,
+    2
+  ],
+  "pitch_mm": 20.0,
+  "hole_mm": [
+    14.0,
+    16.0
+  ],
+  "bounds_mm": [
+    3.0,
+    2.0,
+    217.0,
+    238.0
+  ],
+  "tolerance_mm": 1e-07,
+  "contacts": [],
+  "overlap_mm": 10,
+  "sheets": [
+    {
+      "page": 1,
+      "column": 1,
+      "row": 1,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        182.0,
+        207.0
+      ],
+      "full": [
+        "K001"
+      ],
+      "clipped": [
+        "K002"
+      ],
+      "flagged": []
+    },
+    {
+      "page": 2,
+      "column": 2,
+      "row": 1,
+      "bounds_mm": [
+        172.0,
+        -1.0,
+        354.0,
+        207.0
+      ],
+      "full": [],
+      "clipped": [
+        "K002"
+      ],
+      "flagged": []
+    },
+    {
+      "page": 3,
+      "column": 1,
+      "row": 2,
+      "bounds_mm": [
+        0.0,
+        197.0,
+        182.0,
+        405.0
+      ],
+      "full": [],
+      "clipped": [
+        "K002"
+      ],
+      "flagged": []
+    },
+    {
+      "page": 4,
+      "column": 2,
+      "row": 2,
+      "bounds_mm": [
+        172.0,
+        197.0,
+        354.0,
+        405.0
+      ],
+      "full": [
+        "K003"
+      ],
+      "clipped": [
+        "K002"
+      ],
+      "flagged": []
+    }
+  ]
+}
