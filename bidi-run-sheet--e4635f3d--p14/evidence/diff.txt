@@ -1,0 +1,18 @@
+BEFORE -> AFTER   (unchanged scalar subsequences aligned in logical order)
+move    L0:U+05D0 at 0:6 level 1  ->  L0:U+05D0 at 0:7 level 1
+move    L1:U+05D1 at 0:5 level 1  ->  L1:U+05D1 at 0:6 level 1
+move    L2:SP at 0:4 level 1  ->  L2:SP at 0:5 level 1
+move    L3:( at 0:3 level 1  ->  L3:( at 0:4 level 1
+insert  L4:LRI at 0:3 level 1
+move    L7:4 at 1:6 level 2  ->  L8:4 at 1:7 level 2
+move    L8:2 at 1:7 level 2  ->  L9:2 at 1:8 level 2
+insert  L10:PDI at 1:6 level 1
+insert  L30:RLI at 4:0 level 0
+move    L28:U+0633 at 4:5 level 1  ->  L31:U+0633 at 4:3 level 1
+move    L29:U+0639 at 4:4 level 1  ->  L32:U+0639 at 4:2 level 1
+move    L30:U+0631 at 4:3 level 1  ->  L33:U+0631 at 4:1 level 1
+insert  L34:PDI at 4:4 level 0
+move    L31:SP at 4:2 level 1  ->  L35:SP at 4:5 level 0
+move    L32:1 at 4:0 level 2  ->  L36:1 at 4:6 level 0
+move    L33:2 at 4:1 level 2  ->  L37:2 at 4:7 level 0
+16 scalar changes
