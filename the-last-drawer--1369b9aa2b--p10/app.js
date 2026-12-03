@@ -125,12 +125,19 @@ function hand() {
   const v = visits[i], d = state.path[i];
   return bar('交接 '+(i+1)+' / 3')+`<section class="turn"><span class="micro">${v.time} ／ ${v.object}</span><h1>${v.choices[d]}</h1><p class="bigline">${v.hand[d]}</p>${btn(i===2?'看看抽屉底 ↗':'等下一位来客 ↗','next','primary')}</section>`;
 }
+function returnedSlip() {
+  return returns[state.path[0]][state.path[1]];
+}
 function bottom() {
-  return bar('17:00 ／ 打烊')+`<section class="finalScene"><span class="micro">抽屉底</span><h1>低半尺的口袋</h1><p class="bigline">${lastScene}</p><p class="speech">${state.path[2]===0?'墙那头，小谷拿着纸样学你的样子比划。你从留下的半张上认出了两只口袋之间的距离。':'你从窗帘布里取出半张纸样，在针孔边上对了一对，又仔细卷好。'}</p><p class="question">车在街口按了一下喇叭。你在衬纸背后给妈写了封信。</p>${chooser(endings.map(e=>e.choice))}</section>`;
+  const item = returnedSlip();
+  return bar('17:00 ／ 打烊')+`<section class="finalScene"><span class="micro">抽屉底</span><h1>低半尺的口袋</h1><p class="bigline">${lastScene}</p><p class="speech">${state.path[2]===0?'墙那头，小谷拿着纸样学你的样子比划。你从留下的半张上认出了两只口袋之间的距离。':'你从窗帘布里取出半张纸样，在针孔边上对了一对，又仔细卷好。'}</p>
+  <section class="return-note"><span class="micro">门口又响了一声</span><h2>${item.voice}折回来了</h2><p class="storyText">${item.visit}</p><details class="keepsake ${item.mark}"><summary>翻看${item.object}</summary><p>${item.underside}</p></details></section>
+  <p class="question">车在街口按了一下喇叭。你在衬纸背面写信给妈。把刚收的夹件也放进去，这封信该留在哪里？</p>${chooser(endings.map(e=>e.choice))}</section>`;
 }
 function receipt() {
-  const e = endings[state.ending];
-  return `<article class="receipt"><div class="cap"><span>青浦巷缝纫铺</span><span>十一月十六日 · 离店收据</span></div><h1>${e.title}</h1><p>妈：</p>${state.path.map((d,i)=>'<p>'+visits[i].letter[d]+'</p>').join('')}<p>${e.line}</p>
+  const e = endings[state.ending], item = returnedSlip();
+  return `<article class="receipt"><div class="cap"><span>青浦巷缝纫铺</span><span>十一月十六日 · 离店收据</span></div><h1>${e.title}</h1><p>妈：</p>${state.path.map((d,i)=>'<p>'+visits[i].letter[d]+'</p>').join('')}<p>${e.line}</p><p>${patternNotes[state.path[2]][state.ending]}</p>
+  <aside class="postscript"><span class="micro">十一月十七日 ／ 补记</span><h2>${item.object}</h2><p>${item.mornings[state.ending]}</p></aside>
   <table><thead><tr><th>物件</th><th>接手人</th><th>留下的线索</th></tr></thead><tbody>${state.path.map((d,i)=>'<tr><td>'+visits[i].object+'</td><td>'+visits[i].recipient[d]+'</td><td>'+visits[i].trace[d]+'</td></tr>').join('')}</tbody></table><div class="sign">十七号 · ${e.seal}</div></article>
   <div class="actions">${btn('打印这张收据','print','primary')}${btn('再回到门口','restart')}</div><div id="confirm" class="actions"></div>`;
 }
