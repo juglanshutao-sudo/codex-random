@@ -38,3 +38,7 @@
 [P09 的 V3 退回报告](../../../relay-matinee--2c70a828--p09/reviews/visual-final.md) · [P09 的 V4 复验](../../../relay-matinee--2c70a828--p09/reviews/visual-v4.md) · [P15 的声学与播放验证](../../../three-door-chimes--2c70a828--p15/reviews/art-final.md)
 
 源码和各阶段审查基线由上表与交付记录追溯。远端工作分支为 `lab/20261202-2c70a828`，共享登记位于 `lab/coordination` 下本批次的 16 份记录。
+
+16 项均从 Git 归档的干净解压副本再次运行了一条项目检查。[命令与实测输出](bundle-smoke.json) · [作品逐项参照](reference-map.md)。整包元数据和评审链接可运行 `python _lab/batches/20261202-2c70a828/verify.py --bundle` 复核。
+
+[展示页桌面与手机实际操作复核](gallery-review.md)

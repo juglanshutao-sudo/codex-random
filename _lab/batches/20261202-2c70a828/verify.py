@@ -26,9 +26,11 @@ def verify(catalog_path):
     proposals = read_json(HERE / "proposals.json")["candidates"]
     release = read_json(HERE / "release.json")
     stages = read_json(HERE / "stages.json")
-    rows = read_json(catalog_path)
-    catalog = {row["project_id"]: row for row in rows if row.get("batch_id") == BATCH_ID}
-    assert len(proposals) == len(release) == len(catalog) == 16
+    catalog = None
+    if catalog_path is not None:
+        catalog = {row["project_id"]: row for row in read_json(catalog_path) if row.get("batch_id") == BATCH_ID}
+        assert len(catalog) == 16
+    assert len(proposals) == len(release) == 16
     assert len({p["project_path"] for p in proposals}) == len({p["owner"] for p in proposals}) == 16
     totals = {"projects": 0, "research": 0, "demand": 0, "review_assignments": 0}
     for proposal in proposals:
@@ -56,9 +58,10 @@ def verify(catalog_path):
             assert review["verdict"] == "accepted", slot
             assert review["baseline"] == item["source_commit"] and len(review["baseline"]) == 40, slot
             shipped_file(directory, review["report"])
-        row = catalog[metadata["project_id"]]
-        assert row["source_sha256"] == hashlib.sha256(metadata_path.read_bytes()).hexdigest(), slot
-        assert row["path"] == proposal["project_path"], slot
+        assert item["metadata_sha256"] == hashlib.sha256(metadata_path.read_bytes()).hexdigest(), slot
+        if catalog is not None:
+            row = catalog[metadata["project_id"]]
+            assert row["source_sha256"] == item["metadata_sha256"] and row["path"] == proposal["project_path"], slot
         totals["projects"] += 1
         totals["research"] += bool(research)
         totals["demand"] += bool(item["demand"])
@@ -70,5 +73,6 @@ def verify(catalog_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=ROOT / "_lab/catalog/projects.json")
+    parser.add_argument("--bundle", action="store_true", help="check the standalone download without the global catalog")
     args = parser.parse_args()
-    print(json.dumps(verify(args.catalog), ensure_ascii=False, indent=2))
+    print(json.dumps(verify(None if args.bundle else args.catalog), ensure_ascii=False, indent=2))

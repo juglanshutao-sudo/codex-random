@@ -1,0 +1,118 @@
+{
+  "source_release": "79967559eb0fe670d64a89a1443988c683ed58ef",
+  "environment": "Linux, Python 3.12 and Node 24. Commands ran from independently extracted project directories.",
+  "results": [
+    {
+      "slot": "P01",
+      "command": "python -B -m unittest -q",
+      "exit": 0,
+      "log_sha256": "deed9a9c91a86526b5fa5324f64d82c12f5cbe5a25caa27d85c60f6d13da002b",
+      "last_output": "----------------------------------------------------------------------\nRan 10 tests in 1.167s\n\nOK"
+    },
+    {
+      "slot": "P02",
+      "command": "python -B -m unittest discover -s tests -q",
+      "exit": 0,
+      "log_sha256": "81780125a16e8c3b182dee34462ed7287af4d092768d90accb5abd259c71bd75",
+      "last_output": "----------------------------------------------------------------------\nRan 10 tests in 1.301s\n\nOK"
+    },
+    {
+      "slot": "P03",
+      "command": "python -B -m unittest -q",
+      "exit": 0,
+      "log_sha256": "de1c4b9f98f9121fa714fba3004def95cd53c6257c065946646f8fdaa8931384",
+      "last_output": "----------------------------------------------------------------------\nRan 12 tests in 1.485s\n\nOK"
+    },
+    {
+      "slot": "P04",
+      "command": "python -B verify_v3.py",
+      "exit": 0,
+      "log_sha256": "b8eedac47d2b5e91da1306742f2421d291834681b28fb3b30e6d4e18cfb7b2b9",
+      "last_output": "4291895129070994e-16 0.7499999999999998 0.7499999999999998\n0.9999 0.0 0.01954813236233911 1.1783152066253914e-12 1.0279120481884951 0.9998999999983337\n0.9999 0.5 0.003791645905042345 6.586907598096752e-13 0.99458547408106 0.9998999999990745"
+    },
+    {
+      "slot": "P05",
+      "command": "python -B checks/verify.py",
+      "exit": 0,
+      "log_sha256": "2510d916159a0a48e66f63346d4e134ab4df445ba2ea03c7a1a851f8cc0646fa",
+      "last_output": "\nexcluded row 4 retained in ledger; axis recovered\nundefined center, vertical declination, tie, repeat vector, polarity, short window checked\nfour real-data windows vs independent SVD; maximum absolute error (degrees): 7.549516567451064e-14"
+    },
+    {
+      "slot": "P06",
+      "command": "python -B -m unittest discover -s tests -q",
+      "exit": 0,
+      "log_sha256": "d4d249c1e15e84e80aabeac6616a4ad3676aa47a0f57930341e6f0194fe5121e",
+      "last_output": "----------------------------------------------------------------------\nRan 10 tests in 1.054s\n\nOK"
+    },
+    {
+      "slot": "P07",
+      "command": "python -B verify.py",
+      "exit": 0,
+      "log_sha256": "b27394d3431c317e14265d111f4b0c6bb0f426732c4dc032bfbaf731a2a58a47",
+      "last_output": "riant | withheld base | invalid scenario preserves output\nPASS  flat/drifting 10 L/s | irregular 35+65 | gap | raised tail | creek 591 ledger rows\nPASS  real capture cut at 599 s | duplicate time | NaN | previous report and source preserved"
+    },
+    {
+      "slot": "P08",
+      "command": "python -B -m unittest -q",
+      "exit": 0,
+      "log_sha256": "5ea1e1201456853b178edec58f9e2398968df4f6e6bc711e7eaefba04d0e1f77",
+      "last_output": "----------------------------------------------------------------------\nRan 14 tests in 1.989s\n\nOK"
+    },
+    {
+      "slot": "P09",
+      "command": "node verify.cjs",
+      "exit": 0,
+      "log_sha256": "fe74c8833c21319615fb7dcf26d1856b67207a30047b9b0bc74d781433ec298c",
+      "last_output": " with a delayed start.\nDoor timing, standing in a closing gate, malformed tapes, all reels and saved reel verified.\nCue sheet: first reel beat 3 blocked at A and opens A for next beat; beat 4 crosses. Final B/A/B entries at 5/9/13 verified."
+    },
+    {
+      "slot": "P10",
+      "command": "node tests/probe.cjs",
+      "exit": 0,
+      "log_sha256": "a76d2eadb42739db2afc9936681d04a9717d3e3977119a04997dc6f7328ce48f",
+      "last_output": ".2673,\n            322.9826\n          ],\n          \"error\": 0.00002442690398204514\n        }\n      ],\n      \"span\": 139.88302859629653\n    }\n  ],\n  \"baselineSpans\": [\n    86.89697524923594,\n    86.89697524923594,\n    86.89697524923594\n  ]\n}"
+    },
+    {
+      "slot": "P11",
+      "command": "node checks/readings.cjs",
+      "exit": 0,
+      "log_sha256": "b278672757dd450ea65b4f6b5f15a095fed0c7317423df196310e4cc2c5bd9de",
+      "last_output": "{\n  \"lengths\": [\n    1,\n    12\n  ],\n  \"per_direction_mismatch_slots_verified\": 156,\n  \"portable_records_reopened\": 156,\n  \"invalid_records_rejected\": 8,\n  \"snapshot_isolation\": true\n}"
+    },
+    {
+      "slot": "P12",
+      "command": "python -B tests/measure.py",
+      "exit": 0,
+      "log_sha256": "b0fa9f53f475c87c8e1d0667a3acc059d9a9db822f6467fc6c093ee3eabb096a",
+      "last_output": "r\": \"R\",\n    \"hz\": 293.6648,\n    \"peak\": 6500\n  },\n  {\n    \"mode\": \"right\",\n    \"beat\": 8,\n    \"ear\": \"L\",\n    \"hz\": null,\n    \"peak\": 0\n  },\n  {\n    \"mode\": \"right\",\n    \"beat\": 8,\n    \"ear\": \"R\",\n    \"hz\": 523.2511,\n    \"peak\": 6500\n  }\n]"
+    },
+    {
+      "slot": "P13",
+      "command": "python -B verify_terminals.py",
+      "exit": 0,
+      "log_sha256": "0842c24d0b9194f85ba3fa42235a1b4cde4a5410459bae4be2e173474031bfb8",
+      "last_output": "itted\": \"33383b353b\",\n        \"next\": 54,\n        \"output_start\": 2,\n        \"output_end\": 7\n      },\n      \"branch_route\": [\n        [\n          13,\n          23\n        ],\n        [\n          33,\n          49\n        ]\n      ]\n    }\n  }\n}"
+    },
+    {
+      "slot": "P14",
+      "command": "python -B verify_protection.py",
+      "exit": 0,
+      "log_sha256": "ac9bfc163b989ee4b876f9bafc4463b1b161df9e66b6398c1b68a4deb5970268",
+      "last_output": "17,\n      139,\n      116\n    ]\n  },\n  \"errors\": [\n    \"swatch: guide pixels differ from the recorded mask\",\n    \"swatch: use a grayscale mask matching the source dimensions\",\n    \"swatch: mask strength must be an integer from 1 to 16\"\n  ]\n}"
+    },
+    {
+      "slot": "P15",
+      "command": "python -B check.py",
+      "exit": 0,
+      "log_sha256": "955af16360f7c7fc1b73bce5650d3f24bd031149e2c80c58f601c624d5704ee0",
+      "last_output": "urce_LR\": [\n        64.031,\n        132.031\n      ],\n      \"correlation_LR\": -0.0558\n    },\n    \"C-vacancy\": {\n      \"first_nonzero_ms_after_source_LR\": [\n        242.031,\n        176.031\n      ],\n      \"correlation_LR\": -0.1445\n    }\n  }\n}"
+    },
+    {
+      "slot": "P16",
+      "command": "python -B -m unittest -q",
+      "exit": 0,
+      "log_sha256": "8b9839dd74b47919000fee0fe50d0f3424111a0624033d1e08d39ef13a598813",
+      "last_output": "----------------------------------------------------------------------\nRan 13 tests in 0.401s\n\nOK"
+    }
+  ]
+}
