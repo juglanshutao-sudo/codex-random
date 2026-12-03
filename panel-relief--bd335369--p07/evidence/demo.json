@@ -1,0 +1,70 @@
+{
+  "round": "海棠邀请赛 · 第三轮",
+  "status": "optimal",
+  "budget": 250000,
+  "attempts": 3,
+  "candidate_counts": {
+    "南厅": 1,
+    "西厅": 2
+  },
+  "absences": [
+    {
+      "judge": "梁知",
+      "room": "南厅",
+      "role": "chair"
+    }
+  ],
+  "direct_checks": [
+    {
+      "room": "南厅",
+      "role": "chair",
+      "missing": "梁知",
+      "reserves": {
+        "苏越": [
+          "与 溪桥一队 同校（溪桥）"
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "panels": {
+    "南厅": {
+      "chair": "顾云",
+      "wings": [
+        "许嘉",
+        "陈弦"
+      ]
+    },
+    "西厅": {
+      "chair": "苏越",
+      "wings": []
+    }
+  },
+  "changes": [
+    {
+      "judge": "苏越",
+      "before": null,
+      "after": {
+        "room": "西厅",
+        "role": "chair"
+      }
+    },
+    {
+      "judge": "顾云",
+      "before": {
+        "room": "西厅",
+        "role": "chair"
+      },
+      "after": {
+        "room": "南厅",
+        "role": "chair"
+      }
+    }
+  ],
+  "objective": {
+    "changed_present": 2,
+    "repeat_encounters": 1,
+    "role_switches": 0
+  },
+  "note": "合成演练。南厅原主席请假，西厅和南厅开赛时间相同。"
+}
