@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>废法成墙 · 纸上棋谱</title>
+<style>*{box-sizing:border-box}body{font:15px/1.6 serif;color:#302f25;margin:1.4em auto;padding:0 15px;max-width:820px}h1,h2,p{margin:6px 0}h1{border-bottom:3px double}article{break-inside:avoid;display:inline-block;vertical-align:top;margin:0 14px 8px 0}table{border-collapse:collapse;text-align:center}td{border:1px solid;width:8mm;height:8mm}th{font-size:11px}small{display:block}.strip{display:inline-block;margin-right:4mm;border:1px dashed;padding:0}.strip span{display:inline-grid;width:8mm;height:8mm;place-items:center}button{padding:5px 15px}@page{size:A4;margin:13mm}@media print{body{margin:0;padding:0}button{display:none}}</style>
+<h1>废法成墙　纸上棋谱</h1><p>剪下页底法条与印官，摆在每幅棋盘标出的位置。每回合走一格或给相邻法条盖印。印官碰条时可推整条前进一格，前方须空。条不能入门、出口或界石。</p><p>碑允许法条移过，禁止在其上落印。落印后在法条上画叉，三格原地固定成墙；对应的门同时开放。让墙压住所有镇眼，再走到出口。纸笔抄下步序可供另一人复演。</p><p><b>图例</b>　■ 界石　◇ 镇眼　碑 护碑　水 / 山 法门　出 出口　人 印官起点</p>
+<div id="maps"></div><h2>剪件</h2><p><i class="strip"><span>水</span><span>禁</span><span>行</span></i><i class="strip"><span>山</span><span>禁</span><span>行</span></i><i class="strip"><span>人</span></i></p><p>第三卷将山条顺时针转九十度，依次向下放置。每卷可复用棋子。</p><button onclick="print()">打印棋谱</button>
+<script src="../engine.js"></script><script src="../levels.js"></script><script>
+for (const book of Archives.map(Statutes.compile)){
+const s=Statutes.initial(book),article=document.createElement("article"),section=document.createElement("h2"),table=document.createElement("table");
+section.textContent=book.name;article.append(section);const head=table.insertRow();for(const ch of ["","A","B","C","D","E","F"]){const th=document.createElement("th");th.textContent=ch;head.append(th)}
+book.map.forEach((line,y)=>{const row=table.insertRow(),th=document.createElement("th");th.textContent=y+1;row.append(th);for(const tile of line)row.insertCell().textContent=({"#":"■","*":"◇","+":"碑","a":"水","b":"山",">":"出","@":"人"})[tile]||""});article.append(table);
+book.laws.forEach((law,i)=>{const note=document.createElement("small");note.textContent=law.words+"　"+Statutes.cells(book,s,i).map(p=>Statutes.coord(book,p)).join("·");article.append(note)});document.getElementById("maps").append(article);
+}</script>
