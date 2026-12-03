@@ -12,7 +12,7 @@ from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = {"L": "ArrowLeft", "R": "ArrowRight", "W": "w", "F": "f", "T": "t", "S": "s"}
+KEYS = {"L": "ArrowLeft", "R": "ArrowRight", "W": "w", "F": "f", "T": "t", "S": "s", "C": "c"}
 ROUTES = json.loads((ROOT / "routes.js").read_text(encoding="utf-8").split("const Recordings = ", 1)[1].split(";\n", 1)[0])
 EXPECTED = {"safe": [65, 70, 70, 100], "high": [81, 86, 102, 132]}
 
@@ -80,6 +80,21 @@ def run(url, out, chrome):
         assert beat(desktop) == 7 and "双手端着盘" in desktop.locator("#feedback").inner_text()
         desktop.locator("#restart").click()
         assert beat(desktop) == 0
+        play(desktop, "FFRRTWWW")
+        assert desktop.locator('[data-action="T"]').inner_text().startswith("退盘")
+        assert "按 T 退盘" in desktop.locator("#feedback").inner_text()
+        shot(desktop, out, "recovery.png")
+        play(desktop, "TLTLSC")
+        assert "1 份送达" in desktop.locator("#ending").inner_text()
+        assert "失单已退盘" in desktop.locator("#ending").inner_text()
+        assert desktop.locator("#score").inner_text() == "35"
+        desktop.locator('[data-act="1"]').click()
+        play(desktop, "WWWWW")
+        assert "盘已碎" in desktop.locator("#orders li").first.inner_text()
+        status = desktop.locator("#feedback").inner_text().split("下一单")[-1]
+        assert "水纹" in status and "月牙" not in status
+        play(desktop,"RRTWWWWWWWSC")
+        assert desktop.locator("#score").inner_text() == "31"
         for kind, scores in EXPECTED.items():
             for i, (seq, wanted) in enumerate(zip(ROUTES[kind], scores)):
                 if i == 0:
@@ -127,7 +142,7 @@ def run(url, out, chrome):
         assert not errors, errors
         version = browser.version
         browser.close()
-    result = {"browser": version, "desktop": "1440x960", "touch": "390x844", "screenshots": ["desktop.png", "mobile.png", "curtain.png"], "viewport_widths": [320, 360, 390, 670, 700, 960, 1440], "route_scores": EXPECTED, "unchanged_after_replay": True, "page_errors": errors}
+    result = {"browser": version, "desktop": "1440x960", "touch": "390x844", "screenshots": ["desktop.png", "mobile.png", "curtain.png", "recovery.png"], "viewport_widths": [320, 360, 390, 670, 700, 960, 1440], "route_scores": EXPECTED, "unchanged_after_replay": True, "failed_window_recovery": {"first_act": 35, "second_act": 31}, "page_errors": errors}
     (out / "browser-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))
 

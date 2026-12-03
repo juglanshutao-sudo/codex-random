@@ -13,3 +13,5 @@ main{padding-bottom:40px}#acts{display:flex;border-top:1px solid #647973;border-
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important;animation:none!important}}
 
 [hidden],#actions button[hidden]{display:none!important}
+
+#actions [data-action="C"]{grid-column:1/-1}

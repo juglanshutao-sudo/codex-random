@@ -3,8 +3,8 @@
   const $=q=>document.querySelector(q);
   const {acts,band,motifs,actions,labels}=Supper;
   const roman=["I","II","III","IV"], numerals=["一","二","三","四"];
-  const keys={L:"← / A",R:"→ / D",F:"F",T:"T",S:"S",W:"空格"};
-  const keymap={ArrowLeft:"L",ArrowRight:"R",a:"L",d:"R",f:"F",t:"T",s:"S",w:"W"," ":"W"};
+  const keys={L:"← / A",R:"→ / D",F:"F",T:"T",S:"S",W:"空格",C:"C"};
+  const keymap={ArrowLeft:"L",ArrowRight:"R",a:"L",d:"R",f:"F",t:"T",s:"S",w:"W"," ":"W",c:"C"};
   const storage="tilting-plate-season-1";
   let book={};
   try{const value=JSON.parse(localStorage.getItem(storage)||"{}");if(value&&typeof value==="object")book=value;}catch{}
@@ -43,16 +43,14 @@
     const strip=$("#positions");strip.style.setProperty("--count",s.plates.length);
     strip.innerHTML=s.plates.map((p,i)=>{
       const label=Supper.motifs[p.id];
-      const life=p.where==="rod"?(p.lean?(p.braced?"已托住":"余 "+(p.grace-p.lean)+" 拍"):"平稳"):({hand:"双手端盘",broken:"落地碎裂",fed:"已经送达"})[p.where];
+      const life=p.where==="rod"?(p.lean?(p.braced?"已托住":"余 "+(p.grace-p.lean)+" 拍"):"平稳"):({hand:"双手端盘",broken:"落地碎裂",fed:"已经送达",returned:"失单退盘"})[p.where];
       const speed=p.where==="rod"?'速 '+p.speed+' / −'+p.decay:"杆已空";
       return '<div class="position '+(s.pos===i?'here':'')+'" aria-label="'+Supper.station(i)+' '+label[1]+' '+life+'"><b>'+['①','②','③','④','⑤'][i]+' '+label[0]+' '+label[1]+'</b><small>'+speed+'</small><em class="'+(p.lean&&p.where==="rod"?"danger":"")+'">'+(p.where==="rod"&&p.lean?'⌁ ':'')+life+'</em></div>';
     }).join("");
   }
   function orderList(s){
-    const next=s.beat+1;
     $("#orders").innerHTML=acts[s.act].orders.map(([id,who,pos,first,last])=>{
-      const p=s.plates.find(p=>p.id===id);
-      const when=p.where==="fed"?"已送达":p.where==="broken"?"盘已碎":s.ended||next>last?"错过休止":next>=first?"此拍可端送":"还有 "+(first-next)+" 拍休止";
+      const when=Supper.orderState(s,[id,who,pos,first,last]).reason;
       return '<li><div class="ordername"><span class="flower">'+motifs[id][0]+'</span>'+motifs[id][1]+' · '+band[who][0]+'</div><p>'+Supper.station(pos)+'　｜　第 '+first+'–'+last+' 拍</p><p class="window">'+when+'</p></li>';
     }).join("");
   }
@@ -65,7 +63,8 @@
   // Author styles for grid buttons set display. A hidden control must stay outside the tab order.
   function controls(s){
     actionButtons.forEach((b,i)=>{
-      b.hidden=!!replay||s.ended;
+      b.hidden=!!replay||s.ended||(actions[i]==="C"&&!!Supper.reason(s,"C"));
+      if(actions[i]==="T")b.firstChild.data=Supper.heldLost(s)?"退盘":"撤盘";
       const error=Supper.reason(s,actions[i]);b.setAttribute("aria-disabled",String(!!error));b.title=error||labels[actions[i]]+"，经过一拍";
     });
     nextButton.hidden=!replay;returnButton.hidden=!replay;
@@ -121,8 +120,8 @@
     $("#hand").textContent=Supper.station(s.pos)+"　·　"+(s.held?"手中 "+motifs[s.held][0]+motifs[s.held][1]:"双手空闲");
     $("#actions").dataset.beat=String(s.beat);
     $("#score").textContent=Supper.score(s);$("#best").textContent=book[s.act]?.best??"—";$("#menu").textContent=act.dish;
-    const nextOrder=act.orders.find(([id,,,first,last])=>s.plates.find(q=>q.id===id).where!=="fed"&&last>=s.beat+1);
-    const cue=nextOrder?" 下一单 "+motifs[nextOrder[0]][0]+motifs[nextOrder[0]][1]+" → 台位 "+(nextOrder[2]+1)+"，第 "+nextOrder[3]+"–"+nextOrder[4]+" 拍。":"";
+    const nextOrder=act.orders.find(o=>Supper.orderState(s,o).available);
+    const cue=nextOrder?" 下一单 "+motifs[nextOrder[0]][0]+motifs[nextOrder[0]][1]+" → 台位 "+(nextOrder[2]+1)+"，第 "+nextOrder[3]+"–"+nextOrder[4]+" 拍。":Supper.heldLost(s)?" 手中盘赶不上休止，按 T 退盘耗一拍，再接下一单。":" 剩余订单已无法送达，可按 C 提前谢幕，或继续照看舞台。";
     $("#feedback").textContent=replay?("重播「"+replay.name+"」 "+replay.at+"/"+replay.seq.length+" · "+(replay.at?labels[replay.seq[replay.at-1]]+"。":"")+" "+s.line):((notice||s.line)+(s.ended?"":cue));
     $("#restart").textContent=replay?"退出重播并重排本幕":"↻　从本幕第一拍重来";
     actButtons.forEach((b,i)=>b.setAttribute("aria-current",String(i===s.act)));

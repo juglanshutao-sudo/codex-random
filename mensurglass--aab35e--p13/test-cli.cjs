@@ -4,8 +4,28 @@ const {spawnSync}=require('node:child_process');
 const {readMidi,readWave}=require('./verify.cjs');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mensur-cli-'));
 const cli=path.join(__dirname,'cli.cjs');
-const run=(args,input)=>spawnSync(process.execPath,[cli,...args],{cwd:dir,input,encoding:'utf8'});
+// Regular file descriptors also work in environments that restrict socket-pair creation.
+function run(args,input='') {
+  const paths=['stdin','stdout','stderr'].map(name=>path.join(dir,name));
+  fs.writeFileSync(paths[0],input);
+  const fds=paths.map((file,i)=>fs.openSync(file,i===0?'r':'w'));
+  try {
+    const result=spawnSync(process.execPath,[cli,...args],{cwd:dir,stdio:fds});
+    if (result.error) throw result.error;
+    return {status:result.status,stdout:fs.readFileSync(paths[1],'utf8'),stderr:fs.readFileSync(paths[2],'utf8')};
+  } finally { for(const fd of fds) fs.closeSync(fd); }
+}
 try {
+  const probe=run(['shell'],'at 25\nat 26\nat 26.5\nat 28\nat 35\nquit\n');
+  assert.equal(probe.status,0,probe.stderr);
+  const observations=probe.stdout.slice(probe.stdout.indexOf('At 25:')).trim().split('\n');
+  assert.deepEqual(observations,[
+    'At 25: A #11 D4 on / B #9 G3 on  MEET','Containing slice [25,28); A-B 7 st',
+    'At 26: A #11 D4 hold / B #9 G3 hold','Containing slice [25,28); A-B 7 st',
+    'At 26.5: A #11 D4 hold / B #9 G3 hold','Containing slice [25,28); A-B 7 st',
+    'At 28: A #11 D4 hold / B #10 D3 on','Containing slice [28,29); A-B 12 st',
+    'At 35: both voices have ended.'
+  ]);
   const out=run(['shell'],'rules 8\ninsert 7 E4/m\nat 26\nsave edited reed.json\nexport performance\nquit\n');
   assert.equal(out.status,0,out.stderr);assert.match(out.stdout,/ternary b with s; 6-2/);
   assert.match(out.stdout,/Target A #11 @26 \/ B #9 @26  TOGETHER/);

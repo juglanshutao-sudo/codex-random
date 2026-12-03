@@ -1,11 +1,12 @@
 {
-  "browser": "158.0.8127.36",
+  "browser": "156.0.8078.79",
   "desktop": "1440x960",
   "touch": "390x844",
   "screenshots": [
     "desktop.png",
     "mobile.png",
-    "curtain.png"
+    "curtain.png",
+    "recovery.png"
   ],
   "viewport_widths": [
     320,
@@ -31,5 +32,9 @@
     ]
   },
   "unchanged_after_replay": true,
+  "failed_window_recovery": {
+    "first_act": 35,
+    "second_act": 31
+  },
   "page_errors": []
 }

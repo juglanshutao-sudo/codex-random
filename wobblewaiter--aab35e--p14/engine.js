@@ -27,8 +27,8 @@ const Supper = (() => {
      limit:30,start:2,plates:[["star",35,1,4,0],["moon",18,2,4,0],["plum",3,1,4,1],["wave",37,2,4,0],["fan",17,1,4,0]],
      orders:[["moon","drum",0,8,10],["wave","brass",4,16,18],["star","bass",2,24,27]]}
   ];
-  const actions = ["L","R","F","T","S","W"];
-  const labels = {L:"左移",R:"右移",F:"扶杆",T:"撤盘",S:"端送",W:"候拍"};
+  const actions = ["L","R","F","T","S","W","C"];
+  const labels = {L:"左移",R:"右移",F:"扶杆",T:"撤盘",S:"端送",W:"候拍",C:"提前谢幕"};
   function start(actIndex=0) {
     const act=acts[actIndex];
     return {act:actIndex,beat:0,pos:act.start,held:null,plates:act.plates.map(([id,speed,decay,grace,lean])=>
@@ -38,15 +38,46 @@ const Supper = (() => {
   function score(s) {
     return s.plates.reduce((sum,p)=>sum+(p.where==="fed"?30:p.where==="broken"?-9:p.where==="rod"?5:0)+(p.caught?16:0),0);
   }
+  function orderState(s,order) {
+    const [id,,seat,first,last]=order, rod=s.plates.findIndex(p=>p.id===id), p=s.plates[rod];
+    const stop=reason=>({available:false,reason});
+    if(p.where==="fed")return stop("已送达");
+    if(p.where==="broken")return stop("盘已碎");
+    if(p.where==="returned")return stop("已退盘，乐手失单");
+    if(s.beat>=last)return stop("已错过休止");
+    if(s.ended)return stop("本幕已收灯");
+    if(s.held&&s.held!==id)return stop("先处理手中盘");
+    const walks=p.where==="hand"?0:Math.abs(s.pos-rod);
+    const earliest=s.beat+(p.where==="hand"?Math.abs(s.pos-seat):walks+1+Math.abs(rod-seat))+1;
+    if(earliest>last)return stop("走位已赶不上休止");
+    // Moves tick the spindle before the waiter can take its plate.
+    if(p.where==="rod"){
+      const untilLean=p.lean?1:Math.max(1,Math.ceil((p.speed-2)/p.decay));
+      const untilBroken=untilLean+p.grace-p.lean-1;
+      if(walks>=untilBroken)return stop("抵达盘杆前即会碎");
+    }
+    const arrival=Math.max(first,earliest);
+    return {available:true,earliest:arrival,reason:arrival===s.beat+1?"此拍可端送":"最早第 "+arrival+" 拍可送"};
+  }
+  function heldLost(s){
+    return Boolean(s.held&&!orderState(s,acts[s.act].orders.find(o=>o[0]===s.held)).available);
+  }
   function reason(s,a) {
     if(s.ended) return "本幕已经收灯。";
     if(!actions.includes(a)) return "请从台口指令中选一项。";
     const act=acts[s.act], plate=s.plates[s.pos];
+    if(a==="C" && (s.held||act.orders.some(o=>orderState(s,o).available))) return "还有点心或手中盘需要处理。";
     if(a==="L" && s.pos===0 || a==="R" && s.pos===s.plates.length-1) return "已经到了舞台边沿。";
     if(a==="F"||a==="T"){
-      if(s.held) return "双手端着盘，只能走位、候拍或端送。";
+      if(s.held){
+        if(a==="T"&&heldLost(s))return "";
+        return heldLost(s)?"手中盘已经失单，按 T 退盘可腾出双手。":"双手端着盘，只能走位、候拍或端送。";
+      }
       if(plate.where!=="rod") return "这根杆上已经没有盘。";
-      if(a==="T"&&!act.orders.some(o=>o[0]===plate.id)) return "这个花盘要留在台上伴舞。";
+      if(a==="T"){
+        const order=act.orders.find(o=>o[0]===plate.id);
+        if(!order)return "这个花盘要留在台上伴舞。";
+      }
     }
     if(a==="S"){
       if(!s.held) return "请先在点心盘脚下撤盘。";
@@ -65,6 +96,7 @@ const Supper = (() => {
     const n={...s,plates:s.plates.map(p=>({...p})),log:s.log.concat(a),beat:s.beat+1};
     const here=n.plates[n.pos], events=[];
     if(a==="L"||a==="R"){n.pos+=a==="L"?-1:1;events.push("阿杳"+labels[a]+"至"+station(n.pos)+"。");}
+    if(a==="C") events.push("剩余点心已经无法送到，阿杳向乐队鞠躬收灯。");
     if(a==="W") events.push("阿杳听了一个空拍。");
     if(a==="F"){
       if(here.lean && !here.braced){here.braced=true;events.push("托住盘沿！下一拍再扶一次才能回正。");}
@@ -74,7 +106,13 @@ const Supper = (() => {
         here.speed=Math.max(here.speed,30);here.lean=0;here.braced=false;
       }
     }
-    if(a==="T"){n.held=here.id;here.where="hand";events.push("双手托起"+motifs[here.id][1]+"盘。");}
+    if(a==="T"){
+      if(n.held){
+        const plate=n.plates.find(p=>p.id===n.held);
+        plate.where="returned";n.held=null;
+        events.push(motifs[plate.id][1]+"错过休止，已退到台后。耗去一拍，本单失去 30 分送达机会。");
+      }else{n.held=here.id;here.where="hand";events.push("双手托起"+motifs[here.id][1]+"盘。");}
+    }
     if(a==="S"){
       const held=n.plates.find(p=>p.id===n.held);
       held.where="fed";n.held=null;
@@ -90,7 +128,7 @@ const Supper = (() => {
       if(p.lean>=p.grace){p.where="broken";events.push(motifs[p.id][1]+"盘滑落，台下响起一声「哎哟」。");}
     }
     const allFed=act.orders.every(([id])=>n.plates.find(p=>p.id===id).where==="fed");
-    n.ended=allFed||n.beat>=act.limit;
+    n.ended=a==="C"||allFed||n.beat>=act.limit;
     n.line=events.join(" ");
     return {ok:true,state:n,message:n.line};
   }
@@ -104,7 +142,7 @@ const Supper = (() => {
     if(served===act.orders.length)title=broken?"碎瓷上的尾音":cheers?"全桌笑弯了腰":"安稳的夜宵";
     return {title,served,broken,cheers,score:score(s),reactions:act.orders.map(([id,who])=>{
       const p=s.plates.find(p=>p.id===id);
-      return [band[who][0],motifs[id][0]+" "+motifs[id][1],p.where==="fed"?"吃到了":p.where==="broken"?"盘已碎":p.where==="hand"?"仍在手中":"留在杆上",p.where==="fed"?band[who][1]:band[who][2]];
+      return [band[who][0],motifs[id][0]+" "+motifs[id][1],p.where==="fed"?"吃到了":p.where==="broken"?"盘已碎":p.where==="hand"?"仍在手中":p.where==="returned"?"失单已退盘":"留在杆上",p.where==="fed"?band[who][1]:band[who][2]];
     })};
   }
   function play(index,sequence){
@@ -112,6 +150,6 @@ const Supper = (() => {
     for(const a of sequence){const result=step(s,a);if(!result.ok) throw Error("第 "+(s.beat+1)+" 拍 "+a+" · "+result.message);s=result.state;}
     return s;
   }
-  return {motifs,band,acts,actions,labels,start,step,reason,station,score,curtain,play};
+  return {motifs,band,acts,actions,labels,start,step,reason,station,score,curtain,play,orderState,heldLost};
 })();
 if(typeof module!=="undefined"&&module.exports) module.exports=Supper;

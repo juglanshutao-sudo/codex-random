@@ -99,9 +99,13 @@ function session(initial,io) {
         const t=Number(args[0]);
         if (args.length!==1 || !Number.isFinite(t) || t<0) throw new Error('Use AT with a nonnegative pulse.');
         const slice=r.segments.find(k=>k.start<=t&&t<k.end);
-        if (!slice) return 'Both voices have ended.';
-        return 'At '+t+': '+slice.sounding.map((e,i)=>(i?'B ':'A ')+sign(e)+
-          (e?(e.start===t?' on':' hold'):'')).join(' / ')+'\n'+row(slice);
+        if (!slice) return 'At '+t+': both voices have ended.';
+        const voices=slice.sounding.map((e,i)=>(i?'B ':'A ')+sign(e)+
+          (e?(e.start===t?' on':' hold'):''));
+        const simultaneous=slice.meet && t===slice.start;
+        const interval=slice.interval===null?'solo':'A-B '+slice.interval+' st';
+        return 'At '+t+': '+voices.join(' / ')+(simultaneous?'  MEET':'')+'\n'+
+          'Containing slice ['+slice.start+','+slice.end+'); '+interval;
       }
       case 'undo':
         if (!history.length) throw new Error('Nothing to undo.');

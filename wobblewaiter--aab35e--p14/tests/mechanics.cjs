@@ -50,6 +50,19 @@ const firstDivergence=routes.safe[0].split("").findIndex((a,k)=>a!==routes.high[
 equal(firstDivergence,1,"recording divergence");
 const missDivergence=routes.safe[0].split("").findIndex((a,k)=>a!==routes.miss[0][k])+1;
 equal(missDivergence,7,"miss divergence at first open beat");
+const recover=play(0,"FFRRTWWW");
+check(game.heldLost(recover)&&!game.reason(recover,"T"),"late held plate can be retired");
+const retired=step(recover,"T").state;
+check(retired.held===null&&retired.beat===9&&retired.plates[2].where==="returned","return costs a beat and retires the dish");
+check(!game.orderState(retired,acts[0].orders[0]).available,"retired order closes");
+check(game.orderState(retired,acts[0].orders[1]).earliest===13,"remaining order reachable");
+const recovered=play(0,"FFRRTWWWTLTLSC");
+equal([recovered.beat,curtain(recovered).served,score(recovered)],[14,1,35],"recover second service and bow early");
+check(curtain(recovered).reactions[0][2]==="失单已退盘","return is distinct from broken and held");
+const brokenCue=play(1,"WWWWW");
+check(!game.orderState(brokenCue,acts[1].orders[0]).available&&game.orderState(brokenCue,acts[1].orders[0]).reason==="盘已碎","broken dessert no longer recommended");
+equal(game.orderState(brokenCue,acts[1].orders[1]).earliest,16,"reachable wave service");
+check(!step(start(),"C").ok,"early bow unavailable while orders feasible");
 let samples=0;
 for(let i=0;i<4;i++){
   // Cover branches and invalid inputs at every reachable state up to depth 5.
