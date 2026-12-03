@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>木纹嵌片台 · Veneer Pairs</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><svg width="37" height="37" viewBox="0 0 37 37" aria-hidden="true"><rect width="37" height="37" rx="3" fill="#203e34"/><g fill="none" stroke="#e5ceb0" stroke-width="1.4"><path d="M7 28 29 7M12 23l0-8 8-8m-4 13 0-9m4 5 7-1 4-4m-16 9 8-1 5-5m-18 12 9-1 5-5"/></g></svg><div><strong>木纹嵌片台</strong><span>VENEER PAIRS</span></div></div>
+<nav aria-label="作品文件"><button id="open">打开</button><button id="save">保存作品</button><button class="primary" id="output">输出图稿 ↗</button></nav><input type="file" accept=".json,application/json" id="file" hidden></header>
+<main><div class="titlebar"><div><div class="kicker">双斜切镶嵌工作室</div><div class="titlerow"><h1 id="title"></h1><button id="rename" aria-label="重命名作品" title="重命名作品">✎</button></div></div><div class="projectMeta"><span id="sync" role="status">本机草稿</span><span>136 × 84 mm</span></div></div>
+<div class="workspace"><section class="boardsection" aria-label="拼板编辑">
+<div class="commandbar"><div class="switcher"><button id="preview">拼合预览</button><button id="lineview">轮廓图</button></div><button id="draw">＋ 画嵌片</button></div>
+<div class="mat"><svg id="stage" viewBox="-8 -7 152 99" role="group" aria-label="嵌片画板，坐标单位毫米"></svg></div>
+<div class="boardfoot"><span id="boardcaption"></span><button id="mirror">翻到背面 ⇄</button></div>
+<div id="drawbar" hidden><span id="drafttext"></span><button id="pop">撤回顶点</button><button id="cancelDraw">取消</button><button class="primary" id="finish">闭合嵌片</button></div>
+<div class="metrics"><div><small>有效位移</small><strong id="depth"></strong></div><div><small>单边预测</small><strong id="gap"></strong></div><div><small>轮廓检查</small><strong id="audit"></strong></div></div>
+<p class="feedback" role="status" id="status"></p></section>
+<aside><div class="tabs" role="group" aria-label="编辑面板"><button id="materialsTab">木皮与纹向</button><button id="calTab">试片校准</button></div>
+<section id="materials">
+<div class="sectionhead"><h2>选中分区</h2><span id="partcode"></span></div><label class="sr" for="parts">选择分区</label><select id="parts"></select>
+<div class="sectionhead"><h2>木皮样本</h2><span>SPECIES</span></div><div class="woods" id="woods"></div>
+<div class="sectionhead"><h2><label for="grain">纹理方向</label></h2><output id="degrees"></output></div>
+<input id="grain" type="range" min="0" max="179" step="1"><div class="rangefoot"><span>0°</span><button id="rotate">旋转 15° ↻</button><span>179°</span></div>
+<div class="editActions"><button id="points">编辑顶点</button><button id="delete">移除嵌片</button><button id="blank">新建空板</button></div>
+</section>
+<section id="calibration" hidden><div id="calfields"></div><div class="samplebox"><div class="samplehead"><h2>圆形试片</h2><span>Ø 24 mm</span></div><svg id="coupon" viewBox="0 0 260 90" role="img" aria-label="圆试片及放大的单侧配合剖面"></svg><div id="fitdetails"></div></div></section>
+</aside></div></main><dialog id="dialog"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><div id="dialogBody"></div></dialog>
+<script>window.VeneerGeometry={};window.VeneerModel={};</script><script src="geometry.js"></script><script src="model.js"></script><script src="print.js"></script><script src="app.js"></script></body></html>
