@@ -73,6 +73,18 @@
               ]
             }
           ],
+          "minimal_root_supports": {
+            "sets": [
+              [
+                "httpcore"
+              ]
+            ],
+            "complete": true,
+            "stop_reason": null,
+            "evaluations": 2,
+            "limit": 32,
+            "budget": 5000
+          },
           "unrooted_cycles": [],
           "lost_rules": [
             "httpx/certifi"
@@ -81,7 +93,21 @@
             "httpcore/certifi"
           ],
           "gained_rules": [],
-          "was_direct": false
+          "was_direct": false,
+          "root_support_delta": {
+            "complete": true,
+            "lost": [
+              [
+                "httpx"
+              ]
+            ],
+            "kept": [
+              [
+                "httpcore"
+              ]
+            ],
+            "gained": []
+          }
         }
       ]
     },
@@ -138,13 +164,31 @@
               ]
             }
           ],
+          "minimal_root_supports": {
+            "sets": [],
+            "complete": true,
+            "stop_reason": null,
+            "evaluations": 1,
+            "limit": 32,
+            "budget": 5000
+          },
           "unrooted_cycles": [],
           "lost_rules": [
             "httpcore/certifi"
           ],
           "kept_rules": [],
           "gained_rules": [],
-          "was_direct": false
+          "was_direct": false,
+          "root_support_delta": {
+            "complete": true,
+            "lost": [
+              [
+                "httpcore"
+              ]
+            ],
+            "kept": [],
+            "gained": []
+          }
         }
       ]
     },
@@ -219,6 +263,18 @@
               }
             }
           ],
+          "minimal_root_supports": {
+            "sets": [
+              [
+                "httpx"
+              ]
+            ],
+            "complete": true,
+            "stop_reason": null,
+            "evaluations": 2,
+            "limit": 32,
+            "budget": 5000
+          },
           "unrooted_cycles": [],
           "lost_rules": [],
           "kept_rules": [],
@@ -226,7 +282,17 @@
             "httpcore/certifi",
             "httpx/certifi"
           ],
-          "was_direct": false
+          "was_direct": false,
+          "root_support_delta": {
+            "complete": true,
+            "lost": [],
+            "kept": [],
+            "gained": [
+              [
+                "httpx"
+              ]
+            ]
+          }
         }
       ]
     }

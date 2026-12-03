@@ -1,6 +1,7 @@
 """Positive ground truth maintenance by overdeletion and local rederivation."""
 from collections import defaultdict
 from dataclasses import dataclass
+from support import RootSearch
 
 
 def names(value, label):
@@ -193,7 +194,30 @@ class Engine:
                 cycles.append(sorted(group))
         return sorted(cycles)
 
-    def explain(self, fact):
+    def proof_dag(self, goals, path):
+        pending = list(goals)
+        proof = {}
+        while pending:
+            term = pending.pop()
+            if term in proof:
+                continue
+            parent = path[term]
+            proof[term] = {"root": True} if parent is None else {
+                "rule": parent, "premises": sorted(self.rules[parent].body)}
+            if parent is not None:
+                pending.extend(self.rules[parent].body)
+        return {k: proof[k] for k in sorted(proof)}
+
+    def prove(self, fact, roots):
+        chosen = names(roots, "selected roots")
+        if not chosen <= self.roots:
+            raise ValueError(f"selected facts are not current roots: {sorted(chosen - self.roots)}")
+        path, visits = full(chosen, self.rules, self.enabled)
+        return {"fact": fact, "selected_roots": sorted(chosen), "derivable": fact in path,
+                "proof": self.proof_dag([fact], path) if fact in path else {},
+                "full_scan_visits": visits}
+
+    def explain(self, fact, limit=32, budget=5000):
         # Removing the query from the proof search excludes circular alternatives,
         # including proofs that pass through an indirectly grounded intermediate.
         path, _ = full(self.roots, self.rules, self.enabled, forbidden=fact)
@@ -209,19 +233,8 @@ class Engine:
             elif not rule.body <= path.keys():
                 option.update(state="requires_conclusion", dependent=sorted(rule.body - path.keys()))
             else:
-                pending = list(rule.body)
-                proof = {}
-                while pending:
-                    term = pending.pop()
-                    if term in proof:
-                        continue
-                    parent = path[term]
-                    proof[term] = {"root": True} if parent is None else {
-                        "rule": parent, "premises": sorted(self.rules[parent].body)}
-                    if parent is not None:
-                        pending.extend(self.rules[parent].body)
-                option.update(state="grounded", proof={k: proof[k] for k in sorted(proof)})
+                option.update(state="grounded", proof=self.proof_dag(rule.body, path))
             options.append(option)
         return {"fact": fact, "present": fact in self.truth, "direct": fact in self.roots,
-                "alternatives": options,
+                "alternatives": options, "minimal_root_supports": RootSearch(self, fact).minimal(limit, budget),
                 "unrooted_cycles": [] if fact in self.truth else self._blocked_cycles(fact)}

@@ -58,8 +58,28 @@ def main():
         command(cli, "replay", invalid, fail=True)
     recorded("evidence/cost.csv", "experiments/trials.py", "cost")
     recorded("evidence/trials.csv", "experiments/trials.py")
-    print("PASS: 1800 seeded updates, 21600 explanation checks, 2 cost cases, "
-          "grounded cycle, alternative support, manifest replay and CLI persistence.")
+    nested = "reviews/nested-support.json"
+    recorded("evidence/revisions/v2-nested-before.json", cli, "explain", nested, "q", "--at", 0)
+    trace = json.loads(recorded("evidence/revisions/v2-nested-replay.json", cli, "replay", nested,
+                                "--watch", "q"))
+    delta = trace["steps"][0]["watched"][0]["root_support_delta"]
+    assert delta == {"complete": True, "lost": [["a"]], "kept": [["b"]], "gained": []}
+    limited = json.loads(command(cli, "replay", nested, "--watch", "q", "--limit", 1))
+    delta = limited["steps"][0]["watched"][0]["root_support_delta"]
+    assert not delta["complete"] and delta["lost"] is None
+    assert delta["before"]["stop_reason"] == "limit" and delta["after"]["complete"]
+    command(cli, "cuts", nested, "q", "--budget", 0, fail=True)
+    proof = json.loads(recorded("evidence/revisions/nested-b-proof.json", cli, "prove", nested, "q",
+                                "--at", 0, "--root", "b"))
+    assert proof["proof"]["z"]["rule"] == "rb" and proof["proof"]["q"]["rule"] == "last"
+    command(cli, "prove", nested, "q", "--root", "a", fail=True)
+    assert not json.loads(command(cli, "prove", nested, "q"))["derivable"]
+    recorded("evidence/revisions/shared-cuts.json", cli, "cuts", "examples/shared-cuts.json", "badge", "--at", 0)
+    recorded("evidence/revisions/support-cases.json", "experiments/support_cases.py")
+    print("PASS: 1800 updates, 21600 explanation checks, locality, manifests, cyclic and nested "
+          "support changes, proof replay, 500 exhaustive support/cut comparisons, 256-way "
+          "alternatives, certified limits and file persistence.")
+
 
 
 if __name__ == "__main__":

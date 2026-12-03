@@ -1,0 +1,25 @@
+{
+  "fact": "q",
+  "selected_roots": [
+    "b"
+  ],
+  "derivable": true,
+  "proof": {
+    "b": {
+      "root": true
+    },
+    "q": {
+      "rule": "last",
+      "premises": [
+        "z"
+      ]
+    },
+    "z": {
+      "rule": "rb",
+      "premises": [
+        "b"
+      ]
+    }
+  },
+  "full_scan_visits": 9
+}
