@@ -178,6 +178,11 @@ class PanelTest(unittest.TestCase):
             denied = subprocess.run(cmd+[str(SAMPLES / "shared-chair.json"), mode], text=True, capture_output=True)
             self.assertEqual((denied.returncode, denied.stdout), (3, ""))
 
+    def test_export_size_and_reopen(self):
+        probe = SAMPLES.parent / "evidence" / "export_size.py"
+        run = subprocess.run([sys.executable, str(probe)], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_random_permutations(self):
         rng = random.Random(714)
         for _ in range(80):

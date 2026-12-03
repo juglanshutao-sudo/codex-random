@@ -11,3 +11,5 @@ python3 panel.py published-1.json --absent 许嘉 --notice
 python3 panel.py published-1.json --absent 许嘉
 python3 test_panel.py
 ```
+
+V3 终验另外发现近 256 KiB 的合法输入导出的下一版底表无法重开。V4 的作者修正记录与上一轮记录分开保存：[大小边界与实际结果](../STAGES.md)。可运行 `python3 evidence/export_size.py` 复验三种边界。最终状态待独立评审确认。

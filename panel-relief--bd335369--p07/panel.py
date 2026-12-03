@@ -317,6 +317,18 @@ def next_input(data, result, absent):
     return {**data, "rooms": rooms, "judges": judges}
 
 
+def encode_next_input(data):
+    """Prefer readable UTF-8, compacting only when necessary to reopen it."""
+    pretty = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if len(pretty) <= MAX_BYTES:
+        return pretty
+    compact = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    need(len(compact) <= MAX_BYTES,
+         f"新底表紧凑编码仍有 {len(compact)} 字节，超过 256 KiB；"
+         "请精简未使用的院校记录后重算。标准输出为空。")
+    return compact + b"\n" if len(compact) < MAX_BYTES else compact
+
+
 def notice(data, result):
     lines = [f"{data['round']} ｜ 本轮裁判表"]
     for r in sorted(data["rooms"], key=lambda r: r["id"]):
@@ -368,7 +380,11 @@ def main():
         if "school_check" in result:
             print("回避名单中有未匹配本轮队伍的院校；请在内部变更单核对。", file=sys.stderr)
     if args.next_input:
-        print(json.dumps(next_input(data, result, args.absent), ensure_ascii=False, indent=2))
+        try:
+            payload = encode_next_input(next_input(data, result, args.absent))
+        except InputError as err:
+            parser.exit(2, f"底表导出失败：{err}\n")
+        sys.stdout.buffer.write(payload)
     elif args.notice:
         print(notice(data, result))
     elif args.json:
