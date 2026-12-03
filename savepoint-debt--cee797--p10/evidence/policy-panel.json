@@ -1,0 +1,1235 @@
+[
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "statement_end"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "immediate",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "autocommit_end"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "autocommit_end"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": false,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "autocommit_end"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          2,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          2,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "first_failure": {
+      "step": 5,
+      "operation": {
+        "op": "commit"
+      },
+      "code": "foreign_key",
+      "boundary": "commit"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "parents": [],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "first_failure": {
+      "step": 5,
+      "operation": {
+        "op": "commit"
+      },
+      "code": "foreign_key",
+      "boundary": "commit"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "NO ACTION",
+    "explicit_transaction": true,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "first_failure": {
+      "step": 5,
+      "operation": {
+        "op": "commit"
+      },
+      "code": "foreign_key",
+      "boundary": "commit"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": 9
+      },
+      "code": "foreign_key",
+      "boundary": "autocommit_end"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": false,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 3,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": null,
+    "first_failure": {
+      "step": 3,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "insert_child",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+      "parameters": [
+        2,
+        9
+      ],
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          2,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "foreign_key_check": [
+        [
+          "child",
+          2,
+          "parent",
+          0
+        ]
+      ]
+    },
+    "first_failure": {
+      "step": 5,
+      "operation": {
+        "op": "commit"
+      },
+      "code": "foreign_key",
+      "boundary": "commit"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "delete_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "DELETE FROM \"parent\" WHERE \"id\"=?",
+      "parameters": [
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "delete_parent",
+        "id": 1
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  },
+  {
+    "timing": "deferred",
+    "action": "RESTRICT",
+    "explicit_transaction": true,
+    "event": "update_parent",
+    "mutation_observation": {
+      "step": 4,
+      "sql": "UPDATE \"parent\" SET \"id\"=? WHERE \"id\"=?",
+      "parameters": [
+        9,
+        1
+      ],
+      "ok": false,
+      "error": {
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "message": "FOREIGN KEY constraint failed"
+      },
+      "in_transaction": true,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "commit_observation": {
+      "step": 5,
+      "sql": "COMMIT",
+      "parameters": [],
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "parents": [
+        1
+      ],
+      "children": [
+        [
+          1,
+          1
+        ]
+      ],
+      "foreign_key_check": []
+    },
+    "first_failure": {
+      "step": 4,
+      "operation": {
+        "op": "update_parent",
+        "id": 1,
+        "new_id": 9
+      },
+      "code": "foreign_key",
+      "boundary": "parent_action"
+    }
+  }
+]

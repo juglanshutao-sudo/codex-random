@@ -1,0 +1,669 @@
+{
+  "first_failure": {
+    "step": 6,
+    "operation": {
+      "op": "commit"
+    },
+    "code": "foreign_key",
+    "boundary": "commit"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "operation": {
+        "op": "begin"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [],
+      "children": [],
+      "violations": []
+    },
+    {
+      "step": 2,
+      "operation": {
+        "op": "savepoint",
+        "name": "import_group"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "import_group"
+      ],
+      "parents": [],
+      "children": [],
+      "violations": []
+    },
+    {
+      "step": 3,
+      "operation": {
+        "op": "insert_child",
+        "id": 1,
+        "parent": 9
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "import_group"
+      ],
+      "parents": [],
+      "children": [
+        [
+          1,
+          9
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 1,
+          "missing_parent": 9
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "operation": {
+        "op": "insert_child",
+        "id": 2,
+        "parent": null
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "import_group"
+      ],
+      "parents": [],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 1,
+          "missing_parent": 9
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "operation": {
+        "op": "release",
+        "name": "import_group"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 1,
+          "missing_parent": 9
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "operation": {
+        "op": "commit"
+      },
+      "ok": false,
+      "error": {
+        "code": "foreign_key",
+        "boundary": "commit"
+      },
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 1,
+          "missing_parent": 9
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "operation": {
+        "op": "insert_parent",
+        "id": 9
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 8,
+      "operation": {
+        "op": "commit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "transaction_origin": null,
+      "can_continue_in_transaction": false,
+      "savepoints": [],
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 9,
+      "operation": {
+        "op": "begin"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 10,
+      "operation": {
+        "op": "update_parent",
+        "id": 9,
+        "new_id": 10
+      },
+      "ok": false,
+      "error": {
+        "code": "foreign_key",
+        "boundary": "parent_action"
+      },
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [
+        9
+      ],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 11,
+      "operation": {
+        "op": "delete_parent",
+        "id": 9
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [],
+      "children": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 1,
+          "missing_parent": 9
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "operation": {
+        "op": "update_child",
+        "id": 1,
+        "parent": null
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "begin",
+      "can_continue_in_transaction": true,
+      "savepoints": [],
+      "parents": [],
+      "children": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 13,
+      "operation": {
+        "op": "commit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "transaction_origin": null,
+      "can_continue_in_transaction": false,
+      "savepoints": [],
+      "parents": [],
+      "children": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "violations": []
+    }
+  ],
+  "verification": {
+    "sqlite_version": "3.53.1",
+    "steps_compared": 13,
+    "differences": [],
+    "sqlite_steps": [
+      {
+        "step": 1,
+        "sql": "BEGIN",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [],
+        "foreign_key_check": []
+      },
+      {
+        "step": 2,
+        "sql": "SAVEPOINT \"import_group\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [],
+        "foreign_key_check": []
+      },
+      {
+        "step": 3,
+        "sql": "INSERT INTO \"track\" (\"track_id\",\"album_id\") VALUES (?,?)",
+        "parameters": [
+          1,
+          9
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            9
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "track",
+            1,
+            "album",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 4,
+        "sql": "INSERT INTO \"track\" (\"track_id\",\"album_id\") VALUES (?,?)",
+        "parameters": [
+          2,
+          null
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "track",
+            1,
+            "album",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 5,
+        "sql": "RELEASE \"import_group\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "track",
+            1,
+            "album",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 6,
+        "sql": "COMMIT",
+        "parameters": [],
+        "ok": false,
+        "error": {
+          "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "message": "FOREIGN KEY constraint failed"
+        },
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "track",
+            1,
+            "album",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 7,
+        "sql": "INSERT INTO \"album\" (\"album_id\") VALUES (?)",
+        "parameters": [
+          9
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [
+          9
+        ],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 8,
+        "sql": "COMMIT",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": false,
+        "parents": [
+          9
+        ],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 9,
+        "sql": "BEGIN",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [
+          9
+        ],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 10,
+        "sql": "UPDATE \"album\" SET \"album_id\"=? WHERE \"album_id\"=?",
+        "parameters": [
+          10,
+          9
+        ],
+        "ok": false,
+        "error": {
+          "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+          "message": "FOREIGN KEY constraint failed"
+        },
+        "in_transaction": true,
+        "parents": [
+          9
+        ],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 11,
+        "sql": "DELETE FROM \"album\" WHERE \"album_id\"=?",
+        "parameters": [
+          9
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "track",
+            1,
+            "album",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 12,
+        "sql": "UPDATE \"track\" SET \"album_id\"=? WHERE \"track_id\"=?",
+        "parameters": [
+          null,
+          1
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 13,
+        "sql": "COMMIT",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": false,
+        "parents": [],
+        "children": [
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            null
+          ]
+        ],
+        "foreign_key_check": []
+      }
+    ]
+  }
+}
