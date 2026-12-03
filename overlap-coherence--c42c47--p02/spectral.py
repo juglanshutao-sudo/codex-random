@@ -31,6 +31,10 @@ class Setup:
         return (self.n - self.length) // self.hop + 1
 
     @property
+    def used_samples(self):
+        return self.length + (self.k - 1) * self.hop
+
+    @property
     def taper(self):
         return get_window(self.window, self.length, fftbins=True)
 
@@ -58,6 +62,8 @@ def segment_fft(pair, setup):
     if pair.shape[-2:] != (2, setup.n) or not np.isfinite(pair).all():
         raise ValueError("expected two finite equal-length channels")
     # Independent rescaling protects the dimensionless ratio at extreme amplitudes.
+    # Discard the unused tail before selecting the amplitude scale of each channel.
+    pair = pair[..., :setup.used_samples]
     scale = np.max(abs(pair), axis=-1, keepdims=True)
     unit = np.divide(pair, scale, out=np.zeros_like(pair), where=scale > 0)
     frames = np.lib.stride_tricks.sliding_window_view(unit, setup.length, axis=-1)

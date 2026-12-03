@@ -37,6 +37,17 @@ class ModelTests(unittest.TestCase):
         assert_allclose(solve(3*x, 6., .5).fe, (6/15)/3*s.fe)
         assert_allclose(s.exact, s.mode*15/4)
 
+    def test_extreme_length_units_preserve_the_spectrum(self):
+        for weight in (0., .5, 1.):
+            expected = solve(make_mesh(4), 1., weight)
+            for factor in (1e-300, 1e-162, 1e162, 1e300):
+                nodes = make_mesh(4, factor)
+                for matrices in (None, assemble(nodes)):
+                    actual = solve(nodes, factor, weight, matrices)
+                    assert_allclose(actual.fe, expected.fe, rtol=3e-14)
+                    assert_allclose(actual.error, expected.error, atol=7e-15)
+                    self.assertLess(max(actual.residual), 1e-13)
+
     def test_fixed_and_fractional_modes(self):
         for a, target in [(0.,2),(.5,4),(1.,2)]:
             fine = solve(make_mesh(96), 1., a)

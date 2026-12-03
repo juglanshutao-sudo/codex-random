@@ -55,14 +55,22 @@ def assemble(nodes):
     stiffness = np.zeros((n, n))
     consistent = np.zeros_like(stiffness)
     lumped = np.zeros(n)
-    for i, h in enumerate(np.diff(x)):
+    # Assemble on a unit-length domain before converting the exported pencil to metres.
+    length = x[-1]
+    for i, h in enumerate(np.diff(x / length)):
         a = slice(i, i + 2)
         stiffness[a, a] += np.array([[1., -1.], [-1., 1.]]) / h
         local_mass = h * np.array([[2., 1.], [1., 2.]]) / 6.
         consistent[a, a] += local_mass
         lumped[a] += local_mass.sum(axis=1)
     internal = slice(1, -1)
-    return stiffness[internal, internal], consistent[internal, internal], np.diag(lumped[internal])
+    unit_matrices = stiffness[internal, internal], consistent[internal, internal], np.diag(lumped[internal])
+    with np.errstate(over="ignore", under="ignore"):
+        physical = unit_matrices[0] / length, unit_matrices[1] * length, unit_matrices[2] * length
+    for unit, matrix in zip(unit_matrices, physical):
+        if not np.isfinite(matrix).all() or np.any((unit != 0) & (abs(matrix) < np.finfo(float).tiny)):
+            raise ValueError("physical matrix outside normal float64 range; rescale length units")
+    return physical
 
 
 def symbol_ratio(theta, weight):
@@ -86,21 +94,27 @@ def solve(nodes, speed, weight, matrices=None):
         raise ValueError("wave speed must be finite and positive")
     if not math.isfinite(weight) or not 0 <= weight <= 1:
         raise ValueError("consistent mass weight must be in [0, 1]")
-    if matrices is not None:
+    length = x[-1]
+    if matrices is None:
+        K, M, D = assemble(x / length)
+    else:
         check_resolution(x)
-    K, M, D = assemble(x) if matrices is None else matrices
+        physical_k, physical_m, physical_d = matrices
+        K, M, D = physical_k * length, physical_m / length, physical_d / length
     B = (1 - weight) * D + weight * M
-    # Solve with unit wave speed. Scaling by c afterwards avoids c² in the eigensolve.
+    # The normalized pencil has no 1/L² eigenvalues to underflow or overflow.
     eigenvalues, vectors = eigh(K, B)
     if np.any(eigenvalues <= 0):
         raise ValueError("computed nonpositive eigenvalue; check mesh conditioning")
     mode = np.arange(1, len(x) - 1)
     angular_unit = np.sqrt(eigenvalues)
-    fe = (speed / (2 * np.pi)) * angular_unit
-    exact = (speed / x[-1]) * mode / 2
-    if not (np.isfinite(fe).all() and np.isfinite(exact).all() and np.all(fe > 0) and np.all(exact > 0)):
+    with np.errstate(over="ignore", under="ignore"):
+        rate = speed / length
+        fe = (rate / (2 * np.pi)) * angular_unit
+        exact = rate * mode / 2
+    if not (np.isfinite(fe).all() and np.isfinite(exact).all() and np.all(fe >= np.finfo(float).tiny) and np.all(exact >= np.finfo(float).tiny)):
         raise ValueError("frequency outside floating point range; rescale physical units")
-    error = angular_unit * (x[-1] / np.pi) / mode - 1
+    error = angular_unit * (1. / np.pi) / mode - 1
     defect = K @ vectors - (B @ vectors) * eigenvalues
     norm = np.linalg.norm
     scale = (norm(K, np.inf) + eigenvalues * norm(B, np.inf)) * np.max(np.abs(vectors), axis=0)

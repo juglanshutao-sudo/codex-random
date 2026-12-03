@@ -10,10 +10,11 @@
   "core_mechanism": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
   "exploratory": true,
   "demand_backed": false,
-  "version": "V3",
+  "version": "V4",
   "status": "待独立复验",
   "demo": "results/heldout/heldout.png",
   "run": "python -B coherence_lab.py measure examples/pair.csv --fs 128",
   "review": "reviews/README.md",
-  "stages": "evidence/stages.md"
+  "stages": "evidence/stages.md",
+  "revision_maintainer": "/root"
 }

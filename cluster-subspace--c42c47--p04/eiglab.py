@@ -2,6 +2,7 @@
 import math
 import numpy as np
 from scipy.linalg import subspace_angles
+from certificate import plane_certificate, verified_ratio
 
 
 def acute(a, b):
@@ -26,7 +27,7 @@ def coupling(strength, degrees):
     return np.array([[0.0, v, 0.0], [v, 0.0, w], [0.0, w, 0.0]])
 
 
-def metrics(a, b, rtol=32*np.finfo(float).eps):
+def measure(a, b, rtol=32*np.finfo(float).eps):
     # Operate in common binary units for minute matrices. Angles and bound
     # ratios are dimensionless; convert only reported dimensional quantities.
     peak = max(np.max(np.abs(a)), np.max(np.abs(b)))
@@ -38,10 +39,17 @@ def metrics(a, b, rtol=32*np.finfo(float).eps):
     def units(x):
         return math.ldexp(float(x), unit_exp)
 
-    la, u = np.linalg.eigh(a)
-    lb, v = np.linalg.eigh(b)
+    # Keep the offset separate even when reconstructing absolute roots would
+    # round away part of a gap. Both geometry and bounds use these eigenpairs.
+    shift_a, shift_b = a[0,0], b[0,0]
+    ac = a - np.eye(3)*shift_a
+    bc = b - np.eye(3)*shift_b
+    la,u = np.linalg.eigh(ac)
+    lb,v = np.linalg.eigh(bc)
+    offsets = shift_b-shift_a
+    lb_in_a = lb + offsets
     ua, vb = u[:, :2], v[:, :2]
-    tol_a, tol_b = rtol * max(abs(la)), rtol * max(abs(lb))
+    tol_a, tol_b = rtol * max(abs(la + shift_a)), rtol * max(abs(lb + shift_b))
     ai, ao = np.diff(la)
     bi, bo = np.diff(lb)
     plane_ok = ao > tol_a and bo > tol_b
@@ -51,13 +59,13 @@ def metrics(a, b, rtol=32*np.finfo(float).eps):
     swapped = [acute(ua[:, j], vb[:, 1-j]) for j in range(2)]
     projector = np.linalg.norm(ua @ ua.T - vb @ vb.T, 2)
     theta = subspace_angles(ua, vb)[0]
-    residual = a @ vb - vb * lb[:2]
+    residual = ac @ vb - vb * lb_in_a[:2]
     residual_fro = math.hypot(*residual.flat)
-    separation = la[2] - lb[1]
+    separation = la[2] - lb_in_a[1]
 
     # The Ritz pair uses A's restriction to V. Removing a common shift
     # before projection reduces cancellation and leaves the subspace intact.
-    shifted = a - la[0] * np.eye(3)
+    shifted = ac - la[0] * np.eye(3)
     av = shifted @ vb
     restriction = vb.T @ av
     restriction = (restriction + restriction.T) * .5
@@ -65,7 +73,10 @@ def metrics(a, b, rtol=32*np.finfo(float).eps):
     ritz_sep = (la[2] - la[0]) - np.linalg.eigvalsh(restriction)[-1]
     ritz_ok = plane_ok and ritz_sep > tol_a
     raw_ok = plane_ok and separation > max(tol_a, tol_b)
-    return {
+    certificate = plane_certificate(a,b,u[:,-1],v[:,-1],ao,bo) if plane_ok else None
+    raw = float(residual_fro / separation) if raw_ok else None
+    ritz = float(ritz_residual / ritz_sep) if ritz_ok else None
+    report = {
         "base_inner":units(ai), "base_outer":units(ao), "new_inner":units(bi), "new_outer":units(bo),
         "resolution_a":units(tol_a), "resolution_b":units(tol_b),
         "plane_resolved":bool(plane_ok), "axes_resolved":bool(axes_ok),
@@ -77,12 +88,21 @@ def metrics(a, b, rtol=32*np.finfo(float).eps):
         "projector_norm":float(projector) if plane_ok else None,
         "identity_error":abs(float(projector)-math.sin(theta)) if plane_ok else None,
         "perturbation_norm":units(np.linalg.norm(b-a,2)),
-        "solver_residual_a":units(np.linalg.norm(a@u-u*la,2)),
-        "solver_residual_b":units(np.linalg.norm(b@v-v*lb,2)),
+        "solver_residual_a":units(np.linalg.norm(ac@u-u*la,2)),
+        "solver_residual_b":units(np.linalg.norm(bc@v-v*lb,2)),
         "base_residual_fro":units(residual_fro),
         "separation":units(separation),
-        "sin_bound":float(residual_fro / separation) if raw_ok else None,
+        "cross_ratio_estimate":raw, "certificate_sin_upper":certificate,
+        "sin_bound":verified_ratio(raw,certificate),
         "ritz_residual_fro":units(ritz_residual), "ritz_separation":units(ritz_sep),
-        "ritz_sin_bound":float(ritz_residual / ritz_sep) if ritz_ok else None,
+        "ritz_ratio_estimate":ritz, "ritz_sin_bound":verified_ratio(ritz,certificate),
         "weyl_isolated":bool(ao>2*np.linalg.norm(b-a,2) and plane_ok),
     }
+    solution = {"spectrum_B":[units(x+shift_b) for x in lb],
+                "spectrum_B_offset": units(shift_b), "spectrum_B_relative":[units(x) for x in lb],
+                "projector_B":(vb@vb.T).tolist()}
+    return report, solution
+
+
+def metrics(a, b, rtol=32*np.finfo(float).eps):
+    return measure(a,b,rtol)[0]

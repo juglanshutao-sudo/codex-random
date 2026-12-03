@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 from refine import crossing
-from eiglab import coupling, metrics, plane_rotation
+from eiglab import coupling, measure, metrics, plane_rotation
 
 DEFAULT_RTOL = 32 * np.finfo(float).eps
 
@@ -66,10 +66,8 @@ def parse_case(case):
 
 def analyze(case):
     a,b,tol = parse_case(case)
-    lb,v = np.linalg.eigh(b)
-    plane = v[:,:2] @ v[:,:2].T
-    return {"input":case,"A":a.tolist(),"B":b.tolist(),"spectrum_B":lb.tolist(),
-            "projector_B":plane.tolist(),"metrics":metrics(a,b,tol)}
+    report, solution = measure(a,b,tol)
+    return {"input":case,"A":a.tolist(),"B":b.tolist(), **solution, "metrics":report}
 
 
 def records():

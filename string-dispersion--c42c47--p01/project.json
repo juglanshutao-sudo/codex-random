@@ -4,9 +4,10 @@
   "core_mechanism": "固定端 P1 单元逐单元装配、混合质量广义本征频率、全谱与跨网格误差阶比较",
   "project_id": "20261202-c42c47b00d5e-P01",
   "batch_id": "20261202-c42c47b00d5e",
-  "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "version": "V4",
+  "status": "待独立复验",
   "run": "OPENBLAS_NUM_THREADS=1 python lab.py audit --out run-boundaries",
   "demo": "evidence/boundaries/boundary.png",
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "revision_maintainer": "/root"
 }

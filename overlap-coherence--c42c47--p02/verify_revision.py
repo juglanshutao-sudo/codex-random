@@ -74,3 +74,34 @@ for phi,b,expect in [(-.98,31,547),(-.98,1,155)]:
     r=run_condition(("check",Setup(bin=b),phi,0.),Sink(),4096,728201)
     assert r["effective_count"]==expect
 print("Review reproductions: 6 odd-window rows, 8 crossed-factor rows, 2 negative-AR rows")
+
+# Discarded samples cannot participate in amplitude normalization or any decision.
+for length, hop in [(64, 16), (63, 21)]:
+    used = length + 8 * hop
+    body = np.random.default_rng(818).normal(size=(3, 2, used))
+    setup = Setup(n=used, length=length, hop=hop)
+    expected = segment_fft(body, setup)
+    for tail_size in (1, hop-1):
+        tail = np.full((3, 2, tail_size), 1e300)
+        extended = np.concatenate([body, tail], axis=-1)
+        actual = segment_fft(extended, Setup(n=used+tail_size, length=length, hop=hop))
+        np.testing.assert_array_equal(actual, expected)
+        np.testing.assert_array_equal(coherence(actual), coherence(expected))
+print("Discarded tails of up to hop-1 extreme samples leave all complex coefficients and MSC unchanged")
+
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    body = np.random.default_rng(90210).standard_normal((256,2))
+    receipts = []
+    for label, tail in [("zero", 0.), ("large", 1e85)]:
+        data = folder/(label+".csv")
+        coef = folder/(label+"-coefficients.csv")
+        np.savetxt(data, np.vstack([body, [tail,tail]]), delimiter=",")
+        result = cli(data, "--bin", "8", "--segments", coef, "--null-phi", "0", "--cal-trials", "127")
+        assert result.returncode == 0, result.stderr
+        receipt = json.loads(result.stdout)
+        assert receipt["normalization_peak_per_channel"] == abs(body).max(axis=0).tolist()
+        receipts.append((receipt, coef.read_bytes()))
+    assert receipts[0] == receipts[1]
+    print("Tail CLI matched: MSC", receipts[0][0]["msc"], "K", receipts[0][0]["k"],
+          "peaks", receipts[0][0]["normalization_peak_per_channel"])

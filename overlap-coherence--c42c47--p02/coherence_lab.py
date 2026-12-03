@@ -83,7 +83,7 @@ def main():
                          k_effective=keff, white_bin_impropriety=s.white_impropriety(), discarded_tail=(s.n-s.length)%s.hop, msc=selected,
                          threshold_K=a, threshold_effective=b, reject_K=selected>a,
                          reject_effective=selected>b, alpha=s.alpha,
-                         normalization_peak_per_channel=np.max(abs(data),axis=0).tolist(), **model), indent=2))
+                         normalization_peak_per_channel=np.max(abs(data[:s.used_samples]),axis=0).tolist(), **model), indent=2))
             return
         for row in rows:
             print(f"{row['case']:16} {row['baseline_count']:5} / {row['trials']}     {row['effective_count']:5} / {row['trials']}     {row['calibration']}")
