@@ -10,12 +10,12 @@ from pathlib import Path
 from urllib.parse import quote_from_bytes, unquote_to_bytes
 
 from declarations import declarations
+from excerpt import LineExcerpt
 from objects import object_hash, tree_hash
 
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 READ_FILE = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 CORE = re.compile(r"swh:1:(cnt|dir|rev|snp|rel):([0-9a-f]{40})\Z")
-TEXT_LIMIT = 16 * 1024 * 1024
 
 
 class Diagnostic(Exception):
@@ -69,28 +69,26 @@ def display_path(parts):
 
 
 class SourceTree:
-    def __init__(self, target):
+    def __init__(self, target, bounds):
         self.target = target
         self.entries = {}
-        self.target_bytes = None
+        self.excerpt = LineExcerpt(bounds)
 
     def file_hash(self, directory, name, expected, path):
         with os.fdopen(os.open(name, READ_FILE, dir_fd=directory), "rb") as reader:
             same_entry(expected, os.fstat(reader.fileno()))
             size = expected.st_size
             digest = hashlib.sha1(b"blob " + str(size).encode("ascii") + b"\0")
-            capture = bytearray() if path == self.target and size <= TEXT_LIMIT else None
+            is_target = path == self.target
             seen = 0
             for chunk in iter(lambda: reader.read(256 * 1024), b""):
                 digest.update(chunk)
                 seen += len(chunk)
-                if capture is not None:
-                    capture.extend(chunk)
+                if is_target:
+                    self.excerpt.feed(chunk)
             if seen != size:
                 raise Diagnostic("tree_changed", display_path(path))
             same_entry(expected, os.fstat(reader.fileno()))
-            if capture is not None:
-                self.target_bytes = bytes(capture)
             return digest.digest()
 
     def scan(self, directory, prefix=()):
@@ -117,7 +115,7 @@ class SourceTree:
                 data = os.readlink(name, dir_fd=directory)
                 oid = object_hash(b"blob", data)
                 if path == self.target:
-                    self.target_bytes = data
+                    self.excerpt.feed(data)
             elif stat.S_ISREG(observed.st_mode):
                 mode = b"100755" if observed.st_mode & 0o111 else b"100644"
                 oid = self.file_hash(directory, name, observed, path)
@@ -130,30 +128,9 @@ class SourceTree:
         return tree_hash(entries)
 
 
-def line_report(data, bounds):
-    report = {"requested": list(bounds), "excerpt": []}
-    if data is None:
-        return dict(report, status="text_size_limit", limit_bytes=TEXT_LIMIT)
-    try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError:
-        return dict(report, status="non_utf8")
-    if "\0" in text:
-        return dict(report, status="binary_nul")
-    lines = text.split("\n")
-    if lines[-1] == "":
-        lines.pop()
-    start, end = bounds
-    report["available"] = len(lines)
-    if end > len(lines):
-        return dict(report, status="out_of_bounds")
-    report["excerpt"] = [{"number": i, "text": lines[i-1]} for i in range(start, end+1)]
-    return dict(report, status="valid")
-
-
 def inspect(root, citation):
     qualifiers, target, bounds = parse(citation)
-    tree = SourceTree(target)
+    tree = SourceTree(target, bounds)
     fd = os.open(root, DIRECTORY)
     try:
         anchor = "swh:1:dir:" + tree.scan(fd).hex()
@@ -174,7 +151,7 @@ def inspect(root, citation):
     actual = "swh:1:cnt:" + oid if path_status == "found" else None
     content_status = "unavailable" if actual is None else ("match" if actual == expected else "mismatch")
     anchor_status = "match" if anchor == qualifiers["anchor"] else "mismatch"
-    lines = line_report(tree.target_bytes, bounds) if actual else {"status": "unavailable", "requested": list(bounds)}
+    lines = tree.excerpt.report() if actual else {"status": "unavailable", "requested": list(bounds)}
     matches = sorted(display_path(p) for p, (m, h) in tree.entries.items() if m != b"40000" and h == expected[-40:])
     ok = anchor_status == content_status == "match" and lines["status"] == "valid"
     claims = declarations(qualifiers, CORE)
