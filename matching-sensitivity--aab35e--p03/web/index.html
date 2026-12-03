@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资格调度台 · 单边撤销实验</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
 <header><div class="bar"><b><span aria-hidden="true">⇄</span> 资格调度台</b><small>离散算法实验室</small></div></header>
 <main><h1>撤销一条资格，谁来接班？</h1><p class="intro">选一格员工与岗位的资格，查看维持班次所需的最少改派。</p>
-<div class="controls"><label>排班样例<select id="family"><option value="shift">物流晚班</option><option value="random">随机互训</option><option value="chain">相邻互训</option><option value="block">分组互训</option><option value="spare">候补与空岗</option></select></label>
+<div class="controls"><label>排班样例<select id="family"><option value="shift">物流晚班</option><option value="random">随机互训</option><option value="chain">相邻互训</option><option value="block">分组互训</option><option value="cohort-before">四人互训 · 加边前</option><option value="cohort-after">四人互训 · 加边后</option><option value="spare">候补与空岗</option></select></label>
 <label class="train">新增互训资格 <output id="count" for="added">5 / 30</output><input type="range" id="added" min="0" max="30" value="5"></label>
-<div class="metrics"><span>基准指派<strong id="size">—</strong></span><span>关键资格<strong id="critical">—</strong></span></div></div>
+<div class="metrics"><span>基准指派<strong id="size">—</strong></span><span>关键资格 / 全部资格<strong id="critical">—</strong></span><span>可改派原岗 / 全部原岗<strong id="rescued">—</strong></span></div></div>
 <div class="work"><section class="board panel" id="board"><div class="head"><h2>岗位资格表</h2><div class="seg"><button id="before" aria-pressed="true">撤销前</button><button id="after" aria-pressed="false">撤销后</button></div></div>
 <div id="grid"></div><div class="legend"><span><i class="icon live"></i>当前指派</span><span><i class="icon eligible"></i>其他资格</span><span><i class="icon removed">×</i>选中撤销</span></div></section>
 <section class="panel dossier" id="certificate" tabindex="-1"><div class="folio">撤销决策单 <code id="ref"></code></div><div id="decision" aria-live="polite"></div><div id="witness"></div><a href="#board" class="back">返回资格表 ↑</a></section></div>
-<details><summary>怎样核对成本与证书？</summary><p>成本是撤销前的指派中有几条必须更换，包含被撤销的原指派。交替路径列出按路径次序接入、退出的资格。规模下降时，最小顶点覆盖包含的员工和岗位可以覆盖全部剩余资格；集合大小与剩余指派数相同，证明已达上限。</p></details><noscript>请启用 JavaScript，或运行 python matching.py examples/shift.json。</noscript></main></body></html>
+<section id="paired" class="panel cohort" hidden></section><details><summary>怎样核对成本与证书？</summary><p>成本是撤销前的指派中有几条必须更换，包含被撤销的原指派。交替路径列出按路径次序接入、退出的资格。规模下降时，最小顶点覆盖包含的员工和岗位可以覆盖全部剩余资格；集合大小与剩余指派数相同，证明已达上限。</p></details><noscript>请启用 JavaScript，或运行 python matching.py examples/shift.json。</noscript></main></body></html>

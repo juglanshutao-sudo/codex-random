@@ -2,7 +2,7 @@
 
 const TAU = 2 * Math.PI;
 const defaults = Object.freeze({fs:1024,n:1024,start:0,fc:20,fm:30,pc:0.2,pm:0.3,
-  m:0.6,noise:0,seed:42,trim:0.1,fitFc:null,fitFm:null});
+  m:0.6,noise:0,seed:42,trim:0.1,fitFc:null,fitFm:null,fitPc:null,fitDelay:0});
 
 function config(input = {}) {
   for (const key of Object.keys(input)) {
@@ -11,6 +11,7 @@ function config(input = {}) {
   const p = {...defaults, ...input};
   p.fitFc ??= p.fc;
   p.fitFm ??= p.fm;
+  p.fitPc ??= p.pc;
   for (const [key, value] of Object.entries(p)) {
     if (!Number.isFinite(value)) throw Error(key + ' must be a finite number');
   }
@@ -23,7 +24,8 @@ function config(input = {}) {
     throw Error('fitFc must be positive, fitFm nonnegative, and their sum below Nyquist');
   if (!(p.m > 0 && p.m < 1 && p.noise >= 0 && p.trim >= 0 && p.trim < 0.5))
     throw Error('require 0<m<1, noise>=0, 0<=trim<0.5');
-  if (p.noise > 1e6 || Math.abs(p.pc) > 1e6 || Math.abs(p.pm) > 1e6 ||
+  if (p.noise > 1e6 || Math.abs(p.pc) > 1e6 || Math.abs(p.pm) > 1e6 || Math.abs(p.fitPc) > 1e6 ||
+      Math.abs(p.fitDelay*p.fs) > 1e7 ||
       !Number.isFinite((p.start + p.n) / p.fs)) throw Error('amplitude, phase or time outside numeric range');
   return p;
 }
@@ -158,7 +160,9 @@ function run(input = {}) {
   const p=config(input), n=p.n;
   const samples=Array.from({length:n},(_,j)=>p.start+j);
   const t=samples.map(j=>j/p.fs);
-  const phase=(freq,j,phi=0)=>TAU*(freq/p.fs)*samples[j]+phi;
+  // Remove whole cycles of the record origin before evaluating local phases.
+  const phase=(freq,j,phi=0)=>TAU*((p.start*(freq/p.fs))%1+(freq/p.fs)*j)+phi;
+  const modelPhase=(freq,j,phi=0)=>phase(freq,j,phi)+TAU*((freq*p.fitDelay)%1);
   const carrier=t.map((_,j)=>Math.cos(phase(p.fc,j,p.pc)));
   const truth=t.map((_,j)=>1+p.m*Math.cos(phase(p.fm,j,p.pm)));
   const clean=carrier.map((c,j)=>c*truth[j]);
@@ -176,9 +180,9 @@ function run(input = {}) {
   const line=lineRe.map((r,j)=>Math.hypot(r,lineIm[j]));
   const z=analytic(x);
   const hilbert=Array.from(z.re,(r,j)=>Math.hypot(r,z.im[j]));
-  const cc=t.map((_,j)=>Math.cos(phase(p.fitFc,j,p.pc)));
-  const cm=t.map((_,j)=>Math.cos(phase(p.fitFm,j)));
-  const sm=t.map((_,j)=>Math.sin(phase(p.fitFm,j)));
+  const cc=t.map((_,j)=>Math.cos(modelPhase(p.fitFc,j,p.fitPc)));
+  const cm=t.map((_,j)=>Math.cos(modelPhase(p.fitFm,j)));
+  const sm=t.map((_,j)=>Math.sin(modelPhase(p.fitFm,j)));
   const fit=leastSquares([cc,cm.map((v,j)=>v*cc[j]),sm.map((v,j)=>v*cc[j])],x);
   const fitted=cm.map((c,j)=>fit.coeff[0]+fit.coeff[1]*c+fit.coeff[2]*sm[j]);
   const trim=Math.floor(p.trim*n);

@@ -13,7 +13,8 @@ const ArtTools=function artTools(Rim){
  const vertices=g.edges.map((edge,i)=>{
  const delta=i===0?edge.angle:Math.atan2(Math.sin(edge.angle-last),Math.cos(edge.angle-last));
  turn+=delta;last=edge.angle;
- const p={x,y,z:g.ring[i].z};x+=edge.length*Math.cos(turn*f);y+=edge.length*Math.sin(turn*f);return p;
+ const p={x,y,z:g.ring[i].z};const direction=turn*f+Math.PI*(1-f);
+  x+=edge.length*Math.cos(direction);y+=edge.length*Math.sin(direction);return p;
  });
  vertices.push({x,y,z:g.ring[0].z});
  const midX=(Math.max(...vertices.map(p=>p.x))+Math.min(...vertices.map(p=>p.x)))/2;

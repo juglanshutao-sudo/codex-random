@@ -174,6 +174,30 @@ class RoundsTest(unittest.TestCase):
         self.assertEqual([r["kind"] for r in report["changes"]], ["topic_old_only", "topic_old_only"])
         self.assertEqual(report["findings"], [])
 
+    def test_misplaced_markup_cli_preserves_previous_agenda(self):
+        before = self.root / "before.bcf"
+        after = self.root / "bad-location.bcf"
+        output = self.root / "report"
+        write_zip(before, fixture(False))
+        write_zip(after, fixture(True))
+        def run():
+            return subprocess.run([sys.executable, "-m", "bcf_rounds", str(before), str(after),
+                                   "--out", str(output)], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(run().returncode, 0)
+        saved = {p.name: p.read_bytes() for p in output.iterdir()}
+        for location in ("markup.bcf", "outer/inner/markup.bcf", r"folder\markup.bcf",
+                         "./markup.bcf", "../markup.bcf", "/markup.bcf", "topic/Markup.BCF",
+                         "folder/markup.bcf/"):
+            with self.subTest(location=location):
+                entries = {"bcf.version": '<Version VersionId="3.0"/>', location: fixture(True)[MARK]}
+                write_zip(after, entries)
+                result = run()
+                self.assertEqual(result.returncode, 2, result.stdout)
+                self.assertIn(str(after), result.stderr)
+                self.assertIn(repr(location), result.stderr)
+                self.assertIn("topic-folder/markup.bcf", result.stderr)
+                self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, saved)
+
     def test_invalid_file_reference(self):
         def escape_folder(topic):
             topic.find("Viewpoints/ViewPoint/Viewpoint").text = "../another/view.bcfv"

@@ -8,7 +8,7 @@
 
 **纸本**　[渡口演出纸带](print/quay-complete.svg) · [灯市演出纸带](print/lantern-complete.svg)。每套另有留白题和透明校样，可在界面下载，或直接打开 [print](print)。用浏览器或 Inkscape 按实际大小打印 A4 横向 SVG。先用直尺检查 50 mm 标尺，再沿实线裁两带，保留右端 8 mm 胶舌。每条分别粘成环，接缝边上下相邻。孔心相隔 32 mm，可按小圆圈穿孔，也可目视对齐。将上带 I 对下带 0，转动两环一起数一周。单独把上环向左转一孔至 II 对 0，再一起数一周。也可把平纸带摊在桌上，把上带首格绕到末端；演出时只需移动整条上带。
 
-**校样与补画**　透明片可同尺寸叠印。套准两次，观察首站 B 的伞冠移动到 A，而帽檐下的金线留在 B，接到原属 C 的伞骨。逐笔编号、名称、两站归属和线长见 [渡口账本](evidence/quay-ledger.csv) 和 [灯市账本](evidence/lantern-ledger.csv)。缺段限制为从两个左端、两个右端各选一个，经指定菱形眼画两条直线。放大局部显示两站分别提供的线尾。纸上补到留白版下带 B，屏幕可检查四种组合。
+**校样与补画**　透明片可同尺寸叠印。解补骨题时用彩色留白版，在下带 B 的四个短刻与菱形眼观察金线尾。透明纸用于核对来源。套准两次，观察首站 B 的伞冠移动到 A，而帽檐下的金线留在 B，接到原属 C 的伞骨。逐笔编号、名称、两站归属和线长见 [渡口账本](evidence/quay-ledger.csv) 和 [灯市账本](evidence/lantern-ledger.csv)。缺段限制为从两个左端、两个右端各选一个，经指定菱形眼画两条直线。放大局部显示两站分别提供的线尾。纸上补到留白版下带 B，屏幕可检查四种组合。
 
 **构造**　把人物写成从伞冠到鞋底的层序。渡口用 C（冠）、H（帽檐/头巾）、B（执柄手/前襟）、K（下摆）、S（靴）。灯市多一层短披肩 P。若序列长度为 m，纸带有 m+1 个孔位。上带第 i 位取前 i 层，下带第 i 位取余下各层。首站每个孔位拼一人。上带左移一孔后，第 j 位得到前 j+1 层和从 j 起的后缀。该人的第 j 层多一次，末位的上下带都为空。多出的层读作重檐、头巾、叠披、双裙或绑腿；不同材料的同名层采用可搭配的画法。人物实际轮廓来自共享物理笔表，切站只做平移。屏幕背景的梯道属于固定舞台。
 
@@ -27,6 +27,7 @@ Node 18+、Python 3.10+。运行作品本身只需支持 SVG 的浏览器。以�
 node scripts/v0.js
 node scripts/verify.js
 node scripts/build.js --check
+node scripts/print-witness.js
 python -m pip install playwright
 python -m playwright install chromium
 python scripts/screen.py --out evidence/screens
@@ -36,4 +37,4 @@ python scripts/screen.py --out evidence/screens
 
 V0 的全相位枚举见 [原始输出](evidence/v0-enumeration.json)。V1 的物理笔核对、并集连通像素数和两站约束枚举见 [geometry.json](evidence/geometry.json)。[工作记录](docs/iterations.md) 区分图形自查、浏览器截图和实物体验的证据范围。
 
-负责人 `/root/p12`，项目 `20261202-aab35e60dc-P12`，类别 A。当前为 V1 作者交付，待独立评审。
+负责人 `/root/p12`，项目 `20261202-aab35e60dc-P12`，类别 A。V1 已完成独立盲数。V2 修正纸本线尾提示及跨运行时 SVG 生成差异。

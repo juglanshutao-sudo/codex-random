@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from experiment import run
+from cohorts import costs, example, pair, write as write_cohorts
 from matching import Graph, Invalid
 
 ROOT = Path(__file__).resolve().parent
@@ -134,12 +135,23 @@ if __name__ == "__main__":
     parser.add_argument("--quick",action="store_true",help="枚举范围缩为每侧 0–3 点。")
     args = parser.parse_args()
     boundaries()
+    base, trained = costs(example(False)), costs(example(True))
+    assert list(base.values()) == [2,2,None,None] and list(trained.values()) == [2,2,3,3]
+    paired = pair(base,trained)
+    assert (paired["baseline_n"],paired["reroutable_before"],paired["reroutable_after"],
+            paired["continuing_cost_before"],paired["continuing_cost_after"],
+            paired["new_n"],paired["new_cost_after"]) == (4,2,4,4,4,2,6)
+    assert pair({(0,0):None},{(0,0):None})["new_cost_after"] is None
     cli()
     print("CLI, malformed inputs, isolated vertices, asymmetric paths, baseline costs, changing optimum, relabelling: PASS",flush=True)
     dim = 3 if args.quick else 4
     print(f"0..{dim} each side: %d graphs, %d baselines, %d deletion certificates verified" % exhaustive(dim),flush=True)
     with TemporaryDirectory() as d:
         out = Path(d)/"seeds.csv"
+        paired_out = Path(d)/"cohorts.csv"
+        write_cohorts(paired_out)
+        assert paired_out.read_bytes() == (ROOT/"evidence/cohorts.csv").read_bytes()
+        print("240 paired transitions reproduced; four-person selection-effect example verified")
         rows,checks = run(out)
         assert out.read_bytes() == (ROOT/"evidence/seeds.csv").read_bytes()
         print(f"{rows} instances, {checks} paired cold deletions, seeds.csv reproduced byte-for-byte")

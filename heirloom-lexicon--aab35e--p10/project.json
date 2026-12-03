@@ -16,9 +16,9 @@
     "有限继承",
     "可打印桌游"
   ],
-  "version": "V1",
-  "development_stage": "V1",
-  "status": "V1 作者运行完毕，待独立评审",
+  "version": "V2",
+  "development_stage": "V2",
+  "status": "完成独立问题修正并运行玩法回归",
   "run": "open index.html or print/reed.html or print/mist.html",
   "demo": "docs/example.md",
   "evidence": [
@@ -26,5 +26,7 @@
     "evidence/materials.json",
     "evidence/demo.json"
   ],
-  "source_dependencies": "Browser classic JavaScript and optional Node 22+ for tests; self-contained"
+  "source_dependencies": "Browser classic JavaScript and optional Node 22+ for tests; self-contained",
+  "review": "docs/development.md",
+  "reviewed_tree": "05de472ff341f05468dc0d5a88e9e69cf5f916a4"
 }

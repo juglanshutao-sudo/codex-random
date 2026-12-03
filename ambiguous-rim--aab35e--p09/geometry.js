@@ -12,7 +12,7 @@ const Rim = (function geometry(){
  poolTop:[0,3,6,5,3,1,3,4,7,8,6,3,5,2,-1],poolLow:[0,-2,-4,-5,-4,-2,-3,-5,-8,-7,-6,-7,-4,-3,-1],
  boatTop:[3,2,1,0,1,3,5,6,4,2,1,2,3,4,5],boatLow:[3,-1,-3,-4,-5,-6,-6,-6,-5,-5,-4,-3,-1,2,5]}
  ];
- const settings={elevation:32,datum:23,distance:650,thickness:0.16,tab:7,paper:[297,210],limit:2};
+ const settings={elevation:32,datum:23,distance:650,thickness:0.16,tab:4,paper:[297,210],limit:2};
  function sample(data,u){
  const t=Math.max(0,Math.min(1,u))*(data.length-1), i=Math.floor(t);
  return data[i]+((data[i+1]??data[i])-data[i])*(t-i);

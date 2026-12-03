@@ -75,7 +75,7 @@ def verify():
                 else: assert float(err)==abs(val-float(r["truth"]))
         assert all(r[f"{f}_a"]==r[f"{f}_b"] for f in ("fminus","fplus","central"))
         # A near-cancelled difference varies by the ulps of its two inputs across libm builds.
-        for key in r:
+        for key in s:
             if r[key]==s[key]: continue
             assert key not in ("case","precision","x_requested","x","k")
             actual,old=float(r[key]),float(s[key])
@@ -105,6 +105,8 @@ def verify():
     # Check compatibility entry point.
     snap=subprocess.check_output([sys.executable,str(ROOT/"lab.py"),"point","--x","-2"],text=True)
     assert json.loads(snap)["truth"]==-4
+    subprocess.run([NODE,str(ROOT/"test-v2.js")],check=True)
+    subprocess.run([sys.executable,str(ROOT/"audit-endpoints.py")],check=True)
     print("PASS: 522/522 rows, Decimal 160-digit real central differences, native complex reference, fair endpoints, trace provenance, cusp, precision, stationarity and CLI validation.")
 
 if __name__=="__main__":

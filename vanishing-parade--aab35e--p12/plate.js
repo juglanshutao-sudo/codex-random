@@ -11,7 +11,14 @@
     const sky=night?"#d5ddc9":"#f1daba",distant=night?"#a9c3b6":"#d8c7ae", mid=night?"#80a798":"#b2c3ae",wood=night?"#486c64":"#648177";
     poly(sky,[[0,0],[w,0],[w,H],[0,H]]);
     const sun=[];
-    for(let i=0;i<64;i++){let a=i*2*Math.PI/64;sun.push([w*.18+19*Math.cos(a),29+19*Math.sin(a)]);}
+    // One quarter-circle in thousandths of a grid unit. Integer rotations keep
+    // independently generated SVG files byte-identical across math libraries.
+    const arc=[0,1862,3707,5515,7271,8957,10556,12053,13435,14687,15798,16757,17554,18182,18635,18909,19000];
+    for(let q=0;q<4;q++)for(let j=0;j<16;j++){
+      const a=arc[16-j],b=arc[j];
+      const [x,y]=[[a,b],[-b,a],[-a,-b],[b,-a]][q];
+      sun.push([(w*180+x)/1000,(29000+y)/1000]);
+    }
     poly(night?"#edd396":"#cb7354",sun);
     poly(distant,[[0,78],[w*.11,62],[w*.2,65],[w*.33,39],[w*.45,63],[w*.55,49],[w*.71,78],[w*.83,44],[w*.92,51],[w,31],[w,H],[0,H]]);
     poly(mid,[[0,99],[w*.16,84],[w*.26,90],[w*.41,68],[w*.5,81],[w*.65,54],[w*.73,70],[w*.83,61],[w,79],[w,H],[0,H]]);

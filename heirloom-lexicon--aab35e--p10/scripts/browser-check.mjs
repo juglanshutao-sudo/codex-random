@@ -36,13 +36,19 @@ try {
  // Exercise the regular UI entry point across all three independent receivers.
  for(let generation=0;generation<3;generation++){
   await js("document.querySelector('[data-act=hide]').click()");await ready("document.querySelectorAll('button.cargo').length===12&&!document.querySelector('.tag')");
-  for(let k=0;k<4;k++){await js("document.querySelector('button.cargo').click()")}
-  await ready("document.querySelector('.stats')!==null");
+  for(let k=0;k<4;k++){
+   await js("document.querySelector('button.cargo').click()");
+   if(generation===0&&k===0){await shot("desktop-unlocked-choice");await nav("index.html");await ready("document.querySelector('[data-act=undo]')");await js("document.querySelector('[data-act=undo]').click()");await js("document.querySelector('button.cargo').click()")}
+   await js("document.querySelector('[data-act=lock]').click()");await ready("document.querySelector('[data-act=file]')");
+   if(generation===0&&k===0){await nav("index.html");await ready("document.querySelector('.receipt b')");await shot("desktop-locked-ticket")}
+   await js("document.querySelector('[data-act=file]').click()");
+  }
+  await ready("document.querySelector('[data-act=next]')!==null");
   await js("document.querySelector('[data-act=next]').click()");
  }
  await ready("document.querySelectorAll('.manifest tr').length===13");await shot("desktop-archive");
- assert(await js("document.querySelectorAll('#stage details').length===3"),"archive missing receipts");
- await size(390,844,true);await nav("index.html");await ready("document.querySelectorAll('.tag').length===6");await shot("mobile-six-signs");
+ assert(await js("document.querySelectorAll('#stage details.own').length===3"),"archive missing receipts");
+ await js("sessionStorage.clear()");await size(390,844,true);await nav("index.html");await ready("document.querySelectorAll('.tag').length===6");await shot("mobile-six-signs");
  await js("document.querySelector('[data-act=hide]').click()");await shot("mobile-delivery");
  assert(await js("document.documentElement.scrollWidth<=innerWidth+1"),"horizontal overflow on delivery");
  const sheets={};
@@ -56,6 +62,6 @@ try {
   await writeFile(join(out,portName+".pdf"),pdf);sheets[portName]=pages;
  }
  assert(errors.length===0,"browser JS exceptions: "+JSON.stringify(errors));
- const result={browser:await send("Browser.getVersion"),workflow:"3 generations, 12 human UI clicks; six-tag cover, 12 cargo, 3 receipts and 12 lineage rows",paperPages:sheets,desktop:[1280,900],mobile:[390,844],errors};
+ const result={browser:await send("Browser.getVersion"),workflow:"3 generations, 12 appearance choices, pending undo/reload, locked reload and hidden per-round scores; six unnumbered tags and 12 archive rows",paperPages:sheets,desktop:[1280,900],mobile:[390,844],errors};
  await writeFile(join(out,"results.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{ws?.close();proc.kill();for(let k=0;k<25&&proc.exitCode===null&&proc.signalCode===null;k++)await wait(80);await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100})}

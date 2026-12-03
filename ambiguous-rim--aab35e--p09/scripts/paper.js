@@ -16,9 +16,12 @@ const PaperTools=function paperTools(Rim){
  const sx=18,sy=88,S=g.stops,rr=g.ring,n=rr.length;
  const top=rr.map((p,i)=>[sx+S[i],sy-p.z]);top.push([sx+g.length,sy-rr[0].z]);
  const end=sx+g.length, seamHeight=rr[0].z;
- const tongue=[[end,sy-seamHeight+1],[end+7,sy-seamHeight+3],[end+7,sy-2],[end,sy],[end,sy-seamHeight+1]];
+ const flapWidth=Math.min(4,g.edges[0].length-.45);
+ const flapTop=sy-Math.min(seamHeight,rr[1].z)+1;
+ const tongue=[[end,flapTop],[end+flapWidth,flapTop+.7],[end+flapWidth,sy-1],[end,sy],[end,flapTop]];
+ const wallStart=ops.length;
  path(tongue,'none',c.glue);
- const outline=[...top,[end,sy-seamHeight+1],...tongue.slice(1,4)];
+ const outline=[...top,[end,flapTop],...tongue.slice(1,4)];
  for(let i=n-1;i>=0;i--){
   const x=sx+S[i],next=sx+S[i+1],gap=Math.min(.45,(next-x)*.13);
   if(i%4===0){
@@ -32,9 +35,13 @@ const PaperTools=function paperTools(Rim){
  const x=sx+S[i],p=rr[i%n];
  line(x,sy-p.z+.4,x,sy-.4,c.fold,.15,[1.15,.85]);
  }
- // Print twelve millimetres from edge. Section numbers occur at matching vertices.
- for(let i=0;i<n;i+=7)text(sx+S[i]+.45,sy-1.8,2.6,String(i+1),true,c.accent);
- text(17,101,3.2,'Solid = cut.  Dashed = crease.  Tint = glue.  Keep numbers on the outside; glue the end tongue behind 1.');
+ // Clockwise plinth numbering requires increasing vertices to run left on the printed wall.
+ const mirror=x=>2*sx+g.length-x;
+ for(const op of ops.slice(wallStart))op.pts=op.pts.map(([x,y])=>[mirror(x),y]);
+ for(let i=0;i<n;i+=7)text(mirror(sx+S[i])-.5-1.45*String(i+1).length,sy-1.8,2.6,String(i+1),true,c.accent);
+ text(sx-1,97,2.7,'END FLAP',true,c.accent);
+ text(mirror(sx)-12,97,2.7,'1 / START',true,c.accent);
+ text(17,101,3.2,'Cut solid; crease dashed. Start at right. Glue the tinted left flap behind 1, printed face against its blank back.');
  line(13,108,284,108);
  text(16,118,4,'2   CUT OUT THE PLINTH',true);
  const bx=72,by=155,bw=106,bh=58;
@@ -50,7 +57,7 @@ const PaperTools=function paperTools(Rim){
  text(bx-8,by+bh/2-2,2.8,'A  /  POOL',true,c.accent);
  text(139,118,4,'3   SET THE SIGHTLINE',true);
  const rows=[
- 'Glue bottom tabs inward onto the matching outline.',
+ 'Numbers face out. Fold bottom tabs in, ink to plinth.',
  'Match 1 first, then 8, 15 and the remaining marks.',
  'View A from the POOL edge. Walk around for view B.',
  'Use one eye. Aim at the centre, 23 mm above the base.',

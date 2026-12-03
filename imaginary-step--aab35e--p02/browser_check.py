@@ -67,6 +67,13 @@ def main():
             expect(p.locator("#ra")).to_have_text("4")
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if args.out: p.screenshot(path=args.out/"mobile.png",full_page=True)
+            p.locator("#precision").select_option("binary32")
+            p.locator("#x").fill("1e-20")
+            p.locator("#k").focus()
+            p.keyboard.press("End")
+            expect(p.locator("#ea")).to_contain_text("100%")
+            expect(p.locator("#traces")).to_contain_text("非零因子乘积在当前精度下舍入为零")
+            if args.out: p.screenshot(path=args.out/"underflow.png",full_page=True)
             assert not errors,errors
             print("PASS: desktop/mobile, slider, plot click, layer switch, cusp, invalid input and CSV download.")
         finally:

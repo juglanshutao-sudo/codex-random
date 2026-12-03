@@ -82,6 +82,16 @@ def main():
         check((case/"waves.csv").read_bytes()==saved, "existing output changed")
         node("cli.js","case","--fc","500","--fm","12","--out",root/"bad",success=False)
         check(not (root/"bad").exists(), "invalid options created output")
+        priors=root/"priors"
+        node("cli.js","priors","--out",priors)
+        for name in ["phase.csv","trim.csv","trim-samples.csv"]:
+            csv_equivalent(priors/name, HERE/"evidence/v2"/name)
+        epoch=json.loads((priors/"epoch.json").read_text())
+        check(epoch["amplitude_translation_rmse"]<1e-12, "large start time precision")
+        shifted=root/"shifted"
+        node("cli.js","case","--fm","5","--fitPc",str(0.2+math.pi/3),"--out",shifted)
+        shifted_report=json.loads((shifted/"case.json").read_text())
+        check(close(shifted_report["rmse"]["fit"]["all"],0.5*math.sqrt(1.18)), "CLI fit phase")
         node("cli.js","study","--out",study)
         case_n = csv_equivalent(study/"sweep.csv", HERE/"evidence/v1/sweep.csv")
         row_n = csv_equivalent(study/"observations.csv", HERE/"evidence/v1/observations.csv")

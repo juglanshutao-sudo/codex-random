@@ -1,40 +1,12 @@
 {
-  "label": "Freeze parade V1, repair booking subnormal losses, replay practical and performance reviews",
+  "label": "Test nine V2 revisions and replay two independent game audits",
   "tasks": [
     {
       "directory": "group-overbook--aab35e--p01",
       "commands": [
         [
           "python3",
-          "verify.py",
-          "--reference"
-        ],
-        [
-          "python3",
-          "booking.py",
-          "scan",
-          "--capacity",
-          "1",
-          "--low",
-          "1",
-          "--high",
-          "2",
-          "--p",
-          "1e-162",
-          "--rho",
-          "0",
-          "--excess",
-          "1e12",
-          "--empty",
-          "0",
-          "--inspect",
-          "2"
-        ],
-        [
-          "python3",
-          "research/browser_smoke.py",
-          "--out",
-          "evidence/v2-screens"
+          "../_lab/batches/20261202-aab35e60dc/reviews/p01-mobile.py"
         ]
       ],
       "capture": [
@@ -42,17 +14,106 @@
       ]
     },
     {
+      "directory": "imaginary-step--aab35e--p02",
+      "commands": [
+        [
+          "node",
+          "test-v2.js"
+        ],
+        [
+          "python3",
+          "audit-endpoints.py"
+        ],
+        [
+          "python3",
+          "verify.py"
+        ],
+        [
+          "python3",
+          "browser_check.py",
+          "--out",
+          "evidence/screens-v2"
+        ]
+      ],
+      "capture": [
+        "evidence/screens-v2/underflow.png"
+      ]
+    },
+    {
+      "directory": "matching-sensitivity--aab35e--p03",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ],
+        [
+          "python3",
+          "browser_check.py",
+          "--out",
+          "evidence/screens-v2"
+        ]
+      ]
+    },
+    {
+      "directory": "sideband-fold--aab35e--p04",
+      "commands": [
+        [
+          "python3",
+          "verify.py",
+          "--scipy"
+        ]
+      ]
+    },
+    {
       "directory": "bcf-rounds--aab35e--p05",
       "commands": [
         [
           "python3",
-          "../_lab/batches/20261202-aab35e60dc/reviews/practical-probe.py",
-          ".."
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "ssd-batchwater--aab35e--p08",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "ambiguous-rim--aab35e--p09",
+      "commands": [
+        [
+          "node",
+          "scripts/verify.js"
         ],
         [
           "python3",
-          "../_lab/batches/20261202-aab35e60dc/reviews/external-sources.py",
-          ".."
+          "scripts/browser_check.py",
+          "--out",
+          "/tmp/tidal-v2"
+        ]
+      ]
+    },
+    {
+      "directory": "heirloom-lexicon--aab35e--p10",
+      "port": 8120,
+      "commands": [
+        [
+          "node",
+          "tests/selftest.cjs"
+        ],
+        [
+          "node",
+          "tests/materials.cjs"
+        ],
+        [
+          "node",
+          "scripts/browser-check.mjs",
+          "http://127.0.0.1:8120/",
+          "/tmp/heirloom-v2"
         ]
       ]
     },
@@ -60,8 +121,17 @@
       "directory": "tabletop-pas--aab35e--p11",
       "commands": [
         [
-          "python3",
-          "../_lab/batches/20261202-aab35e60dc/reviews/p11-browser-replay.py"
+          "node",
+          "scripts/stage-regression.cjs"
+        ],
+        [
+          "node",
+          "scripts/verify.cjs"
+        ],
+        [
+          "node",
+          "scripts/browser-check.cjs",
+          "/tmp/pas-v2"
         ]
       ]
     },
@@ -70,11 +140,7 @@
       "commands": [
         [
           "node",
-          "scripts/v0.js"
-        ],
-        [
-          "node",
-          "scripts/verify.js"
+          "scripts/print-witness.js"
         ],
         [
           "node",
@@ -82,22 +148,19 @@
           "--check"
         ],
         [
-          "python3",
-          "scripts/screen.py",
-          "--out",
-          "evidence/screens"
+          "node",
+          "scripts/verify.js"
         ]
-      ],
-      "capture": [
-        "evidence/screens/desktop-quay-0.png",
-        "evidence/screens/desktop-quay-1.png",
-        "evidence/screens/desktop-lantern-0.png",
-        "evidence/screens/desktop-lantern-1.png",
-        "evidence/screens/mobile-quay-0.png",
-        "evidence/screens/mobile-quay-1.png",
-        "evidence/screens/mobile-lantern-0.png",
-        "evidence/screens/mobile-lantern-1.png",
-        "evidence/screens/report.json"
+      ]
+    },
+    {
+      "directory": "wobblewaiter--aab35e--p14",
+      "commands": [
+        [
+          "node",
+          "../_lab/batches/20261202-aab35e60dc/reviews/games-v1-probe.cjs",
+          ".."
+        ]
       ]
     }
   ]

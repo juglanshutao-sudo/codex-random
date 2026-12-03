@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from cases import nested, shift
+from cohorts import costs, example, pair
 from matching import Graph
 
 ROOT = Path(__file__).resolve().parent
@@ -22,11 +23,16 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("新增资格数须为 0–30")
                 if name == "shift":
                     g = shift(k)
+                elif name in ("cohort-before","cohort-after"):
+                    g = example(name == "cohort-after")
                 elif name == "spare":
                     g = Graph.from_json(json.loads((ROOT/"examples/spare.json").read_text()))
                 else:
                     g = nested(6,6,name,41,k)
-                data = json.dumps(g.report(),ensure_ascii=False).encode()
+                report = g.report()
+                if name.startswith("cohort-"):
+                    report["cohort"] = pair(costs(example(False)),costs(example(True)))
+                data = json.dumps(report,ensure_ascii=False).encode()
             except ValueError as exc:
                 self.send_error(400,"Invalid settings",explain=str(exc))
                 return

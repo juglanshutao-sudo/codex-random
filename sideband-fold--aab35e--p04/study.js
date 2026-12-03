@@ -117,4 +117,4 @@ function studyFiles() {
     'primary.json':json(main),'sweep.svg':profilePlot(results),
     'folded.svg':wavePlot(results.find(r=>r.id==='grid-30').a)};
 }
-module.exports={summary,caseFiles,studyFiles,studyPlan};
+module.exports={csv,summary,caseFiles,studyFiles,studyPlan};

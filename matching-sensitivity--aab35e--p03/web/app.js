@@ -16,6 +16,16 @@ function draw() {
   $("after").setAttribute("aria-pressed",String(after));
   $("size").textContent = graph.size+" 岗";
   $("critical").textContent = graph.deletions.filter(x=>x.loss).length+" / "+choices.size;
+  const original=new Map(graph.baseline);
+  $("rescued").textContent = graph.deletions.filter(x=>original.get(x.edge[0])===x.edge[1] && x.cost!==null).length+" / "+graph.size;
+  const panel=$("paired"), c=graph.cohort;
+  panel.hidden=!c;
+  if(c){
+    const stat=element("p","可改派原岗从 "+c.reroutable_before+" / "+c.baseline_n+" 增到 "+c.reroutable_after+" / "+c.baseline_n+"。");
+    const continuing=element("p","原可改派的 "+c.continuing_n+" 人：平均成本 "+(c.continuing_cost_before/c.continuing_n)+" → "+(c.continuing_cost_after/c.continuing_n)+" 人。");
+    const joined=element("p","新可改派的 "+c.new_n+" 人：平均成本 "+(c.new_cost_after/c.new_n)+" 人。");
+    panel.replaceChildren(element("h2","同一班次加一条资格"),stat,continuing,joined);
+  }
   const t = element("table"), h = element("tr");
   h.append(element("th","员工"));
   for (const j of graph.right) h.append(element("th",j));
@@ -48,12 +58,23 @@ function draw() {
   function stat(label,value){const d=element("div",undefined,"stat");d.append(element("span",label),element("b",value));return d;}
   $("decision").replaceChildren(element("h2",graph.left[i]+" × "+graph.right[j]),
     element("p",verdict,"verdict"+(r.loss?" danger":"")),stat("可覆盖岗位",graph.size+" → "+r.size),
-    stat("保全班次的最少改派",r.cost===null?"不可达":r.cost+" 条"));
+    stat("须退出原岗的员工",r.cost===null?"无法保全班次":r.cost+" 人"));
   const w=$("witness");w.replaceChildren();
   if(r.path.length){
-    w.append(element("h3","最短交替路径")); const list=element("ol");
+    const next = new Map(r.matching);
+    const moves=element("ul",undefined,"moves");
+    for(const [l,oldJob] of graph.baseline){
+      if(next.get(l)!==oldJob) moves.append(element("li",graph.left[l]+"："+graph.right[oldJob]+" → "+(next.has(l)?graph.right[next.get(l)]:"候补")));
+    }
+    for(const [l,newJob] of r.matching){
+      if(!original.has(l)) moves.append(element("li",graph.left[l]+"：候补 → "+graph.right[newJob]+"（接班）"));
+    }
+    w.append(element("h3","员工去向"),moves);
+    const proof=element("details",undefined,"proof");
+    proof.append(element("summary","查看最短交替路径（"+r.path.length+" 条资格边）"));
+    const list=element("ol");
     r.path.forEach(([l,q],k)=>{const li=element("li");li.append(element("span",k%2?"退出":"接入","tag"+(k%2?" leave":"")),element("span",graph.left[l]+" → "+graph.right[q]));list.append(li);});
-    w.append(list,element("p","改派条数含本次撤销的原指派。","note"));
+    proof.append(list,element("p","路径从撤销后的班次起算。退出原岗的人数另含本次被撤销的原指派，候补接班者不计入。","note")); w.append(proof);
   }else if(r.cover){
     const c=r.cover;
     w.append(element("h3","最小顶点覆盖证书"),element("p","员工："+(c.left.map(l=>graph.left[l]).join("、")||"无")+"。岗位："+(c.right.map(q=>graph.right[q]).join("、")||"无")+"。","note"),element("p","每条剩余资格至少碰到上述一端，每端最多占用一次，因此至多覆盖 "+r.size+" 岗。","note"));
@@ -62,7 +83,8 @@ function draw() {
 async function reload(reset){
   const token=++revision, name=$("family").value, k=$("added").value;
   if(reset){selected="0,0";after=false;}
-  $("added").disabled=name==="spare";$("count").textContent=name==="spare"?"固定样例":k+" / 30";
+  const fixed = name==="spare" || name.startsWith("cohort-");
+  $("added").disabled=fixed;$("count").textContent=fixed?"固定样例":k+" / 30";
   try{const resp=await fetch("/api?family="+encodeURIComponent(name)+"&added="+k);
     if(!resp.ok)throw Error("接口失败");const next=await resp.json();
     if(token!==revision)return;graph=next;draw();

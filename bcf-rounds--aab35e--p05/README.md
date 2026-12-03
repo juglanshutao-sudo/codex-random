@@ -52,3 +52,7 @@ python3 verify.py --reference official.bcf
 ```
 
 [BCF-XML 3.0 技术说明](https://github.com/buildingSMART/BCF-XML/blob/release_3_0/Documentation/README.md) · [官方公开样例](https://github.com/buildingSMART/BCF-XML/tree/release_3_0/Test%20Cases/v3.0/Markup/Document%20Reference%20External)
+
+### 错位导出的恢复
+
+若错误中出现 `expected topic-folder/markup.bcf`，按提示打开对应包，核对原 ZIP 条目。请从导出工具重新生成每个议题各占一级目录、目录内有 `markup.bcf` 的包，再用同一命令重试。比较失败时不会发布新议程。合法的零议题导出仍可与上一轮比较。

@@ -44,7 +44,7 @@ const verify=function verify(Rim,Art,Paper,files){
  const v=Art.flat(g,k/10);
  for(let i=0;i<n;i++)edgeDrift.push(Math.abs(g.edges[i].length-Math.hypot(v[i+1].x-v[i].x,v[i+1].y-v[i].y)));
  }
- assert(Math.abs(unrolled.at(-1).x-unrolled[0].x-length)<1e-9&&unrolled.every(p=>Math.abs(p.y)<1e-10),'flat strip');
+ assert(Math.abs(unrolled[0].x-unrolled.at(-1).x-length)<1e-9&&unrolled.every(p=>Math.abs(p.y)<1e-10),'flat strip');
  assert(Math.max(...edgeDrift)<1e-9&&errorRoll<1e-9,'reforming mismatch');
  const sign=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
  function hit(p,q,r,t){

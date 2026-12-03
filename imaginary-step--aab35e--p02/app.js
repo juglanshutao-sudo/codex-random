@@ -52,11 +52,18 @@ function chart(){
   box.innerHTML='<svg role="img" aria-label="各方法对步长的扫描，点图选择步长" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>';
   box.firstChild.onclick=e=>{const b=e.currentTarget.getBoundingClientRect();$("k").value=Math.min(30,Math.max(2,Math.round(2+28*((e.clientX-b.left)*W/b.width-L)/w)));render();};
 }
+const causeText={conjugate_sign:"共轭翻转虚部",conjugate_pair:"共轭乘积的交叉项在代数上互反",opposite_terms_cancel:"本次两个非零乘积相加抵消",product_underflow:"非零因子乘积在当前精度下舍入为零",zero_linear_term:"本点的平方一阶项为零",real_modulus:"模长只输出实数",real_projection:"实投影舍弃虚部"};
+function diagnosis(n){
+  const causes=n.causes.map(c=>causeText[c]||c).join("；");
+  const t=n.terms;
+  const proof=t?' 未舍入乘积 '+fmt(t.left_unrounded)+'、'+fmt(t.right_unrounded)+'，舍入后 '+fmt(t.left)+'、'+fmt(t.right)+'。':'';
+  return (causes?' '+causes+'。':'')+proof;
+}
 function trace(arm,nodes){
   const i=nodes.findIndex(n=>n.lost), title=titles[data.case][arms.indexOf(arm)];
   return '<section class="trace"><h3><span class="badge '+arm+'">'+arm.toUpperCase()+'</span> '+title+'</h3><ol>'+nodes.map((n,j)=>
     '<li class="'+(j===i?"lost":"")+'"><code>'+j+' · '+escape(n.label)+'</code><code>Re '+fmt(n.re)+'　Im '+fmt(n.im)+'</code><p>'+
-    (n.parents.length?'← '+n.parents.join("、")+'　':'')+n.note+(j===i?' <em>首次虚部归零</em>':'')+'</p></li>').join("")+'</ol></section>';
+    (n.parents.length?'← '+n.parents.join("、")+'　':'')+n.note+diagnosis(n)+(j===i?' <em>首次虚部归零</em>':'')+'</p></li>').join("")+'</ol></section>';
 }
 function render(){
   if(!data)return;
@@ -65,12 +72,16 @@ function render(){
   $("point").textContent=data.precision+" · x = "+fmt(data.x);
   for(const [i,a] of arms.entries()){
     $("f"+a).textContent=titles[data.case][i];$("r"+a).textContent=fmt(r["cs_"+a],10);
-    $("e"+a).textContent="绝对误差 "+fmt(r["cs_error_"+a]);
+    $("e"+a).textContent="绝对误差 "+fmt(r["cs_error_"+a])+" · 相对 "+(data.relative_state==="defined"?fmt(100*r["cs_relative_"+a],5)+"%":data.relative_state==="zero_reference"?"真值为零":"无真导数");
   }
   $("truth").textContent=fmt(r.truth);$("cd").textContent=fmt(r.central_a)+" / "+fmt(r.central_b);
   let status=arms.flatMap(a=>data.stable[a].map(([l,u])=>"复步 "+a.toUpperCase()+" 在 h = "+step(l)+" 至 "+step(u)+" 的采样点稳定偏离真值。")).join(" ");
   if(r.truth===null)status="尖点的左右导数不同，实轴中心差分的对称斜率不能用作真导数。";
   if(!status)status=r.truth===0?"此点真导数为零，虚部归零本身不能判断程序有误。":"未检出至少三个连续采样点的稳定偏差。";
+  if(data.relative_state==="defined"){
+    const detected=arms.filter(a=>data.relative_stable[a].some(([l,u])=>k>=l&&k<=u));
+    if(detected.length)status+=" 相对尺度在当前步长检出稳定偏差："+detected.map(a=>a.toUpperCase()).join("、")+"。";
+  }
   if(errors && r.truth!==null && checks.some(c=>c.checked && data.rows.some(row=>val(row,c.dataset.key)>0)))status+=" 非零误差使用对数刻度。";
   $("summary").textContent=status;
   $("traces").innerHTML=arms.map(a=>trace(a,r.traces[a])).join("");

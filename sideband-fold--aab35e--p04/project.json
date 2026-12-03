@@ -17,8 +17,8 @@
   ],
   "run": "node cli.js case --fm 30 --out my-case",
   "verify": "python3 verify.py",
-  "version": "V1",
-  "status": "V1 数值实验已完成，待独立复验",
+  "version": "V2",
+  "status": "V2 修正与数值复跑完成",
   "conclusion": "在声明范围内获得支持",
   "evidence": [
     "evidence/v0.json",
@@ -28,7 +28,11 @@
     "evidence/v1/checks.json",
     "evidence/v1/cli-smoke.json",
     "METHODS.md",
-    "docs/iterations.md"
+    "docs/iterations.md",
+    "evidence/v2/phase.csv",
+    "evidence/v2/trim.csv",
+    "evidence/v2/epoch.json",
+    "evidence/v2/verification.json"
   ],
   "demo": "evidence/v1/sweep.svg"
 }

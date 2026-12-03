@@ -5,18 +5,21 @@ const path = require('node:path');
 const {defaults,config} = require('./sideband');
 const {caseFiles,studyFiles} = require('./study');
 
+const {priorFiles} = require('./priors');
+const commands={study:studyFiles,priors:priorFiles};
 const help = [
   'node cli.js case --out NEW_DIR [--fm 5] [--n 923] [--start 37] ...',
   'node cli.js study --out NEW_DIR',
+  'node cli.js priors --out NEW_DIR',
   'case numeric options: ' + Object.keys(defaults).join(', '),
   'Frequencies: Hz. Phases: radians. n, start: sample counts.',
   'noise: additive Gaussian standard deviation. trim: fraction removed at EACH end.',
-  'fitFc, fitFm: assumed frequencies, default to true frequencies. See README.md.'
+  'fitFc, fitFm and fitPc: assumed frequencies and carrier phase; fitDelay: model clock offset in seconds. See README.md.'
 ].join('\n');
 function main(args) {
   if (!args.length || args.includes('--help')) { console.log(help); return; }
   const [cmd,...tokens]=args;
-  if (!['case','study'].includes(cmd)) throw Error('Expected case or study. See --help.');
+  if (cmd!=='case' && !Object.hasOwn(commands,cmd)) throw Error('Expected case, study or priors. See --help.');
   let out=null;
   const input={};
   for (let i=0; i<tokens.length; i+=2) {
@@ -36,7 +39,7 @@ function main(args) {
   const target=path.resolve(out);
   if (fs.existsSync(target)) throw Error('Output already exists: '+target);
   if (cmd==='case') config(input);
-  const files=cmd==='case' ? caseFiles(input) : studyFiles();
+  const files=cmd==='case' ? caseFiles(input) : commands[cmd]();
   fs.mkdirSync(target);
   const written=[];
   try {

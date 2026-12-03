@@ -7,8 +7,8 @@
   "slug": "vanishing-parade",
   "title": "少一把伞",
   "category": "A",
-  "version": "V1",
-  "status": "待独立评审",
+  "version": "V2",
+  "status": "纸样与可重复构建已修正，待复验",
   "entry": "index.html",
   "summary": "两条实体纸带移一孔，撑伞者从六变五或七变六。套印原件追踪身份，再由两站线尾补回缺失的伞骨。",
   "keywords": [
@@ -33,13 +33,14 @@
     "node scripts/v0.js",
     "node scripts/verify.js",
     "node scripts/build.js --check",
-    "python scripts/screen.py --out evidence/screens"
+    "python scripts/screen.py --out evidence/screens",
+    "node scripts/print-witness.js"
   ],
   "verification": {
-    "geometry": "作者已运行",
-    "artwork": "作者已查看舞台光栅",
-    "browser": "提供离线验收脚本，待 Ubuntu CI",
+    "geometry": "沿用 V1 已复跑",
+    "artwork": "V1 独立盲数通过；V2 舞台太阳为定点数值",
+    "browser": "V1 CI 已保存八张截图",
     "hardware": "未做实体剪贴验证",
-    "independent_review": "待审"
+    "independent_review": "V1 评审发现纸样指引缺陷；V2 待复验"
   }
 }

@@ -20,7 +20,7 @@
     byId('pen').setAttribute('transform','translate('+shown.s.x*10+' '+shown.s.y*10+') rotate('+shown.s.a+')');
     for(const h of ['L','R']){
       byId('hand'+h).setAttribute('transform','translate('+shown.hands[h][0]*10+' '+shown.hands[h][1]*10+')');
-      byId('hand'+h).classList.toggle('touched',shown.s[h]);
+      byId('hand'+h).classList.toggle('touched',s[h]);
     }
     write('contact',S.contact(s));
     write('sectionno',String(e.section+1).padStart(2,'0')+' ／ 06');
@@ -28,7 +28,7 @@
     write('count',S.count(e));write('move',beat===S.total?'终止':S.move(e));
     write('leftcue',S.cue(e,'L'));write('rightcue',S.cue(e,'R'));
     const next=S.events[e.id+1];
-    write('next',next?(next.section!==e.section?S.sections[next.section].name+' · ':'')+S.count(next)+'拍 '+S.move(next):'四拍静止后收束');
+    write('next',beat>=S.total?'全曲结束':next?(next.section!==e.section?S.sections[next.section].name+' · ':'')+S.count(next)+'拍 '+S.move(next):'四拍静止后收束');
     write('play',playing?'Ⅱ 暂停':beat>=S.total?'↺ 重演':beat===0?'▶ 开演':'▶ 继续');byId('play').setAttribute('aria-pressed',String(playing));
     write('clock',clockValue(S.seconds(beat,version))+' / '+clockValue(S.seconds(S.total,version)));
     byId('seek').value=beat;

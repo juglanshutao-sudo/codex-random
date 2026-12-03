@@ -18,17 +18,25 @@ const StepLab = (() => {
     for(const [label,op,...parents] of graph){
       const input=parents.map(index=>nodes[index]);
       let a=input[0]?.re ?? x, b=input[0]?.im ?? h;
+      let terms=null;
+      const causes=[];
       switch(op){
         case "input": break;
         case "mul": {
           const c=input[1].re,d=input[1].im;
-          [a,b]=[q(a*c)-q(b*d),q(a*d)+q(b*c)];
+          const left=q(a*d),right=q(b*c);
+          terms={left_unrounded:a*d,right_unrounded:b*c,left,right};
+          if((a!==0&&d!==0&&left===0)||(b!==0&&c!==0&&right===0))causes.push("product_underflow");
+          if(input[1].op==="conj"&&input[1].parents[0]===parents[0])causes.push("conjugate_pair");
+          if(left!==0&&left===-right)causes.push("opposite_terms_cancel");
+          if(a===0&&c===0&&(b!==0||d!==0))causes.push("zero_linear_term");
+          [a,b]=[q(a*c)-q(b*d),left+right];
           break;
         }
-        case "conj": b=-b;break;
+        case "conj": b=-b;causes.push("conjugate_sign");break;
         case "branch": if(a<0){a=-a;b=-b;} break;
-        case "abs": a=Math.hypot(a,b);b=0;break;
-        case "real": b=0;break;
+        case "abs": a=Math.hypot(a,b);b=0;causes.push("real_modulus");break;
+        case "real": b=0;causes.push("real_projection");break;
         case "scale": a=4*a;b=4*b;break;
         case "exp": {
           const size=q(Math.exp(a));
@@ -37,14 +45,14 @@ const StepLab = (() => {
         default: throw Error("Unknown operation "+op);
       }
       a=q(a);b=q(b);
-      nodes.push({label,op,parents,re:a,im:b,lost:input.some(s=>s.im!==0)&&b===0,note:notes[op]});
+      nodes.push({label,op,parents,re:a,im:b,terms,causes,lost:input.some(s=>s.im!==0)&&b===0,note:notes[op]});
     }
     return nodes;
   }
-  function ranges(rows,field,t){
+  function ranges(rows,field,t,relative=false){
     const runs=[];
-    if(t===null)return runs;
-    const tol=1e-12*Math.max(1,Math.abs(t));
+    if(t===null || (relative && t===0))return runs;
+    const tol=1e-12*(relative?Math.abs(t):Math.max(1,Math.abs(t)));
     let start=null,anchor=0;
     function end(k){if(start!==null && k-start+1>=3)runs.push([start,k]);start=null;}
     for(const r of rows){
@@ -75,12 +83,15 @@ const StepLab = (() => {
         const fm=evaluate(g,left,0,q).at(-1).re, fp=evaluate(g,right,0,q).at(-1).re;
         const cs=q(nodes.at(-1).im/h), central=q(q(fp-fm)/q(2*h));
         for(const [field,value] of Object.entries({fminus:fm,fplus:fp,cs,central,
-          cs_error:truth===null?null:Math.abs(cs-truth),central_error:truth===null?null:Math.abs(central-truth)}))row[field+"_"+arm]=value;
+          cs_error:truth===null?null:Math.abs(cs-truth),central_error:truth===null?null:Math.abs(central-truth),
+          cs_relative:truth===null||truth===0?null:Math.abs(cs-truth)/Math.abs(truth),
+          central_relative:truth===null||truth===0?null:Math.abs(central-truth)/Math.abs(truth)}))row[field+"_"+arm]=value;
         traces[arm]=nodes;
       }
       row.traces=traces;rows.push(row);
     }
-    return {case:name,precision,x_requested:x,x:at,truth,rows,stable:{a:ranges(rows,"cs_a",truth),b:ranges(rows,"cs_b",truth)}};
+    return {case:name,precision,x_requested:x,x:at,truth,rows,relative_state:truth===null?"no_derivative":truth===0?"zero_reference":"defined",
+      relative_stable:{a:ranges(rows,"cs_a",truth,true),b:ranges(rows,"cs_b",truth,true)},stable:{a:ranges(rows,"cs_a",truth),b:ranges(rows,"cs_b",truth)}};
   }
   function csv(results){
     const out=[];

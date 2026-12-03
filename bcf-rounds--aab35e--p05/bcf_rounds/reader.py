@@ -125,11 +125,16 @@ class PackageReader:
         version = xml_member(self.archive, "bcf.version", "Version").get("VersionId")
         if version != "3.0":
             raise PackageError(f"unsupported BCF version {version!r}; expected '3.0'")
-        members = sorted(p for p in self.names if p.endswith("/markup.bcf"))
+        # Inspect the basename before validating its position. Otherwise a
+        # misplaced markup can silently turn a damaged export into an empty one.
+        members = sorted(p for p in self.names
+                         if p.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].casefold() == "markup.bcf")
         topics = {}
         locations = {}
         for member in members:
-            if member.count("/") != 1 or not member.split("/")[0] or "\\" in member:
+            directory, _, filename = member.partition("/")
+            if (not directory or directory in (".", "..") or "\\" in directory or ":" in directory
+                    or filename != "markup.bcf"):
                 raise PackageError(f"expected topic-folder/markup.bcf, found {member!r}")
             # Test the topic identity before parsing its children, so copying an
             # entire folder reports the repeated topic and both source paths.

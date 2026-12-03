@@ -36,6 +36,19 @@ async function main(){
   await send('Page.enable');await send('Runtime.enable');await viewport(1365,960);
   await navigate('index.html','document.querySelector("#sectionname")?.textContent==="试水"');
   assert.equal(await js('document.querySelectorAll("#scenes button").length'),6);await shot('desktop.png');
+  const seek=async beat=>js('document.querySelector("#seek").value='+JSON.stringify(String(beat))+';document.querySelector("#seek").dispatchEvent(new Event("input"))');
+  const releases=[[11.125,'乙留指'],[21.625,'甲留指'],[41.125,'乙留指'],[60.125,'甲留指'],[76.125,'乙留指'],[90.125,'甲留指']];
+  for(const motion of ['reduce','no-preference']){
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});
+    for(const [beat,holder] of releases){
+      await seek(beat);
+      assert.equal(await js('document.querySelector("#contact").textContent'),holder);
+      assert.deepEqual(await js('[...document.querySelectorAll(".hand.touched")].map(h=>h.id)'),[holder==='甲留指'?'handL':'handR']);
+    }
+    await seek(95.875);assert.match(await js('document.querySelector("#next").textContent'),/收束/);
+    await seek(96);assert.equal(await js('document.querySelector("#next").textContent'),'全曲结束');
+  }
+  await seek(0);
   await click('play');await sleep(350);await click('play');
   assert.ok(await js('Number(document.querySelector("#seek").value)>0'),'playback advances');
   const paused=await js('document.querySelector("#seek").value');await sleep(150);assert.equal(await js('document.querySelector("#seek").value'),paused);
@@ -62,7 +75,7 @@ async function main(){
   const pdf=await send('Page.printToPDF',{printBackground:true,preferCSSPageSize:true});
   fs.writeFileSync(path.join(out,'table-mat.pdf'),Buffer.from(pdf.data,'base64'));
   assert.equal(errors.length,0,errors.join('\n'));
-  fs.writeFileSync(path.join(out,'browser-result.json'),JSON.stringify({desktop:[1365,960],mobile:[390,844],checks:['play/pause','slow tempo','jump/next/previous','overlap','pivot','scene repeat','sound toggle','finish/replay','paper part and mat','mobile overflow'],runtimeErrors:errors},null,2));
+  fs.writeFileSync(path.join(out,'browser-result.json'),JSON.stringify({desktop:[1365,960],mobile:[390,844],checks:['six releases in both motion modes','end cue','play/pause','slow tempo','jump/next/previous','overlap','pivot','scene repeat','sound toggle','finish/replay','paper part and mat','mobile overflow'],runtimeErrors:errors},null,2));
   ws.close();console.log('P11 browser checks passed; evidence in '+out);
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{child.kill();await sleep(200);try{fs.rmSync(temp,{recursive:true,force:true})}catch{}});

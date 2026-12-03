@@ -144,12 +144,22 @@ function asOf(records, when, maxAge) {
     }
     end = start;
   }
-  let next = Infinity;
-  for (const r of records) {
-    const available = Math.max(r.effective, r.released);
-    if (available > when) next = Math.min(next, available);
-  }
-  return {code: 'UNCOVERED', group: [], next_available_at: Number.isFinite(next) ? new Date(next).toISOString() : null};
+  return {code: 'UNCOVERED', group: []};
+}
+
+// Only an effective or released sample can turn an unusable bin into a usable one.
+// Expiry and aging can remove eligibility, but cannot restore it.
+function futureInstants(records, when) {
+  const instants = new Set(records.map(r => Math.max(r.effective, r.released)));
+  return [...instants].filter(t => t > when).sort((a, b) => a - b);
+}
+function futureBin(records, when, maxAge) {
+  const candidates = futureInstants(records, when);
+  const matched = candidates.find(t => asOf(records, t, maxAge).code === 'MATCH');
+  return {
+    next_release_effective_at: candidates.length ? new Date(candidates[0]).toISOString() : null,
+    next_available_at: matched === undefined ? null : new Date(matched).toISOString()
+  };
 }
 function amount(value, places) { return {exact: value.exact(), display: value.display(places)}; }
 function calculate(job, places = 3) {
@@ -173,7 +183,7 @@ function calculate(job, places = 3) {
       lines.push(line);
       if (match.code !== 'MATCH') {
         const detail = {code: match.code, bin: name, sample_ids: match.group.map(r => r.source.id)};
-        if (match.code === 'UNCOVERED') detail.next_available_at = match.next_available_at;
+        Object.assign(detail, futureBin(byBin.get(name) || [], time, maxAge));
         diagnostics.push(detail);
         continue;
       }

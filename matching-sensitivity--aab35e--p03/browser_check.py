@@ -28,7 +28,11 @@ def run(out, executable):
                 page.goto(url)
                 page.get_by_text("可完成交接 · 班次保全").wait_for()
                 page.locator('[data-edge="0,0"]').click()
-                page.get_by_text("3 条",exact=True).wait_for()
+                page.get_by_text("3 人",exact=True).wait_for()
+                assert page.locator(".moves li").count() == 3
+                page.get_by_text("查看最短交替路径（5 条资格边）").click()
+                assert page.locator(".proof ol li").count() == 5
+                assert page.locator("#rescued").inner_text() == "5 / 6"
                 if width<500:
                     page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=out/f"board-{width}.png",full_page=width<500)
@@ -44,17 +48,22 @@ def run(out, executable):
                 page.wait_for_function("document.getElementById('critical').textContent === '0 / 36'")
                 page.keyboard.press("Home")
                 page.wait_for_function("document.getElementById('critical').textContent === '6 / 6'")
+                page.select_option("#family","cohort-before")
+                page.wait_for_function("document.getElementById('rescued').textContent === '2 / 4'")
+                page.select_option("#family","cohort-after")
+                page.wait_for_function("document.getElementById('rescued').textContent === '4 / 4'")
+                assert "平均成本 3 人" in page.locator("#paired").inner_text()
                 page.select_option("#family","spare")
                 page.wait_for_function("document.getElementById('size').textContent === '2 岗'")
                 page.locator('[data-edge="0,0"]').focus()
                 page.keyboard.press("Enter")
-                assert page.get_by_text("禾 → 接收").is_visible()
+                assert page.get_by_text("禾：候补 → 接收（接班）").is_visible()
                 assert page.locator("#added").is_disabled()
                 page.locator("#before").click()
                 assert page.locator("#before").get_attribute("aria-pressed") == "true"
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors,errors
-                results.append({"viewport":[width,height],"page_errors":errors,"actions":9})
+                results.append({"viewport":[width,height],"page_errors":errors})
                 page.close()
             version = browser.version
             browser.close()

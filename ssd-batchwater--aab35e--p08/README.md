@@ -69,3 +69,7 @@ python3 verify.py
 - Iowa DOT 的拌和站检验资料说明记录并核对材料与配料水的工作流程。本工具保留逐盘与逐仓数据供核对。[Iowa DOT IM 527，2023 年存档](https://ia.iowadot.gov/erl/archiveoct2023/IM/content/527.htm)
 - `examples/shift.json` 和 `examples/edges.json` 为自制数据，后者混合 9 盘，预计退出码为 3。`verify.py` 用 Python 的 Fraction 对独立生成的 32 组双仓配方做交叉复算，并通过真正的 Node CLI 核验输入、导出和退出码。
 - 核算和匹配位于 `lib/batchwater.cjs`，入口位于 `batchwater.cjs`。参见 [V0 核心试验](docs/V0.md)、[V1 实现与复验](docs/V1.md) 和 [样例实测摘要](evidence/v1-results.json)。项目目录 `ssd-batchwater--aab35e--p08`，负责人 `/root/p08`。
+
+### 重建缺测后的记录时间线
+
+`node batchwater.cjs examples/delayed.json` 会给出三盘记录及两种时间。对未覆盖、过期、超龄或冲突仓，`next_release_effective_at` 是输入中下一条检测同时达到发布与生效条件的时间；`next_available_at` 是再次应用同一套冲突、期限和样龄规则后第一次真正 MATCH 的时间。已知记录无法恢复时为 null。00:00 查询样例在 03:00 得到一份已经过期的检测，04:00 才获得有效检测。

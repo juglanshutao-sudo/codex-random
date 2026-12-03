@@ -36,6 +36,18 @@ class BatchAudit(unittest.TestCase):
     def from_object(self, job, status=0, places=3):
         return self.successful_json(["-", "--places", places], status, json.dumps(job).encode())
 
+    def test_release_is_distinct_from_future_match(self):
+        job = load("delayed")
+        output = self.from_object(job, status=3)
+        before, released, usable = output["batches"]
+        d = before["diagnostics"][0]
+        self.assertEqual(d["next_release_effective_at"], "2026-09-01T03:00:00.000Z")
+        self.assertEqual(d["next_available_at"], "2026-09-01T04:00:00.000Z")
+        self.assertEqual(released["diagnostics"][0]["code"], "EXPIRED")
+        self.assertEqual(usable["bins"][0]["match"], "MATCH")
+        job["samples"].pop()
+        self.assertIsNone(self.from_object(job, status=3)["batches"][0]["diagnostics"][0]["next_available_at"])
+
     def test_public_example_original_units(self):
         path = EXAMPLES / "aci.json"
         report = self.successful_json([path])
