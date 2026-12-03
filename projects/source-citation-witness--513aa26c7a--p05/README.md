@@ -20,7 +20,7 @@ python3 -m json.tool --no-ensure-ascii /tmp/citation-receipt.json
 | content | 该路径对应的 blob 与声明相同 | matching_paths 列出本树中持有声明内容的所有路径 |
 | lines | 对该路径实际内容做 UTF-8 解码，用 LF 分行，核对两端并摘录 | 哈希正确仍可能 out_of_bounds |
 
-`lines.valid` 只说明行段在观察到的文件中存在。当内容不同，摘录仍来源于本地文件。退出码 0 表示四项都满足，1 表示可扫描但引文未核实，2 表示输入或对象类型阻止核对。诊断也从标准输出返回 JSON。
+`lines.valid` 只说明行段在观察到的文件中存在。当内容不同，摘录仍来源于本地文件。退出码 0 表示四项本地条件均满足且附加声明适用、语法合规，1 表示可扫描但引文存在差异或无效声明，2 表示输入或对象类型阻止核对。诊断也从标准输出返回 JSON。
 
 ## 对象与边界
 
@@ -28,7 +28,7 @@ python3 -m json.tool --no-ensure-ascii /tmp/citation-receipt.json
 
 输入采用带 dir 锚、绝对资源 path、lines 的 cnt 引文。路径开头的 / 指目录锚的根。非 UTF-8 名称和分号可用百分号编码。行号从 1 开始，两端都包含；单个行号也有效。末尾无 LF 的最后一段计为一行，末尾 LF 后无需虚设一行，CR 原样进入摘录。UTF-8 解码失败、含 NUL 或目标大于 16 MiB 时分别报告 non_utf8、binary_nul、text_size_limit；内容摘要仍会计算。
 
-origin 和 visit 原样存作声明，本工具只判断四项本地条件。rev、rel、snp 锚、bytes 限定符与特殊设备有单独诊断。工具采用论文引文核对所需的明确子集。规范 1.2 §6.3.4 的示例在 cnt 上使用 path，同节末句措辞与示例冲突；本工具按示例核对显式给定的路径。目录中含 .git 或 .gitmodules 时请查看诊断，后者按可能含子模块拒绝。源树导出时若已丢失 gitlink 元数据，本地无法识别该条目的原始提交。请用静止的导出树核对；文件及目录读前后检查能够发现部分并发变动，整树没有事务性快照。SHA-1 对象标识按标准重算，归档存在性、发布者身份与论文出处需另外查证。
+回执的 local_verdict 只汇总四项本地核对。declarations 原样保存 origin 和 visit。origin 需为绝对 URI，visit 需为快照类型的 core SWHID 且伴随有效 origin。两者语法合规时标记 unverified_declaration，工具未向服务器求证。格式错误分别标记 invalid_uri 或 invalid_snapshot_id；合法快照缺 origin 时标记 ignored_without_origin，origin 无效时标记 invalid_origin_context。这些情况仍给出完整本地结果，整体 verdict 为 unverified，退出 1。rev、rel、snp 锚、bytes 限定符与特殊设备有单独诊断。工具采用论文引文核对所需的明确子集。规范 1.2 §6.3.4 的示例在 cnt 上使用 path，同节末句措辞与示例冲突；本工具按示例核对显式给定的路径。目录中含 .git 或 .gitmodules 时请查看诊断，后者按可能含子模块拒绝。源树导出时若已丢失 gitlink 元数据，本地无法识别该条目的原始提交。请用静止的导出树核对；文件及目录读前后检查能够发现部分并发变动，整树没有事务性快照。SHA-1 对象标识按标准重算，归档存在性、发布者身份与论文出处需另外查证。
 
 ## 验证
 
@@ -37,6 +37,7 @@ origin 和 visit 原样存作声明，本工具只判断四项本地条件。rev
 ```sh
 python3 -B v0_oracle.py
 python3 -B verify.py
+python3 -B verify_claims.py
 ```
 
 两条命令均在临时目录构造夹具。基线包含 fan/ 与 fan.c 的排序、可执行文件与软链接，分别调用 hash-object、write-tree、ls-tree。Git 索引忽略空目录，故另行对照 [空目录 SWHID](https://archive.softwareheritage.org/browse/directory/4b825dc642cb6eb9a060e54bf8d69288fbee4904/) 及 Git mktree 的显式空子目录。端到端验证重开发布回执、区分修改字节/位置/模式/行号、覆盖非 UTF-8 路径、链接及二进制诊断。原始运行输出保存在 [evidence/v0.txt](evidence/v0.txt) 与 [evidence/v1.txt](evidence/v1.txt)。

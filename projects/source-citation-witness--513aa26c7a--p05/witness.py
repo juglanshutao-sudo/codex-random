@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote_from_bytes, unquote_to_bytes
 
+from declarations import declarations
 from objects import object_hash, tree_hash
 
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -176,14 +177,17 @@ def inspect(root, citation):
     lines = line_report(tree.target_bytes, bounds) if actual else {"status": "unavailable", "requested": list(bounds)}
     matches = sorted(display_path(p) for p, (m, h) in tree.entries.items() if m != b"40000" and h == expected[-40:])
     ok = anchor_status == content_status == "match" and lines["status"] == "valid"
+    claims = declarations(qualifiers, CORE)
+    qualified = all(claim["status"] == "unverified_declaration" for claim in claims.values())
     return {
-        "schema": "citation-witness/1", "citation": citation, "verdict": "verified" if ok else "unverified",
+        "schema": "citation-witness/1", "citation": citation,
+        "local_verdict": "verified" if ok else "unverified",
+        "verdict": "verified" if ok and qualified else "unverified",
         "anchor": {"status": anchor_status, "declared": qualifiers["anchor"], "observed": anchor},
         "path": {"status": path_status, "requested": display_path(target), "mode": mode.decode() if mode else None},
         "content": {"status": content_status, "declared": expected, "observed": actual, "matching_paths": matches},
         "lines": lines,
-        "declarations": {k: {"value": qualifiers[k], "status": "unverified_declaration"}
-                         for k in ("origin", "visit") if k in qualifiers},
+        "declarations": claims,
     }
 
 
