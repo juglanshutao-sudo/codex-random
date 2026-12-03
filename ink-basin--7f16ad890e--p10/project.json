@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P10",
+  "slot": "P10",
+  "title": "浮墨水盘",
+  "category": "A",
+  "core_mechanism": "用逆映射回溯墨滴与梳齿变形，保存可编辑操作和可复现图像",
+  "user_action": "版画爱好者逐滴施墨、拖梳成纹并保存版样",
+  "inputs_outputs": "手势序列 → 纹样与工序文件",
+  "directory": "ink-basin--7f16ad890e--p10",
+  "owner": "/root/p10",
+  "keywords": [
+    "数字版画",
+    "墨滴",
+    "编辑"
+  ],
+  "version": "V1",
+  "status": "V1 已冻结，待独立终审",
+  "verified_code": "7ee521e85cc6e9a2e9197444ef7f2c19c3b9ccd7",
+  "run": "python -m http.server 3710 --bind 127.0.0.1",
+  "demo": "index.html"
+}

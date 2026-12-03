@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P13",
+  "slot": "P13",
+  "title": "同伴轮换证明簿",
+  "category": "G",
+  "core_mechanism": "Irving两阶段删表与显式轮换跟踪，独立穷举/阻塞对检验",
+  "user_action": "算法学习者检验无二分偏好配对",
+  "inputs_outputs": "严格偏好表 → 稳定配对或失败轨迹",
+  "directory": "roommate-rotations--7f16ad890e--p13",
+  "owner": "/root/p13",
+  "keywords": [
+    "稳定室友",
+    "配对",
+    "轮换"
+  ],
+  "version": "V1",
+  "status": "V1 已冻结，待独立终审",
+  "verified_code": "5646bdc8dbb5fbe1b95b532efbd6e36d148fb1d3",
+  "run": "python demo.py",
+  "demo": "evidence/demo.txt"
+}

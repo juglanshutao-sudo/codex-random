@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P12",
+  "slot": "P12",
+  "title": "汇合点卡农",
+  "category": "D",
+  "core_mechanism": "按各声部速度曲线对乐拍积分、反演时间，在指定乐句锚点对齐，输出带证据的事件表和真实演奏文件",
+  "user_action": "作曲者为多声部同主题设定相遇时刻并试听",
+  "inputs_outputs": "旋律、速度曲线、锚点 → MIDI/试听与时间谱",
+  "directory": "convergence-score--7f16ad890e--p12",
+  "owner": "/root/p12",
+  "keywords": [
+    "作曲",
+    "卡农",
+    "MIDI"
+  ],
+  "version": "V1",
+  "status": "V1 已冻结，待独立终审",
+  "verified_code": "708b74c283dae56588f706e04477e2bfbf52f205",
+  "run": "python canon.py verify demo",
+  "demo": "demo/audition.wav"
+}

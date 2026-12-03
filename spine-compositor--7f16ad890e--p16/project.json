@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P16",
+  "slot": "P16",
+  "title": "藏脊诗排字台",
+  "category": "D",
+  "core_mechanism": "动态规划选取递增原句词位，支持50/100% mesostic 禁字约束并保留每个字的出处",
+  "user_action": "约束诗作者用原文写指定藏脊的诗并查词源",
+  "inputs_outputs": "原文与脊字 → 诗、溯源及无解位置",
+  "directory": "spine-compositor--7f16ad890e--p16",
+  "owner": "/root/p16",
+  "keywords": [
+    "约束诗",
+    "藏脊",
+    "出处"
+  ],
+  "version": "V1",
+  "status": "V1 已冻结，待独立终审",
+  "verified_code": "219f406f8bbdd623340b1312850050a77d4d216c",
+  "run": "python spine.py read examples/night.score.json",
+  "demo": "examples/soundings.txt"
+}

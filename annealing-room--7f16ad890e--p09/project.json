@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P09",
+  "slot": "P09",
+  "title": "余温窑室",
+  "category": "B",
+  "core_mechanism": "相邻工位热传递、有限隔板、分阶段冷却与每块玻璃的应力阈值构成回合玩法",
+  "user_action": "解谜玩家排定相互影响的玻璃冷却工序",
+  "inputs_outputs": "玩家布局与推进 → 成败、回放、下局",
+  "directory": "annealing-room--7f16ad890e--p09",
+  "owner": "/root/p09",
+  "keywords": [
+    "解谜",
+    "热传递",
+    "回放"
+  ],
+  "version": "V1",
+  "status": "V1 已冻结，待独立终审",
+  "verified_code": "4fa5e247d3943005b41db2b55eaec4574cdf9043",
+  "run": "python -m http.server 3709 --bind 127.0.0.1",
+  "demo": "index.html"
+}
