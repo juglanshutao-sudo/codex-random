@@ -7041,5 +7041,43 @@
       ],
       "loose_components": []
     }
+  ],
+  "fold_spans": [
+    {
+      "from_layer": 1,
+      "to_layer": 2,
+      "width_mm": 128,
+      "gap_mm": 18,
+      "status": "clear",
+      "flat_clearance_mm": 110,
+      "first_contact_separation_mm": null
+    },
+    {
+      "from_layer": 2,
+      "to_layer": 3,
+      "width_mm": 128,
+      "gap_mm": 24,
+      "status": "clear",
+      "flat_clearance_mm": 104,
+      "first_contact_separation_mm": null
+    },
+    {
+      "from_layer": 3,
+      "to_layer": 4,
+      "width_mm": 128,
+      "gap_mm": 16,
+      "status": "clear",
+      "flat_clearance_mm": 112,
+      "first_contact_separation_mm": null
+    },
+    {
+      "from_layer": 4,
+      "to_layer": 5,
+      "width_mm": 128,
+      "gap_mm": 14,
+      "status": "clear",
+      "flat_clearance_mm": 114,
+      "first_contact_separation_mm": null
+    }
   ]
 }

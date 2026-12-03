@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode=True
 from scene import read, validate, analyse, edit_rect
+from folding import span_checks, description
 from plates import plate, strip, preview, assembly, sideview
 
 
@@ -19,6 +20,8 @@ def render(s,dest):
     if dest.exists():
         raise ValueError(f'output already exists: {dest}')
     report,tiles=analyse(s)
+    checks=span_checks(s)
+    report["fold_spans"]=checks
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as scratch:
         folder=Path(scratch)/'stage'
@@ -32,9 +35,13 @@ def render(s,dest):
             files[f'plate-{i+1:02d}.svg']=plate(s,i)
             names.append(f'{i+1} {l["name"]} | {l["depth_mm"]:.2f} | {l["material_visible_pct"]:.2f} | {l["visible_front_mm2"]:.3f} | {len(l["loose_components"])}')
         files['summary.md']='\n'.join(names)+f'\n\nFront opening {report["front_open_mm2"]:.3f} mm². Escaped rays cover {report["escaped_front_mm2"]:.3f} mm².\n'
+        files['summary.md']+='\n## Ideal inward fold clearance\n\n'+'\n'.join('- '+description(span) for span in checks)+'\n'
         for name,body in files.items():
             (folder/name).write_text(body,encoding='utf8')
         os.rename(folder,dest)
+    for span in checks:
+        if span['status']!='clear':
+            print(description(span))
     print(f'{dest}: {len(report["layers"])} layers, {len(files)} files')
 
 

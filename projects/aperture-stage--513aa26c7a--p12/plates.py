@@ -2,6 +2,7 @@
 from html import escape
 from itertools import groupby
 from scene import size, depths
+from folding import span_checks, description
 
 CUT='#a52c27'
 FOLD='#155d8a'
@@ -92,6 +93,7 @@ def strip(s,side):
     w,h=size(s)
     length,folds,pads=strip_plan(s)
     x0,y0=12,32
+    issues=[span for span in span_checks(s) if span['status']!='clear']
     items=header(f'BELLOWS   /   {side}', 'Red outline: cut. Blue dash: root. Dot: inward hinge. Dash-dot: double tab back.')
     items.append(rect(x0,y0,length,h,'white',CUT))
     for x,tab,i in pads:
@@ -100,7 +102,7 @@ def strip(s,side):
     for x,kind in folds:
         items.append(line(x0+x,y0,x0+x,y0+h,FOLD,.22,{'ROOT':'2 1','HINGE':'.5 .8','RETURN':'2 .8 .5 .8'}[kind]))
     items+= [label(x0,y0+h+7,f'Front to back  /  flat length {f(length)} mm  /  strip height {f(h)} mm'),
-             label(x0,y0+h+14,'Green pads attach to side margins. Fold both strips inward as mirror images.')]
+             label(x0,y0+h+14,'CHECK ASSEMBLY LIMITS BEFORE FOLDING.' if issues else 'Green pads attach to side margins. Fold both strips inward as mirror images.')]
     return page(max(210,length+24),max(148,h+54),items,side+' bellows')
 
 
@@ -147,7 +149,10 @@ def assembly(s):
     length,folds,pads=strip_plan(s)
     tab=pads[0][1]
     zs=list(depths(s))
-    items=header('ASSEMBLY   /   Open profile','Plan view of one side at full depth. Glue the opposite strip as its mirror.')
+    checks=span_checks(s)
+    limited=any(span['status']!='clear' for span in checks)
+    subtitle='FOLD LIMIT  /  Check listed spans before cutting. Contact values assume zero thickness.' if limited else 'Plan view at full depth. Fold clearance assumes zero thickness.'
+    items=header('ASSEMBLY   /   Open profile',subtitle)
     k=min(168/zs[-1],4)
     for i,z in enumerate(zs):
         x=18+z*k
@@ -159,9 +164,12 @@ def assembly(s):
            '2   Cut one strip per side. Score blue marks. Keep the numbered pads legible.',
            '3   At each intermediate layer, fold the tab tip back 180 degrees.',
            '4   Turn root creases 90 degrees. Glue the pad to its matching sheet margin.',
-           '5   Open the side spans flat for target spacing. To close, fold span middles inward.',
+           ('5   Stop at first contact. For full closure, make the target span smaller than sheet width.' if limited
+            else '5   Open the side spans flat for target spacing. To close, fold span middles inward.'),
            '6   Check the 20 mm scale before cutting. Paper thickness and glue need a test build.']
     for j,note in enumerate(notes):
         items.append(label(12,81+8*j,note,3))
     items.append(label(12,139,'TARGET GAPS   '+'   /   '.join(f(x['gap_before_mm']) for x in s['layers'][1:])+' mm'))
-    return page(210,148,items,'Assembly guide')
+    for j, span in enumerate(checks):
+        items.append(label(12,148+6*j,description(span),3,CUT if span['status']!='clear' else BLACK))
+    return page(210,158+6*len(checks),items,'Assembly guide')

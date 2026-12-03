@@ -40,3 +40,7 @@ python verify.py
 佛罗里达大学的馆藏与制作说明提供了平行分层书的实物参照。这里把每片抽象成有限格网，未复刻其馆藏图案。[University of Florida Rare Books](https://rarebooks.uflib.ufl.edu/research-teaching/tunnel-books/)
 
 Dallas Arboretum 的四片模板和双折边说明指出重排裁片与胶接位置会改变景深。本工具随层数与间隔生成配对折边。三份参照仅作链接与设计依据，原图和模板未打包。项目代码、示例图案和导出均为本项目原创，无第三方运行依赖；实作需打印材料、纸张及胶。[Dallas Arboretum](https://dallasarboretum.imgix.net/wp-content/uploads/2020/05/06092629/Tunnel-Book-Template.pdf)
+
+## 折边相撞检查
+
+运行 `python stage.py render examples/fold-limit.json small-check` 可重现独立审查中的 15 mm 宽、60 mm 层距小书。导出仍可供查图；终端、装配说明和报告给出 L01–L02 在板间距 58.095 mm 处首次碰撞。编辑 `--gap 2 9` 后闭合余量为 6 mm；层距改到 15 mm 时恰在完全压平时接触，真实纸张需另留余量。每段均按两条等长半跨、平行板、对称内收的零厚度构造独立计算。“闭合余量”是平面极限中两中折线间的有符号距离，负数表示数学延拓的穿越量。

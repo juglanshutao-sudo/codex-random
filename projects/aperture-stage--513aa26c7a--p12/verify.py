@@ -76,6 +76,26 @@ class StageTest(unittest.TestCase):
         self.assertLess(max(error),.004)
         self.assertAlmostEqual(sum(expected),w*h)
 
+    def test_inward_fold_limits(self):
+        from folding import span_checks
+        small=read('examples/fold-limit.json')
+        for gap,status,contact in [(60,'collision',math.sqrt(3375)),(15,'touch_at_flat',0),(9,'clear',None)]:
+            small['layers'][1]['gap_before_mm']=gap
+            span=span_checks(small)[0]
+            self.assertEqual(span['status'],status)
+            self.assertEqual(span['from_layer'],1)
+            self.assertEqual(span['first_contact_separation_mm'],contact)
+            if contact is not None:
+                self.assertAlmostEqual(2*math.sqrt((gap/2)**2-(contact/2)**2),15)
+        with tempfile.TemporaryDirectory() as root:
+            dest=Path(root)/'sample'
+            proc=call('render','examples/fold-limit.json',dest)
+            self.assertEqual(proc.returncode,0,proc.stderr)
+            for body in [proc.stdout,(dest/'summary.md').read_text(),(dest/'assembly.svg').read_text()]:
+                self.assertIn('L01-L02 | width 15 mm, span 60 mm | COLLISION at 58.095 mm',body)
+            self.assertNotIn('fold span middles inward',(dest/'assembly.svg').read_text())
+        self.assertEqual([x['flat_clearance_mm'] for x in span_checks(read(EXAMPLE))],[110,104,112,114])
+
     def test_cli_files(self):
         with tempfile.TemporaryDirectory() as root:
             p=Path(root)

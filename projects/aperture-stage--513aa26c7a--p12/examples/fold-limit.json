@@ -1,0 +1,35 @@
+{
+  "format": "paper-stage/1",
+  "cell_mm": 3,
+  "eye": {
+    "x_mm": 7.5,
+    "y_mm": 7.5,
+    "distance_mm": 90
+  },
+  "layers": [
+    {
+      "name": "Entrance",
+      "ink": "#225566",
+      "gap_before_mm": 0,
+      "rows": [
+        "#####",
+        "#...#",
+        "#...#",
+        "#...#",
+        "#####"
+      ]
+    },
+    {
+      "name": "Bridged dot",
+      "ink": "#c18757",
+      "gap_before_mm": 60,
+      "rows": [
+        "#####",
+        "#.#.#",
+        "#.#.#",
+        "#...#",
+        "#####"
+      ]
+    }
+  ]
+}
