@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-05fda3b412/P16/2",
+  "transaction_id": "da917b8280df41f5968ae060de7f933d",
+  "attempt_id": "da917b8280df41f5968ae060de7f933d",
+  "claim_sequence": 1865,
+  "based_on_coordination_commit": "5dde92a4c6f909228a2560567b0dbc6e23c3c297",
+  "name": "共闩九连环",
+  "category": "G",
+  "purpose": "离散系统与机械谜题设计者验证共享拉杆耦合的多排连环状态空间",
+  "main_user_action": "编写单闩跨排接线、求最短通路或不可达证明，将动作或闭包提交独立检查",
+  "core_mechanism": "以各排九连环的合法翻转为前置条件，一根拉杆原子同步多排；以单排格雷秩作下界搜索联合状态，并独立校验最短性与不可达证书",
+  "inputs_outputs": "排长、各拉杆布线及起终位→合法逐步见证、最短性或不可达证书及相邻机构对照",
+  "distinct_from_related_projects": [
+    "拆榫工坊筛选体素运动；本系统依据多排离散连环的共同使能谓词与同步翻转，生成可独立验真的最短距离或不可达性证明。"
+  ],
+  "project_path": "linked-ring-latches--05fda3--p16",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T10:23:11.175979+00:00",
+  "replaces_claim_event": "20261202-05fda3b412/P16/1",
+  "blocker_or_next_action": "V0 对照单排秩及联合拉杆可达性；保留原槽声音作品。"
+}
