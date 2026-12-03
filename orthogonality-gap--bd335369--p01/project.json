@@ -8,7 +8,7 @@
   "category": "F",
   "type": "exploration",
   "version": "V3",
-  "status": "V3 作者自验完成，待独立终验",
+  "status": "研发与独立终验通过",
   "purpose": "给验证 QR 的读者一份能检查到具体列对的数值反例。",
   "user_action": "运行网格扫描，再以有理数复算保存的反例，打开可重绘图查看两类误差。",
   "core_mechanism": "在 Läuchli 矩阵上比较 CGS、MGS、两遍 CGS 与 Householder，独立量取重构误差、正交缺陷与投影次数。",
@@ -36,5 +36,6 @@
     "coordinates/coordinates.svg",
     "evidence/coordinates-audit.txt"
   ],
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "verified_source": "70d40871d7dd54749623e429940461bf62fd18f4"
 }

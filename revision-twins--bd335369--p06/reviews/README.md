@@ -1,3 +1,9 @@
-# 独立评审记录
+# 独立审查与复验
 
-[独立工作流评审及原始操作（V1）](workflow-v1.md)覆盖正文超链接、二层表格、页眉页脚、图片、结构修订错误、Pandoc 回读与 LibreOffice 渲染。[修正、复验与版本变化](../STAGES.md)由作品负责人记录。
+项目 P06 · 同一份修订稿的两个交付版本
+
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 实用软件与数据流程 · [V1 审查](workflow-v1.md) · [修正后独立终验](workflow-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)

@@ -3,11 +3,14 @@
   "summary": "从含文字增删的 DOCX 生成接受稿、拒绝稿与修订索引，支持普通脚注和尾注并定位正文注号。",
   "core_mechanism": "以部件关系定位文本故事，验证修订上下文，按相反决定重写文字 run，原子发布三份文件。",
   "category": "C",
-  "status": "V3 待独立终验",
+  "status": "研发与独立终验通过",
   "project_id": "20261202-bd335369-P06",
   "batch_id": "20261202-bd335369",
   "version": "V3",
   "run": "python3 -B revision_twins.py examples/ferry.docx my-delivery",
   "demo": "examples/delivery/accepted.docx",
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "verified_source": "6647a0e6dd69908064cf31e071af98609697e3f0"
 }

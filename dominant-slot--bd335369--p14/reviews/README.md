@@ -1,5 +1,9 @@
-# 独立评审
+# 独立审查与复验
 
-V1 独立系统评审基于冻结提交 ce00677，实测位仲裁、FIFO 和并列，并记录了旧日志无法重开及重复 id 两个问题。[独立原报告](system-v1.md)
+项目 P14 · 显性位仲裁台 · Dominant Slot
 
-V2 已对两项发现逐一修正并保存同一输入的前后结果。V3 新增尾段占用时长的双运行对照。最终源码等待主写者冻结并安排独立终验。[作者阶段记录](../evidence/stages.md) · [作者回归输出](../evidence/tests-v3.txt)
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 基础系统语义 · [V1 审查](system-v1.md) · [修正后独立终验](system-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)

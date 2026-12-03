@@ -1,6 +1,9 @@
-# 独立审查
+# 独立审查与复验
 
-- [V1 独立系统评审](system-v1.md)由 /root/system_audit 在冻结提交 ce00677463e52d3c1cd151089ddd8ec93186ecd5 上完成。六种三参数优先序通过；报告指出回放失配缺少具体路径和数值。
-- [V2 与 V3 作者修订记录](../ROUNDS.md)含同一反例修前修后输出，以及 SBCL 原生八种场景的对照材料。
+项目 P16 · 方法四重奏 · Method Quartet
 
-V3 作者自验完成，待主写者冻结提交并安排独立终验。
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 基础系统语义 · [V1 审查](system-v1.md) · [修正后独立终验](system-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)

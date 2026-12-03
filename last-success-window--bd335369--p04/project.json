@@ -4,9 +4,12 @@
   "title": "该在倒数哪一次停手",
   "summary": "固定平稳成功率 30%。12 期、ρ=0.6 时，最优策略比同一条链上的独立赔率规则多赢 12.864 个百分点。ρ 在 2/7 与 (−14+5√77)/91 之间时，末三期严格停、等、停，胜过每一种单后缀。",
   "category": "F",
-  "status": "待独立终验",
+  "status": "研发与独立终验通过",
   "version": "V3",
   "run": "python last_success.py 12 3/10 3/10 000000000011",
   "demo": "DEMO.md",
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "verified_source": "70d40871d7dd54749623e429940461bf62fd18f4"
 }

@@ -5,7 +5,7 @@
   "title": "折回零格的概率",
   "category": "F",
   "version": "V3",
-  "status": "V3 完成作者自验，待独立终验",
+  "status": "研发与独立终验通过",
   "purpose": "量化同余折回与过强指数倾斜对复合泊松概率桶的影响",
   "user_action": "改变强度、幅值概率、长度和倾斜量，查看每个来源桶及误差",
   "core_mechanism": "在同长离散傅里叶变换上比较指数倾斜，以 Panjer 递推和次数卷积核验分布及折回分解。",
@@ -41,5 +41,8 @@
       "results/followup/precision.csv"
     ]
   },
-  "review": "reviews/README.md"
+  "review": "reviews/README.md",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "verified_source": "70d40871d7dd54749623e429940461bf62fd18f4"
 }

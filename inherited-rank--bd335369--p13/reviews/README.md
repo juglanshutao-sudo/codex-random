@@ -1,3 +1,9 @@
-# 独立评审
+# 独立审查与复验
 
-[V1 独立系统评审](system-v1.md) 在冻结提交 ce00677463e52d3c1cd151089ddd8ec93186ecd5 复现了核验器接受非法指令及保存覆盖输入两个问题。[修正阶段与证据](../STAGES.md) 记录 V2 对原反例的回归及 V3 对等待区间归因的检查。V3 作者自验完成，待独立终验。
+项目 P13 · 锁主借位 · Inherited Rank
+
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 基础系统语义 · [V1 审查](system-v1.md) · [修正后独立终验](system-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)

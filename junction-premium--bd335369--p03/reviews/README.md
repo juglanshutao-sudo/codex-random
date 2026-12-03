@@ -1,3 +1,11 @@
-# 独立审查记录
+# 独立审查与复验
 
-V1 实验和作者验证已交批次负责人冻结。问题与文献、方法与实现、复现与反例三项独立责任由批次负责人派发。当前版本附有作者可重跑的验证方法与原始结果，尚待独立评审形成结论。
+项目 P03 · 共享接点值多少钱
+
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 问题与已有工作 · [V1 审查](literature-v1.md) · [修正后独立终验](literature-final.md)
+- 方法与实现 · [V1 审查](method-v1.md) · [修正后独立终验](method-final.md)
+- 独立复现与反例 · [V1 审查](reproduction-v1.md) · [修正后独立终验](reproduction-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)

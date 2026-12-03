@@ -1,5 +1,9 @@
-# 独立审查
+# 独立审查与复验
 
-[V1 独立视觉、交互与纸面装配审查](visual-v1.md) 绑定提交 `279a06bfbb58890c12aa3cdfb84d191b4550e59e`。其中手机侧视辨读问题已在 V2 修正。V3 新增装配带路和第七页双板试装定位台，作者的实跑结果见 [阶段记录](../STAGES.md) 和 [原始输出](../evidence/v3/checks.json)。
+项目 P11 · 沿窗落下的蓝手套 · Ribbon Cascade
 
-V3 待主写者冻结和独立终验。可使用 [桌面装配图](../evidence/v3/desktop-bench.png)、[手机装配图](../evidence/v3/touch-bench.png)、[手机姿态](../evidence/v3/touch-pose.png) 和 [七页成品](../print/toybook.pdf) 核实。独立报告由评审者另行出具。
+冻结版本请见[批次版本清单](../../_lab/batches/20261202-bd335369/milestones.json)。
+
+- 界面、导出与核心体验 · [V1 审查](visual-v1.md) · [修正后独立终验](visual-final.md)
+
+[送审时的运行命令、证据与原始交接记录](author-handoff.md)
