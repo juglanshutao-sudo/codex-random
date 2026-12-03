@@ -4,7 +4,8 @@ from decimal import Decimal, InvalidOperation, localcontext
 import math
 
 import numpy as np
-from scipy.stats import f, t
+
+from calibration import arc_width, calibrated, constants, coverage
 
 
 @dataclass
@@ -73,21 +74,21 @@ def values_for(n, layout):
 
 
 def critical(n, level):
-    if not 0 < level < 1:
-        raise ValueError("level must lie strictly between zero and one")
-    df = n-2
-    return {"t": float(t.isf((1-level)/2, df)),
-            "WH": float(np.sqrt(2*f.isf(1-level, 2, df)))}
+    point, whole = constants(n-2,level)
+    return {"t":point, "WH":whole}
 
 
 def projection(a, b, z):
-    angle = np.arctan(z)
-    return np.abs(a*np.cos(angle)+b*np.sin(angle))
+    if np.isinf(z):
+        return np.abs(b)
+    length = np.hypot(1,z)
+    return np.abs(a/length+b*(z/length))
 
 
 def interval_score(a, b, lo, hi):
-    if not np.isfinite([lo, hi]).all() or hi < lo:
-        raise ValueError("interval endpoints must be finite and ordered")
+    arc_width(lo,hi)
+    if lo == -np.inf and hi == np.inf:
+        return np.hypot(a,b)
     if lo == hi:
         return projection(a, b, lo)
     endpoints = np.maximum(projection(a, b, lo), projection(a, b, hi))
@@ -153,6 +154,9 @@ def summarize(d, raw, level, law, z_point, intervals):
     if not np.isfinite(z_point):
         raise ValueError("point must be finite")
     rows = []
+    intervals = list(intervals)
+    widths = {"point":0., "line":math.pi,
+              **{name:arc_width(*bounds) for name,bounds in intervals}}
     for name, score in domain_scores(raw,z_point,intervals):
         pass_t = score <= c["t"]
         pass_wh = score <= c["WH"]
@@ -163,10 +167,19 @@ def summarize(d, raw, level, law, z_point, intervals):
             row[method+"_hits"] = int(event.sum())
             row[method+"_rate"] = float(rate)
             row[method+"_mcse"] = float(np.sqrt(rate*(1-rate)/len(score)))
-            if law == "gaussian" and name == "line":
-                row[method+"_exact"] = float(f.cdf(c[method]**2/2,2,d.x.size-2))
-            if law == "gaussian" and name == "point":
-                row[method+"_exact"] = float(1-2*t.sf(c[method],d.x.size-2))
+            if law == "gaussian":
+                row[method+"_exact"] = coverage(c[method],d.x.size-2,widths[name])
+        k = calibrated(d.x.size-2,level,widths[name])
+        hit = score <= k
+        rate = float(hit.mean())
+        row.update(restricted_critical=k, angle_radians=widths[name],
+                   restricted_hits=int(hit.sum()), restricted_rate=rate,
+                   restricted_mcse=math.sqrt(rate*(1-rate)/len(hit)),
+                   restricted_width_over_WH=k/c["WH"],
+                   restricted_only_vs_t=int(np.sum(hit & ~pass_t)),
+                   wh_only_vs_restricted=int(np.sum(pass_wh & ~hit)))
+        if law == "gaussian":
+            row["restricted_exact"] = coverage(k,d.x.size-2,widths[name])
         row.update(wh_only=int((diff==1).sum()), t_only=int((diff==-1).sum()),
                    gain=float(diff.mean()), paired_se=float(diff.std(ddof=1)/np.sqrt(len(diff))))
         rows.append(row)

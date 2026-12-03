@@ -1,0 +1,17 @@
+Complete-cohort C lower median, rank 2/4: [1, unbounded]
+Short / late witnesses: 1 / 9. Late C release = 9.
+Additional witness for median 4.
+
+survival
+time,G_min,G_max
+1,1/2,1
+2,1/4,3/4
+3,0,3/4
+8,0,3/4
+
+witnesses
+subject,time,status,T_short,C_short,T_late,C_late,T_target,C_target
+1,1,E,1,1,1,9,1,4
+2,1,E,1,1,1,9,1,4
+3,2,C,3,2,3,2,3,2
+4,3,E,3,3,3,9,3,4

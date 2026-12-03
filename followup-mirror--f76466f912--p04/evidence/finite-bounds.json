@@ -1,0 +1,79 @@
+{
+  "n": 4,
+  "rank": 2,
+  "median_lower": 2,
+  "median_upper": 5,
+  "horizon": 9,
+  "late_release": 10,
+  "short_witness_median": 2,
+  "late_witness_median": 5,
+  "requested_median": 4,
+  "survival": [
+    {
+      "time": 1,
+      "G_min": "3/4",
+      "G_max": "1"
+    },
+    {
+      "time": 2,
+      "G_min": "1/2",
+      "G_max": "3/4"
+    },
+    {
+      "time": 5,
+      "G_min": "1/4",
+      "G_max": "1/2"
+    },
+    {
+      "time": 9,
+      "G_min": "0",
+      "G_max": "1/4"
+    }
+  ],
+  "witnesses": [
+    {
+      "subject": 1,
+      "time": 1,
+      "status": "E",
+      "T_short": 1,
+      "C_short": 1,
+      "T_late": 1,
+      "C_late": 10,
+      "T_target": 1,
+      "C_target": 4
+    },
+    {
+      "subject": 2,
+      "time": 2,
+      "status": "C",
+      "T_short": 3,
+      "C_short": 2,
+      "T_late": 3,
+      "C_late": 2,
+      "T_target": 3,
+      "C_target": 2
+    },
+    {
+      "subject": 3,
+      "time": 5,
+      "status": "C",
+      "T_short": 6,
+      "C_short": 5,
+      "T_late": 6,
+      "C_late": 5,
+      "T_target": 6,
+      "C_target": 5
+    },
+    {
+      "subject": 4,
+      "time": 9,
+      "status": "C",
+      "T_short": 10,
+      "C_short": 9,
+      "T_late": 10,
+      "C_late": 9,
+      "T_target": 10,
+      "C_target": 9
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 同一条回归线，点态 95% 区间在一个预定位置覆盖真均值的概率为 95%。样本量 12 时，这条带包住整条真均值线的概率为 **86.675%**。将临界值从 2.2281 改为 2.8645，带宽增加 **28.56%**，Working–Hotelling（WH）带的整线覆盖达到 95%。这三个值适用于含截距、固定非退化设计和独立同方差高斯误差。
 
+在预先限定的范围内，还可直接计算达到目标置信度所需的带宽。n=12、中心两侧各一个设计标准差时，区间专用 95% 带比整线 WH 窄 4.16%。[有限区间的计算和结果](CALIBRATION.md)
+
 ## 自己运行
 
 需 Python 3.11+、NumPy 与 SciPy；已测试版本见 requirements.txt。在本目录运行。
@@ -11,6 +13,7 @@ python -m pip install -r requirements.txt
 python run.py --n 12 --interval -1 1 --point 0
 python run.py --design=-3,-1,0,0,2,5 --interval 0 3 --law hetero --seed 9049 --raw /tmp/line-example.npz
 python study.py /tmp/linewide-study
+python calibration_study.py /tmp/linewide-calibration
 python -m unittest -v
 ```
 
@@ -55,7 +58,7 @@ run.py 接受 x 的原始坐标。默认选择等距设计 [−1,1]、中心位�
 - [预设问题、失败条件与三项参照](PROTOCOL.md)。
 - [V0 输出](evidence/v0/stdout.txt)来自 `python spike.py`。两点网格漏掉 z=0.4142 处越界，促使 V1 实现解析上确界。
 - [V1 原始计数](evidence/v1/counts.csv) 每个条件/种子/域一行，含两种命中数、二项标准误和两个方向不一致数。差异标准误使用同次两个 0/1 的差的样本标准差再除以 √B。
-- [逐样本记录目录](evidence/v1)包含 18 个 NPZ。stats 每行为 a,b,s 的双精度数，行号是该种子的试验次序。x 与 first_y 可复核第一次独立拟合；其他响应由种子重新生成。0.90 与 0.95 共享原始数据。重跑后可用 numpy.array_equal 比较 stats。完整原始响应无需入库。
+- [逐样本记录目录](evidence/v1)包含 18 个 NPZ。stats 每行为 a,b,s 的双精度数，行号是该种子的试验次序。x 与 first_y 可复核第一次独立拟合；其他响应由种子重新生成。0.90 与 0.95 共享原始数据。同一代码版本和计算环境下可用 numpy.array_equal 比较 stats。V2 改变中心化运算顺序，和历史 V1 样本之间允许舍入级差异。完整原始响应无需入库。
 - [一次试验详例](evidence/v1/demo.json)、[各条件样本](evidence/v1/examples.json)、[依赖和生成器版本](evidence/v1/runtime.json)及[验证日志](evidence/v1/tests.log)。
 
-V0 检验公式和网格反例。V1 加入真实响应模拟、同次配对、区间极值、跨样本量/杠杆/模型压力以及错误处理。独立评审待进行；有限区间的精确**总体覆盖概率**与节省带宽的区间校准是尚未解决的参照差距。
+V0 揭示有限网格反例。V1 完成逐样本配对研究。V2 根据三方评审修正大坐标下的中心化与响应保存，附上原始失败、修复及复验记录。V3 增加精确区域覆盖积分、半无限区间和区间专用带宽，并检查自由度极限。[V2 修复与数值格式](evidence/v2/README.md) · [V3 计算与原始结果](CALIBRATION.md)

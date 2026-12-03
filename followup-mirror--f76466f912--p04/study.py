@@ -4,11 +4,11 @@ import random
 from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
-from statistics import mean, median, stdev
+from statistics import mean, stdev
 from itertools import product
 from math import sqrt
 
-from mirror import crossing, steps
+from mirror import crossing, lower_median, midpoint, midpoint_token, steps
 
 EVENT = {"standard": (1,1,2,3,4,5,7,8,10,12), "early": (1,1,1,1,2,2,3,4,5,8)}
 CENSOR = {"routine": (1,1,2,2,3,3,4,5,7,9), "extended": (2,3,4,4,5,6,7,8,9,11)}
@@ -36,15 +36,12 @@ def observe(pairs):
     return [(min(t, c), "E" if t <= c else "C") for t, c in pairs]
 
 
-def lower_median(values):
-    return sorted(values)[(len(values) - 1) // 2]
-
-
 def estimates(pairs):
     observed = observe(pairs)
     rows = steps(Counter(observed))
     return dict(corrected=crossing(rows, "corrected"), flipped=crossing(rows, "flipped"),
-                observed=median(x for x, _ in observed), oracle=lower_median([c for _, c in pairs]))
+                observed=midpoint(x for x, _ in observed), oracle=lower_median(c for _, c in pairs),
+                observed_lower=lower_median(x for x, _ in observed))
 
 
 def exact_curve(pairs):
@@ -99,17 +96,18 @@ def run_study(args):
             sample = [pairs[rng.randrange(len(pairs))] for _ in range(args.n)]
             trial = estimates(sample)
             trials.append(trial)
-            raw.append(config | dict(seed=seed, n=args.n, target=target) | trial)
+            raw.append(config | dict(seed=seed, n=args.n, target=target) | trial
+                       | {"observed": midpoint_token(trial["observed"])})
         for method in trials[0]:
             errors = [r[method] - target for r in trials if r[method] is not None]
             missing = 1 - F(len(errors), args.reps)
             summary.append(config | dict(n=args.n, reps=args.reps, target=target, method=method,
                 reached=len(errors), nr_rate=float(missing),
                 nr_mcse=sqrt(float(missing*(1-missing)/args.reps)),
-                bias_when_reached=mean(errors) if errors else None,
+                bias_when_reached=float(mean(errors)) if errors else None,
                 bias_mcse=stdev(errors)/sqrt(len(errors)) if len(errors)>1 else None))
     for filename, rows in zip(filenames, (exact, raw, summary)):
         write_rows(args.out / filename, rows)
-    print(f"{len(summary)//4} scenarios, {len(raw)} cohort results in {args.out}")
+    print(f"{len(summary)//len(trials[0])} scenarios, {len(raw)} cohort results in {args.out}")
 
 

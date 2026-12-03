@@ -11,10 +11,10 @@
     "均值回归",
     "连续域覆盖"
   ],
-  "status": "v2_corrected",
-  "version": "V2",
+  "status": "v3_frozen_for_final_review",
+  "version": "V3",
   "run": "python run.py",
-  "demo": "evidence/v1/demo.json",
-  "review": "reproduction, literature, methods initial findings addressed; final review pending",
-  "validation": "python -m unittest -v"
+  "demo": "evidence/v3/demo.json",
+  "review": "Three independent V1 reviews received. V2 and V3 owner checks complete. Independent final verification pending.",
+  "validation": "python -B -m unittest -v"
 }
