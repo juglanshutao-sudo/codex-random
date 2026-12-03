@@ -21,6 +21,8 @@ function selected(){
   return target&&model.stones.find(s=>s.row===target.row&&target.at>=s.lo&&target.at<s.hi);
 }
 function selectStone(st){
+  inspecting=false;
+  say('');
   target=st?{row:st.row,at:(st.lo+st.hi)/2}:null;
 }
 function render(){
@@ -68,7 +70,7 @@ function controls(){
     lens([x,y],[st.id],'所选石片 · 第 '+(st.row+1)+' 行 / 第 '+order+' 片',colorNames[st.color]+' · 亮边标出当前可着色或拆分的轮廓。');
     $('marks').insertAdjacentHTML('beforeend','<g pointer-events="none" fill="none"><circle cx="'+x+'" cy="'+y+'" r="20" stroke="#251d18" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="20" stroke="#ffe39a" stroke-width="2.5"/></g>');
   }
-  if(inspecting&&model.seams.min){
+  if(mode==='stone'&&inspecting&&!st&&model.seams.min){
     const seam=model.seams.min;
     const [a,b]=[seam.a,seam.b].map(id=>model.stones.find(st=>st.id===id));
     const x=(seam.first[0]+seam.second[0])/2,y=(seam.first[1]+seam.second[1])/2;
@@ -85,7 +87,7 @@ $('locate').onclick=()=>{const seam=model.seams.min;if(!seam)return;mode='stone'
 const moveMode=m=>{mode=m;inspecting=false;say('');controls();};
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>moveMode(b.dataset.tool));
 function edit(fn){const before=clone();fn();remember(before);render();}
-$('preset').onchange=e=>edit(()=>{state=fresh(Number(e.target.value));node=0;target=null;mode='nodes';say('已切换起稿，可撤销。');});
+$('preset').onchange=e=>edit(()=>{state=fresh(Number(e.target.value));node=0;selectStone(null);mode='nodes';say('已切换起稿，可撤销。');});
 $('repair').onclick=()=>edit(()=>{state.repair=!state.repair;inspecting=false;say(state.repair?'已按最近石缘修整窄缝。':'已恢复修边前轮廓。');});
 $('stagger').onclick=()=>edit(()=>{state.stagger=true;});
 $('align').onclick=()=>edit(()=>{state.stagger=false;});
@@ -116,7 +118,6 @@ canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||drag)return;
   canvas.focus({preventScroll:true});
   if(mode==='stone'){
-    inspecting=false;
     const el=e.target.closest('[data-stone]');selectStone(el&&model.stones.find(s=>s.id===el.dataset.stone));
     controls();return;
   }
@@ -164,7 +165,9 @@ canvas.addEventListener('keydown',e=>{
     const step=e.key===']'?1:-1;
     if(mode==='nodes')node=(node+step+state.points.length)%state.points.length;
     if(mode==='stone'&&model.stones.length){
-      const i=model.stones.indexOf(selected());selectStone(model.stones[(i+step+model.stones.length)%model.stones.length]);
+      const count=model.stones.length, current=model.stones.indexOf(selected());
+      const start=current===-1&&step<0?0:current;
+      selectStone(model.stones[(start+step+count)%count]);
     }
     controls();e.preventDefault();return;
   }

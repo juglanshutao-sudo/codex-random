@@ -26,3 +26,5 @@
 [同一草稿修缝前](examples/edited-river.svg) · [修缝后](examples/repaired-river.svg) · [桌面实测画面](evidence/desktop-repair.png) · [手机实测画面](evidence/mobile-repair.png)。两份下载各有 271 片。实际最窄从 0.17404597 u 增至 2.10001843 u。
 
 本机安装 GEOS C 库（Linux 包通常为 libgeos-c1t64 或 libgeos-dev）后，运行 `python tests/clearance.py`。此独立计算实现直接读取 SVG 顶点，检查每个多边形有效性和全部石片组合的实体距离。输出包含三份起稿、交叉路径、五个宽度/弯曲组合及浏览器下载样例。[完整数值](evidence/geos-v3.txt)
+
+V4 的选片回归可用 `python tests/selection.py` 重跑。测试载入曾出现问题的旧草稿，检查定位最窄缝后，键盘、鼠标和触屏选片时放大镜的行号、片号及可操作石料是否一致。[回归结果](evidence/selection-v4.txt)
