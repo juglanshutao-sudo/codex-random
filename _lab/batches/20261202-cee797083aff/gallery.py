@@ -1,6 +1,7 @@
 """Generate this batch's Markdown gallery from the sixteen project records."""
 import argparse
 import json
+import os
 from pathlib import Path
 from urllib.parse import quote
 
@@ -15,7 +16,6 @@ GROUPS = {
 
 
 def link(label, path):
-    import os
     return f"[{label}]({quote(os.path.relpath(path, HERE))})"
 
 
@@ -36,6 +36,9 @@ def render():
                 continue
             lines.extend([f'### {choice["slot"]}　{record["title"]}', "",
                           record["core_mechanism"], "", f'状态为{record["status"]}。', ""])
+            preview = record.get("preview")
+            if isinstance(preview, str) and (directory / preview).is_file():
+                lines.extend(["!" + link(record["title"], directory / preview), ""])
             if record.get("run"):
                 lines.extend(["```text", record["run"], "```", ""])
             entries = [link("源码与说明", directory)]
