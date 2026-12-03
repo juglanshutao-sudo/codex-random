@@ -44,3 +44,28 @@ python -B evidence/grid.py
 V0 的目标是反驳直接自环编码。[实验预设](evidence/V0.md) 与 [原始记录](evidence/v0.txt) 显示，直接编码在停机状态 14 上仍能运行。V1 增加解析、两段跳转编译、独立除法机器、源码解释器、三个预算与跨机器比对。25 组 A,B 初值覆盖 150 个完整边界；手算所经标签和两个计数器均在测试中逐项比对。原始目标机逐个读入表，从每个初值重放到无可用分数。边界、失败、纯分数算例和独立进程重新编译见 [测试输出](evidence/tests-v1.txt)、[网格记录](evidence/grid.csv)、[正常完整演示](evidence/transfer.jsonl) 和 [中转预算演示](evidence/limit.jsonl)。
 
 参照比较见 [SOURCES.md](SOURCES.md)。预算、输入和算例限定了可验证范围，当前材料待独立复验。
+
+## V2 · 停机处的第一条多余分数
+
+~~~sh
+python -B courier.py compare examples/halt.ctr examples/extra.frac --a 0 --b 0
+~~~
+
+只有 HALT 的程序从 5 起步，前两条分数均不适用，第三条 1/5 可把 5 变为 1。V1 只报告目标仍能运行。V2 在 mismatch 的 pending 对象列出 rule=3、before=5、after=1、executed=false，最后完整边界仍是微步 0。此时退出 1；配合空分数表则同刻成功停机。[修复前](evidence/halt-v1.jsonl) · [修复后](evidence/halt-v2.jsonl) · [V2 回归结果](evidence/tests-v2.txt)
+
+## V3 · 审计入口轨迹之外的规则
+
+~~~sh
+python -B courier.py audit examples/transfer.ctr examples/transfer.frac
+python -B courier.py compare examples/dormant.ctr examples/dormant-mutated.frac
+python -B courier.py audit examples/dormant.ctr examples/dormant-mutated.frac
+python -B courier.py raw examples/dormant-mutated.frac 2016 --micro 1
+~~~
+
+audit 从装入的分数表推导每个分母的适用区间，检查所有源标签、中转标签及所有非负计数器值是否遵守本编译器的两微步约定。对照按微步进行，别的编译方案即使源指令边界等价，也可能产生反例。审计取源码重建的质数符号；入口可达性、程序终止性均在该判据范围之外。
+
+设控制质数为 c，把已约分的分母拆为 2ⁱ3ʲr，其中 r 与 6 互质。它恰在 r 整除 c、A≥i、B≥j 时适用。按候选分母的 i、j 切分两条数轴，在 DEC 所测寄存器的轴上再加切点 1。每个矩形内，最先适用的分数恒定，源指令所要求的倍率也恒定，所以只需核对其左下角。每条轴的最后一个区间向正无穷延伸。工作量随每个控制相位的候选数和两轴切点数乘积增长。成功输出各相位的切点和总区间数，返回 0。首个反例带源行、相位、具体起点、命中规则与预期/实际后继，返回 1；null 表示该机在此停机。超大见证整数采用带 0x 前缀的十六进制字符串。
+
+transfer 共 6 个控制相位、7 个区间。dormant 的入口立即停机，常规 compare 成功；但变异表把新分数放在了列表首行。当 dormant 标签处 A≥5 且 B≥2 时，它抢先命中。audit 给出源码第 3 行、A=5、B=2、整数 2016，额外分数送到 1，而正确的 INC B 应先送到 9504。用 raw 各重放一步得到相同两个后继。另用 80 份固定种子生成的插入规则，在可穷尽阈值范围里以独立的有理数乘法逐点对照审计判决。测试还涵盖中转阶段才触发的错误与始终被遮蔽的额外规则。[区间报告](evidence/audit-transfer.jsonl) · [反例](evidence/audit-dormant.jsonl) · [变异重放](evidence/audit-witness-actual.jsonl) · [原表重放](evidence/audit-witness-expected.jsonl) · [V3 测试](evidence/tests-v3.txt)
+
+V3 已交候终审。首轮问题、复验版本及独立结论见 [独立评审记录](reviews/product.md)。

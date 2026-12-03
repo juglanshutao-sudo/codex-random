@@ -1,0 +1,19 @@
+test_complete_transfer (test_audit.AuditTests.test_complete_transfer) ... ok
+test_equivalent_shadowed_row (test_audit.AuditTests.test_equivalent_shadowed_row) ... ok
+test_intermediate_only_fault (test_audit.AuditTests.test_intermediate_only_fault) ... ok
+test_threshold_verdict_against_small_exhaustion (test_audit.AuditTests.test_threshold_verdict_against_small_exhaustion) ... ok
+test_unreachable_high_threshold_vs_replay (test_audit.AuditTests.test_unreachable_high_threshold_vs_replay) ... ok
+test_external_raw_addition (test_courier.Integration.test_external_raw_addition) ... ok
+test_halt_with_empty_table_and_inc_self (test_courier.Integration.test_halt_with_empty_table_and_inc_self) ... ok
+test_limits (test_courier.Integration.test_limits) ... ok
+test_mutation (test_courier.Integration.test_mutation) ... ok
+test_rejects_invalid_inputs (test_courier.Integration.test_rejects_invalid_inputs) ... ok
+test_self_loop_replay (test_courier.Integration.test_self_loop_replay) ... ok
+test_serialized_build (test_courier.Integration.test_serialized_build) ... ok
+test_transfer_grid (test_courier.Integration.test_transfer_grid) ... ok
+test_unexecuted_rule_at_source_halt (test_courier.Integration.test_unexecuted_rule_at_source_halt) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.105s
+
+OK

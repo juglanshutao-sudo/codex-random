@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import audit
 import counter
 import machine
 
@@ -28,10 +29,13 @@ def compare(code, sym, table, args):
         emit("boundary", **boundary)
         expected = counter.step(code, state)
         if expected is None:
-            if machine.transition(table, n) is None:
+            pending = machine.transition(table, n)
+            if pending is None:
                 emit("halt", **boundary)
                 return 0
-            emit("mismatch", reason="target can run at source HALT", last_boundary=boundary)
+            rule, successor = pending
+            emit("mismatch", reason="target can run at source HALT", last_boundary=boundary,
+                 pending={"rule": rule, "before": n, "after": audit.integer_field(successor), "executed": False})
             return 1
         if steps == args.steps:
             emit("limit", cause="source_steps", last_boundary=boundary, integer=n)
@@ -98,6 +102,9 @@ def main(argv=None):
     align.add_argument("--a", type=int, default=3)
     align.add_argument("--b", type=int, default=1)
     align.add_argument("--steps", type=int, default=100, help="source instruction budget")
+    verify = sub.add_parser("audit", help="check all legal control phases and nonnegative counters")
+    verify.add_argument("source", type=Path)
+    verify.add_argument("fractions", type=Path)
     replay = sub.add_parser("raw", help="run a fraction file on one positive integer")
     replay.add_argument("fractions", type=Path)
     replay.add_argument("integer", type=int)
@@ -106,14 +113,21 @@ def main(argv=None):
         cmd.add_argument("--bits", type=int, default=4096, help="maximum state bit length (1..8192)")
     args = parser.parse_args(argv)
     try:
-        if args.command != "compile":
+        if args.command in ("compare", "raw"):
             if not 1 <= args.bits <= 8192 or args.micro < 0 or getattr(args, "steps", 0) < 0:
                 raise ValueError("bits must be 1..8192 and step budgets must be nonnegative")
+        if args.command != "compile":
             table = machine.load(args.fractions.read_text(encoding="utf-8"))
             if args.command == "raw":
                 return raw(table, args.integer, args.micro, args.bits)
         code = counter.parse(args.source.read_text(encoding="utf-8"))
         sym = counter.symbols(code)
+        if args.command == "audit":
+            for row in audit.check(code, sym, table):
+                print(json.dumps(row, ensure_ascii=False))
+                if row["event"] == "counterexample":
+                    return 1
+            return 0
         if args.command == "compare":
             return compare(code, sym, table, args)
         if args.symbols:

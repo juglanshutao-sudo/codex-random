@@ -61,6 +61,14 @@ class Integration(unittest.TestCase):
         self.assertEqual((code, last["expected"]["line"], last["observed"], last["micro"]),
                          (1, 3, ["done", 3, 1], 2))
 
+    def test_unexecuted_rule_at_source_halt(self):
+        status, events = invoke("compare", "examples/halt.ctr", "examples/extra.frac",
+                                "--a", "0", "--b", "0", "--micro", "0")
+        self.assertEqual(status, 1)
+        self.assertEqual([e["event"] for e in events], ["boundary", "mismatch"])
+        self.assertEqual(events[-1]["pending"], {"rule": 3, "before": 5, "after": 1, "executed": False})
+        self.assertEqual(events[-1]["last_boundary"]["micro"], 0)
+
     def test_limits(self):
         for option, num, cause, n in [("--steps","1","source_steps",84),
                                        ("--micro","1","micro_steps",156),
