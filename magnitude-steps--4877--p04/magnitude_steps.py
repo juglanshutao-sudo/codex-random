@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 
-from inference import estimates, interval
+from inference import estimates, interval, small_exact_limits, LOG10
 
 
 def decimal_value(value):
@@ -66,6 +66,8 @@ def analyze(hist, width, first, cuts):
                        naive=number(naive), half_bin=half, lr95=[number(low), number(high)])
         else:
             row.update(status="empty", geometric=None, naive=None, half_bin=None, lr95=None)
+        row["exact95"] = ([number(x/(float(width)*LOG10)) for x in small_exact_limits(n, steps)]
+                          if 1 <= n <= 64 else None)
         rows.append(row)
     return dict(total=total, bin_width=float(width), results=rows)
 
@@ -104,6 +106,9 @@ def main(argv=None):
                 limits = ", ".join(map(display, r["lr95"])) if r["lr95"] else "empty selection"
                 print(f"{r['first_center']:12g} {r['n']:8d} {display(r['geometric']):>9} "
                       f"{display(r['naive']):>8} {display(r['half_bin']):>11}   [{limits}]")
+                if r["exact95"]:
+                    print(" " * 14 + "Small-catalog exact 95% interval: [" +
+                          ", ".join(map(display, r["exact95"])) + "]")
     except (OSError, UnicodeError, ValueError, csv.Error, OverflowError) as exc:
         print(f"catalog error: {exc}", file=sys.stderr)
         return 2

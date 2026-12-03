@@ -82,6 +82,34 @@ def interval(n, steps, width):
     return tuple(x / (width * LOG10) for x in rate_interval(n, steps))
 
 
+@lru_cache(maxsize=4096)
+def small_exact_limits(n, steps):
+    """Equal-tailed limits for a sum of n geometric counts, in rate units."""
+    if not 1 <= n <= 64 or not 0 <= steps <= 10**24:
+        raise ValueError("exact small-catalog limits require 1 to 64 events and at most 10^24 summed steps")
+
+    def invert(failures, target):
+        # P(S > failures) = P(Bin(n + failures, 1-exp(-x)) < n).
+        trials = n + failures
+        weights = [math.log(math.comb(trials, j)) for j in range(n)]
+        def survival(x):
+            log_success = math.log(-math.expm1(-x))
+            return math.fsum(math.exp(w + j*log_success - (trials-j)*x)
+                             for j, w in enumerate(weights))
+        low, high = 0.0, math.log1p(n/(failures+1))
+        while survival(high) > target:
+            high *= 2
+        for _ in range(60):
+            mid = (low+high)/2
+            if survival(mid) > target:
+                low = mid
+            else:
+                high = mid
+        return (low+high)/2
+
+    return invert(steps, 0.975), invert(steps-1, 0.025) if steps else math.inf
+
+
 def simulate(rng, n, width, b=1.0):
     # Starting at the physical lower bin edge and rounding to its nearest
     # centre gives floor(excess/width); this avoids floating centre comparisons.
