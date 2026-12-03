@@ -1,0 +1,176 @@
+{
+  "post": {
+    "trials": 100,
+    "hits_within_10pp": 100,
+    "resolved": 100,
+    "mean_absolute_error_pp": 0.83,
+    "error_range_pp": [
+      -3,
+      4
+    ],
+    "example": {
+      "status": "resolved",
+      "peak": 0,
+      "bands": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "tau_max": 0.9974991803014582,
+      "amplitude": 0.4966673485733697,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 399,
+      "profile_loss": 0.00025,
+      "percentile95": [
+        -1.049999999999999,
+        2.0
+      ]
+    }
+  },
+  "partial": {
+    "trials": 100,
+    "hits_within_10pp": 100,
+    "resolved": 100,
+    "mean_absolute_error_pp": 0.83,
+    "error_range_pp": [
+      -3,
+      4
+    ],
+    "example": {
+      "status": "resolved",
+      "peak": 65,
+      "bands": [
+        [
+          64,
+          67
+        ]
+      ],
+      "tau_max": 0.9974991803014583,
+      "amplitude": 0.39348725965958387,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 399,
+      "profile_loss": 0.00025,
+      "percentile95": [
+        63.95,
+        67.0
+      ]
+    }
+  },
+  "pre": {
+    "trials": 100,
+    "hits_within_10pp": 100,
+    "resolved": 100,
+    "mean_absolute_error_pp": 0.83,
+    "error_range_pp": [
+      -3,
+      4
+    ],
+    "example": {
+      "status": "resolved",
+      "peak": 100,
+      "bands": [
+        [
+          99,
+          102
+        ]
+      ],
+      "tau_max": 0.9974991803014587,
+      "amplitude": 0.49647651458217956,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 399,
+      "profile_loss": 0.00025,
+      "percentile95": [
+        98.95,
+        102.0
+      ]
+    }
+  },
+  "mixed": {
+    "trials": 100,
+    "hits_within_10pp": 100,
+    "resolved": 100,
+    "mean_absolute_error_pp": 0.83,
+    "error_range_pp": [
+      -3,
+      4
+    ],
+    "example": {
+      "status": "resolved",
+      "peak": 65,
+      "bands": [
+        [
+          64,
+          67
+        ]
+      ],
+      "tau_max": 0.9974991803014583,
+      "amplitude": 0.39348725965958387,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 399,
+      "profile_loss": 0.00025,
+      "percentile95": [
+        63.95,
+        67.0
+      ]
+    }
+  },
+  "uniform": {
+    "trials": 100,
+    "hits_within_10pp": 0,
+    "resolved": 0,
+    "mean_absolute_error_pp": null,
+    "error_range_pp": null,
+    "example": {
+      "status": "flat",
+      "peak": null,
+      "bands": [
+        [
+          -20,
+          120
+        ]
+      ],
+      "tau_max": 0.9974991803014587,
+      "amplitude": 1.2212453270876722e-15,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 0,
+      "profile_loss": 0.00025,
+      "percentile95": null
+    }
+  },
+  "near_axis": {
+    "trials": 100,
+    "hits_within_10pp": 0,
+    "resolved": 0,
+    "mean_absolute_error_pp": null,
+    "error_range_pp": null,
+    "example": {
+      "status": "weak",
+      "peak": null,
+      "bands": [
+        [
+          13,
+          113
+        ]
+      ],
+      "tau_max": 0.9974997261173814,
+      "amplitude": 0.0006008538077255654,
+      "n_sites": 24,
+      "draws": 399,
+      "seed": 813003,
+      "resolved_draws": 0,
+      "profile_loss": 0.00025,
+      "percentile95": null
+    }
+  }
+}
