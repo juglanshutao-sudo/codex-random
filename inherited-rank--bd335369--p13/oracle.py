@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from script_io import read_json, validate
 
 
 def require(condition, message):
@@ -124,10 +125,12 @@ def audit(script, trace, mode):
                         interval["end"] = clock
                         advance(recipient)
                     advance(j)
-                else:
+                elif op in ("lock", "unlock"):
                     reason = "recursive-lock" if op == "lock" else "unlock-unowned"
                     equal((event, f["reason"], f["lock"]), ("error", reason, arg), "invalid instruction")
                     stopped = "error"
+                else:
+                    raise ValueError(f"unknown instruction {op!r}")
             equal(f["effective"], reachable_ranks(), "reachable base-priority maximum")
             equal(f["owner"], owned, "mutex ownership")
             equal(f["wait"], waiting, "wait edges")
@@ -149,6 +152,7 @@ def audit(script, trace, mode):
 
 
 def check(record):
+    validate(record["script"])
     equal(record["format"], "inherited-rank-1", "format")
     return {m: audit(record["script"], record[m], m) for m in ("off", "on")}
 
@@ -159,7 +163,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         for path in args.records:
-            with open(path, encoding="utf-8") as stream:
-                print(path, check(json.load(stream)), "frames OK")
+            print(path, check(read_json(path)), "frames OK")
     except (KeyError, TypeError, ValueError, OSError) as exc:
         sys.exit(str(exc))

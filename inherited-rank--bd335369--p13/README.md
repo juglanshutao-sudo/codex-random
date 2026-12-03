@@ -11,11 +11,18 @@ python3 rank.py compare examples/classic.json
 python3 rank.py compare examples/pintos-nest.json --save nested.json
 python3 rank.py inspect nested.json 2
 python3 rank.py inspect nested.json 4
+python3 rank.py explain nested.json H B
 python3 rank.py replay nested.json
 python3 oracle.py nested.json
 ```
 
 `compare` 在同一输入上运行两种策略，显示每一拍的 CPU 归属、按发生顺序排列的阻塞区间与新的等待路径。`inspect` 展开指定时刻的全部事件，列出就绪者、锁主、等待关系与各任务的实际优先级。`replay` 用记录内的原始输入重新执行并比对整个记录。`oracle.py` 独立读取记录，按等待图重新计算优先级，并验证作业脚本、CPU 归属、交接和终止原因。演示可以从已保存的 [双锁输出](evidence/pintos-nest.txt)、[第 4 拍的交接明细](evidence/at-4.txt) 或 [完整复盘记录](evidence/pintos-nest.replay.json) 开始。
+
+## 找出 H 的等待时间花在哪里
+
+`python3 rank.py explain evidence/pintos-nest.replay.json H B` 对齐两次运行中 H 的同一次加锁申请。关闭继承时，H 等待的七拍中有三拍运行链外的 X，另外四拍运行当时持锁链上的 L 或 M。开启后，四拍持锁链执行仍需完成，链外三拍消失。报告为每段列出当时的锁主路径、实际拿到 CPU 的作业及其优先级。先打开 [按区间拆解的双锁课例](evidence/v3-nested.txt)，再改变 X 的计算时长验证预测。
+
+同一作业多次申请同一把锁时，可用 `--occurrence 2` 选择脚本里的第二次申请。出现等待环时，报告仅累计到记录终止的已观察拍数，并说明该请求仍未获锁。[成环时的诊断](evidence/v3-open.txt)
 
 ## 双锁课例
 
@@ -49,7 +56,9 @@ M 先持有 B，再因 L 持有 A 而阻塞。H 随后要 B。另一个作业 X 
 ```sh
 python3 -B v0.py
 python3 -B verify.py
+python3 -B review_probe.py
+python3 -B verify_explain.py
 python3 -B oracle.py evidence/*.replay.json
 ```
 
-第一条检查静态捐赠及撤销；第二条比对五个归档、手算轨迹、固定种子生成的 160 份脚本与篡改负例；第三条只执行独立核验。详情见 [阶段记录](STAGES.md)、[验证输出](evidence/v1-check.txt) 和 [独立评审入口](reviews/README.md)。
+第一条检查静态捐赠及撤销；第二条比对五个归档、手算轨迹、固定种子生成的 160 份脚本与篡改负例；第三条复验独立评审反例；第四条检查请求归因、重复申请与开放区间；最后一条只执行独立核验。详情见 [阶段记录](STAGES.md)、[验证输出](evidence/v1-check.txt) 和 [独立评审入口](reviews/README.md)。

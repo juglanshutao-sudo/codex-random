@@ -2,7 +2,7 @@
 import copy
 import random
 from pathlib import Path
-from model import read_json, validate
+from script_io import read_json, validate
 from oracle import check
 from rank import bundle, encoded
 
