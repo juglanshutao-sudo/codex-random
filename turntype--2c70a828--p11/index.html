@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>倒读字铺 · Turntype</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 5h18v5h-6v10h-5V10H3zM29 27H11v-5h6V12h5v10h7z"/></svg><span>Turntype</span><i></i><strong>倒读字铺</strong></div>
+<nav aria-label="工程"><button id="new">新建词对</button><button id="open">打开工程</button><button id="save">保存工程</button><input id="file" type="file" accept=".json,application/json" hidden></nav></header>
+<main><div class="intro"><div><div class="eyebrow"><span class="redline"></span> ROTATIONAL TYPE WORKSHOP</div><h1>双向校样台<span>.</span></h1></div><p>一块字版，两种读法。<br>刻下一个像素，转半圈再读一次。</p></div>
+<div class="desk">
+<section class="proof" aria-labelledby="proof-label"><div class="section-head"><div><span class="kicker">PRINT PROOF</span><h2 id="proof-label">名签预演</h2></div><button id="flip" class="turn"><span aria-hidden="true">⟳</span> 旋转 180°</button></div>
+<div class="bed"><div class="bed-top"><b id="face">0°</b><span>半周旋转字样</span><span class="cross" aria-hidden="true">＋</span></div><div id="sheet"></div><div class="bed-bottom"><span class="cross" aria-hidden="true">＋</span><span id="spec">3 GLYPHS</span></div></div>
+<div class="opposite"><div><span class="kicker">REVERSE PROOF</span><h3 id="otherLabel">对向读样</h3></div><div id="mini"></div></div>
+<div class="proof-actions"><span id="paperSize"></span><button id="export" class="primary"><span aria-hidden="true">↓</span> 导出 SVG 名签</button></div>
+</section>
+<section class="editor" aria-labelledby="edit-label"><div class="section-head"><div><span class="kicker">GLYPH CUTTER</span><h2 id="edit-label">逐格刻字</h2></div><div class="history"><button id="undo" title="撤销 (Ctrl+Z)" aria-label="撤销">↶</button><button id="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做">↷</button></div></div>
+<div class="choose"><div class="field-line"><b>选择字格</b><small id="paircount"></small></div><div id="pairs" aria-label="选择编辑字格"></div></div>
+<div class="canvas-label"><strong id="editing"></strong><label><input id="overlay" type="checkbox"> 叠看字模</label></div>
+<div class="cutarea"><div id="boardWrap"><svg id="board" tabindex="0" role="application" aria-label="字格编辑器，方向键移动，空格落笔，按 E 擦除、B 加墨" viewBox="0 0 7 9"></svg></div><div class="guides"><div class="guide"><span id="g1label"></span><svg id="g1" viewBox="0 0 7 9"></svg></div><div class="guide"><span id="g2label"></span><svg id="g2" viewBox="0 0 7 9"></svg></div></div></div>
+<div class="brush"><button id="paint" aria-pressed="true"><span class="dot ink"></span> 加墨</button><button id="erase" aria-pressed="false"><span class="dot clear"></span> 擦除</button></div>
+<p class="help">点按或拖动字格落笔。对向字样同步更新。</p></section></div>
+<footer><span id="status" role="status"></span><span>TURN<span class="tiny-star">✳</span>TYPE</span></footer></main>
+<dialog id="create"><form id="creator"><div class="section-head"><div><span class="kicker">NEW PLATE</span><h2>新建双向字版</h2></div><button type="button" id="cancel" aria-label="关闭">×</button></div><p>输入两组等长的拉丁字母，从正向字模开始刻版。</p><label>正向目标 · 0°<input id="front" required maxlength="12" autocomplete="off" placeholder="MOM"></label><label>倒向目标 · 180°<input id="back" required maxlength="12" autocomplete="off" placeholder="WOW"></label><div id="formError" role="alert"></div><button class="primary" type="submit">建立字版</button><div class="samples"><small>打开原创样版</small><button type="button" data-sample="mom">MOM / WOW</button><button type="button" data-sample="no">NO / ON</button></div></form></dialog>
+<script src="geometry.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>
