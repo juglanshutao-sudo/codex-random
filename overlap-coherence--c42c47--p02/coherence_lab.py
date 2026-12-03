@@ -35,6 +35,9 @@ def main():
     read.add_argument("csv", type=Path)
     read.add_argument("--fs", type=float, default=1, help="sampling rate in Hz")
     read.add_argument("--segments", type=Path, help="new per-segment coefficient CSV")
+    read.add_argument("--null-phi", type=float, help="calibrate against two independent stationary Gaussian AR(1) channels of this known phi")
+    read.add_argument("--cal-trials", type=int, default=4095)
+    read.add_argument("--cal-seed", type=int, default=421301)
     geometry(read, False)
     args = parser.parse_args()
     try:
@@ -54,8 +57,22 @@ def main():
             z = segment_fft(data.T, s)
             selected = float(coherence(z)[s.bin])
             if not np.isfinite(selected):
-                raise ValueError("zero energy at selected frequency; coherence undefined")
+                raise ValueError("zero energy or below numerical resolution at selected frequency; coherence undefined")
             keff, a, b = s.thresholds()
+            model = {}
+            if args.null_phi is not None:
+                from calibration import empirical_cutoff, values
+                if args.cal_trials < 1 or args.cal_seed < 0 or not abs(args.null_phi) < 1:
+                    raise ValueError("invalid calibration count, seed or AR coefficient")
+                # Check rank feasibility before fitting a null distribution.
+                if np.ceil((args.cal_trials+1)*(1-s.alpha)) > args.cal_trials:
+                    raise ValueError("too few calibration trials for this alpha")
+                null = values(s,[s.bin],args.null_phi,0.,args.cal_trials,args.cal_seed)[0]
+                threshold, rank = empirical_cutoff(null,s.alpha)
+                model = dict(null_phi=args.null_phi, calibration_trials=len(null),
+                             calibration_seed=args.cal_seed, calibration_rank=rank,
+                             threshold_model=threshold, reject_model=selected>threshold,
+                             monte_carlo_p=(1+int((null>=selected).sum()))/(len(null)+1))
             if args.segments:
                 with args.segments.open("x", newline="") as f:
                     w = csv.writer(f)
@@ -63,10 +80,10 @@ def main():
                     for j, (x,y) in enumerate(z[:,:,s.bin].T):
                         w.writerow([j*s.hop,x.real,x.imag,y.real,y.imag])
             print(json.dumps(dict(frequency_hz=s.bin*args.fs/s.length, bin=s.bin, k=s.k,
-                         k_effective=keff, discarded_tail=(s.n-s.length)%s.hop, msc=selected,
+                         k_effective=keff, white_bin_impropriety=s.white_impropriety(), discarded_tail=(s.n-s.length)%s.hop, msc=selected,
                          threshold_K=a, threshold_effective=b, reject_K=selected>a,
                          reject_effective=selected>b, alpha=s.alpha,
-                         normalization_peak_per_channel=np.max(abs(data),axis=0).tolist()), indent=2))
+                         normalization_peak_per_channel=np.max(abs(data),axis=0).tolist(), **model), indent=2))
             return
         for row in rows:
             print(f"{row['case']:16} {row['baseline_count']:5} / {row['trials']}     {row['effective_count']:5} / {row['trials']}     {row['calibration']}")

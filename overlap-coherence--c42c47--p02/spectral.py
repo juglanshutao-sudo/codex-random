@@ -34,6 +34,12 @@ class Setup:
     def taper(self):
         return get_window(self.window, self.length, fftbins=True)
 
+    def white_impropriety(self):
+        """|E Z²|/E|Z|² for one tapered bin of real white noise."""
+        weights = self.taper**2
+        phase = np.exp(-4j*np.pi*self.bin*np.arange(self.length)/self.length)
+        return float(abs(weights @ phase) / weights.sum())
+
     def thresholds(self):
         w = self.taper
         d = 1.0
@@ -55,7 +61,14 @@ def segment_fft(pair, setup):
     scale = np.max(abs(pair), axis=-1, keepdims=True)
     unit = np.divide(pair, scale, out=np.zeros_like(pair), where=scale > 0)
     frames = np.lib.stride_tricks.sliding_window_view(unit, setup.length, axis=-1)
-    return np.fft.rfft(frames[..., ::setup.hop, :] * setup.taper, axis=-1)
+    weighted = frames[..., ::setup.hop, :] * setup.taper
+    z = np.fft.rfft(weighted, axis=-1)
+    # A roundoff floor in the units of each channel's weighted DFT.
+    # Pool the entire segment vector; weak individual segments remain untouched.
+    gain = 4 * np.finfo(float).eps * math.ceil(math.log2(setup.length))
+    floor = gain * np.linalg.norm(np.sum(abs(weighted), axis=-1), axis=-1, keepdims=True)
+    resolved = np.linalg.norm(z, axis=-2) > floor
+    return np.where(resolved[..., None, :], z, 0.)
 
 
 def coherence(z):
