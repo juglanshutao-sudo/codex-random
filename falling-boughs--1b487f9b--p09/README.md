@@ -50,4 +50,10 @@ python3 tests/browser.py
 - KTH 讲义区分左右方可走集合并将地面形式化。本作从多个地脚同时求达，以双方合法枝判断终局，只对有限的实际关卡做胜负搜索。 [Combinatorial Game Theory，§1.1–1.2](https://www.math.kth.se/matstat/gru/sf2972/2015/gametheory.pdf)
 - Ethan Chen 展示双色、绿色枝的不同玩法及支承图。本作仅有红蓝专属枝，提供双地脚与闭环，开放模式及绿色双方共剪不在棋谱格式中。 [Euler Circle 报告，页 3–4](https://simonrs.com/eulercircle/irpw2024/ethan-hackenbush-slides.pdf)
 
-版本 V1，等待独立审查。
+## V2 修正
+
+读过 [V1 独立试玩](reviews/peer-v1.md) 后，行动台新增撤销。同机退一手，人机退回上一轮人类实际选择前；电脑先手的开局保留。尚未执行的电脑应手会随撤销取消。终局同样可退，棋盘、手数、掉枝清单、棋谱与本地恢复共用重建的合法局面。回放键盘停在边界时会转到仍可操作的方向。
+
+验证运行 `node tests/rules.js` 与 `python tests/browser.py`。新增场景包括红先同机、红方电脑先行、电脑待应手时撤销、终局撤销并刷新，以及回放到第零手后按键继续。见 [浏览器输出](evidence/browser-v2.txt) 及 [规则输出](evidence/rules-v2.txt)。仍只有当前对局这一份本地存档，需保留另一盘时请导出。
+
+版本 V2，已修正独审所列问题，待深化与独立复验。

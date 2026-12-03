@@ -22,6 +22,18 @@
    const current=turns.at(-1),b=board();b.cut(current.mask,i,current.side);
    state={...state,moves:[...state.moves,b.edges[i].key]};turns=validate(state);selection=null;save();render();
  }
+ function undoIndex(){
+   for(let i=state.moves.length-1;i>=0;i--){
+     if(state.mode==='duo'||turns[i].side===state.human)return i;
+   }
+   return null;
+ }
+ $('undo').onclick=()=>{
+   const index=undoIndex();
+   if(index===null)return;
+   install({...state,moves:state.moves.slice(0,index)});
+   $('choices').querySelector('button')?.focus({preventScroll:true});
+ };
  function eventText(t){
    const b=board(),edge=b.edges[t.edge];
    if(!edge)return '初始局面';
@@ -33,6 +45,7 @@
    selection=i;render();
  }
  function render(){
+   const focusedStep=document.activeElement?.dataset.step;
    clearTimeout(timer);timer=null;
    const b=board(),d=b.data,n=boards.indexOf(b),index=cursor??turns.length-1,current=turns[index],{mask,side}=current;
    const legal=b.legal(mask,side),over=!legal.length,computer=state.mode==='cpu'&&side!==state.human&&!over,replay=cursor!==null;
@@ -48,7 +61,7 @@
    $('choices').innerHTML='';
    if(replay){
      for(const [label,delta,disabled] of [['上一手',-1,index===0],['下一手',1,index===turns.length-1]]){
-       const btn=document.createElement('button');btn.textContent=label;btn.disabled=disabled;btn.onclick=()=>{cursor+=delta;render()};$('choices').append(btn);
+       const btn=document.createElement('button');btn.textContent=label;btn.disabled=disabled;btn.dataset.step=String(delta);btn.onclick=()=>{cursor+=delta;render()};$('choices').append(btn);
      }
    }else if(!over&&!computer){
      for(const e of legal){const btn=document.createElement('button');btn.textContent=e.key;btn.dataset.choice=e.i;btn.setAttribute('aria-label','选择 '+e.key);btn.setAttribute('aria-pressed',String(e.i===selection));$('choices').append(btn);}
@@ -60,6 +73,12 @@
    const act=$('action');act.disabled=!replay&&!over&&(selection===null||computer);
    act.textContent=replay?'返回当前对局':over?'重玩本关':selection===null?'选枝后落剪':'确认剪下 '+b.edges[selection].key;
    act.onclick=()=>{if(replay){cursor=null;render();}else if(over){reopen();}else if(selection!==null){add(selection);}};
+   if(replay&&focusedStep){
+     const same=$('choices').querySelector('[data-step="'+focusedStep+'"]:not(:disabled)');
+     (same||$('choices').querySelector('button:not(:disabled)')||$('action')).focus({preventScroll:true});
+   }
+   $('undo').textContent=state.mode==='cpu'?'撤销我的落剪':'撤销上一手';
+   $('undo').disabled=undoIndex()===null;
    $('book').textContent='对局棋谱'+(state.moves.length?' · '+state.moves.length:'');
    $('atlas').innerHTML=boards.map((v,i)=>'<button data-level="'+i+'" aria-current="'+(i===n)+'">'+TideDrawing.miniature(v)+'<span>'+v.data.name+'<small>'+String(i+1).padStart(2,'0')+' / '+v.data.theme+'</small></span></button>').join('');
    if(computer&&!replay&&!$('modal').open){timer=setTimeout(()=>{timer=null;add(b.solve(mask,side).i);},650);}

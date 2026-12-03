@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let p=preset('bands'),sel=2,drag=null;
+let p=preset('bands'),sel=2,drag=null,lastCustom=null;
+function presetKey(model){return ['bands','five'].find(key=>JSON.stringify(model)===JSON.stringify(preset(key)))||'custom';}
 const headName=()=>p.origin==='head'?'书头':'书尾';
 const station=()=>p.stations.find(s=>s.id===sel);
 const name=id=>'S'+String(id).padStart(2,'0');
@@ -30,11 +31,9 @@ function preview(){
 function render(){
   const s=station(),r=inspect(p);
   for(const id of ['length','head','tail','paper','origin'])$(id).value=p[id];
-  $('preset').value=JSON.stringify(p)===JSON.stringify(preset('five'))?'five':JSON.stringify(p)===JSON.stringify(preset('bands'))?'bands':'';
-  if(!$('preset').value){
-    if(!$('preset').querySelector('[value="custom"]'))$('preset').add(new Option('自定义方案','custom'));
-    $('preset').value='custom';
-  }
+  const key=presetKey(p);
+  if((key==='custom'||lastCustom)&&!$('preset').querySelector('[value="custom"]'))$('preset').add(new Option('上次自定义方案','custom'));
+  $('preset').value=key;
   $('stats').textContent=p.stations.length+' 针站　/　'+r.positions.length+' 孔';
   $('capacity').textContent='保留两端各 16 mm 纸边，单张可印书脊长 '+r.capacity+' mm。';
   $('errors').replaceChildren(...r.errors.map(t=>{const a=document.createElement('p');a.textContent=t;return a;}));
@@ -49,11 +48,31 @@ function render(){
   preview();
 }
 function commit(){
+  if(presetKey(p)==='custom')lastCustom=structuredClone(p);
   render();
-  try{localStorage.setItem('sewing-stations/current',JSON.stringify(p));}catch{}
+  try{
+    localStorage.setItem('sewing-stations/current',JSON.stringify(p));
+    if(lastCustom)localStorage.setItem('sewing-stations/custom',JSON.stringify(lastCustom));
+  }catch{}
 }
-try{const q=JSON.parse(localStorage.getItem('sewing-stations/current'));if(schema(q)){p=q;sel=p.stations[0].id;}}catch{}
-$('preset').onchange=e=>{if(e.target.value==='custom')return;p=preset(e.target.value);sel=p.stations[1].id;msg('已载入起始方案。');commit();};
+try{
+  const saved=JSON.parse(localStorage.getItem('sewing-stations/custom'));
+  if(schema(saved))lastCustom=saved;
+  const q=JSON.parse(localStorage.getItem('sewing-stations/current'));
+  if(schema(q)){p=q;sel=p.stations[0].id;if(presetKey(p)==='custom')lastCustom=structuredClone(p);}
+}catch{}
+$('preset').onchange=e=>{
+  const custom=e.target.value==='custom';
+  p=custom?structuredClone(lastCustom):preset(e.target.value);
+  sel=p.stations[Math.min(1,p.stations.length-1)].id;
+  msg(custom?'已恢复上次自定义的针孔、布带与纸型。':'已载入起始方案。');commit();
+};
+$('zoom').onclick=()=>{
+  const large=$('drawing').classList.toggle('enlarged');
+  $('zoom').setAttribute('aria-pressed',String(large));
+  $('zoom').textContent=large?'显示全脊':'放大看刻度';
+  $('viewhint').textContent=large?'左右滑动可查看两端。':'当前显示整条书脊。';
+};
 for(const id of ['head','tail','length','center','width','clear'])$(id).onchange=e=>{
   const field=e.target,n=field.valueAsNumber,range=id==='center'?[-1000,2000]:id==='length'?[20,1000]:[0,1000];
   if(!Number.isFinite(n)||n<range[0]||n>range[1]){msg('请输入 '+range[0]+' 至 '+range[1]+' 的有效毫米数。');render();return;}

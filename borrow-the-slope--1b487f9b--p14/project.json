@@ -1,3 +1,20 @@
 {
-  "project_id":"20261202-1b487f9b-P14","batch_id":"20261202-1b487f9b","title":"借坡学车","category":"E","owner":"P14 独立负责人","core_mechanism":"连续动力学反馈、错位瓦片稀疏动作值与半梯度 SARSA","keywords":["强化学习","山谷小车","SARSA","瓦片编码","策略重放"],"status":"awaiting_review","version":"V1","run":"python car.py trace examples/SARSA.11.json --start=-0.50 --step","demo":"evidence/experiment.png","review":"reviews/"
+  "project_id": "20261202-1b487f9b-P14",
+  "batch_id": "20261202-1b487f9b",
+  "title": "借坡学车",
+  "category": "E",
+  "owner": "P14 独立负责人",
+  "core_mechanism": "连续动力学反馈、错位瓦片稀疏动作值与半梯度 SARSA",
+  "keywords": [
+    "强化学习",
+    "山谷小车",
+    "SARSA",
+    "瓦片编码",
+    "策略重放"
+  ],
+  "status": "revised",
+  "version": "V2",
+  "run": "python car.py trace examples/SARSA.11.json --start=-0.50 --step",
+  "demo": "evidence/experiment.png",
+  "review": "reviews/"
 }

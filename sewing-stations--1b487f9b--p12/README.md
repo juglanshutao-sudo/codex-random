@@ -32,3 +32,7 @@
 4. 查看 [阶段记录](evidence/iterations.md)、[浏览器结果](evidence/browser-v1.txt)、[PDF 测量](evidence/measure-v1.txt)。成品的坐标可数字复核。具体打印机的缩放和走纸误差、实物装帧效果仍待现场试印打样。
 
 计算内核见 model.js，独立 PDF 排版见 print.js，运行界面由 index.html、style.css 和 app.js 组成。
+
+## V2 修订
+
+“上次自定义方案”可恢复最近编辑的纸型、方向和针站。窄屏默认显示整条书脊，可用“放大看刻度”查看细节。复验命令为 `python tests/review_cases.py /tmp/sewing-peer-case`，另见 [评审反例回归](evidence/v2/regression.txt) 和 [390 像素全览](evidence/v2/mobile.png)。

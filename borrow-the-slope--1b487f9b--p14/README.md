@@ -35,7 +35,7 @@ python car.py trace later.json --condition headwind --start=-0.58 --csv my-trace
 
 ![训练曲线、动作分区、轨迹与含失败的耗时](evidence/experiment.png)
 
-左上为训练步数的十回合滑动均值，右上从左推到滑行再到右推显示冻结动作区。左下为同起点逐时轨迹，横线为目标位置 0.5。右下方柱表示各策略封顶平均步数，黑点对应三个训练种子。`examples/trials.csv` 保留每一次试车的起点、终止状态、步数和最远位置。`summary.csv` 给出样本量、截断数、成功局中位数和含截断的第 90 百分位；策略 JSON 的 history 给出训练曲线的原始数。五份逐步 CSV 包括成功及失败示例。CSV 中动作 0/1/2 分别是左推、滑行、右推。
+左上为训练步数的十回合滑动均值，右上从左推到滑行再到右推显示冻结动作区。左下为同起点逐时轨迹，横线为目标位置 0.5。右下对照表同时给出各策略到顶数与封顶均步。两个指标的排序可以不同。`examples/trials.csv` 保留每一次试车的起点、终止状态、步数和最远位置。`summary.csv` 给出样本量、截断数、成功局中位数和含截断的第 90 百分位；策略 JSON 的 history 给出训练曲线的原始数。五份逐步 CSV 包括成功及失败示例。CSV 中动作 0/1/2 分别是左推、滑行、右推。
 
 ## 方法与验收
 
@@ -45,7 +45,7 @@ python car.py trace later.json --condition headwind --start=-0.58 --csv my-trace
 python -m unittest discover -s tests -v
 python experiment.py reproduced
 python car.py trace reproduced/SARSA.11.json --csv trace.csv
-# 可选，作图需要 matplotlib；独立参考需要 gymnasium==1.4.0
+# 可选，作图需要 matplotlib 及 Noto Sans CJK 等中文字体；独立参考需要 gymnasium==1.4.0
 python chart.py reproduced figure.png
 python tests/oracle.py
 ```

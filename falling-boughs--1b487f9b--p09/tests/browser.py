@@ -39,6 +39,16 @@ with TemporaryDirectory() as temp, sync_playwright() as playwright:
     p.get_by_role('button',name='确认剪下 B1').click()
     p.wait_for_function("document.querySelector('#turn').textContent==='红方胜出'")
     snap(p,'after')
+    # Return from the complete two-ply loss to the previous human decision.
+    p.locator('#undo').click();assert p.locator('#turn-no').inner_text()=='第 1 手'
+    assert p.locator('#choices button').count()==5
+    p.locator('#choices button').first.click();p.locator('#action').click()
+    # Cancel the queued reply before its timer fires.
+    p.locator('#undo').click();p.wait_for_timeout(800)
+    assert p.locator('#turn-no').inner_text()=='第 1 手'
+    p.reload();assert p.locator('#undo').is_disabled()
+    p.locator('#choices button').first.click();p.locator('#action').click()
+    p.wait_for_function("document.querySelector('#turn').textContent==='红方胜出'")
     p.reload();assert p.locator('#turn').inner_text()=='红方胜出'
     p.locator('#book').click();assert p.locator('.recordrow').count()==3
     with p.expect_download() as dl:
@@ -46,7 +56,9 @@ with TemporaryDirectory() as temp, sync_playwright() as playwright:
     download=Path(temp)/'record.json';dl.value.save_as(download)
     assert json.loads(download.read_text())['moves']==['B1','R3']
     p.locator('.recordrow').nth(1).click();assert p.locator('#turn').inner_text()=='棋谱回放'
-    p.get_by_role('button',name='上一手').click();assert p.locator('#forecast-body').inner_text()=='初始局面'
+    p.get_by_role('button',name='上一手').focus();p.keyboard.press('Enter')
+    assert p.evaluate('document.activeElement.textContent')=='下一手'
+    assert p.locator('#forecast-body').inner_text()=='初始局面'
     p.get_by_role('button',name='下一手').click();assert 'R1、B2、R2、B3' in p.locator('#forecast-body').inner_text()
     p.locator('#action').click();p.locator('#book').click()
     p.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"unknown"}'})
@@ -58,7 +70,10 @@ with TemporaryDirectory() as temp, sync_playwright() as playwright:
     assert p.locator('#turn').inner_text()=='红方落剪'
     p.locator('#diagram [data-edge]').first.focus();p.keyboard.press('Enter')
     assert p.locator('#action').is_enabled()
-    p.locator('#action').click();p.locator('#restart').click();p.locator('#keep').click()
+    p.locator('#action').click();p.locator('#undo').click()
+    assert p.locator('#turn').inner_text()=='红方落剪' and p.locator('#undo').is_disabled()
+    p.locator('#choices button').first.click();p.locator('#action').click()
+    p.locator('#restart').click();p.locator('#keep').click()
     assert '第 2 手' in p.locator('#turn-no').inner_text()
     p.locator('#atlas button').nth(2).click();p.locator('#agree').click()
     assert '双锚峡' in p.locator('#level-name').inner_text()
@@ -67,7 +82,16 @@ with TemporaryDirectory() as temp, sync_playwright() as playwright:
     m.goto(url);m.wait_for_selector('#choices button');snap(m,'mobile')
     assert m.evaluate('document.documentElement.scrollWidth')==390
     m.locator('#choices button').first.tap();assert m.locator('#action').is_enabled()
+    # Computer starts as red, undo may never erase its opening.
+    p.locator('#settings').click();p.get_by_label('电脑对手').check();p.get_by_label('红先').check();p.locator('#apply').click()
+    p.wait_for_function("document.querySelector('#turn-no').textContent==='第 2 手'")
+    assert p.locator('#undo').is_disabled()
+    base=p.evaluate("JSON.parse(localStorage.getItem('tideline-game-v1')).moves")
+    p.locator('#choices button').first.click();p.locator('#action').click();p.locator('#undo').click()
+    p.wait_for_timeout(800)
+    assert p.evaluate("JSON.parse(localStorage.getItem('tideline-game-v1')).moves")==base
+    assert p.locator('#turn').inner_text()=='蓝方落剪'
     assert not errors, errors
     browser.close()
 server.shutdown()
-print('OK desktop, phone, tap, keyboard, labelled preview, machine reply, ending, restart, restore, replay navigation, JSON round trip, invalid input, local opponent and first colour.')
+print('OK desktop, phone, tap, keyboard, labelled preview, machine reply, ending, restart, restore, replay navigation, JSON round trip, invalid input, local opponent and first colour; undo terminal, queued reply, red-first human/CPU and replay keyboard focus.')

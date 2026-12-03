@@ -97,17 +97,26 @@ class Learner:
     @classmethod
     def load(cls,path):
         d = json.loads(Path(path).read_text())
+        if not isinstance(d,dict) or not {"format","config","seed","layers","reward","history","weights"} <= d.keys():
+            raise ValueError("损坏的策略文件结构")
         if d["format"] != VERSION or d["config"] != {"alpha":.4,"epsilon":.05,"gamma":1,
                "bins":8,"limit":LIMIT,"training_condition":"standard","tie_order":[1,0,2]}:
             raise ValueError("未知策略版本或配置")
         obj = cls(d["seed"],d["layers"],d["reward"])
         obj.history = d["history"]
-        if not isinstance(obj.history,list) or any(r["episode"]!=i+1 or not -.6<=r["start"]<=-.4
-              or not 1<=r["steps"]<=LIMIT or type(r["goal"])!=bool for i,r in enumerate(obj.history)):
+        if not isinstance(obj.history,list) or any(not isinstance(r,dict) or
+              type(r.get("episode")) != int or r["episode"] != i+1 or
+              type(r.get("start")) not in (float,int) or not -.6<=r["start"]<=-.4 or
+              type(r.get("steps")) != int or not 1<=r["steps"]<=LIMIT or type(r.get("goal"))!=bool for i,r in enumerate(obj.history)):
             raise ValueError("损坏的训练记录")
+        if not isinstance(d["weights"],dict):
+            raise ValueError("损坏的瓦片权重容器")
         for key, w in d["weights"].items():
+            if not key.isascii() or not key.isdecimal() or len(key)>4:
+                raise ValueError("损坏的瓦片索引")
             i = int(key)
-            if not 0<=i<81*obj.layers or len(w)!=3 or not all(math.isfinite(v) for v in w):
+            if key != str(i) or not 0<=i<81*obj.layers or not isinstance(w,list) or len(w)!=3 or not all(
+                    type(v) in (float,int) and abs(v) < float("inf") for v in w):
                 raise ValueError("损坏的瓦片权重")
             obj.weights[i]=w
         return obj
