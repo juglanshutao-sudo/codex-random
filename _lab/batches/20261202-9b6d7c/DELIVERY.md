@@ -1,6 +1,6 @@
 # 20261202-9b6d7c · 交付说明
 
-[16 个入口、运行命令和逐项评审](README.md) · [冻结版本、评审身份及 SHA-256](release.json)
+[16 个入口、运行命令和逐项评审](README.md) · [冻结版本、评审身份及 SHA-256](release.json) · [独立交付复核](independent-release-audit.json)
 
 ## 先体验三项
 

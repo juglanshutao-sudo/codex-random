@@ -1,0 +1,180 @@
+{
+  "batch": "20261202-9b6d7c",
+  "verified_commit": "1faadf939a1d9f6b615f64774d60de5fbe7b7e89",
+  "verified_at_utc": "2026-12-03T10:48:19.586058+00:00",
+  "verifier": "/root/catalogue",
+  "scope": "从固定 Git 树直接读取 16 个项目和本批目录；在隔离副本执行命令。",
+  "project_slots": 16,
+  "unique_owners": 16,
+  "review_agents": [
+    "/root/review_arts",
+    "/root/review_method",
+    "/root/review_practice",
+    "/root/review_reproduce",
+    "/root/review_systems",
+    "/root/review_theory"
+  ],
+  "final_reports": 28,
+  "manifest_sha256": "1e8417ef31447fa307da8c5227b0aea91486a4f110e031412056a58af6fb4caf",
+  "checks": {
+    "batch_verifier": "通过 16 槽",
+    "review_integrity": "28 份报告 SHA-256 全符，均属独立角色，各冻结提交均是本提交祖先。逐报告比较冻结提交至本提交，项目内除 reviews/、README.md、project.json 外无文件变动。",
+    "research_quota": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P16"
+    ],
+    "demand_quota": [
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "file_count": 741,
+    "bytes": 54272840,
+    "largest_file": "one-length-three-clocks--9b6d7c--p10/audio/01-one-length.wav",
+    "largest_file_bytes": 11520044,
+    "local_target_checks": {
+      "demo": 16,
+      "review": 16,
+      "evidence_map": 214,
+      "README": 363,
+      "entry": 1,
+      "html": 11,
+      "portrait_demo": 1
+    },
+    "local_target_missing": 0,
+    "readme_fragment_targets_checked": 6,
+    "tracked_cache_symlink_common_secret_patterns_merge_markers": 0,
+    "media": {
+      "count_by_type": {
+        ".wav": 10,
+        ".pdf": 10,
+        ".png": 25,
+        ".jpg": 32,
+        ".mp4": 3
+      },
+      "bytes": 51309828,
+      "method": "PNG/JPG 解码全部像素，PDF 打开每页并检查页面尺寸，WAV 读取全部帧验证长度，FFmpeg 完整解码三个视频及其音轨。"
+    },
+    "run_result": "16/16 通过。P01–08、P12–15 执行元数据命令。P09/P16 使用回环地址与动态端口启动真实服务并获取下列路径。P10 用 ffprobe 与 FFmpeg 完整解码主 WAV。P11 使用已安装的固定版本依赖（含 Shapely 2.1.2）运行四条制作和验证命令。",
+    "additional_tests": {
+      "P15": "test_scan 与 test_budget 共 8 项通过",
+      "P16": "复跑 reviews/audit_final.py，分支与顶点共 220 个证书篡改均被拒绝。"
+    }
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "version": "V3",
+      "review_count": 3,
+      "demo": "evidence/observations.png"
+    },
+    {
+      "slot": "P02",
+      "version": "V3",
+      "review_count": 3,
+      "demo": "evidence/v1/precision.png"
+    },
+    {
+      "slot": "P03",
+      "version": "V3",
+      "review_count": 3,
+      "demo": "STOPPING.md"
+    },
+    {
+      "slot": "P04",
+      "version": "V3",
+      "review_count": 3,
+      "demo": "evidence/pulse.png"
+    },
+    {
+      "slot": "P05",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "evidence/raa-rolling/vintages.csv"
+    },
+    {
+      "slot": "P06",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "evidence/v3-distance.txt"
+    },
+    {
+      "slot": "P07",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "evidence/v3/after-612/proof.txt"
+    },
+    {
+      "slot": "P08",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "evidence/v3-handoff/impact.md"
+    },
+    {
+      "slot": "P09",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "index.html",
+      "http_200": [
+        "/",
+        "/src/game.js",
+        "/demo/study-detour.json"
+      ]
+    },
+    {
+      "slot": "P10",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "audio/01-one-length.wav"
+    },
+    {
+      "slot": "P11",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "art/triptych.jpg"
+    },
+    {
+      "slot": "P12",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "output/the-round-shift-v2.mp4"
+    },
+    {
+      "slot": "P13",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "evidence/proofs.txt"
+    },
+    {
+      "slot": "P14",
+      "version": "V3",
+      "review_count": 1,
+      "demo": "examples/first.svg"
+    },
+    {
+      "slot": "P15",
+      "version": "V3",
+      "review_count": 3,
+      "demo": "evidence/late-demo.txt"
+    },
+    {
+      "slot": "P16",
+      "version": "V4",
+      "review_count": 3,
+      "demo": "static/order-study.html",
+      "http_200": [
+        "/",
+        "/order-study.html",
+        "/app.js"
+      ]
+    }
+  ],
+  "limits": [
+    "此次专项未重做完整项目级测试、独立研究评审、现场用户测量、物理纸张压印或浏览器的人为交互。P10 未听音，P11 未重新下载安装依赖。",
+    "扫描仅对固定批次文件的已知密钥模式和本地链接生效；没有验证外部网站、公开部署或远端合入情况。"
+  ]
+}
