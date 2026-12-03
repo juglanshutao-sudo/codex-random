@@ -25,7 +25,8 @@ ROLES = sorted({'single', 'detailed', 'uncertain-single', *SPAN.values(),
 ALL_YEARS = range(1, 10000)
 BLANK = '    '
 FIELDS = ['record', 'id', 'type', 'date1', 'date2', 'role', 'kind', 'positions',
-          'start_min', 'start_max', 'end_min', 'end_max', 'end_state', 'verdict', 'raw008']
+          'start_min', 'start_max', 'end_min', 'end_max', 'end_state', 'verdict',
+          'compatible_year_count', 'overlap_example', 'disjoint_example', 'raw008']
 
 
 @lru_cache(maxsize=256)
@@ -47,20 +48,34 @@ def missing(value):
     return value in ('uuuu', '||||')
 
 
-def point(role, pos, value, window):
+def point(role, pos, value, window, detail=None):
     years = year_choices(value)
+    if detail is not None:
+        years = compatible_years(years, detail)
     a, b = window
-    if missing(value):
+    if missing(value) and len(years) == len(ALL_YEARS):
         return dict(role=role, kind='point', positions=pos, verdict='unknown',
                     end_state='uncoded' if value == '||||' else 'unknown-year')
-    if years[0] >= a and years[-1] <= b:
-        verdict = 'hit'
-    elif bisect_left(years, a) < bisect_right(years, b):
-        verdict = 'possible'
-    else:
-        verdict = 'miss'
     return dict(role=role, kind='point', positions=pos, start_min=years[0],
-                start_max=years[-1], end_state='single', verdict=verdict)
+                start_max=years[-1], end_state='single', **year_evidence(years, a, b))
+
+
+def year_evidence(years, a, b):
+    index = bisect_left(years, a)
+    inside = years[index] if index < len(years) and years[index] <= b else None
+    outside = years[0] if years[0] < a else years[-1] if years[-1] > b else None
+    return dict(compatible_year_count=len(years), **witnesses(inside, outside))
+
+
+def witnesses(inside, outside):
+    if inside is None:
+        verdict = 'miss'
+    elif outside is None:
+        verdict = 'hit'
+    else:
+        verdict = 'possible'
+    return dict(verdict=verdict, overlap_example=inside, disjoint_example=outside)
+
 
 
 def interval(code, first, last, window):
@@ -83,34 +98,45 @@ def interval(code, first, last, window):
     end_state = ('open' if open_end else 'uncoded' if last == '||||' else
                  'unknown-end' if last == 'uuuu' else 'bounded')
     if missing(first) and (missing(last) or open_end):
-        verdict = 'unknown'
-    elif b < starts[0] or a > ends[-1]:
-        verdict = 'miss'
+        evidence = dict(verdict='unknown')
     elif uncertain_point:
-        verdict = 'hit' if a <= starts[0] and b >= ends[-1] else 'possible'
+        evidence = year_evidence(range(starts[0], ends[-1] + 1), a, b)
     else:
-        verdict = 'hit' if a <= end_min and b >= start_max else 'possible'
+        # Pick realizable endpoint pairs as certificates for each alternative.
+        inside = outside = None
+        if starts[0] <= b and ends[-1] >= a:
+            witness_end = ends[bisect_left(ends, max(starts[0], a))]
+            inside = f'{starts[0]}..{witness_end}'
+        if end_min < a:
+            outside = f'{starts[0]}..{end_min}'
+        elif start_max > b:
+            witness_end = ends[bisect_left(ends, start_max)]
+            outside = f'{start_max}..{witness_end}'
+        evidence = witnesses(inside, outside)
     return dict(role='uncertain-single' if uncertain_point else SPAN[code],
                 kind='possible-single-year' if uncertain_point else 'coverage-span',
                 positions='07-10+11-14', start_min=None if missing(first) else starts[0],
                 start_max=None if missing(first) else start_max,
                 end_min=None if open_end or missing(last) else end_min,
                 end_max=None if open_end or missing(last) else ends[-1],
-                end_state=end_state, verdict=verdict)
+                end_state=end_state, **evidence)
 
 
-def check_mmdd(first, detail):
+def compatible_years(years, detail):
     if detail == '||||':
-        return
+        return years
     month, day = detail[:2], detail[2:]
     if not re.fullmatch('[0-9]{2}', month) or not (1 <= int(month) <= 12):
         raise ValueError(f'invalid detailed month {month!r}')
     if day in ('uu', '  '):
-        return
+        return years
     if not re.fullmatch('[0-9]{2}', day):
         raise ValueError(f'invalid detailed day {day!r}')
-    if not any(1 <= int(day) <= calendar.monthrange(y, int(month))[1] for y in year_choices(first)):
+    month_number, day_number = int(month), int(day)
+    valid = tuple(y for y in years if 1 <= day_number <= calendar.monthrange(y, month_number)[1])
+    if not valid:
         raise ValueError(f'impossible month/day {detail!r}')
+    return valid
 
 
 def interpret(raw, window):
@@ -124,8 +150,8 @@ def interpret(raw, window):
         if code == 's' and last not in (BLANK, '||||'):
             raise ValueError('unexpected Date 2 for single-year record')
         if code == 'e':
-            check_mmdd(first, last)
-        return [point('single' if code == 's' else 'detailed', '07-10', first, window)]
+            return [point('detailed', '07-10+11-14', first, window, last)]
+        return [point('single', '07-10', first, window)]
     if code not in ('b', 'n', '|'):
         raise ValueError(f'unrecognized date type {code!r}')
     allowed = {'b': (BLANK, '||||'), 'n': ('uuuu', '||||')}
