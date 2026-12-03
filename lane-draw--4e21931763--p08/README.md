@@ -2,7 +2,7 @@
 
 为单项俱乐部泳赛编排出发单。竞赛秘书导入一张报名表，设定池道数、距离和最大可用组数，把报名次序、同分抽签与道次一起冻结。撤回选手时可保留原道，也可另外签发重排版。每一版都可离线重开，印出的每页都带项目、组次和版本指纹。
 
-[打开 26 人俱乐部示例](demo/index.html) · [分配追踪](demo/trace.csv) · [验收记录](evidence/rounds.md)
+[查看 R04 修订与抽签依据](demo/revision/index.html) · [打开 26 人俱乐部初版](demo/index.html) · [分配追踪](demo/trace.csv) · [验收记录](evidence/rounds.md)
 
 ## 从报名到纸单
 
@@ -29,15 +29,32 @@ python lane_draw.py export .work/round3.json .work/print3
 - `scratch` 记录退赛且保留已发道次，变更表只列受影响人员。退赛后可少于三人。`reseed` 需要有新腾出的道位，重用原签序、按仍然参赛的人重算，生成新版本、前版 SHA-256 和道次差异。全部退赛仍可签发退赛版，重排空名单会报错。输出防覆盖。JSON 校验和用于发现意外损坏，不提供身份认证。
 - 合成示例的 A25 在第 1 组第 4 道；退赛版原道保留并标“已退赛”。再主动重排，A23 从 2/1 移至 1/3，A24 从 1/3 移至 1/4。原始并列签序不变。追踪表的全场排名是该次实际编排时的排位。
 
+## 追溯一次更改种子的补发
+
+[已签发的 R01–R04 冻结文件](data/history) 保留同一组合成赛事的全部修订。R01 用报名 CSV 的实际字节和裁判签序文件生成摘要，登记裁判记录 L-02；R02 撤回 A23 并保留原道；R03 释放该位置。R04 记录改种子事由和前后种子，重新计算由种子产生的并列组，并保留 58.01 秒组的裁判签序。两名 NT 选手在第一组互换 2、4 道。展开修订版中的“签发依据与变更”可核对各组签序、实际道次修改，下载签位变化 CSV。[R04 成品](demo/revision/index.html) · [两人签位变化](demo/revision/lot-changes.csv)
+
+```sh
+python lane_draw.py audit data/history/r1.json data/history/r2.json data/history/r3.json data/history/r4.json \
+  --entries data/club.csv --lots data/club-lots.json
+python lane_draw.py redraw data/history/r3.json .work/new-r4.json \
+  --seed lanwan-reissued --reason '俱乐部复核后采用补发种子'
+python lane_draw.py export .work/new-r4.json .work/new-r4
+```
+
+每份文件重开时检查结构、参赛人、抽签和席位；`audit` 进一步检查 R01 至所给末版的每条父指纹、连续性、继承字段和变更明细。对初版所附报名、签序原件提供 `--entries`、`--lots` 时，还逐字节核对来源，再将重新解析的名单和裁判签序与账簿比对。空格、换行变化也会触发原件不一致。使用 `freeze --lots 文件 --lot-reference '签序记录号'` 登记一份记录，默认引用文件名。签序文件由赛事方提供；摘要证明与所给文件一致，签发人身份需依赛事自身流程确认。
+
+早期格式仍可打开和续编。原始冻结件没有原件摘要，因此审计会明确报告早期系列无法核对原件。重排与改种子是不同操作：普通重排保留全部签序；明确改种子需要说明事由，且先将保留的退赛空位处理完。新种子也可能抽出同一结果，此时签发新版本，差异 CSV 只有表头。 
+
 ## 实例与复现
 
 ```sh
 python verify/official.py
 python verify/check.py
+python verify/ledger_checks.py
 python verify/render.py
 ```
 
-前两项为离线标准库命令。最后一项为可选视觉验收，需要 Python Playwright、Chromium、Poppler 和回环网络，通过本地 HTTP 操作真实导出页。截图见 [桌面](evidence/desktop.png)、[小屏](evidence/mobile.png)、[打印首页](evidence/print.png)。测试环境为 Linux x86_64、Python 3.12.14、Chromium 156.0.8078.79。
+前三项为离线标准库命令。最后一项为可选视觉验收，需要 Python Playwright、Chromium、Poppler 和回环网络，通过本地 HTTP 操作真实导出页。截图见 [桌面](evidence/desktop.png)、[小屏](evidence/mobile.png)、[打印首页](evidence/print.png)。测试环境为 Linux x86_64、Python 3.12.14、Chromium 156.0.8078.79。
 
 真实案例为 2025 新加坡世锦赛女子 100 米自由泳预赛（第 23 项）。分别从 7 月 25 日 20:45 生成的报名表和 21:05 生成的出发单提取事实记录，报名 CSV 没有组号或道号。两表姓名/协会及成绩逐人核对，从 84 人算出 9 组，第 1 组 4 人。72 个唯一成绩对应的组与道全部相符。12 人无成绩，完整位置集合相符。公开材料未公布他们的签序，个别 NT 的席位无法独立重建。ID `S001` 等由提取程序分配。仅取姓名、协会、报名成绩及预计道位，省略出生日期。见 [报名事实](data/singapore.csv) 和 [出发单对照](data/official.csv)。
 

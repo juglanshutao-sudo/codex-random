@@ -68,5 +68,61 @@ def render(book, checksum, target):
     template = Path(__file__).with_name('sheet.html').read_text(encoding='utf-8')
     from string import Template
     html = Template(template).substitute(event=event,session=session,revision=revision,stage=stage,count=count,
-                         active=active,lanes=lanes,nav=nav,sections=''.join(sections),distance=book['distance'])
+                         active=active,lanes=lanes,nav=nav,receipt=revision_panel(book,target),sections=''.join(sections),distance=book['distance'])
     (target/'index.html').write_text(html,encoding='utf-8')
+
+
+def revision_panel(book, target):
+    """A secretary's receipt for a modern issue, with machine-readable draw differences."""
+    if book['format']=='lane-book/1':
+        return ''
+    inputs = book['inputs']
+    revisions = {'scratch':'退赛留道','reseed':'重排空道','redraw':'更改抽签种子','freeze':'首次签发'}
+    summary = f'R{book["revision"]:02} · {revisions[book["operation"]]}'
+    info = []
+    if book['reason']:
+        info.append(('事由', book['reason']))
+    if book['parent']:
+        info.append(('前版 SHA-256',book['parent']))
+    if book['previous_seed'] is not None:
+        info.append(('前版种子',book['previous_seed']))
+    info.append(('本版种子',book['seed']))
+    if inputs:
+        info.append(('报名原件', inputs['entries']['file']+' · '+inputs['entries']['sha256']))
+        official = inputs['official_lots']
+        if official:
+            info.append(('裁判签序原件', official['reference']+' · '+official['file']+' · '+official['sha256']))
+    else:
+        info.append(('来源', '本系列从早期冻结件延续，初版未留存原件摘要。'))
+    items = ''.join(f'<dt>{label}</dt><dd>{escape(value)}</dd>' for label,value in info)
+
+    changed = []
+    for member,name,old_status,old_h,old_l,new_status,new_h,new_l in book['changes']:
+        old = cell_text(old_status,old_h,old_l)
+        new = cell_text(new_status,new_h,new_l)
+        changed.append(f'<li><strong>{escape(name)}</strong> · {old} → {new}</li>')
+    if not changed:
+        changed.append('<li>本版没有变更出发位置或退赛状态。</li>')
+    ids = {a['id']:a['name'] for a in book['entries']}
+    def member_label(member):
+        return escape(ids[member])+' ('+escape(member)+')'
+    lot_rows = []
+    for label,lot in book['lots'].items():
+        source = '裁判签序' if lot['source']=='official' else '种子抽签'
+        order = ' → '.join(member_label(member) for member in lot['ids'])
+        lot_rows.append(f'<li><strong>{escape(label)} · {source}</strong><br>{order}</li>')
+    diffs = [f'<li>{escape(label)} · {member_label(member)} · 第 {old} 位 → 第 {new} 位</li>'
+             for label,member,old,new in book['lot_changes']]
+    write_csv(target/'lot-changes.csv',['time','id','name','old_order','new_order'],
+              ([label,member,ids[member],old,new] for label,member,old,new in book['lot_changes']))
+    draw_history = ('<h4>本版签位变化</h4><ul>'+''.join(diffs)+'</ul>') if diffs else ''
+    lots = ('<h4>各并列组签序</h4><ul>'+''.join(lot_rows)+'</ul>') if lot_rows else ''
+    return f'''<details class="issue"><summary>{summary} · 签发依据与变更</summary><div class="receipt">
+    <h3>{summary}</h3><dl>{items}</dl><h4>道次与退赛变化</h4><ul>{''.join(changed)}</ul>
+    {draw_history}{lots}<a href="lot-changes.csv" download>下载签位变更 CSV</a></div></details>'''
+
+
+def cell_text(status, heat, lane):
+    if heat is None:
+        return '已退赛，释放原道'
+    return f'{heat} 组 {lane} 道'+('（已退赛留道）' if status=='withdrawn' else '')

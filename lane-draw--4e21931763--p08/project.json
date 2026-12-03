@@ -1,13 +1,20 @@
 {
-  "batch_id":"20261202-4e21931763",
-  "project_id":"20261202-4e21931763-P08",
-  "title":"泳池排道簿",
-  "category":"C",
-  "core_mechanism":"按距离循环编组、中心向外分道、冻结同分抽签及追踪退赛修订",
-  "status":"V1 frozen candidate; independent review pending",
-  "version":"V1",
-  "keywords":["游泳","预赛","分组排道","同分抽签","竞技体育","CSV"],
-  "run":"python lane_draw.py --help",
-  "demo":"demo/index.html",
-  "review":"evidence/rounds.md"
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P08",
+  "title": "泳池排道簿",
+  "category": "C",
+  "core_mechanism": "按距离循环编组、中心向外分道、冻结同分抽签及追踪退赛修订",
+  "status": "V3 ready for independent recheck",
+  "version": "V3",
+  "keywords": [
+    "游泳",
+    "预赛",
+    "分组排道",
+    "同分抽签",
+    "竞技体育",
+    "CSV"
+  ],
+  "run": "python lane_draw.py --help",
+  "demo": "demo/revision/index.html",
+  "review": "evidence/rounds.md"
 }
