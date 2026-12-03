@@ -1,0 +1,13 @@
+moving oracle: block=1 frames=55 max_abs_error=5.55e-17
+moving oracle: block=7 frames=55 max_abs_error=8.33e-17
+moving oracle: block=18 frames=55 max_abs_error=5.55e-17
+moving oracle: block=53 frames=55 max_abs_error=1.11e-16
+static unit impulse, silent source, 180-degree tie: PASS
+travel: 22050 Hz x 132347 frames; RMS L/R 0.061586/0.058375
+left: 22050 Hz x 132347 frames; RMS L/R 0.079301/0.041945
+right: 22050 Hz x 132347 frames; RMS L/R 0.041945/0.079301
+stored PCM, 1024 versus 137 frames/block: max delta 0 LSB
+stereo source: exit=2 scene error: stereo.wav: expected 1 channel(s)
+mismatched rate: exit=2 scene error: 000.wav: sample rate 22050 differs from source 8000
+same keyframe time: exit=2 scene error: keyframe times must increase from >=0 and linear gains must be in [0,16]
+PASS
