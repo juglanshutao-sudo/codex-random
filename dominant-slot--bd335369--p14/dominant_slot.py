@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sys
 
+from compare_tail import compare_reports, render_comparison
+
 
 @dataclass(frozen=True)
 class Frame:
@@ -151,18 +153,78 @@ def render(report):
     return "\n".join(line.rstrip() for line in lines)
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON field {key!r}")
+        obj[key] = value
+    return obj
+
+
+def verify_value(actual, expected, path="$"):
+    """Compare JSON semantics, including boolean versus integer and every saved tick."""
+    if type(actual) is not type(expected):
+        raise ValueError(f"replay mismatch at {path}: expected {type(expected).__name__}")
+    if isinstance(expected, dict):
+        for key in expected:
+            if key not in actual:
+                raise ValueError(f"replay mismatch at {path}.{key}: missing field")
+            verify_value(actual[key], expected[key], f"{path}.{key}")
+        for key in actual.keys() - expected.keys():
+            raise ValueError(f"replay mismatch at {path}.{key}: unexpected field")
+    elif isinstance(expected, list):
+        if len(actual) != len(expected):
+            raise ValueError(f"replay mismatch at {path}: expected {len(expected)} entries")
+        for i, (item, reference) in enumerate(zip(actual, expected)):
+            verify_value(item, reference, f"{path}[{i}]")
+    elif actual != expected:
+        raise ValueError(f"replay mismatch at {path}: saved {actual!r}, computed {expected!r}")
+
+
+def open_input(path):
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(data, dict) or "schema" not in data:
+        return simulate(*parse_scenario(data)), False
+    if type(data["schema"]) is not int or data["schema"] != 1:
+        raise ValueError("unsupported replay schema (expected 1)")
+    if not isinstance(data.get("frames"), list):
+        raise ValueError("schema 1 replay requires a frames list")
+    rows = []
+    for index, saved in enumerate(data["frames"], 1):
+        if not isinstance(saved, dict) or "identifier" not in saved or "id" in saved:
+            raise ValueError(f"replay frame {index} requires its normalized identifier")
+        row = saved.copy()
+        row["id"] = row.pop("identifier")
+        rows.append(row)
+    report = simulate(*parse_scenario({"frames": rows, "tail_ticks": data.get("tail_ticks")}))
+    verify_value(data, report)
+    return report, True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scenario", type=Path, help="local JSON script")
+    parser.add_argument("scenario", type=Path, help="local scenario or exported schema 1 replay")
     parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--compare-tail", type=int, metavar="TICKS",
+                        help="compare the same traffic with another nonnegative tail duration")
     args = parser.parse_args(argv)
+    if args.compare_tail is not None and args.compare_tail < 0:
+        parser.error("--compare-tail requires a nonnegative integer")
     try:
-        data = json.loads(args.scenario.read_text(encoding="utf-8"))
-        result = simulate(*parse_scenario(data))
+        result, verified = open_input(args.scenario)
     except (ValueError, OSError) as error:
         print(f"dominant-slot: {error}", file=sys.stderr)
         return 2
-    print(json.dumps(result, ensure_ascii=False, indent=2) if args.format == "json" else render(result))
+    if verified:
+        print(f"Verified schema 1 replay: {len(result['rounds'])} rounds, {result['status']}.", file=sys.stderr)
+    formatter = render
+    if args.compare_tail is not None:
+        frames = [Frame(**row) for row in result["frames"]]
+        variant = simulate(args.compare_tail, frames)
+        result = compare_reports(result, variant)
+        formatter = render_comparison
+    print(json.dumps(result, ensure_ascii=False, indent=2) if args.format == "json" else formatter(result))
     return 0
 
 
