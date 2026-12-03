@@ -20,3 +20,17 @@ V1 证据属于作者实测。真机出纸、材料滑移及硬件换色没有�
 独立评审在 390px 宽屏用 12 × 8 mm 矩形轮测得，V1 净稿笔宽 0.42 mm，导出笔宽 0.35 mm，图上边距比文件多 2 mm。现在屏幕净稿与导出调用同一印版布局和路径序列，明确标出纸边、3 mm 留白及 0.35 mm 笔宽。切换净稿时收起播放和动态读数。
 
 运行 `python tests/press.py evidence/v2`，在 1440 × 900 键盘和 390 × 844 触屏分别载入自定义三笔矩形轮。下载并解析 SVG，与屏幕净稿逐属性比较路径数据、填充、笔色、宽度、端帽、连接及整个 viewBox。三条路径全部一致；切回运动后正常播放。已打开两张实际操作截图检查纸张边界及读数收起状态。[输出](../evidence/v2/run.txt) · [桌面](../evidence/v2/v2-proof-1440.png) · [窄屏](../evidence/v2/v2-proof-390.png)
+
+## V3 · 按墨色套印
+
+V1 的每支笔已有一条路径。要用同一支实体笔一次完成多条同色线，还需要将同墨色的路径合版、决定叠色先后，并且让不同色版共享页面原点和实际尺寸。增加分色与全色叠印校样、按版调序、可开关的四角十字、单版 SVG、含全部版及清单的 ZIP。普通整稿保留原有笔序；套印总样采用用户所选色序，后绘制的墨色会覆盖之前的交点。另加入原创四笔双色轮「芦汀双色」。
+
+在 1440 × 900 和 390 × 844 的真正浏览器操作中，将三支笔（绿、锈、绿）组成两个色版，将锈色提前，取出单绿色版并校对下载路径。Python 的 zipfile 核对 CRC 及清单，XML 解析逐一验证各版画幅、四角十字和路径。锈版含笔 2，绿版含笔 1 和 3；总样依次为 2、1、3。刷新还原顺序与对位设定；关闭十字后没有多余图元。单墨色包、大小写混合墨号、旧色移除和不合法设置另有边界试验。两张分版截图已打开检查。[浏览器输出](../evidence/v3/run.txt) · [桌面分版](../evidence/v3/v3-separation-1440.png) · [窄屏分版](../evidence/v3/v3-separation-390.png) · [CLI 与回归](../evidence/v3/cli.txt)
+
+可复现命令：
+```sh
+python tests/press.py /tmp/quill-press
+node tests/ink-order.cjs
+node render.cjs examples/reed-bank.quill.json --plates --marks > /tmp/reed-bank-plates.zip
+unzip -t /tmp/reed-bank-plates.zip
+```

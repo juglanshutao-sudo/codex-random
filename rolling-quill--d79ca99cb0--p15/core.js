@@ -25,7 +25,16 @@
     for (const p of doc.pens) {
       if (!p || !point(p.at)||typeof p.ink!=="string"||!/^#[a-f0-9]{6}$/i.test(p.ink)) throw Error("笔位超出 ±100 mm 或墨色格式错误。");
     }
-    return {version:1,title:doc.title.trim(),vertices:v.map(p=>[...p]),pens:doc.pens.map(p=>({at:[...p.at],ink:p.ink})),cycles:doc.cycles};
+    if(doc.registrationMarks!==undefined && typeof doc.registrationMarks!=="boolean")
+      throw Error("四角对位线设置应为布尔值。");
+    let inkOrder;
+    if (doc.inkOrder!==undefined) {
+      if (!Array.isArray(doc.inkOrder)||doc.inkOrder.length>8||!doc.inkOrder.every(v=>typeof v==="string"&&/^#[a-f0-9]{6}$/i.test(v)))
+        throw Error("套印顺序须为至多 8 个墨色。");
+      const inks=new Set(doc.pens.map(p=>p.ink.toLowerCase()));
+      inkOrder=[...new Set(doc.inkOrder.map(s=>s.toLowerCase()).filter(s=>inks.has(s)))];
+    }
+    return {...(doc.registrationMarks!==undefined?{registrationMarks:doc.registrationMarks}:{}),...(inkOrder?{inkOrder}:{}),version:1,title:doc.title.trim(),vertices:v.map(p=>[...p]),pens:doc.pens.map(p=>({at:[...p.at],ink:p.ink})),cycles:doc.cycles};
   }
   function compile(input) {
     const doc=validate(input), v=doc.vertices, n=v.length, events=[];
@@ -77,11 +86,15 @@
     const layers=lines.map((l,i)=>'<g inkscape:groupmode="layer" inkscape:label="Pen '+(i+1)+'"><path fill="none" stroke="'+m.doc.pens[i].ink+'" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round" d="'+l.d+'"/></g>');
     return {lines,box,layers,viewBox:box.map(fmt).join(' ')};
   }
-  function svg(m) {
-    const page=layout(m), box=page.box;
-    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+fmt(box[2])+'mm" height="'+fmt(box[3])+'mm" viewBox="'+page.viewBox+'"><title>'+escapeXML(m.doc.title)+'</title>\n'+page.layers.join('\n')+'\n</svg>\n';
+  function documentSVG(title,page,contents){
+    const box=page.box;
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+fmt(box[2])+'mm" height="'+fmt(box[3])+'mm" viewBox="'+page.viewBox+'"><title>'+escapeXML(title)+'</title>\n'+contents+'\n</svg>\n';
   }
-  const api={validate,compile,transform,locate,trace,bounds,layout,svg,fmt};
+  function svg(m) {
+    const page=layout(m);
+    return documentSVG(m.doc.title,page,page.layers.join('\n'));
+  }
+  const api={validate,compile,transform,locate,trace,bounds,layout,documentSVG,svg,fmt};
   if (typeof module!=="undefined" && module.exports) module.exports=api;
   else root.Quill=api;
 })(globalThis);

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');
 const Q=require('../core.js'),presets=require('../presets.js');
-const stems=['intertidal','folded-heron','red-echo'];
+const stems=['intertidal','folded-heron','red-echo','reed-bank'];
 for (const [i,doc] of presets.entries()) {
   const dest=path.join(__dirname,'..','examples',stems[i]),m=Q.compile(doc);
   fs.writeFileSync(dest+'.quill.json',JSON.stringify(doc,null,2)+'\n');

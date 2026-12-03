@@ -1,5 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id), Q=window.Quill, examples=window.QuillEditions;
+const Press=window.QuillPress;
+let passInk="",plates=[];
 const key="rolling-quill.plate.v1", deg=a=>a*180/Math.PI;
 let doc=Q.validate(examples[0]), m, page, selected=0, phase=.285, proof=true;
 let frame=0, lastTime=0, rigFrame, drag=null;
@@ -18,6 +20,22 @@ function download(s,type,ext){
   a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 const coords=p=>Q.fmt(p[0])+","+Q.fmt(-p[1]);
+function printing(){return !proof && $("press").open;}
+function refreshPasses(){
+  $("marks").checked=doc.registrationMarks===true;
+  plates=Press.plateSet(m,page,$("marks").checked);
+  if(!plates.some(p=>p.ink===passInk))passInk="";
+  $("pass").replaceChildren(new Option("全色叠印",""));
+  for(const p of plates)$("pass").add(new Option("第 "+p.order+" 版  "+p.ink+"  ·  "+p.pens.length+" 笔",p.ink));
+  $("pass").value=passInk;
+  $("passCount").textContent=plates.length+" 色";
+}
+function passControls(){
+  const p=plates.find(v=>v.ink===passInk);
+  $("earlier").disabled=!p||p.order===1;
+  $("later").disabled=!p||p.order===plates.length;
+  $("passInfo").textContent=p?"第 "+p.order+" / "+plates.length+" 版　·　绘笔 "+p.pens.join("、"):"按版序叠印。选取单色可调整先后顺序。";
+}
 function renderStage(){
   const stage=$("stage"), b=page.box;
   let box=b, guides="";
@@ -32,12 +50,19 @@ function renderStage(){
   stage.setAttribute("viewBox",proof?box.map(Q.fmt).join(" "):page.viewBox);
   stage.dataset.mode=proof?"motion":"art";
   stage.setAttribute("aria-label",proof?"绘笔的滚线与当前轮板姿态":"实际输出画幅与绘笔路径");
-  stage.innerHTML=guides+page.layers.join("")+(proof?'<g id="body"></g>':"");
+  const printingNow=printing();
+  const inkArt=printingNow?Press.content(plates,passInk):page.layers.join("");
+  stage.innerHTML=guides+inkArt+(proof?'<g id="body"></g>':"");
   $("motion").setAttribute("aria-pressed",String(proof));$("art").setAttribute("aria-pressed",String(!proof));
   $("legend").textContent=proof?"● 当前支点　◎ 所选绘笔":"纸边留白 3 mm　·　笔宽 0.35 mm";
+  $("press").hidden=proof;
+  $("exportLabel").textContent=printingNow?(passInk?"导出本色 SVG":"导出套印 SVG"):"导出 SVG";
+  if(printingNow && $("marks").checked)$("legend").textContent="四角对位线 1.3 mm　·　笔宽 0.35 mm";
+  passControls();
   $("units").textContent=proof?"1 unit = 1 mm":"实际画幅";
   $("transport").hidden=!proof;$("readings").hidden=!proof;
-  $("plateName").textContent=doc.vertices.length+" 边轮  /  "+doc.pens.length+" 支绘笔  /  "+doc.cycles+" 圈";
+  const pass=printingNow && plates.find(v=>v.ink===passInk);
+  $("plateName").textContent=pass?"第 "+pass.order+" / "+plates.length+" 色版  ·  "+pass.ink+"  ·  "+pass.pens.length+" 笔":doc.vertices.length+" 边轮  /  "+doc.pens.length+" 支绘笔  /  "+doc.cycles+" 圈";
   $("plateMetric").textContent=b[2].toFixed(1)+" × "+b[3].toFixed(1)+" mm";
   paintPose();
 }
@@ -88,7 +113,7 @@ function renderNibs(){
   $("add").disabled=doc.pens.length>=8;$("remove").disabled=doc.pens.length<=1;
 }
 function rebuild({sync=false,keepScale=false}={}){
-  m=Q.compile(doc);page=Q.layout(m);
+  m=Q.compile(doc);page=Q.layout(m);refreshPasses();
   $("workName").textContent=doc.title;$("perimeter").innerHTML=m.perimeter.toFixed(2)+' <span>mm</span>';
   $("totalEvents").textContent=m.events.length+" 次";$("rows").innerHTML=m.events.map(e=>"<tr>"+[e.cycle,"V"+(e.i+1),e.x.toFixed(3),deg(e.angle).toFixed(2),deg(e.swept).toFixed(2)].map(s=>"<td>"+s+"</td>").join("")+"</tr>").join("");
   renderRig(keepScale);renderNibs();renderStage();
@@ -120,14 +145,35 @@ $("apply").onclick=()=>{stop();change(d=>{
     return pieces.map(Number);});d.cycles=$("cycles").valueAsNumber;
 },{sync:true});};
 $("title").onchange=()=>{if(!change(d=>d.title=$("title").value))$("title").value=doc.title;};
-function loadDoc(data){const v=Q.validate(data);stop();doc=v;selected=0;phase=0;proof=true;rebuild({sync:true});message("已打开「"+doc.title+"」。");persist();}
+function loadDoc(data){const v=Q.validate(data);stop();doc=v;selected=0;phase=0;proof=true;passInk="";$("press").open=false;$("marks").checked=false;rebuild({sync:true});message("已打开「"+doc.title+"」。");persist();}
 examples.forEach((v,i)=>$("preset").add(new Option(v.title,String(i))));
 $("preset").onchange=()=>{if($("preset").value!=="")loadDoc(examples[Number($("preset").value)]);$("preset").value="";};
 $("open").onclick=()=>$("file").click();
 $("file").onchange=async()=>{try{
   const file=$("file").files[0];if(!file)return;if(file.size>100000)throw Error("稿件超过 100 KB。");loadDoc(JSON.parse(await file.text()));
 }catch(err){message("未载入："+err.message,true);}finally{$("file").value="";}};
-$("export").onclick=()=>{download(Q.svg(m),"image/svg+xml",".svg");message("已导出 "+doc.pens.length+" 条分笔路径。");};
+$("export").onclick=()=>{
+  const separate=printing();
+  const data=separate?Press.serialize(m,page,plates,passInk):Q.svg(m);
+  const suffix=separate?(passInk?"-"+passInk.slice(1):"-overprint"):"";
+  download(data,"image/svg+xml",suffix+".svg");
+  message(separate?"已导出当前套印校样。":"已导出 "+doc.pens.length+" 条分笔路径。");
+};
+$("press").ontoggle=()=>{if(m)renderStage();};
+$("pass").onchange=()=>{passInk=$("pass").value;renderStage();};
+$("marks").onchange=()=>{const enabled=$("marks").checked;change(d=>d.registrationMarks=enabled);};
+function movePass(step){
+  const order=Press.passes(doc),i=order.indexOf(passInk),j=i+step;
+  if(i<0||j<0||j>=order.length)return;
+  [order[i],order[j]]=[order[j],order[i]];
+  change(d=>d.inkOrder=order);
+}
+$("earlier").onclick=()=>movePass(-1);
+$("later").onclick=()=>movePass(1);
+$("pack").onclick=()=>{
+  download(Press.zip(Press.archiveFiles(m,page,$("marks").checked)),"application/zip","-plates.zip");
+  message("已导出 "+plates.length+" 个色版、总样和套印清单。");
+};
 $("save").onclick=()=>{download(JSON.stringify(doc,null,2)+"\n","application/json",".quill.json");message("已保存可重新打开的稿件。");};
 $("csv").onclick=()=>{const records=m.events.map(e=>[e.cycle,e.i+1,Q.fmt(e.x),Q.fmt(deg(e.angle)),Q.fmt(deg(e.swept))].join(","));
   download(["cycle,vertex,pivot_x_mm,turn_deg,start_deg",...records].join("\n")+"\n","text/csv",".csv");};
