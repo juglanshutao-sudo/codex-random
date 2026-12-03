@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>销售地域审阅表</title>
+<style>
+:root{color-scheme:light;--ink:#212d2a;--muted:#52635c;--line:#c9cfc6;--paper:#fffefa;--accent:#245747}
+*{box-sizing:border-box}body{margin:0;background:#f2f2e9;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1060px,100%);margin:auto;padding:38px clamp(16px,4vw,56px) 64px;background:var(--paper);min-height:100vh}
+header{padding-bottom:18px;border-bottom:3px double #556b5d}h1{font:600 clamp(28px,5vw,44px)/1.25 Georgia,"Songti SC",serif;letter-spacing:.04em;margin:0}
+p{margin:.45em 0 0;color:var(--muted)}form{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin:24px 0 8px}
+label{font-size:.86rem;color:var(--muted);display:grid;gap:4px}select,input{background:white;color:var(--ink);border:1px solid #97a79f;border-radius:3px;padding:.42rem .65rem;font:inherit;min-height:2.35rem;max-width:100%}
+input{width:15rem}details{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:3px}
+details.attention{border-left-color:#a14e28}summary{display:flex;align-items:center;gap:.8em;padding:10px 14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:'▸';color:var(--muted)}details[open]>summary::before{content:'▾'}
+summary b{font-family:ui-monospace,monospace}summary .status{margin-left:auto}summary strong{overflow-wrap:anywhere}
+.status{font-size:.84rem;border:1px solid var(--line);border-radius:3px;padding:.10rem .45rem;white-space:nowrap}
+.attention .status{color:#793b1c;background:#fff2df;border-color:#d4b18c}
+.trace{border-top:1px solid var(--line);padding:12px 16px 16px;background:#f9faf5;overflow-wrap:anywhere}
+.trace ol{padding-left:1.5rem;margin:.7em 0}.trace li+li{margin-top:.65em}.trace code{font-size:.87em}.trace small{display:block;color:var(--muted)}
+:focus-visible{outline:3px solid #1b6a94;outline-offset:3px}#count{font-variant-numeric:tabular-nums}noscript{display:block;padding:1rem;color:#793b1c}
+@media(max-width:540px){form{gap:.7rem}summary{gap:.45em;font-size:.9rem}.status{font-size:.75rem}}
+</style></head><body><main>
+<header><h1>销售地域审阅表</h1><p>按国家核对出版社声明。展开一行，可查看命中的声明、被排除的领地及 ROW 处理依据。</p></header>
+<form onsubmit="return false"><label>国家<select id="country"><option value="">全部国家</option></select></label>
+<label>结论<select id="status"><option value="">全部结论</option></select></label>
+<label>产品记录<input type="search" id="query" placeholder="查找 RecordReference"></label></form>
+<p id="count" role="status" aria-live="polite"></p><section id="results" aria-label="逐国核对结果"></section>
+<noscript>启用 JavaScript 以展开报告。命令行导出的 markets.csv 和 audit.json 也可直接查阅。</noscript>
+</main>
+<script type="application/json" id="audit-data">[{"file":"examples/03-conflict.xml","product":1,"record_reference":"CA-OVERLAP","country":"CA","status":"conflict","issues":["overlapping SalesRights"],"statements":[{"path":"PublishingDetail/SalesRights[1]","raw_type":"01","scope":"match","reason":"WORLD in RegionsIncluded","selectors":{"CountriesIncluded":[],"CountriesExcluded":[],"RegionsIncluded":["WORLD"],"RegionsExcluded":[]},"restrictions":[]},{"path":"PublishingDetail/SalesRights[2]","raw_type":"02","scope":"match","reason":"CA in CountriesIncluded","selectors":{"CountriesIncluded":["CA"],"CountriesExcluded":[],"RegionsIncluded":[],"RegionsExcluded":[]},"restrictions":[]}],"restrictions":[]},{"file":"examples/03-conflict.xml","product":1,"record_reference":"CA-OVERLAP","country":"US","status":"exclusive","issues":[],"statements":[{"path":"PublishingDetail/SalesRights[1]","raw_type":"01","scope":"match","reason":"WORLD in RegionsIncluded","selectors":{"CountriesIncluded":[],"CountriesExcluded":[],"RegionsIncluded":["WORLD"],"RegionsExcluded":[]},"restrictions":[]},{"path":"PublishingDetail/SalesRights[2]","raw_type":"02","scope":"outside","reason":"US outside the included territory","selectors":{"CountriesIncluded":["CA"],"CountriesExcluded":[],"RegionsIncluded":[],"RegionsExcluded":[]},"restrictions":[]}],"restrictions":[]}]</script><!-- end audit-data -->
+<script>
+"use strict";
+const rows = JSON.parse(document.querySelector("#audit-data").textContent);
+const labels = {exclusive:"排他授权", non_exclusive:"非排他授权", not_for_sale:"声明不可售",
+                overlap:"声明重叠", conflict:"声明冲突", missing:"信息不全", review:"待人工核对"};
+const scope = {match:"命中", outside:"未覆盖", uncertain:"范围待核", fallback:"使用 ROW", unused:"ROW 未使用"};
+const flags = new Set(["conflict", "overlap", "missing", "review"]);
+const id = key => document.getElementById(key);
+const make = (tag, value, cls) => {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (cls) element.className = cls;
+  return element;
+};
+for (const country of [...new Set(rows.map(r => r.country))].sort()) id("country").add(new Option(country, country));
+for (const [code, name] of Object.entries(labels)) {
+  if (rows.some(r => r.status === code)) id("status").add(new Option(name, code));
+}
+function evidence(row) {
+  const panel = make("div", undefined, "trace");
+  panel.append(make("code", row.file + " · Product[" + row.product + "]"));
+  if (row.issues.length) panel.append(make("p", row.issues.join(" / ")));
+  const list = make("ol");
+  for (const s of row.statements) {
+    const item = make("li");
+    item.append(make("strong", (scope[s.scope] || s.scope) + " · "),
+                make("code", s.path + " = " + (s.raw_type || "∅")), make("small", s.reason));
+    for (const [key, values] of Object.entries(s.selectors || {})) {
+      if (values.length) item.append(make("small", key + " = " + values.join(" ")));
+    }
+    for (const restriction of s.restrictions || []) item.append(make("small", restriction));
+    list.append(item);
+  }
+  panel.append(list);
+  for (const restriction of row.restrictions) panel.append(make("small", restriction));
+  return panel;
+}
+function render() {
+  const query = id("query").value.trim().toLowerCase();
+  const found = rows.filter(r => (!id("country").value || id("country").value === r.country)
+                && (!id("status").value || id("status").value === r.status)
+                && r.record_reference.toLowerCase().includes(query));
+  id("count").textContent = "显示 " + found.length + " / " + rows.length + " 条逐国记录";
+  const result = document.createDocumentFragment();
+  for (const row of found) {
+    const d = make("details", undefined, flags.has(row.status) ? "attention" : "");
+    const summary = make("summary");
+    summary.append(make("b",row.country), make("strong",row.record_reference || "（缺 RecordReference）"),
+                   make("span",labels[row.status], "status"));
+    d.append(summary);
+    d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(evidence(row)); });
+    result.append(d);
+  }
+  id("results").replaceChildren(result);
+}
+id("country").addEventListener("change", render);
+id("status").addEventListener("change", render);
+id("query").addEventListener("input", render);
+render();
+</script></body></html>

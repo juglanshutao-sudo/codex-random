@@ -1,40 +1,43 @@
 {
-  "label": "Run two independent reviewer probes on the frozen research implementations",
+  "label": "Freeze P15 rights review and replay four independently written research oracles",
   "tasks": [
     {
-      "directory": "group-overbook--aab35e--p01",
+      "directory": "onix-rights--aab35e--p15",
+      "port": 8115,
       "commands": [
         [
           "python3",
-          "booking.py",
-          "scan",
-          "--capacity",
-          "1",
-          "--low",
-          "1",
-          "--high",
-          "2",
-          "--p",
-          "1e-162",
-          "--rho",
-          "0",
-          "--group",
-          "1",
-          "--empty",
-          "0",
-          "--excess",
-          "1e12",
-          "--inspect",
-          "2"
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        [
+          "python3",
+          "rights.py",
+          "demo",
+          "--out",
+          "/tmp/p15-rights"
+        ],
+        [
+          "python3",
+          "../_lab/batches/20261202-aab35e60dc/verify-rights-browser.py"
         ]
+      ],
+      "capture": [
+        "evidence/screens/desktop.png",
+        "evidence/screens/mobile.png"
       ]
     },
     {
       "directory": "matching-sensitivity--aab35e--p03",
       "commands": [
         [
-          "python3",
-          "../_lab/batches/20261202-aab35e60dc/reviews/replay-p03.py"
+          "sh",
+          "-c",
+          "cd .. && node _lab/batches/20261202-aab35e60dc/reviews/replay-oracles.mjs"
         ]
       ]
     }
