@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "让时终点",
   "category": "C",
-  "status": "审查中",
-  "version": "V1",
+  "status": "待独立复验",
+  "version": "V3",
   "core_mechanism": "给俱乐部计时表补上起航组、圈数和本地让时系数，重算每位选手的成绩。",
   "mechanism_detail": "Match each sail entry to its start group and locally supplied handicap. Derive elapsed time per boat, scale eligible entries to common lap count in average-lap mode, apply 1000/PN with exact arithmetic, and apply the announced timing precision for ties.",
   "owner": "/root/p06",
@@ -14,8 +14,8 @@
   "keywords": [
     "yardstick-finish"
   ],
-  "review_status": "独立初审",
+  "review_status": "复验中",
   "run": "README.md",
   "demo": "evidence/dusk.txt",
-  "code_commit": "971bc0b012d0c482daf17c67fd12804dd5cf8bae"
+  "code_commit": "e17db210d9c76eea9543e100776f279797442829"
 }
