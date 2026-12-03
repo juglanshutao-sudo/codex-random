@@ -55,3 +55,17 @@ python3 verify.py
 ```sh
 python3 research/plot.py evidence/v1/study/rates.csv regenerated.png
 ```
+
+## 匹配误警时，两种均值会点名同一批实验室
+
+用相同数字阈值比较两种方法，会同时改变对噪声和偏移的敏感度。若保持含自身阈值 t，将留一阈值改成 tn/(n−1)，两种判定对任何固定 n 的同一轮次逐室相等；排序、ROC 和所有由这组标记统计的误警与漏警率也相同。这里的 n 须相同，混合不同规模时需分别换算。这个恒等式与噪声分布或偏移室数量无关。
+
+五室、仅一室偏移时，两法均用 2，漏警率分别为 49.835% 与 32.625%。若用 2 和 2.5，二者都为 49.835%。若按正态全无偏情形分别校准至逐室 5% 误警，五室截点约 1.753045 和 2.191306，单室偏移漏警率均为 39.17%。在冻结的 5、10、20、30 室抽样和四种偏移组合上，两套匹配规则各做 5,200,000 对逐室触阈比较，逐个删除重算后两套各有 0 对不一致。[决策计数](evidence/v2/calibration/decisions.csv) · [同轮率差与标准误](evidence/v2/calibration/rates.csv)
+
+```sh
+python3 calibrate.py --out my-calibration
+python3 verify_calibration.py
+python3 decimal_regression.py
+```
+
+CSV 入口按所给十进制数构成分数，精确比较 `|score| >= threshold`，`score_fraction` 给出未舍入的分数。其余数字列最多显示 34 位有效数，数值文本各支持至多 1,000 位有效数字及绝对值至多 1,000 的十进制幂。研究规则把恰好 2 计入复测；Eurachem 指南 7.2 的通常约定是 |z|≤2 无信号，2<|z|<3 警示，|z|≥3 行动。比对研究的操作阈值应明确记录。[当前完整单轮输出](demo/scores-exact.csv) · [原问题与修复后重放](evidence/v2/decimal-replay.txt) · [Eurachem 指南](https://www.eurachem.org/images/stories/Guides/pdf/EPT_2021_P1_EN.pdf)
