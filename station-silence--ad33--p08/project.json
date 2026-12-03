@@ -10,7 +10,7 @@
   "version": "V3",
   "status": "独立复验通过",
   "run": "python3 -B station_silence.py examples/hand/*.dly --element PRCP --start 2023-12-29 --end 2024-01-03 --coverage examples/hand/coverage.csv --out report",
-  "demo": "evidence/v1/holdout.json",
+  "demo": "evidence/v3/noaa_leaveout.json",
   "source_revision": "d0397ec44e40ea918d620895a61d9ff74f5c4ed7",
   "reproducibility": "ITERATIONS.md",
   "research_brief": "brief.json",
