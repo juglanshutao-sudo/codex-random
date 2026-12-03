@@ -1,0 +1,52 @@
+{
+  "method": "adaptive",
+  "stats": {
+    "queries": 2,
+    "hits": 2,
+    "warm_flows": 0,
+    "initial_flows": 3,
+    "cold_flows": 3,
+    "warm_ns": 210874,
+    "initial_ns": 1388389,
+    "cold_ns": 1599263,
+    "distinct_misses": 0,
+    "fallback_mode": "none"
+  },
+  "answers": [
+    {
+      "query": [
+        0,
+        3
+      ],
+      "value": 1,
+      "source": "old-witness",
+      "side": [
+        2,
+        3
+      ],
+      "tree_edge": [
+        1,
+        2
+      ],
+      "old_value": 2
+    },
+    {
+      "query": [
+        3,
+        0
+      ],
+      "value": 1,
+      "source": "old-witness",
+      "side": [
+        2,
+        3
+      ],
+      "tree_edge": [
+        1,
+        2
+      ],
+      "old_value": 2
+    }
+  ],
+  "verified_by": "exhaustive"
+}

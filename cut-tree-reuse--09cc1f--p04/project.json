@@ -4,13 +4,50 @@
   "category": "F",
   "directory": "cut-tree-reuse--09cc1f--p04",
   "owner": "/root/p04",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "user": "反复查询无向容量图最小割的图算法研究者",
   "action": "选择图族、边更新及查询集合，检查更新后最小割的值、切面和求流成本",
-  "mechanism": "在旧 Gomory–Hu 树路径上寻找可达新割下界的并列瓶颈见证，对其余查询求最大流",
+  "mechanism": "旧割树路径见证认证单边更新后的最小割，增容只需检查首末瓶颈的跨边状态，按整批缺证点对数选择逐对求流或重建",
   "form": "Python 3.10+ / NetworkX 3.4.2；命令行工具及可复现的配对实验",
-  "keywords": ["minimum cut", "Gomory–Hu tree", "graph update", "certificate"],
-  "entrypoints": ["cli.py", "make_case.py", "validate.py", "experiment.py", "summarize.py"],
-  "evidence": {"V0": ["v0.py", "evidence/v0.json"], "V1": ["examples", "evidence/raw.csv", "evidence/summary.md", "evidence/validation.json", "evidence/demo.json"]}
+  "keywords": [
+    "minimum cut",
+    "Gomory–Hu tree",
+    "graph update",
+    "certificate"
+  ],
+  "entrypoints": [
+    "cli.py",
+    "make_case.py",
+    "validate.py",
+    "experiment.py",
+    "summarize.py",
+    "orientation.py",
+    "batch_study.py",
+    "revision_summary.py"
+  ],
+  "evidence": {
+    "V0": [
+      "v0.py",
+      "evidence/v0.json"
+    ],
+    "V1": [
+      "examples",
+      "evidence/raw.csv",
+      "evidence/summary.md",
+      "evidence/validation.json",
+      "evidence/demo.json"
+    ],
+    "V2": [
+      "evidence/orientation-reproduction.txt",
+      "evidence/orientation.csv",
+      "evidence/revision-summary.md"
+    ],
+    "V3": [
+      "evidence/batches.csv",
+      "evidence/revision-summary.md",
+      "evidence/revision-validation.json",
+      "evidence/adaptive-tree.json"
+    ]
+  }
 }

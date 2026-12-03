@@ -1,5 +1,6 @@
 """Single-update all-pairs minimum-cut queries on simple undirected graphs."""
 from dataclasses import dataclass
+from random import Random
 from time import perf_counter_ns
 
 import networkx as nx
@@ -110,41 +111,90 @@ class Answer:
     old: int | None = None
 
 
-def run(graph, update, queries, method, old=None):
+METHODS = ("direct", "rebuild", "single", "uniform", "all", "memo", "adaptive")
+
+
+def tree_answer(snap, s, t):
+    value, (edge,) = bottlenecks(snap, s, t, first_only=True)
+    return Answer(value, snap.sides[edge], "new-tree", edge)
+
+
+def old_answer(snap, update, delta, s, t, selection, seed):
+    if selection == "uniform":
+        s, t = sorted((s, t))
+    value, candidates = bottlenecks(snap, s, t, first_only=(selection == "single"))
+    if selection == "uniform":
+        # Canonical path order and a seed per unordered pair. The draw does not
+        # observe the update and stays fixed across repeated queries.
+        rng = Random(f"{seed}/{s}/{t}")
+        candidates = [rng.choice(candidates)]
+    if selection == "adaptive" and delta > 0 and len(candidates) > 2:
+        # Intersection with the update path is contiguous in this tree path.
+        candidates = [candidates[0], candidates[-1]]
+    for edge in candidates:
+        side = snap.sides[edge]
+        if delta == 0 or (delta < 0) == separates(side, *update[:2]):
+            return Answer(value + min(delta, 0), side, "old-witness", edge, value)
+    return None
+
+
+def flow_answer(graph, s, t):
+    value, side = independent_cut(graph, s, t)
+    return Answer(value, side, "flow")
+
+
+def batch_cached(old, updated, update, delta, queries, method, seed):
+    """Certify unordered pairs once; resolve all remaining pairs together."""
+    keys = [tuple(sorted(pair)) for pair in queries]
+    resolved = {}
+    pending = []
+    for pair in dict.fromkeys(keys):
+        witness = old_answer(old, update, delta, *pair, method, seed)
+        if witness is None:
+            pending.append(pair)
+        else:
+            resolved[pair] = witness
+    use_tree = method == "adaptive" and len(pending) >= len(updated) - 1
+    if use_tree:
+        fresh = snapshot(updated)
+        for pair in pending:
+            resolved[pair] = tree_answer(fresh, *pair)
+        flows = fresh.flows
+    else:
+        for pair in pending:
+            resolved[pair] = flow_answer(updated, *pair)
+        flows = len(pending)
+    answers = [resolved[pair] for pair in keys]
+    route = "none" if not pending else ("tree" if use_tree else "flow")
+    return answers, flows, {"distinct_misses": len(pending), "fallback_mode": route}
+
+
+def run(graph, update, queries, method, old=None, seed=20261202):
     """Time graph copy, update, and answers; expose the separate snapshot charge."""
-    if method not in ("direct", "rebuild", "single", "all"):
+    if method not in METHODS:
         raise ValueError(f"unknown method {method}")
-    needs_old = method in ("single", "all")
+    needs_old = method not in ("direct", "rebuild")
     if needs_old and old is None:
         old = snapshot(graph)
     start = perf_counter_ns()
     updated, delta = change(graph, update)
-    fresh = snapshot(updated) if method == "rebuild" else None
-    flows = fresh.flows if fresh else 0
-    answers = []
-    hits = 0
-    for s, t in queries:
-        if fresh:
-            value, candidates = bottlenecks(fresh, s, t, first_only=True)
-            edge = candidates[0]
-            answers.append(Answer(value, fresh.sides[edge], "new-tree", edge))
-            continue
-        if needs_old:
-            value, candidates = bottlenecks(old, s, t, first_only=(method == "single"))
-            for edge in candidates:
-                side = old.sides[edge]
-                crosses = separates(side, *update[:2])
-                if delta == 0 or (delta < 0) == crosses:
-                    answers.append(Answer(value + min(delta, 0), side, "old-witness", edge, value))
-                    hits += 1
-                    break
-            else:
-                edge = None
-            if edge is not None:
-                continue
-        value, side = independent_cut(updated, s, t)
-        flows += 1
-        answers.append(Answer(value, side, "flow"))
+    extra = {}
+    if method in ("memo", "adaptive"):
+        answers, flows, extra = batch_cached(old, updated, update, delta, queries, method, seed)
+    elif method == "rebuild":
+        fresh = snapshot(updated)
+        answers = [tree_answer(fresh, s, t) for s, t in queries]
+        flows = fresh.flows
+    else:
+        answers = []
+        flows = 0
+        for s, t in queries:
+            witness = old_answer(old, update, delta, s, t, method, seed) if needs_old else None
+            if witness is None:
+                witness = flow_answer(updated, s, t)
+                flows += 1
+            answers.append(witness)
+    hits = sum(answer.source == "old-witness" for answer in answers)
     elapsed = perf_counter_ns() - start
     build_ns = old.elapsed_ns if needs_old else 0
     build_flows = old.flows if needs_old else 0
@@ -152,6 +202,7 @@ def run(graph, update, queries, method, old=None):
         "queries": len(queries), "hits": hits, "warm_flows": flows,
         "initial_flows": build_flows, "cold_flows": build_flows + flows,
         "warm_ns": elapsed, "initial_ns": build_ns, "cold_ns": elapsed + build_ns,
+        **extra,
     }
 
 

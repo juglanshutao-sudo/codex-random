@@ -67,3 +67,16 @@ def scenarios(graph, labels, seed, scale=False):
                     ordered = pairs if locality == "uniform" else nearest
                     batch = ordered if size == "all" else ordered[:int(size)]
                     yield location, direction, size, locality, update, batch
+
+
+def batches(graph, seed):
+    choices = list(combinations(graph, 2))
+    rng = Random(seed + 101 * len(graph))
+    rng.shuffle(choices)
+    length = min(len(choices), 2 * len(graph))
+    sparse = choices[:4]
+    repeated = (sparse * (length // len(sparse) + 1))[:length]
+    rng.shuffle(repeated)
+    yield "small", sparse
+    yield "distinct", choices[:length]
+    yield "repeat", [pair[::-1] if i % 2 == 0 else pair for i, pair in enumerate(repeated)]

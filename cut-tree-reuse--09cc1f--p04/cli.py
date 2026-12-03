@@ -3,20 +3,21 @@ import argparse
 import json
 from pathlib import Path
 
-from cuts import audit, parse_case, run
+from cuts import METHODS, audit, parse_case, run
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", type=Path)
-    parser.add_argument("--method", choices=["all", "single", "direct", "rebuild"], default="all")
+    parser.add_argument("--method", choices=METHODS, default="all")
+    parser.add_argument("--seed", default=20261202, type=int, help="seed for uniform single-witness draws")
     parser.add_argument("--audit", action="store_true", help="verify every cut in the result")
     args = parser.parse_args()
     try:
         graph, update, queries = parse_case(json.loads(args.case.read_text()))
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    answers, stats = run(graph, update, queries, args.method)
+    answers, stats = run(graph, update, queries, args.method, seed=args.seed)
     out = {"method": args.method, "stats": stats, "answers": []}
     if args.audit:
         out["verified_by"] = audit(graph, update, queries, answers)
