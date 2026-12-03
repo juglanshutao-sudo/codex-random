@@ -16,17 +16,17 @@
   "demand_driven": false,
   "status": "已通过独立复验",
   "references": "charter.json",
-  "version": "V3",
-  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "version": "V3.1",
+  "verified_code": "83464a302e0521fe2b5c5f99454b15aacd92bfb8",
   "run": "python siren.py score.json --out replay",
   "demo": "performance/dawn.wav",
   "review": "../_lab/batches/20261202-e4635f3d/reviews/P11-acceptance.md",
   "acceptances": [
     {
       "reviewer": "/root/mediaengine",
-      "role": "独立操作与终验",
-      "file": "../_lab/batches/20261202-e4635f3d/reviews/P11-practical-final.md",
-      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+      "role": "数字成品终验与错误恢复独立补验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P11-diagnostic-final.md",
+      "code": "83464a302e0521fe2b5c5f99454b15aacd92bfb8"
     }
   ],
   "scope": "三条共轴孔环按同一转速谱发声，留下三章连续声诗、总谱、可改演分轨及整轨录音。",

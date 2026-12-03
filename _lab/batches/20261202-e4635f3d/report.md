@@ -4,23 +4,24 @@
 
 [批次展厅](index.html) · [远端保存回执](delivery.json)。在完整检出的仓库根目录运行 `python3 -m http.server 3000 --bind 127.0.0.1` 后，打开 `http://127.0.0.1:3000/_lab/batches/20261202-e4635f3d/` 可直接播放和操作。下表也可直接在 GitHub 浏览。
 
+展厅在 Chromium 的 1280 × 900 与 390 × 844 视口均已实测。四个分类可跳转，16 个演示可读取，交互电影可以从列表进入。运行画面见[桌面截图](exhibition/desktop.webp)与[手机宽度截图](exhibition/mobile.webp)。
+
 ## 从一件作品开始
 
 - 想看一部可以改演的作品，选 P09。先看原版，再定格改针、移动灯光并重放。
 - 想看真实仪器数据，选 P07。先用随附的观测片段跑通，再按来源记录获取 185.69 秒完整观测。
 - 想复现一个反例，选 P04。相差约两米的端点可以让初始方位翻转近 180°，同时可用高精度积分核对两条分支。
 
-浏览器作品可在自己的电脑本地运行。以下命令只检出针幕电影，其他作品可替换为表中的独立目录。
+以下命令检出本批 16 个项目、展厅和公共索引。可在本机直接游玩、放映或查阅报告。
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/juglanshutao-sudo/codex-random.git
 cd codex-random
-git sparse-checkout set pinlight-ferry--e4635f3d--p09
-cd pinlight-ferry--e4635f3d--p09
+git sparse-checkout set --no-cone '/_lab/batches/20261202-e4635f3d/' '/_lab/catalog/' '/*--e4635f3d--p*/'
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-打开 `http://127.0.0.1:3000/`。科学、命令行和打印作品的依赖与离线入口见各自 README。
+打开 `http://127.0.0.1:3000/_lab/batches/20261202-e4635f3d/`。科学、命令行和打印作品的依赖与离线入口见各自 README。
 
 ## 作品、证据与运行
 
@@ -36,7 +37,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 | P08 | [折弯试片账 · Coupon Fold](../../../coupon-fold--e4635f3d--p08/) | C | V3 · 已通过独立复验 | 用重复试片反算特定工况的折弯扣除，校验多折截面内面和展开尺寸，并导出可复核的下料包。 | [演示](../../../coupon-fold--e4635f3d--p08/evidence/offset/sheet.html) · [独立复验](reviews/P08-acceptance.md) |
 | P09 | [最后一班渡船 · 侧光针幕](../../../pinlight-ferry--e4635f3d--p09/) | A | V3 · 已通过独立复验 | 播放三幕针幕电影，定格刻针、改灯、精确定位编辑点，并从头重放一份可保存的改演工程。 | [演示](../../../pinlight-ferry--e4635f3d--p09/evidence/last-ferry.mp4) · [独立复验](reviews/P09-acceptance.md) |
 | P10 | [末班验票室](../../../last-punch-office--e4635f3d--p10/) | B | V3 · 已通过独立复验 | 在六班末班车上用单孔对照试验筛选判票规程，签发后以乘客来票检验假说并复盘反例。 | [演示](../../../last-punch-office--e4635f3d--p10/evidence/desktop.png) · [独立复验](reviews/P10-acceptance.md) |
-| P11 | [轴上的黎明 · 三孔圈声诗](../../../ferry-siren--e4635f3d--p11/) | A | V3 · 已通过独立复验 | 三条共轴孔环按同一转速谱发声，留下三章连续声诗、总谱、可改演分轨及整轨录音。 | [演示](../../../ferry-siren--e4635f3d--p11/performance/dawn.wav) · [独立复验](reviews/P11-acceptance.md) |
+| P11 | [轴上的黎明 · 三孔圈声诗](../../../ferry-siren--e4635f3d--p11/) | A | V3.1 · 已通过独立复验 | 三条共轴孔环按同一转速谱发声，留下三章连续声诗、总谱、可改演分轨及整轨录音。 | [演示](../../../ferry-siren--e4635f3d--p11/performance/dawn.wav) · [独立复验](reviews/P11-acceptance.md) |
 | P12 | [半张月台 · 抽片纸芝居](../../../folding-wharf--e4635f3d--p12/) | A | V4 · 已通过独立复验 | 一套可按顺序抽演的 A4 纸芝居。半抽停点依次显露线索，表演者循背稿演完六幕，再将卡堆复位。 | [演示](../../../folding-wharf--e4635f3d--p12/edition/half-platform.pdf) · [独立复验](reviews/P12-acceptance.md) |
 | P13 | [雾中插景 · Depth Seams](../../../depth-seams--e4635f3d--p13/) | G | V3 · 已通过独立复验 | 在深像素的体积区间中插层、移动与遮挡，可追踪像素的贡献并重开合成。 | [演示](../../../depth-seams--e4635f3d--p13/evidence/fence-crossing.png) · [独立复验](reviews/P13-acceptance.md) |
 | P14 | [折返行 · Bidi Run Sheet](../../../bidi-run-sheet--e4635f3d--p14/) | G | V3 · 已通过独立复验 | 检查双向文本在既定换行处的视觉次序、逻辑位置与段级/行级差异，并核验存档与独立实现。 | [演示](../../../bidi-run-sheet--e4635f3d--p14/evidence/after.txt) · [独立复验](reviews/P14-acceptance.md) |
@@ -57,7 +58,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 | P08 | `python fold.py inspect examples/config.json examples/coupons.csv` | [ad929225cc](https://github.com/juglanshutao-sudo/codex-random/commit/ad929225ccf95530e5fcae984234409918e73001) | 软件几何与工况检查经过复算，实际折弯回弹、机床定位和制造精度未经本批实物试验。 |
 | P09 | `python3 -m http.server 3000 --bind 127.0.0.1` | [26a2456f76](https://github.com/juglanshutao-sudo/codex-random/commit/26a2456f76a60113415d645fff4a5237a22bb2b0) | 浏览器和数字影片经实测；真实针幕机械的光学响应未经测量。 |
 | P10 | `python3 -m http.server 3000 --bind 127.0.0.1` | [26a2456f76](https://github.com/juglanshutao-sudo/codex-random/commit/26a2456f76a60113415d645fff4a5237a22bb2b0) | 验证覆盖内置规则词汇和六章有限状态空间；没有真人玩家的难度或留存测量。 |
-| P11 | `python siren.py score.json --out replay` | [9d281ebc04](https://github.com/juglanshutao-sudo/codex-random/commit/9d281ebc04becc0e208c4d00dd7486e4f9d640fe) | 已检测数字播放、频谱与逐样本重混，实物气动孔盘和真人试听未验证。 |
+| P11 | `python siren.py score.json --out replay` | [83464a302e](https://github.com/juglanshutao-sudo/codex-random/commit/83464a302e0521fe2b5c5f99454b15aacd92bfb8) | 已检测数字播放、频谱与逐样本重混，实物气动孔盘和真人试听未验证。 |
 | P12 | `python src/rehearse.py` | [9d281ebc04](https://github.com/juglanshutao-sudo/codex-random/commit/9d281ebc04becc0e208c4d00dd7486e4f9d640fe) | 数字排演校验装台、抽距与错序恢复。复看者认出失物柜、取伞与共伞，具体交接过程仍需推断。实体试印和真人计时未验证。 |
 | P13 | `python depth_seams.py trace examples/one-ray.deep.json 0 0` | [26a2456f76](https://github.com/juglanshutao-sudo/codex-random/commit/26a2456f76a60113415d645fff4a5237a22bb2b0) | 本项目的版本化交换格式与实心前景遮罩经过验证，完整 OpenEXR 互操作不在范围内。 |
 | P14 | `python sheet.py replay examples/after.json --pick utf16:18` | [ad929225cc](https://github.com/juglanshutao-sudo/codex-random/commit/ad929225ccf95530e5fcae984234409918e73001) | 绑定 Unicode 16.0、FriBidi 与指定 ICU 对照，覆盖双向布局；字形塑形和字体渲染另由排版系统完成。 |

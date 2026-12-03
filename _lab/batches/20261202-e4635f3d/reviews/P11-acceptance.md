@@ -1,13 +1,14 @@
 # P11 轴上的黎明 · 三孔圈声诗
 
-实际审查代码版本为 `9d281ebc04becc0e208c4d00dd7486e4f9d640fe`。
+实际审查代码版本为 `83464a302e0521fe2b5c5f99454b15aacd92bfb8`。
 
 | 独立责任 | 评审任务 | 终验依据 |
 |---|---|---|
-| 独立操作与终验 | /root/mediaengine | [复验报告](P11-practical-final.md) |
+| 数字成品终验与错误恢复独立补验 | /root/mediaengine | [复验报告](P11-diagnostic-final.md) |
 
 初审与修正记录见下列报告。
 
+- [P11-practical-final](P11-practical-final.md)
 - [P11-practical](P11-practical.md)
 
 ## 通过范围
