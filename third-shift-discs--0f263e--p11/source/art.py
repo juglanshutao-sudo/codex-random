@@ -41,7 +41,7 @@ def envelope(x,y,a=0,scale=1):
     paper=path('M-15 -9L15 -9L15 9L-15 9Z',IVORY,INK,1.8)
     paper+=path('M-14 -8L0 2L14 -8M-13 8L-6 1M13 8L6 1',stroke=INK,width=1.15)
     paper+=circle(0,1,3.1,RED)+path('M9 -7h4v3h-4z',RED,'none')
-    return wrap(paper,f'translate({x} {y}) rotate({a}) scale({scale})')
+    return f'<g class="envelope" transform="translate({x} {y}) rotate({a}) scale({scale})">{paper}</g>' 
 
 def skyline(offset=0):
     roof=path("M0 97V67h9v-9h7v12h6V61l8-7 8 7v16h8V52h8v-7h5v10h8v15h9V62l5-6 6 7v15h9V53h13v11h8v-9h15v17h8V46h7v13h13v45Z",DARK,'none')

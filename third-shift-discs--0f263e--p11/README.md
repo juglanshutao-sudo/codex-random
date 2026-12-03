@@ -11,8 +11,8 @@ python -m http.server 8111 --bind 127.0.0.1
 ```
 
 1. 选 **I Letterbox／投信**，按 **Play loop** 欣赏。画盘连续转，右侧镜窗在每次盘缘切缝经过顶点时取一帧，数字镜窗保留这次曝光，画面稳定。
-2. 按 **1、2、3** 换盘。左右方向键各进退一格，会停住转盘。点下方的帧号可以直接去看特定姿势。空格在页面主体播放或暂停，焦点位于按钮时按空格执行该按钮。初始画面静止，切换后台会暂停。
-3. 比较投信第 8 和 12 格、分拣第 7 与 10 格、窗口第 6 至 10 格，循着蜡印看三个动作如何相接。打开 [36 格联系表](editions/contact.svg) 可并排阅览。
+2. 按 **1、2、3** 换盘。左右方向键各进退一格，会停住转盘。用镜窗旁的 **Jump to pose** 按动作、下方的帧号按编号，或直接点原盘上的图格，都能立即停在该姿势。空格在页面主体播放或暂停，焦点位于按钮时按空格执行该按钮。初始画面静止，切换后台会暂停。
+3. 比较投信第 8 和 12 格、分拣第 7 与 10 格、窗口第 6 至 10 格，循着蜡印看三个动作如何相接。勾选 **Trace the seal**，虚线连起原画中可定位的蜡印，圆环圈出当前姿势的蜡印。信离开画面时圆环消失。读盘面 **RIM** 编号可在纸上找到同一格，每张印张列出三个关键动作。打开 [36 格联系表](editions/contact.svg) 可并排阅览。
 4. 在 **Paper editions** 区打印当前章节，或下载三个独立文件。[投信](editions/plate-1.svg) · [分拣](editions/plate-2.svg) · [无人窗口](editions/plate-3.svg)
 
 ## 纸上放映
@@ -25,14 +25,16 @@ python -m http.server 8111 --bind 127.0.0.1
 - [生成器](source/build.py) 输出印张、联系表和浏览器几何。十二个图格与切缝每隔 30° 排列，每格的水平镜向在转入固定镜窗后还原。网页里的原盘与镜窗共同引用同一份圆盘几何。
 - [技术小样记录](evidence/v0.txt)、[实测结果](evidence/v1.txt)、[立项与参照](evidence/design.md)、[独立评审入口](reviews/README.md)。
 
-前两条命令只依赖 Python 标准库。最后一条使用可执行的 Chromium、Python Playwright、Pillow 和 pypdf，会启动仅绑定回环地址的临时服务器。截图目录可换为仓库外的临时目录。
+前两条命令只依赖 Python 标准库。浏览器测试使用可执行的 Chromium、Python Playwright、Pillow、pypdf 和 PyMuPDF，会启动仅绑定回环地址的临时服务器。截图目录可换为仓库外的临时目录。
 
 ```sh
 python tests/probe_v0.py
 PYTHONDONTWRITEBYTECODE=1 python source/build.py
-python tests/verify.py --images evidence
+python -B tests/verify.py
+python -B tests/check_picker.py
+python -B tests/check_trail.py --images /tmp/night-post-proof
 ```
 
-测试将完整印张反旋转，逐格对照直立联系表，另从 Chromium 捕获镜窗画素，比对每章的正向与反向候选；验证导出文件、A4 PDF 页面、换盘、播放暂停、双向环回与窄屏触控。审阅已操作的[桌面截屏](evidence/desktop.png)和[手机截屏](evidence/mobile.png)。
+测试将完整印张反旋转，逐格对照直立联系表，另从 Chromium 捕获镜窗画素，比对每章的正向与反向候选；验证导出文件、A4 PDF 页面、换盘、播放暂停、双向环回与窄屏触控。审阅最终[桌面图](evidence/v3/desktop.png)、[手机图](evidence/v3/mobile.png)和[第二张盘的实际打印文件栅格图](evidence/v3/print-proof.png)。[版本、复现与其余限制](evidence/stages.md)。
 
 原创代码采用 MIT 许可，图形、动画和文字采用 CC BY 4.0，署名为 Night Post / The Third Shift。历史藏品用作研究参照，作品中没有复制藏品图片。详见 [LICENSE](LICENSE)。

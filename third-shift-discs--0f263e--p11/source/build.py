@@ -1,5 +1,7 @@
 """Compile original poses into self-contained printable geometry and offline assets."""
 import json
+import re
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from art import *
 
@@ -27,7 +29,7 @@ def wheel(c):
     s=circle(0,0,90,INK)+circle(0,0,86.5,IVORY)+ring(84.8,INK,.4)+ring(80.7,INK,.4)+circle(0,0,48,accent)+ring(47.3,INK,.5)+ring(46,IVORY,.5)
     for k in range(12):
         radial=path('M-1 -48.5l1-1.8 1 1.8-1 2Z',INK,'none')+path('M0 -81v3.2',stroke=INK,width=.55)
-        radial+=label(0,-48.8,f'{k+1:02}',2.0)
+        radial+=label(0,-41.2,f'{k+1:02}',3.4,INK)
         radial+=path('M-15.9 -75.9L-11.3 -50.6m26.8 -25.3L11 -50.6',stroke=INK,width=.3)
         radial+=path('M-12.9 -77.7h25.8m-25.5 25.4h25.2',stroke=INK,width=.54)
         tile=f'<svg x="{-WIDTH/2}" y="{-65-HEIGHT/2}" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 160 148" overflow="hidden">{frame(c,k)}</svg>'
@@ -48,11 +50,29 @@ def page(c,w):
     bottom+=txt(16,258,'Mount loosely on an axle. Face the print toward a mirror in steady light.')
     bottom+=txt(16,264,'Look through a rim notch at the reflected pictures. Turn counterclockwise from the back.')
     bottom+=txt(16,281,'50 mm',2.7)+path('M16 273v3m0-1.5h50m0-1.5v3',stroke=INK,width=.3)
+    # The index survives as a reading guide in the sheet's lower-right margin.
+    bottom+=txt(83,275,'FOLLOW THE SEAL  /  RIM INDEX',2.8)
+    cues=[[(4,'Reach'),(8,'Release'),(11,'Empty hand')],[(4,'Catch'),(8,'Wrong chute'),(9,'Slip')],[(4,'Unfold'),(7,'Flight'),(9,'Tumble')]][c]
+    for j,(k,caption) in enumerate(cues):
+        bottom+=txt(83+j*38,282,f'{k+1:02}  {caption}',2.8)
     return f'<svg {NS} width="210mm" height="297mm" viewBox="0 0 210 297"><title>{NAMES[c]} | mirrored 180 mm print plate</title>{top}<g id="physical-disc" transform="translate(105 137)">{w}</g>{bottom}</svg>'
+
+def seal_position(c,k):
+    # Read the very same group's printed transform. The red wax circle's
+    # local center is (0,1), so its center is not the paper's origin.
+    tree=ET.fromstring('<g>'+frame(c,k)+'</g>')
+    letter=tree.find(".//g[@class='envelope']")
+    if letter is None:
+        return None
+    x,y,angle,scale=map(float,re.findall(r'-?[0-9]+(?:\.[0-9]+)?',letter.get('transform')))
+    wax=next(n for n in letter.findall('circle') if n.get('fill')==RED)
+    dx,dy=float(wax.get('cx'))*scale,float(wax.get('cy'))*scale
+    a=radians(angle)
+    return [round(x+dx*cos(a)-dy*sin(a),4),round(y+dx*sin(a)+dy*cos(a),4)]
 
 if __name__=='__main__':
     wheels=[wheel(c) for c in range(3)]
-    data={'wheels':wheels,'beats':BEATS,'names':NAMES,'cn':CN,'routes':ROUTES,'roman':ROMAN}
+    data={'wheels':wheels,'beats':BEATS,'names':NAMES,'cn':CN,'routes':ROUTES,'roman':ROMAN,'traces':[[seal_position(c,k) for k in range(12)] for c in range(3)]}
     (ROOT/'plates.js').write_text('const PLATES = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
     for c,w in enumerate(wheels):
         (ROOT/'editions'/f'plate-{c+1}.svg').write_text(page(c,w))
