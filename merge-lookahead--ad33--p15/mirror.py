@@ -133,7 +133,8 @@ class Machine:
             for i in ids:
                 for sym, target in self.edges[i].items():
                     dest = self.merge[target]
-                    assert edges.setdefault(sym, dest) == dest
+                    if edges.setdefault(sym, dest) != dest:
+                        raise ValueError(f"inconsistent merged transition for {sym!r}")
             self.merged_edges.append(edges)
 
     def exhausted(self, which):
