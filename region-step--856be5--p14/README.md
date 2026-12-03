@@ -52,7 +52,7 @@ XML 命名空间为 `http://www.w3.org/2005/07/scxml`。每个状态必须有唯
 | onentry、onexit | 无 | 可以重复，每个包含零个或多个有序 raise。 |
 | raise | event 必需 | 单个事件名；进入内部 FIFO 队尾。 |
 
-initial 与 target 均只受理单个 ID。initial 必须是其所属状态的真后代，缺省值取文档顺序第一个子状态。指向深层叶时同时补齐并行祖先的其他区域。事件名由字母、数字、下划线、冒号、连字符组成的非空分段以点相连。transition 的 event 可用空白分隔多个描述符；`x`、`x.`、`x.*` 匹配 x 及其点分后缀，`*` 匹配任一具名事件；省略 event 表示无事件迁移。大小写敏感。
+initial 受理单个 ID。普通迁移可以同时指定多个正交区域内的目标，逐对校验最近公共祖先为 parallel，拒绝重复或嵌套目标。initial 必须是其所属状态的真后代，缺省值取文档顺序第一个子状态。指向深层叶时同时补齐并行祖先的其他区域。事件名由字母、数字、下划线、冒号、连字符组成的非空分段以点相连。transition 的 event 可用空白分隔多个描述符；`x`、`x.`、`x.*` 匹配 x 及其点分后缀，`*` 匹配任一具名事件；省略 event 表示无事件迁移。大小写敏感。
 
 history、cond、数据表达式、assign、脚本、invoke、send、定时器、donedata、DOCTYPE、其他未知元素或属性均在装入时拒绝。SCXML 全量规范含另一些合法输入。本工具的适用范围是确定性的无数据控制流。
 
@@ -66,3 +66,7 @@ python3 -B -m unittest discover -s tests -v
 [运行轨迹 JSON](evidence/release.json) · [人类日志](evidence/release.txt) · [限步现场](evidence/limit.json) · [实验及参照](evidence/experiment.md) · [测试输出](evidence/v1-tests.txt)。
 
 解释器、示例与文档按 MIT 发布，W3C 的两份改编测试另附其 BSD 授权。详见 [LICENSE](LICENSE) 和 [W3C 测试授权](tests/irp/LICENSE)。
+
+## 恢复并行状态
+
+运行 `python region_step.py examples/paired-targets.scxml --event restore`。同一迁移显式恢复两个区域的叶状态，第三个区域进入默认叶节点 quiet。多目标必须在不同的正交区域内；相同节点、祖先和后代、同一个串行区域的兄弟节点都会给出位置诊断。当前 initial 声明仍只接受一个后代。可比较[实跑轨迹](evidence/paired-targets.json)和[阶段复查](evidence/revisions.md)。

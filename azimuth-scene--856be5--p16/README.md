@@ -56,3 +56,7 @@ python evidence/risk.py
 ```
 
 代码、生成器、内置原始轨迹及生成的 WAV 使用 [MIT 许可证](LICENSE)。NumPy 独立安装，采用 BSD-3-Clause 许可。项目没有捆绑实测响应或外部录音。
+
+## 复验交付的音频
+
+运行 `python replay.py demo/travel.json demo/travel`。工具按存档的块长重新读取素材并渲染，逐字段核对报告，再读取交付 WAV 核对 SHA-256。更改素材时可在报告差异中查看 input_sha256，更改 WAV 会返回退出码 2。往返验证依赖相同的渲染与数值环境；跨环境可用 verify.py 的时域对照检查样点误差。[复验实例](evidence/v3/replay.json) · [修订和边界](evidence/revisions.md)

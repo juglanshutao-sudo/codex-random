@@ -66,7 +66,14 @@ def read_ir(base, value, channels, rate):
 
 
 def json_load(path):
-    obj = json.loads(path.read_text(encoding="utf-8"))
+    def unique_fields(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise SceneError(f"{path.name}: repeated JSON field {key!r}")
+            result[key] = value
+        return result
+    obj = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     if not isinstance(obj, dict):
         raise SceneError(f"{path.name}: expected a JSON object")
     return obj

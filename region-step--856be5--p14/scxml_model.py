@@ -70,7 +70,7 @@ class Transition:
     source: State
     node: Node
     events: tuple
-    target: object = None
+    targets: tuple = ()
 
     @property
     def key(self):
@@ -160,6 +160,8 @@ def parse_model(data):
             if c.tag in ("state", "parallel", "final"):
                 state.children.append(build(c, state))
             elif c.tag == "transition":
+                if "event" not in c.attrs and "target" not in c.attrs:
+                    c.fail("transition requires event or target in this profile")
                 descriptors = c.attrs.get("event", "").split()
                 if "event" in c.attrs and not descriptors:
                     c.fail("empty event descriptor")
@@ -208,5 +210,14 @@ def parse_model(data):
             origin.fail("initial must be a proper descendant")
     for t in transitions:
         if "target" in t.node.attrs:
-            t.target = resolve(t.node, t.node.attrs["target"])
+            names = t.node.attrs["target"].split()
+            if not names or len(names) != len(set(names)):
+                t.node.fail("target list must contain distinct state IDs")
+            t.targets = tuple(resolve(t.node, name) for name in names)
+            for i, left in enumerate(t.targets):
+                for right in t.targets[i + 1:]:
+                    parent = next(a for a in (left, *left.ancestors())
+                                  if a is right or right.below(a))
+                    if parent in (left, right) or parent.kind != "parallel":
+                        t.node.fail("multiple targets must be in orthogonal regions")
     return root

@@ -4,10 +4,16 @@
   "title": "Region Step",
   "category": "G",
   "core_mechanism": "按退出集及祖先优先级筛选相容迁移，执行并行区域的退出、转移、进入三阶段，逐宏步清空无事件迁移和内部 FIFO。",
-  "keywords": ["SCXML", "并行状态图", "宏步", "退出集", "事件回放"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "keywords": [
+    "SCXML",
+    "并行状态图",
+    "宏步",
+    "退出集",
+    "事件回放"
+  ],
+  "version": "V3",
+  "status": "候选版已冻结，待独立复验",
   "run": "python3 region_step.py examples/release.scxml --script examples/release.json",
-  "demo": "examples/release.scxml",
-  "review": null
+  "demo": "examples/paired-targets.scxml",
+  "review": "reviews/systems.md"
 }

@@ -4,10 +4,16 @@
   "title": "Azimuth Scene",
   "category": "D",
   "core_mechanism": "Shared-history FFT overlap-save followed by sample-accurate circular interpolation of adjacent binaural FIR outputs",
-  "keywords": ["HRIR", "binaural", "convolution", "sound design", "azimuth"],
-  "version": "V1",
-  "status": "awaiting independent review",
+  "keywords": [
+    "HRIR",
+    "binaural",
+    "convolution",
+    "sound design",
+    "azimuth"
+  ],
+  "version": "V3",
+  "status": "候选版已冻结，待独立复验",
   "run": "python azimuth.py demo/travel.json renders/my-travel",
   "demo": "demo/travel/stereo.wav",
-  "review": null
+  "review": "reviews/systems.md"
 }

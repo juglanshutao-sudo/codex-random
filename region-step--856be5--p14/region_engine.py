@@ -13,13 +13,13 @@ def keys(states):
 
 
 def domain(t):
-    if t.target is None:
+    if not t.targets:
         return None
     if (t.node.attrs.get("type") == "internal" and t.source.kind == "state"
-            and t.source.children and t.target.below(t.source)):
+            and t.source.children and all(target.below(t.source) for target in t.targets)):
         return t.source
     return next(a for a in t.source.ancestors()
-                if a.kind in ("state", "scxml") and t.target.below(a))
+                if a.kind in ("state", "scxml") and all(target.below(a) for target in t.targets))
 
 
 class Engine:
@@ -68,7 +68,7 @@ class Engine:
         kept.sort(key=lambda t: t.node.order)
         reasons = {
             "candidates": [
-                {"transition": t.key, "source": t.source.key, "target": t.target.key if t.target else None,
+                {"transition": t.key, "source": t.source.key, "target": t.targets[0].key if len(t.targets)==1 else [x.key for x in t.targets] or None,
                  "line": t.node.line, "selected_by": leaves, "exit_set": keys(exits[t])}
                 for t, leaves in candidates.items()
             ],
@@ -142,8 +142,7 @@ class Engine:
         for t in transitions:
             ops.append({"op": "take", "transition": t.key})
             self.actions(t.node.children, t.key, "transition", ops)
-            if t.target:
-                requests.append((t.target, domain(t)))
+            requests.extend((target, domain(t)) for target in t.targets)
         self.enter(requests, ops)
 
 
@@ -177,7 +176,9 @@ def run(root, events=(), limit=256):
                     result["error"] = f"macro {index}: microstep budget {limit} exhausted before {kind}"
                 else:
                     if kind == "internal":
-                        assert engine.queue.popleft() == event
+                        consumed = engine.queue.popleft()
+                        if consumed != event:
+                            raise RuntimeError("internal event selection and consumption diverged")
                     if selection[0]:
                         count += 1
                         engine.step(selection, ops)

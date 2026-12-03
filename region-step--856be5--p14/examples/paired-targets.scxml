@@ -1,0 +1,8 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="idle">
+  <state id="idle"><transition event="restore" target="inkReady plateReady"/></state>
+  <parallel id="press">
+    <state id="ink" initial="inkCold"><state id="inkCold"/><state id="inkReady"/></state>
+    <state id="plate" initial="plateCold"><state id="plateCold"/><state id="plateReady"/></state>
+    <state id="bell" initial="quiet"><state id="quiet"/></state>
+  </parallel>
+</scxml>

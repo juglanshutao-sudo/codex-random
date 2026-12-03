@@ -154,7 +154,7 @@ class ProfileTests(unittest.TestCase):
             ('<state id="s"><transition cond="1"/></state>', "cond"),
             ('<state id="s"/><state id="s"/>', "duplicate"),
             ('<state id="s"><transition target="missing"/></state>', "unknown target"),
-            ('<state id="s"><transition target="s t"/></state>', "one target"),
+            ('<state id="s"><transition target="s t"/></state>', "unknown target"),
             ('<state id="s" initial="t"/><state id="t"/>', "proper descendant"),
             ('<state id="s"><onentry><raise event="a b"/></onentry></state>', "single event"),
             ('<state id="s"><initial><transition event="go" target="s"/></initial></state>', "target only"),
@@ -174,6 +174,18 @@ class ProfileTests(unittest.TestCase):
                            (OPEN.replace("1.0", "0.9") + "</scxml>", "version")]:
             with self.subTest(token=token), self.assertRaisesRegex(ModelError, token):
                 parse_model(xml)
+
+    def test_restore_disjoint_targets_and_fill_remaining_region(self):
+        fixture = Path("examples/paired-targets.scxml").read_text()
+        trace = run(parse_model(fixture), ["restore"])
+        self.assertEqual(trace["leaves"], ["inkReady", "plateReady", "quiet"])
+        for bad in ("inkReady inkReady", "ink inkReady", "inkReady inkCold"):
+            with self.subTest(target=bad), self.assertRaises(ModelError):
+                parse_model(fixture.replace("inkReady plateReady", bad))
+
+    def test_empty_transition_is_an_invalid_model(self):
+        with self.assertRaisesRegex(ModelError, "requires event or target"):
+            model('<state id="s"><transition/></state>')
 
     def test_script_validation(self):
         for events in ([4], ["a b"], [""]):
