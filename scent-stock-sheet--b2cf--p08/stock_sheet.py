@@ -47,6 +47,28 @@ def fmt(value):
         return format(d.normalize(), "f")
 
 
+def exact_number(value):
+    """Decimal for terminating fractions, numerator/denominator for recurring values."""
+    if not isinstance(value, Q):
+        return str(value)
+    rest = value.denominator
+    twos = fives = 0
+    while rest % 2 == 0:
+        rest //= 2
+        twos += 1
+    while rest % 5 == 0:
+        rest //= 5
+        fives += 1
+    if rest != 1:
+        return str(value)
+    places = max(twos,fives)
+    if not places:
+        return str(value.numerator)
+    scaled = abs(value.numerator)*2**(places-twos)*5**(places-fives)
+    digits = str(scaled).zfill(places+1)
+    return ("-" if value < 0 else "") + digits[:-places] + "." + digits[-places:]
+
+
 def read_table(path, required, optional=()):
     with path.open(encoding="utf-8-sig", newline="") as f:
         lines = iter(f)
@@ -95,7 +117,7 @@ def stock_template(formula):
     writer.writerow(["Material", "Stock (%)", "Carrier"])
     for name, choices in formula["bottles"].items():
         pct, carrier = next(iter(choices)) if len(choices) == 1 else ("", "")
-        writer.writerow([name, fmt(pct), "" if carrier == UNKNOWN else carrier])
+        writer.writerow([name, exact_number(pct), "" if carrier == UNKNOWN else carrier])
     return out.getvalue()
 
 
@@ -145,12 +167,25 @@ def plan(formula, stocks, batch, strength, step, top_label):
     reasons = result["reasons"]
     if (batch / step).denominator != 1:
         reasons.append("目标批重不在天平分度上。")
+    # At exactly half a tick there are two equally near choices. Preserve positive
+    # doses, then turn down only as many eligible ties as the batch capacity needs.
+    ticks = [row["stock_g"] / step for row in items]
+    counts = [int(q + Q(1,2)) for q in ticks]
+    excess = max(0, sum(counts) - int(batch / step))
+    adjusted = []
+    for i,q in enumerate(ticks):
+        if not excess:
+            break
+        if counts[i] > 1 and q.denominator == 2:
+            counts[i] -= 1
+            adjusted.append(items[i]["material"])
+            excess -= 1
+    result["ties_rounded_down"] = adjusted
     cumulative = ZERO
     net_sum = ZERO
     rounded_carriers = defaultdict(Q)
-    for row in items:
-        units = row["stock_g"] / step
-        weight = int(units + Q(1, 2)) * step
+    for row, count in zip(items, counts):
+        weight = count * step
         if weight == 0:
             reasons.append(f"{row['material']} 最近分度为零，会漏掉此原料。")
         cumulative += weight
@@ -282,7 +317,7 @@ def main(argv=None):
         elif args.format == "csv":
             content = weigh_csv(result)
         else:
-            content = json.dumps(result, default=fmt, ensure_ascii=False, indent=2)+"\n"
+            content = json.dumps(result, default=exact_number, ensure_ascii=False, indent=2)+"\n"
         output(content, args.out)
         return 3 if result["reasons"] else 0
     except (ValueError, OSError, csv.Error) as exc:
