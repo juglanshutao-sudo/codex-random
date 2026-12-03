@@ -1,0 +1,23 @@
+# 顶点数，随后按编号给定 a b
+4
+2 1
+3 2
+1 4
+0 -2
+link 1 2
+link 2 3
+path 1 3 1
+path 3 1 1
+link 1 3
+cut 1 3
+connected 3 4
+path 1 4 1
+cut 2 3
+cut 2 3
+connected 3 1
+link 3 4
+link 2 4
+path 1 3 1
+set 4 1 0
+path 1 3 1
+path 4 4 -1

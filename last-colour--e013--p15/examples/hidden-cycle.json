@@ -1,0 +1,6 @@
+{
+  "vertices": [
+    {"id":"outer","owner":0,"priority":2,"edges":["inner"]},
+    {"id":"inner","owner":1,"priority":1,"edges":["outer","inner"]}
+  ]
+}
