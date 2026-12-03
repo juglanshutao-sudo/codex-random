@@ -1,0 +1,14 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P11",
+  "owner": "20261202-b32bae84e856/P11",
+  "slot": "P11",
+  "title": "合键裁决",
+  "category": "G",
+  "core_mechanism": "QMK 普通键组合时序解释器，缓冲输入与候选组合，裁决嵌套规则并回放主机动作，搜索单事件的毫秒临界点",
+  "status": "v1_ready_for_review",
+  "version": "V1",
+  "demo": "index.html",
+  "run": "python -m http.server 48111 --bind 127.0.0.1",
+  "keywords": ["QMK","COMBO_STRICT_TIMER","键盘固件","嵌套组合","定时器","逐事件轨迹","毫秒边界"]
+}
