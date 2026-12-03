@@ -5,7 +5,8 @@ from itertools import permutations, product
 from pathlib import Path
 import json
 
-from core import Analysis, Book, BOOKS, POLICIES, load_book
+from core import Analysis, Book, BOOKS, POLICIES, diagnose, load_book
+from census import remaining_means
 
 
 def forward_mean(a):
@@ -55,7 +56,10 @@ def reference_horizons(book):
 
 def check():
     out = {}
-    for book in BOOKS.values():
+    examples = Path(__file__).parent / "examples"
+    tie3 = load_book(examples / "tie3.json")
+    extra4 = load_book(examples / "extra4.json")
+    for book in [*BOOKS.values(), tie3, extra4]:
         g = reference_horizons(book)
         for p in POLICIES:
             a = Analysis(book, p)
@@ -82,6 +86,25 @@ def check():
     all_two = [reference_horizons(Book("perm", 2, 4, d)) for d in permutations(range(4))]
     assert all_two == [1] * 24
     out["two_cells_four_symbols"] = {"surjective_tables": 24, "best_guarantee": max(all_two)}
+    tie = diagnose(tie3)
+    assert remaining_means(tie3.decode) == [Fraction(3, 2), Fraction(15, 8), Fraction(15, 8)]
+    assert tie["tie_gain"] == "3/8" and tie["extra_flip_gain"] == "0"
+    assert tie["first_greedy_tie_difference"]["requests"] == [1]
+    extra = diagnose(extra4)
+    assert extra["tie_gain"] == "0" and extra["extra_flip_gain"] == "3/8"
+    assert extra["strict_extra_pairs_all_states"] == 1
+    event = extra["first_required_extra_on_optimal_path"]
+    assert event["requests"] == [1] and event["full_continuation"] == "3/4"
+    assert event["best_minimum_cost_continuation_with_full_future"] == "0"
+    for book, policy, sequence, flags in (
+        (tie3, "minflip", [1, 2], [True, False]),
+        (tie3, "minflip-expect", [1, 2], [True, True]),
+        (extra4, "minflip-expect", [1, 0, 1], [True, False]),
+        (extra4, "expect", [1, 0, 1], [True, True, True]),
+    ):
+        trace = Analysis(book, policy).trace(sequence)
+        assert [row["accepted"] for row in trace] == flags
+    out["policy_certificates"] = {"examples": 2, "paired_replays": 4}
     return out
 
 

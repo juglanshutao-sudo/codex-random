@@ -1,4 +1,5 @@
 """Exact online updating on a fixed monotone binary page."""
+from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
 import json
@@ -66,7 +67,7 @@ def load_book(source):
         raise ValueError(f"missing codebook field {exc}") from exc
 
 
-POLICIES = ("minflip", "maximin", "expect")
+POLICIES = ("minflip", "maximin", "minflip-expect", "expect")
 
 
 class Analysis:
@@ -103,6 +104,8 @@ class Analysis:
             row[current] = s
 
     def _key(self, t):
+        if self.policy == "minflip-expect":
+            return -t.bit_count(), self.mean[t], -t
         primary = 0
         if self.policy == "maximin":
             primary = self.guarantee[t]
@@ -152,3 +155,63 @@ class Analysis:
                     guaranteed_bits_per_cell=g * log2(q) / n,
                     mean_changes=str(self.mean[0]), mean_decimal=round(float(self.mean[0]), 8),
                     shortest_failure=self.witness())
+
+
+def first_event(analysis, matches):
+    """Shortest request prefix to an edge under a fixed policy, BFS from blank."""
+    queue = deque([0])
+    parent = {0: None}
+    while queue:
+        s = queue.popleft()
+        for m, t in enumerate(analysis.choice[s]):
+            if t is None or t == s:
+                continue
+            if matches(s, m):
+                prefix = [m]
+                previous = s
+                while parent[previous] is not None:
+                    previous, request = parent[previous]
+                    prefix.append(request)
+                return s, m, prefix[::-1]
+            if t not in parent:
+                parent[t] = (s, m)
+                queue.append(t)
+    return None
+
+
+def diagnose(book):
+    greedy = Analysis(book, "minflip")
+    local = Analysis(book, "minflip-expect")
+    full = Analysis(book, "expect")
+    # Full-optimal ties already prefer fewer flips. A more costly choice here
+    # therefore certifies a strict loss from every minimum-cost action.
+    needed = {(s, m) for s, row in enumerate(full.choice) for m, t in enumerate(row)
+              if t is not None and t.bit_count() > local.choice[s][m].bit_count()}
+
+    def certificate(event):
+        if event is None:
+            return None
+        s, m, prefix = event
+        candidates = [t for t, value in enumerate(book.decode) if value == m and t & s == s]
+        cost = min((t ^ s).bit_count() for t in candidates)
+        min_cost = [t for t in candidates if (t ^ s).bit_count() == cost]
+
+        def action(a):
+            t = a.choice[s][m]
+            return dict(after=format(t, f"0{book.cells}b"), flips=(s ^ t).bit_count(),
+                        continuation_under_policy=str(a.mean[t]))
+
+        return dict(requests=prefix, before=format(s, f"0{book.cells}b"), request=m,
+                    minimum_flips=cost, actions={a.policy: action(a) for a in (greedy, local, full)},
+                    best_minimum_cost_continuation_with_full_future=str(max(full.mean[t] for t in min_cost)),
+                    full_continuation=str(full.mean[full.choice[s][m]]))
+
+    greedy_difference = first_event(greedy, lambda s, m: local.choice[s][m] != greedy.choice[s][m])
+    first_required = first_event(full, lambda s, m: (s, m) in needed)
+    return dict(book=book.name, greedy_mean=str(greedy.mean[0]),
+                best_minflip_mean=str(local.mean[0]), unrestricted_mean=str(full.mean[0]),
+                tie_gain=str(local.mean[0] - greedy.mean[0]),
+                extra_flip_gain=str(full.mean[0] - local.mean[0]),
+                strict_extra_pairs_all_states=len(needed),
+                first_greedy_tie_difference=certificate(greedy_difference),
+                first_required_extra_on_optimal_path=certificate(first_required))

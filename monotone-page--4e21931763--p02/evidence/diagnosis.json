@@ -1,0 +1,147 @@
+[
+  {
+    "book": "rs3",
+    "greedy_mean": "20/9",
+    "best_minflip_mean": "20/9",
+    "unrestricted_mean": "20/9",
+    "tie_gain": "0",
+    "extra_flip_gain": "0",
+    "strict_extra_pairs_all_states": 0,
+    "first_greedy_tie_difference": null,
+    "first_required_extra_on_optimal_path": null
+  },
+  {
+    "book": "klarner5",
+    "greedy_mean": "13/4",
+    "best_minflip_mean": "13/4",
+    "unrestricted_mean": "13/4",
+    "tie_gain": "0",
+    "extra_flip_gain": "0",
+    "strict_extra_pairs_all_states": 0,
+    "first_greedy_tie_difference": null,
+    "first_required_extra_on_optimal_path": null
+  },
+  {
+    "book": "linear7",
+    "greedy_mean": "538096/117649",
+    "best_minflip_mean": "538096/117649",
+    "unrestricted_mean": "538096/117649",
+    "tie_gain": "0",
+    "extra_flip_gain": "0",
+    "strict_extra_pairs_all_states": 0,
+    "first_greedy_tie_difference": null,
+    "first_required_extra_on_optimal_path": null
+  },
+  {
+    "book": "extended9",
+    "greedy_mean": "33661687/5764801",
+    "best_minflip_mean": "4841857/823543",
+    "unrestricted_mean": "4841857/823543",
+    "tie_gain": "231312/5764801",
+    "extra_flip_gain": "0",
+    "strict_extra_pairs_all_states": 0,
+    "first_greedy_tie_difference": {
+      "requests": [
+        7,
+        0
+      ],
+      "before": "001000000",
+      "request": 0,
+      "minimum_flips": 2,
+      "actions": {
+        "minflip": {
+          "after": "001001100",
+          "flips": 2,
+          "continuation_under_policy": "344895/117649"
+        },
+        "minflip-expect": {
+          "after": "001010010",
+          "flips": 2,
+          "continuation_under_policy": "375287/117649"
+        },
+        "expect": {
+          "after": "001010010",
+          "flips": 2,
+          "continuation_under_policy": "375287/117649"
+        }
+      },
+      "best_minimum_cost_continuation_with_full_future": "375287/117649",
+      "full_continuation": "375287/117649"
+    },
+    "first_required_extra_on_optimal_path": null
+  },
+  {
+    "book": "review-tie3",
+    "greedy_mean": "3/2",
+    "best_minflip_mean": "15/8",
+    "unrestricted_mean": "15/8",
+    "tie_gain": "3/8",
+    "extra_flip_gain": "0",
+    "strict_extra_pairs_all_states": 0,
+    "first_greedy_tie_difference": {
+      "requests": [
+        1
+      ],
+      "before": "000",
+      "request": 1,
+      "minimum_flips": 1,
+      "actions": {
+        "minflip": {
+          "after": "010",
+          "flips": 1,
+          "continuation_under_policy": "1/2"
+        },
+        "minflip-expect": {
+          "after": "100",
+          "flips": 1,
+          "continuation_under_policy": "5/4"
+        },
+        "expect": {
+          "after": "100",
+          "flips": 1,
+          "continuation_under_policy": "5/4"
+        }
+      },
+      "best_minimum_cost_continuation_with_full_future": "5/4",
+      "full_continuation": "5/4"
+    },
+    "first_required_extra_on_optimal_path": null
+  },
+  {
+    "book": "extra4",
+    "greedy_mean": "29/16",
+    "best_minflip_mean": "29/16",
+    "unrestricted_mean": "35/16",
+    "tie_gain": "0",
+    "extra_flip_gain": "3/8",
+    "strict_extra_pairs_all_states": 1,
+    "first_greedy_tie_difference": null,
+    "first_required_extra_on_optimal_path": {
+      "requests": [
+        1
+      ],
+      "before": "0000",
+      "request": 1,
+      "minimum_flips": 1,
+      "actions": {
+        "minflip": {
+          "after": "1000",
+          "flips": 1,
+          "continuation_under_policy": "0"
+        },
+        "minflip-expect": {
+          "after": "1000",
+          "flips": 1,
+          "continuation_under_policy": "0"
+        },
+        "expect": {
+          "after": "0011",
+          "flips": 2,
+          "continuation_under_policy": "3/4"
+        }
+      },
+      "best_minimum_cost_continuation_with_full_future": "0",
+      "full_continuation": "3/4"
+    }
+  }
+]
