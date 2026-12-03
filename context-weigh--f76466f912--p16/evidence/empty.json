@@ -1,0 +1,25 @@
+{
+  "mode": "exact",
+  "depth": 3,
+  "initial_history": "010",
+  "observations": 0,
+  "final_history": "010",
+  "evidence_scale": "probability",
+  "loss_bits": 0.0,
+  "bits_per_observation": null,
+  "next_p0": "1/2",
+  "next_p1": "1/2",
+  "root": {
+    "suffix": "",
+    "zero": 0,
+    "one": 0,
+    "kt": "1",
+    "weighted": "1",
+    "stop_joint": "1/2",
+    "split_joint": "1/2",
+    "stop_posterior": "1/2",
+    "split_posterior": "1/2"
+  },
+  "visited_nodes": 1,
+  "steps": []
+}

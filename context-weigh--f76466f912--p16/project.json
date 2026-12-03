@@ -1,0 +1,14 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P16",
+  "title": "上下文秤",
+  "category": "G",
+  "core_mechanism": "二元上下文树加权、KT 证据与完整剪枝枚举",
+  "keywords": ["CTW", "Krichevsky–Trofimov", "序列预测", "上下文树", "对数损失"],
+  "status": "v1-ready-for-review",
+  "version": "V1",
+  "run": "python3 -B weigh.py exact --history 1 --bits 010010 --nodes",
+  "demo": "python3 -B demo.py",
+  "review": "V1 frozen for independent review",
+  "test": "python3 -B -m unittest -v"
+}
