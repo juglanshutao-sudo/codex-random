@@ -30,7 +30,7 @@
 - V0 先写下[反例和四种界面比较](evidence/V0-plan.md)，用集合扩张与独立手算检验四类结构。[实跑结果](evidence/v0-results.txt)
 - V1 上线五关、先手/执色、同机及电脑、预览和终局、逐手回放、本地恢复与棋谱导入导出。关卡经过重新配色，五关均有好坏蓝先手，末两关各有一手保胜。保留[精确枚举输出](evidence/rules-v1.txt)。
 - 界面使用中文枝号按钮补充图上触点；触屏、键盘与减少动效适用。浏览器测试覆盖 390 × 844 触屏模拟和 1332 × 930 桌面，未组织真人对局。难度和玩家能否读懂最优应手仍待试玩。
-- [桌面首局](evidence/desktop-v1.png) · [小屏首局](evidence/mobile-v1.png) · [试剪 B1](evidence/preview-v1.png) · [电脑应手后的终局](evidence/after-v1.png)。使用真实浏览器操作并查看图像，尚待独立盲评。
+- [桌面首局](evidence/desktop-v1.png) · [小屏首局](evidence/mobile-v1.png) · [试剪 B1](evidence/preview-v1.png) · [电脑应手后的终局](evidence/after-v1.png)。使用真实浏览器操作并查看图像，独立观察见[初审记录](reviews/peer-v1.md)。
 
 从项目根目录执行：
 
@@ -68,4 +68,4 @@ python3 tests/browser.py
 
 [桌面入口](evidence/desktop-v3.png) · [手机入口](evidence/mobile-v3.png) · [落剪预览](evidence/preview-v3.png) · [分支对照](evidence/variation-v3.png) · [手机推演](evidence/mobile-variation-v3.png) · [实际红胜终局](evidence/after-v3.png)。
 
-版本 V3，等待独立终验。
+版本 V3 已通过[独立终验](reviews/final.md)。

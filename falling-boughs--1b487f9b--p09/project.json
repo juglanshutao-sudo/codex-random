@@ -13,9 +13,10 @@
     "同机双人",
     "棋谱回放"
   ],
-  "status": "awaiting_independent_final_review",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python3 -m http.server 3209 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "6576c0713624d6f400fbf34d56a54c9721bcf8d8"
 }

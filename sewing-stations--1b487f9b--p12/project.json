@@ -5,10 +5,17 @@
   "category": "D",
   "core_mechanism": "对称成对针站、支承带边界和校准尺的实尺制版",
   "owner": "/root/p12",
-  "keywords": ["手工装帧", "打孔样板", "布带", "书帖", "打印校准"],
-  "status": "v3_pending_independent_verification",
+  "keywords": [
+    "手工装帧",
+    "打孔样板",
+    "布带",
+    "书帖",
+    "打印校准"
+  ],
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python -m http.server 3212",
   "demo": "index.html",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "f2d583dbfd42d582cc44620265dad71307a34719"
 }
