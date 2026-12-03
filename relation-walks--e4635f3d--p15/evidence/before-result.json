@@ -1,0 +1,71 @@
+{
+  "schema": "relation-walks/1",
+  "graph_sha256": "a512bd46b6564dff90ef1fee2727a8c36c4ed079e6cdef3b1646def1924a7efd",
+  "start": "xml98",
+  "expression": "(^priorEdition)*/editor",
+  "hits": [
+    {
+      "node": "bray",
+      "name": "Tim Bray",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-bray",
+          "direction": "+",
+          "from": "xml98",
+          "to": "bray",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "maler",
+      "name": "Eve Maler",
+      "length": 2,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition"
+        },
+        {
+          "edge": "xml00-maler",
+          "direction": "+",
+          "from": "xml00",
+          "to": "maler",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "paoli",
+      "name": "Jean Paoli",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-paoli",
+          "direction": "+",
+          "from": "xml98",
+          "to": "paoli",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "sperberg",
+      "name": "C. M. Sperberg-McQueen",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-sperberg",
+          "direction": "+",
+          "from": "xml98",
+          "to": "sperberg",
+          "label": "editor"
+        }
+      ]
+    }
+  ]
+}
