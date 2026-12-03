@@ -1,6 +1,6 @@
 # 本批作品与运行入口
 
-批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 12 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
+批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 14 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
 
 ## 工程与科研
 
@@ -98,6 +98,14 @@
 
 [源码与说明](../../../projects/returning-words--386df166--p11/) · [演示或结果](../../../projects/returning-words--386df166--p11/editions/last-fare.html) · [独立评审](../../../projects/returning-words--386df166--p11/reviews/README.md)
 
+### P15 · Tower Lines · 钟序蓝线谱
+
+逐变固定位置与相邻交换展开全段，按首次重复提供真实性见证，绘制铃路。
+
+运行 `python tower.py 6 x16x16x16,12 --bell 2`。实际排印的72变调用段与公开六钟方法；支持的铃数、位记法和真实性定义见说明。
+
+[源码与说明](../../../projects/tower-lines--386df166--p15/) · [演示或结果](../../../projects/tower-lines--386df166--p15/editions/turn-at-the-quay.pdf) · [独立评审](../../../projects/tower-lines--386df166--p15/reviews/README.md)
+
 ## 基础系统
 
 ### P12 · Room Dividends · 房租差额证明
@@ -107,3 +115,11 @@
 运行 `python room_dividends.py solve examples/courtyard.json`。精确分租、独立线性规划与穷举对读；整分搜索预算用尽时给出未决状态。
 
 [源码与说明](../../../projects/room-dividends--386df166--p12/) · [演示或结果](../../../projects/room-dividends--386df166--p12/evidence/demo.txt) · [独立评审](../../../projects/room-dividends--386df166--p12/reviews/README.md)
+
+### P16 · Share Ballot · 公共预算的等份账
+
+等份法用逐层抬高的共同支付阈值计算可负担项目，精确处理平手并导出支付见证。
+
+运行 `python share.py replay examples/quayside.json examples/quayside.ledger.json`。批准票等份法、逐票分数账本与图卢兹公开实例，所用平手政策见说明。
+
+[源码与说明](../../../projects/share-ballot--386df166--p16/) · [演示或结果](../../../projects/share-ballot--386df166--p16/evidence/v2-replay.txt) · [独立评审](../../../projects/share-ballot--386df166--p16/reviews/README.md)
