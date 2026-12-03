@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "source": "btn_default_normal.9.png",
+  "sha256": "29ae204f14ec1ed538adb3950a7dc12b85bb46040ea364e1b551b3782cb0b854",
+  "coordinates": "half-open, origin top-left, source border excluded",
+  "plan_columns": [
+    "kind",
+    "source_start",
+    "source_end",
+    "dest_start",
+    "dest_end"
+  ],
+  "source_geometry": {
+    "size": [
+      24,
+      48
+    ],
+    "stretch_x": [
+      [
+        5,
+        19
+      ]
+    ],
+    "stretch_y": [
+      [
+        4,
+        40
+      ]
+    ],
+    "region_grid_xy": [
+      3,
+      3
+    ],
+    "region_count": 9,
+    "frame": "transparent",
+    "padding_ltrb": [
+      11,
+      7,
+      11,
+      11
+    ],
+    "padding_from_xy": [
+      "marked",
+      "marked"
+    ]
+  },
+  "proofs": [
+    {
+      "size": [
+        24,
+        48
+      ],
+      "x_plan": [
+        [
+          "fixed",
+          0,
+          5,
+          0,
+          5
+        ],
+        [
+          "stretch",
+          5,
+          19,
+          5,
+          19
+        ],
+        [
+          "fixed",
+          19,
+          24,
+          19,
+          24
+        ]
+      ],
+      "y_plan": [
+        [
+          "fixed",
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          "stretch",
+          4,
+          40,
+          4,
+          40
+        ],
+        [
+          "fixed",
+          40,
+          48,
+          40,
+          48
+        ]
+      ],
+      "content_ltrb": [
+        11,
+        7,
+        13,
+        37
+      ],
+      "image": "24x48.png",
+      "overlay": "24x48-content.png"
+    },
+    {
+      "size": [
+        48,
+        48
+      ],
+      "x_plan": [
+        [
+          "fixed",
+          0,
+          5,
+          0,
+          5
+        ],
+        [
+          "stretch",
+          5,
+          19,
+          5,
+          43
+        ],
+        [
+          "fixed",
+          19,
+          24,
+          43,
+          48
+        ]
+      ],
+      "y_plan": [
+        [
+          "fixed",
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          "stretch",
+          4,
+          40,
+          4,
+          40
+        ],
+        [
+          "fixed",
+          40,
+          48,
+          40,
+          48
+        ]
+      ],
+      "content_ltrb": [
+        11,
+        7,
+        37,
+        37
+      ],
+      "image": "48x48.png",
+      "overlay": "48x48-content.png"
+    },
+    {
+      "size": [
+        120,
+        56
+      ],
+      "x_plan": [
+        [
+          "fixed",
+          0,
+          5,
+          0,
+          5
+        ],
+        [
+          "stretch",
+          5,
+          19,
+          5,
+          115
+        ],
+        [
+          "fixed",
+          19,
+          24,
+          115,
+          120
+        ]
+      ],
+      "y_plan": [
+        [
+          "fixed",
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          "stretch",
+          4,
+          40,
+          4,
+          48
+        ],
+        [
+          "fixed",
+          40,
+          48,
+          48,
+          56
+        ]
+      ],
+      "content_ltrb": [
+        11,
+        7,
+        109,
+        45
+      ],
+      "image": "120x56.png",
+      "overlay": "120x56-content.png"
+    },
+    {
+      "size": [
+        11,
+        18
+      ],
+      "x_plan": [
+        [
+          "fixed",
+          0,
+          5,
+          0,
+          5
+        ],
+        [
+          "stretch",
+          5,
+          19,
+          5,
+          6
+        ],
+        [
+          "fixed",
+          19,
+          24,
+          6,
+          11
+        ]
+      ],
+      "y_plan": [
+        [
+          "fixed",
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          "stretch",
+          4,
+          40,
+          4,
+          10
+        ],
+        [
+          "fixed",
+          40,
+          48,
+          10,
+          18
+        ]
+      ],
+      "content_ltrb": null,
+      "warning": "fixed padding leaves no positive-area content box",
+      "image": "11x18.png",
+      "overlay": "11x18-content.png"
+    }
+  ],
+  "compiler_check": {
+    "version": "Android Asset Packaging Tool (aapt) 2.19-10154469",
+    "checked": "compiled mdpi npTc geometry",
+    "geometry": {
+      "stretch_x": [
+        [
+          5,
+          19
+        ]
+      ],
+      "stretch_y": [
+        [
+          4,
+          40
+        ]
+      ],
+      "padding_ltrb": [
+        11,
+        7,
+        11,
+        11
+      ],
+      "region_count": 9
+    },
+    "matched": true
+  }
+}

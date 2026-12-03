@@ -1,0 +1,60 @@
+{
+  "format": "coset-press/1",
+  "presentation": {
+    "generators": "x",
+    "relators": [],
+    "subgroup": []
+  },
+  "limit": 4,
+  "status": "partial",
+  "index": null,
+  "columns": "xX",
+  "live_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "table": [
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      null
+    ],
+    [
+      null,
+      2
+    ]
+  ],
+  "first_unknown": {
+    "row": 3,
+    "letter": "X"
+  },
+  "trace": [
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "x",
+      "new": 2
+    },
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "X",
+      "new": 3
+    },
+    {
+      "op": "define",
+      "source": 2,
+      "letter": "x",
+      "new": 4
+    }
+  ]
+}

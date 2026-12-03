@@ -1,0 +1,21 @@
+Precision 70 decimal digits, all 900 configurations, control sphere 24.
+Both side bounds held for 900 pairs of measured finite tails.
+Minimum upper-bound/observed component-sum ratio: 1.0000000000000038703396441
+Maximum cancellation ratio: 9.934112449873799 at (b,R,K)=(0.8,4,1); rows at least ten = 0.
+902 terms: |signed net truncation| = 6.27643615565989581263885396562e-17
+644 terms: |signed net truncation| = 8.32375517225223721120226490855e-16
+
+Budget 100, truncation tolerance 1E-8, grid size 900.
+Smallest bound within budget: b=1.6 R=2 K=2 terms=64 real≤4.9746193E-6 reciprocal≤6.9087855E-5 total≤7.4062475E-5 (rounded upward)
+No grid configuration meets the requested tolerance with this bound.
+
+Budget 300, truncation tolerance 1E-8, grid size 900.
+Smallest bound within budget: b=1.4 R=3 K=3.5 terms=300 real≤3.3792597E-9 reciprocal≤6.5861628E-11 total≤3.4451213E-9 (rounded upward)
+Least-cost configuration meeting tolerance: b=1.4 R=3 K=3.5 terms=300 real≤3.3792597E-9 reciprocal≤6.5861628E-11 total≤3.4451213E-9 (rounded upward)
+
+Budget 1000, truncation tolerance 1E-16, grid size 900.
+Smallest bound within budget: b=1.2 R=5 K=4.5 terms=902 real≤7.9793893E-17 reciprocal≤1.2206653E-20 total≤7.9806100E-17 (rounded upward)
+Least-cost configuration meeting tolerance: b=1.2 R=5 K=4.5 terms=902 real≤7.9793893E-17 reciprocal≤1.2206653E-20 total≤7.9806100E-17 (rounded upward)
+
+Budget 0, truncation tolerance 1E-8, grid size 900.
+No configuration fits the budget.

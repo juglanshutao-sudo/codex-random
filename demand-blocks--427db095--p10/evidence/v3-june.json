@@ -1,0 +1,73 @@
+{
+  "meter": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/11/UsagePoint/01/MeterReading/01",
+  "reading_type": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/ReadingType/07",
+  "multiplier": 0,
+  "origin": "1970-01-01T00:00:00Z",
+  "minutes": 30,
+  "period_start": "2012-06-01T00:00:00Z",
+  "period_end": "2012-07-01T00:00:00Z",
+  "stated_kw": "6100",
+  "verdict": "observed_below_statement",
+  "expected_blocks": 1440,
+  "complete_blocks": 1440,
+  "excluded": [],
+  "observed_max_kw": "6064.54",
+  "observed_minus_stated_kw": "-35.46",
+  "peaks": [
+    {
+      "start": "2012-06-18T18:30:00Z",
+      "end": "2012-06-18T19:00:00Z",
+      "records": [
+        "B1#48893",
+        "B1#48894",
+        "B1#48895",
+        "B1#48896",
+        "B1#48897",
+        "B1#48898"
+      ],
+      "wh": "3032270",
+      "kw": "6064.54",
+      "contributors": [
+        {
+          "id": "B1#48893",
+          "start": "2012-06-18T18:30:00Z",
+          "end": "2012-06-18T18:35:00Z",
+          "raw": 507774
+        },
+        {
+          "id": "B1#48894",
+          "start": "2012-06-18T18:35:00Z",
+          "end": "2012-06-18T18:40:00Z",
+          "raw": 514756
+        },
+        {
+          "id": "B1#48895",
+          "start": "2012-06-18T18:40:00Z",
+          "end": "2012-06-18T18:45:00Z",
+          "raw": 491013
+        },
+        {
+          "id": "B1#48896",
+          "start": "2012-06-18T18:45:00Z",
+          "end": "2012-06-18T18:50:00Z",
+          "raw": 522458
+        },
+        {
+          "id": "B1#48897",
+          "start": "2012-06-18T18:50:00Z",
+          "end": "2012-06-18T18:55:00Z",
+          "raw": 491383
+        },
+        {
+          "id": "B1#48898",
+          "start": "2012-06-18T18:55:00Z",
+          "end": "2012-06-18T19:00:00Z",
+          "raw": 504886
+        }
+      ]
+    }
+  ],
+  "source_blocks": {
+    "B1": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/11/UsagePoint/01/MeterReading/01/IntervalBlock/0173"
+  }
+}

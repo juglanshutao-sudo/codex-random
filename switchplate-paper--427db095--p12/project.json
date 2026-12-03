@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P12",
+  "title": "定位板纸样",
+  "category": "D",
+  "core_mechanism": "重放 KLE 行游标与旋转组，将毫米矩形孔经分离轴检测后输出可校准纸样。",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "run": "python3 plate.py examples/four-sheet.json --pitch 20 --hole 14 16 --out demo-seams",
+  "demo": "demo-seams/proof.pdf",
+  "review": "reviews/product-final.md"
+}

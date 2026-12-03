@@ -1,0 +1,138 @@
+{
+  "format": "coset-press/1",
+  "presentation": {
+    "generators": "st",
+    "relators": [
+      "ss",
+      "ttt",
+      "stst"
+    ],
+    "subgroup": [
+      "s"
+    ]
+  },
+  "limit": 256,
+  "status": "closed",
+  "index": 3,
+  "columns": "sStT",
+  "live_ids": [
+    1,
+    3,
+    4
+  ],
+  "table": [
+    [
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      1
+    ],
+    [
+      2,
+      2,
+      1,
+      2
+    ]
+  ],
+  "first_unknown": null,
+  "trace": [
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "s",
+      "new": 2
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 2,
+      "reason": {
+        "kind": "subgroup",
+        "number": 0,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "t",
+      "new": 3
+    },
+    {
+      "op": "define",
+      "source": 3,
+      "letter": "t",
+      "new": 4
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "t",
+      "new": 5
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 5,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 3,
+      "letter": "s",
+      "new": 6
+    },
+    {
+      "op": "define",
+      "source": 6,
+      "letter": "t",
+      "new": 7
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 7,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 1
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 4,
+      "drop": 6,
+      "reason": {
+        "kind": "column",
+        "source": 1,
+        "letter": "T"
+      }
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "s",
+      "new": 8
+    },
+    {
+      "op": "merge",
+      "keep": 3,
+      "drop": 8,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 3
+      }
+    }
+  ]
+}

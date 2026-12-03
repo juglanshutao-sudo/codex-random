@@ -1,0 +1,101 @@
+Cut an edge by ID. Type help for more.
+hint  /  auto  /  undo  /  save FILE
+
+DYADIC GROVE   /   move 0
+Value 1/4  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  a3
+  │ R  a2    │ B  b2
+  │ B  a1    │ R  b1
+  ┴─ 3/4     ┴─ -1/2
+BLUE to cut  /  a1 a3 b2
+grove> Try a3 -> 0. Wins with perfect play.
+grove> 01  BLUE cut a3  /  1/4 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 1
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ R  a2    │ B  b2
+  │ B  a1    │ R  b1
+  ┴─ 1/2     ┴─ -1/2
+RED to cut  /  a2 b1
+grove> 02  RED cut b1  /  0 -> 1/2
+    Fell: b2
+
+DYADIC GROVE   /   move 2
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ R  a2
+  │ B  a1
+  ┴─ 1/2
+BLUE to cut  /  a1
+grove> Saved examples/reply.match
+grove> Opening 1/4  /  BLUE first
+01  BLUE cut a3  /  1/4 -> 0
+    Fell: none
+02  RED cut b1  /  0 -> 1/2
+    Fell: b2
+Verified 2 moves.
+
+DYADIC GROVE   /   move 2
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ R  a2
+  │ B  a1
+  ┴─ 1/2
+BLUE to cut  /  a1
+grove> 03  BLUE cut a1  /  1/2 -> 0
+    Fell: a2
+
+DYADIC GROVE   /   move 3
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> 
+DYADIC GROVE   /   move 0
+Value 1/4  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  a3
+  │ R  a2    │ B  b2
+  │ B  a1    │ R  b1
+  ┴─ 3/4     ┴─ -1/2
+RED to cut  /  a2 b1
+grove> 01  RED cut a2  /  1/4 -> 1/2
+    Fell: a3
+
+DYADIC GROVE   /   move 1
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+             │ B  b2
+  │ B  a1    │ R  b1
+  ┴─ 1       ┴─ -1/2
+BLUE to cut  /  a1 b2
+grove> 02  BLUE cut b2  /  1/2 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ B  a1    │ R  b1
+  ┴─ 1       ┴─ -1
+RED to cut  /  b1
+grove> 03  RED cut b1  /  0 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 3
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  a1
+  ┴─ 1
+BLUE to cut  /  a1
+grove> 04  BLUE cut a1  /  1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 4
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> 

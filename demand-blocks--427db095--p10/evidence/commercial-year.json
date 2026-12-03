@@ -1,0 +1,59 @@
+{
+  "sha256": "8780bf959bb099d41de256dfee579364fd478ad0f78f905a1f58d331cdad2432",
+  "readings": 105407,
+  "fixed_minutes": 30,
+  "origin": "1970-01-01T00:00:00Z",
+  "independent_complete_matches": 17567,
+  "tied_peaks": 1,
+  "first_peak": {
+    "start": "2012-06-18T18:30:00Z",
+    "end": "2012-06-18T19:00:00Z",
+    "records": [
+      "B1#48893",
+      "B1#48894",
+      "B1#48895",
+      "B1#48896",
+      "B1#48897",
+      "B1#48898"
+    ],
+    "wh": "3032270",
+    "kw": "6064.54"
+  },
+  "excluded": [
+    {
+      "start": "2012-01-01T00:00:00Z",
+      "end": "2012-01-01T00:30:00Z",
+      "records": [
+        "B1#1",
+        "B1#2",
+        "B1#3",
+        "B1#4"
+      ],
+      "issues": [
+        {
+          "reason": "gap",
+          "start": "2012-01-01T00:00:00Z",
+          "end": "2012-01-01T00:10:00Z"
+        }
+      ]
+    },
+    {
+      "start": "2013-01-01T00:00:00Z",
+      "end": "2013-01-01T00:30:00Z",
+      "records": [
+        "B1#105407"
+      ],
+      "issues": [
+        {
+          "reason": "outside_source_interval",
+          "record": "B1#105407"
+        },
+        {
+          "reason": "gap",
+          "start": "2013-01-01T00:05:00Z",
+          "end": "2013-01-01T00:30:00Z"
+        }
+      ]
+    }
+  ]
+}

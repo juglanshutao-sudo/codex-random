@@ -1,0 +1,36 @@
+{
+  "format": "grove/1",
+  "ground": "ground",
+  "edges": [
+    {
+      "id": "a1",
+      "u": "ground",
+      "v": "a1",
+      "color": "B"
+    },
+    {
+      "id": "a2",
+      "u": "a1",
+      "v": "a2",
+      "color": "R"
+    },
+    {
+      "id": "a3",
+      "u": "a2",
+      "v": "a3",
+      "color": "B"
+    },
+    {
+      "id": "b1",
+      "u": "ground",
+      "v": "b1",
+      "color": "R"
+    },
+    {
+      "id": "b2",
+      "u": "b1",
+      "v": "b2",
+      "color": "B"
+    }
+  ]
+}

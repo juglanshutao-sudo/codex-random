@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P05",
+  "title": "线盘余量簿",
+  "category": "C",
+  "core_mechanism": "重放 Marlin 单挤出机坐标与回撤欠量，按物理新料边界和材料参数核算余量并定位源行",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "run": "python spool.py examples/bp_case.gcode.gz --diameter 2.85 --density 1.24 --available 10",
+  "demo": "evidence/v3-weighing.txt",
+  "review": "reviews/workflow-final.md"
+}

@@ -1,0 +1,25 @@
+before.sieve → after.sieve   0/1 changed
+
+same    '07-cpython.eml'
+  old  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 hit | fileinto@11 'Receipts'
+    rule@3  header :contains i;ascii-casemap ['Subject'] ['weekly digest']
+      'Subject' #1  mail@11  no match
+    rule@5  header :is i;ascii-casemap ['X-Team', 'X-Desk'] ['print']
+      'X-Team' absent
+      'X-Desk' absent
+    rule@7  header :is i;ascii-casemap ['X-Hold'] ['']
+      'X-Hold' absent
+    rule@10  header :contains i;ascii-casemap ['Received'] ['27CEAD38CC']
+      'Received' #1  mail@3-4  match '27CEAD38CC'
+  new  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 hit | fileinto@11 'Receipts'
+    rule@3  header :is i;ascii-casemap ['X-Team', 'X-Desk'] ['print']
+      'X-Team' absent
+      'X-Desk' absent
+    rule@5  header :contains i;ascii-casemap ['Subject'] ['weekly digest']
+      'Subject' #1  mail@11  no match
+    rule@7  header :is i;ascii-casemap ['X-Hold'] ['']
+      'X-Hold' absent
+    rule@10  header :contains i;ascii-casemap ['Received'] ['27CEAD38CC']
+      'Received' #1  mail@3-4  match '27CEAD38CC'
+
+Changed files: (none)

@@ -1,0 +1,261 @@
+{
+  "step": 10,
+  "events": [
+    {
+      "step": 1,
+      "op": "define",
+      "source": 1,
+      "letter": "s",
+      "new": 2,
+      "depends_on": []
+    },
+    {
+      "step": 2,
+      "op": "merge",
+      "keep": 1,
+      "drop": 2,
+      "basis": {
+        "kind": "subgroup",
+        "equation_number": 1,
+        "word": "s",
+        "raw_start": 1,
+        "start_class": 1,
+        "source_merges": []
+      },
+      "arrows": [
+        {
+          "source_class": 1,
+          "letter": "s",
+          "target_class": 2,
+          "raw_source": 1,
+          "raw_target": 2,
+          "direction": "forward",
+          "definition_step": 1,
+          "source_merges": [],
+          "target_merges": []
+        }
+      ],
+      "depends_on": [
+        1
+      ]
+    },
+    {
+      "step": 3,
+      "op": "define",
+      "source": 1,
+      "letter": "t",
+      "new": 3,
+      "depends_on": []
+    },
+    {
+      "step": 4,
+      "op": "define",
+      "source": 3,
+      "letter": "t",
+      "new": 4,
+      "depends_on": [
+        3
+      ]
+    },
+    {
+      "step": 5,
+      "op": "define",
+      "source": 4,
+      "letter": "t",
+      "new": 5,
+      "depends_on": [
+        4
+      ]
+    },
+    {
+      "step": 6,
+      "op": "merge",
+      "keep": 1,
+      "drop": 5,
+      "basis": {
+        "kind": "relators",
+        "equation_number": 2,
+        "word": "ttt",
+        "raw_start": 1,
+        "start_class": 1,
+        "source_merges": []
+      },
+      "arrows": [
+        {
+          "source_class": 1,
+          "letter": "t",
+          "target_class": 3,
+          "raw_source": 1,
+          "raw_target": 3,
+          "direction": "forward",
+          "definition_step": 3,
+          "source_merges": [],
+          "target_merges": []
+        },
+        {
+          "source_class": 3,
+          "letter": "t",
+          "target_class": 4,
+          "raw_source": 3,
+          "raw_target": 4,
+          "direction": "forward",
+          "definition_step": 4,
+          "source_merges": [],
+          "target_merges": []
+        },
+        {
+          "source_class": 4,
+          "letter": "t",
+          "target_class": 5,
+          "raw_source": 4,
+          "raw_target": 5,
+          "direction": "forward",
+          "definition_step": 5,
+          "source_merges": [],
+          "target_merges": []
+        }
+      ],
+      "depends_on": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "step": 7,
+      "op": "define",
+      "source": 3,
+      "letter": "s",
+      "new": 6,
+      "depends_on": [
+        3
+      ]
+    },
+    {
+      "step": 8,
+      "op": "define",
+      "source": 6,
+      "letter": "t",
+      "new": 7,
+      "depends_on": [
+        7
+      ]
+    },
+    {
+      "step": 9,
+      "op": "merge",
+      "keep": 1,
+      "drop": 7,
+      "basis": {
+        "kind": "relators",
+        "equation_number": 3,
+        "word": "stst",
+        "raw_start": 1,
+        "start_class": 1,
+        "source_merges": []
+      },
+      "arrows": [
+        {
+          "source_class": 1,
+          "letter": "s",
+          "target_class": 1,
+          "raw_source": 1,
+          "raw_target": 2,
+          "direction": "forward",
+          "definition_step": 1,
+          "source_merges": [],
+          "target_merges": [
+            2
+          ]
+        },
+        {
+          "source_class": 1,
+          "letter": "t",
+          "target_class": 3,
+          "raw_source": 1,
+          "raw_target": 3,
+          "direction": "forward",
+          "definition_step": 3,
+          "source_merges": [],
+          "target_merges": []
+        },
+        {
+          "source_class": 3,
+          "letter": "s",
+          "target_class": 6,
+          "raw_source": 3,
+          "raw_target": 6,
+          "direction": "forward",
+          "definition_step": 7,
+          "source_merges": [],
+          "target_merges": []
+        },
+        {
+          "source_class": 6,
+          "letter": "t",
+          "target_class": 7,
+          "raw_source": 6,
+          "raw_target": 7,
+          "direction": "forward",
+          "definition_step": 8,
+          "source_merges": [],
+          "target_merges": []
+        }
+      ],
+      "depends_on": [
+        1,
+        2,
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "step": 10,
+      "op": "merge",
+      "keep": 4,
+      "drop": 6,
+      "basis": {
+        "kind": "column",
+        "raw_start": 1,
+        "start_class": 1,
+        "letter": "T",
+        "source_merges": []
+      },
+      "arrows": [
+        {
+          "source_class": 1,
+          "letter": "T",
+          "target_class": 4,
+          "raw_source": 5,
+          "raw_target": 4,
+          "direction": "inverse",
+          "definition_step": 5,
+          "source_merges": [
+            6
+          ],
+          "target_merges": []
+        },
+        {
+          "source_class": 1,
+          "letter": "T",
+          "target_class": 6,
+          "raw_source": 7,
+          "raw_target": 6,
+          "direction": "inverse",
+          "definition_step": 8,
+          "source_merges": [
+            9
+          ],
+          "target_merges": []
+        }
+      ],
+      "depends_on": [
+        5,
+        6,
+        8,
+        9
+      ]
+    }
+  ]
+}

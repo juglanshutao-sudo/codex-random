@@ -1,0 +1,985 @@
+{
+  "format": "coset-press/1",
+  "presentation": {
+    "generators": "ab",
+    "relators": [
+      "aa",
+      "bbb",
+      "abababab"
+    ],
+    "subgroup": []
+  },
+  "limit": 256,
+  "status": "closed",
+  "index": 24,
+  "columns": "aAbB",
+  "live_ids": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    16,
+    17,
+    18,
+    19,
+    25,
+    26,
+    27,
+    28,
+    33,
+    36,
+    37,
+    38,
+    44,
+    45
+  ],
+  "table": [
+    [
+      2,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      1,
+      5,
+      10
+    ],
+    [
+      11,
+      11,
+      4,
+      1
+    ],
+    [
+      9,
+      9,
+      1,
+      3
+    ],
+    [
+      6,
+      6,
+      10,
+      2
+    ],
+    [
+      5,
+      5,
+      7,
+      19
+    ],
+    [
+      8,
+      8,
+      19,
+      6
+    ],
+    [
+      7,
+      7,
+      9,
+      15
+    ],
+    [
+      4,
+      4,
+      15,
+      8
+    ],
+    [
+      14,
+      14,
+      2,
+      5
+    ],
+    [
+      3,
+      3,
+      12,
+      18
+    ],
+    [
+      13,
+      13,
+      18,
+      11
+    ],
+    [
+      12,
+      12,
+      14,
+      20
+    ],
+    [
+      10,
+      10,
+      20,
+      13
+    ],
+    [
+      16,
+      16,
+      8,
+      9
+    ],
+    [
+      15,
+      15,
+      17,
+      24
+    ],
+    [
+      18,
+      18,
+      24,
+      16
+    ],
+    [
+      17,
+      17,
+      11,
+      12
+    ],
+    [
+      22,
+      22,
+      6,
+      7
+    ],
+    [
+      21,
+      21,
+      13,
+      14
+    ],
+    [
+      20,
+      20,
+      22,
+      23
+    ],
+    [
+      19,
+      19,
+      23,
+      21
+    ],
+    [
+      24,
+      24,
+      21,
+      22
+    ],
+    [
+      23,
+      23,
+      16,
+      17
+    ]
+  ],
+  "first_unknown": null,
+  "trace": [
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "a",
+      "new": 2
+    },
+    {
+      "op": "define",
+      "source": 2,
+      "letter": "a",
+      "new": 3
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 3,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "b",
+      "new": 4
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "b",
+      "new": 5
+    },
+    {
+      "op": "define",
+      "source": 5,
+      "letter": "b",
+      "new": 6
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 6,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 2,
+      "letter": "b",
+      "new": 7
+    },
+    {
+      "op": "define",
+      "source": 7,
+      "letter": "a",
+      "new": 8
+    },
+    {
+      "op": "define",
+      "source": 8,
+      "letter": "b",
+      "new": 9
+    },
+    {
+      "op": "define",
+      "source": 9,
+      "letter": "a",
+      "new": 10
+    },
+    {
+      "op": "define",
+      "source": 10,
+      "letter": "b",
+      "new": 11
+    },
+    {
+      "op": "define",
+      "source": 11,
+      "letter": "a",
+      "new": 12
+    },
+    {
+      "op": "define",
+      "source": 12,
+      "letter": "b",
+      "new": 13
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 13,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 1
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 5,
+      "drop": 12,
+      "reason": {
+        "kind": "column",
+        "source": 1,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 7,
+      "letter": "b",
+      "new": 14
+    },
+    {
+      "op": "define",
+      "source": 14,
+      "letter": "b",
+      "new": 15
+    },
+    {
+      "op": "merge",
+      "keep": 2,
+      "drop": 15,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 2
+      }
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "a",
+      "new": 16
+    },
+    {
+      "op": "define",
+      "source": 16,
+      "letter": "b",
+      "new": 17
+    },
+    {
+      "op": "define",
+      "source": 17,
+      "letter": "a",
+      "new": 18
+    },
+    {
+      "op": "define",
+      "source": 18,
+      "letter": "b",
+      "new": 19
+    },
+    {
+      "op": "define",
+      "source": 19,
+      "letter": "a",
+      "new": 20
+    },
+    {
+      "op": "define",
+      "source": 20,
+      "letter": "b",
+      "new": 21
+    },
+    {
+      "op": "merge",
+      "keep": 2,
+      "drop": 21,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 2
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 14,
+      "drop": 20,
+      "reason": {
+        "kind": "column",
+        "source": 2,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 16,
+      "letter": "a",
+      "new": 22
+    },
+    {
+      "op": "merge",
+      "keep": 4,
+      "drop": 22,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 4
+      }
+    },
+    {
+      "op": "define",
+      "source": 5,
+      "letter": "a",
+      "new": 23
+    },
+    {
+      "op": "define",
+      "source": 23,
+      "letter": "a",
+      "new": 24
+    },
+    {
+      "op": "merge",
+      "keep": 5,
+      "drop": 24,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 5
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 11,
+      "drop": 23,
+      "reason": {
+        "kind": "column",
+        "source": 5,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 11,
+      "letter": "b",
+      "new": 25
+    },
+    {
+      "op": "define",
+      "source": 25,
+      "letter": "a",
+      "new": 26
+    },
+    {
+      "op": "define",
+      "source": 26,
+      "letter": "b",
+      "new": 27
+    },
+    {
+      "op": "define",
+      "source": 27,
+      "letter": "a",
+      "new": 28
+    },
+    {
+      "op": "define",
+      "source": 28,
+      "letter": "b",
+      "new": 29
+    },
+    {
+      "op": "define",
+      "source": 29,
+      "letter": "a",
+      "new": 30
+    },
+    {
+      "op": "define",
+      "source": 30,
+      "letter": "b",
+      "new": 31
+    },
+    {
+      "op": "merge",
+      "keep": 5,
+      "drop": 31,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 5
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 4,
+      "drop": 30,
+      "reason": {
+        "kind": "column",
+        "source": 5,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 16,
+      "drop": 29,
+      "reason": {
+        "kind": "column",
+        "source": 4,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 8,
+      "letter": "a",
+      "new": 32
+    },
+    {
+      "op": "merge",
+      "keep": 7,
+      "drop": 32,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 7
+      }
+    },
+    {
+      "op": "define",
+      "source": 9,
+      "letter": "b",
+      "new": 33
+    },
+    {
+      "op": "define",
+      "source": 33,
+      "letter": "b",
+      "new": 34
+    },
+    {
+      "op": "merge",
+      "keep": 8,
+      "drop": 34,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 8
+      }
+    },
+    {
+      "op": "define",
+      "source": 14,
+      "letter": "a",
+      "new": 35
+    },
+    {
+      "op": "define",
+      "source": 35,
+      "letter": "b",
+      "new": 36
+    },
+    {
+      "op": "define",
+      "source": 36,
+      "letter": "a",
+      "new": 37
+    },
+    {
+      "op": "define",
+      "source": 37,
+      "letter": "b",
+      "new": 38
+    },
+    {
+      "op": "define",
+      "source": 38,
+      "letter": "a",
+      "new": 39
+    },
+    {
+      "op": "define",
+      "source": 39,
+      "letter": "b",
+      "new": 40
+    },
+    {
+      "op": "merge",
+      "keep": 8,
+      "drop": 40,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 8
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 33,
+      "drop": 39,
+      "reason": {
+        "kind": "column",
+        "source": 8,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 10,
+      "letter": "a",
+      "new": 41
+    },
+    {
+      "op": "merge",
+      "keep": 9,
+      "drop": 41,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 9
+      }
+    },
+    {
+      "op": "define",
+      "source": 25,
+      "letter": "b",
+      "new": 42
+    },
+    {
+      "op": "merge",
+      "keep": 10,
+      "drop": 42,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 10
+      }
+    },
+    {
+      "op": "define",
+      "source": 33,
+      "letter": "a",
+      "new": 43
+    },
+    {
+      "op": "define",
+      "source": 43,
+      "letter": "b",
+      "new": 44
+    },
+    {
+      "op": "define",
+      "source": 44,
+      "letter": "a",
+      "new": 45
+    },
+    {
+      "op": "define",
+      "source": 45,
+      "letter": "b",
+      "new": 46
+    },
+    {
+      "op": "define",
+      "source": 46,
+      "letter": "a",
+      "new": 47
+    },
+    {
+      "op": "define",
+      "source": 47,
+      "letter": "b",
+      "new": 48
+    },
+    {
+      "op": "merge",
+      "keep": 10,
+      "drop": 48,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 10
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 25,
+      "drop": 47,
+      "reason": {
+        "kind": "column",
+        "source": 10,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 35,
+      "letter": "a",
+      "new": 49
+    },
+    {
+      "op": "merge",
+      "keep": 14,
+      "drop": 49,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 14
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 19,
+      "drop": 35,
+      "reason": {
+        "kind": "column",
+        "source": 14,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 17,
+      "letter": "b",
+      "new": 50
+    },
+    {
+      "op": "define",
+      "source": 50,
+      "letter": "b",
+      "new": 51
+    },
+    {
+      "op": "merge",
+      "keep": 16,
+      "drop": 51,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 16
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 28,
+      "drop": 50,
+      "reason": {
+        "kind": "column",
+        "source": 16,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 18,
+      "letter": "a",
+      "new": 52
+    },
+    {
+      "op": "merge",
+      "keep": 17,
+      "drop": 52,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 17
+      }
+    },
+    {
+      "op": "define",
+      "source": 36,
+      "letter": "b",
+      "new": 53
+    },
+    {
+      "op": "merge",
+      "keep": 18,
+      "drop": 53,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 18
+      }
+    },
+    {
+      "op": "define",
+      "source": 28,
+      "letter": "a",
+      "new": 54
+    },
+    {
+      "op": "define",
+      "source": 54,
+      "letter": "b",
+      "new": 55
+    },
+    {
+      "op": "define",
+      "source": 55,
+      "letter": "a",
+      "new": 56
+    },
+    {
+      "op": "define",
+      "source": 56,
+      "letter": "b",
+      "new": 57
+    },
+    {
+      "op": "define",
+      "source": 57,
+      "letter": "a",
+      "new": 58
+    },
+    {
+      "op": "define",
+      "source": 58,
+      "letter": "b",
+      "new": 59
+    },
+    {
+      "op": "merge",
+      "keep": 18,
+      "drop": 59,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 18
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 36,
+      "drop": 58,
+      "reason": {
+        "kind": "column",
+        "source": 18,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "define",
+      "source": 26,
+      "letter": "a",
+      "new": 60
+    },
+    {
+      "op": "merge",
+      "keep": 25,
+      "drop": 60,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 25
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 26,
+      "drop": 46,
+      "reason": {
+        "kind": "column",
+        "source": 25,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 27,
+      "letter": "b",
+      "new": 61
+    },
+    {
+      "op": "define",
+      "source": 61,
+      "letter": "b",
+      "new": 62
+    },
+    {
+      "op": "merge",
+      "keep": 26,
+      "drop": 62,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 26
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 45,
+      "drop": 61,
+      "reason": {
+        "kind": "column",
+        "source": 26,
+        "letter": "B"
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 27,
+      "drop": 54,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 27
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 45,
+      "drop": 55,
+      "reason": {
+        "kind": "column",
+        "source": 27,
+        "letter": "b"
+      }
+    },
+    {
+      "op": "define",
+      "source": 43,
+      "letter": "a",
+      "new": 63
+    },
+    {
+      "op": "merge",
+      "keep": 33,
+      "drop": 63,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 33
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 38,
+      "drop": 43,
+      "reason": {
+        "kind": "column",
+        "source": 33,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 37,
+      "letter": "a",
+      "new": 64
+    },
+    {
+      "op": "merge",
+      "keep": 36,
+      "drop": 64,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 36
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 37,
+      "drop": 57,
+      "reason": {
+        "kind": "column",
+        "source": 36,
+        "letter": "A"
+      }
+    },
+    {
+      "op": "define",
+      "source": 44,
+      "letter": "b",
+      "new": 65
+    },
+    {
+      "op": "merge",
+      "keep": 37,
+      "drop": 65,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 37
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 44,
+      "drop": 56,
+      "reason": {
+        "kind": "column",
+        "source": 37,
+        "letter": "B"
+      }
+    }
+  ]
+}
