@@ -157,6 +157,36 @@ def audit(paths, rules):
     return {"type": "audit", "total": len(rows), "uncovered": uncovered, "rules": summary, "paths": rows}
 
 
+def pattern_impact(paths, rules, rule_number, pattern_number):
+    """Explain what would change if this one occurrence of a glob were removed."""
+    if not 1 <= rule_number <= len(rules):
+        raise ValueError("rule number outside declaration")
+    target = rules[rule_number - 1]
+    if not 1 <= pattern_number <= len(target.patterns):
+        raise ValueError("pattern number outside Files paragraph")
+    pattern = target.patterns[pattern_number - 1]
+    rows = []
+    counts = dict(later_winner=0, same_paragraph=0, reassigned=0, uncovered=0)
+    for path in paths:
+        if not target.compiled[pattern_number - 1].fullmatch(path):
+            continue
+        row = trace(path, rules)
+        previous = row["winner"]
+        if previous["id"] != rule_number:
+            outcome, following = "later_winner", previous
+        elif len(row["chain"][-1]["matched"]) > 1:
+            outcome, following = "same_paragraph", previous
+        elif len(row["chain"]) > 1:
+            predecessor = row["chain"][-2]["id"]
+            outcome, following = "reassigned", rules[predecessor - 1].describe()
+        else:
+            outcome, following = "uncovered", None
+        counts[outcome] += 1
+        rows.append(dict(path=path, outcome=outcome, before=previous, after=following))
+    return dict(type="impact", source=target.describe(), pattern_number=pattern_number,
+                pattern=pattern, matched=len(rows), counts=counts, paths=rows)
+
+
 def compare(paths, before, after):
     changes = []
     for path in paths:
@@ -200,6 +230,13 @@ def render_trace(row):
 
 
 def as_text(report):
+    if report["type"] == "impact":
+        lines = [f"{rule_label(report['source'])} glob {report['pattern_number']}: {safe(report['pattern'])}",
+                 f"{report['matched']} matched · " + ", ".join(f"{k}={v}" for k, v in report["counts"].items())]
+        for row in report["paths"]:
+            after = rule_label(row["after"]) if row["after"] else "UNCOVERED"
+            lines.append(f"  {safe(row['path'])}  {rule_label(row['before'])} → {after} ({row['outcome']})")
+        return "\n".join(lines)
     if report["type"] == "explain":
         return "\n".join(s for row in report["paths"] for s in render_trace(row))
     if report["type"] == "diff":
@@ -224,13 +261,17 @@ def main(argv=None):
     modes = parser.add_subparsers(dest="mode", required=True)
     for mode, description in (("audit", "audit an unpacked source tree"),
                               ("explain", "trace named source-relative paths"),
-                              ("diff", "compare two declarations on the same source tree")):
+                              ("diff", "compare two declarations on the same source tree"),
+                              ("impact", "explain removing one Files glob on this tree")):
         cmd = modes.add_parser(mode, help=description)
         if mode != "explain":
             cmd.add_argument("root", type=Path, help="unpacked source root")
         cmd.add_argument("copyright", type=Path, help="DEP-5 copyright declaration")
         if mode == "explain":
             cmd.add_argument("paths", nargs="+", help="source-relative paths; existence is not checked")
+        if mode == "impact":
+            cmd.add_argument("--rule", required=True, type=int, help="one-based Files paragraph number")
+            cmd.add_argument("--pattern", required=True, type=int, help="one-based pattern occurrence")
         if mode == "diff":
             cmd.add_argument("after", type=Path, help="proposed declaration")
         cmd.add_argument("--json", action="store_true", help="write a deterministic JSON report to stdout")
@@ -244,7 +285,9 @@ def main(argv=None):
             report = {"type": "explain", "paths": [trace(p, rules) for p in args.paths]}
         else:
             paths = source_paths(args.root)
-            if args.mode == "diff":
+            if args.mode == "impact":
+                report = pattern_impact(paths, rules, args.rule, args.pattern)
+            elif args.mode == "diff":
                 after = parse(args.after.read_text(encoding="utf-8"))
                 report = compare(paths, rules, after)
             else:
