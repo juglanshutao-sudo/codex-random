@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Point a pair of original half-verses and publish a rehearsal copy."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 
-from editions import audio, gabc, proof, readback
+from drill import publish_drill
+from editions import audio_bytes, gabc, proof, readback
+from revision import revision_record, revise_state
 from underlay import HALVES, InputError, read_json, require, solve, tone_data, verse_data
 
 ROOT = Path(__file__).resolve().parent
@@ -24,13 +27,16 @@ def load(verse, tone_file):
     return data, lines, locks, tone, fits
 
 
-def options(state):
+def options(state, selected=None):
     _, lines, _, tone, fits = state
     result = [tone["name"]]
     for h in HALVES:
         for n, f in enumerate(fits[h], 1):
+            if selected and selected[HALVES.index(h)] != n:
+                continue
             anchors = ", ".join(f"#{i} {lines[h][i-1].text}" for i in f.accents)
-            result.append(f"  {h} {n}/{len(fits[h])}   {anchors}   [weight {f.weight}]")
+            label = "selected " if selected else ""
+            result.append(f"  {label}{h} {n}/{len(fits[h])}   {anchors}   [weight {f.weight}]")
     return "\n".join(result)
 
 
@@ -60,10 +66,10 @@ def check(title, text, rows):
     require(actual_title == title and actual == expected, "GABC differs from selected syllables, word boundaries or notes")
 
 
-def publish(folder, state, pick):
+def publish(folder, state, pick, history=None):
     data, _, _, tone, _ = state
     ids, rows = select(state, pick)
-    ledger = {"format": 1, "verse": data, "tone": tone, "choices": ids, "underlay": rows}
+    ledger = {"format": 3, "verse": data, "tone": tone, "choices": ids, "underlay": rows, "revisions": history or []}
     score = gabc(data["title"], rows)
     check(data["title"], score, rows)
     target = Path(folder)
@@ -75,25 +81,111 @@ def publish(folder, state, pick):
         (build/"score.gabc").write_text(score, encoding="utf-8")
         (build/"underlay.json").write_text(dump(ledger), encoding="utf-8")
         (build/"score.svg").write_text(proof(data["title"], tone["name"], rows), encoding="utf-8")
-        audio(build/"practice.wav", rows)
+        (build/"practice.wav").write_bytes(audio_bytes(rows))
+        (build/"verse.json").write_text(dump(data), encoding="utf-8")
+        (build/"tone.json").write_text(dump(tone), encoding="utf-8")
+        hashes = {f: digest((build/f).read_bytes()) for f in EDITION_FILES + SOURCE_FILES}
+        (build/"manifest.json").write_text(dump(hashes), encoding="utf-8")
         build.rename(target)
-    print(f"{data['title']}  →  {target}  ({sum(map(len, rows.values()))} syllables)\n" + options(state))
+    print(f"{data['title']}  →  {target}  ({sum(map(len, rows.values()))} syllables)\n" + options(state, ids))
 
 
-def verify(folder):
+EDITION_FILES = ("underlay.json","score.gabc","score.svg","practice.wav")
+SOURCE_FILES = ("verse.json","tone.json")
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def edition_data(folder):
     folder = Path(folder)
-    ledger = read_json(folder/"underlay.json")
-    require(isinstance(ledger, dict) and set(ledger)=={"format","verse","tone","choices","underlay"}
-            and ledger["format"]==1, "unsupported edition ledger")
-    lines, locks = verse_data(ledger["verse"])
-    tone = tone_data(ledger["tone"])
-    fits = {h: solve(lines[h],locks[h],tone,h) for h in HALVES}
-    choices = ledger["choices"]
-    require(isinstance(choices, list) and len(choices)==2 and all(type(i) is int for i in choices), "invalid edition choices")
-    _, rows = select((ledger["verse"],lines,locks,tone,fits), ",".join(map(str,choices)))
-    require(rows == ledger["underlay"], "ledger differs from recomputed verse and formula")
-    check(ledger["verse"]["title"], (folder/"score.gabc").read_text(encoding="utf-8"), rows)
-    print("Verified selected roles, text, word breaks, pitches and half boundaries.")
+    for name in EDITION_FILES:
+        require((folder/name).is_file(), f"{name}: missing edition file")
+    try:
+        ledger = read_json(folder/"underlay.json")
+        require(isinstance(ledger, dict) and type(ledger.get("format")) is int
+                and ledger["format"] in (1,2,3), "unsupported edition ledger")
+        keys = {"format","verse","tone","choices","underlay"}
+        if ledger["format"] == 3:
+            keys.add("revisions")
+        require(set(ledger)==keys, "unexpected ledger fields")
+        if ledger["format"] == 3:
+            require(isinstance(ledger["revisions"],list),"expected revision history")
+            for event in ledger["revisions"]:
+                require(isinstance(event,dict) and set(event)=={"half","previous","selected","reason","changes","parent_ledger_sha256"}
+                        and event["half"] in HALVES and isinstance(event["reason"],str)
+                        and all(isinstance(event[k],list) for k in ("changes","previous","selected")),
+                        "invalid revision record")
+                require(all(1<=len(event[k])<=2 and all(type(i) is int and 1<=i<=64 for i in event[k])
+                            and event[k]==sorted(set(event[k])) for k in ("previous","selected"))
+                        and isinstance(event["parent_ledger_sha256"],str) and len(event["parent_ledger_sha256"])==64,
+                        "invalid revision accent positions or parent digest")
+        lines, locks = verse_data(ledger["verse"])
+        tone = tone_data(ledger["tone"])
+        fits = {h: solve(lines[h],locks[h],tone,h) for h in HALVES}
+        choices = ledger["choices"]
+        require(isinstance(choices, list) and len(choices)==2 and all(type(i) is int for i in choices), "invalid edition choices")
+        state = (ledger["verse"], lines, locks, tone, fits)
+        _, rows = select(state, ",".join(map(str,choices)))
+        require(rows == ledger["underlay"], "roles or notes differ from the verse and formula")
+    except ValueError as err:
+        raise InputError(f"underlay.json: {err}") from err
+
+    files = EDITION_FILES
+    if ledger["format"] == 3:
+        files += SOURCE_FILES
+        for name,key in zip(SOURCE_FILES,("verse","tone")):
+            require((folder/name).is_file(),f"{name}: missing editable source")
+            require((folder/name).read_bytes()==dump(ledger[key]).encode(),f"{name}: differs from edition ledger")
+    if ledger["format"] >= 2 or (folder/"manifest.json").exists():
+        require((folder/"manifest.json").is_file(), "manifest.json: missing edition manifest")
+        try:
+            hashes = read_json(folder/"manifest.json")
+            require(isinstance(hashes,dict) and set(hashes)==set(files),"wrong set of artifact digests")
+        except ValueError as err:
+            raise InputError(f"manifest.json: {err}") from err
+        for name in files:
+            require(digest((folder/name).read_bytes()) == hashes[name], f"{name}: SHA-256 differs from manifest.json")
+    title = ledger["verse"]["title"]
+    try:
+        check(title,(folder/"score.gabc").read_text(encoding="utf-8"),rows)
+    except ValueError as err:
+        raise InputError(f"score.gabc: {err}") from err
+    require((folder/"score.svg").read_bytes() == proof(title,tone["name"],rows).encode(),
+            "score.svg: differs from the selected underlay")
+    require((folder/"practice.wav").read_bytes() == audio_bytes(rows),
+            "practice.wav: differs from the selected underlay")
+    return state, choices, rows, ledger.get("revisions",[])
+
+
+def parent_digest(folder):
+    return digest((Path(folder)/"underlay.json").read_bytes())
+
+
+def verify(folder, parent=None):
+    state, choices, rows, history = edition_data(folder)
+    if parent is not None:
+        require(history, "this edition has no recorded parent")
+        event = history[-1]
+        parent_state, parent_choices, old_rows, old_history = edition_data(parent)
+        expected_state = revise_state(parent_state, parent_choices, old_rows, event["half"],event["selected"],event["reason"])
+        _, expected_rows = select(expected_state,None)
+        expected_event = revision_record(parent_digest(parent),old_rows,expected_rows,event["half"],event["reason"])
+        require(expected_state[0]==state[0] and expected_state[3]==state[3] and expected_rows==rows
+                and history==old_history+[expected_event], "revision does not reproduce from the supplied parent")
+        print("Verified parent ledger and reproduced the editorial change.")
+    print("Verified edition artifacts.\n" + options(state,choices))
+
+
+def revise(args):
+    state, choices, rows, history = edition_data(args.edition)
+    updated = revise_state(state,choices,rows,args.half,args.accents,args.reason)
+    _, new_rows = select(updated,None)
+    event = revision_record(parent_digest(args.edition),rows,new_rows,args.half,args.reason)
+    publish(args.out,updated,None,history+[event])
+    for c in event["changes"]:
+        print(f"  #{c['syllable']} {c['text']}: {'/'.join(c['before'])} → {'/'.join(c['after'])}")
 
 
 def main():
@@ -111,12 +203,34 @@ def main():
         if cmd == "compare":
             a.add_argument("--against",required=True,type=Path)
             a.add_argument("--against-pick",metavar="M,T")
-    a = actions.add_parser("verify", help="recompute an edition and read its GABC")
+    a = actions.add_parser("verify", help="verify the ledger, GABC, printable score and practice audio")
     a.add_argument("edition",type=Path)
+    a.add_argument("--parent",type=Path, help="replay the last revision from this verified edition")
+    a = actions.add_parser("revise", help="pin a half-verse's cadence accents and export a new editable edition")
+    a.add_argument("edition",type=Path)
+    a.add_argument("--half", choices=HALVES, required=True)
+    a.add_argument("--accents", type=int, nargs="+", required=True, metavar="SYLLABLE")
+    a.add_argument("--reason", required=True)
+    a.add_argument("--out", required=True)
+    a = actions.add_parser("drill", help="rehearse one half at a chosen speed and pitch, with optional echo time")
+    a.add_argument("edition",type=Path)
+    a.add_argument("--half",choices=HALVES,required=True)
+    a.add_argument("--repeat",type=int,default=2)
+    a.add_argument("--transpose",type=int,default=0,metavar="SEMITONES")
+    a.add_argument("--speed",type=int,default=100,metavar="PERCENT")
+    a.add_argument("--echo",action="store_true",help="leave one full phrase for an unaccompanied response")
+    a.add_argument("--out",required=True)
     args = p.parse_args()
     try:
         if args.action == "verify":
-            verify(args.edition)
+            verify(args.edition,args.parent)
+            return
+        if args.action == "drill":
+            _, _, rows, _ = edition_data(args.edition)
+            publish_drill(args,rows)
+            return
+        if args.action == "revise":
+            revise(args)
             return
         state = load(args.verse, args.tone)
         if args.action == "list":

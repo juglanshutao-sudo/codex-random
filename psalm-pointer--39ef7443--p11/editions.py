@@ -1,6 +1,8 @@
 """Generate the print proof, GABC and practice audio from one selected underlay."""
 from array import array
 from html import escape
+from functools import lru_cache
+from io import BytesIO
 import math
 from pathlib import Path
 import re
@@ -130,22 +132,38 @@ MIDI = dict(zip("abcdefghijklm", (57,59,60,62,64,65,67,69,71,72,74,76,77)))
 RATE = 16000
 
 
-def audio(path, rows):
+@lru_cache(maxsize=128)
+def note_samples(midi, length):
+    f = 440 * 2**((midi-69)/12)
+    samples = array("h")
+    for i in range(length):
+        x = 2*math.pi*f*i/RATE
+        gain = min(1, i/(.016*RATE), (length-i)/(.043*RATE))
+        samples.append(round(9000*gain*(math.sin(x)+.28*math.sin(2*x)+.15*math.sin(3*x))))
+    return samples
+
+
+def note_length(role, speed_percent=100):
+    duration = .34 if role == "accent" else .27
+    return round(duration*RATE*100/speed_percent)
+
+
+def wave_bytes(samples):
+    if sys.byteorder != "little":
+        samples.byteswap()
+    stream = BytesIO()
+    with wave.open(stream, "wb") as output:
+        output.setparams((1,2,RATE,0,"NONE","not compressed"))
+        output.writeframes(samples.tobytes())
+    return stream.getvalue()
+
+
+def audio_bytes(rows):
     samples = array("h")
     for h in HALVES:
         for row in rows[h]:
             for p in row["notes"]:
-                f = 440 * 2**((MIDI[p]-69)/12)
-                dur = .34 if row["role"]=="accent" else .27
-                length = round(dur*RATE)
-                for i in range(length):
-                    x = 2*math.pi*f*i/RATE
-                    gain = min(1, i/(.016*RATE), (length-i)/(.043*RATE))
-                    samples.append(round(9000*gain*(math.sin(x)+.28*math.sin(2*x)+.15*math.sin(3*x))))
+                samples.extend(note_samples(MIDI[p],note_length(row["role"])))
             samples.extend([0]*round(.035*RATE))
         samples.extend([0]*round((.46 if h=="mediant" else .22)*RATE))
-    if sys.byteorder != "little":
-        samples.byteswap()
-    with wave.open(str(path), "wb") as output:
-        output.setparams((1,2,RATE,0,"NONE","not compressed"))
-        output.writeframes(samples.tobytes())
+    return wave_bytes(samples)
