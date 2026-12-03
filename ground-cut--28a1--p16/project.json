@@ -21,7 +21,7 @@
     "partizan game"
   ],
   "version": "V3",
-  "status": "awaiting_independent_recheck",
+  "status": "已通过独立终审",
   "run": "python -B cut.py examples/crowned.json",
   "demo": "demo/choice.txt",
   "review": "REVIEW.md",
@@ -34,5 +34,16 @@
     "evidence/limits.txt",
     "demo/crowned-certificate.json",
     "demo/four-stalks.txt"
-  ]
+  ],
+  "validated_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/systems-final.md",
+        "reviewer": "/root/systemscheck",
+        "verdict": "passed",
+        "commit": "b8b398783c95178b73df86ac418d54c9f5c891ec"
+      }
+    ]
+  }
 }
