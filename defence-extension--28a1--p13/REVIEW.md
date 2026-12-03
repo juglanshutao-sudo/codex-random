@@ -43,3 +43,9 @@ PYTHONPATH=/tmp/p13-clingo-28a1 python3 -B compare_aspartix.py /tmp/p13-aspartix
 ```
 
 两套测试分别为 7 组及 4 组。外部运行使用临时安装的 clingo 5.8.0 以及从 ASPARTIX 官网获取的 3 份编码，8 张图共 24 次外延族比较均相同。复现命令及可核对的来源见 [REFERENCES.md](REFERENCES.md)。单次本地任务仍枚举每个分量的局部子集；单个大连通分量和原生竞赛协议仍在范围之外。提交独立终审。
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 366c02388968d747db0f9d2b188e2ebea8c6f545。
+
+- [/root/systemscheck 的复验记录](reviews/systems-final.md)

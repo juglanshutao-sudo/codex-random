@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" width="1120" height="624" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 748" width="1120" height="748" role="img" aria-labelledby="title desc">
 <title id="title">字腔 A · 位移叠印样张</title>
 <desc id="desc">左侧叠印原坐标、目标与当前还原。右侧以相同比例绘制最少锚点解。坐标按点序直线连接。</desc>
-<rect width="1120" height="624" fill="#f6f3eb"/>
+<rect width="1120" height="748" fill="#f6f3eb"/>
 <text x="38" y="38" font-family="sans-serif" font-size="14" font-weight="600" fill="#52646a">轮 廓 校 样   /   G V A R</text>
 <text x="38" y="94" font-family="serif" font-size="40" font-weight="700" fill="#172a34">字腔 A</text>
-<text x="834" y="40" font-family="sans-serif" font-size="15" font-weight="400" fill="#172a34">逐点欧氏容差  0</text>
+<text x="834" y="40" font-family="sans-serif" font-size="15" font-weight="400" fill="#172a34">容差  0 字体单位</text>
 <text x="834" y="68" font-family="sans-serif" font-size="15" font-weight="400" fill="#172a34">2 条轮廓   /   13 个点</text>
 <path d="M38 113H1082" stroke="#172a34" stroke-width="2"/>
 <text x="38" y="152" font-family="sans-serif" font-size="22" font-weight="600" fill="#172a34">当前保留点还原</text>
@@ -27,16 +27,23 @@
 <circle cx="361.50" cy="405.00" r="2.1" fill="#f6f3eb" stroke="#c4481d" stroke-width="1.4"/>
 <circle cx="226.50" cy="405.00" r="2.1" fill="#f6f3eb" stroke="#c4481d" stroke-width="1.4"/>
 <circle cx="197.25" cy="465.00" r="2.1" fill="#f6f3eb" stroke="#c4481d" stroke-width="1.4"/>
-<path d="M361.50,405.00L361.50,372.00" stroke="#c4481d" stroke-dasharray="3 2"/>
-<text x="368" y="399" font-family="sans-serif" font-size="13" font-weight="700" fill="#c4481d">0.7</text>
 <polygon points="210.75,358.50 237.75,279.00 264.75,358.50" fill="none" stroke="#859295" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
 <polygon points="253.50,333.00 294.00,255.75 334.50,333.00" fill="none" stroke="#172a34" stroke-width="5" stroke-linejoin="round" stroke-dasharray=""/>
 <polygon points="253.50,333.00 294.00,255.75 334.50,333.00" fill="none" stroke="#c4481d" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray=""/>
 <circle cx="253.50" cy="333.00" r="4.2" fill="#c4481d" stroke="#c4481d" stroke-width="1.4"/>
 <circle cx="294.00" cy="255.75" r="4.2" fill="#c4481d" stroke="#c4481d" stroke-width="1.4"/>
 <circle cx="334.50" cy="333.00" r="4.2" fill="#c4481d" stroke="#c4481d" stroke-width="1.4"/>
+<path d="M361.50 405.00 L361.50 372.00" stroke="#c4481d" stroke-dasharray="3 3"/>
+<path d="M361.50 372.00 L395.50 372.00" stroke="#172a34"/>
+<rect x="395.50" y="362.00" width="76" height="20" rx="3" fill="#f6f3eb"/>
+<text x="400" y="377" font-family="sans-serif" font-size="13" font-weight="700" fill="#172a34">目标 p7</text>
+<path d="M361.50 405.00 L395.50 405.00" stroke="#c4481d"/>
+<rect x="395.50" y="395.00" width="76" height="20" rx="3" fill="#f6f3eb"/>
+<text x="400" y="410" font-family="sans-serif" font-size="13" font-weight="700" fill="#c4481d">当前 p7</text>
+<path d="M361.5 367.5l4.5 4.5 -4.5 4.5 -4.5 -4.5Z" fill="#172a34"/>
+<circle cx="361.5" cy="405.0" r="4" fill="#f6f3eb" stroke="#c4481d" stroke-width="2.5"/>
 <text x="38" y="526" font-family="sans-serif" font-size="19" font-weight="600" fill="#c4481d">6 点显式  ·  已知目标中 2 点超差</text>
-<text x="576" y="152" font-family="sans-serif" font-size="22" font-weight="600" fill="#172a34">最少锚点还原</text>
+<text x="576" y="152" font-family="sans-serif" font-size="22" font-weight="600" fill="#172a34">一组最少锚点解</text>
 <rect x="576" y="172" width="506" height="316" rx="2" fill="#fbfaf5" stroke="#c6ceca"/>
 <path d="M577 222h504" stroke="#e1e4dd" stroke-dasharray="3 6"/>
 <path d="M577 276h504" stroke="#e1e4dd" stroke-dasharray="3 6"/>
@@ -56,21 +63,33 @@
 <circle cx="899.50" cy="372.00" r="4.2" fill="#007970" stroke="#007970" stroke-width="1.4"/>
 <circle cx="764.50" cy="372.00" r="2.1" fill="#f6f3eb" stroke="#007970" stroke-width="1.4"/>
 <circle cx="735.25" cy="465.00" r="2.1" fill="#f6f3eb" stroke="#007970" stroke-width="1.4"/>
+<circle cx="663.25" cy="465.00" r="7.2" fill="none" stroke="#007970" stroke-width="1.5"/>
+<circle cx="1000.75" cy="465.00" r="7.2" fill="none" stroke="#007970" stroke-width="1.5"/>
 <polygon points="748.75,358.50 775.75,279.00 802.75,358.50" fill="none" stroke="#859295" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
 <polygon points="791.50,333.00 832.00,255.75 872.50,333.00" fill="none" stroke="#172a34" stroke-width="5" stroke-linejoin="round" stroke-dasharray=""/>
 <polygon points="791.50,333.00 832.00,255.75 872.50,333.00" fill="none" stroke="#007970" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray=""/>
 <circle cx="791.50" cy="333.00" r="4.2" fill="#007970" stroke="#007970" stroke-width="1.4"/>
 <circle cx="832.00" cy="255.75" r="4.2" fill="#007970" stroke="#007970" stroke-width="1.4"/>
 <circle cx="872.50" cy="333.00" r="4.2" fill="#007970" stroke="#007970" stroke-width="1.4"/>
+<circle cx="791.50" cy="333.00" r="7.2" fill="none" stroke="#007970" stroke-width="1.5"/>
+<circle cx="832.00" cy="255.75" r="7.2" fill="none" stroke="#007970" stroke-width="1.5"/>
+<circle cx="872.50" cy="333.00" r="7.2" fill="none" stroke="#007970" stroke-width="1.5"/>
 <text x="576" y="526" font-family="sans-serif" font-size="19" font-weight="600" fill="#007970">7 / 13 点保留  ·  可省 6 点</text>
-<path d="M38 552H1082" stroke="#b7c0bb"/>
-<path d="M38 585h28" stroke="#859295" stroke-width="2.5" stroke-dasharray="4 3"/>
-<text x="76" y="591" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">原坐标</text>
-<path d="M215 585h28" stroke="#172a34" stroke-width="2.5" stroke-dasharray=""/>
-<text x="253" y="591" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">目标</text>
-<path d="M365 585h28" stroke="#c4481d" stroke-width="2.5" stroke-dasharray=""/>
-<text x="403" y="591" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">当前还原</text>
-<path d="M560 585h28" stroke="#007970" stroke-width="2.5" stroke-dasharray=""/>
-<text x="598" y="591" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">最少点解</text>
-<text x="808" y="591" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">● 显式点     ○ 推断点</text>
+<text x="38" y="568" font-family="sans-serif" font-size="15" font-weight="600" fill="#172a34">外缘（轮廓 0） · 首个超差点 p7</text>
+<text x="38" y="592" font-family="sans-serif" font-size="15" font-weight="400" fill="#172a34">当前位置 (315, 80)    目标位置 (315, 124)</text>
+<text x="38" y="616" font-family="sans-serif" font-size="15" font-weight="600" fill="#c4481d">误差 44 字体单位   ·   X 0，Y -44</text>
+<text x="576" y="568" font-family="sans-serif" font-size="15" font-weight="600" fill="#172a34">外缘 · 4 组最优解</text>
+<text x="576" y="592" font-family="sans-serif" font-size="15" font-weight="400" fill="#007970">本图保留 p0、p2、p5、p7    各组必留 p0、p5</text>
+<text x="576" y="616" font-family="sans-serif" font-size="15" font-weight="600" fill="#172a34">字腔 · 1 组最优解</text>
+<text x="576" y="640" font-family="sans-serif" font-size="15" font-weight="400" fill="#007970">本图保留 p0、p1、p2    各组必留 p0、p1、p2</text>
+<path d="M38 676H1082" stroke="#b7c0bb"/>
+<path d="M38 709h28" stroke="#859295" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="76" y="715" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">原坐标</text>
+<path d="M195 709h28" stroke="#172a34" stroke-width="2.5" stroke-dasharray=""/>
+<text x="233" y="715" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">目标</text>
+<path d="M330 709h28" stroke="#c4481d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="368" y="715" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">当前还原</text>
+<path d="M495 709h28" stroke="#007970" stroke-width="2.5" stroke-dasharray=""/>
+<text x="533" y="715" font-family="sans-serif" font-size="16" font-weight="400" fill="#52646a">最少点解</text>
+<text x="680" y="715" font-family="sans-serif" font-size="15" font-weight="400" fill="#52646a">● 显式点     ○ 推断点     ◎ 各组必留</text>
 </svg>

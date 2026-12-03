@@ -22,8 +22,21 @@
     "clause kiln"
   ],
   "version": "V3",
-  "status": "awaiting_final_independent_review",
+  "status": "已通过独立终审",
   "run": "python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑",
   "demo": "evidence/v1-demo.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "defence-extension--28a1--p13",
+  "validated_commit": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/systems-final.md",
+        "reviewer": "/root/systemscheck",
+        "verdict": "passed",
+        "commit": "366c02388968d747db0f9d2b188e2ebea8c6f545"
+      }
+    ]
+  }
 }

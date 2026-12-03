@@ -20,14 +20,17 @@
     "axis cabinet",
     "meter type"
   ],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "run": "python3 -B contour.py examples/aperture.json",
   "demo": [
     "demo/aperture.svg",
     "demo/aperture.png",
     "demo/aperture-report.json",
-    "demo/turnback-sweep.csv"
+    "demo/turnback-sweep.csv",
+    "demo/roboto-mono-h.png",
+    "demo/roboto-mono-h.svg",
+    "evidence/v3-production.txt"
   ],
   "review": "REVIEW.md"
 }
