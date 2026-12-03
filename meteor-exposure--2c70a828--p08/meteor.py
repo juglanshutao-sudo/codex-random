@@ -11,6 +11,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 from scipy.special import gammainccinv, gammaincinv
@@ -35,11 +36,12 @@ def finite(row, key):
 
 
 def segment(row, line):
-    if None in row or any(v is None or not v.strip() for v in row.values()):
+    if None in row or any(row[k] is None or not row[k].strip() for k in FIELDS) or any(v is None for v in row.values()):
         raise ValueError("need one nonempty value for each column")
     item = {k: v.strip() for k, v in row.items()}
-    for k in ("observer", "shower", "period"):
-        if not item[k].isprintable():
+    item.setdefault("model_note", "")
+    for k in ("observer", "shower", "period", "model_note"):
+        if item[k] and not item[k].isprintable():
             raise ValueError(f"{k} contains control characters")
     start, end = utc(item["start_utc"]), utc(item["end_utc"])
     duration = (end - start).total_seconds() / 60
@@ -91,14 +93,15 @@ def group_summary(key, rows, confidence):
                 segments=len(rows), count=total,
                 live_h=math.fsum(row["live_h"] for row in rows), exposure_h=exposure,
                 zhr=rate, ci_low=lower, ci_high=upper,
-                flags=sorted({flag for row in rows for flag in row["flags"]}))
+                flags=sorted({flag for row in rows for flag in row["flags"]}),
+                model_notes=list(dict.fromkeys(row["model_note"] for row in rows if row["model_note"])))
 
 
 def analyze(data, confidence=.95):
     if not 0 < confidence < 1 or not (1 - confidence) / 2 < .5:
         raise ValueError("confidence must be representable and strictly between 0 and 1")
     reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-    if sorted(reader.fieldnames or ()) != sorted(FIELDS):
+    if sorted(reader.fieldnames or ()) not in (sorted(FIELDS), sorted(FIELDS + ["model_note"])):
         raise ValueError("expected unique CSV fields: " + ",".join(FIELDS))
     sessions = defaultdict(list)
     groups = defaultdict(list)
@@ -121,7 +124,7 @@ def analyze(data, confidence=.95):
             if later[0] < earlier[1]:
                 raise ValueError(f"CSV lines {earlier[2]}, {later[2]}: overlapping segments for observer/shower")
     summaries = [group_summary(k, groups[k], confidence) for k in sorted(groups)]
-    return dict(schema_version=1, input_sha256=hashlib.sha256(data).hexdigest(),
+    return dict(schema_version=2, input_sha256=hashlib.sha256(data).hexdigest(),
                 estimator="classical count / equivalent zenith exposure (gamma=1)",
                 interval="central exact Poisson (Garwood), conditional on fixed exposure",
                 confidence=confidence, groups=summaries, segments=segments)
@@ -137,20 +140,28 @@ def render(report, fmt):
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
-            writer.writerow(dict(row, flags="|".join(row["flags"]), confidence=report["confidence"],
-                                 input_sha256=report["input_sha256"]))
+            record = dict(row, flags="|".join(row["flags"]), confidence=report["confidence"],
+                          input_sha256=report["input_sha256"])
+            if "model_notes" in record:
+                record["model_notes"] = json.dumps(record["model_notes"], ensure_ascii=False)
+            writer.writerow(record)
         return stream.getvalue()
-    lines = [f"Classical ZHR (/h), {report['confidence']:.1%} central Garwood CI",
+    percent = format(Decimal(str(report["confidence"])).scaleb(2).normalize(), "f")
+    lines = [f"Classical ZHR (/h), {percent}% central Garwood CI",
              "observer / shower / period   N   live h   equivalent h    ZHR [lower, upper]"]
     for g in report["groups"]:
         lines.append(f"{g['observer']} / {g['shower']} / {g['period']}   {g['count']}   "
                      f"{g['live_h']:.4f}   {g['exposure_h']:.6g}    "
                      f"{g['zhr']:.5g} [{g['ci_low']:.5g}, {g['ci_high']:.5g}]")
-    lines.append("\nCSV line   N   live h × visible × sin(h) × LM factor = equivalent h   share   flags")
+    for note in g["model_notes"]:
+            lines.append(f"  Model note: {note}")
+    lines.append("\nCSV line   observer / shower / period   N   live h × visible × sin(h) × LM factor = equivalent h   within-group exposure share   flags")
     for s in report["segments"]:
-        lines.append(f"{s['line']:8} {s['count']:4}   {s['live_h']:.5g} × {s['visible_fraction']:.5g} × "
+        lines.append(f"{s['line']:8}   {s['observer']} / {s['shower']} / {s['period']}   {s['count']:4}   {s['live_h']:.5g} × {s['visible_fraction']:.5g} × "
                      f"{s['sin_altitude']:.5g} × {s['lm_exposure_factor']:.5g} = {s['exposure_h']:.6g}"
                      f"   {s['exposure_share']:.2%}   {','.join(s['flags']) or '—'}")
+        if s["model_note"]:
+            lines.append(f"           Model note: {s['model_note']}")
     return "\n".join(lines) + "\n"
 
 
