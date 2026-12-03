@@ -73,6 +73,33 @@
       return {id,role,x,y,heading:Math.atan2(dx,-dy)*180/Math.PI,wait:waiting.includes(row)};
     }));
   }
-  const api={score,groups,advance,rounds,pose,figure};
+  function returns(rows,next) {
+    return groups(rows).waiting.map(i=>{
+      const head=i===0, inward=head?1:-1;
+      return {id:rows[i].id, side:head?"队首":"队尾", facing:head?"队尾":"队首",
+        neighbor:next[i+inward].id, left:inward===1?"甲":"乙",right:inward===1?"乙":"甲"};
+    });
+  }
+  function waitingCue(t){
+    if(t<48) return "留在端排，保持原侧，等到第 49 拍。";
+    if(t<56) return "交换左右，用八拍绕过舞伴，转身向队内。";
+    if(t<60) return "换边已到位，留在端排，面朝队内。";
+    return "看同列来人，等本轮走完，再用右肩接绕背。";
+  }
+  function endDrill(all,id,side) {
+    const cycle=all.length-1, edge=side==="队首"?0:all[0].length-1;
+    const wait=all.slice(0,cycle).findIndex(rows=>rows[edge].id===id && groups(rows).waiting.includes(edge));
+    if(wait===-1) throw RangeError("未找到该对的候场轮");
+    const event=returns(all[wait],all[wait+1]).find(e=>e.id===id);
+    const steps=[];
+    if(wait>0) steps.push({r:wait-1,t:60,task:"穿过旧邻，走到"+side+"，在端排收步。"});
+    steps.push({r:wait,t:0,task:"保持原侧，整轮留在"+side+"。"},
+      {r:wait,t:48,task:"开始与舞伴换边，八拍走完半圈。"},
+      {r:wait,t:56,task:"检查落位：图顶为队首，左列"+event.left+"、右列"+event.right+"，两人朝"+event.facing+"。"},
+      {r:wait,t:60,task:"抬眼找同列来人。留在端排，准备接右肩。"},
+      {r:(wait+1)%cycle,t:0,repeat:wait===cycle-1,task:"与新邻右肩绕背，从"+side+"回到四人组。"});
+    return {id,side,wait,event,steps};
+  }
+  const api={score,groups,advance,rounds,pose,figure,returns,waitingCue,endDrill};
   if(typeof module!=="undefined") module.exports=api; else root.Dance=api;
 })(globalThis);

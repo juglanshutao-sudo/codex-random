@@ -15,7 +15,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto(url)
-    page.screenshot(path=str(ROOT/'evidence/desktop.png'),full_page=True)
+    page.screenshot(path=str(ROOT/'evidence/v3-desktop.png'),full_page=True)
     assert page.locator('#mode').inner_text()=='残局 / 分水岭'
     page.locator('[data-c="0"][data-i="1"]').click()
     page.locator('[data-c="0"][data-i="2"]').click()
@@ -56,11 +56,11 @@ with sync_playwright() as p:
     assert page.locator('#turn').inner_text()=='乙方获胜'
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.goto(url)
-    mobile.screenshot(path=str(ROOT/'evidence/mobile.png'),full_page=True)
+    mobile.screenshot(path=str(ROOT/'evidence/v3-mobile.png'),full_page=True)
     mobile.locator('[data-c="0"][data-i="1"]').tap()
     mobile.locator('[data-c="0"][data-i="2"]').tap()
     mobile.locator('#partition input').check()
-    mobile.screenshot(path=str(ROOT/'evidence/mobile-partition.png'),full_page=True)
+    mobile.screenshot(path=str(ROOT/'evidence/v3-mobile-preview.png'),full_page=True)
     mobile.locator('#commit').tap()
     assert mobile.locator('#cursor').inner_text()=='3 / 3'
     assert mobile.evaluate('document.documentElement.scrollWidth===innerWidth')
