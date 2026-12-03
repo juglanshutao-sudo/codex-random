@@ -1,0 +1,19 @@
+{
+  "project_id": "20261202-05fda3b412-P16",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P16",
+  "category": "A",
+  "purpose": "声音叙事听众",
+  "core_mechanism": "同一时空事件谱沿两条听者路径投影为不同遮挡、距离与时序感知的双视点叙事，逐事件可对照",
+  "main_user_action": "分别从两位乘客的移动视点听同一组事件",
+  "inputs_outputs": "固定声场、路径、车门状态→两段立体声作品及声源见证",
+  "project_path": "two-passengers--05fda3--p16",
+  "title": "末班车的两名听者",
+  "version": "V1",
+  "status": "初审后修订中",
+  "owner": "/root/p16",
+  "demo": "demo/side-A.wav",
+  "run": "python src/render.py --out /tmp/last-train",
+  "verified_code_commit": "b51278e76d45ff673bb16b8a9c187747d9aa1df6",
+  "claim_event": "20261202-05fda3b412/P16/1"
+}

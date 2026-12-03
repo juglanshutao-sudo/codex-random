@@ -9,10 +9,11 @@
   "inputs_outputs": "关卡和移动→可撤回轨迹、胜负与解法重放",
   "project_path": "statute-rubble--05fda3--p11",
   "title": "废法成墙",
-  "status": "V1 待图审",
+  "version": "V1",
+  "status": "图审后修订中",
   "owner": "/root/p11",
   "demo": "index.html",
-  "version": "V1",
+  "run": "python -m http.server 3000 --bind 127.0.0.1",
   "verified_code_commit": "bb284cd9de787da5ea2365fe420827400c14dcc6",
   "claim_event": "20261202-05fda3b412/P11/1"
 }

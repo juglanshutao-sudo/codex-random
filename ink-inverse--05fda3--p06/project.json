@@ -9,10 +9,11 @@
   "inputs_outputs": "色卡和目标图→独立版片、预测印样与色差记录",
   "project_path": "ink-inverse--05fda3--p06",
   "title": "纸样反求色版",
-  "status": "V3 待独立复验",
+  "version": "V3",
+  "status": "独立复验中",
   "owner": "/root/p06",
   "demo": "examples/demo/contact.jpg",
-  "version": "V3",
-  "verified_code_commit": "5a817055c2a1e2d7fd9c9507e841b85168cd0784",
+  "run": "python scripts/verify_export.py",
+  "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
   "claim_event": "20261202-05fda3b412/P06/1"
 }

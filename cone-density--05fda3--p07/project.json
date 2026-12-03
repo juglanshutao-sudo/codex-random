@@ -9,10 +9,11 @@
   "inputs_outputs": "标定容积与砂耗、现场前后砂重、挖土及含水称量→测点干湿密度、可追踪中间量与限制",
   "project_path": "cone-density--05fda3--p07",
   "title": "砂锥测点复核",
-  "status": "V1，重复标定质量需复核",
+  "version": "V3",
+  "status": "独立复验中",
   "owner": "/root/p07",
-  "demo": "demo/sddot.txt",
-  "version": "V1",
-  "verified_code_commit": "65386d01e3ce05350eca593a878b16a70a16f17e",
+  "demo": "demo/dispersion.txt",
+  "run": "python cone.py reopen demo/dispersion.audit.json",
+  "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
   "claim_event": "20261202-05fda3b412/P07/1"
 }

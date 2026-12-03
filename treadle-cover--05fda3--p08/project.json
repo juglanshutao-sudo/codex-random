@@ -9,10 +9,11 @@
   "inputs_outputs": "逐梭提综、踏板预算→接结、踩踏谱和逐梭证明",
   "project_path": "treadle-cover--05fda3--p08",
   "title": "踏板配系编译",
-  "status": "V1，WIF 私有段需修复",
+  "version": "V3",
+  "status": "独立复验中",
   "owner": "/root/p08",
-  "demo": "demo/tim/",
-  "version": "V1",
-  "verified_code_commit": "65386d01e3ce05350eca593a878b16a70a16f17e",
+  "demo": "demo/tim-cycle/score.csv",
+  "run": "python -B treadle.py examples/tim14.wif examples/ten.json /tmp/loom-score --budget 1000 --cycle",
+  "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
   "claim_event": "20261202-05fda3b412/P08/1"
 }

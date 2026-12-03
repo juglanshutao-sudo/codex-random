@@ -1,0 +1,19 @@
+{
+  "project_id": "20261202-05fda3b412-P14",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P14",
+  "category": "B",
+  "purpose": "文字解谜读者",
+  "core_mechanism": "原序文本被无遗漏地拆为两条互补子序列，以双读法约束解谜、分支与复读",
+  "main_user_action": "选择保留词，让剩余词同时构成回信",
+  "inputs_outputs": "原信、选择及两方条件→诗与回信并置、完整重放",
+  "project_path": "remainder-letter--05fda3--p14",
+  "title": "余字回信",
+  "version": "V1",
+  "status": "初审中",
+  "owner": "/root/p14",
+  "demo": "index.html",
+  "run": "python -m http.server 3000 --bind 127.0.0.1",
+  "verified_code_commit": "144f0becbd7ff3d8b1d225e8bff5cca958677200",
+  "claim_event": "20261202-05fda3b412/P14/1"
+}

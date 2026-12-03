@@ -9,10 +9,11 @@
   "inputs_outputs": "粒径档、观测截断及箱比例、目标档和候选分界→等观测异组成见证、识别区间、分箱补测条件比较",
   "project_path": "section-urn--05fda3--p03",
   "title": "截圆的可辨识边界",
-  "status": "新范围 V3，近共线核秩判定需再修",
+  "version": "V4",
+  "status": "修订后独立复验中",
   "owner": "/root/p03",
   "demo": "examples/design/report.json",
-  "version": "V3",
-  "verified_code_commit": "400f891132616240ba08d2d6ce8888180d53aaa0",
+  "run": "python plan.py examples/design/report.json",
+  "verified_code_commit": "aad8ab38e1417f5f0b7e5a44593f039bb2eb2cb9",
   "claim_event": "20261202-05fda3b412/P03/2"
 }

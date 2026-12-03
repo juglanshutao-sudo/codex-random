@@ -9,10 +9,11 @@
   "inputs_outputs": "点列、窗口半径、种子→方差尺度曲线与误判证据",
   "project_path": "window-grain--05fda3--p04",
   "title": "圆窗里的点",
-  "status": "V3 待独立复验",
-  "owner": "/root/p04",
-  "demo": "results/curves.png",
   "version": "V3",
+  "status": "待独立终验",
+  "owner": "/root/p04",
+  "demo": "results/comparisons.csv",
+  "run": "python window_grain.py inspect examples/seam.csv --radii .11 .45",
   "verified_code_commit": "400f891132616240ba08d2d6ce8888180d53aaa0",
   "claim_event": "20261202-05fda3b412/P04/1"
 }

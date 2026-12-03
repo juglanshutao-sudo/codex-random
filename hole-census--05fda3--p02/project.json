@@ -9,10 +9,11 @@
   "inputs_outputs": "整格外环和内环→孔数估计、拓扑真值与反例",
   "project_path": "hole-census--05fda3--p02",
   "title": "孔数反推",
-  "status": "V3 待独立复验",
+  "version": "V3",
+  "status": "待独立终验",
   "owner": "/root/p02",
   "demo": "demo/partial-witnesses.json",
-  "version": "V3",
+  "run": "python census.py shape examples/annulus.json --map",
   "verified_code_commit": "400f891132616240ba08d2d6ce8888180d53aaa0",
   "claim_event": "20261202-05fda3b412/P02/1"
 }
