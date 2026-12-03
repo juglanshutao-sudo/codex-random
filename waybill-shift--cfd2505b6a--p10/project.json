@@ -1,0 +1,14 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P10",
+  "slot": "P10",
+  "title": "下一班货列",
+  "category": "C",
+  "core_mechanism": "按站序核算区段列长与目的股道空间，基于实际位置、送达回执与装卸留置班数，跨班持久推进四面循环运单。",
+  "keywords": ["模型铁路","车卡","四面运单","waybill","switch list","SQLite","班次交接"],
+  "status": "V1待独立评审",
+  "version": "1.0.0",
+  "run": "python desk.py",
+  "demo": "evidence/handoff.html",
+  "license": "MIT"
+}
