@@ -16,7 +16,15 @@ python run.py
 4. 「导出 SVG 名签」下载当前大预演中的读向。默认物理尺寸 111 × 57 mm，长词加宽纸张。可用矢量软件打开，以 100% 比例打印。墨迹是独立矩形，不依赖字库。
 5. 「保存工程」下载 JSON；「打开工程」可在另一台设备恢复两词与全部墨格。本地草稿记住角度及选中格；下载工程从正向打开。无效工程保留原字版，并在页底说明错误。新建或打开后可在同一会话撤销。跨浏览器、跨地址或清理存储前可下载保存。
 
-键盘可用 Tab 进入画格，方向键移位，空格或回车落笔，B 加墨，E 擦除。Ctrl/Cmd+Z 撤销，Ctrl/Cmd+Shift+Z 重做。
+键盘可用 Tab 进入画格，蓝框立即指向下一个落笔位置。方向键移位，空格或回车落笔，B 加墨，E 擦除。Ctrl/Cmd+Z 撤销，Ctrl/Cmd+Shift+Z 重做。
+
+## 将字版交给读者校样
+
+点击预演下方的「隐词试读」，再把屏幕交给读者。校样纸遮住工作台和目标词，只展示两个读向的墨迹。请逐格填写读到的字母，看不清的一格填 `?`。揭开目标后，每处误读都可以直接定位到其读向与字格。手机刻版区的「对向刻样」随每一笔更新，点它便能从另一面继续修整同一字。
+
+「下载校样记录」保存当时字版和两份试读答案。之后用「打开工程」打开这份文件，可恢复当时的墨迹并再次查看差异。普通工程文件只保存字版。要同时保留校样前后的版本，请先下载校样记录，再修整并保存工程。
+
+可分别载入[演示校样记录](evidence/v3/desktop-session.turntype-proof.json)和[修整后工程](evidence/v3/repaired.turntype.json)。演示以脚本填写 NO / ?N，展示如何从倒向首格回到正向末格，仅用于说明工作流程。[手机试读](evidence/v3/mobile-blind.png) · [桌面修整](evidence/v3/desktop-repair.png) · [手机修整](evidence/v3/mobile-repair.png)
 
 ## 样版与边界
 
@@ -29,9 +37,12 @@ python run.py
 ```sh
 node checks/probe.cjs
 node checks/model.cjs
+node checks/readings.cjs
 python checks/browser.py
+python checks/focus.py
+python checks/reading.py
 ```
 
-第三项需要 Python Playwright 和 Chromium，可用环境变量 CHROMIUM 指定可执行文件。脚本在随机回环端口启动本项目，重新生成桌面与手机截图及实际导出物。前两项只需 Node.js。
+前三项只需 Node.js。Python 检查需要 Python Playwright 和 Chromium，可用环境变量 CHROMIUM 指定可执行文件。脚本在随机回环端口启动本项目，可用 TURNTYPE_EVIDENCE 指定复验输出目录，保留归档截图及实测结果。
 
 [桌面操作截图](evidence/desktop.png) · [手机操作截图](evidence/mobile.png) · [浏览器实测](evidence/v1-browser.json) · [改刻后的工程](evidence/edited.turntype.json) · [改刻后正向名签](evidence/edited-front.svg) · [改刻后倒向名签](evidence/edited-reverse.svg)

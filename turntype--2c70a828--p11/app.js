@@ -50,6 +50,10 @@ function proofs(){
   const n=project.front.length,active=turned?project.back:project.front,other=turned?project.front:project.back;
   byId('sheet').innerHTML=M.exportSvg(project,turned);
   byId('mini').innerHTML='<svg role="img" aria-label="'+other+' 对向读样" viewBox="0 0 '+G.width(n)+' 9" fill="currentColor">'+M.rects(M.view(project,!turned))+'</svg>';
+  const oppositeSlot=n-1-selected;
+  byId('peer').innerHTML=rowsSVG(M.view(project,!turned)[oppositeSlot]);
+  byId('peer-label').textContent=(turned?'0°':'180°')+' 对向刻样';
+  byId('peer-flip').setAttribute('aria-label','转到'+(turned?'正':'倒')+'向第 '+(oppositeSlot+1)+' 格 '+other[oppositeSlot]);
   byId('face').textContent=turned?'180°':'0°';byId('spec').textContent=active+' / '+n+' GLYPHS';
   byId('otherLabel').textContent=(turned?'0°':'180°')+' 对向读样 · '+other;
   byId('paperSize').textContent=((G.width(n)+12)*3)+' × 57 mm  ·  矢量纸签';
@@ -112,6 +116,7 @@ board.onblur=()=>{keyboard=false;drawBoard();};
 byId('overlay').onchange=drawBoard;
 byId('paint').onclick=()=>chooseBrush(true);byId('erase').onclick=()=>chooseBrush(false);
 byId('undo').onclick=()=>historyStep(undo,redo);byId('redo').onclick=()=>historyStep(redo,undo);byId('flip').onclick=flip;
+byId('peer-flip').onclick=flip;
 document.addEventListener('keydown',e=>{
   if(stroke||byId('create').open||e.target instanceof HTMLInputElement)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)historyStep(redo,undo);else historyStep(undo,redo);}
@@ -139,7 +144,10 @@ byId('file').onchange=async e=>{
   try{
     if(file.size>100000)throw Error('工程文件超过 100 KB。');
     let parsed;try{parsed=JSON.parse(await file.text());}catch{throw Error('文件不是有效的 JSON。');}
-    replace(M.read(parsed));status('已打开工程 '+project.front+' / '+project.back);
+    if(parsed?.format==='turntype-proof'){
+      const proof=TurnProof.read(parsed);
+      replace(proof.project);ProofDesk.start(project,proof);status('已恢复校样及当时字版');
+    }else{replace(M.read(parsed));status('已打开工程 '+project.front+' / '+project.back);}
   }catch(err){status('打开失败 · '+err.message+' 当前字版已保留。');}
   e.target.value='';
 };

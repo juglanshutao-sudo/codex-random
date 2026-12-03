@@ -13,7 +13,8 @@ from browser import ROOT, server, state
 parser=ArgumentParser(description=__doc__)
 parser.add_argument('--baseline',action='store_true',help='record the known V1 failure')
 args=parser.parse_args()
-out=ROOT/'evidence/v2'
+out=Path(os.environ.get('TURNTYPE_EVIDENCE', ROOT/'evidence/v2'))
+out.mkdir(parents=True,exist_ok=True)
 with server(0) as http, sync_playwright() as pw:
     threading.Thread(target=http.serve_forever,daemon=True).start()
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])

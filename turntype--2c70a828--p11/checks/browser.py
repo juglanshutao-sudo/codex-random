@@ -11,7 +11,8 @@ import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / 'evidence'
+EVIDENCE = Path(os.environ.get('TURNTYPE_EVIDENCE', ROOT / 'evidence'))
+EVIDENCE.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 from run import server
 NS = '{http://www.w3.org/2000/svg}'
