@@ -47,12 +47,14 @@ function compute(){
       ['最大边长残差',m.error.toExponential(1),'已比对 '+m.rows.length+' 条三角边']];
     $('metrics').innerHTML=metrics.map(([k,v,s])=>'<div class="metric"><span>'+k+'</span><strong>'+v+' <small>mm</small></strong><em>'+s+'</em></div>').join('');
     drawSelection();$('printArea').innerHTML='';
-    const pages=Math.max(1,Math.ceil((m.width-10)/180))*Math.max(1,Math.ceil((m.height-10)/240));
+    const layout=Drawing.plan(m);
+    const pages=layout.count;
+    $('printPlan').textContent=layout.rows+' 行 × '+layout.cols+' 列 · 图向 '+layout.turn+'°'+(layout.turn?' · 省 '+(layout.straightCount-pages)+' 张':'');
     $('printBtn').textContent='打印 A4 拼图 · '+pages+' 页 ↗';
     document.querySelectorAll('[data-output]').forEach(el=>el.disabled=false);
     try{localStorage.setItem(storageKey,JSON.stringify(p));status('✓ 尺寸已在本机保存');}catch{status('尺寸已计算，可保存工单');}
   }catch(e){
-    model=null;$('jobId').textContent='';
+    model=null;$('jobId').textContent='';$('printPlan').textContent='';
     $('canvas').innerHTML='<p>等待有效尺寸</p>';$('station').disabled=true;$('part').textContent='';
     $('metrics').textContent='请修正尺寸后检验。';
     for(const id of ['reading','edgeTable','printArea'])$(id).textContent='';

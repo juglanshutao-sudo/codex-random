@@ -8,8 +8,9 @@ const Drawing = (() => {
   const polygon=(p,attrs)=>'<polygon points="'+pts(p)+'" '+attrs+'/>';
   const polyline=(p,attrs)=>'<polyline points="'+pts(p)+'" fill="none" '+attrs+'/>';
   function specs(p){
-    return ['D='+p.D+' d='+p.d+' H='+p.h+' N='+p.n,
-      'X='+p.dx+' Y='+p.dy+' A='+p.angle+'° T='+p.tab+' mm'];
+    const q=Object.fromEntries(Object.entries(p).map(([k,v])=>[k,Number(v.toFixed(3))]));
+    return ['D='+q.D+' d='+q.d+' H='+q.h+' N='+q.n,
+      'X='+q.dx+' Y='+q.dy+' A='+q.angle+'° T='+q.tab+' mm'];
   }
   function body(m,selected=null,screenScale=1){
     const screen=selected!==null,n=m.p.n, B=m.bottom,U=m.upper;
@@ -73,19 +74,40 @@ const Drawing = (() => {
     art+=polygon([B[selected],B[selected+1],U[selected+1],U[selected]],'fill="#d69e43" stroke="#ffcc69" stroke-width="'+weight+'"');
     return '<svg role="img" aria-label="两口平行的三维轴测线框，选中分片以金色表示" viewBox="'+[Math.min(...xs)-w*.08,Math.min(...ys)-h*.08,w*1.16,h*1.16].join(' ')+'">'+art+'</svg>';
   }
+  const pageBox={width:190,height:250,dx:180,dy:240};
+  function plan(m){
+    function orientation(width,height,turn){
+      const cols=Math.max(1,Math.ceil((width-10)/pageBox.dx));
+      const rows=Math.max(1,Math.ceil((height-10)/pageBox.dy));
+      return {width,height,turn,cols,rows,count:cols*rows};
+    }
+    const straight=orientation(m.width,m.height,0), rotated=orientation(m.height,m.width,90);
+    const selected=rotated.count<straight.count?rotated:straight;
+    return {...selected,straightCount:straight.count};
+  }
+  function registration(r,c){
+    let marks='';
+    for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+      const a=5+i*pageBox.dx,b=5+j*pageBox.dy;
+      const name='P'+(r+j+1)+'-'+(c+i+1);
+      marks+='<path d="M'+(a-3)+' '+b+'h6 M'+a+' '+(b-3)+'v6" stroke="#525252" stroke-width=".22"/>';
+      marks+=label([a+(i?-4:4),b+(j?-2:2)],name,2.7,'#394247',i?'end':'start');
+    }
+    return marks;
+  }
   function pages(m){
-    const cw=190,ch=250, overlap=10, sx=cw-overlap,sy=ch-overlap;
-    const cols=Math.max(1,Math.ceil((m.width-overlap)/sx)),rows=Math.max(1,Math.ceil((m.height-overlap)/sy));
-    const art=body(m); let out='';
+    const {cols,rows,turn}=plan(m), {width:cw,height:ch,dx,dy}=pageBox;
+    const shift=turn?'matrix(0 1 -1 0 '+(m.y+m.height)+' '+(-m.x)+')':'translate('+(-m.x)+' '+(-m.y)+')';
+    const art='<g transform="'+shift+'">'+body(m)+'</g>';
+    const ruler='<svg width="57mm" height="17mm" viewBox="0 0 57 17" aria-label="X 50 mm、Y 10 mm 校准尺"><path d="M2 2V12H52 M2 2H4 M52 10V12" fill="none" stroke="#131d26" stroke-width=".32"/>'+label([26,15],'X 50 mm',2.7,'#131d26')+label([6,4],'Y 10 mm',2.7,'#131d26','start')+'</svg>';
+    let out='';
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-      const x=m.x+c*sx, y=m.y+r*sy;
-      let marks='';
-      for(const a of [5,cw-5])for(const b of [5,ch-5]){
-        marks+='<path d="M'+(a-3)+' '+b+'h6 M'+a+' '+(b-3)+'v6" stroke="#525252" stroke-width=".22"/>';
-      }
-      out+='<section class="sheet"><h2>偏心放样尺 · '+m.id+' · '+(r+1)+' 行 '+(c+1)+' 列 / 共 '+rows+' 行 '+cols+' 列</h2><svg width="190mm" height="250mm" viewBox="0 0 190 250"><svg width="190" height="250" viewBox="'+[x,y,cw,ch].join(' ')+'">'+art+'</svg>'+marks+'</svg><footer>'+specs(m.p).join(' · ')+'<br/>实尺 100% · 相邻纸张重叠 10 mm，对准两处十字。实线裁切；虚线折叠；点线验算。<br/>B 为大口，U 为小口；S1 对 S2，同名管口端点相合。校尺 <svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.12 0V2H49.88V0" fill="none" stroke="black" stroke-width=".24"/></svg> 50 mm</footer></section>';
+      const viewport=[c*dx,r*dy,cw,ch].join(' ');
+      out+='<section class="sheet"><h2>'+m.id+' · '+(r+1)+' 行 '+(c+1)+' 列 / 共 '+rows+' 行 '+cols+' 列 · A4.3 / '+turn+'°</h2>'
+        +'<svg width="190mm" height="250mm" viewBox="0 0 190 250"><svg width="190" height="250" overflow="hidden" viewBox="'+viewport+'">'+art+'</svg>'+registration(r,c)+'</svg>'
+        +'<footer><div><b>'+specs(m.p).join(' · ')+'</b><br/>实尺 100% · 重叠 10 mm，按同名 P 号对准两个十字。<br/>实线裁，虚线折；S1 对 S2，B 对 B，U 对 U。</div>'+ruler+'</footer></section>';
     }
     return {cols,rows,html:out};
   }
-  return {body,svg,profile,pages};
+  return {body,svg,profile,plan,pages};
 })();

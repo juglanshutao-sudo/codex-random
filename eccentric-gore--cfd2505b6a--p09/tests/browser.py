@@ -58,6 +58,10 @@ with sync_playwright() as pw:
     page.evaluate('window.scrollTo(0,0)')
     page.screenshot(path=ev/'mobile.png')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    page.locator('#file').set_input_files(root/'examples/quarter-turn.json')
+    page.wait_for_function("document.getElementById('D').value==='280'")
+    assert '90°' in page.locator('#printPlan').inner_text()
+    page.pdf(path=ev/'quarter-turn-a4.pdf',prefer_css_page_size=True,print_background=True)
     assert not errors,errors
     browser.close()
 pdf=fitz.open(root/'examples/flush-a4.pdf')

@@ -12,7 +12,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 1. 装入齐边、双向偏心或同径直管样例。输入大口及小口直径、两平面垂直距离和小口相对于大口的 X/Y 偏心。从 +Z 一侧沿 −Z 方向看向工件，即从小口向大口俯视，+X 向右、+Y 向上。从 +X 逆时针量起缝角。
 2. 用“分段数”平衡口沿逼近精度与实际折线数量。检视某片，可展开下方的 6 边表，对照纸件上的分片号。虚线母线需要折，点状对角线只用于测长。
-3. 输出整张毫米 SVG，或使用 A4 拼图打印。在打印对话框中选择 A4 纵向、100% 实际尺寸、关闭页眉页脚。每张拼页有 50 mm 校尺和两对十字，按行列对齐后重叠 10 mm。按实线裁切，S1 搭边贴在 S2 内侧，B0 与 BN、U0 与 UN 对齐；N 为分段数。搭边设成 0 时可用胶带对接。
+3. 输出整张毫米 SVG，或使用 A4 拼图打印。在打印对话框中选择 A4 纵向、100% 实际尺寸、关闭页眉页脚。每张拼页印有 X 向 50 mm、Y 向 10 mm 的校尺和四枚 P 号十字。先核工单号与版式号，再按行列重叠 10 mm，对齐相邻页共享的两个 P 号。按实线裁切，S1 搭边贴在 S2 内侧，B0 与 BN、U0 与 UN 对齐；N 为分段数。搭边设成 0 时可用胶带对接。
 4. 下载 CSV 保存三角边真长、平面长度与端点毫米坐标。有效尺寸保存在当前浏览器站点；可下载工单 JSON，再用“打开工单”重建。已有页直接打开 [标准案例 A4 拼图](examples/flush-a4.pdf)、[整张毫米图](examples/flush.svg) 和 [144 边记录](examples/flush.csv)。
 
 ![实际展开图和检视控件](evidence/desktop.png)
@@ -44,6 +44,8 @@ python tests/probe.py
 python tests/verify.py
 python tests/verify.py examples/flush.svg
 python tests/browser.py
+node tests/job.js
+python tests/paper.py
 ```
 
 前两项需要 Python 3 和 Node.js，验证脚本会在内存生成不同角度、尺寸和段数的 SVG，并从实际轮廓顶点重新比较全部 6N 条三角边。浏览器测试另需 Python 包 `playwright`、`pymupdf` 和本机 Chromium，默认路径为 `/usr/bin/chromium`，可用 `CHROMIUM` 指定。脚本在环回地址启动临时服务；重新生成样例下载、PDF 和截图。原始记录见 [阶段日志](STAGES.md)、[边长复核](evidence/edge-checks.json)、[浏览器实测](evidence/browser.json)；另有 [小屏实拍](evidence/mobile.png) 与 [PDF 第一张拼页](evidence/paper-tile.png)。
@@ -53,3 +55,12 @@ python tests/browser.py
 ### 工位工单核对
 
 整张 SVG、每一张 A4 拼页、工单 JSON 和工作台均显示同一 `EG-xxxxxxxx-xxxxxxxx` 编号。拼另一张纸前，先确认编号和比例，再按行列对十字。尺寸栏 X、Y 为偏心，A 为起缝角，T 为搭边。编号由几何格式版本与固定次序的八个输入值计算；重新打开原工单会得到相同编号。旧版无编号 JSON 仍可导入，系统会生成编号。携带编号的 JSON 若编号与参数不符，页面会保留现有工件并报告错误。
+
+
+### A4 排样与纸面复核
+
+工作台比较整张样板按 0° 和 90° 两种方向铺纸的行列数，只在能省纸时转向。每页图头同时标明工单号、版式 A4.3、方向及行列；值相同的 P 号印在重叠区域，沿两个轴均可定位。先量页脚 L 形校尺的两条边，二者都达标后再裁拼。纸面参数显示至多三位小数，编号和 JSON 保留完整输入精度。
+
+[转向案例](examples/quarter-turn.json) 是大口 280、小口 220、高 95、X 偏心 20 mm 的 20 片纸模。0° 需 10 张，自动转 90° 后用 8 张，纸上轮廓仍是实尺。[转向后的拼图 PDF](evidence/quarter-turn-a4.pdf)
+
+`python tests/paper.py` 另需 Pillow，直接读取两份实际 PDF 的裁剪范围、轮廓笔划和具名十字，从各页真实印出的部分拼回所有管口顶点，再与工单输入独立计算的三维边长比较。两组分别覆盖 144、120 条三角边，最大长度偏差 0.001839、0.000863 mm；两个 PDF 中最窄可见纸边均约 9.88 mm。测试也重排出一份缩至 98% 的负例并确认拒收。[纸面复原记录](evidence/paper-assembly.json)
