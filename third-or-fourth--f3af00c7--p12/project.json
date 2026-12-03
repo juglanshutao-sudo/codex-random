@@ -1,0 +1,9 @@
+{
+  "title": "三败四胜 · Third or Fourth",
+  "summary": "四道原创六角残局，逐手试走，比较只移动一枚棋子后的胜着与满盘和棋。",
+  "core_mechanism": "凑四即胜、只凑三即负。最多七处空位的完整对抗树逐分支导出，由独立的整线扫描器复核。",
+  "category": "B", "project_id": "20261202-f3af00c7-P12", "batch_id": "20261202-f3af00c7",
+  "status": "V1 待独立审查", "keywords": ["六角棋","Yavalath","战术残局","博弈树","确定性回放"],
+  "demo": "index.html", "run": "python3 -m http.server 43112 --bind 127.0.0.1",
+  "version": "V1", "review": "待分配"
+}

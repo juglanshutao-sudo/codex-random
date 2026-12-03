@@ -1,0 +1,14 @@
+{
+  "title": "临时变量从哪来 · Macro Birthmark",
+  "summary": "展开固定参数的模板宏，沿语法来源、调用栈和绑定编号比较卫生与朴素代换的执行结果。",
+  "core_mechanism": "语法对象携带作用域集合，每次引入分配新作用域；按子集偏序选择绑定，再执行编号核心树。",
+  "category": "G",
+  "project_id": "20261202-f3af00c7-P14",
+  "batch_id": "20261202-f3af00c7",
+  "status": "V1 待独立审查",
+  "keywords": ["卫生宏", "绑定", "作用域集合", "解释器"],
+  "demo": "evidence/session.txt",
+  "run": "python3 birthmark.py examples/nested.sexpr",
+  "version": "V1",
+  "review": null
+}

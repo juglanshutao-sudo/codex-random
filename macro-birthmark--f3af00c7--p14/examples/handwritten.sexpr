@@ -1,0 +1,3 @@
+(let t 10
+  (let fresh1 1 (+ fresh1
+    (let fresh2 1 (+ fresh2 t)))))
