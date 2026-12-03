@@ -12,6 +12,84 @@ import xml.etree.ElementTree as ET
 N = "{http://www.w3.org/2000/svg}"
 
 
+def coordinates(node, names):
+    try:
+        values=[float(node.attrib[name]) for name in names.split()]
+    except (KeyError,ValueError) as err:
+        raise ValueError("expected a single physical coordinate for each printed mark") from err
+    if not all(map(math.isfinite,values)):
+        raise ValueError("nonfinite printed coordinate")
+    return values
+
+
+def printed_points(group):
+    """Associate actual numeral baselines and anchors with actual long ticks.
+
+    The plate's typography sets the baseline 1 mm below the graduation and
+    its near anchor 1 mm beyond the tip. No DOM ordering or tick metadata is
+    required. A unique nearby major must account for every visible numeral.
+    """
+    name=group.get("id","ruler")
+    ticks=[]
+    stems=[]
+    labels=[]
+    for node in group.iter():
+        if node.tag==N+"text":
+            labels.append(node)
+        elif node.tag==N+"line":
+            x,y,xx,yy=coordinates(node,"x1 y1 x2 y2")
+            if x==xx and y!=yy:
+                stems.append((x,min(y,yy),max(y,yy)))
+            elif y==yy and x!=xx:
+                ticks.append((y,x,xx))
+            else:
+                raise ValueError(f"{name}: broken tick or stem")
+        elif node.tag not in (N+"g",N+"title",N+"desc"):
+            raise ValueError(f"{name}: unsupported artwork inside a ruler")
+    if len(stems)!=1 or len(ticks)<2:
+        raise ValueError(f"{name}: expected one stem and at least two graduations")
+    stem,top,bottom=stems[0]
+    ticks.sort()
+    if (len({y for y,_,_ in ticks})!=len(ticks)
+        or abs(ticks[0][0]-top)>1e-6 or abs(ticks[-1][0]-bottom)>1e-6):
+        raise ValueError(f"{name}: duplicated graduation or stem endpoints do not match")
+    offsets=[]
+    for y,x,xx in ticks:
+        if stem not in (x,xx):
+            raise ValueError(f"{name}: graduation is detached from stem")
+        offsets.append(xx-stem if x==stem else x-stem)
+    if min(offsets)*max(offsets)<=0:
+        raise ValueError(f"{name}: graduations must extend to one side")
+    side=1 if offsets[0]>0 else -1
+    spans=[abs(offset) for offset in offsets]
+    short,long=min(spans),max(spans)
+    # Supported static plates use one or two discernible physical lengths.
+    # An extra length can turn an orphaned numeral into an apparent short mark.
+    if any(min(abs(s-short),abs(s-long))>.08 for s in spans):
+        raise ValueError(f"{name}: ambiguous graduation lengths")
+    major=[i for i,s in enumerate(spans) if long-s<=.08]
+    if len(major)!=len(labels):
+        raise ValueError(f"{name}: expected one visible numeral per long graduation")
+    points=[[y,stem,None] for y,_,_ in ticks]
+    for label in labels:
+        lx,baseline=coordinates(label,"x y")
+        anchor="start" if side==1 else "end"
+        if label.get("text-anchor","start")!=anchor:
+            raise ValueError(f"{name}: numeral anchor faces away from its graduation")
+        candidates=[i for i in major if abs(baseline-1-points[i][0])<=.85
+                    and abs(lx-(stem+offsets[i]+side))<=.8]
+        if len(candidates)!=1 or points[candidates[0]][2] is not None:
+            raise ValueError(f"{name}: misplaced or ambiguous printed numeral {label.text!r}")
+        try:
+            value=float(label.text)
+        except (TypeError,ValueError) as err:
+            raise ValueError(f"{name}: invalid printed numeral") from err
+        if not math.isfinite(value):
+            raise ValueError(f"{name}: nonfinite printed numeral")
+        points[candidates[0]][2]=value
+    return points
+
+
 class Ruler:
     def __init__(self, group):
         if group is None:
@@ -19,28 +97,7 @@ class Ruler:
         self.kind = group.get("data-kind")
         if self.kind not in ("log", "affine", "identity", "reciprocal"):
             raise ValueError("unknown scale family")
-        # Only the displayed major numerals are read. A short mark is decoded
-        # by counting equal numerical subdivisions between two labelled ticks.
-        # data-value is an authoring aid; it does not calibrate the verifier.
-        children=list(group)
-        points=[]
-        for index,node in enumerate(children):
-            if node.tag!=N+"line" or "data-labeled" not in node.attrib:
-                continue
-            try:
-                x, y, end_y=(float(node.attrib[k]) for k in ("x1","y1","y2"))
-                if y != end_y:
-                    raise ValueError("tick mark must be horizontal")
-                mark=None
-                if node.get("data-labeled")=="1":
-                    label=children[index+1]
-                    if label.tag != N+"text":
-                        raise ValueError("missing printed tick numeral")
-                    mark=float(label.text)
-            except (IndexError,KeyError,TypeError) as err:
-                raise ValueError("invalid printed tick") from err
-            points.append([y,x,mark])
-        points.sort(key=lambda point: point[0])
+        points=printed_points(group)
         labelled=[i for i,p in enumerate(points) if p[2] is not None]
         if len(labelled)<2 or labelled[0]!=0 or labelled[-1]!=len(points)-1:
             raise ValueError("scale must end in labelled ticks")
@@ -62,7 +119,7 @@ class Ruler:
         if len(set(self.values))!=len(self.rows) or not (
             all(p<q for p,q in zip(yy,yy[1:])) or all(p>q for p,q in zip(yy,yy[1:]))
         ):
-            raise ValueError("scale must be strictly monotone")
+            raise ValueError(f"{group.get('id')}: printed numerals are not strictly monotone in paper order")
 
     def coord(self, v):
         if self.kind == "log":
@@ -124,6 +181,12 @@ def visible_rulers(root):
             parent=parents[parent]
             nodes.append(parent)
         for node in nodes:
+            if any(prop in node.attrib for prop in (
+                "dx","dy","rotate","baseline-shift","dominant-baseline","alignment-baseline",
+                "writing-mode","textLength","lengthAdjust","direction","unicode-bidi",
+                "font-style","font-stretch","glyph-orientation-vertical","glyph-orientation-horizontal"
+            )):
+                raise ValueError(f"ruler {role} uses unsupported text positioning")
             if node.get("display","inline")!="inline" or node.get("visibility","visible")!="visible":
                 raise ValueError(f"ruler {role} has hidden marks or layer")
             for prop in ("opacity","stroke-opacity","fill-opacity"):

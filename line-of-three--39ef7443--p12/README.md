@@ -85,3 +85,7 @@ python evidence/v3/check.py
 命令覆盖任意本项目变换，要求所选中心范围的每个值都能由两个外尺读到。对包含终端的范围，双侧且始终落在纸上的公差上限为零。接触模型只计两外尺沿轴偏差、假定中心连续插读。保守斜率下界可能留有余量。粗刻度取整另见 segments.csv，实体纸张的实际精度依赖打印和读尺操作。
 
 [反算原理与逐项复核](evidence/v3/verification.md) · [V2 源码快照](evidence/v2/source.tar.gz) · [V3 冻结清单](evidence/v3/SHA256SUMS)
+
+## 编辑 SVG 后再读尺
+
+V4 会查找每个可见数码实际邻接的长刻线。同一尺内可以重新分组或调整 XML 顺序，也可以连同数码一起移动刻线。移动中尺会改变实际交会值。两条标数互换导致纸面刻度失序时，read 与 budget 都会给出原因并退出。两份可编辑 SVG、实渲 PDF 和对应的命令结果见[编辑图版复核](evidence/v4/verification.md)。
