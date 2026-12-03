@@ -16,11 +16,13 @@ python3 lab.py pair -0.2 0.4166666666666667
 python3 lab.py roots --length 1 --g 9.80665 --period 1.5252
 python3 lab.py simulate holes.csv --step .02 --cycles 10 --timer-ms 10 --seed 4102
 python3 lab.py analyze holes.csv --length 1 --period 1.6018
+python3 lab.py two-clock -0.28 1.5248962051339794 0.281 1.5248181359371387 --error-ms 1
+python3 lab.py paired --seed 4102 --seeds 256 --timer-ms 10 --out paired-output
 python3 lab.py demo --out reproduced
 python3 verify.py
 ```
 
-`--step` 是相邻同侧孔位的间距（m），`--timer-ms` 是整个连续计时段的均匀误差半宽（ms）；总计时除以周期数。可用相同种子比较设置。`demo` 会重建四份计时表、两千行逐次反演、汇总 JSON 和矢量图。默认写入 demo，请用新的输出目录保存独立复现。PNG 是 SVG 的随附预览。
+`--step` 是相邻同侧孔位的间距（m），`--timer-ms` 是整个连续计时段的均匀误差半宽（ms）；总计时除以周期数。可用相同种子比较设置。`demo` 会重建四份计时表、两千行逐次反演、1024 行孔距配对试验、汇总 JSON 与两张矢量图。默认写入 demo，请用新的输出目录保存独立复现。PNG 是 SVG 的随附预览。Linux 上若已安装 librsvg 和 GdkPixbuf，可用 `python3 evidence/render_png.py reproduced/*.svg` 再生成 PNG。
 
 CSV 首行必须含 `x_m,cycles,elapsed_s`，允许附加列。第一列是以质心为零、向右为正的支点米数，其余两列是完整周期个数和对应总秒数。时间与计数须为正，坐标须落在杆内并避开质心。相同孔位多次计时，请先把总时间和总周期数分别相加。可直接分析 [5 mm 孔距计时表](demo/holes-5mm-10ms.csv)。
 
@@ -42,7 +44,23 @@ CSV 首行必须含 `x_m,cycles,elapsed_s`，允许附加列。第一列是以�
 | 0.5 mm | 806 | 194 | 3.973 mm | 0.06825% |
 | 60 mm | 1000 | 0 | 0.489 mm | 0.06499% |
 
-同是十周期计时、总计时误差半宽 10 ms，20 mm 孔距的近组无可辨配对，远组得到 9.81846 与 9.80273 m/s²。5 mm 孔距近组出现额外交点。此处每个孔位独立扰动，水平目标 T 固定；上表的试验则固定连续曲线、扰动目标 T。固定跨距参考算例假设跨距已知；实际从孔表测 g 应看独立插值与全孔拟合。见 [全部条件](demo/summary.json) 和 [逐次数据](demo/trials.csv)。
+同是十周期计时、总计时误差半宽 10 ms，20 mm 孔距的近组无可辨配对，远组得到 9.79949 与 9.80021 m/s²。5 mm 孔距近组出现额外交点。此处每个孔位独立扰动，水平目标 T 固定；上表的试验则固定连续曲线、扰动目标 T。固定跨距参考算例假设跨距已知；实际从孔表测 g 应看独立插值与全孔拟合。见 [全部条件](demo/summary.json) 和 [逐次数据](demo/trials.csv)。
+
+## 改变孔距，成功的定义也影响结论
+
+5 mm 孔距每侧 100 个孔。每隔四孔取一次，组成 20 mm 网格，两档在 50 个公共孔上逐行共享同一测次。每个种子同做近、远两条水平线，256 个种子各自独立生成一次孔表。把目标移近周期底部时，5 mm 网格有时多出穿越水平线的交点，某一分支随即无法唯一配对。
+
+![相同公共孔测量下不同孔距的配对产出](demo/paired-outcomes.png)
+
+近组至少得到一对时，密孔有 163/256 次，稀孔有 105/256 次；要求完整两对时则分别有 50 次和 105 次。两者歧义次数分别为 206 和 80，歧义标记可能与仍可用的一对同时出现。只选两档都得到完整两对的 24 个近组种子，密孔相对稀孔的平均绝对重力误差小 0.121 个百分点；此值只描述这 24 个种子。远组两档所有种子都有完整两对，平均差为 −0.00962 个百分点。每个种子先对可用对的绝对相对误差取平均，再跨种子平均。
+
+[1024 行配对记录](demo/paired-trials.csv) · [分母、歧义与误差汇总](demo/paired-summary.json) · [运行前的检验计划](evidence/v3-protocol.md)
+
+## 两个周期分别读出时，能把重力约束到哪里？
+
+`two-clock x1 t1 x2 t2 --error-ms 1` 读入两个带符号孔位（m）、分别测得的单周期（s）和每个单周期独立允许的绝对误差上界（ms）。按半径排序为 a<b，Tₐ、Tᵦ 为相应周期。将两式 hT²=(4π²/g)(h²+k²) 相减得 g=4π²(b²−a²)/(bTᵦ²−aTₐ²)。计算不需要指定参考 g 或转动惯量，质心与两个孔位须已知。半径相等时自由截距的反演不可辨；若另有均匀杆 k 已知且测中 ±k，则上述 CSV 相切法仍可用。
+
+读数各允许 ±1 ms，按分母的最小与最大端点计算正 g 的区间。它是该差分公式在独立计时误差盒内的代数范围，没有加入惯量先验，也没有赋予概率覆盖率。示例 ∣x∣=0.20、5/12 m 时为 [9.7713, 9.8422] m/s²；改用 0.280、0.281 m 后为 [5.5797, 40.4506] m/s²。将后孔再收至 0.2805 m 时分母可穿过零，程序用 `unbounded_above` 和 null 上限表达。相同绝对计时界，过于相近的两个半径会使双周期差分的重力反演病态。这一机制有别于已知跨距时仅用单个周期估 g。精确重算输入见 [三个双周期算例](evidence/v3-two-clocks.json)。
 
 ## 参照与适用边界
 
@@ -50,6 +68,6 @@ CSV 首行必须含 `x_m,cycles,elapsed_s`，允许附加列。第一列是以�
 
 - MIT 16.07 从刚体转动、平行轴定理和可逆摆建立一般关系；本作品覆盖均匀杆，并提供有限杆端与无解率的数值检验。[MIT 讲义](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/c0c881f96f4ff4e21f082c88e8b015d6_MIT16_07F09_Lec24.pdf)
 - Amrita Virtual Labs 给出逐孔十周期计时、双侧曲线和四交点作图。这里可导入孔表、模拟计时噪声并导出逐次失败记录；实体操作训练与虚拟器材演练需依靠原实验。[Amrita 实验步骤](https://am-amrt.vlabs.ac.in/exp/compound-pendulum-symmetric/procedure.html)
-- Wisconsin MC-8 将等半径伪解与可逆摆配对分开，并讲解两刃周期不完全相等的重力修正。当前演示使用等周期水平线与独立全孔拟合；一般可调质量可逆摆和两周期修正超出 V1 边界。[Wisconsin 实验手册](https://pages.physics.wisc.edu/instructional/phys109/yoshi/physlab/manual/node16_ct.html)
+- Wisconsin MC-8 将等半径伪解与可逆摆配对分开，并讲解两刃周期不完全相等的重力修正。V3 加入双周期修正及其计时误差区间，可直接测出相近半径的数值病态；实际调节滑块、重新定位质心与实体校准需由实验者完成。[Wisconsin 实验手册](https://pages.physics.wisc.edu/instructional/phys109/yoshi/physlab/manual/node16_ct.html)
 
-验收基准和预先写下的证伪条件见 [实验登记](evidence/protocol.md)。[V0 检验](evidence/v0.txt) 用有理数复算镜像反例。[V1 自测](evidence/v1-check.txt) 包括独立积分求周期的五个孔位。详细阶段与命令见 [迭代记录](evidence/stages.md)。
+验收基准和预先写下的证伪条件见 [实验登记](evidence/protocol.md)。[V0 检验](evidence/v0.txt) 用有理数复算镜像反例。[V1 自测](evidence/v1-check.txt) 包括独立积分求周期的五个孔位。[V3 自测](evidence/v3-check.txt) 另覆盖评审反例、共享孔抽样、误差聚合与双周期边界。详细阶段与命令见 [迭代记录](evidence/stages.md)。

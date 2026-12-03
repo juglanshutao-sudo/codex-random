@@ -164,3 +164,27 @@ def make_grid(length, step, gravity, cycles, timer_half_width, rng):
             measured = cycles*period(length,abs(x),gravity) + rng.uniform(-timer_half_width,timer_half_width)
             rows.append((x, cycles, positive(measured, "扰动后计时")))
     return rows
+
+
+def two_period_gravity(length, x1, x2, t1, t2, error):
+    """Eliminate the common inertia using two independently timed pivots."""
+    radial_scale(length)
+    for x in (x1, x2):
+        if positive(abs(x), "孔位半径") > length/2:
+            raise ValueError("支点在杆外")
+    for t in (t1,t2):
+        positive(t, "周期")
+    if not math.isfinite(error) or error < 0 or error >= min(t1,t2):
+        raise ValueError("单周期计时误差半宽须非负且小于两个周期")
+    (small, ts), (large, tl) = sorted([(abs(x1),t1),(abs(x2),t2)])
+    if within(small,large):
+        return {"status":"equal_radii","g_m_s2":None,"interval_m_s2":None}
+    numerator = TAU**2*(large-small)*(large+small)
+    center = large*tl**2 - small*ts**2
+    lo = large*(tl-error)**2 - small*(ts+error)**2
+    hi = large*(tl+error)**2 - small*(ts-error)**2
+    estimate = numerator/center if center > 0 else None
+    if hi <= 0:
+        return {"status":"incompatible_positive_g","g_m_s2":None,"interval_m_s2":None}
+    return {"status":"bounded" if lo > 0 else "unbounded_above",
+            "g_m_s2":estimate,"interval_m_s2":[numerator/hi,numerator/lo if lo > 0 else None]}

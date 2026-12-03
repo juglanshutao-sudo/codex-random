@@ -36,7 +36,42 @@ def figure(path):
     svg.append('''<path d="M55 388 H905" stroke="#aabdb6"/>
 <text x="55" y="418" font-size="18" font-weight="bold">B ↔ C　镜像孔</text>
 <text x="55" y="447" class="note">等距质心，孔距 0.4000 m；用它求 g 会偏低 35.14%。</text>
-<text x="522" y="418" font-size="18" font-weight="bold">B ↔ D　共轭孔</text>
-<text x="522" y="447" class="note">内外两支，孔距 0.6167 m；A ↔ C 给出同一结果。</text>
+<text x="522" y="418" font-size="18" font-weight="bold">B ↔ D、A ↔ C　共轭孔</text>
+<text x="522" y="447" class="note">分居质心两侧，一内一外；孔距 0.6167 m。</text>
 </svg>''')
+    path.write_text('\n'.join(svg)+'\n',encoding="utf-8")
+
+
+def outcome_figure(path, result):
+    """Show mutually exclusive outcomes, separately from the ambiguity flag."""
+    palette = ("#086b68","#d99445","#c4c8c0")
+    svg = ['''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+<title id="title">改变孔距之后，有多少次可以配对？</title>
+<desc id="desc">按目标水平和孔距列出完整两对、仅余一对、没有可用对的次数。公共孔使用同一计时记录。</desc>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#183740}</style>
+<rect width="920" height="430" fill="#f9f9f3"/>
+<text x="44" y="48" font-size="29" font-weight="bold">改变孔距之后，有多少次可以配对？</text>''']
+    n = result["seeds"]
+    width = result["total_timer_halfwidth_ms"]
+    svg.append(f'<text x="44" y="79" font-size="15">每行 {n} 次　·　公共孔共享同一次测量　·　十周期总计时误差半宽 {width:g} ms</text>')
+    for i, (label, color) in enumerate(zip(("完整两对","仅余一对","无可用对"),palette)):
+        x = 220 + i*170
+        svg.append(f'<rect x="{x}" y="107" width="17" height="17" fill="{color}"/><text x="{x+25}" y="122" font-size="15">{label}</text>')
+    for i, row in enumerate(result["conditions"]):
+        y = 151+49*i+(15 if i>=2 else 0)
+        offset = row["offset_m"]*1000
+        svg.append(f'<text x="44" y="{y+22}" font-size="16">Δℓ {offset:g} mm</text><text x="165" y="{y+22}" font-size="16">{row["step_mm"]} mm 孔距</text>')
+        complete = row["complete_two"]
+        none = row["no_usable_pair"]
+        x = 290
+        for j, count in enumerate((complete,n-complete-none,none)):
+            w = 572 * count / n
+            if count:
+                svg.append(f'<rect x="{x:.2f}" y="{y}" width="{w:.2f}" height="31" fill="{palette[j]}"/>')
+                if w >= 32:
+                    ink = "#ffffff" if j == 0 else "#152c2f"
+                    svg.append(f'<text x="{x+w/2:.2f}" y="{y+22}" text-anchor="middle" font-size="15" style="fill:{ink}">{count}</text>')
+            x += w
+    svg.append('''<path d="M44 370 H871" stroke="#adbbb5"/>
+<text x="44" y="399" font-size="15">Δℓ 表示目标等效摆长超出最小值 2k 的距离。色块标出试次计数。</text></svg>''')
     path.write_text('\n'.join(svg)+'\n',encoding="utf-8")
