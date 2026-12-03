@@ -1,0 +1,28 @@
++ python3 serial_runs.py examples/review-cases.xml --record REV-CAP
+馆际互借 · 卷期馆藏单    记录 1 / REV-CAP
+馆藏声明
+  馆藏缺口  v.6-9    [863@2 + 863@3 + 853@1；$8 1.1 | 1.2 | 1]
+    $w=g；原因也可能不详；据相邻整数端点计算
+待馆员复核
+  待核  重复的数值或题名 $a    [863@2 + 853@1；$8 1.1 | 1]
+  待核  重复的数值或题名 $a    [863@3 + 853@1；$8 1.2 | 1]
+
++ python3 serial_runs.py examples/review-cases.xml --record REV-NONSEQ
+馆际互借 · 卷期馆藏单    记录 2 / REV-NONSEQ
+馆藏声明
+  文字馆藏  合并文字    [866@5 + 863@3 + 863@4；$8 1,3 | 1.1 | 3.1]
+
++ python3 serial_runs.py examples/review-cases.xml --record REV-CALENDAR --format csv
+记录位置,001,状态,显示,来源,$8,公开说明,字段依据
+3,REV-CALENDAR,持有（逐项）,v.6,863@2 + 853@1,1.1 | 1,,"[{""ref"":""863@2"",""indicators"":""41"",""subfields"":[[""8"",""1.1""],[""a"",""6""]]},{""ref"":""853@1"",""indicators"":""20"",""subfields"":[[""8"",""1""],[""a"",""v.""]]}]"
++ python3 serial_runs.py examples/review-cases.xml --record REV-IND
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/serial-runs--28a1--p07/serial_runs.py", line 282, in <module>
+    main()
+  File "/workspace/20261203-28a1b902efaa/serial-runs--28a1--p07/serial_runs.py", line 255, in main
+    groups = [analyze(r, p, prefix) for p, r in enumerate(records, 1)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/20261203-28a1b902efaa/serial-runs--28a1--p07/serial_runs.py", line 191, in analyze
+    elif f.ind[1] in "23":
+         ~~~~~^^^
+IndexError: string index out of range

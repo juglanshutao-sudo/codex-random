@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
-from math import ceil, floor
+from math import floor
 
 MAX_EDGES = 18
 DEFAULT_BUDGET = 32768

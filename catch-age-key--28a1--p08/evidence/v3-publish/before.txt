@@ -1,0 +1,17 @@
+test_publish_preserves_directory_reserved_during_staging (test_catch_age.CatchAgeTests.test_publish_preserves_directory_reserved_during_staging) ... 
+  test_publish_preserves_directory_reserved_during_staging (test_catch_age.CatchAgeTests.test_publish_preserves_directory_reserved_during_staging) (contents=[]) ... FAIL
+test_publish_cleans_unfinished_stage (test_catch_age.CatchAgeTests.test_publish_cleans_unfinished_stage) ... ok
+
+======================================================================
+FAIL: test_publish_preserves_directory_reserved_during_staging (test_catch_age.CatchAgeTests.test_publish_preserves_directory_reserved_during_staging) (contents=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/catch-age-key--28a1--p08/test_catch_age.py", line 136, in test_publish_preserves_directory_reserved_during_staging
+    with self.assertRaises((OSError,ValueError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'OSError'>, <class 'ValueError'>) not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=1)

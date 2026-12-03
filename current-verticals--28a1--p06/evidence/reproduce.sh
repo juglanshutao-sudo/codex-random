@@ -11,4 +11,10 @@ for pair in 'paired paired' 'reverse reverse' 'red_creek_si red-creek'; do
   python3 gauging.py --profile natural "examples/$1.csv" "$tmpdir/$2"
   diff -ru "demo/$2" "$tmpdir/$2"
 done
+python3 examples/convert_sheet.py --reference > "$tmpdir/reference.csv"
+cmp examples/red_creek_reference.csv "$tmpdir/reference.csv"
+python3 -B reconcile.py examples/red_creek_si.csv "$tmpdir/reference.csv" > "$tmpdir/comparison.csv" 2> "$tmpdir/comparison.txt"
+cmp demo/red-creek-comparison.csv "$tmpdir/comparison.csv"
+cmp evidence/v3-comparison.txt "$tmpdir/comparison.txt"
+cat "$tmpdir/comparison.txt"
 python3 -B -m unittest -v

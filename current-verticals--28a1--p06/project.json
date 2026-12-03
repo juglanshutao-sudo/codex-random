@@ -18,9 +18,26 @@
     "current meter",
     "gauging verticals"
   ],
-  "version": "1.0.0",
-  "status": "awaiting_independent_review",
+  "version": "3.0.0",
+  "status": "已通过独立终审",
   "run": "sh evidence/reproduce.sh",
   "demo": "demo/red-creek/verticals.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "current-verticals--28a1--p06",
+  "validated_commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "USGS 2010 年测流站手册将获得点流速、河宽、现场记录和断面流量列入水文技术员日常工作。",
+    "sources": "BRIEF.json"
+  }
 }

@@ -98,3 +98,39 @@ class InputAndWorkflow(unittest.TestCase):
         c, = analyze(json.loads(Path('examples/opentype-fig5.json').read_text()))['contours']
         self.assertEqual(c['points'][1]['delta'], ['21/2', -57])
         self.assertEqual(c['points'][1]['rules'], ('interpolate', 'clamp_low'))
+
+    def test_plate_identifies_point_positions_and_optimal_ambiguity(self):
+        from contour import analyze
+        from specimen import render
+        from xml.etree.ElementTree import fromstring
+        plate = fromstring(render(analyze(self.glyph)))
+        text = ' '.join(plate.itertext())
+        for phrase in ['外缘（轮廓 0） · 首个超差点 p7', '44 字体单位',
+                       '当前位置 (315, 80)', '目标位置 (315, 124)',
+                       '外缘 · 4 组最优解', '本图保留 p0、p2、p5、p7',
+                       '各组必留 p0、p5']:
+            self.assertIn(phrase, text)
+
+    def test_deleting_an_extra_known_point_can_restore_tolerance(self):
+        import json
+        from pathlib import Path
+        from contour import analyze
+        source = json.loads(Path('examples/deletion-repair.json').read_text())
+        before, = analyze(source)['contours']
+        after, = analyze(source,drops=['0:1'])['contours']
+        self.assertEqual((before['first_failure'],before['max_error_squared']), (2,'9/4'))
+        self.assertEqual((after['first_failure'],after['max_error_squared']), (None,1))
+        self.assertEqual(before['deletion_only']['anchors'], [0,3])
+        self.assertEqual(before['deletion_only']['further_removable'], 1)
+
+    def test_production_tuple_alternate_set(self):
+        import json
+        from pathlib import Path
+        from contour import analyze
+        source = json.loads(Path('examples/roboto-mono-h.json').read_text())
+        c, = analyze(source)['contours']
+        self.assertEqual(c['retained'], [1,3,5,7,9,11])
+        self.assertEqual(c['optimal']['anchors'], [0,2,4,6,8,10])
+        self.assertEqual(c['optimal']['solutions'], 2)
+        self.assertEqual(c['optimal']['mandatory'], [])
+        self.assertEqual(c['max_error_squared'], 0)

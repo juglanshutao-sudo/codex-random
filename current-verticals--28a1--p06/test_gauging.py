@@ -79,3 +79,77 @@ class FieldBookTests(unittest.TestCase):
             p = subprocess.run(cmd+['natural'],capture_output=True)
             self.assertEqual(p.returncode,2)
             self.assertEqual((result/'verticals.csv').read_bytes(),before)
+
+class ReviewRegressionTests(unittest.TestCase):
+    def test_unterminated_quote_line_span(self):
+        with self.assertRaisesRegex(ValueError, "第 4 至 5 行：CSV"):
+            compute(BASE.replace(b"V02,6", b'"V02,6'))
+        with self.assertRaisesRegex(ValueError, "第 1 至 5 行：CSV"):
+            compute(b'"' + BASE)
+
+    def test_cross_line_record(self):
+        with self.assertRaisesRegex(ValueError, "第 3 至 4 行"):
+            compute(BASE.replace(b"V01,2",b'"V\n01",2'))
+
+    def test_peak_external_and_cancellation(self):
+        _, s = compute((EXAMPLES / "red_creek_si.csv").read_bytes())
+        share = D(s["largest_absolute_panels"][0]["gross_share_pct"])
+        self.assertEqual(share, D("6.5042"))
+        self.assertEqual(share.quantize(D(".1")), D("6.5"))
+        _, s = compute((EXAMPLES / "reverse.csv").read_bytes())
+        self.assertEqual(s["gross_panel_discharge_m3_s"], "8")
+        self.assertEqual(s["largest_absolute_panels"][0]["gross_share_pct"], "75")
+        _, s = compute(BASE.replace(b"0.6,0.5", b"0.6,-1.5"))
+        self.assertEqual(s["net_discharge_m3_s"], "0")
+        self.assertEqual([p['gross_share_pct'] for p in s['largest_absolute_panels']], ['50','50'])
+        cancel = BASE.replace(b"0.6,1,,", b"0.2+0.8,,-2,2").replace(b"0.6,0.5",b"0.6,0")
+        rows, s = compute(cancel)
+        self.assertEqual(rows[1]['mean_m_s'], '0')
+        self.assertEqual(s["gross_panel_discharge_m3_s"], '0')
+        self.assertEqual(s["largest_absolute_panels"], [])
+
+    def test_concurrent_empty_dest_and_missing_parents(self):
+        from unittest.mock import patch
+        from gauging import publish, rename_new
+
+        rows, s = compute(BASE)
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp) / "new" / "archive" / "result"
+            inode = []
+            def rival_then_rename(stage, output):
+                subprocess.run([sys.executable, "-c",
+                                "from pathlib import Path; import sys; Path(sys.argv[1]).mkdir()",
+                                str(output)], check=True)
+                inode.append(output.stat().st_ino)
+                rename_new(stage, output)
+            with patch("gauging.rename_new", side_effect=rival_then_rename):
+                with self.assertRaises((ValueError, FileExistsError)):
+                    publish(dest, rows, s)
+            self.assertEqual(dest.stat().st_ino, inode[0])
+            self.assertEqual(list(dest.iterdir()), [])
+            self.assertEqual(list(dest.parent.iterdir()), [dest])
+            publish(Path(temp) / "another" / "dir" / "book", rows, s)
+            self.assertTrue((Path(temp) / "another/dir/book/summary.json").is_file())
+
+class ReconciliationTests(unittest.TestCase):
+    def test_real_sheet_residuals(self):
+        from reconcile import compare
+        book = (EXAMPLES / "red_creek_si.csv").read_bytes()
+        ref = (EXAMPLES / "red_creek_reference.csv").read_bytes()
+        head, rows, status = compare(book, ref)
+        records = {r[0]: dict(zip(head,r)) for r in rows}
+        self.assertEqual(records["ft-34"]["delta_ft3_s"], "0.0429")
+        self.assertEqual(records["ft-40"]["delta_ft3_s"], "0.0494")
+        self.assertEqual(sum(D(r[-1]) for r in rows), D(".1456"))
+        self.assertIn("最大分区绝对差 0.049400 ft³/s，回查 ft-40", status)
+
+    def test_id_join_with_reordered_si_reference(self):
+        from reconcile import compare
+        reference = b"vertical_id,area_m2,discharge_m3_s\nR,0,0\nV02,4,2\nL,0,0\nV01,6,6\n"
+        _, rows, status = compare(BASE,reference)
+        self.assertEqual([r[2] for r in rows],[4,5,3,2])
+        self.assertIn("全部一致", status)
+        for bad in [reference.replace(b"V02",b"V01"), reference.replace(b"V02",b"other"),
+                    reference.replace(b"area_m2",b"area_ha"), reference.replace(b"V01,6,6",b"V01,-1,6")]:
+            with self.assertRaises(ValueError):
+                compare(BASE,bad)

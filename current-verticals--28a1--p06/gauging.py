@@ -1,10 +1,13 @@
 """河宽测流簿。Python 3.9+，仅使用标准库。"""
 import argparse
 import csv
+import ctypes
+import errno
 from decimal import Decimal as D, getcontext
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -26,13 +29,28 @@ def number(row, field):
     return D(value)
 
 
+def csv_records(reader):
+    while True:
+        first = reader.line_num + 1
+        try:
+            cells = next(reader)
+        except StopIteration:
+            return
+        except csv.Error as exc:
+            end = max(first, reader.line_num)
+            raise ValueError(f"第 {first} 至 {end} 行：CSV 格式错误，请检查引号、分隔符及字段长度") from exc
+        if first != reader.line_num:
+            raise ValueError(f"第 {first} 至 {reader.line_num} 行：每条垂线应独占一行")
+        yield first, cells
+
+
 def parse(data):
     reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-    if next(reader, None) != FIELDS:
+    entries = csv_records(reader)
+    if next(entries, (0, None))[1] != FIELDS:
         raise ValueError("首行应为 " + ",".join(FIELDS) + "（米及米/秒）")
     records, ids = [], set()
-    for cells in reader:
-        line = reader.line_num
+    for line, cells in entries:
         try:
             if len(cells) != len(FIELDS) or any("\n" in v or "\r" in v for v in cells):
                 raise ValueError("每行必须有七列，空速度格仍保留逗号")
@@ -101,19 +119,45 @@ def compute(data):
         if speed is not None:
             active.append((q, row["vertical_id"], line))
     peak = max(abs(q) for q, _, _ in active)
-    leaders = [{"vertical_id": label, "line": line, "discharge_m3_s": plain(q)}
+    gross = forward - reverse
+    # 绝对部分流量份额在正负流抵消时仍有定义；全零时无最大项。
+    share_pct = plain((peak * 100 / gross).quantize(D("0.0001"))) if gross else None
+    leaders = [{"gross_share_pct": share_pct, "vertical_id": label, "line": line, "discharge_m3_s": plain(q)}
                for q, label, line in active if abs(q) == peak and peak != 0]
     return panels, {"profile": "open-water-natural-banks", "input_sha256": hashlib.sha256(data).hexdigest(),
                     "start_bank": records[0][0]["method"], "verticals_measured": len(active),
                     "channel_width_m": plain(records[-1][1]-records[0][1]),
-                    "area_m2": plain(total_area), "forward_m3_s": plain(forward),
+                    "area_m2": plain(total_area), "gross_panel_discharge_m3_s": plain(gross),
+                    "forward_m3_s": plain(forward),
                     "reverse_m3_s": plain(reverse), "net_discharge_m3_s": plain(forward + reverse),
                     "largest_absolute_panels": leaders}
+
+
+def rename_new(stage, dest):
+    # POSIX 普通 rename 可以覆盖现有空目录。内核的排他重命名一次完成发布。
+    if sys.platform == "win32":
+        os.rename(stage, dest)
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
+        # AT_FDCWD, RENAME_NOREPLACE
+        result = libc.renameat2(-100, os.fsencode(stage), -100, os.fsencode(dest), 1)
+    elif sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        # RENAME_EXCL
+        result = libc.renamex_np(os.fsencode(stage), os.fsencode(dest), 4)
+    else:
+        raise ValueError("此系统缺少安全发布所需的排他目录重命名")
+    if result != 0:
+        code = ctypes.get_errno()
+        if code in (errno.EEXIST, errno.ENOTEMPTY):
+            raise ValueError(f"输出目录已存在，请指定新目录：{dest}")
+        raise OSError(code, os.strerror(code), dest)
 
 
 def publish(dest, rows, summary):
     if dest.exists() or dest.is_symlink():
         raise ValueError(f"输出目录已存在，请指定新目录：{dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(dir=dest.parent))
     try:
         with (stage / "verticals.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -122,7 +166,7 @@ def publish(dest, rows, summary):
             writer.writerows(rows)
         (stage / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
                                             encoding="utf-8")
-        stage.rename(dest)
+        rename_new(stage, dest)
     finally:
         if stage.exists():
             shutil.rmtree(stage)
@@ -142,7 +186,7 @@ def main():
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(2, f"测流簿错误：{error}\n")
     print(f"净流量 {summary['net_discharge_m3_s']} m³/s  断面面积 {summary['area_m2']} m²")
-    leads = "、".join(f"{p['vertical_id']}（第 {p['line']} 行，{p['discharge_m3_s']} m³/s）"
+    leads = "、".join(f"{p['vertical_id']}（第 {p['line']} 行，{p['discharge_m3_s']} m³/s，占绝对部分流量和 {p['gross_share_pct']}%）"
                      for p in summary["largest_absolute_panels"])
     print("按绝对部分流量回查：" + (leads or "全部内点流量为零"))
 

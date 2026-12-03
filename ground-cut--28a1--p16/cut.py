@@ -1,8 +1,8 @@
 """运行 python cut.py examples/BR.json 查看可走的每条边。"""
 import argparse
 import json
-import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from game import Board, Solver, DEFAULT_BUDGET
 
 def read(path):
@@ -10,6 +10,18 @@ def read(path):
 
 def encode(x):
     return json.dumps(x, ensure_ascii=False, indent=2) + '\n'
+
+def write_certificate(path, cert):
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(cert, stream, ensure_ascii=False, indent=2)
+            stream.write('\n')
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 def analyze(spec, first, moves, budget):
     board = Board(spec)
@@ -56,12 +68,14 @@ def main():
     cli.add_argument('--certificate', type=Path, help='写出完整 DAG 和回放信息')
     a = cli.parse_args()
     try:
+        if a.certificate and a.certificate.exists() and a.graph.samefile(a.certificate):
+            raise ValueError('证书路径与输入图指向同一个文件')
         spec = read(a.graph)
         r, s = analyze(spec, a.first, a.play, a.limit)
         if a.certificate:
             cert = dict(format='ground-cut/1', graph=spec, first=a.first, play=a.play, report=r,
                         states=[s.describe(mask) for mask in sorted(s.values)])
-            a.certificate.write_text(encode(cert), encoding='utf-8')
+            write_certificate(a.certificate, cert)
         if a.json:
             print(encode(r), end='')
         else:

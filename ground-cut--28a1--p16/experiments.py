@@ -3,8 +3,8 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations, product
 import json
-from pathlib import Path
 from game import Board, Solver
+from verify import verify
 
 def graph(pairs, colors):
     return dict(ground=['0'], edges=[dict(id=str(i),u=str(u),v=str(v),color=c)
@@ -46,15 +46,22 @@ def main():
     by_color = {}
     count_pair, counter_support, mid_witness = None,None,None
     max_states = {}
+    checked_states = 0
+    values = {}
     for spec,pairs in enumerate_graphs(4):
         b = Board(spec)
         s = Solver(b)
         desc = s.describe(b.initial)
         m = len(pairs)
+        report = dict(initial=b.initial, initially_fallen=[], initial_value=desc['value'], history=[],
+                      turn='B', position=desc, visited=len(s.values), budget=s.budget)
+        checked_states += verify(dict(format='ground-cut/1', graph=spec, first='B', play=[], report=report,
+                                      states=[s.describe(mask) for mask in sorted(s.values)]))
         counts[m]+=1
         word = ''.join(e.color for e in b.edges)
         tally = word.count('B')-word.count('R')
         val = Fraction(desc['value'])
+        values[pairs, word] = val
         sign = lambda x: (x>0)-(x<0)
         mismatch[m] += sign(tally) != sign(val)
         key=(m,tally)
@@ -75,6 +82,9 @@ def main():
             l,r=map(Fraction,desc['bounds'].values())
             if (l+r)/2 != val:
                 mid_witness=dict(pairs=pairs,colors=word,interval=list(map(str,(l,r))),mid=str((l+r)/2),value=str(val))
+    for (pairs,word),v in values.items():
+        dual_word = word.translate(str.maketrans('BR','RB'))
+        assert values[pairs,dual_word] == -v
     stalks=0
     for n in range(10):
         pairs=[(i,i+1) for i in range(n)]
@@ -92,6 +102,7 @@ def main():
     print('最小同计数异胜者（边、颜色、局值）',json.dumps(count_pair))
     print('最小下剪上存（0-a-b 三点不同）',json.dumps(counter_support))
     print('第一个有限区间中点错误',json.dumps(mid_witness))
+    print('独立闭包、父数检验和交替 minimax 全局面复算',checked_states,'；颜色互换检验',len(values))
     print('长度 0 至 9 的短茎外部编码全相符',stalks)
 if __name__=='__main__':
     main()

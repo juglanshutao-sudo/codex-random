@@ -1,0 +1,92 @@
+test_budget_and_errors (test_game.RedBlueTests.test_budget_and_errors) ... ok
+test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) ... 
+  test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='board.json') ... FAIL
+  test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='symbolic.json') ... FAIL
+  test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='hard.json') ... FAIL
+test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) ... 
+  test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=0, value=False) ... FAIL
+  test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=1, value=True) ... FAIL
+  test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=0, value=0.0) ... ERROR
+  test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=1, value='1') ... FAIL
+test_certificate_mutations (test_game.RedBlueTests.test_certificate_mutations) ... ok
+test_cli_roundtrip (test_game.RedBlueTests.test_cli_roundtrip) ... ok
+test_empty_and_activity (test_game.RedBlueTests.test_empty_and_activity) ... ok
+test_one_sided_and_wide_simplicity (test_game.RedBlueTests.test_one_sided_and_wide_simplicity) ... ok
+test_parallel_ground_loop_and_turn (test_game.RedBlueTests.test_parallel_ground_loop_and_turn) ... ok
+test_second_path (test_game.RedBlueTests.test_second_path) ... ok
+test_six_iit_examples (test_game.RedBlueTests.test_six_iit_examples) ... ok
+test_sum_and_negation (test_game.RedBlueTests.test_sum_and_negation) ... ok
+
+======================================================================
+ERROR: test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=0, value=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 138, in test_certificate_mask_types
+    verify(c)
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/verify.py", line 79, in verify
+    equal(s, dict(mask=m,live=names(m),value=str(v),bounds=bounds,winner=winner,moves=options),
+                              ^^^^^^^^
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/verify.py", line 47, in <lambda>
+    names = lambda mask: [k for i,k in enumerate(ids) if (mask >> i) & 1]
+                                                          ~~~~~^^~~
+TypeError: unsupported operand type(s) for >>: 'float' and 'int'
+
+======================================================================
+FAIL: test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='board.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 128, in test_certificate_input_aliases
+    self.assertEqual(p.returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='symbolic.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 128, in test_certificate_input_aliases
+    self.assertEqual(p.returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_certificate_input_aliases (test_game.RedBlueTests.test_certificate_input_aliases) (target='hard.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 128, in test_certificate_input_aliases
+    self.assertEqual(p.returncode,2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=0, value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 137, in test_certificate_mask_types
+    with self.assertRaisesRegex(ValueError,'掩码'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=1, value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 137, in test_certificate_mask_types
+    with self.assertRaisesRegex(ValueError,'掩码'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_certificate_mask_types (test_game.RedBlueTests.test_certificate_mask_types) (index=1, value='1')
+----------------------------------------------------------------------
+ValueError: DAG 缺失或多出局面
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/ground-cut--28a1--p16/tests/test_game.py", line 137, in test_certificate_mask_types
+    with self.assertRaisesRegex(ValueError,'掩码'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "掩码" does not match "DAG 缺失或多出局面"
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.361s
+
+FAILED (failures=6, errors=1)

@@ -2,26 +2,43 @@
 import argparse
 from collections import defaultdict
 import csv
+import ctypes
+import errno
 from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
+import os
 import shutil
 import sys
 import tempfile
 
 
+def records(path, reader):
+    while True:
+        first = reader.line_num + 1
+        try:
+            cells = next(reader)
+        except StopIteration:
+            return
+        except csv.Error as error:
+            last = max(first, reader.line_num)
+            lines = str(first) if first == last else f"{first}–{last}"
+            raise ValueError(f"{path} 第 {lines} 行 CSV 格式错误（{error}）") from error
+        yield cells, f"{path} 第 {first} 行"
+
+
 def read_rows(path, fields):
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.reader(handle, strict=True)
-        if next(reader, []) != fields:
-            raise ValueError(f"{path} 表头须为 {','.join(fields)}")
-        for cells in reader:
+        rows = records(path, csv.reader(handle, strict=True))
+        if next(rows, ([], ""))[0] != fields:
+            raise ValueError(f"{path} 第 1 行表头须为 {','.join(fields)}")
+        for cells, where in rows:
             if not cells:
                 continue
             cells = [cell.strip() for cell in cells]
             if len(cells) != len(fields) or not all(cells):
-                raise ValueError(f"{path} 第 {reader.line_num} 行缺列、空值或列数不符")
-            yield cells, f"{path} 第 {reader.line_num} 行"
+                raise ValueError(f"{where} 缺列、空值或列数不符")
+            yield cells, where
 
 
 def integer(value, where):
@@ -106,6 +123,35 @@ def estimate(sizes, readings):
     }
 
 
+def publish_new_directory(stage, out):
+    """Submit one exclusive rename. Several POSIX renames can replace empty dirs."""
+    if os.name == "nt":
+        # Windows os.rename already fails when the destination exists.
+        os.rename(stage, out)
+        return
+    source, target = os.fsencode(stage), os.fsencode(out)
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
+        rename = libc.renameat2
+        rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                           ctypes.c_char_p, ctypes.c_uint]
+        at_fdcwd, rename_noreplace = -100, 1
+        arguments = (at_fdcwd, source, at_fdcwd, target, rename_noreplace)
+    elif sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        rename = libc.renamex_np
+        rename.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        rename_excl = 0x4
+        arguments = (source, target, rename_excl)
+    else:
+        raise OSError(errno.ENOTSUP, "当前系统未提供排他目录重命名", out)
+    rename.restype = ctypes.c_int
+    if rename(*arguments) != 0:
+        error = ctypes.get_errno()
+        if error in (errno.EEXIST, errno.ENOTEMPTY):
+            raise FileExistsError(error, "输出目录已存在，请指定新目录", out)
+        raise OSError(error, os.strerror(error), out)
+
+
 def publish(tables, out):
     if out.exists():
         raise ValueError(f"输出目录已存在，请指定新目录：{out}")
@@ -117,7 +163,7 @@ def publish(tables, out):
                 writer = csv.writer(handle, lineterminator="\n")
                 writer.writerow(columns)
                 writer.writerows(rows)
-        stage.rename(out)
+        publish_new_directory(stage, out)
     finally:
         if stage.exists():
             shutil.rmtree(stage)

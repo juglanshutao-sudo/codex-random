@@ -56,9 +56,37 @@ python3 -B verify.py
 python3 -B verify.py --sweep
 ```
 
+## 生产字体中，两套锚点可以完全错开
+
+Roboto Mono 的 H 一共有 12 点。字重从默认 400 走到 700 时，原 gvar 元组只给 p1、p3、p5、p7、p9、p11 写入显式位移。校样左图使用字体中的点集，右图只保留六个偶数点。两边都恰好还原 FreeType 的全部 12 个位置。穷举 4,096 个子集，有 322 个可以零误差还原，只有这两组最短。因而“至少留六点”可以与“没有任何一号点必须留”同时成立。这个结论只覆盖 H 的该正向元组。[实际校样](demo/roboto-mono-h.png) · [原始输入](examples/roboto-mono-h.json) · [逐点与穷举记录](evidence/v3-production.txt)
+
+样本取自固定提交的 Roboto Mono，字形 U+0048，gvar 元组索引 1，归一化 wght 区域 (0, 1, 1)。坐标和稀疏点集直接从 glyf、gvar 转录，完整目标取 FreeType 2.13.2 在 400、700、无缩放无 hinting 时的坐标差。fontTools 4.61.1 单独实例化峰值字重，得到相同坐标。记录保留原文件 SHA-256 和 OFL 1.1 许可。默认验证只需 fontTools 和随附的 JSON。[固定来源](https://github.com/google/fonts/tree/b01086459d9d41ece904d39155b93f7bd3a676f2/ofl/robotomono) · [许可](examples/RobotoMono-OFL.txt)
+
+```sh
+python3 -B contour.py examples/roboto-mono-h.json
+python3 -B production_probe.py
+```
+
+要从原字体重新生成输入，可在有网络的环境中执行以下命令。两个导入器只用于核查样本，平时运行 CLI 不需要它们。
+
+```sh
+python3 -m pip install fonttools==4.61.1 freetype-py==2.5.1
+curl -fL 'https://raw.githubusercontent.com/google/fonts/b01086459d9d41ece904d39155b93f7bd3a676f2/ofl/robotomono/RobotoMono%5Bwght%5D.ttf' -o /tmp/p14-roboto-mono.ttf
+python3 -B production_probe.py --font /tmp/p14-roboto-mono.ttf --export /tmp/roboto-mono-h.json
+```
+
+## 再删一个真实目标点，剩余点却恢复达标
+
+独立评审提交的四点输入中，初始保留 p0、p1、p3，容差是 1。此时 p2 的目标 X 位移为 3，p1、p3 给它插出的位移是 1.5，误差 1.5。删掉 p1 后，p1 和 p2 共同使用 p0、p3 作邻点，分别推得 1 和 2，各自误差恰为 1，都达标。受限求解器在删除前即可找出唯一的修复方案 `[0, 3]`。这说明当前配置已经超差时，仍有必要检查它的子集。两次还原均经独立安装的 fontTools 核对。[输入](examples/deletion-repair.json) · [删除前](evidence/v3-repair-before.txt) · [删除后](evidence/v3-repair-after.txt)
+
+```sh
+python3 -B contour.py examples/deletion-repair.json
+python3 -B contour.py examples/deletion-repair.json --drop 0:1
+```
+
 ## 参照与来源
 
-- OpenType 1.9.1 的 gvar 章节给出按元组和轮廓处理、在首尾寻找最近显式点、各轴独立判定的规则。将规范图 5 中的坐标与显式位移录入小例，得到中点位移 `(21/2, −57)`。这里 X 插值，Y 夹到低端。图形其余样例为本项目自画或构造。[规范](https://learn.microsoft.com/en-us/typography/opentype/spec/gvar#inferred-deltas-for-un-referenced-point-numbers) · [图 5 输入](examples/opentype-fig5.json)
+- OpenType 1.9.1 的 gvar 章节给出按元组和轮廓处理、在首尾寻找最近显式点、各轴独立判定的规则。将规范图 5 中的坐标与显式位移录入小例，得到中点位移 `(21/2, −57)`。这里 X 插值，Y 夹到低端。字腔 A 和锯边是自画或构造样例，生产字体 H 的来源见下文。[规范](https://learn.microsoft.com/en-us/typography/opentype/spec/gvar#inferred-deltas-for-un-referenced-point-numbers) · [图 5 输入](examples/opentype-fig5.json)
 - fontTools 的 `iup_contour` 接受带空值的逐点数组。此处直接调用独立安装的库重建每个候选子集，避免把自写还原器当作穷举真值。其优化器另作现成工具基线，它围绕字体工作流实现含强制点及有限回看的动态规划。本项目将点数、所有最优解和必留点用于小轮廓解释。[fontTools 实现](https://fonttools.readthedocs.io/en/stable/_modules/fontTools/varLib/iup.html)
 - 固定版本的 FreeType 在 `tt_interpolate_deltas` 里区分一锚点平移和首尾两端的补算，在 `tt_delta_interpolate` 里通过 `FT_DivFix`、`FT_MulFix` 调整坐标。同坐标异位移时保留原坐标，对应本模型该轴的零位移。项目与之核对控制流；定点舍入、region scalar 和 hinting 后栅格结果需要完整引擎另测。[FreeType 固定版本源码](https://skia.googlesource.com/third_party/freetype2/+/75b84313cfdf806ca67b58ad8c7bdbe8d72209d0/src/truetype/ttgxvar.c#3916)
 

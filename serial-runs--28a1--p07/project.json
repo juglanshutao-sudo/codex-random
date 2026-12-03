@@ -20,9 +20,26 @@
     "serial holdings statement",
     "textual holdings"
   ],
-  "version": "1.0.0",
-  "status": "awaiting_independent_review",
+  "version": "3.0.0",
+  "status": "已通过独立终审",
   "run": "python3 serial_runs.py examples/desk.xml",
   "demo": "demo/report.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "serial-runs--28a1--p07",
+  "validated_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "b8b398783c95178b73df86ac418d54c9f5c891ec"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "2020-05-29 提交 MARC 社群的 2020-DP09 专文记录仅有日期标识的连续出版物在馆藏系统中的处理问题；2009 年馆藏培训材料给出现场可用的显示示例。",
+    "sources": "BRIEF.json"
+  }
 }
