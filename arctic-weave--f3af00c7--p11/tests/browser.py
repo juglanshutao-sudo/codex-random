@@ -44,4 +44,31 @@ with sync_playwright() as pw:
     assert not errors, errors
     (root/'examples/session.json').write_text(json.dumps({'fragment':session,'order':18,'tiles':342,'seed':'雪原-41','palette':'lichen','color':'age','layer':'all','phase':'fill'},ensure_ascii=False,indent=2)+'\n')
     print('desktop 1440x960; mobile 390x844; 18→17→18 exact; phase, color, layer, seed, recovery, reload, standalone SVG parse/open passed')
+    mobile.locator('#trace').tap()
+    assert mobile.locator('#counter').inner_text()=='04'
+    mobile.locator('#toProof').tap()
+    assert mobile.locator('.proof').evaluate('(e)=>e===document.activeElement')
+    mobile.screenshot(path=root/'evidence/mobile-trace.png',full_page=True)
+    mobile.locator('#toControls').tap()
+    assert mobile.locator('#order').evaluate('(e)=>e===document.activeElement')
+    trace=mobile.locator('#witness').inner_text()
+    tile_id=trace.split('（')[0].split(' ')[1]
+    def tracked():
+        return mobile.locator(f'#art rect[data-id="{tile_id}"]').evaluate('(e)=>[+e.getAttribute("x"),+e.getAttribute("y"),e.dataset.dir]')
+    moved=tracked()
+    mobile.locator('#phases button').first.tap()
+    old=tracked()
+    directions={'N':(0,-1),'S':(0,1),'W':(-1,0),'E':(1,0)}
+    assert old[2] == moved[2]
+    assert (moved[0]-old[0],moved[1]-old[1]) == directions[old[2]]
+    outlines=mobile.locator('#motion g g').last.locator('rect').evaluate_all('(es)=>es.map(e=>[+e.getAttribute("x"),+e.getAttribute("y")])')
+    assert outlines==[old[:2],moved[:2]], outlines
+    trace_url=mobile.url
+    mobile.reload();assert mobile.locator('#witness').inner_text()==trace
+    page.goto(trace_url)
+    page.wait_for_selector('#motion rect',state='attached')
+    plate=page.locator('#art').inner_html()
+    page.locator('#trace').click()
+    assert not page.locator('#motion rect').count() and plate==page.locator('#art').inner_html()
+    print('Order 4 witness',tile_id,old,'→',moved,'matches both outlines; mobile jumps, trace replay and clean ink output passed')
     browser.close()

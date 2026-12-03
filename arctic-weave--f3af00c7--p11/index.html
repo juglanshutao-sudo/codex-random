@@ -1,16 +1,16 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>钻石里的冬线 · Arctic Weave</title><link rel="stylesheet" href="style.css">
 <header><b>冬线印务室</b><span>ARCTIC WEAVE &nbsp; / &nbsp; PRINT STUDIO</span><i>◇</i></header>
-<main><section class="proof"><div class="cap"><span>套色校样 <small> / &nbsp; COLOR PROOF</small></span><span id="proofNum"></span></div>
-<div id="frame"><div id="art"></div></div><div class="colophon"><span id="imprint"></span><span>180 × 180 mm</span></div></section>
+<main><section class="proof" tabindex="-1"><div class="cap"><span>套色校样 <small> / &nbsp; COLOR PROOF</small></span><span id="proofNum"></span></div>
+<div id="frame"><div class="sheet"><div id="art"></div><svg id="motion" viewBox="0 0 480 480" aria-hidden="true"></svg></div></div><div class="colophon"><span id="imprint"></span><span>180 × 180 mm</span></div><button class="jump" id="toControls" type="button">调整印版 ↓</button></section>
 <aside><p class="kicker"><i></i> GENERATIVE WOODCUT</p><h1>钻石里的冬线</h1><p class="en">Arctic Weave</p>
 <p class="intro">逐阶洗牌，观看骨牌如何织出冰封的四角。选择色版，印出这一刻的纹理。</p>
 <form id="settings"><fieldset><legend>生长记录</legend><div class="step"><button id="back" type="button" aria-label="上一阶">−</button><div>第 <output id="counter"></output> 阶</div><button id="forward" type="button" aria-label="下一阶">＋</button></div>
 <input id="order" type="range" min="1" max="32" value="18" aria-label="阶数">
 <div role="group" aria-label="洗牌阶段" id="phases"><button type="button" value="cut">1 消碰</button><button type="button" value="move">2 滑移</button><button type="button" value="fill">3 填充</button></div>
-<p id="ledger" aria-live="polite"></p></fieldset>
+<p id="ledger" aria-live="polite"></p><button type="button" id="trace" aria-pressed="false">观察第 4 阶的一次滑移</button><p id="witness" role="status"></p><button id="toProof" type="button" class="jump">查看当前校样 ↑</button></fieldset>
 <fieldset><legend>油墨与分版</legend><div class="pair"><label>配色<select id="palette"><option value="fjord">海峡</option><option value="lichen">苔原</option><option value="indigo">靛蓝</option></select></label><label>着色依据<select id="color"><option value="dir">滑动方向</option><option value="age">出生阶</option></select></label></div>
 <div id="swatches" aria-label="显示的油墨层" role="group"></div></fieldset>
 <label for="seed">作品种子</label><div class="seedline"><input id="seed" value="POLAR-071" maxlength="64" required><button id="apply" type="submit">重排</button></div><span id="error" role="alert"></span>
-<button type="button" id="export">下载 SVG 印稿 <span aria-hidden="true">↧</span></button></form></aside></main>
+<button type="button" id="export">下载 SVG 印稿 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v9m-4-4 4 4 4-4M3 12v3h12v-3"/></svg></button></form></aside></main>
 <footer><span>ARCTIC WEAVE</span><span>AZTEC DIAMOND &nbsp; / &nbsp; DOMINO SHUFFLE</span></footer>
 <script src="weave.js"></script><script src="print.js"></script><script src="app.js"></script></html>

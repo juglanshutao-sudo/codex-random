@@ -1,14 +1,20 @@
 {
-  "title":"钻石里的冬线 · Arctic Weave",
-  "summary":"生长、倒看 Aztec diamond 骨牌作品，按滑动方向或出生阶套色并导出分色矢量印稿。",
-  "core_mechanism":"同步消去相撞骨牌、径向滑移、按种子等权铺满二乘二空孔。",
-  "category":"A",
-  "project_id":"20261202-f3af00c7-P11",
-  "batch_id":"20261202-f3af00c7",
-  "status":"V1 待独立审查",
-  "keywords":["生成版画","Aztec diamond","骨牌洗牌","SVG","分色"],
-  "demo":"index.html",
-  "run":"python -m http.server 43111 --bind 127.0.0.1",
-  "version":"V1",
-  "review":null
+  "title": "钻石里的冬线 · Arctic Weave",
+  "summary": "生长、倒看 Aztec diamond 骨牌作品，按滑动方向或出生阶套色并导出分色矢量印稿。",
+  "core_mechanism": "同步消去相撞骨牌、径向滑移、按种子等权铺满二乘二空孔。",
+  "category": "A",
+  "project_id": "20261202-f3af00c7-P11",
+  "batch_id": "20261202-f3af00c7",
+  "status": "V3 待独立复验",
+  "keywords": [
+    "生成版画",
+    "Aztec diamond",
+    "骨牌洗牌",
+    "SVG",
+    "分色"
+  ],
+  "demo": "index.html",
+  "run": "python -m http.server 43111 --bind 127.0.0.1",
+  "version": "V3",
+  "review": "V1 独立审查 9568d826，修正后待复验"
 }
