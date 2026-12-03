@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from geometry import ModelError, solve
-from sheet import sheet
+from sheet import angle_gauge, sheet
 
 
 def build(source,destination):
@@ -16,6 +16,7 @@ def build(source,destination):
     spec = json.loads(source.read_text(encoding='utf-8'), parse_float=Decimal, parse_constant=nonfinite)
     model = solve(spec)
     files = {f'face-{p["id"]}.svg':sheet(model,p) for p in model['panels']}
+    files['angle-gauge.svg'] = angle_gauge(model)
     files['dimensions.json'] = (json.dumps(model,indent=2,allow_nan=False)+'\n').encode()
     if destination.exists():
         if destination.is_dir() and all((destination/name).is_file() and
@@ -35,7 +36,7 @@ def build(source,destination):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('model',type=Path,help='JSON model definition in millimetres')
-    p.add_argument('output',type=Path,help='output directory for two A4 sheets and measurements')
+    p.add_argument('output',type=Path,help='output directory for two A4 patterns, angle gauge and measurements')
     args = p.parse_args()
     try:
         model = build(args.model,args.output)
@@ -43,7 +44,7 @@ def main():
         print(f'Cannot make pattern: {e}',file=sys.stderr)
         return 2
     print(f'Seam {model["true_mm"]:.3f} mm; print {model["true_mm"]/model["scale"]:.3f} mm at 1:{model["scale"]:g}.')
-    print(f'{args.output}/face-A.svg, face-B.svg, dimensions.json')
+    print(f'{args.output}/face-A.svg, face-B.svg, angle-gauge.svg, dimensions.json')
     return 0
 
 
