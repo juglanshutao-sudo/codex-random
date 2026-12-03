@@ -8,11 +8,10 @@
 - **公开入口。** 在干净副本运行 `make test verify demo demo-audit`。8 项单元测试、6 个 ELF 的 308 个装载检查探针以及原 LLVM/GNU 双编译器流程均通过。只读缺口、补零区、两段重叠和区间排他终点的检查均通过。[完整输出](P13-final-baseline.log)
 - **新增独立反例。** 在同一 ELF 内同时构造零地址的存活函数和映射到零的已丢弃函数。以 GCC、Clang 分别编译，GNU ld 节回收，nm 仅剩 kept。对两份文件各检查 18 个逐字节查询，用 readelf 的 PF_X 范围与 LLVM 的原始行计算候选。地址 0 均为 ambiguous；GCC 有 3 段、Clang 有 4 段来源重叠，audit 的来源和每字节查询逐一吻合。此例确认了文档所述局限：行表和程序头无法单独确定重合处是哪一个函数留下了失效记录。[源码与检验器](P13-final-check.py) · [读表工具、查询和逐地址断言结果](P13-final-independent.log)
 
-重放时在冻结提交的仓库根目录执行：
+## 从最终交付检出重放
+
+按项目 README 安装 GCC、Clang、GNU binutils、GNU Make 和 LLVM 19。确认 gcc、clang、as、ld、objcopy、llvm-dwarfdump 和 addr2line 位于 PATH。 在含有终审脚本的最终交付仓库运行以下命令。[重放器](replay-final.sh) 从当前检出取评审脚本，用 `git archive` 仅导出上述冻结提交的项目子树到新临时目录，再运行公开验收、初审反例和新增终审检验。源码与评审脚本分别取自对应版本。
 
 ```sh
-. /workspace/prep-ad33/tool-env
-R=_lab/batches/20261202-ad336fbe1d/reviews/systems_review
-python3 -B "$R/P13-check.py" line-interval--ad33--p13
-python3 -B "$R/P13-final-check.py" line-interval--ad33--p13
+sh _lab/batches/20261202-ad336fbe1d/reviews/systems_review/replay-final.sh P13
 ```

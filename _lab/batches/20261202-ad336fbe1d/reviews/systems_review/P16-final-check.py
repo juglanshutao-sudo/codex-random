@@ -59,3 +59,5 @@ with tempfile.TemporaryDirectory() as d:
     base=Path(d)
     result = [check(base/str(i), i!=0) for i in range(4)]
     print("RESULTS",result,"expected",[(0,"51")]+[(143,"51")]*3)
+    if "--require-pass" in sys.argv[2:]:
+        assert result == [(0,"51")] + [(143,"51")]*3

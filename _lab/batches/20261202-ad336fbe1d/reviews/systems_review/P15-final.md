@@ -10,9 +10,10 @@
 
 以上检验说明这些前缀确实到达给定表项。自动搜索限于一条最短符号路径及一种有限派生，这一限制已写入产品说明。
 
+## 从最终交付检出重放
+
+按项目 README 安装 GNU Bison 3.8.2、GNU m4 与 C99 编译器。将 bison、m4、cc 加入 PATH，保留 Bison 安装附带的数据目录。自定义工具安装可设置 BISON_PKGDATADIR、M4、CC。 在含有终审脚本的最终交付仓库运行以下命令。[重放器](replay-final.sh) 从当前检出取评审脚本，用 `git archive` 仅导出上述冻结提交的项目子树到新临时目录，再运行公开验收、初审反例和新增终审检验。源码与评审脚本分别取自对应版本。
+
 ```sh
-. /workspace/prep-ad33/tool-env
-R=_lab/batches/20261202-ad336fbe1d/reviews/systems_review
-python3 -B "$R/P15-check.py" merge-lookahead--ad33--p15
-python3 -B "$R/P15-final-check.py" merge-lookahead--ad33--p15
+sh _lab/batches/20261202-ad336fbe1d/reviews/systems_review/replay-final.sh P15
 ```

@@ -8,11 +8,10 @@
 - **新内核独立检验。** 对最高桶末端的 6 个整数，穷举 4096 对集合，按合法游程布局输入，调用当前产品的 decode、operation 和 encode，结果文件再由 CRoaring 开启。三种运算共 12288 次对照全部通过。另测交错游程得到 4095、4096、4097、8192 个成员，输出依阈值从数组转成位图，65536 成员的整桶并保留为游程，端点包含 uint32 最大值。[检验器](P14-final-check.py) · [原始计数及输出容器](P14-final-independent.log)
 - **公开入口与性能范围。** 在干净副本运行 9 项单元测试、interop.py、exchange_runs.py、bench_algebra.py。原生输入经 CLI 运算并重新载入，交、并、差分别得到 9、92、69 个成员。基准全部九种结果 SHA-256 与项目保留的改进前记录逐一一致。在本次计时中，连续游程交、并、差中位数分别为 14.378、14.573、15.030 微秒。计时只覆盖指定的六个桶、内存中的运算以及结果构造；未据此推断磁盘吞吐。[验收及完整计时](P14-final-baseline.log)
 
-重放时在冻结提交的仓库根目录执行：
+## 从最终交付检出重放
+
+在 Python 3.10 以上环境执行 `python3 -m pip install pyroaring==1.2.0`。使用自定义安装目录时，将该目录加入 PYTHONPATH；使用虚拟环境时，激活该环境。 在含有终审脚本的最终交付仓库运行以下命令。[重放器](replay-final.sh) 从当前检出取评审脚本，用 `git archive` 仅导出上述冻结提交的项目子树到新临时目录，再运行公开验收、初审反例和新增终审检验。源码与评审脚本分别取自对应版本。
 
 ```sh
-. /workspace/prep-ad33/tool-env
-R=_lab/batches/20261202-ad336fbe1d/reviews/systems_review
-python3 -B "$R/P14-check.py" portable-rows--ad33--p14
-python3 -B "$R/P14-final-check.py" portable-rows--ad33--p14
+sh _lab/batches/20261202-ad336fbe1d/reviews/systems_review/replay-final.sh P14
 ```
