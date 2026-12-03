@@ -84,3 +84,5 @@ python3 demo/run.py
 [预注册风险与验证口径](research/protocol.md) · [三个参照与取舍](research/references.md) · [阶段记录与原始输出](evidence/STAGES.md) · [可交换的等价证书](evidence/v1/account-proof.json) · [可重放的回归反例](evidence/v1/account-witness.json)
 
 源码、原创示例和说明采用 [MIT 许可证](LICENSE)。运行和测试均使用 Python 标准库，研究参照保留各自原有授权。本项目以稠密矩阵表示有理数域模型，当前工作预算内的大规模性能尚未建立基准。
+
+[独立评审与复验记录](reviews/README.md)

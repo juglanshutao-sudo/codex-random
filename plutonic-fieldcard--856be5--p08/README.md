@@ -48,3 +48,5 @@ crosses_boundary 表示可行成分触及多个域。possible_out_of_scope 与 c
 USGS 表 4 的 NS–051 计 212 点，Q、A、P 分别为 28.8、41.0、23.6%。Q' = 14400/467 ≈ 30.84%，A/(A+P) ≈ 63.47%，域 3b 对应 monzogranite。全部六件根名及示例的 M、F 取法在 [参照与来源](evidence/sources.md)。项目中 [六件归档](demo/chelmsford.json)、[边界与错误归档](demo/edges.json)、[计数图卡](demo/edges.svg) 均为实际 CLI 输出。V0 到 V3 的验证记录见 [阶段报告](evidence/stages.md)。
 
 源码和原创说明采用 [MIT 许可](LICENSE)。文献图稿与原文归其原权利人；本图由分类阈值和实测数字重新绘制。
+
+[独立评审与复验记录](reviews/README.md)

@@ -11,9 +11,10 @@
     "相机故障",
     "检出历史"
   ],
-  "version": "V3",
-  "status": "awaiting_independent_retest",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 -B station.py build examples/wetland results-01",
   "demo": "evidence/wetland/history.csv",
-  "review": "reviews/practical.md"
+  "review": "reviews/README.md",
+  "reviewed_commit": "0a2365b96c5da69608ca288e01878fad2a58b4f7"
 }

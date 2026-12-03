@@ -54,3 +54,5 @@ python3 tests/test_brevet.py
 ## 审查后的改进
 
 V2 将途中建议窗超过正式终点的情况同时标注到骑手卡和 controls.csv，并拒绝分钟超出 59 的 UTC 偏移。V3 在整个活动的 UTC 时间轴上对同名负责人作跨站排班冲突检测，输出 staff-conflicts.csv。用 examples/event.json、examples/route.csv 和 evidence/v3/overbooked.csv 生成工作包，同一人被同时派往两站达 420 分钟。只检查实际重叠，未计路程时间。[重叠记录](evidence/v3/staff-conflicts.csv)
+
+[独立评审与复验记录](reviews/README.md)

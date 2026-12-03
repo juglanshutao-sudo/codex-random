@@ -11,9 +11,10 @@
     "timezone",
     "volunteer scheduling"
   ],
-  "version": "3.0-rc1",
-  "status": "V2 修正与 V3 深化已实施，待独立复验",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 main.py examples/event.json examples/route.csv --shifts examples/shifts.csv --print stations --station MILL",
   "demo": "demo/mill-duty.txt",
-  "review": null
+  "review": "reviews/README.md",
+  "reviewed_commit": "4021f2f950383369f33045886f1d70d0c02ddb8a"
 }

@@ -60,3 +60,5 @@ python evidence/risk.py
 ## 复验交付的音频
 
 运行 `python replay.py demo/travel.json demo/travel`。工具按存档的块长重新读取素材并渲染，逐字段核对报告，再读取交付 WAV 核对 SHA-256。更改素材时可在报告差异中查看 input_sha256，更改 WAV 会返回退出码 2。往返验证依赖相同的渲染与数值环境；跨环境可用 verify.py 的时域对照检查样点误差。[复验实例](evidence/v3/replay.json) · [修订和边界](evidence/revisions.md)
+
+[独立评审与复验记录](reviews/README.md)

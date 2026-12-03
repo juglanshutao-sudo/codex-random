@@ -59,3 +59,5 @@ python3 tests/test_ledger.py
 ## 审查后的改进
 
 V2 可区分已知投入零片和未知剂量，追溯记录注明制样、批次与分母政策的来源行。V3 直接在相同计数上对照两套分母定义，逐项列出百分比、增减分类与缺失原因。运行 `python compare_sums.py examples/core examples/core/with-sedges.csv`。训练样本 A 加入莎草科后分母由 200 变 250，松属由 50% 变 40%，原计数不变。[对照输出](evidence/v3/comparison.csv)
+
+[独立评审与复验记录](reviews/README.md)

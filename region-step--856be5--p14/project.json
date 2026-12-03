@@ -11,9 +11,10 @@
     "退出集",
     "事件回放"
   ],
-  "version": "V3",
-  "status": "候选版已冻结，待独立复验",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 region_step.py examples/release.scxml --script examples/release.json",
-  "demo": "examples/paired-targets.scxml",
-  "review": "reviews/systems.md"
+  "demo": "evidence/paired-targets.json",
+  "review": "reviews/README.md",
+  "reviewed_commit": "c823d7361afb0b0ee346ea6f6afcebca8ee17bfb"
 }

@@ -70,3 +70,5 @@ python3 -B -m unittest discover -s tests -v
 ## 恢复并行状态
 
 运行 `python region_step.py examples/paired-targets.scxml --event restore`。同一迁移显式恢复两个区域的叶状态，第三个区域进入默认叶节点 quiet。多目标必须在不同的正交区域内；相同节点、祖先和后代、同一个串行区域的兄弟节点都会给出位置诊断。当前 initial 声明仍只接受一个后代。可比较[实跑轨迹](evidence/paired-targets.json)和[阶段复查](evidence/revisions.md)。
+
+[独立评审与复验记录](reviews/README.md)

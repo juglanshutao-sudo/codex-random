@@ -12,11 +12,13 @@
     "最大似然",
     "边界"
   ],
-  "version": "3.0-rc1",
-  "status": "V2 修正与 V3 深化已实施，独立终验中",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python lab.py trace --seed 20263902 --out output/trace",
   "demo": "demo/trace/trajectory.png",
-  "review": null,
+  "review": "reviews/README.md",
   "conclusion": "主要条件下 RMSE 差（有界似然减反转）为 −0.473 u，95% 配对模拟区间 [−0.572, −0.383]，70/300 条拟合落在上界。中央阈值的另一条件中反转均值误差较低。",
-  "scope": "平稳独立的 logistic 模拟观察者，固定预算、已知猜测率与失误率，受限 801 候选阈值；未经真人实验验证。"
+  "scope": "平稳独立的 logistic 模拟观察者，固定预算、已知猜测率与失误率，受限 801 候选阈值；未经真人实验验证。",
+  "reviewed_commit": "01dad5ee8e63323728b016de22a87949f6736d5b",
+  "conclusion_status": "在声明范围内获得支持"
 }

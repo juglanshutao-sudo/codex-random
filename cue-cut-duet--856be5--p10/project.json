@@ -12,9 +12,10 @@
     "原创声音",
     "Web Audio"
   ],
-  "version": "V3",
-  "status": "V3-awaiting-independent-review",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 -m http.server 16510 --bind 127.0.0.1",
-  "demo": "index.html",
-  "review": null
+  "demo": "evidence/reverse-duet.wav",
+  "review": "reviews/README.md",
+  "reviewed_commit": "e3764a319a246a660cb4183e5cf15f1e145e63c2"
 }

@@ -12,10 +12,11 @@
     "证书核验",
     "并发建模"
   ],
-  "version": "V3.0-rc1",
-  "status": "awaiting_independent_retest",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 omega.py examples/pipeline.json",
   "demo": "demo.sh",
-  "review": "reviews/systems.md",
-  "evidence": "evidence/stages.md"
+  "review": "reviews/README.md",
+  "evidence": "evidence/stages.md",
+  "reviewed_commit": "c9743910bcc7969d0c2f48ff96243b317686389d"
 }

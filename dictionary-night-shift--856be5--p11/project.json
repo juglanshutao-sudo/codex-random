@@ -12,9 +12,10 @@
     "循环词典",
     "可还原纸谱"
   ],
-  "version": "V3",
-  "status": "V3-awaiting-independent-review",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 -m http.server 8011 --bind 127.0.0.1",
-  "demo": "index.html",
-  "review": null
+  "demo": "evidence/parallel-poem.pdf",
+  "review": "reviews/README.md",
+  "reviewed_commit": "aa8fbbe15e962909e5ecd54fbfe29146226965b6"
 }

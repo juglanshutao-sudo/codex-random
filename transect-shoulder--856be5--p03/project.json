@@ -11,11 +11,13 @@
     "可识别性",
     "中心漏检"
   ],
-  "version": "3.0-rc1",
-  "status": "V2 修正与 V3 深化已实施，独立终验中",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python transect.py survey --out run/one",
   "demo": "demo/study/density.png",
-  "review": null,
+  "review": "reviews/README.md",
   "conclusion": "80公里、中心必检的窄尺度模拟中，校正降低平均绝对误差10.33个体/km²；中心检出率0.65时，估计接近19.5而真密度为30。",
-  "scope": "均匀泊松单个体、双侧矩形样线、精确距离和半正态单观察者检测。"
+  "scope": "均匀泊松单个体、双侧矩形样线、精确距离和半正态单观察者检测。",
+  "reviewed_commit": "554c5da851b2c85143d75bf8f18adf9f6d37f1e6",
+  "conclusion_status": "在声明范围内获得支持"
 }

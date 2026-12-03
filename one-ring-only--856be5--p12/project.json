@@ -12,9 +12,10 @@
     "Web Audio",
     "回放"
   ],
-  "version": "V3",
-  "status": "V3-awaiting-independent-retest",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 -m http.server 16512 --bind 127.0.0.1",
-  "demo": "index.html",
-  "review": "reviews/interaction.md"
+  "demo": "evidence/alternate-scores.png",
+  "review": "reviews/README.md",
+  "reviewed_commit": "5210a8987d3bacda7af819f606e81cf9d09a5f06"
 }

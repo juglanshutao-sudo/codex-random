@@ -12,9 +12,10 @@
     "棋谱复盘",
     "离线浏览器游戏"
   ],
-  "version": "V3",
-  "status": "V3-awaiting-independent-retest",
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
   "run": "python3 -m http.server 16509 --bind 127.0.0.1",
-  "demo": "index.html",
-  "review": "reviews/interaction.md"
+  "demo": "evidence/winning-preview.png",
+  "review": "reviews/README.md",
+  "reviewed_commit": "c776ffcdb5187400cd7f196e31df54c63ffac264"
 }

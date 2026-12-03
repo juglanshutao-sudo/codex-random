@@ -84,3 +84,5 @@ python3 tests/requery.py
 [算法与证书结构](evidence/certificate.md) · [预先写下的判据](evidence/protocol.md) · [真实参照](evidence/references.md) · [阶段记录](evidence/stages.md) · [完整演示输出](evidence/demo.txt) · [验证原始输出](evidence/validation.txt)。
 
 适用范围为有限库所、有限变迁、给定有限初标识的普通加权 P/T 网。覆盖查询采用逐分量下界；例如初值为 2 且每次增加 2 时，目标 3 可由标识 4 覆盖。不同路径会保留独立副本，含大量并发选择的树可能很大。源代码与原创样例采用 [MIT 许可证](LICENSE)，无需下载第三方包。
+
+[独立评审与复验记录](reviews/README.md)
