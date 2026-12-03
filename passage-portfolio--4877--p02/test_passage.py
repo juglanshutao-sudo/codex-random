@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from fractions import Fraction
 
-from passage import Barrier, River, optimize, path_scorer
+from passage import Barrier, River, budget_curve, exhaustive, optimize, path_scorer
 from plan import read_river, report
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +44,18 @@ class PassageTests(unittest.TestCase):
             run = subprocess.run([sys.executable, "-B", str(HERE / "plan.py"), str(HERE / case),
                                   "--verify"], capture_output=True, text=True, check=True)
             self.assertEqual(json.loads(run.stdout), json.loads((HERE / expected).read_text()))
+
+    def test_budget_breakpoints_against_oracle(self):
+        river, _ = read_river(HERE / "evidence/witness.json")
+        score = path_scorer(river)
+        cap = sum(e.cost for e in river.edges)
+        curve = list(budget_curve(river, cap))
+        self.assertEqual(curve[0].cost, 0)
+        self.assertTrue(all(x.cost < y.cost and x.total < y.total for x, y in zip(curve, curve[1:])))
+        for budget in range(cap + 1):
+            point = max((p for p in curve if p.cost <= budget), key=lambda p: p.cost)
+            self.assertEqual(point.total, exhaustive(river, budget, score)[0])
+            self.assertEqual(point.total, score(point.mask))
 
     def test_invalid_inputs(self):
         original = json.loads((HERE / "examples/fork.json").read_text())

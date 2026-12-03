@@ -56,7 +56,7 @@ def frontier(states):
     return kept
 
 
-def optimize(river, budget):
+def root_states(river, budget):
     graph = river.adjacent()
 
     def solve(node, parent):
@@ -84,7 +84,20 @@ def optimize(river, budget):
             states = frontier(merged)
         return states
 
-    return max(solve(0, -1), key=lambda s: (s.total, -s.cost, -s.mask))
+    return solve(0, -1)
+
+
+def optimize(river, budget):
+    return max(root_states(river, budget), key=lambda s: (s.total, -s.cost, -s.mask))
+
+
+def budget_curve(river, ceiling):
+    """Strictly improving index values, with the minimum budget for each step."""
+    best = None
+    for state in sorted(root_states(river, ceiling), key=lambda s: (s.cost, -s.total, s.mask)):
+        if best is None or state.total > best:
+            yield state
+            best = state.total
 
 
 def path_scorer(river):

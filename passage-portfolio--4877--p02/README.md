@@ -53,3 +53,9 @@ python3 -B plan.py evidence/witness.json --verify
 - Samia、Lutscher、Hastings（2015）明确给出树上路径乘积，并研究死亡率、河口条件及异质性如何改变种群增长。本实验没有种群动力学，因而只比较 DCI 增益。[方法 §2.4 与结果 §3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4614453/)
 
 上述文献于 2026-12-02 实际查阅，仅作方法参照。代码、手工示例及生成数据为本项目原创，按 [MIT 许可证](LICENSE) 发布。文献仍遵循各出版者的权利条款。
+
+## 一笔预算在什么位置改变最优方案
+
+运行 `python3 -B plan.py evidence/witness.json --curve --verify`，读取 `budget_breakpoints`。每行给出首次达到一个更高连通指数所需的最小经费、入选设施和精确分数。落在两行间的预算沿用较低行的最优指数。算法一次构建给定上限的非支配状态，再取根部最优曲线，成本可用实际整数金额。常规数值保留九位小数，后缀 `_exact` 表示该字段的完整有理值。[固定河网的预算曲线](evidence/budget-curve.json)
+
+在四段链上，令权重为 M、1、M、2，三个初始通行率均为零，每次修复成本为一，预算为二。贪心先选最后一边，最优解则打通中间的两块大栖息地。贪心获得最优增益的 (3M+2)/(M²+2M)，随 M 增大趋于零。四个 M 均用独立路径穷举和手算复验。这是针对该贪心规则的反例族；实际河网的发生频率未测。[实测输出](evidence/chain-family.txt)

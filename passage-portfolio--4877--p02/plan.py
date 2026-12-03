@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from passage import Barrier, River, exhaustive, greedy, optimize, path_scorer
+from passage import Barrier, River, budget_curve, exhaustive, greedy, optimize, path_scorer
 
 
 def no_duplicates(pairs):
@@ -124,10 +124,18 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description="在预算内优化小型树状河网的结构连通性。")
     cli.add_argument("input", type=Path, help="河段、拦阻与预算 JSON 文件")
     cli.add_argument("--verify", action="store_true", help="额外枚举所有可行子集复核，规模大时较慢")
+    cli.add_argument("--curve", action="store_true", help="列出预算上限内最优连通指数上升的全部临界成本")
     args = cli.parse_args(argv)
     try:
         river, budget = read_river(args.input)
         result = report(river, budget, args.verify)
+        if args.curve:
+            points = []
+            for state in budget_curve(river, budget):
+                index = river.index(state.total)
+                points.append({"minimum_budget": state.cost, "ids": river.ids(state.mask),
+                               "dci": round(float(index), 9), "dci_exact": str(index)})
+            result["budget_breakpoints"] = points
     except (ValueError, OSError) as e:
         print(f"输入错误：{e}", file=sys.stderr)
         return 2
