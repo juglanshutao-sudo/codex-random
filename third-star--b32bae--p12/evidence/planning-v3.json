@@ -1,0 +1,233 @@
+[
+  {
+    "name": "C standard",
+    "predictions": [
+      75,
+      15
+    ],
+    "tolerance": 1,
+    "bands": [
+      [
+        74,
+        76
+      ],
+      [
+        14,
+        16
+      ]
+    ],
+    "delta": 60,
+    "kind": "separate",
+    "clearance": 58
+  },
+  {
+    "name": "C boundary",
+    "predictions": [
+      75,
+      15
+    ],
+    "tolerance": 30,
+    "bands": [
+      [
+        45,
+        90
+      ],
+      [
+        -15,
+        45
+      ]
+    ],
+    "delta": 60,
+    "kind": "touch",
+    "shared": [
+      45,
+      45
+    ],
+    "witness": 45
+  },
+  {
+    "name": "C shared",
+    "predictions": [
+      75,
+      15
+    ],
+    "tolerance": 31,
+    "bands": [
+      [
+        44,
+        90
+      ],
+      [
+        -16,
+        46
+      ]
+    ],
+    "delta": 60,
+    "kind": "overlap",
+    "shared": [
+      44,
+      46
+    ],
+    "witness": 45
+  },
+  {
+    "name": "D same",
+    "predictions": [
+      45,
+      45
+    ],
+    "tolerance": 1,
+    "bands": [
+      [
+        44,
+        46
+      ],
+      [
+        44,
+        46
+      ]
+    ],
+    "delta": 0,
+    "kind": "overlap",
+    "shared": [
+      44,
+      46
+    ],
+    "witness": 45
+  },
+  {
+    "name": "D exact reading",
+    "predictions": [
+      45,
+      45
+    ],
+    "tolerance": 0,
+    "bands": [
+      [
+        45,
+        45
+      ],
+      [
+        45,
+        45
+      ]
+    ],
+    "delta": 0,
+    "kind": "touch",
+    "shared": [
+      45,
+      45
+    ],
+    "witness": 45
+  },
+  {
+    "name": "E precise",
+    "predictions": [
+      46,
+      44
+    ],
+    "tolerance": 0.5,
+    "bands": [
+      [
+        45.5,
+        46.5
+      ],
+      [
+        43.5,
+        44.5
+      ]
+    ],
+    "delta": 2,
+    "kind": "separate",
+    "clearance": 1
+  },
+  {
+    "name": "E boundary",
+    "predictions": [
+      46,
+      44
+    ],
+    "tolerance": 1,
+    "bands": [
+      [
+        45,
+        47
+      ],
+      [
+        43,
+        45
+      ]
+    ],
+    "delta": 2,
+    "kind": "touch",
+    "shared": [
+      45,
+      45
+    ],
+    "witness": 45
+  },
+  {
+    "name": "E loose",
+    "predictions": [
+      46,
+      44
+    ],
+    "tolerance": 2,
+    "bands": [
+      [
+        44,
+        48
+      ],
+      [
+        42,
+        46
+      ]
+    ],
+    "delta": 2,
+    "kind": "overlap",
+    "shared": [
+      44,
+      46
+    ],
+    "witness": 45
+  },
+  {
+    "name": "limit at zenith",
+    "predictions": [
+      90,
+      89
+    ],
+    "tolerance": 8,
+    "bands": [
+      [
+        82,
+        90
+      ],
+      [
+        81,
+        90
+      ]
+    ],
+    "delta": 1,
+    "kind": "overlap",
+    "shared": [
+      82,
+      90
+    ],
+    "witness": 86
+  },
+  {
+    "name": "no second site",
+    "predictions": [
+      90
+    ],
+    "tolerance": 5,
+    "bands": [
+      [
+        85,
+        90
+      ]
+    ],
+    "kind": "unavailable"
+  }
+]

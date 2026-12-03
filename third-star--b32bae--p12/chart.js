@@ -49,18 +49,33 @@ const Chart = (() => {
         svg+='<path stroke="#749089" stroke-width=".7" d="M'+f(cx+Math.cos(m)*(radius+3))+' '+f(cy+Math.sin(m)*(radius+3))+'l'+f(Math.cos(m)*len)+' '+f(Math.sin(m)*len)+'"/>';
       }
       circles.forEach((c,j)=>{svg+=path([c],axes[j],j===2?1.6:2.8,j===2?'stroke-dasharray="5 4"':'');});
-      [state.a,state.b].forEach((s,j)=>{
-        const p=project(S.vector(s.lat,s.lon)); if (p[2]<0) return;
-        const x=cx+radius*p[0], y=cy+radius*p[1];
-        svg+='<g fill="'+axes[j]+'"><path d="M'+f(x)+' '+f(y-4)+'l1.5 2.5 3 1.5 -3 1.5 -1.5 2.5 -1.5 -2.5 -3 -1.5 3 -1.5Z"/><text x="'+f(x+6)+'" y="'+f(y-4)+'" font-family="monospace" font-size="11">'+('AB'[j])+'</text></g>';
-      });
+      const markers=[];
       solve.points.forEach((pt,j)=>{
-        const p=project(pt); if (p[2]<-1e-12) return;
-        const x=cx+radius*p[0],y=cy+radius*p[1],size=5;
-        const symbol=j===0?'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+size+'"/>':'<path d="M'+f(x)+' '+f(y-6)+'l6 6 -6 6 -6 -6Z"/>';
-        const left=p[0]>.78;
-        svg+='<g fill="#f6edd2" stroke="#122d32" stroke-width="1.8">'+symbol+'</g><text paint-order="stroke" stroke="#102a31" stroke-width="3" fill="#fff5dd" font-size="13" font-family="sans-serif" text-anchor="'+(left?'end':'start')+'" x="'+f(x+(left?-10:10))+'" y="'+f(y+4)+'">'+names[j]+'</text>';
+        const p=project(pt);
+        if(p[2]<-1e-12) return;
+        markers.push({x:cx+radius*p[0],y:cy+radius*p[1],label:names[j],candidate:true,index:j});
       });
+      [state.a,state.b].forEach((s,j)=>{
+        const p=project(S.vector(s.lat,s.lon));
+        if(p[2]>=0) markers.push({x:cx+radius*p[0],y:cy+radius*p[1],label:'AB'[j],candidate:false,index:j});
+      });
+      const occupied=markers.map(m=>({x:m.x,y:m.y,w:5,h:5}));
+      for(const m of markers) {
+        const {x,y,candidate,index}=m, size=candidate?13:11;
+        const side=x>cx+.78*radius?-1:1;
+        const offsets=[[16*side,0],[-16*side,0],[0,-17],[0,17],[20*side,-14],[-20*side,14],[0,-31],[0,31]];
+        const offset=offsets.find(([dx,dy])=>occupied.every(b=>
+          Math.abs(x+dx-b.x)>b.w+size/2+2 || Math.abs(y+dy-b.y)>b.h+size/2+2)) || offsets[0];
+        const lx=x+offset[0],ly=y+offset[1];
+        occupied.push({x:lx,y:ly,w:size/2,h:size/2});
+        const color=candidate?'#f6edd2':axes[index];
+        svg+='<path stroke="'+color+'" opacity=".72" d="M'+f(x)+' '+f(y)+'L'+f(lx)+' '+f(ly)+'"/>';
+        let shape;
+        if(!candidate) shape='<path d="M'+f(x)+' '+f(y-4)+'l1.5 2.5 3 1.5 -3 1.5 -1.5 2.5 -1.5 -2.5 -3 -1.5 3 -1.5Z"/>';
+        else if(index===0) shape='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="5"/>';
+        else shape='<path d="M'+f(x)+' '+f(y-6)+'l6 6 -6 6 -6 -6Z"/>';
+        svg+='<g fill="'+color+'" stroke="#122d32" stroke-width="1">'+shape+'</g><text data-marker="'+m.label+'" paint-order="stroke" stroke="#102a31" stroke-width="3" fill="'+color+'" font-size="'+size+'" font-family="sans-serif" text-anchor="middle" x="'+f(lx)+'" y="'+f(ly+4)+'">'+m.label+'</text>';
+      }
       svg+='<g text-anchor="middle"><text fill="#e2e8d8" font-size="'+(compact?16:14)+'" font-family="sans-serif" x="'+cx+'" y="'+(cy+radius+25)+'">'+(i?'背向半球':'正向半球')+'</text><text fill="#a3b9b2" font-size="'+(compact?12:11)+'" font-family="monospace" x="'+cx+'" y="'+(cy+radius+42)+'">'+Math.abs(lat).toFixed(0)+'°'+(lat<0?'S':'N')+' / '+Math.abs(lon).toFixed(0)+'°'+(lon<0?'W':'E')+'</text></g>';
     }
     sky.setAttribute('viewBox','0 0 '+width+' '+height);

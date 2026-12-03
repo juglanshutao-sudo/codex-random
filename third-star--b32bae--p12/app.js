@@ -19,7 +19,7 @@ function initial(preset) {
   if (preset==='date') { a.lon=135; b.lon=-135; starLon=180; view={lat:60,lon:150}; }
   return {a,b,starLon,choice:'C',observed:75,tolerance:1,applied:false,view,preset};
 }
-let state=initial('standard'), solution, rows;
+let state=initial('standard'), solution, rows, selectedPlan;
 const getStar = item => ({...item,lon:state.starLon});
 const currentStar = () => getStar(stars.find(s => s.id===state.choice));
 const decimal = (n,digits=2) => (Math.abs(n)<.5*Math.pow(10,-digits)?0:n).toFixed(digits);
@@ -76,29 +76,63 @@ function plot() { Chart.render($('sky'),state,solution,currentStar(),$('sky').cl
 function render() {
   solution=S.solve(state.a,state.b); rows=calculateRows();
   $('geoStatus').textContent=labels[solution.kind][0];$('explanation').textContent=labels[solution.kind][1];
+  const digits = solution.points.length===2
+    ? [2,4,6,8].find(d=>fmt(rows[0].lat,rows[0].lon,d)!==fmt(rows[3].lat,rows[3].lon,d))??8
+    : 2;
   $('candidates').innerHTML=solution.points.map((p,i)=>{
     const r=rows[3*i+2];
     const verdict=state.applied?(S.keep(r.residual,state.tolerance)?'带内 · 保留':'带外 · 排除'):'待第三次观测';
-    return '<article class="candidate"><h3>'+['○ 候选甲','◇ 候选乙'][i]+'</h3><div class="number">'+fmt(r.lat,r.lon,2).split(' / ').map(v=>'<span>'+v+'</span>').join('<i> / </i>')+'</div><div class="forecast">'+state.choice+' 星预测　<b>'+decimal(r.pred,2)+'°</b></div><small>'+verdict+'</small></article>';
+    return '<article class="candidate"><h3>'+['○ 候选甲','◇ 候选乙'][i]+'</h3><div class="number '+(digits>2?'precise':'')+'">'+fmt(r.lat,r.lon,digits).split(' / ').map(v=>'<span>'+v+'</span>').join('<i> / </i>')+'</div><div class="forecast">'+state.choice+' 星预测　<b>'+decimal(r.pred,2)+'°</b></div><small>'+verdict+'</small></article>';
   }).join('') || '<p class="empty">当前条件没有可枚举的候选地点。</p>';
-  const gaps=stars.map(s=>{
-    if (solution.points.length!==2) return null;
-    const g=S.vector(s.lat,state.starLon);
-    return Math.abs(S.height(solution.points[0],g)-S.height(solution.points[1],g));
+  const plans=stars.map(item=>{
+    const g=S.vector(item.lat,state.starLon);
+    return Plan.compare(solution.points.map(p=>S.height(p,g)),state.tolerance);
   });
-  const best=Math.max(...gaps);
-  $('advice').textContent=gaps[0]===null?'选择模拟星卡，查看有限候选的预测星高。':'三张卡中，'+stars.filter((s,i)=>Math.abs(gaps[i]-best)<1e-10).map(s=>s.id).join('、')+' 星的两地预测差最大（'+decimal(best,1)+'°）。';
+  const best=Math.max(...plans.map(p=>p.delta??0));
+  const recommended=stars.filter((s,i)=>Math.abs(plans[i].delta-best)<1e-10).map(s=>s.id);
+  const guaranteed=stars.filter((s,i)=>plans[i].kind==='separate').map(s=>s.id);
+  $('advice').textContent=solution.points.length!==2?'选择模拟星卡，查看有限候选的预测星高。':
+    '预测差最大：'+recommended.join('、')+'（'+decimal(best,1)+'°）。按当前误差界，'+
+    (guaranteed.length?guaranteed.join('、')+' 可保证区分两地。':'三颗星均可能给出含糊读数。');
   [...$('choices').children].forEach((btn,i)=>{
-    const item=stars[i]; btn.setAttribute('aria-pressed',String(state.choice===item.id));
-    btn.innerHTML=item.id+' '+item.name+'<br><small>Δ '+(gaps[i]===null?'—':decimal(gaps[i],1)+'°')+'</small>';
+    const item=stars[i], plan=plans[i];
+    btn.setAttribute('aria-pressed',String(state.choice===item.id));
+    btn.innerHTML=item.id+' '+item.name+'<br><small>Δ '+(plan.delta===undefined?'—':decimal(plan.delta,1)+'°')+'</small>';
     btn.title='星下点 '+fmt(item.lat,state.starLon);
   });
+  selectedPlan=plans[stars.findIndex(s=>s.id===state.choice)];
+  renderPlan(selectedPlan);
   $('apply').disabled=!solution.points.length;
   const matches=rows.filter(r=>r.id===state.choice && r.residual!==null && S.keep(r.residual,state.tolerance)).length;
   $('filter').textContent=state.applied?'容许角差 ±'+state.tolerance+'°，保留 '+matches+' / '+solution.points.length+' 个候选。':'待检验 · '+state.choice+' 星下点 '+fmt(currentStar().lat,state.starLon);
   $('residuals').innerHTML=rows.map(r=>'<tr><td>'+r.candidate+'</td><td>'+r.id+'</td><td>'+(r.obs===null?'—':decimal(r.obs,3))+'</td><td>'+decimal(r.pred,3)+'</td><td>'+(r.residual===null?'待测':decimal(r.residual,3))+'</td></tr>').join('') || '<tr><td colspan="5">当前没有可逐点复算的残差。</td></tr>';
   plot();
 }
+function renderPlan(plan) {
+  const available=plan.kind!=='unavailable';
+  $('planner').hidden=!available;
+  if (!available) return;
+  const lo=Math.min(...plan.bands.map(b=>b[0])), hi=Math.max(...plan.bands.map(b=>b[1]));
+  const pad=Math.max(1,(hi-lo)*.06), axisLo=Math.max(-90,lo-pad), axisHi=Math.min(90,hi+pad);
+  const pos=x=>100*(x-axisLo)/(axisHi-axisLo);
+  const angle=x=>Number(decimal(x,6))+'°';
+  $('bandChart').innerHTML=plan.bands.map((band,i)=>{
+    const label=['○ 甲','◇ 乙'][i];
+    return '<div class="band-row"><span>'+label+'</span><div class="track"><i style="left:'+pos(band[0])+'%;width:'+(pos(band[1])-pos(band[0]))+'%"></i></div><strong>'+angle(band[0])+' ～ '+angle(band[1])+'</strong></div>';
+  }).join('');
+  let message;
+  if (plan.kind==='separate') message='可保证区分。两条读数区间相隔 '+angle(plan.clearance)+'。';
+  else if (plan.kind==='touch') message='可能含糊。两条读数区间共同包含端点 '+angle(plan.witness)+'。';
+  else message='可能含糊。共同读数范围 '+angle(plan.shared[0])+' ～ '+angle(plan.shared[1])+'。';
+  $('planVerdict').textContent=message;
+  $('tryShared').hidden=plan.witness===undefined;
+  $('tryShared').textContent=plan.witness===undefined?'':'试用共同读数 '+angle(plan.witness)+' →';
+}
+$('tryShared').onclick=()=>{
+  if(selectedPlan.witness===undefined) return;
+  state.observed=selectedPlan.witness;state.applied=true;
+  $('observed').value=state.observed;notify('');render();
+};
 function serialize() { return {format:'third-star.observation',version:1,...state}; }
 function validate(data) {
   if(!data || data.format!=='third-star.observation' || data.version!==1) throw Error('观测文件格式或版本不符');
@@ -157,8 +191,13 @@ $('file').onchange=async e=>{
   e.target.value='';
 };
 $('exportCsv').onclick=()=>{
-  const header=['candidate','lat_deg','lon_deg','star','star_lat_deg','star_lon_deg','observed_deg','predicted_deg','residual_pred_minus_obs_deg','third_tolerance_deg','third_inside'];
-  const data=rows.map(r=>[r.candidate,r.lat,r.lon,r.id,r.gLat,r.gLon,r.obs,r.pred,r.residual,r.id===state.choice?state.tolerance:null,r.id===state.choice&&r.residual!==null?S.keep(r.residual,state.tolerance):null]);
+  const header=['candidate','lat_deg','lon_deg','star','star_lat_deg','star_lon_deg','observed_deg','predicted_deg','residual_pred_minus_obs_deg','third_tolerance_deg','third_inside','possible_reading_min_deg','possible_reading_max_deg','two_site_band_relation'];
+  const data=rows.map(r=>{
+    const third=r.id===state.choice;
+    const band=third?selectedPlan.bands[r.candidate==='甲'?0:1]:[];
+    return [r.candidate,r.lat,r.lon,r.id,r.gLat,r.gLon,r.obs,r.pred,r.residual,third?state.tolerance:null,
+      third&&r.residual!==null?S.keep(r.residual,state.tolerance):null,band[0],band[1],third?selectedPlan.kind:null];
+  });
   download('\uFEFF'+[header,...data].map(line=>line.join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8','third-star-residuals.csv');
 };
 $('exportSvg').onclick=()=>{

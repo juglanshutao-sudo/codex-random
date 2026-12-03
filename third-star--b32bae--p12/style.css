@@ -4,3 +4,14 @@
 
 .plot-column,.input-column{display:grid;gap:16px;min-width:0}.candidate .number i{font-style:normal}
 @media(max-width:700px){.workbench{align-items:stretch}.plot-column,.input-column{display:contents}.candidate .number span{display:block}.candidate .number i{display:none}}
+
+#planner{margin:14px 0 0;padding:12px;border-radius:4px;border:1px solid var(--edge);background:#f5f5eb}
+#planner h3{font-size:14px;margin:0}.band-caption,#planVerdict{font-size:12px;line-height:1.65;margin:5px 0}
+.band-caption{color:var(--muted)}.band-row{display:grid;grid-template-columns:30px minmax(34px,1fr) auto;align-items:center;gap:7px;font-size:12px;margin:7px 0}
+.band-row strong{font:12px monospace;min-width:75px}.track{height:8px;background:#e0e3d5;position:relative;border-radius:2px}
+.track i{position:absolute;top:0;bottom:0;min-width:1px;border-radius:2px;background:#386951}.band-row:nth-child(2) .track i{background:#946d33}
+#tryShared{font-size:12px;padding:4px 7px}#planVerdict{font-weight:600}
+
+#bandChart{display:grid;grid-template-columns:30px minmax(34px,1fr) auto;column-gap:7px}
+.band-row{grid-column:1/-1;grid-template-columns:subgrid;margin:3px 0}.candidate .precise{font-size:16px;white-space:normal}
+@media(max-width:700px){.candidate .precise{font-size:14px}}

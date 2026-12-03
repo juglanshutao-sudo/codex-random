@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',48112),partial(QuietHandler,directory=str(
     page.goto('http://127.0.0.1:48112/index.html')
     page.locator('.candidate').first.wait_for()
     assert page.locator('.candidate').count()==2
-    page.screenshot(path=out/'desktop.png')
+    page.screenshot(path=out/'desktop-v3.png')
     assert '75.00°' in page.locator('.candidate').first.inner_text() and '15.00°' in page.locator('.candidate').last.inner_text()
     page.click('#apply')
     assert '1 / 2' in page.locator('#filter').inner_text()
@@ -75,13 +75,77 @@ with ThreadingHTTPServer(('127.0.0.1',48112),partial(QuietHandler,directory=str(
     page.select_option('#preset','standard')
     page.click('#apply')
     page.locator('#candidates').scroll_into_view_if_needed()
-    page.screenshot(path=out/'filtered.png',full_page=True)
+    page.screenshot(path=out/'filtered-v3.png',full_page=True)
     page.set_viewport_size({'width':390,'height':844})
     page.evaluate('window.scrollTo(0,0)')
-    page.screenshot(path=out/'narrow.png',full_page=True)
+    page.screenshot(path=out/'narrow-v3.png',full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     assert abs(page.locator('.plot').bounding_box()['width']-page.locator('.obs').bounding_box()['width'])<2
     page.click('#chooseD');page.click('#apply');assert '2 / 2' in page.locator('#filter').inner_text()
+    # Import the independent reviewer's decimal tangent, both adjacent
+    # representable angles, and their A/B-swapped equivalents.
+    report['v2_tangent']=[]
+    page.set_viewport_size({'width':1440,'height':1000})
+    base=json.loads((examples/'worked-observation.json').read_text())
+    for h,n in ((.15999999999999998,2),(.16,1),(.16000000000000003,0)):
+        for swap in (False,True):
+            pair=[dict(lat=.01,lon=23,h=.15),dict(lat=.02,lon=23,h=h)]
+            if swap: pair.reverse()
+            scenario=dict(base,a=pair[0],b=pair[1],preset='custom',applied=False)
+            source=Path(tmp)/'review.json';source.write_text(json.dumps(scenario))
+            page.locator('#file').set_input_files(source)
+            page.wait_for_function('([a,b])=>state.a.h===a && state.b.h===b',arg=[pair[0]['h'],pair[1]['h']])
+            assert page.locator('.candidate').count()==n
+            if n==2:
+                positions=page.locator('.candidate .number').all_inner_texts()
+                assert len(set(positions))==2
+                boxes=page.locator('#sky [data-marker]').evaluate_all('(nodes)=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})')
+                for i,(l,t,r,b) in enumerate(boxes):
+                    assert all(min(r,x[2])<=max(l,x[0]) or min(b,x[3])<=max(t,x[1]) for x in boxes[:i])
+            if n==1:
+                assert '89.86°N' in page.locator('.candidate').inner_text()
+                assert '23.00°E' in page.locator('.candidate').inner_text()
+                if not swap:
+                    (examples/'inner-tangent.json').write_text(json.dumps(scenario,indent=2)+'\n')
+            with page.expect_download() as dl: page.click('#exportCsv')
+            dest=examples/'inner-tangent-residuals.csv' if n==1 and not swap else Path(tmp)/'probe.csv'
+            dl.value.save_as(dest)
+            with dest.open(encoding='utf-8-sig') as f: probe=list(csv.DictReader(f))
+            assert len(probe)==3*n
+            residuals=[float(r['residual_pred_minus_obs_deg']) for r in probe if r['star'] in ('A','B')]
+            assert all(abs(v)<1e-10 for v in residuals)
+            report['v2_tangent'].append({'b_h':h,'swapped':swap,'state':page.locator('#geoStatus').inner_text(),'csv_rows':len(probe),'AB_residuals':residuals})
+    page.select_option('#preset','standard')
+    assert '可保证区分' in page.locator('#planVerdict').inner_text()
+    page.click('#chooseE')
+    assert '端点 45°' in page.locator('#planVerdict').inner_text()
+    page.click('#tryShared');assert '2 / 2' in page.locator('#filter').inner_text()
+    page.fill('#tolerance','0.5')
+    assert '待检验' in page.locator('#filter').inner_text()
+    assert '相隔 1°' in page.locator('#planVerdict').inner_text() and page.locator('#tryShared').is_hidden()
+    page.fill('#tolerance','2')
+    assert '44° ～ 46°' in page.locator('#planVerdict').inner_text()
+    page.click('#tryShared');assert '2 / 2' in page.locator('#filter').inner_text()
+    assert 'C 可保证区分' in page.locator('#advice').inner_text()
+    page.evaluate('window.scrollTo(0,0)')
+    page.screenshot(path=out/'overlap-v3.png',full_page=True)
+    for button,name in [('save','shared-reading.json'),('exportCsv','shared-reading.csv')]:
+        with page.expect_download() as dl: page.click('#'+button)
+        dl.value.save_as(examples/name)
+    with (examples/'shared-reading.csv').open(encoding='utf-8-sig') as f:
+        planned=[r for r in csv.DictReader(f) if r['star']=='E']
+    assert len(planned)==2 and all(r['third_inside']=='true' and r['two_site_band_relation']=='overlap' for r in planned)
+    assert abs(float(planned[0]['possible_reading_min_deg'])-44)<1e-9
+    page.click('#chooseC');page.fill('#tolerance','30')
+    assert '三颗星均可能' in page.locator('#advice').inner_text() and '端点 45°' in page.locator('#planVerdict').inner_text()
+    page.locator('#file').set_input_files(examples/'shared-reading.json')
+    page.wait_for_function("state.choice==='E' && state.applied")
+    assert '2 / 2' in page.locator('#filter').inner_text()
+    page.set_viewport_size({'width':390,'height':844})
+    page.locator('#planner').scroll_into_view_if_needed()
+    page.locator('.third').screenshot(path=out/'plan-mobile-v3.png')
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    report['v3_planning']={'E_half_degree':'disjoint by 1 degree','E_one_degree':'shared 45 degree endpoint','E_two_degrees':'overlap [44,46], shared 45 accepts both','C_at_30':'endpoint, no guaranteed cards','reopened_choice':'E, 45, +/-2','exported_third_rows':planned}
     assert not errors, errors
     report.update({'chromium':browser.version,'desktop':'1440×1000','mobile':'390×844','csv_rows':len(rows),'saved_version':json.loads((examples/'worked-observation.json').read_text())['version'],'console_errors':errors,'recovery':'invalid JSON schema and out-of-range latitude retained valid state','view':'real drag, arrow key and reset','mobile_flow':'changed third star and filtered both'})
     browser.close()

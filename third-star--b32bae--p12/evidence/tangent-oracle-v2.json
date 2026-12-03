@@ -1,0 +1,86 @@
+{
+  "precision_decimal_digits": 80,
+  "method": "meridian U,Z linear solve then transverse T from unit sphere",
+  "rows": [
+    {
+      "b_height": "0.1599999999",
+      "swapped": false,
+      "count": 2,
+      "high_precision_margin": "1.99998534809173697109507e-8",
+      "implementation_margin": 1.999985348091737e-08,
+      "max_unit_chord_error": 7.803933432331005e-17
+    },
+    {
+      "b_height": "0.1599999999",
+      "swapped": true,
+      "count": 2,
+      "high_precision_margin": "1.99998534809173697109507e-8",
+      "implementation_margin": 1.999985348091737e-08,
+      "max_unit_chord_error": 3.298382427321372e-17
+    },
+    {
+      "b_height": "0.15999999999999998",
+      "swapped": false,
+      "count": 2,
+      "high_precision_margin": "3.999970716183304433875111e-15",
+      "implementation_margin": 3.999970716183305e-15,
+      "max_unit_chord_error": 2.5359479925494466e-16
+    },
+    {
+      "b_height": "0.15999999999999998",
+      "swapped": true,
+      "count": 2,
+      "high_precision_margin": "3.999970716183304433875111e-15",
+      "implementation_margin": 3.999970716183305e-15,
+      "max_unit_chord_error": 2.535951332412652e-16
+    },
+    {
+      "b_height": "0.16",
+      "swapped": false,
+      "count": 1,
+      "high_precision_margin": "-1.054219794323052322434857e-81",
+      "implementation_margin": 0,
+      "max_unit_chord_error": 1.4098021514647198e-16
+    },
+    {
+      "b_height": "0.16",
+      "swapped": true,
+      "count": 1,
+      "high_precision_margin": "-1.054219794323052322434857e-81",
+      "implementation_margin": 0,
+      "max_unit_chord_error": 1.409825160429018e-16
+    },
+    {
+      "b_height": "0.16000000000000003",
+      "swapped": false,
+      "count": 0,
+      "high_precision_margin": "-5.999956074274971650688536e-15",
+      "implementation_margin": -5.9999560742749734e-15,
+      "max_unit_chord_error": 0.0
+    },
+    {
+      "b_height": "0.16000000000000003",
+      "swapped": true,
+      "count": 0,
+      "high_precision_margin": "-5.999956074274971650688536e-15",
+      "implementation_margin": -5.9999560742749734e-15,
+      "max_unit_chord_error": 0.0
+    },
+    {
+      "b_height": "0.1600000001",
+      "swapped": false,
+      "count": 0,
+      "high_precision_margin": "-1.999985368091571462746841e-8",
+      "implementation_margin": -1.9999853680915714e-08,
+      "max_unit_chord_error": 0.0
+    },
+    {
+      "b_height": "0.1600000001",
+      "swapped": true,
+      "count": 0,
+      "high_precision_margin": "-1.999985368091571462746841e-8",
+      "implementation_margin": -1.9999853680915714e-08,
+      "max_unit_chord_error": 0.0
+    }
+  ]
+}

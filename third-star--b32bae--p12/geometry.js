@@ -58,25 +58,72 @@ const Sphere = (() => {
       if (Math.abs(a.h) === 90) return result('one',[scale(u,Math.sign(a.h))]);
       return result('coincident');
     }
-    const gap = Math.min(sep-lower,upper-sep);
-    const epsDeg = 180*Number.EPSILON*16;
-    if (gap < -epsDeg) {
-      // Report the line-to-sphere margin as well for well-conditioned distinct planes.
-      if (sinSep < 1e-7) return result('none');
-    } else if (sinSep < 1e-7) return result('uncertain');
-    const below=exact!==undefined && exact<abs(ah-bh);
-    const above=exact!==undefined && exact>half-abs(ah+bh);
-    if (Math.abs(gap)<=epsDeg && (below || above)) return result('none');
-    const tangent=exact!==undefined && (exact===abs(ah-bh) || exact===half-abs(ah+bh));
-    if (Math.abs(gap) <= epsDeg && !tangent) return result('uncertain');
-    const n = unit(axis), w = unit(cross(n,u));
-    const s1 = Math.sin(a.h*rad), s2 = Math.sin(b.h*rad);
-    const mid = add(scale(u,s1),scale(w,(s2-dot(u,v)*s1)/sinSep));
-    const margin = 1-dot(mid,mid);
-    if (gap < 0) return result('none',[],margin);
-    if (tangent) return result('one',[unit(mid)],margin);
-    if (margin <= 64*Number.EPSILON/sinSep) return result('uncertain',[],margin);
-    const shift = scale(n,Math.sqrt(margin));
+    if (exact !== undefined) {
+      const lo = abs(ah-bh), hi = half-abs(ah+bh);
+      const asDegree = value => Number(String(value)+'e'+exponent);
+      // Reducing before conversion preserves distances from both 0° and 180°.
+      const halfSine = angle => {
+        let reduced = angle > half ? 2n*half-angle : angle;
+        if (reduced < -half) reduced = -2n*half-reduced;
+        return Math.sin(asDegree(reduced)*rad/2);
+      };
+      const sd = halfSine(2n*exact);
+      const outside = exact < lo || exact > hi;
+      const tangent = exact === lo || exact === hi;
+      if (sd < 1e-7 && !tangent) return result(outside?'none':'uncertain');
+      let n;
+      if (al===0n && bl===0n) {
+        let eastward=bo-ao;
+        if(eastward>half) eastward-=2n*half;
+        if(eastward< -half) eastward+=2n*half;
+        n=[0,0,eastward>0n?1:-1];
+      } else {
+        const aPole=2n*abs(al)===half;
+        const lon=(aPole?b.lon:a.lon)*rad;
+        const east=[-Math.sin(lon),Math.cos(lon),0];
+        let sign;
+        if (aPole) sign=al>0n?1:-1;
+        else if (2n*abs(bl)===half) sign=bl>0n?-1:1;
+        else if (delta===0n) sign=bl>al?-1:1;
+        else sign=al+bl>0n?-1:1;
+        n=scale(east,sign);
+      }
+      const w=unit(cross(n,u));
+      const s1=Math.sin(a.h*rad);
+      // Orient tangent directly along the A circle's latitude plane. The
+      // relevant side follows from whether B lies toward the positive w arc.
+      if (tangent) {
+        let direction;
+        if (exact === lo) direction=bh>=ah?1:-1;
+        else direction=ah+bh>=0n?1:-1;
+        const p=add(scale(u,s1),scale(w,direction*Math.cos(a.h*rad)));
+        return result('one',[unit(p)],0);
+      }
+      // Spherical Gram determinant in factored half-angle form. Tiny positive
+      // and negative boundary gaps are converted only after decimal subtraction.
+      const margin=4*halfSine(exact+lo)*halfSine(exact-lo)*
+        halfSine(hi+exact)*halfSine(hi-exact)/(sd*sd);
+      if (outside) return result('none',[],margin);
+      if (!(margin>0)) return result('uncertain',[],margin);
+      const flip=2n*exact>half;
+      const nearD=flip?half-exact:exact;
+      const nearH=flip?-bh:bh;
+      const diff=2*halfSine(nearH-ah)*Math.cos(asDegree(nearH+ah)*rad/2);
+      const y=(flip?-1:1)*(diff+2*halfSine(nearD)**2*s1)/sd;
+      const mid=add(scale(u,s1),scale(w,y));
+      const shift=scale(n,Math.sqrt(margin));
+      return result('two',[unit(add(mid,shift)),unit(add(mid,scale(shift,-1)))],margin);
+    }
+    const gap=Math.min(sep-lower,upper-sep);
+    const epsDeg=180*Number.EPSILON*16;
+    if (gap < -epsDeg) return result('none');
+    if (Math.abs(gap)<=epsDeg || sinSep<1e-7) return result('uncertain');
+    const n=unit(axis),w=unit(cross(n,u));
+    const s1=Math.sin(a.h*rad),s2=Math.sin(b.h*rad);
+    const mid=add(scale(u,s1),scale(w,(s2-dot(u,v)*s1)/sinSep));
+    const margin=1-dot(mid,mid);
+    if (margin<=64*Number.EPSILON/sinSep) return result('uncertain',[],margin);
+    const shift=scale(n,Math.sqrt(margin));
     return result('two',[unit(add(mid,shift)),unit(add(mid,scale(shift,-1)))],margin);
   }
   function projection(lat,lon) {
