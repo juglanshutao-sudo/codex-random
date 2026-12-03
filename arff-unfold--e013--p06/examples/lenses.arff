@@ -1,0 +1,18 @@
+% J. Cendrowska (1987), Lenses, UCI, CC BY 4.0. See SOURCES.md.
+% Rows 1–8, recoded in ARFF; numeric ID retained. All original values known.
+@relation 'Lenses UCI, rows 1-8'
+@attribute id integer
+@attribute age {young,pre-presbyopic,presbyopic}
+@attribute prescription {myope,hypermetrope}
+@attribute astigmatic {no,yes}
+@attribute tear_rate {reduced,normal}
+@attribute fit {none,soft,hard}
+@data
+{0 1}
+{0 2,4 normal,5 soft}
+{0 3,3 yes}
+{0 4,3 yes,4 normal,5 hard}
+{0 5,2 hypermetrope}
+{0 6,2 hypermetrope,4 normal,5 soft}
+{0 7,2 hypermetrope,3 yes}
+{0 8,2 hypermetrope,3 yes,4 normal,5 hard}
