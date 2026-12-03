@@ -2,10 +2,12 @@
 import json
 from html import escape
 from pathlib import Path
+from make_slips import render_slips
 ROOT = Path(__file__).resolve().parents[1]
 book = json.loads((ROOT / "story.json").read_text())
 objects = {o["id"]:o for o in book["objects"]}
 routes = book["routes"]
+slips = json.loads((ROOT / "slips.json").read_text())
 def page_for(i): return 2 + (int(i)-1)//2
 def doc(title,content,css="style.css"):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f0e6"><link rel="icon" href="data:,"><title>{title}</title><link rel="stylesheet" href="{css}"></head><body>{content}</body></html>"""
@@ -18,12 +20,15 @@ def route_cards():
 def catalog():
     rows = "".join(f"""<a href="objects/{n}.html"><span class="num">{n}</span><strong>{o['name']}</strong><small>{o['time']}</small><span aria-hidden="true">↗</span></a>""" for n,o in objects.items())
     return f"""<section id="catalogue" class="catalog"><h2>物件总目</h2><div>{rows}</div></section>"""
-intro = f"""<main id="main"><section class="spread"><div class="lead"><p class="kicker"><i></i> 末班车清点簿</p><h1>失物<span>索引</span></h1><p class="synopsis">{book['intro']}</p><div class="covermeta"><span>九月廿六</span><span>16:10 — 17:10</span></div></div><figure class="plate"><img src="art/plate.webp" alt="深蓝底的物件印相，依次标出蓝车票、搪瓷杯与铜钥匙。"><figcaption><span>图版一　／　清点桌上的三件留物</span><b>01 · 02 · 03</b></figcaption></figure></section><section id="routes" class="paths"><div class="sectionhead"><h2>从哪份口供读起？</h2><span>每路四条　·　可随互见改道</span></div><div class="routes">{route_cards()}</div></section>{catalog()}</main>"""
+intro = f"""<main id="main"><section class="spread"><div class="lead"><p class="kicker"><i></i> 末班车清点簿</p><h1>失物<span>索引</span></h1><p class="synopsis">{book['intro']}</p><div class="covermeta"><span>九月廿六</span><span>16:10 — 17:10</span></div></div><figure class="plate"><img src="art/plate.webp" alt="深蓝底的物件印相，依次标出蓝车票、搪瓷杯与铜钥匙。"><figcaption><span>图版一　／　清点桌上的三件留物</span><b>01 · 02 · 03</b></figcaption></figure></section><section id="routes" class="paths"><div class="sectionhead"><h2>从哪份口供读起？</h2><span>每路四条　·　可随互见改道</span></div><div class="routes">{route_cards()}</div></section>{catalog()}<section class="compareentry"><a href="slips/window.html">翻开对读纸签 ↗</a><p>并排读两件失物的口供，留下一句自己的疑问。</p></section></main>"""
 (ROOT/"index.html").write_text(doc(book["title"],header("")+intro+footer("")))
 def body_text(o):return "".join(f"<p>{escape(t)}</p>" for t in o["body"])
 def article(o):
     n=o["id"]
     links="".join(f"""<a href="{dest}.html"><small>{dest}</small><span>{why}<b>{objects[dest]['name']}</b></span><span aria-hidden="true">↗</span></a>""" for dest,why in o["refs"])
+    for slip in slips:
+        if n in slip["objects"]:
+            links += f'<a class="comparelink" href="../slips/{slip["id"]}.html">对读纸签　{slip["name"]} ↗</a>'
     if n!="10":
         r=next(r for r in routes if n in r["steps"])
         pos=r["steps"].index(n); dest=r["steps"][pos+1]
@@ -47,6 +52,7 @@ for r in routes:
 toc+='<h2>物件总目</h2><div class="tocgrid">'+''.join(paper_link(n) for n in objects)+'</div><p class="instructions">可沿一条路线读到末行，也可依每条下方的互见改道。物号和印刷页码适用于单、双面打印。</p>'
 # External links are deliberately confined to the colophon on the contents leaf.
 toc+='<p class="source">形式参照　<a href="https://directory.eliterature.org/node/5087">《253》馆藏目录 ↗</a></p>'
+toc+='<p class="paper-pair"><b>对读纸签 · 门的衣裳</b>　'+paper_link("03")+' ↔ '+paper_link("02")+'<br>这两份口供各自想留下什么？　我的疑问　________________</p>'
 pages=leaf(toc,1)
 for i in range(0,len(objects),2):
     content=""
@@ -59,3 +65,5 @@ for i in range(0,len(objects),2):
         content+=f'<article id="o{n}"><h2><span>{n}</span>　{o["name"]}</h2><p class="meta">{o["time"]}　／　{o["voice"]}　·　{o["detail"]}</p>{body_text(o)}<p class="pnext">{more}</p><p class="seealso"><b>互见</b>　{row}</p></article>'
     pages+=leaf(content,2+i//2)
 (ROOT/"paper.html").write_text(doc("失物索引 · 纸本清点簿",pages,"paper.css"))
+
+render_slips(ROOT,slips,objects,page_for,doc,header,footer)

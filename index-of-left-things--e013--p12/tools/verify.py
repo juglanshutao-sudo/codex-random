@@ -12,7 +12,7 @@ import fitz
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/"evidence"/os.environ.get("EVIDENCE_STAGE","v2")
+OUT = ROOT/"evidence"/os.environ.get("EVIDENCE_STAGE","v3")
 OUT.mkdir(exist_ok=True)
 DATA=json.loads((ROOT/"story.json").read_text())
 ITEMS={o["id"]:o for o in DATA["objects"]}
