@@ -45,8 +45,9 @@ def parse(binary, symbols, needs):
 
 def read_table(path, option):
     result = execute(["readelf", option, "--wide", "--", str(path)])
-    if result.returncode:
-        raise ValueError(result.stderr.strip() or f"readelf failed for {path}")
+    diagnostics = result.stderr.strip()
+    if result.returncode or diagnostics:
+        raise ValueError(f"{path}: {diagnostics or 'readelf failed'}")
     return result.stdout
 
 
@@ -54,6 +55,9 @@ def extract(path, label, skip_static=False):
     symbols = read_table(path, "--dyn-syms")
     if "'.dynsym'" not in symbols:
         if skip_static:
+            segments = read_table(path, "--program-headers")
+            if any(line.split()[:1] == ["DYNAMIC"] for line in segments.splitlines()):
+                raise ValueError(f"{label}: dynamic program segment has no readable .dynsym section")
             return None
         raise ValueError(f"{label}: no ELF dynamic symbol table found")
     return parse(label, symbols, read_table(path, "--version-info"))

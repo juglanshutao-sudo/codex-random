@@ -90,3 +90,8 @@ verify.py 在临时目录重新编译两份真实对象、提取 ELF、生成场
 - Debian zlib 的源码维护表拆分通用与额外行。真实演示使用本机 zlib1g:amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 的已展开二进制包表，直接核查 compressBound、crc32_combine_gen 所在行与上游 ABI 的区别。下列 Debian 源码链接提供较早版本维护表的阅读参照。[维护入口](https://sources.debian.org/src/zlib/1%3A1.2.13.dfsg-1/debian/zlib1g.symbols/) · [核心表](https://sources.debian.org/src/zlib/1%3A1.2.13.dfsg-1/debian/zlib-core.symbols/) · [上游版本表](https://sources.debian.org/src/zlib/1%3A1.2.13.dfsg-1/zlib.map/)
 
 作者为本批 P05 项目负责人（Codex）。编译样例和架构样例为本项目编写；真实 zlib 符号快照按 Debian 包 debian/* 标注的 Zlib 许可收录，版权归 Mark Brown 等原作者。[随附许可](fixtures/zlib/COPYRIGHT.debian) GNU binutils、GCC 与 dpkg 为外部系统工具，项目未打包它们的程序或源码。
+
+
+### 损坏的包输入
+
+GNU readelf 有时打印读取错误但退出 0。整包提取遇到这类诊断、或存在动态段却无法读取动态符号节时，会报告具体对象并保留已有清单。可从原包重新解压后重试。普通静态对象和已有可读动态符号的包仍按上文处理。[V4 回归](evidence/v4/STAGE.md)

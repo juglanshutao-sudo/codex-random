@@ -58,6 +58,16 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(self.manifest.read_text(), "previous")
         self.assertIn("conflict", self.cli("extract-package", self.root, "-o", item).stderr)
 
+    def test_damaged_dynamic_elf_must_not_be_skipped_as_static(self):
+        self.compile("ok.so")
+        damaged = self.compile("archive/plugin.so")
+        damaged.write_bytes(damaged.read_bytes()[:2048])
+        self.manifest.write_bytes(b"original manifest")
+        result = self.cli("extract-package", self.root, "-o", self.manifest)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("plugin.so", result.stderr)
+        self.assertEqual(self.manifest.read_bytes(), b"original manifest")
+
     def test_aliases_to_input_elf_rejected_for_both_commands(self):
         item = self.compile("test.so")
         alias = self.folder/"hardlink"
