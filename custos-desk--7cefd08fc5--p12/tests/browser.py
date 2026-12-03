@@ -36,6 +36,9 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('#status').textContent.includes('Playing')")
     page.locator('#play').click()
     assert page.locator('#status').inner_text() == 'Rehearsal stopped.'
+    with page.expect_download() as pending: page.locator('#gabc').click()
+    pending.value.save_as(out/'exchange.gabc')
+    assert '(c3)' in (out/'exchange.gabc').read_text()
     page.screenshot(path=out/'desktop.png', full_page=True)
     with page.expect_download() as pending: page.locator('#svg').click()
     pending.value.save_as(out/'score.svg')
@@ -73,6 +76,20 @@ with sync_playwright() as p:
     page.locator('.apply').click()
     assert page.locator('[data-cell="3"] text').text_content() == 'tū-'
     page.screenshot(path=out/'mobile-editor.png')
+    page.locator('#file').set_input_files(out/'exchange.gabc')
+    page.wait_for_function("document.querySelector('#status').textContent==='Opened score.'")
+    assert page.locator('#opening').input_value()=='C3'
+    assert page.locator('#counts').inner_text()=='12 syllables · 23 pitched notes'
+    page.locator('[data-cell="4"]').click()
+    assert page.locator('#notes').input_value()=='E4-F4 A4-G4'
+    page.locator('#file').set_input_files({'name':'bad.gabc','mimeType':'text/plain','buffer':b'name: Test;\n%%\n(c2) no(fv) (::)'})
+    page.wait_for_function("document.querySelector('#status').textContent.includes('Import failed')")
+    assert page.locator('#notes').input_value()=='E4-F4 A4-G4'
+    page.locator('#notes').fill('B5')
+    page.locator('.apply').click()
+    page.locator('#gabc').click()
+    assert 'outside GABC' in page.locator('#status').inner_text()
+    assert page.locator('#notes').input_value()=='B5' and not page.locator('#svg').is_disabled()
     measurement=page.evaluate("""async () => {
       const {sound}=await import('./audio.mjs');
       const c=new OfflineAudioContext(1,24000,48000);
@@ -85,4 +102,4 @@ with sync_playwright() as p:
     assert errors == [], errors
     browser.close()
 server.shutdown()
-print(json.dumps({'viewport':[390,844],'actions':'edit, clef, width, play, stop, SVG, JSON, import, reload, invalid import, too-wide syllable, mobile key select and edit','audio':measurement,'uncaught':errors},indent=2))
+print(json.dumps({'viewport':[390,844],'actions':'edit, clef, width, play, stop, SVG, JSON, import, reload, invalid import, too-wide syllable, mobile key select and edit, GABC round trip, notation limits and invalid GABC','audio':measurement,'uncaught':errors},indent=2))

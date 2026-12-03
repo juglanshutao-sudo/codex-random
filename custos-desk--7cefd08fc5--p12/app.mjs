@@ -1,11 +1,14 @@
 import {validate,clefs,events,layout,parseGroups} from './core.mjs';
 import {engrave} from './engrave.mjs';
 import {sound} from './audio.mjs';
+import {toGabc,fromGabc} from './gabc.mjs';
 const $=id=>document.getElementById(id);
 let score, selected=0, plan, ctx, playing, lastWidth, fileTurn=0;
 const storeKey='custos-desk:v1';
 const measure=document.createElement('canvas').getContext('2d');
 measure.font='20px Georgia, serif';
+const titleMeasure=document.createElement('canvas').getContext('2d');
+titleMeasure.font='25px Georgia, serif';
 function message(s, bad=false){ $('status').textContent=s; $('status').classList.toggle('bad',bad); }
 function persist(msg){
   try { localStorage.setItem(storeKey,JSON.stringify(score)); message(msg); }
@@ -22,7 +25,7 @@ function paint(){
   $('draw').innerHTML=engrave(score,plan,true,selected);
   const warning=plan.errors.map(e=>'Syllable '+(e.index+1)+' needs '+e.needed+' units.').join(' ');
   $('layoutError').textContent=warning ? warning+' Expand the line to export.' : '';
-  $('svg').disabled=!!warning;
+  $('svg').disabled=!!warning; $('gabc').disabled=!!warning;
   $('lineCount').textContent=plan.lines.length+' '+(plan.lines.length===1?'line':'lines')+' · '+width+' units';
   $('title').textContent=score.title;
   $('counts').textContent=score.syllables.length+' syllables · '+events(score).length+' pitched notes';
@@ -90,7 +93,7 @@ $('remove').onclick=()=>{
 };
 for(const [id,key] of [['width','width'],['opening','clef'],['scoreTitle','title']]){
   $(id).onchange=()=>{
-    if(!takeDraft()){fields();return;}
+    if(!takeDraft()){$(id).value=score[key];return;}
     const next={...score,[key]:key==='width'?+$(id).value:$(id).value.trim()};
     try{validate(next);score=next;stop(false);render();persist('Page setup saved.');}
     catch(e){message(e.message,true);fields();}
@@ -128,12 +131,23 @@ function download(type,ext,data){
   a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('save').onclick=()=>{if(takeDraft()){stop(false);render();download('application/json','json',JSON.stringify(score,null,2));message('Editable score saved.');}};
-$('svg').onclick=()=>{if(takeDraft()){stop(false);render();if(!plan.errors.length){download('image/svg+xml','svg',engrave(score,plan));message('Print score exported.');}}};
+$('svg').onclick=()=>{if(takeDraft()){stop(false);render();if(!plan.errors.length){download('image/svg+xml','svg',engrave(score,plan,false,-1,t=>titleMeasure.measureText(t).width));message('Print score exported.');}}};
+$('gabc').onclick=()=>{
+  if(!takeDraft())return;
+  stop(false);render();
+  try {
+    const source=toGabc(score,plan);
+    download('text/plain;charset=utf-8','gabc',source);
+    message('GABC exported with the current line breaks.');
+  }catch(e){message(e.message,true);}
+};
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;const turn=++fileTurn;
   try{
     if(f.size>256000)throw Error('File exceeds 256 KB.');
-    const next=validate(JSON.parse(await f.text()));if(turn!==fileTurn)return;
+    const source=await f.text();
+    const next=/\.gabc$/i.test(f.name)?fromGabc(source):validate(JSON.parse(source));
+    if(turn!==fileTurn)return;
     stop(false);score=next;selected=0;render();persist('Opened score.');
   }catch(e){if(turn===fileTurn)message('Import failed. '+e.message,true);}
   finally{$('file').value='';}

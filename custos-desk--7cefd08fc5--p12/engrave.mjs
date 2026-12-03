@@ -13,11 +13,39 @@ function clefMark(c, base) {
   const fshape='M-8 -13 Q-4 -10 -1 -12 V-5 L-5 -4 V7 H-7 V-4 L-8 -5 Z M1 -7 Q4 -4 8 -5 V-1 Q3 0 1 -3 Z M1 3 Q4 2 8 1 V6 Q3 9 1 6 Z';
   return '<g transform="translate(28 '+y+')" fill="'+black+'"><title>'+c+'</title><path d="'+(c[0]==='C'?cshape:fshape)+'"/></g>';
 }
-export function engrave(score, plan, interactive=false, selected=-1) {
- const bits=[];
- const head = interactive?0:55, w=plan.width, h=plan.height+head;
+function titleRows(title, width, measure) {
+  const segments = globalThis.Intl?.Segmenter
+    ? Array.from(new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(title), s=>s.segment)
+    : Array.from(title);
+  const rows = [];
+  let line = '';
+  for (const unit of segments) {
+    if (line && measure(line + unit) > width) {
+      const space = line.lastIndexOf(' ');
+      if (space > 0) {
+        rows.push(line.slice(0,space+1));
+        line = line.slice(space+1);
+      } else { rows.push(line); line = ''; }
+    }
+    line += unit;
+  }
+  if (line) rows.push(line);
+  return rows;
+}
+export function engrave(score, plan, interactive=false, selected=-1,
+                        measure=t=>Array.from(t).length*25) {
+ const bits=[], w=plan.width, available=w-30;
+ const rows=interactive?[]:titleRows(score.title,available,measure);
+ const head=interactive?0:25+30*rows.length, h=plan.height+head;
  bits.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="'+(interactive?'group':'img')+'" aria-label="'+esc(score.title)+'"><title>'+esc(score.title)+'</title>');
- if(!interactive) bits.push('<text x="14" y="32" font-family="Georgia, serif" font-size="25" fill="'+black+'">'+esc(score.title)+'</text>');
+ if(!interactive) {
+   bits.push('<text xml:space="preserve" font-family="Georgia, serif" font-size="25" fill="'+black+'">');
+   rows.forEach((row,i)=>{
+     const length=Math.max(0.1,Math.min(available,measure(row)));
+     bits.push('<tspan x="14" y="'+(32+30*i)+'" textLength="'+length+'" lengthAdjust="spacingAndGlyphs">'+esc(row)+'</tspan>');
+   });
+   bits.push('</text>');
+ }
  bits.push('<g transform="translate(0 '+head+')">');
  for(const l of plan.lines) {
    for(const c of l.cells) {
