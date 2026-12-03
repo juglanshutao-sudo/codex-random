@@ -3,8 +3,8 @@
 import argparse
 import csv
 from dataclasses import dataclass, field
-from decimal import Decimal, getcontext
-from itertools import product
+from decimal import Decimal, getcontext, localcontext
+from itertools import combinations, product
 import json
 from pathlib import Path
 import re
@@ -132,7 +132,15 @@ def read_drill(data):
     return drill
 
 
+@dataclass(frozen=True)
+class JsonDecimal:
+    # Preserve the original token until the fixed-point field is validated.
+    token: str
+
+
 def exact(value, label):
+    if isinstance(value, JsonDecimal):
+        value = value.token
     if not re.fullmatch(NUMBER, str(value)):
         raise InputError(f'{label} 须为非负有限定点数，整数和小数各至多 18 位')
     result = D(str(value))
@@ -271,6 +279,90 @@ def analyze(drill, cfg):
                 candidates=candidates, references=[{**r,'mm':decimal_text(r['mm']),'tolerance_mm':decimal_text(r['tolerance_mm'])} for r in refs], groups=groups)
 
 
+def strictly_apart(smaller, larger, band_width):
+    """Compare sqrt(larger) - sqrt(smaller) > band_width without rounded roots."""
+    leftover = larger - smaller - band_width**2
+    return leftover > 0 and leftover**2 > 4 * smaller * band_width**2
+
+
+def probe_score(ordered, tolerance):
+    # Closed intervals about sorted distances overlap when their extreme
+    # centres differ by at most twice the symmetric instrument uncertainty.
+    left = 0
+    worst = separated = 0
+    for right, (squared, _) in enumerate(ordered):
+        while strictly_apart(ordered[left][0], squared, 2*tolerance):
+            left += 1
+        separated += left
+        worst = max(worst, right-left+1)
+    spread = ordered[-1][0].sqrt() - ordered[0][0].sqrt()
+    return (-worst, separated, spread)
+
+
+def plan_probe(result, drill_lines, tolerance, subset):
+    """Choose a same-file pair by the worst remaining geometry count."""
+    if subset is None:
+        lines = sorted(drill_lines)
+    else:
+        lines = sorted(set(subset))
+        if len(lines)<2 or not set(lines).issubset(drill_lines):
+            raise InputError('--probe-lines 须含至少两个不同的有效钻孔原行号')
+    survivors = result['survivors']
+    pairs = len(lines)*(len(lines)-1)//2
+    n = len(survivors)
+    plan = dict(tolerance_mm=decimal_text(tolerance), geometry_count=n, line_count=len(lines),
+                line_scope='all' if subset is None else lines, possible_pairs=pairs, examined_pairs=0)
+    if n<2:
+        plan.update(status='no_geometry' if n==0 else 'single_geometry')
+        return plan
+    if pairs==0:
+        plan.update(status='insufficient_holes')
+        return plan
+    if n*pairs>200000:
+        plan.update(status='scope_required', prediction_limit=200000)
+        return plan
+
+    selected = set(lines)
+    coords = {gid:{line:(x,y) for line,_,x,y,_ in result['groups'][gid]['holes'] if line in selected}
+              for gid in survivors}
+    top = None
+    with localcontext() as ctx:
+        # Input bounds allow up to ~80 significant digits for a squared
+        # distance in mm. The radical-free interval check squares it again.
+        ctx.prec = 192
+        for a,b in combinations(lines,2):
+            ordered = []
+            for gid in survivors:
+                (ax,ay),(bx,by) = coords[gid][a],coords[gid][b]
+                ordered.append(((bx-ax)**2+(by-ay)**2,gid))
+            ordered.sort()
+            score = probe_score(ordered,tolerance)
+            if top is None or score>top:
+                top, best_lines, best_values = score, [a,b], ordered
+        worst = -top[0]
+        annotation = dict(worst_remaining=worst, separated_geometry_pairs=top[1],
+                          total_geometry_pairs=n*(n-1)//2)
+        plan.update(examined_pairs=pairs, **annotation)
+        if top[2]==0:
+            plan.update(status='identical_distances')
+            return plan
+        if top[1]==0:
+            state='overlapping_intervals'
+        elif worst==1:
+            state='fully_separating'
+        else:
+            state='partially_separating'
+        predictions = []
+        for squared,gid in best_values:
+            distance = squared.sqrt()
+            predictions.append(dict(geometry=gid, squared_mm2=decimal_text(squared),
+                                    distance_mm=decimal_text(distance),
+                                    low_mm=decimal_text(max(D(0),distance-tolerance)),
+                                    high_mm=decimal_text(distance+tolerance)))
+        plan.update(status=state, lines=best_lines, predictions=predictions)
+    return plan
+
+
 def write_csv(path, columns, rows):
     with path.open('w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f,lineterminator='\n')
@@ -339,7 +431,11 @@ def run(argv=None):
     p.add_argument('drill',type=Path,help='Excellon 文件')
     p.add_argument('config',type=Path,help='候选与物理参照 JSON')
     p.add_argument('--out',type=Path,required=True,help='新的结果目录')
+    p.add_argument('--probe-tolerance-mm', metavar='MM', help='预测下一次孔心距测量，输入检具双侧公差（毫米）')
+    p.add_argument('--probe-lines', nargs='+', type=int, metavar='N', help='只比较这些可测原文件孔行')
     a=p.parse_args(argv)
+    if a.probe_lines and a.probe_tolerance_mm is None:
+        p.error('--probe-lines 需同时给出 --probe-tolerance-mm')
     if a.out.exists() or a.out.is_symlink():
         p.exit(2,f'输出目录已存在：{a.out}\n')
     try:
@@ -349,8 +445,12 @@ def run(argv=None):
             stage.mkdir()
             try:
                 drill=read_drill(a.drill.read_text(encoding='utf-8-sig'))
-                cfg=json.loads(a.config.read_text(encoding='utf-8-sig'),parse_float=D)
+                cfg=json.loads(a.config.read_text(encoding='utf-8-sig'),parse_float=JsonDecimal)
                 result=analyze(drill,cfg)
+                if a.probe_tolerance_mm is not None:
+                    tolerance=exact(a.probe_tolerance_mm,'--probe-tolerance-mm')
+                    result['next_measurement']=plan_probe(result,{h[0] for h in drill.holes},
+                                                          tolerance,a.probe_lines)
             except (InputError, UnicodeError, json.JSONDecodeError) as e:
                 error={'status':'input_error','message':str(e)}
                 (stage/'report.json').write_text(json.dumps(error,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -363,6 +463,26 @@ def run(argv=None):
         print(e,file=sys.stderr)
         return 2
     print(f"{result['status']} | {len(result['survivors'])} 组相容几何 | {a.out/'report.json'}")
+    if 'next_measurement' in result:
+        plan=result['next_measurement']
+        print(f"next_measurement: {plan['status']} | 已比较 {plan['examined_pairs']} 对孔")
+        messages={
+            'fully_separating': '在给定公差内，一次孔心距测量可区分所有相容几何。',
+            'partially_separating': '可区分部分几何，测得数值后重新核算。',
+            'overlapping_intervals': '各候选测量区间存在共同读数，单次测量不能保证消歧。',
+            'identical_distances': '所选孔对在各组中的中心距全相同。可核对绝对基准位置、直径或文件声明。',
+            'insufficient_holes': '钻带中不足两个圆孔，无法比较孔心距。',
+            'scope_required': '候选孔对超过枚举范围。请用 --probe-lines 指定可实际定位的孔行。',
+            'single_geometry': '仅余一组孔几何，无组间距离可比较。',
+            'no_geometry': '所有几何都已排除，请先核对参照、单位和许可格式。'
+        }
+        print(messages[plan['status']])
+        if 'lines' in plan:
+            a_line,b_line=plan['lines']
+            print(f"比较 L{a_line} / L{b_line} 孔心距，最坏保留 {plan['worst_remaining']} 组")
+            for item in plan['predictions']:
+                print(f"  {item['geometry']}  {D(item['distance_mm']):.8g} mm"
+                      f"  预计读数范围约 [{D(item['low_mm']):.8g}, {D(item['high_mm']):.8g}] mm")
     return 0
 
 

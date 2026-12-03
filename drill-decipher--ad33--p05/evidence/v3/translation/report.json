@@ -1,0 +1,77 @@
+{
+  "status": "unverified",
+  "header_zero_means": "retained",
+  "declarations": [
+    {
+      "line": 2,
+      "key": "unit",
+      "value": "mm",
+      "command": "METRIC"
+    }
+  ],
+  "survivors": [
+    "G001",
+    "G002"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C002",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": "G002",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "references": [],
+  "groups": {
+    "G001": {
+      "checks": [],
+      "candidates": [
+        "C001"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G001-holes.csv",
+      "svg": "G001.svg"
+    },
+    "G002": {
+      "checks": [],
+      "candidates": [
+        "C002"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G002-holes.csv",
+      "svg": "G002.svg"
+    }
+  },
+  "next_measurement": {
+    "tolerance_mm": "0",
+    "geometry_count": 2,
+    "line_count": 3,
+    "line_scope": "all",
+    "possible_pairs": 3,
+    "examined_pairs": 3,
+    "worst_remaining": 2,
+    "separated_geometry_pairs": 0,
+    "total_geometry_pairs": 1,
+    "status": "identical_distances"
+  }
+}

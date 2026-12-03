@@ -16,9 +16,39 @@ python3 -B experiments/v0.py
 
 打开 `result/report.json` 看结论；`survivors` 是所有相容几何组。查 `result/candidates.csv` 可以把格式、单位、补零端与各组对应；每个可解码组有一份毫米孔心 CSV 和一张静态 SVG，包含已被尺寸排除的组。文件名如 `G001` 表示发现顺序，没有可信度排名。绘图以同一缩放比例表示两轴和孔径。相近或重叠的孔可用 CSV 定位。
 
+## 两套坐标都成立，下一次量哪对孔
+
+先确定独立量具的双侧绝对误差，或机械图给出的尺寸公差。以毫米传给 `--probe-tolerance-mm`。只知道部分孔的实物对应关系时，可附 `--probe-lines 7 8 9` 限定可量的原文件行号。
+
+```sh
+python3 -B decipher.py examples/legacy.drl examples/wide-tolerance.json --out plan --probe-tolerance-mm 0.02
+python3 -B experiments/verify_probe.py
+```
+
+在原有的 0.55 ± 0.45 mm 记录下，第 7、8 行支持两套几何。程序检查三对孔，建议从实物或另一份带基准的机械图读取 **第 7、9 行孔心距**。两组的预期读数如下，数值单位为毫米。
+
+| 相容几何 | 中心距预测 | 在 ±0.02 mm 下的预期读数 |
+| --- | ---: | ---: |
+| G001 | 2.236068 | 2.216068–2.256068 |
+| G002 | 0.223607 | 0.203607–0.243607 |
+
+测得实际读数后，在配置 `references` 中新增 `distance` 条目，填写原行号、读数、公差及其独立来源，再运行一次。演示里另设的模拟读数 2.235 mm 将候选从两组缩至 G001。建议本身不会改写现有参照，原有结论仍是 `ambiguous`。[首次测量计划](evidence/v3/plan/report.json) · [模拟复测配置](examples/confirmed-after-probe.json) · [复测结果](evidence/v3/confirmation/report.json)
+
+每一对孔在各相容组里都有一个预计读数闭区间。先选择任何可能读数下**最多剩余几何组数最少**的孔对；并列时比较可完全分开的组对数，再比较最大与最小预测距离的差，最后取行号较小的一对。判定区间相接与否使用精确的平方比较。数值展示时开方，报告保留 `squared_mm2` 供复核。不同孔对可接受的测量误差视为相同。独立图纸中识别不出的孔应从可测集合排除。
+
+| 次测结论 | 如何使用 |
+| --- | --- |
+| `fully_separating`、`partially_separating` | 测量建议的孔对，记录真实读数。`worst_remaining` 给出当前假设下最多仍相容的组数。读数落到所有区间外，也可能排除所有当前假设。 |
+| `overlapping_intervals` | 给定精度可出现多组共享的读数。示例中 L7–L8 的两个区间恰在 0.55 mm 相接；可选用更精确的读数或扩大可测孔集合。[相接边界](evidence/v3/touching/report.json) |
+| `identical_distances` | 所比较的每一对孔在各组中的中心距都相等。示例中三孔整体沿 X 平移，所有三对间距相同；即使公差为零也无法靠孔间距消歧，宜向设计方索取孔心相对基准的坐标。[平移反例](evidence/v3/translation/report.json) |
+| `insufficient_holes`、`single_geometry`、`no_geometry` | 分别表示没有两只可比较的孔、只余一组几何、所有几何均已排除。 |
+| `scope_required` | 孔对数与相容组数的乘积超过 200000。用 `--probe-lines` 限定可测原行号后再运行。记录同时给出评估范围与实际枚举数。 |
+
+每组 SVG 为读清单组几何而独立缩放。多组数值对照使用 `report.json` 中的 `next_measurement` 或上面的命令行输出。所有演示的独立来源均标作模拟，公开文件只用于格式验证。[四场景实际终端记录](evidence/v3/run.txt)
+
 ## 带入自己的参照
 
-复制 [示例配置](examples/measured.json)。把连接器中心距、检具记录或机械图的尺寸填入 `mm`，把双侧绝对公差填入 `tolerance_mm`，把记录编号、版次、测量口径填入 `source`。距离约束的 `lines` 使用**原文件物理行号，从 1 起算，空白和注释也占一行**。尺寸使用毫米的非负十进制数，建议加引号，含等号的公差边界计为相容。多个参照须同时成立。
+复制 [示例配置](examples/measured.json)。把连接器中心距、检具记录或机械图的尺寸填入 `mm`，把双侧绝对公差填入 `tolerance_mm`，把记录编号、版次、测量口径填入 `source`。距离约束的 `lines` 使用**原文件物理行号，从 1 起算，空白和注释也占一行**。尺寸使用毫米的非负十进制数，可使用 JSON 数值或加引号的定点字符串；两种写法读入同一数值。每侧最多 18 位，不接受指数语法。含等号的公差边界计为相容。多个参照须同时成立。
 
 | 字段 | 可填值与含义 |
 | --- | --- |
