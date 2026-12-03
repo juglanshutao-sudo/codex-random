@@ -73,3 +73,7 @@ PY
 | Wang 与 De Gruttola（2017），PubMed 摘要和图 1 图注。[论文](https://pubmed.ncbi.nlm.nih.gov/28464567/) | 讨论平行与阶梯楔形整簇试验的置换检验，模拟多种条件下的误报与功效 | 本项目单独控制置换单位与阈值粒度；未实现匹配加权、生存结局和阶梯楔形设计。 |
 | Cochrane Handbook，第 23 章 23.1.4 与 23.1.4.1。[方法与课堂实例](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-23) | 用课堂试验解释设计效应 1+(M−1)ICC 及有效样本量 | 此处连续结局可追到每一种分派；未检验该指南的荟萃分析近似校正。 |
 | SciPy 官方 permutation_test，Parameters 与 Notes 的 unpaired statistics 小节。[API 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) | 区分独立与配对交换方式，达到全部组合数时枚举，并解释双侧定义与随机近似 | 本项目用平衡设计下绝对均值差的完整尾部，显式保留重复对照和簇标签；没有实现通用配对 API 或随机置换近似。 |
+
+## 审查修订
+
+[V2 单位缩放复现报告](V2.md)记录了两种枚举实现的修复、三种量纲的并列样例，以及重新运行所有预案试验后的逐项核对。冻结 V1 的原始文件仍可按原路径核验。

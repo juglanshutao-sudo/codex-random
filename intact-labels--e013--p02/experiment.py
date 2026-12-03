@@ -22,17 +22,30 @@ def design(n):
     return signs / (n // 2)
 
 
+def distributions(y, clusters, people):
+    # Convert each trial to comparable units before ranking. Power-of-two scaling
+    # preserves the significand, and a reference inside the range removes offsets.
+    peak = np.max(np.abs(y), axis=(1, 2))
+    exponent = np.frexp(peak)[1]
+    scaled = np.ldexp(y, -exponent[:, None, None])
+    low = scaled.min(axis=(1, 2))
+    high = scaled.max(axis=(1, 2))
+    reference = np.clip(0., low, high)
+    centered = scaled - reference[:, None, None]
+    cluster_stats = centered.mean(axis=2) @ clusters.T
+    person_stats = centered.reshape(len(y), -1) @ people.T
+    # At most 16 signed terms; keep numerically equal permutation sums tied.
+    tolerance = 16 * np.finfo(float).eps * (high - low)
+    return cluster_stats, person_stats, tolerance, exponent
+
+
 def count_tails(y, draw, clusters, people):
-    cluster_means = y.mean(axis=2)
-    cluster_stats = cluster_means @ clusters.T
+    cluster_stats, person_stats, tolerance, exponent = distributions(y, clusters, people)
     observed = cluster_stats[np.arange(len(y)), draw]
-    # Include complement assignments and roundoff-level ties from the two summation orders.
-    tol = 1e-14 + 1e-12 * np.abs(observed)
-    cutoff = (np.abs(observed) - tol)[:, None]
+    cutoff = (np.abs(observed) - tolerance)[:, None]
     cluster_tail = (np.abs(cluster_stats) >= cutoff).sum(axis=1)
-    person_stats = y.reshape(len(y), -1) @ people.T
     person_tail = (np.abs(person_stats) >= cutoff).sum(axis=1)
-    return observed, cluster_tail, person_tail
+    return np.ldexp(observed, exponent), cluster_tail, person_tail
 
 
 def values_for(rho, repetitions, seed):

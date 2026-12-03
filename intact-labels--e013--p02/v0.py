@@ -14,14 +14,14 @@ def differences(values):
     half = len(values) // 2
     for group in assignments(len(values)):
         included = set(group)
-        control = (v for i, v in enumerate(values) if i not in included)
-        yield group, (math.fsum(values[i] for i in group) - math.fsum(control)) / half
+        signed = (v if i in included else -v for i, v in enumerate(values))
+        yield group, math.fsum(signed) / half
 
 
 def tail(values, observed):
-    return sum(abs(stat) > abs(observed) or
-               math.isclose(abs(stat), abs(observed), rel_tol=1e-12, abs_tol=1e-14)
-               for _, stat in differences(values))
+    span = max(values) - min(values)
+    tolerance = 16 * math.ulp(float(span)) if span else 0
+    return sum(abs(stat) >= abs(observed) - tolerance for _, stat in differences(values))
 
 
 def main():
