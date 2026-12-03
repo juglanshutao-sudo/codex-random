@@ -62,7 +62,7 @@ test("every reachable 3x3 position agrees with independent legality and successo
   assert.deepEqual(E.moves(s).map(m=>m.join()).sort(),valid.map(x=>x.m.join()).sort());
   for(const x of valid){assert.equal(E.key(E.play(s,x.m)),E.key(x.s));walk(x.s);}
  }
- walk(E.fresh(3,3));console.log("reachable 3x3 states:",seen.size);
+ walk(E.fresh(3,3));assert.equal(seen.size,199);console.log("reachable 3x3 states:",seen.size);
 });
 test("bounded analysis never relabels a partial search as a proof",()=>{
  assert.equal(E.solve(B.base("needle"),1).exact,false);assert.equal(E.advise(B.base("open")).exact,false);
@@ -75,4 +75,41 @@ test("portable record reconstructs all five moves and rejects corrupted/extra/ov
  assert.throws(()=>B.decode(raw.replace("11,16","11,11")),/第 1 手/);
  assert.throws(()=>B.decode(B.encode("needle",line.concat([["p",0,1]]))),/第 6 手/);
  for(const bad of ["x","{}",B.encode("__proto__",[]),B.encode("needle",[null])," ".repeat(10001)])assert.throws(()=>B.decode(bad));
+});
+
+test("the stage field must be a supported string, including for zero moves",()=>{
+  for(const stage of [["needle"],{name:"needle"},null,7]) {
+    assert.throws(()=>B.decode(B.encode(stage,[])),/棋局/);
+  }
+  assert.equal(B.decode(B.encode("needle",[])).stage,"needle");
+});
+test("twelve curated and four replay resource variants agree with the independent solver",()=>{
+  const win=s=>oracle(s).some(x=>!win(x.s));
+  const positions=["needle","reserve","last"].map(id=>[id,B.base(id)]);
+  positions.push(["needle after B3-B4",E.play(B.base("needle"),["r",11,16])]);
+  for(const [id,s] of positions){
+    const before=E.key(s), rows=E.comparePins(s);
+    assert.equal(rows.length,4);
+    assert.equal(rows.filter(row=>row.actual).length,1);
+    for(const row of rows){
+      const variant={...s,pins:row.pins};
+      const children=oracle(variant);
+      assert.ok(row.exact);
+      assert.equal(row.legalCount,children.length);
+      const expected=children.filter(x=>!win(x.s)).map(x=>x.m.join()).sort();
+      assert.deepEqual(row.winners.map(m=>m.join()).sort(),expected);
+      if(process.argv.includes("--variants")){
+        console.log([id,s.turn===0?"H":"V",row.pins.map(x=>Number(x)).join(""),row.actual?"actual":"hypothetical",
+          row.legalCount,row.winners.map(m=>E.label(s,m)).join(" / ")||"—"].join("\t"));
+      }
+    }
+    assert.equal(E.key(s),before);
+  }
+  const needle=E.comparePins(B.base("needle"));
+  assert.deepEqual(needle[0].winners,[["r",11,16]]);
+  assert.deepEqual(needle[3].winners,[["p",20,21]]);
+  const depleted=E.comparePins(B.base("last"))[3];
+  assert.equal(depleted.legalCount,0);
+  assert.equal(E.comparePins(B.base("open")),null);
+  assert.ok(E.comparePins(B.base("needle"),1).every(row=>!row.exact));
 });

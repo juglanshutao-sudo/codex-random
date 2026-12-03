@@ -8,15 +8,18 @@
   "main_user_action": "轮流横放或竖放骨牌，每方仅一次以自身已放骨牌端点为轴转向，逼对方停着",
   "inputs_outputs": "开局、行动→终局、可重放棋谱、残局提示",
   "title": "留一枚转轴",
-  "status": "awaiting independent review",
-  "version": "V1",
+  "status": "V3 awaiting independent recheck",
+  "version": "V3",
   "demo": "index.html",
   "review": "REVIEW.md",
-  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "run": "python -m http.server 3109 --bind 127.0.0.1",
   "evidence": [
     "evidence/desktop.png",
     "evidence/mobile.png",
-    "evidence/rules.txt"
+    "evidence/rules.txt",
+    "evidence/mobile-opening.png",
+    "evidence/comparison.png",
+    "evidence/browser.txt"
   ],
   "references": "references.md"
 }

@@ -85,9 +85,25 @@
     }
     return estimate(s);
   }
+  // Each row changes only the two resource bits. Never report an unproven win.
+  function comparePins(state, limit=60000) {
+    if (state.w * state.h - 2 * state.tiles.length > 9) return null;
+    const budgets = [[true,true], [true,false], [false,true], [false,false]];
+    return budgets.map(pins => {
+      const variant = {...state,pins};
+      const actual = pins.every((value,player) => value === state.pins[player]);
+      const result = solve(variant,limit);
+      if (!result.exact) return {pins,actual,exact:false};
+      return {
+        pins,actual,exact:true,
+        legalCount:result.scores.length,
+        winners:result.scores.filter(entry=>entry.v===1).map(entry=>entry.m)
+      };
+    });
+  }
   const coord=(s,n)=>String.fromCharCode(65+n%s.w)+(1+Math.floor(n/s.w));
   const label=(s,[k,a,b])=>k==="p" ? '放 '+coord(s,a)+'–'+coord(s,b) : '轴 '+coord(s,a)+' → '+coord(s,b);
-  const api={fresh,cells,adjacent,moves,play,same,key,solve,advise,coord,label};
+  const api={fresh,cells,adjacent,moves,play,same,key,solve,advise,comparePins,coord,label};
   if (typeof module!=="undefined" && module.exports) module.exports=api;
   else root.Hinge=api;
 })(globalThis);

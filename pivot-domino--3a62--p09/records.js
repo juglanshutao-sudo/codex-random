@@ -13,7 +13,7 @@
     if (typeof text!=="string" || text.length>10000) throw Error("棋谱超过 10,000 字符");
     let d;
     try {d=JSON.parse(text);} catch {throw Error("请输入完整的 JSON 棋谱");}
-    if (!d || d.format!=="one-hinge/1" || !Object.hasOwn(scenarios,d.stage) || !Array.isArray(d.moves) || d.moves.length>14)
+    if (!d || d.format!=="one-hinge/1" || typeof d.stage!=="string" || !Object.hasOwn(scenarios,d.stage) || !Array.isArray(d.moves) || d.moves.length>14)
       throw Error("无法识别棋谱版本、棋局或步数");
     let state=base(d.stage);
     d.moves.forEach((m,i)=>{
