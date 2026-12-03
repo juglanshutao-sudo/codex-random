@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "2": {
+      "legal": 2048,
+      "broken": 0,
+      "liftFails": 896,
+      "swapFails": 1344,
+      "offsetFails": 1792
+    },
+    "3": {
+      "legal": 49152,
+      "broken": 0,
+      "liftFails": 41472,
+      "swapFails": 21024,
+      "offsetFails": 48384
+    },
+    "4": {
+      "legal": 736,
+      "broken": 0,
+      "liftFails": 144,
+      "swapFails": 112,
+      "offsetFails": 512,
+      "sampling": "two runs plus alternating at every cut and split"
+    }
+  },
+  "invalidRejected": 12,
+  "demoGroups": [
+    {
+      "ids": [
+        7,
+        6,
+        5
+      ],
+      "good": true
+    },
+    {
+      "ids": [
+        8,
+        9,
+        4
+      ],
+      "good": true
+    },
+    {
+      "ids": [
+        10,
+        11,
+        3
+      ],
+      "good": true
+    },
+    {
+      "ids": [
+        2,
+        0,
+        1
+      ],
+      "good": true
+    }
+  ],
+  "alternativeFirst": [
+    6,
+    5,
+    4
+  ]
+}

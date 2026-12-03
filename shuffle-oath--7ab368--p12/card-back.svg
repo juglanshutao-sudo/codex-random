@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 189">
+<defs>
+  <pattern id="pin" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 4 0 8 4 4 8Z" fill="none" stroke="#b99468" stroke-width=".4" opacity=".48"/><circle cx="4" cy="4" r=".65" fill="#e5c491"/></pattern>
+  <g id="corner" fill="none" stroke="#e4be83" stroke-width=".8"><path d="M15 44V16h27L17 40m4-15 6-4-4 9m-6-11c6-5 13-1 17 2"/><path d="m18 46 3 4 3-4-3-4z"/></g>
+  <g id="sun" fill="none" stroke="#e4be83"><path d="M0-60 7-12 0-18-7-12Z" stroke-width="1"/><path d="M0-49V-21" stroke-width=".6"/></g>
+</defs>
+<rect x="1.7" y="1.7" width="131.6" height="185.6" rx="8" fill="#282831" stroke="#e8d0a0" stroke-width="3"/>
+<rect x="6" y="6" width="123" height="177" rx="5" fill="url(#pin)" stroke="#af8e67"/>
+<rect x="10" y="10" width="115" height="169" rx="3" fill="none" stroke="#daba87"/>
+<use href="#corner"/><use href="#corner" transform="translate(135) scale(-1 1)"/><use href="#corner" transform="translate(0 189) scale(1 -1)"/><use href="#corner" transform="translate(135 189) scale(-1)"/>
+<g transform="translate(67.5 94.5)"><ellipse rx="44" ry="61" fill="#2f2c33" stroke="#cba773"/><ellipse rx="39" ry="57" fill="none" stroke="#a38869" stroke-dasharray="1 3"/>
+<use href="#sun"/><use href="#sun" transform="rotate(180)"/><g transform="scale(.68)"><use href="#sun" transform="rotate(45)"/><use href="#sun" transform="rotate(90)"/><use href="#sun" transform="rotate(135)"/><use href="#sun" transform="rotate(225)"/><use href="#sun" transform="rotate(270)"/><use href="#sun" transform="rotate(315)"/></g>
+<circle r="23" fill="#38313a" stroke="#e4be83"/><circle r="20" fill="none" stroke="#b2936a"/>
+<path d="M-20 0Q0-21 20 0 0 21-20 0Z" fill="#e7c58e"/><circle r="8" fill="#463540"/><circle r="3.4" fill="#ecd4a2"/><circle cx="2.5" cy="-2" r="1.3" fill="white"/>
+</g></svg>
