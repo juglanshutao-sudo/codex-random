@@ -43,7 +43,15 @@ class PeriodicSTFT:
         self.w = w
         self.hop = hop
         self.indices = (np.arange(0, n, hop)[:, None] + np.arange(len(w))) % n
-        profile = np.bincount(np.arange(len(w)) % hop, weights=w**2, minlength=hop)
+        phase = np.arange(len(w)) % hop
+        profile = np.bincount(phase, weights=w**2, minlength=hop)
+        positive = np.bincount(phase[w != 0], minlength=hop) > 0
+        if np.any(positive & (profile == 0)):
+            raise ValueError("numerical range: positive phase energy underflows binary64; "
+                             "this is not a zero-coverage certificate")
+        if np.any(positive & (profile <= 1 / sys.float_info.max)):
+            raise ValueError("numerical range: inverse squared gain exceeds the binary64 "
+                             "energy range for a covered phase")
         self.d = np.tile(profile, n // hop)
 
     def analysis(self, signal):
@@ -93,12 +101,17 @@ def run_case(design, hop, floor):
         loss = float(np.linalg.norm(coeff))
         row.update(status="singular", null_input_norm=1.0, null_coeff_norm=loss, passed=loss == 0)
         return row
-    prediction = float(np.sum(1/d) / k)
+    inverse_energy = 1/d
+    scale = float(inverse_energy.max())
+    mean_inverse = float((inverse_energy / scale).mean()) * scale
+    prediction = mean_inverse * (n / k)
     worst = 1 / math.sqrt(d[j])
     actual = float(np.linalg.norm(frame.inverse(coeff / np.linalg.norm(coeff))))
     energies = measured_energies(frame, design["seed"], design["trials"])
-    observed = float(energies.mean())
-    se = float(energies.std(ddof=1) / math.sqrt(len(energies)))
+    scale = float(energies.max())
+    normalized = energies / scale if scale else energies
+    observed = float(normalized.mean()) * scale
+    se = float(normalized.std(ddof=1) / math.sqrt(len(energies))) * scale
     # All samples have nonzero amplitude. Weak phases are exercised in every case.
     t = np.arange(n)
     clean = np.exp(2j*np.pi*(t/n)**2) + 0.3*np.cos(2*np.pi*t*5/n)
@@ -109,7 +122,7 @@ def run_case(design, hop, floor):
         white_squared_ci95=[observed-1.96*se, observed+1.96*se],
         worst_predicted=worst, worst_observed=actual,
         tight_white_rms=math.sqrt(n/(k*d.mean())), tight_worst=1/math.sqrt(d.mean()),
-        per_coefficient_sigma_rms=math.sqrt(float(np.mean(1/d))),
+        per_coefficient_sigma_rms=math.sqrt(mean_inverse),
         clean_relative_error=clean_rel, white_squared_trials=energies.tolist(),
         passed=bool(abs(observed-prediction) <= 5*se + 1e-13*prediction
                     and abs(actual/worst-1) <= 1e-9 and clean_rel <= 1e-10))
@@ -145,7 +158,7 @@ def main():
         save(result, args.output)
     except (ValueError, OSError, OverflowError) as exc:
         parser.exit(2, f"frame_noise: {exc}\n")
-    print("window        floor  hop   white RMS (pred/meas)     worst (pred/meas)      check")
+    print("window        floor  hop   sphere RMS (pred/meas)     worst (pred/meas)      check")
     for r in result["cases"]:
         prefix = f"{r['window']:8s} {str(r['floor']):>9s} {r['hop']:4d}"
         if r["status"] == "singular":

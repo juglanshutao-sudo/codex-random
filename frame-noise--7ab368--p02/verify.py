@@ -57,6 +57,8 @@ def oracle():
 
 
 def main():
+    from test_boundaries import check
+    check()
     oracle()
     design = json.loads((ROOT/"examples/registered.json").read_text())
     replay = run(design)
