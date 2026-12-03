@@ -2,6 +2,11 @@
 from functools import lru_cache
 from itertools import product
 
+from cases import RULESET, VOLUMES
+
+
+NOTE_LIMIT = 1500
+
 
 class GameError(ValueError):
     pass
@@ -95,25 +100,47 @@ def best_query(case, pool, used=()):
     return search(tuple(pool), tuple(i for i in range(len(case["clues"])) if i not in used))
 
 
-def initial(case):
-    return {"case": case["id"], "version": 1, "events": []}
+def initial(case, volume=None):
+    editions = VOLUMES[case["id"]]
+    return {"case": case["id"], "version": 2, "ruleset": RULESET,
+            "volume": volume if volume is not None else next(iter(editions)), "events": []}
+
+
+def resolve_volume(case, save):
+    if not isinstance(save, dict) or save.get("case") != case["id"] or type(save.get("version")) is not int:
+        raise GameError("卷宗案号或存档版本不匹配。")
+    editions = VOLUMES[case["id"]]
+    if save["version"] == 1:
+        return next(iter(editions))
+    if save["version"] != 2 or save.get("ruleset") != RULESET:
+        raise GameError("无法识别此卷的存档或规则版本。")
+    volume = save.get("volume")
+    if not isinstance(volume, str) or volume not in editions:
+        raise GameError("该案没有这一卷签。")
+    return volume
 
 
 def play(case, save):
-    if not isinstance(save, dict) or save.get("case") != case["id"] or type(save.get("version")) is not int or save["version"] != 1:
-        raise GameError("卷宗案号或存档版本不匹配。")
+    volume = resolve_volume(case, save)
+    case = dict(case, truth=VOLUMES[case["id"]][volume])
     events = save.get("events")
-    if not isinstance(events, list) or len(events) > 1500:
+    if not isinstance(events, list) or len(events) > NOTE_LIMIT + len(case["clues"]) + 1:
         raise GameError("操作记录格式错误或过长。")
     left, reveals, crossed, verdict = case["budget"], [], set(), None
     transcript = []
     truth = execute(case, case["truth"])
-    hints = 0
+    hints = notes = 0
+    hint_message = None
     for e in events:
         if not isinstance(e, dict) or verdict is not None:
             raise GameError("结案后的调查记录无效。")
         kind = e.get("kind")
+        if kind in ("mark", "hint"):
+            notes += 1
+            if notes > NOTE_LIMIT:
+                raise GameError("笔记与提示已达 1500 条，仍可调证和封卷。")
         if kind == "open":
+            hint_message = None
             i = e.get("clue")
             if type(i) is not int or not 0 <= i < len(case["clues"]) or i in reveals:
                 raise GameError("物证编号错误或已调取。")
@@ -134,15 +161,17 @@ def play(case, save):
             transcript.append(("排除 " if r in crossed else "恢复 ") + r)
         elif kind == "hint":
             hints += 1
-            pool = candidates(case, reveals)
-            cost, i = best_query(case, pool, reveals)
-            if i is None:
-                msg = "这些物证已经足以锁定一份底稿。逐轮抄下三件物品的持有人，再填写结案书。"
-            elif cost > left:
-                msg = f'现余 {left} 印，保证区分所有剩余底稿至少需要 {cost} 印。可据现有记录排除部分方案，然后判断或重开。'
-            else:
-                msg = f'建议调取《{case["clues"][i]["name"]}》。先比较该记录在余下底稿中会出现哪些不同结果。'
-            transcript.append("书记员提示 · " + msg)
+            if hint_message is None:
+                pool = candidates(case, reveals)
+                cost, i = best_query(case, pool, reveals)
+                if i is None:
+                    msg = "这些物证已经足以锁定一份底稿。逐轮抄下三件物品的持有人，再填写结案书。"
+                elif cost > left:
+                    msg = f'现余 {left} 印，保证区分所有剩余底稿至少需要 {cost} 印。可据现有记录排除部分方案，然后判断或重开。'
+                else:
+                    msg = f'建议调取《{case["clues"][i]["name"]}》。先比较该记录在余下底稿中会出现哪些不同结果。'
+                hint_message = "书记员提示 · " + msg
+            transcript.append(hint_message)
         elif kind == "verdict":
             route, owners = e.get("route"), e.get("owners")
             if route not in routes(case) or not isinstance(owners, list) or len(owners) != len(case["items"]) or not all(type(n) is int and 0 <= n < len(case["people"]) for n in owners):
@@ -153,5 +182,5 @@ def play(case, save):
             transcript.append("封卷 · " + ("判决成立" if verdict["won"] else "判决驳回"))
         else:
             raise GameError("未知操作。")
-    return {"left": left, "reveals": {str(i): finding(case, case["clues"][i], truth) for i in reveals},
+    return {"volume": volume, "ruleset": RULESET, "notesFull": notes >= NOTE_LIMIT, "left": left, "reveals": {str(i): finding(case, case["clues"][i], truth) for i in reveals},
             "crossed": sorted(crossed), "hints": hints, "verdict": verdict, "transcript": transcript}

@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from cases import CASES, public_case
+from cases import CASES, epilogue, public_case
 from engine import GameError, play
 
 ROOT = Path(__file__).resolve().parent
@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             c = INDEX[save["case"]]
             st = play(c, save)
             if st["verdict"]:
-                st["verdict"]["epilogue"] = c["afterword"]
+                st["verdict"]["epilogue"] = epilogue(c, st["verdict"])
             self.send_json(200, st)
         except (ValueError, TypeError, UnicodeError, RecursionError) as e:
             self.send_json(400, {"error": str(e) if isinstance(e, GameError) else "卷宗数据格式错误。"})

@@ -1,0 +1,32 @@
+{
+  "case": "tide",
+  "version": 2,
+  "ruleset": "nanpu-1",
+  "volume": "T58",
+  "events": [
+    {
+      "kind": "open",
+      "clue": 1
+    },
+    {
+      "kind": "open",
+      "clue": 4
+    },
+    {
+      "kind": "hint"
+    },
+    {
+      "kind": "open",
+      "clue": 2
+    },
+    {
+      "kind": "verdict",
+      "route": "BBA",
+      "owners": [
+        2,
+        1,
+        1
+      ]
+    }
+  ]
+}

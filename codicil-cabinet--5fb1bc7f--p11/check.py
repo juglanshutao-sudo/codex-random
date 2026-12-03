@@ -2,7 +2,7 @@
 from itertools import combinations
 import json
 from pathlib import Path
-from cases import CASES, public_case
+from cases import CASES, VOLUMES, public_case
 from engine import best_query, candidates, execute, finding, GameError, initial, play, routes
 
 def reference(c, route):
@@ -39,7 +39,8 @@ def run():
             assert [s["after"] for s in trace] == reference(c, r)
             all_observations[r] = tuple(finding(c,clue,trace) for clue in c["clues"])
             alternative = dict(c, truth=r)
-            file = initial(c)
+            volume = next(v for v, answer in VOLUMES[c["id"]].items() if answer == r)
+            file = initial(c, volume)
             used = []
             while len(pool := candidates(alternative,used)) > 1:
                 cost, i = best_query(alternative,pool,used)

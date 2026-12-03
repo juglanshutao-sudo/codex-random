@@ -17,7 +17,10 @@ function localSet(key, value) {
   try { localStorage.setItem(storePrefix + key, value); }
   catch { toast("浏览器无法自动保存。可在卷宗管理中导出 JSON。"); }
 }
-function blank(id) { return {case: id, version: 1, events: []}; }
+function blank(id, volume) {
+  const entry = catalogue.find(item => item.id === id);
+  return {case:id, version:2, ruleset:entry.ruleset, volume:volume || entry.volumes[0], events:[]};
+}
 async function requestState(file) {
   const res = await fetch("/api/read", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(file)});
   const response = await res.json();
@@ -36,6 +39,12 @@ async function selectCase(id, incoming) {
     } else file = blank(id);
   }
   const state = await requestState(file);
+  file = {...blank(id, state.volume), events:file.events.map(e => {
+    if (e.kind === "open") return {kind:"open", clue:e.clue};
+    if (e.kind === "mark") return {kind:"mark", route:e.route};
+    if (e.kind === "verdict") return {kind:"verdict", route:e.route, owners:e.owners};
+    return {kind:"hint"};
+  })};
   c = next; save = file; st = state; active = state.verdict ? 2 : 0;
   replay = file.events.length; hintShown = false;
   try { draft = JSON.parse(localGet(c.id + ".draft")) || {}; } catch { draft = {}; }
@@ -71,7 +80,7 @@ function histories() {
   return c.rounds.reduce(rs => rs.flatMap(r => [r + "A", r + "B"]), [""]);
 }
 function showHeader() {
-  $("plate").innerHTML = '<div class="plate-text"><div class="plate-kicker"><b>案卷 ' + c.no + '</b>' + c.year + ' 年 · ' + c.place + '</div><h1 id="title">' + c.title + '</h1><p>' + c.intro + '</p><div class="plate-meta">' + c.level + '　/　' + c.rounds.length + ' 轮补遗　/　' + histories().length + ' 种底稿</div></div><figure><img src="/art/' + c.id + '.png" alt="' + c.object + '的卷宗物件插画"><figcaption>藏件 ' + c.no + '　' + c.object + '</figcaption></figure>';
+  $("plate").innerHTML = '<div class="plate-text"><div class="plate-kicker"><b>案卷 ' + c.no + '</b><span>' + c.year + ' 年</span><span>' + c.place + '</span><span>卷签 ' + save.volume + '</span></div><h1 id="title">' + c.title + '</h1><p>' + c.intro + '</p><div class="plate-meta">' + c.level + '　/　' + c.rounds.length + ' 轮补遗　/　' + histories().length + ' 种底稿</div></div><figure><img src="/art/' + c.id + '.png" alt="' + c.object + '的卷宗物件插画"><figcaption>藏件 ' + c.no + '　' + c.object + '</figcaption></figure>';
   $("tabs").innerHTML = tabs.map((t, i) => '<button data-tab="' + i + '"' + (active === i ? ' aria-current="page"' : '') + '><small>0' + (i+1) + '</small>' + t + '</button>').join("");
 }
 function ledger(frame = st) {
@@ -82,8 +91,10 @@ function titleBlock(title, sub, action="") {
   return '<div class="workinghead"><div><h2>' + title + '</h2><p>' + sub + '</p></div>' + action + '</div>';
 }
 function clues() {
-  let html = titleBlock("调取物证", "先对照补遗底稿，挑一件能区分两种推断的物证。", st.verdict ? "" : '<button data-action="hint" class="hint">书记员提示</button>');
+  let html = titleBlock("调取物证", "先对照补遗底稿，挑一件能区分两种推断的物证。", st.verdict || st.notesFull ? "" : '<button data-action="hint" class="hint">书记员提示</button>');
   html += '<div class="mobilebudget">调查印章　余 ' + st.left + ' / ' + c.budget + ' 印</div>';
+  html += mobileHoldings();
+  if (st.notesFull && !st.verdict) html += '<div class="note">笔记与提示已达 1500 条。已记动作全部保留，仍可调取物证并签署判决。</div>';
   if (hintShown) html += '<div class="note" role="status">' + st.transcript.at(-1) + '</div>';
   html += '<div class="cluegrid">' + c.clues.map((cl,i) => {
     const found = Object.hasOwn(st.reveals, String(i));
@@ -91,10 +102,14 @@ function clues() {
   }).join("") + '</div>';
   return html;
 }
+function mobileHoldings() {
+  return '<details class="mobile-holdings"><summary>查看起始归属</summary><ul class="list">' +
+    c.items.map((item, i) => '<li><b>' + item + '</b><span>' + c.people[c.initial[i]] + '</span></li>').join("") + '</ul></details>';
+}
 function sheets() {
-  return titleBlock("补遗底稿", "每轮只采用一条。按轮次执行，上一步的持有人进入下一步。") +
+  return titleBlock("补遗底稿", "每轮只采用一条。按轮次执行，上一步的持有人进入下一步。") + mobileHoldings() +
     c.rounds.map((rs,i) => '<section class="rules"><h3>第 ' + (i+1) + ' 轮</h3>' + rs.map((r,j) => '<p><b>' + "AB"[j] + '</b>' + ruleText(r) + '</p>').join("") + '</section>').join("") +
-    '<section class="sheets"><h3>排除笔记</h3><p class="muted">点编号划去，再点可恢复。BA 表示先 B、后 A。</p><div class="chips">' + histories().map(r => '<button class="chip" data-mark="' + r + '" aria-pressed="' + st.crossed.includes(r) + '" ' + (st.verdict ? "disabled" : "") + '>' + r + '</button>').join("") + '</div></section>';
+    '<section class="sheets"><h3>排除笔记</h3><p class="muted">' + (st.notesFull ? "笔记已满，仍可调证和封卷。" : "点编号划去，再点可恢复。BA 表示先 B、后 A。") + '</p><div class="chips">' + histories().map(r => '<button class="chip" data-mark="' + r + '" aria-pressed="' + st.crossed.includes(r) + '" ' + (st.verdict || st.notesFull ? "disabled" : "") + '>' + r + '</button>').join("") + '</div></section>';
 }
 function selectOptions(values, selected) {
   return '<option value="">请选择</option>' + values.map(([v,txt]) => '<option value="' + v + '" ' + (String(selected) === String(v) ? "selected" : "") + '>' + txt + '</option>').join("");
@@ -110,7 +125,7 @@ function dossier() {
   return titleBlock(v.won ? "判决成立" : "判决驳回", v.won ? v.epilogue : "已公布原卷。对照下列交接记录，可定位推断从哪一轮开始偏离。") +
     '<section class="recap closeout"><h3>封卷记录</h3><p>登记底稿 <b>' + v.route + '</b>　原卷 <b>' + v.correctRoute + '</b></p><p>你的登记 · ' + owners + '</p>' +
     v.trace.map((row,i) => '<details class="details" open><summary>第 ' + (i+1) + ' 轮 · 底稿 ' + v.correctRoute[i] + ' · ' + (row.active ? '执行' : '条件落空') + '</summary><p>' + ruleText(c.rounds[i]["AB".indexOf(v.correctRoute[i])]) + '</p><p>' + row.after.map((p,j) => c.items[j] + '归' + c.people[p]).join('，') + '。</p></details>').join("") +
-    '<button data-tab="3">查看调查回放</button> <button data-action="restart">重开本案</button></section>';
+    '<button data-tab="3">查看调查回放</button> <button data-action="restart">重开本卷</button> <button data-action="newVolume">换一份异卷</button></section>';
 }
 function replayWidget() {
   return titleBlock("调查回放", "沿记录逐步还原同一局面的印章、物证与排除笔记。") +
@@ -130,13 +145,19 @@ function render() {
   }
 }
 function manual() {
-  modal("办案手册", '<ol><li>先看右侧或页面下方的起始归属。在「补遗底稿」读每轮 A、B，两条中恰有一条被采用。</li><li>赠予改变一件物品的持有人。互换同时交换两件物品的持有人。同一人可以持有多件。条件按本轮开始时判断，落空则保留原状，底稿仍算采用。</li><li>回到「物证桌」，读清时点，花印章取得结果。比较各底稿的预测，自行在底稿页划去不符的历史。书记员提示免费并记入回放。</li><li>在「结案书」填实际底稿和三件遗物的归属。全部吻合才能结案。即使印章用尽，仍可提交推断。</li></ol><p>本机按案件分别保存。卷宗管理可以导出、导入和重开。</p>');
+  modal("办案手册", '<ol><li>先看右侧或页面下方的起始归属。在「补遗底稿」读每轮 A、B，两条中恰有一条被采用。</li><li>赠予改变一件物品的持有人。互换同时交换两件物品的持有人。同一人可以持有多件。条件按本轮开始时判断，落空则保留原状，底稿仍算采用。</li><li>回到「物证桌」，读清时点，花印章取得结果。比较各底稿的预测，自行在底稿页划去不符的历史。书记员提示免费并记入回放。</li><li>在「结案书」填实际底稿和三件遗物的归属。全部吻合才能结案。即使印章用尽，仍可提交推断。</li></ol><p>本机按案件分别保存。卷宗管理可以导出、导入和重开。换一份异卷会改变本案的真实补遗，封卷前可凭物证推断新原卷。</p>');
 }
 function files() {
-  modal("卷宗管理", '<p>本机按案件自动保存。导出文件包含已执行的调查与封卷记录，可在其他浏览器继续或回放。</p><button data-action="export">导出本案 JSON</button><button data-action="import">导入卷宗</button><button data-action="restart">重开本案</button>');
+  modal("卷宗管理", '<p>当前卷签 <b>' + save.volume + '</b>。导出文件保留规则版本、卷签和调查记录。换卷前可导出以保留本局。</p><button data-action="export">导出本案 JSON</button><button data-action="import">导入卷宗</button><button data-action="restart">重开本卷</button><button data-action="newVolume">换一份异卷</button>');
 }
 function askRestart() {
-  modal("重开本案", '<p>将清空《' + c.title + '》在此浏览器中的本局记录与未提交答案。可先在卷宗管理中导出。</p><button data-action="doRestart" class="action">确认重开</button><button data-action="cancel">返回</button>');
+  modal("重开本卷", '<p>将清空《' + c.title + '》卷签 ' + save.volume + ' 的本局记录与未提交答案。可先在卷宗管理中导出。</p><button data-action="doRestart" class="action">确认重开</button><button data-action="cancel">返回</button>');
+}
+function chooseVolume() {
+  const others = c.volumes.filter(volume => volume !== save.volume);
+  modal("换一份异卷", '<p>同一批底稿与物证将对应另一份原卷。当前卷签是 <b>' + save.volume + '</b>。确认后将以新卷覆盖本案本机记录。</p><label>新卷签　<select id="volumePick"><option value="">随机抽取其他卷签</option>' +
+    others.map(volume => '<option>' + volume + '</option>').join("") +
+    '</select></label><p>卷签可用来约朋友复查同一份原卷。</p><button data-action="doNewVolume" class="action">调入异卷</button><button data-action="cancel">返回</button>');
 }
 document.addEventListener("click", event => {
   const b = event.target.closest("button");
@@ -145,7 +166,7 @@ document.addEventListener("click", event => {
   if (b.id === "help") return manual();
   if (b.id === "files") return files();
   if ("tab" in b.dataset) {
-    active = Number(b.dataset.tab); hintShown=false; render();
+    active = Number(b.dataset.tab); hintShown=false; toast(""); render();
     document.querySelector('#tabs [aria-current="page"]').focus({preventScroll:true});
     return;
   }
@@ -164,17 +185,23 @@ document.addEventListener("click", event => {
     next?.focus({preventScroll:true}); return;
   }
   switch(b.dataset.action) {
-    case "hint": return safe(async () => {await addEvent({kind:"hint"}); document.querySelector('[data-action="hint"]').focus({preventScroll:true});});
+    case "hint": return safe(async () => {await addEvent({kind:"hint"}); document.querySelector('[data-action="hint"]')?.focus({preventScroll:true});});
     case "cancel": return $("dialog").close();
     case "restart": return askRestart();
-    case "doRestart": return safe(async () => {await selectCase(c.id,blank(c.id)); $("dialog").close(); toast("已重新开卷。");});
+    case "newVolume": return chooseVolume();
+    case "doNewVolume": return safe(async () => {
+      const others = c.volumes.filter(volume => volume !== save.volume);
+      const volume = $("volumePick").value || others[Math.floor(Math.random() * others.length)];
+      await selectCase(c.id, blank(c.id, volume)); $("dialog").close(); toast("已调入异卷 " + volume + "。");
+    });
+    case "doRestart": return safe(async () => {await selectCase(c.id,blank(c.id, save.volume)); $("dialog").close(); toast("已重新开卷。");});
     case "seal": return safe(async () => {
       await addEvent({kind:"verdict",route:draft.route,owners:c.items.map((_,i)=>Number(draft["o"+i]))});
       $("dialog").close();
     });
     case "export": {
       const url = URL.createObjectURL(new Blob([JSON.stringify(save,null,2)], {type:"application/json"}));
-      const a = document.createElement("a"); a.href=url;a.download="codicil-"+c.id+".json";a.click();
+      const a = document.createElement("a"); a.href=url;a.download="codicil-"+c.id+"-"+save.volume+".json";a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);return;
     }
     case "import": return $("importer").click();
@@ -201,7 +228,7 @@ $("importer").addEventListener("change", () => safe(async () => {
   let data; try { data=JSON.parse(await f.text()); } catch {throw new Error("文件不是有效 JSON。");}
   const importedState = await requestState(data);
   const target = catalogue.find(o=>o.id===data.case);
-  modal("导入已校验", '<p>将用文件中的记录覆盖《' + target.title + '》的本机存档，共 ' + importedState.transcript.length + ' 步。</p><button id="acceptImport" class="action">确认导入</button><button data-action="cancel">取消</button>');
+  modal("导入已校验", '<p>将用文件中的记录覆盖《' + target.title + '》的本机存档。导入卷签 ' + importedState.volume + '，共 ' + importedState.transcript.length + ' 步。</p><button id="acceptImport" class="action">确认导入</button><button data-action="cancel">取消</button>');
   $("acceptImport").onclick=()=>safe(async()=>{await selectCase(target.id,data);$("dialog").close();toast("卷宗已导入。");});
 }));
 (async () => {

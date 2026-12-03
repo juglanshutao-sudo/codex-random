@@ -72,7 +72,32 @@ CASES = [
 ]
 
 
+# Published identifiers remain bound to the same rules and manuscript across saves.
+RULESET = "nanpu-1"
+VOLUMES = {
+    "watch": {"W17": "BA", "W28": "AA", "W34": "BB", "W49": "AB"},
+    "tide": {"T41": "BAA", "T58": "BBA", "T63": "AAB", "T29": "BBB",
+             "T75": "ABB", "T82": "ABA", "T94": "BAB", "T36": "AAA"},
+    "seed": {"S19": "ABA", "S27": "BAA", "S38": "AAA", "S45": "BBB",
+             "S54": "AAB", "S62": "BAB", "S78": "ABB", "S83": "BBA"},
+}
+
+
+def epilogue(case, verdict):
+    if verdict["correctRoute"] == case["truth"]:
+        return case["afterword"]
+    scene = {
+        "watch": "钟铺在傍晚重新点起了灯。", "tide": "雾散以后，白塔终于收齐三张回执。",
+        "seed": "雨季过后，园丁从柜中找到了这份点收记录。"
+    }[case["id"]]
+    entries = [f"{name}收下" + "与".join(case["items"][i] for i, holder in enumerate(verdict["correctOwners"]) if holder == p)
+               for p, name in enumerate(case["people"]) if p in verdict["correctOwners"]]
+    return scene + "，".join(entries) + "。"
+
+
 def public_case(c):
     data = {k: v for k, v in c.items() if k not in ("truth", "afterword", "clues")}
     data["clues"] = [{k: v for k, v in clue.items() if k != "query"} for clue in c["clues"]]
+    data["volumes"] = list(VOLUMES[c["id"]])
+    data["ruleset"] = RULESET
     return data
