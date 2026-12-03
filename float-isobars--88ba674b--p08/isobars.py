@@ -84,21 +84,37 @@ class Series:
             if len({row["v"] for row in accepted}) > 1:
                 result["status"] = "pressure_conflict"
                 return result
-            support.append(accepted[0])
-        lower = support[0]
+            support.append(accepted)
         if len(support) == 1:
-            result["value"] = lower["v"]
+            row = support[0][0]
+            result.update(value=row["v"], selected_levels=[row["level"]])
             return result
-        upper = support[1]
-        gap = upper["p"] - lower["p"]
+        gap = bracket[1] - bracket[0]
         if gap > max_gap:
             result["status"] = "gap_too_wide"
             return result
-        first, last = sorted([lower["level"], upper["level"]])
-        inside = self.missing[bisect_right(self.missing, first):bisect_left(self.missing, last)]
-        if inside:
-            result.update(status="missing_pressure_between", blocked_levels=inside)
+
+        # Any valid pair must be within a contiguous pressure segment. Among equally
+        # valued duplicates choose the nearest pair in file order, with stable ties.
+        stream = sorted((row["level"], side, row) for side, group in enumerate(support) for row in group)
+        best = None
+        nearest_blocked = None
+        for (i, side, first_row), (j, other, second_row) in zip(stream, stream[1:]):
+            if side == other:
+                continue
+            blocked = self.missing[bisect_right(self.missing, i):bisect_left(self.missing, j)]
+            distance_key = (j - i, i)
+            if blocked:
+                if nearest_blocked is None or distance_key < nearest_blocked[0]:
+                    nearest_blocked = (distance_key, blocked)
+            elif best is None or distance_key < best[0]:
+                lower, upper = (first_row, second_row) if side == 0 else (second_row, first_row)
+                best = (distance_key, lower, upper)
+        if best is None:
+            result.update(status="missing_pressure_between", blocked_levels=nearest_blocked[1])
             return result
+        _, lower, upper = best
+        result["selected_levels"] = [lower["level"], upper["level"]]
         weight = (target - lower["p"]) / gap
         result.update(status="linear", upper_weight=weight,
                       value=lower["v"] + weight * (upper["v"] - lower["v"]))
