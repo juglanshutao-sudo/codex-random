@@ -2,6 +2,7 @@
 """Finite uncertain clock: solve, replay, and dispatch from live observations."""
 import argparse
 import json
+from math import prod
 import sys
 from pathlib import Path
 from model import Invalid, Network, load, parse
@@ -40,7 +41,7 @@ def explain_core(net, slots, nodes):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
-    for cmd in ("check", "core", "replay", "dispatch"):
+    for cmd in ("check", "core", "replay", "dispatch", "verify-counter"):
         p = commands.add_parser(cmd)
         p.add_argument("network")
         if cmd in ("check", "core"):
@@ -48,9 +49,12 @@ def cli():
             p.add_argument("--game-budget", type=int, default=60000)
         else:
             p.add_argument("policy")
-        if cmd in ("check", "core", "replay"):
+        if cmd in ("check", "core", "replay", "verify-counter"):
             p.add_argument("--out")
+        if cmd == "verify-counter":
+            p.add_argument("--verify-budget", type=int, default=2000000)
         if cmd == "replay":
+            p.add_argument("--replay-budget", type=int, default=100000, help="maximum world-ticks")
             group = p.add_mutually_exclusive_group(required=True)
             group.add_argument("--durations", help='JSON object, e.g. {"Ready":4}')
             group.add_argument("--all", action="store_true")
@@ -69,15 +73,30 @@ def cli():
             print(result.get("status") or result["initial_status"], args.out)
         return
     policy = load(args.policy)
+    if args.cmd == "verify-counter":
+        from certificate import verify
+        dump(verify(net, policy, args.verify_budget), args.out)
+        return
     if args.cmd == "replay":
+        from dispatch import check_header, driver
+        check_header(net, policy)
+        if args.replay_budget < 0:
+            raise Invalid("replay budget must be nonnegative")
+        single = None if args.all else parse(args.durations)
+        if not args.all:
+            driver(net, single)
+        count = prod(l.high - l.low + 1 for l in net.links) if args.all else 1
+        required = count * (net.h + 1)
+        result = dict(required_steps=required, replay_budget=args.replay_budget, verified=0)
+        if required > args.replay_budget:
+            dump({**result, "status": "UNKNOWN", "reason": "world-tick budget exceeded"}, args.out)
+            return
         if args.all:
-            if net.search_slots() > 1000000:
-                raise Invalid("replay --all limited to networks with <= 1000000 search slots")
             worlds = (dict(zip(net.events, w)) for w in net.scenarios())
         else:
-            worlds = (parse(args.durations),)
+            worlds = (single,)
         runs = [replay(net, policy, world) for world in worlds]
-        dump({"verified": len(runs), "runs": runs}, args.out)
+        dump({**result, "status": "VERIFIED", "verified": len(runs), "runs": runs}, args.out)
         return
     if args.interactive and args.observations:
         raise Invalid("choose either interactive or file observations")

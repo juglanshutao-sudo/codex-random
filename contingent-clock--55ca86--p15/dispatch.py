@@ -11,10 +11,14 @@ def event_set(value, allowed, label):
     return sorted(value)
 
 
-def execute(net, report, observe, emit):
+def check_header(net, report):
     if (not isinstance(report, dict) or report.get("status") != "CONTROLLABLE"
             or report.get("network_sha256") != net.digest or report.get("semantics") != SEMANTICS):
         raise Invalid("need a CONTROLLABLE policy with matching network and semantics")
+
+
+def execute(net, report, observe, emit):
+    check_header(net, report)
     node, times = report.get("policy"), {"Z": 0}
     for tick in range(net.h + 1):
         seen = event_set(observe(tick, dict(times)), net.events, f"tick {tick} observation")

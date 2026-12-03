@@ -80,3 +80,15 @@ sha256sum -c evidence/v1/SHA256SUMS
 - CSTNU Tool 的 Introduction 与 Benchmarks 区分一致性、可分派性与动态可控性，说明流程执行器只能实时观察工序结束，并按网络类别维护不同基准。本工具采用其需求背景，以自建离散真值和同形反例作对照；实验未运行该 Java 工具。舞台案例和随机数据均为本项目自制，未使用现场演出数据。[CSTNU Tool](https://profs.scienze.univr.it/~posenato/software/cstnu/)
 
 源码、脚本和自制样例按 [MIT 许可证](LICENSE) 提供。实验记录使用 Python 3.12.14 和 GNU sha256sum；运行时无外部包、服务与下载。作者工具包括 Python、shell 与官方论文网页。
+
+## V2 保存与检验反制证书
+
+```sh
+python3 -B clock.py verify-counter examples/before.json demo/before.counter.json
+python3 -B experiments/counter_checks.py
+python3 -B experiments/replay_budget.py
+```
+
+`verify-counter` 从原始网络重新列举每个世界的合法排程，核对情景表、时刻和输入指纹，再用已执行动作及外界工期重建这一刻真实可见的信号。每个反制节点必须覆盖全部尚可选动作，每个失败叶的证人必须属于该观察组并确实无法完成相应动作。工具接受弱不可行与仅动态不可控两种证书；错误返回退出码 2，超过 `--verify-budget` 返回 UNKNOWN。示例结果为 5 个世界、2 个决策节点、3 个失败叶。判定逻辑位于独立模块 certificate.py，与游戏搜索共享输入解析和类型校验。
+
+全情景回放现以 `情景数 × (H+1)` 世界刻计费，单情景只需 H+1 刻。可用 `--replay-budget` 调整默认的 100000 世界刻；不足时输出 UNKNOWN，未执行任何回放。真实单情景 16 刻回归和预算临界点，以及 81 份原始证书和 8 种篡改的运行结果，见 [V2 迭代记录](iterations/v2.md)。V1 的 SHA 清单对应其冻结快照；迭代后请对当前版本使用同版本清单。
