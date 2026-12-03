@@ -38,3 +38,9 @@ python -B browser_check.py --out /tmp/borrowed-shadows-check
 [四种设计及参照](DESIGN.md) · [版本记录](evidence/versions.md) · [光路校准](evidence/v0-optics.txt) · [光栅校验](evidence/v1-raster.txt) · [操作结果](evidence/v1-ui.txt)
 
 原创中文剧本、程序、剪纸轮廓和生成剧照均为本批制作。资料用于研究物理与艺术方法，未引入第三方图像、字库或影片素材。运行使用系统字体，验证依赖不随成品分发。
+
+## 第一幕的门轴
+
+舞台下面的“推开亭门”可从 0° 推到 72°。观察门扇右边、人物手掌和手肘。门扇绕左边固定铰链转动，手跟住门把，手臂屈伸。此处的角度是舞台剪影关节参数。灯位依然独立决定每道彩边。默认开场角度为 54°。早期留影夹里的旧画幅会恢复原剪影；拨动门轴可以将构图换成新版分镜。点“留住剧照”后，收到“已留住”表示本机事务已提交，可刷新或关页。
+
+[无标题三帧](evidence/v3-action.png) · [独立盲读](reviews/p07-action-blind.md) · [桌面开场](evidence/v3-desktop.png) · [触屏开场](evidence/v3-mobile.png) · [60° 剧照 PNG](evidence/v3-still.png)。复验新门轴和跨标签并发留影分别运行 `python -B hinge_check.py --out /tmp/borrowed-hinge` 与 `python -B album_check.py`。

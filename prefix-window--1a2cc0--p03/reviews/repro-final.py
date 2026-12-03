@@ -53,3 +53,23 @@ for r in all_rows:
     worst=max(worst,abs(mse-pieces)/max(1,mse))
 assert worst<1e-12
 print("all-bin erasure and signed closure rows",len(all_rows),"worst closure",worst)
+
+# Final numerical fix b575a44c: odd-length, complex single path. Verify against
+# decimal arithmetic both when binary64 intermediates overflow and when the result does.
+from decimal import Decimal
+for exponent in (78, 79, 82):
+    scale = Decimal(10)**(-exponent)
+    channel_power = 25*scale**2
+    exact_var = ((Decimal("0.001") / channel_power)**2) / 19
+    sample = compare("--n",19,"--cp",6,"--tap",f"3:3e-{exponent}+4e-{exponent}j",
+                     "--offset",3,"--snr-db",30,"--seed",41,"--draw",9)
+    measured=sample["equalizers"]["zf"]
+    if exact_var > Decimal.from_float(sys.float_info.max):
+        assert measured["conditional_variance"] is None
+        assert measured["conditional_variance_status"]=="exceeds_float64_range"
+    else:
+        assert math.isclose(measured["conditional_variance"], float(exact_var),rel_tol=1e-13)
+    assert math.isfinite(measured["active_mse"])
+    assert math.isfinite(sample["equalizers"]["regularized"]["conditional_variance"])
+    print("b575a44c complex single path",exponent,"decimal ZF variance",format(exact_var,".5E"),
+          "JSON",measured["conditional_variance"])

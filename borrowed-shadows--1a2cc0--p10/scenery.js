@@ -52,6 +52,58 @@ const Scenery = (() => {
     shape("M648 176l14 8 17 36 -4 23 -10-1 3-22Z"),
     shape("M607 278L594 339 577 339 599 268Z")
   ];
+  // The door and the usher's hand share one moving cut. The jamb stays on the rear sheet.
+  const openingBack = [...kiosk,
+    rect(375,88,220,12),rect(379,102,16,248),rect(581,100,14,250),
+    rect(394,103,187,4),rect(393,343,188,7),
+    line("M379 89l-11-11h227l13 10",5),line("M381 352h216l16 10H367Z",4),
+    line("M382 121h17m-17 100h17m-17 99h17",4),
+    // Ticket roll, its counterweight and a bell take the greeter's place.
+    line("M283 151v31",2),shape("M279 181q-10 7-10 20l-5 6h37l-5-6q-1-13-11-20Z"),disk(283,209,3),
+    rect(224,265,55,7),rect(231,259,45,4),disk(240,249,9),line("M241 249l24 7",3)
+  ];
+  function transformed(pieces,dx,dy){
+    const matrix=new DOMMatrix().translate(dx,dy);
+    return pieces.map(piece=>{
+      const path=new Path2D();
+      path.addPath(piece.path,matrix);
+      return {...piece,path};
+    });
+  }
+  function doorScene(degrees){
+    const rad=degrees*Math.PI/180;
+    const left=395, reach=181*Math.cos(rad), rise=35*Math.sin(rad);
+    function point(u,v){
+      return [left+reach*u,108+240*v+rise*u*(2*v-1)];
+    }
+    const p=(u,v)=>point(u,v).join(" ");
+    const quad=(a,b,c,d)=>"M"+p(a,b)+"L"+p(c,b)+"L"+p(c,d)+"L"+p(a,d)+"Z";
+    const leaf=[
+      shape(quad(0,0,1,1)+" "+quad(.07,.06,.93,.50)+" "+quad(.08,.61,.92,.94)),
+      line("M"+p(.50,.055)+"L"+p(.50,.5),4),
+      line("M"+p(.065,.29)+"L"+p(.935,.29),4),
+      line("M"+p(.17,.69)+"L"+p(.82,.69)+"L"+p(.82,.87)+"L"+p(.17,.87)+"Z",3),
+      ...[.12,.80].map(v=>rect(left-4,108+v*240,12,10))
+    ];
+    const [kx,ky]=point(.90,.55);
+    leaf.push(disk(kx,ky,8),line(`M${kx} ${ky}q10 7 20 0`,6));
+    const hx=kx+15, hy=ky+1;
+    const torsoX=685-(576-(left+reach))*.65;
+    const torsoY=3*Math.sin(rad);
+    const body=[
+      // Cap brim and nose face the door. A triangular gap remains between the legs.
+      shape("M-16 168Q-22 165-27 154L-34 152-26 145Q-28 130-18 122Q-6 114 7 121Q21 131 14 147L6 161 9 173Q26 180 34 204L48 251 30 264 44 291 89 339 99 341 105 351 81 351 31 314 9 289 -9 316 -33 353 -61 354Q-67 351-60 345L-48 339 -25 295 -18 266 -30 256 -34 223 -40 206 -35 184 -20 176Z"),
+      shape("M-39 139L-34 134 -28 132Q-26 112-12 109Q5 104 15 117L22 131 16 136Q-9 132-39 143Z"),
+      line("M12 177l24 21 21 35 -7 25 -12-2 3-20 -21-31",8),
+      line("M-31 251l-5 25 10 6",6)
+    ];
+    // Shoulder, elbow, palm, thumb and fingers flex as the free edge moves.
+    const shoulderX=torsoX-22, shoulderY=190+torsoY;
+    const elbowX=hx+(shoulderX-hx)*.48, elbowY=hy+14-degrees*.12;
+    const arm=shape(`M${shoulderX+4} ${shoulderY-8} Q${shoulderX-12} ${shoulderY-12} ${shoulderX-21} ${shoulderY+2} L${elbowX} ${elbowY-7} L${hx+18} ${hy-3} Q${hx+12} ${hy-8} ${hx+8} ${hy-12} Q${hx+2} ${hy-17} ${hx} ${hy-12} L${hx+5} ${hy-4} L${hx-7} ${hy-6} Q${hx-14} ${hy-6} ${hx-12} ${hy-1} L${hx-5} ${hy+4} Q${hx-3} ${hy+12} ${hx+11} ${hy+10} L${elbowX+6} ${elbowY+10} Q${elbowX+12} ${elbowY+11} ${elbowX+21} ${elbowY+4} L${shoulderX+13} ${shoulderY+12}Z`);
+    return [{z:96,pieces:distant},{z:81,pieces:openingBack},
+      {z:64,pieces:[...leaf,...transformed(body,torsoX,torsoY),arm]}];
+  }
   // Close-up of an exchange. Individual paper fingers leave a gap around the ticket.
   const exchangeFrame=[
     ...awning(-10,16,900),rect(0,0,880,14),rect(48,38,8,295),rect(59,38,2,288),
@@ -94,7 +146,7 @@ const Scenery = (() => {
     line("M681 329l33-41",5),disk(694,324,4)
   ];
   return [
-    {title:"开门",time:"18:40",caption:"钥匙转了半圈，门把暮色让进亭里。",paper:["售票亭","开门人"],layers:[{z:96,pieces:distant},{z:81,pieces:[...kiosk,...seller]},{z:64,pieces:frontDoor}]},
+    {atPose:doorScene,title:"开门",time:"18:40",caption:"钥匙转了半圈，门把暮色让进亭里。",paper:["售票亭","开门人"],layers:[{z:96,pieces:distant},{z:81,pieces:[...kiosk,...seller]},{z:64,pieces:frontDoor}]},
     {title:"递票",time:"23:17",caption:"最后一张票，在两只手之间停了一拍。",paper:["递票的手","接票的手"],layers:[{z:96,pieces:exchangeFrame},{z:81,pieces:give},{z:64,pieces:take}]},
     {title:"收灯",time:"01:05",caption:"拉珠响了一声，窗上剩下一颗迟到的星。",paper:["吊灯","收灯的手"],layers:[{z:96,pieces:lampFrame},{z:81,pieces:shade},{z:64,pieces:pull}]}
   ];

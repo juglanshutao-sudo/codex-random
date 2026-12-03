@@ -6,15 +6,20 @@ const actNames = ["第一幕","第二幕","第三幕"];
 const lampNames = ["红灯","绿灯","蓝灯"];
 const accents = ["#ed9b95","#a6d6ad","#a6bbf3"];
 const defaults = [[-48,0,46],[-36,2,34],[-48,5,39]];
-const fresh = i => ({lamps:defaults[i].slice(), shifts:[[0,0],[0,0],[0,0]]});
+const fresh = i => ({...(i===0?{angle:54}:{}),lamps:defaults[i].slice(), shifts:[[0,0],[0,0],[0,0]]});
 const rig = Scenery.map((_,i)=>fresh(i));
 let act=0, mode="lamps", layer=1, selectedLamp=0, xy=[450,190], pending=false, drag=null;
 const stage = Screen.make($("screen"));
 const storageKey = "borrowed-shadows.album.v1";
 const copy = input => JSON.parse(JSON.stringify(input));
 function finiteIn(n,lo,hi) {return Number.isInteger(n)&&n>=lo&&n<=hi;}
+function layersFor(i, parameters){
+  const scene=Scenery[i];
+  return scene.atPose && parameters.angle!==undefined?scene.atPose(parameters.angle):scene.layers;
+}
 function validShot(s) {
   return s && finiteIn(s.act,0,2) && typeof s.id==="string" &&
+    (s.rig?.angle===undefined || (s.act===0 && finiteIn(s.rig.angle,0,72))) &&
     Array.isArray(s.rig?.lamps) && s.rig.lamps.length===3 && s.rig.lamps.every(n=>finiteIn(n,-120,120)) &&
     Array.isArray(s.rig.shifts) && s.rig.shifts.length===3 && s.rig.shifts.every((pair,i)=>
       Array.isArray(pair)&&pair.length===2&&finiteIn(pair[0],i?-58:0,i?58:0)&&finiteIn(pair[1],i?-36:0,i?36:0));
@@ -85,7 +90,7 @@ if(changes)changes.onmessage=()=>updateAlbum();
 window.addEventListener("focus",()=>updateAlbum());
 function draw(){
   pending=false;
-  stage.paint(Scenery[act].layers,rig[act].lamps,rig[act].shifts);
+  stage.paint(layersFor(act,rig[act]),rig[act].lamps,rig[act].shifts);
   showProbe();
 }
 function requestDraw(){
@@ -128,7 +133,18 @@ function showProbe(){
   const code=document.createElement("span");code.className="sampleCode";code.textContent="sRGB  "+r.rgb.join(" / ");
   $("probeResult").replaceChildren(lights,code);
 }
+function showAngle(){
+  $("hinge").hidden=act!==0;
+  if(act!==0)return;
+  const degrees=rig[0].angle;
+  $("angle").value=degrees??54;
+  $("angleValue").textContent=degrees===undefined?"旧版分镜":degrees+"°";
+}
+$("angle").oninput=e=>{
+  rig[0].angle=Number(e.target.value);showAngle();note("");requestDraw();
+};
 function syncUI(){
+  showAngle();
   [...$("acts").children].forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===act)));
   [...$("modes").children].forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.mode===mode)));
   $("lampPanel").hidden=mode!=="lamps";$("paperPanel").hidden=mode!=="paper";$("probePanel").hidden=mode!=="probe";
@@ -200,7 +216,7 @@ $("screen").onkeydown=e=>{
 };
 function frameOf(shot){
   const canvas=document.createElement("canvas");
-  Screen.make(canvas).paint(Scenery[shot.act].layers,shot.rig.lamps,shot.rig.shifts);
+  Screen.make(canvas).paint(layersFor(shot.act,shot.rig),shot.rig.lamps,shot.rig.shifts);
   return canvas;
 }
 function download(shot){
@@ -210,7 +226,7 @@ function download(shot){
   ctx.fillStyle="#f2dca6";ctx.font="16px monospace";ctx.fillText("BORROWED SHADOWS  /  "+scene.time,24,height+25);
   ctx.fillStyle="#f7ede4";ctx.font="bold 24px serif";ctx.fillText(actNames[shot.act]+" · "+scene.title,24,height+61);
   ctx.font="17px sans-serif";ctx.fillText(scene.caption,24,height+89);
-  ctx.fillStyle="#cbbacc";ctx.font="14px monospace";ctx.fillText("RGB  "+shot.rig.lamps.join(" / ")+"    后景 "+shot.rig.shifts[1]+"    前景 "+shot.rig.shifts[2],24,height+113);
+  ctx.fillStyle="#cbbacc";ctx.font="14px monospace";ctx.fillText("RGB  "+shot.rig.lamps.join(" / ")+((shot.rig.angle!==undefined)?"   门 "+shot.rig.angle+"°":"")+"    后景 "+shot.rig.shifts[1]+"    前景 "+shot.rig.shifts[2],24,height+113);
   canvas.toBlob(blob=>{
     if(!blob){note("剧照导出失败，请重试。");return;}
     const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -221,6 +237,7 @@ function download(shot){
 const currentShot=()=>({act,rig:copy(rig[act]),id:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)});
 $("capture").onclick=()=>{
   const shot=currentShot();
+  note("正在留住「"+Scenery[shot.act].title+"」…");
   updateAlbum(entries=>{
     if(entries.length>=12)return {entries,message:"留影夹已满。打开留影夹移除一张，或直接下载当前构图。"};
     return {entries:[shot,...entries],changed:true,message:"已留住「"+Scenery[shot.act].title+"」。点右上留影夹可回放或下载 PNG。"};

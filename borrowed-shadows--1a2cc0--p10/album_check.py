@@ -28,6 +28,9 @@ def main():
         b.locator("#acts button").nth(2).click()
         for pg in (a,b):
             pg.locator("#capture").click()
+        # A click queues an asynchronous transaction. Reload the origin after both saves acknowledge commit.
+        for pg in (a,b):
+            expect(pg.locator("#notice")).to_contain_text("已留住")
         a.reload()
         expect(a.locator("#count")).to_have_text("3")
         for pg in (a,b):
