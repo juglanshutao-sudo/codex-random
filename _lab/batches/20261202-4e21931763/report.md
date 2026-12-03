@@ -55,3 +55,9 @@ python _lab/batches/20261202-4e21931763/pack.py ./20261202-4e21931763.zip --ref 
 [批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/batch-20261202-4e21931763) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-4e21931763) · [仓库总索引](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)
 
 [合集入口的独立检查与问题记录](collection-review/README.md) · [桌面实屏](display-evidence/desktop.png) · [手机实屏](display-evidence/phone.png)
+
+## 远端保存
+
+本批 16 项在 [main 整合提交 f75f12d7](https://github.com/juglanshutao-sudo/codex-random/commit/f75f12d76b496b9dd15b895b0f51b6de5d7ea865) 中可逐项读取。公共索引由 1,551 项增至 1,567 项，旧条目全部保留，源校验和全部核对。共享登记的 16 个槽位已在 [37f52e3f](https://github.com/juglanshutao-sudo/codex-random/commit/37f52e3f7dc3f18895ccc00277a518a4ff52c9d7) 标记完成，回读时均指向上述整合提交。[逐项远端文件树与审查映射](delivery.json)
+
+已从精确提交打包并重新解压，在 Chromium 中打开 16 个规范演示入口，桌面和手机六种筛选均符合项目分类。P10 进入可切换声部的播放器，P16 进入 V3 证书示例。已关闭独立抽检发现的七项过期展示状态及两项过期目标；生成的 159 份文档共 895 处相对链接在当时的发行包中均可解析。[发行包复验结果](collection-review/recheck.json)
