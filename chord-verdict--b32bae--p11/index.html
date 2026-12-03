@@ -1,12 +1,14 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>合键裁决 · QMK 时序工作台</title><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="bar"><div class="brand"><i class="logo" aria-hidden="true"><b></b><b></b><b></b></i>合键裁决<span class="brand-en">CHORD VERDICT</span></div><span class="firm"><i></i> QMK 0.27.0</span></div></header>
 <main>
-<section class="intro"><div><h1>组合键时序观察台</h1><p>拖动一个按键边沿，查看固件何时提交组合、何时回放普通键。</p></div><div class="actions"><button id="open">打开记录</button><button id="save" class="light">保存对照 <span>↗</span></button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+<section class="intro"><div><h1>组合键时序观察台</h1><p>拖动一个按键边沿，查看固件何时提交组合、何时回放普通键。</p></div><div class="actions"><button id="pin">固定当前输入</button><button id="open">打开记录</button><button id="save" class="light">保存对照 <span>↗</span></button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
 <div id="status" role="status"></div>
 <section class="config"><label>实验样本<select id="preset"><option value="nested">嵌套组合 · J K L</option><option value="rolling">连续滚键 · A B C</option><option value="replay">超窗回放 · A B C</option><option value="custom" disabled>自定义实验</option></select></label>
 <div><span class="label">计时模式</span><div class="seg"><button id="default" aria-pressed="true">常规</button><button id="strict" aria-pressed="false">严格</button></div></div>
 <label>组合窗口<div class="measure"><input id="term" type="number" value="40" min="1" max="500"><span>ms</span></div></label>
 <button id="edit" class="settings">编辑规则与事件 <span>↗</span></button></section>
+<section id="trialPanel" class="panel trial" hidden><div class="panel-head"><div><div class="kicker">TAKE COMPARISON</div><h2>录入与规则对照</h2></div><div class="trial-buttons"><button id="otherTake">打开另一条输入</button><button id="unpin">清除基准</button></div></div>
+<p id="trialContext"></p><div id="trialCards"></div><div id="trialNotes"></div><details><summary>查看逐条输出</summary><div id="trialStreams"></div></details></section>
 <div class="layout"><div class="primary">
 <section class="panel timeline"><div class="panel-head"><div><div class="kicker">INPUT TIMELINE</div><h2>输入时间线</h2></div><div class="legend"><span class="dot"></span> 按下 <span class="ring"></span> 松开</div></div>
 <div class="chart-scroll"><svg id="chart" aria-label="可拖动的按键时序图" role="group"></svg></div>
@@ -19,4 +21,4 @@
 <section class="capture"><div><h2>工作台键区录制</h2><p>开始后在下方键区输入。移出焦点即停止，保留已采集边沿。</p></div><button id="record">开始录制</button><div id="pad" tabindex="0" role="group" aria-label="录制键区">录制键区 · 等待开始</div></section>
 <footer>QMK 0.27.0 · 9f76541b<span>单逻辑层 / 1 ms 扫描 / 同毫秒先处理定时任务</span></footer>
 </main><dialog id="editor"><form method="dialog"><div class="panel-head"><h2>编辑规则与事件</h2><button value="cancel" aria-label="关闭">×</button></div><p>支持 A–Z、0–9、Esc、Tab、Enter、Space、Backspace。事件按时间排列，同毫秒保留输入顺序。</p><label>规则 JSON<textarea id="ruleText" rows="4" spellcheck="false"></textarea></label><label>事件 JSON<textarea id="eventText" rows="9" spellcheck="false"></textarea></label><div id="editError" role="alert"></div><button id="apply" type="button" class="light">验证并应用</button></form></dialog>
-<script src="engine.js"></script><script src="app.js"></script></body></html>
+<script src="engine.js"></script><script src="trials.js"></script><script src="app.js"></script></body></html>
