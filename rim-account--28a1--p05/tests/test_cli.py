@@ -49,7 +49,7 @@ class Reports(unittest.TestCase):
         for field, metric in [("sherds","sherds"), ("weight_g","weight_g"), ("rim_eve","measured_eve")]:
             self.assertEqual(sum(Decimal(r[metric] or "0") for r in data), Decimal(target[field]))
         self.assertEqual(len(self.read("unrecorded.csv")), 3)
-        self.assertIn("2?", self.read("records.csv")[3]["source"])
+        self.assertIn("直径栏为 ?", self.read("records.csv")[3]["source"])
 
     def test_filter_keeps_site_denominator(self):
         p = self.command(ROOT / "examples/west_mersea.csv", "--context", "F22", "--fabric", "F48D")

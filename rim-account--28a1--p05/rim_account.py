@@ -1,12 +1,16 @@
 """按全场基数计算口沿 EVE 与克重份额，生成可回溯的陶片登记簿。"""
 import argparse
 import csv
+import ctypes
+import errno
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import tempfile
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -15,7 +19,7 @@ from pathlib import Path
 COLUMNS = "batch_id context fabric form sherds weight_g rim_status rim_pct".split()
 DIMENSIONS = ("context", "fabric", "form")
 STATES = ("measured", "unmeasurable", "no_rim", "unrecorded")
-DETAIL = ["input_line", *COLUMNS, "source"]
+DETAIL = ["input_line_start", "input_line", *COLUMNS, "source"]
 METRICS = ["batches", "sherds", "weight_g", *[s + "_batches" for s in STATES],
            "measured_eve", "site_eve_pct", "site_weight_pct"]
 NUMBER = re.compile(r"[0-9]{1,12}(?:\.[0-9]{1,6})?\Z")
@@ -36,16 +40,24 @@ def share(part, whole):
 
 
 def read_rows(raw):
-    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    header = reader.fieldnames or []
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    header = next(reader, [])
     if sorted(header) not in (sorted(COLUMNS), sorted(COLUMNS + ["source"])):
         raise ValueError(f"表头须各含一次 {', '.join(COLUMNS)}，可选 source")
     rows, seen = [], set()
-    for row in reader:
+    start = reader.line_num + 1
+    for values in reader:
+        row_start, start = start, reader.line_num + 1
+        if not values:
+            continue
         try:
-            if None in row or any(x is None for x in row.values()):
+            if len(values) != len(header):
                 raise ValueError("字段数量与表头不符")
-            row = {k: v.strip() for k, v in row.items()}
+            row = dict(zip(header, values))
+            for key in ("batch_id", *DIMENSIONS):
+                if any(unicodedata.category(c) in {"Cc", "Zl", "Zp"} for c in row[key]):
+                    raise ValueError(f"{key} 只接受单行标识，不可含控制字符")
+            row = {k: (v if k == "source" else v.strip()) for k, v in row.items()}
             for key in ("batch_id", *DIMENSIONS):
                 if not row[key]:
                     raise ValueError(f"{key} 缺值")
@@ -65,7 +77,7 @@ def read_rows(raw):
                     raise ValueError("单条观测须大于 0% 且不超过 100%，混批请拆分")
             elif pct:
                 raise ValueError(f"{state} 的 rim_pct 必须留空")
-            rows.append(dict(row, input_line=reader.line_num, source=row.get("source", "")))
+            rows.append(dict(row, input_line_start=row_start, input_line=reader.line_num, source=row.get("source", "")))
         except ValueError as err:
             raise ValueError(f"CSV 第 {reader.line_num} 行：{err}") from err
     if not rows:
@@ -98,9 +110,32 @@ class Totals:
 
 def write_csv(path, fields, rows):
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def publish(stage, target):
+    """在一次文件系统操作中检查新名称并发布整份目录。"""
+    if os.name == "nt":
+        # Windows 的 os.rename 在目标存在时抛出 FileExistsError。
+        stage.rename(target)
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    src, dst = os.fsencode(stage), os.fsencode(target)
+    if sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
+        # AT_FDCWD, RENAME_NOREPLACE
+        result = libc.renameat2(-100, src, -100, dst, 1)
+    elif sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        # RENAME_EXCL
+        result = libc.renamex_np(src, dst, 4)
+    else:
+        raise OSError("此平台未提供目录排他发布接口，请使用支持的平台")
+    if result:
+        code = ctypes.get_errno()
+        if code in (errno.EEXIST, errno.ENOTEMPTY):
+            raise FileExistsError(f"输出路径已存在，请另选新目录：{target}")
+        raise OSError(code, os.strerror(code), target)
 
 
 def report(input_path, target, dimensions, context=None, fabric=None):
@@ -108,6 +143,7 @@ def report(input_path, target, dimensions, context=None, fabric=None):
     rows = read_rows(raw)
     site, selection = Totals(), Totals()
     groups, contexts = defaultdict(Totals), defaultdict(Totals)
+    coverage = defaultdict(Totals)
     selected = []
     for row in rows:
         site.add(row)
@@ -117,7 +153,9 @@ def report(input_path, target, dimensions, context=None, fabric=None):
             continue
         selected.append(row)
         selection.add(row)
-        groups[tuple(row[k] for k in dimensions)].add(row)
+        group = tuple(row[k] for k in dimensions)
+        groups[group].add(row)
+        coverage[group, row["rim_status"]].add(row)
         contexts[row["context"]].add(row)
     if not selected:
         raise ValueError("找不到匹配批次，请核对筛选条件")
@@ -140,6 +178,18 @@ def report(input_path, target, dimensions, context=None, fabric=None):
         stage.mkdir()
         write_csv(stage / "groups.csv", [*dimensions, *METRICS], (
             dict(zip(dimensions, key), **g.metrics(site)) for key, g in sorted(groups.items())))
+        by_status = []
+        for (group, state), amounts in sorted(coverage.items()):
+            metrics = amounts.metrics(site)
+            by_status.append({
+                **dict(zip(dimensions, group)), "rim_status": state,
+                "batches": metrics["batches"], "sherds": amounts.sherds, "weight_g": metrics["weight_g"],
+                "measured_eve": metrics["measured_eve"],
+                "group_weight_pct": share(amounts.grams, groups[group].grams),
+                "site_weight_pct": metrics["site_weight_pct"],
+            })
+        write_csv(stage / "coverage.csv", [*dimensions, "rim_status", "batches", "sherds", "weight_g",
+                  "measured_eve", "group_weight_pct", "site_weight_pct"], by_status)
         write_csv(stage / "records.csv", DETAIL, selected)
         write_csv(stage / "unmeasurable.csv", DETAIL, (r for r in selected if r["rim_status"] == "unmeasurable"))
         write_csv(stage / "unrecorded.csv", DETAIL, (r for r in selected if r["rim_status"] == "unrecorded"))
@@ -148,7 +198,7 @@ def report(input_path, target, dimensions, context=None, fabric=None):
                         group_by=dimensions, context=context, fabric=fabric,
                         site=site.metrics(site), selected=selection.metrics(site))
         (stage / "scope.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        stage.rename(target)
+        publish(stage, target)
     return message
 
 
