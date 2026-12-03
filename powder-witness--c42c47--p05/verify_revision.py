@@ -45,6 +45,19 @@ with tempfile.TemporaryDirectory() as td:
     run(paired/"session.json",root/"replay",{})
     bytes_match(paired,root/"replay")
     print("PASS mixed Chinese/Latin/Greek titles and phase names, zero glyph warnings; portable bundle byte-identical")
+    long_cfg=load_config(root, "examples/review.json")
+    identifiers=["CaCO3_Calcite_COD9009668_CuKa_295K_BatchA",
+                 "SiO2_Quartz_COD5000035_CuKa_295K_BatchB",
+                 "CaCO3_Calcite_COD9999999_CuKa_295K_BatchA"]
+    for candidate, identifier in zip(long_cfg["candidates"], identifiers):
+        candidate["name"] = identifier
+    (root/"long.json").write_text(json.dumps(long_cfg))
+    run(root/"long.json", root/"long", {})
+    key=records(root/"long/phase-key.csv")
+    assert [row["phase"] for row in key] == identifiers
+    assert len({row["printed_label"] for row in key}) == 3
+    assert all(row["printed_label"].startswith(f"[{i}]") for i,row in enumerate(key,1))
+    print("PASS three long identifiers, including identical edges, retain distinct keys")
     original=run(base/"demo/session.json",root/"v1",{})
     assert original==json.loads((base/"demo/summary.json").read_text())
     for file in ("peaks.csv","reflections.csv","outside.csv","summary.json"):

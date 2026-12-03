@@ -2,7 +2,7 @@
 import csv
 import json
 import math
-import textwrap
+import unicodedata
 
 import matplotlib
 matplotlib.use("Agg")
@@ -88,6 +88,30 @@ def font_families(text):
     raise ValueError(f"标题或相名缺少可显示 {absent} 的字体。请安装 Noto Sans CJK 或相应文字字体再导出。")
 
 
+def label_width(text):
+    return sum(2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+               for ch in text if not unicodedata.combining(ch))
+
+
+def fit_edge(chars, limit):
+    kept = []
+    width = 0
+    for ch in chars:
+        width += label_width(ch)
+        if width > limit:
+            break
+        kept.append(ch)
+    return "".join(kept)
+
+
+def phase_label(name, number):
+    if label_width(name) <= 16:
+        return name
+    first = fit_edge(name, 12)
+    last = fit_edge(reversed(name), 12)[::-1]
+    return f"[{number}] {first}\n…{last}"
+
+
 def draw(path, cfg, obs, result, states, summary):
     """Separate normalized observation and model tracks on a shared 2θ ruler."""
     fonts = font_families(cfg["title"] + "".join(result))
@@ -95,7 +119,7 @@ def draw(path, cfg, obs, result, states, summary):
     fig, axes = plt.subplots(count+1,1,sharex=True,figsize=(10.5,3.3+1.05*count),
                              gridspec_kw={"height_ratios":[1.65]+[1]*count})
     fig.patch.set_facecolor("#faf9f4")
-    fig.subplots_adjust(left=.15,right=.965,top=1-1.30/(3.3+1.05*count),bottom=1.12/(3.3+1.05*count),hspace=.32)
+    fig.subplots_adjust(left=.20 if any(label_width(name) > 16 for name in result) else .15,right=.965,top=1-1.30/(3.3+1.05*count),bottom=1.12/(3.3+1.05*count),hspace=.32)
     fig.text(.04, .95, (cfg["title"][:65]+"…" if len(cfg["title"])>66 else cfg["title"]), fontfamily=fonts, fontsize=18, weight="bold",va="top",color="#202d36")
     fig.text(.04,.95-.42/(3.3+1.05*count),
              f'λ {cfg["wavelength"]:.6f} Å     |     ±{cfg["tolerance"]:g}° matching window     |     model floor {cfg["min_relative"]:g}%     |     offset {cfg["offset"]:+g}°',
@@ -116,17 +140,22 @@ def draw(path, cfg, obs, result, states, summary):
         oa.plot(angle,100*intensity/max_count,marker={"unique":"o","ambiguous":"D","unassigned":"x"}[state],
                 color=COLORS[state],ms=4)
     def side(ax, title, note):
-        ax.text(-.02,.53,textwrap.fill(title,16),transform=ax.transAxes,ha="right",va="bottom",fontfamily=fonts,fontsize=10,weight="bold")
+        ax.text(-.02,.53,title,transform=ax.transAxes,ha="right",va="bottom",fontfamily=fonts,fontsize=10,weight="bold")
         ax.text(-.02,.38,note,transform=ax.transAxes,ha="right",va="top",fontsize=8,color="#46515a")
     side(oa,"Observed",f"{len(obs)} picked")
     legends = [Line2D([],[],color=c,ls="",marker=m,ms=5,label=l)
                for c,m,l in [(COLORS["unique"],"o","one phase"),(COLORS["ambiguous"],"D","shared"),(COLORS["unassigned"],"x","unassigned")]]
     oa.legend(handles=legends,ncol=3,loc="lower right",bbox_to_anchor=(1,1.0),frameon=False,fontsize=8,handlelength=1,columnspacing=1)
-    for ax,(name,(lines,assigned,_)),s in zip(axes[1:],result.items(),summary):
+    phase_key = []
+    for index, (ax,(name,(lines,assigned,_)),s) in enumerate(zip(axes[1:],result.items(),summary), 1):
         chosen = set(assigned.values())
         for j,p in enumerate(lines):
             ax.vlines(p.angle,0,p.intensity,color=PHASE_COLOR,linestyle="solid" if j in chosen else "dashed",lw=1.55)
-        side(ax,textwrap.shorten(name,32,placeholder="…"),f'{s["matches"]}/{len(obs)} matched')
+        label = phase_label(name, index)
+        phase_key.append({"track": index, "printed_label": label.replace("\n", " "), "phase": name})
+        side(ax, label, f'{s["matches"]}/{len(obs)} matched')
+    if any(row["printed_label"] != row["phase"] for row in phase_key):
+        save_csv(path.with_name("phase-key.csv"), ["track", "printed_label", "phase"], phase_key)
     axes[-1].set_xlim(cfg["range"])
     axes[-1].set_xlabel("2θ (degrees)  ·  each track normalized to its strongest line",fontsize=9)
     fig.text(.15,.035,"Model sticks: solid = assigned     dashed = missing",color="#46515a",fontsize=8)

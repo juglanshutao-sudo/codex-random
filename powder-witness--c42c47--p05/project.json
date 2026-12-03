@@ -10,7 +10,7 @@
   "core_mechanism": "按倒易晶格、占位及结构因子生成粉末反射，合并同角等价族；对有序峰列作一对一容差匹配，保留同一实测峰兼容的不同相及单相拟合的剩余证据。",
   "main_user_action": "导入候选结构和实测峰表，指定波长、角度范围与仪器容差，比较候选，保存有残差和未分配峰的对照单。",
   "inputs_outputs": "CIF、含 2θ／强度的 CSV、波长 Å → 候选峰叠图、逐峰 hkl/残差/歧义与未配列表、可重跑配置。",
-  "version": "V3",
+  "version": "V4",
   "status": "待独立复验",
   "run": "python powder.py examples/review.json my-result",
   "demo": "review-demo/overlay.png",
@@ -24,5 +24,6 @@
     "evidence/v3.txt",
     "review-demo/sensitivity.md",
     "review-demo/sensitivity-pairs.csv"
-  ]
+  ],
+  "revision_maintainer": "/root"
 }

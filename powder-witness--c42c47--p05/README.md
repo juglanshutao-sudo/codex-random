@@ -88,3 +88,7 @@ Gemmi 0.7.3 从晶胞计算倒易晶格并处理空间群消光，将特殊位�
 | [pymatgen XRDCalculator 文档](https://pymatgen.org/pymatgen.analysis.diffraction.html)，阅读波长、归一化、晶面族和多结构比较接口 | 检验独立倒易晶格/结构因子结果所需的输出量；本实现使用 Gemmi，未执行跨引擎对拍。|
 | [Gemmi scattering 文档](https://gemmi.readthedocs.io/en/latest/scattering.html)，阅读小分子结构因子与占位约定、实跑 0.7.3 | 处理特殊位置、等价反射及相对强度；核验室温硅的消光和强度次序。|
 | [NBS 标准硅表](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-13.pdf#page=41)，实读印刷页 35 | 独立实验数值校验六个绝对峰位，支持固定波长的程序回归；现场仪器还需要同次标样。|
+
+## V4 · 样品长标识
+
+多个晶相批号可能没有空格。叠图现在为超过轨名宽度的标识保留轨号、前缀及后缀，生成的 `phase-key.csv` 可按轨号还原完整名称，即使两个名称首尾相同也可分辨。用同一方解石实测数据导入两种长标识，逐项匹配数仍为 12、2、0。复验脚本另覆盖首尾完全相同的第三个标识。[实测导出](evidence/long-identifiers/overlay.png) · [完整名称对照](evidence/long-identifiers/phase-key.csv)
