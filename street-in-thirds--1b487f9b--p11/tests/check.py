@@ -33,6 +33,16 @@ def main():
             if r.height<.2 and abs(r.width/mm-100)<.3:horizontal.append(r)
         assert any(abs(r.y0/mm-246)<.3 for r in horizontal)
     print('8 A4 pages; six original pages have all poem text; each calibration stroke measures 100±0.3 mm.')
+    assert '到圆点停剪' in doc[0].get_text()
+    for i in range(6):
+        page=doc[i+2]
+        marks=page.get_drawings()
+        for y in (120,165):
+            assert any(abs(d['rect'].x0/mm-22.5)<.15 and abs(d['rect'].x1/mm-204)<.15
+                       and abs(d['rect'].y0/mm-y)<.15 and d['rect'].height<.1 for d in marks)
+        for b in range(3):
+            r=fitz.Rect(22.5*mm,(75+45*b)*mm,202.5*mm,(120+45*b)*mm)
+            assert LEAVES[i][b+1] in page.get_text(clip=r)
     pixels(doc[0]).resize((540,764)).save(dest/'assembly.png')
     pixels(doc[2]).resize((540,764)).save(dest/'print-leaf.png')
     triplets=list(product(range(6), repeat=3))
@@ -64,6 +74,24 @@ def main():
                 for k in range(b+1):page.locator('.picker').nth(b).get_by_role('button').nth(1).click()
             assert page.locator('#folio').inner_text().endswith('02 · 03 · 04')
             page.screenshot(path=dest/'mixed.png',full_page=True)
+            page.get_by_role('button',name='纸本翻叶单',exact=True).click()
+            rows=[line.replace('\n','') for line in page.locator('#slip-list li').all_inner_texts()]
+            assert rows==['屋上　02 修表间向左翻过 1 张','柜台　03 缝衣店向左翻过 2 张','路面　04 面包房向左翻过 3 张'],rows
+            page.screenshot(path=dest/'paper-route.png',full_page=True)
+            with page.expect_download() as slip:page.get_by_role('button',name='保存 A6 翻叶单').click()
+            slip.value.save_as(dest/'paper-route-234.svg')
+            card=ET.parse(dest/'paper-route-234.svg').getroot()
+            assert (card.get('width'),card.get('height'))==('148mm','105mm')
+            ctext=''.join(card.itertext())
+            for b,i in enumerate((1,2,3)):assert LEAVES[i][b+1] in ctext and f'向左翻过 {i} 张' in ctext
+            for triple,actions in zip(triplets,page.evaluate('(codes)=>codes.map(bandActions)',triplets)):
+                for b,i in enumerate(triple):
+                    r=actions[b]
+                    assert (r['moved'],r['number'],r['phrase'],r['store'])==(i,f'{i+1:02}',LEAVES[i][b+1],LEAVES[i][0])
+                    assert (r['motion']=='保留第一叶')==(i==0)
+            print('216 digital-to-paper instructions verified, including first and last leaf; 234 card downloaded at true A6, cut stop geometry and all 18 trimmed text bands agree.')
+            page.keyboard.press('Escape')
+            assert page.locator('#open-slip').evaluate('(b)=>b===document.activeElement')
             page.reload();assert page.locator('#folio').inner_text().endswith('02 · 03 · 04')
             page.set_viewport_size({'width':390,'height':844});page.screenshot(path=dest/'mobile.png',full_page=True);assert page.evaluate('document.documentElement.scrollWidth')==390
             with page.expect_download() as info:page.get_by_text('保存明信片').click()

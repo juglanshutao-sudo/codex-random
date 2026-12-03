@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
+from response_curve import read_curves
+
 
 @dataclass(frozen=True)
 class Band:
@@ -26,6 +28,22 @@ class Band:
                 raise ValueError('中心与 FWHM 必须为有限正数')
         if not (0 <= self.left < self.right < math.inf):
             raise ValueError('通带区间不可表示或超出物理轴')
+
+    mass_key = 'gaussian_mass'
+
+    @property
+    def support(self):
+        return [(self.left, self.right)]
+
+    @property
+    def support_length(self):
+        return self.width
+
+    def mass(self, lo, hi):
+        return gaussian_mass(self, lo, hi)
+
+    def describe(self):
+        return {'center_nm': float(self.center), 'fwhm_nm': float(self.width)}
 
     @property
     def left(self):
@@ -178,17 +196,21 @@ def union(intervals):
 
 def coverage(intervals, dst):
     segments = union(intervals)
-    return {'length_fraction': math.fsum((b - a) / dst.width for a, b in segments),
-            'response_fraction': math.fsum(gaussian_mass(dst, a, b) for a, b in segments)
-                                 / gaussian_mass(dst, dst.left, dst.right)}
+    return {'length_fraction': float(sum((b - a) for a, b in segments) / dst.support_length),
+            'response_fraction': math.fsum(dst.mass(a, b) for a, b in segments)
+                                 / math.fsum(dst.mass(a, b) for a, b in dst.support)}
 
 
 def overlaps(src, dst):
     result = []
     for index, band in enumerate(src):
-        a, b = max(band.left, dst.left), min(band.right, dst.right)
-        if b > a:
-            result.append((index, a, b, gaussian_mass(dst, a, b)))
+        for left, right in dst.support:
+            a, b = max(band.left, left), min(band.right, right)
+            if b > a:
+                mass = dst.mass(a, b)
+                if mass <= 0:
+                    raise ValueError('相交响应小于浮点表示范围')
+                result.append((index, a, b, mass))
     return result
 
 
@@ -202,36 +224,39 @@ def evaluate(lib, row, dst, matches, nominal):
             reason = 'missing_value'
         else:
             reason = None
-        entries.append({'source_band': i + 1, 'interval_nm': [a, b], 'gaussian_mass': mass,
+        entries.append({'source_band': i + 1, 'interval_nm': [a, b], dst.mass_key: mass,
                         'value': raw / lib.scale if reason is None else None,
                         'excluded': reason, 'weight': 0.0, 'contribution': 0.0})
         if reason is None:
             usable.append(entries[-1])
-    weighted_mass = math.fsum(e['gaussian_mass'] for e in usable)
+    weighted_mass = math.fsum(e[dst.mass_key] for e in usable)
     for e in usable:
-        e['weight'] = e['gaussian_mass'] / weighted_mass
+        e['weight'] = e[dst.mass_key] / weighted_mass
         e['contribution'] = e['weight'] * e['value']
     segments = union(e['interval_nm'] for e in usable)
     for entry in entries:
         entry['interval_nm'] = [float(endpoint) for endpoint in entry['interval_nm']]
     status = 'no_overlap' if not matches else 'no_valid_data'
     if usable:
-        status = 'full' if segments == [(dst.left, dst.right)] else 'partial'
-    return {'band': dst.name, 'center_nm': float(dst.center), 'fwhm_nm': float(dst.width),
+        status = 'full' if segments == dst.support else 'partial'
+    return {'band': dst.name, **dst.describe(),
             'value': math.fsum(e['contribution'] for e in usable) if usable else None,
             'status': status, 'nominal': nominal, 'valid': coverage(segments, dst), 'sources': entries}
 
 
-def run(header, targets, binary=None, source_bands=None):
+def run(header, targets=None, binary=None, source_bands=None, responses=None):
+    if (targets is None) == (responses is None):
+        raise ValueError('请选择目标 FWHM 表或 --response-curves 之一')
     library = read_library(header, binary, source_bands)
     plans = []
-    for target in read_band_table(targets):
+    models = read_curves(responses, factor) if responses else read_band_table(targets)
+    for target in models:
         matches = overlaps(library.bands, target)
         nominal = coverage(((a, b) for _, a, b, _ in matches), target)
         plans.append((target, matches, nominal))
     spectra = [{'row': i, 'name': name, 'bands': [evaluate(library, row, *p) for p in plans]}
                for i, (name, row) in enumerate(zip(library.names, library.rows), 1)]
-    return {'model': 'gaussian-fwhm', 'reflectance_scale_factor': library.scale,
+    return {'model': 'piecewise-linear-response' if responses else 'gaussian-fwhm', 'reflectance_scale_factor': library.scale,
             'source_bands': [{'index': i, 'name': b.name, 'center_nm': float(b.center), 'fwhm_nm': float(b.width),
                               'good': bool(ok)} for i, (b, ok) in enumerate(zip(library.bands, library.good), 1)],
             'spectra': spectra}
@@ -240,12 +265,13 @@ def run(header, targets, binary=None, source_bands=None):
 def main():
     parser = argparse.ArgumentParser(description='将 ENVI 谱库投到传感器通带并报告逐带覆盖及贡献。标准输出为 UTF-8 JSON。')
     parser.add_argument('header', type=Path, help='ENVI 光谱库 .hdr')
-    parser.add_argument('targets', type=Path, help='目标通带 CSV')
+    parser.add_argument('targets', type=Path, nargs='?', help='目标通带 CSV')
+    parser.add_argument('--response-curves', type=Path, help='分段线性目标响应 CSV')
     parser.add_argument('--binary', type=Path, help='显式指定配套谱库二进制')
     parser.add_argument('--source-bands', type=Path, help='与源波长逐列对应的 FWHM 表（相同 CSV 格式）')
     args = parser.parse_args()
     try:
-        result = run(args.header, args.targets, args.binary, args.source_bands)
+        result = run(args.header, args.targets, args.binary, args.source_bands, args.response_curves)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, OverflowError, struct.error) as exc:
         parser.exit(2, f'读取或计算失败：{exc}\n')

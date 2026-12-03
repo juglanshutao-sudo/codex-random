@@ -58,12 +58,14 @@ def guide():
     for heading,detail in lines:
         if heading:s+=txt(14,y,heading,4.4,INK,SANS);y+=8
         s+=txt(14,y,detail,3.35,INK,SANS);y+=12
-    # A dimensioned overview has the same 13:9 ratio as the paper book.
-    x,y=146,207
-    s+=rect(x,y,39,27,'none',f'stroke="{INK}" stroke-width=".3"')+rect(x,y,3,27,PALE)
-    for Y in (y+9,y+18):s+=line(x+3,Y,x+39,Y,INK,.3)
-    for Y in (y+4.5,y+13.5,y+22.5):s+=line(x+1.5,Y-1,x+1.5,Y+1,INK,.3)
-    s+=txt(14,216,'成品 195 × 135 mm；每道页条高 45 mm。',3.6)+txt(14,227,'订根 15 mm　｜　两条横缝各长 180 mm',3.6)+ruler()
+    s+=txt(14,214,'开本 195 × 135 mm，每带高 45 mm。',3.45)+txt(14,222,'订根 15 mm，两条横缝各长 180 mm。',3.45)+txt(14,230,'实线是裁缝；虚线只压折。',3.45)
+    # Enlarged detail of either stopping point. The attached spine is shaded.
+    s+=rect(106,201,90,35,'#f1ecde')+rect(109,212,25,21,'#cbd5c0')
+    s+=txt(110,208,'横缝终点 · 局部放大',3.8,INK,SANS)
+    s+=line(134,211,134,234,INK,.45).replace('/>',' stroke-dasharray="1.1,0.85"/>')
+    s+=line(134,222,194,222,INK,.45)+circ(134,222,1.35,PAPER,INK,.45)
+    s+=path('M187 216h-38m3-1.4-3 1.4 3 1.4',stroke='#825036',w=.48)
+    s+=txt(111,225,'订根',3.25,INK,SANS)+txt(138,231,'到圆点停剪',3.2,INK,SANS)+txt(162,214,'从书口向左',3.1,INK,SANS)+ruler()
     return sheet(s)
 
 def generate_reader():
@@ -72,7 +74,7 @@ def generate_reader():
         ps+=f'<div class="picker"><div><small></small><strong></strong></div><div class="controls"><button aria-label="{label}上一叶">←</button><button aria-label="{label}下一叶">→</button></div></div>'
         for i in range(6):
             tm+=f'<template id="s{b}{i}">'+svg(band(b,i))+'</template>'
-    reader=(ROOT/'src/reader.html').read_text().replace('%%DATA%%',json.dumps(LEAVES,ensure_ascii=False)).replace('%%TEMPLATES%%',tm).replace('%%PICKERS%%',ps)
+    reader=(ROOT/'src/reader.html').read_text().replace('%%DATA%%',json.dumps(LEAVES,ensure_ascii=False)).replace('%%TEMPLATES%%',tm).replace('%%PICKERS%%',ps).replace('%%TICKET%%',(ROOT/'src/ticket.js').read_text())
     (ROOT/'index.html').write_text(reader)
 
 def generate():
