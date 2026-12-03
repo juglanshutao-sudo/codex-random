@@ -1,0 +1,440 @@
+{
+  "python": "3.12.14",
+  "graphs": 27,
+  "solves": 216,
+  "matched_certificate_pairs": 108,
+  "medians": {
+    "chain/16/forward": {
+      "global": {
+        "scans": 32,
+        "updates": 15,
+        "median_certificate_ns": 13550.5,
+        "median_value_ns": 15998.0,
+        "median_verify_ns": 8207.5
+      },
+      "scc": {
+        "scans": 15,
+        "updates": 15,
+        "median_certificate_ns": 19974.5,
+        "median_value_ns": 15963.5,
+        "median_verify_ns": 8607.5
+      }
+    },
+    "chain/16/reverse": {
+      "global": {
+        "scans": 240,
+        "updates": 120,
+        "median_certificate_ns": 28362.0,
+        "median_value_ns": 12854.5,
+        "median_verify_ns": 6760.0
+      },
+      "scc": {
+        "scans": 15,
+        "updates": 15,
+        "median_certificate_ns": 18236.5,
+        "median_value_ns": 14041.5,
+        "median_verify_ns": 6520.0
+      }
+    },
+    "chain/16/shuffle": {
+      "global": {
+        "scans": 160,
+        "updates": 79,
+        "median_certificate_ns": 19824.0,
+        "median_value_ns": 11848.0,
+        "median_verify_ns": 6044.0
+      },
+      "scc": {
+        "scans": 15,
+        "updates": 15,
+        "median_certificate_ns": 16659.5,
+        "median_value_ns": 11567.5,
+        "median_verify_ns": 6034.0
+      }
+    },
+    "chain/64/forward": {
+      "global": {
+        "scans": 128,
+        "updates": 63,
+        "median_certificate_ns": 38997.5,
+        "median_value_ns": 38592.0,
+        "median_verify_ns": 17375.5
+      },
+      "scc": {
+        "scans": 63,
+        "updates": 63,
+        "median_certificate_ns": 64154.5,
+        "median_value_ns": 39408.5,
+        "median_verify_ns": 16920.0
+      }
+    },
+    "chain/64/reverse": {
+      "global": {
+        "scans": 4032,
+        "updates": 2016,
+        "median_certificate_ns": 331110.0,
+        "median_value_ns": 42753.0,
+        "median_verify_ns": 20400.5
+      },
+      "scc": {
+        "scans": 63,
+        "updates": 63,
+        "median_certificate_ns": 65442.0,
+        "median_value_ns": 39433.0,
+        "median_verify_ns": 17290.0
+      }
+    },
+    "chain/64/shuffle": {
+      "global": {
+        "scans": 2112,
+        "updates": 1062,
+        "median_certificate_ns": 190612.0,
+        "median_value_ns": 39438.5,
+        "median_verify_ns": 19339.0
+      },
+      "scc": {
+        "scans": 63,
+        "updates": 63,
+        "median_certificate_ns": 66743.5,
+        "median_value_ns": 47140.0,
+        "median_verify_ns": 18893.0
+      }
+    },
+    "chain/256/forward": {
+      "global": {
+        "scans": 512,
+        "updates": 255,
+        "median_certificate_ns": 151770.0,
+        "median_value_ns": 158159.0,
+        "median_verify_ns": 63934.5
+      },
+      "scc": {
+        "scans": 255,
+        "updates": 255,
+        "median_certificate_ns": 304621.0,
+        "median_value_ns": 186571.0,
+        "median_verify_ns": 62963.0
+      }
+    },
+    "chain/256/reverse": {
+      "global": {
+        "scans": 65280,
+        "updates": 32640,
+        "median_certificate_ns": 5215877.0,
+        "median_value_ns": 181594.0,
+        "median_verify_ns": 67750.0
+      },
+      "scc": {
+        "scans": 255,
+        "updates": 255,
+        "median_certificate_ns": 285607.5,
+        "median_value_ns": 167913.5,
+        "median_verify_ns": 64636.0
+      }
+    },
+    "chain/256/shuffle": {
+      "global": {
+        "scans": 34048,
+        "updates": 17136,
+        "median_certificate_ns": 3075235.5,
+        "median_value_ns": 174623.0,
+        "median_verify_ns": 69292.5
+      },
+      "scc": {
+        "scans": 255,
+        "updates": 255,
+        "median_certificate_ns": 295157.0,
+        "median_value_ns": 205684.5,
+        "median_verify_ns": 64505.0
+      }
+    },
+    "blocks8/16/forward": {
+      "global": {
+        "scans": 34,
+        "updates": 15,
+        "median_certificate_ns": 15137.5,
+        "median_value_ns": 35332.0,
+        "median_verify_ns": 13279.5
+      },
+      "scc": {
+        "scans": 33,
+        "updates": 15,
+        "median_certificate_ns": 17331.0,
+        "median_value_ns": 27220.5,
+        "median_verify_ns": 10135.0
+      }
+    },
+    "blocks8/16/reverse": {
+      "global": {
+        "scans": 255,
+        "updates": 120,
+        "median_certificate_ns": 27205.5,
+        "median_value_ns": 24611.0,
+        "median_verify_ns": 8973.5
+      },
+      "scc": {
+        "scans": 113,
+        "updates": 57,
+        "median_certificate_ns": 19128.0,
+        "median_value_ns": 25062.0,
+        "median_verify_ns": 8478.0
+      }
+    },
+    "blocks8/16/shuffle": {
+      "global": {
+        "scans": 170,
+        "updates": 79,
+        "median_certificate_ns": 19023.0,
+        "median_value_ns": 23424.5,
+        "median_verify_ns": 7747.0
+      },
+      "scc": {
+        "scans": 89,
+        "updates": 40,
+        "median_certificate_ns": 16169.0,
+        "median_value_ns": 24036.0,
+        "median_verify_ns": 7902.0
+      }
+    },
+    "blocks8/64/forward": {
+      "global": {
+        "scans": 142,
+        "updates": 63,
+        "median_certificate_ns": 41046.0,
+        "median_value_ns": 96638.0,
+        "median_verify_ns": 20129.5
+      },
+      "scc": {
+        "scans": 135,
+        "updates": 63,
+        "median_certificate_ns": 50530.0,
+        "median_value_ns": 94479.5,
+        "median_verify_ns": 21085.5
+      }
+    },
+    "blocks8/64/reverse": {
+      "global": {
+        "scans": 4473,
+        "updates": 2016,
+        "median_certificate_ns": 325927.0,
+        "median_value_ns": 100058.0,
+        "median_verify_ns": 20876.0
+      },
+      "scc": {
+        "scans": 455,
+        "updates": 231,
+        "median_certificate_ns": 64084.5,
+        "median_value_ns": 93974.5,
+        "median_verify_ns": 19989.5
+      }
+    },
+    "blocks8/64/shuffle": {
+      "global": {
+        "scans": 2414,
+        "updates": 1040,
+        "median_certificate_ns": 229990.0,
+        "median_value_ns": 96423.0,
+        "median_verify_ns": 23269.5
+      },
+      "scc": {
+        "scans": 335,
+        "updates": 149,
+        "median_certificate_ns": 57165.0,
+        "median_value_ns": 96607.5,
+        "median_verify_ns": 20415.0
+      }
+    },
+    "blocks8/256/forward": {
+      "global": {
+        "scans": 574,
+        "updates": 255,
+        "median_certificate_ns": 164834.0,
+        "median_value_ns": 438148.0,
+        "median_verify_ns": 73829.0
+      },
+      "scc": {
+        "scans": 543,
+        "updates": 255,
+        "median_certificate_ns": 241778.0,
+        "median_value_ns": 377548.5,
+        "median_verify_ns": 80144.0
+      }
+    },
+    "blocks8/256/reverse": {
+      "global": {
+        "scans": 73185,
+        "updates": 32640,
+        "median_certificate_ns": 5568774.5,
+        "median_value_ns": 432350.0,
+        "median_verify_ns": 76197.5
+      },
+      "scc": {
+        "scans": 1823,
+        "updates": 927,
+        "median_certificate_ns": 288747.0,
+        "median_value_ns": 458233.0,
+        "median_verify_ns": 74400.0
+      }
+    },
+    "blocks8/256/shuffle": {
+      "global": {
+        "scans": 37310,
+        "updates": 16060,
+        "median_certificate_ns": 3492682.5,
+        "median_value_ns": 416546.5,
+        "median_verify_ns": 79452.5
+      },
+      "scc": {
+        "scans": 1343,
+        "updates": 598,
+        "median_certificate_ns": 248112.5,
+        "median_value_ns": 439685.5,
+        "median_verify_ns": 74495.5
+      }
+    },
+    "ring/16/forward": {
+      "global": {
+        "scans": 32,
+        "updates": 15,
+        "median_certificate_ns": 14466.5,
+        "median_value_ns": 28687.5,
+        "median_verify_ns": 12929.5
+      },
+      "scc": {
+        "scans": 32,
+        "updates": 15,
+        "median_certificate_ns": 13405.0,
+        "median_value_ns": 40019.0,
+        "median_verify_ns": 11477.0
+      }
+    },
+    "ring/16/reverse": {
+      "global": {
+        "scans": 240,
+        "updates": 120,
+        "median_certificate_ns": 30860.5,
+        "median_value_ns": 30730.5,
+        "median_verify_ns": 12644.0
+      },
+      "scc": {
+        "scans": 240,
+        "updates": 120,
+        "median_certificate_ns": 26684.5,
+        "median_value_ns": 28652.5,
+        "median_verify_ns": 10665.5
+      }
+    },
+    "ring/16/shuffle": {
+      "global": {
+        "scans": 160,
+        "updates": 79,
+        "median_certificate_ns": 22408.0,
+        "median_value_ns": 28988.0,
+        "median_verify_ns": 11001.0
+      },
+      "scc": {
+        "scans": 160,
+        "updates": 79,
+        "median_certificate_ns": 20725.5,
+        "median_value_ns": 27931.0,
+        "median_verify_ns": 9924.5
+      }
+    },
+    "ring/64/forward": {
+      "global": {
+        "scans": 128,
+        "updates": 63,
+        "median_certificate_ns": 42402.5,
+        "median_value_ns": 313228.5,
+        "median_verify_ns": 32723.5
+      },
+      "scc": {
+        "scans": 128,
+        "updates": 63,
+        "median_certificate_ns": 47445.0,
+        "median_value_ns": 254291.0,
+        "median_verify_ns": 29829.5
+      }
+    },
+    "ring/64/reverse": {
+      "global": {
+        "scans": 4032,
+        "updates": 2016,
+        "median_certificate_ns": 319748.0,
+        "median_value_ns": 263189.5,
+        "median_verify_ns": 33325.0
+      },
+      "scc": {
+        "scans": 4032,
+        "updates": 2016,
+        "median_certificate_ns": 314775.5,
+        "median_value_ns": 292507.5,
+        "median_verify_ns": 33058.5
+      }
+    },
+    "ring/64/shuffle": {
+      "global": {
+        "scans": 2112,
+        "updates": 1062,
+        "median_certificate_ns": 206390.5,
+        "median_value_ns": 260831.0,
+        "median_verify_ns": 33294.0
+      },
+      "scc": {
+        "scans": 2112,
+        "updates": 1062,
+        "median_certificate_ns": 193742.0,
+        "median_value_ns": 276128.5,
+        "median_verify_ns": 32853.5
+      }
+    },
+    "ring/256/forward": {
+      "global": {
+        "scans": 512,
+        "updates": 255,
+        "median_certificate_ns": 169836.5,
+        "median_value_ns": 4179343.5,
+        "median_verify_ns": 124824.5
+      },
+      "scc": {
+        "scans": 512,
+        "updates": 255,
+        "median_certificate_ns": 203281.0,
+        "median_value_ns": 4366025.0,
+        "median_verify_ns": 122621.5
+      }
+    },
+    "ring/256/reverse": {
+      "global": {
+        "scans": 65280,
+        "updates": 32640,
+        "median_certificate_ns": 5434861.0,
+        "median_value_ns": 3819381.5,
+        "median_verify_ns": 124519.0
+      },
+      "scc": {
+        "scans": 65280,
+        "updates": 32640,
+        "median_certificate_ns": 5414386.0,
+        "median_value_ns": 4056316.5,
+        "median_verify_ns": 120934.0
+      }
+    },
+    "ring/256/shuffle": {
+      "global": {
+        "scans": 34048,
+        "updates": 17136,
+        "median_certificate_ns": 3285320.5,
+        "median_value_ns": 3942883.5,
+        "median_verify_ns": 121229.5
+      },
+      "scc": {
+        "scans": 34048,
+        "updates": 17136,
+        "median_certificate_ns": 3499458.0,
+        "median_value_ns": 4497419.5,
+        "median_verify_ns": 140222.5
+      }
+    }
+  }
+}

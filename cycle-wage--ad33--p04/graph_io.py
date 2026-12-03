@@ -1,5 +1,6 @@
 """Shared JSON contract. The verifier and solver share no graph algorithms."""
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
@@ -16,6 +17,12 @@ class Edge(NamedTuple):
 class Graph:
     n: int
     edges: tuple[Edge, ...]
+
+
+def configure_cli_integers():
+    """The command-line process exchanges arbitrary-length decimal JSON integers."""
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
 
 
 def read_json(path):

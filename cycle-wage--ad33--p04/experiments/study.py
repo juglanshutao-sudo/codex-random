@@ -48,7 +48,7 @@ def fraction_of(cert):
     return Fraction(*cert["mean"]) if cert["status"] == "optimal" else None
 
 
-def check_small(out):
+def check_small(out, method):
     table = Counter()
     times = defaultdict(lambda: defaultdict(list))
     fields = "family case n m arcs optimum baseline cycles witness translated affine value_ns certificate_ns verify_ns baseline_ns dp_scans dp_updates bf_scans bf_updates".split()
@@ -56,7 +56,7 @@ def check_small(out):
         csvout = csv.DictWriter(dest, fieldnames=fields)
         csvout.writeheader()
         for family, tag, graph in small_cases():
-            cert, stats = solve(graph)
+            cert, stats = solve(graph, method)
             checked = check(graph, cert)
             t0 = perf_counter_ns()
             ref, count = enumerate_minimum(graph)
@@ -64,11 +64,11 @@ def check_small(out):
             q = fraction_of(cert)
             # Positive rescaling and an integer translation test two invariants at once.
             other = Graph(graph.n, tuple(e._replace(w=3*e.w - 7) for e in graph.edges))
-            alt, _ = solve(other)
+            alt, _ = solve(other, method)
             check(other, alt)
             shifted = fraction_of(alt)
             translated_graph = Graph(graph.n, tuple(e._replace(w=e.w + 13) for e in graph.edges))
-            moved, _ = solve(translated_graph)
+            moved, _ = solve(translated_graph, method)
             check(translated_graph, moved)
             translation = fraction_of(moved)
             if (q != ref or shifted != (None if q is None else 3*q - 7)
@@ -90,7 +90,7 @@ def check_small(out):
                            for f, metrics in times.items()})
 
 
-def scale(out):
+def scale(out, method):
     rows = []
     for n in (32, 64, 128, 256):
         rng = random.Random(SEED + n)
@@ -98,7 +98,7 @@ def scale(out):
         triples.extend((rng.randrange(n), rng.randrange(n), rng.randrange(-100, 101)) for _ in range(3*n))
         graph = make_graph(n, triples)
         for trial in range(3):
-            cert, stats = solve(graph)
+            cert, stats = solve(graph, method)
             verified = check(graph, cert)
             rows.append(dict(n=n, m=len(graph.edges), seed=SEED+n, trial=trial, mean=str(fraction_of(cert)),
                              verify_ns=verified["verify_ns"], **stats))
@@ -111,11 +111,13 @@ def scale(out):
 def main():
     parser = argparse.ArgumentParser(description="保存原始图、精确基线、比例平移结果和三阶段成本")
     parser.add_argument("--output", required=True, type=Path)
-    out = parser.parse_args().output
+    parser.add_argument("--potential-method", choices=("scc", "global"), default="scc")
+    args = parser.parse_args()
+    out = args.output
     out.mkdir(exist_ok=True, parents=True)
-    result = check_small(out)
-    scale(out)
-    result.update(python=platform.python_version(), seed=SEED, transformations=["w'=w+13", "w'=3w-7"],
+    result = check_small(out, args.potential_method)
+    scale(out, args.potential_method)
+    result.update(potential_method=args.potential_method, python=platform.python_version(), seed=SEED, transformations=["w'=w+13", "w'=3w-7"],
                   mismatches=0, verified_scale_trials=12)
     data = json.dumps(result, indent=2, ensure_ascii=False)
     (out / "summary.json").write_text(data + "\n", encoding="utf8")

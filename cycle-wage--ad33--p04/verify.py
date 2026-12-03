@@ -3,7 +3,7 @@ import argparse
 import json
 from math import gcd
 from time import perf_counter_ns
-from graph_io import fields, graph_from_json, read_json
+from graph_io import configure_cli_integers, fields, graph_from_json, read_json
 
 
 def check(graph, cert):
@@ -67,6 +67,7 @@ def main():
     parser.add_argument("graph")
     parser.add_argument("certificate")
     args = parser.parse_args()
+    configure_cli_integers()
     try:
         result = check(graph_from_json(read_json(args.graph)), read_json(args.certificate))
     except (ValueError, OSError) as exc:

@@ -8,24 +8,25 @@
   },
   "median_ns": {
     "named": {
-      "value_ns": 17436,
-      "certificate_ns": 7992,
-      "verify_ns": 8392,
-      "baseline_ns": 5909
+      "value_ns": 18297,
+      "certificate_ns": 8242,
+      "verify_ns": 8322,
+      "baseline_ns": 5839
     },
     "ternary": {
-      "value_ns": 11658,
-      "certificate_ns": 3936,
-      "verify_ns": 4056,
-      "baseline_ns": 5237
+      "value_ns": 12248,
+      "certificate_ns": 4506,
+      "verify_ns": 4227,
+      "baseline_ns": 5488
     },
     "random": {
-      "value_ns": 11012.0,
-      "certificate_ns": 5829.0,
-      "verify_ns": 5328.0,
-      "baseline_ns": 5838.5
+      "value_ns": 12213.0,
+      "certificate_ns": 7085.5,
+      "verify_ns": 5528.0,
+      "baseline_ns": 5944.0
     }
   },
+  "potential_method": "scc",
   "python": "3.12.14",
   "seed": 12022026,
   "transformations": [

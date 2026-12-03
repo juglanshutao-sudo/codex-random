@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from time import perf_counter_ns
-from graph_io import graph_from_json, read_json
+from graph_io import configure_cli_integers, graph_from_json, read_json
 from karp import component_mean
 
 
@@ -77,25 +77,43 @@ def tight_cycle(adj):
     raise RuntimeError("未在紧边子图找到环")
 
 
-def dual_and_cycle(graph, mean, stats):
-    a, b = mean.as_integer_ratio()
-    weights = [b * edge.w - a for edge in graph.edges]
-    # Zero initial labels are the zero-weight arcs out of a universal source.
-    h = [0] * graph.n
-    for _ in range(graph.n - 1):
-        changed = False
-        for edge, cost in zip(graph.edges, weights):
-            stats["bf_scans"] += 1
+def relax_sweeps(weighted, h, limit, stats):
+    for _ in range(limit):
+        updates = 0
+        for edge, cost in weighted:
             candidate = h[edge.u] + cost
             if candidate < h[edge.v]:
                 h[edge.v] = candidate
-                stats["bf_updates"] += 1
-                changed = True
-        if not changed:
+                updates += 1
+        stats["bf_scans"] += len(weighted)
+        stats["bf_updates"] += updates
+        if updates == 0:
             break
+
+
+def dual_and_cycle(graph, mean, stats, method, groups, index):
+    a, b = mean.as_integer_ratio()
+    weighted = [(edge, b * edge.w - a) for edge in graph.edges]
+    # Initial labels represent the zero-weight arcs out of a universal source.
+    h = [0] * graph.n
+    if method == "global" or len(groups) == 1:
+        relax_sweeps(weighted, h, graph.n - 1, stats)
+    else:
+        internal = [[] for _ in groups]
+        outgoing = [[] for _ in groups]
+        for entry in weighted:
+            edge, _ = entry
+            component = index[edge.u]
+            buckets = internal if component == index[edge.v] else outgoing
+            buckets[component].append(entry)
+        for component, nodes in enumerate(groups):
+            # Incoming labels are final. Shortest internal paths can be simple.
+            relax_sweeps(internal[component], h, len(nodes) - 1, stats)
+            relax_sweeps(outgoing[component], h, 1, stats)
+            stats["scc_cross_scans"] += len(outgoing[component])
     tight = [[] for _ in h]
     reduced = {}
-    for edge, cost in zip(graph.edges, weights):
+    for edge, cost in weighted:
         slack = cost + h[edge.u] - h[edge.v]
         if slack < 0:
             raise RuntimeError(f"负约化成本 {edge.id}")
@@ -106,7 +124,9 @@ def dual_and_cycle(graph, mean, stats):
                 potential=h, slack=reduced, min_slack=min(reduced.values()))
 
 
-def solve(graph):
+def solve(graph, potential_method="scc"):
+    if potential_method not in ("scc", "global"):
+        raise ValueError("未知势算法")
     start = perf_counter_ns()
     groups, index = components(graph)
     internal = [[] for _ in groups]
@@ -114,7 +134,7 @@ def solve(graph):
         if index[e.u] == index[e.v]:
             internal[index[e.u]].append(e)
     stats = dict(scc_count=len(groups), cyclic_scc_count=0, dp_scans=0, dp_updates=0,
-                 bf_scans=0, bf_updates=0)
+                 bf_scans=0, bf_updates=0, scc_cross_scans=0, potential_method=potential_method)
     best = None
     for nodes, edges in zip(groups, internal):
         if not edges:
@@ -129,7 +149,7 @@ def solve(graph):
     if best is None:
         cert = dict(status="acyclic", order=[nodes[0] for nodes in groups])
     else:
-        cert = dual_and_cycle(graph, best, stats)
+        cert = dual_and_cycle(graph, best, stats, potential_method, groups, index)
     stats.update(value_ns=value_end - start, certificate_ns=perf_counter_ns() - value_end)
     return cert, stats
 
@@ -138,9 +158,12 @@ def main():
     parser = argparse.ArgumentParser(description="生成有向多重图的精确最小平均权环证书")
     parser.add_argument("graph", help="图 JSON 文件")
     parser.add_argument("--stats", action="store_true", help="将各阶段工作量和计时写到 stderr")
+    parser.add_argument("--potential-method", choices=("scc", "global"), default="scc",
+                        help="势重标号使用分量拓扑次序（默认）或全图扫描（基线）")
     args = parser.parse_args()
+    configure_cli_integers()
     try:
-        cert, stats = solve(graph_from_json(read_json(args.graph)))
+        cert, stats = solve(graph_from_json(read_json(args.graph)), args.potential_method)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"输入错误：{exc}\n")
     print(json.dumps(cert, ensure_ascii=False, indent=2))

@@ -56,11 +56,13 @@ def counterexamples():
                     nxt[e.v] = cost
         layers.append(nxt)
     reachable = {k: row[7] for k, row in enumerate(layers) if 7 in row}
-    ratios = {k: str(Fraction(reachable[8]-cost, 8-k)) for k, cost in reachable.items() if k < 8}
+    ratios = {k: Fraction(reachable[8]-cost, 8-k) for k, cost in reachable.items() if k < 8}
     arcs = {(e.u, e.v) for e in graph.edges}
     cert, _ = solve(graph)
     assert check(graph, cert)["mean"] == [1, 1]
-    assert ratios[6] == "1" and max(map(Fraction, ratios.values())) == 1
+    maximum = max(ratios.values())
+    maximizing_k = [k for k, value in ratios.items() if value == maximum]
+    assert maximum == Fraction(*cert["mean"]) and maximizing_k == [3, 6]
     assert all((v, u) not in arcs for u, v in arcs)
     big = graph_from_json(read_json(ROOT / "examples/near-tie.json"))
     q, _ = solve(big)
@@ -77,7 +79,8 @@ def counterexamples():
             raise AssertionError(f"accepted forged certificate {label}")
     return dict(
         wrong_length=dict(graph="examples/backpointer.json", target=7, exact_k_costs=reachable,
-                          ratios=ratios, minimizing_k=6, suggested_length=2, has_length_two_cycle=False,
+                          ratios={k: str(v) for k, v in ratios.items()}, maximizing_k=maximizing_k,
+                          selected_maximizing_k=6, suggested_length=2, has_length_two_cycle=False,
                           certified_cycle=cert["cycle"], certificate_mean=cert["mean"]),
         float_tie=dict(graph="examples/near-tie.json", better=str(known), worse=str(worse),
                        binary64_hex=[float(known).hex(), float(worse).hex()], certificate=q),
