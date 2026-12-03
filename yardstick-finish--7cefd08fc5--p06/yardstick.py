@@ -16,6 +16,21 @@ def sources(folder):
     return {key: (folder / f"{key}.csv").read_text(encoding="utf-8-sig") for key in SCHEMAS}
 
 
+COPY_FORMAT = "yardstick-race/1"
+
+
+def unpack_copy(payload):
+    if not isinstance(payload, dict) or payload.get("format") != COPY_FORMAT:
+        raise ValueError("Expected a yardstick-race/1 race copy.")
+    sheets = payload.get("sheets")
+    if not isinstance(sheets, dict) or not all(isinstance(sheets.get(k), str) for k in SCHEMAS):
+        raise ValueError("Race copy needs three CSV sheets.")
+    decisions = payload.get("rulings", [])
+    if not isinstance(decisions, list):
+        raise ValueError("Rulings must be an ordered list.")
+    return score(sheets, payload["mode"], payload["precision"], payload["course_laps"], decisions)
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self, status, media, data):
         if not isinstance(data, bytes):
@@ -46,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < count <= 4_000_000:
                 raise ValueError("Expected a JSON request under 4 MB.")
             payload = json.loads(self.rfile.read(count))
-            result = score(payload["sheets"], payload["mode"], payload["precision"], payload["course_laps"])
+            result = unpack_copy(payload)
             self.send(200, "application/json", json.dumps(
                 dict(result=result, csv=as_csv(result), text=as_text(result))))
         except (ValueError, TypeError, AttributeError, KeyError) as exc:
@@ -64,20 +79,26 @@ def main():
     run.add_argument("--precision", choices=PRECISIONS, required=True)
     run.add_argument("--course-laps", type=int)
     run.add_argument("--format", choices=["csv", "text", "json"], default="text")
+    replay = subs.add_parser("replay", help="score a saved browser race copy with its announced policy")
+    replay.add_argument("copy", type=Path)
+    replay.add_argument("--format", choices=["csv", "text", "json"], default="text")
     args = parser.parse_args()
     if args.command == "serve":
         with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
             print(f"Open http://127.0.0.1:{httpd.server_port}", flush=True)
             httpd.serve_forever()
-    elif args.mode == "ordinary" and args.course_laps is None:
+    elif args.command == "score" and args.mode == "ordinary" and args.course_laps is None:
         parser.error("ordinary mode requires the announced --course-laps")
     else:
         try:
-            result = score(sources(args.folder), args.mode, args.precision,
-                           args.course_laps if args.course_laps is not None else 3)
+            if args.command == "replay":
+                result = unpack_copy(json.loads(args.copy.read_text(encoding="utf-8-sig")))
+            else:
+                result = score(sources(args.folder), args.mode, args.precision,
+                               args.course_laps if args.course_laps is not None else 3)
             out = {"text": as_text, "csv": as_csv, "json": lambda r: json.dumps(r, indent=2)}
             sys.stdout.write(out[args.format](result))
-        except (ValueError, OSError) as exc:
+        except (ValueError, OSError, KeyError, TypeError) as exc:
             parser.exit(2, f"Input error: {exc}\n")
 
 

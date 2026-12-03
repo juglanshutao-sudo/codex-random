@@ -7,6 +7,8 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from fractions import Fraction
 
+import rulings
+
 SCHEMAS = {"starts": ("group", "start"), "entries": ("sail", "boat", "group", "pn"),
            "finishes": ("sail", "finish", "laps", "status")}
 PRECISIONS = {"1": 0, "0.1": 1, "0.01": 2, "0.001": 3}
@@ -63,7 +65,8 @@ def seconds_string(ticks, digits):
     return f"{whole}.{frac:0{digits}d}"
 
 
-def score(sources, mode="average", precision="1", course_laps=3):
+def score(sources, mode="average", precision="1", course_laps=3, decisions=None):
+    history = rulings.validate([] if decisions is None else decisions)
     if mode not in ("ordinary", "average") or precision not in PRECISIONS:
         raise ValueError("Choose ordinary or average and a listed precision.")
     if type(course_laps) is not int or not 1 <= course_laps <= 9999:
@@ -86,15 +89,18 @@ def score(sources, mode="average", precision="1", course_laps=3):
         previous = stamp
 
     rows, eligible = [], []
-    for sail in dict.fromkeys([*entries, *by_sail]):
+    for sail in dict.fromkeys([*entries, *by_sail, *history]):
         entry = entries.get(sail, {})
         obs = by_sail[sail]
+        events = history[sail]
+        effective, fingerprint, ruling_state = rulings.apply(obs, events)
         start = starts.get(entry.get("group"), {}).get("start", "")
         row = dict(sail=sail, boat=entry.get("boat", ""), group=entry.get("group", ""),
                    pn=entry.get("pn", ""), start=start, observations=obs,
-                   line=", ".join(str(o["line"]) for o in obs if "line" in o),
+                   line=", ".join(map(str, sorted(o["line"] for o in obs if "line" in o))),
                    laps="", elapsed="", factor="", normalized="", exact="", corrected="",
-                   place=None, tied=False, reason="")
+                   place=None, tied=False, reason="", rulings=events, source_id=fingerprint,
+                   ruling_state=ruling_state)
         rows.append(row)
         reasons = []
         if not entry:
@@ -106,10 +112,12 @@ def score(sources, mode="average", precision="1", course_laps=3):
         local_pn = row["pn"]
         if entry and not (PN.fullmatch(local_pn) and Fraction(local_pn) > 0):
             reasons.append("missing local PN" if not local_pn else "invalid local PN")
-        if len(obs) != 1:
+        if ruling_state == "stale":
+            reasons.append("stale ruling; observations changed")
+        elif len(effective) != 1:
             reasons.append("no observation" if not obs else f"{len(obs)} observations; reconcile")
         else:
-            o = obs[0]
+            o = effective[0]
             row["laps"] = o["laps"]
             if o["status"] != "FIN":
                 reasons.append(o["status"] if o["status"] in CODES else "unknown status")
@@ -163,12 +171,13 @@ def as_csv(result):
     stream = io.StringIO(newline="")
     fields = ("mode", "precision", "course_laps", "common", "place", "tied", "line", "sail",
               "boat", "group", "pn", "start", "laps", "elapsed", "factor", "normalized", "exact",
-              "corrected", "reason", "observations")
+              "corrected", "reason", "observations", "source_id", "ruling_state", "rulings")
     writer = csv.DictWriter(stream, fields, lineterminator="\n")
     writer.writeheader()
     for row in result["rows"]:
         writer.writerow({**{k: result[k] for k in fields[:4]}, **row,
-                         "observations": json.dumps(row["observations"], ensure_ascii=False)})
+                         "observations": json.dumps(row["observations"], ensure_ascii=False),
+                         "rulings": json.dumps(row["rulings"], ensure_ascii=False)})
     return stream.getvalue()
 
 
@@ -181,4 +190,9 @@ def as_text(result):
         place = ("=" if row["tied"] else "") + str(row["place"] or "—")
         lines.append(f"{place:7} {row['sail']:13} {row['boat']:21} {row['line'] or '—':10} "
                      f"{row['corrected'] or row['reason']}")
+    for row in result["rows"]:
+        for index, event in enumerate(row["rulings"], 1):
+            pick = f"record {event['selected']}" if event["selected"] is not None else "withdrawn"
+            lines.append(f"Ruling {row['sail']} #{index}: {pick} | {event['officer']} | {event['reason']}"
+                         f" | {event['recorded_at']} | source {event['source_id']} | current state {row['ruling_state']}")
     return "\n".join(lines) + "\n"

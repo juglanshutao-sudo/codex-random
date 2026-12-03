@@ -6,7 +6,7 @@ function el(tag, text = "", cls = "") {
   return node;
 }
 const editor = byId("editor");
-let sheets, packet, chosen, generation = 0;
+let sheets, packet, chosen, raceCopy, rulingTarget, generation = 0;
 const inputs = {};
 for (const [key, title] of [["starts", "Start groups"], ["entries", "Entries and local PN"], ["finishes", "Finish observations"]]) {
   const block = el("div", "", "sheet-edit");
@@ -47,9 +47,34 @@ function details(row) {
     const record = el("div", "", "obs");
     record.append(el("b", "Record " + obs.record + "  ·  " + (obs.status || "blank code") + (obs.line ? "  ·  line " + obs.line : "")),
       document.createTextNode((obs.finish || "No finish time") + "  ·  " + (obs.laps || "—") + " laps"));
+    if (row.ruling_state === "applied") {
+      const selected = row.rulings.at(-1).selected === obs.record;
+      record.append(el("b", selected ? "Used for scoring" : "Set aside"));
+    }
     box.append(record);
   }
   if (!row.observations.length) box.append(el("p", "No matching sail on the finish sheet.", "obs"));
+  if (row.rulings.length) {
+    box.append(el("h3", "Ruling history · " + row.ruling_state));
+    row.rulings.forEach((ruling, index) => {
+      const history = el("div", "", "history-item");
+      const picked = ruling.selected === null ? "Withdrawn" : "Record " + ruling.selected;
+      history.append(el("strong", (index + 1) + ". " + picked + " · " + ruling.officer), document.createTextNode(ruling.reason));
+      const prior = el("details");
+      prior.append(el("summary", "Evidence at decision"));
+      prior.append(el("p", ruling.recorded_at + " · " + ruling.source_id.slice(0, 12)));
+      for (const old of ruling.snapshot) {
+        prior.append(el("p", "#" + old.record + " · " + old.sail + " · " + (old.finish || "—") + " · " + old.laps + " laps · " + old.status));
+      }
+      history.append(prior);
+      box.append(history);
+    });
+  }
+  if (row.observations.length > 1 || row.ruling_state === "stale") {
+    const button = el("button", row.rulings.length ? "Review ruling" : "Resolve observations", "ruling-action");
+    button.addEventListener("click", () => showRuling(row));
+    box.append(button);
+  }
 }
 function render() {
   const result = packet.result;
@@ -87,36 +112,53 @@ function render() {
   details(rows.find(row => row.sail === chosen));
 }
 function exportsEnabled(enabled) {
-  byId("csv").disabled = byId("txt").disabled = !enabled;
+  byId("save-copy").disabled = byId("csv").disabled = byId("txt").disabled = !enabled;
 }
-async function calculate(candidate, editing = false) {
+async function calculate(candidate, editing = false, opened = null, newRulings = null) {
   const token = ++generation;
   const mode = document.querySelector('[name="mode"]:checked').value;
-  byId("course-box").hidden = mode !== "ordinary";
+  const copy = opened || {format: "yardstick-race/1", sheets: candidate, mode,
+    rulings: newRulings ?? raceCopy?.rulings ?? [],
+    precision: byId("precision").value, course_laps: mode === "ordinary" ? Number(byId("course").value) : 3};
+  if (!opened) byId("course-box").hidden = mode !== "ordinary";
   byId("alert").hidden = true;
   exportsEnabled(false);
   try {
     const response = await fetch("/score", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({sheets: candidate, mode, precision: byId("precision").value,
-        course_laps: mode === "ordinary" ? Number(byId("course").value) : 3})});
+      body: JSON.stringify(copy)});
     const fresh = await response.json();
     if (token !== generation) return;
     if (!response.ok) throw Error(fresh.error || "Scoring failed.");
-    sheets = candidate;
+    sheets = copy.sheets;
+    raceCopy = copy;
+    if (opened) {
+      document.querySelector('[name="mode"][value="' + fresh.result.mode + '"]').checked = true;
+      byId("precision").value = fresh.result.precision;
+      byId("course").value = fresh.result.course_laps;
+      byId("course-box").hidden = fresh.result.mode !== "ordinary";
+      byId("race-label").textContent = "Reopened race copy";
+    }
     packet = fresh;
+    if (newRulings && byId("order").value === "held" && !fresh.result.rows.find(row => row.sail === chosen)?.reason) {
+      byId("order").value = "place";
+    }
     render();
     exportsEnabled(true);
+    if (newRulings) {
+      byId("race-label").textContent = "Local race sheets";
+      byId("ruling").close();
+    }
     if (editing) {
       byId("race-label").textContent = "Local race sheets";
       editor.close();
     }
   } catch (error) {
     if (token !== generation) return;
-    const target = byId(editing ? "edit-error" : "alert");
+    const target = byId(newRulings ? "ruling-error" : editing ? "edit-error" : "alert");
     target.textContent = error.message;
     target.hidden = false;
-    if (editing && packet && byId("alert").hidden) exportsEnabled(true);
-    if (!editing) {
+    if ((editing || opened || newRulings) && packet) exportsEnabled(true);
+    if (!editing && !opened && !newRulings) {
       packet = null;
       byId("rows").replaceChildren();
       byId("summary").textContent = "Race sheets need attention.";
@@ -139,14 +181,63 @@ byId("sheets-form").addEventListener("submit", event => {
   event.preventDefault();
   calculate(Object.fromEntries(Object.entries(inputs).map(([key, area]) => [key, area.value])), true);
 });
+function showRuling(row) {
+  rulingTarget = row;
+  byId("ruling-form").reset();
+  byId("ruling-error").textContent = "";
+  byId("ruling-sail").textContent = (row.boat || row.sail) + " · " + row.sail;
+  const list = byId("ruling-record");
+  byId("ruling-preview").textContent = "";
+  list.replaceChildren(new Option("Choose an observation", "", true, true));
+  if (row.observations.length > 1) {
+    for (const o of row.observations) {
+      list.add(new Option("Record " + o.record + " · " + o.status + " · " + (o.finish.split("T").at(-1) || "—") + " · " + o.laps + " laps", o.record));
+    }
+  }
+  if (row.rulings.length) list.add(new Option("Withdraw the previous selection", "withdraw"));
+  byId("ruling").showModal();
+}
+byId("ruling-record").addEventListener("change", event => {
+  const picked = rulingTarget.observations.find(o => String(o.record) === event.target.value);
+  byId("ruling-preview").textContent = picked ? "Recorded finish: " + (picked.finish || "—") : "";
+});
+byId("ruling-close").addEventListener("click", () => byId("ruling").close());
+byId("ruling-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const pick = byId("ruling-record").value;
+  const snapshot = rulingTarget.observations.map(({record, sail, finish, laps, status}) =>
+    ({record, sail, finish, laps, status}));
+  const decision = {sail: rulingTarget.sail, recorded_at: new Date().toISOString(), source_id: rulingTarget.source_id, snapshot,
+    selected: pick === "withdraw" ? null : Number(pick),
+    officer: byId("ruling-officer").value.trim(), reason: byId("ruling-reason").value.trim()};
+  calculate(sheets, false, null, [...(raceCopy.rulings || []), decision]);
+});
+function download(name, text, media) {
+  const link = el("a");
+  link.href = URL.createObjectURL(new Blob([text], {type: media + ";charset=utf-8"}));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+byId("save-copy").addEventListener("click", () => {
+  if (packet) download("race.yardstick.json", JSON.stringify(raceCopy, null, 2), "application/json");
+});
+byId("open-copy").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const copy = JSON.parse(await file.text());
+    if (copy?.format !== "yardstick-race/1") throw Error("Expected a Yardstick race copy.");
+    await calculate(copy.sheets, false, copy);
+  } catch (error) {
+    byId("alert").textContent = error.message;
+    byId("alert").hidden = false;
+  }
+  event.target.value = "";
+});
 for (const [id, key, media] of [["csv", "csv", "text/csv"], ["txt", "text", "text/plain"]]) {
   byId(id).addEventListener("click", () => {
-    if (!packet) return;
-    const link = el("a");
-    link.href = URL.createObjectURL(new Blob([packet[key]], {type: media + ";charset=utf-8"}));
-    link.download = "provisional-finish." + id;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    if (packet) download("provisional-finish." + id, packet[key], media);
   });
 }
 (async () => {
