@@ -262,7 +262,112 @@ def hole(raw,rows,cal_reports,duplicates):
     rep["status"] = "blocked" if rep["errors"] else ("review" if rep["notes"] else "computed")
     return rep
 
-def audit(data):
+def dispersion(raw, cal):
+    """Apply this laboratory's optional CV rule to the repeated sand densities."""
+    limit = number(raw,"sand_cv_limit_pct") if "sand_cv_limit_pct" in raw else None
+    require(limit is None or limit>=0,"bad_cv_limit","砂密度 CV 限值须为非负百分数")
+    cv = cal["summary"].get("sand_kg_m3",{}).get("cv_pct")
+    if cv is None:
+        decision = "unavailable"
+    elif limit is None:
+        decision = "no_limit"
+    else:
+        decision = "exceeded" if cv>limit else "within"
+    if decision in ("no_limit","exceeded"):
+        cal["notes"].append("sand_cv_"+decision)
+    return {"cv_pct":cv,"limit_pct":limit,"decision":decision}
+
+
+def omitted_calibrations(raw,cal):
+    """Recompute both installation corrections following one removed weighing."""
+    if raw["mode"]=="reported":
+        return [],[]
+    s = cal["summary"]
+    setup = raw["vessel_setup"]
+    volume = number(raw,"vessel_volume")*factor(raw,"volume_unit",VOLUME)
+    groups = {"cone_plate":s["cone_plate_kg"]["values"],"vessel":s["vessel_drop_kg"]}
+    if setup=="cone_only":
+        groups["cone_only"] = s["cone_only_kg"]["values"]
+    vessel_drops = groups["vessel"]
+    min_drop = min(vessel_drops)
+    mean_drop = sum(vessel_drops)/len(vessel_drops)
+    cone_on_vessel = s[setup+"_kg"]["mean"]
+    trials, singletons = [],[]
+    for group,values in groups.items():
+        if len(values)==1:
+            singletons.append(group)
+            continue
+        total = sum(values)
+        for i,value in enumerate(values,1):
+            remaining = (total-value)/(len(values)-1)
+            field_c = remaining if group=="cone_plate" else cal["correction_kg"]
+            vessel_c = remaining if group==setup else cone_on_vessel
+            drop = remaining if group=="vessel" else mean_drop
+            scenario = {"source":f"{group}[{i}]","correction_kg":field_c}
+            # When only a vessel observation is removed the remaining original
+            # net pours are already validated. A changed cone correction must
+            # keep every unchanged vessel pour positive.
+            if group==setup and min_drop<=vessel_c:
+                scenario["error"] = "nonpositive_vessel_sand"
+            else:
+                scenario["sand_density_kg_m3"] = (drop-vessel_c)/volume
+            trials.append(scenario)
+    return trials,singletons
+
+
+def hole_influence(q,scenarios,singletons):
+    baseline = q["dry_kg_m3"]
+    dry_soil = q["soil_wet_kg"]/(1+q["moisture_dry_pct"]/100)
+    results = []
+    for s in scenarios:
+        result = {"source":s["source"]}
+        results.append(result)
+        if "error" in s:
+            result["error"] = s["error"]
+            continue
+        net = q["sand_released_kg"]-s["correction_kg"]
+        if net<=0:
+            result["error"] = "nonpositive_hole_sand"
+            continue
+        dry = (s["sand_density_kg_m3"]/net)*dry_soil
+        result.update(dry_kg_m3=dry,delta_kg_m3=dry-baseline)
+        if "observed_hole_sand_kg" in q:
+            gap = net-q["observed_hole_sand_kg"]
+            result["closure_residual_kg"] = gap
+            result["closure_within_tolerance"] = abs(gap)<=q["closure_tolerance_kg"]
+    valid = [r for r in results if "delta_kg_m3" in r]
+    biggest = max((abs(r["delta_kg_m3"]) for r in valid),default=None)
+    state = "complete" if len(valid)==len(results) and not singletons else "partial"
+    if not results:
+        state = "no_repeats"
+    return {"state":state,"baseline_dry_kg_m3":baseline,"singleton_groups":singletons,
+            "trials":results,"max_abs_delta_kg_m3":biggest,
+            "max_sources":[r["source"] for r in valid if abs(r["delta_kg_m3"])==biggest]}
+
+
+def add_calibration_review(raw,cal):
+    if cal["errors"]:
+        return
+    try:
+        cal["dispersion"] = dispersion(raw,cal)
+        cal["omissions"],cal["singleton_groups"] = omitted_calibrations(raw,cal)
+    except Issue as exc:
+        issue(cal,exc)
+
+
+def add_hole_review(h,cal_by_sha):
+    cal = cal_by_sha.get(h.get("calibration_sha256"))
+    if cal is not None:
+        h["dispersion"] = cal["dispersion"]
+    if "dry_kg_m3" not in h["quantities"]:
+        h["influence"] = {"state":"dry_density_unavailable"}
+    elif "reported_calibration" in cal["notes"]:
+        h["influence"] = {"state":"reported_only"}
+    else:
+        h["influence"] = hole_influence(h["quantities"],cal["omissions"],cal["singleton_groups"])
+
+
+def audit(data, *, archive_version=2):
     obj(data,"批次")
     require(data.get("schema")=="sandcone/1","schema","需要 sandcone/1 批次")
     raw = seq(data.get("calibrations"),"calibrations")
@@ -272,9 +377,17 @@ def audit(data):
     for r in cals:
         if isinstance(r["id"],str) and count[r["id"]]>1:
             issue(r,Issue("duplicate_calibration_id","校准编号重复"))
+    if archive_version==2:
+        for row,cal in zip(raw,cals):
+            add_calibration_review(row,cal)
     counts = Counter(r["id"] for r in holes if isinstance(r,dict) and isinstance(r.get("id"),str))
     duplicates = {k for k,v in counts.items() if v>1}
-    return serialize({"calibrations":cals,"holes":[hole(h,raw,cals,duplicates) for h in holes]})
+    reports = [hole(h,raw,cals,duplicates) for h in holes]
+    if archive_version==2:
+        by_sha = {c["sha256"]:c for c in cals if not c["errors"]}
+        for h in reports:
+            add_hole_review(h,by_sha)
+    return serialize({"calibrations":cals,"holes":reports})
 
 def read(path):
     def no_duplicates(pairs):
@@ -288,7 +401,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=no_duplicates,parse_constant=bad_constant)
 
 def write_archive(path,data,report):
-    packed = {"schema":"sandcone-archive/1","input_sha256":digest(data),"input":data,"report":report}
+    packed = {"schema":"sandcone-archive/2","input_sha256":digest(data),"input":data,"report":report}
     blank = None
     try:
         with tempfile.NamedTemporaryFile(mode="w",dir=path.parent,encoding="utf-8",delete=False) as f:
@@ -325,6 +438,22 @@ def render(rep):
                 print(f"  {title} {float(q[key]):.8g} {unit}")
         if "dot41" in h:
             print("  DOT-41", "  ".join(k+"="+v for k,v in h["dot41"].items()))
+        if "dispersion" in h:
+            rule = h["dispersion"]
+            cv = rule["cv_pct"]
+            limit = rule["limit_pct"]
+            labels = {"no_limit":"未填实验室限值，待判","exceeded":"超过实验室限值，请复核",
+                      "within":"在实验室限值内","unavailable":"缺重复原始称量，无法判定"}
+            print("  标定砂密度 CV", (cv+"%" if cv is not None else "—"),
+                  "实验室限值", (limit+"%" if limit is not None else "—"),labels[rule["decision"]])
+        if "influence" in h:
+            inf = h["influence"]
+            states = {"no_repeats":"各组仅一次称量","reported_only":"仅有发布标定值",
+                      "dry_density_unavailable":"缺基准干密度","partial":"部分剔除可算","complete":"全部剔除可算"}
+            print("  留一复算",states[inf["state"]])
+            if inf.get("max_abs_delta_kg_m3") is not None:
+                print("  最大干密度绝对变化",f"{float(inf['max_abs_delta_kg_m3']):.8g} kg/m³",
+                      "来源", "、".join(inf["max_sources"]))
         if h["notes"]:
             print("  证据限制", ", ".join(h["notes"]))
         for code,detail in zip(h["errors"],h["details"]):
@@ -348,11 +477,12 @@ def main(argv=None):
                 write_archive(args.output,data,rep)
         else:
             obj(data,"档案")
-            require(data.get("schema")=="sandcone-archive/1","archive_schema","无法识别归档格式")
+            version = {"sandcone-archive/1":1,"sandcone-archive/2":2}.get(str(data.get("schema")))
+            require(version is not None,"archive_schema","无法识别归档格式")
             require("input" in data and data.get("input_sha256")==digest(data["input"]),"input_changed","归档输入摘要不符")
-            rep = audit(data["input"])
+            rep = audit(data["input"],archive_version=version)
             require(data.get("report")==rep,"report_changed","归档报告与复算不同")
-            print("归档回读一致",data["input_sha256"])
+            print(f"归档 v{version} 回读一致",data["input_sha256"])
         render(rep)
         return int(any(h["status"]=="blocked" for h in rep["holes"]) or any(c["errors"] for c in rep["calibrations"]))
     except (ValueError,DecimalException,OSError) as exc:

@@ -113,6 +113,24 @@ class Compiler(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'threading'):
                 compare(a,d/'one'/'woven.wif')
 
+    def test_private_text_and_core_errors(self):
+        import configparser
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            path = p/'private.wif'
+            base = (EX/'sampler.wif').read_text()
+            note = '[Private LOOM NOTES]\ncheck loose tie cords\nmetadata=old\nmetadata=new\n'
+            for i, source in enumerate([base + '\n' + note, base.replace('[LIFTPLAN]', note + '[LIFTPLAN]')]):
+                path.write_text(source)
+                out = p/f'out{i}'
+                self.assertEqual(compile_to(path, EX/'two.json', out, 256)['status'], 'optimal')
+                self.assertEqual(compare(path, out/'woven.wif')['cells'], 48)
+            path.write_text(source.replace('[LIFTPLAN]', '[LIFTPLAN]\nunexpected bare text'))
+            with self.assertRaises(configparser.ParsingError):
+                read_draft(path)
+            with self.assertRaises(ValueError):
+                compare(path, out/'woven.wif')
+
     def test_inputs(self):
         for pair in ([[2,1]],[[1,4]],[[1,True]]):
             with self.assertRaises(ValueError):

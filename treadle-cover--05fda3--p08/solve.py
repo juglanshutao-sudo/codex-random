@@ -28,8 +28,8 @@ def read_loom(data):
     return Loom(t, tuple(sorted(set(map(tuple, pairs)))))
 
 
-def foot_plan(board, picks, loom):
-    """For a board, minimize double presses, then Manhattan travel from the home position."""
+def foot_plan(board, picks, loom, cyclic=False):
+    """For one board, minimize double presses, then travel in the chosen boundary model."""
     t = loom.treadles
     positions = list(combinations(range(1, t + 1), 2)) if t > 1 else [(1, 0)]
     actions = {}
@@ -50,25 +50,50 @@ def foot_plan(board, picks, loom):
             return None
         actions[target] = choices
 
-    costs = {(1, t if t > 1 else 0): 0}
+    layers = [actions[target] for target in picks]
+    doubles = sum(len(next(iter(layer.values()))) == 2 for layer in layers)
+    if not cyclic:
+        travel, steps = shortest_route(layers, (1, t if t > 1 else 0))
+        return (doubles, travel), steps
+
+    # Cut the cycle at the pick with the fewest distinct postures. Each closed
+    # route occurs under one of these anchors; the cut is undone before export.
+    cut = min(range(len(picks)), key=lambda i: len(layers[i]))
+    remaining = layers[cut+1:] + layers[:cut]
+    best = None
+    for position, pressed in layers[cut].items():
+        travel, tail = shortest_route(remaining, position, close=True)
+        if best is None or travel < best[0]:
+            rotated = ((*position, pressed),) + tail
+            original_order = rotated[-cut:] + rotated[:-cut] if cut else rotated
+            best = travel, original_order
+        if travel == 0:
+            break
+    return (doubles, best[0]), best[1]
+
+
+def travel_between(a, b):
+    return abs(a[0]-b[0]) + abs(a[1]-b[1])
+
+
+def shortest_route(layers, start, close=False):
+    costs = {start: 0}
     parents = []
-    doubles = 0
-    for target in picks:
-        choices = actions[target]
-        prev, updated = {}, {}
-        doubles += len(next(iter(choices.values()))) == 2
-        for (l, r) in choices:
-            best, origin = min((cost + abs(l-a) + abs(r-b), (a,b)) for (a,b), cost in costs.items())
-            updated[l,r] = best
-            prev[l,r] = origin
+    for choices in layers:
+        previous, updated = {}, {}
+        for pos in choices:
+            cost, origin = min((v + travel_between(pos, old), old) for old,v in costs.items())
+            updated[pos] = cost
+            previous[pos] = origin
         costs = updated
-        parents.append(prev)
-    distance, end = min((v,k) for k,v in costs.items())
+        parents.append(previous)
+    distance, end = min((v + (travel_between(pos, start) if close else 0), pos)
+                        for pos,v in costs.items())
     steps = []
-    for target, prev in zip(reversed(picks), reversed(parents)):
-        steps.append((*end, actions[target][end]))
+    for layer, prev in zip(reversed(layers), reversed(parents)):
+        steps.append((*end, layer[end]))
         end = prev[end]
-    return (doubles, distance), tuple(reversed(steps))
+    return distance, tuple(reversed(steps))
 
 
 def seed_boards(targets, loom, n):
@@ -96,7 +121,7 @@ def seed_boards(targets, loom, n):
             yield tuple(reversed(a))
 
 
-def run(draft, loom, budget):
+def run(draft, loom, budget, cyclic=False):
     picks, t = draft.picks, loom.treadles
     frequencies = Counter(picks)
     targets = set(frequencies) - {0}
@@ -120,7 +145,7 @@ def run(draft, loom, budget):
         min_doubles = sum(frequencies[v] for v in targets - set(board))
         if best and min_doubles > best[0][0]:
             return
-        result = foot_plan(board, picks, loom)
+        result = foot_plan(board, picks, loom, cyclic)
         if result:
             score, steps = result
             if best is None or score < best[0]:

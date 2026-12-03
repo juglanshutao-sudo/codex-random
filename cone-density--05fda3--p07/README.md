@@ -39,4 +39,21 @@ python -B -m unittest -v
 
 命令退出 0 表示已完成且没有阻断的孔或校准，可能有 `review`；1 表示生成的批次含阻断或无效标定；2 表示输入、文件或归档一致性失败。`-o` 使用同目录原子替换，输入与输出须选两个路径。JSON 散列支持意外修改检测；具备编辑整份档案能力的人也能重新计算摘要。
 
+## 一次标定影响哪些孔
+
+实称标定支持可选的 `sand_cv_limit_pct`。填本实验室对重复砂密度的样本变异系数上限（百分数），程序用样本标准差 / 平均值 × 100 逐孔对照。等于上限记 `within`；超限保留计算值，将所有引用该标定的孔标为 `review`。未填限值时仍逐孔显示 CV，标记 `no_limit` 待判。原始称量不足时标记 `unavailable`。示例的 2% 仅为演算设定，使用者可在自己的标定记录里填写实验室的判据。
+
+```sh
+python cone.py audit examples/dispersion.json -o dispersion-audit.json
+python cone.py reopen dispersion-audit.json
+```
+
+[极端批次的逐孔报告](demo/dispersion.txt)使用三次标定砂密度 200、1600、3000 kg/m³。均值为 1600，CV 为 87.5%。同一组称量传到两个孔后，第一孔干密度最大绝对变化 787.5 kg/m³，第二孔为 700 kg/m³；每孔均保留并列的第一、三次量器称量。
+
+每个实称标定按实际安装，依次省略锥板、裸锥（量器使用时）和量器组中的每一笔前后称量。其余称量保留，重新求锥板修正、标定砂密度、每孔孔积和干密度。编号从 1 开始，`vessel[3]` 即该标定原始 `vessel` 列表的第三次称量。`report.calibrations[].omissions` 给出重算标定，`report.holes[].influence.trials` 给出对应干密度、相对基准的带符号差值，以及有独立孔砂称量时的闭合差。[完整可重开档案](demo/dispersion.audit.json)
+
+每个数值均表示假设少一笔原始称量时的敏感性。若这改变了独立孔砂闭合，假设行会标记 `closure_within_tolerance=false`。净砂非正的假设单列错误，`partial` 的最大值仅涵盖可以计算的情形；任何一组只有一次称量时，会列入 `singleton_groups`。仅有发布值的工作单报告 `reported_only`。实际工作单的称量和基准干密度始终保存在同一档案中。
+
+新版档案使用 `sandcone-archive/2`。历史档案 `/1` 按建档时算法回读，对原报告逐栏校验。若要给历史数据做新版分析，可以把档案的 `input` 对象另存为批次 JSON，再用 `audit` 写入新文件。
+
 立项假设与三个产品参照见 [DESIGN](DESIGN.md)。环境、独立基线与命令回读见[验证记录](docs/evidence/README.md)。

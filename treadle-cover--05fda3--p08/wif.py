@@ -30,7 +30,16 @@ def checked_int(value, low, high, field):
 
 def read_draft(path):
     src = configparser.ConfigParser(interpolation=None, delimiters=('=',), inline_comment_prefixes=(';',))
-    src.read_string(Path(path).read_text(encoding='utf-8-sig'))
+    # PRIVATE sections belong to the originating program and may contain bare text.
+    lines = []
+    private = False
+    for line in Path(path).read_text(encoding='utf-8-sig').splitlines():
+        header = line.split(';', 1)[0].strip()
+        if header.startswith('[') and header.endswith(']'):
+            private = header[1:-1].upper().startswith('PRIVATE ')
+        if not private:
+            lines.append(line)
+    src.read_string('\n'.join(lines))
     sections = {name.upper(): src[name] for name in src.sections()}
     if len(sections) != len(src.sections()) or src.defaults():
         raise ValueError("ambiguous section names or defaults")

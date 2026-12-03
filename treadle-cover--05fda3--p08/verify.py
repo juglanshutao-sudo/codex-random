@@ -8,16 +8,20 @@ from pathlib import Path
 def unpack(path):
     sections = {}
     curr = None
+    private = False
     for raw in Path(path).read_text(encoding='utf-8-sig').splitlines():
         line = raw.split(';', 1)[0].strip()
         if not line or line.startswith('#'):
             continue
         if line.startswith('[') and line.endswith(']'):
             name = line[1:-1].upper()
+            private = name.startswith('PRIVATE ')
+            if private:
+                continue
             if name in sections:
                 raise ValueError(f'duplicate section {name}')
             curr = sections[name] = {}
-        else:
+        elif not private:
             key, value = line.split('=', 1)
             key = key.strip().upper()
             if curr is None or key in curr:
