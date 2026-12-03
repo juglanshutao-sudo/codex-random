@@ -1,0 +1,17 @@
+test_end_to_end_paired_evidence (test_analyzer.CommandLine.test_end_to_end_paired_evidence) ... ok
+test_invalid_inputs_leave_no_output (test_analyzer.CommandLine.test_invalid_inputs_leave_no_output) ... ok
+test_null_direction_and_rank_deficiency (test_analyzer.CommandLine.test_null_direction_and_rank_deficiency) ... ok
+test_exact_difference_baseline (test_analyzer.LinearInverse.test_exact_difference_baseline) ... ok
+test_half_open_axis_bin (test_analyzer.LinearInverse.test_half_open_axis_bin) ... ok
+test_period_and_weak_signal (test_analyzer.LinearInverse.test_period_and_weak_signal) ... ok
+test_rank_and_covariance (test_analyzer.LinearInverse.test_rank_and_covariance) ... ok
+test_ideal_and_40sigma_readings (test_diagnostics.DiagnosticTests.test_ideal_and_40sigma_readings) ... ok
+test_isotropic_arc_and_global_rotation (test_diagnostics.DiagnosticTests.test_isotropic_arc_and_global_rotation) ... ok
+test_null_deterministic_and_rank_deficient (test_diagnostics.DiagnosticTests.test_null_deterministic_and_rank_deficient) ... ok
+test_significant_narrow_ellipse_with_broad_angle (test_diagnostics.DiagnosticTests.test_significant_narrow_ellipse_with_broad_angle) ... ok
+test_zero_study_records_false_positive_rates (test_diagnostics.DiagnosticTests.test_zero_study_records_false_positive_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.192s
+
+OK
