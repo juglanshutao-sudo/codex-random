@@ -21,3 +21,5 @@
 试验、图版、合成图案和代码均为本项目生成，未嵌入文献图像或代码。NumPy（BSD-3-Clause）、SciPy（BSD-3-Clause）、Matplotlib（PSF-based）与 Pillow（HPND）作为安装依赖，字体随本机 Matplotlib 选择 DejaVu Sans。实测版本为 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8、Pillow 13.0.0。
 
 Li 与 Allebach 的图 7 及 Case 2 明确讨论按条接收输入并向成像引擎按条输出。分条在该工作中已有先例。本实验验证固定蛇形顺序下的断点状态，配对计量同一接缝位置的变化。斜边主表对点阵和目标应用相同的高斯，因而测量扩散引入的残差。Webb 第 1 节以锐利的原始目标评价滤波点阵，此定义还计入图像边缘被模糊的代价。
+
+**V3 边缘参考。** 斜边定义为 `x=46+0.47y`，离边法向距离为 `|x−46−0.47y|/sqrt(1+0.47²)`。在同一像素集合上，令 `u=G*dots−G*target`，`v=G*target−target`，两种参照的均方误差满足 `mean((u+v)²)=mean(u²)+mean(v²)+2 mean(u*v)`。CSV 的 `cross_mean` 为最后一项乘 2 之前的值。自动测试逐格核对等式及原测量表的全区值。研究对象仍是本文给定的线性灰度合成卡，物理成像性质和主观观感有待实测。

@@ -18,7 +18,7 @@ class StreamTests(unittest.TestCase):
             rng=np.random.default_rng(72)
             for width in [1,8,13]:
                 src=rng.integers(0,256,(33,width),dtype='uint8'); src[0,0]=10
-                pgm.write_bytes(f'P5\r\n# input owns first 0x0a pixel\r\n{width} 33\r\n255\r\n'.encode()+src.tobytes())
+                pgm.write_bytes(f'P5\r\n# input owns first 0x0a pixel\r\n{width}# width\r\n33\r\n255# maxval\r\n'.encode()+src.tobytes())
                 ref,row=scan(src,0,11)
                 for size in [1,2,7,64]:
                     render(pgm,out,until=11,state_out=ck,block_rows=size)

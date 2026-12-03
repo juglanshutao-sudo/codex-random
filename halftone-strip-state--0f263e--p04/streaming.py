@@ -13,6 +13,13 @@ WHITESPACE = b' \t\r\n\v\f'
 HASH_BLOCK = 65536
 
 
+def skip_comment(stream):
+    while True:
+        ch = stream.read(1)
+        if ch in (b'', b'\n', b'\r'):
+            return ch
+
+
 def header(stream):
     tokens = []
     while len(tokens) < 4:
@@ -22,12 +29,14 @@ def header(stream):
         if ch in WHITESPACE:
             continue
         if ch == b'#':
-            while ch not in (b'',b'\n',b'\r'):
-                ch = stream.read(1)
+            skip_comment(stream)
             continue
         token = bytearray(ch)
         while True:
             ch = stream.read(1)
+            if ch == b'#':
+                ch = skip_comment(stream)
+                break
             if not ch or ch in WHITESPACE:
                 break
             token.extend(ch)

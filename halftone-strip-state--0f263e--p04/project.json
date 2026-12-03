@@ -7,8 +7,8 @@
   "author": "/root/p04",
   "owner_task": "/root/p04",
   "research": true,
-  "status": "V2 修正完成",
-  "version": "V2",
+  "status": "V3 待独立终审",
+  "version": "V3",
   "summary": "断点保存误差行并续印，在同位接缝测量重置的局部与整图代价。",
   "core_mechanism": "绝对行号与双精度跨带误差向量的持久化，以及固定图像网格的配对接缝剖面。",
   "keywords": [
@@ -24,7 +24,12 @@
     "evidence/study/summary.json",
     "evidence/study/rasters.npz",
     "evidence/checkpoint/verification.json",
-    "evidence/tests-v1.txt"
+    "evidence/tests-v1.txt",
+    "evidence/v2/primary-bias.csv",
+    "evidence/v3/stream-benchmark.json",
+    "evidence/v3/edge-reference.csv",
+    "evidence/v3/study-replay.json",
+    "evidence/v3/tests.txt"
   ],
   "iteration_record": "docs/iterations.md"
 }
