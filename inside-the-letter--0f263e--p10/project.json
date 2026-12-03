@@ -6,8 +6,8 @@
   "slot": "P10",
   "author": "/root/p10",
   "category": "D",
-  "status": "V2 verified by author",
-  "version": "V2",
+  "status": "V3 frozen for independent review",
+  "version": "V3",
   "summary": "给中文图像诗作者的器形工作台，支持绘外缘及孔洞、保存工程、检索印刷 SVG 和顺读原文。",
   "core_mechanism": "整字高度覆盖带与边界投影求交，奇偶判断可排线段，跨孔按指定读序安排字素，保留原文与溢出尾稿。",
   "keywords": [
@@ -30,7 +30,12 @@
     "evidence/mobile-edited.png",
     "evidence/products/plate-1.svg",
     "evidence/products/edited-project.json",
-    "evidence/v2/results.md"
+    "evidence/v2/results.md",
+    "evidence/v3/results.md",
+    "evidence/v3/two-windows.svg",
+    "evidence/v3/desktop-read.png",
+    "evidence/v3/mobile-read.png",
+    "evidence/v3/source.sha256"
   ],
   "registration": "8bbee24"
 }

@@ -15,3 +15,11 @@ python silicon_zero.py examples/640g.json examples/synthetic_wide.csv --out repl
 python silicon_zero.py examples/640g.json examples/synthetic_narrow.csv --out replay-narrow
 python silicon_zero.py examples/640g.json examples/synthetic_wrong_index.csv --out replay-wrong
 ```
+
+## 三个实测低角峰能否预测其余八个
+
+```sh
+python silicon_zero.py examples/640f.json examples/640f_low.csv --survey examples/survey.csv --check-peaks examples/640f_check.csv --out replay-scan
+```
+
+训练组、留出组的角度均来自这份 640f 实测扫描。候选观测的精度属于预设情形。对低角训练组加一个精度为 0.005° 的 533，条件装高标准误预期降低 87%；若该峰精度只有 0.035°，改善约 38%。留出峰的观测没有参与训练。[外推检验与候选设计报告](scan-design/report.json)

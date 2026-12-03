@@ -1,6 +1,6 @@
 # 字中的器物 · Inside the Letter
 
-把一首中文诗排进提梁壶、玻璃瓶、阅读灯，或自己画出的器形。字排进壶把时，每一行分别求空腔两边的容量。打开 [工作台](index.html) 或查看 [下载的印刷样张](evidence/products/plate-1.svg)。
+把一首中文诗排进提梁壶、玻璃瓶、阅读灯，或自己画出的器形。字排进壶把时，每一行分别求空腔两边的容量。打开 [工作台](index.html) 或查看 [下载的印刷样张](evidence/v3/products/plate-1.svg)。
 
 ## 启动与体验
 
@@ -15,7 +15,7 @@ python -m http.server 8010 --bind 127.0.0.1
 3. 改字号、行间距或同一行中的分段读序。红色状态表明尾稿待排。展开尾稿可读原文剩余部分。「适配字号」遍历可选字号，找出当前设置下全文可以排入的最大字号。
 4. 全文排入后可导出印刷 SVG。工程文件菜单可保存或再打开 JSON，也可下载整篇顺读 TXT。浏览器在可用时将最近编辑自动保存在本机。撤销、重做历史以当前会话为限。
 
-桌面和触屏复现见 [桌面图](evidence/desktop.png)、[触屏加孔后的图](evidence/mobile-edited.png)。实际下载的 [可重开工程](evidence/products/edited-project.json) 与 [顺读本文](evidence/products/reading.txt) 使用同一份手改稿。
+桌面和触屏复现见 [桌面图](evidence/v3/desktop.png)、[触屏加孔后的图](evidence/v3/mobile-edited.png)。实际下载的 [可重开工程](evidence/products/edited-project.json) 与 [顺读本文](evidence/products/reading.txt) 使用同一份手改稿。
 
 ## 排版、来源与限制
 
@@ -23,7 +23,7 @@ python -m http.server 8010 --bind 127.0.0.1
 
 在可回退的边界，左括号不落末尾，句读不独占下一段开头。遇到极窄片段，放宽次数会显示在尾稿栏。支持常见中文横排；没有手写曲线、复杂双向文字或词典断词。字号的 u 是画板单位。SVG 纸张为 180 × 159 毫米，可选择文字。自带字形涵盖三篇原创样稿，用户稿中的其他字形依赖设备上的中文与符号字体。特殊合字的墨迹可能超出理论字格。
 
-[设计方向、目标、三个参考与工作流事实](evidence/design.md) · [字体 SIL OFL 1.1](assets/OFL.txt)。代码、校样、器形和图像诗为本批原创。运行无需第三方网络请求或安装字体。Node 验证几何，Python Playwright 和 Chromium 验证浏览器流程。
+[设计方向、目标、三个参考与工作流事实](evidence/design.md) · [字体 SIL OFL 1.1](assets/OFL.txt)。代码、校样、器形和图像诗为本批原创，采用 [MIT 许可](LICENSE)。运行无需第三方网络请求或安装字体。Node 验证几何，Python Playwright 和 Chromium 验证浏览器流程。
 
 ## 核验
 
@@ -33,3 +33,11 @@ python tests/browser.py
 ```
 
 浏览器测试需要安装 playwright 并有可启动的 Chromium，可以通过 CHROMIUM 指向可执行文件。OUTPUT_DIR 可指向临时目录，以便复验截图、打印文件、工程与纯文本。阶段记录见 [V0](evidence/v0.txt) 和 [V1](evidence/v1.txt)，独立审查入口见 [reviews](reviews/)。
+
+## 校读和样张续编 · V3
+
+点「校读」，触选纸样上的一段诗或用「下一段」顺读。朱线框标出本段，栏中给出原文的字素范围、下一段所在方向。「在原稿中选中」定位到包含复合字符与换行的原文区间。校读标记只显示在编辑器内。手机改稿时，底边的实时字数按钮可往返纸样和原编辑位置。
+
+打开 [可续编的双窗印样](evidence/v3/two-windows.svg) 可看印刷成品。把同一 SVG 从「工程文件 → 打开 JSON 或 SVG」载入工作台，就能继续改文、移孔、换序、撤销。样张的 metadata 内保存校样时的工程；在其他软件中仅改画面并不会更新其中的工程。裁平或移除 metadata 的样张仍可印刷，重排使用原 JSON。
+
+[最终桌面与触屏校读](evidence/v3/results.md) · [最终桌面](evidence/v3/desktop.png) · [触屏编辑轮廓](evidence/v3/mobile-edited.png) · [V2 评审修正与实测](evidence/v2/results.md)。独立审查资料在 reviews/。

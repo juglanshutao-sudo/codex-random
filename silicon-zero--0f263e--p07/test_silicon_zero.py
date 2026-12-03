@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from silicon_zero import Peak, audit, bragg, configure, read_peaks
+from silicon_zero import Candidate, Peak, audit, bragg, configure, read_peaks
 
 HERE = Path(__file__).resolve().parent
 EX = HERE/"examples"
@@ -75,6 +75,44 @@ class SiliconTests(unittest.TestCase):
         rep, rows = audit(self.c, [p,p,q])
         self.assertEqual(rows[-1]["loo_state"], "undefined")
         self.assertAlmostEqual(rows[-1]["leverage"], 1)
+
+    def test_held_out_and_design_forecast_without_refit(self):
+        cfg = configure(json.loads((EX/"640f.json").read_text()))
+        low = read_peaks(EX/"640f_low.csv",cfg)
+        checks = read_peaks(EX/"640f_check.csv",cfg)
+        plans = read_peaks(EX/"survey.csv",cfg,survey=True)
+        base,_ = audit(cfg,low)
+        result,_ = audit(cfg,low,checks,plans)
+        self.assertEqual(base["joint"],result["joint"])
+        estimated = {item["id"]:item for item in result["prospective_scan"]}
+        # Forecast and actual inclusion with the stipulated sigma have identical covariance.
+        actual,_ = audit(cfg,low + [checks[-1]])
+        self.assertAlmostEqual(estimated["add-533"]["height_se_mm"],actual["joint"]["height_se_mm"],places=12)
+        self.assertLess(estimated["add-533"]["height_se_mm"],estimated["repeat-111"]["height_se_mm"])
+        self.assertGreater(estimated["noisy-533"]["height_se_mm"],estimated["add-400"]["height_se_mm"])
+        hi = checks[-1]
+        shifted = Peak(hi.id,hi.hkl,hi.observed+.6,hi.sigma,hi.reference,hi.x)
+        wrong,_ = audit(cfg,low,[shifted])
+        self.assertEqual(base["joint"],wrong["joint"])
+        before = result["held_out"]["peaks"][-1]
+        after = wrong["held_out"]["peaks"][0]
+        self.assertAlmostEqual(after["discrepancy_deg"]-before["discrepancy_deg"],.6)
+        self.assertGreater(after["standardized_discrepancy"],10)
+        with self.assertRaisesRegex(ValueError,"distinct row ids"):
+            audit(cfg,low,[low[0]])
+
+    def test_design_rescues_leverage_and_rank(self):
+        a,b,c = self.example("synthetic_wide.csv")[:3]
+        repeat = Peak("repeat-a",a.hkl,a.observed,a.sigma,a.reference,a.x)
+        proposal = Candidate("proposed",c.hkl,c.sigma,c.reference,c.x)
+        report,_ = audit(self.c,[a,repeat,b],candidates=[proposal])
+        self.assertEqual(report["loo_coverage"]["tested"],2)
+        self.assertEqual(report["prospective_scan"][0]["untestable_after"],[])
+        report,_ = audit(self.c,[a,repeat],checks=[b],candidates=[proposal])
+        self.assertEqual(report["held_out"]["status"],"training-rank-deficient")
+        self.assertIsNone(report["held_out"]["peaks"][0]["predicted_deg"])
+        self.assertEqual(report["prospective_scan"][0]["untestable_after"],["proposed"])
+        self.assertIsNotNone(report["prospective_scan"][0]["height_se_mm"])
 
     def test_temperature_and_input_limits(self):
         with self.assertRaisesRegex(ValueError,"coefficient"):

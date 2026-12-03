@@ -3,14 +3,31 @@
   "project_id": "20261202-0f263ef70aef-P07",
   "batch_id": "20261202-0f263ef70aef",
   "category": "C",
-  "status": "in_review",
-  "version": "V1",
+  "status": "v3-frozen-awaiting-independent-review",
+  "version": "V3",
   "summary": "从已指认的硅粉标准峰表内分离角度零偏与表观装样高度，检查窄角域的不可辨识性及错峰影响。",
   "core_mechanism": "按晶格和单谱线求布拉格角，中心化加权回归常数与 cosθ 项，通过半径换算高度，并逐峰留一比较。",
-  "keywords": ["硅粉", "XRD", "Bragg–Brentano", "峰位", "校准", "加权回归"],
+  "keywords": [
+    "硅粉",
+    "XRD",
+    "Bragg–Brentano",
+    "峰位",
+    "校准",
+    "加权回归"
+  ],
   "run": "python silicon_zero.py examples/640f.json examples/640f_observed.csv --out run-measured",
   "demo": "demo/README.md",
   "review": "reviews/",
   "author": "/root/p07",
-  "evidence": ["evidence/brief.md", "examples/PROVENANCE.md", "evidence/stages.md", "evidence/v1-tests.txt", "evidence/v1-sha256.txt"]
+  "evidence": [
+    "evidence/brief.md",
+    "examples/PROVENANCE.md",
+    "evidence/stages.md",
+    "evidence/v1-tests.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/v2-cases.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-review-replay.txt",
+    "evidence/v3-sha256.txt"
+  ]
 }

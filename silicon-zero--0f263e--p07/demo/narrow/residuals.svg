@@ -3,6 +3,7 @@
 <rect width="760" height="350" fill="#fafaf6"/><g font-family="sans-serif" fill="#22312c">
 <text x="64" y="31" font-weight="bold" font-size="20">Peak residuals after joint correction</text>
 <text x="64" y="54" font-size="13">Observed − fitted 2θ (degrees) · bars show supplied peak-center σ</text>
+<text x="64" y="73" font-size="12">Leave-one-out tested 3/3 · circle tested · cross untested · red circle flagged</text>
 <path d="M80 273.00H710" stroke="#d4d9d5"/><text x="74" y="277.00" text-anchor="end" font-size="11">-0.00459</text>
 <path d="M80 226.50H710" stroke="#d4d9d5"/><text x="74" y="230.50" text-anchor="end" font-size="11">-0.0023</text>
 <path d="M80 180.00H710" stroke="#324f42"/><text x="74" y="184.00" text-anchor="end" font-size="11">0</text>
@@ -13,8 +14,8 @@
 <text x="390.00" y="294" text-anchor="middle" font-size="12">42.3°</text>
 <text x="540.00" y="294" text-anchor="middle" font-size="12">49.2°</text>
 <text x="690.00" y="294" text-anchor="middle" font-size="12">56.1°</text>
-<g><title>111 · residual 0.000161532°</title><path d="M90.00 207.11V146.34" stroke="#16685e"/><circle cx="90.00" cy="176.73" r="4" fill="#16685e"/></g>
-<g><title>220 · residual -0.000743722°</title><path d="M498.82 235.58V154.55" stroke="#16685e"/><circle cx="498.82" cy="195.07" r="4" fill="#16685e"/></g>
-<g><title>311 · residual 0.00102725°</title><path d="M690.00 219.96V98.42" stroke="#16685e"/><circle cx="690.00" cy="159.19" r="4" fill="#16685e"/></g>
+<g><title>111 · tested · residual 0.000161532°</title><path d="M90.00 207.11V146.34" stroke="#16685e"/><circle cx="90.00" cy="176.73" r="4" fill="#16685e"/></g>
+<g><title>220 · tested · residual -0.000743722°</title><path d="M498.82 235.58V154.55" stroke="#16685e"/><circle cx="498.82" cy="195.07" r="4" fill="#16685e"/></g>
+<g><title>311 · tested · residual 0.00102725°</title><path d="M690.00 219.96V98.42" stroke="#16685e"/><circle cx="690.00" cy="159.19" r="4" fill="#16685e"/></g>
 <text x="390" y="326" text-anchor="middle" font-size="14">Reference Bragg angle 2θ</text>
 </g></svg>
