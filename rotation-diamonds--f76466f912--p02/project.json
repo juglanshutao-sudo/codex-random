@@ -1,13 +1,18 @@
 {
-  "batch_id":"20261202-f76466f912",
-  "project_id":"20261202-f76466f912-P02",
-  "title":"轮换菱形",
-  "category":"F",
-  "core_mechanism":"完整严格偏好下稳定匹配格的覆盖关系与旋转、局部菱形独立性实验",
-  "keywords":["稳定匹配","轮换偏序","相邻干预","独立穷举"],
-  "status":"v1_frozen_for_review",
-  "version":"V1",
-  "run":"python3 lab.py graph",
-  "demo":"python3 lab.py swap left 0 1",
-  "review":"待三方独立评审"
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P02",
+  "title": "轮换菱形",
+  "category": "F",
+  "core_mechanism": "完整严格偏好下稳定匹配格的覆盖关系与旋转、局部菱形独立性实验",
+  "keywords": [
+    "稳定匹配",
+    "轮换偏序",
+    "相邻干预",
+    "独立穷举"
+  ],
+  "status": "v3_frozen_for_final_review",
+  "version": "V3",
+  "run": "python3 lab.py graph",
+  "demo": "python3 lab.py --input examples/cube.json connect --from 0 1 2 --to 2 1 0",
+  "review": "V1 三方初审已处理，V3 待独立复验"
 }

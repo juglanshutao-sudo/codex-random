@@ -7,8 +7,9 @@ from pathlib import Path
 import random
 import sys
 
-from engine import explore, intervene, replay
+from engine import explore, intervene, replay, validate
 from oracle import blockers, verify
+from routes import connect, positions_to_moves, verify_route
 
 EXAMPLE = Path(__file__).parent / "examples" / "diamond.json"
 
@@ -73,6 +74,8 @@ def main():
     parser.add_argument("--input",type=Path,default=EXAMPLE,help="JSON file with left and right lists (n=1..7)")
     sub = parser.add_subparsers(dest="command",required=True)
     sub.add_parser("graph",help="state, cover, rotation, precedence and path certificate")
+    audit = sub.add_parser("verify", help="independently verify a saved graph JSON against --input")
+    audit.add_argument("graph_file", type=Path)
     swap = sub.add_parser("swap",help="compare a one-person adjacent edit")
     swap.add_argument("side",choices=("left","right"))
     swap.add_argument("person",type=int)
@@ -80,6 +83,11 @@ def main():
     sub.add_parser("sweep",help="all single adjacent swaps of the input")
     walk = sub.add_parser("walk",help="replay ordered canonical rotation strings from the left optimum")
     walk.add_argument("rotation",nargs="*")
+    link = sub.add_parser("connect", help="connect complete routes by legal adjacent swaps")
+    link.add_argument("--from", dest="source", nargs="*", type=int, help="indices in graph.rotations")
+    link.add_argument("--to", dest="target", nargs="*", type=int, help="indices in graph.rotations")
+    check_link = sub.add_parser("verify-route", help="check a saved square sequence")
+    check_link.add_argument("file", type=Path)
     experiment = sub.add_parser("sample",help="paired four-by-four simulation, independent of --input")
     experiment.add_argument("--seed",type=int,default=402)
     experiment.add_argument("--repeats",type=int,default=200)
@@ -91,7 +99,11 @@ def main():
     else:
         try:
             case = json.loads(args.input.read_text(encoding="utf-8"))
-            if args.command == "sweep":
+            if args.command == "verify":
+                validate(case)
+                saved = json.loads(args.graph_file.read_text(encoding="utf-8"))
+                result = verify(case, saved)
+            elif args.command == "sweep":
                 result = sweep(case)
             else:
                 graph = checked(case)
@@ -100,9 +112,16 @@ def main():
                     altered = intervene(case,args.side,args.person,args.position)
                     changed = checked(altered)
                     result = dict(before=graph, after=changed, change=compare(case,altered,graph,changed))
+                elif args.command == "connect":
+                    source = positions_to_moves(graph, args.source)
+                    target = positions_to_moves(graph, args.target, largest=True)
+                    result = connect(graph, source, target)
+                elif args.command == "verify-route":
+                    certificate = json.loads(args.file.read_text(encoding="utf-8"))
+                    result = verify_route(graph, certificate)
                 elif args.command == "walk":
                     result = dict(trace=replay(graph,args.rotation))
-        except (ValueError, OSError) as error:
+        except (ValueError, OSError, RuntimeError) as error:
             parser.error(str(error))
     json.dump(result,sys.stdout,ensure_ascii=False,indent=2)
     print()
