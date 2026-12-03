@@ -1,0 +1,67 @@
+{
+  "line": "HI4PI C14 · H I 21 cm",
+  "rest_hz": 1420405751.77,
+  "axis": {
+    "frame": "LSRK",
+    "unit": "Hz",
+    "edges": [
+      1420528544.108073,
+      1420515889.485677,
+      1420503234.8632812,
+      1420490580.2408855,
+      1420477925.6184895,
+      1420465270.9960938,
+      1420452616.373698,
+      1420439961.751302,
+      1420427307.1289062,
+      1420414652.5065105,
+      1420401997.8841145,
+      1420389343.2617188,
+      1420376688.639323,
+      1420364034.016927,
+      1420351379.3945312,
+      1420338724.7721355,
+      1420326070.1497395,
+      1420313415.5273438,
+      1420300760.904948,
+      1420288106.282552
+    ]
+  },
+  "windows": [
+    {
+      "name": "radio",
+      "frame": "LSRK",
+      "convention": "radio",
+      "km_s": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "optical",
+      "frame": "LSRK",
+      "convention": "optical",
+      "km_s": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "relativistic",
+      "frame": "LSRK",
+      "convention": "relativistic",
+      "km_s": [
+        -8,
+        12
+      ]
+    }
+  ],
+  "provenance": {
+    "source": "https://github.com/astropy/astropy-data/blob/b0396162e2c42ac7c28d52665080925b9e1228e5/tutorials/FITS-cubes/reduced_TAN_C14.fits",
+    "native_fits_channels_1_based": [
+      216,
+      234
+    ],
+    "transformation": "Linear VRAD bounds converted to frequency."
+  }
+}
