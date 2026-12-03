@@ -10,6 +10,8 @@ python3 -B -m unittest discover -s tests -v
 
 第一条命令复算 2025 年 6 月 28 日悉尼 DME 全国锦标赛第 117 项华尔兹。六对选手中无人拿到 6 张第一名票。扩大至前两名，228 号有 7 票，366 号有 6 票，依次获第一、第二。报告首段列出全部名次，末段逐项解释裁决。可以打开[完整示范报告](evidence/dme117-report.txt)和[赛事原始成绩表](https://dancesport.org.au/dsl/results/2025/dme_national/results/results/117.pdf)。
 
+核对两份票表的变化请见 [V2 更正复核](#v2--追溯更正)。核对存档中每一步计算请见 [V3 裁决审计](#v3--独立回算存档账本)。
+
 第二条展示 DSA 教程的多重同票。打开[完整 JSON 账本](evidence/dsa34-report.json)，按顺序看最后两次 `compare`。前三名已经确定，第四至第六的三对选手进入比较。阈值 4 时，10 和 60 号的名次和都是 9，30 号是 11。阈值 5 只看前两对，10 号得到 5 票，60 号得到 3 票，30 号保留第六席。
 
 ## 录入一场比赛
@@ -77,3 +79,21 @@ python3 -B skating.py examples/dme117-roster.csv examples/dme117-marks.csv --com
 **评审意见 R1 的复算。** 练习副本按评审指定互换 B 裁判给 222、237 号的相邻序位。原始成绩仍以主办方公布为准。V1 需要逐行人工比对两份报告。V2 首次差异出现在前两名票，237 号从 5 票增至 6 票，达到了多数。237 与 366 的第二、三席互换，其中 366 的原票没有改动。相同票表得到零差异。不同文件即使行列顺序有所调整，也会保留各自的文件指纹。[更正报告](evidence/v2-correction.txt) · [零差异报告](evidence/v2-identical.json)
 
 V2 新增 4 项验证，包括两张有效表、纯计数变化、同义重排和无效更正票；与原有测试共 16 项通过。文件指纹可用于确认复查时拿到的文件版本。哪一份票具有赛事效力仍由计分员依留存裁判卡判断。[测试输出](evidence/v2-tests.txt) · [代码指纹](evidence/v2-code.sha256)
+
+## V3 · 独立回算存档账本
+
+计分员收到赛后存档的 JSON 账本，可将它和独立留存的裁判票、名册交给 `audit.py`。该入口核对场次、裁判顺序、原票、全部候选与比较子组、每次票数和名次和、所占席位及最后成绩。加 `--bib` 可查指定背号每一步有哪些裁判的票计入，其原始名次是多少。它接受 V1 至 V3 的计分 JSON 输出。
+
+```sh
+python3 -B audit.py examples/dme117-roster.csv examples/dme117-marks.csv evidence/dme117-report.json --bib 228
+python3 -B audit.py examples/dsa34-roster.csv examples/dsa34-marks.csv evidence/dsa34-report.json --bib 10
+python3 -B audit.py examples/dsa34-roster.csv examples/dsa34-marks.csv examples/dsa34-training-ledger.json --bib 10
+```
+
+前两条应返回 0。悉尼第 117 项的 13 个步骤和六个名次全部相符。将每位裁判给 228 号的前两名票取出，A、H、J 各给 1，C、D、E、K 各给 2，共 7 票、和 11。DSA 多重同票例的 12 步也全部相符。[悉尼审计结果](evidence/v3-dme117-audit.txt) · [教学例回算结果](evidence/v3-audit-pass.txt)
+
+第三条故意使用改写的练习存档，应返回 1。它保留原始票和全部最终名次，仅把第 9 步 10 号的名次和从 19 改成 18。审计定位到 `report.ledger[8].tallies.10.sum`，列出的五张原票为 2、3、5、4、5，复核者可直接加回 19。数组索引从 0 开始。无效 CSV、格式错误或重复键的 JSON 返回 2；`--format json` 可供程序读取。[练习存档](examples/dsa34-training-ledger.json) · [差错报告](evidence/v3-audit-mismatch.txt)
+
+**独立计算与验证。** V2 可以追溯改票对成绩的影响。V3 补齐了对已经保存的裁决记录的逐项核查。审计器复用 CSV 完整性检查。其计算另行实现，先取每对选手第 q 小的裁判名次，得到首次过半的阈值（q 为绝对多数）。再按这个阈值分组，将各组每一列的票数与名次和组成完整序列，按从最早一列起的比较结果求席位。每个未分胜负的序列前缀对应存档中一次局部比较。这里可以直接检查错误的入围名单、跳过的比较或伪造的最终名次。[审计算法](audit.py)
+
+六项新增测试覆盖正式赛果、平均席位、改写数字、删除步骤、错误分组、原票变化、非法输入和入围票据。另用 216 种三裁判三选手票型及 100 个固定种子的不同规模裁判组对照两种算法。累计 22 项通过。审计结果以所提供的外部原票为依据，票据来源和签字须由主办方核实。[审计测试](tests/test_audit.py) · [完整运行记录](evidence/v3-tests.txt)
