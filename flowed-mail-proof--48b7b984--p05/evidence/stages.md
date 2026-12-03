@@ -9,3 +9,7 @@
 实现 MIME 选择/解码、段恢复、输出、源行表与失败报告。运行 `python -m unittest -v`（[原始结果](v1-tests.txt)），10 项用例包含 8、24、72 栏宽往返、quoted-printable、base64、固定布局、三类软行异常、错误字符集与非法输入。以 `python tools/case_result.py newline.eml` 产生[无正文的原件结果](real-case.jsonl)。`python flowed.py proof examples/handover.eml demo/width24 --width 24` 生成随附工作示例。可重复读取原文、深度、签名与段类别。未解决精细 Unicode 字素宽度、邮件签名验证与多部件整信重建；后两者不在本工具范围。
 
 独立评审待冻结 V1 后进行。
+
+## V2   导入时分清传输填充和段落软断
+
+依据独立评审 F1–F3，先按结构化 CTE 头取机制及语法错误，再在 quoted-printable 传输层删除行尾填充、解码 =20 和软断。输出前分别检查阅读稿和带标记的 MIME 行宽。重跑独立初审脚本及十组原有测试。真实附件在两种栏宽均保持原来的 10 单元，填充示例现在保留两行，合法注释成功解码，9 格引文在 8 栏下发出提示。见 [V2 实测](v2-transfer.txt)。修正由批次主写者实施，独立复验另记。

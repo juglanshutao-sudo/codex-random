@@ -8,6 +8,7 @@ from email.parser import BytesParser
 import hashlib
 import json
 import os
+import quopri
 from pathlib import Path
 import re
 import sys
@@ -49,7 +50,10 @@ def select(found, address):
 
 
 def decode(node):
-    encoding = str(node.get("Content-Transfer-Encoding", "7bit")).strip().lower()
+    header = node.get("Content-Transfer-Encoding")
+    if header is not None and header.defects:
+        raise ProofError("invalid Content-Transfer-Encoding field")
+    encoding = header.cte if header is not None else "7bit"
     if len(node.get_all("Content-Type", [])) > 1 or len(node.get_all("Content-Transfer-Encoding", [])) > 1:
         raise ProofError("ambiguous duplicate MIME headers")
     charset = node.get_content_charset() or "us-ascii"
@@ -59,9 +63,16 @@ def decode(node):
             raw = base64.b64decode(payload, validate=True)
         except (binascii.Error, ValueError) as exc:
             raise ProofError("invalid base64") from exc
-    elif encoding in {"7bit", "8bit", "binary", "quoted-printable"}:
-        if encoding == "quoted-printable" and re.search(r"=(?![0-9A-Fa-f]{2}|\r?\n)", node.get_payload()):
+    elif encoding == "quoted-printable":
+        try:
+            payload = node.get_payload().encode("ascii")
+        except UnicodeEncodeError as exc:
+            raise ProofError("non-ASCII quoted-printable transfer") from exc
+        payload = re.sub(rb"[ \t]+(?=\r?\n|\Z)", b"", payload)
+        if re.search(rb"=(?![0-9A-Fa-f]{2}|\r?\n)", payload):
             raise ProofError("invalid quoted-printable escape")
+        raw = quopri.decodestring(payload)
+    elif encoding in {"7bit", "8bit", "binary"}:
         raw = node.get_payload(decode=True)
         if encoding == "7bit" and not raw.isascii():
             raise ProofError("non-ASCII octets declared as 7bit")
@@ -173,7 +184,9 @@ def wrap(unit, width, warnings):
             current = ""
         current += chunk
     fragments.append(current)
-    if any(cells(wire_line(unit.depth, piece)) > width for piece in fragments):
+    prefix = ">" * unit.depth + (" " if unit.depth else "")
+    if (any(cells(prefix + piece) > width for piece in fragments)
+            or any(cells(line) > width for line in reflowed_lines(unit, fragments))):
         warnings.append({"line": unit.first, "code": "unbreakable-over-width"})
     return fragments
 
