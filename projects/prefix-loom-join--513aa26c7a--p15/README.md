@@ -65,3 +65,11 @@ python3 -B loom.py compare examples/skew.json --order a b c --binary-plan R T S
 - SQLite 的 SELECT 文档说明共同列过滤及 DISTINCT 消重。验证以独立 SQL 执行结果为参照。[SQLite 文档](https://www.sqlite.org/lang_select.html)
 
 历史项目 bag-ledger 处理多重集行重数，delta-choir 传播带符号增量。本程序处理静态整数集合，以多表共同前缀的访问成本为观察对象。实现与生成数据为本项目原创，仅列链接供查阅，第三方文章适用各自许可。运行无需外部数据、服务或安装包。验证限于命令行与本机内存数据库。各阶段可在 [阶段记录](STAGES.md) 复查。
+
+## 查看 seek 实际跳转
+
+```sh
+python3 -B loom.py run examples/seek-gap.json --order g x --trace 8 --seek-trace 20
+```
+
+`--seek-trace N` 按真实执行顺序保存至多 N 次二分 seek，默认 0。每条记录含正在求交的列、已绑定的前缀、关系名、原键、目标键、抵达键（耗尽为 null）和跳过键数。前缀的列名按 `order` 的相同位置解释。在 g=1 分支，R 从 1 追 3，落在 5；S 从 3 追 5，落在 7；此时 R 从 5 追 7 耗尽。因此命中前缀 [1] 没有最终行。此示例共 6 次 seek、8 个被跳过的键。将限额缩小至 2，只保留最先的两次，`unrecorded_seeks` 为 4，层计数与结果行保持一致。[原始轨迹](evidence/v2-after.json)

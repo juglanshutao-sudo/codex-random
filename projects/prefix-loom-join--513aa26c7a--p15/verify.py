@@ -89,6 +89,33 @@ class Conformance(unittest.TestCase):
         tables = case(("xz", [(1, 1), (2, 2)]), ("y", [(4,), (5,)]), ("z", [(1,), (2,)]))
         self.orders(tables)
 
+    def test_explained_seek_equality_overshoot_exhaustion(self):
+        source = ROOT / "examples/seek-gap.json"
+        tables = validate(json.loads(source.read_text()))
+        order = ("g", "x")
+        plain = execute(tables, order, 8)
+        full = execute(tables, order, 8, 20)
+        expected = [
+            ("x", (0,), "R", -2, 1, 1, 2), ("x", (0,), "R", 1, 4, None, 2),
+            ("g", (), "S", 0, 1, 1, 1), ("x", (1,), "R", 1, 3, 5, 1),
+            ("x", (1,), "S", 3, 5, 7, 1), ("x", (1,), "R", 5, 7, None, 1),
+        ]
+        fields = ("column", "prefix", "relation", "from", "target", "reached", "skipped")
+        self.assertEqual([tuple(e[k] for k in fields) for e in full["seek_events"]], expected)
+        for level in full["levels"]:
+            events = [e for e in full["seek_events"] if e["column"] == level["column"]]
+            self.assertEqual(len(events), level["seeks"])
+            self.assertEqual(sum(e["skipped"] for e in events), level["keys_skipped"])
+        self.assertEqual(full["rows"], oracle(tables, order))
+        for limit in (0, 1, 3, 6, 10):
+            observed = execute(tables, order, 8, limit)
+            for field in ("levels", "rows", "build", "hit_prefixes", "unrecorded_hits"):
+                self.assertEqual(observed[field], plain[field])
+            self.assertEqual(observed["seek_events"], full["seek_events"][:limit])
+            self.assertEqual(observed["unrecorded_seeks"], max(6-limit, 0))
+        with self.assertRaises(ValueError):
+            execute(tables, order, 8, -1)
+
     def test_quadratic_binary_and_alternative_plan(self):
         t = validate(json.loads((ROOT / "examples/skew.json").read_text()))
         _, _, stages = binary(t, "RST")

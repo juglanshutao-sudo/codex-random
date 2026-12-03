@@ -30,8 +30,8 @@ def write_json(value, target):
             temporary.unlink(missing_ok=True)
 
 
-def report(tables, order, trace, plan):
-    result = execute(tables, order, trace)
+def report(tables, order, trace, plan, seek_limit=0):
+    result = execute(tables, order, trace, seek_limit)
     rows = result.pop("rows")
     output = {"relations": [{"name": "Join", "columns": order, "rows": rows}],
               "row_count": len(rows), **result}
@@ -46,6 +46,7 @@ def main(argv=None):
     run = commands.add_parser("run", help="enumerate rows in the selected order")
     run.add_argument("--order", nargs="+", metavar="COLUMN")
     run.add_argument("--trace", type=int, default=32, metavar="N", help="retain first N matched prefixes")
+    run.add_argument("--seek-trace", type=int, default=0, metavar="N", help="retain first N seek events")
     compare = commands.add_parser("compare", help="compare work across variable orders")
     compare.add_argument("--order", nargs="+", action="append", metavar="COLUMN",
                          help="repeat for each order; by default use every permutation (up to 6 variables)")
@@ -60,7 +61,7 @@ def main(argv=None):
         tables = validate(json.loads(args.input.read_text(encoding="utf-8")))
         default = variables(tables)
         if args.command == "run":
-            data = report(tables, args.order or default, args.trace, args.binary_plan)
+            data = report(tables, args.order or default, args.trace, args.binary_plan, args.seek_trace)
         else:
             if not args.order and len(default) > 6:
                 raise ValueError("over 6 variables: specify each comparison order with --order")

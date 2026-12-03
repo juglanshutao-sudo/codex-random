@@ -1,6 +1,5 @@
 """A teaching implementation of leapfrog triejoin over finite integer relations."""
 from bisect import bisect_left
-from collections import defaultdict
 from dataclasses import dataclass, field
 
 
@@ -75,17 +74,17 @@ def build(table, order):
                   "trie_edges": edges}
 
 
-def leapfrog(lists, counts):
+def leapfrog(cursors, counts, prefix, events, limit):
     """The cyclic order stays sorted from the current cursor to the previous one."""
-    counts["opens"] += len(lists)
-    if any(not keys for keys in lists):
+    counts["opens"] += len(cursors)
+    if any(not keys for _, keys in cursors):
         return
-    lists = sorted(lists, key=lambda keys: keys[0])
-    positions = [0] * len(lists)
+    cursors.sort(key=lambda item: item[1][0])
+    positions = [0] * len(cursors)
     cursor = 0
-    target = lists[-1][0]
+    target = cursors[-1][1][0]
     while True:
-        keys = lists[cursor]
+        name, keys = cursors[cursor]
         pos = positions[cursor]
         if keys[pos] == target:
             counts["hits"] += 1
@@ -97,17 +96,22 @@ def leapfrog(lists, counts):
             counts["seeks"] += 1
             new_pos = bisect_left(keys, target, pos + 1)
             counts["keys_skipped"] += new_pos - pos
+            if len(events) < limit:
+                events.append({"column": counts["column"], "prefix": tuple(prefix), "relation": name,
+                               "from": keys[pos], "target": target,
+                               "reached": None if new_pos == len(keys) else keys[new_pos],
+                               "skipped": new_pos - pos})
             pos = new_pos
         if pos == len(keys):
             return
         positions[cursor] = pos
         target = keys[pos]
-        cursor = (cursor + 1) % len(lists)
+        cursor = (cursor + 1) % len(cursors)
 
 
-def execute(tables, order, trace_limit=0):
+def execute(tables, order, trace_limit=0, seek_limit=0):
     check_order(order, variables(tables), "variable order")
-    if trace_limit < 0:
+    if min(trace_limit, seek_limit) < 0:
         raise ValueError("trace limit must be nonnegative")
     roots, build_stats = zip(*(build(table, order) for table in tables))
     participants = [[i for i, table in enumerate(tables) if col in table.columns] for col in order]
@@ -116,18 +120,20 @@ def execute(tables, order, trace_limit=0):
          "opens": 0, "seeks": 0, "nexts": 0, "keys_skipped": 0, "hits": 0}
         for col, active in zip(order, participants)
     ]
-    rows, prefixes = [], []
+    rows, prefixes, seeks = [], [], []
     # A nullary relation has no trie layer on which to enforce its truth value.
     possible = all(t.columns or t.rows for t in tables)
     if possible and not order:
         rows.append(())
     elif possible:
         def frame(depth, nodes):
-            lists = [nodes[i].keys for i in participants[depth]]
-            return nodes, leapfrog(lists, levels[depth])
+            cursors = [(tables[i].name, nodes[i].keys) for i in participants[depth]]
+            # Only the top frame executes. The shared prefix always names that
+            # frame and an event copies it before the traversal mutates it.
+            return nodes, leapfrog(cursors, levels[depth], prefix, seeks, seek_limit)
 
-        stack = [frame(0, roots)]
         prefix = []
+        stack = [frame(0, roots)]
         while stack:
             depth = len(stack) - 1
             nodes, candidates = stack[-1]
@@ -151,4 +157,5 @@ def execute(tables, order, trace_limit=0):
             prefix.append(key)
             stack.append(frame(depth + 1, children))
     return {"order": tuple(order), "rows": rows, "build": build_stats, "levels": levels,
+            "seek_events": seeks, "unrecorded_seeks": sum(s["seeks"] for s in levels) - len(seeks),
             "hit_prefixes": prefixes, "unrecorded_hits": sum(s["hits"] for s in levels) - len(prefixes)}
