@@ -36,3 +36,51 @@ with gzip.open('evidence/v1/draws.csv.gz','rt') as f:
 print('draws',len(rows),rows[0])
 PY
 ```
+
+## V3 终审 · 2026-12-03
+
+冻结基线 `f65563019bc9230d0f401cba9372d54b704205eb`。原理论评审者 `/root/theory` 在新快照独立复验。原作者 `/root/p02`。
+
+**通过，初审归属问题关闭。** README 已明确 Godsil–Gutman 估计器、Chien–Rasmussen–Sinclair §3.2 及 §3.3 观察 (iv)，源文直接覆盖的不交环结论和本次固定度序列预算校准已清楚区分。四块的相对方差可以从给出的 8⁴ 与 2⁴ 直接恢复为 15。[原文](https://people.eecs.berkeley.edu/~sinclair/clifford.pdf)
+
+**V3 两种风险指标通过独立复算。** 我按 B 抽总分生成全部概率，再令 L 为相对误差平方，直接计算 E[L] 与 sqrt(Var[L]/96)，与 `calibrate.py` 的四阶矩公式走不同路径。三环与四环 B=16 的严格超限概率分别是 25011025996097/35184372088832、715027614225987601/1152921504606846976，即 71.0856%、62.0188%。理论相对 MSE 为 7/16、15/16，相应标准误为 0.06617607、0.15698071。逐次压缩文件按重复号取前 16 次重算整数总分，三环实际 66/96 组超限且 MSE=167/384，四环实际 59/96 组且 MSE=77/96。由此在指定容限上尾概率次序与 MSE 次序确实相反。
+
+四阶全一矩阵可用行列符号变换令首行首列为 +1，再从后面三行各减首行，故平方行列式分布是三阶公平 0/1 矩阵的 64·det²。穷举 512 个三阶矩阵，分数 0、64、256 对应个数 338、168、6。B=11 的尾概率为 196035310307003345108508295/309485009821345068724781056，约 0.63342425；MSE=8/33，标准误约 0.04339602。按 `evidence/v3/k44/draws.csv.gz` 的行列式逐抽回算，96 组中 67 组超限，实测 MSE=163/594。B=1 及 4 的校准亦一致。另核查 `evidence/v2/after/summary.csv` 的 B=1075，24 位十进制 2.47032822920623272088284E-324 与 2⁻¹⁰⁷⁵ 的同精度计算相等。结论适用独立抽样及指定容限，跨预算沿用前缀与各行相关性已交代。此职责无剩余阻塞。
+
+### 本次独立计算命令
+
+```sh
+python3 -B - <<'PY'
+from itertools import product
+from fractions import Fraction as F
+from math import comb, sqrt
+from collections import Counter
+from csv import DictReader
+from decimal import Decimal
+k4=Counter()
+for bits in product(range(2),repeat=9):
+    a,b,c,d,e,f,g,h,i=bits
+    det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+    k4[64*det*det]+=1
+def check(name,P,B,law,file):
+    states={0:F(1)}
+    for _ in range(B):
+        following=Counter()
+        for a,p in states.items():
+            for x,w in law.items(): following[a+x]+=p*F(w,sum(law.values()))
+        states=following
+    risk=sum(p for a,p in states.items() if 4*abs(a-B*P)>B*P)
+    mse=sum(p*(F(a,B*P)-1)**2 for a,p in states.items())
+    v=sum(p*((F(a,B*P)-1)**2-mse)**2 for a,p in states.items())/96
+    r=next(x for x in DictReader(open(file)) if x['case']==name and int(x['budget'])==B)
+    assert abs(float(r['theory_tail'])-float(risk))<1e-15 and abs(float(r['theory_mse_se'])-sqrt(v))<1e-15
+    print(name,'B',B,'tail',risk,float(risk),'mse',mse,'se',sqrt(v),'observed',r['observed_tail_count'])
+for c,name in [(3,'cycle-3-3-2'),(4,'cycle-2-2-2-2')]:
+    check(name,2**c,16,{0:2**c-1,4**c:1},'evidence/v3/calibration.csv')
+print('K44 reduced raw counts',sorted(k4.items()))
+for b in (1,4,11): check('custom',24,b,k4,'evidence/v3/k44/calibration.csv')
+r=next(DictReader(open('evidence/v2/after/summary.csv')))
+print('underflow',r['budget'],r['theory_all_zero'])
+assert Decimal(r['theory_all_zero'])>0
+PY
+```

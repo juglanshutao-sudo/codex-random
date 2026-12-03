@@ -49,3 +49,51 @@ with open('evidence/six-card-sweep.tsv') as f:
 print('n6 outcomes', Counter((int(r['first_round'])>int(r['first_block']))-(int(r['first_round'])<int(r['first_block'])) for r in rows))
 PY
 ```
+
+## V3 终审 · 2026-12-03
+
+冻结基线 `f65563019bc9230d0f401cba9372d54b704205eb`。原理论评审者 `/root/theory` 在新快照独立复验。原作者 `/root/p01`。
+
+**通过，初审文献问题关闭。** README「资料与原创范围」现将 Balázs–Szabó 发表版第 618–619 页的手牌观测、第 4 节的发法比较和第 5 节的非排序初态，与本作小牌有限轮逐结果精算做了准确对照。与初审核过的文献章节一致。[原文](https://arxiv.org/abs/1208.0695)
+
+**新增永久达标证书成立。** 我使用 64 个等可能二进制落牌字构造单轮物理变换，对 720 个标号排列传播非归一化整数质量。从其中第 1、3、5 个位置数红牌，逐一比对 `evidence/v3-physical-rebound.tsv` 的 13 行、每行三个红牌数计数、分母和两层 TV。从 0 到 3 轮手牌 TV 为 2/5、1/160、21/2560、101/40960。阈值 1/140 在回升区间 [1/160,21/2560) 内。两端代入入口，左端第 2 轮超标，右端第 2 轮仍过线，半开端点处理正确。
+
+每轮独立的位置置换保留标号均匀律，TV 的 Markov 核收缩与确定投影收缩均适用。第 9 轮标号 TV = 273730070125/70368744177664 小于 1/140，故以后全部手牌 TV 也不大于阈值。第 3–8 轮逐项达标，第 2 轮超标，永久起点恰为 3。`python3 -B riffle.py --deck RBRRBR --deal round --rounds 9 --tolerance 1/140` 的三层永久起点为 9、4、3，同命令改 8 轮均报尚未认证，和 `examples/rebound.json` 的分层证书吻合。有限字典数据和证明共同覆盖这一输入；一般投影未假定随轮数单调。此职责无剩余阻塞。
+
+### 本次独立计算命令
+
+```sh
+python3 -B - <<'PY'
+from itertools import product, permutations
+from collections import Counter
+from fractions import Fraction as F
+from csv import DictReader
+import json
+deck='RBRRBR'
+patterns=[]
+for b in product((0,1),repeat=6):
+    z=b.count(0); streams=[iter(range(z)),iter(range(z,6))]
+    patterns.append(tuple(next(streams[i]) for i in b))
+orders=list(permutations(range(6))); ids={o:i for i,o in enumerate(orders)}
+nexts=[[(ids[tuple(o[j] for j in bits)],w) for bits,w in Counter(patterns).items()] for o in orders]
+reds=[sum(deck[j]=='R' for j in o[::2]) for o in orders]
+mass=[int(i==0) for i in range(720)]
+evidence=list(DictReader(open('evidence/v3-physical-rebound.tsv'),delimiter='\t'))
+t=[]
+for k in range(13):
+    den=sum(mass); assert den==64**k
+    obs=[sum(m for m,h in zip(mass,reds) if h==j) for j in (1,2,3)]
+    hv=sum(abs(F(v,den)-w) for v,w in zip(obs,(F(1,5),F(3,5),F(1,5))))/2
+    lv=sum(abs(F(v,den)-F(1,720)) for v in mass)/2
+    assert [str(x) for x in obs+[den,hv,lv]]==list(evidence[k].values())[1:7]
+    t.append((hv,lv))
+    future=[0]*720
+    for i,v in enumerate(mass):
+        for j,w in nexts[i]: future[j]+=v*w
+    mass=future
+a=F(1,140)
+print('13 rows exact; first',next(i for i,(x,_) in enumerate(t) if x<=a),'last above',max(i for i,(x,_) in enumerate(t) if x>a),'label first',next(i for i,(_,x) in enumerate(t) if x<=a))
+print('hand',*(str(x[0]) for x in t[:4]),'label_9',t[9][1])
+print(json.load(open('examples/rebound.json'))['tail_certificates']['hands_round'])
+PY
+```

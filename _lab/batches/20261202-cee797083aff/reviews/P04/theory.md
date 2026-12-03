@@ -34,3 +34,52 @@ with gzip.open('evidence/census-cases.csv.gz','rt') as f:
     r=DictReader(f); print('census fields',r.fieldnames); print('cases',sum(1 for _ in r))
 PY
 ```
+
+## V3 终审 · 2026-12-03
+
+冻结基线 `f65563019bc9230d0f401cba9372d54b704205eb`。原理论评审者 `/root/theory` 在新快照独立复验。原作者 `/root/p04`。
+
+**通过。** 初审的整数识别界和来源说明继续成立。新增决策问题明确了合并对象、固定 K、无地理约束及“保留完整符号集合”的含义。合并保持总体 (N,A,B,Y)，格点步长也保持，因此在同一输入上最小化可达点数确实等于最小化宽度。
+
+我遍历 `evidence/v3/all-example-partitions.csv` 的全部 72 个原始划分，为每个区块分别枚举 x∈[0,A]、y∈[0,B] 且 x+y 等于区块参与数的所有整数对，然后将各区块可行人数求和。逐行核对端点及格点数全部相符。用固定第一个区的位置、枚举另外四区的二进制入组方案独立重建五区的全部 15 个二分。全体中最窄结果 A+B+E | C+D 的宽度 7/24、端点 −5/24 和 1/12；唯一只含负号的 A+B | C+D+E 宽度 35/48、端点 −19/24 和 −1/16。15 个发布方案均无法实现零。其余 14 种正负都可达。五区的总体人数 28、A 人数 16、Y 人数 13，使零要求的 A 组参与人数为 52/7，独立解释了缺失零格点。
+
+实际运行 `python3 -B margin_witness.py examples/decision.csv --plan 2 --weights --target=1/12 --json` 与 `evidence/v3/decision-k2.json` 解析后完全相同。最窄方案的目标见证各区四格依次为 (2,0,5,7)、(6,8,0,0)，合计 8/16−5/12=1/12。K=1 的实际 CLI 仅枚举一个划分，`choices.narrowest_preserving_signs` 为 null。对 V2 的三区反转，另按成对加权差积算回归斜率，等区 −11/13、人口权 +1/2，方向相反。验证范围含固定 K 下的任意无标号分区、精确整数边际与无额外耦合条件；此职责无剩余阻塞。
+
+### 本次独立计算命令
+
+```sh
+python3 -B - <<'PY'
+from itertools import product
+from collections import Counter
+from fractions import Fraction as F
+from csv import DictReader
+from pathlib import Path
+import json
+def margins(path):
+    return {r['district']:tuple(int(r[k]) for k in ('N','A','Y')) for r in DictReader(open(path))}
+def lattice(blocks,rows):
+    R=[tuple(map(sum,zip(*(rows[i] for i in block)))) for block in blocks]
+    N,A,Y=map(sum,zip(*R)); acc={0}
+    for n,a,y in R:
+        local={u for u,v in product(range(a+1),range(n-a+1)) if u+v==y}
+        acc={x+u for x in acc for u in local}
+    return {F(x,A)-F(Y-x,N-A) for x in acc}
+records=list(DictReader(open('evidence/v3/all-example-partitions.csv')))
+for r in records:
+    rows=margins('examples/'+r['example']+'.csv'); groups=[x.split('+') for x in r['blocks'].split('|')]
+    values=lattice(groups,rows)
+    assert min(values)==F(r['min_gap']) and max(values)==F(r['max_gap']) and len(values)==int(r['count'])
+rows=margins('examples/decision.csv'); names=list(rows)
+choices=[]
+for mask in range(1,2**(len(names)-1)):
+    groups=[[names[i] for i in range(5) if ((mask<<1)>>i)&1],[names[i] for i in range(5) if not (((mask<<1)>>i)&1)]]
+    values=lattice(groups,rows); choices.append((max(values)-min(values),tuple(sorted('+'.join(b) for b in groups)),min(values),max(values),0 in values))
+print('all records',len(records),'plans',len(choices),'min-width',min(choices),'sign-preserving',[c for c in choices if c[3]<0],'no attainable zero',all(not p[4] for p in choices))
+m=margins('examples/weight_flip.csv')
+for weighted in (False,True):
+    p=[(F(a,n),F(y,n),n if weighted else 1) for n,a,y in m.values()]
+    cov=sum(w*v*(x-z)*(y-u) for x,y,w in p for z,u,v in p)
+    var=sum(w*v*(x-z)**2 for x,y,w in p for z,u,v in p)
+    print('slope',weighted,cov/var)
+PY
+```

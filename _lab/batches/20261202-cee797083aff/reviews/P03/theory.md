@@ -36,3 +36,59 @@ for length in range(3,10):
 with open('demo/principal/summary.csv') as f: print('stored rho=0',next(DictReader(f))['stationary_transpose'])
 PY
 ```
+
+## V3 终审 · 2026-12-03
+
+冻结基线 `f65563019bc9230d0f401cba9372d54b704205eb`。原理论评审者 `/root/theory` 在新快照独立复验。原作者 `/root/p03`。
+
+**通过，初审文献问题关闭。** README 的文献段落正确标明 Rivest 图 1 和式 (10) 附近使用相同请求权重，区分原文的稳态成本与本作的有限 60 步数值，补入 Lam、Leung、Siu 对依赖访问下两条启发式规则的已有比较。与初审核过的原文一致。[Rivest](https://people.csail.mit.edu/rivest/pubs/Riv76a.pdf) · [Lam、Leung、Siu](https://doi.org/10.2307/3213645)
+
+**V3 的唯一根声明成立。** 我把上一请求、MTF 排列和 transpose 排列作为一个状态，同一步同时更新两张表，从整数转移质量累计总差。该程序自行实现列表移动，不用作者的模型与 Bernstein 函数。对 ρ=j/59，j=0…59，所有精确值与已导出 `demo/principal/bernstein.csv` 的多项式相等；两侧次数均至多 59，因此已确认多项式恒等。前 12 个系数为正，随后 48 个为负，两端各非零。作 u=ρ/(1−ρ) 代换，乘以正因子 (1+u)⁵⁹，Descartes 符号法则给出内部正根总数至多 1，端值异号又保证至少 1。实际在 51/256 和 205/1024 计算的符号分别为正、负，数值约 +0.000044327 和 −0.000133855。证书只对主例断言唯一；多次变号报告上界和奇偶性符合数学约束。
+
+`python3 -B verify_certificate.py` 的 4 项测试均通过。V2 罕见输入表 `demo/rare/summary.csv` 保留观测标准误 0 且将正态近似区间留空。取权重 (9998,1,1)、ρ=1、T=3，只有首次抽到末位元素才产生平均差 −1/3，故真均差为 −1/30000，处于导出有界区间 [−0.1600537986,+0.1600537986]。界的范围 2(n−1)(T−1)/T 来自共同初态与单步成本上限，独立复本可逐参数应用 Hoeffding。此职责无剩余阻塞。
+
+### 本次独立计算命令
+
+```sh
+python3 -B - <<'PY'
+from collections import Counter
+from fractions import Fraction as F
+from math import comb
+from csv import DictReader
+from itertools import permutations
+def move(a,x,mtf):
+    i=a.index(x); target=0 if mtf else max(0,i-1)
+    s=list(a); s.insert(target,s.pop(i)); return tuple(s),i+1
+def state(previous,mt,tt,x):
+    u,c=move(mt,x,True); v,d=move(tt,x,False);return (x,u,v),c-d
+edges={}
+for a in permutations(range(3)):
+    for b in permutations(range(3)):
+        for j in range(3): edges[j,a,b]=[state(j,a,b,x) for x in range(3)]
+ws=(6,3,1); start=(0,1,2)
+def independent(r):
+    num,den=r.numerator,r.denominator; scale=10*den
+    mass=Counter()
+    for x,w in enumerate(ws): mass[state(None,start,start,x)[0]]=w
+    reward=0
+    for _ in range(59):
+        reward*=scale; future=Counter()
+        for st,m in mass.items():
+            for x,(s,gap) in enumerate(edges[st]):
+                w=m*((den-num)*ws[x]+(num*10 if st[0]==x else 0))
+                future[s]+=w;reward+=w*gap
+        mass=future
+    return F(reward,60*10*scale**59)
+rr=list(DictReader(open('demo/principal/bernstein.csv'))); cs=[F(x['gap']) for x in rr]
+def bern(r):
+    return sum(comb(59,i)*c*r**i*(1-r)**(59-i) for i,c in enumerate(cs))
+for j in range(60):
+    r=F(j,59); assert bern(r)==independent(r)
+assert all(c>0 for c in cs[:12]) and all(c<0 for c in cs[12:])
+print('identical at',60,'points; endpoint signs',cs[0]>0,cs[-1]<0)
+for r in (F(51,256),F(205,1024)): print(r,float(independent(r)))
+r=next(DictReader(open('demo/rare/summary.csv')))
+assert F(-1,30000)>F(r['bounded_ci95_low']) and F(-1,30000)<F(r['bounded_ci95_high'])
+print('rare',r['ci_status'],r['bounded_ci95_low'],r['bounded_ci95_high'])
+PY
+```
