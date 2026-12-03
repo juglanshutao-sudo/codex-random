@@ -1,0 +1,118 @@
+{
+  "fine": {
+    "totals": {
+      "N": 20,
+      "A": 10,
+      "B": 10,
+      "Y": 10
+    },
+    "regression": {
+      "slope": "1/3",
+      "intercept": "1/3",
+      "inside_bounds": true,
+      "attainable": false
+    },
+    "A_yes_range": [
+      4,
+      8
+    ],
+    "lower_witness": [
+      {
+        "district": "West",
+        "A_yes": 0,
+        "A_no": 2,
+        "B_yes": 4,
+        "B_no": 4
+      },
+      {
+        "district": "East",
+        "A_yes": 4,
+        "A_no": 4,
+        "B_yes": 2,
+        "B_no": 0
+      }
+    ],
+    "upper_witness": [
+      {
+        "district": "West",
+        "A_yes": 2,
+        "A_no": 0,
+        "B_yes": 2,
+        "B_no": 6
+      },
+      {
+        "district": "East",
+        "A_yes": 6,
+        "A_no": 2,
+        "B_yes": 0,
+        "B_no": 2
+      }
+    ],
+    "contrast": {
+      "defined": true,
+      "lower": "-1/5",
+      "upper": "3/5",
+      "width": "4/5",
+      "step": "1/5",
+      "count": 5,
+      "signs": [
+        "negative",
+        "zero",
+        "positive"
+      ]
+    }
+  },
+  "released": {
+    "totals": {
+      "N": 20,
+      "A": 10,
+      "B": 10,
+      "Y": 10
+    },
+    "regression": {
+      "slope": null,
+      "intercept": null,
+      "reason": "constant_A_share"
+    },
+    "A_yes_range": [
+      0,
+      10
+    ],
+    "lower_witness": [
+      {
+        "district": "ALL",
+        "A_yes": 0,
+        "A_no": 10,
+        "B_yes": 10,
+        "B_no": 0
+      }
+    ],
+    "upper_witness": [
+      {
+        "district": "ALL",
+        "A_yes": 10,
+        "A_no": 0,
+        "B_yes": 0,
+        "B_no": 10
+      }
+    ],
+    "contrast": {
+      "defined": true,
+      "lower": "-1",
+      "upper": "1",
+      "width": "2",
+      "step": "1/5",
+      "count": 11,
+      "signs": [
+        "negative",
+        "zero",
+        "positive"
+      ]
+    }
+  },
+  "grouping": {
+    "West": "ALL",
+    "East": "ALL"
+  },
+  "width_increase": "6/5"
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "col": 5,
+    "row": 0,
+    "x": 7.5,
+    "y": 0.0,
+    "phase": 1,
+    "indexed": true,
+    "valid_neighbors": 3,
+    "kam_deg": 0.3148505580318231,
+    "edges": [
+      {
+        "direction": "left",
+        "col": 4,
+        "row": 0,
+        "phase": 1,
+        "angle_deg": 0.33524089057972356,
+        "reason": "included"
+      },
+      {
+        "direction": "right",
+        "col": 6,
+        "row": 0,
+        "phase": 1,
+        "angle_deg": 0.2660869437505253,
+        "reason": "included"
+      },
+      {
+        "direction": "up",
+        "col": 5,
+        "row": -1,
+        "phase": null,
+        "angle_deg": null,
+        "reason": "outside"
+      },
+      {
+        "direction": "down",
+        "col": 5,
+        "row": 1,
+        "phase": 1,
+        "angle_deg": 0.3432238397652204,
+        "reason": "included"
+      }
+    ]
+  },
+  {
+    "col": 0,
+    "row": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "phase": 2,
+    "indexed": true,
+    "valid_neighbors": 1,
+    "kam_deg": 0.2456767672477027,
+    "edges": [
+      {
+        "direction": "left",
+        "col": -1,
+        "row": 0,
+        "phase": null,
+        "angle_deg": null,
+        "reason": "outside"
+      },
+      {
+        "direction": "right",
+        "col": 1,
+        "row": 0,
+        "phase": 1,
+        "angle_deg": null,
+        "reason": "different_phase"
+      },
+      {
+        "direction": "up",
+        "col": 0,
+        "row": -1,
+        "phase": null,
+        "angle_deg": null,
+        "reason": "outside"
+      },
+      {
+        "direction": "down",
+        "col": 0,
+        "row": 1,
+        "phase": 2,
+        "angle_deg": 0.2456767672477027,
+        "reason": "included"
+      }
+    ]
+  },
+  {
+    "col": 55,
+    "row": 42,
+    "x": 82.5,
+    "y": 63.0,
+    "phase": 1,
+    "indexed": true,
+    "valid_neighbors": 4,
+    "kam_deg": 0.26275642389548004,
+    "edges": [
+      {
+        "direction": "left",
+        "col": 54,
+        "row": 42,
+        "phase": 1,
+        "angle_deg": 0.3038358340355378,
+        "reason": "included"
+      },
+      {
+        "direction": "right",
+        "col": 56,
+        "row": 42,
+        "phase": 1,
+        "angle_deg": 0.37845484502515336,
+        "reason": "included"
+      },
+      {
+        "direction": "up",
+        "col": 55,
+        "row": 41,
+        "phase": 1,
+        "angle_deg": 0.24164482094418055,
+        "reason": "included"
+      },
+      {
+        "direction": "down",
+        "col": 55,
+        "row": 43,
+        "phase": 1,
+        "angle_deg": 0.12709019557704848,
+        "reason": "included"
+      }
+    ]
+  }
+]

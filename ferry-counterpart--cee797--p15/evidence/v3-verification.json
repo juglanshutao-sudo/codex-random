@@ -1,0 +1,124 @@
+{
+  "wrong_hull_regression": {
+    "morning": {
+      "tested": 155331,
+      "rejected_pixels": 155331
+    },
+    "evening": {
+      "tested": 155331,
+      "rejected_pixels": 155331
+    }
+  },
+  "pdf_pages": {
+    "kit": 6,
+    "art": 1
+  },
+  "ruler_mm": 49.99998,
+  "knife_component_count": 7,
+  "sheet_registration_mm": [
+    29,
+    51,
+    152,
+    178
+  ],
+  "unique_positive_length_segments": 1811,
+  "cut_paths": 6,
+  "trim_paths": 1,
+  "min_interboundary_mm": {
+    "ridge_to_shore": 4.52,
+    "shore_to_tide": 9.743,
+    "disc_to_ridge": 3.61,
+    "window_to_hull": 5.489
+  },
+  "material_count": 14,
+  "reconstruction": {
+    "morning": {
+      "all_pixel_mismatches": 3490,
+      "total_pixels": 2705600,
+      "interior_pixel_mismatches": 0,
+      "interior_pixels": 2644437,
+      "shore_tide_hull_mean_relative_luminance": {
+        "4": 0.3076,
+        "5": 0.0984,
+        "6": 0.5118
+      },
+      "hull_water_ratio": 3.786
+    },
+    "evening": {
+      "all_pixel_mismatches": 3490,
+      "total_pixels": 2705600,
+      "interior_pixel_mismatches": 0,
+      "interior_pixels": 2644437,
+      "shore_tide_hull_mean_relative_luminance": {
+        "4": 0.1037,
+        "5": 0.4737,
+        "6": 0.1109
+      },
+      "hull_water_ratio": 3.255
+    }
+  },
+  "remaining_piece_component_counts_by_kerf_mm": {
+    "0.2": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "0.6": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "1.2": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "2.4": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "5.0": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "8.0": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "sha256": {
+    "allocation.csv": "30a23319be291dc20ce57575ff2ee68f9c3d688fa364e0b2ac48904a4b53f58b",
+    "diptych.pdf": "50e8ca9c00ea55086e30ec74df2b663bb7f5b48d7305dc78e4277bad70a5a628",
+    "knife.svg": "87d2d74ffd105f0fbd012e2154ab8cf6b22a79ed93252e39d589a1ed2111ae78",
+    "paper-A.png": "596e2f2e481463a38f7d4502ee700a6cbee8cc617b4d0cdf827a398ae6ee6d01",
+    "paper-B.png": "f14cd94f50433f9932eab520a812716dbbde8fc8a08eea257d815961f7a15a8d",
+    "print-kit.pdf": "5b39295113d769a10ef05987dca548c3f6c13c34d9d70f398744de6ccb120d1a"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "inside-the-bud",
+  "title": "芽在圈里",
+  "category": "B",
+  "user": "两位纸笔棋玩家与拓扑谜题爱好者",
+  "action": "选一个面和两处可用端点，在该面内绕过或包住指定内边界，落下新芽；交替走到无人能走，复盘最后一次把活芽隔开的手。",
+  "mechanism": "完整普通 Sprouts 的组合走法：面中边界圈记录顶点出现位置与孤立点。取同圈的两个可用角时拆面并分配其余边界分量；异圈则用新边连接边界。自环耗同一顶点两条余命，新点度二。全盘以同一面的可用端点/余命判终局。",
+  "io": "初始芽数、面、端点角及被包分量集合 → 合法后继、完整双人对局、可交换复盘谱和原创残局",
+  "difference": "礁盘围界在固定平面图上按区计分；本局每手增点增边，玩家可令自由曲线把指定孤立芽或孔圈分隔至不同面，最后一手获胜。",
+  "nearby": [
+    "reef-mosaic--33bd978d--p14",
+    "corner-cartographer--2cf221aeab--p14"
+  ],
+  "difficulties": [
+    "同点分处多个边界位置、桥边两次出现、自环和孤立点均须保留角的语义。",
+    "同面双端成线有同圈分裂和异圈并合两种，须枚举其余内边界的划分，不能用直线交叉测试缩小所有合法手。"
+  ],
+  "uncertainty": "左右镜像或面换名会导致重复候选；须保证消重不删除实质不同的包围选择。",
+  "test": "手工枚举单芽所有回合，按 Euler 关系和每手总余命减一验证；用两芽闭环内外的对照局及桥、孔、同点两角局验证合法性与终局；回放获胜末手。",
+  "needs": "普通规则、标明顶点出现位置的面边界编码、离线本地双人入口与独立核验例局。",
+  "value": "每个决定改变下一手的可达区域；两人可复盘一条曲线如何把还有余命的芽分隔开。",
+  "refs": [
+    {
+      "title": "MIT · Mathematics of Toys and Games, Sprouts",
+      "url": "https://web.mit.edu/sp.268/www/nim.pdf",
+      "comparison": "给出普通末手获胜及自环、三度上限、无交叉规则，用作规则基线。"
+    },
+    {
+      "title": "RPI · Curves, Polyline Simplification, & Sprouts",
+      "url": "https://www.cs.rpi.edu/~cutler/classes/computationalgeometry/S26/lectures/23_curves_polyline_simplification_sprouts.pdf",
+      "comparison": "图例中曲线围住不同初始点，结合手工图检查分面。"
+    },
+    {
+      "title": "Charles University · Proof-number search based solver for the Sprouts game",
+      "url": "https://dspace.cuni.cz/bitstream/handle/20.500.11956/193538/120485724.pdf",
+      "comparison": "比较文中的位置表示、区域和求解范围；本作侧重可选完整合法手及对局回放。"
+    }
+  ],
+  "candidate_group": "creative",
+  "slot": "P16",
+  "project_id": "20261202-cee797083aff-P16",
+  "project_path": "inside-the-bud--cee797--p16"
+}

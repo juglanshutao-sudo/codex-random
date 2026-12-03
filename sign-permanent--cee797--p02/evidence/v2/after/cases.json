@@ -1,0 +1,41 @@
+{
+  "seed": 20261202,
+  "repeats": 2,
+  "budgets": [
+    1074,
+    1075
+  ],
+  "exact_rank": 12,
+  "stream": "sha256-v1 + Python random.Random.getrandbits(1)",
+  "cases": {
+    "custom": {
+      "matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "truth": 2,
+      "row_degrees": [
+        2,
+        2
+      ],
+      "col_degrees": [
+        2,
+        2
+      ],
+      "cycle_components": null,
+      "cycle_rank": 1,
+      "gauge_distribution": {
+        "4": 1,
+        "0": 1
+      },
+      "single_variance": "4",
+      "single_p_zero": "1/2"
+    }
+  }
+}

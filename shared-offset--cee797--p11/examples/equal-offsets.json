@@ -1,0 +1,14 @@
+{
+  "files": {"x": "abc"},
+  "steps": [
+    {"op": "open", "fd": "stream", "path": "x"},
+    {"op": "open", "fd": "other", "path": "x"},
+    {"op": "dup", "fd": "stream", "to": "alias"},
+    {"op": "fork", "child": "child"},
+    {"p": "child", "op": "dup2", "fd": "other", "to": "alias"},
+    {"p": "child", "op": "read", "fd": "alias", "count": 1, "expect": {"hex": "61", "offset": 1}},
+    {"op": "seek", "fd": "stream", "offset": 1, "whence": "SET", "expect": {"offset": 1}},
+    {"p": "child", "op": "close", "fd": "alias"},
+    {"op": "read", "fd": "stream", "count": 1, "expect": {"hex": "62", "offset": 2}}
+  ]
+}

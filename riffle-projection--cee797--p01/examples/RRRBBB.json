@@ -1,0 +1,1807 @@
+{
+  "deck": "RRRBBB",
+  "focus": "R",
+  "players": 2,
+  "seats_0based": {
+    "block": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "round": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "tolerance": "1/10",
+  "uniform_denominator": 720,
+  "label_class_examples_0based": {
+    "0": "012345",
+    "1": "012354",
+    "2": "012543",
+    "3": "015432",
+    "4": "054321",
+    "5": "543210"
+  },
+  "rounds": [
+    {
+      "k": 0,
+      "shuffle_denominator": 1,
+      "layers": {
+        "labeled": {
+          "tv": "719/720",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "719/720"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "19/20",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "19/20"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "19/20",
+          "worst": {
+            "outcome": "3,0",
+            "shuffle_minus_uniform": "19/20"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "11/20",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "11/20"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 1,
+      "shuffle_denominator": 64,
+      "layers": {
+        "labeled": {
+          "tv": "331/360",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "311/2880"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 7,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 1,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "13/40",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "59/320"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 4,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 2,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 5,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 4,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 5,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 7,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 15,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "1/4",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-69/320"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 15,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 33,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 15,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "41/320",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "41/320"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 1,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 23,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 37,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 3,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 2,
+      "shuffle_denominator": 4096,
+      "layers": {
+        "labeled": {
+          "tv": "873/2048",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "881/46080"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 84,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 28,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 7,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 1,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 0,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "807/5120",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "593/10240"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 102,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 110,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 124,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 158,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 124,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 138,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 172,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 162,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 196,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 250,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 158,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 172,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 206,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 196,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 230,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 284,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 250,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 284,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 338,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 442,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "73/512",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-1203/10240"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 102,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 1362,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 2190,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 442,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "27/512",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "477/10240"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 138,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 1694,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 2034,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 230,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 3,
+      "shuffle_denominator": 262144,
+      "layers": {
+        "labeled": {
+          "tv": "15709/65536",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "15209/2949120"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 1716,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 924,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 462,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 210,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 84,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 28,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "2573/32768",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "7601/327680"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 9100,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 9660,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 10416,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 11508,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 10416,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 11172,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 12264,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 12180,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 13272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 14700,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 11508,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 12264,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 13356,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 13272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 14364,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 15792,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 14700,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 15792,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 17220,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 19188,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "1213/16384",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-19251/327680"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 9100,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 102564,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 131292,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 19188,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "415/16384",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "6729/327680"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 11172,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 113260,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 123348,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 14364,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 4,
+      "shuffle_denominator": 16777216,
+      "layers": {
+        "labeled": {
+          "tv": "258605/2097152",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "174163/94371840"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 54264,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 38760,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 27132,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 18564,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 12376,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 8008,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "41421/1048576",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "109217/10485760"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 696984,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 722296,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 751808,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 786760,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 751808,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 781320,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 816272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 815592,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 850544,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 890936,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 786760,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 816272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 851224,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 850544,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 885496,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 925888,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 890936,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 925888,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 966280,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 1013608,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "19597/524288",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-303267/10485760"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 696984,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 7064520,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 8002104,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 1013608,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "6575/524288",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "102353/10485760"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 781320,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 7396888,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 7713512,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 885496,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 5,
+      "shuffle_denominator": 1073741824,
+      "layers": {
+        "labeled": {
+          "tv": "4167021/67108864",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "2344151/3019898880"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 2324784,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 1947792,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 1623160,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 1344904,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 1107568,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 906192,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "663757/33554432",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "1657409/335544320"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 48908080,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 49862384,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 50893568,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 52012048,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 50893568,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 51924752,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 53043232,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 53037776,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 54156256,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 55362032,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 52012048,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 53043232,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 54161712,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 54156256,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 55274736,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 56480512,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 55362032,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 56480512,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 57686288,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 58990800,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "314317/16777216",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-4792899/335544320"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 48908080,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 467846544,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 497996400,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 58990800,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "104943/16777216",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "1602721/335544320"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 51924752,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 478229808,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 488312528,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 55274736,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    },
+    {
+      "k": 6,
+      "shuffle_denominator": 68719476736,
+      "layers": {
+        "labeled": {
+          "tv": "66789997/2147483648",
+          "worst": {
+            "outcome": "inverse_descents=0",
+            "shuffle_minus_uniform": "34359967/96636764160"
+          },
+          "masses": [
+            {
+              "outcome": "inverse_descents=0",
+              "multiplicity": 1,
+              "shuffle_weight": 119877472,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=1",
+              "multiplicity": 57,
+              "shuffle_weight": 109453344,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=2",
+              "multiplicity": 302,
+              "shuffle_weight": 99795696,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=3",
+              "multiplicity": 302,
+              "shuffle_weight": 90858768,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=4",
+              "multiplicity": 57,
+              "shuffle_weight": 82598880,
+              "uniform_fibers": 1
+            },
+            {
+              "outcome": "inverse_descents=5",
+              "multiplicity": 1,
+              "shuffle_weight": 74974368,
+              "uniform_fibers": 1
+            }
+          ]
+        },
+        "colors": {
+          "tv": "10624205/1073741824",
+          "worst": {
+            "outcome": "RRRBBB",
+            "shuffle_minus_uniform": "25831553/10737418240"
+          },
+          "masses": [
+            {
+              "outcome": "BBBRRR",
+              "multiplicity": 1,
+              "shuffle_weight": 3279042144,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 3312123360,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3346516992,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BBRRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3382308384,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 3346516992,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3380910624,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3416702016,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3416658336,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3452449728,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "BRRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 3489638880,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBBRR",
+              "multiplicity": 1,
+              "shuffle_weight": 3382308384,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3416702016,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBBRRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3452493408,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3452449728,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3488241120,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RBRRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 3525430272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBBR",
+              "multiplicity": 1,
+              "shuffle_weight": 3489638880,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBBRB",
+              "multiplicity": 1,
+              "shuffle_weight": 3525430272,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRBRBB",
+              "multiplicity": 1,
+              "shuffle_weight": 3562619424,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "RRRBBB",
+              "multiplicity": 1,
+              "shuffle_weight": 3601295776,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_block": {
+          "tv": "5032141/536870912",
+          "worst": {
+            "outcome": "1,2",
+            "shuffle_minus_uniform": "-76122243/10737418240"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 3279042144,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 30436582176,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 31402556640,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 3601295776,
+              "uniform_fibers": 36
+            }
+          ]
+        },
+        "hands_round": {
+          "tv": "1678063/536870912",
+          "worst": {
+            "outcome": "2,1",
+            "shuffle_minus_uniform": "25394497/10737418240"
+          },
+          "masses": [
+            {
+              "outcome": "0,3",
+              "multiplicity": 1,
+              "shuffle_weight": 3380910624,
+              "uniform_fibers": 36
+            },
+            {
+              "outcome": "1,2",
+              "multiplicity": 1,
+              "shuffle_weight": 30764035680,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "2,1",
+              "multiplicity": 1,
+              "shuffle_weight": 31086289312,
+              "uniform_fibers": 324
+            },
+            {
+              "outcome": "3,0",
+              "multiplicity": 1,
+              "shuffle_weight": 3488241120,
+              "uniform_fibers": 36
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "first_at_or_below": {
+    "labeled": 5,
+    "colors": 3,
+    "hands_block": 3,
+    "hands_round": 2
+  },
+  "first_above_after_crossing": {
+    "labeled": null,
+    "colors": null,
+    "hands_block": null,
+    "hands_round": null
+  },
+  "in_range_since": {
+    "labeled": 5,
+    "colors": 3,
+    "hands_block": 3,
+    "hands_round": 2
+  },
+  "tail_certificates": {
+    "labeled": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 5
+    },
+    "colors": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 3
+    },
+    "hands_block": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 3
+    },
+    "hands_round": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 2
+    }
+  },
+  "rebound_intervals": {
+    "labeled": [],
+    "colors": [],
+    "hands_block": [],
+    "hands_round": []
+  }
+}

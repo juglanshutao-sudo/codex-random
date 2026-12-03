@@ -1,0 +1,14 @@
+ZZM00000001  2000-01-01T00 UTC  |  PARTIAL
+1000–900 hPa   coverage 50.00 hPa (50.0%)
+Integrated on supported intervals (mm): 5.0882
+Complete column (mm): n/a
+Liquid Bolton e(Td), r=0.622e/(p-e), linear r(p), trapezoids / 9.80665  |  maximum spacing 100 hPa
+bottom hPa   top hPa    contribution mm   lines   boundary origins / gap reason
+   1000.00    950.00                  —   2,3      unusable_endpoint
+    950.00    900.00            5.08817   3,4      observed / observed
+Source record issues (entire launch):
+  line 2: depression_unreadable
+error: line 1: malformed IGRA header: month must be in 1..12
+strict list exit=2
+skipped: line 1: malformed IGRA header: month must be in 1..12
+ZZM00000001 2000-02-29T99 3 5 nominal-hour-missing release-precision=hour

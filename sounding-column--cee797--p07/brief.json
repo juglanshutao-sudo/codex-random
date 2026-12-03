@@ -1,0 +1,38 @@
+{
+  "slug": "sounding-column",
+  "title": "探空气压层水汽积分",
+  "user": "处理无线电探空资料的天气分析人员",
+  "action": "给定 IGRA 定长探空记录与目标气压层，核实某次放球覆盖的水汽柱深与每一层对可降水量的贡献。",
+  "mechanism": "逐次解码 IGRA 的压强、温度与露点差，按声明的饱和水汽压公式推算露点水汽压及混合比；裁剪到目标压力边界并按气压对水汽混合比做梯形积分，列出插值来源、被排除层和未覆盖区间。",
+  "io": "IGRA v2 station-data.txt、站时和上下界 hPa → 各层毫米贡献、可积覆盖、完整或部分柱状态、数据行来源与假设。",
+  "difference": "数值由湿度状态与压力厚度共同决定，形成一条垂直探空观测的可追溯物理积分。 并发 sonde-ceiling、sounding-layers 分别识别对流层顶及逆温层，本项目由温湿压估计可降水量积分与缺测支持区间。",
+  "nearby": "epw-gaps 检查建筑逐时天气文件哨兵值和时间空槽；climate 气象月表按日生成统计，均没有层界截取或水汽积分。",
+  "difficulties": [
+    "缺报露点差、异常压强及重复等压层要保留来源；限制跨缺测层插值的最大气压间隔。",
+    "单位从 Pa、0.1°C 与毫米转换，边界插值应定义于明确变量，并区分已观测覆盖和推断区间。"
+  ],
+  "uncertainty": "MetPy 和 IGRA 派生产品可能使用不同湿度公式及完整度筛选，输出须报告采用的约定和压力范围，比较时对齐。",
+  "test": "使用已下载 NOAA AQM00091765 的 2026-01-01 00 UTC 实测 302 层；用 MetPy 三层例题对照完全覆盖积分，常数混合比剖面手算任意切层，删掉关键层验证部分覆盖报告。",
+  "needs": "NOAA 提供地面到 500 hPa 的 PW 派生量，MetPy 为指定 top、bottom 的业务分析提供积分接口。",
+  "value": "能判断偏低的列水汽来自干层还是观测缺口，并把差异定位到具体压力层。",
+  "refs": [
+    {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/igra2-product-description-supplement.pdf",
+      "comparison": "官方产品说明给出 IGRA 中整层 PW 的既有用途、压力范围及派生产品特殊要求。"
+    },
+    {
+      "url": "https://unidata.github.io/MetPy/latest/api/generated/metpy.calc.precipitable_water.html",
+      "comparison": "MetPy 接受压力与露点并有独立三层数值例，给出算法比较口径。"
+    },
+    {
+      "url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-y2d/AQM00091765-data-beg2026.txt.zip",
+      "comparison": "实取观测压缩档；首份放球头报告 302 层，首行地面气压 100485 Pa，后续层含不同压强间距。"
+    }
+  ],
+  "demand": "官方派生量与业务软件证明该积分已有使用者；在实测多层上观察到不等气压间距。逐层归因是建议的增量价值。",
+  "category": "C",
+  "candidate_group": "formats",
+  "slot": "P07",
+  "project_id": "20261202-cee797083aff-P07",
+  "project_path": "sounding-column--cee797--p07"
+}

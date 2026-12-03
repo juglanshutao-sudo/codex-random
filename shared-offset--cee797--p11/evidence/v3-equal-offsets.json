@@ -1,0 +1,1787 @@
+{
+  "kernel_checked": true,
+  "offset_domain": {
+    "basis": "scratch-filesystem",
+    "maximum": 17592186040320,
+    "overflow_error": "EINVAL",
+    "first_rejected": 17592186040321,
+    "probe_calls": 64
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "stream",
+        "path": "x"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "parent",
+              "stream"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "other",
+        "path": "x"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 1
+        },
+        "d2": {
+          "path": "x",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "parent",
+              "other"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              }
+            ]
+          },
+          {
+            "source": [
+              "parent",
+              "stream"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "p": "parent",
+        "op": "dup",
+        "fd": "stream",
+        "to": "alias"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 2
+        },
+        "d2": {
+          "path": "x",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ],
+          [
+            [
+              "parent",
+              "other"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "parent",
+              "alias"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          },
+          {
+            "source": [
+              "parent",
+              "other"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "p": "parent",
+        "op": "fork",
+        "child": "child"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 4
+        },
+        "d2": {
+          "path": "x",
+          "offset": 0,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "alias"
+            ],
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ],
+          [
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "alias"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "other"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "action": {
+        "p": "child",
+        "op": "dup2",
+        "fd": "other",
+        "to": "alias"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 3
+        },
+        "d2": {
+          "path": "x",
+          "offset": 0,
+          "refs": 3
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "alias"
+            ],
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "alias"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "stream"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "action": {
+        "p": "child",
+        "op": "read",
+        "fd": "alias",
+        "count": 1,
+        "expect": {
+          "hex": "61",
+          "offset": 1
+        }
+      },
+      "result": {
+        "hex": "61",
+        "offset": 1
+      },
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 0,
+          "refs": 3
+        },
+        "d2": {
+          "path": "x",
+          "offset": 1,
+          "refs": 3
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "61",
+          "offset": 1
+        },
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "alias"
+            ],
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "alias"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 0,
+                "restored": 0
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "stream"
+            ],
+            "marker": 1,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 0,
+                "during": 1,
+                "restored": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "action": {
+        "p": "parent",
+        "op": "seek",
+        "fd": "stream",
+        "offset": 1,
+        "whence": "SET",
+        "expect": {
+          "offset": 1
+        }
+      },
+      "result": {
+        "offset": 1
+      },
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 1,
+          "refs": 3
+        },
+        "d2": {
+          "path": "x",
+          "offset": 1,
+          "refs": 3
+        }
+      },
+      "kernel": {
+        "result": {
+          "offset": 1
+        },
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "alias"
+            ],
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "alias"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "stream"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "action": {
+        "p": "child",
+        "op": "close",
+        "fd": "alias"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 1,
+          "refs": 3
+        },
+        "d2": {
+          "path": "x",
+          "offset": 1,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "other"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "stream"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "action": {
+        "p": "parent",
+        "op": "read",
+        "fd": "stream",
+        "count": 1,
+        "expect": {
+          "hex": "62",
+          "offset": 2
+        }
+      },
+      "result": {
+        "hex": "62",
+        "offset": 2
+      },
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "alias": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "child": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          },
+          "other": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "x",
+          "offset": 2,
+          "refs": 3
+        },
+        "d2": {
+          "path": "x",
+          "offset": 1,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "62",
+          "offset": 2
+        },
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "alias": {
+              "offset": 2,
+              "cloexec": false
+            }
+          },
+          "child": {
+            "stream": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "other": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      },
+      "ofd_probe": {
+        "groups": [
+          [
+            [
+              "child",
+              "other"
+            ],
+            [
+              "parent",
+              "other"
+            ]
+          ],
+          [
+            [
+              "child",
+              "stream"
+            ],
+            [
+              "parent",
+              "alias"
+            ],
+            [
+              "parent",
+              "stream"
+            ]
+          ]
+        ],
+        "experiments": [
+          {
+            "source": [
+              "child",
+              "other"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 2,
+                "during": 2,
+                "restored": 2
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 2,
+                "during": 2,
+                "restored": 2
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 0,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 2,
+                "during": 2,
+                "restored": 2
+              }
+            ]
+          },
+          {
+            "source": [
+              "child",
+              "stream"
+            ],
+            "marker": 0,
+            "observations": [
+              {
+                "slot": [
+                  "child",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "child",
+                  "stream"
+                ],
+                "before": 2,
+                "during": 0,
+                "restored": 2
+              },
+              {
+                "slot": [
+                  "parent",
+                  "alias"
+                ],
+                "before": 2,
+                "during": 0,
+                "restored": 2
+              },
+              {
+                "slot": [
+                  "parent",
+                  "other"
+                ],
+                "before": 1,
+                "during": 1,
+                "restored": 1
+              },
+              {
+                "slot": [
+                  "parent",
+                  "stream"
+                ],
+                "before": 2,
+                "during": 0,
+                "restored": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "differences": []
+}

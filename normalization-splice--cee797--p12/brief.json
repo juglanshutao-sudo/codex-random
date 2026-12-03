@@ -1,0 +1,37 @@
+{
+  "slug": "normalization-splice",
+  "title": "跨块合字",
+  "category": "G",
+  "user": "实现流式文本索引或拼接规范化字段的开发者，需要查明分块边界如何改变最终的 Unicode NFC。",
+  "action": "提供按码点分块的字符序列，逐块查看已安全输出的前缀、保留尾部以及拼接后与逐块 NFC 的首次差异。",
+  "mechanism": "按固定 UCD 版本递归典范分解、按 combining class 稳定重排、执行受阻合成和 Hangul 算法。在能证明的安全边界前提交；保留仍可能与后续块重排或合成的尾段，末尾 flush。确定性字节输出需要跨块保留状态。",
+  "io": "Unicode 标量值块列表或 UTF-8 行分块 → NFC 文本、码点级分解/重排/合成轨迹、各块输出和缓冲长度、与逐块拼接的差异。",
+  "difference": "核心结果是跨块 NFC 的精确等价和可提交边界，包含组合阻挡、组合排除与 Hangul L/V/T。",
+  "nearby": "metric-lexicon 用 NFC 为 BK 树预处理，glyph-relay 处理字簇字体覆盖；均未实现规范化的边界或归并机制。",
+  "difficulties": [
+    "CCC=0 不能一律切块，Hangul Jamo 或其他可向前合成的起始字符会改变前块结果。",
+    "非起始字符串长度可无界；严格 NFC 需允许尾部增长，同时保留等 CCC 的相对次序且不误报阻挡。"
+  ],
+  "uncertainty": "采用可证的保守提交规则，不许诺最早输出；二进制 UTF-8 的部分码元解码另作输入层，不改变 NFC 算法。",
+  "test": "用 UCD 17.0.0 NormalizationTest.txt 的五列等式做符合性检验，对每条向量检查每个单切点；额外穷举短序列所有分块、空块、Hangul L/V/T、重排、U+0344 排除和长组合尾段。每步输出必须是最终 NFC 的前缀。",
+  "needs": "UAX #15 §1.4 说明各种规范形式对拼接不封闭；ICU 专设边界与规范化追加 API，表明维护流式键和索引有明确操作需求。",
+  "value": "开发者可在变更块大小时核对索引键是否保持一致，并得到首个跨块字符的成因。",
+  "refs": [
+    {
+      "url": "https://www.unicode.org/reports/tr15/",
+      "comparison": "UAX #15 §1.4、§3、§9 及 Hangul 说明给出拼接反例、算法和稳定性要求。"
+    },
+    {
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/NormalizationTest.txt",
+      "comparison": "版本化一致性测试五列约束直接作为批式和分块输出的共享外部答案。"
+    },
+    {
+      "url": "https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classicu_1_1Normalizer2.html",
+      "comparison": "ICU Normalizer2 的 hasBoundaryBefore 与 normalizeSecondAndAppend 体现流式边界的可观察接口，作为接口对照。"
+    }
+  ],
+  "candidate_group": "systems",
+  "slot": "P12",
+  "project_id": "20261202-cee797083aff-P12",
+  "project_path": "normalization-splice--cee797--p12"
+}

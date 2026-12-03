@@ -1,0 +1,152 @@
+{
+  "ucd": "17.0.0",
+  "steps": [
+    {
+      "chunk": 0,
+      "input": "X",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "X",
+      "pending_count": 1,
+      "naive_piece": "X"
+    },
+    {
+      "chunk": 1,
+      "input": "̕",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "X̕",
+      "pending_count": 2,
+      "naive_piece": "̕"
+    },
+    {
+      "chunk": 2,
+      "input": "",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "X̕",
+      "pending_count": 2,
+      "naive_piece": ""
+    },
+    {
+      "chunk": 3,
+      "input": "̴̖",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "X̴̖̕",
+      "pending_count": 4,
+      "naive_piece": "̴̖"
+    },
+    {
+      "chunk": 4,
+      "input": "!",
+      "emitted": "X̴̖̕",
+      "safe_prefix": "X̴̖̕",
+      "pending": "!",
+      "pending_count": 1,
+      "naive_piece": "!"
+    }
+  ],
+  "flush": "!",
+  "nfc": "X̴̖̕!",
+  "nfc_codepoints": [
+    "U+0058",
+    "U+0334",
+    "U+0316",
+    "U+0315",
+    "U+0021"
+  ],
+  "naive": "X̴̖̕!",
+  "first_difference": {
+    "index": 1,
+    "streamed": "U+0334",
+    "naive": "U+0315",
+    "input_positions": [
+      {
+        "offset": 3,
+        "chunk": 3,
+        "in_chunk": 1
+      }
+    ],
+    "naive_input_positions": [
+      {
+        "offset": 1,
+        "chunk": 1,
+        "in_chunk": 0
+      }
+    ],
+    "cross_chunk_events": [
+      0
+    ],
+    "witnesses": [
+      {
+        "event": 0,
+        "kind": "reorder",
+        "before_indexes": [
+          0,
+          2
+        ],
+        "ccc": [
+          232,
+          1
+        ],
+        "left": {
+          "offset": 1,
+          "chunk": 1,
+          "in_chunk": 0
+        },
+        "right": {
+          "offset": 3,
+          "chunk": 3,
+          "in_chunk": 1
+        }
+      }
+    ]
+  },
+  "peak_pending": 4,
+  "events": [
+    {
+      "kind": "reorder",
+      "before": [
+        {
+          "cp": "U+0315",
+          "source": [
+            1
+          ]
+        },
+        {
+          "cp": "U+0316",
+          "source": [
+            2
+          ]
+        },
+        {
+          "cp": "U+0334",
+          "source": [
+            3
+          ]
+        }
+      ],
+      "after": [
+        {
+          "cp": "U+0334",
+          "source": [
+            3
+          ]
+        },
+        {
+          "cp": "U+0316",
+          "source": [
+            2
+          ]
+        },
+        {
+          "cp": "U+0315",
+          "source": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

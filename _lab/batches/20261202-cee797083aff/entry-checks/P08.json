@@ -1,0 +1,28 @@
+{
+  "source_commit": "91b656448575eeb2fa204ee76cd5461132645aa0",
+  "slot": "P08",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "compare.py",
+        "data/sdss.ang",
+        "--thresholds",
+        "1",
+        "5"
+      ],
+      "status": 0,
+      "stdout_bytes": 1891,
+      "stdout_sha256": "da5e2c0a0501c98adfc7f7bdcba4c3e0d26bf1c30c59469baceade6fae44ecdd",
+      "excerpt": "{\n  \"input_sha256\": \"ac2fc2fc2b8c9c598703c96f9888677bccc9cd88cddd5e78735653fd5504e371\",\n  \"width\": 117,\n  \"height\": 100,\n  \"low_deg\": 1.0,\n  \"high_deg\": 5.0,\n  \"all_pixels\": {\n    \"pixels\": 11700,\n    \"supported_low\": 11675,\n    \"supported_high\": 11690,\n    \"newly_supported\": 15,\n    \"missing_both\": 10,\n    \"changed_support\": 290,\n    \"added_directed_edges\": 374,\n    \"paired_median_delta_deg\": 0.0,\n    \"paired_mean_delta_deg\": 0.009914110255684304\n  },\n  \"phase_and_contact\": [\n    {\n      \"phase\": 1,\n      \"zone\": \"no_phase_contact\",\n      \"pixels\": 4374,\n      \"supported_low\": 4369,\n      \"supported_high\": 4373,\n      \"newly_supported\": 4,\n ",
+      "stderr": ""
+    }
+  ],
+  "demo": "examples/threshold-comparison.png",
+  "demo_after_run_sha256": "53f05d7f34d9abc751d2344c6bf597eaea893c58727a1bf1c90d49890124ef1b",
+  "published_demo_sha256": "53f05d7f34d9abc751d2344c6bf597eaea893c58727a1bf1c90d49890124ef1b",
+  "published_demo_bytes": 122387,
+  "demo_after_run_bytes": 122387
+}

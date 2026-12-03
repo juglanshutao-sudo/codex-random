@@ -1,0 +1,194 @@
+{
+  "input": {
+    "operations": [
+      {
+        "op": "savepoint",
+        "name": "stage"
+      },
+      {
+        "op": "savepoint",
+        "name": "edit"
+      }
+    ]
+  },
+  "last_step_observed_before_injection": {
+    "savepoints": [
+      "stage",
+      "edit"
+    ],
+    "transaction_origin": "savepoint",
+    "can_continue_in_transaction": true
+  },
+  "injected": {
+    "savepoints": [
+      "bogus"
+    ],
+    "transaction_origin": "begin",
+    "can_continue_in_transaction": false
+  },
+  "sqlite_version": "3.53.1",
+  "differences": [
+    {
+      "step": 2,
+      "field": "can_continue_in_transaction",
+      "model": false,
+      "expected": true
+    },
+    {
+      "step": 2,
+      "field": "transaction_origin",
+      "model": "begin",
+      "expected": "savepoint"
+    },
+    {
+      "step": 2,
+      "field": "savepoints",
+      "model": [
+        "bogus"
+      ],
+      "expected": [
+        "stage",
+        "edit"
+      ]
+    }
+  ],
+  "coverage": {
+    "direct": [
+      "ok",
+      "in_transaction",
+      "parents",
+      "children"
+    ],
+    "derived": {
+      "violations": "PRAGMA foreign_key_check with child keys from SELECT",
+      "can_continue_in_transaction": "connection.in_transaction after the operation",
+      "transaction_origin": "actual false-to-true in_transaction transition and opening SQL",
+      "error": "SQLite extended error name, failed SQL, message and declared timing"
+    },
+    "input_alignment": [
+      "step",
+      "operation"
+    ],
+    "unverified": {},
+    "savepoint_scope": {
+      "field": "savepoints",
+      "probed_steps": [
+        2
+      ],
+      "other_steps": "no independent savepoint stack check",
+      "method": "per historical name, replay prefix on a fresh connection, repeatedly ROLLBACK TO and RELEASE",
+      "identity": "transactional TEMP stamp identifies creation step; name spelling comes from that input step"
+    }
+  },
+  "probes": [
+    {
+      "after_step": 2,
+      "replay_branches": 2,
+      "frames": [
+        {
+          "created_at": 1,
+          "name": "stage"
+        },
+        {
+          "created_at": 2,
+          "name": "edit"
+        }
+      ],
+      "name_probes": [
+        {
+          "lookup": "EDIT",
+          "attempts": [
+            {
+              "rollback_to": {
+                "step": 3,
+                "sql": "ROLLBACK TO \"EDIT\"",
+                "parameters": [],
+                "ok": true,
+                "error": null,
+                "in_transaction": true,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              },
+              "restored_creation_step": 2,
+              "release": {
+                "step": 4,
+                "sql": "RELEASE \"EDIT\"",
+                "parameters": [],
+                "ok": true,
+                "error": null,
+                "in_transaction": true,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              }
+            },
+            {
+              "rollback_to": {
+                "step": 5,
+                "sql": "ROLLBACK TO \"EDIT\"",
+                "parameters": [],
+                "ok": false,
+                "error": {
+                  "sqlite_name": "SQLITE_ERROR",
+                  "message": "no such savepoint: EDIT"
+                },
+                "in_transaction": true,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              }
+            }
+          ]
+        },
+        {
+          "lookup": "STAGE",
+          "attempts": [
+            {
+              "rollback_to": {
+                "step": 3,
+                "sql": "ROLLBACK TO \"STAGE\"",
+                "parameters": [],
+                "ok": true,
+                "error": null,
+                "in_transaction": true,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              },
+              "restored_creation_step": 1,
+              "release": {
+                "step": 4,
+                "sql": "RELEASE \"STAGE\"",
+                "parameters": [],
+                "ok": true,
+                "error": null,
+                "in_transaction": false,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              }
+            },
+            {
+              "rollback_to": {
+                "step": 5,
+                "sql": "ROLLBACK TO \"STAGE\"",
+                "parameters": [],
+                "ok": false,
+                "error": {
+                  "sqlite_name": "SQLITE_ERROR",
+                  "message": "no such savepoint: STAGE"
+                },
+                "in_transaction": false,
+                "parents": [],
+                "children": [],
+                "foreign_key_check": []
+              }
+            }
+          ]
+        }
+      ],
+      "probe_errors": []
+    }
+  ]
+}

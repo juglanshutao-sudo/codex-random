@@ -1,0 +1,77 @@
+{
+  "tree": {
+    "group": "batch",
+    "children": [
+      {
+        "id": "a",
+        "type": "ValueError",
+        "message": "same"
+      },
+      {
+        "group": "peer",
+        "children": [
+          {
+            "id": "b",
+            "type": "KeyError",
+            "message": "same"
+          },
+          {
+            "group": "inner",
+            "children": [
+              {
+                "id": "c",
+                "type": "ValueError",
+                "message": "same"
+              },
+              {
+                "id": "d",
+                "type": "TypeError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "type": "OSError",
+        "message": "same"
+      }
+    ]
+  },
+  "handlers": [
+    {
+      "id": "value",
+      "types": [
+        "ValueError"
+      ],
+      "action": "reraise"
+    },
+    {
+      "id": "lookup",
+      "types": [
+        "LookupError"
+      ],
+      "action": "raise_new",
+      "exception": {
+        "id": "fresh",
+        "type": "RuntimeError",
+        "message": "same"
+      }
+    },
+    {
+      "id": "runtime",
+      "types": [
+        "RuntimeError"
+      ],
+      "action": "swallow"
+    },
+    {
+      "id": "type",
+      "types": [
+        "TypeError"
+      ],
+      "action": "swallow"
+    }
+  ]
+}

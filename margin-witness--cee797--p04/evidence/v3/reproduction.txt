@@ -1,0 +1,37 @@
+OK  v0.json
+OK  two_districts.json
+OK  release.json
+OK  v2/v1-weight-flip.json
+OK  v2/weight-flip.json
+OK  v2/weight-flip-pooled.json
+OK  v2/skip-zero.json
+OK  v2/individual-oracle.json
+OK  v3/decision-k2.json
+OK  v3/decision-k1.json
+OK  v3/all-example-partitions.csv
+OK  v3/enumeration.txt
+OK  census.csv
+OK  census-cases.csv.gz (all decompressed records)
+test_absent_groups (__main__.Cli.test_absent_groups) ... ok
+test_brief (__main__.Cli.test_brief) ... ok
+test_integer_skip_zero (__main__.Cli.test_integer_skip_zero) ... ok
+test_invalid_input (__main__.Cli.test_invalid_input) ... ok
+test_invalid_map (__main__.Cli.test_invalid_map) ... ok
+test_large_integers (__main__.Cli.test_large_integers) ... ok
+test_maps_and_utf8 (__main__.Cli.test_maps_and_utf8) ... ok
+test_totals_use_person_weights (__main__.Cli.test_totals_use_person_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.704s
+
+OK
+test_merge_preserves_lattice_gap (__main__.Release.test_merge_preserves_lattice_gap) ... ok
+test_plan_loss_and_failure (__main__.Release.test_plan_loss_and_failure) ... ok
+test_reject_invalid_requests (__main__.Release.test_reject_invalid_requests) ... ok
+test_unchanged_v1_json (__main__.Release.test_unchanged_v1_json) ... ok
+test_weight_flip (__main__.Release.test_weight_flip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.471s
+
+OK

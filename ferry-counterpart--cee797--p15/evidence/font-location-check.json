@@ -1,0 +1,45 @@
+{
+  "baseline": "发行 V3。两份临时项目副本独立完整运行 ./run.sh，发行目录原件未重写。",
+  "default": "env -u NOTO_CJK_DIR ./run.sh",
+  "override": "NOTO_CJK_DIR=<另一目录>/stock ./run.sh",
+  "full_run_exit_codes": {
+    "default": 0,
+    "override": 0
+  },
+  "identical_sha256": {
+    "edition/allocation.csv": "30a23319be291dc20ce57575ff2ee68f9c3d688fa364e0b2ac48904a4b53f58b",
+    "edition/diptych.pdf": "50e8ca9c00ea55086e30ec74df2b663bb7f5b48d7305dc78e4277bad70a5a628",
+    "edition/knife.svg": "87d2d74ffd105f0fbd012e2154ab8cf6b22a79ed93252e39d589a1ed2111ae78",
+    "edition/paper-A.png": "596e2f2e481463a38f7d4502ee700a6cbee8cc617b4d0cdf827a398ae6ee6d01",
+    "edition/paper-B.png": "f14cd94f50433f9932eab520a812716dbbde8fc8a08eea257d815961f7a15a8d",
+    "edition/print-kit.pdf": "5b39295113d769a10ef05987dca548c3f6c13c34d9d70f398744de6ccb120d1a",
+    "evidence/blind-diptych.png": "ff8a69905e6e827a70092f0d48f34455ae861b1ba2ae2fbdb468609fe8ab86b0",
+    "evidence/blind-small.png": "39547369cd83ca59fdc97e213afc13a19970cf5078380a2d0689f5962ed73135",
+    "evidence/answer-key.json": "c3f9cdebd7d1f5d0242ecd30dce60351adde7be97e1744a2138db566afa3ae48",
+    "evidence/proof-seed.txt": "d779efdfa0b9c72235db525ed4d76041e6a1a0e0541ad180f735476ee15c0ef8",
+    "evidence/v3-verification.json": "2c88fdcb47983d194fc461135e3ff48124c1ad108fb8f689a88d784da6042ab8",
+    "evidence/v3-workshop-text.json": "2de4938a79a19406be8db6262dbecbee40c2165a9e54e36815459a2ab3e068ab"
+  },
+  "font_sources": {
+    "NotoSansCJK-Regular.ttc": {
+      "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "SC_index": 2,
+      "postscript": "NotoSansCJKsc-Regular"
+    },
+    "NotoSerifCJK-Regular.ttc": {
+      "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+      "SC_index": 2,
+      "postscript": "NotoSerifCJKsc-Regular"
+    }
+  },
+  "rejected_inputs": {
+    "empty": {
+      "exit": 1,
+      "stderr": "缺少字体文件 PROJECT/.font-audit/empty/NotoSansCJK-Regular.ttc。请将 NOTO_CJK_DIR 指向同时包含 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc 的目录。"
+    },
+    "mismatch": {
+      "exit": 1,
+      "stderr": "PROJECT/.font-audit/mismatch/NotoSansCJK-Regular.ttc 中没有简体常规字体面 NotoSansCJKsc-Regular。已找到 NotoSansCJKjp-Bold, NotoSansCJKkr-Bold, NotoSansCJKsc-Bold, NotoSansCJKtc-Bold, NotoSansCJKhk-Bold, NotoSansMonoCJKjp-Bold, NotoSansMonoCJKkr-Bold, NotoSansMonoCJKsc-Bold, NotoSansMonoCJKtc-Bold, NotoSansMonoCJKhk-Bold。请将 NOTO_CJK_DIR 指向同时包含 NotoSansCJK-Regular.ttc 和 NotoSerifCJK-Regular.ttc 的目录。"
+    }
+  }
+}

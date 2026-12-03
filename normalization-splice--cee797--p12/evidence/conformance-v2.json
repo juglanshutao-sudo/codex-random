@@ -1,0 +1,74 @@
+{
+  "version": "17.0.0",
+  "hashes": {
+    "NormalizationTest": "5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db",
+    "DerivedNormalizationProps": "71fd6a206a2c0cdd41feb6b7f656aa31091db45e9cedc926985d718397f9e488",
+    "UnicodeData": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c"
+  },
+  "official": {
+    "row_count": 20034,
+    "parts": {
+      "@Part0": 45,
+      "@Part1": 17086,
+      "@Part2": 1936,
+      "@Part3": 194,
+      "@Part4": 735,
+      "@Part5": 38
+    },
+    "batch_equalities": 100170,
+    "single_cuts": 305217,
+    "part1_sources": 17086,
+    "singleton_identity": {
+      "assigned": 280248,
+      "other_scalar": 814730
+    }
+  },
+  "short": {
+    "alphabet": [
+      "U+0041",
+      "U+0301",
+      "U+0323",
+      "U+0305",
+      "U+0344",
+      "U+1100",
+      "U+1161",
+      "U+11A8",
+      "U+09C7",
+      "U+09BE"
+    ],
+    "lengths": [
+      0,
+      4
+    ],
+    "sequences": 11111,
+    "partitions": 84211
+  },
+  "boundary": {
+    "named": [
+      "hangul",
+      "bengali",
+      "equal_class_blocks",
+      "blocked_zero",
+      "leading_reorder",
+      "composition_exclusion",
+      "recursive",
+      "do_not_compat_fold",
+      "empty",
+      "intra_only_reorder",
+      "true_cross_reorder"
+    ],
+    "long_marks": 80000,
+    "peak_pending": 80001,
+    "lifecycle": [
+      "idempotent finish",
+      "closed feed rejection",
+      "atomic invalid scalar"
+    ]
+  },
+  "cli": {
+    "utf8_read_sizes": 21,
+    "invalid_cases": 10,
+    "lines": true,
+    "demo_exact": true
+  }
+}

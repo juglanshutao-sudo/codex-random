@@ -1,0 +1,1455 @@
+{
+  "first_failure": {
+    "step": 8,
+    "operation": {
+      "op": "rollback_to",
+      "name": "tail"
+    },
+    "code": "unknown_savepoint",
+    "boundary": "transaction_control"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "operation": {
+        "op": "savepoint",
+        "name": "Edit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit"
+      ],
+      "parents": [],
+      "children": [],
+      "violations": []
+    },
+    {
+      "step": 2,
+      "operation": {
+        "op": "insert_child",
+        "id": -4,
+        "parent": 77
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "operation": {
+        "op": "savepoint",
+        "name": "EDIT"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "operation": {
+        "op": "insert_child",
+        "id": 3,
+        "parent": 88
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ],
+        [
+          3,
+          88
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        },
+        {
+          "child_id": 3,
+          "missing_parent": 88
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "operation": {
+        "op": "savepoint",
+        "name": "tail"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT",
+        "tail"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ],
+        [
+          3,
+          88
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        },
+        {
+          "child_id": 3,
+          "missing_parent": 88
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "operation": {
+        "op": "insert_parent",
+        "id": 77
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT",
+        "tail"
+      ],
+      "parents": [
+        77
+      ],
+      "children": [
+        [
+          -4,
+          77
+        ],
+        [
+          3,
+          88
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": 3,
+          "missing_parent": 88
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "operation": {
+        "op": "rollback_to",
+        "name": "edit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "operation": {
+        "op": "rollback_to",
+        "name": "tail"
+      },
+      "ok": false,
+      "error": {
+        "code": "unknown_savepoint",
+        "boundary": "transaction_control"
+      },
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "EDIT"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "operation": {
+        "op": "release",
+        "name": "edit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "operation": {
+        "op": "savepoint",
+        "name": "repair"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "repair"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "operation": {
+        "op": "release",
+        "name": "edit"
+      },
+      "ok": false,
+      "error": {
+        "code": "foreign_key",
+        "boundary": "outer_release"
+      },
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "repair"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "operation": {
+        "op": "rollback_to",
+        "name": "repair"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "repair"
+      ],
+      "parents": [],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": [
+        {
+          "child_id": -4,
+          "missing_parent": 77
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "operation": {
+        "op": "insert_parent",
+        "id": 77
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": true,
+      "transaction_origin": "savepoint",
+      "can_continue_in_transaction": true,
+      "savepoints": [
+        "Edit",
+        "repair"
+      ],
+      "parents": [
+        77
+      ],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "step": 14,
+      "operation": {
+        "op": "release",
+        "name": "Edit"
+      },
+      "ok": true,
+      "error": null,
+      "in_transaction": false,
+      "transaction_origin": null,
+      "can_continue_in_transaction": false,
+      "savepoints": [],
+      "parents": [
+        77
+      ],
+      "children": [
+        [
+          -4,
+          77
+        ]
+      ],
+      "violations": []
+    }
+  ],
+  "verification": {
+    "coverage": {
+      "direct": [
+        "ok",
+        "in_transaction",
+        "parents",
+        "children"
+      ],
+      "derived": {
+        "violations": "PRAGMA foreign_key_check with child keys from SELECT",
+        "can_continue_in_transaction": "connection.in_transaction after the operation",
+        "transaction_origin": "actual false-to-true in_transaction transition and opening SQL",
+        "error": "SQLite extended error name, failed SQL, message and declared timing",
+        "first_failure": "earliest normalized SQLite error in this run"
+      },
+      "input_alignment": [
+        "step",
+        "operation"
+      ],
+      "unverified": {},
+      "savepoint_scope": {
+        "field": "savepoints",
+        "probed_steps": [
+          6,
+          7,
+          11,
+          14
+        ],
+        "other_steps": "no independent savepoint stack check",
+        "method": "per historical name, replay prefix on a fresh connection, repeatedly ROLLBACK TO and RELEASE",
+        "identity": "transactional TEMP stamp identifies creation step; name spelling comes from that input step"
+      }
+    },
+    "sqlite_version": "3.53.1",
+    "steps_compared": 14,
+    "differences": [],
+    "sqlite_steps": [
+      {
+        "step": 1,
+        "sql": "SAVEPOINT \"Edit\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [],
+        "foreign_key_check": []
+      },
+      {
+        "step": 2,
+        "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+        "parameters": [
+          -4,
+          77
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 3,
+        "sql": "SAVEPOINT \"EDIT\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 4,
+        "sql": "INSERT INTO \"child\" (\"id\",\"p\") VALUES (?,?)",
+        "parameters": [
+          3,
+          88
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ],
+          [
+            3,
+            88
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ],
+          [
+            "child",
+            3,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 5,
+        "sql": "SAVEPOINT \"tail\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ],
+          [
+            3,
+            88
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ],
+          [
+            "child",
+            3,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 6,
+        "sql": "INSERT INTO \"parent\" (\"id\") VALUES (?)",
+        "parameters": [
+          77
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [
+          77
+        ],
+        "children": [
+          [
+            -4,
+            77
+          ],
+          [
+            3,
+            88
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            3,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 7,
+        "sql": "ROLLBACK TO \"edit\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 8,
+        "sql": "ROLLBACK TO \"tail\"",
+        "parameters": [],
+        "ok": false,
+        "error": {
+          "sqlite_name": "SQLITE_ERROR",
+          "message": "no such savepoint: tail"
+        },
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 9,
+        "sql": "RELEASE \"edit\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 10,
+        "sql": "SAVEPOINT \"repair\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 11,
+        "sql": "RELEASE \"edit\"",
+        "parameters": [],
+        "ok": false,
+        "error": {
+          "sqlite_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "message": "FOREIGN KEY constraint failed"
+        },
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 12,
+        "sql": "ROLLBACK TO \"repair\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": [
+          [
+            "child",
+            -4,
+            "parent",
+            0
+          ]
+        ]
+      },
+      {
+        "step": 13,
+        "sql": "INSERT INTO \"parent\" (\"id\") VALUES (?)",
+        "parameters": [
+          77
+        ],
+        "ok": true,
+        "error": null,
+        "in_transaction": true,
+        "parents": [
+          77
+        ],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": []
+      },
+      {
+        "step": 14,
+        "sql": "RELEASE \"Edit\"",
+        "parameters": [],
+        "ok": true,
+        "error": null,
+        "in_transaction": false,
+        "parents": [
+          77
+        ],
+        "children": [
+          [
+            -4,
+            77
+          ]
+        ],
+        "foreign_key_check": []
+      }
+    ],
+    "savepoint_probes": [
+      {
+        "after_step": 6,
+        "replay_branches": 2,
+        "frames": [
+          {
+            "created_at": 1,
+            "name": "Edit"
+          },
+          {
+            "created_at": 3,
+            "name": "EDIT"
+          },
+          {
+            "created_at": 5,
+            "name": "tail"
+          }
+        ],
+        "name_probes": [
+          {
+            "lookup": "EDIT",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 7,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                },
+                "restored_creation_step": 3,
+                "release": {
+                  "step": 8,
+                  "sql": "RELEASE \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 9,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                },
+                "restored_creation_step": 1,
+                "release": {
+                  "step": 10,
+                  "sql": "RELEASE \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 11,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: EDIT"
+                  },
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "TAIL",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 7,
+                  "sql": "ROLLBACK TO \"TAIL\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ],
+                    [
+                      3,
+                      88
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ],
+                    [
+                      "child",
+                      3,
+                      "parent",
+                      0
+                    ]
+                  ]
+                },
+                "restored_creation_step": 5,
+                "release": {
+                  "step": 8,
+                  "sql": "RELEASE \"TAIL\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ],
+                    [
+                      3,
+                      88
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ],
+                    [
+                      "child",
+                      3,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 9,
+                  "sql": "ROLLBACK TO \"TAIL\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: TAIL"
+                  },
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ],
+                    [
+                      3,
+                      88
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ],
+                    [
+                      "child",
+                      3,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "probe_errors": []
+      },
+      {
+        "after_step": 7,
+        "replay_branches": 2,
+        "frames": [
+          {
+            "created_at": 1,
+            "name": "Edit"
+          },
+          {
+            "created_at": 3,
+            "name": "EDIT"
+          }
+        ],
+        "name_probes": [
+          {
+            "lookup": "EDIT",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 8,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                },
+                "restored_creation_step": 3,
+                "release": {
+                  "step": 9,
+                  "sql": "RELEASE \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 10,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                },
+                "restored_creation_step": 1,
+                "release": {
+                  "step": 11,
+                  "sql": "RELEASE \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 12,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: EDIT"
+                  },
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "TAIL",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 8,
+                  "sql": "ROLLBACK TO \"TAIL\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: TAIL"
+                  },
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "probe_errors": []
+      },
+      {
+        "after_step": 11,
+        "replay_branches": 3,
+        "frames": [
+          {
+            "created_at": 1,
+            "name": "Edit"
+          },
+          {
+            "created_at": 10,
+            "name": "repair"
+          }
+        ],
+        "name_probes": [
+          {
+            "lookup": "EDIT",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 12,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                },
+                "restored_creation_step": 1,
+                "release": {
+                  "step": 13,
+                  "sql": "RELEASE \"EDIT\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 14,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: EDIT"
+                  },
+                  "in_transaction": false,
+                  "parents": [],
+                  "children": [],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "REPAIR",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 12,
+                  "sql": "ROLLBACK TO \"REPAIR\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                },
+                "restored_creation_step": 10,
+                "release": {
+                  "step": 13,
+                  "sql": "RELEASE \"REPAIR\"",
+                  "parameters": [],
+                  "ok": true,
+                  "error": null,
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "rollback_to": {
+                  "step": 14,
+                  "sql": "ROLLBACK TO \"REPAIR\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: REPAIR"
+                  },
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "TAIL",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 12,
+                  "sql": "ROLLBACK TO \"TAIL\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: TAIL"
+                  },
+                  "in_transaction": true,
+                  "parents": [],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": [
+                    [
+                      "child",
+                      -4,
+                      "parent",
+                      0
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "probe_errors": []
+      },
+      {
+        "after_step": 14,
+        "replay_branches": 3,
+        "frames": [],
+        "name_probes": [
+          {
+            "lookup": "EDIT",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 15,
+                  "sql": "ROLLBACK TO \"EDIT\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: EDIT"
+                  },
+                  "in_transaction": false,
+                  "parents": [
+                    77
+                  ],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "REPAIR",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 15,
+                  "sql": "ROLLBACK TO \"REPAIR\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: REPAIR"
+                  },
+                  "in_transaction": false,
+                  "parents": [
+                    77
+                  ],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          },
+          {
+            "lookup": "TAIL",
+            "attempts": [
+              {
+                "rollback_to": {
+                  "step": 15,
+                  "sql": "ROLLBACK TO \"TAIL\"",
+                  "parameters": [],
+                  "ok": false,
+                  "error": {
+                    "sqlite_name": "SQLITE_ERROR",
+                    "message": "no such savepoint: TAIL"
+                  },
+                  "in_transaction": false,
+                  "parents": [
+                    77
+                  ],
+                  "children": [
+                    [
+                      -4,
+                      77
+                    ]
+                  ],
+                  "foreign_key_check": []
+                }
+              }
+            ]
+          }
+        ],
+        "probe_errors": []
+      }
+    ]
+  }
+}

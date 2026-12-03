@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>下一轮的邻居 · 长列对舞排练谱</title><link rel="stylesheet" href="style.css">
+<header><div class="mast"><span class="brand"><b class="mark" aria-hidden="true">↕</b> 长列舞谱室</span><span class="edition">CONTRA • PRACTICE EDITION</span></div></header>
+<main>
+<section class="opening"><div><div class="kicker">DANCE SCORE &nbsp; / &nbsp; 双列单次推进</div><h1>下一轮的邻居</h1><p>与同列的邻居走完四句。穿过后，与迎面的一对重新成组。</p></div><div class="tools"><button id="setup">配置舞队</button><button id="print">打印排练包 ↗</button></div></section>
+<div class="work">
+<section class="floor"><div class="floorhead"><div><span class="over">FORMATION</span><h2>长列摆位</h2></div><label class="rowlabel">轮次 <select id="round" aria-label="选择轮次"></select></label></div>
+<div id="board"></div><div id="endguide" class="endguide" hidden></div><div id="lesson" hidden><div class="lessonrow"><div><b id="stopname"></b><p id="task"></p></div><div class="actions"><button id="backstop">上一站</button><button class="primary" id="forestop">下一站</button><button id="leave">结束单练</button></div></div><p id="lessonhint"></p></div><div class="floorfoot"><span><i class="spot"></i>甲位</span><span><i class="spot light"></i>乙位</span><span>同号为舞伴 · 尖角为面向</span></div></section>
+<section class="call"><div class="callhead"><span class="over">CALLER’S SCORE</span><span id="measure"></span></div><nav id="phrases" aria-label="跳至乐句"></nav>
+<div class="cue"><div class="count" id="count"></div><h2 id="cue"></h2><p id="how"></p></div>
+<p class="lead" id="lead"></p><div class="clockrow"><label for="beat">拍位</label><output id="beatout"></output></div><input id="beat" type="range" min="0" max="63" value="0" aria-label="本轮拍位"><div class="actions"><button id="play" class="primary">▶ 走拍</button><button id="previous" aria-label="上一个动作">← 前一式</button><button id="next" aria-label="下一个动作">后一式 →</button></div>
+<div class="bpm"><label for="speed">练习速度</label><select id="speed"><option>60</option><option selected>84</option><option>108</option></select><small>BPM</small></div>
+<div class="lineup"><div><h3>本轮相邻</h3><p id="neighbors"></p></div><div><h3>队端候场</h3><p id="ends"></p></div></div></section>
+</div>
+<section class="drill"><div><span class="over">END PRACTICE</span><h2>单练一对回场</h2></div>
+<div class="drillsetup"><label>舞伴编号 <select id="pair"></select></label><label>候场位置 <select id="edge"><option>队首</option><option>队尾</option></select></label><button id="begin">定位到这一段</button></div>
+</section>
+<div class="below"><div class="over">WALK THROUGH</div><h2>这一轮怎么叫</h2><div id="list"></div></div>
+</main>
+<dialog id="config"><form method="dialog"><div class="over">SET THE LINE</div><h2>配置舞队</h2><label>舞伴对数 <input id="n" type="number" min="3" max="12" required></label><label>舞伴编号 <small>每对一个，按队首到队尾的顺序填写。空格分隔，可用 1–4 个字。</small><textarea id="names" rows="3"></textarea></label><p id="validation" role="alert"></p><div class="actions"><button id="apply" class="primary" type="button">应用并回到起位</button><button type="button" id="cancel">取消</button></div></form></dialog>
+<div id="paper"></div><script src="dance.js"></script><script src="app.js"></script></html>

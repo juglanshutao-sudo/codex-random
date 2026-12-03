@@ -1,0 +1,77 @@
+{
+  "host_ucd": "15.0.0",
+  "rows": [
+    {
+      "name": "latin",
+      "chunks": [
+        "A",
+        "́"
+      ],
+      "whole": "Á",
+      "naive": "Á",
+      "starter_cut": "Á",
+      "naive_failed": true,
+      "starter_cut_failed": false
+    },
+    {
+      "name": "jamo",
+      "chunks": [
+        "ᄀ",
+        "ᅡ",
+        "ᆨ"
+      ],
+      "whole": "각",
+      "naive": "각",
+      "starter_cut": "각",
+      "naive_failed": true,
+      "starter_cut_failed": true
+    },
+    {
+      "name": "bengali",
+      "chunks": [
+        "ে",
+        "া"
+      ],
+      "whole": "ো",
+      "naive": "ো",
+      "starter_cut": "ো",
+      "naive_failed": true,
+      "starter_cut_failed": true
+    },
+    {
+      "name": "stable_tie",
+      "chunks": [
+        "A̅",
+        "́"
+      ],
+      "whole": "A̅́",
+      "naive": "A̅́",
+      "starter_cut": "A̅́",
+      "naive_failed": false,
+      "starter_cut_failed": false
+    },
+    {
+      "name": "reorder",
+      "chunks": [
+        "́",
+        "̣"
+      ],
+      "whole": "̣́",
+      "naive": "̣́",
+      "starter_cut": "̣́",
+      "naive_failed": true,
+      "starter_cut_failed": false
+    },
+    {
+      "name": "single_exclusion",
+      "chunks": [
+        "̈́"
+      ],
+      "whole": "̈́",
+      "naive": "̈́",
+      "starter_cut": "̈́",
+      "naive_failed": false,
+      "starter_cut_failed": false
+    }
+  ]
+}

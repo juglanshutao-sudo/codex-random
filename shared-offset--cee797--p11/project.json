@@ -1,0 +1,28 @@
+{
+  "title": "共用游标",
+  "category": "G",
+  "core_mechanism": "显式分开进程 fd 表、打开文件描述（共享偏移）和底层文件内容。fork 复制 fd 表但保留描述引用；dup2 原子替换目的项并在新旧相同时保留标志；另一次 open 独立建立描述。",
+  "status": "独立终审通过",
+  "project_id": "20261202-cee797083aff-P11",
+  "batch_id": "20261202-cee797083aff",
+  "version": "V3",
+  "owner": "/root/p11",
+  "path": "shared-offset--cee797--p11",
+  "run": "python3 -B shared_offset.py examples/equal-offsets.json --probe-aliases",
+  "demo": "examples/equal-offsets.json",
+  "keywords": [
+    "POSIX",
+    "文件描述符",
+    "共享偏移",
+    "fork",
+    "dup2",
+    "CLOEXEC",
+    "内核对照"
+  ],
+  "review": "../_lab/batches/20261202-cee797083aff/reviews/P11/README.md",
+  "verified_source_commit": "7bcc3af8c289c42d771bba3148fa1b4a9b167708",
+  "reviewers": [
+    "/root/flowreview"
+  ],
+  "exploratory": false
+}
