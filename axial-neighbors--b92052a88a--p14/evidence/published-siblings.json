@@ -1,0 +1,53 @@
+{
+  "old": "A[B][C]",
+  "new": "A[B][Y]",
+  "position": 5,
+  "module": "C",
+  "axial": [
+    0,
+    null
+  ],
+  "flat": [
+    2,
+    null
+  ],
+  "left_path": [
+    [
+      "ascend",
+      4,
+      5
+    ],
+    [
+      "skip branch",
+      1,
+      4
+    ],
+    [
+      "neighbor",
+      0,
+      1
+    ]
+  ],
+  "right_path": [
+    [
+      "axis tip",
+      6,
+      7
+    ]
+  ],
+  "tests": [
+    {
+      "id": "see-parent",
+      "left": "A",
+      "right": null,
+      "outcome": "winner",
+      "failed": []
+    }
+  ],
+  "winner": "see-parent",
+  "emitted": "Y",
+  "output_span": [
+    5,
+    6
+  ]
+}

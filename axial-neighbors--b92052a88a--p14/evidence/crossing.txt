@@ -1,0 +1,12 @@
+G0 → G1
+A[B]C
+    ^ C@4
+flat       B@2  <  C@4  >  —
+axial      A@0  <  C@4  >  —
+left    skip branch [1,4) '[B]' → neighbor [0,1) 'A'
+right   word edge [5,5) ''
+  failed    read-new-X       X < C > ANY (left)
+  winner    read-old-A       A < C > ANY
+  shadowed  fallback-C       ANY < C > ANY
+emit    'Y' at new [4,5) via read-old-A
+next    'X[B]Y'

@@ -1,0 +1,13 @@
+{
+  "title": "隔枝相认",
+  "category": "G",
+  "core_mechanism": "括号跳表索引主轴与侧枝的双向邻接，规则按同一旧代取样并同时拼接后继，逐模块解释邻居、跳过区间与新代位置。",
+  "keywords": ["L-system","轴向邻接","并行重写","旧代","上下文"],
+  "project_id": "20261202-b92052a88a-P14",
+  "batch_id": "20261202-b92052a88a",
+  "status": "V1-ready",
+  "version": "V1",
+  "run": "python3 -B axial.py inspect examples/crossing.json --at 4",
+  "demo": "evidence/crossing.txt",
+  "review": []
+}

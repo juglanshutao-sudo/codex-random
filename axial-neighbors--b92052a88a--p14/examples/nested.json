@@ -1,0 +1,10 @@
+{
+  "axiom": "A[+B[C]D][-E]F",
+  "ignore": "+-",
+  "rules": [
+    {"id": "extend-trunk", "from": "A", "right": "F", "to": "A[G]"},
+    {"id": "between", "left": "A", "from": "B", "right": "D", "to": "K"},
+    {"id": "erase", "left": "B", "from": "D", "to": ""},
+    {"id": "turn", "from": "+", "to": "-"}
+  ]
+}

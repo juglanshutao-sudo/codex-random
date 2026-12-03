@@ -1,0 +1,12 @@
+G0 → G1
+A[BC]
+   ^ C@3
+flat       B@2  <  C@3  >  —
+axial      B@2  <  C@3  >  —
+left    neighbor [2,3) 'B'
+right   axis tip [4,5) ']'
+  failed    read-new-X       X < C > ANY (left)
+  failed    read-old-A       A < C > ANY (left)
+  winner    fallback-C       ANY < C > ANY
+emit    'Z' at new [3,4) via fallback-C
+next    'A[!Z]'
