@@ -1,9 +1,10 @@
 """Run the preregistered matrix or compare one user-selected setting."""
 import argparse
 import csv
+import math
 from pathlib import Path
 
-from heat import case, compare, prefixes
+from heat import METHODS, REFINEMENTS, case, compare, prefixes, stages
 
 
 def write_csv(rows, path):
@@ -11,6 +12,21 @@ def write_csv(rows, path):
         writer = csv.DictWriter(output, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def check_compare_budget(n, total):
+    """Bound the registered real-space sweep before allocating arrays or rounding cycles."""
+    budget = 200_000_000  # scalar grid-point updates over three initial conditions
+    num, den = total.as_integer_ratio()
+    if 3*n > budget or 3*n*32*2*n*n*num > budget*den:
+        raise ValueError("grid and time exceed the CLI budget of 200 million grid-point updates")
+    work = 0
+    for _, s, nu in METHODS:
+        length = stages(n, s, nu).sum()
+        counts = {math.ceil(r*total/length) for r in REFINEMENTS}
+        work += 3*n*s*sum(counts)
+    if work > budget:
+        raise ValueError(f"requested {work} grid-point updates; CLI budget is {budget}, reduce n or time")
 
 
 def main():
@@ -25,9 +41,12 @@ def main():
     one.add_argument("--field", choices=("low", "high", "mixed"), default="mixed")
     args = parser.parse_args()
     if args.command == "compare":
-        import math
         if args.n < 4 or args.n % 2 or not all(math.isfinite(x) and x > 0 for x in (args.time, args.tol)):
             parser.error("require even n >= 4, positive finite time and tolerance")
+        try:
+            check_compare_budget(args.n, args.time)
+        except ValueError as exc:
+            parser.error(str(exc))
         rows = case(args.n, "custom", args.time)
         result, = compare([r for r in rows if r["field"] == args.field], [args.tol])
         for key, val in result.items():

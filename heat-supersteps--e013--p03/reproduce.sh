@@ -9,6 +9,7 @@ cache=$(mktemp -d "$dest/.mpl-cache.XXXXXX")
 trap 'rm -rf "$cache"' EXIT
 export MPLCONFIGDIR="$cache" XDG_CACHE_HOME="$cache"
 python v0_probe.py > "$dest/v0.json"
-python -m unittest -v test_heat
+python -m unittest -v test_heat test_review
 python study.py run --out "$dest"
+python dense_audit.py --out "$dest"
 python figure.py --out "$dest"
