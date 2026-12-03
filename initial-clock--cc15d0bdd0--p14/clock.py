@@ -32,8 +32,8 @@ def trace(node, frames, registers, as_json):
     else:
         table = [["tick", *names]]
         for row in rows:
-            table.append([str(row["tick"]), *[render(v) for group in ("inputs", "outputs", "locals")
-                                              for v in row[group].values()]])
+            values = {**row["inputs"], **row["outputs"], **row["locals"]}
+            table.append([str(row["tick"]), *(render(values[name]) for name in names)])
         widths = [max(len(cell) for cell in column) for column in zip(*table)]
         for line in table:
             print("  ".join(cell.rjust(w) for cell, w in zip(line, widths)))

@@ -75,6 +75,26 @@ class ClockTests(unittest.TestCase):
         src = program("a=-3 + 2*5; b=not (a=6) and a>=7;", "a:int; b:bool")
         self.assertEqual(ticks(src, [{}]), [{"a": 7, "b": True}])
 
+    def test_table_orders_values_by_stream_declaration(self):
+        args = [sys.executable, str(ROOT / "clock.py"), "run", "examples/ordered.lus",
+                "--inputs", "examples/ordered.json"]
+        text_result = subprocess.check_output(args, cwd=ROOT, text=True)
+        header, *lines = [line.split() for line in text_result.splitlines()]
+        self.assertEqual(header, ["tick", "left", "right", "delta"])
+        by_name = [dict(zip(header, map(int, line))) for line in lines]
+        rows = json.loads(subprocess.check_output(args + ["--json"], cwd=ROOT, text=True))["ticks"]
+        self.assertEqual(by_name, [{"tick": row["tick"], **row["inputs"], **row["outputs"]} for row in rows])
+
+    def test_input_buffer_reuse(self):
+        m = Machine(compile_node(program("a=x;", inputs="x:int")))
+        buffer = {"x": 5}
+        first = m.step(buffer)
+        buffer["x"] = 99
+        second = m.step(buffer)
+        self.assertEqual(first["inputs"], {"x": 5})
+        self.assertEqual(first["outputs"], {"a": 5})
+        self.assertEqual(second["inputs"], {"x": 99})
+
     def test_public_cli(self):
         def cli(*args):
             return subprocess.run([sys.executable, str(ROOT / "clock.py"), *args], cwd=ROOT,

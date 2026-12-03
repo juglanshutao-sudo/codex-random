@@ -86,3 +86,12 @@ V1 实现源码到带位置的表达式、类型检查、首拍与后继拍的�
 ## 文件导航
 
 `clock.py` 为命令入口，`language.py` 定义语法、类型和调度，`machine.py` 可直接作为单步 API 使用。`examples/` 存放所有节点和输入轨迹，`test_clock.py` 是回归检验，`experiment.py` 实现独立基线和预定比较，`evidence/` 保存可重放记录。
+
+## V2 · 读数列与单步记录
+
+独立审查人 P11 在冻结的 V1 上复现了两处数据错位。我们先加入同样的反例，两项测试均失败。V2 按声明名为表格取值，并在完成输入校验后保存独立的标量字典。下面的轨迹每拍采用不同 JSON 键序，第一拍按 left、right、delta 显示 9、2、7，第二拍为 14、3、11。单步调用者可复用输入字典，首次输入 5 的记录在下次填入 99 后仍为 5。13 项测试通过。待办为从指定流和拍号反向导航来源。[修复前双失败](evidence/v2-before.txt) · [修复后表格](evidence/v2-ordered.txt) · [回归结果](evidence/v2-tests.txt)
+
+```bash
+python3 clock.py run examples/ordered.lus --inputs examples/ordered.json
+python3 -B test_clock.py
+```

@@ -69,7 +69,7 @@ class Machine:
         # No cell changes until every register has read the same old bank.
         next_cells = {r.token.at: value(r.args[0], env, self.cells, first)
                       for r in self.node.registers}
-        state = {"tick": t, "inputs": inputs,
+        state = {"tick": t, "inputs": {name: env[name] for name in self.node.inputs},
                  "outputs": {s: encode(env[s]) for s in self.node.outputs},
                  "locals": {s: encode(env[s]) for s in self.node.locals},
                  "cells": {k: {"read": encode(v), "write": encode(next_cells[k])}
