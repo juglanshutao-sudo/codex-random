@@ -3,13 +3,27 @@
 import argparse
 import json
 from pathlib import Path
-import sys
 
 from model import check, compile_program, explore, replay
 
 
+def parse_json(text):
+    """Keep every object unambiguous, including nested programs and register maps."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            check(key not in result, f"duplicate JSON field {key!r}")
+            result[key] = value
+        return result
+
+    def invalid_constant(token):
+        raise ValueError(f"invalid JSON constant {token}")
+
+    return json.loads(text, object_pairs_hook=unique, parse_constant=invalid_constant)
+
+
 def read(path):
-    return json.loads(Path(path).read_text(encoding="utf8"))
+    return parse_json(Path(path).read_text(encoding="utf8"))
 
 
 def encode(value):
@@ -38,7 +52,7 @@ def compare(args, prog):
 
 
 def export(args, doc, prog):
-    desired = json.loads(args.pick)
+    desired = parse_json(args.pick)
     check(isinstance(desired, dict) and set(desired) == set(prog.registers)
           and all(type(v) is int for v in desired.values()),
           "--pick needs a JSON object with all final registers: " + ", ".join(prog.registers))
@@ -84,7 +98,7 @@ def main():
                 compare(args, prog)
             else:
                 export(args, doc, prog)
-    except (OSError, UnicodeError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:
         parser.exit(2, f"error: {e}\n")
 
 

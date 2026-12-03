@@ -159,7 +159,9 @@ def snapshot(prog, s):
 def replay(receipt):
     check(isinstance(receipt, dict) and receipt.get("format") == "buffer-litmus/1",
           "unsupported witness format")
-    prog = compile_program(receipt.get("program"))
+    check(set(receipt) == {"format", "program", "model", "steps", "outcome"},
+          "witness must contain exactly format, program, model, steps and outcome")
+    prog = compile_program(receipt["program"])
     model, steps, expected = receipt.get("model"), receipt.get("steps"), receipt.get("outcome")
     check(model in ("SC", "TSO") and isinstance(steps, list), "invalid witness model or steps")
     check(isinstance(expected, dict) and set(expected) == set(prog.registers)
