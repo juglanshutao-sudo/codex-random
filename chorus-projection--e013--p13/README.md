@@ -77,3 +77,27 @@ printf 'Writer ! Reader red\n' | python3 -B chorus.py replay examples/ahead.chor
 独立探针中的 720 种事件排列仍有 6 种合法，与偏序答案的差异为 0。运行 `python3 -B -m unittest -v` 可复验 15 项（含本轮四项），专门回归用 `python3 -B -m unittest -v test_revisions`。原探针可从项目目录运行 `python3 -B ../_lab/batches/20261202-e013739f2ac3/reviews/P13/probe.py`。[修前探针](evidence/v2-before.txt) · [修后探针](evidence/v2-after.txt) · [V2 测试](evidence/v2-tests.txt) · [V2 核心源码 SHA256](evidence/v2-core.sha256)
 
 当时尚待深化的能力是自动寻找消息缓冲中的运行证人。V2 只重放作者已经写出的轨迹。
+
+### V3 · 自动寻找最短积压轨迹
+
+运行 `python3 -B witness.py examples/handoff.chor Desk Courier 2`，可以回答“快递员来取件前，柜台能否已经放入两张单据”。V2 需要作者事先写出完整候选事件；V3 直接从各端点自动机探索合法调度，返回具体的最短事件前缀。这使 Deniélou 与 Yoshida 所用的通信自动机配置和缓冲通道可直接探索，用途限于一条指定通道的积压可达性。
+
+```sh
+python3 -B witness.py examples/handoff.chor Desk Courier 2
+python3 -B witness.py examples/handoff.chor Desk Courier 2 --format trace | python3 -B chorus.py replay examples/handoff.chor - --prefix
+python3 -B witness.py examples/receipt-gate.chor Writer Reader 2
+python3 -B witness.py examples/handoff.chor Desk Courier 2 --max-configs 2
+python3 -B -m unittest -v test_witness
+```
+
+每个配置保存所有角色的位置，以及所有有向通道中消息的内容和次序。发送、接收各耗一个事件。广度优先搜索保留首次发现的前驱，同一配置的不同调度可以合并。找到目标后，普通重放器再逐行核对证人与目标队列深度。`--capacity` 限制每条通道的容量，默认为 2。该界只用于搜索；普通重放仍采用无界队列。`--max-configs` 默认 100000，控制可保存的不同配置数。每角色投影状态数另由 `--max-states` 控制。
+
+| 本次实测 | 结果与解释 |
+| --- | --- |
+| 柜台连续发两张单据 | 容量 2，发现 5 个配置，最短 4 步。柜台收到客户下单后先发 `ticket` 再发 `route`，快递员尚未取件。[搜索结果](evidence/v3-found.json) · [纯文本证人](evidence/v3-shortest.trace) · [独立入口重放](evidence/v3-replayed.json) |
+| 第二次发送前必须收到回执 | 遍历全部 7 个有界配置，目标深度 2 不可达，退出 1。结论一般只适用于所给容量。[穷尽结果](evidence/v3-unreachable.json) |
+| 原柜台例的配置预算改为 2 | 仅发现 2 个配置就用完预算，返回 `budget_exhausted`，退出 3。这个结果保留结论为未知。[受限结果](evidence/v3-inconclusive.json) |
+
+返回 `found` 的退出码是 0。输入无效（含目标深度超过容量）返回 2。最短性按给定容量下的事件数计算。零深度由空轨迹满足；递归和多队列导致的状态增长受容量、每角色状态预算和总配置预算约束。
+
+新测试直接让普通重放器检查由六种可能事件组成、长度 0 到 4 的全部 1555 个字符串，恰有一个达到双单据目标，与搜索返回的四步证人一致。整套 21 项验证通过。[V3 测试](evidence/v3-tests.txt) · [搜索器源码](witness.py) · [穷举及界限验证](test_witness.py)

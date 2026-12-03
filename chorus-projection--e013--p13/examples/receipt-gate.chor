@@ -1,0 +1,5 @@
+roles Writer Reader
+start first
+first: Writer -> Reader { first: confirm }
+confirm: Reader -> Writer { receipt: last }
+last: Writer -> Reader { second: end }

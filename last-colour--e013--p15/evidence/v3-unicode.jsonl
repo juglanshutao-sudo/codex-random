@@ -1,0 +1,8 @@
+{"case": "unicode/solve", "exit": 0, "expected": 0, "passed": true, "result": {"convention": "max-even", "move": {"\u706f\ud83c\udf19": "\u706f\ud83c\udf19"}, "winner": {"\u706f\ud83c\udf19": 0}}, "stderr_tail": []}
+{"case": "unicode/roundtrip", "exit": 0, "expected": 0, "passed": true, "result": {"even": 1, "odd": 0, "strategy_edges": 1, "valid": true}, "stderr_tail": []}
+{"case": "unicode/loss", "exit": 1, "expected": 1, "passed": true, "result": {"cycle": ["\u706f\ud83c\udf19", "\u706f\ud83c\udf19"], "peak": 2, "player": 1, "reason": "bad-cycle", "valid": false}, "stderr_tail": []}
+{"case": "unicode/format-error", "exit": 2, "expected": 2, "passed": true, "result": {"error": "\u706f\ud83c\udf19: owner must be 0 or 1"}, "stderr_tail": ["{\"error\": \"\\u706f\\ud83c\\udf19: owner must be 0 or 1\"}"]}
+{"case": "escaped-lone-surrogate/solve", "exit": 0, "expected": 0, "passed": true, "result": {"convention": "max-even", "move": {"\ud800": "\ud800"}, "winner": {"\ud800": 0}}, "stderr_tail": []}
+{"case": "escaped-lone-surrogate/roundtrip", "exit": 0, "expected": 0, "passed": true, "result": {"even": 1, "odd": 0, "strategy_edges": 1, "valid": true}, "stderr_tail": []}
+{"case": "escaped-lone-surrogate/loss", "exit": 1, "expected": 1, "passed": true, "result": {"cycle": ["\ud800", "\ud800"], "peak": 2, "player": 1, "reason": "bad-cycle", "valid": false}, "stderr_tail": []}
+{"case": "escaped-lone-surrogate/format-error", "exit": 2, "expected": 2, "passed": true, "result": {"error": "\ud800: owner must be 0 or 1"}, "stderr_tail": ["{\"error\": \"\\ud800: owner must be 0 or 1\"}"]}

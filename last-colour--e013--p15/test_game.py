@@ -40,12 +40,16 @@ def oracle(graph):
 
 def oracle_verify(graph, cert):
     # Independent all-profile replay, including region closure along every edge.
+    for v, node in graph.items():
+        choices = [cert["move"][v]] if v in cert["move"] else node.edges
+        if any(cert["winner"][w] != cert["winner"][v] for w in choices):
+            return False
     for player in (0, 1):
         region = [v for v in graph if cert["winner"][v] == player]
         for counter in profiles(graph, 1 - player):
             moves = {**cert["move"], **counter}
             for v in region:
-                if cert["winner"][moves[v]] != player or orbit_winner(graph, moves, v) != player:
+                if orbit_winner(graph, moves, v) != player:
                     return False
     return True
 
@@ -99,6 +103,40 @@ class Games(unittest.TestCase):
                                tuple(rng.sample(ids, rng.randint(1, min(3, len(ids)))))) for v in ids}
             self.check_solution(graph)
         print("seed=15015: 400 arenas, 3–6 vertices, outdegree 1–3")
+
+    def test_multicolour_forged_certificates(self):
+        rng = random.Random(31515)
+        total = 0
+        for i in range(250):
+            ids = [str(j) for j in range(3 + i % 3)]
+            graph = {v: Vertex(rng.randrange(2), rng.randrange(8),
+                               tuple(rng.sample(ids, rng.randint(1, len(ids))))) for v in ids}
+            for policy in range(6):
+                winners = {v: policy if policy < 2 else rng.randrange(2) for v in ids}
+                moves = {v:rng.choice(node.edges) for v, node in graph.items() if node.owner == winners[v]}
+                cert = {"convention":"max-even", "winner":winners, "move":moves}
+                result = verify(graph, cert)
+                self.assertEqual(result["valid"], oracle_verify(graph, cert), (graph, cert))
+                if result.get("reason") == "bad-cycle":
+                    cycle = result["cycle"]
+                    self.assertGreater(len(cycle), 1)
+                    self.assertEqual(cycle[0], cycle[-1])
+                    self.assertEqual(max(graph[v].priority for v in cycle), result["peak"])
+                    self.assertEqual(result["peak"] % 2, 1 - result["player"])
+                    for v, w in zip(cycle, cycle[1:]):
+                        self.assertEqual(winners[v], result["player"])
+                        self.assertIn(w, graph[v].edges if v not in moves else (moves[v],))
+                total += 1
+        print(f"seed=31515: {total} candidate certificates on 250 multicolour arenas")
+
+    def test_even_subcycle_inside_odd_component(self):
+        # At threshold 0, transient pre has no return. At 2, b and c close.
+        # The maximal SCC in the full graph also contains the winning-colour outer.
+        graph = {"pre":Vertex(1, 0, ("outer",)), "outer":Vertex(0, 7, ("b",)),
+                 "b":Vertex(0, 2, ("c",)), "c":Vertex(0, 1, ("b","outer"))}
+        cert = {"convention":"max-even", "winner":dict.fromkeys(graph, 1), "move":{"pre":"outer"}}
+        self.assertEqual(verify(graph, cert),
+                         {"valid":False, "reason":"bad-cycle", "player":1, "peak":2, "cycle":["b","c","b"]})
 
     def test_known_certificate(self):
         graph = parse_game(read_json(BASE / "examples/crossroads.json"))
