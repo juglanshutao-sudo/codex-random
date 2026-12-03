@@ -13,3 +13,9 @@
 `sqlite_oracle.py:compare` 实测核验行、执行状态、in_transaction、违规子行和错误归类。SQLite 没有枚举保存点的 API，作者在 README 已交代。为测量“0 差异”的覆盖范围，单独重放 SAVEPOINT stage、SAVEPOINT edit，保留 SQLite 原状，在送给 compare 的末行中把正确栈 [stage,edit] 改成 [bogus]，transaction_origin 改成 begin，将 can_continue_in_transaction 改 false，所得 `differences=[]`。这是独立注入的错误，常规入口并未产生这些错值。请作者让机器报告随附所核验的字段和探针限制，至少可将 can_continue 对照实际连接状态；若扩展栈验证，应以同名和大小写后续 ROLLBACK TO/RELEASE 作为实证。复验以该变异能被检出，或输出明确列为未核验的派生字段为准。
 
 在已约定的单连接、两表、单行修改和四类 FK 策略下，正常计算本轮通过。具体 statement_end 与 parent_action 仍依靠错误类别与声明解释。
+
+## V3 独立复验 · 7bcc3af8c289c42d771bba3148fa1b4a9b167708
+
+**原核验范围缺口关闭。** 重新从 stage/edit 两层输入造出初审同一末行颠倒标志与假栈；常规 compare 现在报告 can_continue_in_transaction、transaction_origin 两项差异；启用 probe_steps=[2] 同时报告 savepoints。查看新 JSON 的 coverage 和 savepoint_probes，普通模式与选中前缀的覆盖范围已区分。
+
+**V3 真实前缀探针通过。** 以 `python -B replay.py - --probe-all` 重跑初审的 64 位极值、SQL 关键字表名及同名 S/s 七步输入。对每个前缀独立读取返回的 frames，建点步号依次为 [1]、[1]、[1,3]、[1]、[1]、[1]、[]；第 5 步外层释放失败不丢栈，第 7 步修复收束，差异空。 `python -B verify_probes.py` 和 `/usr/bin/python3.13 -B verify_probes.py` 覆盖 SQLite 3.53.1 和 3.46.1，每版 320 个前缀、544 个分支、900 次 ROLLBACK TO 和 356 次 RELEASE，均捕获重排、丢同名外层、更改大小写、虚构层四种变异。原始大小写由输入建点语句还原，存在性和先后由真实 SQL 临时分支检查；所声明范围内通过。

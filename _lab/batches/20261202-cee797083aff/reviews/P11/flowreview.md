@@ -19,3 +19,9 @@
 请作者采用能检查重复键的 JSON 读取方式，并覆盖输入文件、标准输入和嵌套 expect。复验应退出 2，报告重复字段，不执行回放。
 
 单线程屏障下的字节、相对位置、继承标志、失败 dup2 后保留目标均通过现有和新增正常样本；真实并发、写入和 exec 不在这个实验的验收范围。
+
+## V3 独立复验 · 7bcc3af8c289c42d771bba3148fa1b4a9b167708
+
+**两个反例关闭。** 经 `python -B shared_offset.py - --kernel --json` 分别送入原文件重复 x、嵌套 expect 重复 hex，均退出 2、给出相应键名。对同一一字节 x 再做 16 次 `SEEK_CUR +2⁴⁰`，并追加跳回 0 和读取。 `--probe-aliases` 的本机标定 maximum=17592186040320、first_rejected=17592186040321、错误 EINVAL；第 17 步失败后保留原位，模型和真实内核无差异，后两步仍读到十六进制 78、偏移 1。程序区分了纯模型域和宿主普通文件域。
+
+**V3 实测共享组通过。** 新建 a、独立 i、a 的别名 z，fork c 后获得 6 个均在零偏移的 fd。主动探针把 c/a、c/z、parent/a、parent/z 分为四成员组，把 c/i、parent/i 分为两成员组。查看 ofd_probe.experiments，逐 fd 有 before=0、组内 during=1/组外 during=0、restored=0 的内核实测。继而子进程 dup2(i,z)、父进程从 a 读，仍得首字节 61、位置 1。 `PYTHONDONTWRITEBYTECODE=1 python -B verify.py` 全部 9 项通过，包括受控的错合并模型、重复键的文件/标准输入、宿主上限。仅保证明确的可 seek 普通文件、确定顺序和私有探针环境；本项无剩余阻塞。
