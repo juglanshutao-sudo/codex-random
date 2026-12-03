@@ -8,6 +8,8 @@ import numpy as np
 
 from fir import direct_magnitude, factor, impulse, reconstruct, relative_error, factor_magnitude, root_metrics
 from publish import output_bundle
+from spectral_factor import three_tap
+from identifiability import ambiguity_cases
 
 GROUPS = [[.55], [-.72], [.83, .17], [.7, .35]]
 SIZES = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384]
@@ -55,10 +57,20 @@ def sweep(out):
                 root = radius * np.exp(2j*np.pi*turns)
                 mag = abs(z-root)*abs(z-root.conjugate())
                 truth = np.array([1., -2*radius*np.cos(2*np.pi*turns), radius**2])
+                algebraic, info = three_tap(mag)
+                if (radius, n, offset) == (.9999, 256, 0.):
+                    save_csv(out/"matched-256.csv", [dict(bin=i, amplitude=x) for i,x in enumerate(mag)])
                 for floor in [0., .001]:
                     taps, metrics = recovery_metrics(mag, truth, floor)
                     rows.append(dict(radius=radius, N=n, bin_offset=offset, root_turns=turns,
-                                     floor=floor, h0=taps[0], h1=taps[1], h2=taps[2], **metrics))
+                                     floor=floor, h0=taps[0], h1=taps[1], h2=taps[2], **metrics,
+                                     algebraic_error=relative_error(algebraic, truth) if floor==0 else None,
+                                     algebraic_max_root=root_metrics(algebraic)['max_root_radius'] if floor==0 else None,
+                                     algebraic_grid_residual=info['algebraic_grid_residual'] if floor==0 else None,
+                                     relative_tap_separation=info['relative_tap_separation'] if floor==0 else None))
+    witness = np.abs(np.fft.fft([1.,-.2,.1],3))
+    save_csv(out/"ambiguous-3.csv", [dict(bin=i,amplitude=x) for i,x in enumerate(witness)])
+    save_csv(out/"ambiguity.csv",ambiguity_cases())
     save_csv(out/"sweep.csv", rows)
     return rows
 

@@ -56,14 +56,22 @@ def root_metrics(taps):
     return {"max_root_radius": radius, "root_status": status}
 
 
-def reconstruct(magnitude, floor=0.):
-    """Full periodic, positive-leading homomorphic estimate. Input is N amplitudes."""
+def amplitudes(magnitude):
+    """Validate a full grid of real-FIR amplitude samples."""
     mag = np.asarray(magnitude, dtype=float)
     if mag.ndim != 1 or len(mag) < 3 or not np.all(np.isfinite(mag)) or np.any(mag < 0):
         raise ValueError("supply a nonnegative finite full-grid amplitude vector")
     if not np.allclose(mag[1:], mag[:0:-1], rtol=1e-10, atol=1e-13 * max(mag)):
         raise ValueError("full-grid amplitudes must have real-FIR even symmetry")
-    if not 0 <= floor <= 1 or max(mag) == 0:
+    if max(mag) == 0:
+        raise ValueError("spectrum must have a positive peak")
+    return mag
+
+
+def reconstruct(magnitude, floor=0.):
+    """Full periodic, positive-leading homomorphic estimate. Input is N amplitudes."""
+    mag = amplitudes(magnitude)
+    if not 0 <= floor <= 1:
         raise ValueError("floor must be in [0,1], spectrum must have positive peak")
     clipped = np.maximum(mag, max(mag) * floor)
     if np.any(clipped == 0):

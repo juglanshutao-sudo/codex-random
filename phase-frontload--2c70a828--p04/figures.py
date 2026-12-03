@@ -16,8 +16,8 @@ PAPER = "#faf8f3"
 
 
 def draw(out, members, prefixes, sweep, mask):
-    fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.6))
-    fig.subplots_adjust(left=.085, right=.972, bottom=.105, top=.80, hspace=.48, wspace=.25)
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 9.3))
+    fig.subplots_adjust(left=.085, right=.972, bottom=.18, top=.80, hspace=.48, wspace=.25)
     fig.patch.set_facecolor(PAPER)
     fig.text(.085,.936,"Where does the impulse energy arrive?",size=25,color=INK,weight="bold")
     fig.text(.086,.886,"Zero reflections preserve the amplitude spectrum. Finite-grid cepstral estimates can miss the minimum-phase coefficients.",
@@ -53,10 +53,13 @@ def draw(out, members, prefixes, sweep, mask):
     for radius,color,m in zip([.75,.98,.999,.9999],[MUTED,"#3266a2",TEAL,ORANGE],["o","s","^","D"]):
         subset=[r for r in sweep if r["radius"]==radius and r['bin_offset']==0 and r['floor']==0]
         c.plot([r["N"] for r in subset],[max(1e-16,r["coefficient_error"]) for r in subset],
-               label=f"r = {radius:g}",color=color,marker=m,ms=3,lw=1.6)
+               label=f"Cepstrum, r = {radius:g}",color=color,marker=m,ms=3,lw=1.6)
+    algebraic = [r for r in sweep if r["radius"]==.9999 and r["bin_offset"]==0 and r["floor"]==0]
+    c.plot([r["N"] for r in algebraic],[max(1e-16,r["algebraic_error"]) for r in algebraic],
+           label="3-tap factor, r = 0.9999",color="#7a4587",marker="x",ms=4,lw=1.25,ls="--")
     c.axhline(1e-3,color=INK,ls=":",lw=1)
     c.set(xscale="log",yscale="log",xlabel="Amplitude samples N",ylabel="Relative coefficient error",ylim=(5e-17,1))
-    c.legend(frameon=False,fontsize=8,ncol=2)
+    c.legend(frameon=False,fontsize=8,ncol=3,loc="upper center",bbox_to_anchor=(.50,-.23),columnspacing=1.)
     for offset,floor,color,marker,style,label in [
             (0,0,TEAL,"o","-","On bin, no floor"),(.5,0,ORANGE,"s","-","Half bin, no floor"),
             (0,.001,INK,"^","--","On bin, 0.1% floor")]:
@@ -67,7 +70,7 @@ def draw(out, members, prefixes, sweep, mask):
     d.set(xscale="log",yscale="log",xlabel="Amplitude samples N",ylabel="Relative coefficient error")
     d.legend(frameon=False,fontsize=8)
     for ax,title in zip(axes.flat,["A   Two impulse responses","B   Prefix energy across all reflections",
-                                    "C   Zeros approach the unit circle","D   The notch shifts by half a bin  ·  r = 0.9999"]):
+                                    "C   Two estimators on the same amplitudes","D   The notch shifts by half a bin  ·  r = 0.9999"]):
         ax.set_title(title,loc="left",color=INK,fontsize=13,fontweight="semibold",pad=12)
     fig.text(.086,.031,"A–B: selected filter family.    C–D: analytic conjugate pair, three taps.    Dotted line: 0.1% coefficient error.    C display floor: 10⁻¹⁶.",
              size=9,color=MUTED)
