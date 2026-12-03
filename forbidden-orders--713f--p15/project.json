@@ -8,6 +8,11 @@
   "title": "禁模式排列工坊",
   "summary": "组合研究者从禁止的相对次序生成排列类，并定位首次违例",
   "core_mechanism": "增量插入时裁剪新发生的经典模式，用索引子序列作可独立核验的包含证书",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V1",
+  "status": "V1完成，待独立验收",
+  "run": "python3 orders.py --help",
+  "demo": "python3 orders.py demo",
+  "test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v",
+  "entrypoint": "orders.py",
+  "readme": "README.md"
 }
