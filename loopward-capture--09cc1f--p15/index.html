@@ -12,7 +12,10 @@
 </section>
 <aside>
 <section class="desk turnbox"><div class="sectionhead"><h2>对局</h2><span id="ply"></span></div><div class="turntitle"><span id="turnStone" class="stone jade"></span><strong id="turn" aria-live="polite"></strong></div><p id="advice"></p><div class="countrow"><div><i class="stone jade"></i> 青方 <b id="jc"></b></div><div><i class="stone red"></i> 朱方 <b id="rc"></b></div></div></section>
-<section class="desk trackbox"><div class="sectionhead"><h2>线路手记</h2><span lang="en">ROUTE</span></div><div id="routeText"></div></section>
+<section class="desk trackbox"><div class="sectionhead"><h2>线路手记</h2><span lang="en">ROUTE</span></div><div id="routeText"></div>
+<div id="walk" hidden><label for="step">分段看路线</label>
+<input id="step" type="range" min="0" value="0" aria-describedby="station">
+<output id="station" for="step"></output></div></section>
 <section class="desk recordbox"><div class="sectionhead"><h2>棋谱</h2><span lang="en">SCORE SHEET</span></div><div id="history"></div><div class="transport"><button id="first" aria-label="回到开局">⇤</button><button id="prev" aria-label="上一手">‹</button><output id="cursor"></output><button id="next" aria-label="下一手">›</button><button id="last" aria-label="回到实况">⇥</button></div><div class="record-tools"><button id="save">导出棋谱</button><button id="open">导入棋谱</button><button id="draw">和议</button></div><input type="file" id="file" accept=".json,application/json" hidden></section>
 </aside></div>
 <p id="notice" role="status"></p>

@@ -106,6 +106,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server, sync_pl
     cell(phone,34).tap()
     phone.locator("#swap").tap()
     expect(phone.locator("#barInfo")).to_contain_text("路线 2/4")
+    cell(phone,35).tap()
+    expect(phone.locator("#confirm")).not_to_be_visible()
+    expect(phone.locator("#cursor")).to_have_text("0 / 0")
+    cell(phone,34).tap()
+    phone.locator("#swap").tap()
+    steps = int(phone.locator("#step").get_attribute("max"))
+    labels = []
+    for i in range(steps+1):
+        phone.locator("#step").fill(str(i))
+        labels.append(phone.locator("#station").inner_text())
+        assert phone.locator("#cursor").inner_text() == "0 / 0"
+    assert labels[0].startswith("起点") and "E1" in labels[-1]
+    assert any("环" in item for item in labels)
+    print("Independent route steps:", labels)
     shot(phone,"mobile-route.png")
     phone.locator("#confirm").tap()
     expect(phone.locator("#turn")).to_have_text("青方胜")

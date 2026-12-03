@@ -16,3 +16,9 @@ dialog{max-width:min(440px,92vw);width:100%;border:1px solid #697b64;border-radi
 @media(max-width:430px){.wrap{width:calc(100% - 18px)}.brand{font-size:24px}.brand img{width:29px;height:29px}.headline{padding:12px 3px}.headline h1{font-size:32px}.eyebrow{font-size:9px}.tablehead{min-height:38px}.tablehead small{font-size:10px}.tablehead strong{font-size:14px}.tablehead span{font-size:11px}.table{padding:0 5px}.bar-buttons button{font-size:12px;padding:6px 8px;min-height:38px}#barTitle{font-size:13px}#barInfo{font-size:11px}#boardbar{min-height:54px}.desk{padding:12px 14px}.turntitle{margin-top:6px}.turntitle strong{font-size:24px}}
 
 @media(max-width:800px){.board-sheet text{font-size:.29px;fill:#62563f}}
+
+#walk { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid #c9c3aa; }
+#walk[hidden] { display: none; }
+#walk label, #station { display: block; font-size: .86rem; }
+#step { width: 100%; min-height: 28px; accent-color: #245648; }
+#station { font-variant-numeric: tabular-nums; }

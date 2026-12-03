@@ -33,6 +33,7 @@ function activate(n) {
   if(selected===null) {note('先选择己方棋子。');return}
   const dest=movesFrom(f.board,selected).filter(m=>m.to===n);
   if(!dest.length) {
+    candidates=[]; choice=0; render();
     note('此处不能落子。空步须相邻，吃子须经过外环且沿途畅通。');
     return;
   }
@@ -59,17 +60,42 @@ const fixed=(()=>{
   }
   return s;
 })();
+let inspectedRoute = null;
+let step = 0;
+function syncRouteInspector() {
+  const move = currentRoute();
+  if (move !== inspectedRoute) {
+    inspectedRoute = move;
+    step = move?.path.length || 0;
+  }
+  $('walk').hidden = !move?.loops;
+  if (!move?.loops) return;
+  $('step').max = move.path.length;
+  $('step').value = step;
+  const prev = step < 2 ? move.from : move.path[step-2].to;
+  const leg = move.path[step-1];
+  const kind = leg?.arc ? corner[leg.arc.corner]+(leg.arc.radius===1?'内环':'外环') : '直线';
+  const text = leg ? step+'/'+move.path.length+' · '+label(prev)+' → '+label(leg.to)+' · '+kind : '起点 · '+label(move.from);
+  $('station').textContent = text;
+  $('step').setAttribute('aria-valuetext',text);
+}
+$('step').oninput = () => {
+  step = Number($('step').value);
+  syncRouteInspector();
+  paintBoard();
+};
 function paintBoard() {
   const f=frame(), moves=selected===null?[]:movesFrom(f.board,selected);
   const targets=new Set(moves.map(m=>m.to)), m=currentRoute();
   let s=fixed;
   if(m) {
-    const d=svgPath(m.from,m.path);
+    const visible = m.loops ? m.path.slice(0,step) : m.path;
+    const d=svgPath(m.from,visible);
     s+='<path data-route="'+m.dir+'" d="'+d+'" fill="none" stroke="#fff3cb" stroke-width=".143" stroke-linejoin="round"/>';
     s+='<path d="'+d+'" fill="none" stroke="'+(m.loops?'#a84028':'#526f50')+'" stroke-width=".074" stroke-linejoin="round"/>';
     // Orientation on every straight leg; ring crossings remain visible underneath.
     let n=m.from;
-    for(const p of m.path) {
+    for(const p of visible) {
       if(!p.arc) {
         const [x,y]=xy(n),[tx,ty]=xy(p.to),a=Math.atan2(ty-y,tx-x)*180/Math.PI;
         s+='<path transform="translate('+((x+tx)/2)+' '+((y+ty)/2)+') rotate('+a+')" d="M-.065 -.073 L.045 0 L-.065 .073" stroke="#fff2d2" stroke-width=".035" fill="none"/>';
@@ -131,7 +157,7 @@ function render(){
   $('advice').textContent=f.result?f.result.text:!latest()?'复盘中。选择最后一手可返回当前棋局。':doc.mode==='solo'?(f.side==='J'?'你执青子，电脑执朱子。':'电脑正在比较你的应手。'):'双方轮流执子，每手移动或吃一子。';
   $('jc').textContent=f.board.filter(x=>x==='J').length;$('rc').textContent=f.board.filter(x=>x==='R').length;
   $('draw').hidden=doc.mode!=='local'||!latest()||!!f.result;
-  paintBoard(); showRoute();showHistory();
+  syncRouteInspector(); paintBoard(); showRoute();showHistory();
   if(latest()&&!f.result&&doc.mode==='solo'&&f.side==='R'&&!$('dialog').open) {
     const epoch=serial;
     timer=setTimeout(()=>{if(serial!==epoch||frame()!==f||!latest()||$('dialog').open)return; const m=choose(f.board,'R',frames);if(m)add(m)},280);

@@ -40,3 +40,5 @@ python3 checks/browser.py
 [设计与规则参照](DESIGN.md) · [阶段记录](STAGES.md) · [可打印反例棋图](evidence/v0.txt) · [浏览器记录](evidence/browser.txt) · [窄屏路线](evidence/mobile-route.png) · [桌面终局](evidence/desktop-ending.png)
 
 项目自制棋图、字标、棋子图形和测试棋谱。运行时只使用浏览器及设备字体。当前保存到 V1，等待独立评审。暂无真人新手可用性测量。
+
+在吃子预览或回看已完成的一手时，可拖动「分段看路线」检查每一个交点。键盘聚焦滑杆后使用方向键逐段移动，文字会标出何时接入哪一条外环。[实测路线](evidence/v3-browser.txt)
