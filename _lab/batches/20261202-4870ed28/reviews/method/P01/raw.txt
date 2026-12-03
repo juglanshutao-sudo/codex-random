@@ -1,0 +1,12 @@
+reviewer=/root/review_method batch=20261202-4870ed28 project=P01
+version=1365eab24d3d32966e9dfce4c48ca516eeae61ca python=3.12.14
+numpy 2.3.5 scipy 1.17.0
+registered all 11814 mass largest |delta| 4.912736883966318e-15
+registered all 11814 stop_lo largest |delta| 5.551115123125783e-15
+registered all 11814 fixed_cp_lo largest |delta| 5.551115123125783e-15
+registered all 11814 fixed_cp_hi largest |delta| 5.551115123125783e-15
+registered all 11814 stop_hi largest |delta| 5.551115123125783e-15
+direct path probability and inclusive-tail checks, including exact equality: 48 finite designs
+p=.5 r=3 C=12 E[N]= 5.95458984375 mix fixed independent N=5 or 6 P(N=6)= 0.95458984375 matched cost MSE 0.04204508463541667 capped raw 0.053982941604322 capped conditional 0.056870409592578
+accepted mathematical p=1e-310 inverse r=L=3 output: 2 error: Out of range float values are not JSON compliant: inf
+analytic mean=3e310, positive finite real outside float64 range; null state and wide tail bounds still representable

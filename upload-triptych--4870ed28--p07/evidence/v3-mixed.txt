@@ -1,0 +1,26 @@
+FAIL  envelope=unsigned
+
+lost.buildinfo
+  L21 Checksums-Sha256  bad no-size lost.buildinfo
+  ! Checksums-Sha256 line 21: invalid sha256 digest
+  ! Checksums-Sha256 line 21: invalid size
+  ! missing entry in Files
+  ! missing entry in Checksums-Sha1
+  ! artifact missing or disappeared
+
+paper-folio_1.0-1_all.deb
+  L24 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L22 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+
+ticket.txt
+  L20 Checksums-Sha256  bad 4 ticket.txt
+  disk  4 B
+    sha256 03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4
+  ! Checksums-Sha256 line 20: invalid sha256 digest
+  ! missing entry in Files
+  ! missing entry in Checksums-Sha1

@@ -1,0 +1,197 @@
+original independent reviewer /root/review_systems; frozen 7075e4e1a63580c107a7b04fc90189214947ee5a tree 274a9bfc0d65fa10c398cdb9f999aa2b5b733404 P13 3.12.14
+P13 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=7075e4e1a63580c107a7b04fc90189214947ee5a tree=274a9bfc0d65fa10c398cdb9f999aa2b5b733404
+$ python -B run.py place input.json → 0
+reviewer case {"slots": 9, "keys": [{"id": "键0", "at": [2, 4]}, {"id": "键1", "at": [1, 2]}, {"id": "键2", "at": [0, 1]}, {"id": "键3", "at": [0, 0]}, {"id": "键4", "at": [7, 8]}, {"id": "键5", "at": [4, 4]}, {"id": "键6", "at": [2, 7]}]}
+{
+  "format": "eviction-atlas/1",
+  "input_sha256": "aa5078c1c28ce5f066e7e73bfc849da6093bd94c631dffa1a3672af034337de7",
+  "steps": [
+    {
+      "key": "\u952e0",
+      "moves": [],
+      "to": 2
+    },
+    {
+      "key": "\u952e1",
+      "moves": [],
+      "to": 1
+    },
+    {
+      "key": "\u952e2",
+      "moves": [],
+      "to": 0
+    },
+    {
+      "key": "\u952e3",
+      "moves": [
+        {
+          "key": "\u952e0",
+          "from": 2,
+          "to": 4
+        },
+        {
+          "key": "\u952e1",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "\u952e2",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "to": 0
+    },
+    {
+      "key": "\u952e4",
+      "moves": [],
+      "to": 7
+    }
+  ],
+  "failure": {
+    "key": "\u952e5",
+    "component": {
+      "slots": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "keys": [
+        "\u952e0",
+        "\u952e1",
+        "\u952e2",
+        "\u952e3",
+        "\u952e5"
+      ],
+      "deficit": 1
+    }
+  },
+  "table": [
+    {
+      "slot": 0,
+      "key": "\u952e3"
+    },
+    {
+      "slot": 1,
+      "key": "\u952e2"
+    },
+    {
+      "slot": 2,
+      "key": "\u952e1"
+    },
+    {
+      "slot": 4,
+      "key": "\u952e0"
+    },
+    {
+      "slot": 7,
+      "key": "\u952e4"
+    }
+  ],
+  "unattempted": [
+    "\u952e6"
+  ]
+}
+
+$ python -B run.py replay input.json report.json → 0
+#1 申请 "键0" · 搬迁 0 次
+  "键0" 入槽 2
+#2 申请 "键1" · 搬迁 0 次
+  "键1" 入槽 1
+#3 申请 "键2" · 搬迁 0 次
+  "键2" 入槽 0
+#4 申请 "键3" · 搬迁 3 次
+  "键0"  2 → 4
+  "键1"  1 → 2
+  "键2"  0 → 1
+  "键3" 入槽 0
+#5 申请 "键4" · 搬迁 0 次
+  "键4" 入槽 7
+拒收 "键5" · 5 个键只能使用 4 个槽，缺 1 槽
+  键 ["键0", "键1", "键2", "键3", "键5"]  地址 [0, 1, 2, 4]
+终表 [{"slot": 0, "key": "键3"}, {"slot": 1, "key": "键2"}, {"slot": 2, "key": "键1"}, {"slot": 4, "key": "键0"}, {"slot": 7, "key": "键4"}]
+未尝试 ["键6"]
+重放通过 · 已放 5/9 · 搬迁 3 次
+
+deficit
+$ python -B run.py check input.json report.json → 2
+错误：局部需求须大于容量
+omitted-branch
+$ python -B run.py check input.json report.json → 2
+错误：见证必须包含失败键且限于本次前缀
+moved-key
+$ python -B run.py check input.json report.json → 2
+错误：'键3' 的搬迁不合法
+bool-slot
+$ python -B run.py check input.json report.json → 2
+错误：'键0' 最终落点不合法
+suffix
+$ python -B run.py check input.json report.json → 2
+错误：未尝试键不符
+$ python -B run.py place input.json → 0
+tie producer [{'key': '键0', 'moves': [], 'to': 1}]
+$ python -B run.py check input.json report.json → 0
+equal-length alternative acceptance 0 {
+  "verified": true,
+  "mode": "optimal",
+  "inserted": 1,
+  "slots": 2,
+  "relocations": 0,
+  "failure": null
+}
+independent endpoint enumeration: seed 31329, 73 successful cases, 47 with Hall witness
+initial independent input corpus replayed
+$ python -B run.py place input.json → 0
+$ python -B run.py replay input.json trace.json --mode canonical → 0
+#1 申请 "门🌱\n\"\u202e" · 搬迁 0 次
+  "门🌱\n\"\u202e" 入槽 1
+终表 [{"slot": 1, "key": "门🌱\n\"\u202e"}]
+未尝试 []
+重放通过 · 已放 1/2 · 搬迁 0 次
+
+$ python -B run.py check input.json trace.json --mode optimal → 0
+$ python -B run.py check input.json trace.json --mode canonical → 2
+错误：'门🌱\n"\u202e' 等长候选顺序不符，预期入槽 1
+$ python -B run.py place input.json → 0
+$ python -B run.py core input.json trace.json --mode canonical → 0
+$ python -B run.py check-core input.json witness.json → 0
+bridged loops {'slots': 8, 'keys': [{'id': '键0', 'at': [0, 0]}, {'id': '键1', 'at': [1, 0]}, {'id': '键2', 'at': [2, 1]}, {'id': '键3', 'at': [3, 2]}, {'id': '键4', 'at': [6, 2]}, {'id': '键5', 'at': [7, 6]}, {'id': '键6', 'at': [4, 3]}, {'id': '键7', 'at': [4, 4]}, {'id': '键8', 'at': [1, 7]}]} core {'format': 'eviction-core/1', 'input_sha256': '31f119c9085fb7c24b5556f0327fbd9ca21b49504f008cc2bf63950ec9f8a677', 'at_key': '键7', 'keys': ['键0', '键1', '键2', '键3', '键6', '键7'], 'slots': [0, 1, 2, 3, 4], 'deficit': 1}
+all subsets checked by direct matching 64
+$ python -B run.py check-core input.json witness.json → 2
+错误：检测到叶边，见证仍可缩小
+$ python -B run.py check-core input.json witness.json → 2
+错误：局部需求须大于容量
+$ python -B run.py place input.json → 0
+$ python -B run.py core input.json trace.json --mode canonical → 0
+$ python -B run.py check-core input.json witness.json → 0
+three parallel choices {'slots': 8, 'keys': [{'id': '键0', 'at': [0, 1]}, {'id': '键1', 'at': [1, 2]}, {'id': '键2', 'at': [2, 1]}, {'id': '键3', 'at': [3, 2]}, {'id': '键4', 'at': [1, 2]}]} core {'format': 'eviction-core/1', 'input_sha256': '8078a48aafd2639657c816c50cd893672f41d0bc9e8a625d4f63c274f9071d2b', 'at_key': '键4', 'keys': ['键1', '键2', '键4'], 'slots': [1, 2], 'deficit': 1}
+all subsets checked by direct matching 8
+$ python -B run.py check-core input.json witness.json → 2
+错误：检测到叶边，见证仍可缩小
+$ python -B run.py check-core input.json witness.json → 2
+错误：局部需求须大于容量
+$ python -B -m unittest discover -s tests -v → 0
+test_cli (test_contract.Contract.test_cli) ... ok
+test_empty_and_invalid (test_contract.Contract.test_empty_and_invalid) ... ok
+test_golden_file (test_contract.Contract.test_golden_file) ... ok
+test_oversized_witness (test_contract.Contract.test_oversized_witness) ... ok
+test_suboptimal_but_legal (test_contract.Contract.test_suboptimal_but_legal) ... ok
+test_tampered_traces (test_contract.Contract.test_tampered_traces) ... ok
+test_truncated_component (test_contract.Contract.test_truncated_component) ... ok
+test_feasible_input (test_core.MinimalCore.test_feasible_input) ... ok
+test_invalid_horizon (test_core.MinimalCore.test_invalid_horizon) ... ok
+test_multigraph_families (test_core.MinimalCore.test_multigraph_families) ... ok
+test_nonminimal_connected_witness (test_core.MinimalCore.test_nonminimal_connected_witness) ... ok
+test_replay_cli (test_modes.Modes.test_replay_cli) ... ok
+test_safe_unicode (test_modes.Modes.test_safe_unicode) ... ok
+test_tie (test_modes.Modes.test_tie) ... ok
+test_tie_with_moves (test_modes.Modes.test_tie_with_moves) ... ok
+test_v1_compatibility (test_modes.Modes.test_v1_compatibility) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.161s
+
+OK
+PASS final P13

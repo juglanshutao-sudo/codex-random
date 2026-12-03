@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-4870ed28-P14",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "category": "G",
+  "title": "楔积演算本",
+  "version": "V3",
+  "status": "V3 完成，独立终验通过",
+  "core_mechanism": "有理稀疏基片按位求交与逆序计数，逐步代入拉回映射，保留零项与逐项抵消轨迹；有理行消元子式独立对拍。",
+  "keywords": [
+    "外代数",
+    "楔积",
+    "拉回",
+    "次级行列式",
+    "稀疏有理数"
+  ],
+  "run": "python3 -B run.py run examples/surface.json",
+  "demo": "evidence/demo.txt",
+  "verify": "python3 -B run.py verify examples/surface.json evidence/surface-certificate.json",
+  "explain": "python3 -B run.py explain examples/fold.json patch_reading du dv",
+  "project_path": "wedge-notebook--4870ed28--p14",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P14.md",
+  "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a"
+}

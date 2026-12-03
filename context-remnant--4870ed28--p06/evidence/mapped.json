@@ -1,0 +1,197 @@
+{
+  "schema": "context-remnant/1",
+  "reports": [
+    {
+      "id": "R1",
+      "path": "examples/mapped/reports/local.json",
+      "version": "7.12.0",
+      "sha256": "ee53c5e54124e402e270d14ed4e486fd8165cd30aed442b148291182a69f00ca",
+      "source_lock_sha256": "6a619a8d40611f30c99d911a041eb3fb168d535aa95aec88ccd95002983aa683",
+      "source_sha256": {
+        "rates.py": "286fa688645f5e0e2ac1fe1f9117e732c43c4c91c7563fdb81be6a16a32b4fcb"
+      }
+    },
+    {
+      "id": "R2",
+      "path": "examples/mapped/reports/express.json",
+      "version": "7.12.0",
+      "sha256": "41b07fe8d6527fdc3df64f84b73a5a61a88e616d9c73480a8b609e3ade6a3f01",
+      "source_lock_sha256": "6a619a8d40611f30c99d911a041eb3fb168d535aa95aec88ccd95002983aa683",
+      "source_sha256": {
+        "rates.py": "286fa688645f5e0e2ac1fe1f9117e732c43c4c91c7563fdb81be6a16a32b4fcb"
+      }
+    }
+  ],
+  "removed_contexts": [
+    "drop"
+  ],
+  "totals": {
+    "lost": 1,
+    "surviving": 5,
+    "never": 1
+  },
+  "files": {
+    "rates.py": {
+      "measured_in": [
+        "R1",
+        "R2"
+      ],
+      "absent_from": [],
+      "excluded": [],
+      "counts": {
+        "lost": 1,
+        "surviving": 5,
+        "never": 1
+      },
+      "lines": [
+        {
+          "line": 7,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "": [
+              "R1",
+              "R2"
+            ]
+          },
+          "physical_contexts": {
+            "R1": {
+              "7": [
+                ""
+              ]
+            },
+            "R2": {
+              "7": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "line": 8,
+          "state": "surviving",
+          "removed": {
+            "drop": [
+              "R2"
+            ]
+          },
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          },
+          "physical_contexts": {
+            "R1": {
+              "8": [
+                "keep"
+              ],
+              "9": [
+                "keep"
+              ]
+            },
+            "R2": {
+              "8": [
+                "drop"
+              ],
+              "9": [
+                "drop"
+              ],
+              "10": [
+                "drop"
+              ]
+            }
+          }
+        },
+        {
+          "line": 12,
+          "state": "surviving",
+          "removed": {
+            "drop": [
+              "R2"
+            ]
+          },
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          },
+          "physical_contexts": {
+            "R1": {
+              "12": [
+                "keep"
+              ]
+            },
+            "R2": {
+              "12": [
+                "drop"
+              ]
+            }
+          }
+        },
+        {
+          "line": 13,
+          "state": "lost",
+          "removed": {
+            "drop": [
+              "R2"
+            ]
+          },
+          "remaining": {},
+          "physical_contexts": {
+            "R2": {
+              "13": [
+                "drop"
+              ],
+              "14": [
+                "drop"
+              ],
+              "15": [
+                "drop"
+              ]
+            }
+          }
+        },
+        {
+          "line": 17,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          },
+          "physical_contexts": {
+            "R1": {
+              "17": [
+                "keep"
+              ]
+            }
+          }
+        },
+        {
+          "line": 18,
+          "state": "never",
+          "removed": {},
+          "remaining": {}
+        },
+        {
+          "line": 19,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          },
+          "physical_contexts": {
+            "R1": {
+              "19": [
+                "keep"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+$ tic -V
+ncurses 6.5.20250216
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/after.ti --term ci-site --term ci-kiosk --cap cols --cap bel
+比较 2 个终端名，其中 1 个受到影响（包含别名）。
+
+ci-kiosk  生效值一致  [ci-kiosk → ci-kiosk]
+  bel          缺失 → 缺失
+  cols         80 → 80
+
+ci-site  生效值改变  [ci-field → ci-field]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+每项能力受影响的终端名
+  bel          ci-site
+  cols         ci-site
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  ci-base          bel=^G  cols#80
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+after
+  ci-base          cols#132
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+  exit 0
+$ tic -x -o /tmp/tmp5tyvbc1s/0 /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/before.ti
+  exit 0
+tput 0 ci-site cols bytes= 38300a rc= 0
+tput 0 ci-site bel bytes= 07 rc= 0
+tput 0 ci-kiosk cols bytes= 38300a rc= 0
+tput 0 ci-kiosk bel bytes=  rc= 1
+$ tic -x -o /tmp/tmp5tyvbc1s/1 /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/after.ti
+  exit 0
+tput 1 ci-site cols bytes= 3133320a rc= 0
+tput 1 ci-site bel bytes=  rc= 1
+tput 1 ci-kiosk cols bytes= 38300a rc= 0
+tput 1 ci-kiosk bel bytes=  rc= 1
+$ infocmp -d -x -A /tmp/tmp5tyvbc1s/0 -B /tmp/tmp5tyvbc1s/1 ci-site ci-site
+comparing ci-site to ci-site.
+    comparing booleans.
+    comparing numbers.
+	cols: 80, 132.
+    comparing strings.
+	bel: '^G', NULL.
+  exit 0
+$ infocmp -d -x -A /tmp/tmp5tyvbc1s/0 -B /tmp/tmp5tyvbc1s/1 ci-kiosk ci-kiosk
+comparing ci-kiosk to ci-kiosk.
+    comparing booleans.
+    comparing numbers.
+    comparing strings.
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tmp5tyvbc1s/missing.ti
+ 错误：after (/tmp/tmp5tyvbc1s/missing.ti): rr-site 的 use=no-such-term 未在本侧源文件定义
+ exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/examples/after.ti --term rr-absent
+ 错误：两侧均无终端名 'rr-absent'
+ exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/run.py /tmp/tmp5tyvbc1s/old.ti /tmp/tmp5tyvbc1s/new.ti --term rr-0 --cap cols
+比较 1 个终端名，其中 1 个受到影响（包含别名）。
+
+rr-0  生效值改变  [rr-0 → rr-0]
+  cols         80 → 200
+
+每项能力受影响的终端名
+  cols         rr-0
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  rr-0             cols#80
+after
+  rr-0             cols#200
+  exit 0
+infocmp_calls 2 native_binary /usr/bin/infocmp
+-x -1 -T -A /tmp/cap-inheritance-x339s0ie/before/db rr-0
+-x -1 -T -A /tmp/cap-inheritance-x339s0ie/after/db rr-0

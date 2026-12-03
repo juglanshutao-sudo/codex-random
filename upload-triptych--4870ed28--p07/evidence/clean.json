@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "envelope": "unsigned",
+  "fields": [
+    "Files",
+    "Checksums-Sha1",
+    "Checksums-Sha256"
+  ],
+  "issues": [],
+  "artifacts": [
+    {
+      "name": "paper-folio_1.0-1_all.deb",
+      "declarations": [
+        {
+          "field": "Files",
+          "line": 22,
+          "algorithm": "md5",
+          "digest": "32c645667becafdede8a1dcdc6a9c642",
+          "size": 836,
+          "section": "misc",
+          "priority": "optional"
+        },
+        {
+          "field": "Checksums-Sha1",
+          "line": 18,
+          "algorithm": "sha1",
+          "digest": "2b4d0de25031ce10476e71072f470b23ffb1443f",
+          "size": 836
+        },
+        {
+          "field": "Checksums-Sha256",
+          "line": 20,
+          "algorithm": "sha256",
+          "digest": "7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d",
+          "size": 836
+        }
+      ],
+      "actual": {
+        "size": 836,
+        "digests": {
+          "md5": "32c645667becafdede8a1dcdc6a9c642",
+          "sha1": "2b4d0de25031ce10476e71072f470b23ffb1443f",
+          "sha256": "7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d"
+        }
+      },
+      "issues": []
+    }
+  ]
+}
