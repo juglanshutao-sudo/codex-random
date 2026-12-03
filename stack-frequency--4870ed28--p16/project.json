@@ -1,0 +1,16 @@
+{
+  "project_id": "20261202-4870ed28-P16",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "逆栈频码 · Stack Frequency",
+  "category": "G",
+  "core_mechanism": "将静态整频模型、整数状态与逆序边流封成可交换 rANS 帧，逐字节回放并校验。",
+  "keywords": ["rANS", "无损压缩", "熵编码", "二进制帧"],
+  "version": "V1",
+  "status": "V1 已验证，待独立审查",
+  "run": "python3 run.py demo",
+  "demo": "evidence/demo.txt",
+  "test": "python3 -B tests/check.py",
+  "evidence": "evidence/v1-tests.txt"
+}
