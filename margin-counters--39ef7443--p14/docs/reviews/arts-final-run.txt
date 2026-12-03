@@ -1,0 +1,13 @@
+最高格有 3 枚，每枚值 16。保留全部筹码。
+按枚计值：3 × 16 + 其余格 1 = 49。
+seed 1 32 origin row o0.1  o1.0  o1.2  o2.0  o2.2
+seed 3 32 origin row o1.2  o2.1  o2.2
+two-counter edge ['按枚计值：2 × 4 + 其余格 1 = 9。']
+5x5 o0.2 -> 1 unreachable [8]
+5x5 o0.2 -> 8 reachable [8]
+5 × 5  |  value=25  |  canonical  |  3 moves  |  3 counters
+m1 ← (o0.2 [1 × 4] + o2.0 [4 × 1])
+5x5 o0.2 -> 16 unreachable [8]
+one expansion budget_exhausted 8
+query already-merged original m1 unchanged transcript True
+no canonical finish no_canonical_finish_on_this_board 3
