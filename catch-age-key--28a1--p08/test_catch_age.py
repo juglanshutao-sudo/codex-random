@@ -117,6 +117,40 @@ class CatchAgeTests(unittest.TestCase):
         self.assertEqual(original,{p.name:p.read_bytes() for p in out.iterdir()})
         self.assertEqual(subprocess.run(cmd+[str(self.work/"new")], capture_output=True).returncode, 0)
 
+    def test_publish_preserves_directory_reserved_during_staging(self):
+        from catch_age import publish
+        for contents in [[], ["existing.txt"]]:
+            with self.subTest(contents=contents), tempfile.TemporaryDirectory() as tmp:
+                parent = Path(tmp)
+                out = parent / "result"
+                original = {}
+
+                def sample_rows():
+                    # Materialize an already-claimed destination before publication.
+                    out.mkdir()
+                    original["inode"] = out.stat().st_ino
+                    for name in contents:
+                        (out/name).write_bytes(b"existing")
+                    yield ["fish"]
+
+                with self.assertRaises((OSError,ValueError)):
+                    publish({"sample.csv": (["kind"],sample_rows())},out)
+                self.assertEqual(out.stat().st_ino, original["inode"])
+                self.assertEqual(sorted(p.name for p in out.iterdir()), contents)
+                for name in contents:
+                    self.assertEqual((out/name).read_bytes(), b"existing")
+                self.assertEqual(list(parent.iterdir()), [out])
+
+    def test_publish_cleans_unfinished_stage(self):
+        from catch_age import publish
+        def interrupted_rows():
+            yield ["fish"]
+            raise OSError("interrupted write")
+
+        with self.assertRaisesRegex(OSError,"interrupted write"):
+            publish({"sample.csv": (["kind"],interrupted_rows())}, self.work/"result")
+        self.assertEqual(list(self.work.iterdir()),[])
+
     def test_full_age_audit_and_missing_class(self):
         out = self.work/"audit"
         result = subprocess.run([sys.executable, str(ROOT/"audit_spot.py"),str(out)],

@@ -1,0 +1,156 @@
+{
+  "edit": {
+    "operation": "add",
+    "edge": [
+      "孤立",
+      "孤立"
+    ]
+  },
+  "before": {
+    "task": "DS-PR",
+    "extension_count": 1099511627776,
+    "components": 41,
+    "recomputed_components": 41,
+    "reused_components": 0,
+    "argument": "00a",
+    "answer": false,
+    "positive_count": 549755813888,
+    "negative_count": 549755813888,
+    "status": "some",
+    "forall_logical": false,
+    "witness": {
+      "extension": [
+        "00b",
+        "01a",
+        "02a",
+        "03a",
+        "04a",
+        "05a",
+        "06a",
+        "07a",
+        "08a",
+        "09a",
+        "10a",
+        "11a",
+        "12a",
+        "13a",
+        "14a",
+        "15a",
+        "16a",
+        "17a",
+        "18a",
+        "19a",
+        "20a",
+        "21a",
+        "22a",
+        "23a",
+        "24a",
+        "25a",
+        "26a",
+        "27a",
+        "28a",
+        "29a",
+        "30a",
+        "31a",
+        "32a",
+        "33a",
+        "34a",
+        "35a",
+        "36a",
+        "37a",
+        "38a",
+        "39a",
+        "孤立"
+      ],
+      "label": "out",
+      "attacks_from_extension": [
+        [
+          "00b",
+          "00a"
+        ]
+      ],
+      "defence_obligations": [
+        {
+          "attack": [
+            "00b",
+            "00a"
+          ],
+          "counterattacks": []
+        }
+      ]
+    }
+  },
+  "after": {
+    "task": "DS-PR",
+    "extension_count": 1099511627776,
+    "components": 41,
+    "recomputed_components": 1,
+    "reused_components": 40,
+    "argument": "00a",
+    "answer": false,
+    "positive_count": 549755813888,
+    "negative_count": 549755813888,
+    "status": "some",
+    "forall_logical": false,
+    "witness": {
+      "extension": [
+        "00b",
+        "01a",
+        "02a",
+        "03a",
+        "04a",
+        "05a",
+        "06a",
+        "07a",
+        "08a",
+        "09a",
+        "10a",
+        "11a",
+        "12a",
+        "13a",
+        "14a",
+        "15a",
+        "16a",
+        "17a",
+        "18a",
+        "19a",
+        "20a",
+        "21a",
+        "22a",
+        "23a",
+        "24a",
+        "25a",
+        "26a",
+        "27a",
+        "28a",
+        "29a",
+        "30a",
+        "31a",
+        "32a",
+        "33a",
+        "34a",
+        "35a",
+        "36a",
+        "37a",
+        "38a",
+        "39a"
+      ],
+      "label": "out",
+      "attacks_from_extension": [
+        [
+          "00b",
+          "00a"
+        ]
+      ],
+      "defence_obligations": [
+        {
+          "attack": [
+            "00b",
+            "00a"
+          ],
+          "counterattacks": []
+        }
+      ]
+    }
+  }
+}

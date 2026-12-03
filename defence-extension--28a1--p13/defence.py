@@ -9,13 +9,13 @@ MAX_ARGUMENTS = 16
 
 
 class Graph:
-    def __init__(self, arguments, attacks):
+    def __init__(self, arguments, attacks, *, limit=MAX_ARGUMENTS):
         if not isinstance(arguments, list) or not all(
             isinstance(n, str) and n.strip() and n.isprintable() for n in arguments
         ):
             raise ValueError("arguments 须为非空白、可打印的字符串数组（允许空数组）")
-        if len(arguments) > MAX_ARGUMENTS:
-            raise ValueError(f"本教学实现最多处理 {MAX_ARGUMENTS} 个论点")
+        if len(arguments) > limit:
+            raise ValueError(f"当前模式最多处理 {limit} 个论点")
         if len(set(arguments)) != len(arguments):
             raise ValueError("论点重复")
         if not isinstance(attacks, list):
@@ -38,12 +38,12 @@ class Graph:
             self.outgoing[self.index[a]] |= 1 << self.index[b]
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path, *, limit=MAX_ARGUMENTS):
         raw = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
         data = json.loads(raw)
         if not isinstance(data, dict) or set(data) != {"arguments", "attacks"}:
             raise ValueError("图对象需要且仅接受 arguments 与 attacks 两个字段")
-        return cls(data["arguments"], data["attacks"])
+        return cls(data["arguments"], data["attacks"], limit=limit)
 
     def edit(self, edge, adding):
         a, b = edge
@@ -51,7 +51,7 @@ class Graph:
             raise ValueError("改边端点必须已在图中声明")
         if adding == (edge in self.edges):
             raise ValueError("待添加的边已存在" if adding else "待撤除的边不存在")
-        return Graph(self.nodes, list(self.edges ^ {edge}))
+        return Graph(self.nodes, list(self.edges ^ {edge}), limit=len(self.nodes))
 
     def names(self, mask):
         return [n for i, n in enumerate(self.nodes) if mask & (1 << i)]
@@ -152,8 +152,16 @@ def compare(before, after):
     return deltas
 
 
+def display_name(name):
+    return name if name.isalnum() else json.dumps(name, ensure_ascii=False)
+
+
+def display_edge(pair):
+    return " → ".join(map(display_name, pair))
+
+
 def display_set(group):
-    return "{" + ", ".join(group) + "}" if group else "∅"
+    return "{" + ", ".join(map(display_name, group)) + "}" if group else "∅"
 
 
 def display_family(groups):
@@ -167,7 +175,7 @@ LABEL = {"in": "纳入", "out": "被外延成员反驳", "undec": "未决"}
 def display_report(section):
     graph = section["graph"]
     print("论点", display_set(graph["arguments"]))
-    print("反驳边", "，".join(f"{a} → {b}" for a, b in graph["attacks"]) or "无")
+    print("反驳边", "，".join(map(display_edge, graph["attacks"])) or "无")
     for i, step in enumerate(section["grounded_rounds"], 1):
         message = "已达不动点" if step["fixed"] else "新增 " + display_set(step["added"])
         print(f"  F 第 {i} 轮  {display_set(step['from'])} → {display_set(step['to'])}   {message}")
@@ -176,15 +184,14 @@ def display_report(section):
         if "query" not in data:
             continue
         q = data["query"]
-        print(f"  {q['argument']}：{STATUS[q['status']]}；正见证 {q['positive_count']}，反见证 {q['negative_count']}")
+        print(f"  {display_name(q['argument'])}：{STATUS[q['status']]}；正见证 {q['positive_count']}，反见证 {q['negative_count']}")
         if q["status"] == "no_extensions":
             print("  可信接受为假，怀疑式接受无实质判定；纯全称量化为真。")
         for record in q["positive"] + q["negative"]:
             print(f"    {display_set(record['extension'])}  {LABEL[record['label']]}")
             for obligation in record["defence_obligations"]:
-                a, b = obligation["attack"]
-                counters = "、".join(f"{x} → {y}" for x, y in obligation["counterattacks"])
-                print(f"      {a} → {b}；外延反击：{counters or '无'}")
+                counters = "、".join(map(display_edge, obligation["counterattacks"]))
+                print(f"      {display_edge(obligation['attack'])}；外延反击：{counters or '无'}")
             if not record["defence_obligations"]:
                 print("      无入边，防御条件自动满足。")
 
@@ -218,7 +225,7 @@ def main():
     else:
         print("【改动前】")
         display_report(before)
-        print("\n【改动后】", "添加" if args.add else "撤销", " → ".join(edge))
+        print("\n【改动后】", "添加" if args.add else "撤销", display_edge(edge))
         display_report(after)
         print("\n【外延变化】")
         for name, delta in result["delta"].items():

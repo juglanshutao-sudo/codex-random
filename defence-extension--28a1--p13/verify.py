@@ -128,6 +128,22 @@ class Checks(unittest.TestCase):
             self.assertEqual(delta["removed"], undo_trace["delta"][name]["added"])
             self.assertEqual(delta["query_change"]["skeptical"], [False, True])
 
+    def test_punctuation_in_default_certificates(self):
+        case = cli("samples/punctuation.json", "--query", "a, b")
+        self.assertEqual(case.returncode, 0, case.stderr)
+        self.assertIn('{a, b} / {"a, b"}', case.stdout)
+        self.assertIn('{"a, b"}  纳入', case.stdout)
+        self.assertIn('{a, b}  被外延成员反驳', case.stdout)
+        self.assertIn('a → "a, b"；外延反击："a, b" → a', case.stdout)
+        special = 'a → "b" / {c}：、' + chr(92) + "d"
+        encoded = json.dumps(special, ensure_ascii=False)
+        data = {"arguments": ["x", special], "attacks": []}
+        result = cli("-", "--query", special, "--add", "x", special, stdin=json.dumps(data))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("添加 x → " + encoded, result.stdout)
+        self.assertIn(encoded + "：零个", result.stdout)
+        self.assertIn("x → " + encoded + "；外延反击：无", result.stdout)
+
     def test_invalid_inputs_exit_2(self):
         samples = [{"arguments": ["a"], "attacks": [["a", "x"]]},
                    {"arguments": ["a", "a"], "attacks": []},

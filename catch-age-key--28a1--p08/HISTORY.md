@@ -44,3 +44,15 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_catch_age > evidence/v3
 ```
 
 本轮观察只评价固定教学文件下的一次分层读龄子样本。独立复验状态以 REVIEW.md 为准。
+
+## V3 发布复核 · 并发占名
+
+终审发现：在暂存期由另一工作者创建同名空目录，普通 POSIX rename 会替换现有空目录。原先运行开始时的存在性检查与发布是两次系统操作。新增的回归样本在暂存写入过程中建立目标，旧版的空目录用例失败；含文件的对照保留原内容。[修订前输出](evidence/v3-publish/before.txt) · [独立终审原文](reviews/practical-final.md)
+
+全部三个入口经统一发布函数通过排他改名提交整组 CSV。Linux 调用 renameat2 的 RENAME_NOREPLACE；其他已实现的平台使用系统原生的目标排他语义。系统或文件系统缺少该能力时，命令退出并清理暂存。实测 Linux 上空、非空目标保留 inode 和内容，写入中断后暂存被清理。11 项测试全部通过；在新目录依次运行准备、估计、完整读龄对照后，再次运行三个命令均退出 2，归档的 2、4、3 个文件与新输出逐字节相同。[回归输出](evidence/v3-publish/after.txt) · [三入口实跑](evidence/v3-publish/replay.txt)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -v
+```
+
+本轮实测平台为 Linux，macOS 和 Windows 路径尚无实机测试记录。已送原终审人复验。
