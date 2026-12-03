@@ -28,7 +28,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=root)
     assert page.locator('#state').inner_text()=='等待指令 F'
     page.screenshot(path=out/'desktop.png',full_page=True)
     checks=0
-    for slug in ('counterflow','fork','full'):
+    mixture_checks=0
+    for slug in ('counterflow','fork','full','balanced'):
         page.locator('#case').select_option(slug)
         case=json.loads((root/'examples'/(slug+'.json')).read_text())
         result=json.loads((root/'evidence/summary.json').read_text())[slug]
@@ -44,6 +45,33 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=root)
                     page.locator('#end').click()
                     assert page.locator('#end').is_disabled()
                     checks+=1
+        page.locator('#path').select_option(next(iter(case['paths'])))
+        page.locator('#phase').select_option('0')
+        for p in range(11):
+            page.locator('#mix').fill(str(p))
+            row=result['mix_scan'][p]
+            data=page.locator('#mixtures tr').all_text_contents()
+            assert len(data)==5
+            for i,(key,pure) in enumerate([*result['path_waits'].items(),('refit',row['waits'])]):
+                cells=page.locator('#mixtures tr').nth(i).locator('td').all_text_contents()
+                total=p*pure[0]+(10-p)*pure[1]
+                worst=max(v-base for v,base in zip(pure,result['minimax']['pure_floors']))
+                assert list(map(int,cells[1:]))==[total,total-row['floor'],worst]
+            page.locator('#mixtures button').last.click()
+            assert page.locator('#strategy').input_value()=='refit'
+            expected=replay(case,row['layout'],next(iter(case['paths'].values())),0)['rows']
+            observed=page.evaluate('frames.map((f,i)=>[i,f.head,f.kind,f.symbol])')
+            assert observed==[list(x) for x in expected]
+            mixture_checks+=1
+        if slug=='balanced':
+            assert '14–46' in page.locator('#note').inner_text()
+        if slug=='full':
+            assert '（9，8）× 317' in page.locator('#robustnote').inner_text()
+    page.locator('#case').select_option('counterflow')
+    page.locator('#mix').fill('1')
+    page.locator('#mixtures button').nth(3).click()
+    page.locator('#next').click()
+    page.screenshot(path=out/'desktop.png',full_page=True)
     page.set_viewport_size({'width':375,'height':812})
     page.locator('#case').select_option('fork')
     page.locator('#strategy').select_option('exact')
@@ -55,5 +83,5 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=root)
     assert page.evaluate('document.documentElement.scrollWidth===window.innerWidth')
     page.screenshot(path=out/'mobile.png',full_page=True)
     assert not errors,errors
-    print(f'Chromium {browser.version}, {checks} traces matched Python, 375px overflow and keyboard passed')
+    print(f'Chromium {browser.version}, {checks} traces matched Python, {mixture_checks} refitted traces, mixture tables, 375px overflow and keyboard passed')
     browser.close()

@@ -159,6 +159,52 @@ def summarize(case, layout, profile, floor):
             'turns_per_cycle': ticks / (case['slots'] * cycles), 'gap': waiting - floor}
 
 
+def path_patterns(case):
+    """Group equivalent cost vectors, keeping counts and the first anchored layout."""
+    paths = [path_edges(trace) for trace in case['paths'].values()]
+    patterns = {}
+    for layout in anchored_layouts(case):
+        vector = tuple(cost(case, layout, path) for path in paths)
+        if vector not in patterns:
+            patterns[vector] = [0, layout]
+        patterns[vector][0] += 1
+    return patterns
+
+
+def minimax(patterns, path_names):
+    floors = tuple(map(min, zip(*patterns)))
+    def regrets(vector):
+        return tuple(value - floor for value, floor in zip(vector, floors))
+    best = min(max(regrets(v)) for v in patterns)
+    winners = [v for v in patterns if max(regrets(v)) == best]
+    total = min(sum(regrets(v)) for v in winners)
+    finalists = [v for v in winners if sum(regrets(v)) == total]
+    picked = min(finalists, key=lambda v: tuple(patterns[v][1].values()))
+    return {
+        'paths': list(path_names),
+        'pure_floors': list(floors), 'worst_regret': best,
+        'primary_ties': sum(patterns[v][0] for v in winners),
+        'secondary_ties': sum(patterns[v][0] for v in finalists),
+        'selected_waits': list(picked), 'selected_regrets': list(regrets(picked)),
+        'primary_patterns': [{'waits':list(v),'count':patterns[v][0]} for v in sorted(winners)],
+        'layout': patterns[picked][1]
+    }
+
+
+def mix_scan(patterns, denominator=10):
+    """Two-path experiments. Refit each count mix, reporting every training tie."""
+    scan = []
+    for first in range(denominator+1):
+        score = {v: first*v[0]+(denominator-first)*v[1] for v in patterns}
+        floor = min(score.values())
+        winners = [v for v in patterns if score[v]==floor]
+        picked = min(winners, key=lambda v:tuple(patterns[v][1].values()))
+        scan.append({'counts':[first,denominator-first], 'floor':floor,
+                     'ties':sum(patterns[v][0] for v in winners),
+                     'layout':patterns[picked][1], 'waits':list(picked)})
+    return scan
+
+
 def analyze(case, training):
     require(training in case['profiles'], f"未知训练配置 {training}")
     floors, solutions = {}, []
@@ -169,6 +215,11 @@ def analyze(case, training):
             solutions = optimal
     layouts = {'source': dict(zip(case['instructions'], range(case['slots']))),
                'greedy':greedy(case, weighted_edges(case, training)), 'exact':solutions[0]}
+    patterns = path_patterns(case)
+    robust = minimax(patterns, case['paths'])
+    layouts['robust'] = robust['layout']
+    pure = [path_edges(trace) for trace in case['paths'].values()]
+    strategy_waits = {name:[cost(case, lay, edge) for edge in pure] for name, lay in layouts.items()}
     tie_ranges = {}
     for name in case['profiles']:
         edges = weighted_edges(case, name)
@@ -176,6 +227,8 @@ def analyze(case, training):
         tie_ranges[name] = [min(scores), max(scores)]
     return {'training': training, 'placements':math.perm(case['slots']-1, len(case['instructions'])-1),
             'ties':len(solutions), 'tie_ranges':tie_ranges, 'floors':floors,
+            'minimax':robust, 'path_waits':strategy_waits,
+            'mix_scan':mix_scan(patterns) if len(pure)==2 else [],
             'layouts':layouts, 'profiles':{name:{strategy:summarize(case, layout, name, floors[name])
             for strategy, layout in layouts.items()} for name in case['profiles']}}
 
@@ -183,8 +236,10 @@ def analyze(case, training):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case')
-    parser.add_argument('--train', help='选择计算布局的频数配置，默认取第一个')
-    parser.add_argument('--strategy', choices=['source','greedy','exact'], default='exact')
+    selection=parser.add_mutually_exclusive_group()
+    selection.add_argument('--train', help='选择计算布局的频数配置，默认取第一个')
+    selection.add_argument('--mix', help='按 paths 顺序指定训练次数，例如 2,8')
+    parser.add_argument('--strategy', choices=['source','greedy','exact','robust'], default='exact')
     parser.add_argument('--trace', help='要逐拍回放的路径，默认取第一条')
     parser.add_argument('--phase', type=int, default=0)
     parser.add_argument('--output', type=Path, help='导出 JSON 分析结果')
@@ -195,7 +250,14 @@ def main():
         trace = args.trace or next(iter(case['paths']))
         require(trace in case['paths'], f"未知路径 {trace}")
         require(0 <= args.phase < case['slots'], "初相位超出槽位范围")
-        result = analyze(case, args.train or next(iter(case['profiles'])))
+        training = args.train or next(iter(case['profiles']))
+        if args.mix is not None:
+            values = [int(n) for n in args.mix.split(',')]
+            require(len(values)==len(case['paths']) and all(integer(n,0,1000000) for n in values)
+                    and sum(values)>0, "mix 需按路径给出 0–1000000 次数，并至少运行一次")
+            training = '@mix'
+            case['profiles'][training] = dict(zip(case['paths'],values))
+        result = analyze(case, training)
         run = replay(case, result['layouts'][args.strategy], case['paths'][trace], args.phase)
         if args.ticks:
             with args.ticks.open('w',encoding='utf-8',newline='') as file:

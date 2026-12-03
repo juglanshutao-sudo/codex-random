@@ -9,7 +9,7 @@ from pathlib import Path
 from drum import analyze, anchored_layouts, cost, path_edges, read_case, replay, wait
 
 ROOT = Path(__file__).resolve().parent
-FILES = ('counterflow','fork','full')
+FILES = ('counterflow','fork','full','balanced')
 
 
 def write_csv(path, rows):
@@ -21,12 +21,24 @@ def study(out):
     out.mkdir(parents=True, exist_ok=True)
     summary, edge_rows = {}, [('case','strategy','source','destination','wait')]
     dashboard = []
+    mix_rows = [('case','first_count','second_count','strategy','batch_wait','refit_floor','batch_regret','worst_regret_per_cycle')]
+    tick_rows = [('case','path','tick','head','state','symbol')]
     for slug in FILES:
         case = read_case(ROOT / 'examples' / (slug + '.json'))
         result = analyze(case, 'train')
         summary[slug] = result
         dashboard.append({'id':slug,'case':case,'result':result})
         names = list(case['paths'])
+        for row in result['mix_scan']:
+            first, second = row['counts']
+            waits = {**result['path_waits'],'refit':row['waits']}
+            for strategy, (a,b) in waits.items():
+                total = first*a + second*b
+                lo, hi = result['minimax']['pure_floors']
+                mix_rows.append((slug,first,second,strategy,total,row['floor'],total-row['floor'],max(a-lo,b-hi)))
+        for name, seq in case['paths'].items():
+            run = replay(case,result['layouts']['robust'],seq,0)
+            tick_rows.extend((slug,name,*frame) for frame in run['rows'])
         buffer = io.StringIO(newline='')
         writer = csv.writer(buffer)
         writer.writerow([*case['instructions'], *names])
@@ -58,10 +70,12 @@ def study(out):
     for p in range(11):
         weights = lambda a, b: p * a + (10 - p) * b
         sample = [weights(*(cost(case, lay, ed) for ed in paths))
-                  for lay in summary['counterflow']['layouts'].values()]
+                  for key,lay in summary['counterflow']['layouts'].items() if key != 'robust']
         sweep.append((p,*sample,min(weights(a,b) for a,b in all_costs)))
     write_csv(out / 'sweep.csv', sweep)
     write_csv(out / 'edges.csv', edge_rows)
+    write_csv(out / 'mixtures.csv', mix_rows)
+    write_csv(out / 'minimax-ticks.csv', tick_rows)
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     (out / 'demo-data.js').write_text('const studies = '+json.dumps(dashboard, ensure_ascii=False,
                                             separators=(',',':'))+';\n', encoding='utf-8')

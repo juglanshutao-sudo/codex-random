@@ -1,5 +1,12 @@
-counterflow layouts 2520 traces 5040 train/holdout waits [[308, 52, 52], [52, 308, 308]] ties 21 range [308, 308]
-fork layouts 5040 traces 10080 train/holdout waits [[150, 86, 70], [150, 134, 70]] ties 274 range [70, 70]
-full layouts 5040 traces 10080 train/holdout waits [[86, 70, 54], [84, 100, 36]] ties 2 range [36, 36]
+counterflow layouts 2520 traces 5040 train/holdout waits [[308, 52, 52, 180], [52, 308, 308, 180]] ties 21 range [308, 308]
+fork layouts 5040 traces 10080 train/holdout waits [[150, 86, 70, 70], [150, 134, 70, 70]] ties 274 range [70, 70]
+full layouts 5040 traces 10080 train/holdout waits [[86, 70, 54, 54], [84, 100, 36, 36]] ties 2 range [36, 36]
+balanced layouts 6 traces 12 train/holdout waits [[6, 6, 6, 6], [46, 46, 46, 46]] ties 6 range [14, 46]
 boundary / phase checks 2885
 raw evidence, ties, CLI failure/recovery and exported CSV/JSON: passed
+counterflow minimax 16 ties 1386 secondary 1386
+fork minimax 0 ties 274 secondary 274
+full minimax 8 ties 319 secondary 2
+balanced minimax 4 ties 6 secondary 6
+raw replay mixture comparisons: 138666 with endpoint regrets, tie sets and CLI mix verified
+3-path simplex: 15 four-loop profiles independently replayed; minimax and ties matched

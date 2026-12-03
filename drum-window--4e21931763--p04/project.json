@@ -3,10 +3,16 @@
   "project_id": "20261202-4e21931763-P04",
   "title": "磁鼓的下一扇窗",
   "category": "G",
-  "core_mechanism": "固定入口穷举磁鼓指令布局，逐拍重放分支频数变化后的旋转等待",
-  "status": "awaiting_independent_review",
-  "version": "V1",
-  "keywords": ["磁鼓存储", "指令布局", "精确枚举", "工作负载偏移"],
+  "core_mechanism": "磁鼓指令布局逐拍重放与精确枚举，比较已知频数最优和未知频数的最小最坏后悔",
+  "status": "awaiting_independent_final_review",
+  "version": "V3",
+  "keywords": [
+    "磁鼓存储",
+    "指令布局",
+    "精确枚举",
+    "工作负载偏移",
+    "最小最大后悔"
+  ],
   "run": "python drum.py examples/counterflow.json",
   "demo": "demo.html",
   "review": "reviews/README.md"

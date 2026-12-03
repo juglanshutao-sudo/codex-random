@@ -1,0 +1,7 @@
+{
+  "name": "四槽并列反例",
+  "slots": 4,
+  "instructions": {"A":0, "B":0, "C":0},
+  "paths": {"cw":["A","B","C","A"], "ccw":["A","C","B","A"]},
+  "profiles": {"train":{"cw":1,"ccw":1}, "holdout":{"cw":1,"ccw":9}}
+}
