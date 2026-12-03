@@ -1,0 +1,34 @@
+{
+  "full_job": {
+    "sheets": 4,
+    "paper_mm": [
+      297.0,
+      210.0
+    ],
+    "orientation": "landscape",
+    "pixels_checked": 733543,
+    "uncovered": 0,
+    "seams": 4,
+    "printed_registration_crosses": 16,
+    "mean_abs_rgb_error": 1.1637,
+    "overlap_pair_mae": [
+      0.0148,
+      0.3147,
+      0.1824,
+      0.0345
+    ],
+    "coverage_histogram": {
+      "1": 689083,
+      "2": 43784,
+      "4": 676
+    }
+  },
+  "cases": [
+    "exact",
+    "slight oversize",
+    "one row zero overlap",
+    "auto landscape"
+  ],
+  "bad_requests_rejected": 3,
+  "overwrite_rejected": true
+}

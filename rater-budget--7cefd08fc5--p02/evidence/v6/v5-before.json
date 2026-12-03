@@ -1,0 +1,14 @@
+[
+  {
+    "input": "1e-255",
+    "serializedLength": 257,
+    "roundtrip": false,
+    "message": "Use a decimal target of at most 256 characters."
+  },
+  {
+    "input": "1e-400",
+    "serializedLength": 402,
+    "roundtrip": false,
+    "message": "Use a decimal target of at most 256 characters."
+  }
+]

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cairn Drift · 锚堆棋</title>
+<link rel="stylesheet" href="style.css">
+<header class="mast"><div class="brand"><span class="crest" aria-hidden="true"><i></i><i></i><i></i></span><span>Cairn Drift</span></div><div class="mast-actions"><button id="rules">玩法</button><button id="file">棋谱</button></div></header>
+<main><section class="intro"><div><p class="kicker">锚堆棋 / 双人策略残局</p><h1 id="heading"></h1></div><label class="choose">选择残局<select id="study"></select></label></section>
+<div class="layout"><section class="atlas" aria-label="棋盘"><div class="boardbar"><strong><i id="turnmark"></i><span id="turn"></span></strong><span id="ply"></span></div>
+<svg id="board" role="group" viewBox="0 0 500 392" aria-label="可操作的六角棋盘"></svg>
+<div class="legend"><span><b class="ring"></b>可落点</span><span><b class="anchor">◆</b>含锚石</span><span><b class="cross">×</b>将消失</span><span><b class="route"></b>通锚路径</span></div></section>
+<aside><section class="objective"><p class="kicker">本局课题</p><p id="objective"></p></section>
+<section class="decision" aria-label="落子预演"><div class="row"><h2>落子预演</h2><button id="clear" class="textbtn">重选</button></div><p id="instruction" role="status"></p><div id="destinations" class="destinations"></div><div id="preview"></div><div class="actions"><button class="primary" id="play">确认落子</button><button id="pin">钉住比较</button><button id="analyse">逐手回放</button></div></section>
+<section class="score"><div class="row"><h2>控制子数</h2><button id="undo" class="textbtn">↶ 悔棋</button></div><div class="totals"><span><i class="dot w"></i>盐白 <strong id="sw"></strong></span><span><i class="dot b"></i>墨绿 <strong id="sb"></strong></span></div></section></aside></div>
+<section id="comparison" hidden><div class="row"><h2>两手对照</h2><button id="unpin" class="textbtn">解除比较</button></div><div id="branches"></div></section>
+<section class="log"><h2>行棋记录</h2><div id="history"></div></section></main>
+<dialog id="help"><div class="row"><h2>如何行棋</h2><button data-close>关闭</button></div>
+<ol><li>选一盘预设残局。最上层决定整堆归属。红色菱形标出含锚石的堆，单独的锚不能移动。</li><li>从未被六面围满的己方棋堆出发，沿一直线正好移动整堆高度，可越过空格，须落在有子的格上。</li><li>挑一个环形落点预演。孤岛整片消失，带锚的堆和沿相邻有子格可到达它的堆留下。选择“钉住比较”后试另一手。</li><li>确认落子后换方。有路必须走，无路才停手。双方连续停手后，比较各自控制的总高度；裸锚不归任何一方。</li></ol>
+<p>棋规源于 Kris Burm 的 DVONN。三盘小残局、通锚证明与分支比较由本作设计。棋盘可用 Tab 聚焦；方向键移动焦点，Enter 或空格选择。</p></dialog>
+<dialog id="replay"><div class="row"><h2>交换棋谱</h2><button data-close>关闭</button></div><p>导出的 JSON 记录开局与每一手。粘贴棋谱后可从记录末尾继续。</p><textarea id="json" rows="9" spellcheck="false" aria-label="棋谱 JSON"></textarea><div class="actions"><button id="load" class="primary">载入棋谱</button><button id="download">下载 JSON</button></div><p id="filemsg" role="status"></p></dialog>
+<dialog id="analysis" aria-labelledby="line-title"><div class="row line-head"><div><p class="kicker" id="line-study"></p><h2 id="line-title">最优应手回放</h2></div><button data-close>返回实盘</button></div>
+<div class="line-layout"><div class="line-map"><svg id="line-board" viewBox="45 25 410 344" role="img" aria-label="本步结束后的分支棋面"></svg></div>
+<div class="line-steps"><label for="line-index">查看局面</label><select id="line-index"></select><h3 id="line-action"></h3><p id="line-effects" role="status"></p>
+<div class="line-totals"><span>盐白 <strong id="line-w"></strong></span><span>墨绿 <strong id="line-b"></strong></span></div><p id="line-value"></p>
+<div id="reply-choice"><label for="line-reply">改看同分应手</label><select id="line-reply"></select></div>
+</div></div><div class="line-footer"><div class="actions"><button id="previous">上一步</button><button id="next" class="primary">下一步</button></div><button id="export-line">下载此步棋谱</button></div></dialog>
+<script src="engine.js"></script><script src="app.js"></script></html>

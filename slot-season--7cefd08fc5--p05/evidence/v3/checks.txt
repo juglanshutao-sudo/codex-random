@@ -1,0 +1,21 @@
+USDA white fir: 233.7052 mm, handbook rounded 233.7
+cabinet: feasible; JSON and ticket reproduced byte for byte
+shallow: infeasible_continuous; JSON and ticket reproduced byte for byte
+no-mark: infeasible_grid; JSON and ticket reproduced byte for byte
+inch: feasible; JSON and ticket reproduced byte for byte
+shop-wet: infeasible_continuous; JSON and ticket reproduced byte for byte
+centering-jig: feasible; JSON and ticket reproduced byte for byte
+relocate-trial: feasible; JSON and ticket reproduced byte for byte
+Independent coordinate/corner enumeration: 36 frame/MC/grid variants; 2286 trial marks agree
+Tradefox 516 mm static fit, exact point and 10^-12 mm grid miss pass
+10 invalid inputs report an input error
+mm shop=14%: seasonal trial passes, assembly fails; limiting_maximum at shop
+mm shop=6%: seasonal trial passes, assembly fails; limiting_minimum at shop
+in shop=14%: seasonal trial passes, assembly fails; limiting_maximum at shop
+in shop=6%: seasonal trial passes, assembly fails; limiting_minimum at shop
+All three MCs equal: inclusive lower = upper = 514 mm; pass
+Cabinet: 6 centered marks; 2 marks survive ±0.5 mm jig drift
+Signed geometry oracle: 252 marked cuts; 18 inclusive target endpoints and outward 0.000001 mm perturbations agree
+412 mm trial: target −0.5 mm passes, maximum drift 0.2062 mm
+Mirrored placement and 4 invalid centering inputs pass
+All checks passed

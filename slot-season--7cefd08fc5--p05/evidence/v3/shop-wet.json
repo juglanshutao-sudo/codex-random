@@ -1,0 +1,206 @@
+{
+  "name": "Assembly day at 14% MC",
+  "unit": "mm",
+  "panel": {
+    "species": "white_fir",
+    "grain": "tangential"
+  },
+  "coefficient": "0.00245",
+  "basis": "USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5",
+  "moisture_pct": {
+    "dry": "6",
+    "shop": "14",
+    "wet": "6"
+  },
+  "factor": {
+    "dry": "0.9804",
+    "shop": "1",
+    "wet": "0.9804"
+  },
+  "frame": {
+    "opening": "500",
+    "left": "8",
+    "right": "8"
+  },
+  "fit": {
+    "engagement": "5",
+    "clearance": "1"
+  },
+  "tolerance": {
+    "opening": "0",
+    "groove": "0",
+    "cut": "0"
+  },
+  "centering": {
+    "offset": "0",
+    "error": "0"
+  },
+  "assumptions": [
+    "fixed opening",
+    "center stays within specified offset +/- error from opening midpoint",
+    "independent symmetric size tolerances",
+    "linear USDA 6–14% MC"
+  ],
+  "continuous": {
+    "minimum": "425000/817",
+    "maximum": "514",
+    "bounds": [
+      {
+        "state": "dry",
+        "side": "left",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "dry",
+        "side": "right",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "shop",
+        "side": "left",
+        "minimum": "510",
+        "maximum": "514"
+      },
+      {
+        "state": "shop",
+        "side": "right",
+        "minimum": "510",
+        "maximum": "514"
+      },
+      {
+        "state": "wet",
+        "side": "left",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "wet",
+        "side": "right",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      }
+    ],
+    "limiting_minimum": [
+      {
+        "state": "dry",
+        "side": "left",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "dry",
+        "side": "right",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "wet",
+        "side": "left",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      },
+      {
+        "state": "wet",
+        "side": "right",
+        "minimum": "425000/817",
+        "maximum": "1285000/2451"
+      }
+    ],
+    "limiting_maximum": [
+      {
+        "state": "shop",
+        "side": "left",
+        "minimum": "510",
+        "maximum": "514"
+      },
+      {
+        "state": "shop",
+        "side": "right",
+        "minimum": "510",
+        "maximum": "514"
+      }
+    ]
+  },
+  "grid": {
+    "increment": "0.5",
+    "first_at_or_above_min": "520.5",
+    "last_at_or_below_max": "514",
+    "count": 0
+  },
+  "status": "infeasible_continuous",
+  "witness": {
+    "lower_exceeds_upper_by": "5062/817"
+  },
+  "measured_trial": {
+    "cut": "522",
+    "cut_error": 0,
+    "passes": false,
+    "states": {
+      "dry": {
+        "width_min": "511.7688",
+        "width_max": "511.7688",
+        "edges": {
+          "left": {
+            "engagement_min": "5.8844",
+            "clearance_min": "2.1156",
+            "engagement_margin": "0.8844",
+            "clearance_margin": "1.1156"
+          },
+          "right": {
+            "engagement_min": "5.8844",
+            "clearance_min": "2.1156",
+            "engagement_margin": "0.8844",
+            "clearance_margin": "1.1156"
+          }
+        }
+      },
+      "shop": {
+        "width_min": "522",
+        "width_max": "522",
+        "edges": {
+          "left": {
+            "engagement_min": "11",
+            "clearance_min": "-3",
+            "engagement_margin": "6",
+            "clearance_margin": "-4"
+          },
+          "right": {
+            "engagement_min": "11",
+            "clearance_min": "-3",
+            "engagement_margin": "6",
+            "clearance_margin": "-4"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "511.7688",
+        "width_max": "511.7688",
+        "edges": {
+          "left": {
+            "engagement_min": "5.8844",
+            "clearance_min": "2.1156",
+            "engagement_margin": "0.8844",
+            "clearance_margin": "1.1156"
+          },
+          "right": {
+            "engagement_min": "5.8844",
+            "clearance_min": "2.1156",
+            "engagement_margin": "0.8844",
+            "clearance_margin": "1.1156"
+          }
+        }
+      }
+    },
+    "placement": {
+      "actual_offset_min": "4",
+      "actual_offset_max": "-4",
+      "target_min": "4",
+      "target_max": "-4",
+      "max_error_at_target": null,
+      "nearest_feasible_target": null
+    },
+    "on_grid": true
+  }
+}

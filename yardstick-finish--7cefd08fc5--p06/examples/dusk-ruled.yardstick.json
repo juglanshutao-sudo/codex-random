@@ -1,0 +1,37 @@
+{
+  "format": "yardstick-race/1",
+  "sheets": {
+    "starts": "group,start\nBlue,2026-07-11T23:45:00Z\nGold,2026-07-11T23:52:00Z\n",
+    "entries": "sail,boat,group,pn\nGBR 17,North Light,Blue,1000\nGBR 82,Paper Gull,Gold,1100\nGBR 24,Little Tern,Blue,1000\nGBR 51,Flint,Blue,920\nGBR 31,Sea Glass,Blue,\nGBR 46,Kestrel,Gold,1060\nGBR 09,East Wind,Blue,1045\nGBR 63,Solent Star,Gold,980\n",
+    "finishes": "sail,finish,laps,status\nGBR 51,2026-07-12T00:14:50Z,3,FIN\nGBR 17,2026-07-12T00:15:00Z,3,FIN\nGBR 82,2026-07-12T00:14:00Z,2,FIN\nGBR 24,2026-07-12T00:16:09Z,3,FIN\nGBR 31,2026-07-12T00:13:55Z,6,FIN\nGBR 46,,9,RET\nGBR 09,2026-07-12T00:17:50Z,8,FIN\nGBR 09,2026-07-12T00:18:15Z,8,FIN\n"
+  },
+  "mode": "average",
+  "course_laps": 3,
+  "precision": "1",
+  "rulings": [
+    {
+      "sail": "GBR 09",
+      "source_id": "ef5003be17caa2d6ab775f3f52a23d446021ac7cad2dbdc38bcec096854bae11",
+      "snapshot": [
+        {
+          "record": 7,
+          "sail": "GBR 09",
+          "finish": "2026-07-12T00:17:50Z",
+          "laps": "8",
+          "status": "FIN"
+        },
+        {
+          "record": 8,
+          "sail": "GBR 09",
+          "finish": "2026-07-12T00:18:15Z",
+          "laps": "8",
+          "status": "FIN"
+        }
+      ],
+      "selected": 7,
+      "officer": "Morgan Lee",
+      "reason": "Finish recorder confirmed record 7 against the backup sheet. Record 8 was a repeated call.",
+      "recorded_at": "2026-07-12T00:35:00Z"
+    }
+  ]
+}

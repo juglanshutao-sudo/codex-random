@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yardstick • Finish ledger</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="frame mast"><div class="brand"><i aria-hidden="true"></i>Yardstick<span>Finish</span></div><button id="open-inputs">Edit race sheets</button></div></header>
+<main class="frame">
+<section class="intro"><div><p id="race-label">Dusk series · Example race</p><h1>Finish ledger</h1></div><span class="stamp">Provisional</span></section>
+<form id="policy"><fieldset><legend>Scoring method</legend><div class="seg"><label><input type="radio" name="mode" value="average" checked><span>Average lap</span></label><label><input type="radio" name="mode" value="ordinary"><span>Ordinary</span></label></div></fieldset>
+<label class="field">Timing precision<select id="precision"><option value="1">1 second</option><option value="0.1">0.1 second</option><option value="0.01">0.01 second</option><option value="0.001">0.001 second</option></select></label>
+<label class="field" id="course-box" hidden>Course laps<input id="course" type="number" min="1" max="9999" value="3" required></label>
+<div class="policy-note" id="policy-note" role="status"></div></form>
+<p id="alert" role="alert" hidden></p>
+<div class="columns"><section class="standings"><div class="section-top"><h2>Fleet order</h2><select aria-label="Order and filter" id="order"><option value="place">By corrected time</option><option value="line">By line sighting</option><option value="held">Held only</option></select></div>
+<div id="summary" class="summary" aria-live="polite"></div>
+<table><thead><tr><th scope="col">Place</th><th scope="col">Boat / sail</th><th scope="col">Line</th><th scope="col" class="num">Corr. (s)</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No boats match this view.</p>
+<div class="exports"><button id="save-copy" type="button">Save race copy</button><label class="file-action">Open race copy<input id="open-copy" type="file" accept=".json,application/json"></label><button id="csv" type="button">Export CSV</button><button id="txt" type="button">Download result (.txt)</button></div></section>
+<aside class="audit" id="audit" tabindex="-1" aria-label="Selected boat details"><span class="kicker">Timing receipt</span><h2 id="boat">Select a boat</h2><p id="identity" class="identity"></p><div id="receipt"></div></aside></div></main>
+<dialog id="editor" aria-labelledby="edit-title"><form id="sheets-form"><div class="section-top"><h2 id="edit-title">Race sheets</h2><button type="button" id="close">Close</button></div><p>Paste CSV or load local files. Use UTC dates on every start and finish.</p><div id="sheets"></div><p id="edit-error" role="alert"></p><div class="edit-footer"><button type="button" id="cancel">Cancel</button><button class="primary">Apply sheets</button></div></form></dialog>
+<dialog id="ruling" aria-labelledby="ruling-title"><form id="ruling-form">
+<div class="section-top"><h2 id="ruling-title">Resolve observations</h2><button type="button" id="ruling-close">Cancel</button></div>
+<p id="ruling-sail"></p><label>Scoring observation<select id="ruling-record" required></select></label><p id="ruling-preview" aria-live="polite"></p>
+<label>Race officer<input id="ruling-officer" maxlength="120" required></label>
+<label>Reason<textarea id="ruling-reason" maxlength="600" rows="2" required></textarea></label>
+<p id="ruling-error" role="alert"></p><div class="edit-footer"><button class="primary">Record ruling</button></div></form></dialog>
+<script src="/app.js"></script></body></html>
