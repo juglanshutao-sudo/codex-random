@@ -1,0 +1,188 @@
+{
+  "format": "mint-gap-proof/1",
+  "position": {
+    "format": "mint-gap/1",
+    "limit": 12,
+    "moves": [
+      4,
+      5
+    ]
+  },
+  "tree": {
+    "outcome": "W",
+    "edges": [
+      {
+        "move": 11,
+        "next": {
+          "outcome": "L",
+          "edges": [
+            {
+              "move": 1,
+              "poison": true
+            },
+            {
+              "move": 2,
+              "next": {
+                "outcome": "W",
+                "edges": [
+                  {
+                    "move": 3,
+                    "next": {
+                      "outcome": "L",
+                      "edges": [
+                        {
+                          "move": 1,
+                          "poison": true
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "move": 3,
+              "next": {
+                "outcome": "W",
+                "edges": [
+                  {
+                    "move": 2,
+                    "next": {
+                      "outcome": "L",
+                      "edges": [
+                        {
+                          "move": 1,
+                          "poison": true
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "move": 6,
+              "next": {
+                "outcome": "W",
+                "edges": [
+                  {
+                    "move": 7,
+                    "next": {
+                      "outcome": "L",
+                      "edges": [
+                        {
+                          "move": 1,
+                          "poison": true
+                        },
+                        {
+                          "move": 2,
+                          "next": {
+                            "outcome": "W",
+                            "edges": [
+                              {
+                                "move": 3,
+                                "next": {
+                                  "outcome": "L",
+                                  "edges": [
+                                    {
+                                      "move": 1,
+                                      "poison": true
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "move": 3,
+                          "next": {
+                            "outcome": "W",
+                            "edges": [
+                              {
+                                "move": 2,
+                                "next": {
+                                  "outcome": "L",
+                                  "edges": [
+                                    {
+                                      "move": 1,
+                                      "poison": true
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "move": 7,
+              "next": {
+                "outcome": "W",
+                "edges": [
+                  {
+                    "move": 6,
+                    "next": {
+                      "outcome": "L",
+                      "edges": [
+                        {
+                          "move": 1,
+                          "poison": true
+                        },
+                        {
+                          "move": 2,
+                          "next": {
+                            "outcome": "W",
+                            "edges": [
+                              {
+                                "move": 3,
+                                "next": {
+                                  "outcome": "L",
+                                  "edges": [
+                                    {
+                                      "move": 1,
+                                      "poison": true
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "move": 3,
+                          "next": {
+                            "outcome": "W",
+                            "edges": [
+                              {
+                                "move": 2,
+                                "next": {
+                                  "outcome": "L",
+                                  "edges": [
+                                    {
+                                      "move": 1,
+                                      "poison": true
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

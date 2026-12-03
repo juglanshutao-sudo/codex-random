@@ -1,0 +1,14 @@
+{
+  "title": "铸数棋 · Mint Gap",
+  "summary": "在有限银币棋中追查每个封锁数字的首次组合，并对小盘胜负导出可重验的策略树。",
+  "core_mechanism": "重复用币闭包、首次来源追踪与可逐边核验的有限博弈树",
+  "category": "B",
+  "project_id": "20261202-f3af00c7-P15",
+  "batch_id": "20261202-f3af00c7",
+  "status": "V1 待独立审查",
+  "keywords": ["组合游戏","Sylver Coinage","数值半群","胜负证明","双人对弈"],
+  "demo": "examples/demo.txt",
+  "run": "python mint.py demo",
+  "version": "V1",
+  "review": "待分派"
+}
