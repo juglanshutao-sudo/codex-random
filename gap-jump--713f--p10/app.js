@@ -1,19 +1,23 @@
 (() => {
   const $ = id=>document.getElementById(id);
   const K=Konane, stateKey='stone-table.konane.v1';
-  let record, frames, cursor=0, selected=null, timer, epoch=0;
+  let record, frames, cursor=0, selected=null, replayOnly=false, timer, epoch=0;
+  const sessions={opening:null,'short-stop':null};
   const fresh=(size=6,base='opening',mode='ai')=>({format:'konane/1',size,base,mode,moves:[]});
   function persist() {
-    try {localStorage.setItem(stateKey,JSON.stringify({record,cursor}));} catch {}
+    sessions[record.base]={record,cursor,selected,replayOnly};
+    try {localStorage.setItem(stateKey,JSON.stringify({active:record.base,sessions}));} catch {}
   }
   function stopTimer(){clearTimeout(timer);epoch++;}
-  function load(r,at) {
+  function load(r,at,marked=null,review=false) {
     const checked=K.read(r);
     stopTimer(); record={format:r.format,size:r.size,base:r.base,mode:r.mode,moves:r.moves.map(m=>m.slice())};
-    frames=checked; cursor=Number.isInteger(at)?Math.min(Math.max(0,at),frames.length-1):frames.length-1;
-    selected=null;render();persist();schedule();
+    replayOnly=review; frames=checked; cursor=Number.isInteger(at)?Math.min(Math.max(0,at),frames.length-1):frames.length-1;
+    const s=frames[cursor];
+    selected=!replayOnly && cursor===frames.length-1 && s.ply>=2 && K.legal(s).some(([a])=>a===marked)?marked:null;
+    render();persist();schedule();
   }
-  function isCpu(){return record.mode==='ai' && frames[cursor].side===2 && cursor===record.moves.length;}
+  function isCpu(){return !replayOnly && record.mode==='ai' && frames[cursor].side===2 && cursor===record.moves.length;}
   function schedule() {
     stopTimer();
     if(!isCpu() || $('dialog').open || !K.legal(frames[cursor]).length) return;
@@ -35,7 +39,10 @@
   }
   function stateText(s,moves,history) {
     const side=s.side===1?'黑方':'白方';
-    if(history) return ['走谱回放','当前显示第 '+cursor+' 手后的棋面，可用箭头查看前后变化。','回放中 · 第 '+cursor+' 手'];
+    if(history && (moves.length||cursor<record.moves.length)) {
+      const atEnd=cursor===record.moves.length;
+      return ['走谱回放',atEnd?'已到保存的最后一手。可回看前面的走法，也可选择从此处续弈。':'当前显示第 '+cursor+' 手后的棋面，可用箭头查看前后变化。','回放中 · 第 '+cursor+' 手'];
+    }
     if(!moves.length) {
       const winner=s.side===1?'白方':'黑方';
       return [winner+'获胜',side+'没有合法跳法。可在走谱中逐手回看这局棋。','终局 · '+winner+'获胜'];
@@ -50,7 +57,7 @@
     return ['选择'+(s.side===1?'黑':'白')+'石','点选带铜环的棋子，再选落点。跳过一枚相邻敌石即可吃掉它。','点选带铜环的棋子，再选落点。'];
   }
   function render() {
-    const s=frames[cursor], moves=K.legal(s), history=cursor!==record.moves.length;
+    const s=frames[cursor], moves=K.legal(s), history=replayOnly || cursor!==record.moves.length;
     const clickable=!history&&!isCpu(), side=s.side===1?'黑方':'白方', study=record.base==='short-stop';
     const [title,instruction,compact]=stateText(s,moves,history);
     $('actionTitle').textContent=title;$('instruction').textContent=instruction;$('mobileCue').textContent=compact;
@@ -60,13 +67,20 @@
     $('mode').textContent=(study?'残局 · 短跳的代价':'自由对局')+'  /  '+(record.mode==='ai'?'人机':'同屏双人');
     $('size').textContent=s.n+' × '+s.n;
     $('boardCaption').textContent='黑 '+s.cells.filter(x=>x===1).length+'  ·  白 '+s.cells.filter(x=>x===2).length;
+    const card=$('studyCard');
+    card.querySelector('small').textContent=study?'自由对局':'残局研习';
+    card.querySelector('strong').textContent=study?'返回自由对局':sessions['short-stop']?'继续残局研习':'一跳，还是两跳？';
     $('navPlay').classList.toggle('nav-on',!study);$('navStudy').classList.toggle('nav-on',study);
     const action=$('contextAction'); action.hidden=false;
-    if(history) {action.textContent='从这里另走 ↗';action.onclick=branch;}
-    else if(study) {action.textContent='查看残局推演 ↗';action.onclick=analysis;}
+    if(history && cursor===record.moves.length && moves.length) {
+      action.textContent='从此处续弈 ↗';action.onclick=()=>load(record,cursor);
+    } else if(history && cursor===record.moves.length) action.hidden=true;
+    else if(history) {action.textContent='从这里另走 ↗';action.onclick=branch;}
+    
     else if(!moves.length) {action.textContent='重新开局 ↗';action.onclick=newGame;}
-    else if(selected!==null){action.textContent='取消选子';action.onclick=()=>{selected=null;render();};}
+    else if(selected!==null){action.textContent='取消选子';action.onclick=()=>{selected=null;render();persist();};}
     else action.hidden=true;
+    $('studyAnalysis').hidden=!study;
     const last=cursor?record.moves[cursor-1]:null;
     const origins=new Set(moves.map(m=>m[0])), dests=new Set(moves.filter(([a])=>a===selected).map(m=>m[1]));
     document.querySelector('.slab').style.setProperty('--n',s.n);
@@ -86,7 +100,7 @@
         if(!clickable) return;
         if(landing) commit([selected,i]);
         else if(origin && s.ply<2) commit([i,i]);
-        else if(origin) {selected=selected===i?null:i;render();}
+        else if(origin) {selected=selected===i?null:i;render();persist();}
       };
       return b;
     }));
@@ -112,7 +126,7 @@
       if(e) journal.scrollTop+=e.getBoundingClientRect().bottom-journal.getBoundingClientRect().bottom;
       else journal.scrollTop=0;
     }
-    $('back').disabled=cursor===0;$('next').disabled=!history;
+    $('back').disabled=cursor===0;$('next').disabled=cursor===record.moves.length;
     $('progress').textContent=cursor+' / '+record.moves.length;
   }
   function span(text){const el=document.createElement('span');el.textContent=text;return el;}
@@ -125,17 +139,52 @@
   }
   function launch(r) {if($('dialog').open) $('dialog').close();load(r);}
   function newGame() {
-    modal('新对局','<p>你执黑先行，可与电脑或身边的棋手对局。开始后会替换当前走谱。</p><fieldset><legend>棋盘尺寸</legend>'+[4,6,8].map(n=>'<label><input type="radio" name="size" value="'+n+'" '+(record.size===n?'checked':'')+'>'+n+' × '+n+'</label>').join('')+'</fieldset><fieldset><legend>对手</legend><label><input type="radio" name="mode" value="ai">电脑</label><label><input type="radio" name="mode" value="local">同屏棋手</label></fieldset><div class="dactions"><button id="start" class="primary">开始对局</button></div>');
+    modal('新对局','<p>你执黑先行，可与电脑或身边的棋手对局。开始后会替换自由对局的走谱。残局研习会保存在另一张棋盘中。</p><fieldset><legend>棋盘尺寸</legend>'+[4,6,8].map(n=>'<label><input type="radio" name="size" value="'+n+'" '+(record.size===n?'checked':'')+'>'+n+' × '+n+'</label>').join('')+'</fieldset><fieldset><legend>对手</legend><label><input type="radio" name="mode" value="ai">电脑</label><label><input type="radio" name="mode" value="local">同屏棋手</label></fieldset><div class="dactions"><button id="start" class="primary">开始对局</button></div>');
     document.querySelector('input[name=mode][value='+record.mode+']').checked=true;
     $('start').onclick=()=>launch(fresh(Number(document.querySelector('input[name=size]:checked').value),'opening',document.querySelector('input[name=mode]:checked').value));
   }
   function studyIntro() {
-    modal('一跳，还是两跳？','<p>这是一盘 6 × 6 对局经过 22 手后留下的局面。黑棋 F1 向左有两个落点，选一个试走，观察白方的应手。</p><p class="muted">打开残局将替换当前棋谱。你执黑，白方由电脑应对。</p><div class="dactions"><button class="primary" id="openStudy">进入残局</button></div>');
+    const restart=record.base==='short-stop';
+    modal('一跳，还是两跳？','<p>这是一盘 6 × 6 对局经过 22 手后留下的局面。黑棋 F1 向左有两个落点，选一个试走，观察白方的应手。</p><p class="muted">'+(restart?'重新开始会替换此残局的走谱。':'自由对局会保存在原来的手数，点「对局」可随时返回。')+'你执黑，白方由电脑应对。</p><div class="dactions"><button class="primary" id="openStudy">进入残局</button></div>');
     $('openStudy').onclick=()=>launch(fresh(6,'short-stop','ai'));
   }
+  function switchBoard(id) {
+    if(record.base===id) {
+      if(id==='short-stop') studyIntro();
+      else window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    const saved=sessions[id];
+    if(saved) load(saved.record,saved.cursor,saved.selected,saved.replayOnly);
+    else if(id==='short-stop') studyIntro();
+    else load(fresh());
+  }
   function analysis() {
-    modal('残局推演','<p><b>F1 → D1，短跳可胜。</b> 黑方保留 B1 一线的白石。在双方都选择最快取胜或最久抵抗的情况下，从这一跳起共 7 手黑胜。</p><p><b>F1 → B1，连跳转败。</b> 多吃一枚白石把主动权交给白方。从这一跳起，白方可在 6 手内取胜。</p><p class="muted">两种结论都已穷举从该落点出发的所有应手。</p><div class="dactions"><button id="retry" class="primary">回到残局起点</button></div>');
-    $('retry').onclick=()=>launch(fresh(6,'short-stop','ai'));
+    const positions=[frames[cursor]], trail=[], cache=new Map();
+    function show(){
+      const s=positions.at(-1), outcome=K.solveStudy(s,cache), who=x=>x===1?'黑方':'白方';
+      modal('残局推演','<p id="analysisIntro"></p><div class="analysisRow"><div class="miniBoard" id="miniBoard" aria-label="当前推演棋面"></div><div><strong id="analysisResult"></strong><p class="muted" id="analysisPath"></p></div></div><p id="analysisHelp"></p><div id="analysisChoices"></div><div class="dactions"><button class="outline" id="analysisBack">← 退回一手</button><button class="outline" id="analysisExit">回到对局</button></div>');
+      $('analysisIntro').textContent='从棋谱第 '+cursor+' 手的位置出发。选择任一走法，即可查看下一方的全部应手。';
+      const board=$('miniBoard'),last=trail.at(-1);
+      s.cells.forEach((v,i)=>{
+        const c=span(v?'●':'·');
+        c.className=['miniCell',v===2?'miniWhite':v===1?'miniBlack':'miniEmpty',last&&last[1]===i?'miniLast':''].filter(Boolean).join(' ');
+        c.setAttribute('title',K.cellName(i,s.n)+' '+['空位','黑石','白石'][v]);
+        board.append(c);
+      });
+      $('analysisResult').textContent=outcome.plies?who(outcome.winner)+'可强制取胜 · '+outcome.plies+' 手':who(outcome.winner)+'获胜';
+      $('analysisPath').textContent=trail.length?trail.map(m=>K.notation(m,s.n)).join(' ／ '):'推演起点 · '+s.cells.filter(Boolean).length+' 枚棋子';
+      $('analysisHelp').textContent=outcome.plies?who(s.side)+'可选的走法。剩余手数包含所选的这一步，按胜方尽快取胜、败方尽量延迟计算。':who(s.side)+'无合法跳法。退回一手可比较另一种走法。';
+      for(const line of outcome.lines){
+        const row=document.createElement('button');row.className='variation';
+        row.append(span(K.notation(line.move,s.n)),span('吃 '+K.captures(line.move,s.n)+' 枚'),span(who(line.winner)+'胜 · '+line.plies+' 手 ›'));
+        row.onclick=()=>{trail.push(line.move);positions.push(K.play(s,line.move));show();};$('analysisChoices').append(row);
+      }
+      $('analysisBack').disabled=!trail.length;
+      $('analysisBack').onclick=()=>{trail.pop();positions.pop();show();};
+      $('analysisExit').onclick=()=> $('dialog').close();
+    }
+    show();
   }
   function branch() {
     modal('从这里另走','<p>保留前 '+cursor+' 手并从此处继续。后面的 '+(record.moves.length-cursor)+' 手将从当前走谱移除，可先将棋谱保存为文件。</p><div class="dactions"><button id="yesBranch" class="primary">继续此局</button><button id="downloadBranch" class="outline">保存原谱</button></div>');
@@ -155,14 +204,27 @@
   }
   $('file').onchange=async()=>{
     const f=$('file').files[0];if(!f) return;
-    try {if(f.size>32768) throw Error('文件过大。');const r=JSON.parse(await f.text());K.read(r);$('dialog').close();load(r,0);}
+    try {if(f.size>32768) throw Error('文件过大。');const r=JSON.parse(await f.text());K.read(r);$('dialog').close();load(r,0,null,true);}
     catch(e){$('fileError').textContent='导入失败。'+(e instanceof SyntaxError?'JSON 格式不正确。':e.message);}
   };
-  $('newGame').onclick=newGame;$('navPlay').onclick=()=>{if(record.base==='short-stop') newGame();else window.scrollTo({top:0,behavior:'smooth'});};
+  $('newGame').onclick=newGame;$('navPlay').onclick=()=>switchBoard('opening');
   $('home').onclick=e=>{e.preventDefault();$('navPlay').click();};
-  $('navRules').onclick=rules;$('navStudy').onclick=studyIntro;$('studyCard').onclick=studyIntro;
+  $('studyAnalysis').onclick=analysis;
+  $('navRules').onclick=rules;$('navStudy').onclick=()=>switchBoard('short-stop');$('studyCard').onclick=()=>switchBoard(record.base==='short-stop'?'opening':'short-stop');
   $('back').onclick=()=>go(cursor-1);$('next').onclick=()=>go(cursor+1);$('records').onclick=fileDialog;
   $('dialog').addEventListener('close',schedule);
   $('dialog').addEventListener('click',e=>{if(e.target===$('dialog')) $('dialog').close();});
-  try {const saved=JSON.parse(localStorage.getItem(stateKey));load(saved.record,saved.cursor);}catch{load(fresh());}
+  try {
+    const saved=JSON.parse(localStorage.getItem(stateKey));
+    if(saved.sessions){
+      for(const id of Object.keys(sessions)){
+        const entry=saved.sessions[id];
+        if(entry?.record.base===id) {
+          try {K.read(entry.record);sessions[id]=entry;} catch {}
+        }
+      }
+      const entry=sessions[saved.active]||sessions.opening;
+      load(entry.record,entry.cursor,entry.selected,entry.replayOnly);
+    } else load(saved.record,saved.cursor);
+  } catch {load(fresh());}
 })();

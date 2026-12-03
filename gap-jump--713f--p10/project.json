@@ -8,6 +8,25 @@
   "title": "隔石跳棋",
   "summary": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
   "core_mechanism": "合法开局后同向连跳可中止，带残局推演、可复盘走谱及可重复的对手",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V3",
+  "status": "V3 已实现并实测，待独立复验",
+  "schema_version": "1.0",
+  "purpose": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "main_user_action": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "inputs_outputs": "尺寸与走法 → 完整对局、残局策略与可还原走谱",
+  "exploratory": false,
+  "run": "浏览器打开 index.html，或 python3 -m http.server 8010 --bind 127.0.0.1",
+  "demo": "index.html",
+  "test_command": [
+    "node",
+    "tests/rules.cjs"
+  ],
+  "review": "REVIEW.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root",
+      "role": "视觉盲读与流程实操",
+      "path": "_lab/batches/20261202-713f199d/reviews/P10/review.md"
+    }
+  ]
 }

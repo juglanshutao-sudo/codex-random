@@ -97,6 +97,24 @@ const Konane = (() => {
     }
     return choice;
   }
-  return {SIZES,start,legal,play,base,read,choose,cellName,notation,captures};
+  // A study is small enough to compare *every* reply, including early stops.
+  function solveStudy(state,cache=new Map()) {
+    if(state.ply<2 || state.cells.filter(Boolean).length>13) throw Error('完整推演限于至多 13 枚棋子的残局。');
+    const key=state.n+'/'+state.side+'/'+state.cells.join('');
+    if(cache.has(key)) return cache.get(key);
+    const moves=legal(state), lines=[];
+    for(const move of moves) {
+      const reply=solveStudy(advance(state,move),cache);
+      lines.push({move,winner:reply.winner,plies:reply.plies+1});
+    }
+    const winning=lines.filter(line=>line.winner===state.side);
+    const best=winning.length
+      ?winning.reduce((a,b)=>a.plies<=b.plies?a:b)
+      :lines.reduce((a,b)=>!a||a.plies<b.plies?b:a,null);
+    const answer={winner:best?best.winner:other(state.side),plies:best?best.plies:0,lines};
+    cache.set(key,answer);
+    return answer;
+  }
+  return {SIZES,start,legal,play,base,read,choose,cellName,notation,captures,solveStudy};
 })();
 if(typeof module!=='undefined') module.exports=Konane;
