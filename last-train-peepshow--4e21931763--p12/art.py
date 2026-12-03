@@ -62,7 +62,7 @@ def scenery(i):
     elif i==3:
         for j,x in enumerate(CENTRES):
             # Printed creases on the actual cut figures; scarlet is the story's recurring colour.
-            add(path(f'M{x-13} 47 l4 -2 4 4 -3 .8 -3 -2 -2 8z','#a9b3a4'))
+            if j<2: add(path(f'M{x-13} 47 l4 -2 4 4 -3 .8 -3 -2 -2 8z','#a9b3a4'))
             if j==0:
                 add(dot(x-14,27.1,3.6,'#dfbe83'))
                 add(dot(x-14,27.1,3.15,'#394b4b'))
@@ -74,6 +74,13 @@ def scenery(i):
                 add(path(f'M{x+4.4} 26 l1.6 2.3 h-3.2z','#cab79a'))
                 add(path(f'M{x-6} 46 l3 -4 3 1 -.6 3 -4 2z','#ef6748'))
             else:
+                add(path(f'M{x-16} 36 l8 -1.0 4 2 -11 1.7z','#caa26d'))
+                add(dot(x-10.2,36.6,.7,'#f5d695'))
+                add(path(f'M{x-15} 47 l3 -1.7 3 4 -2.1 2.3z','#cead79'))
+                add(path(f'M{x-21.7} 53.5 l5.2 -1.7 2.0 6.8 -5.4 1.6z','#d6bd90'))
+                add(line(x-20.5,55.4,x-16.5,54.2,'#564b42',.4))
+                add(line(x-20.2,57,x-17.2,56.1,'#564b42',.35))
+                for yy in (52,55,58): add(dot(x-9,yy,.48,'#e6c285'))
                 add(path(f'M{x-4} 51 l3 -3 0 5 -2 1z','#ef6748'))
             add(line(x-10,52,x-11,62,'#91a49e',.48))
             add(line(x-9,61,x-8,67,'#91a49e',.45))
