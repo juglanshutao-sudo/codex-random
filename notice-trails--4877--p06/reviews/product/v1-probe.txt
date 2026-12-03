@@ -1,0 +1,4 @@
+Pinned projected snapshot SHA256: 6 valid. Source pointers/types/directions: 8 valid.
+parts 2023-04-22 vs date-time 2024-06-30 exit 0 dates ['2023-04-22'] flags ['affected work record absent'] snapshot_issues []
+oversized year, valid date-time exit 1 OverflowError: signed integer is greater than maximum traceback True
+invalid Feb 30, valid date-time exit 0 dates [] flags ['affected work record absent', 'missing or unreadable date in witness'] snapshot_issues []

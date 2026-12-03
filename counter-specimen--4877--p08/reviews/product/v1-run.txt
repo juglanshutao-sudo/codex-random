@@ -1,0 +1,24 @@
+✔ fallback supplies digits and signs, original style supplies both outer affixes (2.810343ms)
+✔ WPT-style reciprocal fixed ranges can resolve before a cycle occurs (0.351689ms)
+✔ grapheme padding preserves original code points and narrow spacing (0.295395ms)
+✔ additive is greedy even when a different sum exists, and handles zero explicitly (0.342375ms)
+✔ cycle, unknown style, disjoint explicit ranges and sign policy (0.482937ms)
+✔ repetition is bounded before allocation; empty symbols remain valid (0.429537ms)
+✔ reject malformed descriptors rather than silently defaulting them (0.449657ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.088175
+test_descending (__main__.Cli.test_descending) ... ok
+test_invalid_args (__main__.Cli.test_invalid_args) ... ok
+test_invalid_files (__main__.Cli.test_invalid_files) ... ok
+test_public_circled_example (__main__.Cli.test_public_circled_example) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.465s
+
+OK
