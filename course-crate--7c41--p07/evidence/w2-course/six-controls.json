@@ -1,0 +1,38 @@
+{
+  "adapt-control": {
+    "exit": 0,
+    "fixture_sha256": "4c646200f26f4b64e79e92c2908e96095d925d0a8f0ff6f4231b2f389284c691",
+    "same_report_bytes": true,
+    "report_sha256": "bc0e111d74b26c7d60b85be5d3fff0e32415b2819ec730e4e21695b46b24f814"
+  },
+  "museum": {
+    "exit": 0,
+    "fixture_sha256": "8f592b301c061d312e7e4a875cf1265ade8ffb1303abab2dd4fb074665ef3c54",
+    "same_report_bytes": true,
+    "report_sha256": "44e2348e02f4f4de5ff8ce114427d9b82c22301d30ef82154c82aeb906f59a4d"
+  },
+  "museum-missing": {
+    "exit": 1,
+    "fixture_sha256": "969c0e8e06c40aacd2effdeb2c8e8769725c51999e60290e8dc675261badd0e5",
+    "same_report_bytes": true,
+    "report_sha256": "7353cdbea0180ea45aa43008e32fdcccd85bc29702be04b8608a045a1e101e96"
+  },
+  "moodle-validscorm": {
+    "exit": 1,
+    "fixture_sha256": "cb31ae5bb60b1e6126a27f12b44f42fa8061f5adaf5f284675cabfe6852c9794",
+    "same_report_bytes": true,
+    "report_sha256": "d26aff63e267c4f3bf1e1a174a829332b6b55770f5b9ca465765239878a76235"
+  },
+  "moodle-badscorm": {
+    "exit": 1,
+    "fixture_sha256": "a97c270a79b5458fe6717bec4582815f5cb848faec38ac866b1c5e980179e906",
+    "same_report_bytes": true,
+    "report_sha256": "3e26f76dedd278850ecdad278165cc0ac3545d354372f2cf03896cd7eaec7703"
+  },
+  "moodle-invalid": {
+    "exit": 1,
+    "fixture_sha256": "19d9a907e45f20c9e481c9f06cba50975bc720d1c2cadd92d15d696828cbe990",
+    "same_report_bytes": true,
+    "report_sha256": "7fd7f00c335fbf8ebb2b4a8387e3fd310724bdc0d27747a4b2bbaa4f90762a6e"
+  }
+}

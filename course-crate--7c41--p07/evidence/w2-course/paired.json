@@ -1,0 +1,254 @@
+{
+  "2004": {
+    "profile": "2004",
+    "metadata_version": "2004 4th Edition",
+    "package_sha256": "4b7ff9cebe8e71bc77b21720b056580d6a0c3b3551385e95587214b2de4c4067",
+    "exits": {
+      "json": 0,
+      "csv": 0,
+      "text": 0
+    },
+    "activities": [
+      {
+        "id": "review",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "reader",
+        "expected": "course/lessons/chapter/start.html?#red&lang=zh#note",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "unmodified",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-slides",
+        "expected": "course/lessons/slides.html?#part?two&mode=print",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-guide",
+        "expected": "https://learning.example.org/reader/guide.html?edition=teacher#unit?view&lang=de",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "guide-dash",
+        "expected": "https://learning.example.org/reader/guide.html?#glossary",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "item-handout",
+        "expected": "course/lessons/handout.html#page2",
+        "three_format_match": true,
+        "status": "external_dependency"
+      }
+    ],
+    "shared_referrers": [
+      "org/review",
+      "org/reader",
+      "org/unmodified",
+      "org/item-slides",
+      "org/item-handout"
+    ],
+    "shared_asset_uri": "course/media/credit.txt?#credit",
+    "resources": 7
+  },
+  "1.2": {
+    "profile": "1.2",
+    "metadata_version": "1.2",
+    "package_sha256": "f53241389a7f72c24e65b5cc7d285de9a618f16a20245fd1a46bd9410ecd1e91",
+    "exits": {
+      "json": 0,
+      "csv": 0,
+      "text": 0
+    },
+    "activities": [
+      {
+        "id": "review",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "reader",
+        "expected": "course/lessons/chapter/start.html?&lang=zh#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "unmodified",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-slides",
+        "expected": "course/lessons/slides.html?&mode=print#part?two",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-guide",
+        "expected": "https://learning.example.org/reader/guide.html?edition=teacher&lang=de#unit?view",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "guide-dash",
+        "expected": "https://learning.example.org/reader/guide.html?#glossary",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "item-handout",
+        "expected": "course/lessons/handout.html#page2",
+        "three_format_match": true,
+        "status": "external_dependency"
+      }
+    ],
+    "shared_referrers": [
+      "org/review",
+      "org/reader",
+      "org/unmodified",
+      "org/item-slides",
+      "org/item-handout"
+    ],
+    "shared_asset_uri": "course/media/credit.txt?#credit",
+    "resources": 7
+  },
+  "2004-without-version": {
+    "profile": "2004",
+    "metadata_version": null,
+    "package_sha256": "7df03f8535e98a5dce18399ffb92230c6e0a0e81689e837dec4086f3feb2e19d",
+    "exits": {
+      "json": 0,
+      "csv": 0,
+      "text": 0
+    },
+    "activities": [
+      {
+        "id": "review",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "reader",
+        "expected": "course/lessons/chapter/start.html?#red&lang=zh#note",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "unmodified",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-slides",
+        "expected": "course/lessons/slides.html?#part?two&mode=print",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-guide",
+        "expected": "https://learning.example.org/reader/guide.html?edition=teacher#unit?view&lang=de",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "guide-dash",
+        "expected": "https://learning.example.org/reader/guide.html?#glossary",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "item-handout",
+        "expected": "course/lessons/handout.html#page2",
+        "three_format_match": true,
+        "status": "external_dependency"
+      }
+    ],
+    "shared_referrers": [
+      "org/review",
+      "org/reader",
+      "org/unmodified",
+      "org/item-slides",
+      "org/item-handout"
+    ],
+    "shared_asset_uri": "course/media/credit.txt?#credit",
+    "resources": 7
+  },
+  "1.2-without-version": {
+    "profile": "1.2",
+    "metadata_version": null,
+    "package_sha256": "313ac616a4cdb8a443adcfafb41f72d8bbb8ec2a5c7f0ad570cb44498ddca825",
+    "exits": {
+      "json": 0,
+      "csv": 0,
+      "text": 0
+    },
+    "activities": [
+      {
+        "id": "review",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "reader",
+        "expected": "course/lessons/chapter/start.html?&lang=zh#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "unmodified",
+        "expected": "course/lessons/chapter/start.html?#red",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-slides",
+        "expected": "course/lessons/slides.html?&mode=print#part?two",
+        "three_format_match": true,
+        "status": "ready"
+      },
+      {
+        "id": "item-guide",
+        "expected": "https://learning.example.org/reader/guide.html?edition=teacher&lang=de#unit?view",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "guide-dash",
+        "expected": "https://learning.example.org/reader/guide.html?#glossary",
+        "three_format_match": true,
+        "status": "external"
+      },
+      {
+        "id": "item-handout",
+        "expected": "course/lessons/handout.html#page2",
+        "three_format_match": true,
+        "status": "external_dependency"
+      }
+    ],
+    "shared_referrers": [
+      "org/review",
+      "org/reader",
+      "org/unmodified",
+      "org/item-slides",
+      "org/item-handout"
+    ],
+    "shared_asset_uri": "course/media/credit.txt?#credit",
+    "resources": 7
+  }
+}

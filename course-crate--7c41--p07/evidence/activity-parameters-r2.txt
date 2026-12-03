@@ -1,0 +1,31 @@
+dot-v4-7c41-P07-repair r2 · author verification
+Baseline 4126da5d3dcfe0dc69546ef44ed2e32eac890173, original 4/4 and mixed 4/8 before repair.
+Unmodified external reviewer probe scripts, Python 3.12.14.
+FOUR | fragment_probe.py <project> <fresh-dir> --expect-fixed
+Original source SHA256 8f592b301c061d312e7e4a875cf1265ade8ffb1303abab2dd4fb074665ef3c54
+New fixture SHA256 b0ee0422fbc092d7b19cbf829bb6a1511af1651628f8649f817ddba90df82c6b
+CLI statuses {"activities": 5, "resources": 5, "statuses": {"container": 1, "ready": 3, "external": 1}, "errors": 0} JSON/text/CSV exits all 0
+item-light PASS {"expected": "course/modules/light/%E5%85%89.html?mode=1#red", "actual": "course/modules/light/%E5%85%89.html?mode=1#red", "actual_fragment": "red"}
+item-shadow PASS {"expected": "course/modules/shadow/start.html#scene", "actual": "course/modules/shadow/start.html#scene", "actual_fragment": "scene"}
+repeat PASS {"expected": "course/modules/light/%E5%85%89.html?mode=1#red", "actual": "course/modules/light/%E5%85%89.html?mode=1#red", "actual_fragment": "red"}
+remote PASS {"expected": "https://example.org/museum?lang=en#gallery", "actual": "https://example.org/museum?lang=en#gallery", "actual_fragment": "gallery"}
+EIGHT | mixed_probe.py <project> <fresh-dir>; verified matches=true for every row and all three formats identical
+query-only | course/modules/light/%E5%85%89.html?mode=1&lang=en
+both-supplied-by-item | course/modules/light/%E5%85%89.html?view=a%23b#ch2
+query-then-item-both | course/modules/light/%E5%85%89.html?mode=1&lang=en#it
+resource-fragment-item-query | course/modules/light/%E5%85%89.html#red?lang=en
+resource-both-item-query | course/modules/light/%E5%85%89.html?mode=1#red&lang=en
+resource-both-item-both | course/modules/light/%E5%85%89.html?mode=1#red&lang=en#it
+resource-empty-query-item-fragment | course/modules/light/%E5%85%89.html?#it
+resource-fragment-item-fragment | course/modules/light/%E5%85%89.html?mode=1#red
+SIX | check_controls.py <project> <baseline-dir>; compared complete stdout bytes and exit code
+adapt-control: exit 0, report SHA256 bc0e111d74b26c7d60b85be5d3fff0e32415b2819ec730e4e21695b46b24f814
+museum: exit 0, report SHA256 44e2348e02f4f4de5ff8ce114427d9b82c22301d30ef82154c82aeb906f59a4d
+museum-missing: exit 1, report SHA256 7353cdbea0180ea45aa43008e32fdcccd85bc29702be04b8608a045a1e101e96
+moodle-validscorm: exit 1, report SHA256 d26aff63e267c4f3bf1e1a174a829332b6b55770f5b9ca465765239878a76235
+moodle-badscorm: exit 1, report SHA256 3e26f76dedd278850ecdad278165cc0ac3545d354372f2cf03896cd7eaec7703
+moodle-invalid: exit 1, report SHA256 7fd7f00c335fbf8ebb2b4a8387e3fd310724bdc0d27747a4b2bbaa4f90762a6e
+----------------------------------------------------------------------
+Ran 26 tests in 0.341s
+
+OK
