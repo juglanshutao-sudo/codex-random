@@ -20,21 +20,22 @@
   "claim_event_id": "55ca865826-intake-P09",
   "claim_sequence": 1328,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v1_frozen_for_review",
+  "status": "v2_candidate",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立视觉与功能评审；尚无实物试织",
+  "blocker_or_next_action": "完善小屏创作与逐纬联动；未试织",
   "run": "python3 -m http.server 8049 --bind 127.0.0.1",
   "demo": "demo/weaving-workbook.pdf",
   "entry": "index.html",
-  "review": "等待独立评审",
-  "version": "1.0.0",
+  "review": "V1 独立初审已收；修复等待独立复验",
+  "version": "2.0.0",
   "evidence": [
     "evidence/v0.json",
     "evidence/model-check.json",
     "evidence/browser.json",
     "evidence/desktop.png",
     "evidence/mobile.png",
-    "evidence/print-contact.png"
+    "evidence/print-contact.png",
+    "evidence/v2/after/title-measures.json"
   ]
 }
