@@ -1,5 +1,6 @@
 """Exact conditional McNemar experiments. All decision comparisons are rational."""
 import argparse
+from decimal import Decimal
 from functools import lru_cache
 from fractions import Fraction as F
 import json
@@ -21,13 +22,21 @@ def null_rows(d):
     return tuple(half[min(b, d-b)] for b in range(d+1))
 
 
+def rational_text(value):
+    """Render exact integers even beyond Python's int-to-decimal digit limit."""
+    numerator = str(Decimal(value.numerator))
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + str(Decimal(value.denominator))
+
+
 def table(cells, alpha):
     a, b, c, e = cells
     d = b+c
     p = null_rows(d)[b]
     return {"table": [[a, b], [c, e]], "n": sum(cells), "before_ones": c+e,
             "after_ones": b+e, "d": d, "net": b-c, "direction_information": d > 0,
-            "alpha": str(alpha), **{method: {"p": float(v), "fraction": str(v),
+            "alpha": rational_text(alpha), **{method: {"p": float(v), "fraction": rational_text(v),
             "reject": v <= alpha} for method, v in zip(METHODS, p)}}
 
 
@@ -35,18 +44,48 @@ def table(cells, alpha):
 def acceptance(d, alpha, method_index):
     # Symmetry and monotonicity give a contiguous non-rejection region.
     accepted = [b for b, p in enumerate(null_rows(d)) if p[method_index] > alpha]
-    return (accepted[0], accepted[-1])
+    return (accepted[0], accepted[-1]) if accepted else ()
+
+
+def conditional_rates(d, alpha, q):
+    weights = [comb(d, b) * q.numerator**b * (q.denominator-q.numerator)**(d-b)
+               for b in range(d+1)]
+    results = []
+    for index in range(len(METHODS)):
+        interval = acceptance(d, alpha, index)
+        rate = F(1)
+        if interval:
+            lo, hi = interval
+            rate = F(sum(weights[:lo]) + sum(weights[hi+1:]), q.denominator**d)
+        results.append((interval, rate))
+    return results
 
 
 def rates(d, alpha, q):
-    weights = [comb(d, b) * q.numerator**b * (q.denominator-q.numerator)**(d-b)
-               for b in range(d+1)]
-    row = {"d": d, "alpha": str(alpha), "q": str(q)}
-    for index, method in enumerate(METHODS):
-        lo, hi = acceptance(d, alpha, index)
-        rate = F(sum(weights[:lo]) + sum(weights[hi+1:]), q.denominator**d)
-        row[method] = {"accept_b": [lo, hi], "rate": float(rate), "fraction": str(rate)}
+    row = {"d": d, "alpha": rational_text(alpha), "q": rational_text(q)}
+    for method, (interval, rate) in zip(METHODS, conditional_rates(d, alpha, q)):
+        row[method] = {"accept_b": list(interval), "rate": float(rate), "fraction": rational_text(rate)}
     return row
+
+
+def mixture(n, alpha, rho, q):
+    """Average the existing rules over iid discordance indicators."""
+    totals = [F(0), F(0)]
+    for d in range(n+1):
+        weight = comb(n,d) * rho**d * (1-rho)**(n-d)
+        if weight:
+            for index, (_, rate) in enumerate(conditional_rates(d, alpha, q)):
+                totals[index] += weight * rate
+    fixed = conditional_rates(n, alpha, q)
+    result = {"n": n, "alpha": rational_text(alpha), "rho": rational_text(rho),
+              "q": rational_text(q), "estimand": "size" if q == F(1,2) else "power"}
+    for index, method in enumerate(METHODS):
+        conditional = fixed[index][1]
+        result[method] = {"mixture_rate": float(totals[index]),
+                          "mixture_fraction": rational_text(totals[index]),
+                          "fixed_d_equals_n_rate": float(conditional),
+                          "fixed_d_equals_n_fraction": rational_text(conditional)}
+    return result
 
 
 def margins(n, before, after, alpha):
@@ -70,7 +109,7 @@ def witnesses(limit, alpha):
                     previous = row
         if len(found) == len(METHODS):
             break
-    return {"alpha": str(alpha), "max_n_requested": limit, "exhausted_through_n": n,
+    return {"alpha": rational_text(alpha), "max_n_requested": limit, "exhausted_through_n": n,
             "positive_net_margin_groups_checked": reviewed, "witnesses": found}
 
 
@@ -98,7 +137,11 @@ def main():
         family.add_argument(name, type=int)
     search = subs.add_parser("witness", help="smallest same-margin decision switch by method")
     search.add_argument("--max-n", type=int, default=20)
-    for command in (one, scan, family, search):
+    mix = subs.add_parser("mixture", help="average rejection over D ~ Bin(n,rho)")
+    mix.add_argument("n", type=int)
+    mix.add_argument("--rho", type=probability, nargs="+", required=True)
+    mix.add_argument("--q", type=probability, nargs="+", default=[F(1,2)])
+    for command in (one, scan, family, search, mix):
         command.add_argument("--alpha", type=probability, default=F("0.05"))
     args = parser.parse_args()
     if not 0 < args.alpha < 1:
@@ -115,6 +158,10 @@ def main():
         if not 0 <= args.d_min <= args.d_max <= 256:
             parser.error("require 0 <= d-min <= d-max <= 256")
         rows = (rates(d, args.alpha, q) for d in range(args.d_min, args.d_max+1) for q in args.q)
+    elif args.cmd == "mixture":
+        if not 1 <= args.n <= 128:
+            parser.error("require 1 <= n <= 128 for mixture")
+        rows = (mixture(args.n, args.alpha, rho, q) for rho in args.rho for q in args.q)
     else:
         if not 1 <= args.max_n <= 40:
             parser.error("require 1 <= max-n <= 40")

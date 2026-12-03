@@ -4,11 +4,17 @@
   "project_id": "20261202-b9067e688427-P02",
   "category": "F",
   "title": "相同净变化的两张配对表",
-  "core_mechanism": "固定前后两组边际，穷举不一致对的方向，并计算双侧精确与 mid-p 的条件大小和功效。",
-  "keywords": ["McNemar", "paired binary data", "conditional size", "mid-p", "最小见证"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "core_mechanism": "固定前后两组边际，穷举不一致对的方向，并计算双侧精确与 mid-p 的条件大小和功效。对随机翻转数按二项权重求和，并用四格多项枚举验证总体拒绝率。",
+  "keywords": [
+    "McNemar",
+    "paired binary data",
+    "conditional size",
+    "mid-p",
+    "最小见证"
+  ],
+  "version": "V3",
+  "status": "待独立复验",
   "run": "python3 mcnemar.py witness",
-  "demo": "demo/conditional-rates.png",
-  "review": "evidence/stages.md"
+  "demo": "demo/mixture.png",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P02/README.md"
 }
