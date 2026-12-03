@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "test": "mutual-weave",
+      "input": {
+        "a": [
+          "f",
+          "g",
+          [
+            ".=",
+            "=."
+          ]
+        ],
+        "b": [
+          "g",
+          "f",
+          [
+            "<.",
+            ".="
+          ]
+        ]
+      },
+      "oracle_count": 13,
+      "bfs_count": 13,
+      "difference": 0,
+      "bad_rows": []
+    },
+    {
+      "test": "swap-decrease",
+      "input": {
+        "a": [
+          "f",
+          "f",
+          [
+            ".<",
+            "=."
+          ]
+        ]
+      },
+      "oracle_count": 3,
+      "bfs_count": 3,
+      "difference": 0,
+      "bad_rows": []
+    },
+    {
+      "test": "different-parallel",
+      "input": {
+        "a": [
+          "f",
+          "f",
+          [
+            "<.",
+            ".="
+          ]
+        ],
+        "b": [
+          "f",
+          "f",
+          [
+            "=.",
+            ".="
+          ]
+        ]
+      },
+      "oracle_count": 2,
+      "bfs_count": 2,
+      "difference": 0,
+      "bad_rows": [
+        [
+          "=.",
+          ".="
+        ]
+      ]
+    },
+    {
+      "test": "all-unknown",
+      "input": {
+        "a": [
+          "f",
+          "f",
+          [
+            "..",
+            ".."
+          ]
+        ]
+      },
+      "oracle_count": 1,
+      "bfs_count": 1,
+      "difference": 0,
+      "bad_rows": [
+        [
+          "..",
+          ".."
+        ]
+      ]
+    }
+  ],
+  "exhaustive_2x2_singletons": 81
+}

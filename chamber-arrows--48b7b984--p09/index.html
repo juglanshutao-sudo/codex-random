@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ede9dc"><title>余地棋室 · Chamber Arrows</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="definitions" aria-hidden="true"><defs>
+<symbol id="queen" viewBox="0 0 72 72">
+<g stroke="var(--outline)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<path fill="var(--shadow)" d="M12 60 16 55H56L60 60V63Q36 68 12 63Z"/>
+<path fill="var(--body)" d="M16 55C21 52 24 44 24 35L15 21L24 25 24 15 34 24 36 9 39 24 49 15 48 26 58 20 48 36C48 44 52 52 56 55Q37 61 16 55Z"/>
+<path fill="var(--shade)" d="M26 38Q36 41 46 38L47 43Q36 46 25 43Z"/>
+<path fill="none" d="M16 56Q36 61 56 56M25 33Q36 36 47 33"/>
+<path stroke="var(--engrave)" fill="none" d="M27 49Q36 52 45 49M33 30 36 25 39 30"/>
+<g fill="var(--body)"><circle cx="15" cy="20" r="2.8"/><circle cx="24" cy="14" r="2.4"/><circle cx="36" cy="8" r="3.1"/><circle cx="49" cy="14" r="2.4"/><circle cx="58" cy="19" r="2.8"/></g></g>
+</symbol>
+<symbol id="arrowmark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52 46 18" stroke-width="4"/><path d="m35 19 17-7-7 17z" fill="currentColor" stroke-width="1"/><path d="m13 40 1 10 10 1m-4-18 1 10 10 1" stroke-width="3"/></g></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4.5c3.8-.9 6.5-.3 9 1.3 2.5-1.6 5.2-2.2 9-1.3v14.3c-3.5-.8-6.5-.4-9 1.1-2.5-1.5-5.5-1.9-9-1.1zM12 5.8v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</defs></svg>
+<div class="page">
+<header class="masthead"><div class="brand"><span class="brandmark"><svg aria-hidden="true"><use href="#arrowmark"/></svg></span><span>余地棋室</span></div><button id="rulesButton" class="text-btn"><svg><use href="#book"/></svg>玩法</button></header>
+<main>
+<div class="title-row"><div><div class="eyebrow"><span class="short-rule"></span> GAME OF THE AMAZONS</div><h1>Chamber <em>Arrows</em></h1></div><p class="colophon">W. ZAMKAUSKAS<br><span>1988 · ARGENTINA</span></p></div>
+<div class="spread">
+<section class="table-area" aria-label="棋桌">
+<div class="table-head"><label for="tableChoice">棋桌</label><select id="tableChoice"></select><span id="pieceCount"></span></div>
+<div class="board-frame"><div id="rows" class="row-coords"></div><div class="playfield" id="board" role="group" aria-label="棋盘，方向键移动焦点，空格或回车选择"></div><div id="cols" class="col-coords"></div></div>
+<div class="board-foot"><span class="legend"><i class="disc white"></i>白后 <i class="disc black"></i>黑后 <i class="wall-key">↗</i>箭墙</span><button class="text-btn" id="map" aria-controls="zoneKey" aria-pressed="false">叠加分区图</button></div>
+<div id="zoneKey" class="zone-key" aria-label="分区图例" hidden>
+<span><i class="shared"></i>双方共享</span><span><i class="white-zone"></i>白方独占</span><span><i class="black-zone"></i>黑方独占</span><span><i class="vacant"></i>无主区</span>
+</div>
+<div class="table-actions"><button id="undo">‹ 上一手</button><button id="redo">下一手 ›</button><button id="restart">重新开局</button></div>
+<section id="studyBox" hidden><div><h3 id="studyTitle"></h3><p id="studyText"></p></div><div class="study-actions"><button id="certificate">比较候选着</button><button id="reviewLast">复盘上一手</button></div></section>
+</section>
+<aside>
+<div class="turn-panel"><div class="eyebrow"><span class="status-dot"></span> 当前回合 <span id="ply"></span></div><h2 id="turn"></h2><div class="stages" id="stages"></div><p id="instruction" aria-live="polite"></p><button id="cancel" class="text-btn" hidden>重新选子</button><button id="botStep" hidden>请电脑走一步</button></div>
+<section class="anatomy"><div class="sect-head"><h3>棋盘分区</h3><span class="mono" id="regionCount"></span></div><div class="map-block"><svg id="minimap" aria-label="棋盘八连通分区缩略图"></svg><div id="regions"></div></div></section>
+<section class="record"><div class="sect-head"><h3>对局棋谱</h3><span class="mono" id="logCount"></span></div><p id="emptyLog">落下第一支箭后开始记谱。</p><div id="history"></div></section>
+<div class="settings"><label for="opponent">对手</label><select id="opponent"><option value="local">同桌双人</option><option value="bot">本地电脑执黑</option></select></div>
+<div class="save-actions"><button id="exporter">导出棋谱 ↓</button><button id="importer">读入棋谱 ↑</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</aside>
+</div>
+</main>
+<footer><span>余地棋室 · CHAMBER ARROWS</span><span id="saveStatus" role="status">本机自动保存</span></footer>
+</div>
+<dialog id="dialog"><div class="dialog-head"><span class="eyebrow">CHAMBER ARROWS</span><button id="closeDialog" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "sequence_oracle": [
+    {
+      "n": 1,
+      "strings": 4,
+      "joint_cells": 1
+    },
+    {
+      "n": 2,
+      "strings": 16,
+      "joint_cells": 3
+    },
+    {
+      "n": 3,
+      "strings": 64,
+      "joint_cells": 4
+    },
+    {
+      "n": 4,
+      "strings": 256,
+      "joint_cells": 8
+    },
+    {
+      "n": 5,
+      "strings": 1024,
+      "joint_cells": 10
+    },
+    {
+      "n": 6,
+      "strings": 4096,
+      "joint_cells": 15
+    },
+    {
+      "n": 7,
+      "strings": 16384,
+      "joint_cells": 20
+    }
+  ],
+  "binomial_power_rows": 225,
+  "rotations": "all tables n=1..7",
+  "direction_and_axis_tail_oracle": "all attainable tails n=1..7",
+  "primary_endpoint_margins": "both >= 1/10",
+  "valid_cli": 2,
+  "invalid_cli": 6
+}
+grid.csv True
+tables-n8.csv True

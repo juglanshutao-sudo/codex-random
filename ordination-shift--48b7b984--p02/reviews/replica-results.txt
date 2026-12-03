@@ -1,0 +1,15 @@
+triangle correction 0.0 target stress 1.7554167342883504e-16
+cycle [2.000000000000001, 2.0, -5.551115123125783e-16, -0.9999999999999999] [2.9999999999999996, 2.9999999999999996, 0.0, 0.0] map stresses 0.23914631173810041 0.46076707756229324
+simplex degenerate True None
+novel 0 2D delta 0.0821416951886334 0 full Lingoes stress 2.954543550378687e-16
+novel 1 2D delta 0.21743200007422953 -1 full Lingoes stress 6.211285890818943e-16
+18 independent matrices, stressed relative to D, min/max changes -0.002588521382275527 0.2831701292951041 neighbor count changes -1 1 worst absolute oracle error 4.547473508864641e-13
+author grid replay: first 2D changed count: seed=3 ring_weight=0.75
+k   usable    stress better/equal/worse    neighbor count better/equal/worse
+1 160 [128, 32, 0] [0, 160, 0]
+2 160 [53, 32, 75] [4, 154, 2]
+3 160 [15, 32, 113] [10, 114, 36]
+7 160 [0, 32, 128] [81, 79, 0]
+worst all-axis corrected target stress 8.240015380655974e-16
+negative mass fraction range -0.0 0.21648860309329568
+grid rows 640 unequal serialized cells 0 max cell error 0

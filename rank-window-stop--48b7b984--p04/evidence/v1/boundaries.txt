@@ -1,0 +1,9 @@
+exit=0  table 1 1  末张强收
+exit=0  table 3 1  最优=1/2
+exit=2  table 5 6  需要
+exit=2  table 101 3  需要
+exit=2  replay /tmp/tmpsth5lt3g/deck.json  每个一次
+exit=0  play 5 2  第 1 张收下
+exit=0  play 1 1  命中
+exit=2  play 5 2  输入已结束
+exit=0  replay examples/n5-optimal-only.json  逐时在第 4 张选中全局第 2 名，命中

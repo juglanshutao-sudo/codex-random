@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "draw": {"params": [], "rules": [{"when": {}, "call": "drain", "args": [{"any": true}]}]},
+    "drain": {"params": ["x"], "rules": [
+      {"when": {"x": "pos"}, "call": "drain", "args": [{"pred": "x"}]},
+      {"when": {}, "return": 0}
+    ]}
+  }
+}

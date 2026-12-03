@@ -1,0 +1,69 @@
+{
+  "operation": "intersection",
+  "inputs": {
+    "A": {
+      "file": "range-P-GALEXGR6-AIS-FUV.fits",
+      "sha256": "25661c5bdf90064a12926903dc36877d931b982fdb949fffc33fa8c78f371bb0",
+      "format": "FITS/RANGE",
+      "nominal_order": 13,
+      "occupied_input_orders": null,
+      "input_cell_mentions": null,
+      "input_range_pairs": 25143,
+      "normalized_range_count": 25143,
+      "redundant_depth29_pixels": "0"
+    },
+    "B": {
+      "file": "range-P-SDSS9-r.fits",
+      "sha256": "f885c0445a8bb061a0aea46d02edc3b50fded6c2dd021c69284aa7966586cd39",
+      "format": "FITS/RANGE",
+      "nominal_order": 13,
+      "occupied_input_orders": null,
+      "input_cell_mentions": null,
+      "input_range_pairs": 60315,
+      "normalized_range_count": 60315,
+      "redundant_depth29_pixels": "0"
+    }
+  },
+  "depth29_full_sky_pixels": "3458764513820540928",
+  "nominal_output_order": 13,
+  "output_cell_count": 122891,
+  "output_range_count": 45425,
+  "areas": {
+    "A": {
+      "depth29_pixels": "2359235293858496512",
+      "sky_fraction": 0.6821034749348959,
+      "square_degrees": 28138.788219583486
+    },
+    "B": {
+      "depth29_pixels": "1253587566565785600",
+      "sky_fraction": 0.3624379634857178,
+      "square_degrees": 14951.639262994751
+    },
+    "intersection": {
+      "depth29_pixels": "1038743819132076032",
+      "sky_fraction": 0.3003222147623698,
+      "square_degrees": 12389.180687931814
+    },
+    "A_minus_B": {
+      "depth29_pixels": "1320491474726420480",
+      "sky_fraction": 0.38178126017252606,
+      "square_degrees": 15749.607531651674
+    },
+    "B_minus_A": {
+      "depth29_pixels": "214843747433709568",
+      "sky_fraction": 0.062115748723347984,
+      "square_degrees": 2562.458575062939
+    },
+    "union": {
+      "depth29_pixels": "2574079041292206080",
+      "sky_fraction": 0.7442192236582438,
+      "square_degrees": 30701.246794646424
+    },
+    "output": {
+      "depth29_pixels": "1038743819132076032",
+      "sky_fraction": 0.3003222147623698,
+      "square_degrees": 12389.180687931814
+    }
+  },
+  "fits_encoding": "RANGE"
+}

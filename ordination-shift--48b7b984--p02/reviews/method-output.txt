@@ -1,0 +1,8 @@
+triangle c 0.0 raw_spectral [12.964148, 3.702519, 0.0] split False max_gram_sq_error 3.55e-15
+cycle c 1.0 raw_spectral [2.0, 2.0, -0.0, -1.0] split False max_gram_sq_error 8.88e-16
+witness c 0.135614758 raw_spectral [0.683629, 0.519996, 0.113724, 0.034182, 0.00447, -0.0, -0.045009, -0.135615] split False max_gram_sq_error 2.22e-16
+tetrahedron c 0.0 raw_spectral [0.5, 0.5, 0.5, 0.0] split True max_gram_sq_error 2.22e-16
+near_cycle tol 0 raw B/AC/BD/C target B/AC/BD/C full_map B/C/B/C preserved 2 full_target_stress 1.98e-16
+near_cycle tol 1e-12 raw B/AC/BD/C target B/AC/BD/C full_map B/AC/BD/C preserved 4 full_target_stress 1.98e-16
+near_cycle tol 1e-10 raw B/AC/BD/C target BD/AC/BD/AC full_map BD/AC/BD/AC preserved 2 full_target_stress 1.98e-16
+near_cycle tol 1e-8 raw BD/AC/BD/AC target BD/AC/BD/AC full_map BD/AC/BD/AC preserved 4 full_target_stress 1.98e-16

@@ -3217,6 +3217,31 @@
     "path": "chalkback--2cf221aeab--p11"
   },
   {
+    "title": "余地棋室 · Chamber Arrows",
+    "summary": "八方向滑后射箭永久封格，八连通分量呈现地形割裂，原创残局由独立穷举校验的胜负证书支撑逐手复盘。",
+    "category": "B",
+    "status": "研发通过独立复验",
+    "source": "chamber-arrows--48b7b984--p09/project.json",
+    "source_sha256": "9be2bd96a22a8a37de584e58a1ced0bfa9a817298b49d281121a030089e17afc",
+    "project_id": "20261202-48b7b984-P09",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 18809 --bind 127.0.0.1",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "Amazons",
+      "亚马逊棋",
+      "滑后射墙",
+      "八连通分量",
+      "残局证书",
+      "浏览器游戏",
+      "候选着比较",
+      "条件胜负证书"
+    ],
+    "path": "chamber-arrows--48b7b984--p09"
+  },
+  {
     "title": "斜向距离 · Chamfer Compass",
     "summary": "多源 Dijkstra、八分区解析式与平方欧氏 oracle 逐点对照，使用最近源距离间隔认证归属。",
     "category": "F",
@@ -3717,6 +3742,29 @@
     "path": "clonezip-forge--09cc1f--p06"
   },
   {
+    "title": "百分比里的相关翻转",
+    "summary": "枚举正支出表的组成闭合与删项，对照 Pearson 相关和成对对数比方差，核对单项分母强度扫描、最小见证及行尺度不变性。",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "closure-ratio--48b7b984--p01/project.json",
+    "source_sha256": "ab59a7f77d3e62ce0e507085f8ffcaa86cdbe3a3f611a931cfeb8ce2e35d3553",
+    "project_id": "20261202-48b7b984-P01",
+    "version": "V4",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/budget.json",
+    "run": "python closure.py data/budget.csv --pair food transport",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "组成数据",
+      "相关翻转",
+      "子组成",
+      "Pearson",
+      "VLR",
+      "家庭预算"
+    ],
+    "path": "closure-ratio--48b7b984--p01"
+  },
+  {
     "title": "云底折返",
     "summary": "有预测的移动热泡改变高度预算，按次序绕标记点，自主选取盘升和滑翔路线",
     "category": "B",
@@ -3992,6 +4040,28 @@
       "反例"
     ],
     "path": "comparator-ward--7ab368--p16"
+  },
+  {
+    "title": "相反方向相加以后",
+    "summary": "四方位多项精确枚举、方向一阶与倍角轴向功效对照",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "compass-harmonics--48b7b984--p03/project.json",
+    "source_sha256": "13c65b7649496f641cab3ea8861b95f61956611170ec680e8a3902e6a5dec94a",
+    "project_id": "20261202-48b7b984-P03",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/v3-matched.csv",
+    "run": "python compass.py counts 4 0 4 0",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "方向统计",
+      "倍角",
+      "四项多项分布",
+      "精确检验",
+      "功效"
+    ],
+    "path": "compass-harmonics--48b7b984--p03"
   },
   {
     "title": "方向平均的盲区",
@@ -5983,6 +6053,29 @@
     "path": "depth-seams--e4635f3d--p13"
   },
   {
+    "title": "互递归的下降证据",
+    "summary": "从带守卫自然数尾调用生成严格与非增关系，保留不同端点矩阵的非空路径半群，用幂等图和可回放的来源证书判终止。",
+    "category": "G",
+    "status": "研发通过独立复验",
+    "source": "descent-closure--48b7b984--p13/project.json",
+    "source_sha256": "0945e38725b3463a96ee11c921ee49388460ebf62ebe48f80027f074ed3ccf10",
+    "project_id": "20261202-48b7b984-P13",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/weave-certificate.json",
+    "run": "python3 descent.py analyze samples/weave.json",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "size-change termination",
+      "idempotent matrix",
+      "证书回放",
+      "自然数",
+      "互递归",
+      "闭包"
+    ],
+    "path": "descent-closure--48b7b984--p13"
+  },
+  {
     "title": "递降印契",
     "summary": "从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性",
     "category": "G",
@@ -7661,6 +7754,29 @@
       "C"
     ],
     "path": "floor-majority--e013--p08"
+  },
+  {
+    "title": "邮件软换行校样",
+    "summary": "在 MIME 解码后的物理行上依次判引用层、填塞、签名、DelSp 与硬边界，输出逐段来源及可重读正文。",
+    "category": "C",
+    "status": "研发通过独立复验",
+    "source": "flowed-mail-proof--48b7b984--p05/project.json",
+    "source_sha256": "0f59fedef4e2e1f5aa8b6469100b96ada47a2ef864276284cac1d569dd1d3698",
+    "project_id": "20261202-48b7b984-P05",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/width24/proof.txt",
+    "run": "python flowed.py proof examples/handover.eml proof-24 --width 24",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "RFC 3676",
+      "format=flowed",
+      "DelSp",
+      "MIME",
+      "电子邮件归档",
+      "纯文本校样"
+    ],
+    "path": "flowed-mail-proof--48b7b984--p05"
   },
   {
     "title": "Fluent Ripples · 翻译变更回声",
@@ -10790,6 +10906,29 @@
     "path": "keymap-foundry--cc15d0bdd0--p12"
   },
   {
+    "title": "手鞠菊绣球面工坊",
+    "summary": "Simple 8 双组错相定位、短大圆弧逐针编译与半球裁切，同一针序驱动球面覆线和毫米 PDF 针路卡",
+    "category": "D",
+    "status": "研发通过独立复验",
+    "source": "kiku-stitch-globe--48b7b984--p11/project.json",
+    "source_sha256": "feb34f990cd8b1643281e8d559d5028dfd6a96e188728c7265acbc75e3a4723d",
+    "project_id": "20261202-48b7b984-P11",
+    "version": "V4",
+    "review": "reviews/DELIVERY.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8811 --bind 127.0.0.1",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "手鞠",
+      "菊绣",
+      "八等分",
+      "球面针路",
+      "工艺排样",
+      "等比纸尺"
+    ],
+    "path": "kiku-stitch-globe--48b7b984--p11"
+  },
+  {
     "title": "旋坯 · Kiln Profile",
     "summary": "把丰肩罐的中腹向外拉，同样的 500 mL 水就会落到更低的位置。换成长颈瓶，这杯水会漫过瓶口。旋坯让你亲手修出轮廓，量出里面装得下多少水，再带走一张可以沿线裁切的等大截面图。",
     "category": "历史",
@@ -12420,6 +12559,29 @@
     "path": "marble-parish--003c--p14"
   },
   {
+    "title": "书目年代取证表",
+    "summary": "按 MARC 008 类型将两个日期位置解释为独立角色、馆藏跨度或单一事件的可能范围，再按编码允许的日期判断查询交集，并保存原串与位置。",
+    "category": "C",
+    "status": "研发通过独立复验",
+    "source": "marc-date-facets--48b7b984--p08/project.json",
+    "source_sha256": "6c2ad0fdf8cdaf00ff8f95f3e87add37ef0970d100808590f0f874e6844efd8d",
+    "project_id": "20261202-48b7b984-P08",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/README.md",
+    "run": "python facets.py examples/shelf.xml --start 1964 --end 1964 --unknown exclude --out run-1964",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "MARCXML",
+      "MARC 008",
+      "书目日期",
+      "馆藏年代",
+      "再版原版",
+      "不确定区间"
+    ],
+    "path": "marc-date-facets--48b7b984--p08"
+  },
+  {
     "title": "Marc Folio",
     "summary": "ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8",
     "category": "C",
@@ -13738,6 +13900,30 @@
     "path": "note-return--1cb6--p06"
   },
   {
+    "title": "笔记本插图落盘",
+    "summary": "逐单元解析 Markdown 图像、HTML img 的 src 及静态输出，按 MIME 选择和 SHA-256 导出媒体，按渲染后的单元及图序核对来源。",
+    "category": "C",
+    "status": "研发通过独立复验",
+    "source": "notebook-attachment-export--48b7b984--p07/project.json",
+    "source_sha256": "0c13862ebd9def6dbbaa52633cb168aebe408a4f4ddd5007635ec3c44739dbc7",
+    "project_id": "20261202-48b7b984-P07",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/lesson/book.md",
+    "run": "python export.py examples/cooling.ipynb lesson-out",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "Jupyter",
+      "nbformat",
+      "Markdown",
+      "单元格附件",
+      "MIME bundle",
+      "图像导出",
+      "内容寻址"
+    ],
+    "path": "notebook-attachment-export--48b7b984--p07"
+  },
+  {
     "title": "临界点环绕簿",
     "summary": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
     "category": "F",
@@ -14068,6 +14254,29 @@
     "demo": "examples/report/summary.json",
     "batch_id": "20261201-c7149f02",
     "path": "orcid-roll--c714--p07"
+  },
+  {
+    "title": "非欧距离的二维失真",
+    "summary": "以双中心谱比较保留正轴与 Lingoes 修正，分别测量几何修正、定维截断对距离和并列最近邻集合的影响",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "ordination-shift--48b7b984--p02/project.json",
+    "source_sha256": "04ca0c2b9eca14f5366a19de11f445489afd4b179318d967ff1dd0e7e1414ff6",
+    "project_id": "20261202-48b7b984-P02",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/witness.json",
+    "run": "python ordination.py data/witness.csv -k 2",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "PCoA",
+      "Lingoes",
+      "非欧距离",
+      "谱截断",
+      "最近邻",
+      "可复现实验"
+    ],
+    "path": "ordination-shift--48b7b984--p02"
   },
   {
     "title": "小残差里的斜基底",
@@ -15901,6 +16110,28 @@
     "run": "sh examples/demo.sh ./demo-output",
     "batch_id": "20261202-ad336fbe1d",
     "path": "portable-rows--ad33--p14"
+  },
+  {
+    "title": "守梯人的三次点头",
+    "summary": "复用同一段32帧的中性点头，让物件手势与最后的走廊反打逐次改写人物意图。",
+    "category": "A",
+    "status": "研发通过独立复验",
+    "source": "portrait-in-the-lift--48b7b984--p10/project.json",
+    "source_sha256": "56b7d21df754a4328e2c362a3e0ecfb86644cf886231eb4644dd5831c17d0f0d",
+    "project_id": "20261202-48b7b984-P10",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "film/three-nods.mp4",
+    "run": "/usr/bin/python3 src/render.py --out ./rebuilt",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "剪辑",
+      "库里肖夫效应",
+      "原创动画",
+      "点头帧序",
+      "无对白短片"
+    ],
+    "path": "portrait-in-the-lift--48b7b984--p10"
   },
   {
     "title": "跨页拼印",
@@ -19609,6 +19840,28 @@
     "path": "rank-ribbon--5abd1a--p02"
   },
   {
+    "title": "只能留下一张的名次窗口",
+    "summary": "用超几何尾概率和有理数后向递推求有限 top-k 选停规则，通过每个排列的成对命中次数检验优化纪录基线与逐时规则的差距。",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "rank-window-stop--48b7b984--p04/project.json",
+    "source_sha256": "e4fe04e3202eb3804279479070ec6c42916ba0659dd3ed4a89affff024d138b7",
+    "project_id": "20261202-48b7b984-P04",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/v3/n6-k3-strict.txt",
+    "run": "python -B stop.py replay evidence/v3/n6-k3-strict.json",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "秘书问题",
+      "最优选停",
+      "相对名次",
+      "超几何分布",
+      "有限随机排列"
+    ],
+    "path": "rank-window-stop--48b7b984--p04"
+  },
+  {
     "title": "Rare Count · 哪种近似会改变一批零件的超限判断？",
     "summary": "用 Poisson-binomial 递推与小规模枚举测量同均值异质概率下 Poisson 近似和正态连续性修正的阈值误差",
     "category": "F",
@@ -20092,6 +20345,28 @@
     "run": "打开 index.html",
     "batch_id": "20261202-a83f6b",
     "path": "relay-hex--a83f6b--p10"
+  },
+  {
+    "title": "回线何时忘记",
+    "summary": "逐阈值事件的精确积分与反转点成对擦除的历史重放",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "relay-memory--48b7b984--p15/project.json",
+    "source_sha256": "12d6beb8fff857ae5c49ca0b4e920bbe1252760cb149ed2b502d017c1d15fde6",
+    "project_id": "20261202-48b7b984-P15",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/demo/loop.svg",
+    "run": "python -B relay.py inputs/nested.json out/demo",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "Preisach",
+      "准静态磁滞",
+      "返回点记忆",
+      "反转点擦除",
+      "事件积分"
+    ],
+    "path": "relay-memory--48b7b984--p15"
   },
   {
     "title": "连续批次的继电器合检",
@@ -24431,6 +24706,29 @@
     "path": "string-dispersion--c42c47--p01"
   },
   {
+    "title": "哪根支柱在承重？",
+    "summary": "在累积柔度坐标构造障碍对自由解的最小凹上界，通过原始刚度矩阵全接触集枚举和互补证书逐点验证，与逐点裁剪比较。",
+    "category": "F",
+    "status": "研发通过独立复验",
+    "source": "string-obstacle--48b7b984--p16/project.json",
+    "source_sha256": "d2942c27e4da04651b232179b59c65521d3a77f64adf2c324730597e77065d35",
+    "project_id": "20261202-48b7b984-P16",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/profile.svg",
+    "run": "python3 -B string_lab.py examples/spike.json --oracle",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "离散弹性弦",
+      "单边障碍",
+      "柔度坐标",
+      "最小凹上界",
+      "互补问题",
+      "活跃集枚举"
+    ],
+    "path": "string-obstacle--48b7b984--p16"
+  },
+  {
     "title": "纸条断点 · Strip Break",
     "summary": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
     "category": "C",
@@ -24682,6 +24980,31 @@
       "跨小节片段排练"
     ],
     "path": "support-score--b32bae--p10"
+  },
+  {
+    "title": "巡天天区重叠清单",
+    "summary": "HEALPix NESTED 多阶格归一为半开整数区间，扫描计算集合、最大四叉块回压和等面积换算",
+    "category": "C",
+    "status": "研发通过独立复验",
+    "source": "survey-moc-overlap--48b7b984--p06/project.json",
+    "source_sha256": "5f751c75fa635bebd86c493bb09d91fb5a6782e114693e1b9902e2c05a7579f7",
+    "project_id": "20261202-48b7b984-P06",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "demo/range-galex-sdss/report.json",
+    "run": "python moc.py intersection examples/a.moc examples/b.moc --out my-overlap",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "HEALPix",
+      "MOC",
+      "NUNIQ",
+      "GALEX",
+      "SDSS",
+      "巡天覆盖",
+      "集合运算",
+      "FITS RANGE"
+    ],
+    "path": "survey-moc-overlap--48b7b984--p06"
   },
   {
     "title": "视口校样 · SVG Viewport Lens",
@@ -26054,6 +26377,30 @@
     "run": "python3 sandpile.py examples/reversal.json",
     "batch_id": "20261201-6f39c2",
     "path": "toppling-clocks--6f39c2--p02"
+  },
+  {
+    "title": "有几圈才是边界？",
+    "summary": "用生成森林构造整数循环基，记录幺模初等行列操作至 Smith 正规形，反推原胞腔生成环和最小正倍数填充并独立重放。",
+    "category": "G",
+    "status": "研发通过独立复验",
+    "source": "torsion-chains--48b7b984--p14/project.json",
+    "source_sha256": "b74f4fbeec6d793dc03bad36dba4b92f59ff021b04be8841cff570254cd6e6a4",
+    "project_id": "20261202-48b7b984-P14",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "evidence/mixed-certificate.json",
+    "run": "python3 -B chains.py examples/mixed-4-6.json",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "integer homology",
+      "cellular homology",
+      "Smith normal form",
+      "整数同调",
+      "循环基",
+      "扭元",
+      "填充证书"
+    ],
+    "path": "torsion-chains--48b7b984--p14"
   },
   {
     "title": "Torus Seeds",
@@ -27692,6 +28039,30 @@
     "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261201-f032a235",
     "path": "whisper-table--f032a235--p09"
+  },
+  {
+    "title": "刷子过桥时的口哨",
+    "summary": "对原创口哨九处做样本级静音，用同频刷声占据删段，再于第三幕撤去刷声。通过相同时轴的连续、静默、带内与带外条件核对归因。",
+    "category": "A",
+    "status": "研发通过独立复验",
+    "source": "whistle-under-the-brush--48b7b984--p12/project.json",
+    "source_sha256": "04a33272ab2c1b5439c630ced8e3a5ce5355119194b906b7e504df697a791904",
+    "project_id": "20261202-48b7b984-P12",
+    "version": "V3",
+    "review": "reviews/DELIVERY.md",
+    "demo": "audio/bridge.wav",
+    "run": "python tools/render.py && python tools/audit.py",
+    "batch_id": "20261202-48b7b984",
+    "keywords": [
+      "声音艺术",
+      "口哨",
+      "听觉连续性",
+      "掩蔽",
+      "单声道",
+      "分轨",
+      "原创作曲"
+    ],
+    "path": "whistle-under-the-brush--48b7b984--p12"
   },
   {
     "title": "烛影小剧场",
