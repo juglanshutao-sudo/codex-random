@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "展开账本",
+  "category": "G",
+  "purpose": "虚拟机语言设计者",
+  "main_user_action": "检查微型字节码的资源获取、异常清理和跨分支归属",
+  "core_mechanism": "正常与异常控制流和线性资源的抽象状态汇合，输出违反恰好释放约束的路径",
+  "inputs_outputs": "字节码、异常处理表→静态判定、路径及执行轨迹",
+  "distinct_from_related_projects": [
+    "stack-seal推断栈类型，本项验证异常边上的资源生命周期"
+  ],
+  "project_path": "unwind-ledger--55ca86--p14",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "89ec63e5d0d34a4a8cefc85cdf3298d4",
+  "claim_event_id": "55ca865826-intake-P14",
+  "claim_sequence": 1333,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1-frozen-awaiting-independent-review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "主写者冻结并安排独立评审",
+  "version": "V1",
+  "run": "python3 ledger.py verify examples/track.asm",
+  "demo": "python3 demo/replay.py",
+  "review": {
+    "status": "pending"
+  }
+}
