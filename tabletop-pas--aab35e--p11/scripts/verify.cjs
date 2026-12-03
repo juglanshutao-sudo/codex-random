@@ -47,7 +47,7 @@ function verify(S) {
   check(near(start.x,end.x)&&near(start.y,end.y)&&near(start.a,end.a)&&start.L===end.L&&start.R===end.R,'return to starting pose');
   return {sections:S.sections.length,events:S.events.length,frames,stageSeconds:S.seconds(S.total,'stage'),studySeconds:S.seconds(S.total,'study'),handoffs:S.events.filter(e=>e.op==='leave').length,minimumOverlapBeats:minimumOverlap,pivotErrorCm:pivotError,maximumReachCm:+maximumReach.toFixed(3),maximumSpeedCmPerSecond:+maximumSpeed.toFixed(3)};
 }
-function verifyOutputs(S,sound,paperScore,paperMat,saved) {
+function verifyOutputs(S,sound,paperScore,paperMat,saved,practiceCard) {
   function assert(v,msg) { if(!v) throw Error(msg); }
   const rows={}, audio={};
   for(const [name,part] of [['duet','both'],['hand-a','L'],['hand-b','R']]) {
@@ -59,6 +59,14 @@ function verifyOutputs(S,sound,paperScore,paperMat,saved) {
   }
   assert(!saved || saved('mat.svg')===S.matSVG(),'regenerate mat.svg');
   assert(!saved || saved('mat.html')===paperMat(S),'regenerate mat.html');
+  const card=practiceCard(S);
+  assert(!saved || saved('practice.html')===card,'regenerate practice card');
+  assert((card.match(/<figure>/g)||[]).length===8,'eight sampled exercise poses');
+  for(const [index,l] of S.lessons.entries()){
+    assert(l.release-l.touch===[.5,2][index],'practice overlap');
+    assert(!S.at(l.begin).s[l.receiver] && S.at(l.end).s[l.receiver],'practice transfers holder');
+    assert(S.at((l.touch+l.release)/2).s.L && S.at((l.touch+l.release)/2).s.R,'practice shared grip');
+  }
   const ticks=sound.ticks(S);
   for(const e of S.events)assert(ticks.some(t=>t.beat===e.begin),'missing beat at cue');
   for(const version of Object.keys(S.tempos)) {
@@ -71,11 +79,11 @@ function verifyOutputs(S,sound,paperScore,paperMat,saved) {
     assert(nonzero>0,'non-silent WAV');
     audio[version]={bytes:buffer.byteLength,seconds,nonzeroPCM:nonzero};
   }
-  return {rows,ticks:ticks.length,audio};
+  return {rows,ticks:ticks.length,audio,practiceFrames:8,overlapComparisonBeats:S.lessons.map(l=>l.release-l.touch)};
 }
 if(typeof require!=='undefined' && require.main===module) {
   const S=require('../score.js'), sound=require('../sound.js');
-  const fs=require('node:fs'),path=require('node:path'),{paperScore,paperMat}=require('./paper.cjs');
+  const fs=require('node:fs'),path=require('node:path'),{paperScore,paperMat,practiceCard}=require('./paper.cjs');
   const saved=name=>fs.readFileSync(path.join(__dirname,'../parts',name),'utf8');
-  console.log(JSON.stringify({...verify(S),...verifyOutputs(S,sound,paperScore,paperMat,saved)},null,2));
+  console.log(JSON.stringify({...verify(S),...verifyOutputs(S,sound,paperScore,paperMat,saved,practiceCard)},null,2));
 }

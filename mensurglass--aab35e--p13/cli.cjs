@@ -33,16 +33,32 @@ function listen(key,data) {
   fs.writeFileSync(file,data);
   const players=process.platform==='darwin'?[['afplay',file]]:process.platform==='win32'
     ?[['powershell','-NoProfile','-Command',
-        '$p=New-Object System.Media.SoundPlayer($env:MENSUR_AUDIO); $p.PlaySync()']]
-    :[['aplay','-q',file],['paplay',file],['ffplay','-nodisp','-autoexit','-loglevel','quiet',file]];
+        "$ErrorActionPreference='Stop'; $p=New-Object System.Media.SoundPlayer($env:MENSUR_AUDIO); $p.PlaySync()"]]
+    :[['aplay','-q',file],['paplay',file],['ffplay','-nodisp','-autoexit','-nostats','-loglevel','error',file]];
+  const log=path.join(temp,'player.log');
+  const byteRate=new DataView(data.buffer,data.byteOffset,data.byteLength).getUint32(28,true);
+  const timeout=Math.ceil((data.length-44)*1000/byteRate)+5000;
+  let reason='no local player available';
   for (const [exe,...args] of players) {
-    const p=spawnSync(exe,args,{stdio:'ignore',env:{...process.env,MENSUR_AUDIO:file}});
-    if (p.status===0) {
+    // SDL can reject the audio device after ffplay starts and still return status zero.
+    const stderr=fs.openSync(log,'w');
+    let result;
+    try {
+      result=spawnSync(exe,args,{stdio:['ignore','ignore',stderr],timeout,killSignal:'SIGKILL',
+        env:{...process.env,MENSUR_AUDIO:file}});
+    } finally { fs.closeSync(stderr); }
+    if (result.error?.code==='ENOENT') continue;
+    const lines=fs.readFileSync(log,'utf8').trim().split(/\r?\n/);
+    const deviceError=exe==='ffplay' && lines.find(line=>
+      /audio open failed|failed to open (?:file|audio)|no audio device|could not initialize SDL/i.test(line));
+    if (!result.error && result.status===0 && !deviceError) {
       fs.rmSync(temp,{recursive:true,force:true});
-      return 'Played '+key+'.';
+      return 'Playback finished: '+key+'.';
     }
+    reason=exe+': '+(deviceError || result.error?.message || lines.at(-1) || 'exit '+result.status);
   }
-  return 'Open the rendered audio in your player: '+file;
+  fs.rmSync(log,{force:true});
+  return 'Playback unavailable ('+reason+').\nWAV saved: '+file;
 }
 const io={save,export:writeExport,listen,open:file=>JSON.parse(fs.readFileSync(file,'utf8'))};
 function main(args) {

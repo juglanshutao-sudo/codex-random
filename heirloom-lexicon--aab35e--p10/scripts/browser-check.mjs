@@ -48,8 +48,18 @@ try {
  }
  await ready("document.querySelectorAll('.manifest tr').length===13");await shot("desktop-archive");
  assert(await js("document.querySelectorAll('#stage details.own').length===3"),"archive missing receipts");
+ await ready("document.getElementById('lab-event')!==null");
+ await js("document.getElementById('lab-event').value=4;document.getElementById('lab-event').dispatchEvent(new Event('change',{bubbles:true}))");
+ await js("document.getElementById('lab-add').selectedIndex=1;document.getElementById('lab-add').dispatchEvent(new Event('change',{bubbles:true}))");
+ const chosen=await js("document.getElementById('lab-add').value");await nav("index.html");await ready("document.getElementById('lab-event')!==null");
+ assert(await js("document.getElementById('lab-event').value==='4'")&&chosen===await js("document.getElementById('lab-add').value"),"archive experiment did not survive refresh");
+ await js("document.getElementById('workshop').scrollIntoView()");await shot("desktop-swapped-inheritance");
  await js("sessionStorage.clear()");await size(390,844,true);await nav("index.html");await ready("document.querySelectorAll('.tag').length===6");await shot("mobile-six-signs");
  await js("document.querySelector('[data-act=hide]').click()");await shot("mobile-delivery");
+ await js("document.querySelector('.cargo:last-child').scrollIntoView({block:'end'})");
+ const mobileBoard=await js("(()=>{const q=document.querySelector('.spoken').getBoundingClientRect(),b=document.querySelector('.cargo:last-child').getBoundingClientRect();return {promptTop:q.top,promptBottom:q.bottom,lastBottom:b.bottom,viewport:innerHeight,policy:getComputedStyle(document.querySelector('.spoken')).position}})()");
+ assert(mobileBoard.policy==='sticky'&&mobileBoard.promptTop>=-1&&mobileBoard.promptBottom<=mobileBoard.viewport+1&&mobileBoard.lastBottom<=mobileBoard.viewport+1,"spoken order unavailable near last cargo");
+ await shot("mobile-last-cargo-with-order");
  assert(await js("document.documentElement.scrollWidth<=innerWidth+1"),"horizontal overflow on delivery");
  const sheets={};
  for(const portName of ["reed","mist"]){
@@ -62,6 +72,6 @@ try {
   await writeFile(join(out,portName+".pdf"),pdf);sheets[portName]=pages;
  }
  assert(errors.length===0,"browser JS exceptions: "+JSON.stringify(errors));
- const result={browser:await send("Browser.getVersion"),workflow:"3 generations, 12 appearance choices, pending undo/reload, locked reload and hidden per-round scores; six unnumbered tags and 12 archive rows",paperPages:sheets,desktop:[1280,900],mobile:[390,844],errors};
+ const result={browser:await send("Browser.getVersion"),workflow:"3 generations, 12 appearance choices, pending undo/reload, locked reload and hidden per-round scores; six unnumbered tags and 12 archive rows",paperPages:sheets,mobileBoard,desktop:[1280,900],mobile:[390,844],errors};
  await writeFile(join(out,"results.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{ws?.close();proc.kill();for(let k=0;k<25&&proc.exitCode===null&&proc.signalCode===null;k++)await wait(80);await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100})}

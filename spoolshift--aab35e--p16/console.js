@@ -12,7 +12,7 @@ function createConsole(E) {
     "chart  查看设备时间图    score  逐件成绩    events  已发生事件    compare  两线对照",
     "log  决策日志    status  当班状态    help  此帮助"
   ].join("\n");
-  function board(s) {
+  function board(s, available) {
     const v=E.view(s), lines=["t="+v.t+"  "+(v.done?"交班":"值班")+"   "+s.scene.name];
     lines.push("臂  "+(v.arm?v.arm.op+" "+v.arm.tape+" → "+v.arm.drive+"，至 "+v.arm.end:"空闲"));
     for(const d of v.drives) lines.push(d.id+"  "+(d.tape||"空槽")+"  磁头="+d.head+
@@ -20,7 +20,7 @@ function createConsole(E) {
     const current=v.jobs.filter(j=>j.status!=="done");
     lines.push("已到未交付  "+(current.length?current.map(j=>j.id+"@"+j.tape+"["+j.pos+","+
       (j.pos+j.size)+") 到"+j.at+" 限"+j.due+" "+labels[j.status]+(j.late!==null?" ⚑":"")).join(" | "):"无"));
-    const choices=E.choices(v);
+    const choices=available || E.choices(v);
     if(choices.length) lines.push(...choices.map((c,i)=>"  "+(i+1)+". "+c));
     if(v.done) lines.push("输入 score 或 chart 查看本班结果。");
     return lines.join("\n");
@@ -66,12 +66,50 @@ function createConsole(E) {
     lines.push("原班 "+chart(a,cut),"改班 "+chart(b,cut));
     return lines.join("\n");
   }
+  function restore(record) {
+    if(record.version===1) return {s:E.replay(record),original:null,lastFork:null};
+    if(record.version!==2 || !Object.hasOwn(record,"branch")) throw new Error("无法识别值班存档版本或分支信息。");
+    const line=actions=>({version:1,scene:record.scene,actions});
+    const s=E.replay(line(record.actions)), b=record.branch;
+    if(b===null) return {s,original:null,lastFork:null};
+    if(!b || !Number.isSafeInteger(b.index) || b.index<0 || !Array.isArray(b.originalActions))
+      throw new Error("分支记录格式无效。");
+    const original=E.replay(line(b.originalActions));
+    if(!E.view(original).done) throw new Error("原班次记录未交班。");
+    const point=E.checkpoints(E.save(original)).find(p=>p.index===b.index);
+    if(!point || point.t!==b.t || point.original!==b.original || s.log.length<b.index)
+      throw new Error("无法核实原班次的调度点。");
+    const diff=E.compare(original,s);
+    if(diff.index!==b.index) throw new Error("两线首个分歧与存档不符。");
+    const pending=s.log.length===b.index;
+    if(pending ? b.changed!==null :
+        (b.changed!==diff.after.command || diff.after.t!==b.t || !point.choices.includes(b.changed)))
+      throw new Error("改判动作与日志不符。");
+    return {s,original,lastFork:pending?{index:b.index,original:b.original}:null};
+  }
   function session(scene, record=null) {
-    const x={s:record?E.replay(record):E.start(scene),original:null,lastFork:null};
+    const x=record ? restore(record) : {s:E.start(scene),original:null,lastFork:null};
+    function options() {
+      return E.choices(E.view(x.s)).filter(cmd=>!x.lastFork || cmd!==x.lastFork.original);
+    }
+    function status() {
+      const pending=x.lastFork?"等待改判 #"+x.lastFork.index+"，原决定 "+x.lastFork.original+"。\n":"";
+      return pending+board(x.s,options());
+    }
+    function save() {
+      const base=E.save(x.s);
+      let branch=null;
+      if(x.original) {
+        const diff=E.compare(x.original,x.s);
+        branch={index:diff.index,t:diff.before.t,original:diff.before.command,
+          changed:diff.after?diff.after.command:null,originalActions:E.save(x.original).actions};
+      }
+      return {version:2,scene:base.scene,actions:base.actions,branch};
+    }
     function dispatch(input) {
       input=String(input).trim();
       const words=input.split(/\s+/), verb=words[0];
-      if(!input || verb==="status") return board(x.s);
+      if(!input || verb==="status") return status();
       if(verb==="help") return help;
       if(verb==="score") return score(x.s);
       if(verb==="chart") return chart(x.s);
@@ -92,7 +130,7 @@ function createConsole(E) {
         if(!point) throw new Error("请选择 points 中列出的序号。");
         const old=E.run(E.replay(r),words[2]), restored=E.replay(r,index);
         x.original=old; x.s=restored; x.lastFork={index,original:point.original};
-        return "已回到 #"+index+"；原决定 "+point.original+"，请选另一项。\n"+board(x.s);
+        return status();
       }
       const missedBefore=x.s.jobs.some(j=>j.late!==null);
       if(["auto","finish","step"].includes(verb)) {
@@ -107,7 +145,7 @@ function createConsole(E) {
           if(verb==="step" || (verb==="auto" && !missedBefore && x.s.jobs.some(j=>j.late!==null))) break;
         }
       } else {
-        const opts=E.choices(E.view(x.s));
+        const opts=options();
         const cmd=/^\d+$/.test(input)?opts[Number(input)-1]:words.join(" ");
         if(!cmd) throw new Error("该选项不存在。");
         if(x.lastFork && cmd===x.lastFork.original) throw new Error("请选择不同于原班次的决定。");
@@ -117,9 +155,9 @@ function createConsole(E) {
       const late=x.s.jobs.filter(j=>j.late!==null);
       const banner=!missedBefore && late.length?"首次逾期 t="+Math.min(...late.map(j=>j.late))+
         "。可用 points / rewind 改判。\n":"";
-      return banner+board(x.s);
+      return banner+status();
     }
-    return {state:x,dispatch};
+    return {state:x,dispatch,save,options};
   }
   return {board,score,chart,comparison,session,help};
 }

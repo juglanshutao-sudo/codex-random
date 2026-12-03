@@ -134,4 +134,32 @@ test("wait is legal exactly when the public clock can advance, without future re
   for(const mode of ["fifo","batch"])eq(E.policy(E.view(a),mode),E.policy(E.view(b),mode));
   E.apply(b,"wait");eq(b.t,4);eq(E.view(b).jobs.at(-1).id,"Hidden");
 });
+test("portable experiment restores the pending constraint, live fork, finished fork and V1",()=>{
+  const d=C.session(cases.hold);d.dispatch("auto fifo");d.dispatch("rewind 14 fifo");
+  const round=desk=>C.session(null,JSON.parse(JSON.stringify(desk.save())));
+  const pending=round(d);
+  eq(pending.save(),d.save());eq(pending.state.s.t,11);
+  check(pending.dispatch("status").includes("等待改判 #14"));
+  check(!pending.options().includes("unload D2"));fails(()=>pending.dispatch("unload D2"));
+  fails(()=>pending.dispatch("step batch"));fails(()=>pending.dispatch("compare"));
+  pending.dispatch(String(pending.options().indexOf("wait")+1));
+  const live=round(pending);eq(live.state.s.t,12);eq(live.save().branch.changed,"wait");
+  fails(()=>live.dispatch("compare"));live.dispatch("finish fifo");
+  const finished=round(live);eq(finished.dispatch("compare"),live.dispatch("compare"));
+  eq(finished.save(),live.save());
+  const old=C.session(null,E.save(finished.state.s));
+  eq(old.state.s,finished.state.s);eq(old.save().branch,null);fails(()=>old.dispatch("compare"));
+  eq(round(old).state.s,old.state.s);
+});
+test("corrupt experiment timestamps, fork identity, alternate command and missing baseline are rejected",()=>{
+  const d=C.session(cases.hold);d.dispatch("auto fifo");d.dispatch("rewind 14 fifo");
+  function reject(mutate) {const r=d.save();mutate(r);fails(()=>C.session(null,r));}
+  reject(r=>r.actions[0].t++);reject(r=>r.branch.originalActions[0].t++);
+  reject(r=>r.branch.t++);reject(r=>r.branch.original="unload D1");
+  reject(r=>r.branch.index--);reject(r=>r.branch.changed="wait");reject(r=>r.branch.originalActions.pop());
+  d.dispatch("wait");reject(r=>r.branch.changed=null);
+  reject(r=>r.actions[r.branch.index].command=r.branch.original);
+  d.dispatch("finish fifo");reject(r=>r.branch.index++);
+  const f=d.save();delete f.branch;fails(()=>C.session(null,f));
+});
 console.log(tests.length+" checks passed");

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from model import audit_xml
+from model import audit_xml, link_references
 from rights import DATA_BEGIN, DATA_END, csv_text, html_text
 
 
@@ -91,8 +91,10 @@ class RightsClassification(unittest.TestCase):
 
 class Reports(unittest.TestCase):
     def test_openable_demo_has_real_evidence(self):
-        file = "examples/03-conflict.xml"
-        actual = audit_xml((PROJECT / file).read_bytes(), ["CA", "US"], file)
+        actual = []
+        for file in ["examples/03-conflict.xml", "examples/mixed/atlantic.xml", "examples/mixed/pacific.xml"]:
+            actual.extend(audit_xml((PROJECT / file).read_bytes(), ["CA", "NZ"], file))
+        link_references(actual)
         self.assertEqual(embedded((PROJECT / "report.html").read_text(encoding="utf-8")), actual)
 
     def test_safe_html_and_csv_keep_record_identity(self):

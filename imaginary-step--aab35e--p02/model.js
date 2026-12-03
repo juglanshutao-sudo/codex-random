@@ -57,6 +57,18 @@ const StepLab = (() => {
     }
     return nodes;
   }
+  function relativeError(estimate, truth) {
+    if (truth === null || truth === 0) return null;
+    const numerator = Math.abs(estimate - truth);
+    const denominator = Math.abs(truth);
+    const ratio = numerator / denominator;
+    if (Number.isFinite(ratio)) return ratio;
+    // Keep a JSON- and CSV-readable magnitude beyond the largest binary64 value.
+    const [a, ae] = numerator.toExponential(16).split("e").map(Number);
+    const [b, be] = denominator.toExponential(16).split("e").map(Number);
+    const [mantissa, offset] = (a/b).toExponential(12).split("e");
+    return mantissa + "e+" + (ae - be + Number(offset));
+  }
   function ranges(rows,field,t,relative=false){
     const runs=[];
     if(t===null || (relative && t===0))return runs;
@@ -102,8 +114,8 @@ const StepLab = (() => {
         const cs=q(nodes.at(-1).im/h), central=q(q(fp-fm)/q(2*h));
         for(const [field,value] of Object.entries({fminus:fm,fplus:fp,cs,central,
           cs_error:truth===null?null:Math.abs(cs-truth),central_error:truth===null?null:Math.abs(central-truth),
-          cs_relative:truth===null||truth===0?null:Math.abs(cs-truth)/Math.abs(truth),
-          central_relative:truth===null||truth===0?null:Math.abs(central-truth)/Math.abs(truth)}))row[field+"_"+arm]=value;
+          cs_relative:relativeError(cs, truth),
+          central_relative:relativeError(central, truth)}))row[field+"_"+arm]=value;
         traces[arm]=nodes;
       }
       row.traces=traces;rows.push(row);

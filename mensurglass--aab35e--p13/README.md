@@ -33,7 +33,7 @@ quit
 - 初始的 #8 在 A 声部缩短到 4，因为它与 #9 在三分 brevis 内配成一组。B 的 brevis 为二分，保持 6。
 - 移除括号后，B 的 #9 仍在第 25 脉冲起音，A 的 #11 要到第 27 脉冲才进入。两者错开两个 minima。
 - 撤销后，在 #7 后面插入一个 minima，原来两个目标 ID 保留。二者都在第 26 脉冲起音，新音获得 #12。
-- `LISTEN` 优先使用系统播放器。Linux 尝试 aplay、paplay、ffplay，macOS 使用 afplay，Windows 尝试系统 SoundPlayer。无可用播放器时命令给出已生成 WAV 的路径。
+- `LISTEN` 优先使用系统播放器。Linux 尝试 aplay、paplay、ffplay，macOS 使用 afplay，Windows 尝试系统 SoundPlayer。若播放器无法打开音频设备，命令会保留 WAV、显示实际路径和故障原因。正常播放结束后会清理试听用的临时文件。
 
 `show` 逐源符对照音高、起点和长度，`meet` 列真正同时起音的点，`table` 追踪每个时间片里的起音、持续音与尾声。竖向音程是 A 相对 B 的有符号半音数。时间片使用左闭右开区间，共同 minima 为单位。已有乐谱可用 `node cli.cjs shell edited-reed.json` 继续编辑。
 
@@ -68,3 +68,5 @@ node test-cli.cjs
 导出目录须使用新名称。完整导出含可再编辑的 JSON、逐音解释、垂直区间表、三个 Standard MIDI File 及三个线性 PCM WAV。合奏 WAV 将 A 放在左声道、B 放在右声道，单声部文件为单声道。普通音区采用 11025 Hz，高音自动提高采样率。单次 PCM 渲染上限四分钟，长曲可用 MIDI 导出。MIDI 使用 96 ticks/minima，首轨保存速度，两个声部各有独立通道。
 
 [语法边界、手算谱与演奏提示](docs/score-guide.md) · [参照与实现对应](docs/references.md) · [阶段及核验记录](docs/verification.md)
+
+Linux 安装带 SDL ALSA 和 disk 驱动的 ffplay 后，运行 `node test-cli.cjs --audio` 可复验无设备回退与正常播放。详见 [V2 查询记录](docs/V2.md) 和 [V3 播放记录](docs/V3.md)。

@@ -9,7 +9,8 @@ import stat
 import tempfile
 import zipfile
 
-from sfzdeps import PackError, analyze, collision_message, portable_key, valid_component
+from sfzdeps import (PackError, PathSpellings, analyze, collision_message, portable_key,
+                     relative_target, valid_component)
 
 
 FORMAT = "sfz-portpack/1"
@@ -119,37 +120,105 @@ def unpack_members(archive, root, manifest):
     return actual_files, actual_dirs
 
 
-def check(package):
-    with tempfile.TemporaryDirectory(prefix="sfz-reopen-") as new_root:
-        root = Path(new_root)
-        with zipfile.ZipFile(package) as archive:
-            if "manifest.json" not in archive.namelist():
-                raise PackError("ZIP is missing manifest.json")
-            try:
-                declared = json.loads(archive.read("manifest.json").decode("utf-8"))
-            except (UnicodeError, json.JSONDecodeError) as exc:
-                raise PackError("invalid UTF-8 JSON in manifest.json") from exc
-            if (not isinstance(declared, dict) or declared.get("format") != FORMAT
-                    or not isinstance(declared.get("entry"), str) or not isinstance(declared.get("references"), list)):
-                raise PackError("unsupported manifest format, missing entry or invalid references")
-            members, directories = unpack_members(archive, root, declared)
-        computed = inventory(root, declared["entry"])
-        expected = {row["path"] for row in computed["files"]}
-        if expected != members or set(computed["directories"]) != directories:
-            difference = (members ^ expected) | (directories ^ set(computed["directories"]))
-            raise PackError(f"ZIP members differ from the dependency closure: {sorted(difference)!r}")
-        if computed != declared:
-            rows = declared.get("files")
-            by_name = {}
-            if isinstance(rows, list):
-                for record in rows:
-                    if isinstance(record, dict) and isinstance(record.get("path"), str):
-                        by_name[record["path"]] = record
-            for row in computed["files"]:
-                if by_name.get(row["path"]) != row:
-                    raise PackError(f"manifest mismatch for {row['path']}: size, SHA-256 or roles")
-            raise PackError("manifest differs from reopened entry, directories or references")
+def read_package(package, root):
+    with zipfile.ZipFile(package) as archive:
+        if "manifest.json" not in archive.namelist():
+            raise PackError("ZIP is missing manifest.json")
+        try:
+            declared = json.loads(archive.read("manifest.json").decode("utf-8"))
+        except (UnicodeError, json.JSONDecodeError) as exc:
+            raise PackError("invalid UTF-8 JSON in manifest.json") from exc
+        if (not isinstance(declared, dict) or declared.get("format") != FORMAT
+                or not isinstance(declared.get("entry"), str) or not isinstance(declared.get("references"), list)):
+            raise PackError("unsupported manifest format, missing entry or invalid references")
+        members, directories = unpack_members(archive, root, declared)
+    computed = inventory(root, declared["entry"])
+    expected = {row["path"] for row in computed["files"]}
+    if expected != members or set(computed["directories"]) != directories:
+        difference = (members ^ expected) | (directories ^ set(computed["directories"]))
+        raise PackError(f"ZIP members differ from the dependency closure: {sorted(difference)!r}")
+    if computed != declared:
+        rows = declared.get("files")
+        by_name = {}
+        if isinstance(rows, list):
+            for record in rows:
+                if isinstance(record, dict) and isinstance(record.get("path"), str):
+                    by_name[record["path"]] = record
+        for row in computed["files"]:
+            if by_name.get(row["path"]) != row:
+                raise PackError(f"manifest mismatch for {row['path']}: size, SHA-256 or roles")
+        raise PackError("manifest differs from reopened entry, directories or references")
     return computed
+
+
+def check(package):
+    with tempfile.TemporaryDirectory(prefix="sfz-reopen-") as directory:
+        return read_package(package, Path(directory))
+
+
+def unpack(package, destination):
+    destination = Path(destination)
+    destination.mkdir()
+    try:
+        manifest = read_package(package, destination)
+    except BaseException:
+        shutil.rmtree(destination)
+        raise
+    return destination / manifest["entry"]
+
+
+def locate(manifest, query):
+    query = query.replace("\\", "/")
+    hits = []
+    for row in manifest["files"]:
+        name = row["path"]
+        if "sample" in row["roles"] and (name == query or name.rsplit("/", 1)[-1] == query):
+            refs = [f"{r['source']}:{r['line']}" for r in manifest["references"]
+                    if r["opcode"] == "sample" and r["target"] == name]
+            hits.append({"path": name, "bytes": row["bytes"], "sha256": row["sha256"], "references": refs})
+    if not hits:
+        raise PackError(f"no packaged sample matches {query!r}")
+    return hits
+
+
+def restore(package, root, sample):
+    root = Path(root).resolve(strict=True)
+    with tempfile.TemporaryDirectory(prefix="sfz-recovery-") as staging:
+        source = Path(staging)
+        manifest = read_package(package, source)
+        hits = locate(manifest, sample)
+        if len(hits) > 1:
+            names = ", ".join(row["path"] for row in hits)
+            raise PackError(f"choose the exact relative path: {names}")
+        hit = hits[0]
+        name = hit["path"]
+        spellings = PathSpellings()
+        for row in manifest["files"]:
+            if "mapping" in row["roles"]:
+                mapping = relative_target(root, root, row["path"], "restore", spellings=spellings)
+                if fingerprint(mapping)["sha256"] != row["sha256"]:
+                    raise PackError(f"destination mapping differs from package: {row['path']}")
+        relative = Path(name)
+        parent = relative_target(root, root, relative.parent.as_posix(), "restore",
+                                 directory=True, spellings=spellings)
+        spellings.check()
+        existing = [p.name for p in parent.iterdir() if portable_key(p.name) == portable_key(relative.name)]
+        if existing:
+            raise PackError(f"restore target already exists: {existing!r}")
+        with (source / name).open("rb") as packed:
+            copy_new(packed, parent / relative.name)
+    return hit
+
+
+def copy_new(source, destination):
+    with destination.open("xb") as dest:
+        try:
+            shutil.copyfileobj(source, dest)
+            dest.flush()
+        except BaseException:
+            dest.close()
+            destination.unlink(missing_ok=True)
+            raise
 
 
 def pack(root, entry, destination):
@@ -162,12 +231,6 @@ def pack(root, entry, destination):
         path = Path(staging) / "instrument.zip"
         write_archive(path, root, document)
         check(path)
-        with path.open("rb") as source, destination.open("xb") as dest:
-            try:
-                shutil.copyfileobj(source, dest)
-                dest.flush()
-            except BaseException:
-                dest.close()
-                destination.unlink(missing_ok=True)
-                raise
+        with path.open("rb") as source:
+            copy_new(source, destination)
     return document

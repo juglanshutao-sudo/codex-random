@@ -170,8 +170,13 @@ function run(input = {}) {
   const x=clean.map(y=>y+(p.noise ? p.noise*random() : 0));
   const terms=[['carrier',p.fc,1,p.pc],['upper',p.fc+p.fm,p.m/2,p.pc+p.pm],
     ['lower',p.fc-p.fm,p.m/2,p.pc-p.pm]].map(([name,freq,amp,phi])=>{
-      const re=t.map((_,j)=>amp*Math.cos(phase(freq,j,phi)));
-      const im=t.map((_,j)=>Math.sign(freq)*amp*Math.sin(phase(freq,j,phi)));
+      // Sideband phases inherit the same recorded carrier/modulator origins.
+      // Multiplying a separately rounded (fc ± fm) by a long epoch loses cycles.
+      const origin = name === 'carrier' ? phase(p.fc,0,p.pc) :
+        phase(p.fc,0,p.pc) + (name === 'upper' ? 1 : -1)*phase(p.fm,0,p.pm);
+      const angles = t.map((_,j)=>p.start === 0 ? phase(freq,j,phi) : origin + TAU*(freq/p.fs)*j);
+      const re=angles.map(angle=>amp*Math.cos(angle));
+      const im=angles.map(angle=>Math.sign(freq)*amp*Math.sin(angle));
       return {name,signedHz:freq,observedHz:Math.abs(freq),
         kind:freq===0?'DC':freq<0?'reflected':'positive',amplitude:amp,phase:phi,re,im};
     });

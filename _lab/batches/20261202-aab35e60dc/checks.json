@@ -1,16 +1,14 @@
 {
-  "label": "Test nine V2 revisions and replay two independent game audits",
+  "label": "V3 integration and transport compatibility",
   "tasks": [
     {
       "directory": "group-overbook--aab35e--p01",
       "commands": [
         [
           "python3",
-          "../_lab/batches/20261202-aab35e60dc/reviews/p01-mobile.py"
+          "verify.py",
+          "--reference"
         ]
-      ],
-      "capture": [
-        "evidence/v2-screens/mobile.png"
       ]
     },
     {
@@ -18,7 +16,7 @@
       "commands": [
         [
           "node",
-          "test-v2.js"
+          "test-v3.js"
         ],
         [
           "python3",
@@ -27,16 +25,7 @@
         [
           "python3",
           "verify.py"
-        ],
-        [
-          "python3",
-          "browser_check.py",
-          "--out",
-          "evidence/screens-v2"
         ]
-      ],
-      "capture": [
-        "evidence/screens-v2/underflow.png"
       ]
     },
     {
@@ -45,12 +34,6 @@
         [
           "python3",
           "verify.py"
-        ],
-        [
-          "python3",
-          "browser_check.py",
-          "--out",
-          "evidence/screens-v2"
         ]
       ]
     },
@@ -74,6 +57,24 @@
       ]
     },
     {
+      "directory": "sfz-portpack--aab35e--p06",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "leafcast-dose--aab35e--p07",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
       "directory": "ssd-batchwater--aab35e--p08",
       "commands": [
         [
@@ -88,18 +89,11 @@
         [
           "node",
           "scripts/verify.js"
-        ],
-        [
-          "python3",
-          "scripts/browser_check.py",
-          "--out",
-          "/tmp/tidal-v2"
         ]
       ]
     },
     {
       "directory": "heirloom-lexicon--aab35e--p10",
-      "port": 8120,
       "commands": [
         [
           "node",
@@ -108,12 +102,6 @@
         [
           "node",
           "tests/materials.cjs"
-        ],
-        [
-          "node",
-          "scripts/browser-check.mjs",
-          "http://127.0.0.1:8120/",
-          "/tmp/heirloom-v2"
         ]
       ]
     },
@@ -122,16 +110,16 @@
       "commands": [
         [
           "node",
-          "scripts/stage-regression.cjs"
-        ],
-        [
-          "node",
           "scripts/verify.cjs"
         ],
         [
           "node",
+          "scripts/stage-regression.cjs"
+        ],
+        [
+          "node",
           "scripts/browser-check.cjs",
-          "/tmp/pas-v2"
+          "/tmp/pas-final"
         ]
       ]
     },
@@ -140,7 +128,7 @@
       "commands": [
         [
           "node",
-          "scripts/print-witness.js"
+          "scripts/verify.js"
         ],
         [
           "node",
@@ -149,7 +137,20 @@
         ],
         [
           "node",
-          "scripts/verify.js"
+          "scripts/trace-mat.js"
+        ]
+      ]
+    },
+    {
+      "directory": "mensurglass--aab35e--p13",
+      "commands": [
+        [
+          "node",
+          "verify.cjs"
+        ],
+        [
+          "node",
+          "test-cli.cjs"
         ]
       ]
     },
@@ -158,8 +159,30 @@
       "commands": [
         [
           "node",
-          "../_lab/batches/20261202-aab35e60dc/reviews/games-v1-probe.cjs",
-          ".."
+          "tests/mechanics.cjs"
+        ]
+      ]
+    },
+    {
+      "directory": "onix-rights--aab35e--p15",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      ]
+    },
+    {
+      "directory": "spoolshift--aab35e--p16",
+      "commands": [
+        [
+          "node",
+          "test.js"
         ]
       ]
     }

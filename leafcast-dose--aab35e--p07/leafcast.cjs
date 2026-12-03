@@ -7,8 +7,8 @@ const {plan, formatReport} = require("./core.cjs");
 
 const HELP = [
   "补纸槽的浆量单  |  Leafcast Dose",
-  "node leafcast.cjs inspect JOB.json [--format sheet|json|csv] [--out FILE]",
-  "node leafcast.cjs issue JOB.json --by NAME [--format sheet|json|csv] [--out FILE]",
+  "node leafcast.cjs inspect JOB.json [--format sheet|json|csv|svg] [--out FILE]",
+  "node leafcast.cjs issue JOB.json --by NAME [--format sheet|json|csv|svg] [--out FILE]",
   "inspect  检查物理框、标尺、逐叶缺损及同槽条件，默认为屏幕用量单。",
   "issue    核对各叶复核信息与同槽摆位，生成署名估算单。",
   "未指定 --out 时写到标准输出。已有文件会保留，请为本次签单选新文件名。"
@@ -26,7 +26,7 @@ function parse(argv) {
   const by = options.get("--by");
   if ((command === "issue") !== (by !== undefined)) throw Error("issue 需要 --by NAME；inspect 用于草稿。");
   const format = options.get("--format") || "sheet";
-  if (!["sheet","json","csv"].includes(format)) throw Error("--format 请选择 sheet、json 或 csv。");
+  if (!["sheet","json","csv","svg"].includes(format)) throw Error("--format 请选择 sheet、json、csv 或 svg。");
   return {job,by,format,out:options.get("--out")};
 }
 function readFile(source, limit) {

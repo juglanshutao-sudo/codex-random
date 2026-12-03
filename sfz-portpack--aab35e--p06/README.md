@@ -36,3 +36,38 @@ pack 在临时目录建立 ZIP，并运行与 check 相同的验证流程后才�
 - 支持 *silence、*sine、*triangle、*saw、*square、*noise。其他以星号开头的名字会报告源行。遍历只追踪 include、default_path 和 sample，适用范围为仅依赖这些文件引用的乐器。具体播放器的扩展 opcode 或波形支持情况需另行确认。
 
 SFZ 格式参考：[模块化乐器](https://sfzformat.com/tutorials/modular_instruments/) · [sample opcode](https://sfzformat.com/opcodes/sample/)
+
+## 收件人交接与采样恢复
+
+在收件盘上选择一个尚未存在的目录。unpack 直接写入该目录，在该卷重新遍历并校验 SHA-256，成功后打印入口路径。示例中可在采样器里打开输出的 Received/Keys/Studio.sfz。
+
+```sh
+python sfzpack.py unpack studio.zip Received
+python sfzpack.py locate studio.zip "Warm Note.wav"
+```
+
+示例里第二条命令会列出两个同名录音，包含各自的完整相对路径、SHA-256，以及使用它的 SFZ 行号。若后续扫描发现某个录音缺失，按 locate 返回的完整路径恢复，再重扫整个乐器。
+
+```sh
+python sfzpack.py restore studio.zip Received "Media/Felt/Warm Note.wav"
+python sfzpack.py scan Received Keys/Studio.sfz
+```
+
+restore 校验交付包和接收端原始映射，只写回指定的缺失文件。该文件的父目录须仍存在。修复多个目录或重开的版本已修改映射时，可用 unpack 将原始交付件解入另一个新目录进行比对。
+
+## 固定 sfizz 乐器的两机验收
+
+从项目目录运行。发送端取回固定版本 MeatBassPizz 的映射和四个 round-robin WAV，逐个比对上游 Git blob ID。接收端无需联网。将同一个 ZIP 复制到另一台机器，可按两端日志里的归档 SHA-256 核对传输件。
+
+```sh
+# 发送端，文件名须未占用
+python verify_sfizz.py --send meatbass.zip
+
+# 接收端，在实际接收卷上使用临时目录
+python verify.py
+python verify_sfizz.py --receive meatbass.zip
+```
+
+按系统设置 TMPDIR（Unix）或 TEMP/TMP（Windows）可选定收件测试卷。接收探针输出该卷实测的 NFC/NFD 和大小写等价性，在新路径解开乐器，对照全部上游对象，定位并恢复故意从临时库中删去的第三份录音。若仅有一台机器，可运行 `python verify_sfizz.py` 完成单机往返。已有上游样例目录时，可用 `--source 路径` 离线构建。第三方音源不随源码分发。
+
+独立评审以及本项目的固定用例检查路径、映射行和录音字节。本项目内的探针不启动播放器。操作系统和卷语义以对应运行日志为准，Linux 上的运行不能证明 macOS 或 Windows 的实际结果。[sfizz 固定输入](https://github.com/sfztools/sfizz/tree/f5c6e29f23b8057867c08e88f5f6ac6738baa30b/tests/TestFiles/SpecificBugs/MeatBassPizz)

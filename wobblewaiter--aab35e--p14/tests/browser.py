@@ -88,6 +88,42 @@ def run(url, out, chrome):
         assert "1 份送达" in desktop.locator("#ending").inner_text()
         assert "失单已退盘" in desktop.locator("#ending").inner_text()
         assert desktop.locator("#score").inner_text() == "35"
+        # Branch from the participant's own 35-point recording at a chosen time.
+        desktop.locator("#review").click()
+        seek = desktop.locator("#seek")
+        seek.focus()
+        seek.press("Home")
+        for _ in range(5):
+            seek.press("ArrowRight")
+        assert beat(desktop) == 5
+        desktop.locator("#fork").click()
+        assert "保留前 5 拍" in desktop.locator("#branch-caption").inner_text()
+        desktop.locator("#discard").click()
+        assert beat(desktop) == 14 and desktop.locator("#score").inner_text() == "35"
+        desktop.locator("#review").click()
+        for _ in range(5):
+            desktop.locator("#replay-next").click()
+        desktop.locator("#fork").click()
+        play(desktop, ROUTES["safe"][0][5:])
+        comparison = desktop.locator("#comparison")
+        assert "首次分歧在第 7 拍" in comparison.inner_text()
+        assert "原本候拍，改演端送" in comparison.inner_text()
+        assert "原本 · 35 分" in comparison.inner_text() and "改演 · 65 分" in comparison.inner_text()
+        assert "月牙 退盘失单" in comparison.inner_text() and "月牙 送达" in comparison.inner_text()
+        assert desktop.locator("#best").inner_text() == "65"
+        shot(desktop, out, "comparison.png")
+        desktop.reload(wait_until="networkidle")
+        desktop.locator("#takes summary").click()
+        desktop.get_by_role("button", name="上次改演对照", exact=True).click()
+        assert "首次分歧在第 7 拍" in comparison.inner_text()
+        comparison.get_by_role("button", name="重看原本").click()
+        seek.focus()
+        seek.press("End")
+        assert beat(desktop) == 14 and desktop.locator("#score").inner_text() == "35"
+        assert desktop.locator("#fork").is_disabled()
+        desktop.locator("#replay-return").click()
+        assert beat(desktop) == 0 and desktop.locator("#best").inner_text() == "65"
+        assert comparison.is_visible()
         desktop.locator('[data-act="1"]').click()
         play(desktop, "WWWWW")
         assert "盘已碎" in desktop.locator("#orders li").first.inner_text()
@@ -135,6 +171,14 @@ def run(url, out, chrome):
         shot(mobile, out, "mobile.png")
         play(mobile, ROUTES["high"][3][3:], tap=True)
         assert "132 分" in mobile.locator("#ending").inner_text()
+        mobile.locator("#review").tap()
+        for _ in range(17):
+            mobile.locator("#replay-next").tap()
+        assert "台位 5 折扇 · 余 1 拍" in mobile.locator("#cue-strip").inner_text()
+        assert "星花 → 台位 3" in mobile.locator("#cue-strip").inner_text()
+        shot(mobile, out, "mobile-replay.png")
+        mobile.locator("#replay-return").tap()
+        assert beat(mobile) == 27 and mobile.locator("#best").inner_text() == "132"
         for width in [320, 360, 670, 700, 960]:
             mobile.set_viewport_size({"width": width, "height": 800})
             mobile.locator('[data-act="3"]').tap()
@@ -142,7 +186,7 @@ def run(url, out, chrome):
         assert not errors, errors
         version = browser.version
         browser.close()
-    result = {"browser": version, "desktop": "1440x960", "touch": "390x844", "screenshots": ["desktop.png", "mobile.png", "curtain.png", "recovery.png"], "viewport_widths": [320, 360, 390, 670, 700, 960, 1440], "route_scores": EXPECTED, "unchanged_after_replay": True, "failed_window_recovery": {"first_act": 35, "second_act": 31}, "page_errors": errors}
+    result = {"browser": version, "desktop": "1440x960", "touch": "390x844", "screenshots": ["desktop.png", "mobile.png", "curtain.png", "recovery.png", "comparison.png", "mobile-replay.png"], "viewport_widths": [320, 360, 390, 670, 700, 960, 1440], "route_scores": EXPECTED, "unchanged_after_replay": True, "user_fork": {"chosen_after": 5, "first_divergence": 7, "scores": [35,65], "missed_orders": [1,0]}, "failed_window_recovery": {"first_act": 35, "second_act": 31}, "page_errors": errors}
     (out / "browser-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))
 

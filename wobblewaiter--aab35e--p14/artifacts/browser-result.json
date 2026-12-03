@@ -6,7 +6,9 @@
     "desktop.png",
     "mobile.png",
     "curtain.png",
-    "recovery.png"
+    "recovery.png",
+    "comparison.png",
+    "mobile-replay.png"
   ],
   "viewport_widths": [
     320,
@@ -32,6 +34,18 @@
     ]
   },
   "unchanged_after_replay": true,
+  "user_fork": {
+    "chosen_after": 5,
+    "first_divergence": 7,
+    "scores": [
+      35,
+      65
+    ],
+    "missed_orders": [
+      1,
+      0
+    ]
+  },
   "failed_window_recovery": {
     "first_act": 35,
     "second_act": 31

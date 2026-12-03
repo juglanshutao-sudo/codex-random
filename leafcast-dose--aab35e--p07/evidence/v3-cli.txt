@@ -1,0 +1,20 @@
+ok 1 known aperture, black margin and mixed interior
+ok 2 published 1983 worked example
+ok 3 complete vat mass balance distinct from trimmed coupon
+ok 4 reject impossible mass balance
+ok 5 independent scale detects length/unit error
+ok 6 one bad axis blocks the whole sheet
+ok 7 frame cannot crop beyond the scanned mask
+ok 8 thickness and stock lots gate pooled casting
+ok 9 reject duplicate leaf and non-positive trial mass
+ok 10 valid compact PBM and zero loss inside aperture
+ok 11 corrupt data, unsupported PBM and partial masks rejected
+ok 12 draft accepts unfinished review, issuance names missing leaf
+ok 13 signed estimate carries reviewer, conditions and accounting
+ok 14 invalid physical inputs cannot round to a credible zero
+ok 15 independent grid check detects inverted or mistyped area and can be repaired
+ok 16 rectangular physical pixels and opposite frame corners
+ok 17 reviewer case: 36 / 24 cm² stays draft; 18 / 24 can issue
+17 checks passed
+LAYOUT PASS | 5/16 cm² yet 8 paper + 1 loss overlap | dx=1 paper-only | dx=2 signed 20 mL | 40 x 40 mm plate
+CLI PASS | 8 + 12 = 20 mL | literature 163.2 mL | digests, exports, rejection, recovery

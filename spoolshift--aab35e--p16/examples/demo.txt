@@ -31,15 +31,14 @@ D2  A  磁头=0  read J3，至 23
 #27 t=21 read D1 J5  可改 unload D1 / wait
 
 > rewind 14 fifo
-已回到 #14；原决定 unload D2，请选另一项。
+等待改判 #14，原决定 unload D2。
 t=11  值班   架旁多等一拍
 臂  空闲
 D1  B  磁头=1  read J2，至 12
 D2  C  磁头=5  idle
 已到未交付  J2@B[1,3) 到3 限20 读取 | J3@A[0,3) 到10 限27 候读 | J5@C[2,5) 到8 限21 候读 | J6@A[1,2) 到3 限24 候读
   1. read D2 J5
-  2. unload D2
-  3. wait
+  2. wait
 
 > wait
 t=12  值班   架旁多等一拍

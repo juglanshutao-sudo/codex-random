@@ -16,17 +16,20 @@
     "有限继承",
     "可打印桌游"
   ],
-  "version": "V2",
-  "development_stage": "V2",
-  "status": "完成独立问题修正并运行玩法回归",
+  "version": "V3",
+  "development_stage": "V3",
+  "status": "V3 机制与真实浏览器、两港 PDF 已验收",
   "run": "open index.html or print/reed.html or print/mist.html",
   "demo": "docs/example.md",
   "evidence": [
     "evidence/rules.json",
     "evidence/materials.json",
-    "evidence/demo.json"
+    "evidence/demo.json",
+    "evidence/workshop.json",
+    "evidence/browser/results.json"
   ],
   "source_dependencies": "Browser classic JavaScript and optional Node 22+ for tests; self-contained",
   "review": "docs/development.md",
-  "reviewed_tree": "05de472ff341f05468dc0d5a88e9e69cf5f916a4"
+  "reviewed_tree": "05de472ff341f05468dc0d5a88e9e69cf5f916a4",
+  "previous_tree": "21db7a96f85a5e7aeeeb6e1696197dd7ce66affc"
 }

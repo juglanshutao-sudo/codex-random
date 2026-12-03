@@ -1,7 +1,7 @@
 "use strict";
 const E = createSpoolShift(), C = createConsole(E);
 const get = id => document.getElementById(id);
-let desk;
+let desk, sourceRevision=0;
 function button(parent,label,fn) {
   const b=document.createElement("button");
   b.type="button"; b.textContent=label; b.addEventListener("click",fn);parent.appendChild(b);return b;
@@ -9,11 +9,13 @@ function button(parent,label,fn) {
 function render() {
   const v=E.view(desk.state.s);
   for(const b of get("tools").querySelectorAll("[data-auto]")) b.hidden=v.done || Boolean(desk.state.lastFork);
+  const compare=get("tools").querySelector("[data-compare]");
+  if(compare) compare.hidden=!v.done || !desk.state.original;
   get("clock").textContent="t="+v.t;
-  get("board").textContent=C.board(desk.state.s).split("\n").filter(line=>
+  get("board").textContent=desk.dispatch("status").split("\n").filter(line=>
     !/^\s+\d+\./.test(line) && !line.startsWith("t=")).join("\n");
   get("options").replaceChildren();
-  for(const cmd of E.choices(v)) button(get("options"),cmd,()=>execute(cmd));
+  for(const cmd of desk.options()) button(get("options"),cmd,()=>execute(cmd));
 }
 function showComparison() {
   const {s,original}=desk.state, c=E.compare(original,s);
@@ -57,6 +59,7 @@ for(const [id,scene] of Object.entries(SPOOL_CASES)) {
   const o=document.createElement("option");o.value=id;o.textContent=scene.name;get("scene").appendChild(o);
 }
 function openShift() {
+  sourceRevision++;
   desk=C.session(SPOOL_CASES[get("scene").value]);
   get("comparison").hidden=true;
   get("message").textContent="已接班";
@@ -67,6 +70,7 @@ for(const [label,cmd] of [["FIFO 至首逾期","auto fifo"],["聚单至首逾期
     ["调度点","points"],["交班成绩","score"],["设备时间图","chart"],["两线对照","compare"],["命令帮助","help"]]) {
   const b=button(get("tools"),label,()=>execute(cmd));
   if(cmd.startsWith("auto ")) b.dataset.auto="";
+  if(cmd==="compare") b.dataset.compare="";
 }
 get("scene").addEventListener("change",openShift);
 get("runner").addEventListener("submit",event=>{
@@ -77,23 +81,25 @@ openShift();
 get("source").addEventListener("change",async event=>{
   const file=event.target.files[0];
   if(!file) return;
+  const revision=++sourceRevision;
   try {
     const text=await file.text();
+    if(revision!==sourceRevision) return;
     let next;
     if(file.name.toLowerCase().endsWith(".csv")) {
       const config=JSON.parse(get("settings").value);
       next=C.session(E.parseCSV(text,config.tapes,config.params,config.name||file.name));
     } else {
       const data=JSON.parse(text);
-      next=data.version===1 ? C.session(null,data) : C.session(data);
+      next=data && Object.hasOwn(data,"version") ? C.session(null,data) : C.session(data);
     }
     desk=next;get("scene").selectedIndex=-1;get("comparison").hidden=true;
     get("result").textContent="";get("message").textContent="已打开 "+file.name;render();
-  } catch(err) {get("message").textContent="! "+err.message;}
-  event.target.value="";
+  } catch(err) {if(revision===sourceRevision) get("message").textContent="! "+err.message;}
+  if(revision===sourceRevision) event.target.value="";
 });
 get("save").addEventListener("click",()=>{
-  const text=JSON.stringify(E.save(desk.state.s),null,2)+"\n";
+  const text=JSON.stringify(desk.save(),null,2)+"\n";
   const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="spoolshift-record.json";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -6,7 +6,7 @@
   "category": "C",
   "path": "leafcast-dose--aab35e--p07",
   "writer": "/root/p07",
-  "stage": "V2",
+  "stage": "V3",
   "status": "awaiting_independent_retest",
   "exploratory": false,
   "demand_driven": true,
@@ -15,8 +15,10 @@
   "mechanism": "物理裁框计量、同批试片成形比体积标定与同槽分叶投料核算",
   "references": "docs/method.md",
   "evidence": [
-    "evidence/v1-v8.txt",
-    "evidence/two-leaf.txt",
+    "evidence/v3-cli.txt",
+    "evidence/print-check.txt",
+    "evidence/teaching-1to1.pdf",
+    "evidence/overlap-1to1.svg",
     "evidence/futernick.txt"
   ],
   "limitations": "文献数值回放与合成掩模已验证。缺损语义、原件与实际沉积仍需修复师实测。"

@@ -31,3 +31,6 @@ for(const bad of [NaN,Infinity,8.1,-9]){
 }
 check(groups.length===60&&rows===1740&&m.matrix().length===18,"grid sizes");
 console.log(JSON.stringify({settings:groups.length,rows,matching_real_endpoints:correctReal,max_binary64_abs_error_against_formula:max64,max_binary32_abs_error_against_formula:max32,main:{x:2,alpha:1,h:r.h,truth:r.truth,cs_b:r.cs_b,imaginaries:r.traces.b.map(n=>n.im)},invisible_directions:m.run("invisible",2).directional},null,2));
+
+const subnormalPoint = require("./model.js").run("tilted", Number.MIN_VALUE, "binary64", 1).rows[18];
+require("node:assert/strict").match(subnormalPoint.cs_relative_b, /^1[.]012.*e[+]323$/);

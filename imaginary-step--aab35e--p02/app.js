@@ -5,6 +5,11 @@ const titles={square:["z × z","z × conj(z)"],absolute:["按实部选 ±z","abs
 const sup=n=>String(n).replace(/[-0-9]/g,s=>s==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(s)]);
 const step=k=>"10"+sup(-k);
 const fmt=(n,p=8)=>n===null?"未定义":n===0?"0":String(Number(n.toPrecision(p)));
+function percent(value) {
+  if (typeof value === "number" && Number.isFinite(100*value)) return fmt(100*value,5)+"%";
+  const [mantissa, exponent] = (typeof value==="string" ? value : value.toExponential(4)).split("e");
+  return Number(mantissa).toPrecision(5)+"e+"+(Number(exponent)+2)+"%";
+}
 const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 let data,errors=false;
 function val(row,key){
@@ -83,7 +88,7 @@ function render(){
   $("point").textContent=data.precision+" · x = "+fmt(data.x);
   for(const [i,a] of arms.entries()){
     $("f"+a).textContent=titles[data.case][i];$("r"+a).textContent=fmt(r["cs_"+a],10);
-    $("e"+a).textContent="绝对误差 "+fmt(r["cs_error_"+a])+" · 相对 "+(data.relative_state==="defined"?fmt(100*r["cs_relative_"+a],5)+"%":data.relative_state==="zero_reference"?"真值为零":"无真导数");
+    $("e"+a).textContent="绝对误差 "+fmt(r["cs_error_"+a])+" · 相对 "+(data.relative_state==="defined"?percent(r["cs_relative_"+a]):data.relative_state==="zero_reference"?"真值为零":"无真导数");
   }
   $("truth").textContent=fmt(r.truth);$("cd").textContent=fmt(r.central_a)+" / "+fmt(r.central_b);
   let status=arms.flatMap(a=>data.stable[a].map(([l,u])=>"复步 "+a.toUpperCase()+" 在 h = "+step(l)+" 至 "+step(u)+" 的采样点稳定偏离真值。")).join(" ");

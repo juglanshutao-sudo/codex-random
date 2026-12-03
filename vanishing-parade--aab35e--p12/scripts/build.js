@@ -1,7 +1,7 @@
 /* Builds exact A4 SVG sheets and a per-physical-mark, two-stop ledger. */
 const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const root=path.resolve(__dirname,".."),ctx=vm.createContext({});
-for(const name of ["geometry.js","plate.js","press.js"]){
+for(const name of ["geometry.js","plate.js","press.js","flat-mat.js"]){
   vm.runInContext(fs.readFileSync(path.join(root,name),"utf8"),ctx,{filename:name});
 }
 const {Parade:P,Plate:S,Press:T}=ctx;
@@ -20,7 +20,8 @@ function ledger(key){
 }
 for(const key of Object.keys(P.editions)){
   for(const mode of ["complete","blank","proof"])deliver("print/"+key+"-"+mode+".svg",T.sheet(key,mode));
+  deliver("print/"+key+"-mat.svg",ctx.FlatMat.sheet(key));
   deliver("evidence/"+key+"-ledger.csv",ledger(key));
   for(const phase of [0,1])deliver("evidence/"+key+"-"+phase+".svg",S.svg(key,phase));
 }
-console.log(checking?"All 12 derived vectors/ledgers match the physical source.":"Built two A4 kits and four parade views.");
+console.log(checking?"All 14 derived vectors/ledgers match the physical source.":"Built two A4 kits and four parade views.");

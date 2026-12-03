@@ -4,7 +4,7 @@
 
 ## 打开示例
 
-下载项目后用浏览器打开 `report.html`，选择加拿大，展开 CA-OVERLAP。第一条声明借 WORLD 纳入加拿大，第二条又把加拿大列为非排他授权。切换美国，只剩第一条命中。这个报告可直接离线打开。
+下载项目后用浏览器打开 `report.html`，选择加拿大，展开 CA-OVERLAP。第一条声明借 WORLD 纳入加拿大，第二条又把加拿大列为非排他授权。切换新西兰，CA-OVERLAP 只剩第一条命中。这个报告可直接离线打开。
 
 用 Python 3.10+（标准库）查看七份样例的完整审阅报告：
 
@@ -51,3 +51,13 @@ python3 -m unittest discover -s tests -v
 ## 需处理的记录
 
 “处理范围”可以只看需处理的记录，也可专查缺 RecordReference 的行。缺号时，文件名与 Product[n] 可定位到原 XML。权利结论仍按该国的命中声明给出。CSV 与 JSON 提供 needs_action、action_reasons 和中文 explanation。
+
+## 混合目录复核
+
+`report.html` 内置五个产品、两个国家。选择“需处理”可按顺序检查七条记录。用“上一条待处理／下一条待处理”跳至并展开证据；键盘支持 Tab、Enter 和 Alt+↑/↓。筛选“RecordReference 重号”后，可从一份文件跳到同一编号的另一份产品。重复标识按本次输入范围提示，编辑可据文件、发送方及版本判断是否需要改号。每个产品的所有审阅国家保留同一标识提示。
+
+```sh
+python3 rights.py audit examples/03-conflict.xml examples/mixed/atlantic.xml examples/mixed/pacific.xml --countries CA,NZ --out mixed-report
+```
+
+可在源 XML 补上缺号、核实重号的来源并修正互相冲突的地域，再运行相同命令。CSV 的 `reference_occurrences` 列为 JSON 数组，可按文件及 Product 序号回到每个同号来源。

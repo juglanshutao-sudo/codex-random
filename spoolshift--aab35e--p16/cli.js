@@ -18,7 +18,7 @@ function main(argv) {
   }
   if(flags.has("--help")) {
     console.log("node cli.js [--case "+Object.keys(cases).join("|")+" | --scene FILE | --csv FILE --config FILE | --replay FILE | --demo]");
-    console.log(C.help+"\nsave FILE  保存场景和已执行的决定    quit  离开");
+    console.log(C.help+"\nsave FILE  保存实验场景、当前决定与改判对照    quit  离开");
     return;
   }
   if(["--case","--scene","--csv","--replay","--demo"].filter(k=>flags.has(k)).length>1)
@@ -41,7 +41,10 @@ function main(argv) {
     const p=json(flags.get("--config"));
     scene=E.parseCSV(read(flags.get("--csv")),p.tapes,p.params,p.name);
   }
-  if(flags.has("--replay")) record=json(flags.get("--replay"));
+  if(flags.has("--replay")) {
+    record=json(flags.get("--replay"));
+    if(!record || typeof record!=="object") throw new Error("无法识别值班存档。");
+  }
   if(!record && !scene) throw new Error("Unknown case. Use --help to list names.");
   const desk=C.session(scene,record);
   console.log("磁带库的夜班  /  help 查看操作，quit 离开\n"+desk.dispatch("status"));
@@ -55,7 +58,7 @@ function main(argv) {
     try {
       if(cmd.startsWith("save ")) {
         const dest=cmd.slice(5).trim();
-        fs.writeFileSync(dest,JSON.stringify(E.save(desk.state.s),null,2)+"\n",{flag:"wx"});
+        fs.writeFileSync(dest,JSON.stringify(desk.save(),null,2)+"\n",{flag:"wx"});
         console.log("已保存 "+dest);
       } else console.log(desk.dispatch(cmd));
     } catch (err) {console.log("! "+err.message);}

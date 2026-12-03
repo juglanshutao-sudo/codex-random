@@ -34,3 +34,27 @@ V0 提供逐国判定、JSON Lines 和五份边界夹具。V1 提供多文件 CL
 新增缺 RecordReference 的 NZ 产品，原始 02 保留非排他结论，文件及 Product[1] 可定位源记录。Chromium 在 390×844 下实测通过“缺 RecordReference”筛到该行并按 Enter 展开；再切到加拿大冲突，展开同时读到“01 排他授权”和“02 非排他授权”。18 项 Python 测试通过。
 
 同场用完整 Google Play ONIX 下载样本（SHA-256 `a1cf1f4e4d07f281b516d4135869419757e6cc7a937c6143f8d739548ba9b7b5`）和 Kobo 第 04 例运行 CLI。Google 原始记录 `myid.9789999999991` 声明 WORLD=01，US/CA/BR/DE 四行均为 exclusive。Kobo 的 US/CA/BR 为 exclusive、DE 为 not_for_sale，原始声明均可定位。[Google Play Books 帮助](https://support.google.com/books/partner/answer/6374180?hl=en-GB) · [Google Play 官方完整 XML 文件](https://storage.googleapis.com/support-kms-prod/OXuob0ET7TTcHUmALoK3p14kWxbJX3nvWDWQ)
+
+## V3 混合目录复验
+
+在一个批次审阅三个输入文件。五个产品 × CA、NZ 共十行，其中七行需处理。缺号两行、同号四行、权利冲突两行；其中加拿大 SHARED-17 同时命中重号和冲突，按行只计一次。加拿大与新西兰两行来源属于同一产品时不会互相触发重号。
+
+| 定位 | 依据 | 预期结果 |
+| --- | --- | --- |
+| pacific.xml · Product[1] · NZ | 无 RecordReference，NZ=02 | 缺号；保留非排他 |
+| atlantic.xml · Product[1] · CA | 与 pacific.xml · Product[2] 同号 SHARED-17；本行 WORLD=02 | 重号；保留非排他，可跳到另一来源 |
+| pacific.xml · Product[2] · CA | WORLD=01 与 CA=02 同时覆盖加拿大 | 重号及权利冲突；保留双方路径、代码和中文含义 |
+| atlantic.xml · Product[2] · NZ | 三个显式国家之外使用 ROW=03 | 明确不可售，处理项为空 |
+
+21 项标准库测试通过。测试逐行对齐 JSON、CSV、内嵌 HTML 的来源、结论、待修理由、同号位置及解释，并在临时副本补缺号、分开重号、补上国家排除后，复跑同一 CLI 确认 10 行全部清空待修项。官方 Google Play 原始 XML 与 Kobo 夹具另外复跑八行，得到上节记载的原始类别和结果。
+
+在实际 Chromium 的 390×844 及 1280×880 视口中，使用键盘依次跳到缺号行、冲突行以及另一份文件的重号产品；验证搜索空结果时导航禁用，两种宽度均无横向溢出。截图记录了聚焦加拿大重号／冲突行的状态。[手机截图](evidence/review-390.png) · [桌面截图](evidence/review-1280.png)
+
+```sh
+python3 -m unittest discover -s tests -v
+# 可选浏览器复验。需 Playwright 与 Chromium，主工具及单元测试均只需 Python 标准库。
+python3 tests/browser_report.py --shots /tmp/onix-browser-proof
+# 完整官方 XML 可另存于本地；探针先核对摘要再运行八行 CLI 断言。
+curl -fL 'https://storage.googleapis.com/support-kms-prod/OXuob0ET7TTcHUmALoK3p14kWxbJX3nvWDWQ' -o /tmp/onix-google.xml
+python3 tests/verify_google.py /tmp/onix-google.xml
+```

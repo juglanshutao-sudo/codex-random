@@ -222,7 +222,15 @@ def check_flow():
     print("PASS: exact rational reference, ties, limits, custom groups, CSV regeneration, CLI, local HTTP")
 
 
+def precision_regression():
+    from model import Scenario, solve
+    result = solve(Scenario(capacity=1, low=0, high=1, p=1e-100, group=1, rho=0, empty=1, excess=1))
+    assert result["best"] == [0, 1]  # tied under the public relative tolerance
+    assert result["rows"][0]["policy_regret"] == 1e-100
+    assert result["regret"] == 1e-100
+
 if __name__=="__main__":
+    precision_regression()
     parser=argparse.ArgumentParser()
     parser.add_argument("--reference",action="store_true")
     args=parser.parse_args()

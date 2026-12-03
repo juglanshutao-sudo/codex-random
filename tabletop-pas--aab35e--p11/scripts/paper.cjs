@@ -11,4 +11,24 @@ function paperScore(S,part) {
   return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交班 / '+label+'</title><style>'+css+'</style><body><nav class="tools"><a href="../index.html">返回排练</a> <button type="button" onclick="window.print()">打印'+label+'</button></nav>'+sheets+'</body></html>';
 }
 function paperMat(S){return "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>交班 / 桌垫</title><style>*{box-sizing:border-box}body{margin:18px;font:16px/1.6 system-ui,\"Microsoft YaHei\",sans-serif;color:#28382e}nav{margin-bottom:18px}a,button{color:inherit;padding:5px 9px}svg{width:min(240mm,100%);height:auto;display:block}p{max-width:240mm}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}nav{display:none}svg{width:240mm;height:150mm}p{font-size:10pt;margin:2mm 0}}</style><body><nav><a href=\"../index.html\">返回排练</a><button type=\"button\" onclick=\"window.print()\">打印桌垫</button></nav>"+S.matSVG()+"<p>以 100%／实际尺寸打印到 A4 横向纸。用尺测左下方校准线，应为 5 cm。把笔心放在「西」十字，笔尖向右。甲坐左席，乙坐右席。缩放时需同比例调整笔长、握点间距和各站距离。</p></body></html>";}
-if(typeof module!=='undefined' && module.exports) module.exports={paperScore,paperMat};
+function practiceCard(S) {
+  const clock=beat=>{const r=S.reading(beat);return '第 '+r.number+' 拍 · '+r.half;};
+  const actor={L:'甲',R:'乙'};
+  function diagram(beat) {
+    const f=S.at(beat), edge=[S.point(f.s,-7.5),S.point(f.s,7.5)];
+    const xy=point=>point.map(v=>(v*10).toFixed(2));
+    const [a,b]=edge.map(xy);
+    let shapes='<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="#ad7527" stroke-width="5" stroke-linecap="round"/>';
+    for(const h of ['L','R']){
+      const [x,y]=xy(f.hands[h]), color=h==='L'?'#355548':'#92482f';
+      shapes+='<circle cx="'+x+'" cy="'+y+'" r="4.5" stroke="'+color+'" fill="'+(f.s[h]?color:'#fffcf0')+'" stroke-width="2"/><text x="'+x+'" y="'+(+y+16)+'" text-anchor="middle" fill="'+color+'" font-size="12">'+actor[h]+'</text>';
+    }
+    return '<svg viewBox="0 32 240 118" role="img" aria-label="'+S.contact(f.s)+'"><path d="M0 80h240" stroke="#c1b99e" stroke-dasharray="4 4"/>'+shapes+'</svg>';
+  }
+  const blocks=S.lessons.map(l=>{
+    const frames=[[l.begin,'摆位'],[(l.touch+l.release)/2,'双方留指'],[l.release+.125,'原手让开'],[l.end,'接稳']];
+    return '<section><h2>'+l.title+'　／　共握 '+(l.release-l.touch)+' 拍</h2><p>'+l.setup+'</p><div class="strip">'+frames.map(([t,label],i)=>'<figure>'+diagram(t)+'<figcaption><b>'+label+'</b>　'+(i===3?'片段结束':clock(t))+'<br>'+S.contact(S.at(t).s)+'</figcaption></figure>').join('')+'</div></section>';
+  });
+  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交班 / 两次交班练习卡</title><style>*{box-sizing:border-box}body{background:#faf7e9;color:#29372d;max-width:1020px;margin:20px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif}a,button{color:inherit;padding:5px 9px}h1,h2{font-family:serif;margin:8px 0}h1{font-size:36px}h2{font-size:23px}p{margin:4px 0}section{border-top:1px solid #646d59;margin:13px 0 0;padding:7px 0}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}figure{padding:4px 6px;margin:0;background:#eee9d8}figure svg{display:block;width:100%;height:auto}figcaption{font-size:13px}footer{margin:10px 0}@media(max-width:580px){.strip{grid-template-columns:repeat(2,1fr)}}@page{size:A4 landscape;margin:12mm}@media print{nav{display:none}body{margin:0;padding:0;font-size:10pt;max-width:none;background:white}.strip{grid-template-columns:repeat(4,1fr)}figure svg{height:28mm}h1{font-size:21pt}h2{font-size:15pt}section{break-inside:avoid;margin:2mm 0}figcaption{font-size:9pt}}</style><body><nav><a href="../index.html">返回排练</a> <button onclick="window.print()">打印练习卡</button></nav><h1>两次交班</h1><p>一人一指。先看四格，再把眼睛移到桌垫，两人静默共数。实心是接触，空心是离开。格下数字是截图时的当前拍。</p>'+blocks.join('')+'<footer>互换角色再做一次：接手人感到旧手离开时，说出刚才共同握住的是半拍还是两拍。慢谱 36 BPM。</footer></body></html>';
+}
+if(typeof module!=='undefined' && module.exports) module.exports={paperScore,paperMat,practiceCard};

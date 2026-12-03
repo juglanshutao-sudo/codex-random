@@ -7,7 +7,7 @@ function rig(store){
  const el=()=>({value:"",innerHTML:"",textContent:"",dataset:{},addEventListener(name,fn){this[name]=fn},focus(){},reportValidity(){return true}});
  const els=Object.fromEntries(["#stage","#notice","#port","#mode","#seed","#config"].map(k=>[k,el()]));els["#port"].value="0";els["#seed"].value="41";els["#mode"].value="weave";
  const doc={querySelector:k=>els[k],body:{},activeElement:null};const session={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v};
- new Function('document','location','sessionStorage',f['game.js']+f['art.js']+f['voyage.js']+f['table.js'])(doc,{pathname:'/ferry/index.html'},session);
+ new Function('document','location','sessionStorage',f['game.js']+f['art.js']+f['voyage.js']+f['workshop.js']+f['table.js'])(doc,{pathname:'/ferry/index.html'},session);
  const stage=els["#stage"],click=(name,val)=>stage.click({target:{closest:()=>({dataset:{[name]:String(val)},hasAttribute:k=>k==='data-'+name})}});
  return {els,stage,act:v=>click('act',v),pick:v=>click('slot',v)};
 }
@@ -46,6 +46,6 @@ for(const [p,fn] of ['print/reed.html','print/mist.html'].entries()){
 }
 return {checks:checks.length,passed:checks};
 }
-const keys=["game.js","art.js","voyage.js","table.js","print/reed.html","print/mist.html"];
+const keys=["game.js","art.js","voyage.js","workshop.js","table.js","print/reed.html","print/mist.html"];
 const files=Object.fromEntries(keys.map(k=>[k,fs.readFileSync(path.join(__dirname,"..",k),"utf8")]));
 console.log(JSON.stringify(assess(files),null,2));

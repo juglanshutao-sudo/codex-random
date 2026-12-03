@@ -150,6 +150,26 @@ const Supper = (() => {
     for(const a of sequence){const result=step(s,a);if(!result.ok) throw Error("第 "+(s.beat+1)+" 拍 "+a+" · "+result.message);s=result.state;}
     return s;
   }
-  return {motifs,band,acts,actions,labels,start,step,reason,station,score,curtain,play,orderState,heldLost};
+  function compareTakes(act,original,changed){
+    const first=play(act,original),second=play(act,changed);
+    if(!first.ended||!second.ended)throw Error("对照需要两份完整走位");
+    let shared=0;
+    while(shared<original.length&&shared<changed.length&&original[shared]===changed[shared])shared++;
+    const same=original.length===shared&&changed.length===shared;
+    const disposition={fed:"送达",broken:"盘碎",returned:"退盘失单",rod:"留在杆上",hand:"留在手中"};
+    function summarize(s){
+      const c=curtain(s);
+      return {score:c.score,served:c.served,missed:acts[act].orders.length-c.served,cheers:c.cheers,broken:c.broken,
+        dishes:acts[act].orders.map(([id])=>motifs[id][1]+" "+disposition[s.plates.find(p=>p.id===id).where]),
+        saves:s.plates.filter(p=>p.caught).map(p=>motifs[p.id][1]),beat:s.beat};
+    }
+    function actionName(seq){
+      if(!seq[shared])return "已经谢幕";
+      const before=play(act,seq.slice(0,shared));
+      return seq[shared]==="T"&&heldLost(before)?"退盘":labels[seq[shared]];
+    }
+    return {divergence:same?null:shared+1,moves:same?[]:[actionName(original),actionName(changed)],original:summarize(first),changed:summarize(second)};
+  }
+  return {motifs,band,acts,actions,labels,start,step,reason,station,score,curtain,play,orderState,heldLost,compareTakes};
 })();
 if(typeof module!=="undefined"&&module.exports) module.exports=Supper;

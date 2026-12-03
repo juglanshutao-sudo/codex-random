@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import ParseError
 
-from model import audit_xml, markets
+from model import audit_xml, link_references, markets
 
 
 HERE = Path(__file__).resolve().parent
@@ -27,7 +27,7 @@ def csv_text(rows):
     output = io.StringIO(newline="")
     writer = csv.writer(output)
     writer.writerow(["input", "product", "RecordReference", "country", "status", "evidence",
-                     "review_notes", "product_restrictions", "needs_action", "action_reasons", "explanation"])
+                     "review_notes", "product_restrictions", "needs_action", "action_reasons", "explanation", "reference_occurrences"])
     for row in rows:
         evidence = []
         for statement in row["statements"]:
@@ -36,7 +36,8 @@ def csv_text(rows):
         writer.writerow([sheet_cell(row["file"]), row["product"], sheet_cell(row["record_reference"]),
                          row["country"], row["status"], " | ".join(evidence), " | ".join(row["issues"]),
                          " | ".join(row["restrictions"]), str(row["needs_action"]).lower(),
-                         " | ".join(row["action_reasons"]), row["explanation"]])
+                         " | ".join(row["action_reasons"]), row["explanation"],
+                         json.dumps(row["reference_occurrences"], ensure_ascii=False)])
     return output.getvalue()
 
 
@@ -78,12 +79,17 @@ def main(argv=None):
         if not inputs:
             raise ValueError("No XML files found")
         rows = []
+        seen = set()
         for file in inputs:
+            location = file.resolve()
+            if location in seen:
+                continue
+            seen.add(location)
             try:
                 rows.extend(audit_xml(file.read_bytes(), countries, str(file)))
             except (OSError, ValueError, ParseError) as exc:
                 raise ValueError(f"{file}: {exc}") from exc
-        write_reports(args.out, rows)
+        write_reports(args.out, link_references(rows))
     except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 2

@@ -7,8 +7,8 @@
   "slug": "vanishing-parade",
   "title": "少一把伞",
   "category": "A",
-  "version": "V2",
-  "status": "纸样与可重复构建已修正，待复验",
+  "version": "V3",
+  "status": "V3 作者回归通过，待独立复验",
   "entry": "index.html",
   "summary": "两条实体纸带移一孔，撑伞者从六变五或七变六。套印原件追踪身份，再由两站线尾补回缺失的伞骨。",
   "keywords": [
@@ -27,20 +27,23 @@
     "evidence/v0-enumeration.json",
     "evidence/geometry.json",
     "evidence/quay-1.png",
-    "docs/iterations.md"
+    "docs/iterations.md",
+    "evidence/trace-mat.json",
+    "evidence/screens/mobile-quay-trace.png"
   ],
   "commands": [
     "node scripts/v0.js",
     "node scripts/verify.js",
     "node scripts/build.js --check",
     "python scripts/screen.py --out evidence/screens",
-    "node scripts/print-witness.js"
+    "node scripts/print-witness.js",
+    "node scripts/trace-mat.js"
   ],
   "verification": {
     "geometry": "沿用 V1 已复跑",
     "artwork": "V1 独立盲数通过；V2 舞台太阳为定点数值",
-    "browser": "V1 CI 已保存八张截图",
-    "hardware": "未做实体剪贴验证",
-    "independent_review": "V1 评审发现纸样指引缺陷；V2 待复验"
+    "browser": "Chromium 离线本地资源，桌面/手机共十二张截图",
+    "hardware": "底板与纸样的 SVG 尺寸通过；未验证实体打印、剪贴或操作手感",
+    "independent_review": "V1 无标注图片经独立盲数、V2 复验通过；V3 待独立审查"
   }
 }

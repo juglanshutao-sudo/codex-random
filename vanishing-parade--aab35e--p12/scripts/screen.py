@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "evidence" / "screens")
+    parser.add_argument("--local-route", action="store_true", help="Supply local files through Playwright routing for browsers that block file URLs.")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     errors = []
@@ -24,9 +26,17 @@ def main():
             context = browser.new_context(viewport={"width": size[0], "height": size[1]},
                                           reduced_motion="reduce", has_touch=label == "mobile")
             context.set_offline(True)
+            if args.local_route:
+                def local_file(route):
+                    path = (ROOT / unquote(urlparse(route.request.url).path.lstrip("/"))).resolve()
+                    if ROOT in path.parents and path.is_file():
+                        route.fulfill(path=path)
+                    else:
+                        route.abort()
+                context.route("http://127.0.0.1/**", local_file)
             page = context.new_page()
             page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto((ROOT / "index.html").as_uri())
+            page.goto("http://127.0.0.1/index.html" if args.local_route else (ROOT / "index.html").as_uri())
             for edition, count, solution in [("quay", 6, (-4, 4)), ("lantern", 7, (-8, 8))]:
                 page.select_option("#edition", edition)
                 ink = None
@@ -57,6 +67,29 @@ def main():
                 page.locator("#tracePanel summary").click()
                 assert page.locator("#ledger tr").count() > 1
                 page.locator("#tracePanel summary").click()
+                page.select_option("#pin", "UB.C.5")
+                assert page.locator("#projection [data-pin='UB.C.5']").count() == 2
+                assert page.locator("#picture [data-pin='UB.C.5']").count() == 1
+                assert [x.get_attribute("data-dest") for x in page.locator("#projection figure").all()] == ["1", "0"]
+                page.select_option("#traceView", "slot")
+                assert page.locator("#origin").input_value() == "0"
+                assert "来自 B 位" in page.locator("#provenance").inner_text()
+                page.click("#shift")
+                assert page.locator("#origin").input_value() == "1"
+                assert page.locator("#pin").input_value() == "UB.C.5"
+                page.click("#shift")
+                page.select_option("#origin", str(count-1))
+                assert page.locator("#pin").is_disabled()
+                assert "没有人物笔画" in page.locator("#routeNote").inner_text()
+                page.select_option("#traceView", "source")
+                page.select_option("#origin", "1")
+                lower_id = page.locator("#pin option[value^='LB.']").first.get_attribute("value")
+                page.select_option("#pin", lower_id)
+                assert [x.get_attribute("data-dest") for x in page.locator("#projection figure").all()] == ["1", "1"]
+                assert "位移 0 mm" in page.locator("#routeNote").inner_text()
+                page.select_option("#pin", "UB.C.5")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#tracePanel").screenshot(path=str(args.out / f"{label}-{edition}-trace.png"))
                 page.click("#solve")
                 assert page.locator("#puzzlePanel").is_visible()
                 page.click("#check")

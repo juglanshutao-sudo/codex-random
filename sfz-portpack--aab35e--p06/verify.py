@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,7 +34,8 @@ class PortpackTests(unittest.TestCase):
 
     def cli(self, *args, success=True):
         proc = subprocess.run([sys.executable, str(PROJECT / "sfzpack.py"), *map(str, args)],
-                              cwd=self.base, text=True, capture_output=True)
+                              cwd=self.base, encoding='utf-8', capture_output=True,
+                              env=dict(os.environ, PYTHONUTF8='1'))
         if success:
             self.assertEqual(proc.returncode, 0, proc.stderr)
         else:
@@ -197,6 +199,37 @@ class PortpackTests(unittest.TestCase):
         self.assertIn("Keys/empty", built["directories"])
         self.assertIn("Keys/navigate", built["directories"])
         self.assertEqual({r["path"] for r in built["files"] if "sample" in r["roles"]}, {"Keys/" + filename})
+
+    def test_recipient_locates_and_recovers_one_missing_layer(self):
+        pack(self.root, ENTRY, self.output)
+        shutil.rmtree(self.root)
+        destination = self.base / "Moved library"
+        self.assertIn("Studio.sfz", self.cli("unpack", self.output, destination).stdout)
+        expected = inventory(destination, ENTRY)
+        hits = json.loads(self.cli("locate", self.output, "Warm Note.wav").stdout)
+        self.assertEqual({row["path"] for row in hits}, {FELT, BRIGHT})
+        self.assertTrue(all(row["references"] == [REGIONS + ":2", REGIONS + ":3"] for row in hits))
+        (destination / FELT).unlink()
+        self.assertIn("exact relative path", self.cli("restore", self.output, destination, "Warm Note.wav", success=False).stderr)
+        self.cli("restore", self.output, destination, FELT)
+        self.assertEqual(expected, inventory(destination, ENTRY))
+        self.assertIn("already exists", self.cli("restore", self.output, destination, FELT, success=False).stderr)
+        (destination / FELT).unlink()
+        (destination / ENTRY).write_text("// new mix", encoding="utf8")
+        self.assertIn("mapping differs", self.cli("restore", self.output, destination, FELT, success=False).stderr)
+        self.assertFalse((destination / FELT).exists())
+
+    def test_failed_delivery_cleans_only_new_directory(self):
+        pack(self.root, ENTRY, self.output)
+        bad = self.replace_zip(self.output, lambda name, data: None if name == "library/" + FELT else data)
+        destination = self.base / "Delivery"
+        self.cli("unpack", bad, destination, success=False)
+        self.assertFalse(destination.exists())
+        destination.mkdir()
+        unrelated = destination / "keep.txt"
+        unrelated.write_bytes(b"keep")
+        self.cli("unpack", self.output, destination, success=False)
+        self.assertEqual(unrelated.read_bytes(), b"keep")
 
     def test_deterministic_and_existing_destinations(self):
         pack(self.root, ENTRY, self.output)

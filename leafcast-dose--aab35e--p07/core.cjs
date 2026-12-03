@@ -1,4 +1,5 @@
 "use strict";
+const {mapLeaf,inspectLayout,describeIssue}=require("./layout.cjs");
 
 function fail(at, advice) { throw new Error(at + " — " + advice); }
 function fields(value, at, allowed) {
@@ -46,7 +47,7 @@ function calibration(frame) {
     x_cm_per_px:xScale, y_cm_per_px:yScale,
     x_ruler:ruler(frame.check_x, xScale, "x"), y_ruler:ruler(frame.check_y, yScale, "y")};
 }
-function measureMask(source, frame, at) {
+function parseMask(source, at) {
   if (typeof source !== "string") fail(at, "缺少 PBM 文件。");
   const plain = source.replace(/#[^\r\n]*/g, " ").trim();
   const header = /^P1\s+([0-9]+)\s+([0-9]+)\s+/.exec(plain);
@@ -56,6 +57,10 @@ function measureMask(source, frame, at) {
   if (!Number.isSafeInteger(count) || count < 1 || count > 16000000) fail(at, "PBM 须有 1 至 16000000 像素。");
   const bits = plain.slice(header[0].length).replace(/\s+/g, "");
   if (bits.length !== count || /[^01]/.test(bits)) fail(at, "PBM 像素数量或取值有误；只接受 0 与 1。");
+  return {width,height,bits};
+}
+function measureMask(image, frame, at) {
+  const {width,height,bits} = image;
   const {x,y,w,h} = frame;
   if (x + w > width || y + h > height) fail(at + ".frame", "工作框越过图像；核对原图尺寸和裁切位置。");
   const cols = Math.min(48,w), rows = Math.min(16,h);
@@ -113,9 +118,10 @@ function plan(job, readMask, issueBy) {
   if (issued && !layout) fail("layout_note","签发前填写同槽兼容性与各叶不重叠的摆位复核记录。");
   const seen = new Set();
   const total = {loss_cm2:0,retained_g:0,charged_g:0,stock_ml:0};
+  const placed = [];
   const leaves = job.leaves.map((leaf, index) => {
     const at = "leaves[" + index + "]";
-    fields(leaf,at,["id","profile","mask","target_mm","review","area_check"]);
+    fields(leaf,at,["id","profile","mask","target_mm","review","area_check","placement"]);
     const id = label(leaf.id,at+".id");
     if (seen.has(id)) fail(at+".id","叶号重复："+id);
     seen.add(id); profileMatch(leaf,at,p.id);
@@ -128,7 +134,19 @@ function plan(job, readMask, issueBy) {
       review = {by:label(leaf.review.by,at+".review.by"),note:label(leaf.review.note,at+".review.note")};
     }
     if (issued && !review) fail(at+" "+id,"缺少缺损复核人或划分依据；检查原图、修订掩模后补记。");
-    const measured = measureMask(readMask(mask),frame,at+" "+id+" "+mask);
+    const image = parseMask(readMask(mask),at+" "+id+" "+mask);
+    const measured = measureMask(image,frame,at+" "+id+" "+mask);
+    const placement = leaf.placement;
+    let envelope = null;
+    if (placement !== undefined) {
+      fields(placement,at+".placement",["dx_px","dy_px","footprint"]);
+      for (const key of ["dx_px","dy_px"])
+        if (!Number.isSafeInteger(placement[key]) || Math.abs(placement[key]) > 16000000)
+          fail(at+".placement."+key,"填写带正负号的整数像素平移。");
+      const path=label(placement.footprint,at+".placement.footprint");
+      envelope=parseMask(readMask(path),at+" "+id+" footprint "+path);
+    }
+    placed.push(mapLeaf(id,frame,image,placement,envelope));
     const area = measured.loss_pixels * frame.cm2_per_px;
     let crosscheck = null;
     if (leaf.area_check !== undefined) {
@@ -162,7 +180,9 @@ function plan(job, readMask, issueBy) {
   };
   if (issued && capacity.over)
     fail("capacity","缺损合计 "+number(capacity.used_cm2)+" / "+number(capacity.frame_cm2)+" cm² 超框；请核对重复录入与同槽摆位后重签。");
-  return {schema:1,vat,capacity,status:issued?"issued":"draft",issued_by:by,layout_note:layout,
+  const registration=inspectLayout(placed,frame);
+  if (issued && !registration.ok) fail("registration", registration.issues.map(describeIssue).join(" / "));
+  return {schema:1,vat,capacity,registration,status:issued?"issued":"draft",issued_by:by,layout_note:layout,
     profile:p,trial:{...t,bulk_cm3_g:bulk},stock:s,balance:job.balance || null,
     retention_basis:job.balance?"whole-vat":"nominal",retention_fraction:retention,frame,leaves,total};
 }
@@ -174,14 +194,15 @@ function csvText(value) {
   return '"' + text.replace(/"/g,'""') + '"';
 }
 function formatReport(r, format) {
+  if (format === "svg") return require("./proof.cjs").proof(r);
   if (format === "json") return JSON.stringify(r,null,2) + "\n";
   if (format === "csv") {
-    const header = ["kind","vat","status","issued_by","leaf","target_mm","loss_px","loss_cm2","retained_g","charged_g","stock_ml","stock_id","trial_id","retention_basis","retention_fraction","mask","review_by","frame_cm2","combined_loss_cm2","capacity_over"];
-    const row = (kind,x) => [kind,r.vat,r.status,r.issued_by || "",x.id || "",x.target_mm ?? "",x.loss_pixels ?? "",x.loss_cm2,x.retained_g,x.charged_g,x.stock_ml,r.stock.id,r.trial.id,r.retention_basis,r.retention_fraction,x.mask || "",x.review?.by || "",r.capacity.frame_cm2,r.capacity.used_cm2,r.capacity.over];
+    const header = ["kind","vat","status","issued_by","leaf","target_mm","loss_px","loss_cm2","retained_g","charged_g","stock_ml","stock_id","trial_id","retention_basis","retention_fraction","mask","review_by","frame_cm2","combined_loss_cm2","capacity_over","layout_ok","layout_issues","footprint_coverage"];
+    const row = (kind,x) => [kind,r.vat,r.status,r.issued_by || "",x.id || "",x.target_mm ?? "",x.loss_pixels ?? "",x.loss_cm2,x.retained_g,x.charged_g,x.stock_ml,r.stock.id,r.trial.id,r.retention_basis,r.retention_fraction,x.mask || "",x.review?.by || "",r.capacity.frame_cm2,r.capacity.used_cm2,r.capacity.over,r.registration.ok,r.registration.issues.map(describeIssue).join(" | "),r.registration.coverage];
     return [header,...r.leaves.map(x=>row("LEAF",x)),row("TOTAL",r.total)]
       .map(cells=>cells.map(csvText).join(",")).join("\r\n")+"\r\n";
   }
-  if (format !== "sheet") fail("format","选择 sheet、csv 或 json。");
+  if (format !== "sheet") fail("format","选择 sheet、csv、json 或 svg。");
   const f = r.frame, p = r.profile, t = r.trial;
   const n = number;
   const lines = ["补纸槽浆量单  |  "+r.vat,
@@ -195,6 +216,8 @@ function formatReport(r, format) {
     "工作框  左 "+f.x+" 上 "+f.y+" 宽 "+f.w+" 高 "+f.h+" px；实宽 "+n(f.width_cm)+" × 高 "+n(f.height_cm)+" cm",
     "单位面积 "+n(f.cm2_per_px)+" cm²/px；X/Y 复尺偏差 "+n(f.x_ruler.residual_cm)+" / "+n(f.y_ruler.residual_cm)+" cm",
     "槽窗校验  "+n(r.capacity.used_cm2)+" / "+n(r.capacity.frame_cm2)+" cm²   "+(r.capacity.over ? "超框，暂缓签发；核对重复录入与同槽摆位。" : "面积未超框。"),
+    "轮廓依据  "+({ "full-footprints":"各叶完整轮廓已配准。", "single-loss-only":"单叶仅测缺损；没有完整轮廓。", incomplete:"多叶工单缺少完整轮廓，暂缓签发。" }[r.registration.coverage]),
+    ...r.registration.issues.map(describeIssue),
     "排布  "+(r.layout_note || "待填写"),"",
     "分叶明细  ·  框内 # 全损  + 部分缺损  . 完整（最多 48 × 16 格缩览）"];
   for (const leaf of r.leaves) {

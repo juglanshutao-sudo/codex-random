@@ -25,3 +25,41 @@ jobs:
           python3 -m pip -q install 'playwright==1.55.0' 'scipy==1.16.2' 'pillow==11.3.0'
           fc-match ':lang=zh-cn'
       - run: python3 _lab/batches/20261202-aab35e60dc/run-checks.py
+
+  send-instrument:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: sfz-portpack--aab35e--p06
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python sfz-portpack--aab35e--p06/verify_sfizz.py --send instrument.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sfizz-original-instrument
+          path: instrument.zip
+          retention-days: 3
+  receive-instrument:
+    needs: send-instrument
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: sfz-portpack--aab35e--p06
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sfizz-original-instrument
+          path: sender
+      - run: python sfz-portpack--aab35e--p06/verify.py
+      - run: python sfz-portpack--aab35e--p06/verify_sfizz.py --receive sender/instrument.zip

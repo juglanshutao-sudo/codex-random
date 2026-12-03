@@ -113,9 +113,12 @@ def public_row(row):
 
 
 def solve(s):
-    # Input probabilities are Python binary64 parameters; N<=200 bounds the needed
-    # exponent range. 50 significant digits exceeds the declared 1e-12 tie precision.
-    with localcontext(Context(prec=50, Emin=-999999, Emax=999999)):
+    # Resolve changes around a unit-sized baseline even when an input rate or
+    # cost is subnormal. Include guard digits for the at-most-200 trials.
+    values = (s.p, s.rho, s.empty, s.excess)
+    small_exponent = min((Decimal(str(v)).adjusted() for v in values if v), default=0)
+    precision = max(50, 50 - small_exponent)
+    with localcontext(Context(prec=precision, Emin=-999999, Emax=999999)):
         return _solve(s)
 
 

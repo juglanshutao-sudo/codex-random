@@ -63,6 +63,12 @@ const brokenCue=play(1,"WWWWW");
 check(!game.orderState(brokenCue,acts[1].orders[0]).available&&game.orderState(brokenCue,acts[1].orders[0]).reason==="盘已碎","broken dessert no longer recommended");
 equal(game.orderState(brokenCue,acts[1].orders[1]).earliest,16,"reachable wave service");
 check(!step(start(),"C").ok,"early bow unavailable while orders feasible");
+const pair=game.compareTakes(0,"FFRRTWWWTLTLSC",routes.safe[0]);
+equal([pair.divergence,pair.moves,pair.original.missed,pair.changed.missed],[7,["候拍","端送"],1,0],"first actual fork and lost order");
+equal([pair.original.score,pair.changed.score],[35,65],"fork snapshots recomputed from full sequences");
+const riskyPair=game.compareTakes(3,routes.safe[3],routes.high[3]);
+equal(riskyPair.changed.saves,["梅花","折扇"],"replayed saves name the props");
+check(game.compareTakes(1,routes.safe[1],routes.safe[1]).divergence===null,"identical walks have no divergence");
 let samples=0;
 for(let i=0;i<4;i++){
   // Cover branches and invalid inputs at every reachable state up to depth 5.

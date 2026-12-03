@@ -39,3 +39,11 @@
 本作的货物轮廓、纹饰、印签、虚构词根、规则和软件均为本项目原创，运行时只使用本机字体。实验目标是让参与者能指出哪些旧词被自己继承、哪些辨认因同音失手。这里的策略数据不能据以估计真实玩家或自然语言的演化。真人分代试玩、实物纸张遮光和剪卡辨识尚待实测。
 
 项目 `heirloom-lexicon--aab35e--p10`，负责人 `/root/p10`，批次 `20261202-aab35e60dc`。
+
+## 终局加玩与打印件
+
+选一封已开封的口信，并排看真件和所选件，再试着收回一张旧签、教一件未见的货物。界面逐代重放同一批目标，显示两件货后来的名字和四封指认结果。雾屿、散词、种子 73 的可复现实例在[一航实录](docs/example.md)。
+
+- [苇湾 A4 打印包](evidence/browser/reed.pdf) · [雾屿 A4 打印包](evidence/browser/mist.pdf)
+- [手机口信与最后一件货](evidence/browser/mobile-last-cargo-with-order.png) · [终局换签对照](evidence/browser/desktop-swapped-inheritance.png)
+- 运行 `node tests/workshop.cjs` 复现 2,592 次换签。详见[原始输出](evidence/workshop.json)与[Chromium 记录](evidence/browser/results.json)。

@@ -8,6 +8,7 @@ import math
 import shutil
 import subprocess
 import tempfile
+from verify_layout import verify_layout
 
 ROOT = Path(__file__).resolve().parent
 NODE = shutil.which("node")
@@ -57,7 +58,7 @@ def main():
         require(math.isclose(paper["total"]["stock_ml"], 163.2), "published example")
         oversized = work / "inputs/over-capacity.json"
         require(inspect(oversized)["capacity"]["remaining_cm2"] == -12, "36 / 24 cm²")
-        for fmt in ("sheet", "csv", "json"):
+        for fmt in ("sheet", "csv", "json", "svg"):
             target = work / ("over." + fmt)
             invalid = run(cli, "issue", oversized, "--by", "B", "--format", fmt, "--out", target, ok=False)
             require("capacity" in invalid.stderr and not target.exists() and not invalid.stdout, fmt)
@@ -79,6 +80,7 @@ def main():
         manifest.write_text(json.dumps(model), encoding="utf-8")
         run(cli, "issue", manifest, "--by", "B", "--out", bad)
         require(bad.is_file(), "repair and reissue")
+        verify_layout(work, run, require)
     print("CLI PASS | 8 + 12 = 20 mL | literature 163.2 mL | digests, exports, rejection, recovery")
 
 

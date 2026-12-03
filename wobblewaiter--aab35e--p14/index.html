@@ -13,19 +13,27 @@
       <div class="stagehead"><div><p class="kicker" id="part"></p><h2 id="act-name"></h2></div><div class="counter"><span>下一拍</span><strong id="beat"></strong></div></div>
       <div class="scenery"><canvas id="stage" aria-hidden="true"></canvas></div>
       <div id="positions" aria-label="各台位花盘"></div>
+      <div id="cue-strip" aria-label="本拍危盘与交付台位"></div>
       <div class="console">
         <div class="toolhead"><h3>阿杳的走位</h3><p id="hand"></p></div>
+        <div id="scrub" hidden>
+          <label for="seek">回演位置 <output id="seek-at"></output></label>
+          <input id="seek" type="range" min="0" step="1" value="0">
+          <button id="fork">从下一拍改演</button>
+        </div>
+        <div id="branch-note" hidden><span id="branch-caption"></span><button id="discard">退出改演</button></div>
         <div id="actions" aria-label="节拍指令"></div>
         <p id="feedback" role="status" aria-live="polite"></p>
       </div>
       <section id="ending" hidden aria-label="本幕尾声"></section>
+      <section id="comparison" hidden aria-label="两份走位对照"></section>
     </section>
     <aside class="bill">
       <div class="billmast"><span lang="en">SUPPER CLUB</span><span aria-hidden="true">✦</span></div>
       <h2>今夜节目单</h2><p id="menu"></p>
       <h3 class="rubric">乐手的休止</h3><ol id="orders"></ol>
       <div class="tally"><div><span>本幕计分</span><strong id="score"></strong></div><div><span>本幕最高</span><strong id="best"></strong></div></div>
-      <details id="takes"><summary>走位录制</summary><p>选一条录制，逐拍查看阿杳的走位。</p><div id="tapes"></div></details>
+      <details id="takes"><summary>走位录制</summary><p>选录制后可拖到任一拍，保留原本，从下一拍亲自改演。</p><div id="tapes"></div></details>
       <button class="restart" id="restart">↻　从本幕第一拍重来</button>
     </aside>
   </div>

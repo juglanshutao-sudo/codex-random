@@ -26,10 +26,10 @@ details{margin-top:16px}summary{color:var(--mint);cursor:pointer}textarea{displa
 <p id="message" role="status"></p><pre id="result" tabindex="0" aria-label="命令输出"></pre></section>
 
 <details><summary>本地场景与存档</summary>
-<section><p>上传场景 JSON、决策存档 JSON 或请求 CSV 即可开始。CSV 使用下方的卷号与设备参数。</p>
+<section><p>上传场景 JSON、实验存档 JSON 或请求 CSV 即可开始。带有改判的存档会恢复原班次与当前班次。CSV 使用下方的卷号与设备参数。</p>
 <label for="settings">CSV 设备参数（JSON）</label><textarea id="settings" rows="3" spellcheck="false">{"tapes":["A","B","C"],"params":{"mount":3,"unload":2,"seek":1,"read":1,"aging":12}}</textarea>
 <label for="source">打开本地文件</label> <input type="file" id="source" accept=".json,.csv">
-<button type="button" id="save">导出当前班次</button></section></details>
+<button type="button" id="save">导出值班实验</button></section></details>
 </main>
 <script src="engine.js"></script><script src="cases.js"></script><script src="console.js"></script><script src="browser.js"></script>
 </html>

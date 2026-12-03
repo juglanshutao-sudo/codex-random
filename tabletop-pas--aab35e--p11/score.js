@@ -117,6 +117,37 @@ const PasScore = (() => {
   function matSVG() {
     return '<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="150mm" viewBox="0 0 240 150" role="img" aria-label="二十四乘十五厘米站位桌垫"><style>'+matStyle+'</style><rect x=".3" y=".3" width="239.4" height="149.4" fill="#fffdf6" stroke="#554f40" stroke-width=".5"/>'+marks()+'<g fill="#37382d" font-family="system-ui,sans-serif"><text x="7" y="10" font-size="4">交班　／　桌垫</text><text x="233" y="10" font-size="3.3" text-anchor="end">远端 ↑</text><text x="120" y="145" font-size="3.3" text-anchor="middle">两人并排坐在这一边　↓</text><path d="M8 138v3m0-1.5h50m0-1.5v3" fill="none" stroke="#37382d" stroke-width=".5"/><text x="34" y="137" text-anchor="middle" font-size="3">校准 5 cm</text></g></svg>';
   }
-  return {sections,events,total,stations,home,labels,grip,pencil,tempos,at,tip,point,cue,count,move,contact,seconds,beatAt,marks,matStyle,matSVG};
+  function reading(beat) {
+    const {e}=at(beat), offset=Math.max(0,Math.min(16,beat-sections[e.section].start));
+    return {number:Math.min(16,Math.floor(offset)+1), half:offset>=16?'收束':offset%1<.5?'前半':'后半'};
+  }
+  const lessons = [
+    {id:'short',section:1,title:'迟半拍',setup:'乙按右握点，笔心在东站，笔尖向右上偏 18°。甲先在歇点等。',lead:.5},
+    {id:'long',section:4,title:'归还',setup:'甲按左握点，笔心在中站，笔身水平。乙从自己的歇点伸手。',lead:0}
+  ].map(def=>{
+    const take=events.find(e=>e.section===def.section && e.op==='take');
+    const leave=events.find(e=>e.section===def.section && e.op==='leave');
+    return {...def,begin:take.begin-def.lead,take:take.begin,touch:take.end,release:leave.begin,end:leave.end,giver:leave.arg,receiver:take.arg};
+  });
+  function landmark(e,s) {
+    let anchor;
+    if(e.op==='push') anchor='笔心向「'+e.arg+'」站';
+    else if(e.op==='turn') anchor='绕'+labels[e.arg]+(e.arg==='L'?'的左':'的右')+'握点';
+    else {
+      let name='',nearest=Infinity;
+      for(const [candidate,[x,y]] of Object.entries(stations)){
+        const d=Math.hypot(s.x-x,s.y-y);
+        if(d<nearest){nearest=d;name=candidate;}
+      }
+      anchor=nearest<.05?'笔心在「'+name+'」站':'笔心距「'+name+'」站 '+nearest.toFixed(1)+' cm';
+    }
+    const hands=['L','R'].map(h=>{
+      if(e.arg===h && e.op==='leave')return labels[h]+'退向歇点';
+      if(e.arg===h && e.op==='take')return labels[h]+'伸向'+(h==='L'?'左':'右')+'握点';
+      return labels[h]+(s[h]?(h==='L'?'按左点':'按右点'):'停歇点');
+    });
+    return anchor+'　·　'+hands.join('，');
+  }
+  return {reading,lessons,landmark,sections,events,total,stations,home,labels,grip,pencil,tempos,at,tip,point,cue,count,move,contact,seconds,beatAt,marks,matStyle,matSVG};
 })();
 if(typeof module !== 'undefined' && module.exports) module.exports = PasScore;

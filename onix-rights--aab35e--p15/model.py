@@ -1,4 +1,5 @@
 """Review publisher declarations in ONIX 3 reference-tag messages."""
+from collections import defaultdict
 from dataclasses import dataclass
 import re
 from xml.etree import ElementTree as ET
@@ -163,6 +164,22 @@ def describe_rights(status, statements):
     return "出版社声明：" + "、".join(meanings) + "。"
 
 
+def link_references(rows):
+    """Locate every distinct product that shares an identifier in this review batch."""
+    products = defaultdict(set)
+    for row in rows:
+        if row["record_reference"]:
+            products[row["record_reference"]].add((row["file"], row["product"]))
+    duplicates = {key: [{"file": file, "product": index} for file, index in sorted(locations)]
+                  for key, locations in products.items() if len(locations) > 1}
+    for row in rows:
+        row["reference_occurrences"] = duplicates.get(row["record_reference"], [])
+        if row["reference_occurrences"] and "duplicate_reference" not in row["action_reasons"]:
+            row["action_reasons"].insert(0, "duplicate_reference")
+            row["needs_action"] = True
+    return rows
+
+
 def audit_xml(data, countries, filename):
     if not countries or set(countries) - ISO:
         raise ValueError("A list of ISO 3166-1 alpha-2 markets is required")
@@ -218,4 +235,4 @@ def audit_xml(data, countries, filename):
                              needs_action=bool(action_reasons), action_reasons=action_reasons,
                              explanation=describe_rights(status, statements),
                              restrictions=global_restrictions))
-    return rows
+    return link_references(rows)

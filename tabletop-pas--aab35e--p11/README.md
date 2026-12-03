@@ -4,7 +4,11 @@
 
 ## 开演
 
-直接在浏览器打开 [index.html](index.html)，按「开演」。六段共 96 拍，48 BPM 全曲两分钟。右侧分谱提示当前动作起拍、两人的指令和下一动作。用「下个动作」逐行静读，点段名跳段，或在 36 BPM 下循环一个段落。开启拍点音后，每四拍有一个较高的重音，两个半拍起点另有较轻的高音。浏览器可下载任一速度的单声道 WAV。
+直接在浏览器打开 [index.html](index.html)，按「开演」。六段共 96 拍，48 BPM 全曲两分钟。读拍区的大数字与前／后半拍随演出推进，旁边标出纸谱上的动作起拍。两人的指令和下一动作在其下方。用「下个动作」逐行静读，点段名跳段，或在 36 BPM 下循环一个段落。开启拍点音后，每四拍有一个较高的重音，两个半拍起点另有较轻的高音。浏览器可下载任一速度的单声道 WAV。
+
+## 先试两次交班
+
+点「练半拍共握」，乙在东站按住向右上斜 18° 的笔，甲等半拍后才伸手。到第 6 拍双方落稳，后半拍乙让手。再点「练两拍共握」，从中站水平笔开始，这次两人整整共握第 11、12 拍。比较谁先伸手与谁肯继续等，怎样改变两人的关系。两段示范都用 36 BPM，自动在接稳后停住，可以暂停、重练或回到全曲。打印[双人练习卡](parts/practice.html)，八幅状态图和摆位说明支持离开屏幕后互换角色。
 
 ## 拿到桌上
 
@@ -30,13 +34,14 @@
 
 ```sh
 node scripts/verify.cjs
+node scripts/stage-regression.cjs
 node scripts/render.cjs --audio ./audio
 # Node 22+，已安装 Chromium 或 Google Chrome
 node scripts/browser-check.cjs ./evidence
 ```
 
-第二条会重生纸谱、桌垫和两条 WAV 文件。第三条以 Chrome DevTools Protocol 操作实际浏览器，保存桌面、小屏、共握、甲手谱截图，以及桌垫 PDF。可用 CHROME_BIN 指定可执行文件。
+render 命令会重生纸谱、桌垫、练习卡及两条 WAV 文件。browser-check 通过 Chrome DevTools Protocol 实际操作两个练习、全部六段、三种窗口宽度和两种动效，并导出两份手谱、合谱、练习卡、桌垫的 PDF 与截图。可用 CHROME_BIN 指定可执行文件。
 
 ## 创作与验收
 
-设计比较、V0 试验和 V1 检查记录见 [制作手记](docs/creation.md) 与[逐项数值](docs/verification.json)。动作、手形绘图、桌垫与声音程序为本次原创。任务简报所列 Rainer、De Mey、Burrows 与 Fargion 的作品为题材参照；本项目未采样其音乐、影像或舞谱。动作可达范围以平面坐标估算，尚无真人盲谱排演记录。
+设计比较、V0 试验和 V1 检查记录见 [制作手记](docs/creation.md) 与[逐项数值](docs/verification.json)。V2 修复和 V3 练习的复验范围另见 [V2 修复](docs/revision-v2.md) 与 [V3 记录](docs/revision-v3.md)。动作、手形绘图、桌垫与声音程序为本次原创。任务简报所列 Rainer、De Mey、Burrows 与 Fargion 的作品为题材参照；本项目未采样其音乐、影像或舞谱。动作可达范围以平面坐标估算，尚无真人盲谱排演记录。
