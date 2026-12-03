@@ -10,3 +10,9 @@
 |临界区出现同名空目录会被覆盖|排他重命名。测试由另一个进程在最终调用前创建同名空目录，确认错误返回、inode 和空目录内容保留。|
 
 [阶段验证](STAGES.md) · [最终版本自测](evidence/v3-replay.txt) · [纸表逐行对照](demo/red-creek-comparison.csv)
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 6f7f1e1fcfd06ab64769fb70bb71545a382e64b9。
+
+- [/root/fieldreview 的复验记录](reviews/practical-final.md)

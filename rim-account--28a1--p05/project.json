@@ -20,8 +20,25 @@
     "sherd room"
   ],
   "version": "V3",
-  "status": "awaiting_independent_final_review",
+  "status": "已通过独立终审",
   "run": "python3 rim_account.py examples/west_mersea.csv --out output/site",
   "demo": "demo/west-mersea/report.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "rim-account--28a1--p05",
+  "validated_commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "Colchester Archaeological Trust 公布 West Mersea 2019年10–11月试掘的陶器记录，按陶质、片数、重量与口沿 EVE 制表；Internet Archaeology 田野报告还单独标记未能测得 EVE 的已知陶质。",
+    "sources": "BRIEF.json"
+  }
 }
