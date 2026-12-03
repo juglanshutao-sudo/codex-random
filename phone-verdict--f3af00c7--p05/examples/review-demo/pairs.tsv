@@ -1,7 +1,7 @@
-operation	ambiguous	ref_id	ref_label	ref_start_s	ref_end_s	cand_id	cand_label	cand_start_s	cand_end_s	ref_possible_cand	cand_possible_ref
-match	0	1		0	0.15	1		0	0.138	1	1
-match	0	2	s	0.15	0.32	2	s	0.138	0.276	2	2
-match	0	3	ɪ	0.32	0.46	3	ɪ	0.276	0.414	3	3
-match	0	4	k	0.46	0.56	4	k	0.414	0.551875	4	4
-match	0	5	s	0.56	0.775	5	s	0.551875	0.689875	5	5
-match	0	6		0.775	0.827875	6		0.689875	0.827875	6	6
+operation	ambiguous	ref_id	ref_label	ref_start_s	ref_end_s	cand_id	cand_label	cand_start_s	cand_end_s	ref_possible_cand	cand_possible_ref	ref_comparison_label	cand_comparison_label	relation
+match	0	1		0	0.15	1		0	0.138	1	1			literal
+match	0	2	s	0.15	0.32	2	s	0.138	0.276	2	2	s	s	literal
+match	0	3	ɪ	0.32	0.46	3	ɪ	0.276	0.414	3	3	ɪ	ɪ	literal
+match	0	4	k	0.46	0.56	4	k	0.414	0.551875	4	4	k	k	literal
+match	0	5	s	0.56	0.775	5	s	0.551875	0.689875	5	5	s	s	literal
+match	0	6		0.775	0.827875	6		0.689875	0.827875	6	6			literal

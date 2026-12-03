@@ -1,0 +1,53 @@
+diff --git a/phone_verdict.py b/phone_verdict.py
+index bdd0d1df..52d362a4 100644
+--- a/phone_verdict.py
++++ b/phone_verdict.py
+@@ -40,7 +40,8 @@ def tsv(path, fields, rows):
+         writer.writerows(rows)
+ 
+ 
+-def make_report(rt, ct, threshold, out):
++def make_report(rt, ct, threshold, out, domain=None):
++    start,end = (rt.start,rt.end) if domain is None else domain
+     r,c = rt.items,ct.items
+     a = align(r,c)
+     rows, boundary_rows, queue = [],[],[]
+@@ -96,11 +97,12 @@ def make_report(rt, ct, threshold, out):
+                          'cand_id','cand_label','cand_start_s','cand_end_s','ref_possible_cand','cand_possible_ref'],rows)
+     tsv(out/'boundaries.tsv',['ref_left_id','ref_s','cand_left_id','cand_s','cand_minus_ref_ms','status'],boundary_rows)
+     tsv(out/'queue.tsv',['rank','kind','listen_at_s','indices','detail'],qrows)
+-    result = Grid(rt.start, rt.end, (
++    result = Grid(start, end, (
+         replace(rt,name='reference'),replace(ct,name='candidate'),
+-        Tier('TextTier','review',rt.start,rt.end,tuple((t,' / '.join(marks[t])) for t in sorted(marks)))))
++        Tier('TextTier','review',start,end,tuple((t,' / '.join(marks[t])) for t in sorted(marks)))))
+     write_grid(result,out/'review.TextGrid')
+-    summary = dict(ref_tier=rt.name,cand_tier=ct.name,threshold_ms=dt(threshold),
++    summary = dict(global_domain_s=[dt(start),dt(end)], selected_domain_s=[dt(rt.start),dt(rt.end)],
++                   ref_tier=rt.name,cand_tier=ct.name,threshold_ms=dt(threshold),
+                    edit_distance=a.edits,paired_endpoint_cost_s=dt(a.time_cost),multiple_optimal_paths=a.multiple,
+                    representative_operations=dict(counts),ref_internal=len(r)-1,cand_internal=len(c)-1,
+                    measured=measured,over_threshold=flagged,queue_items=len(queue))
+@@ -114,7 +116,12 @@ def run(args):
+         raise GridError('阈值必须非负')
+     grids = [read_grid(p) for p in (args.reference,args.candidate)]
+     rt,ct = [g.select(name) for g,name in zip(grids,(args.ref_tier,args.cand_tier))]
+-    if (grids[0].start,grids[0].end) != (grids[1].start,grids[1].end) or (rt.start,rt.end)!=(ct.start,ct.end):
++    for path,grid,tier in zip((args.reference,args.candidate),grids,(rt,ct)):
++        if tier.start < grid.start or tier.end > grid.end:
++            raise GridError(f'{Path(path).name} 的层 {tier.name!r} [{dt(tier.start)}, {dt(tier.end)}] '
++                            f'超出文件时间域 [{dt(grid.start)}, {dt(grid.end)}]；请核对层或修正时间域')
++    domain = grids[0].start,grids[0].end
++    if domain != (grids[1].start,grids[1].end) or (rt.start,rt.end)!=(ct.start,ct.end):
+         raise GridError('两个文件与所选层的时间域须分别完全一致，请核对话段和单位')
+     out = Path(args.out)
+     if out.exists() or out.is_symlink():
+@@ -124,7 +131,7 @@ def run(args):
+         # Staging stays on the same filesystem so results become visible together.
+         stage = Path(temp)/'report'
+         stage.mkdir()
+-        summary = make_report(rt,ct,threshold,stage)
++        summary = make_report(rt,ct,threshold,stage,domain)
+         stage.rename(out)
+     return summary
+ 

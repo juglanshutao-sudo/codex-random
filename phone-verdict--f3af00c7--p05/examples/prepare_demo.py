@@ -1,5 +1,6 @@
 """Rebuild the example annotations from a real, unmodified FSDD digit recording."""
 from pathlib import Path
+from dataclasses import replace
 import sys
 import wave
 from fractions import Fraction
@@ -30,3 +31,6 @@ for i,phone in enumerate(r,1):
 edges = [Fraction(round(i*frames/len(phones)),rate) for i in range(len(phones)+1)]
 ct = Tier('IntervalTier','phones',Fraction(0),end,intervals(edges))
 write_grid(Grid(Fraction(0),end,(ct,)),root/'candidate.TextGrid')
+# Variant changes a single raw transcription convention and preserves all times.
+arpa = replace(ct, items=tuple(replace(p,label='IH') if p.label=='ɪ' else p for p in ct.items))
+write_grid(Grid(Fraction(0),end,(arpa,)),root/'candidate-arpa.TextGrid')

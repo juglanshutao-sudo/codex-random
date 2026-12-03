@@ -5,10 +5,16 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P05",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["Praat", "TextGrid", "语音标注", "音素边界", "动态规划"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "Praat",
+    "TextGrid",
+    "语音标注",
+    "音素边界",
+    "动态规划"
+  ],
   "demo": "examples/review-demo/review.TextGrid",
   "run": "python3 phone_verdict.py examples/reference.TextGrid examples/candidate.TextGrid --threshold-ms 20 --out my-review",
-  "version": "V1",
-  "review": "待分配"
+  "version": "V3",
+  "review": "V1 独立评审 /root 提出 PV-01 与 PV-02，V2/V3 已修正，待独立复验"
 }
