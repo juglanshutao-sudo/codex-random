@@ -13,14 +13,14 @@ IMAGES = {
     "P11": "evidence/v1/desktop.png", "P12": "evidence/desktop.png",
 }
 RESULTS = [
-    ("地下水样本", "demo/groundwater/report.json"), ("误警与漏警图", "demo/operating-rates.png"),
-    ("容许限比较图", "demo/attainment.png"), ("排期检验", "demo/inspection.json"),
+    ("地下水样本", "demo/groundwater/report.json"), ("误警匹配实验", "demo/operating-rates.png"),
+    ("容许限比较图", "demo/attainment.png"), ("排期压力图", "demo/inspection.json"),
     ("台站覆盖记录", "demo/observed.json"), ("跨日资格表", "demo/fall-day.csv"),
-    ("细网格区域", "demo/one-gap/regions.csv"), ("双色交印凭单", "demo/two-inks/handoff.txt"),
+    ("细网格区域", "demo/one-gap/regions.csv"), ("分版预览", "demo/two-inks/handoff.txt"),
     ("织稿打印册", "demo/weaving-workbook.pdf"), ("纸质案卷", "demo/dossier.pdf"),
     ("换景工作单", "demo/lights-up-called.pdf"), ("校时工作簿", "demo/workbook.pdf"),
     ("改谱轨迹", "demo/edit-session.json"), ("异常展开记录", "evidence/tour.txt"),
-    ("不可控反例", "demo/before.counter.json"), ("乱序更新流", "demo/stream.jsonl"),
+    ("策略规模对比", "demo/before.counter.json"), ("撤回前后证明", "demo/stream.jsonl"),
 ]
 SYNOPSES = [
     "从多报告限的水样中，判断哪些浓度分位数还可以估计。",
@@ -60,7 +60,7 @@ def render():
         if not dst.is_file():
             raise ValueError(f"{slot}: missing demonstration file {result_file}")
         rel = "../../../" + path + "/"
-        actions = f'<a href="{rel}{result_file}">{result_name}</a> <a href="{github}">源码与运行</a>'
+        actions = f'<a href="{rel}{result_file}">{result_name}</a> <a href="{rel}README.md">运行说明</a> <a href="{github}">源码</a>'
         if slot in APP:
             if not (project / APP[slot]).is_file():
                 raise ValueError(slot)
@@ -68,7 +68,7 @@ def render():
             preview = release.get(slot, {}).get("screenshot", IMAGES[slot])
             previews.append(f'<a class="sample" href="{rel}{APP[slot]}"><img src="{rel}{preview}" alt="{name}运行画面"><span>{name} <b aria-hidden="true">↗</b></span></a>')
         status = "已独立复验" if slot in release and release[slot].get("review_passed") else "研发中"
-        review = f'{BASE}/tree/main/_lab/batches/{HERE.name}/reviews/{slot}'
+        review = f'reviews/{slot}/'
         if slot in release:
             actions += f' <a href="{review}">评审</a>'
         rows.append(f'<article data-kind="{kind}"><div class="code">{slot}<br>{kind}</div><div class="entry"><h2>{name}</h2><p>{SYNOPSES[i]}</p></div><div class="actions"><small>{status}</small><div>{actions}</div></div></article>')

@@ -20,13 +20,27 @@
   "claim_event_id": "55ca865826-intake-P02",
   "claim_sequence": 1321,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v3-ready",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-03",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立复验",
-  "run": "python3 consensus.py demo/five_labs.csv --scale 1 --reference 10",
-  "demo": "demo/heldout.png",
-  "review": "three independent V1 reviews addressed; V3 awaits independent revalidation",
+  "blocker_or_next_action": null,
+  "run": "python3 consensus.py demo/mattingly/meter3082.csv --scale 30",
+  "demo": "evidence/v3/robust/differences.csv",
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P02/",
   "version": "V3",
-  "evidence": "evidence/v3/run.txt"
+  "evidence": "evidence/v3/run.txt",
+  "exploratory": true,
+  "demand_evidenced": false,
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "0e45a1b62a48eaf8bc943ada9202ca82abf40308",
+  "reviewed_project_tree": "21154aa18357116d841a20649974aa0e090fad40",
+  "review_status": "independent_retest_passed",
+  "verified_result": "匹配误警门槛后 630 万对均值判定一致；中位数方法在五室和十室场景呈现不同方向的漏警差异。",
+  "verified_limits": "实测流量计样本没有实验室偏移真值；模拟率随噪声、规模和校准方案改变。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json"
 }

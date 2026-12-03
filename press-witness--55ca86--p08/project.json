@@ -20,13 +20,27 @@
   "claim_event_id": "55ca865826-intake-P08",
   "claim_sequence": 1327,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v3_ready_for_review",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-03T10:43:14.102953+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "主写者冻结与独立评审",
+  "blocker_or_next_action": null,
   "version": "V3",
-  "review": "V1 independent review issues repaired in V2; V3 independent recheck pending",
-  "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out receipt",
-  "demo": "demo/v3/image-pattern/handoff.txt",
-  "verify": "python3 tools/verify.py && python3 tools/verify_names.py && python3 tools/verify_paint.py"
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P08/",
+  "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out press-report",
+  "demo": "demo/v3/image-pattern/page-0001/proof.png",
+  "verify": "python3 tools/verify.py && python3 tools/verify_names.py && python3 tools/verify_paint.py",
+  "exploratory": false,
+  "demand_evidenced": true,
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "e6dd28b8ba8b6131a5c2b1e07cd8d1cde20f5068",
+  "reviewed_project_tree": "81ab474e53d675e9078f86640e9b1ce813219a63",
+  "review_status": "independent_retest_passed",
+  "verified_result": "实样的两项图像对象与 Poppler 相符；两个新控制色版分别着墨 1,200 与 3,200 像素。",
+  "verified_limits": "只检查声明的交印条件；显式图像蒙版及物理印刷机表现需额外复核。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json"
 }

@@ -20,13 +20,27 @@
   "claim_event_id": "55ca865826-intake-P15",
   "claim_sequence": 1334,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V3_frozen_awaiting_retest",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "外部复验",
+  "blocker_or_next_action": null,
   "version": "V3",
-  "run": "python3 -B clock.py check examples/after.json",
-  "demo": "python3 -B clock.py dispatch examples/after.json demo/after.graph.json --observations demo/ready4.jsonl",
-  "review": "V1 independent review received; V2/V3 author tests recorded, external retest pending",
-  "evidence": "evidence/v3"
+  "run": "python3 clock.py verify-counter examples/before.json demo/before.counter.json",
+  "demo": "evidence/v3/scale.json",
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P15/",
+  "evidence": "evidence/v3",
+  "exploratory": false,
+  "demand_evidenced": false,
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "aed28b741ae543e539084fbab098b90f62bdf7f5",
+  "reviewed_project_tree": "c4ca8c6e4a8209c802367805f18c2a1415e2a81e",
+  "review_status": "independent_retest_passed",
+  "verified_result": "压缩策略图与策略树在 638 条回放中逐刻一致；256 个情景的样例从 107,088 缩至 34,292 字节。",
+  "verified_limits": "时间为有界整数，枚举成本可指数增长；最小单情景样例改用图表示多出 37 字节。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json"
 }

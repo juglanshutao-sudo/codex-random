@@ -20,16 +20,26 @@
   "claim_event_id": "55ca865826-intake-P14",
   "claim_sequence": 1333,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v3-frozen-awaiting-independent-retest",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "主写者安排独立复验",
+  "blocker_or_next_action": null,
   "version": "V3",
-  "run": "python3 ledger.py verify examples/track.asm",
-  "demo": "python3 demo/witnesses.py",
-  "review": {
-    "status": "V1 independent review received; V2 and V3 retest pending",
-    "finding": "missing fault coverage",
-    "author_regression": "evidence/v2/tests.txt"
-  }
+  "run": "python3 demo/witnesses.py",
+  "demo": "evidence/v3/witness-tour.txt",
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P14/",
+  "exploratory": false,
+  "demand_evidenced": false,
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "14d1e2ad5123fe151d4db7d1f216871795b4cc99",
+  "reviewed_project_tree": "38adc2d57b00970c13b4da9525e2780a4b18542e",
+  "review_status": "independent_retest_passed",
+  "verified_result": "62 种循环排程中有 42 种含多次故障，共重放 258 次读取，资源取得与释放全部配平。",
+  "verified_limits": "保证限已定义的字节码及故障模型；到达搜索预算时会单列未给出见证的结果。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json"
 }

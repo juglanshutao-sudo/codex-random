@@ -20,13 +20,27 @@
   "claim_event_id": "55ca865826-intake-P16",
   "claim_sequence": 1335,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V3 frozen; external retest pending",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "待外部复验V2问题及V3支撑证书",
+  "blocker_or_next_action": null,
   "version": "V3",
-  "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --explain 2 depends '[\"app\",\"core\"]'",
+  "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 3",
   "demo": "evidence/proofs-v3.jsonl",
-  "review": "../_lab/batches/20261202-55ca865826/reviews/P16/product.md",
-  "evidence": "evidence/adversarial-v3.jsonl"
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P16/",
+  "evidence": "evidence/adversarial-v3.jsonl",
+  "exploratory": false,
+  "demand_evidenced": false,
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "3704e3186d310b87ad4ded9c47b1e18d8e7af834",
+  "reviewed_project_tree": "8540bceb696cfe76465bc59dcfd1d0fd3c547c1a",
+  "review_status": "independent_retest_passed",
+  "verified_result": "对 512 种三节点有向图的 1,023 个历史版本核对 9,207 次查询；可查到一次撤回怎样改变剩余的证明路径。",
+  "verified_limits": "每个成立结论返回一条有效证明，长度没有最短保证；缺席核验需要从头计算。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json"
 }

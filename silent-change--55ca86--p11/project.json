@@ -20,18 +20,29 @@
   "claim_event_id": "55ca865826-intake-P11",
   "claim_sequence": 1330,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V3 author verification; independent recheck pending",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-03T10:50:51.656778+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "等待主写者发布冻结及独立终验",
+  "blocker_or_next_action": null,
   "version": "V3",
-  "review": "V1 产品和视觉初审回执已修；V3 作者已复验，待外部终验",
-  "run": "打开 index.html 或 python3 -m http.server 8031 --bind 127.0.0.1",
-  "demo": [
-    "demo/lights-up.json",
-    "demo/lights-up-alternate.json",
-    "demo/lights-up-alternate-called.pdf",
-    "evidence/v3/strategy-desktop.png",
-    "evidence/v3/strategy-touch.png"
-  ]
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P11/",
+  "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+  "demo": "index.html",
+  "run_note": "打开 index.html",
+  "exploratory": false,
+  "demand_evidenced": false,
+  "sample_output": "demo/lights-up-alternate-called.pdf",
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "f6bc61e9ef8a43c38ad450297701f717626522f5",
+  "reviewed_project_tree": "d6efed272c347cd016fa1ecaa4d7c6e19282b543",
+  "review_status": "independent_retest_passed",
+  "verified_result": "穷举 138 个平面选择，区分 20 个准点、81 个迟到和 37 个冲突；两条六拍解均可导出岗位口袋卡。",
+  "verified_limits": "结论基于屏上离散舞台、固定场图和数字印版；实体布景车与舞台排练未验证。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json",
+  "exhibit_image": "evidence/v3/strategy-desktop.png"
 }

@@ -20,15 +20,15 @@
   "claim_event_id": "55ca865826-intake-P09",
   "claim_sequence": 1328,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v3_candidate",
+  "status": "已完成",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立复验。尚无实物试织或实机触屏验证。",
-  "run": "python3 -m http.server 8049 --bind 127.0.0.1",
-  "demo": "demo/v3/weaving-workbook.pdf",
+  "blocker_or_next_action": null,
+  "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+  "demo": "index.html",
   "entry": "index.html",
-  "review": "V1 独立视觉与产品评审已完成；V3 作者复验完成，待独立复验",
-  "version": "3.0.0",
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P09/",
+  "version": "V3",
   "evidence": [
     "evidence/v0.json",
     "evidence/model-check.json",
@@ -41,5 +41,22 @@
     "evidence/v3/mobile-detail.png",
     "evidence/v3/desktop-inspect.png",
     "evidence/v3/print-contact.png"
-  ]
+  ],
+  "run_note": "打开 index.html",
+  "exploratory": false,
+  "demand_evidenced": false,
+  "sample_output": "demo/v3/weaving-workbook.pdf",
+  "stage": "V3",
+  "stages": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "reviewed_commit": "eda311a38a3c7b617acf9e70fa5b4d6601f7546a",
+  "reviewed_project_tree": "e212151648575f07bf307de1ebe9eb4db5a070f2",
+  "review_status": "independent_retest_passed",
+  "verified_result": "两件自创作品保存、重开后，576 个双面图格和主作品的 2,304 个经纬交点均能从织稿核对。",
+  "verified_limits": "通过模拟触屏和数字提挑表核验；尚未实机试织、测量纱线张力或收缩。",
+  "publication_record": "../_lab/batches/20261202-55ca865826/publication.json",
+  "exhibit_image": "evidence/v3/desktop-inspect.png"
 }
