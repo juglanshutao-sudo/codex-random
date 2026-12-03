@@ -1,0 +1,40 @@
+{
+  "line": "HI4PI C14 · H I 21 cm",
+  "fits": {
+    "file": "headers/hi4pi.hdr",
+    "source": "https://github.com/astropy/astropy-data/blob/b0396162e2c42ac7c28d52665080925b9e1228e5/tutorials/FITS-cubes/reduced_TAN_C14.fits",
+    "channels": [
+      216,
+      234
+    ]
+  },
+  "windows": [
+    {
+      "name": "radio",
+      "frame": "LSRK",
+      "convention": "radio",
+      "km_s": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "optical",
+      "frame": "LSRK",
+      "convention": "optical",
+      "km_s": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "relativistic",
+      "frame": "LSRK",
+      "convention": "relativistic",
+      "km_s": [
+        -8,
+        12
+      ]
+    }
+  ]
+}

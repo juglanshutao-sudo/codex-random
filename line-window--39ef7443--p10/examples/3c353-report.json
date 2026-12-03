@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "line": "3C353 · H I 21 cm",
+  "rest_hz": 1420405752,
+  "frame": "TOPOCENT",
+  "order": "descending",
+  "measure": "frequency",
+  "windows": {
+    "radio": {
+      "convention": "radio",
+      "km_s": [8950, 9070],
+      "hz": [1377432422.195152140885412134017060562610951340210166327800014235, 1378000977.826528297786597420005809485707609095356228074289980971],
+      "in_band_hz": 568555.631376156901185285988748923096657755146061746489966736,
+      "in_band_fraction": 1
+    },
+    "optical": {
+      "convention": "optical",
+      "km_s": [8950, 9070],
+      "hz": [1378694369.353942057924048509644380282695283089406741689532238327, 1379230231.267441732941052117943557992921077281829504641697190867],
+      "in_band_hz": 535861.913499675017003608299177710225794192422762952164952540,
+      "in_band_fraction": 1
+    },
+    "relativistic": {
+      "convention": "relativistic",
+      "km_s": [8950, 9070],
+      "hz": [1378063251.322673556584070443488372634131223037363402784702271401, 1378615467.537791508144822266195038248146377184933978276832071324],
+      "in_band_hz": 552216.215117951560751822706665614015154147570575492129799923,
+      "in_band_fraction": 1
+    }
+  },
+  "channels": [{
+    "index": 0,
+    "hz": [1381134377.175, 1381427345.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [61, 63]
+  }, {
+    "index": 1,
+    "hz": [1380841408.425, 1381134377.175],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [58, 60]
+  }, {
+    "index": 2,
+    "hz": [1380353127.175, 1380841408.425],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [53, 57]
+  }, {
+    "index": 3,
+    "hz": [1379864845.925, 1380353127.175],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [48, 52]
+  }, {
+    "index": 4,
+    "hz": [1379474220.925, 1379864845.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [44, 47]
+  }, {
+    "index": 5,
+    "hz": [1378985939.675, 1379474220.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0.500309181320669063274737548406769502366273186825506195846895616,
+      "relativistic": 0E+3
+    },
+    "disputed": true,
+    "native_channels_1_based": [39, 43]
+  }, {
+    "index": 6,
+    "hz": [1378790627.175, 1378985939.675],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 1,
+      "relativistic": 0E+3
+    },
+    "disputed": true,
+    "native_channels_1_based": [37, 38]
+  }, {
+    "index": 7,
+    "hz": [1378497658.425, 1378790627.175],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0.3285600292111089525810870805153017334337214916550330632931771733,
+      "relativistic": 0.4021217716616811343266686123972203396341245746458515868034525867
+    },
+    "disputed": true,
+    "native_channels_1_based": [34, 36]
+  }, {
+    "index": 8,
+    "hz": [1378302345.925, 1378497658.425],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 1
+    },
+    "disputed": true,
+    "native_channels_1_based": [32, 33]
+  }, {
+    "index": 9,
+    "hz": [1378204689.675, 1378302345.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 1
+    },
+    "disputed": true,
+    "native_channels_1_based": [31, 31]
+  }, {
+    "index": 10,
+    "hz": [1377911720.925, 1378204689.675],
+    "fractions": {
+      "radio": 0.3046635572165897782525269531630445486390454825918269098017143467,
+      "optical": 0E+3,
+      "relativistic": 0.4827762426075935263728862263547421654253657995851615495802845867
+    },
+    "disputed": true,
+    "native_channels_1_based": [28, 30]
+  }, {
+    "index": 11,
+    "hz": [1377618752.175, 1377911720.925],
+    "fractions": {
+      "radio": 1,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": true,
+    "native_channels_1_based": [25, 27]
+  }, {
+    "index": 12,
+    "hz": [1377130470.925, 1377618752.175],
+    "fractions": {
+      "radio": 0.38160379872841546667594953305996777277165524957936066557084672,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": true,
+    "native_channels_1_based": [20, 24]
+  }, {
+    "index": 13,
+    "hz": [1376739845.925, 1377130470.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [16, 19]
+  }, {
+    "index": 14,
+    "hz": [1376251564.675, 1376739845.925],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [11, 15]
+  }, {
+    "index": 15,
+    "hz": [1376153908.425, 1376251564.675],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [10, 10]
+  }, {
+    "index": 16,
+    "hz": [1375763283.425, 1376153908.425],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [6, 9]
+  }, {
+    "index": 17,
+    "hz": [1375470314.675, 1375763283.425],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [3, 5]
+  }, {
+    "index": 18,
+    "hz": [1375275002.175, 1375470314.675],
+    "fractions": {
+      "radio": 0E+3,
+      "optical": 0E+3,
+      "relativistic": 0E+3
+    },
+    "disputed": false,
+    "native_channels_1_based": [1, 2]
+  }],
+  "provenance": {
+    "source": "https://github.com/radio-astro-tools/spectral-cube/blob/a6128fd58432003fbf51627bb766e80d0038d906/spectral_cube/tests/data/greisen2006.hdr",
+    "wcs": "primary",
+    "source_header_sha256": "f367d7c3c4e5a3ca35a329b8d55a989e75a4cbd2bb8586dc2e60063fd2383a4b",
+    "date_obs": "1998-09-29",
+    "native_channels": 63,
+    "native_edge_indices_descending": [63, 60, 57, 52, 47, 43, 38, 36, 33, 31, 30, 27, 24, 19, 15, 10, 9, 5, 2, 0],
+    "transformation": "Grouped adjacent native channels; reversed frequency order."
+  }
+}

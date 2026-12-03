@@ -13956,6 +13956,25 @@
     "path": "line-interval--ad33--p13"
   },
   {
+    "title": "谱线窗界",
+    "summary": "反演射电、光学及相对论速度约定，对升序或降序通道按频率测度求重叠，拒绝未转换的参考系",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "line-window--39ef7443--p10/project.json",
+    "source_sha256": "3cc192cf9d0e39a291651c753071b817b1c42b15e1ab9e0056f43bbb19d8050b",
+    "project_id": "20261202-39ef7443-P10",
+    "version": "V3",
+    "review": "docs/reviews/fits-final.md",
+    "demo": "examples/hi4pi-fits-report.json",
+    "run": "python line_window.py examples/hi4pi-fits.json",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "line-window",
+      "谱线窗界"
+    ],
+    "path": "line-window--39ef7443--p10"
+  },
+  {
     "title": "同均值的家谱会在哪一代消失",
     "summary": "单祖生成函数迭代、消去显然根后的最小不动点、多祖合成与精确短期卷积",
     "category": "F",
@@ -28995,6 +29014,25 @@
       "用解析周期检查离散步长"
     ],
     "path": "switch-hour--1cb6--p04"
+  },
+  {
+    "title": "单开关排练簿",
+    "summary": "以精确定义的扫描状态机恢复行列聚焦、选择窗口、错过与回到起点的路径",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "switch-rehearsal--39ef7443--p07/project.json",
+    "source_sha256": "89644cf5ab7a73b56f0c097888d35ae854dd3c64498de056fdd41483f288086d",
+    "project_id": "20261202-39ef7443-P07",
+    "version": "V3",
+    "review": "docs/reviews/timing-final.md",
+    "demo": "evidence/v3-summary.txt",
+    "run": "python replay.py examples/pause.obf examples/log.json examples/600.json examples/850.json --timing edge 25",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "switch-rehearsal",
+      "单开关排练簿"
+    ],
+    "path": "switch-rehearsal--39ef7443--p07"
   },
   {
     "title": "折线邮车 · Switchback Post",

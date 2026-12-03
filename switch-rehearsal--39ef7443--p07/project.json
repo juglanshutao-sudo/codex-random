@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "单开关排练簿",
+  "project_id": "20261202-39ef7443-P07",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P07",
+  "category": "C",
+  "purpose": "帮助辅助沟通伙伴从开关日志理解一次自动扫描如何选中词格",
+  "core_mechanism": "以精确定义的扫描状态机恢复行列聚焦、选择窗口、错过与回到起点的路径",
+  "user_action": "重放一次可匿名的按压时间序列，对照两组扫描参数和目标词",
+  "input_output": "单页OBF、按压时刻、扫描设置 → 选择文字、窗口轨迹与两配置差异",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "e3f3e11ff874bc0bc9845480a54d0beed0b7f981",
+  "owner": "/root/p07",
+  "path": "switch-rehearsal--39ef7443--p07",
+  "run": "python replay.py examples/pause.obf examples/log.json examples/600.json examples/850.json --timing edge 25",
+  "demo": "evidence/v3-summary.txt",
+  "review": "docs/reviews/timing-final.md",
+  "keywords": [
+    "switch-rehearsal",
+    "单开关排练簿"
+  ]
+}

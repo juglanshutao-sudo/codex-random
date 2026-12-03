@@ -1,0 +1,924 @@
+{
+  "schema": 2,
+  "button_models": {
+    "again": {
+      "label": "再来一次",
+      "vocalization": null,
+      "effect_fields": [],
+      "model": "ordinary_word"
+    },
+    "water": {
+      "label": "喝水",
+      "vocalization": null,
+      "effect_fields": [],
+      "model": "ordinary_word"
+    },
+    "stop": {
+      "label": "停一下",
+      "vocalization": null,
+      "effect_fields": [],
+      "model": "ordinary_word"
+    },
+    "help": {
+      "label": "帮我",
+      "vocalization": null,
+      "effect_fields": [],
+      "model": "ordinary_word"
+    },
+    "ok": {
+      "label": "好了",
+      "vocalization": null,
+      "effect_fields": [],
+      "model": "ordinary_word"
+    }
+  },
+  "units": "ms",
+  "board_id": "pause-board",
+  "grid": [
+    [
+      "again",
+      null,
+      "water"
+    ],
+    [
+      "stop",
+      "help",
+      "ok"
+    ]
+  ],
+  "labels": {
+    "again": "再来一次",
+    "water": "喝水",
+    "stop": "停一下",
+    "help": "帮我",
+    "ok": "好了"
+  },
+  "logged_inputs": {
+    "board_id": "pause-board",
+    "source": "作者手写的合成试次，observed 为示例记录，无真人参与",
+    "trials": [
+      {
+        "id": "edge",
+        "target": "help",
+        "observed": "help",
+        "end_ms": 1800,
+        "presses_ms": [
+          600,
+          620,
+          1200
+        ]
+      },
+      {
+        "id": "same",
+        "target": "again",
+        "observed": "again",
+        "end_ms": 1000,
+        "presses_ms": [
+          150,
+          450
+        ]
+      },
+      {
+        "id": "late",
+        "target": "stop",
+        "observed": null,
+        "end_ms": 3200,
+        "presses_ms": [
+          2500,
+          3000
+        ]
+      },
+      {
+        "id": "cut",
+        "target": "water",
+        "end_ms": 800,
+        "presses_ms": [
+          720
+        ]
+      },
+      {
+        "id": "unknown",
+        "end_ms": 2400,
+        "presses_ms": [
+          620,
+          1900
+        ]
+      }
+    ]
+  },
+  "simulated_runs": [
+    {
+      "config": {
+        "name": "600 ms",
+        "period_ms": 600,
+        "first_extra_ms": 0,
+        "debounce_ms": 50,
+        "cycles": 2,
+        "initiation": "auto",
+        "blanks": "skip"
+      },
+      "trials": [
+        {
+          "id": "edge",
+          "target": "help",
+          "outcome": "hit",
+          "selection": {
+            "row": 2,
+            "col": 2,
+            "button": "help"
+          },
+          "terminal_ms": 1200,
+          "events": [
+            {
+              "at_ms": 600,
+              "phase": "row",
+              "row": 2,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 620,
+              "phase": "cell",
+              "row": 2,
+              "col": 1,
+              "button": "stop",
+              "action": "debounced"
+            },
+            {
+              "at_ms": 1200,
+              "phase": "cell",
+              "row": 2,
+              "col": 2,
+              "button": "help",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 2,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 1200,
+              "phase": "cell",
+              "row": 2,
+              "col": 1,
+              "button": "stop",
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1200,
+              "to_ms": 1200,
+              "phase": "cell",
+              "row": 2,
+              "col": 2,
+              "button": "help",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "help"
+          },
+          "matches_logged_output": true
+        },
+        {
+          "id": "same",
+          "target": "again",
+          "outcome": "hit",
+          "selection": {
+            "row": 1,
+            "col": 1,
+            "button": "again"
+          },
+          "terminal_ms": 450,
+          "events": [
+            {
+              "at_ms": 150,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 450,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 150,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 150,
+              "to_ms": 450,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "again"
+          },
+          "matches_logged_output": true
+        },
+        {
+          "id": "late",
+          "target": "stop",
+          "outcome": "timeout",
+          "selection": null,
+          "terminal_ms": 2400,
+          "events": [
+            {
+              "at_ms": 2500,
+              "phase": "timeout",
+              "action": "after_terminal"
+            },
+            {
+              "at_ms": 3000,
+              "phase": "timeout",
+              "action": "after_terminal"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 1200,
+              "phase": "row",
+              "row": 2,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1200,
+              "to_ms": 1800,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 2
+            },
+            {
+              "from_ms": 1800,
+              "to_ms": 2400,
+              "phase": "row",
+              "row": 2,
+              "exit": "timeout",
+              "cycle": 2
+            }
+          ],
+          "modeled_output": {
+            "status": "no_word",
+            "button": null
+          },
+          "matches_logged_output": true
+        },
+        {
+          "id": "cut",
+          "target": "water",
+          "outcome": "unfinished",
+          "selection": null,
+          "terminal_ms": null,
+          "events": [
+            {
+              "at_ms": 720,
+              "phase": "row",
+              "row": 2,
+              "action": "lock_row"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 720,
+              "phase": "row",
+              "row": 2,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 720,
+              "to_ms": 800,
+              "phase": "cell",
+              "row": 2,
+              "col": 1,
+              "button": "stop",
+              "exit": "log_end",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "no_word",
+            "button": null
+          },
+          "matches_logged_output": null
+        },
+        {
+          "id": "unknown",
+          "target": null,
+          "outcome": "unscored",
+          "selection": {
+            "row": 2,
+            "col": 3,
+            "button": "ok"
+          },
+          "terminal_ms": 1900,
+          "events": [
+            {
+              "at_ms": 620,
+              "phase": "row",
+              "row": 2,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 1900,
+              "phase": "cell",
+              "row": 2,
+              "col": 3,
+              "button": "ok",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 620,
+              "phase": "row",
+              "row": 2,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 620,
+              "to_ms": 1220,
+              "phase": "cell",
+              "row": 2,
+              "col": 1,
+              "button": "stop",
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1220,
+              "to_ms": 1820,
+              "phase": "cell",
+              "row": 2,
+              "col": 2,
+              "button": "help",
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1820,
+              "to_ms": 1900,
+              "phase": "cell",
+              "row": 2,
+              "col": 3,
+              "button": "ok",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "ok"
+          },
+          "matches_logged_output": null
+        }
+      ],
+      "outcomes": {
+        "hit": 2,
+        "timeout": 1,
+        "unfinished": 1,
+        "unscored": 1
+      },
+      "selection_count": 3,
+      "total_selection_ms": 3550
+    },
+    {
+      "config": {
+        "name": "850 ms",
+        "period_ms": 850,
+        "first_extra_ms": 0,
+        "debounce_ms": 50,
+        "cycles": 2,
+        "initiation": "auto",
+        "blanks": "skip"
+      },
+      "trials": [
+        {
+          "id": "edge",
+          "target": "help",
+          "outcome": "wrong",
+          "selection": {
+            "row": 1,
+            "col": 1,
+            "button": "again"
+          },
+          "terminal_ms": 1200,
+          "events": [
+            {
+              "at_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 620,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "action": "debounced"
+            },
+            {
+              "at_ms": 1200,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 600,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 600,
+              "to_ms": 1200,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "again"
+          },
+          "matches_logged_output": false
+        },
+        {
+          "id": "same",
+          "target": "again",
+          "outcome": "hit",
+          "selection": {
+            "row": 1,
+            "col": 1,
+            "button": "again"
+          },
+          "terminal_ms": 450,
+          "events": [
+            {
+              "at_ms": 150,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 450,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 150,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 150,
+              "to_ms": 450,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "again"
+          },
+          "matches_logged_output": true
+        },
+        {
+          "id": "late",
+          "target": "stop",
+          "outcome": "wrong",
+          "selection": {
+            "row": 1,
+            "col": 1,
+            "button": "again"
+          },
+          "terminal_ms": 3000,
+          "events": [
+            {
+              "at_ms": 2500,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 3000,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 850,
+              "phase": "row",
+              "row": 1,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 850,
+              "to_ms": 1700,
+              "phase": "row",
+              "row": 2,
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1700,
+              "to_ms": 2500,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 2
+            },
+            {
+              "from_ms": 2500,
+              "to_ms": 3000,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "again"
+          },
+          "matches_logged_output": false
+        },
+        {
+          "id": "cut",
+          "target": "water",
+          "outcome": "unfinished",
+          "selection": null,
+          "terminal_ms": null,
+          "events": [
+            {
+              "at_ms": 720,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 720,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 720,
+              "to_ms": 800,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "log_end",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "no_word",
+            "button": null
+          },
+          "matches_logged_output": null
+        },
+        {
+          "id": "unknown",
+          "target": null,
+          "outcome": "unscored",
+          "selection": {
+            "row": 1,
+            "col": 3,
+            "button": "water"
+          },
+          "terminal_ms": 1900,
+          "events": [
+            {
+              "at_ms": 620,
+              "phase": "row",
+              "row": 1,
+              "action": "lock_row"
+            },
+            {
+              "at_ms": 1900,
+              "phase": "cell",
+              "row": 1,
+              "col": 3,
+              "button": "water",
+              "action": "select"
+            }
+          ],
+          "trace": [
+            {
+              "from_ms": 0,
+              "to_ms": 620,
+              "phase": "row",
+              "row": 1,
+              "exit": "lock_row",
+              "cycle": 1
+            },
+            {
+              "from_ms": 620,
+              "to_ms": 1470,
+              "phase": "cell",
+              "row": 1,
+              "col": 1,
+              "button": "again",
+              "exit": "tick",
+              "cycle": 1
+            },
+            {
+              "from_ms": 1470,
+              "to_ms": 1900,
+              "phase": "cell",
+              "row": 1,
+              "col": 3,
+              "button": "water",
+              "exit": "select",
+              "cycle": 1
+            }
+          ],
+          "modeled_output": {
+            "status": "ordinary_word",
+            "button": "water"
+          },
+          "matches_logged_output": null
+        }
+      ],
+      "outcomes": {
+        "wrong": 2,
+        "hit": 1,
+        "unfinished": 1,
+        "unscored": 1
+      },
+      "selection_count": 4,
+      "total_selection_ms": 6550
+    }
+  ],
+  "paired_differences": [
+    {
+      "id": "edge",
+      "different_selection": true,
+      "different_outcome": true,
+      "selection_time_change_ms": 0
+    },
+    {
+      "id": "same",
+      "different_selection": false,
+      "different_outcome": false,
+      "selection_time_change_ms": 0
+    },
+    {
+      "id": "late",
+      "different_selection": true,
+      "different_outcome": true,
+      "selection_time_change_ms": null
+    },
+    {
+      "id": "cut",
+      "different_selection": false,
+      "different_outcome": false,
+      "selection_time_change_ms": null
+    },
+    {
+      "id": "unknown",
+      "different_selection": true,
+      "different_outcome": false,
+      "selection_time_change_ms": 0
+    }
+  ],
+  "timing_sensitivity": {
+    "trial_id": "edge",
+    "radius_ms": 25,
+    "method": "one_timestamp_at_a_time",
+    "comparison": "physical_selection",
+    "runs": [
+      {
+        "config_name": "600 ms",
+        "baseline_selection": {
+          "row": 2,
+          "col": 2,
+          "button": "help"
+        },
+        "presses": [
+          {
+            "press_number": 1,
+            "at_ms": 600,
+            "range_ms": [
+              575,
+              620
+            ],
+            "alternatives_checked": 45,
+            "different_selection_count": 45,
+            "nearest_change": {
+              "earlier": {
+                "at_ms": 599,
+                "shift_ms": -1,
+                "selection": {
+                  "row": 1,
+                  "col": 3,
+                  "button": "water"
+                },
+                "terminal_ms": 1200,
+                "presses_ms": [
+                  599,
+                  620,
+                  1200
+                ]
+              },
+              "later": {
+                "at_ms": 601,
+                "shift_ms": 1,
+                "selection": {
+                  "row": 2,
+                  "col": 1,
+                  "button": "stop"
+                },
+                "terminal_ms": 1200,
+                "presses_ms": [
+                  601,
+                  620,
+                  1200
+                ]
+              }
+            }
+          },
+          {
+            "press_number": 2,
+            "at_ms": 620,
+            "range_ms": [
+              600,
+              645
+            ],
+            "alternatives_checked": 45,
+            "different_selection_count": 0,
+            "nearest_change": {}
+          },
+          {
+            "press_number": 3,
+            "at_ms": 1200,
+            "range_ms": [
+              1175,
+              1225
+            ],
+            "alternatives_checked": 50,
+            "different_selection_count": 25,
+            "nearest_change": {
+              "earlier": {
+                "at_ms": 1199,
+                "shift_ms": -1,
+                "selection": {
+                  "row": 2,
+                  "col": 1,
+                  "button": "stop"
+                },
+                "terminal_ms": 1199,
+                "presses_ms": [
+                  600,
+                  620,
+                  1199
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "config_name": "850 ms",
+        "baseline_selection": {
+          "row": 1,
+          "col": 1,
+          "button": "again"
+        },
+        "presses": [
+          {
+            "press_number": 1,
+            "at_ms": 600,
+            "range_ms": [
+              575,
+              620
+            ],
+            "alternatives_checked": 45,
+            "different_selection_count": 0,
+            "nearest_change": {}
+          },
+          {
+            "press_number": 2,
+            "at_ms": 620,
+            "range_ms": [
+              600,
+              645
+            ],
+            "alternatives_checked": 45,
+            "different_selection_count": 0,
+            "nearest_change": {}
+          },
+          {
+            "press_number": 3,
+            "at_ms": 1200,
+            "range_ms": [
+              1175,
+              1225
+            ],
+            "alternatives_checked": 50,
+            "different_selection_count": 0,
+            "nearest_change": {}
+          }
+        ]
+      }
+    ]
+  }
+}

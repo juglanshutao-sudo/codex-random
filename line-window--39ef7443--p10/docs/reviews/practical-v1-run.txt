@@ -1,0 +1,41 @@
+3c353 exported provenance field False exported channel fields ['index', 'hz', 'fractions', 'disputed']
+3c353 radio full 1 partial [10, 12] max overlap error 3.33E-17
+3c353 optical full 1 partial [5, 7] max overlap error 6.33E-17
+3c353 relativistic full 2 partial [7, 10] max overlap error 3.43E-17
+original primary WCS FREQ Hz TOPOCENT 20 half-pixel boundaries max Hz error 0.000000
+hi4pi exported provenance field False exported channel fields ['index', 'hz', 'fractions', 'disputed']
+hi4pi radio full 7 partial [6, 14] max overlap error 1.67E-17
+hi4pi optical full 7 partial [6, 14] max overlap error 2.84E-17
+hi4pi relativistic full 7 partial [6, 14] max overlap error 7.52E-18
+original primary WCS VRAD m/s LSRK 20 half-pixel boundaries max Hz error 9.565009400781516540450959726611934980699214254415966661843107474037922595E-8
+sub-ULP physical bin 0 output Hz [Decimal('1000000000.0'), Decimal('1000000000.0')] weight 0.0
+sub-ULP physical bin 1 output Hz [Decimal('1000000000.0'), Decimal('1000000000.0')] weight 1.0
+unequal fractions, difference 1e-20, exported {'index': 0, 'hz': [Decimal('299792457.0'), Decimal('299792458.0')], 'fractions': {'x': Decimal('0.5'), 'y': Decimal('0.5')}, 'disputed': True}
+frame mismatch exit 2 line-window: x: frame mismatch LSRK vs HELIOCEN
+unit typo exit 2 line-window: axis requires Hz/kHz/MHz/GHz and at least two edges
+invalid JSON exit 2 line-window: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+at c exit 2 line-window: invalid velocity 299792.458 km/s for radio
+just below c exit 0 accepted
+duplicate frame exit 0 accepted
+domain optical [-299792.458,0] 2 line-window: invalid velocity -299792.458 km/s for optical
+domain optical [-299792.4579999999999999999,0] 0 [Decimal('1.0'), Decimal('2.99792458E+24')]
+domain relativistic [-299792.458,0] 2 line-window: invalid velocity -299792.458 km/s for relativistic
+domain relativistic [-299792.4579999999999999999,0] 0 [Decimal('1.0'), Decimal('2448642309525.832')]
+domain relativistic [0,299792.458] 2 line-window: invalid velocity 299792.458 km/s for relativistic
+domain relativistic [0,299792.4579999999999999999] 0 [Decimal('4.0838957822044873E-13'), Decimal('1.0')]
+Hz kHz MHz GHz axis equivalence OK
+test_astropy_reference (test_line_window.TestWindows.test_astropy_reference) ... ok
+test_band_clipping_and_disjoint (test_line_window.TestWindows.test_band_clipping_and_disjoint) ... ok
+test_cli_and_failure (test_line_window.TestWindows.test_cli_and_failure) ... ok
+test_convention_domains (test_line_window.TestWindows.test_convention_domains) ... ok
+test_exact_edge_and_partial (test_line_window.TestWindows.test_exact_edge_and_partial) ... ok
+test_physical_order_invariance (test_line_window.TestWindows.test_physical_order_invariance) ... ok
+test_reject_bad_axis_or_rest (test_line_window.TestWindows.test_reject_bad_axis_or_rest) ... ok
+test_reject_frame_mismatch_unknown_and_duplicates (test_line_window.TestWindows.test_reject_frame_mismatch_unknown_and_duplicates) ... ok
+test_source_examples_conserve_frequency_measure (test_line_window.TestWindows.test_source_examples_conserve_frequency_measure) ... ok
+test_units (test_line_window.TestWindows.test_units) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.078s
+
+OK
