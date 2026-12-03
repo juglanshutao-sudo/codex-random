@@ -3,11 +3,17 @@
   "title": "等努力计数林 · Count Canopy",
   "category": "F",
   "owner": "/root/p03",
-  "version": "V1",
-  "status": "V1 已复现，待独立审查",
+  "version": "V3",
+  "status": "V2/V3 已实做，待独立复验",
   "core_mechanism": "把两张有限计数表稀释到相同个体数，精确计算类别数期望，扫描排序翻转，并用逐次成对抽样复核。",
-  "keywords": ["有限总体", "无放回抽样", "稀释曲线", "组合概率"],
+  "keywords": [
+    "有限总体",
+    "无放回抽样",
+    "稀释曲线",
+    "组合概率"
+  ],
   "run": "python run.py demo",
   "demo": "examples/DEMO.md",
-  "evidence": "evidence/registered/summary.csv"
+  "evidence": "evidence/registered/summary.csv",
+  "review": "evidence/STAGES.md"
 }
