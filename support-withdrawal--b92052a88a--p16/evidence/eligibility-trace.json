@@ -1,0 +1,356 @@
+{
+  "initial": [
+    "archive",
+    "eligible",
+    "member",
+    "pass",
+    "purchase",
+    "record",
+    "sponsor"
+  ],
+  "initial_full_scan_visits": 15,
+  "steps": [
+    {
+      "event": [
+        "withdraw",
+        "purchase"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [
+        "purchase"
+      ],
+      "retained": [
+        "archive",
+        "eligible",
+        "member",
+        "pass",
+        "record",
+        "sponsor"
+      ],
+      "suspect_rounds": [
+        [
+          "purchase"
+        ],
+        [
+          "eligible"
+        ],
+        [
+          "pass"
+        ]
+      ],
+      "derived_rounds": [
+        [
+          "eligible"
+        ],
+        [
+          "pass"
+        ]
+      ],
+      "local_rule_visits": 9,
+      "full_scan_visits": 15,
+      "step": 1,
+      "watched": [
+        {
+          "fact": "eligible",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "loop",
+              "premises": [
+                "pass"
+              ],
+              "state": "requires_conclusion",
+              "dependent": [
+                "pass"
+              ]
+            },
+            {
+              "rule": "paid",
+              "premises": [
+                "member",
+                "purchase"
+              ],
+              "state": "missing",
+              "missing": [
+                "purchase"
+              ]
+            },
+            {
+              "rule": "sponsored",
+              "premises": [
+                "sponsor"
+              ],
+              "state": "grounded",
+              "proof": {
+                "sponsor": {
+                  "root": true
+                }
+              }
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [
+            "paid"
+          ],
+          "kept_rules": [
+            "sponsored"
+          ],
+          "gained_rules": [],
+          "was_direct": false
+        }
+      ]
+    },
+    {
+      "event": [
+        "disable",
+        "sponsored"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [
+        "eligible",
+        "pass"
+      ],
+      "retained": [
+        "archive",
+        "member",
+        "record",
+        "sponsor"
+      ],
+      "suspect_rounds": [
+        [
+          "eligible"
+        ],
+        [
+          "pass"
+        ]
+      ],
+      "derived_rounds": [],
+      "local_rule_visits": 7,
+      "full_scan_visits": 10,
+      "step": 2,
+      "watched": [
+        {
+          "fact": "eligible",
+          "present": false,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "loop",
+              "premises": [
+                "pass"
+              ],
+              "state": "missing",
+              "missing": [
+                "pass"
+              ]
+            },
+            {
+              "rule": "paid",
+              "premises": [
+                "member",
+                "purchase"
+              ],
+              "state": "missing",
+              "missing": [
+                "purchase"
+              ]
+            },
+            {
+              "rule": "sponsored",
+              "premises": [
+                "sponsor"
+              ],
+              "state": "disabled"
+            }
+          ],
+          "unrooted_cycles": [
+            [
+              "eligible",
+              "pass"
+            ]
+          ],
+          "lost_rules": [
+            "sponsored"
+          ],
+          "kept_rules": [],
+          "gained_rules": [],
+          "was_direct": false
+        }
+      ]
+    },
+    {
+      "event": [
+        "add",
+        "purchase"
+      ],
+      "changed": true,
+      "added": [
+        "eligible",
+        "pass",
+        "purchase"
+      ],
+      "withdrawn": [],
+      "retained": [
+        "archive",
+        "member",
+        "record",
+        "sponsor"
+      ],
+      "suspect_rounds": [],
+      "derived_rounds": [
+        [
+          "purchase"
+        ],
+        [
+          "eligible"
+        ],
+        [
+          "pass"
+        ]
+      ],
+      "local_rule_visits": 3,
+      "full_scan_visits": 15,
+      "step": 3,
+      "watched": [
+        {
+          "fact": "eligible",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "loop",
+              "premises": [
+                "pass"
+              ],
+              "state": "requires_conclusion",
+              "dependent": [
+                "pass"
+              ]
+            },
+            {
+              "rule": "paid",
+              "premises": [
+                "member",
+                "purchase"
+              ],
+              "state": "grounded",
+              "proof": {
+                "member": {
+                  "root": true
+                },
+                "purchase": {
+                  "root": true
+                }
+              }
+            },
+            {
+              "rule": "sponsored",
+              "premises": [
+                "sponsor"
+              ],
+              "state": "disabled"
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [],
+          "kept_rules": [],
+          "gained_rules": [
+            "paid"
+          ],
+          "was_direct": false
+        }
+      ]
+    },
+    {
+      "event": [
+        "enable",
+        "sponsored"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [],
+      "retained": [
+        "archive",
+        "eligible",
+        "member",
+        "pass",
+        "purchase",
+        "record",
+        "sponsor"
+      ],
+      "suspect_rounds": [],
+      "derived_rounds": [],
+      "local_rule_visits": 1,
+      "full_scan_visits": 15,
+      "step": 4,
+      "watched": [
+        {
+          "fact": "eligible",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "loop",
+              "premises": [
+                "pass"
+              ],
+              "state": "requires_conclusion",
+              "dependent": [
+                "pass"
+              ]
+            },
+            {
+              "rule": "paid",
+              "premises": [
+                "member",
+                "purchase"
+              ],
+              "state": "grounded",
+              "proof": {
+                "member": {
+                  "root": true
+                },
+                "purchase": {
+                  "root": true
+                }
+              }
+            },
+            {
+              "rule": "sponsored",
+              "premises": [
+                "sponsor"
+              ],
+              "state": "grounded",
+              "proof": {
+                "sponsor": {
+                  "root": true
+                }
+              }
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [],
+          "kept_rules": [
+            "paid"
+          ],
+          "gained_rules": [
+            "sponsored"
+          ],
+          "was_direct": false
+        }
+      ]
+    }
+  ],
+  "final": [
+    "archive",
+    "eligible",
+    "member",
+    "pass",
+    "purchase",
+    "record",
+    "sponsor"
+  ]
+}

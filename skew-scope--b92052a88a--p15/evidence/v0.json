@@ -1,0 +1,100 @@
+[
+  {
+    "delay": 0,
+    "trace": [
+      {
+        "t": -1,
+        "ka": null,
+        "kb": null,
+        "tag_fault": false,
+        "acc": 0
+      },
+      {
+        "t": 0,
+        "ka": 0,
+        "kb": 0,
+        "tag_fault": false,
+        "acc": 6
+      },
+      {
+        "t": 1,
+        "ka": 1,
+        "kb": 1,
+        "tag_fault": false,
+        "acc": 12
+      },
+      {
+        "t": 2,
+        "ka": 2,
+        "kb": 2,
+        "tag_fault": false,
+        "acc": 12
+      },
+      {
+        "t": 3,
+        "ka": null,
+        "kb": null,
+        "tag_fault": false,
+        "acc": 12
+      },
+      {
+        "t": 4,
+        "ka": null,
+        "kb": null,
+        "tag_fault": false,
+        "acc": 12
+      }
+    ],
+    "result": 12,
+    "reference": 12
+  },
+  {
+    "delay": 1,
+    "trace": [
+      {
+        "t": -1,
+        "ka": null,
+        "kb": null,
+        "tag_fault": false,
+        "acc": 0
+      },
+      {
+        "t": 0,
+        "ka": null,
+        "kb": 0,
+        "tag_fault": true,
+        "acc": 0
+      },
+      {
+        "t": 1,
+        "ka": 0,
+        "kb": 1,
+        "tag_fault": true,
+        "acc": 6
+      },
+      {
+        "t": 2,
+        "ka": 1,
+        "kb": 2,
+        "tag_fault": true,
+        "acc": 12
+      },
+      {
+        "t": 3,
+        "ka": 2,
+        "kb": null,
+        "tag_fault": true,
+        "acc": 12
+      },
+      {
+        "t": 4,
+        "ka": null,
+        "kb": null,
+        "tag_fault": false,
+        "acc": 12
+      }
+    ],
+    "result": 12,
+    "reference": 12
+  }
+]

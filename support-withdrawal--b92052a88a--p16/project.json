@@ -1,0 +1,13 @@
+{
+  "title": "撤据推断机",
+  "category": "G",
+  "core_mechanism": "正合取超边的局部暂撤与有根重推，结合排除结论的替代证明查询",
+  "keywords": ["truth maintenance", "逻辑撤回", "独立支持", "无根环", "规则引擎"],
+  "project_id": "20261202-b92052a88a-P16",
+  "batch_id": "20261202-b92052a88a",
+  "status": "ready_for_independent_review",
+  "version": "V1",
+  "run": "python3 -B withdraw.py replay examples/eligibility.json --watch eligible",
+  "demo": "evidence/eligibility-trace.json",
+  "review": "pending"
+}

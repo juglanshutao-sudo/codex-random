@@ -1,0 +1,22 @@
+[
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "license": "BSD-3-Clause",
+    "Requires-Dist (unconditional)": [
+      "anyio",
+      "certifi",
+      "httpcore==1.*",
+      "idna"
+    ]
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause",
+    "Requires-Dist (unconditional)": [
+      "certifi",
+      "h11>=0.16"
+    ]
+  }
+]

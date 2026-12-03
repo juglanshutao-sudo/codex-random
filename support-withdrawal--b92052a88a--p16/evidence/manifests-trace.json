@@ -1,0 +1,242 @@
+{
+  "initial": [
+    "anyio",
+    "certifi",
+    "h11",
+    "httpcore",
+    "httpx",
+    "idna"
+  ],
+  "initial_full_scan_visits": 12,
+  "steps": [
+    {
+      "event": [
+        "withdraw",
+        "httpx"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [
+        "anyio",
+        "httpx",
+        "idna"
+      ],
+      "retained": [
+        "certifi",
+        "h11",
+        "httpcore"
+      ],
+      "suspect_rounds": [
+        [
+          "httpx"
+        ],
+        [
+          "anyio",
+          "certifi",
+          "idna"
+        ]
+      ],
+      "derived_rounds": [
+        [
+          "certifi"
+        ]
+      ],
+      "local_rule_visits": 8,
+      "full_scan_visits": 12,
+      "step": 1,
+      "watched": [
+        {
+          "fact": "certifi",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "httpcore/certifi",
+              "premises": [
+                "httpcore"
+              ],
+              "state": "grounded",
+              "proof": {
+                "httpcore": {
+                  "root": true
+                }
+              }
+            },
+            {
+              "rule": "httpx/certifi",
+              "premises": [
+                "httpx"
+              ],
+              "state": "missing",
+              "missing": [
+                "httpx"
+              ]
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [
+            "httpx/certifi"
+          ],
+          "kept_rules": [
+            "httpcore/certifi"
+          ],
+          "gained_rules": [],
+          "was_direct": false
+        }
+      ]
+    },
+    {
+      "event": [
+        "withdraw",
+        "httpcore"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [
+        "certifi",
+        "h11",
+        "httpcore"
+      ],
+      "retained": [],
+      "suspect_rounds": [
+        [
+          "httpcore"
+        ],
+        [
+          "certifi",
+          "h11"
+        ]
+      ],
+      "derived_rounds": [],
+      "local_rule_visits": 6,
+      "full_scan_visits": 6,
+      "step": 2,
+      "watched": [
+        {
+          "fact": "certifi",
+          "present": false,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "httpcore/certifi",
+              "premises": [
+                "httpcore"
+              ],
+              "state": "missing",
+              "missing": [
+                "httpcore"
+              ]
+            },
+            {
+              "rule": "httpx/certifi",
+              "premises": [
+                "httpx"
+              ],
+              "state": "missing",
+              "missing": [
+                "httpx"
+              ]
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [
+            "httpcore/certifi"
+          ],
+          "kept_rules": [],
+          "gained_rules": [],
+          "was_direct": false
+        }
+      ]
+    },
+    {
+      "event": [
+        "add",
+        "httpx"
+      ],
+      "changed": true,
+      "added": [
+        "anyio",
+        "certifi",
+        "h11",
+        "httpcore",
+        "httpx",
+        "idna"
+      ],
+      "withdrawn": [],
+      "retained": [],
+      "suspect_rounds": [],
+      "derived_rounds": [
+        [
+          "httpx"
+        ],
+        [
+          "anyio",
+          "certifi",
+          "httpcore",
+          "idna"
+        ],
+        [
+          "h11"
+        ]
+      ],
+      "local_rule_visits": 6,
+      "full_scan_visits": 18,
+      "step": 3,
+      "watched": [
+        {
+          "fact": "certifi",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "httpcore/certifi",
+              "premises": [
+                "httpcore"
+              ],
+              "state": "grounded",
+              "proof": {
+                "httpcore": {
+                  "rule": "httpx/httpcore",
+                  "premises": [
+                    "httpx"
+                  ]
+                },
+                "httpx": {
+                  "root": true
+                }
+              }
+            },
+            {
+              "rule": "httpx/certifi",
+              "premises": [
+                "httpx"
+              ],
+              "state": "grounded",
+              "proof": {
+                "httpx": {
+                  "root": true
+                }
+              }
+            }
+          ],
+          "unrooted_cycles": [],
+          "lost_rules": [],
+          "kept_rules": [],
+          "gained_rules": [
+            "httpcore/certifi",
+            "httpx/certifi"
+          ],
+          "was_direct": false
+        }
+      ]
+    }
+  ],
+  "final": [
+    "anyio",
+    "certifi",
+    "h11",
+    "httpcore",
+    "httpx",
+    "idna"
+  ]
+}
