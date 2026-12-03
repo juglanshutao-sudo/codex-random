@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P12",
+  "title": "分规走几步",
+  "category": "D",
+  "core_mechanism": "由共用截面的宽度守恒、单侧斜面偏移与镜像互补求解两板纸样，逐一筛选刀具窄端净空，复核双向分规末步。",
+  "keywords": ["燕尾榫", "贯穿榫", "分规", "边半针", "木工", "配对实尺纸样"],
+  "status": "v1_ready_for_independent_review",
+  "version": "1.0.0",
+  "run": "python dovetail.py examples/drawer.json",
+  "demo": "demo/pair.pdf",
+  "stage_log": "STAGES.md"
+}
