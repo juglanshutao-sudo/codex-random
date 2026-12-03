@@ -10,15 +10,33 @@
   "demand_driven": true,
   "purpose": "数值程序开发者解释小张量表达式的路径成本",
   "main_user_action": "输入 Einstein 求和与操作数，运行路径并核对每步形状与代价",
-  "core_mechanism": "成对收缩时追踪后续因子的指标引用，逐步记乘法、加法与活跃元素数，再独立全索引核值",
+  "core_mechanism": "成对收缩时追踪后续因子的指标引用，逐步记乘法、加法与活跃元素数，再独立全索引核值。在给定中间元素上限内通过子集动态规划求最少乘加路径",
   "technology": "Python 标准库 CLI/SDK、精确有理数、JSON 证书",
-  "keywords": ["Einstein 求和", "张量收缩", "路径规划", "对角索引", "运算次数"],
+  "keywords": [
+    "Einstein 求和",
+    "张量收缩",
+    "路径规划",
+    "对角索引",
+    "运算次数"
+  ],
   "project_path": "contraction-ledger--2a9598--p16",
-  "version": "V1",
-  "status": "V1 冻结，待独立审查",
+  "version": "V3",
+  "status": "V3 已冻结，待批次独立复验",
   "entry": "README.md",
-  "run": "python3 -B cli.py compare examples/chain.json",
-  "demo": "evidence/chain.txt",
+  "run": "python3 -B cli.py optimize examples/budget.json",
+  "demo": "evidence/budget-optimal.txt",
   "test": "python3 -B -m unittest -v",
-  "evidence": ["evidence/v0.py", "evidence/v0.txt", "evidence/chain.txt", "evidence/chain-certificate.json", "evidence/tests-v1.txt", "evidence/numpy-v1.txt"]
+  "evidence": [
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/chain.txt",
+    "evidence/chain-certificate.json",
+    "evidence/tests-v1.txt",
+    "evidence/numpy-v1.txt",
+    "evidence/v2-wide-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/budget16-certificate.json",
+    "evidence/budget-optimal.txt",
+    "evidence/v3-path-oracle.txt"
+  ]
 }

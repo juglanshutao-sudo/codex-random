@@ -8,6 +8,8 @@ import json
 from math import prod
 import re
 
+from planner import MAX_EXACT_OPERANDS, schedule, search
+
 
 MAX_ELEMENTS = 250_000
 MAX_OPERANDS = 32
@@ -24,7 +26,11 @@ def scalar(raw):
         return raw
     if isinstance(raw, str) and NUMBER.fullmatch(raw):
         try:
-            value = Fraction(raw)
+            if "/" in raw:
+                numerator, denominator = raw.split("/")
+                value = Fraction(int(Decimal(numerator)), int(Decimal(denominator)))
+            else:
+                value = Fraction(Decimal(raw))
         except (ValueError, ZeroDivisionError) as error:
             raise LedgerError(f"无效有理数 {raw!r}") from error
         return value.numerator if value.denominator == 1 else value
@@ -165,11 +171,13 @@ def contract(terms, step, dims, name):
     return Term(name, keep, tuple(step["shape"]), tuple(result))
 
 
-def execute(terms, output, dims, strategy):
+def execute(terms, output, dims, strategy, selected_pairs=None):
     active, steps = list(terms), []
     while len(active) > 1 or not steps:
         if len(active) == 1:
             choices = [(0,)]
+        elif selected_pairs is not None:
+            choices = [selected_pairs[len(steps)]]
         elif strategy == "left":
             choices = [(0, 1)]
         else:
@@ -220,8 +228,25 @@ def direct_sum(terms, output, dims):
     return tuple(buckets), assignments
 
 
+def wrap_certificate(expression, output, dims, terms, paths, reference, assignments, schema, wire_value=wire):
+    canonical = {"expression": expression, "operands": [
+        {"shape": list(t.shape), "values": list(map(wire_value, t.values))} for t in terms
+    ]}
+    return {
+        "schema": schema, "expression": expression,
+        "input_sha256": sha256(encoded(canonical).encode("utf-8")).hexdigest(),
+        "dimensions": dims, "paths": paths,
+        "result": {"axes": output, "shape": [dims[a] for a in output], "values": list(map(wire_value, reference))},
+        "oracle": {"method": "global-index-sum", "assignments": assignments, "exact_match": True},
+    }
+
+
 def compare(problem):
-    """执行 left、greedy 与全局枚举，按逐元素精确等式核对后返回 JSON 兼容字典。"""
+    """执行 left、greedy 与全局枚举，返回格式 1 证书。"""
+    return comparison_certificate(problem, wire)
+
+
+def comparison_certificate(problem, wire_value):
     expression, output, dims, terms = parse(problem)
     reference, assignments = direct_sum(terms, output, dims)
     paths = {}
@@ -229,20 +254,63 @@ def compare(problem):
         values, paths[strategy] = execute(terms, output, dims, strategy)
         if values != reference:
             raise ArithmeticError(f"{strategy} 与独立求和不一致")
-    canonical = {"expression": expression, "operands": [
-        {"shape": list(t.shape), "values": list(map(wire, t.values))} for t in terms
-    ]}
-    return {
-        "schema": "contraction-ledger/1", "expression": expression,
-        "input_sha256": sha256(encoded(canonical).encode("utf-8")).hexdigest(),
-        "dimensions": dims, "paths": paths,
-        "result": {"axes": output, "shape": [dims[a] for a in output], "values": list(map(wire, reference))},
-        "oracle": {"method": "global-index-sum", "assignments": assignments, "exact_match": True},
+    return wrap_certificate(expression, output, dims, terms, paths, reference, assignments,
+                            "contraction-ledger/1", wire_value)
+
+
+def optimize(problem, *, max_intermediate=None):
+    """给定单个非最终中间张量上限，全局最小化实际标量乘加总数。"""
+    if max_intermediate is not None and (type(max_intermediate) is not int or max_intermediate < 0):
+        raise LedgerError("中间元素上限需要非负整数")
+    expression, output, dims, terms = parse(problem)
+    if len(terms) > MAX_EXACT_OPERANDS:
+        raise LedgerError(f"精确搜索最多支持 {MAX_EXACT_OPERANDS} 个操作数；可用 compare 比较基础路径")
+    plan, stats = search([t.axes for t in terms], output, dims, max_intermediate, MAX_ELEMENTS)
+    if plan is None:
+        raise LedgerError("在指定中间元素上限及逐步枚举上限内，没有可执行的二叉收缩路径")
+    pairs = schedule(plan.tree, len(terms))
+    values, path = execute(terms, output, dims, "optimal", pairs)
+    totals = path["totals"]
+    if (totals["multiply"] + totals["add"], totals["peak_intermediate"]) != (plan.operations, plan.peak):
+        raise ArithmeticError("最优计划的成本与逐步执行账不一致")
+    reference, assignments = direct_sum(terms, output, dims)
+    if values != reference:
+        raise ArithmeticError("最优路径与独立求和不一致")
+    cert = wrap_certificate(expression, output, dims, terms, {"optimal": path}, reference, assignments,
+                            "contraction-ledger/2")
+    cert["optimizer"] = {
+        "method": "binary-subset-dp", "objective": ["multiply+add", "peak_intermediate"],
+        "max_intermediate": max_intermediate, "tree": plan.tree,
+        "operations": plan.operations, "peak_intermediate": plan.peak, **stats,
     }
+    return cert
 
 
 def verify(problem, certificate):
-    """重算整份证书。通过时返回 True，任一字段变化抛出 LedgerError。"""
-    if encoded(compare(problem)) != encoded(certificate):
+    """按证书格式重算。格式 1 亦接受 V1 原有的大整数 JSON 编码。"""
+    if not isinstance(certificate, dict):
+        raise LedgerError("证书必须是 JSON 对象")
+    schema = certificate.get("schema")
+    if schema == "contraction-ledger/2":
+        options = certificate.get("optimizer")
+        if not isinstance(options, dict):
+            raise LedgerError("证书缺少精确搜索参数")
+        expected = optimize(problem, max_intermediate=options.get("max_intermediate"))
+    elif schema == "contraction-ledger/1":
+        expected = compare(problem)
+        # V1 wrote every integer as a JSON number; V2 introduced canonical large decimal strings.
+        # Only perform the legacy recomputation when the input digest or result encoding differs.
+        if (expected["input_sha256"], expected["result"]) != (certificate.get("input_sha256"), certificate.get("result")):
+            def historical_wire(value):
+                return value.numerator if value.denominator == 1 else str(value)
+            try:
+                old = comparison_certificate(problem, historical_wire)
+                if encoded(old) == encoded(certificate):
+                    return True
+            except ValueError:
+                pass
+    else:
+        raise LedgerError("未知证书格式")
+    if encoded(expected) != encoded(certificate):
         raise LedgerError("证书与本题重新计算的结果、路径、成本或输入指纹不符")
     return True
