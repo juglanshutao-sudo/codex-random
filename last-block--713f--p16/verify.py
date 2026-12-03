@@ -101,7 +101,7 @@ class PressChecks(unittest.TestCase):
             Image.fromarray(image).save(tmp/'goal.png')
             for name,a in [('p',[[0,255,0],[0,0,0]]),('d',[[255,0,0],[0,0,0]])]:
                 Image.fromarray(np.array(a,dtype='uint8')).save(tmp/(name+'.png'))
-            args=[sys.executable,'build.py','fit',str(tmp/'goal.png'),'--inks','5','--paper-mask',str(tmp/'p.png'),
+            args=[sys.executable,'-B','build.py','fit',str(tmp/'goal.png'),'--inks','5','--paper-mask',str(tmp/'p.png'),
                   '--final-mask',str(tmp/'d.png'),'--out',str(tmp/'cut')]
             sub=subprocess.run(args,capture_output=True,check=True,text=True)
             self.assertEqual(len(json.loads(sub.stdout)['order']),5)
@@ -113,6 +113,16 @@ class PressChecks(unittest.TestCase):
             args[-1]=str(tmp/'overlap')
             self.assertNotEqual(subprocess.run(args,capture_output=True).returncode,0)
             self.assertFalse((tmp/'overlap').exists())
+    def test_optional_singleton_merging_preserves_locked_cells(self):
+        from press import soften_single_cells, palette, INKS
+        d=np.ones((5,7),dtype='uint8');d[2,2]=0;d[2,4]=0
+        target=palette(INKS)[d].copy()
+        target[2,2]=target[2,4]=(palette(INKS)[0]+palette(INKS)[1])/2
+        locks=np.zeros_like(d,dtype=bool);locks[2,4]=True
+        out,count=soften_single_cells(d,target,INKS,locks,1)
+        self.assertEqual(count,1)
+        self.assertEqual(out[2,2],1)
+        self.assertEqual(out[2,4],0)
     def test_zero_registration_histories(self):
         from witness import trace
         d=np.arange(5,dtype='uint8')[None,:]
