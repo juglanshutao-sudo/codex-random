@@ -39,3 +39,9 @@ diff -r evidence/results /tmp/agreement-results
 - 两名评分者都判断同一批项目，类别是互斥且穷尽的两个标签。界值描述指定整数表集合中的可达结果。由这些计数无法得知谁正确、哪个批次更准确或采样误差大小。每张整数表等权计数仅用于穷举存在性。
 
 [预注册及三篇原始参照](evidence/preregistration.md) · [阶段与核验](evidence/stages.md)
+
+### 快速证书与稀疏筛选
+
+`python -B agreement.py certificate 100000 50000` 按整数构造返回严格反序见证。没有额外边际限制时，全部 N 的存在条件和证明见 [研究结论](evidence/findings.md)。带筛选的 `bounds` 和 `rows` 先利用两人阳性数之和剪去不可行 a，再取两个边际区间和 gap 对 b 的交集。大规模且无约束的完整枚举仍随可行表数增长。
+
+V2 补对照 Vach–Gerke 的固定同意率分析并改写筛选。在 N=100000、A=50000、两人阳性数分别为 0 与 50000 时，只生成唯一可行表。V3 增加任意 N、A 的构造证书，并用枚举、边界和大样本复算。批次主会话实现；细节见 [复核输出](evidence/v23.txt)。

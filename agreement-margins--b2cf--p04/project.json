@@ -9,10 +9,16 @@
   "owner": "/root/p04",
   "core_mechanism": "固定二元双评分者的同意数，精确枚举整数列联表与机会校正系数，用等价类分组查找严格反序及其最小证据。",
   "exploratory": true,
-  "status": "V1 已冻结，待独立审查",
-  "version": "V1",
+  "status": "V3 已冻结，待独立复验",
+  "version": "V3",
   "run": "python agreement.py bounds 3 2",
   "demo": "evidence/findings.md",
   "review": null,
-  "keywords": ["inter-rater agreement", "Cohen kappa", "Gwet AC1", "contingency tables", "边际敏感性"]
+  "keywords": [
+    "inter-rater agreement",
+    "Cohen kappa",
+    "Gwet AC1",
+    "contingency tables",
+    "边际敏感性"
+  ]
 }

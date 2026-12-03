@@ -54,12 +54,30 @@ def tables(n, agree, r1=None, r2=None, gap=None):
     if gap is not None and not 0 <= gap <= n:
         raise ValueError("gap must satisfy 0 <= gap <= n")
     disagreements = n-agree
-    for a in range(agree+1):
-        for b in range(disagreements+1):
-            c = disagreements-b
-            if (r1[0] <= a+b <= r1[1] and r2[0] <= a+c <= r2[1]
-                    and (gap is None or abs(b-c) <= gap)):
-                yield measure((a, b, c, agree-a))
+    # r1+r2 = 2a + disagreements. Bounds on each rater cut the range of a.
+    a_low = max(0, (r1[0] + r2[0] - disagreements + 1)//2)
+    a_high = min(agree, (r1[1] + r2[1] - disagreements)//2)
+    for a in range(a_low, a_high+1):
+        b_low = max(0, r1[0]-a, a+disagreements-r2[1])
+        b_high = min(disagreements, r1[1]-a, a+disagreements-r2[0])
+        if gap is not None:
+            b_low = max(b_low, (disagreements-gap+1)//2)
+            b_high = min(b_high, (disagreements+gap)//2)
+        for b in range(b_low,b_high+1):
+            yield measure((a,b,disagreements-b,agree-a))
+
+
+def unrestricted_certificate(n, agree):
+    """Construct a reversal witness without scanning the unconstrained tables."""
+    if n < 1 or not 0 <= agree <= n:
+        raise ValueError("need n >= 1 and 0 <= agree <= n")
+    witness = None
+    if 2 <= agree < n:
+        half = agree//2
+        rows = [measure((agree,0,n-agree,0)), measure((half,0,n-agree,agree-half))]
+        assert rows[0].kappa < rows[1].kappa and rows[0].ac1 > rows[1].ac1
+        witness = [r.record() for r in rows]
+    return dict(n=n, agree=agree, scope="no marginal restrictions", reversal=witness)
 
 
 def orbit_key(cells):
@@ -161,11 +179,16 @@ def main():
             sub.add_argument("--json", action="store_true", help="含全部达到上下界的表")
     first = subs.add_parser("first", help="搜索最小严格反序，输出已检查的条件")
     first.add_argument("limit", type=int, nargs="?", default=12)
+    proof = subs.add_parser("certificate", help="无额外边际限制时的严格反序存在判定和见证")
+    proof.add_argument("n", type=int)
+    proof.add_argument("agree", type=int)
     score = subs.add_parser("score", help="检查具体一张表")
     score.add_argument("cells", nargs=4, type=int, metavar="CELL")
     args = parser.parse_args()
     try:
-        if args.command == "score":
+        if args.command == "certificate":
+            dump(unrestricted_certificate(args.n,args.agree))
+        elif args.command == "score":
             dump(measure(args.cells).record())
         elif args.command == "first":
             if args.limit < 1:
