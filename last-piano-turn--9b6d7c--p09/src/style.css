@@ -16,3 +16,5 @@ body{min-height:100vh;background-repeat:no-repeat}
   .unit:first-child .buttons{grid-template-rows:44px 44px}
 }
 @media(max-width:345px){.unit:not(:first-child) label{width:24px}.track{gap:3px}.mast i{font-size:15px}}
+
+.inspection{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}.inspection strong{color:var(--gold)}.inspection label{color:var(--muted)}select{font:inherit;background:#342a35;color:var(--cream);border:1px solid #826b78;border-radius:3px;padding:3px 6px;min-height:32px}select:focus-visible{outline:2px solid var(--gold)}#scanNote{font-size:13px;color:#ead7bc;line-height:1.5;margin-top:5px}

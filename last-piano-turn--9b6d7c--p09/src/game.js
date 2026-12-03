@@ -24,10 +24,21 @@ function draw(){
   document.querySelectorAll(".console button").forEach(b=>b.disabled=done);
   $("next").hidden=!done;$("next").textContent=l.id===5?"送琴入库 →":"前往下一幕 →";
   const swapped=PianoRules.equal(state[0],l.goal[1])&&PianoRules.equal(state[1],l.goal[0]);
-  $("status").textContent=done?"两端对齐，琴已落位。":message||(swapped?"琴身已就位，两端朝向相反。请掉头。":l.id===1&&!moves().length?"把琴送到绿印上。圆点是琴尾，白键要对准键纹。":"小三角标出固定端。转动要腾出整块 2×2 空地。");
-  paintBoard($("board"),l,state,pivot,preview);
+  $("status").textContent=done?"两端对齐，琴已落位。":message||(swapped?"琴身已就位，两端朝向相反。请掉头。":l.id===1&&!moves().length?"把琴送到绿印上。圆点是琴尾，白键要对准键纹。":"圆环标出固定端。转动要腾出整块 2×2 空地。");
+  const fixed=state[pivot==="T"?0:1],endName=pivot==="T"?"琴尾":"琴键";
+  $("pin").textContent="轴 · "+endName+" "+position(fixed);
+  $("scan").disabled=done;
+  const direction=$("scan").value;
+  const candidate=!done && direction ? PianoRules.probe(l,state,pivot+direction) : null;
+  $("scanNote").hidden=!candidate || Boolean(preview);
+  if(candidate){
+    const directionName=direction==="+"?"顺转":"逆转";
+    const inside=([x,y])=>x>=0&&y>=0&&y<l.rows.length&&x<l.rows[0].length;
+    $("scanNote").textContent=directionName+"预览 · "+(candidate.blocked.some(p=>!inside(p))?"扫角超出舞台。":candidate.blocked.length?"斜纹处 "+candidate.blocked.map(position).join("、")+" 有"+l.prop+"阻挡。":"橙框内四格够用，可以转动。");
+  }
+  paintBoard($("board"),l,state,pivot,preview||candidate);
 }
-function restore(){pivot="T";state=PianoRules.replay(level(),moves());clearTip();draw();}
+function restore(){pivot="T";$("scan").value=level().id===1&&!moves().length?"+":"";state=PianoRules.replay(level(),moves());clearTip();draw();}
 function play(action){
   if(record.ended||PianoRules.won(state,level()))return;
   const result=PianoRules.probe(level(),state,action);
@@ -45,6 +56,7 @@ function play(action){
 for(const [action,icon] of [["U","↑"],["L","←"],["D","↓"],["R","→"]]){
   const b=document.createElement("button");b.id="move"+action;b.textContent=icon;b.setAttribute("aria-label",names[action]);b.onclick=()=>play(action);$("translations").append(b);
 }
+$("scan").onchange=()=>{clearTip();draw();};
 for(const end of ["T","K"])$(end).onclick=()=>{pivot=end;clearTip();draw();};
 $("ccw").onclick=()=>play(pivot+"-");$("cw").onclick=()=>play(pivot+"+");
 $("undo").onclick=()=>{if(!moves().length)return;moves().pop();state=PianoRules.replay(level(),moves());clearTip();save();draw();};

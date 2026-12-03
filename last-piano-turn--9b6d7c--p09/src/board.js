@@ -1,5 +1,6 @@
 "use strict";
 function paintBoard(svg,level,state,pivot,preview) {
+  const fixed=state[pivot==="T"?0:1];
   const u=64,cols=level.rows[0].length,rows=level.rows.length;
   const wood=["#d4a373","#dbad7c","#d6a274","#dbaa79","#d0a077"];
   let body='<defs><linearGradient id="lid" x2=".7" y2="1"><stop stop-color="#634452"/><stop offset=".62" stop-color="#392435"/><stop offset="1" stop-color="#201c29"/></linearGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 7L7 0M5 9L9 5" stroke="#953b34" stroke-width="2"/></pattern></defs>';
@@ -42,15 +43,16 @@ function paintBoard(svg,level,state,pivot,preview) {
     '<rect x="62" y="-15" width="15" height="35" fill="#f5e7c8" stroke="#190f20"/>';
   for(let i=1;i<10;i++)body+=rect(62,-15+i*3.5,15,.7,'fill="#715d58"');
   for(const i of [1,2,4,5,6,8,9])body+=rect(62,-16+i*3.5,9,1.7,'fill="#2a1e29"');
-  const cx=pivot==="T"?0:69;
-  body+='<path d="M'+(cx-5)+' -32l5 7l5 -7Z" fill="#f7dd74" stroke="#553226" stroke-width="1"/>';
   body+='</g>';
+  // Keep the pin upright as the keyboard turns. The lower ring leaves keys visible.
+  const px=(fixed[0]+.5)*u,py=(fixed[1]+.5)*u;
+  body+='<g data-pin="'+position(fixed)+'" transform="translate('+px+' '+py+')"><circle r="17" fill="none" stroke="#3c2831" stroke-width="6"/><circle r="17" fill="none" stroke="#ffe3a2" stroke-width="3"/><rect x="-25" y="-31" width="22" height="19" rx="4" fill="#503041" stroke="#ffe3a2" stroke-width="1.5"/><text x="-14" y="-17" text-anchor="middle" fill="#fff3cf" font-size="13" font-weight="bold">轴</text></g>';
   // Coordinates sit outside the playing area, like rehearsal spike marks.
-  const text=(x,y,value)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#d1b6a0" font-family="Georgia,serif" font-size="10">'+value+'</text>';
+  const text=(x,y,value)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#d1b6a0" font-family="Georgia,serif" font-size="13">'+value+'</text>';
   for(let x=0;x<cols;x++)body+=text((x+.5)*u,-7,String.fromCharCode(65+x));
   for(let y=0;y<rows;y++)body+=text(-10,(y+.5)*u+4,y+1);
   svg.setAttribute("viewBox",[-22,-23,cols*u+32,rows*u+32].join(" "));
-  svg.setAttribute("aria-label",level.title+"；琴尾 "+position(state[0])+"、琴键 "+position(state[1])+"。目标琴尾 "+position(level.goal[0])+"、琴键 "+position(level.goal[1])+"。");
+  svg.setAttribute("aria-label",level.title+"；琴尾 "+position(state[0])+"、琴键 "+position(state[1])+"。固定"+(pivot==="T"?"琴尾":"琴键")+position(fixed)+"。目标琴尾 "+position(level.goal[0])+"、琴键 "+position(level.goal[1])+"。");
   svg.innerHTML=body;
 }
 function position([x,y]){return String.fromCharCode(65+x)+(y+1);}
