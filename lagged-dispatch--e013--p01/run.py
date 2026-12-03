@@ -34,24 +34,57 @@ def experiment(folder):
     print(reduce_results(folder), end="")
 
 
-def reduce_results(folder):
-    """Recompute the report from the stored replication-level measurements."""
+def read_protocol_data(folder):
     groups = defaultdict(dict)
     with (folder / "replicates.csv").open(newline="") as inp:
-        for row in csv.DictReader(inp):
-            key = (float(row["rho"]), float(row["period"]), row["policy"])
-            seed = int(row["seed"])
-            if seed in groups[key] or int(row["n"]) != MEASURE:
-                raise ValueError("duplicate replication or unexpected sample size")
-            groups[key][seed] = (float(row["mean_wait"]), float(row["p95_wait"]))
+        reader = csv.reader(inp, strict=True)
+        if next(reader, None) != list(RAW_HEADER):
+            raise ValueError(f"line 1: expected header {','.join(RAW_HEADER)}")
+        for values in reader:
+            line = reader.line_num
+            if len(values) != len(RAW_HEADER):
+                raise ValueError(f"line {line}: expected {len(RAW_HEADER)} columns")
+            row = dict(zip(RAW_HEADER, values))
 
+            def field(name, convert, valid):
+                try:
+                    value = convert(row[name])
+                    if valid(value):
+                        return value
+                except (ValueError, OverflowError):
+                    pass
+                raise ValueError(f"line {line}: {name}={row[name]!r} outside protocol")
+
+            seed = field("seed", int, SEEDS.__contains__)
+            field("servers", int, lambda n: n == SERVERS)
+            rho = field("rho", float, LOADS.__contains__)
+            period = field("period", float, PERIODS.__contains__)
+            policy = field("policy", str, POLICIES.__contains__)
+            field("n", int, lambda n: n == MEASURE)
+            metrics = tuple(field(k, float, lambda x: math.isfinite(x) and x >= 0)
+                            for k in ("mean_wait", "p95_wait"))
+            group = groups[rho, period, policy]
+            if seed in group:
+                raise ValueError(f"line {line}: duplicate {(rho, period, policy, seed)}")
+            group[seed] = metrics
+
+    for rho in LOADS:
+        for period in PERIODS:
+            for policy in POLICIES:
+                missing = set(SEEDS) - groups[rho, period, policy].keys()
+                if missing:
+                    raise ValueError(f"missing rho={rho} period={period} policy={policy} seeds={sorted(missing)}")
+    return groups
+
+
+def reduce_results(folder):
+    """Recompute the report from the stored replication-level measurements."""
+    groups = read_protocol_data(folder)
     lines = ["迟报分流台 | 每组20条轨迹；时间单位为平均服务时长",
              "rho    Δ       全选平均   二选平均   随机平均   全选P95   二选P95   随机P95"]
     for rho in LOADS:
         for period in PERIODS:
             arms = [groups[rho, period, p] for p in POLICIES]
-            if any(set(arm) != set(SEEDS) for arm in arms):
-                raise ValueError("incomplete paired experiment")
             values = [mean(arm[s][i] for s in SEEDS) for i in (0, 1) for arm in arms]
             lines.append(f"{rho:.2f} {period:5.2f}    " + "   ".join(f"{v:8.4f}" for v in values))
 
@@ -98,7 +131,10 @@ def main():
     if args.cmd == "experiment":
         experiment(args.directory)
     elif args.cmd == "summarize":
-        print(reduce_results(args.directory), end="")
+        try:
+            print(reduce_results(args.directory), end="")
+        except (OSError, ValueError, csv.Error) as exc:
+            parser.error(str(exc))
     else:
         replay(args, parser)
 

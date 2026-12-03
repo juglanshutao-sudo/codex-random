@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_whole_column_change_through_cli (test_evidence.EvidenceTests.test_whole_column_change_through_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/lagged-dispatch--e013--p01/test_evidence.py", line 35, in test_whole_column_change_through_cli
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.065s
+
+FAILED (failures=1)
