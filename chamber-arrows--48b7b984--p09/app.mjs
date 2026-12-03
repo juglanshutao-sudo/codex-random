@@ -1,6 +1,7 @@
 import {tables} from './tables.mjs';
 import {coord,notation,rays,slide,shots,apply,components,mobile,other,solve} from './engine.mjs';
 import {choose} from './search.mjs';
+import {alternatives, mainLine, branchCertificate} from './study.mjs';
 import {fresh,position,validate} from './storage.mjs';
 
 const $ = id => document.getElementById(id);
@@ -110,7 +111,8 @@ function render() {
   const ended=!mobile(board,side), bot=state.mode==='bot'&&side==='B'&&!ended;
   const phase=to!==null?2:from!==null?1:0;
   $('tableChoice').value=state.id; $('opponent').value=state.mode;
-  $('pieceCount').textContent=ended?sideName(other(side))+'方胜':sideName(side)+'方 · '+['选择棋后','选择落点','选择箭墙'][phase];
+  const turnNumber=state.cursor+Number(!ended);
+  $('pieceCount').textContent='第 '+turnNumber+' 手 · '+(ended?sideName(other(side))+'方胜':sideName(side)+'方'+['选后','滑行','射墙'][phase]);
   $('turn').textContent=ended?sideName(other(side))+'方获胜':sideName(side)+'方走棋';
   $('ply').textContent='第 '+(state.cursor+Number(!ended))+' 手';
   $('stages').innerHTML=['选后','滑行','射墙'].map((t,i)=>(i?'<b aria-hidden="true">→</b>':'')+'<span class="'+(!ended&&phase===i?'active':'')+'">'+t+'</span>').join('');
@@ -120,6 +122,7 @@ function render() {
   $('cancel').hidden=from===null;
   $('botStep').hidden=!bot||!!botTimer;
   $('map').setAttribute('aria-pressed',lens);
+  $('zoneKey').hidden=!lens;
   renderBoard(board,side,components(board));
   $('undo').disabled=state.cursor===0&&from===null;
   $('redo').disabled=state.cursor===state.history.length;
@@ -128,6 +131,7 @@ function render() {
   $('history').innerHTML=state.history.map((m,i)=>'<button class="'+(i+1===state.cursor?'here':'')+'" data-ply="'+(i+1)+'" aria-label="第 '+(i+1)+' 手 '+notation(m,n)+'">'+(i+1)+'. '+notation(m,n)+'</button>').join('');
   if(state.history.length) $('history').querySelector('.here')?.parentElement?.scrollTo({top:Math.floor((state.cursor-1)/2)*25-46});
   $('studyBox').hidden=!table.study;
+  $('reviewLast').disabled=state.cursor===0;
   $('studyTitle').textContent=table.name;
   $('studyText').textContent=table.note;
   $('saveStatus').textContent=saveNote;
@@ -173,11 +177,12 @@ function confirmNew(id) {
 $('tableChoice').onchange=()=>confirmNew($('tableChoice').value);
 $('restart').onclick=()=>confirmNew(state.id);
 $('rulesButton').onclick=()=>showDialog('<h2>如何下亚马逊棋</h2><ol><li>白方先行。点选己方棋后，沿横、竖或斜线滑过任意数量的空格。</li><li>从新位置沿八个方向之一射一支箭。箭可落回或穿过刚腾出的起点。棋子与箭都不能穿过其他棋子或墙。</li><li>箭落点永久封闭，双方交换回合。轮到一方却没有可走的棋后时，对手获胜。</li></ol><p>分区图按八方向连接未封格。独占区的空格数是容量上界，有些形状无法全部走完。</p><p>棋桌菜单内有经典盘、速棋和三个原创残局。方向键在盘面移焦，回车或空格选择，Esc 取消当前半步。上一手可回看，改走会从当前位置生成新棋谱。</p><p>常规电脑从至多 180 个候选比较领地和活动度。残局电脑完整搜索所有应手。</p>');
-$('exporter').onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)+'\n'],{type:'application/json'});
+function downloadJson(data,name) {
+  const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='chamber-arrows-'+state.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('exporter').onclick=()=>downloadJson(state,'chamber-arrows-'+state.id+'.json');
 $('importer').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
   const file=$('file').files[0]; if(!file)return;
@@ -188,16 +193,89 @@ $('file').onchange=async()=>{
   } catch(err){saveNote='读入失败：'+(err instanceof SyntaxError?'JSON 格式错误。':err.message);render();}
   $('file').value='';
 };
-$('certificate').onclick=()=>{
-  const {board,side}=position(state), memo=new Map(), result=solve(board,side,memo);
-  let current=board,color=side,line=[];
-  while(true){const best=solve(current,color,memo).move;if(!best)break;line.push(best);current=apply(current,best);color=other(color);}
-  const winner=sideName(result.win?side:other(side));
-  showDialog('<h2>'+winner+'方可强制获胜</h2><p>从当前局面起，双方最优时还需 '+result.distance+' 手。胜方尽快取胜，败方尽量延长。</p><p class="line">'+(line.map(m=>notation(m,4)).join('　')||'已到终局')+'</p><p>完整搜索覆盖 '+memo.size+' 个不同状态。下载的 JSON 包含三道原题的应手证明和全部起手分类。</p><div class="buttons">'+(line.length?'<button id="loadLine">载入这条变化</button>':'')+'<a href="examples/certificates.json" download>下载原题证书 ↓</a></div>');
-  if(line.length)$('loadLine').onclick=()=>{
-    stopBot();state.history=[...state.history.slice(0,state.cursor),...line];state.mode='local';
+function openStudy(previous=false) {
+  const resumeBot=!!botTimer;
+  stopBot();
+  if(resumeBot) dialog.addEventListener('close',()=>queueBot(),{once:true});
+  const cursor=state.cursor-Number(previous);
+  const prefix=state.history.slice(0,cursor);
+  const {board,side}=position({...state,cursor});
+  const memo=new Map(), root=solve(board,side,memo), n=Math.sqrt(board.length);
+  if(!root.move) {
+    showDialog('<h2>'+sideName(other(side))+'方获胜</h2><p>当前已到终局。可关闭并选择“复盘上一手”，比较最后一着。</p>');
+    return;
+  }
+  const rows=alternatives(board,side,memo).sort((a,b)=>
+    Number(b.win)-Number(a.win) || (a.win?a.plies-b.plies:b.plies-a.plies));
+  const groups=new Map();
+  for (const row of rows) {
+    const slideKey=row.move.slice(0,2).join(',');
+    if(!groups.has(slideKey)) groups.set(slideKey,[]);
+    groups.get(slideKey).push(row);
+  }
+  const played=previous?state.history[cursor]:null;
+  let selected=rows.find(r=>played?r.move.join()===played.join():
+    (from===null||r.move[0]===from)&&(to===null||r.move[1]===to)) || rows[0];
+  const winnerName=win=>sideName(win?side:other(side));
+  const summary=(win,plies)=>winnerName(win)+'胜 · '+plies+' 手';
+  const slideOptions=[...groups].map(([k,options])=>{
+    const [a,b]=options[0].move;
+    return '<option value="'+k+'">'+coord(a,n)+' → '+coord(b,n)+'</option>';
+  }).join('');
+  showDialog('<div class="review-title"><span class="eyebrow">'+(previous?'实战复盘':'候选着比较')+' · 第 '+(cursor+1)+' 手</span><h2 id="branchWinner"></h2></div>'+
+    '<div class="slide-choice"><label for="compareSlide">'+sideName(side)+'后滑行</label><select id="compareSlide">'+slideOptions+'</select></div>'+
+    '<div id="wallChoices" class="wall-choices" role="group" aria-label="比较箭墙落点"></div>'+
+    '<p class="best-line">原局最优 <b>'+notation(root.move,n)+'</b>　'+summary(root.win,root.distance)+'</p>'+
+    '<div class="preview"><div id="studyBoard" aria-label="变化预览棋盘"></div><div><b id="previewStep"></b><p id="previewCaption" aria-live="polite"></p>'+
+    '<div class="preview-nav"><button id="branchBack" aria-label="预览前一步">‹</button><button id="branchNext" aria-label="预览后一步">›</button></div></div></div>'+
+    '<div class="buttons"><button id="loadLine">载入这条变化</button><button id="downloadBranch">下载所选着证书</button></div>'+
+    '<p class="proof-foot"><a href="examples/certificates.json" download>三道原题的证书</a></p>');
+  let frame=1, line=[];
+  function preview() {
+    let shown=board, turn=side;
+    for(let i=0;i<frame;i++) {shown=apply(shown,line[i]);turn=other(turn);}
+    const mark=frame?line[frame-1]:[];
+    $('studyBoard').innerHTML=Array.from(shown,(p,i)=>{
+      const token=p==='W'||p==='B'?'<svg class="piece '+p+'" aria-hidden="true"><use href="#queen"/></svg>':p==='#'?'<span aria-hidden="true">×</span>':'';
+      return '<span class="mini-cell '+(p==='#'?'blocked ':'')+(mark.includes(i)?'marked':'')+'" aria-label="'+coord(i,n)+' '+({W:'白后',B:'黑后','#':'墙','.':'空格'})[p]+'">'+token+'</span>';
+    }).join('');
+    $('previewStep').textContent='变化 '+frame+' / '+line.length;
+    $('previewCaption').textContent=frame===0?'起始局面，'+sideName(side)+'方走棋。':
+      sideName(other(turn))+' '+notation(line[frame-1],n)+'。'+(frame===line.length?sideName(turn)+'方无着。':'轮到'+sideName(turn)+'方。');
+    $('branchBack').disabled=frame===0;$('branchNext').disabled=frame===line.length;
+  }
+  function selectRow(row) {
+    selected=row;
+    const slideKey=row.move.slice(0,2).join(',');
+    $('compareSlide').value=slideKey;
+    $('wallChoices').innerHTML=groups.get(slideKey).map(opt=>{
+      const wall=opt.move[2], actual=played?.join()===opt.move.join();
+      return '<button data-wall="'+wall+'" aria-pressed="'+(wall===row.move[2])+'"><b>射 '+coord(wall,n)+'</b>'+
+        (actual?'<em>实战</em>':'')+'<small>'+summary(opt.win,opt.plies)+'</small></button>';
+    }).join('');
+    $('branchWinner').textContent=winnerName(row.win)+'方可强制获胜';
+    line=[row.move,...mainLine(apply(board,row.move),other(side),memo)];
+    frame=1;preview();
+  }
+  $('compareSlide').onchange=e=>selectRow(groups.get(e.target.value)[0]);
+  $('wallChoices').onclick=e=>{
+    const button=e.target.closest('[data-wall]');if(!button)return;
+    selectRow(groups.get($('compareSlide').value).find(r=>r.move[2]===Number(button.dataset.wall)));
+    $('wallChoices').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  };
+  $('branchBack').onclick=()=>{if(frame>0){frame--;preview();}};
+  $('branchNext').onclick=()=>{if(frame<line.length){frame++;preview();}};
+  $('loadLine').onclick=()=>{
+    state.history=[...prefix,...line];state.cursor=cursor;state.mode='local';
     clearPhase();save();dialog.close();message='变化已载入，点“下一手”逐手复演。';render();
   };
-};
+  $('downloadBranch').onclick=()=>{
+    const data=branchCertificate(state.id,prefix,board,side,selected.move);
+    downloadJson(data,'chamber-arrows-'+state.id+'-turn-'+(cursor+1)+'-arrow-'+coord(selected.move[2],n)+'.json');
+  };
+  selectRow(selected);
+}
+$('certificate').onclick=()=>openStudy();
+$('reviewLast').onclick=()=>openStudy(true);
 render();
 if(state.cursor===state.history.length)queueBot();

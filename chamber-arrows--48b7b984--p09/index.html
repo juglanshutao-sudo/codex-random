@@ -27,8 +27,12 @@
 <section class="table-area" aria-label="棋桌">
 <div class="table-head"><label for="tableChoice">棋桌</label><select id="tableChoice"></select><span id="pieceCount"></span></div>
 <div class="board-frame"><div id="rows" class="row-coords"></div><div class="playfield" id="board" role="group" aria-label="棋盘，方向键移动焦点，空格或回车选择"></div><div id="cols" class="col-coords"></div></div>
-<div class="board-foot"><span class="legend"><i class="disc white"></i>白后 <i class="disc black"></i>黑后 <i class="wall-key">↗</i>箭墙</span><button class="text-btn" id="map" aria-pressed="false">叠加分区图</button></div>
+<div class="board-foot"><span class="legend"><i class="disc white"></i>白后 <i class="disc black"></i>黑后 <i class="wall-key">↗</i>箭墙</span><button class="text-btn" id="map" aria-controls="zoneKey" aria-pressed="false">叠加分区图</button></div>
+<div id="zoneKey" class="zone-key" aria-label="分区图例" hidden>
+<span><i class="shared"></i>双方共享</span><span><i class="white-zone"></i>白方独占</span><span><i class="black-zone"></i>黑方独占</span><span><i class="vacant"></i>无主区</span>
+</div>
 <div class="table-actions"><button id="undo">‹ 上一手</button><button id="redo">下一手 ›</button><button id="restart">重新开局</button></div>
+<section id="studyBox" hidden><div><h3 id="studyTitle"></h3><p id="studyText"></p></div><div class="study-actions"><button id="certificate">比较候选着</button><button id="reviewLast">复盘上一手</button></div></section>
 </section>
 <aside>
 <div class="turn-panel"><div class="eyebrow"><span class="status-dot"></span> 当前回合 <span id="ply"></span></div><h2 id="turn"></h2><div class="stages" id="stages"></div><p id="instruction" aria-live="polite"></p><button id="cancel" class="text-btn" hidden>重新选子</button><button id="botStep" hidden>请电脑走一步</button></div>
@@ -39,7 +43,6 @@
 <input type="file" id="file" accept=".json,application/json" hidden>
 </aside>
 </div>
-<section id="studyBox" hidden><div><span class="eyebrow">ENDGAME STUDY</span><h3 id="studyTitle"></h3><p id="studyText"></p></div><button id="certificate">查看解证</button></section>
 </main>
 <footer><span>余地棋室 · CHAMBER ARROWS</span><span id="saveStatus" role="status">本机自动保存</span></footer>
 </div>
