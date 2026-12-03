@@ -8,6 +8,39 @@
   "title": "粉孔转印图版",
   "summary": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
   "core_mechanism": "曲线等弧长刺孔、纸面偏移与粉末扩散叠印，形成逐工序图版三联",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V1",
+  "status": "frozen_for_review",
+  "name": "夜蛾图谱 · Nocturnes",
+  "id": "P11",
+  "directory": "powder-cartoon--713f--p11",
+  "entry": "index.html",
+  "purpose": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
+  "main_user_action": "选择原创蛾稿，比较笔路、针孔、撒粉和双版套准后导出制版与印样",
+  "technical_form": "离线 HTML、JavaScript、可印 SVG 和 JSON 配方",
+  "keywords": [
+    "pouncing",
+    "spolvero",
+    "arc length",
+    "original moth illustration",
+    "printmaking"
+  ],
+  "run": "python3 -m http.server 8011 --bind 127.0.0.1",
+  "demo": "index.html",
+  "examples": [
+    "plates/luna-triptych.svg",
+    "plates/luna-pinA.svg",
+    "plates/luna-pinB.svg",
+    "plates/tiger-proof.svg",
+    "plates/sphinx-proof.svg"
+  ],
+  "verification": "node evidence/v0.js && node check.cjs && python3 -B evidence/check.py",
+  "evidence": [
+    "evidence/design.md",
+    "evidence/v0.json",
+    "evidence/v1-core.json",
+    "evidence/v1-browser.json",
+    "evidence/v1-desktop.png",
+    "evidence/v1-compare.png",
+    "evidence/v1-mobile.png"
+  ]
 }

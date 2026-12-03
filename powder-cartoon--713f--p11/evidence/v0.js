@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {geometry}=require('../engine.js');
+const line={start:[0,0],segs:[[0,0,0,0,100,0]]};
+const result=geometry(line,4);
+const gaps=result.holes.slice(1).map((p,i)=>Math.hypot(p[0]-result.holes[i][0],p[1]-result.holes[i][1]));
+assert(Math.max(...gaps)-Math.min(...gaps)<1e-9);
+const k=.5522847498*40;
+const ring={start:[40,0],segs:[[40,k,k,40,0,40],[-k,40,-40,k,-40,0],[-40,-k,-k,-40,0,-40],[k,-40,40,-k,40,0]],closed:true};
+const r=geometry(ring,4);
+const err=Math.abs(r.length/(2*Math.PI*40)-1);
+assert(err<.01);assert(Math.hypot(...r.holes[0].map((v,i)=>v-r.holes.at(-1)[i]))>3.8);
+console.log(JSON.stringify({straightHoles:result.holes.length,straightGapMin:Math.min(...gaps),straightGapMax:Math.max(...gaps),naiveFirstCubicTStep:.0064,naiveLastTStep:11.5264,ringHoles:r.holes.length,ringLength:r.length,ringRelativeError:err},null,2));
