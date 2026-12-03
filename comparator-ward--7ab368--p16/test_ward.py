@@ -1,0 +1,60 @@
+import itertools
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CLI = HERE / "ward.py"
+TUTORIAL = HERE / "examples" / "01-middle.json"
+
+
+def invoke(*args):
+    return subprocess.run([sys.executable, str(CLI), *map(str, args)],
+                          capture_output=True, text=True)
+
+
+class WardTest(unittest.TestCase):
+    def test_missing_middle(self):
+        result = invoke("inspect", TUTORIAL)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["failed"], 4)
+        self.assertEqual(report["first_witness"], "0101")
+
+    def test_submission_and_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cert = Path(tmp) / "cert.json"
+            result = invoke("submit", TUTORIAL, "0101", "M=2", "--save", cert)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(invoke("verify", TUTORIAL, cert).returncode, 0)
+            doc = json.loads(cert.read_text())
+            doc["repaired"]["layers"][0] = []
+            cert.write_text(json.dumps(doc))
+            self.assertNotEqual(invoke("verify", TUTORIAL, cert).returncode, 0)
+
+    def test_requires_original_failure(self):
+        r = invoke("submit", TUTORIAL, "0001", "M=2")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("见证", r.stderr)
+
+    def test_exact_negative_and_duplicate_replay(self):
+        r = invoke("trace", TUTORIAL, "0.0000000000000000001,8,-9,8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        self.assertEqual(doc["output"], ["-9", "8", "1E-19", "8"])
+        self.assertEqual(doc["binary_witness"]["input"], "0101")
+
+    def test_search_counts(self):
+        r = invoke("solve", TUTORIAL)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        self.assertEqual(doc["minimum_edits"], 1)
+        self.assertEqual(doc["solutions"], 1)
+        self.assertEqual(doc["enumerated"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
