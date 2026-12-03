@@ -17,9 +17,9 @@
     "Euler van Wijngaarden",
     "compensated summation"
   ],
-  "version": "V1",
-  "status": "awaiting_review",
+  "version": "V3",
+  "status": "awaiting_final_review",
   "run": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
-  "demo": "evidence/v1-session.txt",
+  "demo": "evidence/v3-log-budgets.csv",
   "review": "REVIEW.md"
 }

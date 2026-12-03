@@ -10,11 +10,47 @@ METHODS = ("direct", "euler")
 LABEL = {"direct": "普通", "euler": "Euler", "tie": "并列"}
 
 
-def winner(errors):
-    a, b = (abs(errors[method]) for method in METHODS)
-    if a == b:
-        return "tie"
-    return "direct" if a < b else "euler"
+class ReferenceOrder:
+    """Compare the true sum against rational cutoffs using closed enclosures."""
+    def __init__(self, q, family):
+        if family == "geom":
+            self.lower = self.upper = 1 / (1 + q)
+            return
+        # S = 2/q * atanh(q/(2+q)). All terms are positive and the
+        # ratio of successive terms is strictly less than z**2.
+        z = q / (2 + q)
+        self.ratio = z*z
+        self.odd = 1
+        self.power = 2 / (2 + q)
+        self.lower = F(0)
+        self.upper = self.power / (1 - self.ratio)
+
+    def compare(self, cutoff):
+        """Return sign(S - cutoff). For log, each rational endpoint is strict."""
+        while self.lower < cutoff < self.upper:
+            self.lower += self.power / self.odd
+            self.power *= self.ratio
+            self.odd += 2
+            self.upper = self.lower + self.power / (self.odd * (1 - self.ratio))
+        if self.lower == self.upper:
+            return (self.lower > cutoff) - (self.lower < cutoff)
+        return 1 if cutoff <= self.lower else -1
+
+    def compare_distance(self, a, b):
+        """Sign of |a-S| - |b-S|, using the midpoint as the only cutoff."""
+        if a == b:
+            return 0
+        mid_order = self.compare((a + b) / 2)
+        return -mid_order if a > b else mid_order
+
+    def within(self, estimate, tolerance):
+        return self.compare(estimate - tolerance) >= 0 and self.compare(estimate + tolerance) <= 0
+
+    def winner(self, estimates):
+        comparison = self.compare_distance(estimates["direct"], estimates["euler"])
+        if comparison == 0:
+            return "tie"
+        return "direct" if comparison < 0 else "euler"
 
 
 def sci(value):
@@ -62,7 +98,7 @@ def analyse(q, family, n, tolerance=None):
     exact = dict.fromkeys(METHODS, F(0))
     binary = dict.fromkeys(METHODS, 0.0)
     edges = [], []
-    previous = {}
+    order = ReferenceOrder(q, family)
     previous_value = {}
     first_stall = dict.fromkeys(METHODS)
     first_flat = dict.fromkeys(METHODS)
@@ -80,23 +116,23 @@ def analyse(q, family, n, tolerance=None):
         binary["euler"] += math.ldexp(next_euler(edges[1], ft), -k)
         trunc = {m: exact[m] - truth for m in METHODS}
         rounding = {m: F(binary[m]) - exact[m] for m in METHODS}
+        estimates = {m: F(binary[m]) for m in METHODS}
         total = {m: trunc[m] + rounding[m] for m in METHODS}
         details = {}
         for m in METHODS:
-            if j and abs(total[m]) >= previous[m] and first_stall[m] is None:
+            if j and first_stall[m] is None and order.compare_distance(estimates[m], previous_value[m]) >= 0:
                 first_stall[m] = k
             if j and binary[m] == previous_value[m] and first_flat[m] is None:
                 first_flat[m] = k
-            if tolerance is not None and first_tol[m] is None and abs(total[m]) <= tolerance:
+            if tolerance is not None and first_tol[m] is None and order.within(estimates[m], tolerance):
                 first_tol[m] = k
-            previous[m] = abs(total[m])
-            previous_value[m] = binary[m]
+            previous_value[m] = estimates[m]
             exact_residual = str(trunc[m]) if family == "geom" else f"{exact[m]} - ln(1+({q}))/({q})"
             details[m] = dict(rational=str(exact[m]), binary64=repr(binary[m]),
                               trunc=sci(trunc[m]), trunc_exact=exact_residual,
                               rounding=sci(rounding[m]), rounding_exact=str(rounding[m]),
                               total=sci(total[m]))
-        tr_winner, fp_winner = winner(trunc), winner(total)
+        tr_winner, fp_winner = order.winner(exact), order.winner(estimates)
         if tr_winner != fp_winner and mismatch is None:
             mismatch = k
         rows.append(dict(n=k, terms=k, direct_differences=0, euler_differences=j*k//2,
