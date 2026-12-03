@@ -45,16 +45,20 @@ def study(out):
         pool = [row for row in rows if row.cost <= budget]
         by_tails = lambda row: (row.sum_absolute_tails, row.cost)
         baseline = min((p for p in pool if p.b == 1 and p.R == p.K), key=by_tails)
+        equal = min((p for p in pool if p.R == p.K), key=by_tails)
+        fixed = min((p for p in pool if p.b == 1), key=by_tails)
         best = min(pool, key=by_tails)
         by_total = min(pool, key=lambda row: (row.absolute_error, row.cost))
         lines += [f"\nBudget ≤ {budget} ({len(pool)} legal configurations)",
                   "  equal-radius baseline  " + show(baseline),
+                  "  b free, equal radii    " + show(equal),
+                  "  b fixed, radii free    " + show(fixed),
                   "  min sum of tails       " + show(best),
                   "  min external error     " + show(by_total)]
     # Avoid claiming a cancellation ratio dominated by double rounding noise.
     resolved = [row for row in rows if row.absolute_error > 1e-12]
     cancelled = max(resolved, key=lambda row: row.sum_absolute_tails / row.absolute_error)
-    lines += ["\nResolved cancellation witness  " + show(cancelled),
+    lines += ["\nPost-hoc resolved subset (external error > 1e-12): cancellation witness  " + show(cancelled),
               f"  shrinkage factor = {cancelled.sum_absolute_tails / cancelled.absolute_error:.2f}",
               "\nOne-sided limits at b=1.3"]
     lines.extend("  " + show(r) for s, r in trials if s in ("R_fixed", "K_fixed") and

@@ -1,25 +1,14 @@
 """Spherical-shell Ewald ledger for the periodic eight-ion NaCl cell."""
 from argparse import ArgumentParser
-from collections import Counter
 from dataclasses import asdict, dataclass
 from functools import lru_cache
-from itertools import product
 import json
 from math import erfc, exp, fsum, isfinite, pi, sqrt
 
+from bounds import tail_bounds
+from lattice import shells
+
 REFERENCE = 1.7475645946331821906
-
-
-@lru_cache(maxsize=32)
-def shells(radius):
-    """Count all signed, nonzero integer vectors in a closed sphere."""
-    counts = Counter()
-    coords = range(-int(radius), int(radius) + 1)
-    for x, y, z in product(coords, repeat=3):
-        square = x*x + y*y + z*z
-        if square and sqrt(square) <= radius:
-            counts[square] += 1
-    return tuple(sorted(counts.items()))
 
 
 @lru_cache(maxsize=1024)
@@ -87,8 +76,11 @@ def main():
     ap.add_argument("--reciprocal", type=float, default=3, help="sphere K=k_cut L/(2π) (0–24)")
     args = ap.parse_args()
     try:
-        print(json.dumps(asdict(evaluate(args.length, args.b, args.real, args.reciprocal)),
-                         indent=2, allow_nan=False))
+        row = asdict(evaluate(args.length, args.b, args.real, args.reciprocal))
+        bounds = tail_bounds(args.b, args.real, args.reciprocal)
+        for side, value in zip(("real", "k", "total"), bounds):
+            row[f"truncation_upper_{side}"] = str(value)
+        print(json.dumps(row, indent=2, allow_nan=False))
     except ValueError as exc:
         ap.error(str(exc))
 

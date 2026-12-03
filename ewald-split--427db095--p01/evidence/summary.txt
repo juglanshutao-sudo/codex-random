@@ -2,20 +2,26 @@ Configurations = 900   d=L/2   reference M=1.7475645946331821906
 
 Budget ≤ 100 (117 legal configurations)
   equal-radius baseline  b=1 R=2 K=2 terms=64 |ΔM|=1.150e-02 δr=-1.150e-02 δk=+4.533e-12 |δr|+|δk|=1.150e-02
+  b free, equal radii    b=1.6 R=2 K=2 terms=64 |ΔM|=6.487e-05 δr=-4.216e-06 δk=+6.909e-05 |δr|+|δk|=7.330e-05
+  b fixed, radii free    b=1 R=2.5 K=1 terms=86 |ΔM|=2.159e-03 δr=+8.836e-05 δk=+2.071e-03 |δr|+|δk|=2.159e-03
   min sum of tails       b=1.6 R=2 K=2 terms=64 |ΔM|=6.487e-05 δr=-4.216e-06 δk=+6.909e-05 |δr|+|δk|=7.330e-05
   min external error     b=1.6 R=2 K=2 terms=64 |ΔM|=6.487e-05 δr=-4.216e-06 δk=+6.909e-05 |δr|+|δk|=7.330e-05
 
 Budget ≤ 300 (369 legal configurations)
   equal-radius baseline  b=1 R=3 K=3 terms=244 |ΔM|=4.053e-05 δr=+4.053e-05 δk=+4.533e-12 |δr|+|δk|=4.053e-05
+  b free, equal radii    b=1.2 R=3 K=3 terms=244 |ΔM|=5.017e-07 δr=+4.835e-07 δk=+1.812e-08 |δr|+|δk|=5.017e-07
+  b fixed, radii free    b=1 R=4 K=2 terms=288 |ΔM|=5.071e-08 δr=-5.072e-08 δk=+4.533e-12 |δr|+|δk|=5.072e-08
   min sum of tails       b=1.4 R=3 K=3.5 terms=300 |ΔM|=2.608e-09 δr=+2.542e-09 δk=+6.586e-11 |δr|+|δk|=2.608e-09
   min external error     b=1.4 R=3 K=3.5 terms=300 |ΔM|=2.608e-09 δr=+2.542e-09 δk=+6.586e-11 |δr|+|δk|=2.608e-09
 
 Budget ≤ 1000 (774 legal configurations)
   equal-radius baseline  b=1 R=4.5 K=4.5 terms=776 |ΔM|=7.700e-10 δr=-7.700e-10 δk=-0.000e+00 |δr|+|δk|=7.700e-10
+  b free, equal radii    b=1.4 R=4.5 K=4.5 terms=776 |ΔM|=2.887e-15 δr=-0.000e+00 δk=+2.623e-15 |δr|+|δk|=2.623e-15
+  b fixed, radii free    b=1 R=6 K=2 terms=956 |ΔM|=4.533e-12 δr=-0.000e+00 δk=+4.533e-12 |δr|+|δk|=4.533e-12
   min sum of tails       b=1.2 R=5 K=4.5 terms=902 |ΔM|=4.441e-16 δr=+5.551e-17 δk=-0.000e+00 |δr|+|δk|=5.551e-17
   min external error     b=1.4 R=4 K=4.5 terms=644 |ΔM|=4.441e-16 δr=-3.442e-15 δk=+2.623e-15 |δr|+|δk|=6.065e-15
 
-Resolved cancellation witness  b=0.8 R=4 K=1 terms=262 |ΔM|=5.890e-06 δr=-2.631e-05 δk=+3.220e-05 |δr|+|δk|=5.851e-05
+Post-hoc resolved subset (external error > 1e-12): cancellation witness  b=0.8 R=4 K=1 terms=262 |ΔM|=5.890e-06 δr=-2.631e-05 δk=+3.220e-05 |δr|+|δk|=5.851e-05
   shrinkage factor = 9.93
 
 One-sided limits at b=1.3

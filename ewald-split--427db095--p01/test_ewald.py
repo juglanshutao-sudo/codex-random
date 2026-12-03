@@ -22,7 +22,8 @@ class EwaldTests(unittest.TestCase):
     def test_closed_spheres_and_extinctions(self):
         for r, expected, active in [(0, 0, 0), (1, 6, 0), (math.sqrt(2), 18, 0),
                                     (math.nextafter(math.sqrt(3), 0), 18, 0),
-                                    (math.sqrt(3), 26, 8)]:
+                                    (math.sqrt(3), 18, 0),
+                                    (math.nextafter(math.sqrt(3), math.inf), 26, 8)]:
             row = evaluate(2, 1, r, r)
             self.assertEqual((row.real_vectors, row.k_vectors, row.nonextinct_k_vectors),
                              (expected, expected, active))

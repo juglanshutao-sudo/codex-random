@@ -1,10 +1,12 @@
 """Unreduced eight-ion real/reciprocal sum, using nearest-neighbour units."""
 import cmath
+from fractions import Fraction
 from itertools import product
 from math import ceil, erfc, exp, fsum, pi, sqrt
 
 
 def explicit_cell(b=1.3, real=6, reciprocal=6, length=2):
+    rr, kk = Fraction(real)**2, Fraction(reciprocal)**2
     ions = [(p, (-1) ** sum(p)) for p in product(range(2), repeat=3)]
     images = range(-ceil((real + 1) / 2), ceil((real + 1) / 2) + 1)
     terms = []
@@ -14,14 +16,15 @@ def explicit_cell(b=1.3, real=6, reciprocal=6, length=2):
                 x = pos[0] - other[0] + 2 * dx
                 y = pos[1] - other[1] + 2 * dy
                 z = pos[2] - other[2] + 2 * dz
-                r = sqrt(x*x + y*y + z*z)
-                if 0 < r <= real:
+                rsq = x*x + y*y + z*z
+                if 0 < rsq <= rr:
+                    r = sqrt(rsq)
                     terms.append(charge * other_charge * erfc(b*r) / r)
     modes = []
     indices = range(-int(reciprocal), int(reciprocal) + 1)
     for h in product(indices, repeat=3):
         n2 = sum(i*i for i in h)
-        if 0 < sqrt(n2) <= reciprocal:
+        if 0 < n2 <= kk:
             phase = sum(q * cmath.exp(1j * pi * sum(i*x for i, x in zip(h, pos)))
                         for pos, q in ions)
             k2 = pi*pi*n2
