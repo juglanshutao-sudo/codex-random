@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "撤回之后",
+  "category": "G",
+  "purpose": "递归查询引擎设计者",
+  "main_user_action": "输入有增删和乱序的事实并推进时间前沿，重放查询变化",
+  "core_mechanism": "用时间戳批次与递归支持维护避免循环自证，输出撤回传播并和全量固定点核对",
+  "inputs_outputs": "规则、更新、前沿→稳定关系的带符号差量和快照",
+  "distinct_from_related_projects": [
+    "clause-kiln从静态事实推导，本项必须维护删除、前沿与不同推导路径"
+  ],
+  "project_path": "delta-folio--55ca86--p16",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "e32084af9b0846e7b2df36140c4a05a6",
+  "claim_event_id": "55ca865826-intake-P16",
+  "claim_sequence": 1335,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1 frozen; awaiting independent review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立审查冻结 V1",
+  "version": "V1",
+  "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 3",
+  "demo": "demo/stream.jsonl",
+  "review": null,
+  "evidence": "evidence/experiment-v1.jsonl"
+}
