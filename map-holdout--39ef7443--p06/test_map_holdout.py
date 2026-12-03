@@ -97,6 +97,115 @@ class AuditTests(unittest.TestCase):
             eq.forward([180.,0.])
         self.assertIsNone(eq.inverse([101000.,0.]))
 
+    def test_antimeridian_endpoint_metric_and_direction(self):
+        for sign in (1., -1.):
+            a, _ = synthetic([(1,1),(0,0),(2,0),(0,2),(2,2)])
+            plane = m.LocalPlane(180., 0.)
+            marks = [(179.999,.001),(179.999,0),(-179.997,0),(179.999,.002),(-179.997,.002)]
+            for f, (lon, lat) in zip(a["body"]["features"], marks):
+                f["geometry"]["coordinates"] = [sign*lon, lat]
+            _, rows, fc = m.analyze("meridian", a, plane)
+            row = next(r for r in rows if r["point"] == 1)
+            feature = next(f for f in fc["features"] if f["properties"]["point"] == 1)
+            self.assertEqual(feature["geometry"]["type"], "MultiLineString")
+            first, second = feature["geometry"]["coordinates"]
+            self.assertEqual(first[0], [sign*179.999,.001])
+            self.assertEqual(first[1], [-second[0][0], second[0][1]])
+            self.assertEqual(first[1][0], sign*180.)
+            for (x0,_),(x1,_) in (first, second):
+                self.assertLess(abs(x1-x0), .002)
+            delta = plane.forward(second[1]) - plane.forward(first[0])
+            np.testing.assert_allclose(delta, [row["delta_e_m"], row["delta_n_m"]], atol=2e-8)
+            self.assertAlmostEqual(np.linalg.norm(delta), feature["properties"]["held_m"], places=7)
+            self.assertAlmostEqual(feature["properties"]["held_m"],222.639,places=3)
+
+    def test_antimeridian_interpolation_and_cut_endpoints(self):
+        self.assertEqual(m.vector_geometry([179., 2.],[-178., 5.])["coordinates"],
+                         [[[179.,2.],[180.,3.]],[[-180.,3.],[-178.,5.]]])
+        cases = [([180.,1.],[-179.,2.]), ([179.,1.],[-180.,2.]), ([-180.,1.],[180.,2.]),
+                 ([12.,1.],[13.,2.]), ([179.,1.],[179.,1.])]
+        for start, end in cases:
+            g = m.vector_geometry(start,end)
+            self.assertEqual(g["type"], "LineString")
+            a,b = g["coordinates"]
+            self.assertLess(abs(a[0]-b[0]), 2)
+            np.testing.assert_allclose(m.ecef(*start), m.ecef(*a), atol=1e-8)
+            np.testing.assert_allclose(m.ecef(*end), m.ecef(*b), atol=1e-8)
+
+    def test_group_removes_adjacent_biased_marks(self):
+        pts = [(0,0),(100,0),(0,100),(100,100),(2000,50),(2003,54)]
+        a, plane = synthetic(pts, {4: (30.,40.), 5: (30.,40.)})
+        _, individual, _ = m.analyze("double",a,plane)
+        summary, grouped, vectors = m.analyze("double",a,plane,5.)
+        for i in (5,6):
+            r = next(g for g in grouped if g["point"]==i)
+            self.assertEqual((r["withheld_points"],r["training_count"],r["hull"]), ("5 6",4,"outside"))
+            self.assertAlmostEqual(r["held_m"],50.,places=7)
+            self.assertLess(next(g["held_m"] for g in individual if g["point"]==i),1.)
+            v = next(f for f in vectors["features"] if f["properties"]["point"]==i)
+            self.assertEqual(v["properties"]["withheld_points"],[5,6])
+        self.assertEqual(summary["valid_holdouts"],6)
+        # At a radius below the 3-4-5 separation the neighbor remains in training.
+        _, smaller, _ = m.analyze("double",a,plane,4.999)
+        target = next(g for g in smaller if g["point"]==5)
+        self.assertEqual(target["withheld_points"], "5")
+        self.assertLess(target["held_m"],1.)
+
+    def test_group_invalid_and_rank_deficient(self):
+        a, plane = synthetic([(0,0),(1,0),(2,0),(1,1)])
+        for radius, label in [(10.,"insufficient_training"),(.01,"refit_degenerate")]:
+            _, rows, _ = m.analyze("group",a,plane,radius)
+            self.assertEqual(rows[-1]["status"],label)
+            self.assertIsNone(rows[-1]["held_m"])
+        for v in (0, -1, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                m.analyze("group",a,plane,v)
+
+    def test_real_iiif_crop_addresses_and_geometry(self):
+        cases = [(BOSTON, 7, "1295,556,301,301/full", (150.375,150.)),
+                 (SAIGON, 3, "10052,2593,301,301/max", (150.,150.))]
+        for path, point, suffix, expected_local in cases:
+            a = next(iter(m.annotations(json.loads(path.read_bytes())).values()))
+            xy, _ = m.controls(a)[1][point-1]
+            crop = m.crop_link(m.image_service(a["target"]),xy)
+            self.assertEqual(crop["crop_status"],"ready")
+            self.assertTrue(crop["crop_url"].endswith("/"+suffix+"/0/default.jpg"))
+            self.assertEqual((crop["mark_in_crop_x"],crop["mark_in_crop_y"]),expected_local)
+            l,t,w,h = map(int,crop["crop_region"].split(","))
+            self.assertEqual((l + expected_local[0],t + expected_local[1]),xy)
+            self.assertEqual((w,h),(301,301))
+
+    def test_crop_fallbacks_and_clipping(self):
+        source = {"id":"https://example.org/iiif/im","type":"ImageService3","width":80,"height":200}
+        for xy,region in [((0,0),"0,0,80,151"),((79.9,199.9),"0,49,80,151")]:
+            r=m.crop_link(m.image_service({"source":source}),xy)
+            self.assertEqual(r["crop_region"],region)
+        self.assertEqual(m.crop_link(m.image_service({"source":source}),[80,20])["crop_status"],"outside_image")
+        for target, status in [({"source":"https://example.org/file.jpg"},"no_image_service"),
+                               ({"source":dict(source,width=None)},"no_image_size"),
+                               ({"source":dict(source,id="urn:example:file")},"no_image_service")]:
+            row=m.crop_link(m.image_service(target),[25,30])
+            self.assertEqual((row["crop_status"],row["crop_url"]), (status,None))
+
+    def test_group_cli_artifacts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/"result"
+            cmd=[sys.executable,str(ROOT/"map_holdout.py"),str(BOSTON),"--origin","-71.06","42.36",
+                 "--neighbor-radius-px","150","--out",str(output)]
+            proc=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(proc.returncode,0,proc.stderr)
+            import csv
+            with (output/"neighborhood.csv").open() as stream:
+                top=next(csv.DictReader(stream))
+            self.assertEqual((top["point"],top["withheld_points"],top["training_count"]),("1","1 2 8","5"))
+            self.assertAlmostEqual(float(top["held_m"]),14.544,places=3)
+            summary=json.loads((output/"summary.json").read_text())
+            self.assertEqual(summary["neighborhood"]["valid_anchors"],8)
+            fc=json.loads((output/"neighborhood.geojson").read_text())
+            feature=next(f for f in fc["features"] if f["properties"]["point"]==1)
+            self.assertEqual(feature["properties"]["crop_url"],top["crop_url"])
+            self.assertEqual(feature["properties"]["withheld_points"],[1,2,8])
+
     def test_reject_bad_controls(self):
         a, _ = synthetic([(0,0),(1,0),(0,1)])
         for value in ([None,0],[True,False],[1,float("nan")],[181,0],[1,0,0]):
