@@ -1,6 +1,7 @@
 """Audit regular two-track road profiles in physical chainage."""
 import argparse
 import csv
+from decimal import Decimal
 import json
 import math
 import sys
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from model import SPEED, INIT_STANDARD_M, base_samples, interval_travel
+from model import SPEED, INIT_STANDARD_M, base_samples, has_initial_lead, interval_travel
 
 UNITS = {'m': 1.0, 'mm': 0.001, 'cm': 0.01, 'ft': 0.3048, 'in': 0.0254, 'km': 1000.0}
 SIDES = ('left', 'right')
@@ -30,7 +31,7 @@ def num(value, field):
 def validate(cfg, first, last):
     required = {'distance_unit', 'elevation_unit', 'sample_step_m', 'segment_edges_m',
                 'window_m', 'window_step_m'}
-    optional = {'stations', 'exclusions_m', 'init_m'}
+    optional = {'stations', 'exclusions_m', 'init_m', 'event_threshold_m_per_km'}
     if not isinstance(cfg, dict) or required - cfg.keys() or cfg.keys() - required - optional:
         raise ValueError('config requires ' + ', '.join(sorted(required)) +
                          ' and permits optional ' + ', '.join(sorted(optional)))
@@ -41,6 +42,11 @@ def validate(cfg, first, last):
         cfg[key] = num(cfg.get(key, INIT_STANDARD_M), key)
         if cfg[key] <= 0:
             raise ValueError(f'{key} must be positive')
+    if 'event_threshold_m_per_km' in cfg:
+        threshold = num(cfg['event_threshold_m_per_km'], 'event_threshold_m_per_km')
+        if threshold <= 0:
+            raise ValueError('event_threshold_m_per_km must be positive')
+        cfg['event_threshold_m_per_km'] = threshold
     if cfg['sample_step_m'] > 0.25:
         raise ValueError('sample_step_m must be <= 0.25 m')
     edges = cfg['segment_edges_m']
@@ -150,11 +156,12 @@ def calculate_tracks(x, heights, cfg):
             first, last = int(a), int(b)
             travel = interval_travel(z[a:b+1], dx, cfg['init_m'])
             ok = np.isfinite(travel)
-            reason = 'filter_tail' if ok.any() else 'short_initialization'
+            initialized = has_initial_lead(b-a, dx, cfg['init_m'])
+            reason = 'filter_tail' if initialized else 'short_initialization'
             status[a:b, k] = np.where(ok, 'ok', reason)
             all_travel[a:b, k] = travel
             runs.append({'side': side, 'from_m': x[a], 'to_m': x[b],
-                         'initialization': 'applied' if ok.any() else 'insufficient_lead',
+                         'initialization': 'applied' if initialized else 'insufficient_lead',
                          'first_index': first, 'last_index': last})
     return all_travel, status, runs
 
@@ -198,6 +205,9 @@ class Statistics:
         rates = np.column_stack((rates, rates.mean(axis=1)))
         valid = allowed[:, None] & np.isfinite(rates)
         quantities = np.column_stack((allowed, valid, np.where(valid, rates, 0))) * widths[:, None]
+        # Positive overlap with any invalid subinterval disqualifies a short window,
+        # including exclusions much shorter than the floating point coverage tolerance.
+        self.invalid_bounds = [(self.nodes[:-1][~col], self.nodes[1:][~col]) for col in valid.T]
         self.prefix = np.vstack((np.zeros(7), np.cumsum(quantities, axis=0)))
 
     def integral(self, points):
@@ -219,22 +229,67 @@ class Statistics:
                          'iri_m_per_km': 1000*travel/distance if distance > 0 else None}
         return row
 
+    def peak_location(self, starts, scores, candidates, width, end):
+        # IRI resolution is far below field precision; equivalent peaks use first chainage.
+        peak_value = scores[candidates].max()
+        tie = np.isclose(scores[candidates], peak_value, rtol=1e-12, atol=1e-9)
+        i = candidates[np.flatnonzero(tie)[0]]
+        row = self.bounds(starts[i], min(end, starts[i] + width))
+        row['iri_m_per_km'] = scores[i]
+        return row
+
+    def events(self, starts, scores, qualifying, width, end):
+        if not qualifying.size:
+            return []
+        # Compare grid-index differences using the configured decimal distances.
+        # Subtracting absolute positions can create false gaps between touching windows.
+        max_shift = int(Decimal(str(width)) / Decimal(str(self.cfg['window_step_m'])))
+        cuts = np.flatnonzero(np.diff(qualifying) > max_shift) + 1
+        groups = np.split(qualifying, cuts)
+        edges = np.asarray(self.cfg['segment_edges_m'])
+        result = []
+        for group in groups:
+            a = starts[group[0]]
+            b = min(end, starts[group[-1]] + width)
+            row = self.bounds(a, b)
+            row['window_count'] = len(group)
+            start_runs = np.split(group, np.flatnonzero(np.diff(group) > 1) + 1)
+            row['qualifying_starts'] = [
+                {'first_m': starts[g[0]], 'last_m': starts[g[-1]], 'count': len(g)}
+                for g in start_runs]
+            row['peak'] = self.peak_location(starts, scores, group, width, end)
+            begin = max(0, int(np.searchsorted(edges, a, 'right')) - 1)
+            stop = int(np.searchsorted(edges, b, 'left'))
+            row['section_overlaps'] = [
+                {'section': k + 1, 'from_m': max(a, edges[k]), 'to_m': min(b, edges[k+1])}
+                for k in range(begin, stop)]
+            result.append(row)
+        return result
+
     def peaks(self, a, b):
         width, step = self.cfg['window_m'], self.cfg['window_step_m']
         count = max(0, math.floor((b-a-width)/step+1e-9) + 1)
         if count > 1_000_000:
             raise ValueError('window grid exceeds one million starts; increase window_step_m')
         starts = a + np.arange(count) * step
-        totals = self.integral(starts+width) - self.integral(starts)
+        ends = np.minimum(starts + width, b)
+        totals = self.integral(ends) - self.integral(starts)
         peaks = {}
+        threshold = self.cfg.get('event_threshold_m_per_km')
         for k, side in enumerate(METRICS):
-            valid = np.isclose(totals[:, k+1], width, atol=min(width*1e-7, 1e-8), rtol=0)
+            invalid_starts, invalid_ends = self.invalid_bounds[k]
+            # Count invalid intervals starting before each end and ending by each start.
+            valid = (np.searchsorted(invalid_starts, ends, 'left') ==
+                     np.searchsorted(invalid_ends, starts, 'right'))
             indices = np.flatnonzero(valid)
-            entry = {'complete_windows': int(valid.sum()), 'peak': None}
+            scores = totals[:, k+4] * 1000 / width
+            entry = {'complete_windows': len(indices), 'peak': None}
             if indices.size:
-                i = indices[np.argmax(totals[indices, k+4])]
-                entry['peak'] = self.bounds(starts[i], min(b, starts[i]+width))
-                entry['peak']['iri_m_per_km'] = totals[i, k+4] * 1000 / width
+                entry['peak'] = self.peak_location(starts, scores, indices, width, b)
+            if threshold is not None:
+                qualifying = np.flatnonzero(valid & (scores >= threshold))
+                entry['qualifying_windows'] = len(qualifying)
+                entry['events'] = self.events(starts, scores, qualifying, width, b)
             peaks[side] = entry
         return {'grid_starts': count, 'width_m': width, 'step_m': step, **peaks}
 

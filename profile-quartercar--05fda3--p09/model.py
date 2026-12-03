@@ -28,6 +28,10 @@ def base_samples(dx):
     return max(1, int(np.floor(0.25 / dx + 0.5)))
 
 
+def has_initial_lead(interval_count, dx, init_m):
+    return dx * (interval_count + 1e-8) >= init_m
+
+
 def interval_travel(z, dx, init_m=INIT_STANDARD_M):
     """Suspension travel in metres for each raw interval; NA has no coverage.
 
@@ -36,8 +40,7 @@ def interval_travel(z, dx, init_m=INIT_STANDARD_M):
     """
     z = np.asarray(z, dtype=float)
     result = np.full(len(z) - 1, np.nan)
-    length = dx * (len(z) - 1)
-    if length + dx * 1e-8 < init_m:
+    if not has_initial_lead(len(result), dx, init_m):
         return result
     initial_slope = (np.interp(init_m, np.arange(len(z)) * dx, z) - z[0]) / init_m
     state = np.array([initial_slope, 0.0, initial_slope, 0.0])
