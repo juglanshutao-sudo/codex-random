@@ -1,0 +1,135 @@
+{
+  "schema": "sidereal-crossing/3",
+  "input_sha256": "8667539c4c402e619cd9c355360a85af296e355252b8f9a89f1a710505ca1d8c",
+  "sidereal_day_s": 86164.0905,
+  "units": "arcmin",
+  "center_bound_arcmin": null,
+  "geometry_assumptions": "圆形视场、固定光轴、恒星恒赤纬、入口出口关于光轴时角对称；计时与赤纬视为已知。中心偏差为时段中点时光轴与恒星的赤纬差绝对值。",
+  "caution": "重复性只描述已采纳各次结果的散布。持续偏心、钟差、折射或赤纬误差仍可使视场估计偏移。",
+  "cards": [
+    {
+      "setup": {
+        "telescope": "练习镜",
+        "eyepiece": "目镜 A",
+        "accessories": "无"
+      },
+      "rows": [
+        {
+          "raw": {
+            "id": "known1",
+            "telescope": "练习镜",
+            "eyepiece": "目镜 A",
+            "accessories": "无",
+            "star": "模拟星",
+            "dec_deg": "9",
+            "seconds": "301",
+            "decision": "keep",
+            "note": "确认无配件"
+          },
+          "csv_end_line": 4,
+          "state": "used",
+          "reason": "确认无配件",
+          "width_arcmin": 74.52703879249265,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 74.52702963971917,
+            "linear_minus_centered_arcsec": 0.0005491664083479009,
+            "offset_interval_arcmin": null,
+            "status": "no_offset_bound"
+          }
+        },
+        {
+          "raw": {
+            "id": "known2",
+            "telescope": "练习镜",
+            "eyepiece": "目镜 A",
+            "accessories": "无",
+            "star": "模拟星",
+            "dec_deg": "9",
+            "seconds": "299",
+            "decision": "keep",
+            "note": "同光路复测"
+          },
+          "csv_end_line": 5,
+          "state": "used",
+          "reason": "同光路复测",
+          "width_arcmin": 74.0318425214462,
+          "cautions": [],
+          "geometry": {
+            "centered_diameter_arcmin": 74.03183354991182,
+            "linear_minus_centered_arcsec": 0.0005382920622309939,
+            "offset_interval_arcmin": null,
+            "status": "no_offset_bound"
+          }
+        }
+      ],
+      "state": "repeat",
+      "used": 2,
+      "total": 2,
+      "common_diameter": {
+        "status": "unavailable",
+        "interval_arcmin": null
+      },
+      "mean_arcmin": 74.27944065696943,
+      "sample_sd_arcmin": 0.3501566412752384,
+      "min_arcmin": 74.0318425214462,
+      "max_arcmin": 74.52703879249265
+    }
+  ],
+  "unassigned": [
+    {
+      "raw": {
+        "id": "blank1",
+        "telescope": "练习镜",
+        "eyepiece": "目镜 A",
+        "accessories": "",
+        "star": "模拟星",
+        "dec_deg": "9",
+        "seconds": "424",
+        "decision": "keep",
+        "note": "忘记记录配件"
+      },
+      "csv_end_line": 2,
+      "state": "invalid",
+      "reason": "光路待补：accessories；确认无配件可填「无」",
+      "width_arcmin": null,
+      "cautions": []
+    },
+    {
+      "raw": {
+        "id": "blank2",
+        "telescope": "练习镜",
+        "eyepiece": "目镜 A",
+        "accessories": " ",
+        "star": "模拟星",
+        "dec_deg": "9",
+        "seconds": "212",
+        "decision": "keep",
+        "note": "空白无法判断是否用了增倍镜"
+      },
+      "csv_end_line": 3,
+      "state": "invalid",
+      "reason": "光路待补：accessories；确认无配件可填「无」",
+      "width_arcmin": null,
+      "cautions": []
+    },
+    {
+      "raw": {
+        "id": "unknown",
+        "telescope": "练习镜",
+        "eyepiece": "目镜 A",
+        "accessories": "不详",
+        "star": "模拟星",
+        "dec_deg": "9",
+        "seconds": "606",
+        "decision": "keep",
+        "note": "配件名称无法确认"
+      },
+      "csv_end_line": 6,
+      "state": "invalid",
+      "reason": "光路待补：accessories；确认无配件可填「无」",
+      "width_arcmin": null,
+      "cautions": []
+    }
+  ]
+}

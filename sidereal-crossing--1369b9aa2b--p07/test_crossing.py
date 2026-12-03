@@ -48,6 +48,66 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(len(cards), 2)
         self.assertEqual([round(c["mean_arcmin"]/60, 2) for c in cards], [1.75, 1.58])
 
+    def test_unassigned_optics_never_pool(self):
+        sample = Path(__file__).parent / "examples/setup-audit.csv"
+        audit = sc.read_ledger(sample.read_bytes())
+        self.assertEqual([e["raw"]["seconds"] for e in audit["unassigned"]], ["424", "212", "606"])
+        self.assertTrue(all(e["state"] == "invalid" for e in audit["unassigned"]))
+        self.assertEqual(len(audit["cards"]), 1)
+        card = audit["cards"][0]
+        self.assertEqual(card["setup"]["accessories"], "无")
+        self.assertEqual((card["used"], card["total"]), (2, 2))
+        self.assertAlmostEqual(card["mean_arcmin"],
+                               300 * 21600 / sc.DAY_S * math.cos(math.radians(9)))
+        unassigned = report(row().replace(",目镜,", ",  ,"))
+        self.assertEqual(unassigned["cards"], [])
+        self.assertIn("光路待补", sc.text_cards(unassigned))
+
+    def test_spherical_geometry_against_cartesian_vectors(self):
+        # Independent oracle: atan2 of cross-product magnitude and dot product.
+        for dec, elapsed, bound in ((0, 120, 5), (70, 3400, 30), (-70, 3400, 30), (9, 424, 5)):
+            star = math.radians(dec)
+            h = math.pi * elapsed / sc.DAY_S
+            x, y, z = math.cos(star)*math.cos(h), math.cos(star)*math.sin(h), math.sin(star)
+            def oracle(axis_deg):
+                a, b = math.cos(math.radians(axis_deg)), math.sin(math.radians(axis_deg))
+                cross = math.sqrt((b*y)**2 + (b*x-a*z)**2 + (a*y)**2)
+                return 120 * math.degrees(math.atan2(cross, a*x+b*z))
+            nominal = elapsed * 21600/sc.DAY_S * math.cos(star)
+            g = sc.geometry(dec, elapsed, nominal, bound)
+            lo, hi = g["offset_interval_arcmin"]
+            self.assertAlmostEqual(g["centered_diameter_arcmin"], oracle(dec), places=9)
+            samples = [oracle(dec + (2*i/2000-1)*bound/60) for i in range(2001)]
+            self.assertLessEqual(lo, min(samples)+1e-10)
+            self.assertLessEqual(max(samples), hi+1e-10)
+            self.assertAlmostEqual(hi, max(samples), places=8)
+            self.assertAlmostEqual(lo, min(samples), places=4)
+
+    def test_common_bounds_and_missing_assumption(self):
+        data = (HEADER + row(ident="a") + row(ident="b", sec=119.5)
+                + row(ident="cloud", sec=80, decision="exclude", note="云")).encode()
+        self.assertEqual(sc.read_ledger(data)["cards"][0]["common_diameter"]["status"], "unavailable")
+        for bound, status in [(0, "inconsistent"), (2, "compatible")]:
+            card = sc.read_ledger(data, bound)["cards"][0]
+            self.assertEqual(card["common_diameter"]["status"], status)
+            self.assertNotIn("geometry", card["rows"][-1])
+            if bound == 0:
+                self.assertGreater(card["common_diameter"]["gap_arcmin"], 0.12)
+            else:
+                ranges = [e["geometry"]["offset_interval_arcmin"] for e in card["rows"][:2]]
+                self.assertEqual(card["common_diameter"]["interval_arcmin"],
+                                 [max(x[0] for x in ranges), min(x[1] for x in ranges)])
+
+    def test_unsupported_geometry_and_invalid_options(self):
+        data = (HEADER + row(dec=30)).encode()
+        for bound in [-1, float("nan"), float("inf"), 5401]:
+            with self.assertRaises(ValueError):
+                sc.read_ledger(data, bound)
+        card = sc.read_ledger(data, 5400)["cards"][0]
+        self.assertEqual(card["rows"][0]["geometry"]["status"], "field_reaches_hemisphere")
+        self.assertEqual(card["common_diameter"]["status"], "unavailable")
+        self.assertEqual(card["used"], 1)
+
     def test_malformed_structure(self):
         for bad in (HEADER + "x,y\n", HEADER + row() + row(), "bad\n"):
             with self.assertRaises(ValueError):

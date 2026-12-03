@@ -1,0 +1,15 @@
+test_unassigned_optics_never_pool (test_crossing.LedgerTests.test_unassigned_optics_never_pool) ... ERROR
+
+======================================================================
+ERROR: test_unassigned_optics_never_pool (test_crossing.LedgerTests.test_unassigned_optics_never_pool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/sidereal-crossing--1369b9aa2b--p07/test_crossing.py", line 54, in test_unassigned_optics_never_pool
+    self.assertEqual([e["raw"]["seconds"] for e in audit["unassigned"]], ["424", "212", "606"])
+                                                   ~~~~~^^^^^^^^^^^^^^
+KeyError: 'unassigned'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)
