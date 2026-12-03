@@ -44,6 +44,21 @@ class TestAudit(unittest.TestCase):
             self.assertEqual(r['unused_slots'],[3,4])
         self.assertEqual(audit(FONT,slot=4)['glyphs'],[])
 
+    def test_shared_physical_record_and_roundtrip(self):
+        result = audit(FONT,record=4)
+        self.assertEqual([(p['palette'],p['slot']) for p in result['positions']],[(0,4),(1,0)])
+        self.assertEqual(result['uses_by_slot'][4],[])
+        self.assertEqual([x['base'] for x in result['uses_by_slot'][0]],['sound','beacon'])
+        with tempfile.TemporaryDirectory() as tmp, TTFont(FONT) as font:
+            rebuilt = Path(tmp)/'roundtrip.ttf'
+            font.save(rebuilt)
+            logical = audit(rebuilt, palette=1, slot=0)['slots'][0]['colors'][0]
+            r = audit(rebuilt, record=logical['record'])
+            self.assertIn((1,0),[(p['palette'],p['slot']) for p in r['positions']])
+            self.assertEqual(r['rgba'],result['rgba'])
+        for args in ({'record':-1}, {'record':999}, {'record':0,'glyph':'sound'}):
+            with self.assertRaises(AuditError): audit(FONT,**args)
+
     def test_unreachable_record(self):
         r=audit(self.mutated('COLR',14+12+4,'H',1))
         self.assertEqual(r['unreachable_layer_records'],[5])

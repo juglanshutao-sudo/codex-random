@@ -53,3 +53,9 @@ python tools/render_specimen.py
 前四项依次制作确定性输入、独立解码手算基准、覆盖 CLI 与故障分支、比较 FreeType 的逐层 GID 和两个调色板。FreeType 的共享库只供交叉核验；渲染复现另需 Pillow 12+。渲染脚本在内存中选取两套配色，用 FreeType/Pillow 对真实字体着色。
 
 验收时检查有意义的不同关系。全套有 6 条物理层记录、8 处引用、2 处前景；半透明槽 1 的 alpha 在 P0 为 204，在 P1 为 220；缺损区间、异常 GID、越界槽、坏 CPAL 偏移及未支持版本都应退出失败。V0 的预先条件与阶段证据见 [实验预案](evidence/experiment.md)、[阶段记录](evidence/stages.md)。样本字体、生成轮廓、图像与本工程代码均原创，可依 [MIT 许可](LICENSE) 再分发。
+
+## 追查物理色记录
+
+`python palette_cast.py samples/soundings.ttf --record 4` 返回同时指向该记录的 P0/S4 和 P1/S0。前者没有基字层使用，后者出现在 sound 与 beacon。JSON 将共享同一逻辑槽的位置列在一起，每个槽的实际引用只存一份。物理索引属于当前字库文件；重建字库后，应从新文件的槽号重新取物理索引。[记录 4 实际输出](evidence/v3-record.txt) · [字体重存回归](evidence/v3-check.txt)
+
+固定色板与背景时，只有 sound、shoal 的前景方块随宿主改变，各有 208 个像素变化，beacon 为零。[真实字形对照](evidence/foreground-proof.png)

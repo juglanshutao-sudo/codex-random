@@ -123,7 +123,7 @@ def inspect_tables(data):
     return version, nslot, starts, records, types, palette_ids, slot_ids, bases, layers, num_glyphs
 
 
-def audit(path, glyph=None, palette=None, slot=None):
+def audit(path, glyph=None, palette=None, slot=None, record=None):
     with Path(path).open('rb') as source:
         data = source.read(MAX_FONT + 1)
     if len(data) > MAX_FONT:
@@ -136,6 +136,27 @@ def audit(path, glyph=None, palette=None, slot=None):
         if ids and ids[i] != FOREGROUND and labels:
             return labels.getDebugName(ids[i])
         return None
+    if record is not None:
+        if any(value is not None for value in (glyph, palette, slot)):
+            raise AuditError('selection.record: use separately from glyph, palette and slot')
+        if not 0 <= record < len(records):
+            raise AuditError(f'selection.record: expected 0..{len(records)-1}')
+        positions = []
+        uses_by_slot = {}
+        for p, start in enumerate(starts):
+            index = record - start
+            if 0 <= index < nslot:
+                positions.append({'palette':p, 'slot':index, 'palette_name':label(pids,p),
+                                  'slot_name':label(sids,index)})
+                uses_by_slot.setdefault(index, [])
+        for gid, first, length in bases:
+            for order in range(length):
+                layer_gid, index = layers[first + order]
+                if index in uses_by_slot and index != FOREGROUND:
+                    uses_by_slot[index].append({'base':names[gid], 'order':order,
+                                                'layer':names[layer_gid]})
+        return {'schema':1, 'scope':'CPAL physical record', 'record':record,
+                'rgba':records[record], 'positions':positions, 'uses_by_slot':uses_by_slot}
     selected = list(range(len(starts))) if palette is None else [palette]
     if any(i < 0 or i >= len(starts) for i in selected):
         raise AuditError(f'selection.palette: expected 0..{len(starts)-1}')
@@ -190,6 +211,16 @@ def audit(path, glyph=None, palette=None, slot=None):
 
 
 def text_report(report):
+    if report['scope'] == 'CPAL physical record':
+        yield f"本文件物理色记录 {report['record']}  {report['rgba']}"
+        for entry in report['positions']:
+            yield f"  P{entry['palette']} / S{entry['slot']}  {entry['slot_name'] or ''}"
+        if not report['positions']:
+            yield '  没有色板引用此物理记录'
+        for index, uses in report['uses_by_slot'].items():
+            names = ', '.join(f"{u['base']}@{u['order']}" for u in uses) or '无引用'
+            yield f'  槽 {index} 的全部基字层  {names}'
+        return
     n=report['counts']
     yield f"COLR v0 · CPAL v{report['cpal_version']} | {n['base_glyphs']} 基字 / {n['layer_records']} 层记录 / {n['layer_references']} 处层引用"
     yield '色板  ' + '  '.join(f"P{p['index']} {p['name'] or '无标签'} (起始记录 {p['first_record']})" for p in report['palettes'])
@@ -217,10 +248,11 @@ def main(argv=None):
     parser.add_argument('--glyph',help='基字名、gid:整数或 U+十六进制')
     parser.add_argument('--palette',type=int,help='单一色板编号，从 0 起')
     parser.add_argument('--slot',type=int,help='仅看指定槽的层与全字体受影响清单')
+    parser.add_argument('--record',type=int,help='追溯本文件一个物理色记录的全部色板、槽及基字层')
     parser.add_argument('--json',action='store_true',help='结构化 JSON')
     args=parser.parse_args(argv)
     try:
-        report=audit(args.font,args.glyph,args.palette,args.slot)
+        report=audit(args.font,args.glyph,args.palette,args.slot,args.record)
         print(json.dumps(report,ensure_ascii=False,indent=2) if args.json else '\n'.join(text_report(report)))
         return 0
     except (AuditError,OSError) as exc:
