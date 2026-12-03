@@ -32,6 +32,20 @@ class OrbitTests(unittest.TestCase):
         row = run([dict(base=12, num=50, den=-24)], 'shared')['rows'][0]
         self.assertEqual((row['reduced'], row['prefix'], row['period']), ([-25,12], 1,0))
 
+    def test_halving_accounting(self):
+        queries = [dict(base=10, num=1, den=23)] * 2
+        for policy in ("shared", "none"):
+            unit, halves = (run(queries, policy, model) for model in ("unit", "halvings"))
+            for i in range(2):
+                before, after = unit['rows'][i], halves['rows'][i]
+                expected = 6 if i == 0 or policy == "none" else 0
+                self.assertEqual(after["cost"]["order"].get("exponent_halvings", 0), expected)
+                self.assertEqual(after['certificate'], before['certificate'])
+                self.assertEqual(after["cost"]["walk"], before["cost"]["walk"])
+                self.assertGreater(after["audit_cost"]["exponent_halvings"], 0)
+            self.assertEqual(unit["first_query"]["order"] - unit["first_query"]["walk"], -4)
+            self.assertEqual(halves["first_query"]["order"] - halves["first_query"]["walk"], 2)
+
     def test_bad_inputs(self):
         for q in ({'base': 2, 'num': True, 'den': 1}, {'base': 2, 'num': 1, 'den': 0}, {}, None):
             with self.assertRaises(ValueError):

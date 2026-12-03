@@ -44,8 +44,20 @@ python3 tandem.py replay-shop.json --scale 8
 
 六件、平衡族、固定邻域种子及 24 次调用定义了结论范围。工作量指标只统计目标评估次数。真实设备运行、运行时间优劣和任意规模的种子排名均有待检验。
 
+## 种子、预算和第三种起点
+
+扩展试验用 96 个同流种子重复每个工单。8 倍时，族聚类在开局领先 36.051 个百分点；每臂搜索 24 次后 Johnson 平均领先 1.112 个百分点。改变预算或移动种子可以改变排序。第三种方法按总工时逐件试插，将所有短序列评价计入预算。[起点、改善与终点分解及三种方法的对照](FOLLOWUP.md)
+
+```bash
+python3 -B sensitivity.py replay-v2
+python3 -B construction.py case examples/print-shop.json --scale 1 --budget 24
+python3 -B construction.py experiment replay-v3
+```
+
+两条实验命令将逐组原始数据（gzip 压缩的 CSV）以及汇总写入指定目录。单工单试插的最低预算为 n(n+1)/2；默认六件时为 21。逐步试插和移位均复用相同的非预先换型规则。
+
 ## 方法来源与版本记录
 
-[参照与方法界限](REFERENCES.md) · [迭代证据](ITERATIONS.md) · [V0 原始对照](evidence/v0/permutations.csv) · [V1 测试](evidence/v1/tests.txt)
+[参照与方法界限](REFERENCES.md) · [迭代证据](ITERATIONS.md) · [V0 原始对照](evidence/v0/permutations.csv) · [V1 测试](evidence/v1/tests.txt) · [V3 测试](evidence/v3/tests.txt) · [独立评审](REVIEW.md)
 
 本项目的程序、样例、合成数据和说明均为本批次原创，按 MIT 许可发布。论文由各原著作权人持有，项目中仅记录方法出处与自主实现。

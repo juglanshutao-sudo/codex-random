@@ -50,10 +50,33 @@ python3 experiment.py
 
 ## 方法来源
 
-Dummit 讲义 §2.3.1 的阶判别及 §2.3.5 的十进制前缀推导用于设计最小阶证书和复合基数推广；用讲义中的 5 mod 41（阶 20）校验。[Modular Arithmetic in Z](https://dummit.cos.northeastern.edu/teaching_sp23_3527/numthy_2_modular_arithmetic_v3.50.pdf)
+Dummit 讲义 §2.3.1 的阶判别及 §2.4 “Repeating Decimals”（印本第 18–19 页）的十进制前缀推导用于设计最小阶证书和复合基数推广；用讲义中的 5 mod 41（阶 20）校验。[Modular Arithmetic in Z](https://dummit.cos.northeastern.edu/teaching_sp23_3527/numthy_2_modular_arithmetic_v3.50.pdf)
 
 SageMath 的 multiplicative_order 示例给出模 5 的 ±1 和非单位 0 的边界。测试覆盖余类 ±1，终止分母独立处理。本项目未使用 PARI 的大整数实现。[SageMath 文档](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod.html)
 
 SymPy 的 n_order 约束要求模数大于 1 且互素；示例 n_order(3,7)=6、n_order(4,7)=3 纳入测试。这里仅复核文档实例，未运行 SageMath 或 SymPy 的后端。[SymPy 数论文档](https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.residue_ntheory.n_order)
 
 候选资料 Rosen 书籍 PDF 在本次检索中未成功打开，未据以核验。代码、示例与查询流均为本项目原创，固定分母来自公开数学常例和本次预登记，许可见 [LICENSE](LICENSE)。
+
+## V2 与 V3 · 一个成本结论可以改变多少？
+
+十进制 1/23 的阶法在主口径少用 4 个事件。V2 将指数折半逐次计费后，阶法多用 2 个事件。运行下列命令可为任意输入选择口径，或复算两种缓存策略的完整对照。见[逐项计费定义](COST.md)与 [V2 记录](evidence/v2-models.jsonl)。
+
+```sh
+python3 orbit.py --model halvings examples/trace.json
+python3 model_compare.py
+python3 sensitivity.py examples/mixed.json --weights 1 4 16
+python3 sensitivity.py examples/dense.json --cache none --model halvings
+```
+
+V3 探索试除事件相对单价和查询排序。对于 mixed 示例，给试除事件定价 w、其他事件各计 1，整条流的 order−walk 为 **−1615 + 123w**。当 0 < w < 1615/123（约 13.13）时阶法较省，等号时平局，超过后由行走法领先。下表均从空缓存重跑，以 shared、unit 为起点。
+
+| 试除单价 | 原顺序累计差额翻转 | 倒序累计差额翻转 | 最终差额 |
+|---:|---|---|---:|
+| 1 | 第 7 项 | 全程求阶领先 | −1492 |
+| 4 | 第 8 项 | 全程求阶领先 | −1123 |
+| 16 | 全程行走领先 | 第 2、7 项 | +353 |
+
+密集示例只在首次查询未命中，walk/order 分别花 106/43 个单位。其余 47 次命中各臂共花 759 个单位。把输入倒序，首次未命中则花 121/58，后续各臂共 744；总差额与原顺序相同。两臂共享相同缓存键后，重复本身并未创造额外优势。针对你的查询流，查看 prefixes 中每个前缀的 constant、trial_coefficient 和 equal_at，或核对 group_totals 的命中、未命中等分项。equal_at 的 all 与 none 分别表示恒等和无解，负根落在正权重分析范围之外。见[混合流证据](evidence/v3-mixed.json)与[密集流证据](evidence/v3-dense.json)。
+
+V2 通过五项测试并逐字节复现 V1 的实验账本。V3 通过八项测试，新增重加权独立求和、精确交点、倒序及命中分组回归。V1 和 V2 的指纹属于相应冻结版本。对当前版本执行 `sha256sum -c evidence/v3-sha256.txt`。详见[独立评审与修订](REVIEW.md)及 [V3 测试输出](evidence/v3-tests.txt)。
