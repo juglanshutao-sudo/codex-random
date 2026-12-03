@@ -1,4 +1,4 @@
-<!-- notebook cell 1 (markdown) -->
+<!-- notebook cell 1 (markdown) @349c5d72aae28bfb -->
 
 # 同样的热水，十分钟后差几度？
 
@@ -8,7 +8,7 @@
 
 ![敞口杯从 80 °C 降至 48 °C](images/2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a.svg "敞口杯模拟读数")
 
-<!-- notebook cell 2 (markdown) -->
+<!-- notebook cell 2 (markdown) @349c5d72aae28bfb -->
 
 ## 加盖杯
 
@@ -18,7 +18,7 @@
 
 教材中的语法示例应保持可读：`![图](attachment:curve.svg)`。
 
-<!-- notebook cell 3 (code) -->
+<!-- notebook cell 3 (code) @349c5d72aae28bfb -->
 
 ``` python
 print(62 - 48)
@@ -28,10 +28,12 @@ print(62 - 48)
 14
 ```
 
-<!-- notebook cell 4 (markdown) -->
+<!-- notebook cell 4 (markdown) @349c5d72aae28bfb -->
 
 ## 复习
 
 同一张敞口杯图再次出现。
 
-![敞口杯曲线](images/2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a.svg)
+<div>
+<img src="images/2ca15e9263b636d3ddf8804962b275adf9d7b98ac05ed53de36c8041f0d1bd4a.svg" width="340" alt="敞口杯曲线">
+</div>

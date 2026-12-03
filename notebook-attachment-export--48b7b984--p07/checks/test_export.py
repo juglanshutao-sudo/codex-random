@@ -83,9 +83,9 @@ $![math](attachment:math)$ ![web](https://example.org/logo.png) [manual][pic]
 """, {'local':{'image/svg+xml':SVG}}))
         self.run_export(code=1)
         m = self.manifest()
-        self.assertEqual([r['key'] for r in m['references']], ['local'] * 5)
+        self.assertEqual([r['key'] for r in m['references']], ['local'] * 5 + ['html'])
         self.assertEqual([row['kind'] for row in m['warnings']],
-                         ['ordinary-link', 'ordinary-link', 'html-image'])
+                         ['ordinary-link', 'ordinary-link'])
         md = (self.dest/'book.md').read_text()
         for literal in ['attachment:code','attachment:fence','attachment:indent','attachment:math',
                         'https://example.org/logo.png','attachment:html','attachment:escaped']:
@@ -173,6 +173,106 @@ $![math](attachment:math)$ ![web](https://example.org/logo.png) [manual][pic]
             results = list(pool.map(lambda _: command(self.src, self.dest), range(4)))
         self.assertEqual(sorted(r.returncode for r in results), [0,2,2,2])
         self.assertEqual(sorted(p.name for p in self.home.iterdir()), ['lecture.ipynb','publication'])
+
+    def verify_package(self):
+        return subprocess.run([sys.executable, str(ROOT/'checks/check_package.py'),
+                               self.dest, self.src], capture_output=True, text=True)
+
+    def swap_and_verify(self):
+        self.assertEqual(self.verify_package().returncode, 0)
+        a, b = [r['path'] for r in self.manifest()['references']]
+        book = self.dest/'book.md'
+        book.write_text(book.read_text().replace(a,'SWAP-FILES').replace(b,a).replace('SWAP-FILES',b))
+        result = self.verify_package()
+        self.assertNotEqual(result.returncode, 0, 'cell/image order change was accepted')
+        self.assertIn('cell 1', result.stderr)
+
+    def test_verifier_rejects_cross_cell_swap(self):
+        self.write(cell('![a](attachment:x)', {'x':{'image/png':PNG}}),
+                   cell('![b](attachment:x)', {'x':{'image/svg+xml':SVG}}))
+        self.run_export()
+        self.swap_and_verify()
+
+    def test_verifier_rejects_same_cell_swap(self):
+        self.write(cell('![a](attachment:x) ![b](attachment:y)',
+                        {'x':{'image/png':PNG}, 'y':{'image/svg+xml':SVG}}))
+        self.run_export()
+        self.swap_and_verify()
+
+    def test_verifier_rejects_moved_cell_boundary(self):
+        self.write(cell('![a](attachment:x)', {'x':{'image/png':PNG}}), cell('after'))
+        self.run_export()
+        book = self.dest/'book.md'
+        parts = book.read_text().splitlines()
+        marker = next(line for line in parts if 'notebook cell 2' in line)
+        parts.remove(marker)
+        parts.insert(1, marker)
+        book.write_text('\n'.join(parts))
+        result = self.verify_package()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('cell 1', result.stderr)
+
+    def test_inline_block_and_quoted_html_attributes(self):
+        source = """# 插图
+
+先看 <IMG title='"src=ignore" >' WIDTH=300 SRC='attachment:r&amp;b%20x' alt="示意">。
+
+<div>
+<img
+  src=attachment:other data-alt="attachment:other" height=100>
+<img alt="attachment:first" src="attachment:other"/>
+<!-- <img src="attachment:ghost"> -->
+</div>
+
+`<img src="attachment:code">`
+
+~~~html
+<img src="attachment:example">
+~~~
+"""
+        self.write(cell(source, {'r&b x':{'image/svg+xml':SVG}, 'other':{'image/png':PNG}}))
+        self.run_export()
+        refs = self.manifest()['references']
+        self.assertEqual([(r['syntax'],r['key']) for r in refs],
+                         [('html-img','r&b x'),('html-img','other'),('html-img','other')])
+        self.assertEqual(self.manifest()['unused_attachments'], [])
+        self.assertEqual(self.verify_package().returncode, 0)
+        text = (self.dest/'book.md').read_text()
+        self.assertIn(f"WIDTH=300 SRC='{refs[0]['path']}'", text)
+        self.assertIn('data-alt="attachment:other" height=100', text)
+        self.assertIn('<!-- <img src="attachment:ghost"> -->', text)
+        self.assertIn('attachment:example', text)
+
+    def test_html_mixed_order_reused_assets_and_missing_key(self):
+        self.write(cell('![a](attachment:p) inline <img alt="B" src="attachment:s"> and '
+                        '<img src="attachment:p">.', {'p':{'image/png':PNG},'s':{'image/svg+xml':SVG}}),
+                   cell('<img src="attachment:s">'))
+        self.run_export(code=1)
+        refs = self.manifest()['references']
+        self.assertEqual([r['syntax'] for r in refs], ['markdown','html-img','html-img','html-img'])
+        self.assertEqual([r['status'] for r in refs], ['exported']*3 + ['missing'])
+        self.assertEqual(refs[0]['path'], refs[2]['path'])
+        self.assertEqual(self.verify_package().returncode, 0)
+        book = self.dest/'book.md'
+        book.write_text(book.read_text().replace(refs[1]['path'], refs[0]['path']))
+        self.assertNotEqual(self.verify_package().returncode, 0)
+
+    def test_html_srcset_duplicate_src_and_external(self):
+        self.write(cell('<div>\n<img src="https://example.org/a.png" srcset="attachment:b 2x">\n'
+                        '<img src="attachment:a" src="attachment:b">\n'
+                        '<source srcset="attachment:c 1x">\n</div>'))
+        self.run_export(code=1)
+        self.assertEqual(self.manifest()['references'], [])
+        self.assertEqual([r['kind'] for r in self.manifest()['warnings']],
+                         ['html-srcset','html-duplicate-src','html-srcset'])
+
+    def test_html_invalid_payload_returns_diagnostic(self):
+        self.write(cell('diagram <img src="attachment:a" width="25">.',
+                        {'a':{'image/png':'invalid'}}))
+        self.run_export(code=1)
+        row, = self.manifest()['references']
+        self.assertEqual((row['cell'],row['syntax'],row['status']), (1,'html-img','invalid-payload'))
+        self.assertIn('src="attachment:a" width="25"', (self.dest/'book.md').read_text())
 
     def test_verifier_detects_tampered_payload(self):
         self.write(cell('![x](attachment:x)',{'x':{'image/svg+xml':SVG}}))

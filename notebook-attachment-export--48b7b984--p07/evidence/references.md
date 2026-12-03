@@ -18,3 +18,7 @@
 ## 来源与许可
 
 export.py、核查程序、测试、合成降温数据及绘图脚本由本项目原创，使用仓库内 MIT 许可。合成温度和示意图不代表实验测量。Python 与 Pandoc 为外部运行依赖；本项目没有分发其程序。真实上游输入通过只写新文件的取样脚本重建，URL、commit、预期哈希均固定。nbconvert 项目使用 BSD-3-Clause。[上游许可](https://github.com/jupyter/nbconvert/blob/3793bf8574408dc6c38266b8c9a80be015285386/LICENSE)
+
+## V3 的 HTML 插图参照
+
+Jupyter Notebook #6191（2021-09-28）报告了用 div、center、img 包含粘贴的附件后，屏幕显示正常、打印预览中图像消失。#1885 的使用者讨论了给粘贴的图保留原始分辨率，并用 HTML 的 width、align 控制版式。V3 按这两种公开写法重建 Markdown 单元，用固定 nbconvert 样本原有的两个同名附件作载荷，核对重新渲染的 HTML 中的 src、alt、width、align 与实际图像字节。此输入重建了报告中的用法，尚未测试原报告人的具体打印机或浏览器。[打印报告 #6191](https://github.com/jupyter/notebook/issues/6191) · [尺寸需求与实例 #1885](https://github.com/jupyter/notebook/issues/1885) · [重建记录](v3-html-real.json)

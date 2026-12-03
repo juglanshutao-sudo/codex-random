@@ -41,7 +41,7 @@ def make():
         dict(id='difference', cell_type='code', metadata={}, source='print(62 - 48)', execution_count=1,
              outputs=[dict(output_type='stream', name='stdout', text='14\n')]),
         md('reprint', '## 复习\n\n同一张敞口杯图再次出现。\n\n'
-           '![敞口杯曲线](attachment:review.svg)\n', {'review.svg':uncovered})])
+           '<div>\n<img src="attachment:review.svg" width="340" alt="敞口杯曲线">\n</div>\n', {'review.svg':uncovered})])
 
 
 if __name__ == '__main__':

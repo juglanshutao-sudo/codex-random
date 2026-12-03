@@ -6,6 +6,7 @@ import binascii
 import ctypes
 import errno
 import hashlib
+from html import unescape
 from html.parser import HTMLParser
 import json
 import os
@@ -95,20 +96,63 @@ def decode_image(mime, value):
 
 
 class HtmlImages(HTMLParser):
-    def __init__(self):
+    """Locate only real img starts; splice the src value, preserving the rest of the tag."""
+    ATTRIBUTE = re.compile(r"""\s+(?P<name>[^\s"'/>=<]+)(?:\s*=\s*(?:"(?P<double>[^"]*)"|'(?P<single>[^']*)'|(?P<bare>[^\s>]+)))?""")
+
+    def __init__(self, source, resolve, warning):
         super().__init__()
-        self.sources = []
+        self.resolve = resolve
+        self.warning = warning
+        self.offsets = [0] + [i + 1 for i, c in enumerate(source) if c == '\n']
+        self.edits = []
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'img':
-            src = dict(attrs).get('src')
-            if src and src.startswith('attachment:'):
-                self.sources.append(src)
+        if tag not in ('img', 'source'):
+            return
+        for name, value in attrs:
+            if name == 'srcset' and value and 'attachment:' in value:
+                self.warning('html-srcset', value)
+        if tag != 'img':
+            return
+        urls = [value for name, value in attrs if name == 'src']
+        if not any(value and value.startswith('attachment:') for value in urls):
+            return
+        if len(urls) != 1:
+            self.warning('html-duplicate-src', next(u for u in urls if u and u.startswith('attachment:')))
+            return
+        raw = self.get_starttag_text()
+        # Position is relative to the original HTML fragment, even for multiline tags.
+        line, column = self.getpos()
+        offset = self.offsets[line - 1] + column
+        pos = 4  # "<img", case independent after HTMLParser dispatch.
+        while match := self.ATTRIBUTE.match(raw, pos):
+            pos = match.end()
+            if match['name'].lower() == 'src':
+                for group in ('double', 'single', 'bare'):
+                    if match[group] is not None and unescape(match[group]) == urls[0]:
+                        path = self.resolve(urls[0])
+                        if path is not None:
+                            start, stop = match.span(group)
+                            self.edits.append((offset + start, offset + stop, path))
+                        return
+        self.warning('html-img-attributes', urls[0])
+
+    def rewrite(self, source):
+        self.feed(source)
+        self.close()
+        cursor = 0
+        parts = []
+        for start, stop, path in self.edits:
+            parts.extend((source[cursor:start], path))
+            cursor = stop
+        parts.append(source[cursor:])
+        return ''.join(parts)
 
 
 class Export:
-    def __init__(self, stage, priority):
+    def __init__(self, stage, priority, marker_id):
         self.stage = stage
+        self.marker_id = marker_id
         self.priority = priority
         (stage / 'images').mkdir()
         self.references = []
@@ -143,6 +187,14 @@ class Export:
             target.write_bytes(binary)
         row.update(status='exported', sha256=sha, bytes=len(binary), path=path)
 
+    def attachment(self, url, number, attachments, used, syntax):
+        raw = url[len('attachment:'):]
+        key = raw if raw in attachments else unquote(raw)
+        used.add(key)
+        row = dict(cell=number, origin='attachment', syntax=syntax, key=key, uri=url)
+        self.media(row, attachments.get(key))
+        return row.get('path')
+
     def transform(self, node, number, attachments, used):
         if isinstance(node, list):
             for child in node:
@@ -153,21 +205,19 @@ class Export:
             if kind == 'Image':
                 url = content[2][0]
                 if url.startswith('attachment:'):
-                    # A literal percent sequence in an original key is legal.
-                    raw = url[len('attachment:'):]
-                    key = raw if raw in attachments else unquote(raw)
-                    used.add(key)
-                    row = dict(cell=number, origin='attachment', key=key, uri=url)
-                    self.media(row, attachments.get(key))
-                    if row['status'] == 'exported':
-                        content[2][0] = row['path']
+                    path = self.attachment(url, number, attachments, used, 'markdown')
+                    if path:
+                        content[2][0] = path
                 # Nested image nodes inside alt text have no independently rendered source.
                 return
             if kind in ('RawInline', 'RawBlock') and content[0] == 'html':
-                parser = HtmlImages()
-                parser.feed(content[1])
-                for src in parser.sources:
-                    self.warnings.append(dict(cell=number, kind='html-image', uri=src))
+                def resolve(src):
+                    return self.attachment(src, number, attachments, used, 'html-img')
+
+                def warn(reason, uri):
+                    self.warnings.append(dict(cell=number, kind=reason, uri=uri))
+
+                content[1] = HtmlImages(content[1], resolve, warn).rewrite(content[1])
             if kind == 'Link' and content[2][0].startswith('attachment:'):
                 self.warnings.append(dict(cell=number, kind='ordinary-link', uri=content[2][0]))
             self.transform(content, number, attachments, used)
@@ -219,7 +269,7 @@ class Export:
         if not isinstance(attachments, dict) or not all(isinstance(v, dict) for v in attachments.values()):
             raise ValueError(f'cell {number}: attachments must map names to MIME dictionaries')
         self.cells.append(dict(number=number, id=cell.get('id'), type=kind))
-        self.blocks.append({'t':'RawBlock','c':['html',f'<!-- notebook cell {number} ({kind}) -->']})
+        self.blocks.append({'t':'RawBlock','c':['html',f'<!-- notebook cell {number} ({kind}) @{self.marker_id} -->']})
         for key in attachments:
             self.declarations.setdefault(key, []).append(number)
         used = set()
@@ -247,7 +297,7 @@ class Export:
         doc = {'pandoc-api-version': self.api, 'meta': {}, 'blocks': self.blocks}
         book = pandoc(json.dumps(doc), 'json', FORMAT)
         (self.stage / 'book.md').write_text(book, encoding='utf-8', newline='\n')
-        manifest = dict(schema=1, source_sha256=input_digest, mime_priority=self.priority,
+        manifest = dict(schema=2, source_sha256=input_digest, cell_marker_id=self.marker_id, mime_priority=self.priority,
                         markdown_dialect=FORMAT, cells=self.cells, references=self.references,
                         repeated_keys={k: v for k, v in sorted(self.declarations.items()) if len(v) > 1},
                         unused_attachments=self.unused, warnings=self.warnings)
@@ -296,10 +346,11 @@ def run(args):
     with tempfile.TemporaryDirectory(prefix='.nb-export-', dir=args.target.parent) as temp:
         stage = Path(temp) / 'package'
         stage.mkdir()
-        export = Export(stage, priority)
+        input_digest = digest(raw)
+        export = Export(stage, priority, input_digest[:16])
         for number in selected:
             export.add(nb['cells'][number - 1], number, language)
-        export.finish(digest(raw))
+        export.finish(input_digest)
         publish(stage, args.target)
     errors = sum(row['status'] != 'exported' for row in export.references)
     print(f'{len(export.cells)} cells, {len(export.references)} image references, '
@@ -309,7 +360,7 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog='Markdown image nodes are resolved per '
-        'cell. HTML img attachments and ordinary attachment links are reported for manual handling.')
+        'cell, including HTML img src. Ordinary attachment links and HTML srcset need manual handling.')
     parser.add_argument('input', type=Path, help='nbformat 4 .ipynb')
     parser.add_argument('target', type=Path, help='new directory, parent must already exist')
     parser.add_argument('--cells', help='one-based positions, e.g. 1,3-5, in notebook order')
