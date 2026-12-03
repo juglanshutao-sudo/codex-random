@@ -9,10 +9,33 @@
 ```sh
 python kam.py inspect data/sdss.ang --at 5 0 --threshold 5
 python kam.py map data/sdss.ang --threshold 5 --at 5 0 --at 0 0 --at 55 42 --out steel-result
+python compare.py data/sdss.ang --thresholds 1 5 --out steel-comparison
 python -m unittest -v
 ```
 
 `--at` 使用从零起算的列、行，原点为最小 x、y；列向 x 增大，行向 y 增大。PGM 将第零行放在最上方。图像行号与试样放置方向的关系由采集系统决定。角阈值用度，默认 5°，含端点。可在 map 命令中重复指定像素。输出目录应为新目录。
+
+## 1° 与 5° 下哪些邻点回来参与平均？
+
+![双相钢扫描的两种阈值 KAM 及邻点数变化](examples/threshold-comparison.png)
+
+左、中图共用 0–5° 标尺，平方根色阶放大小角差，灰色是缺失。右图按空间位置标出已有支持并新增邻点（青色）、首次获得支持（橙色）和两次都缺失（黑色）。图像的列、行与 inspect 使用的坐标一致。[原图](examples/threshold-comparison.png)
+
+角阈值从 1° 放宽到 5°，290 个像素的有效邻点数增加，其中 15 个首次得到 KAM。新增 374 个方向，对应 187 条无向边。两次都可估计 KAM 的 11,675 个像素中，配对角差的中位数为 0°，均值为 +0.009914°。单个像素可变化逾 2°。[配对总账](examples/steel-1-vs-5/summary.json)
+
+|相与直接接触情况|像素数|新增邻点的像素|首次得到 KAM|
+|---|---:|---:|---:|
+|奥氏体，未邻接另一相|4,374|81|4|
+|奥氏体，邻接另一相|1,283|42|5|
+|铁素体，未邻接另一相|4,732|124|0|
+|铁素体，邻接另一相|1,311|43|6|
+
+“邻接另一相”指四方向中至少一个已索引邻点的相号不同，该方向在两次计算中均剔除。这种分组不标记同相晶粒之间的界面。两次均缺失或首次得到 KAM 的像素均保留空的配对差值。在其他数据中，无索引中心单列为 unindexed。[按相与接触情况分组的 CSV](examples/steel-1-vs-5/by_phase.csv)
+
+- 奥氏体像素 (39,2) 在 1° 下没有合格边，5° 时新增左、下两边，角度为 1.05109° 和 1.03155°，KAM 为 1.04132°。
+- 铁素体像素 (59,4) 有效邻点从 2 个增至 4 个。新纳入右边 4.88731° 和下边 4.08116°，KAM 从 0.31874° 升至 2.40149°。[逐点 CSV 与新增边方向、夹角](examples/steel-1-vs-5/pixels.csv)
+
+`compare.py` 接受任意两个递增角阈值。省略 `--out` 可在终端读取总账，指定新目录可导出全部 CSV 与 JSON。只对同一 ANG 用相同索引条件、对称群与四邻域作配对。需要重绘时可运行 `python plot_compare.py steel-comparison comparison.png`，绘图另外使用 NumPy 和 Matplotlib。
 
 ## 实测样例
 
@@ -30,7 +53,7 @@ python -m unittest -v
 ## 计算与输入边界
 
 1. 输入为 UTF-8 ANG，标准列顺序为 φ1、Φ、φ2、x、y、图样质量、置信指标、相号，可跟扩展列。前三列为 Bunge 弧度。索引相需在相表声明 ANG 对称码 43（正旋转群 432）。相号 0、−1 或第七列为 −1 的像素视作未索引。对其他厂商的缺失码，需在导入前转换。
-2. 校验 SqrGrid、相等正步长、奇偶行宽度、行数和坐标。以坐标重建像素，即使记录打乱也保持空间关系。偏差最多允许万分之一步长；重复、缺行或不符合方格的坐标会报错。
+2. 同一相内的对称码与材料名、同一文件的网格字段如多次声明须相符，冲突会报告两处行号。校验 SqrGrid、相等正步长、奇偶行宽度、行数和坐标。以坐标重建像素，即使记录打乱也保持空间关系。偏差最多允许万分之一步长；重复、缺行或不符合方格的坐标会报错。
 3. 将被动 ZXZ 的实验室到晶体取向写成单位四元数，取相对旋转 b·a⁻¹。两侧同群对称操作的迹可循环移位，搜索 24 个立方正旋转即可；四元数 q 和 −q 代表同一旋转。用最短弦长 d 计算 4 asin(d/2)，保留小角精度。
 4. 邻点按左、右、上、下访问。依次判定越界、中心未索引、邻点未索引、跨相和角度超限。阈值比较有 1e−10° 的浮点容差。取保留边夹角的算术平均。没有保留边时 JSON 为 null，CSV 为空格位（两个连续分隔符）。
 5. 本工具限定直接接触的四个同相邻居，支持等距方格和 432 群。没有先做晶粒分割，阈值不能确定晶界的位置。与其他软件比较时须对齐步长、核、晶界过滤和降噪设置。[MTEX KAM 方法](https://mtex-toolbox.github.io/EBSDKAM.html)
@@ -39,4 +62,4 @@ python -m unittest -v
 
 [迭代记录](ITERATIONS.md) 列出原始验证输出和可重复命令。[3×3 合成图](examples/check.ang) 覆盖 90° 等价、1° 微转、孤立、跨相和两种无索引标记。常规测试会逐条复验冻结的 202 对 orix 基准值。
 
-Jarle Hjelen（挪威科技大学）采集了双相不锈钢 EBSD 数据。ANG 文件标注操作员 Håkon Wiik Ånes，字典索引使用 EMsoft。orix-data 以 CC BY 4.0 发布数据。项目将 ANG 原样更名为 data/sdss.ang。样例 CSV、JSON、PGM 和实测角度表均由本项目处理该 ANG 得到，沿用署名与许可。算法代码、测试、合成样本和说明为本项目原创。[orix 数据说明](https://orix.readthedocs.io/en/stable/reference/generated/orix.data.sdss_ferrite_austenite.html) · [上游数据与许可](https://github.com/pyxem/orix-data/tree/main/sdss_ferrite_austenite) · [随附许可全文](data/LICENSE)
+Jarle Hjelen（挪威科技大学）采集了双相不锈钢 EBSD 数据。ANG 文件标注操作员 Håkon Wiik Ånes，字典索引使用 EMsoft。orix-data 以 CC BY 4.0 发布数据。项目将 ANG 原样更名为 data/sdss.ang。样例 CSV、JSON、PGM、PNG 和实测角度表均由本项目处理该 ANG 得到，沿用署名与许可。算法代码、测试、合成样本和说明为本项目原创。[orix 数据说明](https://orix.readthedocs.io/en/stable/reference/generated/orix.data.sdss_ferrite_austenite.html) · [上游数据与许可](https://github.com/pyxem/orix-data/tree/main/sdss_ferrite_austenite) · [随附许可全文](data/LICENSE)

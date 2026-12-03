@@ -43,16 +43,38 @@ def number(value):
     return result
 
 
+def record_header(fields, declarations, phase, key, value, line):
+    """Compare repeated fields within their ANG scope and keep their source lines."""
+    converters = {'GRID': str.casefold, 'XSTEP': number, 'YSTEP': number,
+                  'NCOLS_ODD': int, 'NCOLS_EVEN': int, 'NROWS': int, 'SYMMETRY': int}
+    convert = converters.get(key, str)
+    try:
+        normalized = convert(value)
+    except ValueError as exc:
+        raise ValueError(f'line {line}: invalid {key} value {value!r}') from exc
+    scope = (phase, key)
+    if scope in declarations:
+        previous, previous_line = declarations[scope]
+        if normalized != previous:
+            location = 'global' if phase is None else f'phase {phase}'
+            raise ValueError(f'line {line}: conflicting {location} {key}={value!r}; '
+                             f'line {previous_line} declared {fields[key]!r}')
+        return
+    declarations[scope] = (normalized, line)
+    fields[key] = str(normalized) if key == 'SYMMETRY' else value
+
+
 def read_ang(path):
     content = path.read_bytes()
     headers, phases, records = {}, {}, []
+    declarations = {}
     phase = None
     for lineno, line in enumerate(content.decode('utf-8-sig').splitlines(), 1):
         line = line.strip()
         if not line:
             continue
         if line.startswith('#'):
-            match = re.match(r'#\s*([\w]+)\s*:?\s+(.*?)\s*$', line)
+            match = re.match(r'#\s*(\w+)(?:\s*:\s*|\s+)(.+?)\s*$', line)
             if match:
                 key, val = match.groups()
                 key = key.upper()
@@ -62,9 +84,9 @@ def read_ang(path):
                         raise ValueError(f'duplicate phase declaration {phase}')
                     phases[phase] = {}
                 elif key in ('SYMMETRY', 'MATERIALNAME') and phase is not None:
-                    phases[phase][key] = val
+                    record_header(phases[phase], declarations, phase, key, val, lineno)
                 elif key in ('GRID', 'XSTEP', 'YSTEP', 'NCOLS_ODD', 'NCOLS_EVEN', 'NROWS'):
-                    headers[key] = val
+                    record_header(headers, declarations, None, key, val, lineno)
             continue
         fields = line.split()
         try:
