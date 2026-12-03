@@ -536,6 +536,28 @@
     "path": "archive-reel-ruler--1369b9aa2b--p06"
   },
   {
+    "title": "钻石里的冬线 · Arctic Weave",
+    "summary": "同步消去相撞骨牌、径向滑移、按种子等权铺满二乘二空孔。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "arctic-weave--f3af00c7--p11/project.json",
+    "source_sha256": "627134549589c4386d77d78a3385c792bf74c505596ac1ebbdde7c6f326d60cd",
+    "project_id": "20261202-f3af00c7-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 43111 --bind 127.0.0.1",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "生成版画",
+      "Aztec diamond",
+      "骨牌洗牌",
+      "SVG",
+      "分色"
+    ],
+    "path": "arctic-weave--f3af00c7--p11"
+  },
+  {
     "title": "平移面积台",
     "summary": "全局或首点坐标与普通或多部分累加的因子对照，分别以原始坐标和已读入坐标的精确面积为基线",
     "category": "F",
@@ -1814,6 +1836,27 @@
     "run": "make demo",
     "batch_id": "20261202-d5305138",
     "path": "boundary-vault--d5305138--p11"
+  },
+  {
+    "title": "有限角分辨率会把液滴虹角向内推多少？",
+    "summary": "两支截面测度加权、角响应卷积和不依赖真值的折叠峰校正。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "bowedge-index--f3af00c7--p04/project.json",
+    "source_sha256": "c91e1d064ae90e08ce3f5e90f01158968286eead586ea7d3cca408b275b4221b",
+    "project_id": "20261202-f3af00c7-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1/REPORT.md",
+    "run": "python bowedge.py sweep --out run-grid",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "几何光学",
+      "主虹",
+      "折射率反演",
+      "有限分辨率"
+    ],
+    "path": "bowedge-index--f3af00c7--p04"
   },
   {
     "title": "Boxmark Reconcile · 箱号复核",
@@ -5937,6 +5980,27 @@
     "path": "deadline-glass--a93e6c--p14"
   },
   {
+    "title": "切牌有偏时，往返发牌仍能减小三家手牌的颜色偏差吗？",
+    "summary": "按切点分层枚举正向交错，与多元超几何基线逐项比较联合总变差。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "deal-bias--f3af00c7--p03/project.json",
+    "source_sha256": "1fd6822e4dda74b83388de239173545619d907c1bc1ab86d252a2756f6d16f30",
+    "project_id": "20261202-f3af00c7-P03",
+    "version": "3.0",
+    "review": "REVIEW.md",
+    "demo": "examples/study.md",
+    "run": "python3 deal_bias.py --out my-results",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "实验数学",
+      "交错洗牌",
+      "总变差",
+      "多元超几何"
+    ],
+    "path": "deal-bias--f3af00c7--p03"
+  },
+  {
     "title": "Deb Delta",
     "summary": "Layer-aware canonical comparisons distinguish packaging metadata from changed installed content, retaining exact member paths and source evidence.",
     "category": "C",
@@ -6513,6 +6577,28 @@
       "互反定理"
     ],
     "path": "dilation-period--b2cf--p03"
+  },
+  {
+    "title": "同样多的阻塞格，空档奇偶会让环上二聚体少铺多少？",
+    "summary": "随机无放回环边吸附、首落分割精确递推与最大匹配容量对照",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "dimer-parity--f3af00c7--p02/project.json",
+    "source_sha256": "da0e50a4fc53943b1dd54a8b2c7bff7726bbf7efbbfcfca44074ed0614096f69",
+    "project_id": "20261202-f3af00c7-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/registered/report.md",
+    "run": "python3 -B dimer.py study",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "随机顺序吸附",
+      "二聚体",
+      "有限格点",
+      "解析期望",
+      "堵塞覆盖率"
+    ],
+    "path": "dimer-parity--f3af00c7--p02"
   },
   {
     "title": "光盘路径双账",
@@ -8486,6 +8572,28 @@
     "run": "python src/rehearse.py",
     "batch_id": "20261202-e4635f3d",
     "path": "folding-wharf--e4635f3d--p12"
+  },
+  {
+    "title": "翻面试验台 · Foldover Bench",
+    "summary": "±1 分部析因列积、有符号别名、精确秩与可估参数诊断",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "foldover-bench--f3af00c7--p01/project.json",
+    "source_sha256": "e75b3d8ff4e6666a71d01d3526c918dc5f08b1f92ef16be637dfdfa01ad459af",
+    "project_id": "20261202-f3af00c7-P01",
+    "version": "3.0",
+    "review": "REVIEW.md",
+    "demo": "results/followup/separate.json",
+    "run": "python attribution.py results/followup/separate.csv --focus A,BD,CE",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "试验设计",
+      "析因设计",
+      "折叠试验",
+      "可估性",
+      "模拟研究"
+    ],
+    "path": "foldover-bench--f3af00c7--p01"
   },
   {
     "title": "褶页 Foldroom",
@@ -10914,6 +11022,27 @@
     "path": "inspection-clock--7e32a9--p04"
   },
   {
+    "title": "同拍回路 · Instant Knot",
+    "summary": "三值最小不动点、残余二值枚举、活跃强连通分量的闭环见证与有界输入条件分析。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "instant-knot--f3af00c7--p13/project.json",
+    "source_sha256": "8adcb2dd3fa1d239a93ad5bb685710cd4a49e457a21bfcd65086f1a74b9a1454",
+    "project_id": "20261202-f3af00c7-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/seed1.txt",
+    "run": "python3 knot.py examples/switch.knot -i seed=1",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "同步语义",
+      "顺序无关性",
+      "构造性",
+      "反馈回路"
+    ],
+    "path": "instant-knot--f3af00c7--p13"
+  },
+  {
     "title": "整簇换签",
     "summary": "指定零效应下比较精确整簇枚举与按个体打乱处理的拒绝率",
     "category": "F",
@@ -13013,6 +13142,28 @@
     "path": "loam-lottery--b7f31--p14"
   },
   {
+    "title": "索引页码校样 · Locator Galley",
+    "summary": "以本机 MakeIndex 得到实际页段，借逐行封装账本反查层级、起止标记与各输入记录。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "locator-galley--f3af00c7--p06/project.json",
+    "source_sha256": "afc641835d05f3335b662c6dce783407de37ae2425498bce239a9dd9f38fdb6f",
+    "project_id": "20261202-f3af00c7-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/proof.txt",
+    "run": "python3 galley.py examples/book.idx",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "书籍编辑",
+      "MakeIndex",
+      "LaTeX",
+      "页码范围",
+      "校样"
+    ],
+    "path": "locator-galley--f3af00c7--p06"
+  },
+  {
     "title": "水阶庭园",
     "summary": "有向闸门一次均衡与限步状态搜索",
     "category": "B",
@@ -13267,6 +13418,27 @@
       "夏令时"
     ],
     "path": "lux-rotation--0c9c--p07"
+  },
+  {
+    "title": "临时变量从哪来 · Macro Birthmark",
+    "summary": "语法对象携带作用域集合，每次引入分配新作用域；按子集偏序选择绑定，再执行编号核心树。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "macro-birthmark--f3af00c7--p14/project.json",
+    "source_sha256": "74c44d521d2736c82674d451ec95f52e55918fcad407e855b719cd6fe2c20e0d",
+    "project_id": "20261202-f3af00c7-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/session.txt",
+    "run": "python3 birthmark.py examples/nested.sexpr",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "卫生宏",
+      "绑定",
+      "作用域集合",
+      "解释器"
+    ],
+    "path": "macro-birthmark--f3af00c7--p14"
   },
   {
     "title": "状态合并后，记住前一步何时值得",
@@ -13856,6 +14028,28 @@
       "normalization"
     ],
     "path": "miller-anchor--7c41--p03"
+  },
+  {
+    "title": "铸数棋 · Mint Gap",
+    "summary": "重复用币闭包、首次来源追踪与可逐边核验的有限博弈树",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "mint-gap--f3af00c7--p15/project.json",
+    "source_sha256": "242ba9f658f590991904dc28eaf15c815bf2bb4d19e3ac299d89717a84336c66",
+    "project_id": "20261202-f3af00c7-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/demo.txt",
+    "run": "python mint.py demo",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "组合游戏",
+      "Sylver Coinage",
+      "数值半群",
+      "胜负证明",
+      "双人对弈"
+    ],
+    "path": "mint-gap--f3af00c7--p15"
   },
   {
     "title": "圆镜摹印",
@@ -15193,6 +15387,27 @@
     "path": "orbit-etch--bcb7c28963--p15"
   },
   {
+    "title": "星核分野 · Orbit Parcel",
+    "summary": "半转成对认领与连通分区，精确反证树定位不可通的格区或无候选格，可打印坐标证明。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "orbit-parcel--f3af00c7--p10/project.json",
+    "source_sha256": "50e866ccdbafcc2064f2737bd2959f628d728a26aea5d2de123f3406b728d804",
+    "project_id": "20261202-f3af00c7-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "node cli.js perihelion < examples/replay.txt",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "逻辑谜题",
+      "半转对称",
+      "连通性",
+      "精确搜索"
+    ],
+    "path": "orbit-parcel--f3af00c7--p10"
+  },
+  {
     "title": "行星档案字段取样",
     "summary": "从 detached XML 的 File_Area_Observational 绑定本地数据，按 Table_Binary 的对象 offset、record_length、1 起算的 group/field location 和 group_length/repetitions 递归展开实例；以声明的端序和数值类型解码。",
     "category": "C",
@@ -15240,6 +15455,28 @@
     "demo": "examples/report/summary.json",
     "batch_id": "20261201-c7149f02",
     "path": "orcid-roll--c714--p07"
+  },
+  {
+    "title": "谱线接点 · Ordinate Relay",
+    "summary": "AFFN/PAC/SQZ/DIF/DUP 解码、差分末值跨行中继、重复次数展开与等距坐标重建",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "ordinate-relay--f3af00c7--p07/project.json",
+    "source_sha256": "6e32a80fd11f385afea8a793c0d091ca4e15fbc0f0b7ab2c5c6da5de3fa70908",
+    "project_id": "20261202-f3af00c7-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/export/spectrum.csv",
+    "run": "python3 -B ordinate_relay.py examples/difdup.jdx",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "红外光谱",
+      "JCAMP-DX",
+      "DIFDUP",
+      "数据交换",
+      "CLI"
+    ],
+    "path": "ordinate-relay--f3af00c7--p07"
   },
   {
     "title": "非欧距离的二维失真",
@@ -16489,6 +16726,28 @@
     "run": "python3 -B forge.py compare examples/triangle.json 5 --trace",
     "batch_id": "20261201-891262b57f",
     "path": "phi-forge--891262b57f--p13"
+  },
+  {
+    "title": "音界复核 · Phone Verdict",
+    "summary": "按标签编辑数和时间代价有序配准，追踪所有最优伙伴，逐个计量两侧稳定相邻的内部边界。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "phone-verdict--f3af00c7--p05/project.json",
+    "source_sha256": "4a350fe23d79a340edfb06cdb037c6ddc52d5c510969158b7498dc9347d8cd27",
+    "project_id": "20261202-f3af00c7-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/review-demo/review.TextGrid",
+    "run": "python3 phone_verdict.py examples/reference.TextGrid examples/candidate.TextGrid --threshold-ms 20 --out my-review",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "Praat",
+      "TextGrid",
+      "语音标注",
+      "音素边界",
+      "动态规划"
+    ],
+    "path": "phone-verdict--f3af00c7--p05"
   },
   {
     "title": "拼写到音素 · phoneme-post",
@@ -23645,6 +23904,28 @@
     "path": "selvedge-repair"
   },
   {
+    "title": "翻堆时刻 · Semispace Crossing",
+    "summary": "定长双半区、带标签的槽、旧对象转发头、双游标扫描及分配中的临时根。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "semispace-crossing--f3af00c7--p16/project.json",
+    "source_sha256": "822d13ed85be227fe4482bd49974bd6952ff5372bde6a8e17bb3f7add60aef25",
+    "project_id": "20261202-f3af00c7-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/crossing.txt",
+    "run": "python3 crossing.py examples/crossing.heap --capacity 20 --verify",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "垃圾收集",
+      "Cheney",
+      "堆",
+      "内存管理",
+      "别名"
+    ],
+    "path": "semispace-crossing--f3af00c7--p16"
+  },
+  {
     "title": "转账批次对账簿",
     "summary": "分层精确十进制核对笔数、币种与控制和",
     "category": "C",
@@ -26891,6 +27172,28 @@
     "path": "switch-hour--1cb6--p04"
   },
   {
+    "title": "折线邮车 · Switchback Post",
+    "summary": "每轴加速度限一格。分数区间计算整段是否留在道路、按方向和相交顺序过门，状态图搜索生成最少笔数回放。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "switchback-post--f3af00c7--p09/project.json",
+    "source_sha256": "5c6ae874ab3a0bec9f51e89b7790ca56fd79633e2391197d14bcbcbe10c67c6e",
+    "project_id": "20261202-f3af00c7-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 43109 --bind 127.0.0.1",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "惯性竞速",
+      "方格纸",
+      "向量",
+      "分数几何",
+      "最短路径"
+    ],
+    "path": "switchback-post--f3af00c7--p09"
+  },
+  {
     "title": "定位板纸样",
     "summary": "重放 KLE 行游标与旋转组，将毫米矩形孔经分离轴检测后输出可校准纸样。",
     "category": "D",
@@ -27685,6 +27988,28 @@
       "骨架"
     ],
     "path": "thin-witness--a27f--p15"
+  },
+  {
+    "title": "三败四胜 · Third or Fourth",
+    "summary": "凑四即胜、只凑三即负。最多七处空位的完整对抗树逐分支导出，由独立的整线扫描器复核。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "third-or-fourth--f3af00c7--p12/project.json",
+    "source_sha256": "05a7b2b63712b87a3f5e3ed5b7352344e89adda344ebd23abb2734123188fb36",
+    "project_id": "20261202-f3af00c7-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 43112 --bind 127.0.0.1",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "六角棋",
+      "Yavalath",
+      "战术残局",
+      "博弈树",
+      "确定性回放"
+    ],
+    "path": "third-or-fourth--f3af00c7--p12"
   },
   {
     "title": "第三颗星 · 等高度圈球面实验台",
@@ -28649,6 +28974,27 @@
       "randomization"
     ],
     "path": "triangle-tray--228c491e5f--p08"
+  },
+  {
+    "title": "触发窗 · Trigger Folio",
+    "summary": "以触发时刻为零点并列显式与分段名义时轴，保留窗外前态定位数字边沿。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "trigger-folio--f3af00c7--p08/project.json",
+    "source_sha256": "dcf79cdef420239ae8805b0060d4244fb9f2b5c2d389bd9d5710625c68bb2165",
+    "project_id": "20261202-f3af00c7-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/window/waveform.csv",
+    "run": "python demo.py",
+    "batch_id": "20261202-f3af00c7",
+    "keywords": [
+      "COMTRADE",
+      "录波",
+      "数字边沿",
+      "触发窗"
+    ],
+    "path": "trigger-folio--f3af00c7--p08"
   },
   {
     "title": "管中落球｜用实测壁阻因子核查黏度修正",
