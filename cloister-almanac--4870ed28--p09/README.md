@@ -41,3 +41,11 @@ python test_almanac.py
 年份可取 1 至 9999，采用前推格里高利历。可选周一或周日起排。出版命令在指定目录写入书册、挂图、译码尺、封面和二月 PNG 校样，同名文件将更新。十进制 4 位的最大值只限单枚数字，整年由页眉另记。互译命令传递的是标准化线段端点，可以调换笔顺或倒转线段方向。解码器给错年下的闰日、无主干、陌生笔形和重复描线报错。
 
 [四个设计方向、参照比较与实看记录](evidence/process.md) · [十二幅河景打样](evidence/twelve-plates.png) · [修订版测试输出](evidence/test-v3.txt) · [缩印比较与译码尺复核](evidence/revision.md)
+
+## PDF 中文字体与再分发
+
+书册、挂图和译码尺都嵌入 **Droid Sans Fallback Regular** 的 TrueType 字体子集。字体版权声明为 **Copyright (c) 2005-2008, The Android Open Source Project**，字体按 **Apache License, Version 2.0** 授权。出版时，脚本用 PyMuPDF 的 `subset_fonts()` 按各 PDF 的内容生成了不同的嵌入子集。分发 PDF（包括自行重排的版本）时，请一并提供这段子集化说明与随成品保存的上游通知文件，其中含 Apache 2.0 全部九条条款。[随附的原版字体通知与许可证](edition/Droid-NOTICE.txt)
+
+本版环境为 PyMuPDF 1.26.6、MuPDF 1.26.11。逐字节比对 `fitz.Font("cjk").buffer` 与后者对应标签的两个 Droid 文件，实际输入匹配 `DroidSansFallback.ttf`（3,556,308 字节，SHA-256 为 `ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2`）；同目录另有 `DroidSansFallbackFull.ttf`（5,074,864 字节），两者共用一份 NOTICE。逐份从 PDF 提取名为 `Han` 的字体流，书册、挂图、译码尺分别为 439,326、415,597、416,284 字节。[MuPDF 1.26.11 的两款字体及通知](https://github.com/ArtifexSoftware/mupdf/tree/1.26.11/resources/fonts/droid)
+
+随附通知与 MuPDF 1.26.11 上游原件的 SHA-256 同为 `38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a`。Android 源树也保存同一通知，两处的 Git blob 均为 `c5b1efa7aac764ae6d8da63476a2d5cec02a6a5d`。[MuPDF 上游 NOTICE](https://raw.githubusercontent.com/ArtifexSoftware/mupdf/1.26.11/resources/fonts/droid/NOTICE) · [Android 上游 NOTICE](https://android.googlesource.com/platform/frameworks/base/+/d405a43/data/fonts/NOTICE)
