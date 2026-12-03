@@ -1,5 +1,6 @@
 """Exact single-stop policies for stationary binary Markov trials."""
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction as F
 import sys
 
@@ -98,22 +99,31 @@ def path_result(trial, bits, stops):
     return mass, last, selection, selection is not None and selection == last
 
 
+def exact_text(value):
+    """Decimal(int) converts exactly without the interpreter's int-to-str limit."""
+    numerator = str(Decimal(value.numerator))
+    if value.denominator == 1:
+        return numerator
+    return f"{numerator}/{Decimal(value.denominator)}"
+
+
 def report(trial, path=None):
     rows, best = optimal(trial)
     suffix = suffix_scores(trial)
     start = odds_start(trial)
     gain = best - suffix[start]
-    print(f"N={trial.n} p={trial.p} rho={trial.rho}   P(1|0)={trial.a} P(1|1)={trial.b}")
-    print(f"optimal={best} ({float(best):.6%})")
-    print(f"odds_start={start} odds_score={suffix[start]} ({float(suffix[start]):.6%})")
-    print(f"gain={gain} ({float(100*gain):.6f} percentage points)")
+    print(f"N={trial.n} p={exact_text(trial.p)} rho={exact_text(trial.rho)}   "
+          f"P(1|0)={exact_text(trial.a)} P(1|1)={exact_text(trial.b)}")
+    print(f"optimal={exact_text(best)} ({float(best):.6%})")
+    print(f"odds_start={start} odds_score={exact_text(suffix[start])} ({float(suffix[start]):.6%})")
+    print(f"gain={exact_text(gain)} ({float(100*gain):.6f} percentage points)")
     top = max(suffix.values())
     starts = sorted(t for t, score in suffix.items() if score == top)
-    print(f"best_suffix_starts={starts} best_suffix_score={top}")
+    print(f"best_suffix_starts={starts} best_suffix_score={exact_text(top)}")
     print("time  stop_given_one  wait_given_one  optimal_action  odds_action")
     for row in rows:
         odds_action = "stop" if row.time >= start else "wait"
-        print(f"{row.time:>4}  {row.stop}  {row.wait}  {row.action}  {odds_action}")
+        print(f"{row.time:>4}  {exact_text(row.stop)}  {exact_text(row.wait)}  {row.action}  {odds_action}")
     if path is not None:
         plans = {
             "optimal": {r.time for r in rows if r.stop >= r.wait},
@@ -121,7 +131,7 @@ def report(trial, path=None):
         }
         for name, mask in plans.items():
             mass, last, selected, win = path_result(trial, path, mask)
-            print(f"path={path} mass={mass} reachable={int(mass > 0)} last={last} "
+            print(f"path={path} mass={exact_text(mass)} reachable={int(mass > 0)} last={last} "
                   f"{name}_choice={selected} win={int(win)}")
 
 
