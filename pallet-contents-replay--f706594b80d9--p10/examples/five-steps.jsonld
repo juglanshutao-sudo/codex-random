@@ -1,0 +1,75 @@
+{
+  "@context": "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2024-01-02T20:00:00Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/events/8",
+        "eventTime": "2024-01-02T08:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "bizStep": "packing",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "urn:epc:id:sgtin:0614141.107346.101",
+          "urn:epc:id:sgtin:0614141.107346.102",
+          "urn:epc:id:sgtin:0614141.107346.103",
+          "urn:epc:id:sgtin:0614141.107346.104",
+          "urn:epc:id:sgtin:0614141.107346.105"
+        ]
+      },
+      {
+        "type": "ObjectEvent",
+        "eventID": "https://warehouse.example/events/9",
+        "eventTime": "2024-01-02T09:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "epcList": [
+          "urn:epc:id:sscc:0614141.1234567890"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/events/10",
+        "eventTime": "2024-01-02T10:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "urn:epc:id:sgtin:0614141.107346.101",
+          "urn:epc:id:sgtin:0614141.107346.102",
+          "urn:epc:id:sgtin:0614141.107346.103",
+          "urn:epc:id:sgtin:0614141.107346.104",
+          "urn:epc:id:sgtin:0614141.107346.105"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/events/11",
+        "eventTime": "2024-01-02T11:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "urn:epc:id:sgtin:0614141.107346.101",
+          "urn:epc:id:sgtin:0614141.107346.102"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/events/12",
+        "eventTime": "2024-01-02T12:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890"
+      }
+    ]
+  }
+}

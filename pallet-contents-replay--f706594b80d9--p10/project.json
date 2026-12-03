@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P10",
+  "title": "Pallet Contents Replay",
+  "category": "C",
+  "core_mechanism": "Replay timestamped EPCIS aggregation edges and flatten the pallet at an inclusive cutoff with packing-event provenance for every link.",
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "run": "python3 replay.py examples/five-steps.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --at 2024-01-02T11:00:00Z --format tree",
+  "demo": "examples/partial-unpack.csv",
+  "review": null
+}
