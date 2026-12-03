@@ -1494,6 +1494,28 @@
     "path": "blorb-atlas--fd6--p05"
   },
   {
+    "title": "投袋赛回合判分簿",
+    "summary": "逐袋封存每回合双方终态，抵消原始分，回放修订后的开投权与首个达标终局。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "board-cancel--b9067e--p07/project.json",
+    "source_sha256": "6bc71b86cb6fd850e81311bc42dd432775df3fdf4224c3a1d10c95225c1bdb2b",
+    "project_id": "20261202-b9067e688427-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P07/README.md",
+    "demo": "demo/match.json",
+    "run": "index.html",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "cornhole",
+      "投袋赛",
+      "回合判分",
+      "抵消计分",
+      "裁判席"
+    ],
+    "path": "board-cancel--b9067e--p07"
+  },
+  {
     "title": "纸上沟通路径 · Board Route",
     "summary": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
     "category": "C",
@@ -6313,6 +6335,28 @@
     "path": "disc-pathbook--a91b87--p06"
   },
   {
+    "title": "相同净变化的两张配对表",
+    "summary": "固定前后两组边际，穷举不一致对的方向，并计算双侧精确与 mid-p 的条件大小和功效。对随机翻转数按二项权重求和，并用四格多项枚举验证总体拒绝率。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "discordant-pairs--b9067e--p02/project.json",
+    "source_sha256": "bbd21ce81f1aa6f5e2caf8c91378f654821d55c79a1004938521f9e1875e9158",
+    "project_id": "20261202-b9067e688427-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P02/README.md",
+    "demo": "demo/mixture.png",
+    "run": "python3 mcnemar.py witness",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "McNemar",
+      "paired binary data",
+      "conditional size",
+      "mid-p",
+      "最小见证"
+    ],
+    "path": "discordant-pairs--b9067e--p02"
+  },
+  {
     "title": "晚祷窗花 · Disk Vespers",
     "summary": "沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘",
     "category": "A",
@@ -7408,6 +7452,28 @@
       "潮汐"
     ],
     "path": "fan-edge-triptych--4870ed28--p11"
+  },
+  {
+    "title": "远项读数 · 递推序列随机访问",
+    "summary": "由常系数递推构造有理生成函数，按下标各位通过 Bostan–Mori 奇偶抽取查询远项，再由特征多项式余式独立核算。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "far-coefficient--b9067e--p16/project.json",
+    "source_sha256": "663e6aaef4875d0898f62aba65cc41afe3ee3ca76014ad7b050e3f4354e410df",
+    "project_id": "20261202-b9067e688427-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P16/README.md",
+    "demo": "demo/five.txt",
+    "run": "python3 far.py examples/coin-ways.json",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "Bostan–Mori",
+      "线性递推",
+      "生成函数",
+      "合数模",
+      "算法教学"
+    ],
+    "path": "far-coefficient--b9067e--p16"
   },
   {
     "title": "Fault Choir · 电路故障合唱",
@@ -12258,6 +12324,28 @@
     "path": "line-interval--ad33--p13"
   },
   {
+    "title": "同均值的家谱会在哪一代消失",
+    "summary": "单祖生成函数迭代、消去显然根后的最小不动点、多祖合成与精确短期卷积",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "lineage-horizon--b9067e--p03/project.json",
+    "source_sha256": "a7b86c060bdcdf04967b7a77d36644f34b97c2b8b13f8b62a5be39de2422c990",
+    "project_id": "20261202-b9067e688427-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P03/README.md",
+    "demo": "demo/horizon.png",
+    "run": "python3 lineage.py compare examples/equal-mean.json --founders 1 --generations 5",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "Galton–Watson",
+      "分枝过程",
+      "灭绝概率",
+      "概率生成函数",
+      "观察期限"
+    ],
+    "path": "lineage-horizon--b9067e--p03"
+  },
+  {
     "title": "多态类型推演台",
     "summary": "推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式",
     "category": "G",
@@ -13385,6 +13473,29 @@
     "path": "mix-ticket--7ef6--p06"
   },
   {
+    "title": "面团水温校准簿",
+    "summary": "从同一工艺的出缸实测反演三因素或四因素摩擦因子，用历史中位数和极值开出带外推提示的下一锅用水单。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "mixwater-log--b9067e--p08/project.json",
+    "source_sha256": "654ab356ad773bacceec616809086f63fd9154336bb1d2ed8295ace119f0c147",
+    "project_id": "20261202-b9067e688427-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P08/README.md",
+    "demo": "evidence/summer-ticket.txt",
+    "run": "python3 mixwater.py demo",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "烘焙",
+      "面团温度",
+      "摩擦因子",
+      "预发酵种",
+      "温差",
+      "搅拌日志"
+    ],
+    "path": "mixwater-log--b9067e--p08"
+  },
+  {
     "title": "摩尔纹对版",
     "summary": "双层相位场产生可保存与重演的运动摩尔纹",
     "category": "A",
@@ -13515,6 +13626,51 @@
       "未知拒识"
     ],
     "path": "motif-decode--f9ea--p16"
+  },
+  {
+    "title": "花样保留加减针单",
+    "summary": "按 M1、kfb、k2tog 的实际占针建立合法锚点，以动态规划最小化平织中点偏差，再输出可勾选纸样、逐针映射和耗针校验。",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "motif-shaping--b9067e--p06/project.json",
+    "source_sha256": "9a04af38744b89e79cf79b3b33cd087566011f69b2046c660bfb3b831d415167",
+    "project_id": "20261202-b9067e688427-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P06/README.md",
+    "demo": "demo/row.pdf",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "针织",
+      "平织",
+      "麻花",
+      "加减针",
+      "离散优化",
+      "可打印纸样"
+    ],
+    "path": "motif-shaping--b9067e--p06"
+  },
+  {
+    "title": "步法筛 · 置换群成员分解",
+    "summary": "确定性 Schreier 稳定子链、原动作直线程序回放、基于闭轨道与降级余子的证书校验",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "move-sieve--b9067e--p15/project.json",
+    "source_sha256": "adc63cc3ce55ef4916195d3d1763e82e20eed1aee8fb0c545ea105515c93206d",
+    "project_id": "20261202-b9067e688427-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P15/README.md",
+    "demo": "DEMO.md",
+    "run": "python3 sieve.py solve examples/square.json",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "置换群",
+      "稳定子链",
+      "Schreier",
+      "构造性成员证明",
+      "轨道"
+    ],
+    "path": "move-sieve--b9067e--p15"
   },
   {
     "title": "桥牌轮转稽核",
@@ -14177,6 +14333,28 @@
     "run": "OPENBLAS_NUM_THREADS=1 python experiment.py --out results",
     "batch_id": "20261201-891262b57f",
     "path": "octave-trace--891262b57f--p02"
+  },
+  {
+    "title": "奇数孤岛 · 一般图配对证书",
+    "summary": "Edmonds 奇圈收缩与增广、Gallai–Edmonds 障碍集、独立 Tutte–Berge 等式验证、个人覆盖的等基数换边与孤立证明",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "odd-islands--b9067e--p13/project.json",
+    "source_sha256": "12c3ba8fa22e9d982a8e4f7b8393aceb312f59678ae765628ff79d2bc372fca5",
+    "project_id": "20261202-b9067e688427-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P13/README.md",
+    "demo": "evidence/club.txt",
+    "run": "python3 odd_islands.py solve examples/club.json",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "general graph matching",
+      "blossom",
+      "Tutte–Berge",
+      "Gallai–Edmonds",
+      "certificate"
+    ],
+    "path": "odd-islands--b9067e--p13"
   },
   {
     "title": "异重印局 · Oddmark",
@@ -15852,6 +16030,28 @@
     "path": "pinlight-ferry--e4635f3d--p09"
   },
   {
+    "title": "下一门的引球",
+    "summary": "在可逐杆撤销的协会槌球残局中，先碰近处活球，再以同一杆分送两球，为后续球门安排接应；顺序过门刷新活球且不累积续击。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "pioneer-lawn--b9067e--p09/project.json",
+    "source_sha256": "5f1ffb933d8313738a67260823d04e02a671ce12216d77512f330ac7b9c75b1f",
+    "project_id": "20261202-b9067e688427-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P09/README.md",
+    "demo": "demo/README.md",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "协会槌球",
+      "Association Croquet",
+      "引球",
+      "战术残局",
+      "四球连续过门"
+    ],
+    "path": "pioneer-lawn--b9067e--p09"
+  },
+  {
     "title": "等和骰子的补集对偶与循环谱",
     "summary": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
     "category": "F",
@@ -16411,6 +16611,29 @@
       "范围检索"
     ],
     "path": "posting-run--13021313--p02"
+  },
+  {
+    "title": "退信签书",
+    "summary": "三问六骰编成十八条街区、门牌与回邮戳的手翻读径，同一件物证换手时，寄件人、收件人和退信员各给出一份诗信。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "postmark-lots--b9067e--p12/project.json",
+    "source_sha256": "b92f277a199fa7672917713236248902a8214851df10ff3c152abcdc570fd4e6",
+    "project_id": "20261202-b9067e688427-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P12/README.md",
+    "demo": "edition/postmark-lots.pdf",
+    "run": "python src/routes.py 甲 1",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "纸上阅读",
+      "签书",
+      "原创诗信",
+      "索引",
+      "印刷",
+      "非线性叙事"
+    ],
+    "path": "postmark-lots--b9067e--p12"
   },
   {
     "title": "击剑小组赛签表复核 · Poule Proof",
@@ -20343,6 +20566,28 @@
     "path": "recycled-die--28a1--p02"
   },
   {
+    "title": "假设审理室 · 稳定模型解释器",
+    "summary": "Gelfond–Lifschitz 归约、最小闭包、来源行追踪与可重验的真子模型见证",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "reduct-room--b9067e--p14/project.json",
+    "source_sha256": "9046a85c331abfd433e28b91153966cd4deefda0391a9df74550216220e7428f",
+    "project_id": "20261202-b9067e688427-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P14/README.md",
+    "demo": "index.html",
+    "run": "node cli.js solve examples/dispatch.lp",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "答案集",
+      "稳定模型",
+      "缺省否定",
+      "逻辑程序",
+      "归约"
+    ],
+    "path": "reduct-room--b9067e--p14"
+  },
+  {
     "title": "Reed Atlas",
     "summary": "Rational duration parser maps written notes to six-hole patterns and synchronized MIDI",
     "category": "D",
@@ -21311,6 +21556,28 @@
     "path": "roi-overlap--ece7--p08"
   },
   {
+    "title": "作者贡献回签簿",
+    "summary": "稳定作者短标识与 CRediT 角色的多对多分配。逐人比较最近回签快照，按人或按角色输出贡献声明。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "role-proof--b9067e--p05/project.json",
+    "source_sha256": "12858ca4575efad65201223225cd716d83af9ab4ef95d817561f64c69f647e04",
+    "project_id": "20261202-b9067e688427-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P05/README.md",
+    "demo": "demo/desktop.png",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "CRediT",
+      "contributorship",
+      "sign-off",
+      "offline",
+      "作者贡献"
+    ],
+    "path": "role-proof--b9067e--p05"
+  },
+  {
     "title": "整卷同底 · Roll Base",
     "summary": "从有效边框像素估计通道片基及离散度，计算相对光密度 -log10(T/B)，用共同斜率或可调整的逐通道增益映为正像。标出越界和饱和像素，整卷共用基准，逐帧裁切与例外保存在独立配方。",
     "category": "C",
@@ -21375,6 +21642,27 @@
     "path": "rollover-gauge--a91b87--p02"
   },
   {
+    "title": "禁格如何挤掉排班",
+    "summary": "禁格子集动态规划计算车数与容斥，允许格子集 DP 和直接排列枚举独立对照，在每个密度层搜索边际保持反例。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "rook-embargo--b9067e--p01/project.json",
+    "source_sha256": "88a8f0f81579d0c7c64fbd5f28566e78af461f1890556ed9f283351c34d56231",
+    "project_id": "20261202-b9067e688427-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P01/README.md",
+    "demo": "evidence/comparison.png",
+    "run": "python3 rook.py --move --hits examples/move-before.board examples/move-after.board",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "rook polynomial",
+      "forbidden positions",
+      "permutation census",
+      "排班"
+    ],
+    "path": "rook-embargo--b9067e--p01"
+  },
+  {
     "title": "空房间的两份清单",
     "summary": "标记槽位的循环词库置换与受保护字面量",
     "category": "D",
@@ -21414,6 +21702,29 @@
       "衰减积分"
     ],
     "path": "room-palimsest--09cc1f--p16"
+  },
+  {
+    "title": "空床上的一捧沙",
+    "summary": "固定编号的沙粒按手势谱在玻璃上连续迁移，三道床褶接成钥匙齿、楼梯踏面与晨光边缘。布刷声在门闩响起时收束。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "roomful-of-grit--b9067e--p11/project.json",
+    "source_sha256": "5a92ff9f9293d00fde2d3a79d9fa743b273924f8be9929267420d698e8646179",
+    "project_id": "20261202-b9067e688427-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P11/README.md",
+    "demo": "film/room-seven.mp4",
+    "run": "python3 render.py movie",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "原创短片",
+      "沙画动画",
+      "物料守恒",
+      "无剪切变形",
+      "原创拟音",
+      "空床"
+    ],
+    "path": "roomful-of-grit--b9067e--p11"
   },
   {
     "title": "同伴轮换证明簿",
@@ -22551,6 +22862,29 @@
       "textual holdings"
     ],
     "path": "serial-runs--28a1--p07"
+  },
+  {
+    "title": "看了几张书签能推断印量",
+    "summary": "在无放回抽样中按总体秩计算最大号概率，以独立全子集枚举核验其对可抽件数和标签端点的偏差、均方误差，构造不同原始印量的相容清单。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "serial-shelf--b9067e--p04/project.json",
+    "source_sha256": "5aa12356734b1076e776b1bef2b135ba702a0df61b250aa0a3534ec878f8e378",
+    "project_id": "20261202-b9067e688427-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P04/README.md",
+    "demo": "evidence/risk.png",
+    "run": "python3 shelf.py analyze examples/sparse.json",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "有限总体",
+      "空号",
+      "无放回抽样",
+      "顺序统计量",
+      "端点",
+      "印量"
+    ],
+    "path": "serial-shelf--b9067e--p04"
   },
   {
     "title": "期刊移动墙对账",
@@ -28244,6 +28578,28 @@
       "registration proof"
     ],
     "path": "wax-ova--7c41--p10"
+  },
+  {
+    "title": "桥脚下的第五枚章",
+    "summary": "Directional bridge clues identify four boxes whose quarter-turned stamp masks register into a fifth bridge-face rubbing.",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "waymark-impressions--b9067e--p10/project.json",
+    "source_sha256": "da69963a60186a73ca2ce78c43e016c4cee93be2d7918eee39c0607082d38950",
+    "project_id": "20261202-b9067e688427-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-b9067e688427/reviews/P10/README.md",
+    "demo": "demo/field-folio.jpg",
+    "run": "python3 play.py",
+    "batch_id": "20261202-b9067e688427",
+    "keywords": [
+      "letterboxing",
+      "wayfinding",
+      "print-and-play",
+      "registration",
+      "blind-accessible text game"
+    ],
+    "path": "waymark-impressions--b9067e--p10"
   },
   {
     "title": "弱键堆实验机",
