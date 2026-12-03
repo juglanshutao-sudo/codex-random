@@ -19,11 +19,18 @@
   "distinct_from_related_projects": "20261201-60acf055-P05 Epoch Ribbon 只审计 RINEX 观测历元覆盖；20261202-c7a91-P08 对变星观测折相。这里根据 IERS 发布数据计算时标与极移的逐曝光校正。",
   "project_path": "earth-turn-sheet--b2cf--p05",
   "work_branch": "batch/20261202-b2cfc3913f",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-03T13:00:53.345608+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T13:40:22.175868+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent review, correction and deepening",
+  "blocker_or_next_action": "Integrated into main and verified",
   "research": false,
-  "progress_based_on": "c92ad2b9c698eeddbe0590a2452c688de332ed88",
-  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/f319a9e845a490cb83d9433e3ff7623130eccdbb"
+  "progress_based_on": "44d8ca4c92237a9f8bb24bf26f7fd8a481c86683",
+  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "delivery_commit": "dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "source_commit": "c295234c473bb7d3095f94781e0411bd08f8bd6d",
+  "delivered_tree": "d5c03268b654f232cddf2f9136c511fa08942c53",
+  "independent_reviewers": [
+    "/root/practice_review"
+  ],
+  "final_exploratory": false
 }

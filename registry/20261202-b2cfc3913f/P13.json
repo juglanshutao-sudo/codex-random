@@ -19,11 +19,18 @@
   "distinct_from_related_projects": "freight-lots--bcb7c28963--p02 用固定启用费用对供应站做状态动态规划；这里按可循环有向弧建模强制最低流量，提供独立原始/对偶证书。",
   "project_path": "shipment-dual--b2cf--p13",
   "work_branch": "batch/20261202-b2cfc3913f",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-03T13:00:53.346738+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T13:40:22.178243+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent review, correction and deepening",
+  "blocker_or_next_action": "Integrated into main and verified",
   "research": false,
-  "progress_based_on": "c92ad2b9c698eeddbe0590a2452c688de332ed88",
-  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/f319a9e845a490cb83d9433e3ff7623130eccdbb"
+  "progress_based_on": "44d8ca4c92237a9f8bb24bf26f7fd8a481c86683",
+  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "delivery_commit": "dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "source_commit": "5da6faf8b3127661e28d5fc92f837b474fd24d4d",
+  "delivered_tree": "7a36de5428de8d196af8d2ca25f7100e415cc2e6",
+  "independent_reviewers": [
+    "/root/systems_review"
+  ],
+  "final_exploratory": false
 }

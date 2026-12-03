@@ -19,11 +19,18 @@
   "distinct_from_related_projects": "风标对航 tack-signals--1cb6--p10 以双方同时选航向和风向抢标；库边连线 cushion-run--6e0609a3--p10 计算碰库反射。本作使用整数惯性、单拍轴锁和有序穿门，不反弹。",
   "project_path": "pennant-vector--b2cf--p09",
   "work_branch": "batch/20261202-b2cfc3913f",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-03T13:00:53.346402+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T13:40:22.177026+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent review, correction and deepening",
+  "blocker_or_next_action": "Integrated into main and verified",
   "research": false,
-  "progress_based_on": "c92ad2b9c698eeddbe0590a2452c688de332ed88",
-  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/f319a9e845a490cb83d9433e3ff7623130eccdbb"
+  "progress_based_on": "44d8ca4c92237a9f8bb24bf26f7fd8a481c86683",
+  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "delivery_commit": "dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "source_commit": "19a362caa371043da8d859b8651359d1b7009b42",
+  "delivered_tree": "aa39660c9f93c6fee04456c3566bae9b8c06df60",
+  "independent_reviewers": [
+    "/root/visualreview"
+  ],
+  "final_exploratory": false
 }

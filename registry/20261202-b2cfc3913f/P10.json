@@ -19,11 +19,18 @@
   "distinct_from_related_projects": "KerfNest（kerf-nest--55f5--p10）将箱体指接面板排进板材；Patch Parlor（patch-parlor--993475da--p16）在像素重叠区求合成缝。本作解决两层木皮叠切后的同边嵌合与实测校准。",
   "project_path": "veneer-pairs--b2cf--p10",
   "work_branch": "batch/20261202-b2cfc3913f",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-03T13:00:53.346576+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T13:40:22.177266+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent review, correction and deepening",
+  "blocker_or_next_action": "Integrated into main and verified",
   "research": false,
-  "progress_based_on": "c92ad2b9c698eeddbe0590a2452c688de332ed88",
-  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/f319a9e845a490cb83d9433e3ff7623130eccdbb"
+  "progress_based_on": "44d8ca4c92237a9f8bb24bf26f7fd8a481c86683",
+  "progress_evidence": "https://github.com/juglanshutao-sudo/codex-random/commit/dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "delivery_commit": "dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a",
+  "source_commit": "fcc6836229954c3f30a2b0da49036cf6a241fb04",
+  "delivered_tree": "952bc174ffe9063b206dee43088371af9bc300fe",
+  "independent_reviewers": [
+    "/root/visualreview"
+  ],
+  "final_exploratory": false
 }
