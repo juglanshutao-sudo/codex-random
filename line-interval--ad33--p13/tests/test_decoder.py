@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.dwarfline import FormatError, Index, decode, paths, section_bytes
+from src.dwarfline import LoadSegment, ExecutionMap, FormatError, Index, decode, execution_map, paths, section_bytes
 
 PREFIX = bytes((1, 1, 1, 251, 14, 13, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1))
 TABLES = b'\x01\x01\x08\x01.\0' + b'\x01\x01\x08\x01t.c\0'
@@ -47,7 +47,7 @@ class DecoderTests(unittest.TestCase):
 
     def test_overlap_between_units_returns_both(self):
         one = unit(SET_FILE + b'\x01\x02\x03'+END)
-        idx = Index(read(one + one))
+        idx = Index(read(one + one), ExecutionMap([LoadSegment(0, 5, 0, 0, 3, 3)]))
         self.assertEqual([r['unit'] for r in idx.find(2)], ['0x0',hex(len(one))])
         self.assertEqual(idx.find(3),[])
 
@@ -79,6 +79,30 @@ class DecoderTests(unittest.TestCase):
             with self.subTest(message=message):
                 with self.assertRaisesRegex(FormatError, f'unit {len(valid):#x}: .*{message}'):
                     read(valid+bad)
+
+    def test_load_union_and_zero_fill(self):
+        loads = [LoadSegment(0,5,0,3,11,11), LoadSegment(2,5,8,7,15,19),
+                 LoadSegment(3,5,16,15,16,16), LoadSegment(5,5,17,21,21,22)]
+        covered = ExecutionMap(loads)
+        self.assertEqual(list(covered.intersections(0,64)),[(3,16)])
+        self.assertEqual(list(covered.intersections(16,22)),[])
+        self.assertEqual(list(covered.intersections(8,10)),[(8,10)])
+        self.assertEqual(list(ExecutionMap([]).intersections(0,64)),[])
+
+    def test_invalid_program_header_bounds(self):
+        blob = bytearray(120)
+        struct.pack_into('<Q',blob,32,64)
+        struct.pack_into('<HH',blob,54,56,2)
+        with self.assertRaisesRegex(FormatError,'program header table'):
+            execution_map(blob)
+        struct.pack_into('<HH',blob,54,56,1)
+        # PF_X LOAD with p_filesz > p_memsz.
+        struct.pack_into('<IIQQQQQQ',blob,64,1,5,0,0,0,9,8,1)
+        with self.assertRaisesRegex(FormatError,'PT_LOAD #0 bounds'):
+            execution_map(blob)
+        # Read-only LOAD has no executable bytes.
+        struct.pack_into('<IIQQQQQQ',blob,64,1,4,0,0,0,8,8,1)
+        self.assertEqual(execution_map(blob).ranges,[])
 
     def test_wrong_elf(self):
         with self.assertRaisesRegex(FormatError, 'ELF64'):

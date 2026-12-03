@@ -7,7 +7,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
-from src.dwarfline import Index, decode, section_bytes
+from src.dwarfline import Index, audit, decode, execution_map, section_bytes
 
 
 def addresses(words):
@@ -28,14 +28,22 @@ def main():
     query.add_argument('address', nargs='*')
     dump = subs.add_parser('rows', help='dump every line-program row in emission order')
     dump.add_argument('elf', type=Path)
+    inspect = subs.add_parser('audit', help='explain clipped and overlapping line spans with ELF load bounds')
+    inspect.add_argument('elf', type=Path)
     args = ap.parse_args()
     try:
-        rows = decode(section_bytes(args.elf.read_bytes()))
+        blob = args.elf.read_bytes()
+        rows = decode(section_bytes(blob))
         if args.action == 'rows':
             for row in rows:
                 print(json.dumps(row.export()))
         else:
-            index = Index(rows)
+            coverage = execution_map(blob)
+            index = Index(rows, coverage)
+            if args.action == 'audit':
+                for record in audit(rows, coverage, index):
+                    print(json.dumps(record))
+                return 0
             words = args.address or (w for line in sys.stdin for w in line.split())
             for address in addresses(words):
                 hits = index.find(address)

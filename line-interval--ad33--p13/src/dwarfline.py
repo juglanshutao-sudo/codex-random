@@ -89,6 +89,61 @@ def section_bytes(blob):
     return sections
 
 
+@dataclass(frozen=True)
+class LoadSegment:
+    index: int
+    flags: int
+    offset: int
+    start: int
+    file_end: int
+    memory_end: int
+
+
+class ExecutionMap:
+    def __init__(self, loads):
+        self.segments = loads
+        self.loads = [p for p in loads if p.flags & 1]
+        # Merge the coverage, while retaining the original headers for inspection.
+        self.ranges = []
+        for lo, hi in sorted((p.start, p.file_end) for p in self.loads if p.start < p.file_end):
+            if self.ranges and lo <= self.ranges[-1][1]:
+                self.ranges[-1] = (self.ranges[-1][0], max(hi, self.ranges[-1][1]))
+            else:
+                self.ranges.append((lo, hi))
+        self.ends = [hi for lo, hi in self.ranges]
+
+    def intersections(self, lo, hi):
+        i = bisect_right(self.ends, lo)
+        while i < len(self.ranges):
+            start, end = self.ranges[i]
+            if start >= hi:
+                break
+            yield max(lo, start), min(hi, end)
+            i += 1
+
+
+def execution_map(blob):
+    # section_bytes has already checked ELF class, byte order and header bounds.
+    offset = struct.unpack_from('<Q', blob, 32)[0]
+    size, count = struct.unpack_from('<HH', blob, 54)
+    if count == 0xffff:
+        raise FormatError("extended-numbered ELF program headers are unsupported")
+    if count and (not offset or size < 56 or offset + count * size > len(blob)):
+        raise FormatError("invalid ELF program header table")
+    loads = []
+    for index in range(count):
+        kind, flags, file_off, address, _, file_size, mem_size, _ = struct.unpack_from(
+            '<IIQQQQQQ', blob, offset + index * size)
+        if kind != 1:  # PT_LOAD
+            continue
+        if (file_size > mem_size or address + mem_size > (1 << 64)
+                or (file_size and file_off + file_size > len(blob))):
+            raise FormatError(f"invalid ELF PT_LOAD #{index} bounds")
+        loads.append(LoadSegment(index, flags, file_off, address,
+                                 address + file_size, address + mem_size))
+    return ExecutionMap(loads)
+
+
 def form_value(r, form, sections):
     if form == 0x08:  # string
         return r.string()
@@ -278,12 +333,26 @@ def decode(sections):
     return rows
 
 
+def raw_spans(rows):
+    for a, b in zip(rows, rows[1:]):
+        if not a.end_sequence and a.state.address < b.state.address:
+            yield a.state.address, b.state.address, a
+
+
+def source(row):
+    return dict(file=row.path, line=row.state.line, column=row.state.column,
+                unit=hex(row.unit), sequence=row.sequence)
+
+
+def interval(lo, hi):
+    return dict(start=hex(lo), end=hex(hi))
+
+
 class Index:
-    def __init__(self, rows):
+    def __init__(self, rows, coverage):
         self.spans = []
-        for a, b in zip(rows, rows[1:]):
-            if not a.end_sequence and a.state.address < b.state.address:
-                self.spans.append((a.state.address, b.state.address, a))
+        for lo, hi, row in raw_spans(rows):
+            self.spans.extend((start, end, row) for start, end in coverage.intersections(lo, hi))
         self.spans.sort(key=lambda s: s[0])
         self.starts = [s[0] for s in self.spans]
         self.max_end = []
@@ -298,8 +367,72 @@ class Index:
         while i >= 0 and self.max_end[i] > addr:
             lo, hi, row = self.spans[i]
             if addr < hi:
-                hits.append(dict(start=hex(lo), end=hex(hi), file=row.path,
-                                 line=row.state.line, column=row.state.column,
-                                 unit=hex(row.unit), sequence=row.sequence))
+                hits.append({**interval(lo, hi), **source(row)})
             i -= 1
         return list(reversed(hits))
+
+def excluded_parts(lo, hi, coverage):
+    # Refine each uncovered fragment wherever an overlapping PT_LOAD changes bounds.
+    cuts = {lo, hi}
+    for p in coverage.segments:
+        cuts.update(v for v in (p.start, p.memory_end) if lo < v < hi)
+    boundaries = sorted(cuts)
+    for start, end in zip(boundaries, boundaries[1:]):
+        at_address = [p for p in coverage.segments if p.start <= start < p.memory_end]
+        zero_fill = [p for p in at_address if p.flags & 1 and start >= p.file_end]
+        if zero_fill:
+            reason, supporting = 'executable_zero_fill', zero_fill
+        elif at_address:
+            reason, supporting = 'non_executable_load', at_address
+        else:
+            reason, supporting = 'outside_loads', []
+        yield dict(**interval(start, end), reason=reason, headers=[p.index for p in supporting])
+
+
+def audit(rows, coverage, index):
+    """Record executable headers, every clipped span, and distinct simultaneous claims."""
+    def header(p):
+        return dict(header=p.index, flags=hex(p.flags), offset=hex(p.offset),
+                    start=hex(p.start), file_end=hex(p.file_end), memory_end=hex(p.memory_end))
+
+    yield dict(record='executable_loads', basis='PT_LOAD/PF_X, file-backed bytes',
+               loads=[header(p) for p in coverage.loads],
+               non_executable_loads=[header(p) for p in coverage.segments if not p.flags & 1])
+
+    def supported(lo, hi):
+        headers = [p.index for p in coverage.loads if max(p.start, lo) < min(p.file_end, hi)]
+        return dict(**interval(lo, hi), headers=headers)
+
+    for lo, hi, row in raw_spans(rows):
+        parts = list(coverage.intersections(lo, hi))
+        if parts == [(lo, hi)]:
+            continue
+        cursor = lo
+        gaps = []
+        for start, end in parts:
+            if cursor < start:
+                gaps.extend(excluded_parts(cursor, start, coverage))
+            cursor = end
+        if cursor < hi:
+            gaps.extend(excluded_parts(cursor, hi, coverage))
+        yield dict(record='line_span', reason='outside_file_backed_executable_load',
+                   action='clipped' if parts else 'excluded', raw=interval(lo, hi),
+                   source=source(row), retained=[supported(a, b) for a, b in parts],
+                   excluded=gaps)
+
+    # Process all starts and ends at one address before publishing its right-hand region.
+    events = []
+    for i, (lo, hi, _) in enumerate(index.spans):
+        events.extend(((lo, True, i), (hi, False, i)))
+    active = set()
+    previous = None
+    for address, starts, i in sorted(events):
+        if previous is not None and previous < address and len(active) > 1:
+            yield dict(record='overlap', reason='multiple_line_claims',
+                       **supported(previous, address),
+                       sources=[source(index.spans[j][2]) for j in sorted(active)])
+        if starts:
+            active.add(i)
+        else:
+            active.remove(i)
+        previous = address

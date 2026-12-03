@@ -1,0 +1,81 @@
+[
+  {
+    "binary": "gcc-keep",
+    "raw_rows": 13,
+    "probes": 65,
+    "gnu_checked": 65,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 17,
+      "mapped": 48
+    }
+  },
+  {
+    "binary": "gcc-gc",
+    "raw_rows": 13,
+    "probes": 51,
+    "gnu_checked": 51,
+    "exclusions": 3,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 17,
+      "mapped": 34
+    }
+  },
+  {
+    "binary": "clang-keep",
+    "raw_rows": 15,
+    "probes": 80,
+    "gnu_checked": 80,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 20,
+      "mapped": 60
+    }
+  },
+  {
+    "binary": "clang-gc",
+    "raw_rows": 15,
+    "probes": 64,
+    "gnu_checked": 64,
+    "exclusions": 4,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "unmapped": 18,
+      "mapped": 46
+    }
+  },
+  {
+    "binary": "zero",
+    "raw_rows": 6,
+    "probes": 15,
+    "gnu_checked": 0,
+    "exclusions": 0,
+    "clipped": 0,
+    "overlaps": 0,
+    "statuses": {
+      "mapped": 7,
+      "unmapped": 8
+    }
+  },
+  {
+    "binary": "overlap",
+    "raw_rows": 4,
+    "probes": 33,
+    "gnu_checked": 0,
+    "exclusions": 0,
+    "clipped": 2,
+    "overlaps": 2,
+    "statuses": {
+      "unmapped": 25,
+      "mapped": 4,
+      "ambiguous": 4
+    }
+  }
+]

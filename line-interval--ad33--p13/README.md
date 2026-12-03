@@ -38,7 +38,7 @@ python3 -B line_interval.py rows build/example
 | [0x401004, 0x401008) | 无映射 |
 | [0x401008, 0x40100b) | edges.c 第 20 行 |
 
-`0x40100b` 是最后一个 `end_sequence`，该地址无映射。每个普通行仅延伸到同序列下一行的地址。索引按起点排序，用二分定位，再利用前缀最大终点检查可能重叠的区间。单个查询的一般开销为一次二分加候选扫描，极端重叠时扫描可达线性。
+`0x40100b` 是最后一个 `end_sequence`，该地址无映射。每个普通行仅延伸到同序列下一行的地址。查询再与 ELF 的文件内可执行字节范围求交。索引按起点排序，用二分定位，再利用前缀最大终点检查可能重叠的区间。单个查询的一般开销为一次二分加候选扫描，极端重叠时扫描可达线性。
 
 ## 复核与结果
 
@@ -58,7 +58,41 @@ make v0
 
 每份 LLVM 原始转储与程序发出的行记录并排保存，验证器比较行顺序、单元、序列、地址、文件索引、行列、ISA、discriminator 与瞬态标志。对每个非空区间检查起点、末字节与紧邻的右边界，重合的探针合并。GNU 仅负责实际编译样例唯一归属地址的文件与行。固定汇编样本只有行号段，没有配套的编译单元描述，其 GNU 输出无法提供源码行。GNU 2.44 对 Clang 产物另输出两条 bad file number 诊断，42 个唯一归属探针的实际路径与行均逐项吻合。保留 [Clang 的 GNU 标准错误](evidence/v1/clang.gnu-stderr.txt)、[GNU 原始位置](evidence/v1/clang.gnu.txt)、[固定样本 LLVM 行](evidence/v1/edge.llvm.txt)、[计数](evidence/v1/summary.json) 供复核。
 
-6 组独立单元测试还覆盖了重叠单元、瞬态标志清零、未知操作码跳过、两种字符串段、非法目录/文件引用相关边界与截断等读取异常。6 个命令行反例包含 DWARF 4、压缩段、截断 ELF、未链接目标文件及非法地址。错误状态和实际输出见 [单元测试](evidence/v1/unit-tests.txt) 与 [CLI 反例](evidence/v1/cli-errors.txt)。
+V1 的 6 组独立单元测试还覆盖了重叠单元、瞬态标志清零、未知操作码跳过、两种字符串段、非法目录/文件引用相关边界与截断等读取异常。6 个命令行反例包含 DWARF 4、压缩段、截断 ELF、未链接目标文件及非法地址。错误状态和实际输出见 [单元测试](evidence/v1/unit-tests.txt) 与 [CLI 反例](evidence/v1/cli-errors.txt)。
+
+## 已回收函数和跨段重叠怎么查
+
+`--gc-sections` 可以删除函数指令，但保留对应的 DWARF 行，有时会留下从地址零开始的序列。下面的命令从相同 ELF 中分别查看原始行、实际可查地址及异常原因。
+
+```sh
+make demo-audit
+python3 -B line_interval.py rows build/overlap
+python3 -B line_interval.py query build/overlap 4002 4004 400a 400c
+python3 -B line_interval.py audit build/overlap
+make verify-loads
+```
+
+查询将每条非空行跨度与带 `PF_X` 权限的 `PT_LOAD` 的文件字节区间 `[p_vaddr, p_vaddr + p_filesz)` 求交。跨段行可拆成多个命中区间。只有装载时才补零的尾部从 `p_filesz` 延伸至 `p_memsz`，离线 ELF 不含这部分的指令字节。真实链接于零且这里有可执行文件字节的样本，零地址仍能命中。[ELF 程序头](https://gabi.xinuos.com/elf/07-pheader.html)
+
+`audit` 输出 JSON Lines。首条分别列出可执行与其他装载程序头的编号、权限、文件偏移、虚拟起点和两个终点。之后每个裁剪或整段排除的原始行都有文件行列、单元、序列、原始起止点、保留部分、排除部分和原因。每个保留部分引用与它相交的程序头编号。排除部分进一步区分装载段之外（outside_loads）、无执行权限的装载段（non_executable_load）和可执行段中的补零区域（executable_zero_fill）。若同一地址有多条有效行覆盖，另输出双方来源和精确的重叠子区间。普通 ELF 可能只有首条记录。
+
+演示 ELF 的两个可执行区间分别为 `[0x4000,0x4004)` 和 `[0x4008,0x400c)`。它们之间的四个字节属于只读段。第二段另有四个内存补零字节。两条原始行的交叠横跨只读段，裁剪后的实际查询如下。
+
+| 地址 | 状态 | 依据 |
+| --- | --- | --- |
+| 0x4002 | ambiguous | 程序头 0 内，第 31、42 行均覆盖 |
+| 0x4004 | unmapped | 只读段起点 |
+| 0x4008 | ambiguous | 程序头 2 内，两行均覆盖 |
+| 0x400a | mapped | 第 42 行已到排他终点，只余第 31 行 |
+| 0x400c | unmapped | 可执行段的文件字节在此结束 |
+
+[演示 ELF 的 readelf、nm 与 LLVM 原始输出](evidence/v3/overlap.tools.txt) · [逐段归因](evidence/v3/overlap.audit.jsonl)
+
+双编译器各构建保留全部函数与启用节回收两种产物。启用回收后，GNU nm 均只在测试源码的三个函数中找到 used 和 main，LLVM 仍显示 dropped 的 `[0,0xe)` 行记录。修复前 GCC、Clang 各误报 14 个地址，修复后该区间全部无映射。关闭回收后 dropped 的真实入口命中。真实零起点样本的 0 命中第 11 行，4 和 0xb 均无映射。[改动前后输出](evidence/v2/) · [GCC 回收诊断](evidence/v3/gcc-gc.audit.jsonl) · [Clang 回收诊断](evidence/v3/clang-gc.audit.jsonl)
+
+`make verify-loads` 的 6 份 ELF 共核对 66 个 LLVM 行状态、308 个查询探针。四份 C 程序的 260 个探针还与 GNU addr2line 对照实际位置或未知行状态。两个汇编样本缺少完整编译单元，使用 LLVM 行和 GNU readelf 段区间逐字节推导期望。8 组单元测试另含重叠或相邻可执行段的并集、仅内存尾部与非法程序头。[结果汇总](evidence/v3/summary.json) · [单元测试](evidence/v3/unit-tests.txt)
+
+`audit` 给出 ELF 可执行字节的存在性。仅凭行表与程序头无法证明异常记录的历史原因。若失效的行地址恰与其他真实代码重合，须结合符号表或链接映射区分。这里用同一源码的 GC 开关以及 nm 配对确认了函数回收。
 
 ## 支持范围与参照差距
 
