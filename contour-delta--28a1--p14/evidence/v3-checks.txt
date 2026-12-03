@@ -1,0 +1,35 @@
+test_all_and_only_deletion (test_iup.InputAndWorkflow.test_all_and_only_deletion) ... ok
+test_bad_cases (test_iup.InputAndWorkflow.test_bad_cases) ... ok
+test_deleting_an_extra_known_point_can_restore_tolerance (test_iup.InputAndWorkflow.test_deleting_an_extra_known_point_can_restore_tolerance) ... ok
+test_documented_aperture_outcome (test_iup.InputAndWorkflow.test_documented_aperture_outcome) ... ok
+test_drop_is_local_and_target_survives (test_iup.InputAndWorkflow.test_drop_is_local_and_target_survives) ... ok
+test_opentype_figure_5 (test_iup.InputAndWorkflow.test_opentype_figure_5) ... ok
+test_plate_identifies_point_positions_and_optimal_ambiguity (test_iup.InputAndWorkflow.test_plate_identifies_point_positions_and_optimal_ambiguity) ... ok
+test_production_tuple_alternate_set (test_iup.InputAndWorkflow.test_production_tuple_alternate_set) ... ok
+test_tolerance_is_euclidean_and_inclusive (test_iup.InputAndWorkflow.test_tolerance_is_euclidean_and_inclusive) ... ok
+test_unknown_target_and_xml (test_iup.InputAndWorkflow.test_unknown_target_and_xml) ... ok
+test_optimum_and_tied_solutions (test_iup.Rules.test_optimum_and_tied_solutions) ... ok
+test_ring_axis_and_degenerate_rules (test_iup.Rules.test_ring_axis_and_degenerate_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.031s
+
+OK
+Python 3.12.14 | fontTools 4.61.1 | seed 27914
+Generated contours 160; external forward comparison on 704 points
+External oracle all and constrained: 320 cases; 11616 candidate subsets
+Coordinate shifts, cyclic shifts, reversal: 480 optimum count and multiplicity checks
+Greedy missed minimum in 17 cases; first witness: {"coords": [[0, 2], [1, 5], [3, 2], [4, 1]], "deltas": [[1, 0], [2, 0], [6, -5], [4, 3]], "tolerance": 5, "greedy": [1, 2, 3], "optimum": {"anchors": [0, 2], "solutions": 1, "mandatory": [0, 2]}}
+fontTools optimizer differed in size or feasibility in 6 cases; first witness: {"coords": [[0, 0], [1, 4], [4, 2], [2, 4], [2, 1], [4, 3], [2, 3], [3, 5]], "deltas": [[0, -3], [2, 1], [8, -1], [4, 1], [4, -2], [8, 0], [4, 0], [6, 2]], "tolerance": 5, "fonttools": [5, 6], "error": 5.0, "optimum": {"anchors": [4], "solutions": 2, "mandatory": []}}
+PASS: forward interpolation and exact optima agree with the independent exhaustive oracle.
+All 4096 subsets; 322 feasible; 2 shortest sets of size 6: [[0, 2, 4, 6, 8, 10], [1, 3, 5, 7, 9, 11]]
+Original stored set [1, 3, 5, 7, 9, 11]; mandatory []; target deltas [(5, 0), (5, 0), (-98, 0), (-98, 29), (87, 29), (87, 0), (-18, 0), (-18, 0), (87, 0), (87, -42), (-98, -42), (-98, 0)]
+Retained [0, 1, 3] external deltas [(0, 0), (0, 0), (1.5, 0.0), (3, 0)] exact max error squared 9/4 first failure 2 restricted optimum [0, 3]
+Retained [0, 3] external deltas [(0, 0), (1.0, 0.0), (2.0, 0.0), (3, 0)] exact max error squared 1 first failure None restricted optimum [0, 3]
+fontTools 4.61.1
+0 (3, 1) same_coord_conflict interpolate (0, Fraction(5, 1)) (0, 5.0) [0, 5]
+1 (1, 1) explicit explicit (7, 2) (7, 2) [7, 2]
+2 (1, 3) same_coord_conflict clamp_low (0, 2) (0, 2.0) [0, 2]
+3 (3, 3) explicit explicit (4, 8) (4, 8) [4, 8]
+4 (3, 1) same_coord_conflict clamp_high (0, 8) (0, 8.0) [0, 8]
+PASS: 5 points, 2 anchors, 1 gap across the seam

@@ -652,6 +652,30 @@
     "path": "bearoff-club--deda--p09"
   },
   {
+    "title": "地层倾斜还原簿 · Bedding Untilt",
+    "summary": "按采样点的倾向与倾角绕走向轴旋转实测磁方向，得到地层坐标。对每站的单位向量相加，输出地理坐标和校正坐标的平均偏角、倾角、合向量长度与样本量。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "bedding-untilt--28a1--p10/project.json",
+    "source_sha256": "a5795683945bb8366cc581fc1ee267451feee680ed829917aa4c44acb7016861",
+    "project_id": "20261203-28a1b902efaa-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/pmagpy/samples.csv",
+    "run": "python3 -B audit_examples.py",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "bedding-untilt",
+      "paleomagnetic",
+      "palaeomagnetic",
+      "bedding tilt correction",
+      "Fisher mean",
+      "stratigraphic coordinates",
+      "bedding dip direction"
+    ],
+    "path": "bedding-untilt--28a1--p10"
+  },
+  {
     "title": "钟声伴行",
     "summary": "按旋律的上下相对位置选择三和弦音，倒影、逆行和移调组成段落，从同一事件表写出 MIDI 和 MusicXML。",
     "category": "D",
@@ -2178,6 +2202,30 @@
     "path": "catalog-mender--a83f6b--p06"
   },
   {
+    "title": "鱼龄比例换算簿 · Catch Age Key",
+    "summary": "在每一调查层、同一体长档内由已读龄子样本形成 P(龄|长)；按总体体长频数加权，给出期望各龄尾数、条件比例以及有长度却无读龄覆盖的尾数。逐档保存分子、分母。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "catch-age-key--28a1--p08/project.json",
+    "source_sha256": "bc19895b118730083ee1b696f34ed80a8beb8cf51344bf789817fd8a2dfd67c3",
+    "project_id": "20261203-28a1b902efaa-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/spot-audit/age_errors.csv",
+    "run": "d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv \"$d/result\" && cat \"$d/result/ages.csv\"",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "catch-age-key",
+      "age length key",
+      "age-length key",
+      "length-frequency sample",
+      "proportions-at-age",
+      "otolith subsample",
+      "alkAgeDist"
+    ],
+    "path": "catch-age-key--28a1--p08"
+  },
+  {
     "title": "量雨罐账本 · Catch-can Ledger",
     "summary": "逐罐将实测体积及罐口面积、毫米或英寸直读水深归一到毫米，按精确分数对最低四分之一及最低一半的同值边界平分权重，逐区输出 DUlq、MU、施水率及目标运行时间。",
     "category": "C",
@@ -3153,6 +3201,33 @@
     "path": "contact-lineage--ef739a--p09"
   },
   {
+    "title": "哪个控制点不能省 · 可变字形的稀疏位移",
+    "summary": "闭合轮廓按点号寻找前后显式点，再分别按原始 X、Y 坐标推断该轴的 gvar 位移。逐条解释区间内插、端外钳定、同坐标同差与不同差、单点和无点；逆向从全量位移求给定误差内最少的显式点集，忽略字节打包费用。",
+    "category": "G",
+    "status": "已通过独立终审",
+    "source": "contour-delta--28a1--p14/project.json",
+    "source_sha256": "55e25724d1399e24eb59820a02088d136e24606d9da4151484f5366a7bae95ca",
+    "project_id": "20261203-28a1b902efaa-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/aperture.svg",
+    "run": "python3 -B contour.py examples/aperture.json",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "gvar",
+      "IUP",
+      "inferred deltas",
+      "untouched point interpolation",
+      "variable font",
+      "sparse glyph contour",
+      "TrueType variation",
+      "fontTools iup",
+      "axis cabinet",
+      "meter type"
+    ],
+    "path": "contour-delta--28a1--p14"
+  },
+  {
     "title": "定向分段成绩台",
     "summary": "按定向比赛控制点的实际访问次序计算分段成绩",
     "category": "C",
@@ -3729,6 +3804,37 @@
     "path": "cultivar-desk--55f5--p15"
   },
   {
+    "title": "十二只杯子的冲刺 · Cupyard Sprint",
+    "summary": "把桌面、嵌套杯列、金字塔承托位和左右手各自持有的杯建成游戏状态。抓取时按持杯组拆分，放杯时检查底座或两只支承杯；先从一侧依次搭好三站，再沿同一方向收回三列。三杯和六杯的拆放动作不同。错角释放触发掉杯，须把杯收回才能继续。",
+    "category": "B",
+    "status": "已通过独立终审",
+    "source": "cupyard-sprint--28a1--p09/project.json",
+    "source_sha256": "72f8cbbcaba3e2cc4961affbcd1e430f629bdf73217c41f6686f2a08e94c037b",
+    "project_id": "20261203-28a1b902efaa-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "sport stacking",
+      "cup stacking",
+      "speed stacks",
+      "cup pyramid",
+      "3-6-3",
+      "3-3-3",
+      "upstack",
+      "downstack",
+      "stacking cups",
+      "竞技叠杯",
+      "速叠杯",
+      "竞速叠杯",
+      "飞叠杯",
+      "双手分杯"
+    ],
+    "path": "cupyard-sprint--28a1--p09"
+  },
+  {
     "title": "流线版画",
     "summary": "向量场双向积分与空间间隔抑制使墨线疏密显形",
     "category": "A",
@@ -3748,6 +3854,30 @@
       "SVG"
     ],
     "path": "current-etch--4326--p10"
+  },
+  {
+    "title": "河宽测流簿 · Current Verticals",
+    "summary": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "current-verticals--28a1--p06/project.json",
+    "source_sha256": "c33127477a7f9555ef2c91d1daca7efaea633953402eed5aeb210b13c42a0f5b",
+    "project_id": "20261203-28a1b902efaa-P06",
+    "version": "3.0.0",
+    "review": "REVIEW.md",
+    "demo": "demo/red-creek/verticals.csv",
+    "run": "sh evidence/reproduce.sh",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "current-verticals",
+      "midsection method",
+      "mid-section discharge",
+      "velocity-area method",
+      "stream gaging",
+      "current meter",
+      "gauging verticals"
+    ],
+    "path": "current-verticals--28a1--p06"
   },
   {
     "title": "并路电阻簿",
@@ -4060,6 +4190,33 @@
       "Decimal Witness"
     ],
     "path": "decimal-witness--7c41--p16"
+  },
+  {
+    "title": "谁有资格留下 · 有向论证图的三种外延",
+    "summary": "在有限攻击图上求防御算子最小不动点、极大可容许集和覆盖全部外部论点的稳定集。逐查询列举支持与反驳见证，并输出实际攻击与防御边；对单边改动比较三种语义。",
+    "category": "G",
+    "status": "已通过独立终审",
+    "source": "defence-extension--28a1--p13/project.json",
+    "source_sha256": "b41e76bed00f1f0b57563b5c08760a460687310178625ab02d08d271fb8cd824",
+    "project_id": "20261203-28a1b902efaa-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1-demo.txt",
+    "run": "python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "Dung",
+      "abstract argumentation framework",
+      "stable extension",
+      "preferred extension",
+      "grounded extension",
+      "argument defense",
+      "credulous acceptance",
+      "skeptical acceptance",
+      "argumentation semantics",
+      "clause kiln"
+    ],
+    "path": "defence-extension--28a1--p13"
   },
   {
     "title": "Degree Witness",
@@ -4477,6 +4634,29 @@
     "path": "drift-watch--c345--p04"
   },
   {
+    "title": "两件量块先量哪一件",
+    "summary": "按二进位数奇偶生成 Thue–Morse 的两组均衡取样时序，计算两组实际采样时刻幂和差，与合成读数中估出的 A−B 偏差逐项比较。",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "drift-weighing-order--28a1--p03/project.json",
+    "source_sha256": "5c90950987152f16821743ca7ceb347db6afb075b1439957bb4036a077743802",
+    "project_id": "20261203-28a1b902efaa-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/fixed-step.json",
+    "run": "python3 -B weigh.py examples/eight.json",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "Thue Morse",
+      "Prouhet Tarry Escott",
+      "drift eliminating design",
+      "ABBA sequence",
+      "instrument drift",
+      "equal power sums"
+    ],
+    "path": "drift-weighing-order--28a1--p03"
+  },
+  {
     "title": "Drill Register",
     "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
     "category": "C",
@@ -4812,6 +4992,29 @@
     "run": "bash verify.sh",
     "batch_id": "20261201-2cf221aeab",
     "path": "escrow-almanac--2cf221aeab--p15"
+  },
+  {
+    "title": "交错级数的加速分界",
+    "summary": "用同一前 N 项在有理数和 binary64 上分别计算普通交错部分和与 Euler 差分三角形；以精确余项和十进高精度真值分开截断误差、舍入误差。",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "euler-crossover--28a1--p01/project.json",
+    "source_sha256": "9e88b733b20b04a38ee3a5701663a10fb69c72f26a8fcf608b4f5908113dbabb",
+    "project_id": "20261203-28a1b902efaa-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-log-budgets.csv",
+    "run": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "Euler series transformation",
+      "alternating series",
+      "forward difference",
+      "convergence acceleration",
+      "Euler van Wijngaarden",
+      "compensated summation"
+    ],
+    "path": "euler-crossover--28a1--p01"
   },
   {
     "title": "夜间接线员",
@@ -6373,6 +6576,33 @@
     "run": "python3 grid_probate.py samples/corner-1.3.puz",
     "batch_id": "20261201-789b5e3a",
     "path": "grid-probate--789b--p06"
+  },
+  {
+    "title": "一剪值半步 · 红蓝 Hackenbush 的接地局值",
+    "summary": "接受有限红蓝边、指定地面。每步只能剪自己的颜色，删除所有失去地面路径的边。记忆化枚举所得有限博弈 DAG，逐局面从最优左右选项的开区间取最简单二进有理数，给出数值、边的消失链与局值界。",
+    "category": "G",
+    "status": "已通过独立终审",
+    "source": "ground-cut--28a1--p16/project.json",
+    "source_sha256": "09d42b5084d1806713f09944e565eda6847bb29e217ccf6f1ee089e9d14a7ec9",
+    "project_id": "20261203-28a1b902efaa-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/choice.txt",
+    "run": "python -B cut.py examples/crowned.json",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "Hackenbush",
+      "组合博弈",
+      "红蓝接地图",
+      "二进有理数",
+      "最简数",
+      "剪边证书",
+      "red blue grounded graph",
+      "dyadic rationals",
+      "Conway simplicity rule",
+      "partizan game"
+    ],
+    "path": "ground-cut--28a1--p16"
   },
   {
     "title": "生长版画",
@@ -8994,6 +9224,33 @@
     "path": "match-folio--33bd978d--p12"
   },
   {
+    "title": "三线相会 · 给速度卡农指定碰面的那一拍",
+    "summary": "每声部按有理数秒/拍积分分段速度表，将同主题指定拍点必须相遇写成入场时差方程。在声部约束图上解各自起点并用有向和非零的闭环解释矛盾；可行谱生成音符表、会聚前后的回声时差和实际音轨。",
+    "category": "D",
+    "status": "已通过独立终审",
+    "source": "meeting-beat--28a1--p15/project.json",
+    "source_sha256": "cd30c73916964f3b8942fc4e2e1046875fc09a5468c4b1febd05bb3729f3b20b",
+    "project_id": "20261203-28a1b902efaa-P15",
+    "version": "3.0",
+    "review": "REVIEW.md",
+    "demo": "demo/middle/mix.wav",
+    "run": "python canon.py examples/middle.json \"$(mktemp -d)/middle\"",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "tempo canon",
+      "convergence point",
+      "proportional canon",
+      "mensuration canon",
+      "polytempo",
+      "player piano",
+      "tempo switch",
+      "augmentation canon",
+      "retrograde room",
+      "sundial choir"
+    ],
+    "path": "meeting-beat--28a1--p15"
+  },
+  {
     "title": "Memo Fieldbook · 旧调查表的备注交接簿",
     "summary": "dBASE III DBF 软删除标记、DBT 指针、块终止与逐单元格来源追踪",
     "category": "C",
@@ -11491,6 +11748,29 @@
       "范围检索"
     ],
     "path": "posting-run--13021313--p02"
+  },
+  {
+    "title": "击剑小组赛签表复核 · Poule Proof",
+    "summary": "读取裁判的循环小组赛对阵与逐场双方得分，用显式胜者字段处理优先权同分判胜。验证同组每对仅一场并生成双方镜像记分格，跨组按胜率、得失分差和总得分排名；完全相等保留待抽签状态。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "poule-proof--28a1--p11/project.json",
+    "source_sha256": "88dc9c604386c8602e74ad6627309c5aa4fdd7a98efe4146488758c5b44e662e",
+    "project_id": "20261203-28a1b902efaa-P11",
+    "version": "3.0",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/world-cup/report.txt",
+    "run": "python3 poule.py demo",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "击剑",
+      "小组赛",
+      "纸表复核",
+      "pool scoresheet",
+      "优先权",
+      "种子排名"
+    ],
+    "path": "poule-proof--28a1--p11"
   },
   {
     "title": "半词客厅",
@@ -14748,6 +15028,30 @@
     "path": "reciprocal-log--a83f6b--p07"
   },
   {
+    "title": "公平位能省几次抛掷",
+    "summary": "保留拒绝后仍均匀的剩余区间，逐位扩展再判定，按停止深度计算未终止质量与各面质量。",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "recycled-die--28a1--p02/project.json",
+    "source_sha256": "cd2e1ea2f6367ad3b1d7d7be666f54043bc6c6c6b2f3dc2edd7a47059a41bd36",
+    "project_id": "20261203-28a1b902efaa-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/demo.txt",
+    "run": "python3 -B die.py 17 8 --bits 10001011101",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "fast dice roller",
+      "randomness recycling",
+      "unbiased integer",
+      "fair coin flips",
+      "rejection sampling",
+      "Knuth Yao",
+      "random bit"
+    ],
+    "path": "recycled-die--28a1--p02"
+  },
+  {
     "title": "Reed Atlas",
     "summary": "Rational duration parser maps written notes to six-hole patterns and synchronized MIDI",
     "category": "D",
@@ -15306,6 +15610,31 @@
     "source": "ridgeline-records/README.md",
     "source_sha256": "a3d0387bed8372564e6a501b1fe1629dffd0de2df0537d071881ccf78feceeb3",
     "path": "ridgeline-records"
+  },
+  {
+    "title": "口沿份额簿 · Rim Account",
+    "summary": "按考古地层、陶质和器形统计口沿保存圆周的百分比总和并除以 100，形成 rim EVE，分别汇总片数、克重、可测口沿与不可测口沿。用该组在整体可测 EVE 中的占比对照其重量占比，保留明细来源。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "rim-account--28a1--p05/project.json",
+    "source_sha256": "ac2ab1a3d42307b64392c6be686d29fc574f34f2cef9aed527111bce8c89a726",
+    "project_id": "20261203-28a1b902efaa-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/west-mersea/report.txt",
+    "run": "python3 rim_account.py examples/west_mersea.csv --out output/site",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "rim-account",
+      "estimated vessel equivalent",
+      "rim EVE",
+      "pottery quantification",
+      "rim percentage",
+      "ceramic fabric",
+      "sherd weight",
+      "sherd room"
+    ],
+    "path": "rim-account--28a1--p05"
   },
   {
     "title": "波光灯室 · Ripple Lantern",
@@ -16431,6 +16760,31 @@
     "path": "serial-horizon--8fd9--p01"
   },
   {
+    "title": "期刊卷期馆藏单 · Serial Runs",
+    "summary": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "serial-runs--28a1--p07/project.json",
+    "source_sha256": "cd075c52dfa15c0adab737684357f9187071a551aad3e5944ecae8f75099620b",
+    "project_id": "20261203-28a1b902efaa-P07",
+    "version": "3.0.0",
+    "review": "REVIEW.md",
+    "demo": "demo/report.txt",
+    "run": "python3 serial_runs.py examples/desk.xml",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "serial-runs",
+      "MARC holdings",
+      "serials holdings",
+      "863 enumeration",
+      "853 captions",
+      "MARCXML",
+      "serial holdings statement",
+      "textual holdings"
+    ],
+    "path": "serial-runs--28a1--p07"
+  },
+  {
     "title": "Service Almanac",
     "summary": "覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数",
     "category": "C",
@@ -17185,6 +17539,34 @@
     "run": "./python-env sliceplane.py examples/regular --expected-mm 2 -o regular-report.json",
     "batch_id": "20261202-52f415bb",
     "path": "sliceplane--52f415bb--p08"
+  },
+  {
+    "title": "船台留声 · Slipway Verses",
+    "summary": "以船台即将关闭的一夜为题写四首六行中文诗。六行各自是一条独立翻页轴，四个版本依次承担时间、地点、劳动、声音、遗留物和告别；每行共享句法角色，读者可从 4^6 首组合中逐行翻出自己的版本。六位页码可双向还原选本。",
+    "category": "A",
+    "status": "已通过独立终审",
+    "source": "slipway-verses--28a1--p12/project.json",
+    "source_sha256": "77b29cb5804eb784f0a4ea268e743935f753f449de0698211eabeb872bcd25ec",
+    "project_id": "20261203-28a1b902efaa-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "combinatorial poetry",
+      "split-page poetry",
+      "Queneau",
+      "cut-up sonnets",
+      "flip strips",
+      "permutational poetry",
+      "Oulipo",
+      "翻条诗",
+      "组合诗",
+      "整行换页",
+      "集句"
+    ],
+    "path": "slipway-verses--28a1--p12"
   },
   {
     "title": "Slit Album · 纸栅动画工坊",
@@ -20525,6 +20907,29 @@
       "forge"
     ],
     "path": "unit-forge--a93e6c--p13"
+  },
+  {
+    "title": "分母封顶的单位分数",
+    "summary": "从同一组有限候选分母中按项数做完整搜索，用剩余值和可选倒数总和剪枝；与每步取最大可行单位分数的贪心法进行配对。",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "unit-fraction-cap--28a1--p04/project.json",
+    "source_sha256": "f7c8950ad57f426829b3b4d3835f1a8900698b4bc743534c5d1863524ee7e5ac",
+    "project_id": "20261203-28a1b902efaa-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/witness.txt",
+    "run": "python3 -B lab.py solve 5/12 --cap 6 --terms 2",
+    "batch_id": "20261203-28a1b902efaa",
+    "keywords": [
+      "Egyptian fraction",
+      "unit fraction",
+      "Sylvester greedy",
+      "restricted denominators",
+      "shortest decomposition",
+      "denominator bound"
+    ],
+    "path": "unit-fraction-cap--28a1--p04"
   },
   {
     "title": "UnitQuill",

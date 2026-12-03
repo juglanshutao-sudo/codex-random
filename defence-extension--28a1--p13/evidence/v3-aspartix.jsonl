@@ -1,0 +1,26 @@
+{"solver": "clingo", "version": "5.8.0", "source": "https://dbai.tuwien.ac.at/proj/argumentation/systempage/dung/"}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "aspartix", "stage": "source", "aspartix": [["a", "c"]], "local": [["a", "c"]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "mutual", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "cycle", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "unequal", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "empty", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "hearing", "stage": "source", "aspartix": [["有顶棚", "雨天质疑"]], "local": [["有顶棚", "雨天质疑"]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "hearing", "stage": "added", "aspartix": [["应开放", "有顶棚"]], "local": [["应开放", "有顶棚"]], "match": true}
+{"encoding": "condLit_ground.lp", "sha256": "89319dd198bf88e02a09ff7adcbb0ec9e81e8e39f96b2dffbb542eb27dccc940", "graph": "punctuation", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "aspartix", "stage": "source", "aspartix": [["a", "c"]], "local": [["a", "c"]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "mutual", "stage": "source", "aspartix": [["a"], ["b"]], "local": [["a"], ["b"]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "cycle", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "unequal", "stage": "source", "aspartix": [["a"], ["b", "c"]], "local": [["a"], ["b", "c"]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "empty", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "hearing", "stage": "source", "aspartix": [["有顶棚", "雨天质疑"]], "local": [["有顶棚", "雨天质疑"]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "hearing", "stage": "added", "aspartix": [["应开放", "有顶棚"]], "local": [["应开放", "有顶棚"]], "match": true}
+{"encoding": "prefex_gringo.lp", "sha256": "311b77dd4d9bd4adfb3a3002c43f2c8f5655a04ad2e938fe0383920dc3394b67", "graph": "punctuation", "stage": "source", "aspartix": [["a", "b"], ["a, b"]], "local": [["a", "b"], ["a, b"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "aspartix", "stage": "source", "aspartix": [["a", "c"]], "local": [["a", "c"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "mutual", "stage": "source", "aspartix": [["a"], ["b"]], "local": [["a"], ["b"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "cycle", "stage": "source", "aspartix": [], "local": [], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "unequal", "stage": "source", "aspartix": [["a"], ["b", "c"]], "local": [["a"], ["b", "c"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "empty", "stage": "source", "aspartix": [[]], "local": [[]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "hearing", "stage": "source", "aspartix": [["有顶棚", "雨天质疑"]], "local": [["有顶棚", "雨天质疑"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "hearing", "stage": "added", "aspartix": [["应开放", "有顶棚"]], "local": [["应开放", "有顶棚"]], "match": true}
+{"encoding": "stable.dl", "sha256": "53909b694b08e0da8b7b074bff49516a25b0436c87b51ec2a73872e797ce99fe", "graph": "punctuation", "stage": "source", "aspartix": [["a", "b"], ["a, b"]], "local": [["a", "b"], ["a, b"]], "match": true}
+{"checks_passed": 24}

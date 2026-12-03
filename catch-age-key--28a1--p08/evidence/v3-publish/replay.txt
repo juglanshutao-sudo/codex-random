@@ -1,0 +1,21 @@
+Linux-6.18.64-x86_64-with-glibc2.41 ('glibc', '2.41') 3.12.14
+$ python3 -B prepare_spot.py inputs
+exit 0 原始 403 尾，读龄 72 尾，8 个一英寸档
+$ python3 -B prepare_spot.py inputs
+exit 2 准备失败：输出目录已存在，请指定新目录：inputs。请指定可写父目录下的新目录名。
+inode 799183 -> 799183 files identical 2
+$ python3 -B catch_age.py inputs/lengths.csv inputs/ages.csv estimate
+exit 0 VMRC-2002-Spot：总体 403 尾，已读 72 尾，已分配 403 尾，待补读档含 0 尾
+$ python3 -B catch_age.py inputs/lengths.csv inputs/ages.csv estimate
+exit 2 输入或输出错误：输出目录已存在，请指定新目录：estimate
+inode 799180 -> 799180 files identical 4
+$ python3 -B audit_spot.py audit
+exit 0 原始 403 尾，读龄 72 尾，8 个一英寸档
+对照 403 尾：体长多重集合一致，72 个保留读龄的长度与年龄计数均相容。
+覆盖体长档内有 403 尾；完整 6 个年龄类，保留 5 个。
+各龄期望与对照之差的绝对值之和为 47.8 尾，组成总变差距离为 0.05930521091811414。
+$ python3 -B audit_spot.py audit
+exit 2 原始 403 尾，读龄 72 尾，8 个一英寸档
+审计失败：输出目录已存在，请指定新目录：audit
+inode 799160 -> 799160 files identical 3
+temporary directories left behind: 0

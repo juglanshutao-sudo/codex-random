@@ -1,0 +1,51 @@
+{
+  "mode": "duration",
+  "tolerance": "1/8",
+  "candidates": [
+    {
+      "m": 3,
+      "step": "113/56",
+      "order": "ABBABAAB",
+      "duration": "14",
+      "moment_1": "1/8",
+      "moment_2": "57/32",
+      "formula_bias": "189/1280",
+      "replay_bias": "189/1280",
+      "status": "超出容限"
+    },
+    {
+      "m": 4,
+      "step": "14/15",
+      "order": "ABBABAABBAABABBA",
+      "duration": "14",
+      "moment_1": "1/8",
+      "moment_2": "113/64",
+      "formula_bias": "373/2560",
+      "replay_bias": "373/2560",
+      "status": "超出容限"
+    },
+    {
+      "m": 5,
+      "step": "113/248",
+      "order": "ABBABAABBAABABBABAABABBAABBABAAB",
+      "duration": "14",
+      "moment_1": "1/8",
+      "moment_2": "57/32",
+      "formula_bias": "189/1280",
+      "replay_bias": "189/1280",
+      "status": "超出容限"
+    },
+    {
+      "m": 6,
+      "step": "2/9",
+      "order": "ABBABAABBAABABBABAABABBAABBABAABBAABABBAABBABAABABBABAABBAABABBA",
+      "duration": "14",
+      "moment_1": "1/8",
+      "moment_2": "113/64",
+      "formula_bias": "373/2560",
+      "replay_bias": "373/2560",
+      "status": "超出容限"
+    }
+  ],
+  "shortest_within_tolerance": null
+}

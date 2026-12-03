@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<collection xmlns="http://www.loc.gov/MARC21/slim">
+  <record type="Holdings">
+    <controlfield tag="001">REV-CAP</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+      <subfield code="a">no.</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="1">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">5</subfield>
+      <subfield code="w">g</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="1">
+      <subfield code="8">1.2</subfield>
+      <subfield code="a">10</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">REV-NONSEQ</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+    </datafield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">3</subfield>
+      <subfield code="a">v.</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="2">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">1</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="2">
+      <subfield code="8">3.1</subfield>
+      <subfield code="a">2</subfield>
+    </datafield>
+    <datafield tag="866" ind1="4" ind2="1">
+      <subfield code="8">1</subfield>
+      <subfield code="8">3</subfield>
+      <subfield code="a">合并文字</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">REV-CALENDAR</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+      <subfield code="x">01</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="1">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">6</subfield>
+      <subfield code="x">internal dummy note</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">REV-IND</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">1</subfield>
+      <subfield code="a">v.</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="">
+      <subfield code="8">1.1</subfield>
+      <subfield code="a">7</subfield>
+    </datafield>
+  </record>
+  <record type="Holdings">
+    <controlfield tag="001">REV-FOLLOWING</controlfield>
+    <datafield tag="853" ind1="2" ind2="0">
+      <subfield code="8">2</subfield>
+      <subfield code="a">v.</subfield>
+    </datafield>
+    <datafield tag="863" ind1="4" ind2="1">
+      <subfield code="8">2.1</subfield>
+      <subfield code="a">12</subfield>
+    </datafield>
+  </record>
+</collection>

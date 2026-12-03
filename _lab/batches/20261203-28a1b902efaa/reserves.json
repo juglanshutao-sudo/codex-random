@@ -1,0 +1,283 @@
+[
+  {
+    "slug": "staircase-basins",
+    "title": "离阶梯最远的牌堆",
+    "mechanism": "枚举固定牌数的整数分拆，一步从每堆拿一张形成新堆，按降序规范化。解出完整函数图的各条入环前缀、环长与逆像层。",
+    "action": "组合动力系统学习者选择牌数或一副初始牌堆，试验单堆/全单牌能否代表最坏收敛时间，回放实际最慢初态。",
+    "io": "牌数 n 或其分拆 → 每个环、盆大小、最长瞬态、两种直觉起点的差距及回放。",
+    "difference": "toppling-clocks--6f39c2--p02 是带汇点二维格上的局部倾倒；此处总量守恒、全堆同步转移，状态为无序整数分拆。两库无 Bulgarian solitaire / 整数分拆函数图同题。",
+    "risks": [
+      "重复堆高的排列必须合并。",
+      "入环距离须以首次进入周期为准；把首次返回起点当终点会混淆环长与瞬态。"
+    ],
+    "unknown": "单堆与全单牌两个易猜起点，在有限小牌数区间有多常错过最长瞬态。",
+    "verify": "独立沿路径追踪重复状态，与逆边分层 BFS 的距离对比。核对 n=6 的固定点 (3,2,1)，n=7 的四环和三角牌数 T_k 的已知最深距离 k(k−1)。",
+    "value": "提供可以手工复盘的最慢轨迹，显示选起始配置怎样影响关于收敛的判断。",
+    "refs": [
+      {
+        "source": "Griggs & Ho, Cycling Under Repeated Shifts",
+        "url": "https://people.math.sc.edu/griggs/cycling.pdf",
+        "capability": "定义入环距离，给出 n=6、7 的完整初态例和最深距离问题。"
+      },
+      {
+        "source": "Meštrović, An inductive proof of a result about Bulgarian solitaire",
+        "url": "https://combinatorialpress.com/article/ars/Volume%20095/volume-95-paper-7.pdf",
+        "capability": "从整数分拆转移出发描述循环分拆，涵盖三角和非三角牌数。"
+      },
+      {
+        "source": "Eriksson & Jonsson, The limit Bulgarian solitaire",
+        "url": "https://www.fq.math.ca/Papers1/55-3/ErikssonJonsson03112017.pdf",
+        "capability": "给出三角牌数有限树高度 k(k−1)，以及靠近阶梯各层结点数。"
+      }
+    ],
+    "terms": [
+      "Bulgarian solitaire",
+      "integer partitions",
+      "staircase partition",
+      "cycle basin",
+      "Garden of Eden partitions",
+      "partition dynamics"
+    ],
+    "hypothesis": "两个直觉初态不足以捕获所有小规模最大瞬态。只要 n=2..25 有一个严格差距，即可推翻它们总会涵盖最坏情况的说法。",
+    "baseline": "只从 (n) 及 (1,1,…,1) 运行两次，取最长入环距离。",
+    "failure": "观察不到严格差距则记录在给定区间未被推翻。总盆大小与 p(n) 不相等或三角数层高错一即判为实现失效。",
+    "conditions": "n=2..25；全量枚举所有整数分拆；固定规则，未固定堆的标签。"
+  },
+  {
+    "slug": "circle-gap-register",
+    "title": "等步转盘何时漏扫",
+    "mechanism": "用模整数圆环精确计算前 N 次固定步进的最大空隙，对照低位宽寄存器对步长的舍入序列；用 gcd 预测缩短的实际周期。",
+    "action": "运动控制教学者给出盘步进比、触发次数和寄存器位宽，查哪些分辨率会反复扫到同一些位置。",
+    "io": "精确有理步长 p/q、N、位宽 b → 两种圆周间隙直方图、最大漏扫区、首次重合及周期证书。",
+    "difference": "digit-order--c7a91--p04 置换高维准蒙特卡洛积分的坐标并比较估计误差；此处是单轴转盘的可重复定点误差与最大圆周空隙。两库无 three gap / 三间隙同机制项目。",
+    "risks": [
+      "圆周首尾边必须计入；重复位置不能当作新的覆盖。",
+      "有限有理模型的格周期不同于无限无理旋转，需要明示整数近似及舍入规则。"
+    ],
+    "unknown": "位宽增加一级是否总能缩小同预算最大漏扫区，哪些位宽会保持较短周期。",
+    "verify": "用模加法轨迹对照直接 (i*p)%q；环长等于 q/gcd(p,q)，量化后等于 2^b/gcd(round(2^b*p/q),2^b)；间隙总和须为一。",
+    "value": "把理论上的少数间隙长度与硬件有限字长对真实覆盖的影响放在同一可查证表。",
+    "refs": [
+      {
+        "source": "Tony van Ravenstein, The Three Gap Theorem",
+        "url": "https://www.cambridge.org/core/journals/journal-of-the-australian-mathematical-society/article/three-gap-theorem-steinhaus-conjecture/EA75E140919DEA9A55FEFD01EB2F677F",
+        "capability": "刻画理想无理等步旋转时圆周间隙的至多三种长度。"
+      },
+      {
+        "source": "Weiß, Deviation from equidistance for one-dimensional sequences",
+        "url": "https://link.springer.com/article/10.1007/s00010-023-00958-x",
+        "capability": "讨论最大最小间隙与均匀性的差异，含 Kronecker 点列。"
+      },
+      {
+        "source": "Cyr & Kra, §2.2 Well approximable irrationals",
+        "url": "https://www.ams.org/bproc/2022-09-11/S2330-1511-2022-00090-7/S2330-1511-2022-00090-7.pdf",
+        "capability": "§2.2 给出无理旋转划分及最小、最大间隙比和有理逼近的联系。"
+      }
+    ],
+    "terms": [
+      "three gap theorem",
+      "Steinhaus conjecture",
+      "Kronecker sequence",
+      "circle rotation",
+      "fixed point phase accumulator",
+      "gap lengths",
+      "clock quantization"
+    ],
+    "hypothesis": "p/q=144/233 配 4 位与 5 位最近舍入时，两寄存器周期都为 8，增一位未必改善覆盖；扩大扫描区间识别改善及退化的位宽。",
+    "baseline": "以同 N 的理想有理转盘作主对照，另列等距 N 点的 1/N 最佳最大间隙。",
+    "failure": "若回放不出现预测的第八步重合、间隙总和错误或模整数周期不符则失败；若未出现精度提高反而恶化，按未发现报告。",
+    "conditions": "采用最近舍入、半值到偶数；N=2..128，b=3..12，所选 p,q 互素。"
+  },
+  {
+    "slot": "reserve",
+    "category": "A",
+    "slug": "warp-before-dawn",
+    "title": "织前的河灯 · Warp Before Dawn",
+    "mechanism": "先在未织经纱上创作。把相邻纱分束，在各束的长度坐标用分段区间绑扎；每个染浴只改变当次未绑定的段，跨浴解绑和重绑累积不同底色。最后按逐根纵向错位排入经面组织，碎边来自线上的色段错位。用三份原创工序构成熄灯、摇曳、天亮三幅连作。",
+    "action": "打开三联成品，从布面选一盏灯查看它由哪些纱段织出；解开第二浴前的一处绑段，重染并与原作局部对照，再导出自己的织样版次。",
+    "io": "逐束绑扎与解扎区间、两次及以上染浴的离散套色表、纱线错位、版次选择 → 解束色纱图、灯影织样 SVG/PNG 三联画、可回读工序单。",
+    "difference": "Loom Lift（loom-lift--7f42--p08）求提综梭口和经纬浮长，布面先由织法决定。Wax Ova（wax-ova--7c41--p10）在蛋壳表面逐层保护色块。此作品的染色历史独立存于未织的一维纱线上，解束、逐纱对位与编织才形成二维图像。",
+    "risks": "径向或通图加噪会伪造错位效果，无法从成品反查纱段；色叠采用明确的艺术调色表，不能冒称化学染料模型。三幅作品须有不同的灯影和构图。",
+    "unknown": "远看灯影是否能辨、近看纱线是否保留真正的纵向错位；分别在三联整图和同区域四倍裁片审视，并从裁片回查染浴。",
+    "verify": "给四根纱做手算两次染浴夹一次解绑的例子；独立按每根偏移反查成品五个取样点进入哪一浴。只改一束绑段，检验变化限于对应的纱和长度段；单独关闭错位，观察边界应恢复对齐。交付三幅原创成品及同图局部。",
+    "value": "观看者能从一盏织出的灯回查它在织造以前的颜色，再用一次小改动做出可带走的另一个版次。",
+    "refs": [
+      {
+        "name": "Australian Museum · Ikat Design",
+        "url": "https://australian.museum/learn/cultures/international-collection/indonesia/ikat-design/",
+        "observation": "网页区分经、纬和双重 ikat，并描述经向方法如何把纱线捆在一起以保护特定区段。",
+        "gap": "馆藏说明未提供可改绑段并对比成品质地的试做入口。"
+      },
+      {
+        "name": "George Washington University Textile Museum · Decoration",
+        "url": "https://museum.gwu.edu/decoration",
+        "observation": "以黄色、蓝色及下一浴前局部解开包扎的步骤解释套色如何出现在同束纱上。",
+        "gap": "教学说明没有能由织后像素逆查各浴是否受保护的工序单。"
+      },
+      {
+        "name": "Cooper Hewitt · Colors within colors",
+        "url": "https://www.cooperhewitt.org/2014/06/02/colors-within-colors/",
+        "observation": "Jun Tomita 的 P.Kasuri No. 46 仅束染经纱，又在经线上加入泼染，展示当代抽象作品如何把创作置于织造之前。",
+        "gap": "文章呈现一件作者成品，拟作另创三幅灯影，逐版标记束染操作造成的变化。"
+      }
+    ],
+    "terms": [
+      "warp ikat",
+      "ikat",
+      "kasuri",
+      "warp resist",
+      "resist-dyed warp",
+      "bound yarn",
+      "yarn bundle dye",
+      "warp registration",
+      "绞缬",
+      "絣织",
+      "经纱扎染",
+      "经向防染",
+      "经絣",
+      "扎经",
+      "染纱",
+      "织前染色"
+    ]
+  },
+  {
+    "slot": "reserve",
+    "category": "B",
+    "slug": "fifty-in-the-yard",
+    "title": "院子里的五十分 · Fifty in the Yard",
+    "mechanism": "十二根编号木柱从规定布局开局。玩家选择横向落点、方向和投掷力度，让投棒沿地面扫过或撞散一簇柱；游戏用固定步长的俯视接触和倒柱位移近似投掷。只倒一根取柱上数字，倒多根取根数，每投后在各自倒点立回；先恰得 50 获胜，超分回 25，连续三次零分出局。",
+    "action": "选一个开局或残局，朝高分孤柱或密集小分群投棒，观察柱散开后下一手的代价；可本地二人交替，也可练习在两掷内从 43 分收官。",
+    "io": "初始柱形、双方积分、投棒位置方向和力度 → 命中与击倒次序、新阵地、分数与重置原因、回放串和收官结果。",
+    "difference": "Tenth Frame（tenth-frame--deda--p06）接收现实保龄球倒瓶数做十格计分，Button Ice（button-ice--a77c75db--p09）以圆心距离定分。同一根编号木柱单独命中与跟邻柱同时倒下所得分不同，且每次复立在倒点，直接塑造对手回合的场形。",
+    "risks": "若直接选一个柱号记分，会抹去落点、力度和群倒风险。碰撞近似须明确，为避免同柱重复计分，每回合锁定实际进入倒下状态的编号。场地可随着木柱散开扩展视图。",
+    "unknown": "触屏上对准高分孤柱是否有足够精度，又能保留错撞邻柱的后果；从同一中盘用三个相邻角度重投，比较单倒、群倒与落空。",
+    "verify": "用已知落柱集核对单 10 得 10、10 与 12 合倒得 2、48+2 胜、49+2 回 25 及第三次连续失手出局；独立复算至少两手投棒轨迹，检查回合后每一倒柱复立坐标源自其落点。真实走完整盘并用同一投掷串重放比对散布、分数与胜负。",
+    "value": "翻盘时玩家既要算出凑足五十的数字，还要判断能否在不扫倒邻柱的情况下击中目标；同一局在几轮之后会自然长成不同的场地。",
+    "refs": [
+      {
+        "name": "Mölkky Oy · Rules",
+        "url": "https://www.molkky.com/game/rules/",
+        "observation": "规则用图分别解释单柱取编号、数柱取数量、倒在哪里就在哪里复立和精确五十分目标。",
+        "gap": "图示不模拟一次投掷造成的散布，也不保留后来可回放的场地。"
+      },
+      {
+        "name": "International Mölkky Organisation · Tournament Rules",
+        "url": "https://molkky.ee/wp-content/uploads/2023/05/IMO-reeglid-original-ed.pdf",
+        "observation": "比赛文件区分失手及有效倒柱，给出超过五十分回到二十五、连续三次失手淘汰的处理。",
+        "gap": "正式比赛条文没有为屏幕上的投掷近似提供局面和交互反馈。"
+      },
+      {
+        "name": "Mölkky World · Rules and placement",
+        "url": "https://www.molkky.world/molkky-rules",
+        "observation": "给出十二柱开局阵及复立方法，解释柱的编号面朝向投掷区、靠在别柱上的柱不算倒。",
+        "gap": "页面用于现实场地布置，拟作保留投前与投后图，能回看哪一次复立打破两柱的聚集。"
+      }
+    ],
+    "terms": [
+      "mölkky",
+      "molkky",
+      "moelkky",
+      "finska",
+      "finnish skittles",
+      "wooden scatter",
+      "numbered pins",
+      "skittles",
+      "scatter pins",
+      "throwing skittle",
+      "木柱投掷",
+      "芬兰撞柱",
+      "数字木柱",
+      "倒点复立",
+      "恰好五十分",
+      "倒瓶"
+    ]
+  },
+  {
+    "slot": "alternate",
+    "slug": "noise-ledger",
+    "title": "这两次误差来自同一处吗？",
+    "mechanism": "在有理数直线程序中并行解释自然区间与仿射算术。每一来源拥有可被多个输入复用的符号 ε∈[-1,1]；加减保留其线性系数，乘积保留常数和一次项，以新符号包住二次余项，半径取两操作数非恒定部分 1 范数的积。按节点记录丢失相关性的确切位置。",
+    "action": "把两次读数绑定到同一零点漂移，再改成两个独立仪表，比较差值可取范围；随后乘以另一读数，查看误差界在哪一步开始保守。",
+    "io": "具名误差源和含 rational、add、sub、mul、节点引用的无环 JSON → 每个表达式节点的普通区间、仿射形式、投影区间、乘积余项界和运行证书。证书可按共用来源 ID 逐节点重放。",
+    "difference": "root-box--7f42--p14 以区间雅可比认证多元根；stack-scope--a27f--p12 枚举尺寸链极限与分布。此处主要行为是改变误差来源的共享关系，定位一阶依赖如何传播以及何时被非线性包络舍弃。",
+    "risks": "把不同测量误差意外视为同源会伪造收紧；同一 DAG 节点被重复引用时必须保留其余项符号，独立乘法节点须分配不同的余项。只用有理端点和四则内的加减乘，不声称估算浮点执行舍入；投影端点也未必为可实际取得的值。",
+    "unknown": "在哪些基本算例中仿射法反而更宽？在公开指定的乘法余项规则下，考察共享程度、式子展开与共享子式是否导致区间宽度次序逆转。",
+    "verify": "同一 x∈[1,2] 有 x−x=0，独立 x−y∈[-1,1]；两独立 x,y∈[1,2] 的普通乘积[1,4]，上述仿射规则给[1/2,4]，真实范围是[1,4]。对单一噪声且次数≤2的表达式，用系数展开和精确驻点作为独立全范围 oracle。删小任一乘法证书内规定的余项界须使重放失败。",
+    "value": "为区间运算的依赖问题提供能反驳“仿射必更紧”的小型数值实验。Arpra 的方法与基准报告指出不同误差依赖会带来不同效果；本项目只对给定模型的数学包络作保证。",
+    "refs": [
+      {
+        "name": "UNICAMP Affine Arithmetic Project",
+        "url": "https://www.ic.unicamp.br/~stolfi/EXPORT/projects/affine-arith/Welcome.html",
+        "observation": "作者用共享误差符号保存变量的一阶依赖，说明线性运算可精确传播，非线性近似会引入新的误差符号。"
+      },
+      {
+        "name": "Affine Arithmetic，Archive of Formal Proofs",
+        "url": "https://isa-afp.org/entries/Affine_Arithmetic.html",
+        "observation": "将仿射形式形式化为 zonotope，对乘除等运算给上包络，并能将表达式翻译成可执行的近似函数。"
+      },
+      {
+        "name": "Arpra: An Arbitrary Precision Range Analysis Library",
+        "url": "https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2021.632729/full",
+        "observation": "论文既展示 IA 的变量依赖问题，也说明操作数几乎独立时 AA 可能给更宽的界，正好提供可检验的反方向主张。"
+      }
+    ],
+    "terms": [
+      "affine arithmetic",
+      "affine form",
+      "noise symbol",
+      "interval dependency",
+      "correlated interval",
+      "range enclosure",
+      "shared uncertainty",
+      "natural interval extension",
+      "zonotope arithmetic",
+      "root box",
+      "stack scope"
+    ],
+    "registry_check": "远端 lab/coordination 127ef4285bdc6fe258e04ff122ae720be9591988 及 main 991f86260edd8eef744fc55a9da8bb21613a309f；实际遍历登记与目录关键词及字段，目录唯一直接“区间算术”标签是 RootBox，已深查。"
+  },
+  {
+    "slot": "alternate",
+    "slug": "turn-signs",
+    "title": "一张左右转表能说明什么？",
+    "mechanism": "以有序三点的精确行列式符号保存平面标签点的序型。抽去坐标后，逐个枢轴在五元组上核验三项 Grassmann–Plücker 符号兼容性，并由四点的交错余子式产生有符号回路。平面仿射序型额外要求每个四点回路两种颜色都出现。四点的 2:2 分割表示线段相交，1:3 表示点在三角形内部。",
+    "action": "输入凸五边形或带内点的点列，去掉坐标，只凭左转/右转表判断哪些线段相交、谁在三角形内；再手改一个三点方向，要求出示不可能同时成立的局部关系。",
+    "io": "有理坐标点列或无遗漏的规范化非零三元符号表 → 完整符号表、四点 Radon 分割、四点正回路或五点 Grassmann–Plücker 矛盾证书；原坐标存在时另给相交点的精确凸组合。对象限制在无三点共线的秩三均匀情况。",
+    "difference": "incircle-filter--427db095--p02 核查一个四点圆内行列式的浮点符号、精算回退率；此处只有从坐标导入时做精确方向判定，主要工作是在没有坐标的整张三元符号表中寻找四/五点交叉矛盾，或推出四点凸包交集。",
+    "risks": "跳过仿射无环性会接受所有余子式同号的非平面仿射回路。满足抽象公理的符号表与给出点坐标的实现证书必须分开显示，抽象一致性本身不证明直线可实现性。重标号、整体镜像需保留无序 Radon 二分。",
+    "unknown": "翻转一个三元方向有时只是跨过一条共线边界、有时导致公理矛盾。用最小五点例找出两种结果的差别，展示局部判据的证据和适用界限。",
+    "verify": "从抛物线上按 x 增序取 5 个点，所有升序三元组均为正；将 χ(0,2,4) 单独翻负，枢轴 0 的三项 χ012·χ034、−χ013·χ024、χ014·χ023 全正，违反必须有正有负。另测矩形对角线作 2:2 分割，三角形加内点为 1:3。独立用线段相交/重心坐标核验所有原坐标样例，再对匿名符号表单独重放反例。",
+    "value": "为离散几何的“只知道左右转，仍知道哪些交点关系”提供可执行教学。研究文献直接以有序三元朝向查询来刻画序型，并表明抽象符号和给出坐标具有不同的信息要求。",
+    "refs": [
+      {
+        "name": "Rank-3 uniform oriented matroid tree decomposition，2.1 节",
+        "url": "https://hal-lirmm.ccsd.cnrs.fr/lirmm-04905101v1/preview/DecompositionTreev07-Emeric.pdf",
+        "observation": "定义 2.1 明列均匀性、交错性、三项 Grassmann–Plücker；定义 2.3 用每个四点组的交错符号判别无环性，并另定义实现。"
+      },
+      {
+        "name": "Björner 等，Oriented Matroids，第1章",
+        "url": "https://assets.cambridge.org/97805217/77506/excerpt/9780521777506_excerpt.pdf",
+        "observation": "书中从最小线性依赖的正负系数构造有符号回路，说明正负互换等价，并说明行列式等式诱导手征符号公理。"
+      },
+      {
+        "name": "Aichholzer 等，An Optimal Algorithm for Reconstructing Point Set Order Types from Radial Orderings",
+        "url": "https://arxiv.org/pdf/1507.08080",
+        "observation": "从一般位置的标签点、三点朝向出发，区分序型与每点附近的径向顺序；已知径向顺序可能对应多个序型，体现两种数据的差别。"
+      }
+    ],
+    "terms": [
+      "order type",
+      "uniform rank three oriented matroid",
+      "chirotope",
+      "Grassmann Plucker",
+      "Radon partition",
+      "affine circuit",
+      "orientation triples",
+      "counterclockwise system",
+      "acyclicity",
+      "planar point configuration",
+      "incircle filter"
+    ],
+    "registry_check": "远端 lab/coordination 127ef4285bdc6fe258e04ff122ae720be9591988 及 main 991f86260edd8eef744fc55a9da8bb21613a309f；登记与目录中的手征函数、序型与 Radon 分割未见直接重复，已深查近期精确几何谓词项目。"
+  }
+]

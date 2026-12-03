@@ -1,0 +1,4 @@
+{"input": "mutual", "grounded": [[]], "preferred": [["a"], ["b"]], "stable": [["a"], ["b"]], "largest_preferred_only": [["a"], ["b"]], "a_in_all_stable_raw_quantifier": false, "stable_witness_count": 2}
+{"input": "cycle", "grounded": [[]], "preferred": [[]], "stable": [], "largest_preferred_only": [[]], "a_in_all_stable_raw_quantifier": true, "stable_witness_count": 0}
+{"input": "unequal", "grounded": [[]], "preferred": [["a"], ["b", "c"]], "stable": [["a"], ["b", "c"]], "largest_preferred_only": [["b", "c"]], "a_in_all_stable_raw_quantifier": false, "stable_witness_count": 2}
+{"input": "empty", "grounded": [[]], "preferred": [[]], "stable": [[]], "largest_preferred_only": [[]]}

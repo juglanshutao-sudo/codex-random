@@ -1,0 +1,49 @@
+{
+  "name": "ground-cut",
+  "title": "一剪值半步 · 红蓝 Hackenbush 的接地局值",
+  "category": "G",
+  "core_mechanism": "接受有限红蓝边、指定地面。每步只能剪自己的颜色，删除所有失去地面路径的边。记忆化枚举所得有限博弈 DAG，逐局面从最优左右选项的开区间取最简单二进有理数，给出数值、边的消失链与局值界。",
+  "owner": "/root/p16",
+  "project_id": "20261203-28a1b902efaa-P16",
+  "slot": "P16",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "ground-cut--28a1--p16",
+  "keywords": [
+    "Hackenbush",
+    "组合博弈",
+    "红蓝接地图",
+    "二进有理数",
+    "最简数",
+    "剪边证书",
+    "red blue grounded graph",
+    "dyadic rationals",
+    "Conway simplicity rule",
+    "partizan game"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python -B cut.py examples/crowned.json",
+  "demo": "demo/choice.txt",
+  "review": "REVIEW.md",
+  "slug": "ground-cut",
+  "research": false,
+  "path": "ground-cut--28a1--p16",
+  "evidence": [
+    "evidence/census.txt",
+    "evidence/v3-tests.txt",
+    "evidence/limits.txt",
+    "demo/crowned-certificate.json",
+    "demo/four-stalks.txt"
+  ],
+  "validated_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/systems-final.md",
+        "reviewer": "/root/systemscheck",
+        "verdict": "passed",
+        "commit": "b8b398783c95178b73df86ac418d54c9f5c891ec"
+      }
+    ]
+  }
+}

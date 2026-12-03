@@ -1,0 +1,240 @@
+{
+  "n": 17,
+  "budget": 8,
+  "bits": "10001011101",
+  "methods": {
+    "block": {
+      "method": "block",
+      "timeout": "15/32",
+      "faces": [
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32",
+        "1/32"
+      ],
+      "stopped_by_depth": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "17/32",
+        "0",
+        "0",
+        "0"
+      ],
+      "capped_bits": "205/32",
+      "expected_low": "160/17",
+      "expected_high": "160/17",
+      "trace": {
+        "status": "预算用尽",
+        "face": null,
+        "used": 8,
+        "unused": "101",
+        "steps": [
+          {
+            "bit": "1",
+            "depth": 1,
+            "expanded_width": 2,
+            "expanded_code": 1,
+            "action": "继续",
+            "width": 2,
+            "code": 1
+          },
+          {
+            "bit": "0",
+            "depth": 2,
+            "expanded_width": 4,
+            "expanded_code": 2,
+            "action": "继续",
+            "width": 4,
+            "code": 2
+          },
+          {
+            "bit": "0",
+            "depth": 3,
+            "expanded_width": 8,
+            "expanded_code": 4,
+            "action": "继续",
+            "width": 8,
+            "code": 4
+          },
+          {
+            "bit": "0",
+            "depth": 4,
+            "expanded_width": 16,
+            "expanded_code": 8,
+            "action": "继续",
+            "width": 16,
+            "code": 8
+          },
+          {
+            "bit": "1",
+            "depth": 5,
+            "expanded_width": 32,
+            "expanded_code": 17,
+            "action": "整块重抽",
+            "width": 1,
+            "code": 0
+          },
+          {
+            "bit": "0",
+            "depth": 6,
+            "expanded_width": 2,
+            "expanded_code": 0,
+            "action": "继续",
+            "width": 2,
+            "code": 0
+          },
+          {
+            "bit": "1",
+            "depth": 7,
+            "expanded_width": 4,
+            "expanded_code": 1,
+            "action": "继续",
+            "width": 4,
+            "code": 1
+          },
+          {
+            "bit": "1",
+            "depth": 8,
+            "expanded_width": 8,
+            "expanded_code": 3,
+            "action": "继续",
+            "width": 8,
+            "code": 3
+          }
+        ]
+      }
+    },
+    "fdr": {
+      "method": "fdr",
+      "timeout": "1/256",
+      "faces": [
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256",
+        "15/256"
+      ],
+      "stopped_by_depth": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "17/32",
+        "17/64",
+        "17/128",
+        "17/256"
+      ],
+      "capped_bits": "735/128",
+      "expected_low": "1471/256",
+      "expected_high": "1487/256",
+      "trace": {
+        "status": "已停止",
+        "face": 0,
+        "used": 6,
+        "unused": "11101",
+        "steps": [
+          {
+            "bit": "1",
+            "depth": 1,
+            "expanded_width": 2,
+            "expanded_code": 1,
+            "action": "继续",
+            "width": 2,
+            "code": 1
+          },
+          {
+            "bit": "0",
+            "depth": 2,
+            "expanded_width": 4,
+            "expanded_code": 2,
+            "action": "继续",
+            "width": 4,
+            "code": 2
+          },
+          {
+            "bit": "0",
+            "depth": 3,
+            "expanded_width": 8,
+            "expanded_code": 4,
+            "action": "继续",
+            "width": 8,
+            "code": 4
+          },
+          {
+            "bit": "0",
+            "depth": 4,
+            "expanded_width": 16,
+            "expanded_code": 8,
+            "action": "继续",
+            "width": 16,
+            "code": 8
+          },
+          {
+            "bit": "1",
+            "depth": 5,
+            "expanded_width": 32,
+            "expanded_code": 17,
+            "action": "回收",
+            "width": 15,
+            "code": 0
+          },
+          {
+            "bit": "0",
+            "depth": 6,
+            "expanded_width": 30,
+            "expanded_code": 0,
+            "action": "取面",
+            "width": 30,
+            "code": 0
+          }
+        ]
+      }
+    }
+  },
+  "cycle": {
+    "status": "periodic",
+    "states": 8,
+    "prefix": 0,
+    "period": 8,
+    "mean": "98/17"
+  },
+  "exact_saved_bits": "62/17",
+  "exact_saved_fraction": "31/80",
+  "saved_bits": [
+    "15681/4352",
+    "15953/4352"
+  ],
+  "saved_fraction": [
+    "15681/40960",
+    "15953/40960"
+  ]
+}

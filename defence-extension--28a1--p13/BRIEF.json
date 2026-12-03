@@ -1,0 +1,61 @@
+{
+  "slug": "defence-extension",
+  "mechanism": "在有限攻击图上求防御算子最小不动点、极大可容许集和覆盖全部外部论点的稳定集。逐查询列举支持与反驳见证，并输出实际攻击与防御边；对单边改动比较三种语义。",
+  "action": "添一条反驳或撤一条反驳，查一个论点在所有、部分或零个外延出现；要求程序出示正反例，分辨无稳定外延与空集合恰为某个外延。",
+  "io": "小有向攻击图、可选论点与边增删 → 逐轮 grounded 层、preferred/stable 外延清单、论点归属与防御见证 JSON。",
+  "difference": "clause-kiln--c345--p12 处理正 Datalog 的唯一最小闭包；此处冲突产生多个互不相容的包含极大解，并允许稳定外延完全不存在。",
+  "risks": "把包含极大误算成最大基数，或在无稳定外延时把全称查询的真空真误写成实质支持。各报外延数和见证数；显式给无外延状态，文档说明如需纯逻辑全称如何解释。",
+  "unknown": "小图中何种一边切换能同时改写某个质疑的可信/怀疑式归属？可枚举小图找最少顶点反例。",
+  "verify": "互攻二点有两个不同单元稳定外延，grounded 为空；有向三环无稳定外延且唯一 preferred 外延为空。用直接谓词定义枚举与独立三值标号解交叉核对并执行重命名不变检验。",
+  "value": "为抽象论证的语义对照教学设计。ICCMA 与 ASPARTIX 已分别把存在性、特定论点查询、一个/所有外延当作不同任务，项目以明确的正反见证解释这种分工。",
+  "refs": [
+    {
+      "name": "Phan Minh Dung，On the acceptability of arguments",
+      "url": "https://cse-robotics.engr.tamu.edu/dshell/cs631/papers/dung95acceptability.pdf",
+      "observation": "论文定义 grounded/preferred/stable 语义，并讨论何种框架的 preferred 也都是 stable，说明一般情况下两者可以分离。"
+    },
+    {
+      "name": "ASPARTIX for Dung AFs",
+      "url": "https://dbai.tuwien.ac.at/proj/argumentation/systempage/dung.html",
+      "observation": "其任务名分别编码 DS/DC/EE/SE/CE 与 GR/PR/ST 等语义，可观察单成员查询、全枚举及计数的不同契约。"
+    },
+    {
+      "name": "ICCMA 2023 competition results",
+      "url": "https://iccma2023.github.io/argapp23_slides.pdf",
+      "observation": "赛事将单扩展、可信/怀疑接受和稳定等语义分列，且明确 2021 起未竞赛 grounded；可借其任务划分而不暗示覆盖所有赛事。"
+    }
+  ],
+  "terms": [
+    "Dung",
+    "abstract argumentation framework",
+    "stable extension",
+    "preferred extension",
+    "grounded extension",
+    "argument defense",
+    "credulous acceptance",
+    "skeptical acceptance",
+    "argumentation semantics",
+    "clause kiln"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P13",
+  "slot": "P13",
+  "name": "defence-extension",
+  "title": "谁有资格留下 · 有向论证图的三种外延",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261203-28a1b902efaa/P13/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1796,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "为抽象论证的语义对照教学设计。ICCMA 与 ASPARTIX 已分别把存在性、特定论点查询、一个/所有外延当作不同任务，项目以明确的正反见证解释这种分工。",
+  "main_user_action": "添一条反驳或撤一条反驳，查一个论点在所有、部分或零个外延出现；要求程序出示正反例，分辨无稳定外延与空集合恰为某个外延。",
+  "core_mechanism": "在有限攻击图上求防御算子最小不动点、极大可容许集和覆盖全部外部论点的稳定集。逐查询列举支持与反驳见证，并输出实际攻击与防御边；对单边改动比较三种语义。",
+  "inputs_outputs": "小有向攻击图、可选论点与边增删 → 逐轮 grounded 层、preferred/stable 外延清单、论点归属与防御见证 JSON。",
+  "distinct_from_related_projects": "clause-kiln--c345--p12 处理正 Datalog 的唯一最小闭包；此处冲突产生多个互不相容的包含极大解，并允许稳定外延完全不存在。",
+  "project_path": "defence-extension--28a1--p13",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

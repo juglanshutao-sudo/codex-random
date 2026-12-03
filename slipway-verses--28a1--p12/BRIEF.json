@@ -1,0 +1,65 @@
+{
+  "slug": "slipway-verses",
+  "mechanism": "以船台即将关闭的一夜为题写四首六行中文诗。六行各自是一条独立翻页轴，四个版本依次承担时间、地点、劳动、声音、遗留物和告别；每行共享句法角色，读者可从 4^6 首组合中逐行翻出自己的版本。六位页码可双向还原选本。",
+  "action": "在成册的原诗里逐条翻页，合成告别诗、记下六位页码给另一位读者重读；手工版沿断续切线剪开四张书叶装订。",
+  "io": "原创 24 行诗、六条纸带位置、页码 → 可重读的组合诗、单页藏书票和四张等位翻条的可剪印 PDF。",
+  "difference": "Port of Masks 用隐去画面的接力共同绘制；Meniscus Alphabet 以液面几何裁字。此处替换的是整行的叙事角色，读者直接控制文本，在实体纸上不用软件也能按码翻出同一首。",
+  "risks": "一对相邻诗行若存在依赖指代或冲突时态会破坏许多组合；书脊留量不足或分页偏移会令相邻纸条无法独立翻动。",
+  "unknown": "跨作者稿本的行能否在最不相似的组合中仍保持清楚的叙事线，需人工通读六条极端选本加若干随机样本。",
+  "verify": "穷举 4096 个组合，检索唯一编码、反向解码与索引；逐条核对纸本/屏幕同码同句、实尺寸留脊/裁线。另提交三首有理由的编选对照及一次切换仅改变目标行的用户流程。",
+  "value": "读者能借细微的换句改变这次告别是遗憾、冷静还是庆祝，纸制和数字选本能够互相传递。",
+  "refs": [
+    {
+      "name": "Bibliothèque nationale de France · Cent mille milliards de poèmes",
+      "url": "https://data.bnf.fr/fr/ark%3A/12148/cb12457215f.pdf",
+      "observation": "记载十页十四条横带；同一位置的完整诗行能各自翻动，从十首母诗形成 10^14 种选本。",
+      "gap": "其书目记录不含本作的中文文本、船台题材或可复原页码。"
+    },
+    {
+      "name": "Electronic Literature Collection · Taroko Gorge Remixes",
+      "url": "https://www.collection.eliterature.org/3/collection-taroko.html",
+      "observation": "有限景物词汇与程序重组形成持续滚动的景观；许多改编保留结构而改动素材。",
+      "gap": "读者不能像纸册一样固定五行，只翻动同一位置作精确对读。"
+    },
+    {
+      "name": "Smithsonian Libraries · The Falshood of External Appearances",
+      "url": "https://library.si.edu/digital-library/exhibition/paper-engineering/new-notablethe-falshood-external-appearances",
+      "observation": "介绍可翻活动书 harlequinade，抬起图面局部就像舞台换景，揭出下一叙事状态。",
+      "gap": "顺序揭示的翻片没有把文字各行作为可自由组合、可按码访问的维度。"
+    }
+  ],
+  "terms": [
+    "combinatorial poetry",
+    "split-page poetry",
+    "Queneau",
+    "cut-up sonnets",
+    "flip strips",
+    "permutational poetry",
+    "Oulipo",
+    "翻条诗",
+    "组合诗",
+    "整行换页",
+    "集句"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P12",
+  "slot": "P12",
+  "name": "slipway-verses",
+  "title": "船台留声 · Slipway Verses",
+  "category": "A",
+  "owner": "/root/p12",
+  "claim_event_id": "20261203-28a1b902efaa/P12/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1795,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "读者能借细微的换句改变这次告别是遗憾、冷静还是庆祝，纸制和数字选本能够互相传递。",
+  "main_user_action": "在成册的原诗里逐条翻页，合成告别诗、记下六位页码给另一位读者重读；手工版沿断续切线剪开四张书叶装订。",
+  "core_mechanism": "以船台即将关闭的一夜为题写四首六行中文诗。六行各自是一条独立翻页轴，四个版本依次承担时间、地点、劳动、声音、遗留物和告别；每行共享句法角色，读者可从 4^6 首组合中逐行翻出自己的版本。六位页码可双向还原选本。",
+  "inputs_outputs": "原创 24 行诗、六条纸带位置、页码 → 可重读的组合诗、单页藏书票和四张等位翻条的可剪印 PDF。",
+  "distinct_from_related_projects": "Port of Masks 用隐去画面的接力共同绘制；Meniscus Alphabet 以液面几何裁字。此处替换的是整行的叙事角色，读者直接控制文本，在实体纸上不用软件也能按码翻出同一首。",
+  "project_path": "slipway-verses--28a1--p12",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

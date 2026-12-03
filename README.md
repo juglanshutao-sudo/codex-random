@@ -83,6 +83,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[船台留声、双手叠杯及同批 16 项作品的运行与独立验证](_lab/batches/20261203-28a1b902efaa/report.md)
+
 [批次 0c9c263bc407：16 项可体验作品、研究结果与独立评审](_lab/batches/20261202-0c9c263bc407/README.md)
 
 [错格积分、两盏灯的纸戏、共闩九连环等 16 项作品与独立验证](_lab/batches/20261202-05fda3b412/gallery.md)
