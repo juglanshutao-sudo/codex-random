@@ -1,0 +1,22 @@
+test_conflict_and_direction (test_joint.JointTests.test_conflict_and_direction) ... ok
+test_touching_and_real_intervals (test_joint.JointTests.test_touching_and_real_intervals) ... ok
+test_v1_report_preserves_inputs_and_checks_current_rules (test_joint.JointTests.test_v1_report_preserves_inputs_and_checks_current_rules) ... ok
+test_historical_pass_rechecked_under_current_constraints (test_network.NetworkTests.test_historical_pass_rechecked_under_current_constraints) ... ok
+test_independent_exhaustive_oracle (test_network.NetworkTests.test_independent_exhaustive_oracle) ... ok
+test_mixed_rounding_and_indirect_path (test_network.NetworkTests.test_mixed_rounding_and_indirect_path) ... ok
+test_three_pair_cycle_certificate_and_reverse (test_network.NetworkTests.test_three_pair_cycle_certificate_and_reverse) ... ok
+test_absent_navd88_and_no_silent_default_for_units_epoch_or_station (test_pier.PierTest.test_absent_navd88_and_no_silent_default_for_units_epoch_or_station) ... ok
+test_all_available_pairs_roundtrip_and_signed_path (test_pier.PierTest.test_all_available_pairs_roundtrip_and_signed_path) ... ok
+test_bad_mark_blocks_entire_case (test_pier.PierTest.test_bad_mark_blocks_entire_case) ... ok
+test_cli_exit_codes_and_non_overwrite (test_pier.PierTest.test_cli_exit_codes_and_non_overwrite) ... ok
+test_inclusive_rounding_edge_then_first_grid_point_outside (test_pier.PierTest.test_inclusive_rounding_edge_then_first_grid_point_outside) ... ok
+test_native_mdapi_excludes_ranges_and_time_intervals (test_pier.PierTest.test_native_mdapi_excludes_ranges_and_time_intervals) ... ok
+test_observation_scope_and_values (test_pier.PierTest.test_observation_scope_and_values) ... ok
+test_published_table_and_all_marks (test_pier.PierTest.test_published_table_and_all_marks) ... ok
+test_same_station_source_links_and_real_hourly_observation (test_pier.PierTest.test_same_station_source_links_and_real_hourly_observation) ... ok
+test_saved_report_reopens_without_input_files_and_detects_changes (test_pier.PierTest.test_saved_report_reopens_without_input_files_and_detects_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.773s
+
+OK

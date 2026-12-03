@@ -1,0 +1,59 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r0.json => 2
+(4, 4, -4) infeasible, cycle gap 0.0009
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r1.json => 0
+(0, 0, 0) feasible exact rise 1.5939 1.5941
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r2.json => 0
+(2, 2, 1) feasible exact rise 1.5942 1.5942
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r3.json => 0
+(3, 2, 2) feasible exact rise 1.5943 1.5943
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r4.json => 0
+(-1, -2, -2) feasible exact rise 1.5937 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r5.json => 0
+(-1, 2, -2) feasible exact rise 1.5939 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r6.json => 2
+(4, 2, -3) infeasible, cycle gap 0.0006
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r7.json => 2
+(4, 1, 1) infeasible, cycle gap 0.0001
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r8.json => 0
+(3, -4, -2) feasible exact rise 1.5937 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r9.json => 2
+(1, 2, -3) infeasible, cycle gap 0.0003
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r10.json => 0
+(-2, 2, 2) feasible exact rise 1.5941 1.5942
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r11.json => 2
+(2, 2, -4) infeasible, cycle gap 0.0005
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r12.json => 0
+(-2, 2, -2) feasible exact rise 1.5938 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r13.json => 0
+(-2, 3, 4) feasible exact rise 1.5943 1.5943
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r14.json => 2
+(3, 2, -1) infeasible, cycle gap 0.0003
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r15.json => 0
+(-2, 1, -3) feasible exact rise 1.5937 1.5938
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r16.json => 0
+(-3, -4, -4) feasible exact rise 1.5935 1.5935
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r17.json => 0
+(-1, 1, 1) feasible exact rise 1.5940 1.5942
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r18.json => 0
+(2, 0, 1) feasible exact rise 1.5940 1.5942
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r19.json => 0
+(0, 2, 4) feasible exact rise 1.5943 1.5944
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r20.json => 0
+(1, -1, -2) feasible exact rise 1.5938 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r21.json => 0
+(1, -4, 0) feasible exact rise 1.5939 1.5939
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r22.json => 2
+(0, 4, -4) infeasible, cycle gap 0.0005
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r23.json => 2
+(3, 1, -4) infeasible, cycle gap 0.0005
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r24.json => 2
+(0, 3, -4) infeasible, cycle gap 0.0004
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r25.json => 2
+(2, -2, -4) infeasible, cycle gap 0.0001
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r26.json => 2
+(3, 4, 3) infeasible, cycle gap 0.0001
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py audit $TMP/case.json --save $TMP/r27.json => 0
+(0, 4, 4) feasible exact rise 1.5943 1.5945
+Enumerated independent cases 28 feasible 17 infeasible 11
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B pier.py reopen evidence/observed-report.json => 0

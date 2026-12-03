@@ -18,3 +18,13 @@ V1 接受并导入 1,500 次合法、可逆的“划去/恢复 AA”操作。此
 ## V3 可验能力差距
 
 三案各自只有一个固定真相。最高两案的适应性策略可以在模型里对全部候选测试，但重开第二案总得到同一个 BAA。V3 可让玩家重遇同一批物证却面对不同可辨识的原卷，将案件版本与原卷标识保存到卷宗。对指定的两份隐藏原卷，应能实玩到前一条相同、后一条不同的物证，作出不同调查选择，复核各自的印章与判决，再把两份卷宗分别导入重放。
+
+## 最终 V3 复验通过
+
+最终 SHA 为 `ed65fcb497f2939728ea01f6a8cf53993d4796c7`。以 `git archive ed65fcb497f2939728ea01f6a8cf53993d4796c7:codicil-cabinet--5fb1bc7f--p11` 解包到 `/tmp/review-play-5fb1-final/P11`。重新打开 V3 桌面、手机入口及 T58 判决图，手机物证前可展开起始归属，抬头可见卷签，判决逐轮列出条款是否执行。
+
+在冻结目录实际运行 `python3 -B regression_ui.py --out /tmp/review-play-5fb1-final/p11-ui`、`python3 -B check_capacity.py`、`python3 -B check_volumes.py`、`python3 -B check.py`，并用 `python3 -B /workspace/lab41-isolated/codicil-cabinet--5fb1bc7f--p11/reviews/play-evidence/v3-review.py` 走独立路线。[异卷实操](play-evidence/v3-review.txt) · [独立导出](play-evidence/v3-seed-S83.json) · [真实浏览器存档摘要](play-evidence/v3-ui-results.json)
+
+- V1 满额死路已解决。导入 175,551 字节、1,500 条合法笔记的旧档，又开两证并正确签署，新档 1,503 帧，重载后回看第 1,502 帧仍有两证。超限做笔记和封卷后追加调查仍被拒绝。
+- 白塔 T41、T58 在第一证同得梁海、第二证分别显示留在原处和发生转移，因此第三证选择镜套交班簿或末班签注。两案均在三个印章内分别签署 BAA、BBA；导入各自已完成的档后，中间帧和结局能正确区分。V1 实际存档映射为 T41。
+- 另在 Chromium 156 的 390px 窄屏选择苗圃 S83。花 2+1+1 印调取暖房钥匙、地图墨迹及封圃存根，依次得唐满、唐满、条件落空，以 BBA 和 [0,2,2] 获胜。在同卷重开、错填 BBB 后被驳回，重新导入自己的胜局并刷新，可回放到封卷前的三证记录。实测范围内未发现阻止交付的问题。

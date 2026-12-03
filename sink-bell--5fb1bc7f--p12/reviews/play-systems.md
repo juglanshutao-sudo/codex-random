@@ -20,3 +20,11 @@
 ## V3 可验能力差距
 
 第四关固定终盘使“烧灼门”无法进一步区别具有相同目标盘面的解。V3 可增加终盘允许一组盘面的编曲方式，设计两条同谱路径，二者均满足库存目标，只有一条通过烧灼门。逐序列穷举应能分别列出两条路径、末盘及逐层烧灼结果，UI 也应解释是哪一条条件判负。
+
+## 最终 V3 复验通过
+
+最终 SHA 为 `53306f01041162f02f420ed9c78e8cbc558f988c`。以 `git archive 53306f01041162f02f420ed9c78e8cbc558f988c:sink-bell--5fb1bc7f--p12` 解包到 `/tmp/review-play-5fb1-final/P12`。打开 V3 输局桌面和赢局手机截图，两候选库存、已匹配行以及未烧站均可辨认。执行 `python3 -B tools/browser_check.py --out /tmp/review-play-5fb1-final/p12-ui`、`python3 -B tools/regression_v2.py --out /workspace/lab41-isolated/sink-bell--5fb1bc7f--p12/reviews/play-evidence/v3-keyboard-paths.json`、`python3 -B tools/verify.py`，另从该目录运行 `python3 -B /workspace/lab41-isolated/sink-bell--5fb1bc7f--p12/reviews/play-evidence/v3-review.py`。[原问题复测](play-evidence/v3-keyboard-paths.json) · [独立实操实录](play-evidence/v3-review.txt) · [胜负存读档记录](play-evidence/v3-five-levels-ui.json)
+
+- V1 覆盖自制曲库问题已解决。同路径、软链接、硬链接均在写入前返回 2，源字节保留且曲库可重开。不同路径的存档仍可导入。
+- V1 的键盘问题已解决。第四关分别从网络图和筹码盘连按 Enter 成功投出中间两枚 A 并完成六拍。另在第五关独立连按三次 Enter 投 E，焦点先保留在有余量的 E，耗尽后落到 B。故意改投 D 失手，撤回后从图中投 B 过关；第四帧的盘面是 [2,2,2,1,0]。
+- 第五曲的两个终局独立对照验证了烧灼门的影响。EEEB 与 EEED 同谱、各符合一个库存候选；门开启时前者胜，后者只有 A 烧通，仍余 B/C/D/E。仅改门为关闭，两条路线都胜；原档在改过规则的版本因指纹不同被拒绝。真实浏览器两种终局导出、重开、重读后画面与判定一致。未发现阻止本次交付的问题。

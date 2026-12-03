@@ -16,3 +16,9 @@
 ## V3 可验能力差距
 
 目前预算证书可以重开查看，增加预算后需要重新遍历已经保存的峰。V3 可让用户从受核验的预算断点继续，在主例及包含峰、自重叠例上，对比从断点与从头求得的规则来源、完整峰覆盖和查询终点。篡改断点须先被拒绝；停在一个峰的一条归约路径中途时，还须能正确计入已执行的步。
+
+## 最终 V3 复验通过
+
+最终 SHA 为 `5dec21702753ba8e3b154ef67fa0fd2f8da33aea`。以 `git archive 5dec21702753ba8e3b154ef67fa0fd2f8da33aea:overlap-forge--5fb1bc7f--p10` 解包到 `/tmp/review-play-5fb1-final/P10`。运行 `python3 -B -m unittest discover -s tests -v`，14 项通过；另运行 `python3 -B /workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/reviews/play-evidence/v3-review.py`。[脚本](play-evidence/v3-review.py) · [输出](play-evidence/v3-review.txt)
+
+原先显式 null 被视为未绑定的问题已解决。verify、explain、resume 对此均返回 2；正确输入可以验证、继续。另在 chain 和 containment 上各自设置 0、2、5、9 个归约步，共八个有活动峰的断点，每次切换新进程续跑，输出分别与从头计算的 11,622、14,414 字节证书逐字节相同。每个断点均故意改动第一臂的中间终点，续算在写输出前被拒绝，既有目标文件保留。另以零峰、零归约步开始，经历峰预算中断，再经历步预算中断，所得闭合报告仍与一次运行的 24 峰结果完全一致。本次没有未解决的高影响问题。
