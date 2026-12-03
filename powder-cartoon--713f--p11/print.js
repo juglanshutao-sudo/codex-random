@@ -4,11 +4,15 @@
   const {geometry,random}=root.Pounce||require('./engine.js');
   const defaults={format:'night-pounce/1',moth:'luna',spacing:1.25,spread:.42,dx:0,dy:0,seed:713};
   const limits={spacing:[.75,2.5],spread:[.1,1.35],dx:[-4,4],dy:[-4,4],seed:[0,999999]};
+  const parameterNames={spacing:'目标孔距',spread:'粉末扩散',dx:'B 版横移',dy:'B 版纵移'};
+  const millimeterStep=.001;
   function validate(v){
     if(!v || v.format!==defaults.format || !catalog.some(x=>x.id===v.moth))throw Error('配方格式或图版名称无效');
     const recipe={format:v.format,moth:v.moth};
     for(const [key,[lo,hi]] of Object.entries(limits)){
       if(typeof v[key]!=='number'||!Number.isFinite(v[key])||v[key]<lo||v[key]>hi||(key==='seed'&&!Number.isInteger(v[key]))) throw Error('参数超出范围：'+key);
+      if(key!=='seed' && Number(v[key].toFixed(3))!==v[key])
+        throw Error(parameterNames[key]+'支持至 0.001 毫米，请调整配方数值。');
       recipe[key]=v[key];
     }
     return recipe;
@@ -62,7 +66,7 @@
       }
     }
     for(const [index,key] of ['A','B'].entries()){
-      const shift=proof&&key==='B'?' transform="translate('+n(r.dx*3.2)+' '+n(r.dy*3.2)+')"':'';
+      const shift=proof&&key==='B'?' transform="translate('+Number((r.dx*3.2).toFixed(4))+' '+Number((r.dy*3.2).toFixed(4))+')"':'';
       const style=stage==='drawing'?'fill="none" stroke="'+color[index]+'" stroke-width="1.2" stroke-linecap="round"':'fill="'+(master?'#181b18':color[index])+'"';
       contents+='<g data-separation="'+key+'" '+style+shift+'>'+groups[key].join('')+'</g>';
     }
@@ -76,7 +80,7 @@
     const r=validate(recipe),lines=paths(r);
     return '<svg xmlns="http://www.w3.org/2000/svg" width="600mm" height="143.75mm" viewBox="0 0 1920 460"><title>夜蛾工序三联</title>'+['drawing','pins','proof'].map((s,i)=>plate(r,s,{lines,prefix:'tri'+i}).replace('<svg ','<svg x="'+i*640+'" y="0" ').replace('width="200mm" height="143.75mm"','width="640" height="460"')).join('')+'</svg>';
   }
-  const api={defaults,limits,validate,paths,plate,triptych};
+  const api={defaults,limits,parameterNames,millimeterStep,validate,paths,plate,triptych};
   root.Print=api;
   if(typeof module!=='undefined') module.exports=api;
 })(globalThis);

@@ -26,6 +26,8 @@ for(const item of art.catalog){
   assert(wide/tight>3.95 && wide/tight<4.05);
   summary[item.id]={fine:count(fine),coarse:count(coarse),default:count(print.paths(r)),tightRms:tight,wideRms:wide,sha256:checksum(base)};
 }
-for(const bad of [{seed:-2},{seed:1.2},{seed:NaN},{spread:0},{spacing:9},{dx:null},{moth:'x'},{format:'?'}]) assert.throws(()=>print.validate({...print.defaults,...bad}));
+assert.equal(print.validate({...print.defaults,spacing:1.273}).spacing,1.273);
+assert(print.plate({...print.defaults,dx:.001}).includes('translate(0.0032 0)'));
+for(const bad of [{spacing:1.2731},{spread:.42301},{dx:.00001},{seed:-2},{seed:1.2},{seed:NaN},{spread:0},{spacing:9},{dx:null},{moth:'x'},{format:'?'}]) assert.throws(()=>print.validate({...print.defaults,...bad}));
 assert.throws(()=>engine.geometry({start:[0,0],segs:[]},0));
 console.log(JSON.stringify(summary,null,2));

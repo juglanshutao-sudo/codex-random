@@ -8,7 +8,7 @@
   "title": "粉孔转印图版",
   "summary": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
   "core_mechanism": "曲线等弧长刺孔、纸面偏移与粉末扩散叠印，形成逐工序图版三联",
-  "version": "V1",
+  "version": "V3",
   "status": "frozen_for_review",
   "name": "夜蛾图谱 · Nocturnes",
   "id": "P11",
@@ -33,7 +33,7 @@
     "plates/tiger-proof.svg",
     "plates/sphinx-proof.svg"
   ],
-  "verification": "node evidence/v0.js && node check.cjs && python3 -B evidence/check.py",
+  "verification": "node evidence/v0.js && node check.cjs && python3 -B evidence/check.py && python3 -B evidence/lens.py",
   "evidence": [
     "evidence/design.md",
     "evidence/v0.json",
@@ -41,6 +41,19 @@
     "evidence/v1-browser.json",
     "evidence/v1-desktop.png",
     "evidence/v1-compare.png",
-    "evidence/v1-mobile.png"
-  ]
+    "evidence/v1-mobile.png",
+    "evidence/v2-precision.txt",
+    "evidence/v2-core.json",
+    "evidence/v3-lens.json",
+    "evidence/v3-core.json",
+    "evidence/v3-browser.json",
+    "evidence/v3-desktop-detail.png",
+    "evidence/v3-mobile-detail.png"
+  ],
+  "version_history": {
+    "V0": "evidence/v0.json",
+    "V1": "0e3a4159 / evidence/v1.sha256",
+    "V2": "evidence/v2-review.patch / evidence/v2.sha256",
+    "V3": "evidence/v3.sha256"
+  }
 }

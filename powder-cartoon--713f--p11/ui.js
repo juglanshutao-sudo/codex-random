@@ -1,17 +1,47 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const {defaults,limits,paths,plate,triptych,validate}=Print;
+  const {defaults,limits,parameterNames,millimeterStep,paths,plate,triptych,validate}=Print;
   let recipe={...defaults}, stage='proof',compare=false,queued=false;
-  let cachedKey='',lines;
-  const knobs=[['spacing','目标孔距',.05],['spread','粉末扩散',.01],['dx','B 版横移',.1],['dy','B 版纵移',.1]];
+  let cachedKey='',lines,view='detail';
+  // The 80-unit region corresponds to 25 mm at the physical plate scale.
+  const details={
+    luna:{x:207,y:158,label:'左前翅眼纹'},
+    tiger:{x:155,y:150,label:'左前翅交叉纹带'},
+    sphinx:{x:223,y:157,label:'左前翅短眼纹'}
+  };
+  function compareFields(field,art) {
+    const detail=details[art.id], isDetail=view==='detail';
+    const crop=[detail.x-40,detail.y-28,80,56];
+    const zero={...recipe,dx:0,dy:0};
+    field.innerHTML=[['零偏移基准',zero,'left'],['当前套印',recipe,'right']].map(([label,r,prefix])=>
+      '<figure><figcaption>'+label+'</figcaption>'+plate(r,'proof',{lines,prefix})+
+      (isDetail?'<div class="local-scale"><span></span> 5 mm</div>':'')+'</figure>').join('');
+    field.querySelectorAll('svg').forEach(svg=>{
+      if(isDetail){
+        svg.setAttribute('viewBox',crop.join(' '));
+        svg.setAttribute('width','80');svg.setAttribute('height','56');
+        svg.setAttribute('aria-label',art.name+' · '+detail.label+'放大');
+      } else {
+        const box=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        for(const [i,attr] of ['x','y','width','height'].entries())box.setAttribute(attr,crop[i]);
+        box.setAttribute('fill','none');box.setAttribute('stroke','#fff');box.setAttribute('stroke-dasharray','4 3');
+        svg.appendChild(box);
+      }
+    });
+    const signed=v=>(v>0?'+':'')+v;
+    $('lens-note').textContent=detail.label+(isDetail?' · 窗宽 25 mm':' · 白框标出取样处')+
+      '　B 横 '+signed(recipe.dx)+' / 纵 '+signed(recipe.dy)+' mm';
+    document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
+  }
+  const knobs=Object.entries(parameterNames);
   const icons=[
     'M20 16 Q14 6 2 5 Q5 12 12 16 Q8 22 13 23 Q18 24 12 29 Q20 26 20 18 Q21 24 28 29 Q23 23 27 23 Q32 20 28 16 Q37 12 38 5 Q27 6 20 16Z',
     'M20 14 Q14 4 7 3 Q4 10 8 19 Q10 23 14 21 Q12 28 17 29 Q20 28 20 20 Q20 28 23 29 Q28 28 26 21 Q31 23 32 19 Q36 10 33 3 Q26 3 20 14Z',
     'M20 13 Q9 8 1 11 Q6 12 13 17 L17 18 Q16 24 19 25 L20 29 L21 25 Q24 24 23 18 L27 17 Q34 12 39 11 Q31 8 20 13Z'
   ];
   $('catalog').innerHTML=Moths.catalog.map((a,i)=>'<button data-moth="'+a.id+'"><svg aria-hidden="true" viewBox="0 0 40 32"><rect width="40" height="32" fill="'+a.ground+'"/><path fill="'+a.colors[0]+'" d="'+icons[i]+'"/></svg><span>'+a.name+'</span><small>'+a.latin+'</small></button>').join('');
-  $('controls').innerHTML=knobs.map(([k,label,step])=>'<div class="param"><div><label for="'+k+'">'+label+'</label><output id="v-'+k+'" for="'+k+'"></output></div><input id="'+k+'" type="range" min="'+limits[k][0]+'" max="'+limits[k][1]+'" step="'+step+'"></div>').join('');
+  $('controls').innerHTML=knobs.map(([k,label])=>'<div class="param"><div><label for="'+k+'">'+label+'</label><output id="v-'+k+'" for="'+k+'"></output></div><input id="'+k+'" type="range" min="'+limits[k][0]+'" max="'+limits[k][1]+'" step="'+millimeterStep+'"></div>').join('');
   function draw(){
     queued=false;
     const art=Moths.catalog.find(a=>a.id===recipe.moth);
@@ -19,10 +49,10 @@
     if(key!==cachedKey){lines=paths(recipe);cachedKey=key;}
     const field=$('field');
     field.classList.toggle('dual',compare);
-    if(compare){
-      const base={...recipe,dx:0,dy:0};
-      field.innerHTML='<figure><figcaption>零偏移基准</figcaption>'+plate(base,'proof',{lines,prefix:'left'})+'</figure><figure><figcaption>当前套印</figcaption>'+plate(recipe,'proof',{lines,prefix:'right'})+'</figure>';
-    } else field.innerHTML=plate(recipe,stage,{lines});
+    field.classList.toggle('detail',compare&&view==='detail');
+    $('inspection').hidden=!compare;
+    if(compare) compareFields(field,art);
+    else field.innerHTML=plate(recipe,stage,{lines});
     $('art-caption').textContent=art.no+' · '+art.name+'　'+art.caption;
     const total=lines.reduce((sum,l)=>sum+l.holes.length,0);
     $('stats').textContent='A '+art.inks[0]+' / B '+art.inks[1]+' · '+total.toLocaleString('en-US')+' 孔';
@@ -31,7 +61,7 @@
     $('compare').setAttribute('aria-pressed',compare);
     for(const [k] of knobs){
       $(k).value=recipe[k];
-      $('v-'+k).textContent=recipe[k].toFixed(k==='dx'||k==='dy'?1:2)+' mm';
+      $('v-'+k).textContent=String(recipe[k])+' mm';
     }
     $('seed').value=recipe.seed;
   }
@@ -50,6 +80,7 @@
   });
   document.querySelectorAll('[data-moth]').forEach(el=>el.onclick=()=>{recipe.moth=el.dataset.moth;draw();});
   document.querySelectorAll('[data-stage]').forEach(el=>el.onclick=()=>{stage=el.dataset.stage;compare=false;draw();});
+  document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>{view=el.dataset.view;draw();});
   $('compare').onclick=()=>{compare=!compare;stage='proof';draw();};
   $('reset').onclick=()=>{recipe={...defaults,moth:recipe.moth};draw();$('status').textContent='已恢复本版原配方。';};
   document.querySelectorAll('[data-export]').forEach(el=>el.onclick=()=>{

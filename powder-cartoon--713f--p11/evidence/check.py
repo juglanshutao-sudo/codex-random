@@ -3,11 +3,12 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
-import json, tempfile, xml.etree.ElementTree as ET
+import json, tempfile, sys, xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'evidence'
+OUT = Path(sys.argv[1]) if len(sys.argv)>1 else Path(tempfile.mkdtemp(prefix='nocturnes-check-'))
+OUT.mkdir(exist_ok=True,parents=True)
 N = {'s': 'http://www.w3.org/2000/svg'}
 def inspect(svg):
     root = ET.parse(svg).getroot()
@@ -40,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda exc:errors.append(str(exc)))
     page.goto(base+'index.html')
-    page.screenshot(path=OUT/'v1-desktop.png')
+    page.screenshot(path=OUT/'desktop.png')
     current=page.locator('#field').inner_html()
     for name in ['drawing','pins','proof']:
         page.locator(f'[data-stage="{name}"]').click()
@@ -55,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.locator('#compare').click()
     assert page.locator('#field [data-separation="B"]').first.get_attribute('transform')=='translate(0 0)'
     assert page.locator('#field [data-separation="B"]').last.get_attribute('transform')=='translate(8.64 -2.88)'
-    page.screenshot(path=OUT/'v1-compare.png')
+    page.screenshot(path=OUT/'compare.png')
     downloaded={}
     for mode in ['pinA','pinB','proof','triptych','recipe']:
         with page.expect_download() as dl:
@@ -72,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert restored==page.locator('#field svg').evaluate('(e)=>e.outerHTML')
     page.locator('#reset').click()
     page.set_viewport_size({'width':390,'height':844});page.evaluate('window.scrollTo(0,0)')
-    page.wait_for_timeout(400);page.screenshot(path=OUT/'v1-mobile.png',full_page=True)
+    page.wait_for_timeout(400);page.screenshot(path=OUT/'mobile.png',full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.goto(base+'plates/luna-triptych.svg')
     assert page.locator('svg > svg').count()==3
