@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e013739f2ac3",
+  "project_id": "20261202-e013739f2ac3-P13",
+  "slot": "P13",
+  "title": "合唱投影",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-e013739f2ac3-P13-01",
+  "transaction_id": "9fecf079afb744aeaa9b2d990a4f1a26",
+  "attempt_id": "9fecf079afb744aeaa9b2d990a4f1a26",
+  "claim_sequence": 1868,
+  "based_on_coordination_commit": "76164d5f6bd6f087d3e83c12df3108ed511b31c6",
+  "purpose": "协议作者从多方全局叙事导出可执行的各方局部通信协议",
+  "main_user_action": "协议作者从多方全局叙事导出可执行的各方局部通信协议",
+  "core_mechanism": "全局递归、发送和选择投影；未被通知的接收方合并外部选择，无法合并的主动分歧给出原因",
+  "inputs_outputs": "全局协议及消息序列 → 局部自动机、轨迹接受或拒绝",
+  "distinct_from_related_projects": [
+    "历史名义合一求约束解，本工具检查多方协议知识何时足以执行本地分支"
+  ],
+  "project_path": "chorus-projection--e013--p13",
+  "work_branch": "batch/20261202-e013739f2ac3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T10:55:24.554983+00:00",
+  "blocker_or_next_action": "V0 核心验证"
+}
