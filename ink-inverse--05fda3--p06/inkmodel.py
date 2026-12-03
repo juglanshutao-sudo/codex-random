@@ -28,9 +28,14 @@ def load_rows(path, condition):
     rows, ids = [], set()
     with Path(path).open(encoding='utf-8-sig',newline='') as data:
         reader = csv.DictReader(data)
-        if not fields.issubset(reader.fieldnames or []):
+        header = reader.fieldnames or []
+        if len(header) != len(set(header)):
+            raise ValueError("测量 CSV 的列名重复，无法确定测值来源")
+        if not fields.issubset(header):
             raise ValueError('CSV 缺少字段')
         for line,r in enumerate(reader,2):
+            if None in r:
+                raise ValueError(f'第 {line} 行有多余列')
             if r['condition']!=condition['id'] or r['role'] not in ('fit','holdout','repeat'):
                 raise ValueError(f'第 {line} 行条件或角色错误')
             if not r['patch'] or r['patch'] in ids:

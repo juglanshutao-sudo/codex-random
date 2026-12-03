@@ -44,3 +44,11 @@ python -m unittest discover -s tests -v
 **验收。** 额外站可夹在正确路线中，错序不能通过；同一读数不会补成两访；追加补打能恢复完整线路；两分叉同样匹配时保留并列；已指派不因另一线更像而改变；同卡两趟与跨午夜记录分别处理；裁判可重放任一最优对应。原生输入为 JSON 线路/卡次表及等价的原始控制点 CSV。起终点、超时和无序积分赛须按赛事规则另审。
 
 [示例来源与许可](examples/SOURCES.md) · [V0 核心试验](docs/evidence/V0.md) · [V1 端到端记录](docs/evidence/V1.md)
+
+## 跨所有解释复核一条实打
+
+```sh
+python verdict.py examples/event.json examples/punches.csv --run DOUBLE --route 环线 --certainty
+```
+
+V3 同时计数匹配点之前与之后的最优对齐。固定一个应访点和一条实打后，将两侧解释数相乘，再按行或应访点相加，便能回答它在多少种全局最优解释中出现，无需遍历所有轨迹。示例的第 34、35 行各被两种解释中的一种采用，第 32、33、36 行则两种解释都需要。JSON 还提供逐访的分子和分母。V2 修正了空筛选值意外显示全赛事的错误；空卡次与空线路现在退出 2。[复核清单](examples/decision-certainty.txt) · [13 项回归](docs/evidence/V3-tests.txt)

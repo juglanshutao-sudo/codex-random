@@ -51,3 +51,20 @@ class Alignment:
                 rank -= family
             # The remaining family, if any, skips this route position.
         return pairs
+
+    def participation(self):
+        """Number of optimal explanations using each visit and each raw punch."""
+        backwards = Alignment(list(reversed(self.accepts)), list(reversed(self.punches)))
+        rows, cols = len(self.accepts), len(self.punches)
+        visits, punches = [0]*rows, [0]*cols
+        for i, allowed in enumerate(self.accepts):
+            for j, code in enumerate(self.punches):
+                if code not in allowed:
+                    continue
+                before = backwards.length[rows-i][cols-j]
+                after = self.length[i+1][j+1]
+                if before + 1 + after == self.best:
+                    uses = backwards.ways[rows-i][cols-j] * self.ways[i+1][j+1]
+                    visits[i] += uses
+                    punches[j] += uses
+        return visits, punches

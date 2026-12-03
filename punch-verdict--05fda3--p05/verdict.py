@@ -134,7 +134,7 @@ def make_witness(positions, punches, pairs, rank):
             "extras": [p for j, p in enumerate(punches) if j not in used]}
 
 
-def review_run(run_id, run, candidates, courses, punches, focus, rank):
+def review_run(run_id, run, candidates, courses, punches, focus, rank, certainty=False):
     if focus:
         require(focus in candidates, f"线路 {focus} 不属于此卡次组别")
     codes = [p["code"] for p in punches]
@@ -147,6 +147,14 @@ def review_run(run_id, run, candidates, courses, punches, focus, rank):
         candidate = {"required": len(positions), "matched": model.best, "missing": len(positions) - model.best,
                      "explanation_count": str(model.count)}
         if focus is None or key == focus:
+            if certainty:
+                visits, uses = model.participation()
+                def describe(count):
+                    return {"used_in": str(count), "of": str(model.count),
+                            "status": "always" if count == model.count else "never" if count == 0 else "sometimes"}
+                candidate["certainty"] = {
+                    "visits": [dict(position=i+1, **describe(n)) for i,n in enumerate(visits)],
+                    "punches": [dict(line=p["line"], **describe(n)) for p,n in zip(punches,uses)]}
             candidate["witness"] = make_witness(positions, punches, model.witness(rank), rank)
         routes[key] = candidate
     minimum = min(r["missing"] for r in routes.values())
@@ -191,6 +199,9 @@ def render(report):
                          f"  缺 {route['missing']}  最优对应 {route['explanation_count']} 种")
             if "witness" not in route:
                 continue
+            if "certainty" in route:
+                for entry in route["certainty"]["punches"]:
+                    lines.append(f"    L{entry['line']} 在 {entry['of']} 个最优解释中被使用 {entry['used_in']} 次")
             witness = route["witness"]
             lines.append(f"    对应 #{witness['number']}")
             for visit in witness["visits"]:
@@ -217,15 +228,20 @@ def main(argv=None):
     parser.add_argument("--route", help="选择逐孔见证的线路，同时保留组内判定摘要")
     parser.add_argument("--witness", type=int, default=1, help="选取该线路最优对应序号（从 1 起）")
     parser.add_argument("--json", action="store_true", help="输出完整来源、逐行证据和判读代码")
+    parser.add_argument("--certainty", action="store_true", help="统计每条原始打卡与每个应访点跨全部最优解释的使用次数")
     args = parser.parse_args(argv)
     try:
+        if args.run is not None:
+            label(args.run, "--run")
+        if args.route is not None:
+            label(args.route, "--route")
         require(not args.route or args.run, "--route 需要同时指定 --run")
         require(args.witness == 1 or (args.route and args.run), "切换见证需同时指定 --run 与 --route")
         manifest, courses, punches, hashes = load_inputs(args.manifest, args.punches)
         if args.run:
             require(args.run in manifest["runs"], f"未知卡次 {args.run}")
         reports = [review_run(name, run, manifest["classes"][run["class"]], courses,
-                              punches[name], args.route, args.witness)
+                              punches[name], args.route, args.witness, args.certainty)
                    for name, run in manifest["runs"].items() if not args.run or args.run == name]
         report = {"format": "punch-verdict/1", "event": manifest["event"], **hashes, "runs": reports}
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
