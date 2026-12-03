@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Roll Base • calibrate, proof and select linear 16-bit negative scans."""
 import argparse
+import copy
 import csv
 import hashlib
 import json
@@ -140,6 +141,8 @@ def edit(args):
     if args.span is not None:
         if not math.isfinite(args.span) or not 0<args.span<=6: raise ValueError('Span must be in (0, 6] OD.')
         r['span_OD']=args.span; changed=True
+    if args.shared_span:
+        f.pop('span_OD',None); changed=True
     if args.bypass is not None: f['bypass']=args.bypass=='on'; changed=True
     if not changed: raise ValueError('Provide a region or setting; see set -h.')
     r['lock']=None; write_json(args.recipe,r); print('Draft saved. Run lock to measure the current samples.')
@@ -202,13 +205,13 @@ def make_map(args):
 
 def transform(im, f, recipe):
     crop=im[region(f,f['crop'],'crop')]; base=np.array(recipe['lock']['base']); gain=np.array(recipe['lock']['gain'])*f['gain']
-    pos=np.empty_like(crop); mask=np.zeros(crop.shape,dtype='uint8'); span=recipe['span_OD']
+    pos=np.empty_like(crop); mask=np.zeros(crop.shape,dtype='uint8'); span=f.get('span_OD',recipe['span_OD'])
     for y in range(0,len(crop),128):
         block=crop[y:y+128]; mapped=density(block.astype('float64'),base)*gain/span
         flags=mask[y:y+128]
-        for condition,kind in [(block<=1,'sensor_dark'),(block>=65534,'sensor_light'),(block/65535>base*1.04,'above_base'),(mapped>1,'output_white'),(mapped<0,'output_black')]:
-            flags[condition]|=BITS[kind]
         pos[y:y+128]=np.rint(65535*srgb(mapped.clip(0,1))).astype('uint16')
+        for condition,kind in [(block<=1,'sensor_dark'),(block>=65534,'sensor_light'),(block/65535>base*1.04,'above_base'),(mapped>1,'output_white'),(pos[y:y+128]==0,'output_black')]:
+            flags[condition]|=BITS[kind]
     return pos,mask
 
 
@@ -238,9 +241,23 @@ def save_tiff(path,im,description):
     tifffile.imwrite(path,im,photometric='rgb',metadata=None,description=description,compression='deflate')
 
 
+def load_locked(path):
+    recipe=load(path)
+    if not recipe.get('lock') or recipe['lock']['configuration']!=seal(recipe):
+        raise ValueError('Unsealed draft or changed settings. Run lock again.')
+    return recipe
+
+
+def write_portable(recipe,source,destination,staging):
+    portable=copy.deepcopy(recipe)
+    for item in portable['frames']:
+        item['path']=os.path.relpath(source.parent/item['path'],destination)
+    portable['lock']['configuration']=seal(portable)
+    write_json(staging/'recipe.json',portable)
+
+
 def export(args):
-    r=load(args.recipe); frozen=r.get('lock'); dest=args.output
-    if not frozen or frozen['configuration']!=seal(r): raise ValueError('Unsealed draft or changed settings. Run lock again.')
+    r=load_locked(args.recipe); frozen=r['lock']; dest=args.output
     if dest.exists(): raise ValueError('Export destination already exists. Choose a new directory to preserve earlier proofs.')
     root=Path(tempfile.mkdtemp(prefix='.'+dest.name+'-',dir=dest.parent)); entries=[]; points=[]; cards=[]
     try:
@@ -248,8 +265,9 @@ def export(args):
             im=pixels(args.recipe,f); border=check_border(im,f,np.asarray(frozen['base']))
             pos,mask=transform(im,f,r); counts,hits=metrics(mask,f); points.extend(hits); issues=[]; status='OK'
             if border and border['issue']: issues.append(border['issue']); status='CHECK'
-            threshold=math.prod(mask.shape[:2])*.001
-            for kind in ['sensor_dark','sensor_light','above_base','output_white']:
+            area=math.prod(mask.shape[:2])
+            for kind in ['output_black','sensor_dark','sensor_light','above_base','output_white']:
+                threshold=min(area,max(8, math.ceil(area*.05))) if kind=='output_black' else area*.001
                 channels=''.join(c for c,v in zip(CHANNELS,counts[kind]) if v>=threshold and v)
                 if channels:
                     issues.append(f'{kind} {channels}')
@@ -259,19 +277,20 @@ def export(args):
             name=f['id']+'.tif'; file=None
             if not f['bypass']:
                 file='positive-'+name
-                save_tiff(root/file,pos,'Roll Base / display-referred proof / sRGB transfer / RGB16')
+                save_tiff(root/file,pos,'Roll Base / display-referred proof / sRGB transfer only / source RGB primaries uncharacterized / RGB16')
             if mask.any(): save_tiff(root/('flags-'+name),mask,'Roll Base / channel bitset '+json.dumps(BITS))
             preview=Image.fromarray(((pos.astype('uint32')+128)//257).astype('uint8')); preview.thumbnail((410,264),Image.Resampling.LANCZOS)
-            cards.append((preview, f, status, issues)); entries.append({'frame':f['id'],'source':Path(f['path']).name,'status':status,'issues':issues,'counts':counts,'border':border,'positive':file,'flags':('flags-'+name) if mask.any() else None})
+            guidance='Check film base, crop and scan exposure' if any(i.startswith('output_black') for i in issues) else ''
+            if not guidance and any(i.startswith('output_white') for i in issues):
+                guidance='Try a wider density span with the trial command'
+            cards.append((preview, f, status, issues, guidance)); entries.append({'frame':f['id'],'source':Path(f['path']).name,'status':status,'issues':issues,'guidance':guidance,'counts':counts,'border':border,'positive':file,'flags':('flags-'+name) if mask.any() else None})
         contact(root/'contact.jpg',cards)
         with (root/'locations.csv').open('w',newline='',encoding='utf8') as handle:
-            writer=csv.writer(handle); writer.writerow(['frame','flag','channel','pixels','first_source_x','first_source_y']); writer.writerows(points)
+            writer=csv.writer(handle,lineterminator="\n"); writer.writerow(['frame','flag','channel','pixels','first_source_x','first_source_y']); writer.writerows(points)
         with (root/'rescan.csv').open('w',newline='',encoding='utf8') as handle:
-            writer=csv.writer(handle); writer.writerow(['frame','file','decision','reason']); writer.writerows([[e['frame'],e['source'],e['status'],', '.join(e['issues'])] for e in entries if e['status']!='OK'])
+            writer=csv.writer(handle,lineterminator="\n"); writer.writerow(['frame','file','decision','reason','guidance']); writer.writerows([[e['frame'],e['source'],e['status'],', '.join(e['issues']),e['guidance']] for e in entries if e['status']!='OK'])
         write_json(root/'report.json',{'flag_bits':BITS,'frames':entries})
-        portable=json.loads(json.dumps(r))
-        for f in portable['frames']: f['path']=os.path.relpath(args.recipe.parent / f['path'],dest)
-        portable['lock']['configuration']=seal(portable); write_json(root/'recipe.json',portable)
+        write_portable(r,args.recipe,dest,root)
         root.rename(dest)
     finally:
         if root.is_dir(): shutil.rmtree(root)
@@ -283,7 +302,7 @@ def contact(path,cards):
     sheet=Image.new('RGB',(width,105+rows*352+30),'#ebe6d9'); d=ImageDraw.Draw(sheet)
     d.text((20,14),'ROLL BASE',font=font(18),fill='#375c51'); d.text((18,39),'Negative proof sheet',font=font(38),fill='#182622')
     d.text((width-18,19),f'{len(cards):02} FRAMES',font=font(15),fill='#375c51',anchor='ra')
-    for i,(pic,f,status,issues) in enumerate(cards):
+    for i,(pic,f,status,issues,guidance) in enumerate(cards):
         x=16+(i%cols)*440; y=104+(i//cols)*352
         d.rectangle((x,y,x+426,y+269),fill='#172320'); sheet.paste(pic,(x+(426-pic.width)//2,y+(270-pic.height)//2))
         if status=='BYPASS': d.text((x+10,y+10),'BYPASSED PROOF',font=font(13),fill='#fff0c9',stroke_width=2,stroke_fill='#172320')
@@ -292,18 +311,77 @@ def contact(path,cards):
         d.text((x+426,y+279),status,font=font(17),fill=tag,anchor='ra')
         caption=', '.join(issues) if issues else 'Within inspection thresholds'
         if len(caption)>62: caption=caption[:59]+'...'
-        d.text((x,y+305),caption,font=font(13),fill='#455149'); d.line((x,y+332,x+426,y+332),fill='#b2b4a3')
+        d.text((x,y+305),caption,font=font(13),fill='#455149'); d.text((x,y+321),guidance,font=font(12),fill='#755629'); d.line((x,y+341,x+426,y+341),fill='#b2b4a3')
     d.text((18,sheet.height-27),'DISPLAY PROOF   /   See locations.csv for original scan coordinates.',font=font(13),fill='#455149'); sheet.save(path,quality=91,subsampling=0)
+
+
+def candidate_span(crop,base,gain):
+    # Rank in the 16-bit transmission histogram: darker input means higher OD.
+    # At most floor(N * .0005) pixels per channel can exceed the chosen span.
+    tail=math.floor(math.prod(crop.shape[:2])*.0005)
+    spans=[]
+    for ci in range(3):
+        hist=np.bincount(crop[:,:,ci].ravel(),minlength=65536)
+        code=int(np.searchsorted(np.cumsum(hist),tail+1))
+        spans.append(float(density(code,base[ci])*gain[ci]))
+    return max(.001,math.ceil(max(spans)*1000)/1000)
+
+
+def proof_panel(pos,mask):
+    image=Image.fromarray(((pos.astype('uint32')+128)//257).astype('uint8'))
+    image.thumbnail((490,360),Image.Resampling.LANCZOS)
+    overlay=Image.fromarray(((mask&BITS['output_white']).any(axis=2)*255).astype('uint8'))
+    overlay=overlay.resize(image.size,Image.Resampling.BOX)
+    tinted=Image.composite(Image.new('RGB',image.size,'#eb227b'),image,overlay)
+    return tinted
+
+
+def trial(args):
+    recipe=load_locked(args.recipe); f=frame(recipe,args.id); dest=args.output
+    if dest.exists(): raise ValueError('Trial output already exists. Choose a new directory.')
+    if f['bypass']: raise ValueError('This frame is bypassed. Enable it and lock before proofing.')
+    im=pixels(args.recipe,f); initial=f.get('span_OD',recipe['span_OD'])
+    base=np.array(recipe['lock']['base']); gain=np.array(recipe['lock']['gain'])*f['gain']
+    crop=im[region(f,f['crop'],'crop')]
+    proposed=args.span
+    if proposed is None:
+        proposed=max(initial,candidate_span(crop,base,gain))
+        if proposed==initial: raise ValueError('Current span already covers the 99.95% target. Use --span for a manual trial.')
+    if not math.isfinite(proposed) or not 0<proposed<=6:
+        raise ValueError('Trial span must be in (0, 6] OD. Inspect source exposure and calibration.')
+    panels=[]; states={}
+    for name,span in [('before',initial),('after',proposed)]:
+        f['span_OD']=span
+        pos,mask=transform(im,f,recipe); counts,_=metrics(mask,f)
+        panels.append(proof_panel(pos,mask)); states[name]={'span_OD':span,'counts':counts}
+    sheet=Image.new('RGB',(1040,510),'#eae6d9'); d=ImageDraw.Draw(sheet)
+    d.text((20,12),f"FRAME {f['id']}   /   HIGHLIGHT TRIAL",fill='#285648',font=font(18))
+    d.text((20,39),'Magenta marks density above the selected white point',fill='#23302a',font=font(23))
+    for i,(name,pic) in enumerate(zip(['before','after'],panels)):
+        x=20+510*i; st=states[name]
+        d.rectangle((x,80,x+490,440),fill='#1e2825'); sheet.paste(pic,(x+(490-pic.width)//2,80+(360-pic.height)//2))
+        d.text((x,447),f"{name.upper()}     {st['span_OD']:.3f} OD",fill='#213d30',font=font(18))
+        d.text((x,475),'Clipped pixels   R / G / B    '+' / '.join(map(str,st['counts']['output_white'])),fill='#29392d',font=font(15))
+    staging=Path(tempfile.mkdtemp(prefix='.'+dest.name+'-',dir=dest.parent))
+    try:
+        sheet.save(staging/'comparison.jpg',quality=93,subsampling=0)
+        write_json(staging/'comparison.json',{'frame':f['id'],'crop':f['crop'],'pixels':math.prod(crop.shape[:2]),'method':'manual' if args.span is not None else '99.95% per-channel OD upper bound',**states})
+        write_portable(recipe,args.recipe,dest,staging); staging.rename(dest)
+    finally:
+        if staging.exists(): shutil.rmtree(staging)
+    print(f"{f['id']}   {initial:.3f} -> {proposed:.3f} OD. See {dest}/comparison.jpg; export {dest}/recipe.json to use the trial.")
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); subs=p.add_subparsers(dest='command',required=True)
     init=subs.add_parser('init',help='Index a roll of TIFF frames'); init.add_argument('folder',type=Path); init.add_argument('recipe',type=Path); init.add_argument('--linear',action='store_true',required=True,help='Confirm input is linear-light RGB.'); init.set_defaults(run=initialize)
-    for cmd,fn,helptext in [('list',None,'List indexed frames'),('map',make_map,'Draw original-coordinate reference map'),('set',edit,'Change samples, crop or exceptions'),('lock',lock,'Validate both film bases and compute gains'),('export',export,'Publish positives, proof sheet and diagnostics')]:
+    for cmd,fn,helptext in [('list',None,'List indexed frames'),('map',make_map,'Draw original-coordinate reference map'),('set',edit,'Change samples, crop or exceptions'),('lock',lock,'Validate both film bases and compute gains'),('trial',trial,'Proof a frame-specific highlight adjustment'),('export',export,'Publish positives, proof sheet and diagnostics')]:
         a=subs.add_parser(cmd,help=helptext); a.add_argument('recipe',type=Path); a.set_defaults(run=fn)
-        if cmd in ['map','set']: a.add_argument('id')
-        if cmd in ['map','export']: a.add_argument('output',type=Path)
+        if cmd in ['map','set','trial']: a.add_argument('id')
+        if cmd in ['map','export','trial']: a.add_argument('output',type=Path)
+        if cmd=='trial': a.add_argument('--span',type=float,help='Try a specific density span; default measures the crop.')
         if cmd=='set':
+            a.add_argument('--shared-span',action='store_true',help='Restore the shared roll span for this frame.')
             for key in ['base-a','base-b','neutral','check','crop']: a.add_argument('--'+key,type=int,nargs=4,metavar=('X','Y','W','H'))
             a.add_argument('--gain',type=float,nargs=3,metavar=('R','G','B')); a.add_argument('--span',type=float,help='Common white density in OD'); a.add_argument('--bypass',choices=['on','off']); a.add_argument('--clear-check',action='store_true')
     args=p.parse_args()

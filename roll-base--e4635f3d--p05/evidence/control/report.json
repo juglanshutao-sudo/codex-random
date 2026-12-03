@@ -12,6 +12,7 @@
       "source": "C01.tif",
       "status": "OK",
       "issues": [],
+      "guidance": "",
       "counts": {
         "sensor_dark": [
           0,
@@ -35,7 +36,7 @@
         ],
         "output_black": [
           396,
-          391,
+          399,
           392
         ]
       },
@@ -80,6 +81,7 @@
       "issues": [
         "border mismatch G"
       ],
+      "guidance": "",
       "counts": {
         "sensor_dark": [
           0,
@@ -103,7 +105,7 @@
         ],
         "output_black": [
           428,
-          427,
+          429,
           427
         ]
       },
@@ -146,9 +148,11 @@
       "source": "C03.tif",
       "status": "RESCAN",
       "issues": [
+        "output_black R",
         "sensor_light R",
         "above_base R"
       ],
+      "guidance": "Check film base, crop and scan exposure",
       "counts": {
         "sensor_dark": [
           0,
@@ -172,7 +176,7 @@
         ],
         "output_black": [
           1647,
-          422,
+          426,
           423
         ]
       },

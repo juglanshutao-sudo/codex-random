@@ -1,0 +1,48 @@
+{
+  "flag_bits": {
+    "sensor_dark": 1,
+    "sensor_light": 2,
+    "above_base": 4,
+    "output_white": 8,
+    "output_black": 16
+  },
+  "frames": [
+    {
+      "frame": "01",
+      "source": "10-1.tif",
+      "status": "OK",
+      "issues": [],
+      "guidance": "",
+      "counts": {
+        "sensor_dark": [
+          0,
+          0,
+          0
+        ],
+        "sensor_light": [
+          0,
+          0,
+          0
+        ],
+        "above_base": [
+          0,
+          0,
+          0
+        ],
+        "output_white": [
+          0,
+          0,
+          164
+        ],
+        "output_black": [
+          0,
+          0,
+          0
+        ]
+      },
+      "border": null,
+      "positive": "positive-01.tif",
+      "flags": "flags-01.tif"
+    }
+  ]
+}
