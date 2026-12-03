@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P01",
   "claim_sequence": 1320,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v1_frozen_awaiting_independent_review",
+  "status": "v2_author_verified_pending_retest",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立复核 V1 的端点保护与模拟证据，按意见返工",
-  "version": "V1",
+  "blocker_or_next_action": "配对比较覆盖、宽度和可报告率，评估独立低限分配条件",
+  "version": "V2",
   "run": "python3 src/analyze.py demo/atrazine-june.csv --out /tmp/limit-stair-june",
-  "demo": "demo/groundwater/report.json",
-  "review": "待独立评审；当前证据为开发者验收与 R survival 跨实现核验"
+  "demo": "demo/v2/groundwater/report.json",
+  "review": "独立V1初验指出稀疏风险集导致零覆盖；V2作者回归已完成，待独立复验"
 }

@@ -12,7 +12,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import ndtr, ndtri
 
-from rkm import staircase, estimate
+from rkm import staircase, greenwood_diagnostic
 
 LAWS = ("lognormal", "mixture")
 MODES = ("independent2", "independent3", "informative2")
@@ -108,14 +108,14 @@ def run(args):
             for rep in range(args.reps):
                 x, u = generate(args.seed,law,n,rep,args.sigma)
                 all_seen = np.ones(n,dtype=bool)
-                oracle = rawrow(estimate(staircase(x,all_seen),args.p),target)
+                oracle = rawrow(greenwood_diagnostic(staircase(x,all_seen),args.p),target)
                 for mode in MODES:
                     limits = limits_for(mode,x,u,args.levels2,args.levels3,median)
                     detected = x>=limits
                     observed = np.maximum(x,limits)
-                    rkm = rawrow(estimate(staircase(observed,detected),args.p),target)
+                    rkm = rawrow(greenwood_diagnostic(staircase(observed,detected),args.p),target)
                     substituted = np.where(detected,x,limits/2)
-                    half = rawrow(estimate(staircase(substituted,all_seen),args.p),target)
+                    half = rawrow(greenwood_diagnostic(staircase(substituted,all_seen),args.p),target)
                     for method, row in zip(METHODS,(rkm,half,oracle)):
                         results[mode,method].append(row)
                         writer.writerow([law,mode,n,rep,method,n-int(detected.sum()),*row])

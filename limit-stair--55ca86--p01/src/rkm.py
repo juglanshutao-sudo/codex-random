@@ -4,6 +4,7 @@ from math import ceil
 from statistics import NormalDist
 
 import numpy as np
+from rank_interval import rank_interval
 
 Z95 = NormalDist().inv_cdf(.975)
 
@@ -54,7 +55,8 @@ def crossing(stair, curve, p):
     return float(stair.x[idx[0]]) if idx.size else None
 
 
-def estimate(stair, p=.1, floor=0.):
+def greenwood_diagnostic(stair, p=.1, floor=0.):
+    """Frozen V1 experimental interval; its coverage can be zero."""
     if not 0 < p < 1 or not np.isfinite(floor) or floor > stair.x[-1]:
         raise ValueError("p must be strictly between 0 and 1 and floor at or below reports")
     n = int(stair.risk[0])
@@ -77,6 +79,30 @@ def estimate(stair, p=.1, floor=0.):
             "ci_sources": [lo_source, hi_source],
             "ci_type": ("two_sided" if low is not None else "lower_open") if high is not None
                        else ("upper_open" if low is not None else "both_open")}
+
+
+def estimate(stair, p=.1, floor=0.):
+    """KM point and its information, plus a conservative population confidence set."""
+    historic = greenwood_diagnostic(stair,p,floor)
+    interval = rank_interval(stair,p,floor)
+    point = historic['point']
+    at_point = None
+    if point is not None:
+        idx = int(np.flatnonzero(stair.x==point)[0])
+        at_point = dict(value=point, risk=int(stair.risk[idx]), detections=int(stair.events[idx]),
+                        nondetections=int(stair.censored[idx]),
+                        exhausted=bool(stair.events[idx]==stair.risk[idx]))
+    info = dict(n=int(stair.risk[0]), detected_total=int(stair.events.sum()),
+                residual_unlocated_mass=float(stair.f_left[-1]),
+                point_probability_range=dict(lower_exclusive=float(stair.f_left[-1]),upper_exclusive=1.),
+                at_point=at_point)
+    legacy = dict(method="V1_Greenwood_plugin_diagnostic",coverage_guarantee=False,
+                  interval=historic['ci95'],v1_sources=historic['ci_sources'],
+                  v1_type=historic['ci_type'],zero_width=historic['ci95'][0]==historic['ci95'][1])
+    return dict(point=point, point_status=historic['point_status'],point_bounds=historic['point_bounds'],
+                tail_mass=historic['tail_mass'], tail_cap=historic['tail_cap'],
+                ci95=interval['ci95'],ci_sources=interval['ci_sources'],ci_type=interval['ci_type'],
+                population_interval=interval,effective_information=info,greenwood_diagnostic=legacy)
 
 
 def completion(values, detected, p, floor):

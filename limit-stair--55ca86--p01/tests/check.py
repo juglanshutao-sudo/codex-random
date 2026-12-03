@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from analyze import load
-from rkm import staircase, estimate, completion
+from rkm import staircase, estimate, completion, greenwood_diagnostic
 from study import generate, limits_for, truth
 
 
@@ -37,7 +37,7 @@ class Controls(unittest.TestCase):
         s=staircase([2]*100,[False]*100)
         fit=estimate(s)
         self.assertEqual((fit['point'],fit['point_bounds'],fit['ci95']),(None,[0,2],[0,2]))
-        self.assertEqual(fit['ci_sources'],['physical_floor','unresolved_tail_cap'])
+        self.assertEqual(fit['ci_sources'],['completion_floor','strict_reporting_limit'])
         fit=estimate(staircase([2],[True]),p=.5)
         self.assertEqual(fit['ci_type'],'both_open')
         self.assertEqual(fit['ci95'],[0,None])
@@ -74,8 +74,8 @@ class Controls(unittest.TestCase):
         x,u=generate(meta['seed'],meta['law'],meta['n'],meta['rep'],.7)
         limits=limits_for(meta['mode'],x,u,[.25,1.1],[.22,.7,1.35],1)
         s=staircase(np.maximum(x,limits),x>=limits)
-        self.assertEqual(estimate(s)['ci95'],meta['results']['reverse_KM'][1:3])
-        self.assertLess(estimate(s)['ci95'][1],truth('lognormal',.1,.7))
+        self.assertEqual(greenwood_diagnostic(s)['ci95'],meta['results']['reverse_KM'][1:3])
+        self.assertLess(greenwood_diagnostic(s)['ci95'][1],truth('lognormal',.1,.7))
 
     def test_published_june_sample(self):
         rows=load(ROOT/'demo/atrazine-june.csv',0)
