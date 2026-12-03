@@ -1,8 +1,9 @@
 """Aggregate the trial records. Every conditional frequency retains its denominator."""
-from collections import defaultdict
 import csv
 import math
 from statistics import NormalDist
+from numbers import Integral
+from scipy.stats import beta
 
 import numpy as np
 
@@ -28,10 +29,50 @@ def rate_fields(name, mask, eligible=None):
             name + "_lo": lo, name + "_hi": hi}
 
 
-def summarize(cells, records, defense):
-    groups = defaultdict(list)
+def integer_id(value, field):
+    """Accept exact integer identifiers from trial dictionaries or a CSV reader."""
+    if isinstance(value, str) and value.isascii() and value.isdecimal():
+        return int(value)
+    if isinstance(value, Integral) and not isinstance(value, bool) and value >= 0:
+        return int(value)
+    raise ValueError(f"invalid {field} identifier: {value!r}")
+
+
+def aligned_records(cells, records, expected_reps=None):
+    """Validate the complete rectangular design and order all arms by trial identifier."""
+    arms = ("base", "defense", "direct")
+    cell_ids = [c.id for c in cells]
+    if not cells or len(set(cell_ids)) != len(cell_ids):
+        raise ValueError("missing or duplicate cell metadata")
+    groups = {(i, arm): {} for i in cell_ids for arm in arms}
     for row in records:
-        groups[row["cell"], row["arm"]].append(row)
+        cell = integer_id(row["cell"], "cell")
+        rep = integer_id(row["rep"], "rep")
+        arm = row["arm"]
+        if (cell, arm) not in groups:
+            raise ValueError(f"unexpected cell or arm: {cell}, {arm}")
+        group = groups[cell, arm]
+        if rep in group:
+            raise ValueError(f"duplicate row for cell={cell}, rep={rep}, arm={arm}")
+        group[rep] = row
+    if expected_reps is None:
+        expected_reps = max((max(g, default=-1) for g in groups.values()), default=-1) + 1
+    if expected_reps < 1:
+        raise ValueError("missing trial records")
+    expected = set(range(expected_reps))
+    ordered = {}
+    for (cell, arm), group in groups.items():
+        missing = expected - group.keys()
+        unexpected = group.keys() - expected
+        if missing or unexpected:
+            raise ValueError(f"cell={cell}, arm={arm}: missing {sorted(missing)[:8]}, "
+                             f"unexpected {sorted(unexpected)[:8]}")
+        ordered[cell, arm] = [group[r] for r in range(expected_reps)]
+    return ordered
+
+
+def summarize(cells, records, defense, expected_reps=None):
+    groups = aligned_records(cells, records, expected_reps)
     output, comparisons = [], []
     for cell in cells:
         for obs, truth in zip(OBSERVABLES, truths(cell)):
@@ -75,7 +116,6 @@ def summarize(cells, records, defense):
                     n = len(a)
                     positive, negative = int((a & ~b).sum()), int((~a & b).sum())
                     # Two 97.5% Clopper–Pearson bounds via Bonferroni for two discordant proportions.
-                    from scipy.stats import beta
                     def bounds(k):
                         return (0 if not k else beta.ppf(.0125, k, n-k+1),
                                 1 if k == n else beta.ppf(.9875, k+1, n-k))

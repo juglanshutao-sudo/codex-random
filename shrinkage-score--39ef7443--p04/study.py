@@ -68,15 +68,17 @@ def do_run(out, cells, reps, seed):
     fg = np.empty((len(cells),reps,len(GRID)))
     sg,cv = np.empty_like(fg),np.empty_like(fg)
     rank = np.empty((len(cells),reps),dtype="U10")
+    fold_rank = np.empty((len(cells),reps,4),dtype='U10')
     for i,(law,s,p,n,_) in enumerate(cells):
         cov = population(p,s)
         chol = np.linalg.cholesky(cov)
         for j in range(reps):
             x = draw(data_seed(seed,law,s,p,n,j),n,chol,law)
-            a[i,j],fro[i,j],score[i,j],fg[i,j],sg[i,j],cv[i,j],rank[i,j] = evaluate(x,cov)
+            (a[i,j],fro[i,j],score[i,j],fg[i,j],sg[i,j],cv[i,j],rank[i,j],
+             fold_rank[i,j]) = evaluate(x,cov,return_fold_ranks=True)
     np.savez_compressed(out/"raw.npz",alpha=a,fro=fro,score=score,grid_fro=fg,
-                        grid_score=sg,cv=cv,rank=rank,grid=GRID)
-    manifest = {"schema":1,"cells":[dict(zip(META,c)) for c in cells],"methods":METHODS,
+                        grid_score=sg,cv=cv,rank=rank,grid=GRID,fold_rank=fold_rank)
+    manifest = {"schema":2,"cells":[dict(zip(META,c)) for c in cells],"methods":METHODS,
                 "datasets_per_cell":reps,"seed":seed,"folds":4,"elapsed_seconds":round(time.perf_counter()-begun,3),
                 "python":platform.python_version(),"numpy":np.__version__,"scipy":scipy.__version__,
                 "matplotlib":matplotlib.__version__}
@@ -98,9 +100,18 @@ def summarize(out):
         fs,ss,fg,sg = (raw[k] for k in ("fro","score","grid_fro","grid_score"))
         alpha, rank = raw["alpha"], raw["rank"]
         nrep = fs.shape[1]
-        pairs,overview,methods=[],[],[]
+        pairs,overview,methods,boundaries=[],[],[],[]
+        cv_zero = raw['cv'][:,:,0]
+        fold_ranks = raw['fold_rank'] if 'fold_rank' in raw else None
         for i,cell in enumerate(cells):
-            meta=list(cell.values())
+            meta=[cell[k] for k in META]
+            n, p, folds = cell["n"], cell["p"], manifest["folds"]
+            train = n - np.bincount(np.arange(n) % folds, minlength=folds)
+            numerical = None if fold_ranks is None else np.count_nonzero(fold_ranks[i] == "numerical")
+            boundaries.append([*meta, nrep, "/".join(map(str,train)), np.count_nonzero(train < p),
+                               numerical, np.sum(~np.isfinite(cv_zero[i])),
+                               np.sum((rank[i] == "ok") & ~np.isfinite(cv_zero[i])),
+                               alpha[i,:,4].min(), alpha[i,:,4].max()])
             fa,sa = GRID[fg[i].argmin(1)], GRID[sg[i].argmin(1)]
             exceeds = np.count_nonzero(np.abs(fa-sa) >= .1-1e-12)
             diff = ss[i,:,4]-ss[i,:,3]
@@ -127,6 +138,9 @@ def summarize(out):
                "inf_scores","structural","numerical"],methods)
     write_rows(out/"pair_ranks.csv",[*META,"a","b","datasets","reversed","reversed_low","reversed_high","same_order",
                "tied_either","both_infinite"],pairs)
+    write_rows(out/"fold_boundary.csv",[*META,"datasets","train_rows_per_fold","structural_folds_per_dataset",
+               "numerical_folds_total","datasets_cv_zero_unavailable","full_ok_cv_zero_unavailable",
+               "selected_alpha_min","selected_alpha_max"],boundaries)
     plot(out, cells, overview, fg, sg)
 
 

@@ -23,7 +23,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True, help="new output directory")
     ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--seed", type=int, default=20261202)
-    ap.add_argument("--d", type=float, help="separation (single mode)")
+    ap.add_argument("--d", type=float, help="separation in [0.001, 100] (single mode)")
     ap.add_argument("--p", type=float, help="target secondary mass (single mode)")
     ap.add_argument("--q", type=float, help="proposal secondary mass (single mode)")
     ap.add_argument("--n", type=int, help="sample budget (single mode)")
@@ -47,7 +47,7 @@ def main():
                        (c.d,c.p,c.q,c.n) == tuple(settings)),cell)]
     records = [row for c in cells for rep in range(args.reps)
                for row in trial(c, rep, args.seed, args.defense)]
-    summary, pairs = summarize(cells, records, args.defense)
+    summary, pairs = summarize(cells, records, args.defense, expected_reps=args.reps)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=args.out.parent) as tmp:
         output = Path(tmp)/"result"

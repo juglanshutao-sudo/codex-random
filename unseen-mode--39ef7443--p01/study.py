@@ -24,8 +24,8 @@ class Cell:
     sd: float = 1.05
 
     def __post_init__(self):
-        if not (0 < self.d <= 100 and 0 <= self.p <= 1 and 0 <= self.q <= 1):
-            raise ValueError("require 0 < d <= 100 and probabilities in [0, 1]")
+        if not (0.001 <= self.d <= 100 and 0 <= self.p <= 1 and 0 <= self.q <= 1):
+            raise ValueError("require 0.001 <= d <= 100 and probabilities in [0, 1]")
         if not (32 <= self.n <= 100000 and math.isfinite(self.mu) and 0 < self.sd <= 100):
             raise ValueError("require N in [32,100000], finite mu and 0 < sd <= 100")
 

@@ -93,31 +93,35 @@ def analytic_weights(x, sample):
     return float(np.clip(lw, 0., 1.)), float(np.clip(oas, 0., 1.))
 
 
-def cv_scores(x, folds=4):
+def cv_scores(x, folds=4, *, return_ranks=False):
     """Acquires neither test data nor population values. Returns row-weighted NLL."""
     if isinstance(folds, bool) or not isinstance(folds, (int,np.integer)) or not 2 <= folds <= len(x):
         raise ValueError("folds must be an integer in [2,n]")
     total = np.zeros(len(GRID))
+    statuses = []
     groups = np.arange(len(x)) % folds
     for k in range(folds):
         hold = groups == k
         fold = fit_sample(x[~hold])
+        statuses.append(fold.alpha0)
         total_sq = np.sum((x[hold] @ fold.axes)**2, axis=0)
         vals = fold.path(GRID)
         good = ~fold.invalid(vals, GRID)
         total[~good] = np.inf
         total[good] += np.sum(np.count_nonzero(hold)*np.log(vals[good]) + total_sq/vals[good], axis=1)
-    return total / (2 * x.size)
+    scores = total / (2 * x.size)
+    return (scores, statuses) if return_ranks else scores
 
 
-def evaluate(x, cov):
+def evaluate(x, cov, *, return_fold_ranks=False):
     """Methods are selected before the population covariance is accessed."""
     full = fit_sample(x)
     lw, oas = analytic_weights(x, full)
-    cv = cv_scores(x)
+    cv, fold_ranks = cv_scores(x, return_ranks=True)
     weights = [0., 1., lw, oas, GRID[np.argmin(cv)]]
     fro, score = risk(full, np.r_[weights, GRID], cov)
-    return np.array(weights), fro[:5], score[:5], fro[5:], score[5:], cv, full.alpha0
+    result = np.array(weights), fro[:5], score[:5], fro[5:], score[5:], cv, full.alpha0
+    return (*result, fold_ranks) if return_fold_ranks else result
 
 
 def data_seed(base, law, spec, p, n, repeat, stream=0):

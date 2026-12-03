@@ -1,0 +1,31 @@
+{
+  "condition": {
+    "law": "gaussian",
+    "spectrum": "spike",
+    "p": 16,
+    "n": 21,
+    "requested_ratio": 0.75
+  },
+  "repeat": 0,
+  "seed": 394404,
+  "methods": {
+    "OAS": {
+      "alpha": 0.24829871230276604,
+      "matrix": 0.1359151364261902,
+      "score_nat_per_dim": 0.08538582693353856
+    },
+    "CV": {
+      "alpha": 0.45,
+      "matrix": 0.15378499010990282,
+      "score_nat_per_dim": 0.04536729511390278
+    }
+  },
+  "both_scores_infinite": false,
+  "strict_reversal": true,
+  "pair_matrix_cost": 0.017869853683712633,
+  "pair_score_cost_nat_per_dim": 0.040018531819635786,
+  "grid_matrix_alpha": 0.30000000000000004,
+  "grid_score_alpha": 0.5,
+  "grid_matrix_cost": 0.04291601271682868,
+  "grid_score_cost_nat_per_dim": 0.02088164757489072
+}

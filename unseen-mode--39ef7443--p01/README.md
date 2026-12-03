@@ -47,3 +47,27 @@ OPENBLAS_NUM_THREADS=1 python -m unittest -v test_study
 - [逐次原始表](results/study/trials.csv.gz) 有 17,100 行。三臂通过 cell、rep 配对。latent 为真实次峰标签数，regional 为 x>d/2 的数目，broad 为宽分量样本数。ess 是归一化 ESS/N。k 和权重字段对直接 MC 留空。*_region、*_smooth 为两种函数的加权估计。给定种子和编号，study.trial 可重新生成相同抽样和所有估计。
 - [统计汇总](results/study/summary.csv) 中 bad、pass、warn、indeterminate、silent 和各条件率均附 _num、_den、_lo、_hi。零分母的率和区间为空。sensitivity = 警报且大误差的次数 / 所有大误差次数，不确定状态另计。silent_given_nohit 的分母为无次峰标签的次数。诊断状态取自各估计器共同使用的原始样本权重。
 - [配对变化](results/study/paired.csv) 记录 base_minus_defense，正值表示保护方案的事件更少。每格只有 100 次重复，区间逐格报告。全扫描供描述性比较。
+
+## 同一批抽样换一个误差标准会怎样？
+
+![四个提议条件在不同误差及 ESS 阈值下通过且大误差的百分比](results/threshold-audit/thresholds.png)
+
+保持 k 的样本量阈值，横轴改变容忍的绝对误差，纵轴改变最低 ESS/N。每个数字为某一条件下**所有重复**中“通过且大误差”的百分比。每个面板中 24 格共享抽样；每次调阈值只改变分类。下表为基础提议、原始区域估计。
+
+| 条件 | 固定 ESS/N ≥ .5 的观察 | 对结果的解释 |
+| --- | --- | --- |
+| 分离主格，d=9，p=.35，q=.0001 | 大误差阈值从 .01 到 .30，联合漏报始终 90/100；放宽到 .40 后为 0/100 | 未访时估计通常距真值约 .35。若只把 ESS 门槛提高至 .98，原始 .075 口径的联合漏报降到 1/100，因为只有 1 次通过；100 次实际大误差仍然全部存在。 |
+| 重叠峰，d=2，同一 p、q | 把误差阈值从 .075 收紧到 .01，联合漏报从 0/100 升至 29/100 | 两峰重叠，88 次无次峰标签中只有 2 次越过 .075。单看标签会夸大区域未覆盖的风险。 |
+| 高覆盖，d=9，p=.35，q=.1 | 所有 100 次均通过，阈值 .075 时无大误差，阈值 .01 时有 67/100 次 | 收紧精度要求后，有限样本波动也会超限。仅从“通过且大误差”不能识别误差的成因。 |
+| 弱峰，d=12，p=.02，q=.0001 | 阈值 .075 时无次峰标签的 364 次均通过且未越线；有次峰标签的 36 次反而全有大误差。阈值 .01 时，364/400 次成为联合漏报。 | 第二峰只有 2% 质量，完全遗漏它时绝对误差约 .02。少量高权重点又可使自归一化区域估计过高。 |
+
+弱峰为复现评审提出的网格外案例，以其种子 91723 取 400 个重复。上述敏感性分析在阅读 V1 结果后设计。区间描述蒙特卡洛重复的变异，不能当作在真实模型之间推广的置信度。[分析设计](evidence/v3/design.md) · [完整审计 CSV](results/threshold-audit/audit.csv.gz) · [输入清单及哈希](results/threshold-audit/inputs.json)
+
+```bash
+python reaggregate.py results/study --out /tmp/unseen-reaggregate
+OPENBLAS_NUM_THREADS=1 python run.py --seed 91723 --reps 400 --p .02 --d 12 --out /tmp/weak-mode
+OPENBLAS_NUM_THREADS=1 python sensitivity.py results/study /tmp/weak-mode --show study/46 study/10 study/52 weak-mode/1000 --out /tmp/unseen-thresholds
+OPENBLAS_NUM_THREADS=1 python -m unittest -v
+```
+
+`reaggregate.py` 使用归档记录的 (cell, rep, arm) 逐次对齐基础、保护与直接抽样三臂。任意调换 CSV 数据行都可以重建相同结果。自定义 d 的范围为 **[0.001, 100] 个标准差**，极短周期超出本实验的双精度相位范围。审计表含两条重要性采样臂、三个估计器及两个积分；各率均带有计数、分母及 Wilson 95% 区间。匹配混合的基础权重恒定，k 不确定在全部阈值下仍单列。弱峰的直接 MC 原始记录及汇总保存在 [独立样本目录](results/weak-mode/summary.csv)。
