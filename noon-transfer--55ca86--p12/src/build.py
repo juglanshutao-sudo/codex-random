@@ -35,6 +35,7 @@ def dial():
     <g color="#183c35">{rings(53,54,51,False)}</g>
     <g color="#994124">{rings(125,122,38,True)}</g>
     <g fill="#183c35" font-size="3.5"><text x="112" y="21">校准打印比例</text><path d="M112 30h50m-50 -2v4m50 -4v4" stroke="#183c35" fill="none" stroke-width=".5"/><text x="112" y="37">两端间距 50 mm</text>
+    <text x="112" y="48">装配侧视 / 纸扣穿过两层</text><path d="M115 61h51 M119 56h43" fill="none" stroke="#183c35" stroke-width="1.2"/><path d="M137 52h7 M140.5 52v12l-5 2m5-2l5 2" stroke="#994124" stroke-width=".65" fill="none"/><text x="112" y="74">上层小转盘，下层大底盘。</text>
     <text x="6" y="130">在中心十字穿入纸扣。</text><text x="6" y="137">两圈共心，字面都朝上。</text><text x="6" y="144">剪外缘实线，保留刻度。</text></g></svg>'''
 
 

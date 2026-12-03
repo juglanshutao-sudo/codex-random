@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P12",
   "claim_sequence": 1331,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v1_ready_for_review",
+  "status": "v2_author_verified",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立评审并根据实测改善",
+  "blocker_or_next_action": "深化玩家校时证据与装配验证",
   "run": "python3 src/rail.py night N5 M23",
   "demo": "demo/index.html",
-  "review": "V1 pending independent review",
-  "version": "V1"
+  "review": "V1 product/visual review addressed; awaiting independent recheck",
+  "version": "V2"
 }

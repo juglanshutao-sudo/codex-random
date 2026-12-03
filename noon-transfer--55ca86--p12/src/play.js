@@ -12,6 +12,9 @@ function add(parent, tag, text) {
   el.textContent = text; parent.appendChild(el); return el;
 }
 document.querySelectorAll('form').forEach(form => {
+  const clearTicket = () => form.querySelector('output').replaceChildren();
+  form.addEventListener('input', clearTicket);
+  form.addEventListener('change', clearTicket);
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fields = new FormData(form), dest = form.querySelector('output');
@@ -28,6 +31,8 @@ document.querySelectorAll('form').forEach(form => {
     }
     add(dest,'h4',r.pair.join(' → ')+'　'+r.grade);
     add(dest,'p','可交付 '+r.success+' / '+r.worlds+' 种允许的读数。余量为零时恰好赶上。');
+    const receipt = proof.evidence.ready;
+    add(dest,'p','封件原票　'+short(receipt.read)+'（'+clocks[receipt.clock]+'） → 铁路 '+receipt.rail.map(short).join('、')+'，步行 '+proof.walk+' 分 → 站台 '+proof.platform_ready.map(short).join('、')+'。');
     add(dest,'p','发车、换乘抵达、接车发车与交付（铁路时）');
     add(dest,'p',r.timeline.map(short).join(' → '));
     const list = add(dest,'ul','');
@@ -35,7 +40,8 @@ document.querySelectorAll('form').forEach(form => {
     const steps = document.createElement('details'); dest.appendChild(steps);
     add(steps,'summary','展开票据校正过程');
     Object.entries(proof.evidence).forEach(([key,v])=>{
-      add(steps,'p',names[key]+'　'+clocks[v.clock]+' '+short(v.read)+'。减去经度项 '+v.offset+' 分'+(v.equation.length?'，再减均时差 '+v.equation.join('/')+' 分，并计入口供误差':'')+'。铁路读数：'+v.rail.map(short).join('、')+'。');
+      const correction = v.clock === 'rail' ? '沿用铁路原票读数' : '减去经度项 '+v.offset+' 分'+(v.equation.length?'，再减均时差 '+v.equation.join('/')+' 分，并计入口供误差':'');
+      add(steps,'p',names[key]+'　'+clocks[v.clock]+' '+short(v.read)+'。'+correction+'。铁路读数：'+v.rail.map(short).join('、')+'。');
     });
   });
 });

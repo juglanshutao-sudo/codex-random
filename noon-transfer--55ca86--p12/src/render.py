@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "demo"
-EVID = ROOT / "evidence"
+EVID = ROOT / "evidence" / os.environ.get("NOON_EVIDENCE","v2")
 
 
 def submit(page, case, a, b, arrival, expected):
@@ -23,6 +23,7 @@ def submit(page, case, a, b, arrival, expected):
 
 def main():
     from importlib.metadata import version
+    EVID.mkdir(parents=True,exist_ok=True)
     import fitz
     from PIL import Image, ImageOps, ImageDraw
     result = {"playwright":version("playwright"),"cases":[],"physical_print":False}

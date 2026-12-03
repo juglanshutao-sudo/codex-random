@@ -58,3 +58,9 @@ V1 增加两种委托、三站两日证物、18 组车次穷举、可开合校�
 ## 工具与许可
 
 原创源码、谜题、数据文件、图形与输出适用 [MIT 许可](LICENSE)。参照资料保留原权利，项目仅提供出处与原创概述。验算只需 Python；PDF 由 Chromium 排版，回放使用 Playwright，缩略图使用 PyMuPDF 和 Pillow。浏览器渲染的字形来自本机 Noto CJK（SIL Open Font License 1.1）；PDF 中包含 Noto CJK 与 DejaVu Sans Mono 的子集。随附 [Noto 字体许可](licenses/Noto-CJK.txt) 与 [DejaVu 字体许可](licenses/DejaVu.txt)。
+
+### V2 独立评审后的修订
+
+V1 审查员复现了签票后改车仍显示原判词，以及改用铁路怀表时解释仍扣经度差。V2 将草稿输入和选单变化立即作废当前判词；铁路时物证的证书记零偏移，文字说明照录原票。用同一输入把来车、接车、抵达日各改一次，三项旧状态从全部保留改为全部清除；改题后 11:48 直接对应铁路 11:48。每张夜票把 23 日封件原票、铁路校正时刻、步行时间和 24 日首个可登车分钟连在一起。工作簿第 4 页增加纸扣穿过两层的侧视，实渲 4 页并在手机宽度重新验票。无实物装订测量。
+
+复现命令为 `python3 src/regress.py` 与 `python3 src/render.py`。见 [修前记录](evidence/v2/before.json)、[修后记录](evidence/v2/after.json)、[夜递跨日票](evidence/v2/touch.png) 与 [装配侧视](evidence/v2/clock.png)。

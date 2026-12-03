@@ -101,11 +101,12 @@ def solve(line, case):
         clue = clues[role]
         conversions[role] = {
             "clock":clue["clock"], "read":clue["stamp"], "rail":list(map(show,vals)),
-            "offset":offset(line,clue["station"]),
+            "offset":0 if clue["clock"] == "rail" else offset(line,clue["station"]),
             "equation":sorted({line["equation"][(v + offset(line,clue["station"])*MIN).date().isoformat()]
                                for v in vals}) if clue["clock"] == "sun" else []
         }
-    return {"case":case["id"], "evidence":conversions, "routes":results}
+    return {"case":case["id"], "evidence":conversions, "routes":results,
+            "walk":case["walk"], "platform_ready":list(map(show,[r + case["walk"]*MIN for r in moments["ready"]]))}
 
 
 def load(path=ROOT / "data/line.json"):
