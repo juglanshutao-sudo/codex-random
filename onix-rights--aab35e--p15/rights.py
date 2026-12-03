@@ -27,15 +27,16 @@ def csv_text(rows):
     output = io.StringIO(newline="")
     writer = csv.writer(output)
     writer.writerow(["input", "product", "RecordReference", "country", "status", "evidence",
-                     "review_notes", "product_restrictions"])
+                     "review_notes", "product_restrictions", "needs_action", "action_reasons", "explanation"])
     for row in rows:
         evidence = []
         for statement in row["statements"]:
-            evidence.append(f"{statement['path']} {statement['raw_type']} [{statement['scope']}] "
+            evidence.append(f"{statement['path']} {statement['raw_type']} {statement['type_label']} [{statement['scope']}] "
                             + statement["reason"])
         writer.writerow([sheet_cell(row["file"]), row["product"], sheet_cell(row["record_reference"]),
                          row["country"], row["status"], " | ".join(evidence), " | ".join(row["issues"]),
-                         " | ".join(row["restrictions"])])
+                         " | ".join(row["restrictions"]), str(row["needs_action"]).lower(),
+                         " | ".join(row["action_reasons"]), row["explanation"]])
     return output.getvalue()
 
 

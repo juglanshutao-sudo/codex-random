@@ -92,7 +92,7 @@ function createSpoolShift() {
 
   function view(s) {
     const present = s.jobs.filter(j => j.status !== "hidden");
-    return {t:s.t, params:{...s.scene.params}, tapes:s.scene.tapes.slice(),
+    return {t:s.t, canWait:nextEvent(s)!==null, params:{...s.scene.params}, tapes:s.scene.tapes.slice(),
       drives:s.drives.map(d=>({...d})), arm:s.arm && {...s.arm}, jobs:present.map(j=>{
         const {order, ...visible} = j;
         return visible;
@@ -114,10 +114,10 @@ function createSpoolShift() {
         }
       }
     }
-    out.push("wait");
+    if (v.canWait) out.push("wait");
     return out;
   }
-  function advance(s) {
+  function nextEvent(s) {
     const times = [];
     for (const j of s.jobs) {
       if (j.status === "hidden") times.push(j.at);
@@ -125,8 +125,12 @@ function createSpoolShift() {
     }
     for (const d of s.drives) if (d.until !== null) times.push(d.until);
     const future = times.filter(t=>t>s.t);
-    check(future.length, "No future event. Dispatch a queued request.");
-    s.t = Math.min(...future);
+    return future.length ? Math.min(...future) : null;
+  }
+  function advance(s) {
+    const next = nextEvent(s);
+    check(next !== null, "当前没有可等待的事件，请派工。");
+    s.t = next;
     settle(s);
   }
   function apply(s, command) {

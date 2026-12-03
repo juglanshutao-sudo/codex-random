@@ -99,6 +99,7 @@ function createConsole(E) {
         const mode=words[1];
         if(words.length!==2 || !["fifo","batch"].includes(mode)) throw new Error("策略选 fifo 或 batch。");
         if(x.lastFork) throw new Error("回到调度点后，先亲自改一条决定。");
+        if(E.view(x.s).done) throw new Error("已交班，可查看成绩或返回调度点。");
         let n=0;
         while(!E.view(x.s).done) {
           if(n++>=20000) throw new Error("Policy exceeded 20000 actions");

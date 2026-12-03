@@ -45,10 +45,10 @@ def display(value):
 
 def markdown(data):
     changes, issues = defaultdict(list), defaultdict(list)
-    for entry in data["changes"]:
-        changes[entry["topic_guid"]].append(entry)
-    for entry in data["findings"]:
-        issues[entry["topic_guid"]].append(entry)
+    for index, entry in enumerate(data["changes"], 1):
+        changes[entry["topic_guid"]].append((index, entry))
+    for index, entry in enumerate(data["findings"], 1):
+        issues[entry["topic_guid"]].append((index, entry))
     lines = ["# BIM 两轮协调议程", "",
              f"旧包 {literal(data['old_package'])}，共 {data['old_topic_count']} 个议题。",
              f"新包 {literal(data['new_package'])}，共 {data['new_topic_count']} 个议题。", ""]
@@ -57,6 +57,9 @@ def markdown(data):
     lines += [f"纳入 {data['selected_topic_count']} 个议题，发现 {len(data['changes'])} 项变化、"
               f"{len(data['findings'])} 项待核查引用。", "",
               "仅见一轮表示该轮导出包含这条记录。议题关闭须以原始状态字段为据。", ""]
+    if data["topics"]:
+        lines += ["按行回查两个原包：从运行目录执行 "
+                  "`python3 -m bcf_rounds.trace 结果目录/changes.json 行号`（如 C1 或 F1）。", ""]
     if not data["topics"]:
         lines.append("当前范围内无变化或待核查引用。")
     for guid, pair in data["topics"].items():
@@ -71,8 +74,8 @@ def markdown(data):
                 lines.append(f"- {label}导出未见此议题")
         if changes[guid]:
             lines += ["", "| 变化 | 旧值 | 新值 |", "| --- | --- | --- |"]
-        for row in changes[guid]:
-            title = LABELS[row["kind"]]
+        for index, row in changes[guid]:
+            title = f"C{index} · " + LABELS[row["kind"]]
             if row["field"]:
                 title += " · " + LABELS[row["field"]]
             if row["entity_guid"]:
@@ -80,9 +83,9 @@ def markdown(data):
             lines.append(f"| {title} | {display(row['old'])} | {display(row['new'])} |")
         if issues[guid]:
             lines += ["", "待核查引用", ""]
-        for issue in issues[guid]:
+        for index, issue in issues[guid]:
             side = "旧轮" if issue["side"] == "old" else "新轮"
-            lines.append(f"- {side} {LABELS[issue['kind']]} · {LABELS[issue['field']]} "
+            lines.append(f"- F{index} · {side} {LABELS[issue['kind']]} · {LABELS[issue['field']]} "
                          f"{literal(issue['value'])}（记录 {literal(issue['entity_guid'])}）")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"

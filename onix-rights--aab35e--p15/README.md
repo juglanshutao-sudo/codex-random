@@ -47,3 +47,7 @@ python3 -m unittest discover -s tests -v
 审阅对象为 PublishingDetail 中出版社声明的销售权利。价格、渠道报价、库存、合同、履行能力及其他 ProductSupply 数据超出核对范围。报告按整国汇总，暂未展开国际地域组、各国行政区、时段或渠道限制。本工具只读取所需的 ONIX 字段，未执行完整 XSD 校验。
 
 [夹具依据与验收记录](docs/validation.md)
+
+## 需处理的记录
+
+“处理范围”可以只看需处理的记录，也可专查缺 RecordReference 的行。缺号时，文件名与 Product[n] 可定位到原 XML。权利结论仍按该国的命中声明给出。CSV 与 JSON 提供 needs_action、action_reasons 和中文 explanation。

@@ -153,7 +153,16 @@ function plan(job, readMask, issueBy) {
     }
     return {id,mask,target_mm:target,review,area_check:crosscheck,...measured,...amounts};
   });
-  return {schema:1,vat,status:issued?"issued":"draft",issued_by:by,layout_note:layout,
+  const available = frame.w * frame.h;
+  const used = leaves.reduce((sum, leaf) => sum + leaf.loss_pixels, 0);
+  const capacity = {
+    used_px:used, frame_px:available, used_cm2:total.loss_cm2,
+    frame_cm2:available * frame.cm2_per_px, remaining_px:available-used,
+    remaining_cm2:(available-used) * frame.cm2_per_px, over:used > available
+  };
+  if (issued && capacity.over)
+    fail("capacity","缺损合计 "+number(capacity.used_cm2)+" / "+number(capacity.frame_cm2)+" cm² 超框；请核对重复录入与同槽摆位后重签。");
+  return {schema:1,vat,capacity,status:issued?"issued":"draft",issued_by:by,layout_note:layout,
     profile:p,trial:{...t,bulk_cm3_g:bulk},stock:s,balance:job.balance || null,
     retention_basis:job.balance?"whole-vat":"nominal",retention_fraction:retention,frame,leaves,total};
 }
@@ -167,8 +176,8 @@ function csvText(value) {
 function formatReport(r, format) {
   if (format === "json") return JSON.stringify(r,null,2) + "\n";
   if (format === "csv") {
-    const header = ["kind","vat","status","issued_by","leaf","target_mm","loss_px","loss_cm2","retained_g","charged_g","stock_ml","stock_id","trial_id","retention_basis","retention_fraction","mask","review_by"];
-    const row = (kind,x) => [kind,r.vat,r.status,r.issued_by || "",x.id || "",x.target_mm ?? "",x.loss_pixels ?? "",x.loss_cm2,x.retained_g,x.charged_g,x.stock_ml,r.stock.id,r.trial.id,r.retention_basis,r.retention_fraction,x.mask || "",x.review?.by || ""];
+    const header = ["kind","vat","status","issued_by","leaf","target_mm","loss_px","loss_cm2","retained_g","charged_g","stock_ml","stock_id","trial_id","retention_basis","retention_fraction","mask","review_by","frame_cm2","combined_loss_cm2","capacity_over"];
+    const row = (kind,x) => [kind,r.vat,r.status,r.issued_by || "",x.id || "",x.target_mm ?? "",x.loss_pixels ?? "",x.loss_cm2,x.retained_g,x.charged_g,x.stock_ml,r.stock.id,r.trial.id,r.retention_basis,r.retention_fraction,x.mask || "",x.review?.by || "",r.capacity.frame_cm2,r.capacity.used_cm2,r.capacity.over];
     return [header,...r.leaves.map(x=>row("LEAF",x)),row("TOTAL",r.total)]
       .map(cells=>cells.map(csvText).join(",")).join("\r\n")+"\r\n";
   }
@@ -185,6 +194,7 @@ function formatReport(r, format) {
     "添加物 "+p.additives+"   压干 "+p.press_dry,
     "工作框  左 "+f.x+" 上 "+f.y+" 宽 "+f.w+" 高 "+f.h+" px；实宽 "+n(f.width_cm)+" × 高 "+n(f.height_cm)+" cm",
     "单位面积 "+n(f.cm2_per_px)+" cm²/px；X/Y 复尺偏差 "+n(f.x_ruler.residual_cm)+" / "+n(f.y_ruler.residual_cm)+" cm",
+    "槽窗校验  "+n(r.capacity.used_cm2)+" / "+n(r.capacity.frame_cm2)+" cm²   "+(r.capacity.over ? "超框，暂缓签发；核对重复录入与同槽摆位。" : "面积未超框。"),
     "排布  "+(r.layout_note || "待填写"),"",
     "分叶明细  ·  框内 # 全损  + 部分缺损  . 完整（最多 48 × 16 格缩览）"];
   for (const leaf of r.leaves) {

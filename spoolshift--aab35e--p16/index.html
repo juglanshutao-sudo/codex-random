@@ -14,14 +14,17 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:6px;p
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 15px}form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}input{flex:1;min-width:8rem}
 #result{max-height:53vh;overflow:auto}#clock{color:var(--gold);font:1rem ui-monospace,monospace;white-space:nowrap}#options button{font-family:ui-monospace,monospace}
 details{margin-top:16px}summary{color:var(--mint);cursor:pointer}textarea{display:block;width:100%;padding:8px;margin:5px 0 12px;background:#263036;color:var(--text);font:inherit}details input{max-width:100%}
+#comparison{margin-bottom:18px}.readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.reader{border:1px solid var(--line);border-radius:4px;padding:10px;min-width:0}.reader h3{margin:0;color:var(--gold);overflow-wrap:anywhere}.reader table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.reader :is(td,th){text-align:right;padding:3px 4px;border-bottom:1px solid var(--line)}.reader th:first-child{text-align:left}.reader .delta{margin:8px 0 0;color:var(--text)}[hidden]{display:none!important}
 @media(max-width:680px){main{padding:20px 12px}header{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}section{padding:12px}}
 </style>
 <main>
 <header><div><h1>磁带库的夜班</h1><p>一只机械臂，两台驱动器。由你决定先给哪位读者挂卷。</p></div><label>开新班次<select id="scene"></select></label></header>
 <div class="grid"><section><h2>值班台　<span id="clock"></span></h2><pre id="board"></pre><div class="actions" id="options" aria-label="可用调度动作"></div></section>
 <section><h2>代班与复盘</h2><div class="actions" id="tools"></div><p>首次逾期可查看调度点，在命令栏输入 rewind 序号 fifo 或 batch，改一项决定后继续值班。</p></section></div>
+<section id="comparison" aria-labelledby="comparison-title" hidden><h2 id="comparison-title" tabindex="-1">逐件调阅对照</h2><p id="cut"></p><p id="totals"></p><div id="readers" class="readers"></div></section>
 <section><h2><label for="cmd">终端命令</label></h2><form id="runner"><input id="cmd" autocomplete="off" spellcheck="false" placeholder="help"><button class="primary">执行</button></form>
 <p id="message" role="status"></p><pre id="result" tabindex="0" aria-label="命令输出"></pre></section>
+
 <details><summary>本地场景与存档</summary>
 <section><p>上传场景 JSON、决策存档 JSON 或请求 CSV 即可开始。CSV 使用下方的卷号与设备参数。</p>
 <label for="settings">CSV 设备参数（JSON）</label><textarea id="settings" rows="3" spellcheck="false">{"tapes":["A","B","C"],"params":{"mount":3,"unload":2,"seek":1,"read":1,"aging":12}}</textarea>

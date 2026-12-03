@@ -56,3 +56,21 @@ python3 verify.py --reference official.bcf
 ### 错位导出的恢复
 
 若错误中出现 `expected topic-folder/markup.bcf`，按提示打开对应包，核对原 ZIP 条目。请从导出工具重新生成每个议题各占一级目录、目录内有 `markup.bcf` 的包，再用同一命令重试。比较失败时不会发布新议程。合法的零议题导出仍可与上一轮比较。
+
+## 从议程逐行回查原包
+
+变化行编号为 C1、C2 等，待核查引用编号为 F1、F2 等。以下命令用仓内的两个官方原包复核同一议题在两个历史版本中的附件变化，运行全程离线。
+
+```sh
+python3 -m bcf_rounds examples/buildingSMART/assignment-before.bcf examples/buildingSMART/assignment-after.bcf --out official-agenda
+python3 -m bcf_rounds.trace official-agenda/changes.json C2
+python3 verify.py
+```
+
+C1 对应视点文件，C2 对应截图。回查会重新打开两份 ZIP，核对该行的旧值、新值、GUID、来源路径及相应附件的 SHA-256。要直接查看附件，打开对应 ZIP，按 `evidence.old.path` 或 `evidence.new.path` 定位。要查评论或负责人，打开 `old_markup` 或 `new_markup`，在其中查找 `topic_guid` 和相应的 `entity_guid`。[样例来源、授权及实测数据](examples/buildingSMART/SOURCES.md)
+
+默认从生成议程时的工作目录运行。若输入包已归档或更名，在回查命令末尾追加 `--old 归档/旧轮.bcf --new 归档/新轮.bcf`。证据不匹配返回 2，可纠正包的顺序、恢复原版本，或为新的导出批次生成另一份议程。成功表示选定的这行可由当前两包复现。
+
+遇到疑似撤回的评论或消失的议题时，回查先核对该记录在哪一轮可见，再到存在侧标记文件查原文，并向导出方确认筛选范围。是否由作者撤回需要另外确认。仅见新包的记录同样保留新轮标识。合成用例覆盖同题改名、改派、目录改名、丢题、旧评论消失、新评论出现，及 ZIP 归档更名后回查。
+
+V2 复验入口为 `python3 -m unittest discover -s tests -p test_rounds.py -v`。V3 的 `python3 verify.py` 同时执行前述 15 项和新增两项集成测试，后者会核对上游 Git blob、真实 ZIP 内的 XML 和附件，实跑 CLI 回查、错包退出与纠正后重试。

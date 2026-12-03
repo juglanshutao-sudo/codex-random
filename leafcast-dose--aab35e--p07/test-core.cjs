@@ -126,4 +126,17 @@ check("rectangular physical pixels and opposite frame corners", () => {
   near(r.leaves[0].loss_cm2,4); near(r.leaves[0].stock_ml,16);
   near(r.frame.x_cm_per_px,2); near(r.frame.y_cm_per_px,1);
 });
+check("reviewer case: 36 / 24 cm² stays draft; 18 / 24 can issue", () => {
+  const j = JSON.parse(input("over-capacity.json"));
+  const draft = plan(j,input);
+  equal(draft.capacity.frame_px,4); equal(draft.capacity.used_px,6);
+  equal(draft.capacity.remaining_cm2,-12); equal(draft.capacity.over,true);
+  near(draft.total.stock_ml,56.25);
+  equal(formatReport(draft,"sheet").includes("36 / 24 cm²"),true);
+  rejected(() => plan(j,input,"B"),"capacity");
+  j.leaves.pop();
+  const single = plan(j,input,"B");
+  equal(single.capacity.remaining_cm2,6);
+  near(single.total.stock_ml,28.125);
+});
 console.log(passed + " checks passed");

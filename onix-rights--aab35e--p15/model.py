@@ -18,6 +18,14 @@ TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
 """.split())
 TYPE = {"01": "exclusive", "02": "non_exclusive", **dict.fromkeys(
     ("03", "04", "05", "06"), "not_for_sale")}
+TYPE_LABELS = {
+    "00": "权利未知或未说明", "01": "排他授权", "02": "非排他授权",
+    "03": "声明不可售（原因未说明）", "04": "声明不可售（持排他权）",
+    "05": "声明不可售（持非排他权）", "06": "声明不可售（未持权）",
+    "07": "排他授权（附销售限制）", "08": "非排他授权（附销售限制）",
+}
+RIGHTS_ACTIONS = {"conflict": "rights_conflict", "overlap": "rights_overlap",
+                  "review": "rights_review", "missing": "rights_missing"}
 FIELDS = ("CountriesIncluded", "CountriesExcluded", "RegionsIncluded", "RegionsExcluded")
 
 
@@ -141,6 +149,20 @@ def resolve(traces, fallback, global_restrictions):
     return ("review" if issues else TYPE[code]), issues, True
 
 
+def describe_rights(status, statements):
+    evidence = [s for s in statements if s["scope"] in {"match", "fallback"}]
+    meanings = list(dict.fromkeys(s["raw_type"] + " " + s["type_label"] for s in evidence))
+    if status == "conflict":
+        return "同一国家同时命中互不相容的类别：" + "、".join(meanings) + "。请核对各条声明的国家范围。"
+    if status == "overlap":
+        return "同一国家由多条相容声明重复覆盖：" + "、".join(meanings) + "。请核对重复范围。"
+    if status == "review":
+        return "部分地域、类别或销售限制需要人工核对。"
+    if status == "missing":
+        return "ROW 明示权利未知。" if evidence else "没有覆盖该国的明确声明，且缺少可用的 ROW 声明。"
+    return "出版社声明：" + "、".join(meanings) + "。"
+
+
 def audit_xml(data, countries, filename):
     if not countries or set(countries) - ISO:
         raise ValueError("A list of ISO 3166-1 alpha-2 markets is required")
@@ -185,7 +207,15 @@ def audit_xml(data, countries, filename):
             sources = [dict(**t, scope="fallback" if used else "unused",
                             reason="remaining territory" if used else "fallback not applied")
                        for t in fallback]
+            statements = traces + sources
+            for statement in statements:
+                statement["type_label"] = TYPE_LABELS.get(statement["raw_type"], "类别待核")
+            action_reasons = [] if reference else ["missing_reference"]
+            if status in RIGHTS_ACTIONS:
+                action_reasons.append(RIGHTS_ACTIONS[status])
             rows.append(dict(file=filename, product=index, record_reference=reference, country=country,
-                             status=status, issues=issues, statements=traces + sources,
+                             status=status, issues=issues, statements=statements,
+                             needs_action=bool(action_reasons), action_reasons=action_reasons,
+                             explanation=describe_rights(status, statements),
                              restrictions=global_restrictions))
     return rows

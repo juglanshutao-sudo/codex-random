@@ -55,6 +55,14 @@ def main():
         require(rows[-1]["kind"] == "TOTAL" and rows[-1]["status"] == "issued", "CSV status")
         paper = inspect(work / "inputs/futernick.json")
         require(math.isclose(paper["total"]["stock_ml"], 163.2), "published example")
+        oversized = work / "inputs/over-capacity.json"
+        require(inspect(oversized)["capacity"]["remaining_cm2"] == -12, "36 / 24 cm²")
+        for fmt in ("sheet", "csv", "json"):
+            target = work / ("over." + fmt)
+            invalid = run(cli, "issue", oversized, "--by", "B", "--format", fmt, "--out", target, ok=False)
+            require("capacity" in invalid.stderr and not target.exists() and not invalid.stdout, fmt)
+            diagnostic = run(cli, "inspect", oversized, "--format", fmt).stdout
+            require("36" in diagnostic and "24" in diagnostic, "draft diagnostic " + fmt)
         model = json.loads(manifest.read_text(encoding="utf-8"))
         model["frame"]["width_cm"] = 40
         manifest.write_text(json.dumps(model), encoding="utf-8")

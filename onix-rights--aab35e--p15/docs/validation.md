@@ -28,3 +28,9 @@ python3 rights.py demo --countries CA,US,GB,DE --out demo-report
 默认七份夹具各审四国，共 28 行。自动化用例覆盖声明次序互换、ROW 00、未知地域、同类重叠和不同不可售原因、产品隔离、短标签拒绝、CLI 异常退出、CSV 引号处理以及 HTML 内嵌数据与公开示例的证据一致性。
 
 V0 提供逐国判定、JSON Lines 和五份边界夹具。V1 提供多文件 CLI、离线浏览报告、CSV、完整 JSON、两份补充夹具和集成测试。
+
+## V2 独立问题复验
+
+新增缺 RecordReference 的 NZ 产品，原始 02 保留非排他结论，文件及 Product[1] 可定位源记录。Chromium 在 390×844 下实测通过“缺 RecordReference”筛到该行并按 Enter 展开；再切到加拿大冲突，展开同时读到“01 排他授权”和“02 非排他授权”。18 项 Python 测试通过。
+
+同场用完整 Google Play ONIX 下载样本（SHA-256 `a1cf1f4e4d07f281b516d4135869419757e6cc7a937c6143f8d739548ba9b7b5`）和 Kobo 第 04 例运行 CLI。Google 原始记录 `myid.9789999999991` 声明 WORLD=01，US/CA/BR/DE 四行均为 exclusive。Kobo 的 US/CA/BR 为 exclusive、DE 为 not_for_sale，原始声明均可定位。[Google Play Books 帮助](https://support.google.com/books/partner/answer/6374180?hl=en-GB) · [Google Play 官方完整 XML 文件](https://storage.googleapis.com/support-kms-prod/OXuob0ET7TTcHUmALoK3p14kWxbJX3nvWDWQ)

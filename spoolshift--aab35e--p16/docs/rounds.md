@@ -33,3 +33,9 @@ PASS 80 seeded shifts × two policies: locks, chronology, deadlines and independ
 入口验证：实际调用 CLI 的 --demo 分支，注入进程参数与收集输出的 console，结果保存在 examples/demo.txt。浏览器适配器在 V8 的轻量 DOM 替身上经过初始化、动作点击、改选场景、提交回滚命令和比较结果检查。
 
 尚待主机验证：这次验证使用 V8 模块注入，未启动原生 Node 进程、真实 TTY 或图形浏览器。文件读写、下载对话框及浏览器实际排版尚未在这层执行。宿主可从项目根运行 node test.js 与 node cli.js --demo，并在浏览器离线打开 index.html 验证入口。研究场景只覆盖一维线性卷，不代表真实设备吞吐量。
+
+## V2 · 可执行的等待与手机逐件对照
+
+独立评审用一件 at=due=0 的调阅单复现了过期后仍有 wait 的问题。本轮让事件引擎依据同一事件日历判断能否等待。值班台只收到可等待这一位状态。两条未来到达时刻、卷号和请求名都不同的轨迹在待揭示阶段具有相同的公开视图。没有未来事件时，两种策略仍作出相同的挂卷选择。
+
+手机对照改为按读者分组的原班/改班表，先显示完成时刻变化最大的请求。已交班时收起代班动作。Node 24.22.3 实跑 `node test.js`，11 项通过，`node cli.js --demo` 完成。使用 Chromium 156 和本地 HTTP 实跑 `python tests/browser.py --screens /tmp/spoolshift-v2`，320、390、1280px 均可逐行读取 J5 的 26→18 及 J3、J6 各晚 1 拍，页面无水平溢出。390px 的浏览器渲染留在 `docs/comparison-390.webp`。移动端采用 Chromium 视口模拟，未使用实体手机。

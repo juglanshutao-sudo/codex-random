@@ -123,4 +123,15 @@ test("80 seeded shifts × two policies: locks, chronology, deadlines and indepen
     }
   }
 });
+test("wait is legal exactly when the public clock can advance, without future request details",()=>{
+  const j=job("Reader",0,"A",0,1,0);
+  const a=E.start(scene([j]));E.apply(a,"wait");
+  eq(E.choices(E.view(a)),["mount D1 A","mount D2 A"]);
+  fails(()=>E.apply(a,"wait"));
+  const b=E.start(scene([j,job("Hidden",4,"C",1,1,5)]));E.apply(b,"wait");
+  const c=E.start(scene([j,job("Surprise",8,"B",5,2,12)]));E.apply(c,"wait");
+  eq(E.view(b),E.view(c));check(E.choices(E.view(b)).includes("wait"));
+  for(const mode of ["fifo","batch"])eq(E.policy(E.view(a),mode),E.policy(E.view(b),mode));
+  E.apply(b,"wait");eq(b.t,4);eq(E.view(b).jobs.at(-1).id,"Hidden");
+});
 console.log(tests.length+" checks passed");
