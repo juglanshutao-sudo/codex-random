@@ -28,10 +28,18 @@ python verify.py examples/boxes.csv examples/lap.csv examples/cue.wav out/hole -
 
 ### 换成自己的音源和箱位
 
-- `boxes.csv` 使用 `channel,box,az_deg` 三列。通道从 1 连续编号，物理箱号唯一，CSV 行可任意排列。以听者前方为 0°，从上往下看逆时针为正。以扬声器声学中心为测角位置。左为正，右为负。同方位的活跃箱不能建立独立方向基。
+- `boxes.csv` 使用 `channel,box,az_deg` 三列。通道从 1 连续编号，物理箱号唯一，CSV 行可任意排列。箱号与命令行中选取的箱号都去除首尾空白，内部空格保留。以听者前方为 0°，从上往下看逆时针为正。以扬声器声学中心为测角位置。左为正，右为负。同方位的活跃箱不能建立独立方向基。
 - `lap.csv` 使用 `time_s,az_deg` 两列。第一帧时刻为 0，末帧须覆盖整个音频时长，中间时刻严格递增。填**展开角**来指定行进方向。170° 到 190° 会逆时针穿过后方 20°，170° 到 −170° 会顺时针走 340°，相同角保持不动。每段等角速度插值，增加 360° 可以多绕一周。
 - WAV 接受单声道 8/16/24/32 位整型 PCM，保留原采样率。输出为交错的 PCM16 多声道 WAV。较高位深输入在量化时采用四舍六入五成双，饱和裁切计入 `clipped_channel_samples`。输出不携带标准环绕箱位掩码。用 `channels.csv` 把每个离散声道送到指定硬件输出。
 - `--trace-step N` 每 N 帧记一次增益并保留末帧。默认 240 帧，在示例中为 10 ms。设为 1 可逐采样导表，增益计算始终逐采样。已有输出目录会被保护，输入或覆盖检查失败后可以修正参数原样重跑。
+
+[混有首尾空格的接线表示例](examples/boxes-spaced.csv)中，SL 和 RR 的箱号都带空格，C 和 FL 保持常见写法。以下命令将仍在原通道禁用 RR 并按同一份表核验导出。
+
+```sh
+python vbap.py inspect examples/boxes-spaced.csv --omit " RR "
+python vbap.py render examples/boxes-spaced.csv examples/lap.csv examples/cue.wav out/spaced --omit RR --on-gap mute
+python verify.py examples/boxes-spaced.csv examples/lap.csv examples/cue.wav out/spaced --omit " RR "
+```
 
 ### 看导出文件
 
@@ -62,7 +70,7 @@ python verify.py examples/boxes.csv examples/lap.csv examples/cue.wav out/hole -
 
 把相邻两只箱的水平方向单位向量作为两列组成矩阵。目标方向在两列正锥内时，系数均非负。实现按相邻方位差的正弦计算两个系数，再除以两者的二范数。恰好对准箱位时只激活该箱。开角达到 180° 或更大时，跨此开弧不建立方向基。距离 180° 不足 10⁻⁶° 的扇区按退化处理。箱位数值命中容差为 10⁻¹⁰°。
 
-验证器不导入渲染器。它用 SciPy 重新解码成品 WAV，按原始接线表排序，使用二维矩阵直接求解各帧方向与增益。先比对 PCM（容许 1 LSB 浮点舍入差），再核对每箱 RMS、完整静音区间与通道清单。反推方向时，按输入单采样的符号校正输出，取各通道幅度与物理方向的矢量和。输入绝对幅度至少 512 PCM16 码、矢量和模至少 128 码且目标可覆盖的帧才计入方位误差；其余帧仍参加 PCM 校验。
+验证器不导入渲染器。它用 SciPy 重新解码成品 WAV，按原始接线表排序，使用二维矩阵直接求解各帧方向与增益。先比对 PCM（容许 1 LSB 浮点舍入差），再核对每箱 RMS、完整静音区间、通道清单及几何和电平报告。逐行核对轨迹表的采样号、时间、展开角、状态、激活箱号及每声道增益；采样间隔取自随附报告，按音频长度推算每个必需行，包括非整除步长的末帧。成功输出点名四个受检文件及实际核过的轨迹行数。反推方向时，按输入单采样的符号校正输出，取各通道幅度与物理方向的矢量和。输入绝对幅度至少 512 PCM16 码、矢量和模至少 128 码且目标可覆盖的帧才计入方位误差；其余帧仍参加 PCM 校验。
 
 ```sh
 python checks.py
@@ -71,7 +79,26 @@ python plot_demo.py
 ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration -of json demo/full/speakers.wav
 ```
 
-六项回归含正对单箱、对称中点、非等距整圈、恰差 180°、重合箱、重排后逐采样比对、故意交换 PCM 通道检查验错、拒绝导出后恢复，以及四种输入位深。[实测日志](demo/bench.txt)
+十项回归覆盖上述几何、PCM 和错误恢复，还验证带空格的箱号跨三个入口一致，逐一篡改轨迹时间、展开角、增益、箱名、状态或行序都能检出。往返跨越 180° 退化缺口的常幅源，边缘样本分别实解为单箱 10,000 码和缺口全零。[实测日志](demo/bench.txt)
+
+## 进场点线
+
+用这段 5.5 秒的点名音先确认物理接线。把 WAV 的离散通道 1 至 5 直接路由到接口对应输出，从参考席依次确认 SL 响 1 下、RR 响 2 下、FR 响 3 下、C 响 4 下、FL 响 5 下。每一时段只有一只箱发 600 Hz、峰值 −24 dBFS 的短音。时段之间留有空白，每个脉冲带 5 ms 淡入淡出。若 RR 被停用，第二时段应全静音，后续箱仍发各自原始编号对应的次数。若某段来自错误的物理位置，按箱号表查对应硬件输出。[点名 WAV](demo/linecheck/linecheck.wav) · [时段表](demo/linecheck/slots.csv)
+
+```sh
+python linecheck.py make examples/boxes.csv out/patch
+python linecheck.py check examples/boxes.csv out/patch
+python linecheck.py make examples/boxes.csv out/patch-hole --omit RR
+python linecheck.py check examples/boxes.csv out/patch-hole --omit RR
+```
+
+`check` 用 SciPy 读回独立通道，在 5 ms 窗中计数并测量每声脉冲的边界和峰值，同时查找串到其他输出的非零样本。示例五个时段实测为 1、2、3、4、5 个脉冲，峰值均为 2,067 PCM16 码，串轨为 0 样本。追加一处错轨样本或抹去整条脉冲轨道，核验会在对应时段报错。单声道或立体声降混时仍能听到节律，但无法由此判断哪个硬件端口发声。[点名音独立回读](demo/linecheck-readback.json)
+
+两份运动渲染和点名音均已通过 FFplay 的实时音频播放链走到文件尾。测试机器使用 SDL dummy 驱动，耗时约 5.7 秒，三次进程退出码均为 0。下列命令可在无硬件机器复验一次，现场请使用支持按号直出的多通道播放器或 DAW。[播放器实测](demo/playback.json)
+
+```sh
+SDL_AUDIODRIVER=dummy ffplay -nodisp -autoexit -hide_banner -nostats demo/linecheck/linecheck.wav
+```
 
 ## 现场测听范围
 
@@ -85,4 +112,4 @@ ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration -
 | [Csound，vbaplsinit](https://csound.com/docs/manual/vbaplsinit.html) | 用方位表初始化阵列，可供实时合成器调用 | 采用实测方位与物理通道表，增加缺口与离线 PCM 核验；没有实时 opcode 和声源扩展控制。 |
 | [SuperCollider，VBAPSpeakerArray](https://doc.sccode.org/Classes/VBAPSpeakerArray.html) | 可配置非等角阵列，并支持二维和三维的扬声器集合 | 显式保留箱号和文件通道，支持拔箱后重算扇区；限水平面、离线 PCM。 |
 
-项目身份为 20261202-e4635f3d / P16 / G。实现、示例合成与测量由项目负责人 Codex `/root/p16` 执行，批次主智能体 Codex `/root` 负责登记与送审。没有真人监听数据。实测环境为 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8、FFmpeg/ffprobe 7.1.5。[阶段记录](STAGES.md)
+项目身份为 20261202-e4635f3d / P16 / G。实现、示例合成与测量由项目负责人 Codex `/root/p16` 执行，独立实用审阅由 Codex `/root/mediaengine` 执行，批次主智能体 Codex `/root` 负责登记与送审。没有真人监听数据。实测环境为 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8、FFmpeg/ffprobe 7.1.5。[阶段记录](STAGES.md)

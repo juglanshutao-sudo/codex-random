@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from catalogue import Graph, compare, issue, read_result, replay
+from catalogue import Graph, diff_report, issue, read_result, replay
 
 
 def unique_keys(pairs):
@@ -44,8 +44,12 @@ def show(hit, graph=None, sources=False):
     print(f"  {hit['name']} [{hit['node']}]  ·  {hit['length']} 步")
     for step in hit["steps"]:
         print(f"    {step['from']}  -- {step['direction']}{step['label']} [{step['edge']}] -->  {step['to']}")
-        if sources and graph is not None:
-            print("      " + graph.edges[step["edge"]].get("source", "未录入来源"))
+        if sources:
+            record = graph.edges[step["edge"]] if graph is not None else step
+            if graph is None and "source" not in record:
+                print("      来源未随旧证书保存")
+            else:
+                print("      " + (record.get("source") or "未录入来源"))
     if not hit["steps"]:
         print("    起点即命中")
 
@@ -66,22 +70,47 @@ def main(argv=None):
     d = commands.add_parser("diff", help="compare two recorded results of the same query")
     d.add_argument("before")
     d.add_argument("after")
+    d.add_argument("--before-graph", help="verify and recover sources from the earlier archive")
+    d.add_argument("--after-graph", help="verify and recover sources from the later archive")
+    d.add_argument("--report-json", action="store_true", help="include snapshots, query and evidence coverage")
     for p in (q, r, d):
         p.add_argument("--json", action="store_true", help="machine-readable stdout")
     args = parser.parse_args(argv)
     try:
         if args.cmd == "diff":
-            changes = compare(load(args.before), load(args.after))
-            if args.json:
-                print(json.dumps(changes, indent=2, ensure_ascii=False))
+            report = diff_report(load(args.before), load(args.after),
+                                 Graph(load(args.before_graph)) if args.before_graph else None,
+                                 Graph(load(args.after_graph)) if args.after_graph else None)
+            changes = report["changes"]
+            if args.json or args.report_json:
+                print(json.dumps(report if args.report_json else changes, indent=2, ensure_ascii=False))
             else:
-                print(f"变更端点 {len(changes)}")
+                print(f"起点 {report['start']}  /  表达式 {report['expression']}")
+                print("目录快照 " + ("相同" if report["same_graph"] else "不同"))
+                print(f"  before {report['before_graph_sha256']}\n  after  {report['after_graph_sha256']}")
+                if not report["witness_sources_compared"]:
+                    print("旧证书缺少来源字段；可用 --before-graph 或 --after-graph 指定原快照以核对出处。")
+                counts = report["counts"]
+                print(f"端点新增 {counts['added']} · 移除 {counts['removed']} · 已有端点的记录更正 {counts['changed']}")
                 for change in changes:
-                    print(f"{change['change']}  {change['node']}")
+                    reasons = " · " + ", ".join(change["reasons"]) if change["reasons"] else ""
+                    print(f"{change['change']}  {change['node']}{reasons}")
                     for side in ("before", "after"):
                         if change[side] is not None:
                             print(side)
-                            show(change[side])
+                            show(change[side], sources=True)
+                edits = report["catalogue_edits"]
+                if edits is not None:
+                    print(f"目录记录更正 {len(edits)}")
+                    for edit in edits:
+                        print(f"  {edit['section']} [{edit['id']}] {edit['change']}")
+                        for field, values in edit["fields"].items():
+                            sides = [json.dumps(values[s], ensure_ascii=False) if s in values else "〈缺字段〉"
+                                     for s in ("before", "after")]
+                            print(f"    {field}: {sides[0]} → {sides[1]}")
+                        for side in ("before", "after"):
+                            used = ", ".join(edit[side + "_hits"]) or "无"
+                            print(f"    {side} 经过此记录的见证端点：{used}")
             return 0
         graph = Graph(load(args.graph))
         if args.cmd == "query":

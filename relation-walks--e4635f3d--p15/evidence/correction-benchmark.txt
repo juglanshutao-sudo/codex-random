@@ -1,0 +1,10 @@
+scenario                   min ties(X)   changed endpoints     edited records / after witness users
+identical                     2       []                               []
+reorder                       2       []                               []
+used-source                   2       [('X', 'changed', ['source'])]   [('ac', ['X'])]
+unused-source                 2       []                               [('x2', [])]
+remove-tied-edge              1       [('X', 'changed', ['route'])]    [('x1', [])]
+remove-shortcut               2       [('X', 'changed', ['route'])]    [('ac', [])]
+add-edition                   2       [('W', 'added', [])]             [('cd', ['W'])]
+rename                        2       [('Y', 'changed', ['name'])]     [('Y', ['Y'])]
+PASS · 8 correction scenarios, 9 fresh query/certificate/audit runs, exhaustive tied minima.

@@ -8,7 +8,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from catalogue import Graph, compare, issue, replay
+from catalogue import Graph, compare, diff_report, issue, replay
 from engine import query
 from oracle import accepts, distances, reachable
 from pathlang import parse
@@ -98,6 +98,59 @@ class Tests(unittest.TestCase):
             compare(issue(before, "A", "r"), issue(after, "B", "r"))
         with self.assertRaisesRegex(ValueError, "fingerprint"):
             replay(after, issue(before, "A", "r"))
+
+    def test_source_capture_change_and_tampering(self):
+        doc = json.loads((HERE / "examples/catalogue.json").read_text())
+        old_graph = Graph(doc)
+        before = issue(old_graph, "xml98", "(^priorEdition)*/editor")
+        revised = copy.deepcopy(doc)
+        edge = next(e for e in revised["edges"] if e["id"] == "xml00-prior")
+        del edge["source"]
+        new_graph = Graph(revised)
+        after = issue(new_graph, "xml98", before["expression"])
+        report = diff_report(before, after, old_graph, new_graph)
+        self.assertEqual(report["counts"], {"added": 0, "removed": 0, "changed": 2})
+        self.assertEqual([c["node"] for c in report["changes"]], ["maler", "yergeau"])
+        record, = report["catalogue_edits"]
+        self.assertEqual(record["before_hits"], record["after_hits"])
+        self.assertNotIn("after", record["fields"]["source"])
+        forged = copy.deepcopy(after)
+        step = next(s for h in forged["hits"] for s in h["steps"] if s["edge"] == edge["id"])
+        self.assertIsNone(step["source"])
+        step["source"] = "false locator"
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            replay(new_graph, forged)
+        del step["source"]
+        with self.assertRaisesRegex(ValueError, "missing certificate source"):
+            replay(new_graph, forged)
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
+            diff_report(before, after, new_graph, new_graph)
+
+    def test_legacy_coverage_and_reopen(self):
+        old = json.loads((HERE / "evidence/legacy-result.json").read_text())
+        graph = Graph(json.loads((HERE / "examples/catalogue.json").read_text()))
+        new = issue(graph, old["start"], old["expression"])
+        self.assertEqual(replay(graph, old, audit=True), 5)
+        self.assertFalse(diff_report(old, new)["witness_sources_compared"])
+        verified = diff_report(old, new, graph)
+        self.assertTrue(verified["witness_sources_compared"])
+        self.assertTrue(verified["same_graph"])
+        self.assertEqual(verified["changes"], [])
+        self.assertIsNone(verified["catalogue_edits"])
+
+    def test_raw_metadata_and_zero_step_impacts(self):
+        data = {"nodes": [{"id": "A", "edition": 1}], "edges": []}
+        g = Graph(data)
+        after_data = copy.deepcopy(data)
+        after_data["nodes"][0]["edition"] = True
+        h = Graph(after_data)
+        report = diff_report(issue(g, "A", "r*"), issue(h, "A", "r*"), g, h)
+        self.assertFalse(report["same_graph"])
+        self.assertEqual(report["changes"], [])
+        change, = report["catalogue_edits"]
+        self.assertEqual(list(change["fields"]), ["edition"])
+        self.assertEqual(change["before_hits"], ["A"])
+        self.assertEqual(change["after_hits"], ["A"])
 
     def test_cli_recover(self):
         graph = str(HERE / "examples" / "catalogue.json")

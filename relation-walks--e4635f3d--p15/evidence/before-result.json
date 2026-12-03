@@ -1,5 +1,5 @@
 {
-  "schema": "relation-walks/1",
+  "schema": "relation-walks/2",
   "graph_sha256": "a512bd46b6564dff90ef1fee2727a8c36c4ed079e6cdef3b1646def1924a7efd",
   "start": "xml98",
   "expression": "(^priorEdition)*/editor",
@@ -14,7 +14,8 @@
           "direction": "+",
           "from": "xml98",
           "to": "bray",
-          "label": "editor"
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
         }
       ]
     },
@@ -28,14 +29,16 @@
           "direction": "-",
           "from": "xml98",
           "to": "xml00",
-          "label": "priorEdition"
+          "label": "priorEdition",
+          "source": "https://www.w3.org/TR/2000/REC-xml-20001006"
         },
         {
           "edge": "xml00-maler",
           "direction": "+",
           "from": "xml00",
           "to": "maler",
-          "label": "editor"
+          "label": "editor",
+          "source": "https://www.w3.org/TR/2000/REC-xml-20001006"
         }
       ]
     },
@@ -49,7 +52,8 @@
           "direction": "+",
           "from": "xml98",
           "to": "paoli",
-          "label": "editor"
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
         }
       ]
     },
@@ -63,7 +67,8 @@
           "direction": "+",
           "from": "xml98",
           "to": "sperberg",
-          "label": "editor"
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
         }
       ]
     }

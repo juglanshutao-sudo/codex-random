@@ -13,6 +13,8 @@ import wave
 import numpy as np
 from scipy.io import wavfile
 
+from box_ids import box_id
+
 ANGLE_EPS = 1e-6
 EDGE_EPS = 1e-10
 
@@ -29,7 +31,7 @@ def table(path, fields):
 
 
 def geometry(path, omit):
-    boxes = sorted([(int(r["channel"]), r["box"].strip(), float(r["az_deg"]))
+    boxes = sorted([(int(r["channel"]), box_id(r["box"]), float(r["az_deg"]))
                     for r in table(path, ["channel", "box", "az_deg"])])
     names = [b[1] for b in boxes]
     if [b[0] for b in boxes] != list(range(1, len(boxes) + 1)):
@@ -38,6 +40,7 @@ def geometry(path, omit):
         raise ValueError("box IDs must be unique and nonempty")
     if not all(math.isfinite(b[2]) for b in boxes):
         raise ValueError("speaker angles must be finite")
+    omit = [box_id(name) for name in omit]
     if set(omit) - set(names):
         raise ValueError("unknown omitted box: " + ", ".join(sorted(set(omit) - set(names))))
     active = sorted((b[2] % 360, b[0] - 1) for b in boxes if b[1] not in omit)
@@ -192,7 +195,7 @@ def main():
     mix = commands.add_parser("render", help="render PCM16 multichannel WAV and evidence")
     for sub in [inspect, mix]:
         sub.add_argument("layout")
-        sub.add_argument("--omit", action="append", default=[], metavar="BOX")
+        sub.add_argument("--omit", action="append", type=box_id, default=[], metavar="BOX")
     mix.add_argument("path")
     mix.add_argument("source")
     mix.add_argument("out")

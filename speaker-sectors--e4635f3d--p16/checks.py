@@ -1,5 +1,6 @@
 """Regression checks for physical routing, seam, holes, CLI recovery and PCM."""
 import csv
+import json
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,7 @@ from scipy.io import wavfile
 
 from vbap import gains, geometry
 from verify import audit
+from linecheck import check as check_line, make as make_line, plan as plan_line
 
 ROOT = Path(__file__).resolve().parent
 EX = ROOT / "examples"
@@ -82,6 +84,87 @@ class Bench(unittest.TestCase):
         self.assertEqual(result["muted_frame_ranges_half_open"], [[0, 67200], [115201, 134400]])
         self.assertFalse(decoded[:, 1].any())
         self.assertIn("already exists", self.cli(*args).stderr)
+
+    def test_box_outer_spaces_across_commands(self):
+        layout = self.layout("3, FR,-43\n1, SL ,94\n5,FL ,46\n2, RR ,-142\n4,C,0\n")
+        omit = " RR "
+        result = self.cli("inspect", layout, "--omit", omit)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([s["ccw_span_deg"] for s in json.loads(result.stdout) if not s["covered"]], [223])
+        output = self.d / "spaced"
+        run = self.cli("render", layout, EX/"lap.csv", EX/"cue.wav", output,
+                       "--omit", omit, "--on-gap", "mute")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        summary, _ = audit(layout, EX/"lap.csv", EX/"cue.wav", output, [omit])
+        self.assertEqual(summary["trace_rows_verified"], 561)
+        self.assertEqual(summary["rms_full_scale"]["RR"], 0)
+
+    def test_trace_tampering(self):
+        folder = self.d/"small"
+        src = self.d/"source.wav"
+        wavfile.write(src, 8000, np.full(88, 8192, dtype=np.int16))
+        route = self.d/"keys.csv"
+        route.write_text("time_s,az_deg\n0,170\n.011,190\n")
+        run = self.cli("render", EX/"boxes.csv", route, src, folder, "--trace-step", "8")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        report, _ = audit(EX/"boxes.csv", route, src, folder)
+        self.assertEqual(report["trace_rows_verified"], 12)
+        trace = folder/"trace.csv"
+        with trace.open() as f:
+            good = list(csv.reader(f))
+        cases = {"empty": [], "header_only": good[:1], "missing_last": good[:-1],
+                 "skip_interior": good[:4]+good[5:], "extra": good+[good[-1]]}
+        for column, value in [(0, "1"), (1, ".75"), (2, "530"), (3, "gap"), (4, "FR"), (5, "0.25")]:
+            altered = [row[:] for row in good]
+            altered[1][column] = value
+            cases["column_" + str(column)] = altered
+        for label, altered in cases.items():
+            with self.subTest(label=label):
+                with trace.open("w", newline="") as f:
+                    csv.writer(f).writerows(altered)
+                with self.assertRaisesRegex(ValueError, "trace.csv"):
+                    audit(EX/"boxes.csv", route, src, folder)
+        with trace.open("w", newline="") as f:
+            csv.writer(f).writerows(good)
+        audit(EX/"boxes.csv", route, src, folder)
+
+    def test_gap_edge_reversal_pcm(self):
+        cfg = self.layout("3,East,90\n1,North,0\n2,South,180\n")
+        src = self.d/"constant.wav"
+        wavfile.write(src, 8000, np.full(640, 10000, dtype=np.int16))
+        path = self.d/"reverse.csv"
+        path.write_text("time_s,az_deg\n0,0\n.02,-5\n.04,0\n.06,5\n.08,-5\n")
+        folder = self.d/"edges"
+        result = self.cli("render", cfg, path, src, folder, "--on-gap", "mute", "--trace-step", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        measured, (_, _, _, actual, _) = audit(cfg, path, src, folder)
+        self.assertEqual(measured["muted_frame_ranges_half_open"], [[1,320],[561,640]])
+        self.assertEqual(measured["trace_rows_verified"], 640)
+        for frame in [0,320,560]:
+            self.assertEqual(actual[frame].tolist(), [10000,0,0])
+        self.assertFalse(actual[[1,319,561,639]].any())
+        self.assertGreater(actual[559,2], 0)
+        for width, available in [(179.999998, True), (179.9999995, False), (180.0, False)]:
+            geom = geometry(self.layout(f"1,A,0\n2,B,{width}\n"), [])
+            self.assertEqual(bool(gains([width/2],geom)[1][0]), available)
+            self.assertTrue(gains([0,width],geom)[1].all())
+
+    def test_linecheck_disabled_slot_and_bleed(self):
+        schedule = plan_line(EX/"boxes.csv", ["RR"])
+        folder = self.d/"patch"
+        make_line(folder, schedule)
+        result = check_line(folder, schedule)
+        self.assertEqual([r["counted_pulses"] for r in result["slots"]], [1,0,3,4,5])
+        rate, data = wavfile.read(folder/"linecheck.wav")
+        original = data.copy()
+        data[6000,2] = 321
+        wavfile.write(folder/"linecheck.wav", rate, data)
+        with self.assertRaisesRegex(ValueError, "bleed"):
+            check_line(folder, schedule)
+        original[:,4] = 0
+        wavfile.write(folder/"linecheck.wav", rate, original)
+        with self.assertRaisesRegex(ValueError, "wrong pulses"):
+            check_line(folder, schedule)
 
     def test_source_widths_at_speaker(self):
         route = self.d / "hold.csv"
