@@ -7,20 +7,7 @@ import json
 import numpy as np
 from textile import Setup, BOARDS, field, layer, unfold, textile
 from books import board_pdf, folio
-
-
-def trace(cfg,board,dose,x,y):
-    n=cfg.px
-    if not (0<=x<n*cfg.cols and 0<=y<n*cfg.rows):
-        raise ValueError("pixel outside cloth")
-    c,u=divmod(x,n)
-    r,v=divmod(y,n)
-    if c%2: u=n-1-u
-    if r%2: v=n-1-v
-    z=layer(cfg,r,c)
-    return dict(pixel=[x,y],panel_row_col=[r+1,c+1],layer=z+1,
-                folded_px=[u,v],folded_mm=[round(u*cfg.pitch/(n-1),4), round(v*cfg.pitch/(n-1),4)],
-                board=board,dose=dose,uptake=float(field(cfg,board,dose,z)[v,u]))
+from tracing import trace, open_pixel, make_case
 
 
 def edition(cfg,doses,out):
@@ -40,9 +27,10 @@ def edition(cfg,doses,out):
             records.append(dict(file=filename,board=key,dose=dose,mean=float(amount.mean()),
                                 white_fraction=float((amount==0).mean())))
         all_images[key]=images
-    folio(out/'folio.pdf',cfg,all_images,doses)
+    case=make_case(cfg,doses)
+    folio(out/'folio.pdf',cfg,all_images,doses,case)
     board_pdf(out/'boards.pdf',cfg)
-    (out/'register.json').write_text(json.dumps(dict(config=vars(cfg),doses=doses,boards=BOARDS,swatches=records),indent=2)+'\n')
+    (out/'register.json').write_text(json.dumps(dict(config=vars(cfg),doses=doses,boards=BOARDS,swatches=records,trace_case=case),indent=2)+'\n')
     with (out/'foldmap.csv').open('w',newline='') as f:
         writer=csv.writer(f)
         writer.writerow(['panel_row','panel_col','layer_from_top','mirror_x','mirror_y'])
@@ -59,13 +47,19 @@ def main():
     p.add_argument('--px',type=int,default=192,help='pixels per panel')
     p.add_argument('--doses',type=float,nargs=3,default=[0.9,1.65,2.7])
     p.add_argument('--out',type=Path,default=Path('edition'))
-    p.add_argument('--trace',type=int,nargs=2,metavar=('X','Y'))
+    query=p.add_mutually_exclusive_group()
+    query.add_argument('--unfold',type=int,nargs=3,metavar=('LAYER','U','V'),
+                       help='locate a folded pixel on the open cloth (layer counts from one)')
+    query.add_argument('--trace',type=int,nargs=2,metavar=('X','Y'))
     p.add_argument('--board',choices=[*BOARDS,'open','sealed'],default='drift',help='board for trace query')
     p.add_argument('--dose',type=float,default=2.7,help='relative immersion for trace query')
     a=p.parse_args()
     try:
         cfg=Setup(a.cols,a.rows,a.pitch,a.px)
-        if a.trace is not None:
+        if a.unfold is not None:
+            xy=open_pixel(cfg,*a.unfold)
+            print(json.dumps(trace(cfg,a.board,a.dose,*xy),indent=2))
+        elif a.trace is not None:
             print(json.dumps(trace(cfg,a.board,a.dose,*a.trace),indent=2))
         else:
             edition(cfg,a.doses,a.out)

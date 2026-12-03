@@ -9,6 +9,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 from studio import edition,trace
+from tracing import open_pixel
 from textile import Setup, unfold, layer
 
 
@@ -37,13 +38,29 @@ def main():
             assert np.all(op>=f)
             if b=='sealed': assert f.max()==0
             for x,y in [(0,0),(13,24),(cfg.cols*cfg.px-2,cfg.rows*cfg.px-1)]:
-                assert trace(cfg,b,2.7,x,y)['uptake']==f[y,x]
+                sample=trace(cfg,b,2.7,x,y)
+                assert sample['uptake']==f[y,x]
+                assert open_pixel(cfg,sample['layer'],*sample['folded_px'])==(x,y)
             result.append(dict(shape=[cols,rows],board=b,zero_max=float(zero.max()),seam=float(max(seam)),
                                avg=[round(float(v.mean()),6) for v in (a,d,f)]))
-    tests=[['--pitch','nan'],['--rows','0'],['--doses','0.9','0.8','1.1'],['--trace','-1','10'],['--trace','2','3','--dose','nan']]
+    tests=[['--pitch','nan'],['--rows','0'],['--doses','0.9','0.8','1.1'],['--trace','-1','10'],['--trace','2','3','--dose','nan'],['--unfold','0','0','0'],['--unfold','16','0','0'],['--unfold','2','192','10'],['--unfold','2','0','-1'],['--unfold','1','0','0','--trace','0','0']]
     for opts in tests:
         cmd=subprocess.run([sys.executable,'-B','studio.py']+opts,capture_output=True,text=True)
         assert cmd.returncode==2,(opts,cmd.stderr)
+    count=0
+    for cols,rows in [(1,1),(4,2),(5,3),(4,3),(5,2)]:
+        cfg=Setup(cols,rows,48,32)
+        n=cfg.px
+        source=np.arange(n*n).reshape(n,n)
+        for r in range(rows):
+            for c in range(cols):
+                z=layer(cfg,r,c)+1
+                oriented=source[::-1 if r%2 else 1,::-1 if c%2 else 1]
+                for y,x in np.ndindex(n,n):
+                    v,u=divmod(int(oriented[y,x]),n)
+                    assert open_pixel(cfg,z,u,v)==(c*n+x,r*n+y)
+                    count+=1
+    print('Inverse locator matched independently mirrored raster pixels:',count)
     print(json.dumps(result,indent=2))
     print('CLI rejected:',tests)
     if args.replay:

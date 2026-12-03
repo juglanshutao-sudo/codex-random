@@ -4,7 +4,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
-from textile import BOARDS,RGB,LEVELS,layer,field,textile
+from textile import BOARDS,RGB,LEVELS,layer,field
 import numpy as np
 from PIL import Image
 
@@ -30,7 +30,7 @@ def picture(p,img,x,y,w,h):
     p.drawImage(ImageReader(img),x,y,w,h)
 
 
-def folio(path,cfg,images,doses):
+def folio(path,cfg,images,doses,case):
     W,H=720,530
     p=Canvas(str(path),pagesize=(W,H),invariant=1,pageCompression=1)
     p.setTitle('Snow between boards | Indigo study')
@@ -56,21 +56,22 @@ def folio(path,cfg,images,doses):
     txt(p,30,499,'CLAMP / INDIGO',10,'Helvetica-Bold');txt(p,545,499,'PROCESS     /     03',10,'Courier',muted)
     rule(p,30,490,690,490)
     txt(p,30,449,'The immersion register',37,'Times-Italic')
-    for j,(key,name) in enumerate([('drift','BIAS'),('sill','SILL'),('open','EXPOSED')]):
+    r,c=cfg.rows//2,cfg.cols//2
+    for j,key in enumerate(('drift','sill','open')):
         baseline=313-112*j
-        txt(p,30,baseline+38,name,10,'Courier-Bold',verm)
+        txt(p,30,baseline+38,key.upper(),10,'Courier-Bold',verm)
         for k,d in enumerate(doses):
             xx=123+192*k
             if j==0:txt(p,xx,416,f'DOSE  {d:g}',10,'Courier')
             # Center a common folded-panel footprint for side-by-side comparison.
             im=images[key][k]
-            u=cfg.px*(cfg.cols//2)
-            v=cfg.px*(cfg.rows//2)
+            u=cfg.px*c
+            v=cfg.px*r
             crop=im.crop((u,v,u+cfg.px,v+cfg.px))
             picture(p,crop,xx,baseline,92,92)
     rule(p,30,65,690,65)
-    txt(p,30,44,'The same central panel in all nine windows. Exposure increases from left to right.',13,'Times-Roman')
-    txt(p,30,25,'EXPOSED  /  packet without either board. Relative immersion units. Simulated cotton.',9,'Courier',muted)
+    txt(p,30,44,f'Row {r+1} / Column {c+1} / Layer {layer(cfg,r,c)+1}     Each window samples this panel of the opened cloth.',13,'Times-Roman')
+    txt(p,30,25,'DRIFT = bias board. SILL = rectangular board. OPEN = unclamped packet. Relative dose.',9,'Courier',muted)
     p.showPage()
     p.setFillColor(HexColor(paper));p.rect(0,0,W,H,fill=1,stroke=0)
     txt(p,30,499,'CLAMP / INDIGO',10,'Helvetica-Bold')
@@ -101,6 +102,8 @@ def folio(path,cfg,images,doses):
     rule(p,30,92,690,92)
     txt(p,30,65,'The solid bars locate the boards. Pale columns are the regions they protect.',13,'Times-Roman')
     txt(p,30,42,'One horizontal band per layer. Physical thickness exaggerated.',10,'Courier',muted)
+    p.showPage()
+    trace_plate(p,cfg,images,case)
     p.showPage();p.save()
 
 
@@ -112,7 +115,7 @@ def board_pdf(path,cfg):
         txt(p,37,H-40,'CLAMP / INDIGO',11,'Helvetica-Bold')
         txt(p,414,H-40,'PATTERN   /   0'+str(i+1),10,'Courier',muted)
         rule(p,37,H-50,W-37,H-50)
-        txt(p,37,H-105,'Bias board' if key=='drift' else 'Sill board',36,'Times-Italic')
+        txt(p,37,H-105,'DRIFT / Bias board' if key=='drift' else 'SILL / Rectangular board',36,'Times-Italic')
         txt(p,37,H-131,'Cut both solid contours. Dashed squares register the folded packet.',12,'Times-Roman')
         pitch=cfg.pitch*mm
         for k,center in enumerate((W*0.27,W*0.73)):
@@ -156,3 +159,67 @@ def board_pdf(path,cfg):
         txt(p,240,52,'A4   /   PRINT AT 100%   /   ACTUAL SIZE',10,'Courier')
         p.showPage()
     p.save()
+
+
+def trace_plate(p,cfg,images,case):
+    """Two views of the same panel, with probes pinned to physical sample centres."""
+    p.setFillColor(HexColor(paper))
+    p.rect(0,0,720,530,fill=1,stroke=0)
+    txt(p,30,499,'CLAMP / INDIGO',10,'Helvetica-Bold')
+    txt(p,531,499,'DYE TRACE   /     05',10,'Courier',muted)
+    rule(p,30,490,690,490)
+    txt(p,30,444,'Two points across a fold',38,'Times-Italic')
+    r,c=case['panel_row_col']
+    dose_label=' / '.join(f'{v:g}' for v in case['doses'])
+    txt(p,30,417,f'DRIFT  /  Row {r} / Column {c} / Layer {case["layer"]}    Doses {dose_label}',11,'Courier')
+    n=cfg.px
+    side=180
+    top=371
+    left,right=76,435
+    origin=[(c-1)*n,(r-1)*n]
+    crop=images['drift'][-1].crop((*origin,origin[0]+n,origin[1]+n))
+    picture(p,crop,left,top-side,side,side)
+    txt(p,left,384,'OPENED PANEL',10,'Courier-Bold')
+    txt(p,right,384,'BOARD REGISTRATION',10,'Courier-Bold')
+    p.setFillColor(HexColor('#ebe6d4'))
+    p.setStrokeColor(HexColor(muted))
+    p.rect(right,top-side,side,side,fill=1)
+    path=p.beginPath()
+    for i,(u,v) in enumerate(BOARDS['drift']):
+        (path.moveTo if i==0 else path.lineTo)(right+u*side,top-v*side)
+    path.close()
+    p.setFillColor(HexColor('#a8bcb6'))
+    p.setStrokeColor(HexColor(ink))
+    p.drawPath(path,fill=1,stroke=1)
+    for point in case['points']:
+        local=[a-b for a,b in zip(point['pixel'],origin)]
+        cloth_uv=[(v+0.5)/n for v in local]
+        board_uv=[v/(n-1) for v in point['folded_px']]
+        for xx,uv in [(left,cloth_uv),(right,board_uv)]:
+            x=xx+uv[0]*side
+            y=top-uv[1]*side
+            p.setStrokeColor(HexColor('#fffcee'))
+            p.setFillColor(HexColor(verm))
+            p.circle(x,y,4,fill=1)
+            p.circle(x+11,y+11,7,fill=1)
+            txt(p,x+8.4,y+8.3,point['mark'],8,'Helvetica-Bold','#fffcee')
+    rule(p,285,278,406,278)
+    rule(p,406,278,401,282)
+    rule(p,406,278,401,274)
+    flips=[name for name,k in [('X','mirror_x'),('Y','mirror_y')] if case[k]]
+    txt(p,286,289,('MIRROR '+' + '.join(flips)) if flips else 'SAME ORIENTATION',9,'Courier',muted)
+    txt(p,left,168,f'Origin in full cloth ({origin[0]}, {origin[1]}) px',9,'Courier')
+    txt(p,right,168,'Shaded area = nominal board cover',9,'Courier')
+    rule(p,30,150,690,150)
+    for x,title in [(30,'MARK'),(80,'CLOTH PIXEL'),(210,'FOLDED PIXEL'),(345,'UPTAKE, THREE DOSES'),(572,'OPEN / LAST')]:
+        txt(p,x,132,title,9,'Courier-Bold',muted)
+    for i,point in enumerate(case['points']):
+        y=107-24*i
+        txt(p,30,y,point['mark'],12,'Helvetica-Bold',verm)
+        for x,k in [(80,'pixel'),(210,'folded_px')]:
+            txt(p,x,y,str(tuple(point[k])),11,'Courier')
+        txt(p,345,y,'  '.join(f'{v:.3f}' for v in point['uptake']),11,'Courier')
+        txt(p,572,y,f'{point["open_last"]:.3f}',11,'Courier')
+    rule(p,30,63,690,63)
+    txt(p,30,42,'Compare each mark with the same pixel in the unclamped packet at the final immersion.',12,'Times-Roman')
+    txt(p,30,23,'Coordinates start at the upper left. Uptake ranges from 0 (undyed) to 1 (saturated).',9,'Courier',muted)
