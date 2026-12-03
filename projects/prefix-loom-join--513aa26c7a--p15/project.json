@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P15",
+  "slot": "P15",
+  "title": "逐列会合 · 多表联接执行器",
+  "category": "G",
+  "owner": "/root/p15",
+  "purpose": "查询引擎学习者用同一组整数关系枚举环形图案，比较列顺序与偏斜数据怎样改变候选键的访问工作。",
+  "main_user_action": "加载带列名的表，指定全局变量顺序，在三角形或其他多关系查询中观察每层哪些候选键可共同延伸；导出结果并切换变量顺序比较。",
+  "core_mechanism": "按全局列序为每个输入关系建立有序前缀树。逐变量对包含该变量的关系的当前子节点执行 leapfrog seek 求交，匹配后下降，回溯时复位各自游标。",
+  "inputs_outputs": "整数集关系、自然联接变量顺序 → 有序结果行、逐层开树与 seek 次数、命中前缀及可对照的二元联接中间行数。",
+  "keywords": [
+    "多表联接",
+    "前缀交集",
+    "SQLite"
+  ],
+  "project_path": "projects/prefix-loom-join--513aa26c7a--p15",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": false,
+  "run": "python3 -B loom.py run examples/tiny.json --order b c a --trace 8 --binary-plan R S T -o /tmp/prefix-loom-result.json",
+  "demo": "evidence/tiny-result.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "verify.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P15.json"
+}

@@ -1,0 +1,16 @@
+sub-01_task-rest_acq-default_bold.nii.gz before/after [TR, TE]: [[1.0, 0.04], [2.0, 0.04]]
+sub-01_task-rest_acq-longtr_bold.nii.gz before/after [TR, TE]: [[3.0, 0.04], [3.0, 0.04]]
+PASS independent literal expectations, both scans
+test_empty_dataset_or_derivative_root_rejected (__main__.PreviewTest.test_empty_dataset_or_derivative_root_rejected) ... ok
+test_example_export_and_reopen (__main__.PreviewTest.test_example_export_and_reopen) ... ok
+test_export_existing_or_raw_refused (__main__.PreviewTest.test_export_existing_or_raw_refused) ... ok
+test_invalid_inputs_never_publish (__main__.PreviewTest.test_invalid_inputs_never_publish) ... ok
+test_missing_null_false_numeric_and_noop (__main__.PreviewTest.test_missing_null_false_numeric_and_noop) ... ok
+test_same_directory_even_disjoint_keys_is_ambiguous (__main__.PreviewTest.test_same_directory_even_disjoint_keys_is_ambiguous) ... ok
+test_sibling_session_participant_task_and_derivatives (__main__.PreviewTest.test_sibling_session_participant_task_and_derivatives) ... ok
+test_source_only_fallback_and_top_level_replacement (__main__.PreviewTest.test_source_only_fallback_and_top_level_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.784s
+
+OK
