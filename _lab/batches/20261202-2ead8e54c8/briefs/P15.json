@@ -1,0 +1,42 @@
+{
+  "slug": "thumbstage",
+  "title": "第三个拇指印",
+  "category": "A",
+  "purpose": "给读者一部可以现场表演、也能拿在手上翻的原创无字小剧：空游泳池里的水、队列与月光各自经过同一个夜晚。",
+  "action": "把拇指置于书口上、中、下三处之一，按相同方向松页。换握点后同一册显出另一组原创连续画；可重放、看叶序、印出裁切模板。",
+  "mechanism": "二十四张原画分为三轨、每轨八幕。将每轨的场序交错配帖，在书口为所属握点保留凸台，另两段切短。独立模拟捏住某一高度再释放会打开的叶序，并生成单面八开裁切、贴序、装订清单。",
+  "io": "拇指握点、翻页进度 → 无字戏的三种观看次序、带叶号的原大纸样、按几何截取回读的对应表。",
+  "differences": [
+    "crease-choir--ad33--p12 的读者逐扇翻三块地图门并组合证词；本作沿同一书口的高度抓取交错叶，给观众表演三条连续动画。",
+    "sliceform-theatre--18dc73--p10 交叉插接正交截片以获得静态立体，本作输入握点，输出随触感检索的连续画序。"
+  ],
+  "risk": "实体纸张摩擦和裁口公差会影响露页；数字版可独立完成表演，未亲自裁制时纸本标明数字验证的纸样。",
+  "validation": "让独立程序读取导出的书口形状，在三个握点区间内采样，分别重获八幕且同轨顺序无遗漏。在桌面与小屏实际表演三遍，逐幕核对视线高度和动作连续性。纸本另验原寸、裁口容错及装订朝向。",
+  "refs": [
+    {
+      "title": "The Metropolitan Museum of Art – The Transforming Book",
+      "url": "https://www.metmuseum.org/perspectives/library-blow-book",
+      "observation": "馆员把反复出现的图像和书口工程一起辨认为演出时使用的魔术书；连续表演比散开看单页更能说明其结构。"
+    },
+    {
+      "title": "Senate House Library – Ambigué Magique",
+      "url": "https://www.london.ac.uk/news-events/news/senate-house-library-acquires-ambigue-magique-rare-magicians-blow-book-1775",
+      "observation": "约 1775 年的实例有七系列及空白页，切口令表演者靠触感找到特定开口。"
+    },
+    {
+      "title": "The Metropolitan Museum of Art – Blow Book (Magic Book)",
+      "url": "https://www.metmuseum.org/art/collection/search/350109",
+      "observation": "馆藏条目解释同一册依次显得像空白本、线画本或彩图本，支持同页序多次揭示的演出节奏。"
+    }
+  ],
+  "difficulties": [
+    "前一叶释手后观众所见为下一叶的正面，页序和凸台必须按装订方向验证。",
+    "三组画都有独立动作弧，也要留同一空池的构图锚点让转换读得懂。"
+  ],
+  "conditions": "仅需本地浏览器；打印与纸面验证需要打印机、普通纸、裁切与装订材料。可用数字独立校样完成。",
+  "reserve": true,
+  "disposition": "合格备选",
+  "group": "creative",
+  "slot": "P15",
+  "directory": "thumbstage--2ead--p15"
+}

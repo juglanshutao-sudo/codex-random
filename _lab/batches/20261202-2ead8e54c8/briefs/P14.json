@@ -1,0 +1,44 @@
+{
+  "slug": "glacier-sestina",
+  "title": "冰川只借六个词",
+  "category": "A",
+  "purpose": "让短篇文学读者替一条正在退去的冰川选择它将教给河流的词，读到这些词后来在下游做成了什么。",
+  "action": "读完第 1、3、5 节，分别从一对尚未释放的词中选一个让它融入河水。被选词再次出现时换由河流叙述，留下的词仍由冰川叙述。回读时可改第一笔选择，逐行比较两条水路。",
+  "mechanism": "原创中文六节六行与三行尾声。每节终词按 6、1、5、2、4、3 的次序取前一节终词。三对词分别连到取水、认路与纪念三个具体困境，落选的词也有后续事件。每次选择之后的同词行用成套写好的承接句，八条路各有一个独立写作的三行尾声，各用到六个词。",
+  "io": "三处二选一的决定 → 一首可从头表演和保存的 39 行诗、三项下游决定、一份可以逐词对照的重读文本。",
+  "differences": [
+    "returning-words--386df166--p11 管理诗人自填的六节终词槽位，refrain-press--a27f--p10 管理潘顿体重复句的修订；这里每个字均由作者写好，读者决定重复词后来讲述的下游事件。",
+    "the-last-drawer--1369b9aa2b--p10 把缝纫铺遗物分给来客，以物主生成收据；本作让意义随同一个词的轮转而转变，读者的决定只有到该词在后续诗节归来时才显形。",
+    "verse-wheel--b7f31--p10 按感官站点与种子生成行旅，promptbook-for-a-missing-chair--1369b9aa2b--p12 让三人通过口头尾词交接舞台提示；本作是单人阅读的冰川寓言。"
+  ],
+  "risk": "程序可以验证词位，却无法证明八条路都能读得通。写作成本集中在状态改变后的因果与八个有声调差异的结尾。",
+  "validation": "穷举 8 条选择并检查各有 39 行、各节终词次序及尾声六词覆盖；对只改一处选择的成对路线核实相应词下次归来时出现具体后果。阅读全文，独立读者需能从两条不同路径中指出谁取得水、谁记下地点或谁保留名字的不同；只见代词、色彩变化不算通过。",
+  "refs": [
+    {
+      "title": "Academy of American Poets – Sestina",
+      "url": "https://poets.org/glossary/sestina",
+      "observation": "给出六次复现的精确序列和三行尾声中六个词的分布，可以逐路核对格律。"
+    },
+    {
+      "title": "Flexing the Form – Contemporary Innovation in the Sestina",
+      "url": "https://poets.org/text/flexing-form-contemporary-innovation-sestina",
+      "observation": "文章比较同一个词如何在不同诗节转义，并指出有作品在第四节附近让叙事利害改变，为下游叙事的转折提供对照。"
+    },
+    {
+      "title": "inkle – Writing with ink",
+      "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+      "observation": "选择可以汇流，条件文本可以保存早先选择的影响；用这种结构将八路规模收束到有明确依据的句子与尾声。"
+    }
+  ],
+  "difficulties": [
+    "用固定终词写出自然、具体的中文，不同路线要保持声音与时态一致。",
+    "每个可达状态都须有完整的下游事件，两个选择产生的差别必须可读、可指出。"
+  ],
+  "conditions": "本地 HTML 或文本终端，原创文字，无需模型或网络；已在设计试算中确认置换周期为六且三个不重叠的词对产生八种不同状态。成品的文学质量留待实际朗读与路线盲评。",
+  "reserve": false,
+  "disposition": "推荐",
+  "design": "每次只排一节诗，保留宽行距。两个可融词直接出现在该节的行末，历史词可回看，打印稿保留说话者和节次。",
+  "group": "creative",
+  "slot": "P14",
+  "directory": "glacier-sestina--2ead--p14"
+}

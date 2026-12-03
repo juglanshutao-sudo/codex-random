@@ -1,0 +1,13 @@
+{
+  "project_id": "20261202-2ead8e54c8-P04",
+  "batch_id": "20261202-2ead8e54c8",
+  "title": "室友偏好修订谱",
+  "category": "F",
+  "version": "V1",
+  "status": "独立审查中",
+  "owner": "/root/p04",
+  "core_mechanism": "在完美配对与阻挡边两端的提升阈值上搜索，给出使严格室友偏好可稳定配对的最短相邻交换证书。",
+  "keywords": ["稳定室友", "相邻交换", "匹配", "偏好修复", "穷举验证"],
+  "run": "python repair.py solve examples/cycle4.json",
+  "demo": "evidence/cycle4-repair.json"
+}

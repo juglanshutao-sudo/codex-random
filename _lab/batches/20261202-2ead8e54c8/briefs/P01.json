@@ -1,0 +1,45 @@
+{
+  "slug": "reversal-ledger",
+  "title": "回转称量台",
+  "purpose": "帮助磁滞建模学习者判断一组翻转曲线是否足以辨认开关阈值分布并预测未测路径。",
+  "action": "改变反向扫描网格或噪声幅度，查看每个继电元的估计和留出小回线的误差。",
+  "mechanism": "从正饱和出发，降至 r 后升至 h。双稳继电元上下阈值为 u、l，且 l<u；由饱和差得到 D(r,h)=Σ[l≥r 且 u>h]w，再对这个离散尾和取混合差，获得每个权重。独立逐步翻转引擎重放留出嵌套路径。",
+  "io": "整数阈值网格、权重或反转观测、留出驱动 → 反演权重三角表、不可测单元、预测和逐点误差。",
+  "differences": [
+    "ridgeledger--13021313--p06 用单阈值累计海拔；本题通过多次反转识别多阈值的隐藏权重。",
+    "tier-turn--a91b87--p04 按存储费用触发迁移；本题比较同一输入强度下不同历史产生的输出。"
+  ],
+  "hypothesis": "完整无噪声离散观测可精确预测留出的任意网格内嵌套路径。存在记忆时，同输入仅取一个输出值的拟合在选定路径上有正误差。",
+  "baseline": "用相同训练记录按输入强度取均值，另保留使用真权重逐步翻转的仿真真值。",
+  "variables": "网格完整率、对单个测点施加的有符号扰动、嵌套路径深度；报告权重 L1、带符号负质量、最大路径误差。",
+  "falsifier": "一个完整无噪网格的权重或留出输出有非零误差即反驳精确恢复；若未见同输入异输出，记忆对照证据不足。",
+  "validation": "小网格枚举每个单位质量单元和所有短路径；对角附近定义 D(r,h<r)=D(r,r)，不能把无法实施的反转当作实测；删除一个内点后标出所有依赖它的单元，不以 0 补缺。",
+  "difficulties": [
+    "对角边界的离散差分下标",
+    "驱动跨越多个阈值时保留状态，同一场强可能输出不同。"
+  ],
+  "risk": "噪声可产生负权重，原样报告。真实材料有相互作用，合成实验只检验独立继电元假设。",
+  "uncertainty": "噪声可产生负权重，原样报告。真实材料有相互作用，合成实验只检验独立继电元假设。",
+  "refs": [
+    {
+      "title": "Preisach identification from first-order reversal branches",
+      "url": "https://www.iris.unisa.it/bitstream/11386/4649358/2/preisachLFP_v42clean_VQR2022_a.pdf#page=16",
+      "observation": "文稿以 Everett 函数将反转曲线与 Preisach 模型识别连接。"
+    },
+    {
+      "title": "Heslop et al., Estimating FORC distributions",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020JB020418",
+      "observation": "混合二阶导数会放大测量噪声；其平滑方法是噪声实验参照。"
+    },
+    {
+      "title": "Magnetic Domain State Diagnosis in Soils, Loess, and Marine Sediments From Multiple First-Order Reversal Curve-Type Diagrams",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017JB015195",
+      "observation": "实验使用相邻反转曲线和相邻观测点计算分布，可参照其观测几何。"
+    }
+  ],
+  "reserve": false,
+  "group": "research",
+  "slot": "P01",
+  "category": "F",
+  "directory": "reversal-ledger--2ead--p01"
+}

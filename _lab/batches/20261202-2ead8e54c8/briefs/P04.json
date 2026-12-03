@@ -1,0 +1,45 @@
+{
+  "slug": "roommate-repair",
+  "title": "室友偏好修订谱",
+  "purpose": "帮助匹配机制学习者测量一组严格的室友偏好距离出现稳定配对还差多少次邻位交换。",
+  "action": "输入小型虚构偏好表，查看原始阻挡对和最短相邻调整证书，逐次重放后核验每一对。",
+  "mechanism": "枚举完美配对，对每个配对以原始阻挡边构图；对一条仍未解除的边在两端分支，把该端的配偶向前提升到超过对方。每人最终成本为该行的最大必要提升量。分支限界求最小总提升，再跨配对取最小。",
+  "io": "偶数人对全体其余人的严格全排序 → 最小邻位交换数、修改记录、最终配对、前后阻挡清单。",
+  "differences": [
+    "pairseat--13021313--p11 从比较判断拟合展品排序；此处保留各自完整偏好，优化阻挡对的消除。",
+    "match-folio--33bd978d--p12 从字段证据链接两张名录；室友问题是单群体偏好且稳定性由双向偏好决定。"
+  ],
+  "hypothesis": "对固定配对，最小编辑可仅用各人的配偶向前提升实现。于是阈值分支算法与原始全邻位换位 BFS 的最短距离一致。",
+  "baseline": "四人实例从原始档案对所有相邻交换逐层 BFS，直到找到任意稳定匹配；零编辑的存在性基线直接枚举全部完美配对。",
+  "variables": "群体规模、偏好、互愿第一选择、相邻交换距离；报告代价、搜索节点、阻挡数。",
+  "falsifier": "出现一个完整四人档案使精确距离分歧、一次重放后仍有阻挡对、或报告成本与真实交换次数不同即失败。",
+  "validation": "可枚举四人的 6^4=1296 份偏好，通过从所有可稳定档案的多源 BFS 一次性获得距离；验证含无原始稳定匹配的三循环加第四人实例，以及六人多个阻挡对共用一个提升的情形。",
+  "difficulties": [
+    "同一人提升一次可消除多条阻挡边，不可直接相加",
+    "证明归约：若原在配偶上方且相距 d 的人被反序，至少 d 次换位；把配偶提升所有已消除对象中的最大距离足以同时消除这些阻挡，且不产生新阻挡。"
+  ],
+  "risk": "分支开销随人数急升；选用有限小规模的完全严格偏好。合成偏好表仅展示组合问题。",
+  "uncertainty": "分支开销随人数急升；选用有限小规模的完全严格偏好。合成偏好表仅展示组合问题。",
+  "refs": [
+    {
+      "title": "Irving, An efficient algorithm for the stable roommates problem",
+      "url": "https://www.dcs.gla.ac.uk/~pat/jchoco/roommates/papers/Comp_sdarticle.pdf",
+      "observation": "原算法给出阻挡对和不存在稳定配对的实例。"
+    },
+    {
+      "title": "University of Glasgow, Stable Roommates Program",
+      "url": "https://www.dcs.gla.ac.uk/research/algorithms/stable/software/Roommates_Ada/READ_ME_Roommates.htm",
+      "observation": "官方实现说明定义严格偏好和解的格式，可作为零编辑对照。"
+    },
+    {
+      "title": "Tan, A necessary and sufficient condition for the existence of a complete stable matching",
+      "url": "https://www.dcs.gla.ac.uk/~pat/jchoco/roommatesMorph/papers/1-s2.0-019667749190028W-main.pdf",
+      "observation": "借稳定分划表征原档案是否有解，为无解输入提供文献背景。"
+    }
+  ],
+  "reserve": false,
+  "group": "research",
+  "slot": "P04",
+  "category": "F",
+  "directory": "roommate-repair--2ead--p04"
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "hinge-rank",
+  "title": "铰架秩证",
+  "purpose": "帮助几何机构研究者区分杆数足够、图在一般位置刚性、给定坐标一阶刚性三种结论。",
+  "action": "移动一个顶点至共线位置，选择候选斜撑，查看一般位置与当前坐标的秩、运动见证和加撑前后变化。",
+  "mechanism": "对不超过九点的简单图按 Laman 子集不等式贪心选择独立杆件得一般秩；对实际二维坐标构造长度平方约束的雅可比矩阵，分数消元，比较每根候选斜撑的独立增量。",
+  "io": "顶点有理坐标、杆件、候选撑杆 → 两种秩、局部过密子集或零空间速度、候选撑杆增量。",
+  "differences": [
+    "frame-lattice--c1d9afb7--p16 求外载荷下的平衡位移与内力；本题无载荷、无固定支点，比较抽象图和具体坐标的一阶约束。"
+  ],
+  "hypothesis": "仅检查 m≥2n−3 会误判局部过密兼欠约束的图；一般位置秩也会高估存在精确共线退化的构形。",
+  "baseline": "全局杆数阈值；同图的一般位置独立边数。",
+  "variables": "边分布、是否完全共线、候选斜撑位置。指标是误判数、一般秩减坐标秩、新增秩。",
+  "falsifier": "构造反例未能分开计数/一般秩/实际秩，或给出的运动见证不能逐边保持一阶长度，即失败。",
+  "validation": "方框秩4、加对角秩5；三角形非共线秩3，共线互异坐标秩2；K4 加一个叶点满足总边数但一般秩6<7。随机小图与穷举全部边子集求最大稀疏集核对；用 Rv=0 且 v 不属于平移旋转空间核验见证。",
+  "difficulties": [
+    "一般秩需要处理超额边子集",
+    "用精确运算区分共线与极小而非零的面积。"
+  ],
+  "risk": "共线三角形可在有限运动上刚性却有一阶柔性；结果只解释瞬时速度，不从核维数推断有限运动。",
+  "uncertainty": "共线三角形可在有限运动上刚性却有一阶柔性；结果只解释瞬时速度，不从核维数推断有限运动。",
+  "refs": [
+    {
+      "title": "Jacobs & Hendrickson, An Algorithm for Two-Dimensional Rigidity Percolation",
+      "url": "https://people.engr.tamu.edu/ajiang/PebbleGame.pdf#page=4",
+      "observation": "研究一般位置二维杆铰网络的独立边与 pebble game。"
+    },
+    {
+      "title": "Connelly, Flavors of Rigidity",
+      "url": "https://pi.math.cornell.edu/~connelly/Pitt-I.pdf#page=15",
+      "observation": "给出无穷小运动与空间中平凡运动定义以及 Laman 条件。"
+    },
+    {
+      "title": "Cheng et al., Characterizing brace-minimal rigidity of square-grid frameworks with holes",
+      "url": "https://adnan-sljoka.ca/wp-content/uploads/2018/04/chks_bracing_15.pdf",
+      "observation": "方格铰架中设置斜撑会改变刚性，论文界定了特殊构形的条件。"
+    }
+  ],
+  "reserve": false,
+  "group": "research",
+  "slot": "P02",
+  "category": "F",
+  "directory": "hinge-rank--2ead--p02"
+}

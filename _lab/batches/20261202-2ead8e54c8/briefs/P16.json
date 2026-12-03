@@ -1,0 +1,42 @@
+{
+  "slug": "indigo-hinges",
+  "title": "蓝布松夹时",
+  "category": "D",
+  "reserve": true,
+  "disposition": "合格备选",
+  "purpose": "让纤维艺术创作者从折叠和夹板着手，设计解夹后显出的连续布纹。",
+  "action": "选定经纬折法，在折成的小布包上摆放、转动夹板，选一边浸入数字染槽，再逐层展开查某一朵白纹由哪一面受夹形成。",
+  "mechanism": "把每一处布面坐标映到手风琴折包的坐标、层序和正反朝向。夹板在包坐标上遮挡，浸边限定着色域；把各层的遮挡与浸边相交后逐层逆映回原布。保留重复夹染的操作次序和每格出处。",
+  "io": "布尺寸、折数与轴、夹板轮廓、浸边与颜色 → 原创布面图、逐层展开动画、可回读夹板与折叠纸样。",
+  "differences": [
+    "wax-ova--7c41--p10 按目标配色反推逐轮留蜡；本作将多层布折到同一夹板之下，图样的镜像和周期由层的几何朝向生成。",
+    "inverse-weave-lab 从成品纹样求综架与踏序；本作输出给成品布的折叠和夹染操作，不改变经纬交织。"
+  ],
+  "risk": "夹持压力、厚度与染液毛细扩散可改变实物色边。初版只承诺积层与夹板遮蔽几何，画面为理想校样。",
+  "validation": "用非对称三角夹与 L 形偏置夹检查相邻折层的镜像和朝向，再从原布上四个标记点反查夹板、折层和浸边。将 4×6 折包分别逐层铺开，检查每个格点恰好一次恢复且导出重开相同。",
+  "conditions": "本地 SVG 或 HTML，演算与纸样不依赖专用设备；艺术品用原创构形，实际布匹渗染结果单列。",
+  "difficulties": [
+    "正交褶与奇数卷数合成后的手性和层序要可追溯。",
+    "要在受夹、未浸和已染的不同状态之间提供可读的点选解释。"
+  ],
+  "refs": [
+    {
+      "title": "Textile Society of America symposium – Beni Itajime",
+      "url": "https://digitalcommons.unl.edu/tsaconf/5/",
+      "observation": "研究指出折布被两块木板压紧后选择性防染，也介绍雕版夹缬。"
+    },
+    {
+      "title": "World Shibori Network – Conversations with Cloth",
+      "url": "https://shibori.org/ana-lisa-hedstrom-and-yoshiko-iwamoto-wada-continue-conversations-with-cloth-itajime-shibori/",
+      "observation": "讨论以连续手风琴褶、几何木板产生可重复花纹及其与折纸几何的关系。"
+    },
+    {
+      "title": "House of Wandering Silk – Artisans and process",
+      "url": "https://www.wanderingsilk.org/itajime-shibori-artisans-process",
+      "observation": "工坊照片记录折叠、上夹、浸染、松夹，说明布料厚度会影响最内折层的渗透。"
+    }
+  ],
+  "group": "creative",
+  "slot": "P16",
+  "directory": "indigo-hinges--2ead--p16"
+}
