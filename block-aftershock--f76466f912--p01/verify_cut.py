@@ -56,14 +56,19 @@ def verify(design, report, swap=None):
     selected = report["cut_certificate"]
     require(report["selected_pair"] == selected["pair"], "selected pair differs")
     check_certificate(treatments, blocks, selected)
-    if "all_pair_certificates" not in report:
+    global_fields = {"all_pair_certificates", "design_breakdown_number", "most_vulnerable_pairs"}
+    present = global_fields.intersection(report)
+    if not present:
         return 1
+    missing = sorted(global_fields - present)
+    require(not missing, "incomplete global report; missing " + ", ".join(missing))
     certs = report["all_pair_certificates"]
     require([tuple(c["pair"]) for c in certs] == list(combinations(treatments, 2)), "pair coverage")
     for cert in certs:
         check_certificate(treatments, blocks, cert)
     weakest = min(c["minimum_lost_blocks"] for c in certs)
-    require(report["design_breakdown_number"] == weakest, "overall breakdown")
+    breakdown = report["design_breakdown_number"]
+    require(type(breakdown) is int and breakdown == weakest, "overall breakdown")
     require(report["most_vulnerable_pairs"] == [c["pair"] for c in certs if c["minimum_lost_blocks"] == weakest],
             "weakest pairs")
     return len(certs)

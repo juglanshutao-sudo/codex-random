@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
 from copy import deepcopy
@@ -76,6 +78,37 @@ class BlockDesignTests(unittest.TestCase):
                 wrong["reachable_after_cut"].append("other")
             with self.assertRaises(ValueError):
                 check_certificate(self.t, changed, wrong)
+
+    def test_external_global_report_must_be_complete(self):
+        design = ROOT / "examples/bridge.json"
+        full = json.loads((ROOT / "evidence/cut-baseline.json").read_text(encoding="utf-8"))
+        fields = ("all_pair_certificates", "design_breakdown_number", "most_vulnerable_pairs")
+        single = {key: value for key, value in full.items() if key not in fields}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.json"
+
+            def readback(report):
+                path.write_text(json.dumps(report), encoding="utf-8")
+                return subprocess.run([sys.executable, "-B", str(ROOT / "verify_cut.py"), str(design), str(path)],
+                                      capture_output=True, text=True)
+
+            for report, count in ((full, 15), (single, 1)):
+                checked = readback(report)
+                self.assertEqual(checked.returncode, 0, checked.stderr)
+                self.assertIn(f"Verified {count} treatment pair(s)", checked.stdout)
+
+            for size in (1, 2):
+                for subset in combinations(fields, size):
+                    partial = dict(single, **{key: full[key] for key in subset})
+                    with self.subTest(subset=subset):
+                        self.assertNotEqual(readback(partial).returncode, 0)
+
+            forged = dict(single, design_breakdown_number=777, most_vulnerable_pairs=[["not", "valid"]])
+            self.assertNotEqual(readback(forged).returncode, 0)
+            for field, value in ((fields[0], full[fields[0]][:-1]), (fields[1], 777),
+                                 (fields[1], True), (fields[1], 1.0), (fields[2], [["not", "valid"]])):
+                with self.subTest(field=field, value_type=type(value).__name__):
+                    self.assertNotEqual(readback(dict(full, **{field: value})).returncode, 0)
 
     def test_all_three_treatment_design_cuts_by_brute_force(self):
         t = tuple("ABC")
