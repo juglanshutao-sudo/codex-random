@@ -1,0 +1,288 @@
+{
+  "adjacent-terminator": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1909",
+        "robust_index": "1.0",
+        "arithmetic_index": "1.0",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "1.0",
+        "mad": "0.0",
+        "method": "single"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1910",
+        "event": "terminator",
+        "source_line": "1",
+        "raw_field": "999"
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1909",
+        "last_year": "1909",
+        "measured_count": "1",
+        "precision_mm": "0.01",
+        "baseline_mm": "0.08",
+        "status": "included"
+      }
+    ]
+  },
+  "fine-999-in-decade": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1908",
+        "robust_index": "0.015888778550148957",
+        "arithmetic_index": "0.015888778550148957",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "0.015888778550148957",
+        "mad": "0.0",
+        "method": "single"
+      },
+      {
+        "year": "1909",
+        "robust_index": "1.984111221449851",
+        "arithmetic_index": "1.984111221449851",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "1.984111221449851",
+        "mad": "0.0",
+        "method": "single"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1910",
+        "event": "terminator",
+        "source_line": "1",
+        "raw_field": "-9999"
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1908",
+        "last_year": "1909",
+        "measured_count": "2",
+        "precision_mm": "0.001",
+        "baseline_mm": "0.5035",
+        "status": "included"
+      }
+    ]
+  },
+  "fine-999-over-decade": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1909",
+        "robust_index": "0.023668639053254437",
+        "arithmetic_index": "0.023668639053254437",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "0.023668639053254437",
+        "mad": "0.0",
+        "method": "single"
+      },
+      {
+        "year": "1910",
+        "robust_index": "2.955621301775148",
+        "arithmetic_index": "2.955621301775148",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "2.955621301775148",
+        "mad": "0.0",
+        "method": "single"
+      },
+      {
+        "year": "1911",
+        "robust_index": "0.020710059171597635",
+        "arithmetic_index": "0.020710059171597635",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "0.020710059171597635",
+        "mad": "0.0",
+        "method": "single"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1912",
+        "event": "terminator",
+        "source_line": "2",
+        "raw_field": "-9999"
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1909",
+        "last_year": "1911",
+        "measured_count": "3",
+        "precision_mm": "0.001",
+        "baseline_mm": "0.338",
+        "status": "included"
+      }
+    ]
+  },
+  "late-terminator": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1909",
+        "robust_index": "1.0",
+        "arithmetic_index": "1.0",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "1.0",
+        "mad": "0.0",
+        "method": "single"
+      },
+      {
+        "year": "1910",
+        "robust_index": "",
+        "arithmetic_index": "",
+        "depth": "0",
+        "positive_weights": "0",
+        "median": "",
+        "mad": "",
+        "method": "empty"
+      },
+      {
+        "year": "1911",
+        "robust_index": "",
+        "arithmetic_index": "",
+        "depth": "0",
+        "positive_weights": "0",
+        "median": "",
+        "mad": "",
+        "method": "empty"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1912",
+        "event": "terminator",
+        "source_line": "1",
+        "raw_field": "999"
+      },
+      {
+        "core": "A",
+        "year": "1910",
+        "event": "blank_or_unrecorded",
+        "source_line": "",
+        "raw_field": ""
+      },
+      {
+        "core": "A",
+        "year": "1911",
+        "event": "blank_or_unrecorded",
+        "source_line": "",
+        "raw_field": ""
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1909",
+        "last_year": "1911",
+        "measured_count": "1",
+        "precision_mm": "0.01",
+        "baseline_mm": "0.08",
+        "status": "included"
+      }
+    ]
+  },
+  "leading-one": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1901",
+        "robust_index": "1.0",
+        "arithmetic_index": "1.0",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "1.0",
+        "mad": "0.0",
+        "method": "single"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1902",
+        "event": "terminator",
+        "source_line": "1",
+        "raw_field": "999"
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1901",
+        "last_year": "1901",
+        "measured_count": "1",
+        "precision_mm": "0.01",
+        "baseline_mm": "0.08",
+        "status": "included"
+      }
+    ]
+  },
+  "leading-two": {
+    "exit": 0,
+    "output_created": true,
+    "stderr": "",
+    "annual": [
+      {
+        "year": "1902",
+        "robust_index": "1.0",
+        "arithmetic_index": "1.0",
+        "depth": "1",
+        "positive_weights": "1",
+        "median": "1.0",
+        "mad": "0.0",
+        "method": "single"
+      }
+    ],
+    "events": [
+      {
+        "core": "A",
+        "year": "1903",
+        "event": "terminator",
+        "source_line": "1",
+        "raw_field": "999"
+      }
+    ],
+    "cores": [
+      {
+        "core": "A",
+        "first_year": "1902",
+        "last_year": "1902",
+        "measured_count": "1",
+        "precision_mm": "0.01",
+        "baseline_mm": "0.08",
+        "status": "included"
+      }
+    ]
+  }
+}

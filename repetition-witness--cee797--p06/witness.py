@@ -82,8 +82,11 @@ def initial_board(headers):
     if setup not in (None, "0", "1") or (setup == "1" and "FEN" not in headers) or (setup == "0" and "FEN" in headers):
         raise ValueError("SetUp 与 FEN 标签不一致")
     fen = headers.get("FEN", chess.STARTING_FEN)
-    if len(fen.split()) != 6:
+    fields = fen.split()
+    if len(fields) != 6:
         raise ValueError("FEN 需要六个字段")
+    if not re.fullmatch(r"[0-9]+", fields[5]) or int(fields[5]) < 1:
+        raise ValueError("FEN 全回合号必须是大于等于 1 的十进制整数")
     board = chess.Board(fen)
     if not board.is_valid():
         raise ValueError(f"非法起始局面，状态 {board.status().name}")
@@ -137,7 +140,23 @@ def labeled_move(board, move):
     return f"{board.fullmove_number}{dots}{board.san(move)}"
 
 
-def audit(source, at=None, intended=None):
+def proposal(board, move, seen, ply, only_qualifying=False):
+    label = labeled_move(board, move)
+    claimant = "白" if board.turn else "黑"
+    board.push(move)
+    try:
+        target = key(board)
+        prior = seen.get(target, [])
+        if only_qualifying and len(prior) < 2:
+            return None
+        return {"move": label, "claimant": claimant, "qualifies": len(prior) >= 2,
+                "position_key": target, "prior_witnesses": prior, "count_if_played": len(prior) + 1,
+                "hypothetical": snapshot(board, ply+1, label)}
+    finally:
+        board.pop()
+
+
+def audit(source, at=None, intended=None, candidates=False):
     headers, moves, result = read_pgn(source)
     board = initial_board(headers)
     first_game_ply = board.ply()
@@ -176,13 +195,18 @@ def audit(source, at=None, intended=None):
         if ending:
             raise ValueError(f"半回合 {stop} 已因{ending}终局，不能拟走")
         move = legal_move(board, intended)
-        proposed = labeled_move(board, move)
-        board.push(move)
-        target = key(board)
-        actual = seen.get(target, [])
-        report["intended"] = {"move": proposed, "claimant": state["to_move"], "qualifies": len(actual) >= 2,
-                              "position_key": target, "prior_witnesses": actual,
-                              "hypothetical": snapshot(board, stop+1, proposed)}
+        report["intended"] = proposal(board, move, seen, stop)
+    if candidates:
+        matches = []
+        inspected = 0
+        if not ending:
+            for move in list(board.legal_moves):
+                inspected += 1
+                option = proposal(board, move, seen, stop, only_qualifying=True)
+                if option:
+                    matches.append(option)
+        report["candidates"] = {"claimant": state["to_move"], "legal_moves_checked": inspected,
+                                "terminal_reason": ending, "matches": sorted(matches, key=lambda item: item["move"])}
     return report
 
 
@@ -214,6 +238,19 @@ def text_report(report):
         lines.extend(rows(i["prior_witnesses"]))
         lines.append("  假设落子后的局面（未计入实战）")
         lines.extend(rows([i["hypothetical"]]))
+    if "candidates" in report:
+        survey = report["candidates"]
+        if survey["terminal_reason"]:
+            lines.append(f"拟走候选 · 已因{survey['terminal_reason']}终局，无待走着法")
+        else:
+            lines.append(f"拟走候选 · {survey['claimant']}方 · 检查 {survey['legal_moves_checked']} 个合法着，"
+                         f"已见历史支持 {len(survey['matches'])} 个申和候选")
+            for option in survey["matches"]:
+                lines.append(f"  {option['move']} · 若落子将达第 {option['count_if_played']} 次，"
+                             f"现有 {len(option['prior_witnesses'])} 份见证")
+                lines.extend(rows(option["prior_witnesses"]))
+                lines.append("  假设落子后的局面（未计入实战）")
+                lines.extend(rows([option["hypothetical"]]))
     return "\n".join(lines)
 
 
@@ -222,11 +259,13 @@ def main():
     p.add_argument("pgn", help="单局 UTF-8 PGN 文件，- 代表标准输入")
     p.add_argument("--at", type=int, help="检查至指定片段半回合，0 为输入起点")
     p.add_argument("--try", dest="intended", metavar="SAN", help="核查轮走方拟走的一步标准 SAN")
+    p.add_argument("--candidates", action="store_true", help="逐一检查当前所有合法着，列出有两次以上先例的拟走着")
     p.add_argument("--json", action="store_true", help="输出 UTF-8 JSON")
     args = p.parse_args()
     try:
-        source = sys.stdin.read() if args.pgn == "-" else Path(args.pgn).read_text(encoding="utf-8-sig")
-        report = audit(source.lstrip("\ufeff"), args.at, args.intended)
+        data = sys.stdin.buffer.read() if args.pgn == "-" else Path(args.pgn).read_bytes()
+        source = data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+        report = audit(source, args.at, args.intended, args.candidates)
     except (OSError, ValueError) as exc:
         p.exit(2, f"输入错误 · {exc}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else text_report(report))

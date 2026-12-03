@@ -1,0 +1,62 @@
+{
+  "three_fine": {
+    "individual_assignments": 300,
+    "values": [
+      "-29/65",
+      "-11/65",
+      "7/65",
+      "5/13"
+    ],
+    "query_checks": 10,
+    "regression": "-11/13",
+    "population_regression": "1/2"
+  },
+  "three_AB": {
+    "individual_assignments": 700,
+    "values": [
+      "-29/65",
+      "-11/65",
+      "7/65",
+      "5/13"
+    ],
+    "query_checks": 10,
+    "regression": "8",
+    "population_regression": "8"
+  },
+  "three_pool": {
+    "individual_assignments": 8568,
+    "values": [
+      "-1",
+      "-47/65",
+      "-29/65",
+      "-11/65",
+      "7/65",
+      "5/13"
+    ],
+    "query_checks": 14,
+    "regression": null,
+    "population_regression": null
+  },
+  "four_fine": {
+    "individual_assignments": 84,
+    "values": [
+      "2/55",
+      "18/55"
+    ],
+    "query_checks": 6,
+    "regression": "3/152",
+    "population_regression": "138/643"
+  },
+  "four_first_two": {
+    "individual_assignments": 1008,
+    "values": [
+      "-6/11",
+      "-14/55",
+      "2/55",
+      "18/55"
+    ],
+    "query_checks": 10,
+    "regression": "-105/316",
+    "population_regression": "-30/107"
+  }
+}

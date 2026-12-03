@@ -2,20 +2,22 @@
   "title": "相同的分区边际能支持两种相反的组间差吗？",
   "category": "F",
   "core_mechanism": "逐区以整数界 max(0,A+Y−N)≤x≤min(A,Y) 约束 A 组参与数；求全区加权率差的精确可达端点及各区端点表，再将按区参与率对 A 组占比的生态回归点估计与端点比较。",
-  "status": "待独立评审",
+  "status": "待独立复验",
   "project_id": "20261202-cee797083aff-P04",
   "batch_id": "20261202-cee797083aff",
-  "version": "V1",
+  "version": "V3",
   "owner": "/root/p04",
   "path": "margin-witness--cee797--p04",
-  "run": "python3 margin_witness.py examples/release.csv --merge examples/release_map.csv",
-  "demo": "evidence/release.json",
+  "run": "python3 margin_witness.py examples/decision.csv --plan 2 --weights --target=1/12",
+  "demo": "evidence/v3/decision-k2.json",
   "keywords": [
     "生态推断",
     "区级边际",
     "整数见证",
     "部分识别",
     "聚合",
-    "生态回归"
+    "生态回归",
+    "人口加权回归",
+    "发布分区选择"
   ]
 }

@@ -1,0 +1,203 @@
+{
+  "published_groups": 1,
+  "fine": {
+    "totals": {
+      "N": 28,
+      "A": 16,
+      "B": 12,
+      "Y": 13
+    },
+    "regression": {
+      "slope": "-265/3904",
+      "intercept": "3227/5856",
+      "inside_bounds": false,
+      "attainable": false
+    },
+    "A_yes_range": [
+      7,
+      7
+    ],
+    "lower_witness": [
+      {
+        "district": "A",
+        "A_yes": 1,
+        "A_no": 0,
+        "B_yes": 2,
+        "B_no": 0
+      },
+      {
+        "district": "B",
+        "A_yes": 0,
+        "A_no": 0,
+        "B_yes": 4,
+        "B_no": 2
+      },
+      {
+        "district": "C",
+        "A_yes": 5,
+        "A_no": 7,
+        "B_yes": 0,
+        "B_no": 0
+      },
+      {
+        "district": "D",
+        "A_yes": 1,
+        "A_no": 1,
+        "B_yes": 0,
+        "B_no": 0
+      },
+      {
+        "district": "E",
+        "A_yes": 0,
+        "A_no": 1,
+        "B_yes": 0,
+        "B_no": 4
+      }
+    ],
+    "upper_witness": [
+      {
+        "district": "A",
+        "A_yes": 1,
+        "A_no": 0,
+        "B_yes": 2,
+        "B_no": 0
+      },
+      {
+        "district": "B",
+        "A_yes": 0,
+        "A_no": 0,
+        "B_yes": 4,
+        "B_no": 2
+      },
+      {
+        "district": "C",
+        "A_yes": 5,
+        "A_no": 7,
+        "B_yes": 0,
+        "B_no": 0
+      },
+      {
+        "district": "D",
+        "A_yes": 1,
+        "A_no": 1,
+        "B_yes": 0,
+        "B_no": 0
+      },
+      {
+        "district": "E",
+        "A_yes": 0,
+        "A_no": 1,
+        "B_yes": 0,
+        "B_no": 4
+      }
+    ],
+    "contrast": {
+      "defined": true,
+      "lower": "-1/16",
+      "upper": "-1/16",
+      "width": "0",
+      "step": "7/48",
+      "count": 1,
+      "signs": [
+        "negative"
+      ]
+    },
+    "population_regression": {
+      "slope": "-45/566",
+      "intercept": "577/1132",
+      "inside_bounds": false,
+      "attainable": false
+    },
+    "target": {
+      "value": "0",
+      "attainable": false,
+      "reason": "outside_bounds",
+      "at_or_below": "-1/16",
+      "at_or_above": null
+    }
+  },
+  "scanned_partitions": 1,
+  "sign_counts": [
+    {
+      "signs": [
+        "negative",
+        "positive"
+      ],
+      "partitions": 1
+    }
+  ],
+  "choices": {
+    "narrowest": {
+      "grouping": {
+        "A": "G1",
+        "B": "G1",
+        "C": "G1",
+        "D": "G1",
+        "E": "G1"
+      },
+      "optimal_partitions": 1,
+      "added_values": 12,
+      "width_increase": "7/4",
+      "released": {
+        "totals": {
+          "N": 28,
+          "A": 16,
+          "B": 12,
+          "Y": 13
+        },
+        "regression": {
+          "slope": null,
+          "intercept": null,
+          "reason": "constant_A_share"
+        },
+        "A_yes_range": [
+          1,
+          13
+        ],
+        "lower_witness": [
+          {
+            "district": "G1",
+            "A_yes": 1,
+            "A_no": 15,
+            "B_yes": 12,
+            "B_no": 0
+          }
+        ],
+        "upper_witness": [
+          {
+            "district": "G1",
+            "A_yes": 13,
+            "A_no": 3,
+            "B_yes": 0,
+            "B_no": 12
+          }
+        ],
+        "contrast": {
+          "defined": true,
+          "lower": "-15/16",
+          "upper": "13/16",
+          "width": "7/4",
+          "step": "7/48",
+          "count": 13,
+          "signs": [
+            "negative",
+            "positive"
+          ]
+        },
+        "population_regression": {
+          "slope": null,
+          "intercept": null,
+          "reason": "constant_A_share"
+        },
+        "target": {
+          "value": "0",
+          "attainable": false,
+          "reason": "off_lattice",
+          "at_or_below": "-1/16",
+          "at_or_above": "1/12"
+        }
+      }
+    },
+    "narrowest_preserving_signs": null
+  }
+}

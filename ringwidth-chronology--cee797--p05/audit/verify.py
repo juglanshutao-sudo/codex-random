@@ -1,6 +1,8 @@
 """End-to-end checks against the pinned dplR run and constructed boundary cases."""
 import csv
 import hashlib
+import gzip
+import io
 import json
 import subprocess
 import sys
@@ -12,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from chronology import InvalidData, analyze, biweight, parse
+from chronology import InvalidData, analyze, biweight, leave_one_out, parse
+from review_cases import run as review_cases
 
 
 def row(name, year, *values):
@@ -59,6 +62,35 @@ class Boundaries(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(InvalidData):
                 parse(text)
 
+    def test_review_boundary_cli(self):
+        results = review_cases()
+        for name, length in [("leading-one", 1), ("leading-two", 2)]:
+            output = results[name]
+            self.assertEqual(output["exit"], 0)
+            self.assertEqual(output["cores"][0]["first_year"], "1900")
+            self.assertEqual(len(output["annual"]), length + 1)
+            for i in range(length):
+                annual = output["annual"][i]
+                self.assertEqual((annual["year"], annual["depth"], annual["robust_index"]),
+                                 (str(1900+i), "0", ""))
+                self.assertIn({"core":"A", "year":str(1900+i), "event":"blank_or_unrecorded",
+                               "source_line":"1", "raw_field":""}, output["events"])
+            self.assertEqual(output["annual"][-1]["robust_index"], "1.0")
+        for name in ["fine-999-over-decade", "late-terminator"]:
+            self.assertEqual(results[name]["exit"], 2)
+            self.assertFalse(results[name]["output_created"])
+        for name in ["adjacent-terminator", "fine-999-in-decade"]:
+            self.assertEqual(results[name]["exit"], 0)
+        self.assertAlmostEqual(float(results["fine-999-in-decade"]["cores"][0]["baseline_mm"]), 0.5035)
+
+    def test_declared_blank_series(self):
+        data = rows(row("X", 1900, None, None, -9999), row("Y", 1901, 5, 999))
+        tables = analyze(*parse(data))
+        self.assertEqual(tables["cores"][1][0][-1], "no_widths")
+        self.assertEqual(tables["annual"][1][0][1:5], (None, None, 0, 0))
+        data = rows(row("X", 1909, None), row("X", 1910, 18, 999))
+        self.assertEqual(parse(data)[0][0].first, 1909)
+
     def test_zero_baseline(self):
         a = analyze(*parse(rows(row("A", 1900, 0, 0, 999), row("B", 1901, 1, 999))))
         self.assertEqual(a["cores"][1][0][-1], "all_zero")
@@ -72,6 +104,76 @@ class Boundaries(unittest.TestCase):
             self.assertAlmostEqual(index, expected)
             self.assertEqual(method, reason)
         self.assertEqual(biweight([1, 1, 1, 9])[3], [1, 1, 1, 0])
+
+    def test_second_site_noaa_tabular_and_dplr(self):
+        raw = (ROOT / "data/ca635.rwl").read_bytes()
+        table = (ROOT / "data/ca635-noaa.rwl").read_bytes()
+        metadata = json.loads((ROOT / "data/ca635-metadata.json").read_text())
+        for name, data in [("ca635.rwl", raw), ("ca635-noaa.rwl", table)]:
+            self.assertEqual(hashlib.sha256(data).hexdigest(), metadata[name]["sha256"])
+        rows = csv.DictReader((line for line in table.decode("ascii").splitlines()
+                               if line.strip() and not line.startswith("#")), delimiter="\t")
+        template = {}
+        for record in rows:
+            for col, value in record.items():
+                if col.endswith("_raw") and value.strip() not in ("", "NaN"):
+                    template[(col[:-4], int(record["age_CE"]))] = int(value)
+        cores, events = parse(raw, 3)
+        self.assertEqual(len(cores), 22)
+        self.assertEqual({c.precision for c in cores}, {1000})
+        decoded = {(c.name, y):o.raw for c in cores for y,o in c.obs.items()}
+        self.assertEqual(len(decoded), 1614)
+        self.assertEqual(decoded, template)
+        annual = analyze(cores, events)["annual"][1]
+        ref = read(ROOT / "evidence/ca635-reference.csv")
+        self.assertEqual(len(annual), len(ref))
+        self.assertEqual(len(ref), 108)
+        for (year, robust, arithmetic, depth, *_), expected in zip(annual, ref):
+            self.assertEqual((year, depth), (int(expected["year"]), int(expected["depth"])))
+            self.assertAlmostEqual(robust, float(expected["robust"]), places=13)
+            self.assertAlmostEqual(arithmetic, float(expected["arithmetic"]), places=13)
+
+    def test_influence_against_dplr_on_every_single_omission(self):
+        references = {}
+        with gzip.open(ROOT / "evidence/dplr-influence-reference.csv.gz", "rt", newline="") as f:
+            for row in csv.DictReader(f):
+                references[(row["site"], int(row["year"]), row["core"])] = row
+        max_error = 0.0
+        undefined = 0
+        self.assertEqual(len(references), 24890)
+        for site, header in [("ca533", 0), ("ca635", 3)]:
+            annual_groups = defaultdict(list)
+            tables = analyze(*parse((ROOT / f"data/{site}.rwl").read_bytes(), header))
+            for year, core, _, _, _, index, *_ in tables["weights"][1]:
+                annual_groups[year].append((core, index))
+            for year, records in annual_groups.items():
+                names, values = zip(*records)
+                for core, full, without, delta, method in leave_one_out(names, values):
+                    ref = references.pop((site, year, core))
+                    self.assertEqual(int(ref["remaining_depth"]), len(records) - 1)
+                    if ref["without"] == "":
+                        self.assertEqual((without, delta, method), (None, None, "empty"))
+                        undefined += 1
+                    else:
+                        max_error = max(max_error, abs(without - float(ref["without"])))
+                        self.assertAlmostEqual(delta, without - full, places=14)
+        self.assertFalse(references)
+        self.assertLess(max_error, 1e-13)
+        print(json.dumps(dict(omissions=24890, no_remaining_core=undefined, max_refit_error=max_error)))
+
+    def test_sensitivity_entry_point(self):
+        def invoke(year):
+            return subprocess.check_output([sys.executable, str(ROOT / "chronology.py"), "influence",
+                                            str(ROOT / "demo"), str(year), "--csv"], text=True)
+        results = list(csv.DictReader(io.StringIO(invoke(1183))))
+        magnitudes = [abs(float(r["delta_without_minus_full"])) for r in results]
+        self.assertEqual(magnitudes, sorted(magnitudes, reverse=True))
+        self.assertEqual(results[0]["core"], "CAM082")
+        outlier = next(r for r in results if r["core"] == "CAM191")
+        self.assertAlmostEqual(float(outlier["delta_without_minus_full"]), -0.022258, places=6)
+        solo = list(csv.DictReader(io.StringIO(invoke(626))))
+        self.assertEqual(len(solo), 1)
+        self.assertEqual((solo[0]["without_index"], solo[0]["remaining_depth"]), ("", "0"))
 
     def test_rebuild_pinned_noaa_and_dplr(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
