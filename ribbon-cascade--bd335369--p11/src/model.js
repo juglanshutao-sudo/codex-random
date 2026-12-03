@@ -24,6 +24,16 @@ const Ladder = (() => {
     if(e==='NS')return [];
     return lanes.filter(l=> p.face==='A' ? l.exit!==e : l.enter!==e);
   }
-  return {length,count,lanes,pose,joint,stop,faceLanes};
+  function route(board,name,layer){
+    const lane=lanes.find(candidate=>candidate.name===name);
+    if(!lane || !Number.isInteger(board) || board<1 || board>count)throw Error('Invalid ribbon or board');
+    if(layer==='free'){
+      if(board===count)return null;
+      return {start:lane.exit,end:lane.enter,x:lane.x,first:board+'A',last:(board+1)+'B'};
+    }
+    if(layer!=='inner')throw Error('Invalid layer');
+    return {start:board===1?'中线':lane.enter,end:board===count?'中线':lane.exit,x:lane.x,first:board+'B',last:board+'A'};
+  }
+  return {length,count,lanes,pose,joint,stop,faceLanes,route};
 })();
 if(typeof module!=='undefined')module.exports=Ladder;

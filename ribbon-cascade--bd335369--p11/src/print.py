@@ -8,7 +8,7 @@ import json, subprocess
 make()
 frames=json.loads(subprocess.check_output(['node',str(BASE/'src/verify-model.js')]))['frames']
 def page(n,title,body):
-    return f'<section><header><b>沿窗落下的蓝手套</b><span>RIBBON CASCADE　·　{n:02d} / 06</span></header><h1>{title}</h1>{body}</section>'
+    return f'<section><header><b>沿窗落下的蓝手套</b><span>RIBBON CASCADE　·　{n:02d} / 07</span></header><h1>{title}</h1>{body}</section>'
 def svg(fid):
     return (BASE/'art'/f'{fid}.svg').read_text()
 def circ(x,y,r,c):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
@@ -73,6 +73,30 @@ for mode,title in [('glove','手套落下'),('hands','伸手接住')]:
     body+='</div>'
 body+='<h2>看出先后</h2><p>同一物理板只翻转一次。板叠合时切换到另一条短边作铰。当第 2 至 6 板依次侧立时读取其上一板；最后一板落稳时读取第六窗。这样可以避开上一板暂时被盖住的瞬间。数字演示的侧视图显示每块板 N 端与角度。</p><p>本包按零厚度机构验证带长、接触边、朝向和遮挡。纸厚、胶层、带摩擦和重力翻落的可靠性尚待实体试制。三组带长与夹层朝向可按第 4 页作工作台核查。</p>'
 pages.append(page(6,'把六扇窗连起来读',body))
+def gauge(which_board):
+    # SVG user units and CSS millimetres match; exterior marks survive when a board covers the rectangle.
+    lanes=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).lanes))",str(BASE/'src/model.js')]))
+    elements=['<svg viewBox="0 0 87 106" style="width:87mm;height:106mm" xmlns="http://www.w3.org/2000/svg">',
+              '<rect x="10" y="14" width="66" height="78" fill="#f4ebd7" stroke="#37473b" stroke-width=".35"/>',
+              '<path d="M6 14h7 M6 92h7 M73 14h7 M73 92h7" stroke="#404b3b" fill="none" stroke-width=".4"/>',
+              '<text x="2" y="16" font-size="3.3">N</text><text x="2" y="94" font-size="3.3">S</text>']
+    for lane in lanes:
+        name,x=lane['name'],10+lane['x']
+        edge=lane['exit' if which_board==1 else 'enter'];top=edge=='N';c='#984628' if name=='C' else '#254e91'
+        elements.append(f'<line x1="{x}" x2="{x}" y1="14" y2="92" stroke="#a6a998" stroke-width=".28" stroke-dasharray="2 1"/>')
+        for y in [9,92]:
+            elements.append(f'<rect x="{x-1.675}" y="{y}" width="3.35" height="5" fill="none" stroke="{c}" stroke-width=".35"/>')
+        ty=7 if top else 101
+        elements.append(f'<text x="{x}" y="{ty}" text-anchor="middle" font-size="4.2" font-weight="bold" fill="{c}">{name}</text>')
+    elements.append(f'<text x="43" y="49" text-anchor="middle" font-size="6" fill="#677466">{which_board}B</text><text x="43" y="59" text-anchor="middle" font-size="3.4">图朝下 · 内面朝上</text><path d="M7 53h7 M72 53h7" stroke="#50634e" stroke-width=".5"/></svg>')
+    return ''.join(elements)
+pages.append(page(7,'上胶前，先试两块板',f"""<p>这张定位台纸按成品尺寸印制。以 100% 打印，先量 50 mm 校尺。用四片 66 × 78 mm 余料、三条 3 mm 宽约 18 cm 的带和可移除胶带，排一个双板小样。把 N 写在每片远端，像翻日历一样标好 1A、1B、2A、2B。</p>
+<div class="pair"><div><h3>左框 · 1B 起带口</h3>{gauge(1)}</div><div><h3>右框 · 2B 收带口</h3>{gauge(2)}</div></div>
+<p>短边外的空框在放上纸板后仍可见，每个框内宽 3 mm。文字 L、C、R 标出该带应出入的那一端。先把 2B 放在右框核对朝向，然后移到左框叠装。</p>
+<h2>干排后，拿起来验铰</h2><p>① 1B 放左框，三带从中线起，按字母出边，夹层内用可移除胶带临时固定，再盖 1A。② 三带沿边折回，跨过 1A。盖 2B，三条尾端应与右框标记相符。绕入 2B 内面，各到中线剪尾，固定，盖 2A。用临时固定点合拢半片，活动跨段保持自由。</p>
+<table><thead><tr><th>手中查什么</th><th>1A 图面前</th><th>2B 图面前</th></tr></thead><tbody><tr><td>两板展开，S 短边相接</td><td>左 L、右 R</td><td>中 C</td></tr><tr><td>合拢换铰，再展到 N 短边相接</td><td>中 C</td><td>左 L、右 R</td></tr></tbody></table>
+<p>分别从能看见 1A、2B 的一侧读数。若一个外带走到另一端，重排该带；若换边时卡住，先解开临时固定点，检查板间跨段与松紧。两项一致后，再按第 5 页完成六板。</p>
+<div class="rule"></div><small>50 mm 校尺　｜　双板小样用来查带路与换铰，整梯的重力翻落仍须实物验收。</small>"""))
 css="""@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC",sans-serif;color:#293433}section{width:210mm;height:297mm;padding:12mm 14mm;break-after:page;overflow:hidden}section:last-child{break-after:auto}header{display:flex;justify-content:space-between;align-items:center;border-bottom:.3mm solid #4b5b51;padding-bottom:2mm;font-size:9pt}header span{font:8pt sans-serif;letter-spacing:.6pt}h1{font:600 24pt "Noto Serif CJK SC",serif;margin:4mm 0}h2{font-size:14pt;margin:4mm 0 1mm}h3{font-size:11pt}p{font-size:10pt;line-height:1.7;margin:2mm 0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm 7mm;margin:5mm auto;width:152mm}.card{font-size:8.4pt}.card b{font-size:11pt}.cut{width:66mm;height:78mm;outline:.15mm solid #333;margin-top:2mm}.cut svg,.mini svg{width:100%;height:100%;display:block}.rule{width:50mm;height:2mm;border:solid #222;border-width:0 .3mm .3mm;margin-top:5mm}small{font-size:9pt}.pair{display:flex;gap:3mm}.pair h3{margin:2mm 0}.steps p{margin:0}.steps h2{margin:3.4mm 0 1mm}.folds{display:flex;gap:4mm;font-size:9pt}.folds div{width:36mm}.folds svg{width:28mm;height:31mm;display:block}.folds br{display:none}table{width:100%;border-collapse:collapse;margin:4mm 0;font-size:9pt}th,td{text-align:left;padding:1.5mm;border-bottom:.2mm solid #b6b6a9}th{background:#e6e4d5}.film{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;font-size:8pt}.mini{position:relative}.mini i{position:absolute;top:0;bottom:0;width:4.545%;background:#e6d4a8;opacity:.93}.film b{font-size:11pt}"""
 dest=BASE/'print/toybook.html'
 dest.write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>沿窗落下的蓝手套 · 原尺寸打印包</title><style>'+css+'</style>'+''.join(pages)+'</html>')

@@ -28,7 +28,15 @@ function draw(){
     add('image',{x:4,y,width:29.37,height:h,href:'art/'+(q.i+1)+q.face+'.svg',preserveAspectRatio:'none'});
     Ladder.faceLanes(mode,t,q.i).forEach(l=>add('rect',{x:4+(l.x-1.5)*.445,y,width:1.335,height:h,fill:'#ecddae'}));
   });
-  el('position').textContent='实心点为 N 端';
+  const laneNames=Ladder.faceLanes(mode,time,selected).map(l=>l.name).join('、');
+  const faceText=key+' 面 · '+p.top+' 端朝上 · '+(laneNames?'可见 '+laneNames+' 带':'面前无带');
+  el('position').textContent=faceText;
+  if(el('inspector').open){
+    el('focusTitle').textContent=key+' 面 · '+cap.title;
+    el('poseReadout').textContent=faceText;
+    el('poseFocus').replaceChildren(...Array.from(svg.children,n=>n.cloneNode(true)));
+    el('focusPrev').disabled=selected===0;el('focusNext').disabled=selected===5;
+  }
   el('prev').disabled=selected===0;el('next').disabled=selected===5;el('play').textContent=playing?'暂停':paused?'继续翻动':'从头翻动';
 }
 function cancel(){playing=false;paused=false;cancelAnimationFrame(handle)}
@@ -54,8 +62,13 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
   mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));jump(0);
 });
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||el('inspector').open)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(selected+(e.key==='ArrowRight'?1:-1))}
   if(e.code==='Space' && !['BUTTON','A','SUMMARY'].includes(document.activeElement?.tagName)){e.preventDefault();play()}
 });
 draw();
+
+el('inspect').onclick=()=>{el('inspector').showModal();jump(selected)};
+el('closeInspect').onclick=()=>el('inspector').close();
+el('focusPrev').onclick=()=>jump(selected-1);
+el('focusNext').onclick=()=>jump(selected+1);
