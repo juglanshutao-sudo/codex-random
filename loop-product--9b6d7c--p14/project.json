@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-9b6d7c-P14",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P14",
+  "title": "闭圈乘法",
+  "category": "G",
+  "core_mechanism": "上下粘合两张平面配对图，用具名边追踪外端通路和纯内圈；每圈贡献形式因子 δ。按基图归并稀疏整数多项式得到和式乘积及相消。",
+  "version": "V3",
+  "status": "待终验",
+  "keywords": ["Temperley–Lieb", "平面配对", "图代数", "闭圈", "证书验真", "符号计算"],
+  "run": "python -B loop.py --input examples/first.json",
+  "demo": "examples/first.svg",
+  "review": "reviews/",
+  "code_evidence": [
+    {"code": "v0_probe.py", "evidence": "evidence/v0.jsonl", "purpose": "有平行边的闭圈与多圈预言"},
+    {"code": "algebra.py", "evidence": "evidence/triples.csv", "purpose": "基图结合律及一次性连通分量对照"},
+    {"code": "loop.py", "evidence": "examples/first.certificate.json", "purpose": "词、配对与逐边路线"},
+    {"code": "check_certificate.py", "evidence": "evidence/v2.txt", "purpose": "重开证书，检查覆盖、步序和累计次数"},
+    {"code": "linear.py", "evidence": "evidence/v3-vanishing.txt", "purpose": "稀疏多项式图乘法与相消"},
+    {"code": "matrix_check.py", "evidence": "evidence/matrices.jsonl", "purpose": "2、3 色整数矩阵对照"}
+  ]
+}
