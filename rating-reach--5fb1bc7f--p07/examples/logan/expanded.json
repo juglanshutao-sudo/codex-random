@@ -1,0 +1,15 @@
+{
+  "schema": "rating-reach/1",
+  "station": "10109000",
+  "periods": [
+    {
+      "id": "LOGAN-15.1-replay",
+      "start": "2026-08-12T16:37:05Z",
+      "end": "2026-10-15T06:55:02Z",
+      "basis": "gage_height",
+      "rating": "USGS.10109000.exsa.rdb",
+      "method": "expanded_shifted",
+      "source": "归档快照复核假设。起点取 EXSA SHIFT_PREV BEGIN，终点依表头快照时刻按 MST 解读；非官方逐时历史有效期。"
+    }
+  ]
+}

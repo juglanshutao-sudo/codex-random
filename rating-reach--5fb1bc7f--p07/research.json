@@ -1,0 +1,47 @@
+{
+  "slot": "P07",
+  "name": "Rating Reach",
+  "slug": "rating-reach",
+  "category": "C",
+  "value": "需求",
+  "user": "复核测站水位流量关系的水文资料人员",
+  "mechanism": "按生效区间选择基准率定表和水位修正表，按库中明确的插值规则以修正水位查基准表；对实测流量输出残差和每步来源。",
+  "input_output": "站号/基准与修正 RDB 表/有效期清单/离散测次 → 原水位、修正、基准段、水量预测、残差及拒绝原因。",
+  "novelty": "Rain Interval 针对翻斗雨量的累计界，Bottle Flags 汇合 CTD 质控旗；此处复核实测点如何使用有时效的河道率定。",
+  "technical_challenges": [
+    "分清 base、corr、已调整 exsa 语义，防止双加修正",
+    "时段相接与冲突、精确端点、量程外水位、零实测流量百分比"
+  ],
+  "largest_uncertainty": "给定文件若仅含固定控制点不足以恢复发布者的插值模型，必须声明采用密集扩展表适用的线性插值及范围。",
+  "acceptance": "实例 RDB 含至少一份公开 USGS 表；独立手算修正后的插值与残差，边界时刻只命中一条，越界和错站不推测。",
+  "conditions": "离线表与时间标明的测次；历史生效区间由用户提供，当前查询不会自动提供历史版本。",
+  "need": {
+    "observed": "USACE Rating Editor 工作流把测次、修正、有效日期作为维持水位-流量关系准确性的核查依据。",
+    "inference": "可复查的表段和余差有助于在离线评审中定位异常；不声称调整了官方流量。",
+    "primary_source": "https://www.hec.usace.army.mil/confluence/cwmsdocs/cwmsum/3.4/cwms-rating-editor/rating-editor-tabs",
+    "access_date": "2026-12-02 UTC"
+  },
+  "references": [
+    {
+      "name": "USACE CWMS Rating Editor",
+      "url": "https://www.hec.usace.army.mil/confluence/cwmsdocs/cwmsum/3.4/cwms-rating-editor/rating-editor-tabs",
+      "observed": "读到同规格多生效日、shifts 和测次检查。",
+      "benchmark": "每次估算保留表版本。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "USGS dataRetrieval readNWISrating",
+      "url": "https://doi-usgs.github.io/dataRetrieval/reference/readNWISrating.html",
+      "observed": "阅读 base、exsa、corr 不同列以及 INDEP/DEP/STOR 的约定。",
+      "benchmark": "如支持当前扩展表，禁止再次应用 shift；标明不支持的变体。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "USGS Water Data Revision Procedures",
+      "url": "https://water.usgs.gov/osw/RevisionsGuidance.html",
+      "observed": "查看要求按受影响水位范围及适用测次不确定性评价修正的工作流。",
+      "benchmark": "提供差异和样本范围，避免替代官方判据。",
+      "access": "document or source inspection; no local run claimed"
+    }
+  ]
+}

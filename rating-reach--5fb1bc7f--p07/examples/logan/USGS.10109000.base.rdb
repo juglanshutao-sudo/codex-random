@@ -1,0 +1,34 @@
+# //UNITED STATES GEOLOGICAL SURVEY       http://water.usgs.gov/
+# //NATIONAL WATER INFORMATION SYSTEM     http://water.usgs.gov/data.html
+# //DATA ARE PROVISIONAL AND SUBJECT TO CHANGE UNTIL PUBLISHED BY USGS
+# //RETRIEVED: 2026-10-14 23:55:02
+# //WARNING
+# //WARNING The stage-discharge rating provided in this file should be
+# //WARNING considered provisional and subject to change. Stage-discharge
+# //WARNING ratings change over time as the channel features that control
+# //WARNING the relation between stage and discharge vary. Users are
+# //WARNING cautioned to consider carefully the applicability of this
+# //WARNING rating before using it for decisions that concern personal or
+# //WARNING public safety or operational consequences.
+# //FILE TYPE="NWIS RATING" 
+# //DATABASE NUMBER=01 DESCRIPTION=" Standard data base for this site."
+# //STATION AGENCY="USGS " NUMBER="10109000       " TIME_ZONE="MST" DST_FLAG=Y
+# //STATION NAME="LOGAN RIVER ABOVE STATE DAM, NEAR LOGAN, UT"
+# //LABEL="Discharge ft^3/s"
+# //PARAMETER CODE="00060"
+# //RATING ID="15.1" TYPE="STGQ" NAME="stage-discharge" AGING=Working
+# //RATING REMARKS="Upper end rating extension."
+# //RATING EXPANSION="logarithmic"
+# //RATING OFFSET1=1.200000E+00
+# //RATING_INDEP ROUNDING="????" PARAMETER="Gage height (ft)"
+# //RATING_DEP ROUNDING="????" PARAMETER="Discharge (ft^3/s)"
+# //RATING_DATETIME BEGIN=20230523224600 BZONE=-07:00 END=20230523224700 EZONE=-07:00 AGING=None
+# //RATING_DATETIME COMMENT="Rating Approval Period"
+# //RATING_DATETIME BEGIN=20230523224700 BZONE=-07:00 END=-------------- EZONE=--- AGING=None
+# //RATING_DATETIME COMMENT="Rating Approval Period"
+INDEP	DEP	STOR
+16N	16N	1S
+1.7000000E+00	7.4600000E+00	*
+2.9000000E+00	2.0301000E+02	*
+5.2800000E+00	1.6270000E+03	*
+5.8500000E+00	2.2202400E+03	*
