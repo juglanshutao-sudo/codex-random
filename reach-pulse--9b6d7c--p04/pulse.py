@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+from decimal import Decimal, InvalidOperation
 from math import isclose, isfinite
 from pathlib import Path
 import sys
@@ -38,11 +39,13 @@ def read_event(path):
             if len(cells) != 2:
                 raise ValueError(f"第 {line} 行应有两列")
             try:
-                time, inlet = map(float, cells)
-            except ValueError:
+                time, inlet = Decimal(cells[0]), float(cells[1])
+            except (ValueError, InvalidOperation):
                 raise ValueError(f"第 {line} 行含非数值") from None
             times.append(time)
             values.append(inlet)
+    if not all(t.is_finite() and isfinite(float(t)) for t in times):
+        raise ValueError("时刻必须是有限数")
     if len(times) < 2 or times[0] != 0:
         raise ValueError("事件必须从 0 h 起并至少含两个采样时刻")
     dt = times[1]
@@ -55,8 +58,8 @@ def read_event(path):
 def main():
     parser = argparse.ArgumentParser(description="Muskingum 单河段入流实验，打印指标 JSON，保存逐步 CSV")
     parser.add_argument("event", type=Path)
-    parser.add_argument("--k", type=float, required=True, help="传播时间，小时")
-    parser.add_argument("--x", type=float, required=True, help="入流权重，0 到 0.5")
+    parser.add_argument("--k", required=True, help="传播时间，小时")
+    parser.add_argument("--x", required=True, help="入流权重，0 到 0.5")
     parser.add_argument("--out", type=Path, required=True, help="输出 CSV 的文件路径")
     args = parser.parse_args()
     try:

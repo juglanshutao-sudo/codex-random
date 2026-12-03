@@ -1,32 +1,41 @@
 """Fixed-parameter Muskingum routing. Hours, cubic metres, cubic metres per second."""
 from dataclasses import asdict, dataclass
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from math import exp, expm1, fsum, isfinite, log
 
 
-@dataclass(frozen=True)
-class Reach:
-    k: float
-    x: float
-    dt: float
+def decimal_fraction(value):
+    """Preserve text inputs exactly and use the displayed decimal for float callers."""
+    if isinstance(value, Fraction):
+        return value
+    try:
+        number = Decimal(str(value))
+        binary = float(number)
+    except (InvalidOperation, ValueError, OverflowError):
+        raise ValueError("时间、权重必须为有限十进制数") from None
+    if not isfinite(binary) or (not binary and number):
+        raise ValueError("时间、权重超出浮点数范围")
+    return Fraction(number) if number else Fraction(0)
 
-    def __post_init__(self):
-        if not all(map(isfinite, (self.k, self.x, self.dt))):
-            raise ValueError("K、X 和步长必须为有限数")
-        if self.k <= 0 or self.dt <= 0 or not 0 <= self.x <= 0.5:
+
+class Reach:
+    def __init__(self, k, x, dt):
+        k, x, dt = map(decimal_fraction, (k, x, dt))
+        if k <= 0 or dt <= 0 or not 0 <= x <= Fraction(1, 2):
             raise ValueError("要求 K > 0、步长 > 0 且 0 ≤ X ≤ 0.5")
+        self.k, self.x, self.dt = map(float, (k, x, dt))
         if not isfinite((2 * self.k + self.dt) * 3600):
             raise ValueError("时间参数超出浮点数范围")
+        lower, upper = 2 * k * x, 2 * k * (1 - x)
+        self.positive_for_every_event = lower <= dt <= upper
+        denominator = dt + upper
+        self.coefficients = tuple(float(v / denominator) for v in
+                                  (dt - lower, dt + lower, upper - dt))
 
     @property
     def tau(self):
         return self.k * (1 - self.x)
-
-    @property
-    def coefficients(self):
-        d = self.dt + 2 * self.tau
-        return ((self.dt - 2 * self.k * self.x) / d,
-                (self.dt + 2 * self.k * self.x) / d,
-                (2 * self.tau - self.dt) / d)
 
     def storage(self, inlet, outlet):
         return 3600 * self.k * (self.x * inlet + (1 - self.x) * outlet)
@@ -109,10 +118,14 @@ def route(reach, flow, limit=100_000):
         exact_min = min([exact_min, *candidates], key=lambda p: p[1])
     peak = max(rows, key=lambda p: p.out_m3_s)
     trough = min(rows, key=lambda p: p.out_m3_s)
-    first = next((p.step for p in rows if p.out_m3_s < -inlet_peak * 1e-12), None)
+    reporting_threshold = inlet_peak * 1e-12
+    first = next((p.step for p in rows if p.out_m3_s < -reporting_threshold), None)
+    strict = next((p.step for p in rows if p.out_m3_s < 0), None)
     vin, vout = fsum(volume_in), fsum(volume_out)
     return rows, dict(k_h=reach.k, x=reach.x, dt_h=reach.dt,
-                      positive_for_every_event=(a >= 0 and c >= 0),
+                      positive_for_every_event=reach.positive_for_every_event,
+                      first_strict_negative_step=strict,
+                      negative_reporting_threshold_m3_s=reporting_threshold,
                       first_negative_step=first, minimum_m3_s=trough.out_m3_s,
                       min_time_h=trough.time_h, exact_min_m3_s=exact_min[1],
                       exact_min_time_h=exact_min[0], peak_m3_s=peak.out_m3_s,

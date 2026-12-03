@@ -83,3 +83,17 @@ python -B figure.py rerun/samples.csv rerun/pulse.png
 ## 研制记录
 
 V0 用有理数逐步解平衡式，验证预计的 −1/7 和 −32/343 两个反例均能通过逐步守恒。V1 增加任意均匀采样事件的命令行、分段解析峰谷、受控三角洪峰对比、卷积和独立储量 ODE 检验。此次演示使用合成输入，现场测量验证与多河段率定需要另行建立数据集。
+
+### V2 · 十进制端点与负值报告
+
+三份初评发现，V1 会把十进制下端点 K=3、X=0.2、d=1.2 以及上端点 K=1.5、X=0.3、d=2.1 误判为带外。V2 保留 CSV 步长和命令行参数的十进制文本，并用精确分数计算保正判据及递推系数，最后才将系数转成浮点数演算流量。以 Python float 调用时采用该数的十进制字符串；需要更多有效位时可以传入字符串。终端的时间和权重摘要仍以浮点数显示，审核超高精度输入时应一并保存输入文件及命令。
+
+`first_strict_negative_step` 给出浮点出流首次严格小于零的步号；`first_negative_step` 沿用 V1 的含义，即首次小于负报告阈值的步号。阈值的正幅度直接载于 `negative_reporting_threshold_m3_s`。例如 d=6.00000000001 h、K=4、X=.25 时，第 3 步为 −5.56×10⁻¹³ m³/s，严格负值步号为 3，超阈值步号为空。参数在理论闭区间内外的判定独立于流量的报告阈值。
+
+[修正前 6 组记录](evidence/v1-boundary.tsv)与[修正后 10 组记录](evidence/v2-boundary.csv)包含四个十进制端点和紧靠边界两侧的样本。两侧最小测试偏移为 10⁻²⁰ h。
+
+```sh
+python -B -m unittest -v test_boundary
+python -B boundary.py boundary-check.csv
+cmp boundary-check.csv evidence/v2-boundary.csv
+```
