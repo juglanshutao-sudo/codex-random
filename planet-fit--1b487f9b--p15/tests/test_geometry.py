@@ -1,0 +1,74 @@
+import itertools
+import json
+import math
+import unittest
+from fractions import Fraction as F
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from planet import evaluate, parse, candidates
+from drawing import svg
+
+class Geometry(unittest.TestCase):
+    def test_equal_spacing(self):
+        for n,phase,clear in [(3,True,True),(5,False,True),(7,True,False)]:
+            x = evaluate(24,18,60,1,[F(i,n) for i in range(n)])
+            self.assertEqual((x['coaxial'],x['phase'],x['clear']),(True,phase,clear))
+            self.assertAlmostEqual(x['worst']['tip_gap_mm'],42*math.sin(math.pi/n)-20)
+
+    def test_rotation_and_both_meshes(self):
+        # Different odd/even tooth counts; independently evaluate the contact rays.
+        for s,p in itertools.product([17,24],[17,18]):
+            r=s+2*p
+            for offset in (F(0),F(17,61)):
+                angles=[(F(i,7)+offset)%1 for i in range(5)]
+                x=evaluate(s,p,r,1,angles)
+                ts=F(x['sun_orientation'])
+                tr=F(x['ring_orientation'])
+                for a,h in zip(angles,x['holes']):
+                    tp=F(h['planet_orientation'])
+                    self.assertEqual((s*(a-ts)+p*(a+F(1,2)-tp))%1,F(1,2))
+                    residual=(r*(a-tr)-p*(a-tp)-F(1,2))%1
+                    self.assertEqual(residual,((s+r)*(a-angles[0]))%1)
+                    self.assertEqual(str(residual),h['ring_residue'])
+
+    def test_clearance_and_tangent(self):
+        for u, state in [(F(1,6),'相切'),(F(1,6)-F(1,99999),'重叠'),(F(1,6)+F(1,99999),'分离')]:
+            x=evaluate(22,18,58,.01,[F(0),u])
+            self.assertEqual(x['worst']['state'],state)
+        x=evaluate(24,18,60,2,[F(99,100),F(1,100)])
+        self.assertAlmostEqual(x['worst']['axis_mm'],84*math.sin(math.pi/50))
+        self.assertFalse(x['clear'])
+
+    def test_single_and_invalid(self):
+        self.assertTrue(evaluate(24,18,60,1,[F(0)])['pass_all'])
+        doc=json.loads(Path("examples/three.json").read_text())
+        for key,value in [('sun',True),('planet',0),('holes',[]),('holes',['a/b']),('holes',['1/0']),('module_mm',float('nan'))]:
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError):
+                parse({**doc,key:value})
+        self.assertFalse(evaluate(*parse({**doc,'ring':59}))['coaxial'])
+        x=evaluate(*parse({**doc,'holes':['-1/6','5/6']}))
+        self.assertEqual(x['worst']['tip_gap_mm'],-20)
+
+    def test_candidates_all_and_only_valid_positions(self):
+        doc=json.loads(Path("examples/drift.json").read_text())
+        for idx in (1,2,3):
+            s,p,r,m,angles=parse(doc)
+            choices,_=candidates(s,p,r,m,angles,idx)
+            anchor=angles[1 if idx==1 else 0]
+            expected=set()
+            for k in range(s+r):
+                trial=angles.copy()
+                trial[idx-1]=(anchor+F(k,s+r))%1
+                if evaluate(s,p,r,m,trial)['pass_all']:
+                    expected.add(str(trial[idx-1]))
+            self.assertEqual({c['turn'] for c in choices},expected)
+        doc['holes']=['1/999983','0']
+        choices,_=candidates(*parse(doc),2)
+        for c in choices:
+            self.assertTrue(evaluate(*parse({**doc,'holes':[doc['holes'][0],c['turn']]}))['pass_all'])
+
+    def test_svg_physical_page(self):
+        x=evaluate(*parse(json.loads(Path("examples/drift.json").read_text())))
+        root=ET.fromstring(svg(x))
+        self.assertEqual((root.get("width"),root.get("height")),("297mm","210mm"))
+        self.assertIn("1/2",list(root.itertext()))
