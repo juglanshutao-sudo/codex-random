@@ -37,6 +37,31 @@ with sync_playwright() as api, tempfile.TemporaryDirectory() as tmp:
         page.keyboard.press("ArrowLeft")
         assert page.locator("#degree").text_content() == "89°"
         if name == "mobile":
+            assert "H 68 mm" in page.locator("#selectionReadout").inner_text()
+            assert page.locator("#selectionReadout").evaluate("el=>parseFloat(getComputedStyle(el).fontSize)") >= 12
+            page.set_viewport_size({"width":320,"height":812})
+            page.locator("#rename").click()
+            page.locator("#newTitle").fill("W"*64)
+            page.locator("#confirmName").click()
+            assert page.locator("#stage").bounding_box()["y"] < 235
+            assert page.evaluate("document.documentElement.scrollWidth")==320
+            page.screenshot(path=ROOT/"evidence"/"v2-phone-long-title.png")
+            print("320 px / 64 unbroken characters: viewport width 320; bench starts at",page.locator("#stage").bounding_box()["y"])
+            page.locator("#rename").click()
+            page.locator("#newTitle").fill("花窗巷 · Lantern")
+            page.locator("#confirmName").click()
+            page.locator("#export").click()
+            with page.expect_download() as file:
+                page.locator("#pdf").click()
+            out=Path(tmp)/"unicode.pdf"
+            file.value.save_as(out)
+            import fitz
+            with fitz.open(out) as pdf:
+                assert pdf.metadata["title"]=="花窗巷 · Lantern"
+                assert pdf[0].get_images()
+                assert "Printed face up." in pdf[0].get_text()
+                pdf[0].get_pixmap(matrix=fitz.Matrix(1.3,1.3),colorspace=fitz.csGRAY).save(ROOT/"evidence"/"v2-print-gray.png")
+            print("Actual Unicode PDF download: title metadata, embedded title bitmap, assembly instructions; grayscale raster saved")
             page.locator("#sheetTab").click()
             assert page.locator("#stage [data-kind=cut]").count() == 10
             page.close()

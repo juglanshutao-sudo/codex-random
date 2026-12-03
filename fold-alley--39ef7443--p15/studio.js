@@ -12,13 +12,16 @@
   function get(){return state.buildings.find(b=>b.id===selected);}
   function draw(){
     const folded=view==='model'; $('stage').innerHTML=folded?StreetView.model(state,selected):'<div class="flat">'+svg(state)+'</div>';
+    const b=get(),readout=$('selectionReadout');
+    readout.textContent=b?b.name+' · H '+b.h+' mm · D '+b.d+' mm':'';
+    readout.hidden=!b||!folded;
     $('stage').style.aspectRatio='850 / 490';$('angle').disabled=!folded;
     $('modelTab').setAttribute('aria-pressed',folded);$('sheetTab').setAttribute('aria-pressed',!folded);
     $('angle').value=folded?state.angle:180;$('degree').value=folded?state.angle+'°':'180°';
   }
   form.elements.type.innerHTML=Object.entries(types).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
   function refresh(){
-    validate(state);$('title').textContent=state.title;
+    validate(state);$('title').textContent=state.title;$('rename').title='Rename '+state.title;
     const rows=[...state.buildings].sort((a,b)=>a.x-b.x);
     $('rows').innerHTML=rows.map((b,i)=>'<button class="row" data-select="'+b.id+'" aria-pressed="'+(b.id===selected)+'">'+StreetView.icon(b)+'<span class="rowname">'+esc(b.name)+'</span><span class="rowindex">'+String(i+1).padStart(2,'0')+'</span></button>').join('');
     const b=get();form.hidden=!b;$('empty').hidden=!!b;$('remove').disabled=!b;

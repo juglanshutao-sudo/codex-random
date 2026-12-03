@@ -95,32 +95,73 @@ const Alley = (() => {
       end=X;
     }
     add('valley',[[end,sheet.spine],[sheet.width,sheet.spine]]);
+    for(const [kind,x] of [['cut',76],['valley',119],['mountain',168],['ink',227]])add('sample-'+kind,[[x,194],[x+12,194]]);
     add('gauge',[[12,200],[62,200]]);add('gauge',[[12,198],[12,202]]);add('gauge',[[62,198],[62,202]]);
     return lines;
   }
-  const styles={cut:{color:'#983d27',width:.45},valley:{color:'#33576c',width:.32,dash:[2,1.25]},mountain:{color:'#33576c',width:.32,dash:[4,1,.6,1]},ink:{color:'#746e60',width:.22},gauge:{color:'#282e28',width:.3}};
-  function captions(){return [[12,6,3.0,'FOLD ALLEY   /   A4 LANDSCAPE'],[85,6,2.5,'SOLID RED  Cut     |     BLUE DASH  Valley     |     BLUE DASH-DOT  Mountain'],[12,207,2.8,'50 mm    /    Print at 100%']];}
+  const styles={cut:{color:'#983d27',width:.45},valley:{color:'#33576c',width:.32,dash:[2,1.25]},mountain:{color:'#33576c',width:.32,dash:[4,1,.6,1]},ink:{color:'#8c887e',width:.19},gauge:{color:'#282e28',width:.3}};
+  const lineStyle=kind=>styles[kind.replace(/^sample-/,'')];
+  function captions(s){return [
+    [8,8.5,3.6,s.title], [12,195,2.8,'FOLD ALLEY / A4'],
+    [90,195,2.8,'Side cut'],[133,195,2.8,'Valley fold'],[182,195,2.8,'Mountain fold'],[241,195,2.8,'Ink only'],
+    [76,200.5,2.8,'Printed face up. 1  Cut solid side lines.  2  Score valley and mountain folds as marked.'],
+    [76,205.2,2.8,'3  Close with print inside. Push strips inward at the middle creases. Open to 90 degrees.'],
+    [12,205.2,2.8,'50 mm   /   Print at 100%']
+  ];}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const fmt=n=>Number(n.toFixed(4));
   function svg(s){
-    const lines=pattern(s).map(l=>{const st=styles[l.kind];return '<polyline data-kind="'+l.kind+'" data-id="'+l.id+'" points="'+l.points.map(p=>p.map(fmt).join(',')).join(' ')+'" fill="none" stroke="'+st.color+'" stroke-width="'+st.width+'"'+(st.dash?' stroke-dasharray="'+st.dash.join(' ')+'"':'')+'/>';});
-    const labels=captions().map(([x,y,z,t])=>'<text x="'+x+'" y="'+y+'" font-family="sans-serif" font-size="'+z+'">'+esc(t)+'</text>');
+    const lines=pattern(s).map(l=>{const st=lineStyle(l.kind);return '<polyline data-kind="'+l.kind+'" data-id="'+l.id+'" points="'+l.points.map(p=>p.map(fmt).join(',')).join(' ')+'" fill="none" stroke="'+st.color+'" stroke-width="'+st.width+'"'+(st.dash?' stroke-dasharray="'+st.dash.join(' ')+'"':'')+'/>';});
+    const labels=captions(s).map(([x,y,z,t])=>'<text x="'+x+'" y="'+y+'" font-family="sans-serif" font-size="'+z+'">'+esc(t)+'</text>');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210"><title>'+esc(s.title)+'</title><rect width="297" height="210" fill="white"/>'+lines.join('')+labels.join('')+'</svg>';
   }
-  // Small single-page vector PDF. ASCII-only streams keep xref byte offsets exact.
+  const utf16Hex=s=>'FEFF'+s.split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  function titleBitmap(title) {
+    // The browser's text shaping and font fallback retain non-Latin street names.
+    const pixelsPerMM=12, canvas=document.createElement('canvas');
+    canvas.width=281*pixelsPerMM;canvas.height=6*pixelsPerMM;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='black';ctx.font='43px sans-serif';ctx.fillText(title,0,52,canvas.width);
+    const width=Math.min(canvas.width,Math.ceil(ctx.measureText(title).width)+4);
+    const pixels=ctx.getImageData(0,0,width,canvas.height).data;
+    let hex='';
+    for(let row=0;row<canvas.height;row++)for(let col=0;col<width;col+=8){
+      let byte=0;
+      for(let bit=0;bit<8;bit++)if(col+bit>=width||pixels[4*(row*width+col+bit)]>=160)byte|=1<<(7-bit);
+      hex+=byte.toString(16).padStart(2,'0');
+    }
+    return {width,height:canvas.height,hex:hex+'>',pixelsPerMM};
+  }
   function pdf(s){
     const pt=72/25.4, W=fmt(sheet.width*pt),H=fmt(sheet.height*pt);
     const xy=([x,y])=>fmt(x*pt)+' '+fmt((sheet.height-y)*pt);
     const stream=pattern(s).map(l=>{
-      const st=styles[l.kind], rgb=st.color.slice(1).match(/../g).map(h=>fmt(parseInt(h,16)/255)).join(' ');
+      const st=lineStyle(l.kind), rgb=st.color.slice(1).match(/../g).map(h=>fmt(parseInt(h,16)/255)).join(' ');
       return rgb+' RG '+fmt(st.width*pt)+' w ['+(st.dash||[]).map(v=>fmt(pt*v)).join(' ')+'] 0 d '+l.points.map((p,i)=>xy(p)+(i?' l':' m')).join(' ')+' S';
     });
-    for(const [x,y,size,t] of captions())stream.push('0 g BT /F1 '+fmt(size*pt)+' Tf '+xy([x,y])+' Td ('+t.replace(/[()\\]/g,'\\$&')+') Tj ET');
-    const data=stream.join('\n')+'\n';
-    const parts=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+data.length+' >>\nstream\n'+data+'endstream'];
+    const titleNeedsShaping=/[^\x20-\x7e]/.test(s.title);
+    let bitmap;
+    for(const [i,[x,y,size,t]] of captions(s).entries()){
+      if(i===0&&titleNeedsShaping&&typeof document!=='undefined'){
+        bitmap=titleBitmap(t);
+        const w=bitmap.width/bitmap.pixelsPerMM,h=bitmap.height/bitmap.pixelsPerMM;
+        stream.push('q '+fmt(w*pt)+' 0 0 '+fmt(h*pt)+' '+xy([x,y-52/bitmap.pixelsPerMM+h])+' cm /StreetName Do Q');
+      }else if(i===0&&titleNeedsShaping){
+        stream.push('0 g BT /F2 '+fmt(size*pt)+' Tf '+xy([x,y])+' Td <'+utf16Hex(t).slice(4)+'> Tj ET');
+      }else{
+        stream.push('0 g BT /F1 '+fmt(size*pt)+' Tf '+xy([x,y])+' Td ('+t.replace(/[()\\]/g,'\\$&')+') Tj ET');
+      }
+    }
+    const data=stream.join('\n')+'\n',font=titleNeedsShaping&&!bitmap?' /F2 7 0 R':'';
+    const image=bitmap?' /XObject << /StreetName 7 0 R >>':'';
+    const parts=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 4 0 R'+font+' >>'+image+' >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+data.length+' >>\nstream\n'+data+'endstream','<< /Title <'+utf16Hex(s.title)+'> >>'];
+    if(bitmap)parts.push('<< /Type /XObject /Subtype /Image /Width '+bitmap.width+' /Height '+bitmap.height+' /ColorSpace /DeviceGray /BitsPerComponent 1 /Filter /ASCIIHexDecode /Length '+bitmap.hex.length+' >>\nstream\n'+bitmap.hex+'\nendstream');
+    else if(titleNeedsShaping)parts.push('<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UTF16-H /DescendantFonts [8 0 R] >>','<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 4 >> >>');
     let out='%PDF-1.4\n',offsets=[0];
     parts.forEach((obj,i)=>{offsets.push(out.length);out+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';});
-    const xref=out.length;out+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return out;
+    const xref=out.length,n=parts.length+1;
+    return out+'xref\n0 '+n+'\n0000000000 65535 f \n'+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+n+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
   }
   return {sheet,types,sample,validate,pose,gapFor,engraving,pattern,svg,pdf,esc,fmt};
 })();

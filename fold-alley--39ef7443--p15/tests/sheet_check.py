@@ -54,7 +54,9 @@ def parse_and_check(folder, stem, s):
             if p.get("data-kind")=="ink": continue
             pts=points(p);item=v["items"][0];assert item[0]=="l"
             assert all(math.dist((pos.x/PT,pos.y/PT),desired)<.001 for pos,desired in zip(item[1:],pts))
-        assert "50 mm" in pg.get_text()
+        assert pdf.metadata["title"]==s["title"]
+        for text in ("50 mm",s["title"],"Printed face up","Close with print inside","Side cut","Valley fold","Mountain fold","Ink only"): assert text in pg.get_text()
+        assert [p.get("data-kind") for p in paths if p.get("data-kind").startswith("sample-")]==["sample-cut","sample-valley","sample-mountain","sample-ink"]
     gauge=next(p for p in paths if p.get("data-kind")=="gauge")
     assert math.dist(*points(gauge))==50
     print(stem, len(cuts),"cuts",len(paths),"vector paths",len(seen),"connected material cells; SVG ↔ PDF structural endpoints <0.001 mm")
