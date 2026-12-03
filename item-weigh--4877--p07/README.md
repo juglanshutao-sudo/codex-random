@@ -46,3 +46,7 @@ python3 -B checks/official.py
 前两条离线运行。第一条以独立位向量和有理数运算复核五项题的选择边界、完整组合与精确得分，另检验 65,536 种上限、缺失答案、非法 XML 及命令行。第三条联网读取三份 1EdTech 示例，先校验文件 SHA-256，再复算两份题及一份不支持的自定义规则。官方单选题有 4 种作答，多选题有 64 种。原文件在来源站点，仓库内保留计算数据与散列。[官方示例索引](https://www.imsglobal.org/question/qtiv2p1/imsqti_implv2p1.html)
 
 原创程序、印前题、测试与文档适用 [MIT 许可证](LICENSE)。1EdTech 与原作者保有其官方资料与示例的权利；本项目未重新发布第三方题文或图片。
+
+## 修订前后有哪些作答改变了得分
+
+运行 `python3 -B weigh.py examples/press-revised.xml --compare examples/press-check.xml --all`。示例把默认选项分值从 0.5 改为 0，并将可选项数限制为 2。按相同题号和同一组选项标识符逐组合对照，分别列出分数变化、失去或新增提交资格的作答。即使两份 XML 里的选项顺序发生变化，仍可对照同一组答案。图片选项采用替代文字，没有可读标签时会给出提示。[全部修订见证](evidence/revision-diff.json)

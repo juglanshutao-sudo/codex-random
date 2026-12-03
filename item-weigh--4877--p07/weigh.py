@@ -259,23 +259,64 @@ def text_report(r):
         print(f"  {display(row['choices'])} → {row['score']} {raw}")
 
 
+def load_item(path):
+    with path.open("rb") as handle:
+        return read_item(handle.read(MAX_BYTES + 1))
+
+
+def compare_revisions(before, after, show):
+    if before.identifier != after.identifier or set(before.labels) != set(after.labels):
+        raise ItemError("修订比较需要相同题号及相同选项标识符集合")
+    ids = sorted(before.labels)
+    counts = Counter()
+    examples = []
+    sizes = sorted(set(range(before.lo, before.hi+1)) | set(range(after.lo, after.hi+1)))
+    for item in (before, after):
+        if sum(comb(len(ids), k) for k in range(item.lo, item.hi+1)) > MAX_RESPONSES:
+            raise ItemError("修订超出全量作答上限")
+    for size in sizes:
+        for response in combinations(ids, size):
+            old = before.score(response)[0] if before.lo <= size <= before.hi else None
+            new = after.score(response)[0] if after.lo <= size <= after.hi else None
+            if old == new:
+                counts["unchanged"] += 1
+                continue
+            kind = "became_legal" if old is None else "became_illegal" if new is None else "score_changed"
+            counts[kind] += 1
+            if len(examples) < show:
+                examples.append(dict(choices=list(response), change=kind,
+                                     old=format_num(old), new=format_num(new)))
+    return dict(item=after.identifier, counts=dict(counts), differences=examples)
+
+
 def main():
     p = argparse.ArgumentParser(description="逐组合复核单个 QTI 2.1 选择题的计分")
     p.add_argument("xml", type=Path, help="UTF-8 单题 XML")
     p.add_argument("--show", type=int, default=20, help="展示前 N 行，默认 20；0 仅显示摘要")
     p.add_argument("--all", action="store_true", help="包含全部合法作答")
     p.add_argument("--json", action="store_true", help="导出 JSON，分值以精确十进制字符串表示")
+    p.add_argument("--compare", type=Path, metavar="EARLIER_XML", help="与同一题目的较早修订逐一比较作答与分值")
     args = p.parse_args()
     if args.show < 0:
         p.error("--show 应为非负整数")
     try:
-        with args.xml.open("rb") as handle:
-            item = read_item(handle.read(MAX_BYTES + 1))
-        report = audit(item, MAX_RESPONSES if args.all else args.show)
+        item = load_item(args.xml)
+        if args.compare:
+            report = compare_revisions(load_item(args.compare), item,
+                                       2*MAX_RESPONSES if args.all else args.show)
+        else:
+            report = audit(item, MAX_RESPONSES if args.all else args.show)
     except (OSError, ItemError) as err:
         p.exit(2, f"无法评分：{err}\n")
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
+    elif args.compare:
+        print("作答修订比较", report["item"])
+        print("  ".join(f"{k}: {v}" for k, v in report["counts"].items()))
+        for row in report["differences"]:
+            old = row["old"] if row["old"] is not None else "不可提交"
+            new = row["new"] if row["new"] is not None else "不可提交"
+            print(f"  {display(row['choices'])}  {old} → {new}")
     else:
         text_report(report)
 
