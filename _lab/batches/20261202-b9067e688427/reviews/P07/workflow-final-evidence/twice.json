@@ -1,0 +1,574 @@
+{
+  "game": {
+    "format": "board-cancel/1",
+    "first": "B",
+    "rounds": [
+      {
+        "A": [
+          "board",
+          "hole",
+          "board",
+          "zero"
+        ],
+        "B": [
+          "board",
+          "board",
+          "board",
+          "board"
+        ],
+        "edits": 2
+      },
+      {
+        "A": [
+          "board",
+          "board",
+          "board",
+          "board"
+        ],
+        "B": [
+          "board",
+          "board",
+          "board",
+          "board"
+        ]
+      },
+      {
+        "A": [
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "B": [
+          "hole",
+          "hole",
+          "zero",
+          "zero"
+        ]
+      },
+      {
+        "A": [
+          "hole",
+          "hole",
+          "zero",
+          "zero"
+        ],
+        "B": [
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ]
+      },
+      {
+        "A": [
+          "hole",
+          "hole",
+          "board",
+          "zero"
+        ],
+        "B": [
+          "board",
+          "board",
+          "board",
+          "board"
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "round": 1,
+        "sealed": 5,
+        "first": "B",
+        "before": {
+          "A": [
+            "hole",
+            "hole",
+            "board",
+            "zero"
+          ],
+          "B": [
+            "board",
+            "board",
+            "board",
+            "board"
+          ]
+        },
+        "after": {
+          "A": [
+            "zero",
+            "hole",
+            "board",
+            "zero"
+          ],
+          "B": [
+            "board",
+            "board",
+            "board",
+            "board"
+          ]
+        },
+        "from": {
+          "total": [
+            12,
+            6
+          ],
+          "next": "A",
+          "winner": null,
+          "end": null
+        },
+        "to": {
+          "total": [
+            9,
+            6
+          ],
+          "next": "A",
+          "winner": null,
+          "end": null
+        },
+        "effects": [
+          {
+            "round": 1,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                7,
+                4
+              ],
+              "award": [
+                3,
+                0
+              ],
+              "total": [
+                3,
+                0
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                0,
+                0
+              ],
+              "next": "B"
+            }
+          },
+          {
+            "round": 2,
+            "before": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                3,
+                0
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                0,
+                0
+              ],
+              "next": "B"
+            }
+          },
+          {
+            "round": 3,
+            "before": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                0,
+                6
+              ],
+              "award": [
+                0,
+                6
+              ],
+              "total": [
+                3,
+                6
+              ],
+              "next": "B"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                0,
+                6
+              ],
+              "award": [
+                0,
+                6
+              ],
+              "total": [
+                0,
+                6
+              ],
+              "next": "B"
+            }
+          },
+          {
+            "round": 4,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                6,
+                0
+              ],
+              "award": [
+                6,
+                0
+              ],
+              "total": [
+                9,
+                6
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                6,
+                0
+              ],
+              "award": [
+                6,
+                0
+              ],
+              "total": [
+                6,
+                6
+              ],
+              "next": "A"
+            }
+          },
+          {
+            "round": 5,
+            "before": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                7,
+                4
+              ],
+              "award": [
+                3,
+                0
+              ],
+              "total": [
+                12,
+                6
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                7,
+                4
+              ],
+              "award": [
+                3,
+                0
+              ],
+              "total": [
+                9,
+                6
+              ],
+              "next": "A"
+            }
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "sealed": 5,
+        "first": "B",
+        "before": {
+          "A": [
+            "zero",
+            "hole",
+            "board",
+            "zero"
+          ],
+          "B": [
+            "board",
+            "board",
+            "board",
+            "board"
+          ]
+        },
+        "after": {
+          "A": [
+            "board",
+            "hole",
+            "board",
+            "zero"
+          ],
+          "B": [
+            "board",
+            "board",
+            "board",
+            "board"
+          ]
+        },
+        "from": {
+          "total": [
+            9,
+            6
+          ],
+          "next": "A",
+          "winner": null,
+          "end": null
+        },
+        "to": {
+          "total": [
+            10,
+            6
+          ],
+          "next": "A",
+          "winner": null,
+          "end": null
+        },
+        "effects": [
+          {
+            "round": 1,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                0,
+                0
+              ],
+              "next": "B"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                5,
+                4
+              ],
+              "award": [
+                1,
+                0
+              ],
+              "total": [
+                1,
+                0
+              ],
+              "next": "A"
+            }
+          },
+          {
+            "round": 2,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                0,
+                0
+              ],
+              "next": "B"
+            },
+            "after": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                4,
+                4
+              ],
+              "award": [
+                0,
+                0
+              ],
+              "total": [
+                1,
+                0
+              ],
+              "next": "A"
+            }
+          },
+          {
+            "round": 3,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                0,
+                6
+              ],
+              "award": [
+                0,
+                6
+              ],
+              "total": [
+                0,
+                6
+              ],
+              "next": "B"
+            },
+            "after": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                0,
+                6
+              ],
+              "award": [
+                0,
+                6
+              ],
+              "total": [
+                1,
+                6
+              ],
+              "next": "B"
+            }
+          },
+          {
+            "round": 4,
+            "before": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                6,
+                0
+              ],
+              "award": [
+                6,
+                0
+              ],
+              "total": [
+                6,
+                6
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "B",
+              "raw": [
+                6,
+                0
+              ],
+              "award": [
+                6,
+                0
+              ],
+              "total": [
+                7,
+                6
+              ],
+              "next": "A"
+            }
+          },
+          {
+            "round": 5,
+            "before": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                7,
+                4
+              ],
+              "award": [
+                3,
+                0
+              ],
+              "total": [
+                9,
+                6
+              ],
+              "next": "A"
+            },
+            "after": {
+              "status": "active",
+              "opener": "A",
+              "raw": [
+                7,
+                4
+              ],
+              "award": [
+                3,
+                0
+              ],
+              "total": [
+                10,
+                6
+              ],
+              "next": "A"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "names": [
+    "橙队",
+    "蓝队"
+  ],
+  "draft": {
+    "A": [
+      "hole",
+      "hole",
+      "board"
+    ],
+    "B": [
+      "hole",
+      "board",
+      "board"
+    ]
+  },
+  "edit": null
+}

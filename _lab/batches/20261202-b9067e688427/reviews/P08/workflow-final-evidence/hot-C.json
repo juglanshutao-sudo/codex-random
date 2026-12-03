@@ -1,0 +1,115 @@
+{
+  "target_options": {
+    "status": "outside",
+    "water": {
+      "limits": [
+        15.55555556,
+        21.11111111
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    },
+    "median_targets": {
+      "limits": [
+        31.25,
+        32.63888889
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    },
+    "all_factor_targets": {
+      "limits": [
+        31.25,
+        32.63888889
+      ],
+      "endpoint_included": [
+        true,
+        true
+      ]
+    }
+  },
+  "liquid_water": {
+    "assumption": "pure_water_at_1_atm",
+    "median_state": "below_freezing",
+    "range_end_states": [
+      "below_freezing",
+      "below_freezing"
+    ],
+    "freezing": 0.0,
+    "boiling": 100.0
+  },
+  "profile": {
+    "id": "summer-baguettes",
+    "load": "该锅面量未注明",
+    "mixer": "该锅型号未注明",
+    "mode": "preferment",
+    "origin": "reported-bake",
+    "recipe": "夏季法棍 · poolish",
+    "schedule": "该锅速度与时长未注明"
+  },
+  "unit": "C",
+  "conditions": {
+    "room": 32.22222222222222,
+    "flour": 32.22222222222222,
+    "preferment": 32.22222222222222,
+    "target": 25.0
+  },
+  "sample_count": 1,
+  "factors": [
+    {
+      "id": "reported-summer-baguettes",
+      "delta": 12.77777778
+    }
+  ],
+  "factor_median_delta": 12.77777778,
+  "factor_range_delta": [
+    12.77777778,
+    12.77777778
+  ],
+  "water": -9.44444444,
+  "water_range": [
+    -9.44444444,
+    -9.44444444
+  ],
+  "observed": {
+    "room": [
+      22.77777778,
+      22.77777778
+    ],
+    "flour": [
+      22.77777778,
+      22.77777778
+    ],
+    "preferment": [
+      24.44444444,
+      24.44444444
+    ],
+    "actual": [
+      25.55555556,
+      25.55555556
+    ],
+    "water": [
+      19.44444444,
+      19.44444444
+    ]
+  },
+  "extrapolated": [
+    "room",
+    "flour",
+    "preferment",
+    "actual",
+    "water"
+  ],
+  "availability": {
+    "range": [
+      15.555555555555555,
+      21.11111111111111
+    ],
+    "median_status": "below",
+    "envelope_fits": false
+  }
+}

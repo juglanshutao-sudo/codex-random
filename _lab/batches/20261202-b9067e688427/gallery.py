@@ -33,7 +33,16 @@ def render():
         categories.add(category)
         entry = 'index.html' if (directory/'index.html').is_file() else meta['demo']
         action = '打开作品' if entry.endswith('html') else '查看演示'
-        links = [link(local(folder, entry), action), link(local(folder,'README.md'), '运行与源码')]
+        if brief['slot'] == 'P10':
+            entry, action = 'print/field-book.pdf', '打开寻章册'
+        elif entry.endswith('.pdf'):
+            action = '打开读本'
+        elif entry.endswith('.mp4'):
+            action = '播放影片'
+        links = [link(local(folder, entry), action),
+                 link('https://github.com/juglanshutao-sudo/codex-random/tree/main/' + quote(folder), '源码')]
+        run = ('<details><summary>运行方法</summary><p>在项目目录执行</p>'
+               f'<code>{escape(meta["run"])}</code> · {link(local(folder, "README.md"), "完整说明")}</details>')
         if meta.get('review'):
             links.append(link(local(folder,meta['review']), '评审'))
         name = escape(brief['title'])
@@ -42,7 +51,7 @@ def render():
         desc = escape(brief['goal'])
         rows.append(f'<article data-type="{category}"><div class="slot">{ident}<span>{GROUPS[category]}</span></div>'
                     f'<div class="work"><h2>{name}</h2><p>{desc}</p></div><div class="actions">'
-                    f'<span class="state">{status}</span><nav aria-label="{ident} 入口">{" ".join(links)}</nav></div></article>')
+                    f'<span class="state">{status}</span><nav aria-label="{ident} 入口">{" ".join(links)}</nav>{run}</div></article>')
     opts = ''.join(f'<option value="{k}">{GROUPS[k]}</option>' for k in GROUPS if k in categories)
     return (HERE/'gallery-template.html').read_text().replace('<!--PROJECTS-->','\n'.join(rows)).replace(
         '<!--OPTIONS-->',opts).replace('<!--COUNT-->',str(len(rows)))
