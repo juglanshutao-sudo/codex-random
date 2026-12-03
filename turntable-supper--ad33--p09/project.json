@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P09",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P09",
+  "title": "转到你跟前",
+  "category": "B",
+  "core_mechanism": "在六格内盘分放有限份数的菜并转盘，让固定席位的客人在亮席时取到够得着的菜，九次亮席后核算分餐",
+  "owner": "/root/p09",
+  "path": "turntable-supper--ad33--p09",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B table.py play river",
+  "demo": "print/supper-a4.pdf",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

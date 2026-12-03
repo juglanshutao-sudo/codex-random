@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P07",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P07",
+  "title": "页框配准",
+  "category": "C",
+  "core_mechanism": "将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+  "owner": "/root/p07",
+  "path": "canvas-register--ad33--p07",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B register.py examples/manifest.json examples/registration.json --out result",
+  "demo": "evidence/overlay.png",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

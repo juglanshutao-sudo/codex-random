@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P16",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P16",
+  "title": "构建作业席",
+  "category": "G",
+  "core_mechanism": "接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+  "owner": "/root/p16",
+  "path": "make-seats--ad33--p16",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "make --no-print-directory --jobserver-style=fifo -j3 -f examples/Makefile",
+  "demo": "evidence/v1.jsonl",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

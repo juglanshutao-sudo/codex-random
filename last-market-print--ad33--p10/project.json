@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P10",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P10",
+  "title": "巷口最后一张年画",
+  "category": "A",
+  "core_mechanism": "一块版连续四次不可逆刻除，每次分别印取当前单版与累积套印，将原创灯市逐层刻成闭市景象",
+  "owner": "/root/p10",
+  "path": "last-market-print--ad33--p10",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B print.py verify",
+  "demo": "edition/last-market.pdf",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

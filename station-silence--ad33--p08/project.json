@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P08",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P08",
+  "title": "测站断档联查",
+  "category": "C",
+  "core_mechanism": "按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+  "owner": "/root/p08",
+  "path": "station-silence--ad33--p08",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B station_silence.py examples/hand/*.dly --element PRCP --start 2023-12-29 --end 2024-01-03 --coverage examples/hand/coverage.csv --out report",
+  "demo": "evidence/v1/holdout.json",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

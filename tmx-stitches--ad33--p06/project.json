@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P06",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P06",
+  "title": "译段标签对针",
+  "category": "C",
+  "core_mechanism": "逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+  "owner": "/root/p06",
+  "path": "tmx-stitches--ad33--p06",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B stitches.py examples/parcel.tmx",
+  "demo": "evidence/parcel.jsonl",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

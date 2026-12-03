@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P01",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P01",
+  "title": "查找与落空",
+  "category": "F",
+  "core_mechanism": "按成功及间隙频数比较 Knuth 单调根界与全区间 DP，重建树并核对加权访问成本",
+  "owner": "/root/p01",
+  "path": "miss-tree--ad33--p01",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B obst.py examples/left-gap.json",
+  "demo": "evidence/demo.json",
+  "source_revision": "2659bff9",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

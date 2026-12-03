@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P15",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P15",
+  "title": "展望符合并镜",
+  "category": "G",
+  "core_mechanism": "在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+  "owner": "/root/p15",
+  "path": "merge-lookahead--ad33--p15",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B mirror.py examples/classic.json",
+  "demo": "evidence/classic.txt",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

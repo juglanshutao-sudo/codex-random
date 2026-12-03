@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P04",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P04",
+  "title": "环均值凭证",
+  "category": "F",
+  "core_mechanism": "按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+  "owner": "/root/p04",
+  "path": "cycle-wage--ad33--p04",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B solve.py examples/multigraph.json --stats",
+  "demo": "evidence/demo-check.json",
+  "source_revision": "2659bff9",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

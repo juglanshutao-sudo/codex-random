@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P14",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P14",
+  "title": "行集交换",
+  "category": "G",
+  "core_mechanism": "实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+  "owner": "/root/p14",
+  "path": "portable-rows--ad33--p14",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "sh examples/demo.sh ./demo-output",
+  "demo": "evidence/interop.json",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}

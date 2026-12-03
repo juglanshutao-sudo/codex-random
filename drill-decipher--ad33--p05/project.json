@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-ad336fbe1d-P05",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P05",
+  "title": "旧钻带定标",
+  "category": "C",
+  "core_mechanism": "枚举 Excellon 省零与小数位假设，以独立尺寸参照筛选，保留多解和不一致的解释",
+  "owner": "/root/p05",
+  "path": "drill-decipher--ad33--p05",
+  "version": "V1",
+  "status": "已冻结，待复验",
+  "run": "python3 -B decipher.py examples/legacy.drl examples/measured.json --out result",
+  "demo": "evidence/measured/preview.png",
+  "source_revision": "1d6957bb",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json"
+}
