@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P09",
+  "batch_id": "20261202-386df166",
+  "slot": "P09",
+  "title": "Carry Quay · 进位码头",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "抽象策略游戏玩家",
+  "main_user_action": "从可用轮盘中选择一轮加一，收取串级回报，争夺最后清仓",
+  "core_mechanism": "受限位值轮、每次传递的归属和封轮资源共同决定胜负，给出电脑对手与重局",
+  "inputs_outputs": "盘面与行动→轮盘连锁、比分与终局",
+  "project_path": "projects/carry-quay--386df166--p09",
+  "distinct_from_related_projects": [
+    "列加密算术或坐标换算没有交替博弈的封轮与收益权"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "f8b70f93",
+  "run": "打开 index.html",
+  "demo": "evidence/demo.gif",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p10"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "DESIGN.md",
+  "verified_scope": "电脑或双人对弈、封轮、清仓、存档与复盘；两种主要视口及320像素窄屏已操作。",
+  "source_baseline": "f8b70f93"
+}

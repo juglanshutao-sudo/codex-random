@@ -1,6 +1,6 @@
 # 本批作品与运行入口
 
-批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 8 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
+批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 11 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
 
 ## 工程与科研
 
@@ -69,3 +69,33 @@
 运行 `python yearbook.py examples/usgs-01491000.csv --percent 0,10,50,90,100 --threshold 0,50,100`。USGS 单站四个完整水文年、缺年诊断及逐日阈值计数。
 
 [源码与说明](../../../projects/duration-yearbook--386df166--p08/) · [演示或结果](../../../projects/duration-yearbook--386df166--p08/examples/yearbook.json) · [独立评审](../../../projects/duration-yearbook--386df166--p08/reviews/README.md)
+
+## 游戏
+
+### P09 · Carry Quay · 进位码头
+
+受限位值轮、每次传递的归属和封轮资源共同决定胜负，给出电脑对手与重局。
+
+运行 `打开 index.html`。电脑或双人对弈、封轮、清仓、存档与复盘；两种主要视口及320像素窄屏已操作。
+
+[源码与说明](../../../projects/carry-quay--386df166--p09/) · [演示或结果](../../../projects/carry-quay--386df166--p09/evidence/demo.gif) · [独立评审](../../../projects/carry-quay--386df166--p09/reviews/README.md)
+
+## 创作工具
+
+### P11 · Returning Words · 六节回词
+
+六节六行终词置换及三行结尾的槽位对照，提供反查、草稿与作品输出。
+
+运行 `python returning.py proof examples/last-fare.rw`。原创39行诗、42个位置、纯文本往返与打印成品。
+
+[源码与说明](../../../projects/returning-words--386df166--p11/) · [演示或结果](../../../projects/returning-words--386df166--p11/editions/last-fare.html) · [独立评审](../../../projects/returning-words--386df166--p11/reviews/README.md)
+
+## 基础系统
+
+### P12 · Room Dividends · 房租差额证明
+
+最大权完美匹配后求价格差约束，输出逐对无嫉妒证书与可加和租金。
+
+运行 `python room_dividends.py solve examples/courtyard.json`。精确分租、独立线性规划与穷举对读；整分搜索预算用尽时给出未决状态。
+
+[源码与说明](../../../projects/room-dividends--386df166--p12/) · [演示或结果](../../../projects/room-dividends--386df166--p12/evidence/demo.txt) · [独立评审](../../../projects/room-dividends--386df166--p12/reviews/README.md)

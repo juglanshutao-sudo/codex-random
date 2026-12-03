@@ -2,7 +2,9 @@
 
 一款短局、完全信息的双人策略桌游。点选 A、B 或 C 轮，查看这一手的进位收益，决定是否花掉封签，再按「转动」。最右轮进位即清仓，以累计分数判胜负。
 
-![桌面实玩](evidence/v1-desktop.png)
+![三手清仓与逐手复盘，来自实际浏览器操作](evidence/demo.gif)
+
+[桌面开局](evidence/v3-desktop.png) · [手机开局](evidence/v3-narrow.png) · [手机终局](evidence/v3-narrow-end.png) · [策略复盘](evidence/v3-desktop-review.png)
 
 ## 启动
 
@@ -23,6 +25,12 @@ python -m http.server 8000
 
 默认早班装船对领航长，电脑完整搜索至清仓。在「新对局」选择同屏双人或更换预设。空港启航从零开始，封轮残局和交班残局考查封签时机。固定开局可以重复游玩。建议先试「空港启航」的两种并列最优起手，再比较「交班残局」中立即取分但留签与立即封 B 的结果。
 
+## 复盘一个关键决定
+
+选择「封轮残局」，与同屏对手从 1 · 1 · 1 出发。第一手转 C 时选择封 C；双方随后使用最佳走法，橙方可以 3 比 1 拿下本局。相同盘面和同样的转轮，若把封签留在手里，青方立即转 C 清仓，橙方以 0 比 3 结束。封签改变了五分净胜分。
+
+每个终局都能打开「逐手复盘」。默认展示实战与最优应对差距最大的一手。选择其他手数或合法走法，可检查手前轮值、即时收益、双方从该手到终局的净胜分和最终总分。展开后续走法即可还原预测的每一步。退出复盘保留实际棋谱。
+
 ## 算法和证据
 
 将轮盘写成整数 A + 2B + 6C。选择 A、B、C 至少令整数增加 1、2、6，到达 18 即清仓，所以一局最多 18 手。搜索状态含三轮、当前禁轮和双方封签库存。每个行动的值为即时得分减去对手此后的最佳净胜分；终局只计本手得分。节点缓存避免重复计算，同值路线优先保留封签。电脑使用当手真实盘面计算。
@@ -34,13 +42,15 @@ python -m http.server 8000
 - [设计方向、实际查阅的参照与素材来源](DESIGN.md)
 - [迭代记录](ITERATIONS.md)
 
-在安装 Playwright Python 和系统 Chromium 的环境下，从本目录运行：
+- [V2 盲审修复实测](evidence/v2-run.txt)、[V3 三种视口、存档和复盘实测](evidence/v3-run.json)
+- 首版由 P10 独立完成 [截图盲审](reviews/p10-blind.md) 、[功能审查](reviews/p10.md) 及 [V3 独立终验](reviews/p10-final.md)。
+
+本项目已在 Linux Chromium 156 上验收桌面与窄屏。浏览器实测脚本依赖 Python 的 Playwright、Pillow 和系统 Chromium；精确求解交叉核对需要 Python 与 Node.js。在项目目录运行
 
 ```sh
 python tests/verify_search.py
 node tests/paths.js
-python evidence/run_v0.py
-python evidence/run_v1.py
+python tests/verify_browser.py
 ```
 
-首项命令需要 Node.js。后两项命令从临时本地 HTTP 端口打开真实页面，保存两种视口的验收截图。
+末项命令使用本地临时 HTTP 端口，覆盖 1280×840、390×844 与 320×700，保存桌面和窄屏截图以及实拍演示。没有实测 Safari、Firefox 或物理触摸设备。

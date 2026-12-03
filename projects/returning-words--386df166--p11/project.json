@@ -1,0 +1,30 @@
+{
+  "project_id": "20261202-386df166-P11",
+  "batch_id": "20261202-386df166",
+  "slot": "P11",
+  "title": "Returning Words · 六节回词",
+  "category": "D",
+  "owner": "/root/p11",
+  "purpose": "写六节诗的作者",
+  "main_user_action": "录入诗行，编译词尾置换，定位错用，生成排印稿",
+  "core_mechanism": "六节六行终词置换及三行结尾的槽位对照，提供反查、草稿与作品输出",
+  "inputs_outputs": "作者词组/诗行→约束谱、错误定位及完整诗稿",
+  "project_path": "projects/returning-words--386df166--p11",
+  "distinct_from_related_projects": [
+    "已有回文/诗歌生成不核对sestina终词循环"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "01dc1448",
+  "run": "python returning.py proof examples/last-fare.rw",
+  "demo": "editions/last-fare.html",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p12",
+    "/root"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "evidence/research.md",
+  "verified_scope": "原创39行诗、42个位置、纯文本往返与打印成品。",
+  "source_baseline": "01dc1448"
+}
