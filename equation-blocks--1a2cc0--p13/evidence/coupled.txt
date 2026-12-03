@@ -1,23 +1,25 @@
 方程分块  |  6 条方程 × 6 个未知量  |  结构秩 5
 过定区多 1 条方程，欠定区多 1 个未知量。
 结构分区和良定方块（按依赖先后）
-  O    方程 check_pressure, set_pressure
-       变量 p
-  B1   方程 cooler_balance, heat_load
-       变量 flow, temperature
-  B2   方程 fan_draw
-       变量 watts
-  U    方程 mix_split
-       变量 bypass, return
+  O    方程 ["check_pressure", "set_pressure"]
+       变量 ["p"]
+  B1   方程 ["cooler_balance", "heat_load"]
+       变量 ["flow", "temperature"]
+  B2   方程 ["fan_draw"]
+       变量 ["watts"]
+  U    方程 ["mix_split"]
+       变量 ["bypass", "return"]
+  方程过剩 1（差额 1） 方程 ["check_pressure", "set_pressure"] 变量 ["p"]
+  未知量过剩 1（差额 1） 方程 ["mix_split"] 变量 ["bypass", "return"]
 跨块关联
-  O → B1    heat_load 用到 p（共 1 项）
-  B1 → B2    fan_draw 用到 flow（共 2 项）
-  B1 → U    mix_split 用到 flow（共 1 项）
+  O → B1    "heat_load" 用到 "p"（共 1 项）
+  B1 → B2    "fan_draw" 用到 "flow"（共 2 项）
+  B1 → U    "mix_split" 用到 "flow"（共 1 项）
 置换后矩阵   ◆ 匹配   × 关联   · 零
-  ◆ · · · · ·    check_pressure
-  × · · · · ·    set_pressure
-  · ◆ × · · ·    cooler_balance
-  × × ◆ · · ·    heat_load
-  · × × ◆ · ·    fan_draw
-  · × · · ◆ ×    mix_split
-列序  p / flow / temperature / watts / bypass / return
+  ◆ · · · · ·    "check_pressure"
+  × · · · · ·    "set_pressure"
+  · ◆ × · · ·    "cooler_balance"
+  × × ◆ · · ·    "heat_load"
+  · × × ◆ · ·    "fan_draw"
+  · × · · ◆ ×    "mix_split"
+列序  ["p", "flow", "temperature", "watts", "bypass", "return"]

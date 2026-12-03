@@ -11,6 +11,15 @@ from research.v0 import maximum_matchings
 
 def check(rows, cols, edges, data):
     result = analyze(data)
+    for side in ('under', 'over'):
+        components = result['singular_components'][side]
+        surplus = result['hall_surplus_unknowns' if side == 'under' else 'hall_surplus_equations']
+        assert sum(c['deficiency'] for c in components) == surplus
+        for component in components:
+            cr, cc = set(component['equations']), set(component['unknowns'])
+            neighbours = {r for r,c in edges if c in cc} if side == 'under' else {c for r,c in edges if r in cr}
+            assert neighbours == (cr if side == 'under' else cc)
+            assert component['deficiency'] == abs(len(cr)-len(cc)) > 0
     maxima = maximum_matchings(rows, cols, edges)
     rank = len(maxima[0])
     assert result['structural_rank'] == rank
@@ -85,4 +94,6 @@ def run():
         assert json.loads(p.stdout) == analyze(json.loads(Path(path).read_text()))
     print("both machine-readable CLI reports passed")
 if __name__ == '__main__':
+    from check_regions import check as check_local_shortages
+    check_local_shortages()
     run()

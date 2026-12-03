@@ -114,6 +114,32 @@
       ]
     }
   ],
+  "singular_components": {
+    "over": [
+      {
+        "equations": [
+          "check_pressure",
+          "set_pressure"
+        ],
+        "unknowns": [
+          "p"
+        ],
+        "deficiency": 1
+      }
+    ],
+    "under": [
+      {
+        "equations": [
+          "mix_split"
+        ],
+        "unknowns": [
+          "bypass",
+          "return"
+        ],
+        "deficiency": 1
+      }
+    ]
+  },
   "dependencies": [
     {
       "from": "O",

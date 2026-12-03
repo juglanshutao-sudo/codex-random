@@ -77,6 +77,30 @@ def reachable(graph, roots):
     return seen
 
 
+def shortage_components(vertices, graph, transpose, side):
+    """Connected components of the induced coarse region, including isolated vertices."""
+    unseen = set(vertices)
+    parts = []
+    for root in sorted(vertices):
+        if root not in unseen:
+            continue
+        unseen.remove(root)
+        stack = [root]
+        equations, unknowns = [], []
+        while stack:
+            vertex = stack.pop()
+            (equations if vertex[0] == 'r' else unknowns).append(vertex[1])
+            for neighbours in (graph[vertex], transpose[vertex]):
+                for adjacent in neighbours:
+                    if adjacent in unseen:
+                        unseen.remove(adjacent)
+                        stack.append(adjacent)
+        difference = len(equations) - len(unknowns)
+        parts.append(dict(equations=sorted(equations), unknowns=sorted(unknowns),
+                          deficiency=difference if side == 'over' else -difference))
+    return parts
+
+
 def ordered_components(graph):
     """Kosaraju SCCs and deterministic prerequisite-first ordering."""
     seen, finish = set(), []
@@ -146,7 +170,8 @@ def analyze(data):
             a, b = b, a
         directed[a].append(b)
     over = reachable(directed, [('r', r) for r in set(rows) - matched.keys()])
-    under = reachable(reverse(directed), [('c', c) for c in set(cols) - owner.keys()])
+    transpose = reverse(directed)
+    under = reachable(transpose, [('c', c) for c in set(cols) - owner.keys()])
     well = directed.keys() - over - under
     regions = {}
     for key, vertices in [('over', over), ('well', well), ('under', under)]:
@@ -183,6 +208,8 @@ def analyze(data):
         'structural_rank': len(matched),
         'matching': [[r, matched[r]] for r in sorted(matched)], 'minimum_vertex_cover': cover,
         'regions': regions, 'blocks': groups,
+        'singular_components': {'over': shortage_components(over, directed, transpose, 'over'),
+                                'under': shortage_components(under, directed, transpose, 'under')},
         'dependencies': [{'from': groups[a]['id'], 'to': groups[b]['id'], 'incidence': es}
                          for (a, b), es in sorted(coupling.items())],
         'row_order': [r for g in groups for r in g['equations']],

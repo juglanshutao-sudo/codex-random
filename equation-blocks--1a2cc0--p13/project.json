@@ -4,9 +4,9 @@
   "batch_id": "20261202-1a2cc08d37",
   "category": "G",
   "core_mechanism": "矩形关联表最大匹配、双侧交替可达粗分区、匹配边收缩与良定区 SCC；输出命名依赖、Hall 缺陷和匹配上界证书。",
-  "version": "V1",
-  "status": "V1 已冻结，待独立评审",
+  "version": "V2",
+  "status": "局部缺陷诊断已修正，待独立复验和深化",
   "run": "python -B run.py examples/cooling-loop.json",
   "demo": "evidence/demo.txt",
-  "review": "../_lab/batches/20261202-1a2cc08d37/reviews/P13/"
+  "review": "reviews/p07-v1.md"
 }

@@ -6,6 +6,10 @@ import sys
 from blocks import analyze
 
 
+def displayed(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
 def summary(model, report):
     rows, cols = report['row_order'], report['column_order']
     rank = report['structural_rank']
@@ -13,21 +17,25 @@ def summary(model, report):
     print(f"过定区多 {report['hall_surplus_equations']} 条方程，欠定区多 {report['hall_surplus_unknowns']} 个未知量。")
     print("结构分区和良定方块（按依赖先后）")
     for group in report['blocks']:
-        print(f"  {group['id']:4} 方程 {', '.join(group['equations']) or '∅'}")
-        print(f"       变量 {', '.join(group['unknowns']) or '∅'}")
+        print(f"  {group['id']:4} 方程 {displayed(group['equations'])}")
+        print(f"       变量 {displayed(group['unknowns'])}")
+    for side, title in [('over', '方程过剩'), ('under', '未知量过剩')]:
+        for index, part in enumerate(report['singular_components'][side], start=1):
+            print(f"  {title} {index}（差额 {part['deficiency']}）"
+                  f" 方程 {displayed(part['equations'])} 变量 {displayed(part['unknowns'])}")
     if report['dependencies']:
         print('跨块关联')
         for d in report['dependencies']:
             r, c = d['incidence'][0]
-            print(f"  {d['from']} → {d['to']}    {r} 用到 {c}（共 {len(d['incidence'])} 项）")
+            print(f"  {d['from']} → {d['to']}    {displayed(r)} 用到 {displayed(c)}（共 {len(d['incidence'])} 项）")
     if len(cols) <= 30 and len(rows) <= 60:
         print('置换后矩阵   ◆ 匹配   × 关联   · 零')
         matches = set(map(tuple, report['matching']))
         edges = set(map(tuple, model['incidence']))
         for r in rows:
             line = ' '.join('◆' if (r,c) in matches else '×' if (r,c) in edges else '·' for c in cols)
-            print(f"  {line}    {r}")
-        print("列序  " + ' / '.join(cols))
+            print(f"  {line}    {displayed(r)}")
+        print("列序  " + displayed(cols))
     else:
         print('大矩阵的行列次序见 --json 输出。')
 
