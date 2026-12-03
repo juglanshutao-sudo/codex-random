@@ -51,3 +51,23 @@ for(const board of Object.values(samples)){
   }
 }
 console.log('PASS · self-loop, shared endpoints, crossing/touch/overlap, near-miss, third seed, nested faces + isolated seeds, distinct-face terminal, 3n−1 finish, all three sample scores')
+// The stored old-edge order is the reverse of its physical order along the
+// stroke. The marker and retained segment must follow drawing direction.
+const walls=initial([[0,0],[100,0],[75,-10],[75,10],[25,-10],[25,10]])
+for(const [from,to] of [[2,3],[4,5]]){
+  walls.edges.push({from,to,path:[walls.nodes[from].p,walls.nodes[to].p]})
+  walls.nodes[from].degree=walls.nodes[to].degree=1
+}
+assert.throws(()=>prepare(walls,0,1,[[0,0],[10,0],[100,0]]),e=>{
+  assert.deepEqual(e.collision.point,[25,0]);assert.equal(e.collision.segment,1)
+  assert.deepEqual(e.path.slice(0,e.collision.segment+1),[[0,0],[10,0]])
+  return true
+})
+assert.throws(()=>prepare(walls,1,0,[[100,0],[0,0]]),e=>{
+  assert.deepEqual(e.collision.point,[75,0]);return true
+})
+const third=initial([[0,0],[20,20],[8,8]])
+assert.throws(()=>prepare(third,0,1,[[0,0],[20,20]]),e=>{
+  assert.deepEqual(e.collision.point,[8,8]);return true
+})
+console.log('PASS · first-contact coordinates in both travel directions, third-seed location and safe segment boundary')

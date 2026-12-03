@@ -27,7 +27,12 @@ function sprig(target,transform){
 }
 sprig($('herb'),'translate(23 95) rotate(6)')
 sprig(document.querySelector('.turn-art'),'translate(5 102) rotate(-26) scale(.72)')
-let config, key, states, cursor, draft=null, pending=null, method='draw', keyboardPoint=null, capture=null, feedback=null
+let config, key, states, cursor, draft=null, pending=null, method='draw', keyboardPoint=null, capture=null, feedback=null, conflict=null, choices=[]
+const cachedTopology=new WeakMap()
+function boardTopology(s){
+  if(!cachedTopology.has(s))cachedTopology.set(s,topology(s))
+  return cachedTopology.get(s)
+}
 const state=()=>states[cursor], latest=()=>states.at(-1), review=()=>cursor!==states.length-1
 function build(id,extra=[]){
   const cfg=samples[id]||(/^free[1-4]$/.test(id)?freeBoard(+id.at(-1)):null)
@@ -42,7 +47,7 @@ function build(id,extra=[]){
 function save(){
   try{localStorage.setItem(storeKey,JSON.stringify({key,extra:latest().moves.slice(config.moves.length)}))}catch{}
 }
-function clearPen(){draft=null;pending=null;feedback=null;keyboardPoint=null;capture=null}
+function clearPen(){draft=null;pending=null;feedback=null;keyboardPoint=null;capture=null;conflict=null;choices=[]}
 function load(){
   try{const stored=JSON.parse(localStorage.getItem(storeKey));build(stored.key,stored.extra);return}catch{}
   build('bay')
@@ -50,21 +55,38 @@ function load(){
 function openBoard(id){build(id);save();dialog.close();render()}
 function tell(text,kind=''){feedback={text,kind};status()}
 function status(){
-  const finished=!topology(state()).canMove
-  const description=review()?'正在回看第 '+cursor+' 手。用左右箭头浏览棋谱，或返回最新局面。':finished?'本局已封笔。点“重试”再来一局，或逐手回看落笔记录。':pending?'在线上点选位置种下新点，或选择“种在中点”完成这手。':draft?(method==='tap'?'点空处添加折点，点种点结束连线。':'保持按下，绕开所有旧线，在目标种点松开。'):method==='tap'?'点一个种点起笔，逐点布线，再点目标种点收笔。':'从有余枝的种点拖出一笔，绕开旧线，在种点松开。'
+  const finished=!boardTopology(state()).canMove
+  const description=review()?'正在回看第 '+cursor+' 手。用左右箭头浏览棋谱，或返回最新局面。':finished?'本局已封笔。点“重试”再来一局，或逐手回看落笔记录。':pending?'在线上点选位置种下新点，或选择“种在中点”完成这手。':draft?(method==='tap'?'点空处添加折点，点种点中心收笔。':'保持按下，绕开所有旧线，在目标种点松开。'):method==='tap'?'点一个种点起笔，逐点布线，再点目标种点收笔。':'从有余枝的种点拖出一笔，绕开旧线，在种点松开。'
   $('status').className='status '+(feedback?.kind||'')
   $('status').textContent=feedback?.text||description
+  for(const m of ['tap','draw'])$(m).disabled=!!(draft||pending)&&m!==method
+  $('rewind').hidden=!conflict
+  $('undo').hidden=!!conflict||!draft||draft.path.length<2||method!=='tap'
+  $('restart').hidden=!!draft||!!pending
+  const select=$('choices');select.replaceChildren();select.hidden=!choices.length
+  if(choices.length){
+    select.append(draft?'收笔至':'从此起笔')
+    for(const id of choices){
+      const btn=document.createElement('button');btn.textContent=name(id)+' · '+(3-state().nodes[id].degree)+' 枝'
+      btn.onclick=()=>{choices=[];if(draft)finish(state().nodes[id].p,id);else {begin(id);drawBoard();status()}}
+      select.append(btn)
+    }
+  }
   $('midpoint').hidden=!pending;$('cancel').hidden=!pending&&!draft
 }
 function drawBoard(){
   const art=$('art');art.replaceChildren()
-  const s=state(),t=topology(s)
+  const s=state(),t=boardTopology(s)
   for(const ring of t.rings.filter(r=>r.area>0)){
     element('path',{d:line(ring.poly,true),fill:'#8ca775',opacity:'.12','fill-rule':'evenodd'},art)
   }
   s.moves.forEach((m,i)=>element('path',{d:line(m.path),stroke:colors[i%2],'stroke-width':3.2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},art))
-  const path=pending?.path||draft?.path
+  const path=conflict?conflict.path.slice(0,conflict.segment+1):pending?.path||draft?.path
   if(path?.length)element('path',{d:line(path),fill:'none',stroke:colors[cursor%2],'stroke-width':3,'stroke-dasharray':'6 4','stroke-linejoin':'round','stroke-linecap':'round'},art)
+  if(conflict){
+    const suffix=conflict.path.slice(conflict.segment)
+    element('path',{d:line(suffix),fill:'none',stroke:'#b64e37','stroke-width':3.3,'stroke-dasharray':'3 5','stroke-linecap':'round','data-invalid':'true'},art)
+  }
   s.nodes.forEach((n,i)=>{
     const [x,y]=n.p,lives=3-n.degree,group=element('g',{'data-seed':name(i),'aria-label':name(i)+'，余枝 '+lives},art)
     element('title',{},group).textContent=name(i)+' · '+lives+' 枝可用'
@@ -76,16 +98,31 @@ function drawBoard(){
       }
     }
     element('circle',{cx:x,cy:y,r:lives?4.9:4.2,fill:lives?'#335640':'#f5f3e7',stroke:lives?'#335640':'#7c846f','stroke-width':1.7},group)
-    element('text',{x:x+12,y:y-11,'font-family':'Georgia, serif','font-size':16,'font-style':'italic','font-weight':600,fill:lives?'#314d37':'#68735f',stroke:'#f3f4e8','stroke-width':4,'paint-order':'stroke'},group).textContent=name(i)
+    const peer=s.nodes.find((v,j)=>j!==i && distance(v.p,n.p)*svg.getScreenCTM().a<23)
+    const dy=peer&&(y>peer.p[1]||(y===peer.p[1]&&x>peer.p[0]))?25:-13
+    if(peer)element('path',{d:'M'+(x+6)+' '+(y+(dy>0?5:-5))+'l8 '+(dy>0?9:-9),stroke:'#687c61',fill:'none','stroke-width':1.4},group)
+    element('text',{x:x+12,y:y+dy,'font-family':'Georgia, serif','font-size':16,'font-style':'italic','font-weight':600,fill:lives?'#314d37':'#68735f',stroke:'#f3f4e8','stroke-width':4,'paint-order':'stroke'},group).textContent=name(i)
   })
+  if(draft && method==='tap' && !conflict && draft.path.length>1){
+    const tip=draft.path.at(-1)
+    element('circle',{cx:tip[0],cy:tip[1],r:6,fill:'#fff9df',stroke:colors[cursor%2],'stroke-width':2,'data-pen-tip':'true'},art)
+  }
   if(pending){
     const q=split(pending.path,.5)[2]
     element('circle',{cx:q[0],cy:q[1],r:7,fill:'#f6f6e8',stroke:colors[cursor%2],'stroke-width':2,'stroke-dasharray':'2 2'},art)
   }
+  if(conflict){
+    const [x,y]=conflict.point, g=element('g',{'data-conflict':'true',transform:'translate('+x+' '+y+')'},art)
+    element('circle',{r:10,fill:'#fff4e7',stroke:'#aa412a','stroke-width':2.5},g)
+    element('path',{d:'M-4 -4l8 8m0 -8l-8 8',stroke:'#aa412a','stroke-width':2.3,'stroke-linecap':'round'},g)
+    const sign=x>500?-1:1, rise=y<37?24:-24
+    element('path',{d:'M'+(sign*8)+' 0l'+(sign*12)+' '+rise+'h'+(sign*8),stroke:'#98452e',fill:'none','stroke-width':1.4},g)
+    element('text',{x:sign*32,y:rise+5,'text-anchor':sign>0?'start':'end','font-size':14,'font-weight':700,fill:'#923f2b',stroke:'#f3f4e8','stroke-width':4,'paint-order':'stroke'},g).textContent='首处碰撞'
+  }
   if(keyboardPoint)element('circle',{cx:keyboardPoint[0],cy:keyboardPoint[1],r:15,fill:'none',stroke:'#755329','stroke-width':2,'stroke-dasharray':'3 3'},art)
 }
 function render(){
-  const s=state(),t=topology(s),player=cursor%2
+  const s=state(),t=boardTopology(s),player=cursor%2
   $('board-title').textContent=config.title
   $('mode-label').textContent=review()?'棋谱回放':config.type
   $('turn').dataset.player=t.canMove?player:1-player
@@ -109,26 +146,50 @@ function coords(event){
   const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse())
   return [Math.max(0,Math.min(660,p.x)),Math.max(0,Math.min(350,p.y))]
 }
-function hit(p){
-  const scale=svg.getScreenCTM().a,threshold=Math.max(13,Math.min(31,16/scale))
-  let found=-1,best=threshold
-  state().nodes.forEach((n,i)=>{const d=distance(n.p,p);if(d<best){found=i;best=d}})
-  return found
+function candidates(p,strict=false){
+  const scale=svg.getScreenCTM().a
+  const radius=strict?Math.max(5.5,Math.min(11,10.6*scale))/scale:Math.max(13,Math.min(31,16/scale))
+  return state().nodes.map((n,id)=>({id,d:distance(n.p,p)})).filter(v=>v.d<=radius).sort((a,b)=>a.d-b.d)
 }
+const hit=p=>candidates(p)[0]?.id??-1
 function begin(i){
   if(i<0){tell('请先选一个有余枝的种点。','error');return false}
   if(state().nodes[i].degree===3){tell('这个点的三枝已经用完，请选择带外弧的种点。','error');return false}
-  feedback=null;draft={from:i,path:[state().nodes[i].p]};status();return true
+  feedback=null;choices=[];conflict=null;draft={from:i,path:[state().nodes[i].p],sampled:method==='draw'};status();return true
 }
-function finish(p){
+function finish(p,to=hit(p)){
   if(!draft)return
-  const d=draft,to=hit(p);draft=null
+  const d=draft
   try{
-    if(to<0)throw Error('收笔处没有种点，请在字母标记的点上松开。')
+    if(to<0)throw Error('收笔处没有种点。')
     const path=prepare(state(),d.from,to,[...d.path,state().nodes[to].p])
-    pending={from:d.from,to,path};feedback=null
-  }catch(e){feedback={text:e.message,kind:'error'}}
-  drawBoard();status()
+    pending={from:d.from,to,path};draft=null;feedback=null;choices=[]
+  }catch(e){
+    if(e.collision){
+      conflict={...e.collision,path:e.path}
+      feedback={text:e.message+'叉号标出首处碰撞。回到冲突前可保留前段改线。',kind:'error'}
+    }else{
+      method='tap'
+      feedback={text:e.message+'草稿已保留，点空处补折点，点种点中心收笔。',kind:'error'}
+    }
+  }
+  render()
+}
+function resume(){
+  if(!conflict||!draft)return
+  draft.path=conflict.path.slice(0,conflict.segment+1)
+  conflict=null;choices=[];method='tap'
+  feedback={text:'已保留碰撞前的笔迹。点空处改线，或退一段，再点种点中心收笔。',kind:'success'}
+  render()
+}
+function undoPart(){
+  if(!draft||draft.path.length<2)return
+  let walked=0
+  do{
+    const last=draft.path.pop()
+    walked+=distance(last,draft.path.at(-1))
+  }while(draft.sampled && walked<22 && draft.path.length>1)
+  choices=[];feedback=null;render()
 }
 function commit(fraction){
   if(!pending)return
@@ -138,24 +199,34 @@ function commit(fraction){
   }catch(e){tell(e.message,'error')}
 }
 function pointAction(p){
-  if(review()||!topology(state()).canMove)return
+  if(review()||!boardTopology(state()).canMove)return
   if(pending){
     const n=nearest(pending.path,p)
     if(n.distance>Math.max(10,13/svg.getScreenCTM().a)){tell('请点在线上，或直接选择“种在中点”。','error');return}
     if(n.fraction<.001 || n.fraction>.999){tell('请将新点种在线的内部。','error');return}
     commit(n.fraction);return
   }
-  const id=hit(p)
+  if(conflict){tell('叉号标出首处碰撞。选择“回到冲突前”改线，或取消此笔。','error');return}
+  const nearby=candidates(p,!!draft)
+  const id=nearby[0]?.id??-1
+  choices=[]
+  if(nearby.length>1 && (nearby[1].d-nearby[0].d)*svg.getScreenCTM().a<4){
+    choices=nearby.map(v=>v.id)
+    tell('这里有相邻的种点，请按字母选择。');return
+  }
   if(!draft){begin(id);drawBoard();return}
-  if(id>=0){finish(p);return}
+  if(id>=0){finish(p,id);return}
   if(draft.path.length>=3000){tell('本笔太长，请收笔或重画。','error');return}
-  draft.path.push(p);feedback=null;drawBoard();status()
+  draft.path.push(p)
+  feedback={text:'已放置折点。点空处继续，点种点中心收笔。',kind:'success'}
+  drawBoard();status()
 }
 svg.addEventListener('contextmenu',e=>e.preventDefault())
 svg.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||review()||!topology(state()).canMove)return
+  if(!e.isPrimary||e.button!==0||review()||!boardTopology(state()).canMove)return
   e.preventDefault();svg.focus({preventScroll:true});keyboardPoint=null
   const p=coords(e)
+  if(conflict){pointAction(p);return}
   if(pending||method==='tap'){pointAction(p);return}
   if(begin(hit(p))){capture=e.pointerId;svg.setPointerCapture(e.pointerId);drawBoard()}
 })
@@ -181,8 +252,10 @@ svg.addEventListener('pointerup',e=>{
 })
 svg.addEventListener('pointercancel',e=>{if(capture===e.pointerId){clearPen();render();tell('笔画已中断，可以重新起笔。')}})
 svg.addEventListener('keydown',e=>{
+  if(review() && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(cursor+(e.key==='ArrowLeft'?-1:1));return}
+  if(e.key==='Backspace' && draft){e.preventDefault();if(conflict)resume();else undoPart();return}
   if(e.key==='Escape'){clearPen();render();return}
-  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key)||review()||!topology(state()).canMove)return
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key)||review()||!boardTopology(state()).canMove)return
   e.preventDefault()
   if(!keyboardPoint)keyboardPoint=[...(state().nodes.find(n=>n.degree<3)||state().nodes[0]).p]
   if(e.key==='Enter'||e.key===' '){method='tap';pointAction(keyboardPoint);render();return}
@@ -192,12 +265,16 @@ svg.addEventListener('keydown',e=>{
   drawBoard()
 })
 for(const m of ['tap','draw'])$(m).onclick=()=>{if(method!==m){clearPen();method=m;render()}}
+$('rewind').onclick=resume;$('undo').onclick=undoPart
 $('cancel').onclick=()=>{clearPen();render()}
 $('midpoint').onclick=()=>commit(.5)
-$('midpoint').addEventListener('pointerup',event=>{
-  // Chromium can suppress the compatibility click immediately after a touch drag.
-  if(event.pointerType==='touch' && event.isPrimary)commit(.5)
-})
+$('midpoint').addEventListener('touchend',event=>{
+  // Commit once, even after a long drag. Consume its synthetic click before
+  // changing the toolbar so a newly exposed button cannot receive that click.
+  event.preventDefault()
+  const touch=event.changedTouches[0],box=event.currentTarget.getBoundingClientRect()
+  if(event.touches.length===0 && touch.clientX>=box.left && touch.clientX<=box.right && touch.clientY>=box.top && touch.clientY<=box.bottom)commit(.5)
+},{passive:false})
 $('back').onclick=()=>go(cursor-1);$('next').onclick=()=>go(cursor+1);$('return').onclick=()=>go(states.length-1)
 function show(title,en,html){
   $('dialog-title').textContent=title;$('dialog-en').textContent=en;$('dialog-body').innerHTML=html
@@ -205,7 +282,7 @@ function show(title,en,html){
 }
 $('close').onclick=()=>dialog.close()
 dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}})
-$('open-rules').onclick=()=>show('棋桌指南','RULE BOOK','<ol><li>每点最多三枝，点外的短弧显示还可使用几枝。两位玩家分别使用青墨和赤墨。</li><li>从一个种点起笔，在有余枝的种点收笔。连不同点各用一枝，自连用两枝。新线不能碰到其他种点，也不能与旧线或自身相碰、交叠。</li><li>点在新线的内部种下一点。这个点还有一枝，随后轮到对方。没有合法连线时，上一手获胜。</li></ol><p>触屏可用“点按”一步步放置折点。键盘聚焦棋面后，用方向键移动，Shift 微调，Enter 起笔、放置折点或收笔，Esc 撤回当前笔。</p>')
+$('open-rules').onclick=()=>show('棋桌指南','RULE BOOK','<ol><li>每点最多三枝，点外的短弧显示还可使用几枝。两位玩家分别使用青墨和赤墨。</li><li>从一个种点起笔，在有余枝的种点收笔。连不同点各用一枝，自连用两枝。新线不能碰到其他种点，也不能与旧线或自身相碰、交叠。</li><li>点在新线的内部种下一点。这个点还有一枝，随后轮到对方。没有合法连线时，上一手获胜。</li></ol><p>触屏可用“点按”一步步放置折点，点种点中心收笔。位置重叠时可按字母选择。遇到碰撞，叉号标出首处接触，选择“回到冲突前”改线，可再退一段。键盘聚焦棋面后，用方向键移动，Shift 微调，Enter 起笔、放置折点或收笔，Esc 撤回当前笔。</p>')
 $('open-library').onclick=()=>{
   show('残局册','POSITION BOOK','<p>选择一页手绘棋谱，接手双方并推演至终局。</p>'+Object.entries(samples).map(([id,c])=>'<button class="choice" data-preset="'+id+'"><b>'+c.title+'</b><small>'+c.moves.length+' 手在册 · '+c.detail+'</small></button>').join(''))
   document.querySelectorAll('[data-preset]').forEach(btn=>btn.onclick=()=>openBoard(btn.dataset.preset))

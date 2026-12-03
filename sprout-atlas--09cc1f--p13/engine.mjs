@@ -47,6 +47,14 @@ export function split(path,fraction){
 }
 export function initial(seeds){return {nodes:seeds.map(p=>({p:[...p],degree:0})),edges:[],moves:[]}}
 const pairs = path => path.slice(1).map((p,i)=>[path[i],p])
+// Locate the first contact in the direction of the new stroke. For overlap,
+// use the nearer end of the common interval (which may be the stroke start).
+function contact(a,b,c,d){
+  for(const q of [a,c,d,b].filter(q=>on(a,b,q)&&on(c,d,q)).sort((p,q)=>distance(a,p)-distance(a,q)))return q
+  const dx=b[0]-a[0],dy=b[1]-a[1],ex=d[0]-c[0],ey=d[1]-c[1]
+  const t=((c[0]-a[0])*ey-(c[1]-a[1])*ex)/(dx*ey-dy*ex)
+  return [a[0]+t*dx,a[1]+t*dy]
+}
 export function prepare(state,from,to,raw){
   const s=state.nodes[from],t=state.nodes[to]
   if(!s||!t)throw Error('请从一个种点画到另一个种点，或回到起点。')
@@ -54,18 +62,23 @@ export function prepare(state,from,to,raw){
   if(s.degree+(from===to?2:1)>3 || t.degree>=3)throw Error('这个种点的余枝不足。自连需要两枝。')
   const path=[s.p,...raw.slice(1,-1),t.p].filter((p,i,arr)=>!i||!same(p,arr[i-1]))
   if(path.length<2 || (from===to && path.length<4))throw Error('自连请画出一个有面积的环。')
-  for(const n of state.nodes){
-    if(n!==s&&n!==t && nearest(path,n.p).distance<=EPS)throw Error('笔画经过了第三个种点，请绕开它。')
-  }
   const segments=pairs(path)
   for(let i=0;i<segments.length;i++){
     const [a,b]=segments[i]
+    let first=null
+    const mark=(message,point)=>{
+      const at=distance(a,point)
+      if(!first||at<first.at)first={message,point,at,segment:i}
+    }
+    for(const n of state.nodes){
+      if(n!==s&&n!==t&&on(a,b,n.p))mark('笔画经过了第三个种点。',n.p)
+    }
     for(let j=0;j<i;j++){
       const [c,d]=segments[j]
       if(!meets(a,b,c,d))continue
       if(j===i-1 && endpointOnly(a,b,c,d,a))continue
       if(from===to && j===0 && i===segments.length-1 && endpointOnly(a,b,c,d,s.p))continue
-      throw Error('笔画碰到了自身，请画一条不交叠的线。')
+      mark('笔画碰到了自身。',contact(a,b,c,d))
     }
     for(const e of state.edges){
       for(let j=1;j<e.path.length;j++){
@@ -74,9 +87,10 @@ export function prepare(state,from,to,raw){
         const ends=(v)=>(j===1&&e.from===v)||(j===e.path.length-1&&e.to===v)
         if(i===0 && ends(from) && endpointOnly(a,b,c,d,s.p))continue
         if(i===segments.length-1 && ends(to) && endpointOnly(a,b,c,d,t.p))continue
-        throw Error('笔画碰到了旧线，请绕开再画。')
+        mark('笔画碰到了旧线。',contact(a,b,c,d))
       }
     }
+    if(first)throw Object.assign(Error(first.message),{collision:first,path})
   }
   return path
 }

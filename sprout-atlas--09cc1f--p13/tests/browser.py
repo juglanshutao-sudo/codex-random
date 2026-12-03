@@ -59,6 +59,11 @@ def main():
         assert '旧线' in page.locator('#status').inner_text()
         assert page.locator('#count-moves').inner_text()=='3'
         shot(page,'rejected.png')
+        expect(page.locator('[data-conflict]')).to_be_visible()
+        expect(page.locator('[data-invalid]')).to_be_visible()
+        page.locator('#rewind').click()
+        expect(page.locator('[data-conflict]')).to_have_count(0)
+        page.locator('#cancel').click();page.locator('#draw').click()
         hand(page,[c,[137,64],[102,91],[94,152],[110,214],[169,260],[241,284],d],'drawing.png')
         assert page.locator('#midpoint').is_visible(),page.locator('#status').inner_text()
         # Select the seed manually at a bent corner, not the default midpoint.
@@ -74,11 +79,28 @@ def main():
         shot(page,'finished.png')
         page.locator('#back').click()
         assert page.locator('#count-moves').inner_text()=='4'
+        page.locator('#back').click()
+        page.locator('#board').focus();page.keyboard.press('ArrowRight')
+        expect(page.locator('#count-moves')).to_have_text('4')
         page.locator('#return').click()
         page.reload()
         assert page.locator('#turn-title').inner_text()=='青墨获胜'
         page.locator('#restart').click();page.locator('#reset-ok').click()
         assert page.locator('#count-moves').inner_text()=='3'
+        # A route with a genuinely reusable prefix. The final detour crosses
+        # the bank. Rewind one segment and finish from the retained waypoint.
+        prefix=[c,[137,64],[102,91],[94,152],[110,214],[169,260],[241,284]]
+        click_path(page,[*prefix,[381,125],d])
+        expect(page.locator('[data-conflict]')).to_be_visible()
+        shot(page,'reroute-conflict.png');page.locator('#rewind').click()
+        tip=page.locator('[data-pen-tip]')
+        assert abs(float(tip.get_attribute('cx'))-241)<2
+        page.mouse.click(*pos(page,[256,308]));page.locator('#undo').click()
+        assert abs(float(tip.get_attribute('cx'))-241)<2
+        shot(page,'reroute-retained.png')
+        page.mouse.click(*pos(page,d));page.locator('#midpoint').click()
+        expect(page.locator('#count-moves')).to_have_text('4')
+        observations.append('Rejected path retained: marked earliest collision, preserved six entered waypoints, removed one trial detour, then planted and committed the revised fourth move.')
         page.locator('#open-library').click();page.locator('[data-preset="leaf"]').click()
         a,b=[seed(page,n) for n in 'AB']
         click_path(page,[a,b]);page.locator('#midpoint').click()
@@ -96,12 +118,45 @@ def main():
         page.locator('#midpoint').focus();page.keyboard.press('Enter')
         expect(page.locator('#turn-title')).to_have_text('赤墨获胜')
         observations.append('Desktop 1365×880: Bay puzzle 3→5; illegal crossing refused; freehand seed manually placed; tap-polyline finish; review, reload, retry; Leaf puzzle 1→2; rules keyboard-close; keyboard-only drawing and planting.')
+        # The enclosed isolated seed remains playable. Finish with two spare
+        # tips trapped in distinct faces on opposite sides of the outer ring.
+        page.locator('#open-library').click();page.locator('[data-preset="nest"]').click()
+        a,b,c=[seed(page,n) for n in 'ABC']
+        click_path(page,[b,[319,147],[340,130],[355,147],[350,165],b]);page.locator('#midpoint').click()
+        d=seed(page,'D')
+        click_path(page,[a,[147,260],[240,315],[536,290],[551,133],c]);page.locator('#midpoint').click()
+        click_path(page,[b,d]);page.locator('#midpoint').click()
+        expect(page.locator('#turn-title')).to_have_text('赤墨获胜')
+        expect(page.locator('#count-lives')).to_have_text('2')
+        observations.append('Nest puzzle 1→4, ended with two non-cofacial lives.')
+        for count in range(1,5):
+            page.locator('#new-board').click();page.locator('[data-size="'+str(count)+'"]').click();page.locator('#start').click()
+            for i in range(count):
+                a=seed(page,chr(65+i));x,y=a
+                click_path(page,[a,[x-44,y-30],[x-50,y-68],[x-8,y-79],[x+27,y-52],[x+31,y-25],a])
+                page.locator('#midpoint').click()
+                midpoint=seed(page,chr(65+count+2*i))
+                click_path(page,[a,midpoint]);page.locator('#midpoint').click()
+            expect(page.locator('#turn-title')).to_have_text('赤墨获胜')
+            expect(page.locator('#count-moves')).to_have_text(str(2*count))
+        observations.append('All 1–4 seed local match configurations played from start to terminal (2, 4, 6 and 8 moves).')
         mobile=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,has_touch=True,is_mobile=True)
         phone=mobile.new_page();phone.on('pageerror',lambda exc:errors.append(str(exc)));phone.goto(url)
         phone.locator('[data-seed="E"]').wait_for()
         shot(phone,'narrow.png')
         assert phone.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        phone.locator('#tap').tap()
+        c,d=seed(phone,'C'),seed(phone,'D')
+        for pt in [c,[137,64],[102,91],[94,152],[110,214],[169,260],[241,284],[381,125],d]:
+            phone.touchscreen.tap(*pos(phone,pt))
+        expect(phone.locator('[data-conflict]')).to_be_visible()
+        shot(phone,'narrow-conflict.png')
+        phone.locator('#rewind').tap()
+        expect(phone.locator('[data-pen-tip]')).to_be_visible()
+        phone.touchscreen.tap(*pos(phone,d));phone.locator('#midpoint').tap()
+        expect(phone.locator('#count-moves')).to_have_text('4')
         phone.locator('#new-board').tap();phone.locator('[data-size="1"]').tap();phone.locator('#start').tap()
+        phone.locator('#draw').tap()
         a=seed(phone,'A')
         touch=mobile.new_cdp_session(phone)
         def finger(kind,p=None):
@@ -123,6 +178,14 @@ def main():
         observations.append('Mobile 390×844: native touch events drew a self-loop, then tap A→B, completed a fresh two-player one-seed match in two moves. Zero horizontal overflow.')
         phone.locator('#new-board').tap();phone.locator('[data-size="2"]').tap();phone.locator('#start').tap()
         a,b=[seed(phone,n) for n in 'AB']
+        # Reproduce the independent reviewer's +10,-5 CSS-pixel touch.
+        screen_a=pos(phone,a);phone.touchscreen.tap(*screen_a)
+        phone.touchscreen.tap(round(screen_a[0]+10),round(screen_a[1]-5))
+        expect(phone.locator('[data-pen-tip]')).to_be_visible()
+        expect(phone.locator('#undo')).to_be_visible()
+        assert '自连' not in phone.locator('#status').inner_text()
+        shot(phone,'narrow-corner.png')
+        phone.locator('#undo').tap();phone.locator('#cancel').tap()
         for path in [[a,b],[a,[257,162],[393,171],b]]:
             for pt in path:phone.touchscreen.tap(*pos(phone,pt))
             expect(phone.locator('#midpoint')).to_be_visible()
@@ -131,6 +194,17 @@ def main():
         expect(phone.locator('#count-faces')).to_have_text('2')
         shot(phone,'narrow-channel.png')
         observations.append('Mobile tap mode: two A→B routes formed a thin face, with roughly 6–8 CSS pixels between their interiors.')
+        c,d=seed(phone,'C'),seed(phone,'D')
+        between=[(u+v)/2 for u,v in zip(c,d)]
+        phone.touchscreen.tap(*pos(phone,between))
+        expect(phone.locator('#choices button')).to_have_count(2)
+        shot(phone,'narrow-choose.png')
+        phone.locator('#choices button').filter(has_text='C ·').tap()
+        phone.touchscreen.tap(*pos(phone,between))
+        phone.locator('#choices button').filter(has_text='D ·').tap()
+        phone.locator('#midpoint').tap()
+        expect(phone.locator('#count-moves')).to_have_text('3')
+        observations.append('Reviewer displacement +10,-5 CSS px kept its waypoint. Two adjacent endpoints were selected by letter for a legal third move through the thin face.')
         assert not errors, errors
         observations.append('Page errors: 0.')
         browser.close()

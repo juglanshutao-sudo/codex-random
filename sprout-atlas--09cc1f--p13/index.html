@@ -7,7 +7,8 @@
 <section class="sheet" aria-labelledby="board-title">
 <div class="sheet-head"><div><div class="section-label">PLAYING FIELD</div><h2 id="board-title">双叶湾</h2></div><button class="new-btn" id="new-board">＋ 新棋局</button></div>
 <div class="field"><svg id="board" viewBox="0 0 660 350" tabindex="0" role="application" aria-label="芽线棋面。拖动种点连线，或切换为点按布线。"><defs><pattern id="grid" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".7" fill="#a4ab97" opacity=".64"/></pattern></defs><rect width="660" height="350" fill="url(#grid)"/><g class="registration" stroke="#a4a890" fill="none"><path d="M10 24V10h14m612 0h14v14m0 302v14h-14m-612 0H10v-14"/></g><g id="art"></g></svg></div>
-<div class="tools"><div class="input-mode" role="group" aria-label="输入方式"><button id="draw" aria-pressed="true"><span aria-hidden="true">✎</span> 手绘</button><button id="tap" aria-pressed="false"><span aria-hidden="true">⌁</span> 点按</button></div><div class="actions"><button id="cancel" hidden>取消此笔</button><button id="midpoint" class="confirm" hidden>种在中点</button><button id="restart" title="重置当前棋局">↺ 重试</button></div></div>
+<div class="tools"><div class="input-mode" role="group" aria-label="输入方式"><button id="draw" aria-pressed="true"><span aria-hidden="true">✎</span> 手绘</button><button id="tap" aria-pressed="false"><span aria-hidden="true">⌁</span> 点按</button></div><div class="actions"><button id="rewind" class="confirm" hidden>回到冲突前</button><button id="undo" hidden>退一段</button><button id="cancel" hidden>取消此笔</button><button id="midpoint" class="confirm" hidden>种在中点</button><button id="restart" title="重置当前棋局">↺ 重试</button></div></div>
+<div id="choices" hidden aria-label="选择相邻种点"></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 </section>
 <aside>
