@@ -1,86 +1,90 @@
-[
-  {
-    "project": "P01",
-    "tree": "d72fd466a7e9f1675cc0e3ccb530b1ba6c000a64",
-    "command": "python experiment.py --out reproduced && python audit.py reproduced && python coordinates.py --out reproduced-coordinates && python audit_coordinates.py reproduced-coordinates",
-    "exit": 0,
-    "output_sha256": "dd18e5966f039df2e1214763ef54888b75d37ef0597a89c133d22a1426e9dade"
-  },
-  {
-    "project": "P02",
-    "tree": "b85fcda4a1a7c85dc7199244917a3f70162a7d5c",
-    "command": "python3 -B run.py inspect",
-    "exit": 0,
-    "output_sha256": "cf6c28004ac904e3f019d62fd9f629e438c92bb6c85cd48fdfbbfa225bde391d"
-  },
-  {
-    "project": "P03",
-    "tree": "08c6da3cd8f78279389635a12d9e1f366dcc62b1",
-    "command": "python3 -B junction.py family",
-    "exit": 0,
-    "output_sha256": "6ed8be50b82d21c2c483c8562d8b5e39c0b33c64a1b7875279888277fd7fbc6e"
-  },
-  {
-    "project": "P04",
-    "tree": "5e3e168f2ac5044510f8475b416c8e128eabf7ce",
-    "command": "python last_success.py 12 3/10 3/10 000000000011",
-    "exit": 0,
-    "output_sha256": "4fabfa98753a173b9e45a4fce480d91e87c4a1eaaa1870f4dd010471c80b0445"
-  },
-  {
-    "project": "P05",
-    "tree": "645391be3bdd139549a325e674900d5988f542c8",
-    "command": "python locate.py samples/routes.csv samples/events.csv my-layer",
-    "exit": 0,
-    "output_sha256": "ab6e454bb529e9125fa562426b4308fac405b1b7a99d2832f811e01ab5d22183"
-  },
-  {
-    "project": "P06",
-    "tree": "ce8e6142f874615b53ad745307167e8c9a322487",
-    "command": "python3 -B revision_twins.py examples/ferry.docx my-delivery",
-    "exit": 0,
-    "output_sha256": "2a28838c319ce68a4c15da5fad9b4329307a7b8f17eddd6ec4d53746c4804f21"
-  },
-  {
-    "project": "P07",
-    "tree": "c46f631adf3795b8731ecb0a92fb3c6f82a011ae",
-    "command": "python3 panel.py samples/cross-room.json",
-    "exit": 0,
-    "output_sha256": "e0ad5ad27538e3a997d0d5817ae478e20212673bba56dbc9d8a679b949b2a37b"
-  },
-  {
-    "project": "P08",
-    "tree": "43f28b5a5816f72c5dbbd94a74184d7a5d08f87b",
-    "command": "python calibrate.py examples/palomar/manifest.json out-palomar --pixel 33 32",
-    "exit": 0,
-    "output_sha256": "5567dfbdbcf6bcf884897582c7812c24826a3df97f44ab7e4888d5d7fa903a81"
-  },
-  {
-    "project": "P13",
-    "tree": "b3da712691e3a9e4e79993c478e4ac248cc62ef3",
-    "command": "python3 rank.py compare examples/classic.json",
-    "exit": 0,
-    "output_sha256": "f3dae4b7683df93c924d3e13e7a51d47d5025dcef49dd84e026ff0ba19f8b853"
-  },
-  {
-    "project": "P14",
-    "tree": "90d26157829f2aea7adab6e6850ff2656c7eb3db",
-    "command": "python3 dominant_slot.py examples/classroom.json",
-    "exit": 0,
-    "output_sha256": "5d432fea52deb0d21ec9f76d1758546943dc79087bf99e6038c02ccabe78a3ad"
-  },
-  {
-    "project": "P15",
-    "tree": "413957980ccb5b1a0170accdbdae089c22df2509",
-    "command": "python3 bench.py score samples/initial.json samples/jansen-wesselink.score",
-    "exit": 0,
-    "output_sha256": "bbcfd4328b0c7a6bbb5da34c8b3004b2693df8c1b603d513bd79df98f36941df"
-  },
-  {
-    "project": "P16",
-    "tree": "9f43b224fbca2cddb5e1889fb0557058819df55f",
-    "command": "python3 quartet.py run examples/exhibition.json",
-    "exit": 0,
-    "output_sha256": "0625e5438928bd1ba40615c64959b8aeb034a4e46d3cac27fddc46301c03a5db"
-  }
-]
+{
+  "source": "53c006c",
+  "clean_export": true,
+  "results": [
+    {
+      "project": "P01",
+      "tree": "16e5c07c4d8b0c71d899ffad9bede3a9036d3b69",
+      "command": "python experiment.py --out reproduced && python audit.py reproduced && python coordinates.py --out reproduced-coordinates && python audit_coordinates.py reproduced-coordinates",
+      "exit": 0,
+      "output_sha256": "dd18e5966f039df2e1214763ef54888b75d37ef0597a89c133d22a1426e9dade"
+    },
+    {
+      "project": "P02",
+      "tree": "cce87a4e9f97f16dc6c4b87b0999b6823db2e7c1",
+      "command": "python3 -B run.py inspect",
+      "exit": 0,
+      "output_sha256": "cf6c28004ac904e3f019d62fd9f629e438c92bb6c85cd48fdfbbfa225bde391d"
+    },
+    {
+      "project": "P03",
+      "tree": "19b18b51dd23781626e70b6cc44ad1b7ccc99069",
+      "command": "python3 -B junction.py family",
+      "exit": 0,
+      "output_sha256": "6ed8be50b82d21c2c483c8562d8b5e39c0b33c64a1b7875279888277fd7fbc6e"
+    },
+    {
+      "project": "P04",
+      "tree": "e217cbe43132b402bf6fa223320237c09cde7784",
+      "command": "python last_success.py 12 3/10 3/10 000000000011",
+      "exit": 0,
+      "output_sha256": "4fabfa98753a173b9e45a4fce480d91e87c4a1eaaa1870f4dd010471c80b0445"
+    },
+    {
+      "project": "P05",
+      "tree": "762c69f2e89f0fff35511c4c04ecf3f7e34d4871",
+      "command": "python locate.py samples/routes.csv samples/events.csv my-layer",
+      "exit": 0,
+      "output_sha256": "ab6e454bb529e9125fa562426b4308fac405b1b7a99d2832f811e01ab5d22183"
+    },
+    {
+      "project": "P06",
+      "tree": "95ba32b83428be8529f5038d0850e38c27656959",
+      "command": "python3 -B revision_twins.py examples/ferry.docx my-delivery",
+      "exit": 0,
+      "output_sha256": "2a28838c319ce68a4c15da5fad9b4329307a7b8f17eddd6ec4d53746c4804f21"
+    },
+    {
+      "project": "P07",
+      "tree": "14ebdb8e04a4b76158d35231fbfea84d65ce8c8a",
+      "command": "python3 panel.py samples/cross-room.json",
+      "exit": 0,
+      "output_sha256": "e0ad5ad27538e3a997d0d5817ae478e20212673bba56dbc9d8a679b949b2a37b"
+    },
+    {
+      "project": "P08",
+      "tree": "a9be193ea07b79308d2ff9213258db9ac6b6e403",
+      "command": "python calibrate.py examples/palomar/manifest.json out-palomar --pixel 33 32",
+      "exit": 0,
+      "output_sha256": "5567dfbdbcf6bcf884897582c7812c24826a3df97f44ab7e4888d5d7fa903a81"
+    },
+    {
+      "project": "P13",
+      "tree": "79926b4aea5bde1464b9c18fa190dd58ee05d12c",
+      "command": "python3 rank.py compare examples/classic.json",
+      "exit": 0,
+      "output_sha256": "f3dae4b7683df93c924d3e13e7a51d47d5025dcef49dd84e026ff0ba19f8b853"
+    },
+    {
+      "project": "P14",
+      "tree": "1b17f1e7899e9875b78114c794a491c27d4f4d46",
+      "command": "python3 dominant_slot.py examples/classroom.json",
+      "exit": 0,
+      "output_sha256": "5d432fea52deb0d21ec9f76d1758546943dc79087bf99e6038c02ccabe78a3ad"
+    },
+    {
+      "project": "P15",
+      "tree": "70c8d57685fff3b44746ea900319b98fbf94e4b5",
+      "command": "python3 bench.py score samples/initial.json samples/jansen-wesselink.score",
+      "exit": 0,
+      "output_sha256": "bbcfd4328b0c7a6bbb5da34c8b3004b2693df8c1b603d513bd79df98f36941df"
+    },
+    {
+      "project": "P16",
+      "tree": "4a90addd4ab485126719fd76c73d1f8729a35818",
+      "command": "python3 quartet.py run examples/exhibition.json",
+      "exit": 0,
+      "output_sha256": "0625e5438928bd1ba40615c64959b8aeb034a4e46d3cac27fddc46301c03a5db"
+    }
+  ]
+}
