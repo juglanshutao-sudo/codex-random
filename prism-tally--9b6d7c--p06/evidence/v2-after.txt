@@ -1,0 +1,13 @@
+verify field.json exit 0
+Verified 6 tree records, 3 points, 2 species and stand totals · prism-tally/1
+trace field.json R01 02 exit 0
+R01 / 02 · white oak · 10 in DBH · BAF 10
+trees.csv row ending on line 3
+Measured 34.375 ft (slope), grade 75%
+Horizontal 27.5 ft · limit 27.5 ft · limit minus horizontal +0 ft
+Decision boundary · policy half · weight 0.5
+Stem basal area 0.545415 ft² · full expansion 18.3346 trees/ac
+At point: 5 ft²/ac · 9.16732 trees/ac
+Across 3 points: 1.66667 ft²/ac · 3.05577 trees/ac
+trace altered.json R01 02 exit 2
+error: report.trees[1].weight: stored 1, calculated 0.5

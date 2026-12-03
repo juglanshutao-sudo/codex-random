@@ -6,6 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from archive import reopen
 from inventory import InputError, TIE, estimate
 
 
@@ -71,6 +72,8 @@ def main():
     inspect.add_argument("report", type=Path)
     inspect.add_argument("point")
     inspect.add_argument("tree")
+    verify = sub.add_parser("verify", help="recalculate every tree, point, species and stand total")
+    verify.add_argument("report", type=Path)
     args = parser.parse_args()
     try:
         if args.cmd == "run":
@@ -81,10 +84,12 @@ def main():
             display(report)
             print(f"\nAudit report → {args.output}")
         else:
-            report = json.loads(args.report.read_text(encoding="utf-8"))
-            if not isinstance(report, dict) or report.get("format") != "prism-tally/1":
-                raise InputError("expected a prism-tally/1 JSON report")
-            trace(report, args.point, args.tree)
+            report = reopen(args.report)
+            if args.cmd == "trace":
+                trace(report, args.point, args.tree)
+            else:
+                print(f"Verified {len(report['trees'])} tree records, {len(report['points'])} points, "
+                      f"{len(report['species'])} species and stand totals · {report['format']}")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

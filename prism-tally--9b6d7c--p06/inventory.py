@@ -99,6 +99,13 @@ def totals(trees, divisor=1):
 def estimate(point_path, tree_path, boundary):
     points, point_source = read_rows(point_path, POINT_FIELDS)
     trees, tree_source = read_rows(tree_path, TREE_FIELDS)
+    sources = {"points": point_source, "trees": tree_source}
+    return estimate_rows(points, trees, sources, boundary)
+
+
+def estimate_rows(points, trees, sources, boundary, version="prism-tally/2"):
+    if boundary not in TIE:
+        raise InputError(f"unknown boundary policy {boundary!r}")
     factors = {}
     for line, row in points:
         try:
@@ -107,9 +114,9 @@ def estimate(point_path, tree_path, boundary):
                 raise InputError(f"duplicate point {key!r}")
             factors[key] = positive(row["baf_ft2_ac"], "baf_ft2_ac")
         except InputError as exc:
-            raise InputError(f"{point_path.name}:{line}: {exc}") from exc
+            raise InputError(f"{sources['points']['file']}:{line}: {exc}") from exc
     if not factors:
-        raise InputError(f"{point_path.name}: list at least one completed sample point")
+        raise InputError(f"{sources['points']['file']}: list at least one completed sample point")
     n = len(factors)
     all_trees = []
     by_point = {key: [] for key in factors}
@@ -127,7 +134,7 @@ def estimate(point_path, tree_path, boundary):
             keys.add((point, tree))
             measured = measure(row, factors[point], boundary)
         except InputError as exc:
-            raise InputError(f"{tree_path.name}:{line}: {exc}") from exc
+            raise InputError(f"{sources['trees']['file']}:{line}: {exc}") from exc
         measured.update(source_line=line, stand_ba_ft2_ac=measured["point_ba_ft2_ac"] / n,
                         stand_tpa=measured["point_tpa"] / n)
         all_trees.append(measured)
@@ -136,9 +143,12 @@ def estimate(point_path, tree_path, boundary):
     point_table = [{"point": key, "baf_ft2_ac": float(factors[key]), "records": len(group),
                     "weighted_tally": sum(t["weight"] for t in group), **totals(group)}
                    for key, group in by_point.items()]
+    if version == "prism-tally/2":
+        for result, (_, row) in zip(point_table, points):
+            result["baf_input"] = row["baf_ft2_ac"]
     return {
-        "format": "prism-tally/1", "boundary_policy": boundary,
-        "sources": {"points": point_source, "trees": tree_source},
+        "format": version, "boundary_policy": boundary,
+        "sources": sources,
         "stand": {"points": n, "records": len(all_trees),
                   "no_records_points": sum(p["records"] == 0 for p in point_table),
                   "zero_tally_points": sum(p["weighted_tally"] == 0 for p in point_table),
