@@ -70,8 +70,8 @@ def validate(score):
             total_seconds += number(phrase.get('breath_before_s', 0), 0, 4, 'breath')
             if phrase['name'] == score.get('control_phrase'):
                 found += 1
-                if n != 16 or phrase['voice'] != 'plain' or phrase['slot_ms'] != [120,120] or phrase['interval'] != [12,12] or len(phrase['roots']) != 1 or pedals or phrase['level'][0] != phrase['level'][1] or phrase.get('breath_before_s', 0) < .65:
-                    raise ValueError('control phrase requires 16 dry constant cycles, 120 ms, 12 semitones, one root and a 0.65 s lead-in')
+                if n != 16 or phrase['voice'] != 'plain' or phrase['slot_ms'] != [120,120] or phrase['interval'] != [12,12] or phrase['roots'] != [57] or pedals or phrase['level'][0] != phrase['level'][1] or phrase.get('breath_before_s', 0) < .65:
+                    raise ValueError('control phrase requires 16 dry constant cycles, 120 ms, 12 semitones, MIDI root 57 (220 Hz) and a 0.65 s lead-in')
     if found != 1 or total_seconds > 150:
         raise ValueError('require exactly one control phrase and at most 150 seconds')
 

@@ -55,3 +55,5 @@ python3 verify.py
 - **V0** 先写了[可证伪的工程协议](evidence/v0/protocol.md)，再制作两种音程的小样。原始分轨、混音、[频率和空拍实测](evidence/v0/result.json)与可复跑脚本都在同目录。结果支持用统一采样时钟和独立整数量化的分轨进入三幕制作。
 - **V1** 将十句 306 次击音演成两条同长声部，输出全曲、四个条件及干声独奏。9 个 FLAC 均已解码。完整分轨和灯号节选的逐采样误差为零，重渲染文件逐字节一致，近宽两个 B 音的有声 RMS 差约 0.0003 dB。无效格长和已有输出路径均已测试。[复验记录](evidence/v1-verification.json)
 - 整曲已实际用 ffplay 播放至 SDL 磁盘音频设备。回读输出包含全部 1,525,632 帧，与另一条 FFmpeg 解码路径逐字节相同。环境没有物理音频设备，未进行耳机监听或人体感知验证。可运行 `python3 evidence/playback/check.py` 复验该播放路径，约需 64 秒。[播放实测](evidence/playback/v1.json)
+
+V2 将「灯号」中的基准低音锁定为 MIDI 57（220 Hz）。独立评审给出的 MIDI 69 变形现在会在写音频前退出并注明条件。预制九个 FLAC 的解码和重建均已复验。[校正记录](evidence/v2-reference.txt)
