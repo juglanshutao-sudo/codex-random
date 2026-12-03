@@ -1,6 +1,6 @@
 # 本批作品与运行入口
 
-批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 14 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
+批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 16 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
 
 ## 工程与科研
 
@@ -115,6 +115,22 @@
 运行 `python room_dividends.py solve examples/courtyard.json`。精确分租、独立线性规划与穷举对读；整分搜索预算用尽时给出未决状态。
 
 [源码与说明](../../../projects/room-dividends--386df166--p12/) · [演示或结果](../../../projects/room-dividends--386df166--p12/evidence/demo.txt) · [独立评审](../../../projects/room-dividends--386df166--p12/reviews/README.md)
+
+### P13 · Premise Vault · 属性蕴含基
+
+计算伪意图和Duquenne–Guigues基，用规则链和反例对象检验蕴含。
+
+运行 `python premise_vault.py check examples/archive.csv --given scan --given public --want search`。对二值数据求规范蕴含基，保留逐对象反例与推导链；最坏情形仍需指数枚举。
+
+[源码与说明](../../../projects/premise-vault--386df166--p13/) · [演示或结果](../../../projects/premise-vault--386df166--p13/evidence/demo.json) · [独立评审](../../../projects/premise-vault--386df166--p13/reviews/README.md)
+
+### P14 · Parse Mass · 句法后验谱
+
+在内外图表累积总概率与规则期望计数，将多个歧义推导的后验质量分解。
+
+运行 `python parse_mass.py examples/ambiguous.json`。对严格CNF文法给出全句与局部后验；极小概率、重规则与分割事件经独立复算。
+
+[源码与说明](../../../projects/parse-mass--386df166--p14/) · [演示或结果](../../../projects/parse-mass--386df166--p14/evidence/v3-demo.json) · [独立评审](../../../projects/parse-mass--386df166--p14/reviews/README.md)
 
 ### P16 · Share Ballot · 公共预算的等份账
 
