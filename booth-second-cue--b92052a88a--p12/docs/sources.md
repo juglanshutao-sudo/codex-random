@@ -23,3 +23,5 @@ The original project source and authored samples are available under the accompa
 | Playwright Python 1.62.0 | Optional repeatable browser operations | Apache-2.0 |
 
 The browser downloads every runtime asset from the same local directory. Rendering the plates or voices again is optional.
+
+The V3 rehearsal directly tests one machine's thread and run-up against an immutable original take, then reconstructs the complete performance for listening. It also identifies the distinct outgoing tail and incoming leader effects of a timing error. A physical booth would estimate motor response by trial; the game currently states the calibrated pickup loss for each machine. Recorded offsets represent simulated human control actions, and playback preserves them on the integer audience clock.

@@ -16,6 +16,7 @@ for(const f of E.films){
 }
 let show=E.state(E.films[0]), mode='ready', baseTime=0, baseTick=0;
 let reviewTick=0, stripClock=null, stripStart=0, message='Ready to roll.', lastFrame=null;
+let practice=null;
 let audioContext=null, enabled=false, soundClock=null;
 const tracks=new Map(), sources=new Set();
 function speech(row){
@@ -51,6 +52,7 @@ get('sound').onclick=async()=>{
   get('sound').textContent=enabled?'Sound on':'Sound off';get('sound').setAttribute('aria-pressed',String(enabled));refresh();
 };
 function reset(f){
+  closePractice();
   stopSounds();stripClock=null;mode='ready';show=E.state(f);films.value=f.id;lastFrame=null;
   reviewTick=0;message='Ready to roll.';get('result').hidden=true;
   if(enabled)loadTrack(f.id).catch(()=>{message='Audio unavailable.';refresh();});
@@ -135,10 +137,22 @@ function report(store=false){
   get('verdict').textContent=result.win?'Print held together':'A join broke through';
   get('marks').innerHTML=[[result.score+'/100','Score'],[result.blank,'Blank ticks'],[result.missing,'Lost frames'],[result.repeated,'Repeated ticks'],[result.lostVoice,'Lost dialogue frames'],[result.rescues,'Safety throws']].map(([n,label])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join('');
   get('joinList').replaceChildren();
-  for(const j of show.joins){
-    const b=document.createElement('button');
-    b.textContent='Join '+(j.from+1)+' · '+heads[j.from]+' → '+heads[j.from+1]+' · tick '+j.tick+' · '+(j.auto?'safety throw':j.incoming<0?(-j.incoming)+' leader frames at gate':j.incoming>0?'incoming starts at F '+j.incoming:'incoming on F 0')+'  ↗';
-    b.onclick=()=>seek(j.tick);get('joinList').append(b);
+  for(const j of E.diagnose(show,lines[show.film.id])){
+    const card=document.createElement('article');card.className='join-card';
+    const b=document.createElement('button');b.className='inspect-join';
+    b.textContent='Inspect join '+(j.from+1)+' · '+heads[j.from]+' → '+heads[j.from+1]+' · tick '+j.tick+(j.auto?' · safety throw':'');
+    b.onclick=()=>seek(j.tick);card.append(b);
+    const sides=document.createElement('div');sides.className='join-sides';
+    for(const [name,data,edge,stock] of [['Outgoing',j.out,'Last','tail'],['Incoming',j.into,'First','leader']]){
+      const item=document.createElement('div'), label=document.createElement('strong'), evidence=document.createElement('p');
+      label.textContent=name+' · '+(data.edge===null?'no picture':edge+' F '+data.edge);
+      evidence.textContent=data.blank+' '+stock+' blank · '+data.missing+' lost · '+data.voice+' dialogue lost'+(data.repeated?' · '+data.repeated+' repeated':'');
+      item.append(label,evidence);sides.append(item);
+    }
+    const tryJoin=document.createElement('button');tryJoin.className='rehearse';
+    tryJoin.textContent='Rehearse join '+(j.from+1);
+    tryJoin.onclick=()=>openPractice(j.from);
+    card.append(sides,tryJoin);get('joinList').append(card);
   }
   message=store?(save()?'Run saved in this browser.':'Storage unavailable. Export to keep this run.'):'Replay ready.';
   reviewTick=Math.min(show.rows.length-1,show.joins[0]?.tick||0);
@@ -146,6 +160,60 @@ function report(store=false){
   if(enabled)loadTrack(show.film.id).catch(()=>{message='Audio unavailable.';refresh();});
   refresh();
 }
+function closePractice(){
+  practice=null;get('practice').hidden=true;
+}
+function openPractice(r){
+  const base=practice?.base||show;
+  if(show!==base){show=base;report();}
+  const f=base.film, values=E.rehearsalSettings(base,r);
+  practice={base,r,trial:null};
+  get('practice').hidden=false;
+  get('practiceTitle').textContent='Rehearse join '+(r+1)+' · '+heads[r]+' → '+heads[r+1];
+  get('practiceHint').textContent='Enter how many ticks before the outgoing reel ends to start and throw. A negative lead is late. Motor cue: '+f.gaps[r]+' ticks; pickup loss: '+f.pickup[r]/2+' frames; shutter travel: '+f.throw+' ticks. Join '+(2-r)+' keeps its reel-local timing.';
+  get('pLeader').value=values.leader;get('pMotor').value=values.motorLead;get('pThrow').value=values.throwLead;
+  get('trialFeedback').textContent=base.joins[r].auto?'Safety throw in the original. Cue timings are filled in for this trial.':'Original settings loaded.';
+  get('keepTrial').hidden=true;get('audition').hidden=true;
+  get('practice').scrollIntoView({block:'nearest'});get('pLeader').focus({preventScroll:true});
+}
+get('trialForm').oninput=()=>{
+  if(!practice?.trial)return;
+  const {base,r}=practice;
+  practice.trial=null;show=base;report();seek(base.joins[r].tick);
+  get('trialFeedback').textContent='Settings changed. Run a new trial to compare.';
+  get('keepTrial').hidden=true;get('audition').hidden=true;
+};
+get('trialForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!practice)return;
+  const {base,r}=practice,voice=lines[base.film.id];
+  stopSounds();stripClock=null;
+  try{
+    const trial=E.rehearse(base,r,{leader:get('pLeader').valueAsNumber,
+      motorLead:get('pMotor').valueAsNumber,throwLead:get('pThrow').valueAsNumber},voice);
+    practice.trial=trial;show=trial;report();seek(trial.joins[r].tick);
+    const original=E.summary(base,voice),updated=E.summary(trial,voice);
+    const before=E.diagnose(base,voice)[r],after=E.diagnose(trial,voice)[r];
+    const describe=j=>(j.out.blank+j.into.blank)+' blank / '+(j.out.missing+j.into.missing)+' lost';
+    get('trialFeedback').textContent='Join '+(r+1)+': '+describe(before)+' → '+describe(after)+'. Full score '+original.score+' → '+updated.score+'. Join '+(2-r)+' preserved.';
+    get('keepTrial').hidden=false;get('audition').hidden=false;
+    message='Trial preview. Keep it to replace the saved show.';refresh();
+  }catch(err){
+    practice.trial=null;show=base;report();seek(base.joins[r].tick);
+    get('trialFeedback').textContent='Trial unavailable. '+err.message;
+    get('keepTrial').hidden=true;get('audition').hidden=true;
+  }
+};
+get('audition').onclick=async()=>{
+  const trial=practice?.trial;
+  if(!trial)return;
+  if(!enabled)await get('sound').onclick();
+  if(practice?.trial!==trial)return;
+  seek(show.joins[practice.r].tick-24);get('watch').click();
+  canvas.scrollIntoView({block:'center'});
+};
+get('keepTrial').onclick=()=>{if(!practice?.trial)return;show=practice.trial;const r=practice.r;closePractice();report(true);seek(show.joins[r].tick);};
+get('closePractice').onclick=()=>{if(!practice)return;show=practice.base;const r=practice.r;closePractice();report();seek(show.joins[r].tick);};
 function advance(){
   const prev=show.joins.length;E.step(show);
   if(show.done){report(true);return;}
@@ -196,7 +264,7 @@ get('watch').onclick=()=>{
 };
 function openRecord(data){
   const restored=E.replay(data);
-  show=restored;report();get('filemsg').textContent='Opened '+show.film.name+' · '+show.rows.length+' audience ticks.';
+  closePractice();show=restored;report();get('filemsg').textContent='Opened '+show.film.name+' · '+show.rows.length+' audience ticks.';
 }
 async function readRecord(source){
   try{openRecord(await source());}catch(e){get('filemsg').textContent='Could not open show. '+e.message;}

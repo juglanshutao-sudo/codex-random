@@ -48,7 +48,7 @@ with sync_playwright() as p:
     frames(97);page.keyboard.press('m');frames(78);page.keyboard.press('c');frames(102)
     assert 'Print held together' == page.locator('#verdict').inner_text()
     assert '100/100' in page.locator('#marks').inner_text()
-    click('#joinList button:nth-child(2)');assert 'source frame 0' in page.locator('#source').inner_text()
+    click('#joinList article:nth-child(2) .inspect-join');assert 'source frame 0' in page.locator('#source').inner_text()
     click('#prev');assert 'source frame 183' in page.locator('#source').inner_text()
     page.locator('#manual summary').click()
     with page.expect_download() as download:click('#export')
@@ -67,7 +67,7 @@ with sync_playwright() as p:
       AudioBufferSourceNode.prototype.start=function(when,offset,duration){
         window.audioEvents.push([offset,duration]);return start.apply(this,arguments);
       };}''')
-    click('#joinList button:first-child');click('#watch');page.clock.run_for(180);click('#watch')
+    click('#joinList .inspect-join >> nth=0');click('#watch');page.clock.run_for(180);click('#watch')
     audio_events=page.evaluate('window.audioEvents')
     assert audio_events and abs(audio_events[0][0]-202/24)<1e-8 and abs(audio_events[0][1]-1/24)<1e-8
     screenshot(page,'report')

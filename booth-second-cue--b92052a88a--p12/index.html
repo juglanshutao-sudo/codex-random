@@ -19,6 +19,15 @@
 <div role="status" id="status">Ready to roll.</div></section></div>
 <section class="programme-info"><div><div class="eyebrow">ON THE REELS</div><h2 id="filmName"></h2></div><p id="brief"></p></section>
 <section id="result" hidden><div class="resultshead"><div><div class="eyebrow brass">PROJECTION REPORT</div><h2 id="verdict"></h2></div><button id="again">Screen again ↺</button></div><div id="marks"></div><div id="joinList"></div>
+<section id="practice" class="practice" hidden aria-label="Join rehearsal">
+<div class="eyebrow brass">JOIN REHEARSAL</div><h3 id="practiceTitle"></h3>
+<p id="practiceHint"></p>
+<form id="trialForm"><label>Leader frames<input id="pLeader" type="number" min="36" max="96" step="1" required></label>
+<label>Motor lead, ticks<input id="pMotor" type="number" step="1" required></label>
+<label>Throw lead, ticks<input id="pThrow" type="number" step="1" required></label>
+<button type="submit">Run trial</button></form>
+<p id="trialFeedback" role="status"></p><div class="stripbuttons"><button id="audition" hidden>Hear &amp; watch trial</button><button id="keepTrial" hidden>Keep trial as full show</button><button id="closePractice">Return to original</button></div>
+</section>
 <div class="inspect"><label for="scrub">Audience strip <output id="tickLabel"></output></label><input type="range" id="scrub" min="0" value="0"><div class="stripbuttons"><button id="prev">Previous frame</button><button id="next">Next frame</button><button id="watch">Play strip</button></div><p id="source"></p></div></section>
 <details id="manual"><summary>Booth notes &amp; replay files</summary><div class="notes"><div><h3>Changeover drill</h3><p>Each show has three reels and two joins. Your incoming machine runs at half speed during pickup. At the first dot, a leader equal to the cue lead minus the pickup loss will reach picture at the join. The second dot allows time for the shutter throw.</p><p>Use M to start the motor, C to throw, Space to pause, and the right arrow to advance while paused. Stepping is available for every show. Sound plays the audience soundtrack, including breakups.</p></div><div><h3>Projection records</h3><p>Play a saved show or load your own action JSON. Finished shows save in this browser when storage is available.</p><div class="records"><button id="example">Open sample run</button><button id="restore">Last saved run</button><button id="export">Export this run</button><label class="filebtn">Open JSON<input type="file" id="load" accept=".json,application/json"></label></div><p id="filemsg" role="status"></p></div></div></details>
 </main><script src="engine.js"></script><script src="assets/dialogue.js"></script><script src="booth.js"></script></body></html>
