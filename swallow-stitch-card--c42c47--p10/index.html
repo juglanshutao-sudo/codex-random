@@ -3,10 +3,12 @@
 <main class="wrap"><div class="intro"><div><p class="micro">双面穿线谜</p><h1>一线两面<span> · </span>燕归</h1></div><p>从起孔出针，每穿一针便翻一次面。<br>两面的实线都走过一次，就可以收针。</p></div>
 <nav id="cards" aria-label="题卡"></nav>
 <div class="desk"><section class="sheet"><div class="cardhead"><div><div id="edition" class="micro"></div><h2 id="title"></h2></div><span id="face"></span></div>
-<div id="drawing"></div><div class="cardfoot"><span><i></i> 必走线</span><span><i class="dot"></i> 可选线</span><span><i class="sewn"></i> 已穿线</span></div></section>
+<div class="map-tools"><span id="mapstate"></span><div><button id="zoom" aria-pressed="true">看全图</button><button id="locate">定位针孔</button></div></div><div id="drawing" aria-label="孔图"></div><div class="cardfoot"><span><i></i> 必走线</span><span><i class="dot"></i> 可选线</span><span><i class="sewn"></i> 已穿线</span></div></section>
 <aside><div id="indicator" class="micro"></div><h2 id="instruction"></h2><p class="note" id="status" aria-live="polite"></p><div id="choices"></div><div class="actions"><button id="flip">翻看另一面</button><button id="undo">撤一针</button></div>
-<div class="progress"><div><span>已走必线</span><b id="count"></b></div><progress id="bar"></progress></div>
+<button id="junction" hidden>回看最近岔口</button><div class="progress"><div><span>已走必线</span><b id="count"></b></div><progress id="bar"></progress></div>
 <details id="clues"><summary>查看剩余线索</summary><div id="missing"></div></details>
-<details id="journal"><summary>针序与回看</summary><p id="trail"></p><label for="seek">滑动查看每一针</label><input id="seek" type="range" min="0" step="1"><div class="actions"><button id="live">回到针尖</button><button id="export">导出针序</button></div></details>
+<details id="scout"><summary>试望下一面</summary><div id="forecast"></div></details>
+<details id="journal"><summary>针序与回看</summary><p id="trail"></p><div id="junctions"></div><label for="seek">滑动查看每一针</label><input id="seek" type="range" min="0" step="1"><div class="actions"><button id="fork" hidden>从这针另试</button><button id="live">回到针尖</button><button id="export">导出针序</button></div><div id="shelves"></div></details>
+<details id="paper"><summary>纸码接续</summary><label for="mycode">当前所看针序</label><input id="mycode" readonly><label for="incode">输入纸卡记录</label><input id="incode" placeholder="Y2/1-2-7" spellcheck="false" autocapitalize="characters"><button id="readcode">接续纸码</button><p id="codeinfo" role="status"></p></details>
 </aside></div><footer><span>纸上穿线时，沿长边左右翻卡。</span><a href="answers/answer-key.pdf">独立答案册 ↗</a></footer></main>
 <script src="src/cards.js"></script><script src="src/drawing.js"></script><script src="src/play.js"></script></html>

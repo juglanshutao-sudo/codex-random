@@ -40,6 +40,6 @@
   function fromSheet(x,y,angle,w,h) {
     return toSheet(x-w/2,y-h/2,-angle,0,0);
   }
-  const api={pair,render,toSheet,fromSheet};
+  const api={hash,noise,pair,render,toSheet,fromSheet};
   if(typeof module==='object'&&module.exports)module.exports=api; else root.Press=api;
 })(globalThis);

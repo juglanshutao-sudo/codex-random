@@ -59,7 +59,7 @@ function diagram(c,side,path,{paper=false,answer=false,interactive=false}={}){
     if(paper){
       holes+='<g transform="translate('+x+' '+y+')"><circle r="3" fill="#faf9ed" stroke="#25362b" stroke-width="1.6"/><circle r=".9" fill="#25362b"/><text class="paper-num" x="7" y="-7">'+n+'</text></g>';
     } else {
-      holes+='<g transform="translate('+x+' '+y+')" '+(interactive?'class="hole" role="button" tabindex="0" aria-label="孔 '+n+'" data-hole="'+n+'"':'')+'><circle r="20" fill="transparent"/>'+
+      holes+='<g transform="translate('+x+' '+y+')" '+(interactive?'class="hole" role="button" tabindex="0" aria-label="孔 '+n+(selected?'，当前孔':isNext?'，可穿入':'')+'" data-hole="'+n+'"':'')+'><circle r="20" fill="transparent"/>'+
       (selected?'<circle r="16.5" fill="none" stroke="'+PAINT[side]+'" stroke-width="1.8" stroke-dasharray="'+(active?'80 0':'3 3')+'"/>':'')+
       '<circle r="11.8" fill="'+(selected?PAINT[side]:'#fbf6e6')+'" stroke="'+(isNext?PAINT[side]:'#726e5c')+'" stroke-width="'+(isNext?'2.6':'1.3')+'"/><text y=".5" dominant-baseline="middle" text-anchor="middle" font-size="12.2" font-family="system-ui" font-weight="650" fill="'+(selected?'white':'#2f3c32')+'">'+n+'</text></g>';
     }
