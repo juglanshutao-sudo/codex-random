@@ -235,6 +235,26 @@
     "path": "anchor-retime--fd6--p07"
   },
   {
+    "title": "Angle Bin Spacings · 量角刻度的误报率",
+    "summary": "保留相同角度产生的零间距，加上首尾跨零间距；把 Greenwood 平方间距和分别同连续均匀、按仪器分度取整的均匀零分布比较。",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "angle-bin-spacings--88ba674b--p01/project.json",
+    "source_sha256": "aadfded51bef3e1968fa49c05f8b6518beec917c39fcdcc74d051f8629ab22e3",
+    "project_id": "20261202-88ba674b-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P01-literature.md",
+    "demo": "evidence/main.png",
+    "run": "python -B lab.py replay evidence/main/case-n48-k8.json",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "圆周统计",
+      "Greenwood",
+      "离散刻度"
+    ],
+    "path": "angle-bin-spacings--88ba674b--p01"
+  },
+  {
     "title": "余温窑室",
     "summary": "相邻工位热传递、有限隔板、分阶段冷却与每块玻璃的应力阈值构成回合玩法",
     "category": "B",
@@ -577,6 +597,26 @@
       "数字保存"
     ],
     "path": "bag-witness--c345--p08"
+  },
+  {
+    "title": "对白落位 · Balloon Blocking Room",
+    "summary": "每条对白有持久身份和剧本顺序。气泡轮廓参与分行，尾尖保留说话者锚点；几何测试指出尾线交叉、保护区遮挡、文本越框。读序蒙版按作者设定从左到右或反向揭示，并允许手工选择歧义。",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "balloon-blocking-room--88ba674b--p12/project.json",
+    "source_sha256": "89caec469d59f582752a6362e4d8d55bd730fbed0e6e10ff2667245a81d4e34b",
+    "project_id": "20261202-88ba674b-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P12-product.md",
+    "demo": "samples/coast-proof.png",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "漫画",
+      "字体气泡",
+      "漫画排字"
+    ],
+    "path": "balloon-blocking-room--88ba674b--p12"
   },
   {
     "title": "抽检风险带 · ballot-belt",
@@ -3272,6 +3312,26 @@
     "path": "comma-grid--62de97--p03"
   },
   {
+    "title": "回不到原调的合唱",
+    "summary": "把音符与频率锚点连成有理数乘法约束图，按谱面顺序逐条加入和弦、延音和闭合边。遇到第一条比值冲突的边，先前图一致，所有连接其两端的路径有相同乘积；用 BFS 取边数最少的既有路径，加上新边形成当前谱前缀的最短矛盾回路。给出源行号、方向及累乘比，修改延音后重编译并按拍位合成。",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "comma-pump-choir--88ba674b--p13/project.json",
+    "source_sha256": "dfb656399292db4d0e506146f259e37332d9a8f2343079caff8134bde10dd14f",
+    "project_id": "20261202-88ba674b-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P13-product.md",
+    "demo": "examples/choices/L008-T.wav",
+    "run": "python -B choir.py check examples/drift.choir",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "纯律",
+      "SATB",
+      "音分"
+    ],
+    "path": "comma-pump-choir--88ba674b--p13"
+  },
+  {
     "title": "组提交等待窗",
     "summary": "FIFO 串行刷盘重放；容量、最老请求到期和生产者关闭决定提交资格，分解主动凑批与设备忙等待。",
     "category": "F",
@@ -3496,6 +3556,26 @@
     "run": "python3 kiln.py solve examples/periods.eq --explain",
     "batch_id": "20261201-fen-781d",
     "path": "congruence-kiln--fen--p11"
+  },
+  {
+    "title": "不能拆散的展墙",
+    "summary": "用带唯一展品 ID 的 PQ 树紧凑表示所有线性顺序。每个标签对应一次 consecutive-ones 约简；按树结构计算可行挂法数、输出一条叶序。失败时回放约束并求按删除单条计的极小不可满足子族。 以根化 PQ 树的完整 P/Q 约简实现空、满、部分标记与边界对齐；允许每个子集重扫整树，验证选择接受范围内的所有二值输入。",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "consecutive-gallery--88ba674b--p16/project.json",
+    "source_sha256": "3c7719799242e558ccfef8ffb20716ef0ec88886076ad8f6129d448c8eedd046",
+    "project_id": "20261202-88ba674b-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P16-product.md",
+    "demo": "evidence/lesson.txt",
+    "run": "python -B gallery.py demo",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "连续一性质",
+      "PQ树",
+      "展览排布"
+    ],
+    "path": "consecutive-gallery--88ba674b--p16"
   },
   {
     "title": "谁参与了共识值",
@@ -5337,6 +5417,26 @@
     "path": "dxf-arcbook--a27f--p08"
   },
   {
+    "title": "檐下风弦 · Eave Strings",
+    "summary": "每股风投影至各弦的迎风方向。局部风速选择接近的泛音区，通过进入和退出的不同阈值及带时间常数的包络迁移，可从一根弦的高泛音听到另一侧弦的接替。固定种子只扰动微小阵风。",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "eave-strings--88ba674b--p11/project.json",
+    "source_sha256": "bff2f2c3f17873f24c14cb74c8496498a97b69fc40fbba6b91f4b955a94da489",
+    "project_id": "20261202-88ba674b-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P11-product.md",
+    "demo": "samples/through-draft.wav",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "风弦",
+      "声音艺术",
+      "泛音"
+    ],
+    "path": "eave-strings--88ba674b--p11"
+  },
+  {
     "title": "Echo Conservatory · 回声温室",
     "summary": "Budgeted acoustic pulses and fading echoes guide a seeking moth and a retreating newt through a simultaneous-intent tile simulation.",
     "category": "B",
@@ -6092,6 +6192,26 @@
     "source": "float-ink/README.md",
     "source_sha256": "a7dfd2da1507dc15fe6f4ecdc0e4a45e5858940466e374f7a8b0a95c2bc75351",
     "path": "float-ink"
+  },
+  {
+    "title": "浮标等压剖面对照",
+    "summary": "按核心剖面 DATA_MODE 和参数 QC 选择 raw/adjusted，分别处理各个 N_PROF；有效压力相邻配对后只在所设最大层距内做无外推线性插值，再按方向与周期键配对相减。",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "float-isobars--88ba674b--p08/project.json",
+    "source_sha256": "c9f6d372e336783696b7962f867e3e268d73f325ffededf1a1fa5d03fc9e2df7",
+    "project_id": "20261202-88ba674b-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P08-product.md",
+    "demo": "evidence/gap-policy.tsv",
+    "run": "python -B isobars.py compare samples/D6902766_001.nc samples/D6902766_002.nc --levels 100 500",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "Argo",
+      "质控",
+      "等压面"
+    ],
+    "path": "float-isobars--88ba674b--p08"
   },
   {
     "title": "冰湖测线",
@@ -8267,6 +8387,26 @@
     "path": "intermittent-desk--4326--p03"
   },
   {
+    "title": "失落的字幕卡 · Intertitle Splicer",
+    "summary": "镜头顺序锁定。各卡在证据表中对人物、时间和后续反应施加因果条件；可自拟补卡但须标注再创作。三卷给出准确修复、诚实补写和自相矛盾的映后评语，保留逐卡出处。",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "intertitle-splicer--88ba674b--p10/project.json",
+    "source_sha256": "da03ed1181b8f5ce96090e17318f73e21b56619f63d0abd6c8386f47109bfea6",
+    "project_id": "20261202-88ba674b-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P10-product.md",
+    "demo": "sample/roof.webm",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "默片",
+      "字幕",
+      "修复"
+    ],
+    "path": "intertitle-splicer--88ba674b--p10"
+  },
+  {
     "title": "风险差区间试验台 · Interval Bench",
     "summary": "对分层二项实验比较收缩区间与非收缩方法的覆盖率和宽度",
     "category": "F",
@@ -9176,6 +9316,26 @@
     "path": "lantern-survival--e903cee0--p03"
   },
   {
+    "title": "最后一接 · The Last Catch",
+    "summary": "固定步长双摆台与脱手后的抛体段共用时钟。碰面时手腕距离、相对速度和接手者张臂区间同时合格才抓稳。四幕依次出现异周期、连续传递与第三个落台，三次失手落幕，第四幕完成后谢幕。",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "last-catch--88ba674b--p09/project.json",
+    "source_sha256": "7ae8d7e572410d79b59c25d9d3ce05f8b7b841df2872e46cce04c518be402791",
+    "project_id": "20261202-88ba674b-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P09-product.md",
+    "demo": "evidence/performance.mp4",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "马戏",
+      "空中飞人",
+      "回放"
+    ],
+    "path": "last-catch--88ba674b--p09"
+  },
+  {
     "title": "Last Double",
     "summary": "点格棋额外回合与链控制，附精确小盘对手及可回放残局",
     "category": "B",
@@ -9326,6 +9486,26 @@
     "path": "late-apex"
   },
   {
+    "title": "Lattice Area Shift · 移动点格的面积误差",
+    "summary": "单位正方形划为 m×m 格，全格共享一个均匀二维偏移，用命中数除以总点数估计面积；与同数独立点及每格独立偏移比较。",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "lattice-area-shift--88ba674b--p02/project.json",
+    "source_sha256": "91d85337b69cd485efcacb26a8493c13ca2fa6b6acbbe904d462bb8d621d6a39",
+    "project_id": "20261202-88ba674b-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P02-literature.md",
+    "demo": "evidence/precision.png",
+    "run": "python -B run.py report evidence/study",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "面积抽样",
+      "点格",
+      "方差"
+    ],
+    "path": "lattice-area-shift--88ba674b--p02"
+  },
+  {
     "title": "整数格护照",
     "summary": "对二维整数格构造保留幺模变换的Hermite基，给出原向量整数系数或不可表示的余数证书",
     "category": "G",
@@ -9366,6 +9546,26 @@
       "矩约束"
     ],
     "path": "lead-tail--8e47ad13--p01"
+  },
+  {
+    "title": "Leading Digit Pairs · 连续幂的首位转移",
+    "summary": "将 n log10(a) 的小数部分落入九个对数区间；把其中一个区间旋转 log10(a) 后与另一个区间求交，得到相邻数字对的极限频率，与边际概率乘积比较。",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "leading-digit-pairs--88ba674b--p04/project.json",
+    "source_sha256": "4971a2a3fe718ffe2cf9e0f67a0282ffe9468ac16817a8c7586298757c483b40",
+    "project_id": "20261202-88ba674b-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P04-literature.md",
+    "demo": "data/classroom.png",
+    "run": "python -B windows.py 2 124 --sample data/a2-n10000.json",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "本福特",
+      "区间交",
+      "重排实验"
+    ],
+    "path": "leading-digit-pairs--88ba674b--p04"
   },
   {
     "title": "车床挂轮选配台 · Leadscrew Exchange",
@@ -11393,6 +11593,26 @@
     "path": "orbit-etch--bcb7c28963--p15"
   },
   {
+    "title": "行星档案字段取样",
+    "summary": "从 detached XML 的 File_Area_Observational 绑定本地数据，按 Table_Binary 的对象 offset、record_length、1 起算的 group/field location 和 group_length/repetitions 递归展开实例；以声明的端序和数值类型解码。",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "orbital-fieldcut--88ba674b--p07/project.json",
+    "source_sha256": "656dd6b3d26d9f8a363cc7de60f715a6b4fed8942f5bcb5e655fc7d1c8d7ddac",
+    "project_id": "20261202-88ba674b-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P07-product.md",
+    "demo": "sample/last-corners/values.csv",
+    "run": "python -B fieldcut.py verify fixtures/test_group_fields.xml sample/last-corners",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "PDS4",
+      "二进制",
+      "字段"
+    ],
+    "path": "orbital-fieldcut--88ba674b--p07"
+  },
+  {
     "title": "四畦果园",
     "summary": "以水井为锚的连通多格区域精确覆盖；局部计数反馈，撤销，全盘核验。",
     "category": "B",
@@ -12005,6 +12225,26 @@
     "run": "python3 -B berth.py ablate --out /tmp/berth-ablation",
     "batch_id": "20261202-a83f6b",
     "path": "pattern-berth--a83f6b--p02"
+  },
+  {
+    "title": "Pattern Race Odds · 重叠硬币串的胜率",
+    "summary": "状态保存已读串末尾能匹配任一目标前缀的最长部分；对有理偏币解吸收概率和等待步数，用独立共享串仿真及公平币 Conway 重叠公式交叉检查。",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "pattern-race-odds--88ba674b--p03/project.json",
+    "source_sha256": "cc563ad2869af4496ee0775c5b077cb6694b4b0de3c4eb70cb765fbdfaf3ed68",
+    "project_id": "20261202-88ba674b-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P03-literature.md",
+    "demo": "data/matrices.md",
+    "run": "python -B race.py HHTT HTHH --horizon 12",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "模式竞争",
+      "吸收链",
+      "精确概率"
+    ],
+    "path": "pattern-race-odds--88ba674b--p03"
   },
   {
     "title": "ProTracker 采样档案",
@@ -13091,6 +13331,26 @@
     "source": "prism-post/README.md",
     "source_sha256": "427dd364fdd89a25bb546492a7016c11b64e7c2c8c1e72ce56ceeaadc5a91b28",
     "path": "prism-post"
+  },
+  {
+    "title": "令牌在哪里长回来",
+    "summary": "Dijkstra K 状态有向环。0 号见左邻与自身相同才加一取模，其他节点在不同时复制左邻；每次只执行一个已使能节点。枚举非法态诱导图，找有向环，若无环则计算到合法集的最长路，并单独检查合法集的封闭性。",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "privilege-ring--88ba674b--p14/project.json",
+    "source_sha256": "28033dd89f0e61cfc7e26ae8f325ca7e10a0dd76aa5cf86e4a10b75c762bacc1",
+    "project_id": "20261202-88ba674b-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P14-product.md",
+    "demo": "evidence/one-start.txt",
+    "run": "python -B lab.py analyze --n 4 --k 2 --from-state 0,0,1,0",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "自稳定",
+      "调度",
+      "有限状态图"
+    ],
+    "path": "privilege-ring--88ba674b--p14"
   },
   {
     "title": "采样还原式 · Probe Polynomial",
@@ -18329,6 +18589,26 @@
     "path": "serial-runs--28a1--p07"
   },
   {
+    "title": "期刊移动墙对账",
+    "summary": "按显式包内 title_id 或唯一规范 ISSN 对应题名，将分行覆盖、开终点、P/R 日历粒度移动墙与指定分析窗相交，按 coverage_depth 分组做区间并、差，同时保留来源。",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "serial-wall--88ba674b--p05/project.json",
+    "source_sha256": "ea90fb0d4e0e4e1c632d952ac9111366f78f14c968e537942c84073829b1cb6d",
+    "project_id": "20261202-88ba674b-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P05-product.md",
+    "demo": "samples/scenario-report/intervals.tsv",
+    "run": "python -B explain.py samples/scenario-report id:archive fulltext 2024-02-01",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "KBART",
+      "馆藏",
+      "移动墙"
+    ],
+    "path": "serial-wall--88ba674b--p05"
+  },
+  {
     "title": "Service Almanac",
     "summary": "覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数",
     "category": "C",
@@ -19336,6 +19616,26 @@
     "run": "python -B tests.py -v",
     "batch_id": "20261202-0c9c263bc407",
     "path": "soliton-post--0c9c--p01"
+  },
+  {
+    "title": "探空对流层顶复核",
+    "summary": "按 IGRA 声明层数和定宽列读取有效高度及温度，保留处理旗和缺测。将合格层按高度建为分段线性剖面，在可声明的垂直网格上检验局地直减率与其上 2 km 所有中间点的平均直减率，记录首个通过者与原报 LVLTYP2=2。",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "sonde-ceiling--88ba674b--p06/project.json",
+    "source_sha256": "ec380a53d383a73497dbee6c75804de10e1c6692801ea6663fcf618677248cce",
+    "project_id": "20261202-88ba674b-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P06-product.md",
+    "demo": "evidence/2026-native.tsv",
+    "run": "python -B sonde.py samples/corpus-christi-20260101-00.txt --include-knots",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "探空",
+      "IGRA",
+      "温度递减率"
+    ],
+    "path": "sonde-ceiling--88ba674b--p06"
   },
   {
     "title": "Sonogram Letterpress",
@@ -21038,6 +21338,26 @@
       "配对实验"
     ],
     "path": "tandem-order--1369b9aa2b--p03"
+  },
+  {
+    "title": "四人两绳的分数舞台",
+    "summary": "从水平初态 0/1 建立有理缠结。右端一次规定方向的换位把 x 变成 x+1，四分之一转把 x 变成 −1/x。规约射影整数对并保存端点和上下交叉的图形历史；由当前分数用欧几里得式步骤编成解缠舞步。",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "tangle-fraction-stage--88ba674b--p15/project.json",
+    "source_sha256": "d98a8e9d35151cf94cae9bdb6d177d2a167d92f2cfe4931bc394713cbaf651f9",
+    "project_id": "20261202-88ba674b-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-88ba674b/reviews/P15-product.md",
+    "demo": "examples/dance.pdf",
+    "run": "python -B stage.py solve 1/2",
+    "batch_id": "20261202-88ba674b",
+    "keywords": [
+      "有理绳结",
+      "Conway",
+      "课堂指挥卡"
+    ],
+    "path": "tangle-fraction-stage--88ba674b--p15"
   },
   {
     "title": "Taper Atelier",

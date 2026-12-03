@@ -1,0 +1,57 @@
+{"metadata":{
+  "format": "orbital-fieldcut/2",
+  "entity_sha256": "a5268f735c5e3ffd71d15e661e4d4004541d273328aa4806843d5dbf886c393e",
+  "label": "test_group_fields.xml",
+  "label_sha256": "8d8bd140060db9022d90d07625f380af449f46806cd0825c3195ce9681343b37",
+  "file_size": 35280,
+  "table": {
+    "index": 2,
+    "identifier": "three_group_fields",
+    "file_name": "test_group_fields.dat",
+    "offset": 16800,
+    "records": 21,
+    "record_length": 880,
+    "stop": 35280,
+    "warnings": []
+  },
+  "field": {
+    "path": "g1/g1/f2",
+    "name": "PIXEL_CORNER_LON",
+    "location": 9,
+    "length": 8,
+    "data_type": "IEEE754MSBDouble",
+    "unit": "deg",
+    "groups": [
+      {
+        "path": "g1",
+        "name": null,
+        "location": 1,
+        "repetitions": 10,
+        "stride": 88
+      },
+      {
+        "path": "g1/g1",
+        "name": null,
+        "location": 9,
+        "repetitions": 5,
+        "stride": 16
+      }
+    ],
+    "scaling_factor": null,
+    "value_offset": null,
+    "special_constants": {}
+  },
+  "records": "20:21",
+  "group_selection": [
+    "10",
+    "4:5"
+  ],
+  "sample_count": 4,
+  "convention": "records/groups 1-based; bytes absolute [start,stop)",
+  "value_mode": "raw numeric; scaling, value_offset and special constants not applied"
+},"samples":[
+{"record": 20, "groups": [10, 4], "start": 34376, "stop": 34384, "hex": "403dc8b62bd2c3a1", "value": 29.78402971168146},
+{"record": 20, "groups": [10, 5], "start": 34392, "stop": 34400, "hex": "40318ad21377240f", "value": 17.542268005931017},
+{"record": 21, "groups": [10, 4], "start": 35256, "stop": 35264, "hex": "404334598cc44008", "value": 38.40898284513975},
+{"record": 21, "groups": [10, 5], "start": 35272, "stop": 35280, "hex": "403e9567c0fb6b4a", "value": 30.583614407903305}
+]}

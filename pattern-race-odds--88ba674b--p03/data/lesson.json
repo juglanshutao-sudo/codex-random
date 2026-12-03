@@ -1,0 +1,75 @@
+{
+  "A": "THT",
+  "B": "HTT",
+  "p_H": "1/3",
+  "win_A": "7/12",
+  "wait_A_alone": "33/4",
+  "wait_B_alone": "27/4",
+  "mean_race_tosses": "87/16",
+  "baseline": "reversed",
+  "states": {
+    "": {
+      "H": "H",
+      "T": "T",
+      "win_a": "7/12",
+      "mean_remaining": "87/16"
+    },
+    "H": {
+      "H": "H",
+      "T": "HT",
+      "win_a": "1/4",
+      "mean_remaining": "51/16"
+    },
+    "T": {
+      "H": "TH",
+      "T": "T",
+      "win_a": "3/4",
+      "mean_remaining": "81/16"
+    },
+    "HT": {
+      "H": "TH",
+      "T": "HTT",
+      "win_a": "1/4",
+      "mean_remaining": "27/16"
+    },
+    "TH": {
+      "H": "H",
+      "T": "THT",
+      "win_a": "3/4",
+      "mean_remaining": "33/16"
+    }
+  },
+  "trace": {
+    "steps": [
+      [
+        "T",
+        "T"
+      ],
+      [
+        "T",
+        "T"
+      ],
+      [
+        "H",
+        "TH"
+      ],
+      [
+        "H",
+        "H"
+      ],
+      [
+        "H",
+        "H"
+      ],
+      [
+        "T",
+        "HT"
+      ],
+      [
+        "T",
+        "HTT"
+      ]
+    ],
+    "outcome": "HTT"
+  }
+}

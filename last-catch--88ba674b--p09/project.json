@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P09",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P09",
+  "title": "最后一接 · The Last Catch",
+  "category": "B",
+  "path": "last-catch--88ba674b--p09",
+  "owner": "/root/p09",
+  "core_mechanism": "固定步长双摆台与脱手后的抛体段共用时钟。碰面时手腕距离、相对速度和接手者张臂区间同时合格才抓稳。四幕依次出现异周期、连续传递与第三个落台，三次失手落幕，第四幕完成后谢幕。",
+  "summary": "分开录制飞人与接手的动作，再把两轨放在一起演四幕空中飞人。",
+  "user_action": "排练时为接手者录下伸臂、收臂的节拍；正式演出时改演飞人，摆到合适相位再松手，与自己录下的搭档会合。落网后可只重排一个角色，再从出错拍重试。",
+  "inputs_outputs": "键盘或触屏的排练与放手事件 → 双人剪影演出、失手轨迹、通关/落幕画面和可重播的演出记录。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "65ba885ce50dc511fdc48fb25b10aae7fe3dc2e1",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/performance.mp4",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P09-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P09-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "马戏",
+    "空中飞人",
+    "回放"
+  ]
+}

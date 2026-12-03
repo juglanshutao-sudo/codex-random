@@ -1,0 +1,32 @@
+m=16 rect 0 deg: IID variance / binomial = 1.00477
+  observed nonzero frequency=0.251709 expected=0.25
+m=16 rect 30 deg: IID variance / binomial = 0.96560
+m=16 disk 0 deg: IID variance / binomial = 1.00741
+  disk variance: theory=2.7393123e-05 observed/theory=1.02029
+m=32 rect 0 deg: IID variance / binomial = 1.00948
+  observed nonzero frequency=0.254395 expected=0.25
+m=32 rect 30 deg: IID variance / binomial = 0.98688
+m=32 disk 0 deg: IID variance / binomial = 1.00975
+  disk variance: theory=2.502505967e-06 observed/theory=1.06602
+All predeclared checks and all 18 raw-to-summary comparisons passed.
+test_roundtrip_and_seed (test_area.Archive.test_roundtrip_and_seed) ... ok
+test_zero_variance (test_area.Archive.test_zero_variance) ... ok
+test_exact_cell_counts (test_area.Geometry.test_exact_cell_counts) ... ok
+test_half_open_edges (test_area.Geometry.test_half_open_edges) ... ok
+test_invalid_dimensions (test_area.Geometry.test_invalid_dimensions) ... ok
+test_small_circle (test_area.Geometry.test_small_circle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.062s
+
+OK
+ m  shape   angle  method        RMSE      var/IID    95% interval       zero/repeats
+24  rect      43  iid         0.005300    1.000    [1.000, 1.000]     0/1024
+24  rect      43  lattice     0.001723    0.106    [0.095, 0.117]     0/1024
+24  rect      43  stratified  0.003664    0.478    [0.405, 0.564]     0/1024
+ m  shape   angle  method        RMSE      var/IID    95% interval       zero/repeats
+ 8  disk       0  iid         0.022598    1.000    [1.000, 1.000]     4/64
+ 8  disk       0  lattice     0.012679    0.303    n/a                0/64
+ 8  disk       0  stratified  0.014229    0.395    n/a                0/64
+error: rotated shape extends outside the unit square
+Raw output and reconstructed results match the archived experiment.

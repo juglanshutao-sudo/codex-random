@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P16",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P16",
+  "title": "不能拆散的展墙",
+  "category": "G",
+  "path": "consecutive-gallery--88ba674b--p16",
+  "owner": "/root/p16",
+  "core_mechanism": "用带唯一展品 ID 的 PQ 树紧凑表示所有线性顺序。每个标签对应一次 consecutive-ones 约简；按树结构计算可行挂法数、输出一条叶序。失败时回放约束并求按删除单条计的极小不可满足子族。 以根化 PQ 树的完整 P/Q 约简实现空、满、部分标记与边界对齐；允许每个子集重扫整树，验证选择接受范围内的所有二值输入。",
+  "summary": "为有连续陈列约束的展品计数、按编号选挂法，并展示冲突卡与撤卡见证。",
+  "user_action": "每轮给几幅画贴同色标签，要求它们连续挂在墙上；在剩下的全部可能中重排 P 组或翻转 Q 组。当新标签无解时，取下冲突卡中的任意一张，查看恢复的展墙。",
+  "inputs_outputs": "展品列表及逐轮标签子集 → 每轮 PQ 树、精确可行数、可操作的展墙；冲突时给出一组不可同存的卡及每张删除后的可行挂法。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "3bf83193441410382faa264c6281e9abb2f1a27c",
+  "run": "python -B gallery.py demo",
+  "demo": "evidence/lesson.txt",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P16-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P16-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "连续一性质",
+    "PQ树",
+    "展览排布"
+  ]
+}

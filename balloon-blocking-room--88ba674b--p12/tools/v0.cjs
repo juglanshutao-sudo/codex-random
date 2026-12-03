@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {layout,crosses,covers,tail}=require('../core.js');
+const b={x:100,y:100,w:153,h:85,size:16,text:'雾散之前，Wait for me.'};
+const width=(s,n)=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)>255?1:.55)*n,0);
+const result=layout(b,width);
+assert(!result.overflow && result.rows.length>1);
+assert(result.rows.every(r=>width(r.text,b.size)<=r.width));
+const long=layout({...b,text:b.text.repeat(20)},width);
+assert(long.overflow && long.remaining.length>0);
+const t=tail(b,{x:250,y:240});
+assert(crosses(t,{p:{x:242,y:150},a:{x:145,y:250}}));
+assert(covers(b,{x:80,y:90,w:20,h:20}));
+console.log(JSON.stringify({estimatedWidth:true,result,charsAtOverflow:long.remaining.length,tailCrossing:true,protectedOverlap:true},null,2));

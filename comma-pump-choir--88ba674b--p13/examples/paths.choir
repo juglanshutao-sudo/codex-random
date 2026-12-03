@@ -1,0 +1,11 @@
+# An earlier three-edge detour and two two-edge shortcuts have equal products.
+chord I 4 B=C3@1 T=E3@5/4 A=G3@3/2 S=C4@2
+anchor I.B 132
+chord J 4 B=C3@1 T=E3@5/4 A=G3@3/2 S=C4@2
+chord K 4 B=C3@1 T=E3@5/4 A=G3@3/2 S=C4@2
+close I.B J.T 5/4
+close J.A K.B 2/3
+close I.B J.B
+close J.B K.B
+close I.B K.T 5/4
+close I.B K.B 81/80
