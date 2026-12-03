@@ -1,0 +1,3 @@
+# A root overlap would force ?v = wrap(?v).
+same: pair(?x,?x) -> yes
+shift: pair(wrap(?v),?v) -> no

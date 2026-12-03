@@ -1,0 +1,28 @@
+test_ellipse_and_box_equivalent_under_axis_swap_or_half_turn (test_boundary.ClosedBoundary.test_ellipse_and_box_equivalent_under_axis_swap_or_half_turn) ... ok
+test_equal_axis_ellipse_is_a_closed_circle_at_every_angle (test_boundary.ClosedBoundary.test_equal_axis_ellipse_is_a_closed_circle_at_every_angle) ... ok
+test_legacy_boundary_mask_preserves_stored_pixel_and_identifies_mismatch (test_boundary.ClosedBoundary.test_legacy_boundary_mask_preserves_stored_pixel_and_identifies_mismatch) ... ok
+test_one_float_inside_and_outside_true_sixty_degree_boundary (test_boundary.ClosedBoundary.test_one_float_inside_and_outside_true_sixty_degree_boundary) ... ok
+test_reviewed_fit_and_probe_across_equivalent_angles (test_boundary.ClosedBoundary.test_reviewed_fit_and_probe_across_equivalent_angles) ... ok
+test_read_fits_and_compare_1008_memberships (test_cfitsio.FitsReference.test_read_fits_and_compare_1008_memberships) ... ok
+test_disjoint_and_empty_masks (test_compare.Difference.test_disjoint_and_empty_masks) ... ok
+test_equal_area_shift_and_reversal_described_by_all_artifacts (test_compare.Difference.test_equal_area_shift_and_reversal_described_by_all_artifacts) ... ok
+test_inconsistent_audit_or_nonbinary_pixel_rolls_back (test_compare.Difference.test_inconsistent_audit_or_nonbinary_pixel_rolls_back) ... ok
+test_mismatched_grid_or_corrupt_input_never_publishes (test_compare.Difference.test_mismatched_grid_or_corrupt_input_never_publishes) ... ok
+test_multiline_spans_merge_across_64k_chunks (test_compare.Difference.test_multiline_spans_merge_across_64k_chunks) ... ok
+test_annulus_two_closed_boundaries (test_core.Membership.test_annulus_two_closed_boundaries) ... ok
+test_oblique_ellipse_axes (test_core.Membership.test_oblique_ellipse_axes) ... ok
+test_one_based_corner_and_closed_boundary (test_core.Membership.test_one_based_corner_and_closed_boundary) ... ok
+test_rotated_box_full_width_and_axis (test_core.Membership.test_rotated_box_full_width_and_axis) ... ok
+test_bad_input_never_publishes (test_edition.Editions.test_bad_input_never_publishes) ... ok
+test_corrupt_edition (test_edition.Editions.test_corrupt_edition) ... ok
+test_end_to_end_write_probe_repeat_and_exclusive_output (test_edition.Editions.test_end_to_end_write_probe_repeat_and_exclusive_output) ... ok
+test_partial_write_cleanup (test_edition.Editions.test_partial_write_cleanup) ... ok
+test_all_negative_and_disjoint (test_edition.RegionSyntax.test_all_negative_and_disjoint) ... ok
+test_global_and_local_signs_and_quoted_text (test_edition.RegionSyntax.test_global_and_local_signs_and_quoted_text) ... ok
+test_reject_frame_units_empty_invalid_geometry (test_edition.RegionSyntax.test_reject_frame_units_empty_invalid_geometry) ... ok
+test_union_difference_with_order_and_clipping (test_edition.RegionSyntax.test_union_difference_with_order_and_clipping) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.276s
+
+OK

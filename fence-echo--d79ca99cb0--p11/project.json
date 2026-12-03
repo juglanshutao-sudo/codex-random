@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-d79ca99cb0-P11",
+  "slot": "P11",
+  "category": "A",
+  "owner": "/root/p11",
+  "project_path": "fence-echo--d79ca99cb0--p11",
+  "inputs_outputs": "Choreographed paths and fence spacing → rendered original stereo triptych, dry/wet studies and path map.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "会唱歌的围栏 · The Singing Fence",
+  "core_mechanism": "让步行路径和栏杆间距改变反射的抵达时刻，组成三乐章立体声作品。",
+  "version": "V4",
+  "status": "V4 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "ffplay -nodisp -autoexit listen/01-comb.mp3",
+  "demo": "listen/01-comb.mp3",
+  "verified_source_commit": "e819b588cb7baa65e1e79bded1a4fe5484c07cfe",
+  "review": "REVIEW.md",
+  "research_or_design": "DESIGN.md",
+  "iteration_log": "HISTORY.md",
+  "verification_summary": "三乐章 79 秒，散射点位置和两人走位决定双耳回声。可将同一击移到另一地点对听，也可把密集走位、跨页长提示印成可跟奏的谱。"
+}

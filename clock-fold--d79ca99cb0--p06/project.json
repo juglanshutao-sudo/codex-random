@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-d79ca99cb0-P06",
+  "slot": "P06",
+  "category": "C",
+  "owner": "/root/p06",
+  "project_path": "clock-fold--d79ca99cb0--p06",
+  "inputs_outputs": "Org file and named timezone → credited vs overlapping minutes, daily CSV and diagnostics.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "工时折页 · Clock Fold",
+  "core_mechanism": "按当地日界拆分 Org 工时，归集项目并逐段解释重叠分钟。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python clock_fold.py examples/night-desk.org --tz America/New_York",
+  "demo": "examples/night-desk.txt",
+  "verified_source_commit": "5b85282de57d32145fd4a1fa0202e6745be1af12",
+  "review": "REVIEW.md",
+  "research_or_design": "README.md",
+  "iteration_log": "evidence/review-followup.md",
+  "verification_summary": "对跨夏令时的 Org CLOCK 记录逐端点消歧，保留源行及选择。验证了时钟回拨、重叠区段和旧证据失效。"
+}

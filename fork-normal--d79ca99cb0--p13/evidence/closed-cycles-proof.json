@@ -1,0 +1,53 @@
+{
+  "format": "fork-normal/2",
+  "rules_sha256": "c8af31dec367fef4623a60dac89473e74274a126c734616a92b7bd7f6415587a",
+  "bounds": {
+    "depth": 1,
+    "states": 2
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "chooseL",
+        "inner": "chooseR",
+        "position": [],
+        "mgu": {},
+        "peak": "start",
+        "left": "box(l0)",
+        "right": "box(r0)"
+      },
+      "result": {
+        "status": "disjoint-closed-sets",
+        "sets": [
+          [
+            {
+              "term": "box(l0)"
+            },
+            {
+              "term": "box(l1)",
+              "parent": 0,
+              "rule": "lTick",
+              "position": [
+                1
+              ]
+            }
+          ],
+          [
+            {
+              "term": "box(r0)"
+            },
+            {
+              "term": "box(r1)",
+              "parent": 0,
+              "rule": "rTick",
+              "position": [
+                1
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "verdict": "nonconfluent"
+}

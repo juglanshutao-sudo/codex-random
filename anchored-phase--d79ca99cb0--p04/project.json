@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-d79ca99cb0-P04",
+  "slot": "P04",
+  "category": "F",
+  "owner": "/root/p04",
+  "project_path": "anchored-phase--d79ca99cb0--p04",
+  "inputs_outputs": "Times and angle bands → admissible wraps or conflict, example paths.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "转过几圈 · Anchored Phase Lifts",
+  "core_mechanism": "用限速、噪声界和锚点找出回绕编码器可行圈数与歧义轨迹。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python phase.py examples/ambiguous.json",
+  "demo": "evidence/sensitivity.csv",
+  "verified_source_commit": "ee139dd475bee6a7d23e1b44d39e10ec2b49a2fd",
+  "preview": "evidence/calibration.png",
+  "review": "REVIEW.md",
+  "research_or_design": "RESEARCH.md",
+  "iteration_log": "RESEARCH.md",
+  "verification_summary": "在给定限速、量测带与精确锚点的模型里，给出可行圈数和整轨证书。1,080 组校准设置检验参数错配和锚点布局。",
+  "research_result": "在声明范围内获得支持"
+}

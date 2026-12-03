@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-d79ca99cb0-P13",
+  "slot": "P13",
+  "category": "G",
+  "owner": "/root/p13",
+  "project_path": "fork-normal--d79ca99cb0--p13",
+  "inputs_outputs": "Term rewrite rules → critical peaks, joins or unresolved bounds.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "分叉与合流 · Fork Normal",
+  "core_mechanism": "找出一阶重写规则重叠产生的分叉，生成有界可回放的汇合证明。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "demo": "evidence/closed-cycles-proof.json",
+  "run": "python fork_normal.py verify examples/closed-cycles.trs evidence/closed-cycles-proof.json",
+  "review": "REVIEW.md",
+  "verified_source_commit": "fafdfbea4fee28d3ae28b10e3b8efae6db457e13",
+  "research_or_design": "DESIGN.md",
+  "iteration_log": "ROUNDS.md",
+  "verification_summary": "对有限重写规则输出可重放证书。不相交闭集可以证明两侧都会循环的分叉仍不能汇合，预算耗尽保留未知。"
+}

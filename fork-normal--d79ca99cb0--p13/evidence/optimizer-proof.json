@@ -1,0 +1,42 @@
+{
+  "format": "fork-normal/1",
+  "rules_sha256": "1da59feddd81f9e55005c27ddcc1d6414c8406d2e64b025b07af8af775033db8",
+  "bounds": {
+    "depth": 5,
+    "states": 256
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "fold",
+        "inner": "unbox",
+        "position": [
+          1
+        ],
+        "mgu": {},
+        "peak": "compile(box(zero))",
+        "left": "literal(zero)",
+        "right": "compile(zero)"
+      },
+      "result": {
+        "status": "joined",
+        "paths": [
+          [],
+          [
+            {
+              "rule": "emit",
+              "position": [],
+              "result": "imm(zero)"
+            },
+            {
+              "rule": "lower",
+              "position": [],
+              "result": "literal(zero)"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "verdict": "locally-confluent"
+}

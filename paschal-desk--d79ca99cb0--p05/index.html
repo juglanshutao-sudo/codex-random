@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节期考日 · Paschal Desk</title>
+<link rel="stylesheet" href="desk.css">
+<script src="calendar.js" defer></script><script src="desk.js" defer></script>
+</head>
+<body>
+<header><div class="mast"><div class="brand" lang="en">Paschal <i>Desk</i></div><a href="#references">方法与史料 ↗</a></div></header>
+<main>
+<section class="intro"><h1>节期考日</h1><p>按文献的节日、历算与前后星期，推得契据所指的一天。</p></section>
+<nav aria-label="工作模式"><button data-mode="resolve" aria-pressed="true">推算日期</button><button data-mode="verify" aria-pressed="false">核对日期</button><button data-mode="compare" aria-pressed="false">对照复活节表</button></nav>
+<div class="work">
+<section class="worksheet"><form id="inputs">
+<h2>文献条件</h2>
+<label>公元年份 <input id="year" type="text" inputmode="numeric" value="1325" maxlength="5" autocomplete="off"></label>
+<p class="hint">按 1 月 1 日起算，王在位年需先换算。</p>
+<label class="noncompare">教会历算 <select id="rule"><option value="julian">儒略复活节表</option><option value="gregorian">格里复活节表</option></select></label>
+<label class="noncompare">礼仪节日 <select id="feast"></select></label>
+<div class="two noncompare"><label>相对位置 <select id="relation"><option value="after">节后首个</option><option value="before">节前首个</option><option value="on">节日当日</option></select></label><label>星期 <select id="weekday"></select></label></div>
+<div id="reverse-fields" hidden><label>待核日期 <input id="label" value="1325-05-20" placeholder="YYYY-MM-DD" spellcheck="false"></label>
+<label>日期采用的民用历 <select id="civil"><option value="julian">连续儒略历</option><option value="gregorian">连续格里历</option><option value="rome1582">罗马改革 · 1582</option><option value="britain1752">英国改革 · 1752</option></select></label></div>
+</form><aside class="sample"><strong>馆藏算例</strong><p>1325 年英格兰权利放弃契据，署于升天节后的首个星期一。</p><button id="sample" type="button">载入契据条件 ↗</button></aside></section>
+<section class="out"><div id="report" aria-live="polite" aria-atomic="true"></div><button id="download" class="primary" type="button">下载核年记录 ↓</button><p class="hint" id="export-hint">JSON 包含所选规则、日期标签及日序。</p>
+<div class="reopen"><button id="choose-record" type="button">打开并复核已有记录…</button><input type="file" accept=".json,application/json" id="record-file" hidden>
+<div id="audit-result" role="status"></div></div></section>
+</div>
+<details id="references"><summary>方法与史料</summary><p>两套教会历算独立确定复活节。儒略表支持公元 532–4099 年，格里表支持 1583–4099 年。升天节按复活节后第 39 天，采用传统星期四，地方移庆需要另查。所有推算使用连续民用日序 JDN，按该日正午编号。</p><p>换历只改变同一天的标签。早期格里历标签是向前延算的对照日期。罗马、英国改革选项用于解释核对栏中的当地日期标签。教会历算由编辑另行选定，需结合地区、时代、年首和文献来源。</p>
+<ul><li><a href="https://rdmc.nottingham.ac.uk/bitstream/handle/internal/311/skills-dating.pdf?sequence=2">诺丁汉大学特藏 · 契据节日署期实例</a></li><li><a href="https://aa.usno.navy.mil/downloads/c15_usb_online.pdf">《天文年鉴补编》第 15 章 · 历算与日序</a></li><li><a href="https://promenade.imcce.fr/en/pages4/440.html">巴黎天文台 IMCCE · 历表结果及适用年代</a></li><li><a href="https://www.legislation.gov.uk/apgb/Geo2/24/23?view=plain">英国《1750 年历法法案》· 1752 年的两次变更</a></li></ul></details>
+</main></body></html>

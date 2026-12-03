@@ -235,6 +235,21 @@
     "path": "anchor-retime--fd6--p07"
   },
   {
+    "title": "转过几圈 · Anchored Phase Lifts",
+    "summary": "用限速、噪声界和锚点找出回绕编码器可行圈数与歧义轨迹。",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "anchored-phase--d79ca99cb0--p04/project.json",
+    "source_sha256": "564dc82865cfe7937c82cc83efa3ae1aadcaef74ea4bcbd463ca5cc03e5e0d26",
+    "project_id": "20261202-d79ca99cb0-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/sensitivity.csv",
+    "run": "python phase.py examples/ambiguous.json",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "anchored-phase--d79ca99cb0--p04"
+  },
+  {
     "title": "石线随流 · Andamento Studio",
     "summary": "开放中心线弧长分割、曲线偏移、折返/碰撞留空与逐片修订",
     "category": "D",
@@ -343,6 +358,21 @@
     "run": "python3 -B aperture_card.py examples/wfpc2.fits examples/wfpc2.csv --hdu 1",
     "batch_id": "20261201-fadabdc2",
     "path": "aperture-card--fadabdc2--p05"
+  },
+  {
+    "title": "孔径蒙版 · Aperture Stencil",
+    "summary": "将 DS9 图像坐标的包含与排除形状编译成可检查的像素蒙版。",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "aperture-stencil--d79ca99cb0--p08/project.json",
+    "source_sha256": "6dfa6fbb9d6507c8c7c26270bc4b1002db6c00f377600b5513286d0f6c1e1d12",
+    "project_id": "20261202-d79ca99cb0-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/difference/comparison.json",
+    "run": "python stencil.py probe examples/edition 14 10",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "aperture-stencil--d79ca99cb0--p08"
   },
   {
     "title": "弯心 · 雁岭能量赛",
@@ -751,6 +781,21 @@
     "path": "ballot-belt--b7f31--p04"
   },
   {
+    "title": "波数间距与红外谱带面积",
+    "summary": "在非均匀波数轴上比较三种去基线方法对有限窗谱峰面积的影响。",
+    "category": "F",
+    "status": "V4 已通过独立复验",
+    "source": "band-area--d79ca99cb0--p02/project.json",
+    "source_sha256": "8a9dafb7571d6112e3e49e77bf7cbae4b400fcae90d154a9fe0d1157349a657c",
+    "project_id": "20261202-d79ca99cb0-P02",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "sensitivity/summary.csv",
+    "run": "python -B band_area.py --out reproduced",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "band-area--d79ca99cb0--p02"
+  },
+  {
     "title": "Bar Loader · 赛场装片单",
     "summary": "给定有限成对杠铃片和连续目标重量，寻找能保留内层杠铃片的装卸序列。",
     "category": "C",
@@ -903,6 +948,21 @@
     "run": "python -m http.server 8419 --bind 127.0.0.1",
     "batch_id": "20261201-deda2bae",
     "path": "bearoff-club--deda--p09"
+  },
+  {
+    "title": "化石层面 · Bedding Plane",
+    "summary": "通过付费探查与不可逆切割，从岩板中完整取出化石。",
+    "category": "B",
+    "status": "V3 已通过独立复验",
+    "source": "bedding-plane--d79ca99cb0--p09/project.json",
+    "source_sha256": "163a65218386fd98bd031524f4529428aa141d6db6d180a272d09ee75429cccf",
+    "project_id": "20261202-d79ca99cb0-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "bedding-plane--d79ca99cb0--p09"
   },
   {
     "title": "地层倾斜还原簿 · Bedding Untilt",
@@ -3487,6 +3547,21 @@
     "path": "clock-corridor--a83f6b--p01"
   },
   {
+    "title": "工时折页 · Clock Fold",
+    "summary": "按当地日界拆分 Org 工时，归集项目并逐段解释重叠分钟。",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "clock-fold--d79ca99cb0--p06/project.json",
+    "source_sha256": "9a666755fd473e6324e44dcb7925b35f8ceb88494f632b1e905e7d21698776b8",
+    "project_id": "20261202-d79ca99cb0-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/night-desk.txt",
+    "run": "python clock_fold.py examples/night-desk.org --tz America/New_York",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "clock-fold--d79ca99cb0--p06"
+  },
+  {
     "title": "Clock Orchard",
     "summary": "成对时间戳拟合稳健仿射映射并测量少数与多数迟到标记的影响",
     "category": "F",
@@ -4836,6 +4911,21 @@
       "插值误差"
     ],
     "path": "crossing-drift--af1d--p01"
+  },
+  {
+    "title": "交错时针 · Crossing Hands",
+    "summary": "编排两枚圆盘指针的同步运动，通过交叉交换货物并准确送达。",
+    "category": "B",
+    "status": "V3 已通过独立复验",
+    "source": "crossing-hands--d79ca99cb0--p10/project.json",
+    "source_sha256": "70bf5ebeee66e387f9a060d4540031ec478b25f03be0c9368f84a8a9800c5cca",
+    "project_id": "20261202-d79ca99cb0-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "crossing-hands--d79ca99cb0--p10"
   },
   {
     "title": "交错印痕",
@@ -7165,6 +7255,21 @@
     "path": "faultline-duel--8fd9--p10"
   },
   {
+    "title": "会唱歌的围栏 · The Singing Fence",
+    "summary": "让步行路径和栏杆间距改变反射的抵达时刻，组成三乐章立体声作品。",
+    "category": "A",
+    "status": "V4 已通过独立复验",
+    "source": "fence-echo--d79ca99cb0--p11/project.json",
+    "source_sha256": "8ad8567ad90c3d65e9630912b47b134b4aaed0b8e12a70b2fb0787ae863fcf9f",
+    "project_id": "20261202-d79ca99cb0-P11",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "listen/01-comb.mp3",
+    "run": "ffplay -nodisp -autoexit listen/01-comb.mp3",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "fence-echo--d79ca99cb0--p11"
+  },
+  {
     "title": "河岸最后一盏灯 · The Ferry Scroll",
     "summary": "手动推移一幅连续河岸画带，在五个停点把固定影片依次对成桥墩、船篷与灯罩，前摇、停摇和回摇决定揭示时机。双轴纸卷套件与数字景窗等比。",
     "category": "A",
@@ -7960,6 +8065,21 @@
     "path": "fork-map--423832--p05"
   },
   {
+    "title": "分叉与合流 · Fork Normal",
+    "summary": "找出一阶重写规则重叠产生的分叉，生成有界可回放的汇合证明。",
+    "category": "G",
+    "status": "V3 已通过独立复验",
+    "source": "fork-normal--d79ca99cb0--p13/project.json",
+    "source_sha256": "92b0dc0130b371195e601a369311519e4e8b67ea7cd484d83fa3a2ead687ceaa",
+    "project_id": "20261202-d79ca99cb0-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/closed-cycles-proof.json",
+    "run": "python fork_normal.py verify examples/closed-cycles.trs evidence/closed-cycles-proof.json",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "fork-normal--d79ca99cb0--p13"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -8424,6 +8544,21 @@
       "FluidSynth"
     ],
     "path": "fugue-deck--5abd1a--p09"
+  },
+  {
+    "title": "水文分栏 · Gage Columns",
+    "summary": "将 USGS RDB 时序列及限定符配对，保留原始表格单元来源。",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "gage-columns--d79ca99cb0--p07/project.json",
+    "source_sha256": "fbbf2fd2c1fd1b725e524ea685b0728ce2ad86dea8a4a63f5567f04f9b3c18a2",
+    "project_id": "20261202-d79ca99cb0-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-comparison.csv",
+    "run": "python gage.py inspect examples/chattooga.rdb",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "gage-columns--d79ca99cb0--p07"
   },
   {
     "title": "测站资格簿",
@@ -10174,6 +10309,21 @@
     "path": "interval-choir--33f78d6c--p12"
   },
   {
+    "title": "区间法庭 · Interval Court",
+    "summary": "传播十三种区间关系并在限定规模内求解真实端点模型。",
+    "category": "G",
+    "status": "V3 已通过独立复验",
+    "source": "interval-court--d79ca99cb0--p14/project.json",
+    "source_sha256": "42a4bb3bb1d64435dd13ddf2af1f744051e64e622bb9835b6ac51a44eac22c85",
+    "project_id": "20261202-d79ca99cb0-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-core.json",
+    "run": "python court.py check-core examples/audit-disagreement.json evidence/v3-core.json",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "interval-court--d79ca99cb0--p14"
+  },
+  {
     "title": "Interval Forge",
     "summary": "活动区间扫描与按起点二分的索引基线，独立暴力对账",
     "category": "G",
@@ -11386,6 +11536,21 @@
       "可打印"
     ],
     "path": "last-train-peepshow--4e21931763--p12"
+  },
+  {
+    "title": "末行来信 · Last Words",
+    "summary": "将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "last-words--d79ca99cb0--p16/project.json",
+    "source_sha256": "96ed730646164059dd52f1ab0c5aa325f6b73d83dfe0d14492618983c11de1ce",
+    "project_id": "20261202-d79ca99cb0-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "last-words--d79ca99cb0--p16"
   },
   {
     "title": "闩门花园 · Latch Garden",
@@ -14326,6 +14491,21 @@
     "path": "paper-chime"
   },
   {
+    "title": "纸上日蚀 · Paper Eclipse",
+    "summary": "将运动帧排成开槽动画盘，并生成能逐帧核对的快门观看样片。",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "paper-eclipse--d79ca99cb0--p12/project.json",
+    "source_sha256": "3f795971718c90463d78bf26bacd3d18c6fcb8ef84d2505546d29ca49b127e36",
+    "project_id": "20261202-d79ca99cb0-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "paper-eclipse--d79ca99cb0--p12"
+  },
+  {
     "title": "孔谱工房 · 纸带音乐盒",
     "summary": "一张纸带有 15 行、32 格。每行是一根音簧，每格走半拍。点一格打孔，把几个孔排在同一列，就能听见和弦。",
     "category": "历史",
@@ -14525,6 +14705,21 @@
     "run": "python3 partner_witness.py map examples/holes.json",
     "batch_id": "20261201-6e0609a3",
     "path": "partner-witness--6e0609a3--p13"
+  },
+  {
+    "title": "节期考日 · Paschal Desk",
+    "summary": "将可移动教会节日和相对星期换算为儒略历与格里历的同一天。",
+    "category": "C",
+    "status": "V3 已通过独立复验",
+    "source": "paschal-desk--d79ca99cb0--p05/project.json",
+    "source_sha256": "b463e01f95736d14a1aa98db8bbb15f126c7ea2498dbc585d3ff0a17ce430209",
+    "project_id": "20261202-d79ca99cb0-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "node cli.cjs resolve 1325 julian ascension after mon",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "paschal-desk--d79ca99cb0--p05"
   },
   {
     "title": "多趟测井拼接 · Pass Splice",
@@ -20624,6 +20819,21 @@
     "path": "roll-inspect--228c491e5f--p14"
   },
   {
+    "title": "滚动的笔 · Rolling Quill",
+    "summary": "跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。",
+    "category": "D",
+    "status": "V3 已通过独立复验",
+    "source": "rolling-quill--d79ca99cb0--p15/project.json",
+    "source_sha256": "08e0d889c2623df02410eb1ff4c0294afe44b83c96e91e69c208750240333735",
+    "project_id": "20261202-d79ca99cb0-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "rolling-quill--d79ca99cb0--p15"
+  },
+  {
     "title": "回卷水表反演",
     "summary": "模约束与物理速率上界枚举可行增量，比较默认单回卷解的可辨识区间",
     "category": "F",
@@ -25456,6 +25666,21 @@
     "path": "tidal-council--fe49a5ab--p09"
   },
   {
+    "title": "潮峰之间 · Tide Crest Resolution",
+    "summary": "比较不规则观测下浅水双高潮的检出率、时刻偏差与缺口预测。",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "tide-crest--d79ca99cb0--p03/project.json",
+    "source_sha256": "cc7d1b4063b7f764cff5d461fa6836068e0386340643caa80e1b4b7474131286",
+    "project_id": "20261202-d79ca99cb0-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "node inspect.cjs 0.32 45 120 13 0",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "tide-crest--d79ca99cb0--p03"
+  },
+  {
     "title": "潮汐版画室 · Tide Press",
     "summary": "一间可以带走的数字木刻工坊。选一块母版，在纸上按住太阳往下拖，看近处的浪头怎样压低。把套色从海青换成赭石，再把这一刻印成一张有留白、有墨标的版画。",
     "category": "历史",
@@ -27627,6 +27852,21 @@
     "run": "bash run.sh render examples/phantom.dcm result",
     "batch_id": "20261201-789b5e3a",
     "path": "window-proof--789b--p05"
+  },
+  {
+    "title": "检查点重放实验台 · WindowTape",
+    "summary": "在固定快照和窗口预算内优化异质微分链的重放，逐段计算实际代价。",
+    "category": "F",
+    "status": "V3 已通过独立复验",
+    "source": "window-tape--d79ca99cb0--p01/project.json",
+    "source_sha256": "e8bcca07d1478bd4c5bbd507eb5abc1abeb254a697348bc655c0a85a91847ac1",
+    "project_id": "20261202-d79ca99cb0-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "node verify-budget.cjs",
+    "batch_id": "20261202-d79ca99cb0",
+    "path": "window-tape--d79ca99cb0--p01"
   },
   {
     "title": "Windowbench",

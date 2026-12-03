@@ -1,0 +1,8 @@
+CASE DIRECTORY /tmp/rdb-a7n80aw3
+(0, '2 source rows | 2 series | SHA-256 4a6a850cd23d0921fa0ce3168eaaf2072155132bc2d0bca8f1ab851f7dd93e2b\n\n17_00060  [column 5, 14n]\n  DD 17  parameter 00060  statistic (none)\n  empty values: 1\n  qualifier column absent\n\n32_00060  [column 7, 14n]\n  DD 32  parameter 00060  statistic (none)\n  empty values: 0\n  32_00060_cd  [column 4]  {"A,e": 1, "": 1}\n', '')
+(0, 'saved 4 observations to /tmp/rdb-a7n80aw3/user.zip\n', '')
+(0, 'verified 208 source bytes | SHA-256 4a6a850cd23d0921fa0ce3168eaaf2072155132bc2d0bca8f1ab851f7dd93e2b\n', '')
+(0, 'verified 208 source bytes | SHA-256 4a6a850cd23d0921fa0ce3168eaaf2072155132bc2d0bca8f1ab851f7dd93e2b\n', '')
+[('17', '000.90', '', 'no-column', 'EDT'), ('32', 'Ice', 'A,e', 'present', 'EDT'), ('17', '', '', 'no-column', 'EST'), ('32', '0.91', '', 'blank', 'EST')]
+long (0, 'saved 4 observations to /tmp/rdb-a7n80aw3/long.zip\n', '') (2, '', 'gage: field larger than field limit (131072)\n')
+bad (2, '', 'gage: line 3: expected 8 fields, got 7\n') False

@@ -1,0 +1,58 @@
+{
+  "movement": "Missing Teeth",
+  "strike": 1,
+  "voice": "heel",
+  "sample_rate_hz": 48000,
+  "times_on_route_s": [
+    0.54,
+    16.0
+  ],
+  "arrivals_ms_by_ear": {
+    "A": [
+      {
+        "direct_ms": 5.158835274284613,
+        "first_return_ms": 11.416804292371777,
+        "last_return_ms": 127.97344514041217
+      },
+      {
+        "direct_ms": 5.568130867512614,
+        "first_return_ms": 11.571358357946849,
+        "last_return_ms": 127.45202504902898
+      }
+    ],
+    "B": [
+      {
+        "direct_ms": 3.5207744370782494,
+        "first_return_ms": 16.622417743881797,
+        "last_return_ms": 97.4833897883902
+      },
+      {
+        "direct_ms": 3.533470267974772,
+        "first_return_ms": 16.40101596684999,
+        "last_return_ms": 97.99964001501323
+      }
+    ]
+  },
+  "segments": [
+    {
+      "sample": 0,
+      "seconds": 0.0,
+      "segment": "A full"
+    },
+    {
+      "sample": 48000,
+      "seconds": 1.0,
+      "segment": "B full"
+    },
+    {
+      "sample": 96000,
+      "seconds": 2.0,
+      "segment": "A returns"
+    },
+    {
+      "sample": 144000,
+      "seconds": 3.0,
+      "segment": "B returns"
+    }
+  ]
+}

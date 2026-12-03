@@ -1,0 +1,57 @@
+test_duplicate_names_in_every_kind_of_object (test_certificate_io.CertificateIO.test_duplicate_names_in_every_kind_of_object) ... ok
+test_valid_and_invalid_interchange (test_certificate_io.CertificateIO.test_valid_and_invalid_interchange) ... ok
+test_all_three_vertex_graphs (test_closed_sets.ClosedSets.test_all_three_vertex_graphs) ... ok
+test_forged_witnesses (test_closed_sets.ClosedSets.test_forged_witnesses) ... ok
+test_intersection_and_escape (test_closed_sets.ClosedSets.test_intersection_and_escape) ... ok
+test_tight_budgets_and_closed_loop (test_closed_sets.ClosedSets.test_tight_budgets_and_closed_loop) ... ok
+test_cyclic_locally_confluent (test_flow.Flow.test_cyclic_locally_confluent) ... ok
+test_different_irreducibles (test_flow.Flow.test_different_irreducibles) ... ok
+test_join_and_unknown_limits (test_flow.Flow.test_join_and_unknown_limits) ... ok
+test_once_each_overlap (test_flow.Flow.test_once_each_overlap) ... ok
+test_open_variable_witness_and_no_overlap (test_flow.Flow.test_open_variable_witness_and_no_overlap) ... ok
+test_persist_and_errors (test_flow.Flow.test_persist_and_errors) ... ok
+test_tamper (test_flow.Flow.test_tamper) ... ok
+test_indirect_occurs (test_kernel.Kernel.test_indirect_occurs) ... ok
+test_invalid (test_kernel.Kernel.test_invalid) ... ok
+test_proper_self (test_kernel.Kernel.test_proper_self) ... ok
+test_rigid_match (test_kernel.Kernel.test_rigid_match) ... ok
+test_var_separation (test_kernel.Kernel.test_var_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.540s
+
+OK
+$ python3 /tmp/p13-v23/v2/fork_normal.py analyze examples/closed-cycles.trs --depth 1 --states 2
+unknown | 1 critical peaks | depth 1, states/side 2
+
+[1] chooseL / chooseR @ root  unknown
+    peak  start
+    left  box(l0)
+          visited 2 (frontier exhausted)
+    right box(r0)
+          visited 2 (frontier exhausted)
+$ python3 fork_normal.py analyze examples/closed-cycles.trs --depth 1 --states 2 --proof evidence/closed-cycles-proof.json
+nonconfluent | 1 critical peaks | depth 1, states/side 2
+
+[1] chooseL / chooseR @ root  disjoint-closed-sets
+    peak  start
+    left  box(l0)
+          closed set (2): box(l0), box(l1)
+    right box(r0)
+          closed set (2): box(r0), box(r1)
+$ python3 fork_normal.py verify examples/closed-cycles.trs evidence/closed-cycles-proof.json
+verified 1 peaks | nonconfluent | 0 unknown (peak only)
+$ python3 fork_normal.py analyze examples/closed-cycles.trs --depth 0 --states 2
+unknown | 1 critical peaks | depth 0, states/side 2
+
+[1] chooseL / chooseR @ root  unknown
+    peak  start
+    left  box(l0)
+          visited 1 (depth)
+    right box(r0)
+          visited 1 (depth)
+$ python3 fork_normal.py verify examples/optimizer.trs evidence/optimizer-proof.json
+verified 1 peaks | locally-confluent | 0 unknown (peak only)
+$ python3 fork_normal.py verify examples/closed-cycles.trs /tmp/p13-v23/missing.json
+error: closed set misses successor via lTick@(1,)
+exit 2
