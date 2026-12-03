@@ -57,6 +57,22 @@ def run(browser, url, width, capture):
         assert page.locator('[data-hole="0"]').input_value()=="4"
         page.locator("#show-sheet").click()
         assert page.frame_locator("#sheetframe").locator("table").count()==3
+        page.locator("#close").click()
+        page.locator("#settings").click()
+        page.locator("#count").fill("6")
+        page.locator("#length").fill("5")
+        page.locator("#settingsform button").click()
+        page.locator('[data-tab="turn"]').click()
+        page.locator("#pickno").select_option("4")
+        page.locator("#cardno").select_option("3")
+        page.locator('[data-set="B"]').click()
+        page.locator("#from").fill("2")
+        page.locator("#to").fill("3")
+        page.locator('[data-pack="B"]').click()
+        assert [page.locator("#"+x).input_value() for x in ["from","to"]]==["2","3"]
+        page.locator('[data-pack="F"]').click()
+        with page.expect_download() as dl: page.locator("#save").click()
+        assert json.loads(Path(dl.value.path()).read_text())["picks"][4]=="FFFBFF"
     assert not errs,errs
     page.close()
     return {"width":width,"savedCards":len(fields["cards"]),"firstRow":fields["picks"][0],"errors":errs}

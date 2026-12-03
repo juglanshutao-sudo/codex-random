@@ -4,6 +4,7 @@ const {esc,groupText} = Draft;
 const letters=LOOM.labels;
 const key='four-hole-score-studio-v1';
 let project=Draft.sample(), card=7, pick=0, tab='thread', rep=0;
+let groupFrom=1,groupTo=null;
 let initialMessage='';
 try {
   const stored=localStorage.getItem(key);
@@ -38,8 +39,9 @@ function pickField() {
   return '<label class="control">当前梭 <select aria-label="当前梭" id="pickno">'+options(project.picks.length,pick,'第 ')+'</select></label>';
 }
 function drawTurn(rows) {
+  groupFrom=Math.min(groupFrom,project.cards.length);groupTo=Math.min(groupTo??project.cards.length,project.cards.length);
   const s=rows[pick+rep*project.picks.length][card];
-  return chooseCard()+pickField()+'<p class="hint">同梭各卡转完一个孔位后，过纬一次。</p><h3>卡 '+num(card+1)+' · 当前 '+s.turn+'</h3><div class="turn-actions"><button data-set="F">F 向前转</button><button data-set="B">B 向后转</button></div><p class="statusline">表孔 '+s.hole+' · '+esc(project.palette[s.color].name)+' · '+(s.reverse?'本梭换向':'本梭未换向')+'</p><h3 class="rowtitle">分组转卡</h3><div class="range"><label>卡 <input id="from" type="number" min="1" max="'+project.cards.length+'" value="1"></label><label>至 <input id="to" type="number" min="1" max="'+project.cards.length+'" value="'+project.cards.length+'"></label></div><div class="switches"><button data-pack="F">组内 F</button><button data-pack="B">组内 B</button></div><p class="hint">编辑一轮转序；续轮自动沿用。</p>';
+  return chooseCard()+pickField()+'<p class="hint">同梭各卡转完一个孔位后，过纬一次。</p><h3>卡 '+num(card+1)+' · 当前 '+s.turn+'</h3><div class="turn-actions"><button data-set="F">F 向前转</button><button data-set="B">B 向后转</button></div><p class="statusline">表孔 '+s.hole+' · '+esc(project.palette[s.color].name)+' · '+(s.reverse?'本梭换向':'本梭未换向')+'</p><h3 class="rowtitle">分组转卡</h3><div class="range"><label>卡 <input id="from" type="number" min="1" max="'+project.cards.length+'" value="'+groupFrom+'"></label><label>至 <input id="to" type="number" min="1" max="'+project.cards.length+'" value="'+groupTo+'"></label></div><div class="switches"><button data-pack="F">组内 F</button><button data-pack="B">组内 B</button></div><p class="hint">编辑一轮转序；续轮自动沿用。</p>';
 }
 function drawTwist(one,two) {
   const vals=[['首轮净转',signed(one.end[card].twist)],['首轮峰值',one.peaks[card]],['两轮净转',signed(two.end[card].twist)],['两轮峰值',two.peaks[card]]];
@@ -63,6 +65,8 @@ function draw() {
   board.style.setProperty('--band',width+'px');
   const actualH=width*2*m*11/(n*12);
   byId('selmark').style.bottom=Math.min(board.clientHeight-16,Math.max(0,(board.clientHeight-actualH)/2+(r+.5)*actualH/(2*m)-7))+'px';
+  byId('rowguide').style.bottom=((board.clientHeight-actualH)/2+r*actualH/(2*m))+'px';
+  byId('rowguide').style.height=actualH/(2*m)+'px';
   byId('selmark').textContent='◂ '+num(r+1);
   document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===tab);el.setAttribute('aria-pressed',String(el.dataset.tab===tab));});
   byId('inspector').innerHTML=tab==='thread'?drawThread():tab==='turn'?drawTurn(two.rows):drawTwist(one,two);
@@ -122,6 +126,7 @@ document.addEventListener('click',e=>{
     const from=b.dataset.pack?byId('from').valueAsNumber-1:card;
     const to=b.dataset.pack?byId('to').valueAsNumber-1:card;
     if(![from,to].every(Number.isInteger)||from<0||to>=project.cards.length||from>to) {note('分组范围无效，请按从小到大填写有效卡号。');return;}
+    if(b.dataset.pack){groupFrom=from+1;groupTo=to+1;}
     const way=b.dataset.set||b.dataset.pack;
     update(p=>{const row=p.picks[pick];p.picks[pick]=row.slice(0,from)+way.repeat(to-from+1)+row.slice(to+1);});
     note('已更新第 '+(pick+1)+' 梭，卡 '+(from+1)+' 至 '+(to+1)+' 转 '+way);return;
@@ -145,7 +150,7 @@ document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='file') {
     const f=t.files[0];t.value='';if(!f)return;
-    try{if(f.size>1024*1024)throw Error('文件超过 1 MiB'); const p=Draft.validate(JSON.parse(await f.text()));project=p;card=0;pick=0;rep=0;note('已打开 '+p.name);saveLocal();draw();}
+    try{if(f.size>1024*1024)throw Error('文件超过 1 MiB'); const p=Draft.validate(JSON.parse(await f.text()));project=p;groupFrom=1;groupTo=null;card=0;pick=0;rep=0;note('已打开 '+p.name);saveLocal();draw();}
     catch(err){note('打开失败：'+err.message);}
   }else if(t.id==='cardno'){card=Number(t.value);draw();}
   else if(t.id==='pickno'){pick=Number(t.value);draw();}
