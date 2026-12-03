@@ -1,0 +1,68 @@
+test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) ... 
+  test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='swapped') ... FAIL
+  test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='missing') ... FAIL
+  test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='conflicting') ... FAIL
+  test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='same_line_conflict') ... FAIL
+test_utc_overflow_in_manifest_is_batch_failure (test_field_regressions.FieldRegressions.test_utc_overflow_in_manifest_is_batch_failure) ... ok
+test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) ... 
+  test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) (time='0001-01-01T00:00:00+01:00') ... FAIL
+  test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) (time='9999-12-31T23:59:59-01:00') ... FAIL
+
+======================================================================
+FAIL: test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='swapped')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 45, in test_axis_declarations
+    self.assertEqual(p.returncode, 2, p.stdout)
+AssertionError: 0 != 2 : 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}
+
+
+======================================================================
+FAIL: test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 45, in test_axis_declarations
+    self.assertEqual(p.returncode, 2, p.stdout)
+AssertionError: 0 != 2 : 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}
+
+
+======================================================================
+FAIL: test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='conflicting')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 45, in test_axis_declarations
+    self.assertEqual(p.returncode, 2, p.stdout)
+AssertionError: 0 != 2 : 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}
+
+
+======================================================================
+FAIL: test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) (name='same_line_conflict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 45, in test_axis_declarations
+    self.assertEqual(p.returncode, 2, p.stdout)
+AssertionError: 0 != 2 : 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}
+
+
+======================================================================
+FAIL: test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) (time='0001-01-01T00:00:00+01:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 59, in test_utc_overflow_is_row_failure
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 错误：date value out of range
+
+
+======================================================================
+FAIL: test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) (time='9999-12-31T23:59:59-01:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/rating-reach--5fb1bc7f--p07/tests/test_field_regressions.py", line 59, in test_utc_overflow_is_row_failure
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 错误：date value out of range
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.615s
+
+FAILED (failures=6)

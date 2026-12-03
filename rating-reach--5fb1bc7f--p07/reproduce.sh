@@ -17,4 +17,8 @@ python3 rating_reach.py verify examples/logan/sensor.json examples/logan/simulat
 python3 rating_reach.py verify examples/bench/periods.json examples/bench/visits.csv evidence/bench.json
 python3 rating_reach.py csv "$out/expanded.json" "$out/ledger.csv"
 cmp "$out/ledger.csv" evidence/logan.csv
+python3 rating_reach.py compare examples/logan/expanded.json examples/logan/base.json 2026-09-08T22:41:02Z "$out/nodes.json"
+cmp "$out/nodes.json" evidence/v3/logan.json
+python3 rating_reach.py csv "$out/nodes.json" "$out/nodes.csv"
+cmp "$out/nodes.csv" evidence/v3/logan.csv
 python3 -m unittest discover -s tests -v

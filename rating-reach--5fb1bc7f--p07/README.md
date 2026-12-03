@@ -20,12 +20,28 @@ python3 rating_reach.py verify examples/logan/expanded.json examples/logan/visit
 | 2026-09-08 22:41:02 | 2.41 | 66.8 | 64.23 | +2.57 |
 | 2026-10-14 21:49:11 | 2.60 | 97.0 | 98.40 | −1.40 |
 
-`sh reproduce.sh` 在临时目录重新提取原始测次、与归档账本逐项比对、打开并比对导出的 CSV，然后运行边界测试。可直接检查 [运行实录](evidence/run.txt)、[公开表账本](evidence/logan-expanded.json) 与 [人工边界账本](evidence/bench.json)。
+`sh reproduce.sh` 在临时目录重新提取原始测次、与归档账本逐项比对、打开并比对导出的 CSV，然后运行边界测试。可直接检查 [最终运行实录](evidence/v3/full-run.txt)、[公开表账本](evidence/logan-expanded.json) 与 [人工边界账本](evidence/bench.json)。
+
+
+## 两种率定算法在哪个水位差得最多
+
+将同站两份清单和一个带时区的适用时刻交给 `compare`。第一份须选中已移位 exsa，第二份须选中给出水力偏移的基准表。两者均以站点基准水位为横轴，须有相同率定编号和相同且唯一的非空 RETRIEVED 快照标识。
+
+```sh
+python3 rating_reach.py compare examples/logan/expanded.json examples/logan/base.json 2026-09-08T22:41:02Z /tmp/reach-nodes.json
+python3 rating_reach.py csv /tmp/reach-nodes.json /tmp/reach-nodes.csv
+```
+
+Logan 率定 15.1 的 406 个发布节点全部可比，范围为 1.80 至 5.85 ft。最大绝对差在 2.91 ft。此时显式水力偏移 −0.10 ft，基准表算得 175.2849954 ft³/s，已移位表给出 175.28；**基准预测减发布表为 +0.0049954 ft³/s**。这份归档上全部 406 个基准预测四舍五入到 0.01 ft³/s 均与对应发布值相等。三条现场测次与以上表间对照承担不同验证作用，节点差异不能当作测量误差。[逐节点 CSV](evidence/v3/logan.csv) · [含两份输入与哈希的 JSON](evidence/v3/logan.json)
+
+输入时刻选定同一回放时段；横轴来自发布 exsa 的原始节点。JSON 的 `common_node_ranges` 按连续可比节点列出起点、终点与个数，`outside_nodes` 给出基准或偏移量程外的节点数。没有共同节点时，范围为空、最大差为空，仍保留全部排除原因。最大绝对差并列时显示最小水位及并列个数。两个节点之间的连续极值、跨快照修订和实际历史适用性需要额外资料。
+
+运行 `python3 -B -m unittest discover -s tests -p test_comparison.py -v` 可重做已知异常注入：在合成 exsa 的 1.02 ft 行单独加 2 ft³/s，检查能否在四个共同节点里定位 −2 ft³/s，并验证第五个不可比节点仍可追溯。
 
 ## 修改测次和适用期
 
 1. 复制 `examples/bench` 到自己的目录。打开 `visits.csv`，将 `edge` 的实测流量从 12 改为 15；运行 `python3 rating_reach.py run 自己的目录/periods.json 自己的目录/visits.csv /tmp/bench.json`。该行预测仍为 14，残差变为 +1 ft³/s。
-2. 打开 `periods.json`。清单针对一个 USGS 站号。每段的 `start`、`end` 带时区，采用左闭右开。把两段的共同边界一起移动到 2020-02-01T00:00:01Z，重算后 `edge` 命中 `before`，同一测次预测变为 11。时段可有空档，重叠则整份清单报错。
+2. 打开 `periods.json`。清单针对一个 USGS 站号。每段的 `start`、`end` 带时区，采用左闭右开。把两段的共同边界一起移动到 2020-02-01T00:00:01Z，重算后 `edge` 命中 `before`，同一测次预测变为 11。时段可有空档，重叠则整份清单报错。清单的日期转换成 UTC 后须在可表示的 1–9999 年内。单条测次越过此界会记录 INVALID_TIME，其他测次继续。
 3. 替换 `rating`、`stage_correction` 为自己有来源的 RDB 文件，路径相对清单；同步设置站号、水位类型、率定算法和 `source`。在 `source` 中记录生效依据、偏移适用范围和版本。以不同输出名保存每轮结果。
 4. CSV 固定七列 `id,station,time,basis,stage_ft,measured_cfs,source`。id 唯一，时刻用含秒和时区的 ISO 8601；水位和流量单位分别为 ft、ft³/s。测次的 `source` 可写现场编号或资料链接，保留原始观测或人工构造的身份。
 
@@ -42,7 +58,7 @@ python3 rating_reach.py verify examples/logan/expanded.json examples/logan/visit
 | `single_offset_log` | 仅支持明确声明 logarithmic、单一 OFFSET1、全部为固定点的 STGQ 表。各段在 log(H−OFFSET1)、log(Q) 坐标上线性插值；要求横轴减 OFFSET1 和流量均为正。水力偏移先按上条执行。 |
 | `residual_cfs / residual_pct` | 实测减预测，百分比为 100 × 残差 / 实测。零实测保留绝对残差，百分比为空，标记 ZERO_MEASURED。 |
 
-密集基准表、exsa 和仪器校正表的自变量须严格递增，相邻水位间距最多 0.01 ft；表内相邻行按线性近似，命中端点直接取该行。Hydraulic shift 与仪器校正各有不同的物理含义。同站原始传感器试算命令如下；其 2.62 ft 输入是人工逆推值。归档 corr 给出 −0.02 ft，得到 2.60 ft；河道偏移 −0.10 ft 后以 2.50 ft 查基准表，计算约 98.401 ft³/s。
+率定表的 RATING_INDEP 须唯一声明 Gage height (ft)，RATING_DEP 须唯一声明 Discharge (ft^3/s)；交换、缺失或冲突均整批报错。密集基准表、exsa 和仪器校正表的自变量须严格递增，相邻水位间距最多 0.01 ft；表内相邻行按线性近似，命中端点直接取该行。Hydraulic shift 与仪器校正各有不同的物理含义。同站原始传感器试算命令如下；其 2.62 ft 输入是人工逆推值。归档 corr 给出 −0.02 ft，得到 2.60 ft；河道偏移 −0.10 ft 后以 2.50 ft 查基准表，计算约 98.401 ft³/s。
 
 ```sh
 python3 rating_reach.py run examples/logan/sensor.json examples/logan/simulated-sensor.csv /tmp/sensor.json

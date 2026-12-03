@@ -16,8 +16,10 @@ import sys
 import tempfile
 from urllib.parse import parse_qs, urlsplit
 
+from constraints import diagnose_network
+
 CASE_FORMAT = "datum-pier/case/1"
-REPORT_FORMAT = "datum-pier/report/1"
+REPORT_VERSION = 3
 LEVELS = {"STND", "MHHW", "MHW", "DTL", "MTL", "MSL", "MLW", "MLLW", "NAVD88", "NGVD29"}
 MARK_FIELDS = "station epoch unit mark datum_a height_a datum_b height_b".split()
 ZERO = Decimal(0)
@@ -182,12 +184,15 @@ def scope(row, table):
     require(field(row, "unit") == "m", "仅接受明确标为 m 的高程")
 
 
-def mark_checks(raw, spec, table):
+def mark_checks(raw, spec, table, version):
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    require(reader.fieldnames and sorted(reader.fieldnames) == sorted(MARK_FIELDS), "标石 CSV 列不符")
+    headers = [sorted(MARK_FIELDS)]
+    if version >= 3:
+        headers.append(sorted(MARK_FIELDS + ["step_m"]))
+    require(reader.fieldnames and sorted(reader.fieldnames) in headers, "标石 CSV 列不符")
     source = field(spec, "source")
     check_sheet_link(source, table.station)
-    resolution = step(spec)
+    default_step = step(spec)
     rows = []
     seen = set()
     for record in reader:
@@ -202,6 +207,9 @@ def mark_checks(raw, spec, table):
             seen.add(key)
             require(a != b, "标石需两个不同基准")
             expected = table.pair(a, b)
+            resolution = step(record) if record.get("step_m") else default_step
+            if version >= 3:
+                item["step_m"] = fmt(resolution)
             ha = on_grid(number(field(record, "height_a"), "height_a"), resolution)
             hb = on_grid(number(field(record, "height_b"), "height_b"), resolution)
             inferred = ha - hb
@@ -219,13 +227,41 @@ def mark_checks(raw, spec, table):
     return rows
 
 
-def convert(row, table, marks):
+def common_pairs(table, marks, resolution):
+    groups = {}
+    for mark in marks:
+        if "inferred_rise_m" not in mark:
+            continue
+        a, b = sorted((mark["a"], mark["b"]), key=lambda datum: (table.elevations[datum], datum))
+        inferred = Decimal(mark["inferred_rise_m"])
+        if mark["a"] != a:
+            inferred = -inferred
+        if (a, b) not in groups:
+            center = table.pair(a, b)
+            radius = table.rounding_radius(a, b)
+            groups[a, b] = [(center - radius, center + radius, "出版表")]
+        radius = Decimal(mark.get("step_m", resolution))
+        groups[a, b].append((inferred - radius, inferred + radius, mark["mark"]))
+    results = []
+    for (a, b), intervals in sorted(groups.items()):
+        lo = max(i[0] for i in intervals)
+        hi = min(i[1] for i in intervals)
+        results.append(dict(a=a, b=b, lower_m=fmt(lo), upper_m=fmt(hi),
+                            lower_sources=[i[2] for i in intervals if i[0] == lo],
+                            upper_sources=[i[2] for i in intervals if i[1] == hi],
+                            status="feasible" if lo <= hi else "conflict",
+                            gap_m=fmt(max(ZERO, lo - hi))))
+    return results
+
+
+def convert(row, table, marks, block):
     scope(row, table)
     a, b = field(row, "from"), field(row, "to")
     source = field(row, "source")
     h = number(field(row, "height"), "height")
     rise = table.pair(a, b)
     require(all(item["status"] != "rejected" for item in marks), "标石审核未通过，整张表的换算暂缓")
+    require(not block, block)
     used = [item["mark"] for item in marks if {item["a"], item["b"]} == {a, b}]
     path = []
     if a != b:
@@ -262,22 +298,46 @@ def read_case(path):
     return dict(case=case, reference=data_for("reference"), marks=data_for("marks"))
 
 
-def audit(payload):
+def audit(payload, version=REPORT_VERSION):
     case = obj(payload.get("case"), "案件")
     require(field(case, "format") == CASE_FORMAT, "未知案件格式")
     raw_table, raw_marks = unpack(payload, "reference"), unpack(payload, "marks")
     spec, mark_spec = obj(case.get("reference"), "reference"), obj(case.get("marks"), "marks")
     table = read_table(raw_table, spec)
-    marks = mark_checks(raw_marks, mark_spec, table)
+    marks = mark_checks(raw_marks, mark_spec, table, version)
+    diagnostics = {}
+    block = ""
+    if version >= 2:
+        pairs = common_pairs(table, marks, step(mark_spec))
+        diagnostics["pair_intersections"] = pairs
+        if any(pair["status"] == "conflict" for pair in pairs):
+            block = "同一基准对的出版表与标石不存在共同可行偏移，整张表的换算暂缓"
     inputs = case.get("observations")
     require(isinstance(inputs, list) and inputs, "至少需要一个观测")
     ids = [field(row, "id") for row in inputs]
     require(len(set(ids)) == len(ids), "观测 ID 必须唯一")
+    if version >= 3:
+        if block or any(m["status"] == "rejected" for m in marks):
+            diagnostics["network"] = dict(status="not_checked", reason="先处理逐石或同对冲突")
+        else:
+            queries = set()
+            for row in inputs:
+                try:
+                    scope(row, table)
+                except Invalid:
+                    continue
+                a, b = row.get("from"), row.get("to")
+                if all(isinstance(n, str) and n in table.elevations for n in (a, b)):
+                    queries.add((a, b))
+            network = diagnose_network(table, marks, sorted(queries))
+            diagnostics["network"] = network
+            if network["status"] == "conflict":
+                block = "多基准约束环不闭合，整张表的换算暂缓"
     observations = []
     for row in inputs:
         item = {"id": row["id"]}
         try:
-            item.update(convert(row, table, marks))
+            item.update(convert(row, table, marks, block))
         except Invalid as error:
             item.update(status="rejected", reason=str(error))
         observations.append(item)
@@ -285,21 +345,24 @@ def audit(payload):
     return dict(status="pass" if ok else "rejected", station=table.station, epoch=table.epoch, unit="m",
                 reference=dict(kind=spec["kind"], origin=table.origin, source=table.source, step_m=fmt(table.step),
                                elevations_m={k: fmt(v) for k, v in table.elevations.items()}, sha256=digest(raw_table)),
-                mark_file_sha256=digest(raw_marks), marks=marks, observations=observations)
+                mark_file_sha256=digest(raw_marks), marks=marks, observations=observations, **diagnostics)
 
 
-def make_report(payload):
-    return dict(format=REPORT_FORMAT, payload_sha256=digest(canonical(payload)), payload=payload, result=audit(payload))
+def make_report(payload, version=REPORT_VERSION):
+    return dict(format=f"datum-pier/report/{version}", payload_sha256=digest(canonical(payload)),
+                payload=payload, result=audit(payload, version))
 
 
 def reopen(path):
     saved = obj(json.loads(path.read_bytes()), "报告")
-    require(field(saved, "format") == REPORT_FORMAT, "未知报告格式")
+    formats = {f"datum-pier/report/{v}": v for v in range(1, REPORT_VERSION + 1)}
+    version = formats.get(field(saved, "format"))
+    require(version is not None, "未知报告格式")
     payload = obj(saved.get("payload"), "内嵌材料")
     require(digest(canonical(payload)) == field(saved, "payload_sha256"), "内嵌输入校验失败")
-    current = make_report(payload)
-    require(canonical(current["result"]) == canonical(saved.get("result")), "结果与内嵌材料重新运算不一致")
-    return current
+    historical = make_report(payload, version)
+    require(canonical(historical["result"]) == canonical(saved.get("result")), "结果与内嵌材料重新运算不一致")
+    return historical if version == REPORT_VERSION else make_report(payload)
 
 
 def display(result):
@@ -311,6 +374,23 @@ def display(result):
             print(f'  {m["mark"]}  {m["a"]} → {m["b"]}  标石差 {m["inferred_rise_m"]}  表列差 {m["official_rise_m"]}  残差 {m["residual_m"]}  容许 ±{m["rounding_bound_m"]}  {m["status"]}')
         if m["status"] == "rejected":
             print(f'  拒绝标石行 {m["line"]} ({m["mark"]})  {m["reason"]}')
+    for pair in result.get("pair_intersections", []):
+        direction = f'{pair["a"]} → {pair["b"]}'
+        if pair["status"] == "conflict":
+            print(f'  {direction}  共同区间为空  下界 {pair["lower_m"]} ({"、".join(pair["lower_sources"])})  上界 {pair["upper_m"]} ({"、".join(pair["upper_sources"])})  缺口 {pair["gap_m"]} m')
+        else:
+            print(f'  {direction}  共同可行范围 [{pair["lower_m"]}, {pair["upper_m"]}] m')
+    network = result.get("network", {})
+    if network.get("status") == "conflict":
+        print(f'  基准环冲突  各段上界合计 {network["sum_upper_m"]} m，闭合至少差 {network["gap_m"]} m')
+        for leg in network["cycle"]:
+            source = leg["source"]
+            label = source.get("mark", "出版表") + (f'（CSV 行 {source["line"]}）' if "line" in source else "")
+            print(f'    {leg["start"]} → {leg["end"]}  高程差上界 {leg["upper_m"]} m  {label}')
+    elif network.get("status") == "feasible":
+        for span in network["rise_ranges"]:
+            nominal_note = "" if span["nominal_inside"] else f'  表列中心 {span["nominal_rise_m"]} m 在共同范围外'
+            print(f'  全网约束 {span["start"]} → {span["end"]}  可行升高量 [{span["lower_m"]}, {span["upper_m"]}] m{nominal_note}')
     for row in result["observations"]:
         if row["status"] == "rejected":
             print(f'  {row["id"]}  拒绝  {row["reason"]}')
@@ -349,7 +429,7 @@ def main():
                 save_report(args.save, report)
         else:
             report = reopen(args.report)
-            print("已从归档输入重算并核对报告")
+            print("已按归档版本核对结果；以下为当前版本重算")
         display(report["result"])
         return 0 if report["result"]["status"] == "pass" else 2
     except (ValueError, OSError, csv.Error, ArithmeticError) as error:
