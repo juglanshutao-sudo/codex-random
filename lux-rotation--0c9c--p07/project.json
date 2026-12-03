@@ -1,0 +1,39 @@
+{
+  "project_id": "20261202-0c9c263bc407-P07",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P07",
+  "name": "Lux Rotation · 展品轮换账本",
+  "owner": "/root/p07",
+  "category": "C",
+  "demand_driven": true,
+  "exploratory": false,
+  "purpose": "纸质文物及展品保管员",
+  "main_user_action": "查展期累积光剂量及不确定时段，为轮换拟定预算",
+  "core_mechanism": "按带时区的实测照度和展期分段积分，将无数据时段转换为上下界",
+  "keywords": [
+    "博物馆",
+    "藏品照明",
+    "lux-hour",
+    "断测",
+    "积分",
+    "夏令时"
+  ],
+  "project_path": "lux-rotation--0c9c--p07",
+  "technology": "Python 3.11+ CLI, IANA tzdata",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "README.md",
+  "demo": "evidence/rotation.txt",
+  "evidence": "docs/development.md",
+  "sources": "docs/sources.md",
+  "review": "reviews/acceptance.md",
+  "title": "Lux Rotation · 展品轮换账本",
+  "run": "python -B lux.py examples/rotation.json examples/gallery.csv",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p05"
+  ],
+  "verified_code_commit": "ad9b1395404a4a03af41403c2945056df1c8338b"
+}

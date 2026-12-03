@@ -1,0 +1,35 @@
+{
+  "title": "Last Double",
+  "version": "V3",
+  "category": "B",
+  "entry": "README.md",
+  "demo": "index.html",
+  "run": "python -m http.server 3000 --bind 127.0.0.1",
+  "language": "JavaScript",
+  "runtime_dependencies": [],
+  "review": "reviews/acceptance.md",
+  "test": [
+    "node tests/engine.cjs",
+    "node tests/oracle.cjs",
+    "python -B tests/browser.py"
+  ],
+  "retrospective": "retrospective.md",
+  "project_id": "20261202-0c9c263bc407-P15",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "purpose": "双人或单人竞技玩家",
+  "main_user_action": "下边线争夺封闭方格，比较双格让渡的终局",
+  "core_mechanism": "点格棋额外回合与链控制，附精确小盘对手及可回放残局",
+  "project_path": "last-double--0c9c--p15",
+  "status": "研发及独立复验通过",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p09"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "4e93f9426207c581bd85b54a13370a76ebdbd5d6"
+}

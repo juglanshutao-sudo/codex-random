@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b36"><title>Pearl Circuit · A Masyu puzzle book</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><span class="shellmark" aria-hidden="true"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 34C17 32 5 25 4 21c-1-4 2-5 4-6-1-5 1-7 5-7 1-5 5-6 9-3 4-3 8-2 9 3 4 0 6 2 5 7 3 1 5 3 4 6-2 5-13 11-16 13m-6 2h8M8 15l12 17M13 8l8 24m1-27v27M31 8l-8 24m13-17L24 32"/></svg></span><span>Tideline <i>Press</i></span></div><button class="bookBtn" id="book"><span aria-hidden="true">▤</span> Puzzle book</button></header>
+<main>
+<section class="intro"><div class="eyebrow"><span class="ruleline"></span> A MASYU PUZZLE BOOK</div><h1>Pearl <em>Circuit</em></h1><p>Draw one unbroken loop through every pearl.</p><a class="rulesJump" href="#rules">○ Straight &nbsp; ● Turn <span>See pearl rules ↓</span></a></section>
+<div class="spread">
+<section class="boardgroup" aria-label="Playing board">
+<div class="plinth"><svg aria-hidden="true" class="contours" viewBox="0 0 600 480" preserveAspectRatio="none"><defs><pattern width="5" height="5" patternUnits="userSpaceOnUse" id="grain"><circle cx="1" cy="1" r=".5" fill="#c0d0b5" opacity=".25"/></pattern></defs><rect width="600" height="480" fill="url(#grain)"/><g id="waves" fill="none" stroke="#aac5af" stroke-width=".8" opacity=".24"></g></svg>
+<div class="platehead"><span id="platenum">PLATE 01</span><span id="platesize"></span></div>
+<div id="board" role="group" aria-label="Puzzle edges" aria-describedby="moveHelp"><svg id="surface" aria-hidden="true"></svg><div id="targets"></div></div>
+<div class="platemeta"><span id="platelevel"></span><span>MASYU</span></div></div>
+<div id="moveHelp" class="movehelp">Tap between dots to draw. Tap again to erase.</div>
+<div id="keyHelp" class="movehelp" hidden>Arrow keys select an edge. Enter draws. X marks an edge.</div>
+</section>
+<aside>
+<div class="puzzleHead"><div class="eyebrow" id="edition"></div><div class="pager"><button id="prev" aria-label="Previous puzzle">←</button><button id="next" aria-label="Next puzzle">→</button></div></div>
+<h2 id="puzzlename"></h2><div class="difficulty"><span class="pips" id="pips"></span><span id="level"></span><span class="middot">·</span><span id="gridSize"></span></div>
+<div class="pressrule"></div>
+<div class="toolrow"><button class="mode" id="draw" aria-pressed="true"><span aria-hidden="true">╱</span> Draw</button><button class="mode" id="cross" aria-pressed="false"><span aria-hidden="true">×</span> Mark X</button></div>
+<div class="actions"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="hint">✧ Hint</button></div>
+<div id="feedback" aria-live="polite" class="feedback"></div>
+<div class="rules" id="rules" tabindex="-1"><h3>Pearl rules</h3>
+<div class="rule"><svg viewBox="0 0 74 48" aria-hidden="true"><path d="M9 39V25h50" class="sample"/><g fill="#2c7766"><circle cx="9" cy="25" r="2"/><circle cx="57" cy="25" r="2"/></g><circle cx="33" cy="25" r="8" class="white"/></svg><div><strong>White pearl</strong><p>Go straight. Turn at one or both adjacent dots.</p></div></div>
+<div class="rule"><svg viewBox="0 0 74 48" aria-hidden="true"><path d="M5 36h36V2" class="sample"/><g fill="#2c7766"><circle cx="23" cy="36" r="2.6"/><circle cx="41" cy="18" r="2.6"/></g><circle cx="41" cy="36" r="8" class="black"/></svg><div><strong>Black pearl</strong><p>Turn here. Go straight through the next dot on each side.</p></div></div></div>
+</aside></div>
+<footer><span id="progress"></span><button id="restart">Reset puzzle</button></footer>
+</main>
+<dialog id="library"><div class="modalHead"><h2>Puzzle book</h2><button class="close" aria-label="Close puzzle book">×</button></div><p>Choose a puzzle to open or resume.</p><div id="catalog"></div></dialog>
+<dialog id="resetBox"><h2>Reset this puzzle?</h2><p>Clear all lines and marks. You can undo this move.</p><div class="confirm"><button id="cancel">Keep playing</button><button id="clear">Reset puzzle</button></div></dialog>
+<script src="engine.js"></script><script src="levels.js"></script><script src="app.js"></script>
+</body></html>

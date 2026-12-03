@@ -1,0 +1,39 @@
+{
+  "project_id": "20261202-0c9c263bc407-P05",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P05",
+  "name": "Return Bus · 远端返送校线台",
+  "owner": "/root/p05",
+  "category": "C",
+  "purpose": "播客音频工程师",
+  "main_user_action": "编译并试听多嘉宾无自返的总线方案",
+  "core_mechanism": "以有向图传播增益与路径证据，检出重复/间接自返和缺失",
+  "keywords": [
+    "audio",
+    "mix minus",
+    "remote guest",
+    "linear gain",
+    "PCM",
+    "bus routing"
+  ],
+  "project_path": "return-bus--0c9c--p05",
+  "technology": "Python 3.10+ 标准库命令行；可选 FFmpeg 脉冲基线",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "demand_driven": true,
+  "exploratory": false,
+  "entry": "README.md",
+  "demo": "evidence/to-london.wav",
+  "evidence": "docs/stages.md",
+  "review": "reviews/p04.md",
+  "sources": "docs/workflow.md",
+  "title": "Return Bus · 远端返送校线台",
+  "run": "python -B verify.py",
+  "review_evidence": [
+    "reviews/p04.md"
+  ],
+  "independent_reviewers": [
+    "/root/p04"
+  ],
+  "verified_code_commit": "b0a2eff8225ab21f11812f5f0d3b2e798bc28699"
+}
