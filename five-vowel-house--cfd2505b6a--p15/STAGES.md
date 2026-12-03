@@ -20,3 +20,10 @@
 | `python verify.py` | 两个扫描器均接受正常缩合、大小写和 CRLF，均在预期行列拒绝八类坏输入；逐词报告与全部原稿匹配，PDF 中的 79 行正文与原稿逐行相同。[回放](evidence/replay.txt) |
 
 **待独审。** 格律、拼写和排印可自动核对。U 篇的英语紧缩程度，以及读者能否在看手记之前从五种词汇重组同一事故，留给首次接触作品的人判断。可先读 PDF 第 2–6 页，再用 README 的四个问题做复述。
+
+## V2 · 独审后的勘误
+
+- **墨迹。** 在 V1 成品上运行 `pdffonts edition/five-windows.pdf`，四个西文条目均为 emb=no；Poppler 实际渲染的 U 页出现字内断续。换为随源码附许可证的 Liberation 正体、斜体、无衬线正体与粗体，`python make_book.py` 重排；五个字体条目现均为 emb=yes。[字体清单](evidence/fonts-v2.txt)。
+- **词边界。** 执行 `python render_proofs.py`，作者并排打开 MuPDF 与 Poppler 光栅图，逐字检查 A 标题及 U 正文的 Mud、Clutch 和 Bus，确认每个字母在两款阅读器中均连续可读。此程序另需 Pillow 与 Poppler 的 pdftoppm。[双渲染校样](evidence/reader-renderers.png)。
+- **原稿与报告。** 在临时目录用 V1 的 `--source COPY --report COPY/a.txt` 实际得到退出 0 和被 TSV 表头替换的首行。V2 拒绝指向稿件的同一路径、目录别名、符号链和硬链；写独立报告先在同目录关闭临时文件，然后原子替换。执行 `python -B verify_report.py`，以上案例均拒绝，五份原始字节相同。不存在的父目录、目录目标以及模拟刷新或替换失败也得到预期结果，无临时文件残留。[回放](evidence/report-paths.txt)。
+- **译注。** 首读者把 Jump 同时读作司机催自己、司机喊孩子；第 7 页据此改成开放的问题，紧接着写回两篇都能佐证的扯破袖口与拇指。第 2–6 页仍直接从原稿排印，`python verify.py` 核对 79 行及原有边界。双腿属谁、两个人是谁等问题保留给读者。读者可独立复述事故；重复阅读时五个声部怎样彼此反驳，仍可继续发展。

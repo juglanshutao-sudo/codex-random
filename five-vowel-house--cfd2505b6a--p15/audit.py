@@ -1,7 +1,9 @@
 """Audit five UTF-8 manuscripts. Uses only the Python standard library."""
 import argparse
 import csv
+import os
 import re
+import tempfile
 import sys
 from pathlib import Path
 
@@ -33,6 +35,30 @@ def inspect(text, voice):
     return rows, issues
 
 
+def write_report(report, source, rows):
+    destination = report.resolve()
+    if destination.exists():
+        for voice in VOICES:
+            if destination.samefile(source / f"{voice}.txt"):
+                raise OSError("report path refers to a manuscript")
+        if not destination.is_file():
+            raise OSError("report destination must be a regular file")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=destination.parent, prefix=".vowel-",
+                                         encoding="utf-8", newline="", delete=False) as out:
+            temporary = Path(out.name)
+            tsv = csv.writer(out, delimiter="\t", lineterminator="\n")
+            tsv.writerow(("voice", "line", "word", "start_col", "end_col", "text", "vowels_in_order"))
+            tsv.writerows(rows)
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temporary, destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("poems"))
@@ -57,10 +83,11 @@ def main():
     if bad:
         return 1
     if args.report:
-        with args.report.open("w", encoding="utf-8", newline="") as out:
-            tsv = csv.writer(out, delimiter="\t", lineterminator="\n")
-            tsv.writerow(("voice","line","word","start_col","end_col","text","vowels_in_order"))
-            tsv.writerows(result)
+        try:
+            write_report(args.report, args.source, result)
+        except (OSError, RuntimeError) as exc:
+            print(f"Cannot write {args.report}: {exc}", file=sys.stderr)
+            return 1
     return 0
 
 

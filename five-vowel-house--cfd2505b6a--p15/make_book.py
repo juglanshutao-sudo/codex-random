@@ -12,6 +12,14 @@ RED = (0.62, 0.219, 0.14)
 SOFT = (0.32, 0.37, 0.33)
 PALE = (0.88, 0.87, 0.79)
 CJK = fitz.Font("cjk")
+FACES = {
+    "tiro": ("FSerif", "LiberationSerif-Regular.ttf"),
+    "tiit": ("FItalic", "LiberationSerif-Italic.ttf"),
+    "helv": ("FSans", "LiberationSans-Regular.ttf"),
+    "hebo": ("FBold", "LiberationSans-Bold.ttf"),
+}
+LATIN = {key: fitz.Font(fontfile=str(ROOT / "fonts" / filename))
+         for key, (_, filename) in FACES.items()}
 CAST = (
     ("A", "The map seller", "卖图人"),
     ("E", "The bell keeper", "守铃人"),
@@ -25,6 +33,10 @@ BOOK = "Five Windows on the Dock"
 def put(page, x, y, text, size, face="tiro", color=INK):
     if face == "CJK":
         page.insert_font(fontname="CJK", fontbuffer=CJK.buffer)
+    else:
+        key = face
+        face = FACES[key][0]
+        page.insert_font(fontname=face, fontbuffer=LATIN[key].buffer)
     page.insert_text((x,y), text, fontsize=size, fontname=face, color=color)
 
 
@@ -144,7 +156,7 @@ def main():
                 y+=10
             else:
                 size=15.6
-                if fitz.get_text_length(row,fontname="tiro",fontsize=size)>349:
+                if LATIN["tiro"].text_length(row,fontsize=size)>349:
                     raise ValueError(f"Long line in {v}: {row}")
                 put(p,42,y,row,size)
                 y+=20
@@ -160,7 +172,7 @@ def main():
         ("E   /   第七级台阶","守铃人用值班簿的复数 we 说话。平时用不到的第七级台阶通向铃。三次拉绳、三道勒痕、纸上三点水，最后一笔该怎样收费？"),
         ("I   /   两只拳头","落水的孩子听见金属响，把烂泥当成能游的水。先抓到针织物，扯裂它，再抓住皮肤。两条胫骨都还在；指间粉色的线头说明是谁抓过谁。"),
         ("O   /   一把汤匙","厨子平时敲锅叫人吃饭。他辨出另一种三连响，放下汤匙。一个脚上只有袜子的人、钩上的冷靴、两个人吹汤；他只记能用得着的东西。"),
-        ("U   /   误点","司机原以为是泥绊住车。到拇指从泥里冒出，她才跳下。袖口经不起拉；孩子改抓她的拇指。她让车自己锈去。最后那团也抱住她的泥，是她的孩子。"),
+        ("U   /   误点","司机嫌泥绊住车，接着看见泥里冒出拇指。Jump 是她催自己，还是喊孩子？袖口扯破，她让孩子抓她的拇指。最后两行交换了母亲与泥的位置：这团泥会回抱。"),
     ]
     y=150
     for label,para in notes:

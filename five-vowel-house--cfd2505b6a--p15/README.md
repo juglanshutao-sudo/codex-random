@@ -51,3 +51,5 @@ python verify.py
 1. Oulipo 的条目把单元音限定在字面层面，并另列只约束发音的变式。其例子与演出史提示同类文字可用不同声口朗读。这里收紧到每个词都须带目标元音，并把双重身份的 Y 整体排除。[Oulipo, *Monovocalisme*](https://oulipo.net/contraintes/monovocalisme)
 2. 《密苏里评论》的访谈介绍明确指出 Christian Bök 的 *Eunoia* 每章只用一种元音，也介绍了他的声音诗实践。本作将章法压成约一分钟可朗读的独立证词。原书长度、词汇覆盖与本作的八页规模不同；此处只据访谈页面介绍，没有据未转写的节目推定写作细节。[The Missouri Review, *A Conversation with Christian Bök*](https://missourireview.com/a-conversation-with-christian-bok/)
 3. Petr Vurm 在论文摘要中指出，Perec 两部互补约束小说的时空也会因为地名、时间词互斥而分开。本作拿这个观察反向做试验：五个人同地同时，却不能共享地名和动作词，读者只能凭物件、动作与先后三次响声拼回码头。[Vurm, *Deux chronotopes qui diffèrent à une lettre près*](https://journals.phil.muni.cz/erb/article/view/26061)
+
+输出校本时，`--report` 会拒绝与原稿同文件的路径及链接。已有报告只在全稿通过、临时文件写完后替换。复现文件安全用例可执行 `python -B verify_report.py`。本版随书附四个 OFL 西文字体，A 与 U 的词边界可在 [MuPDF / Poppler 同页对照](evidence/reader-renderers.png)中检查。
