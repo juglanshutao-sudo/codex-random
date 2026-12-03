@@ -7,7 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from audit import playback, query, verify
+from audit import query, verify
+from replay import page
 from core import Budget, Invalid, construct
 
 def advance(board, move):
@@ -46,8 +47,9 @@ def compare(n, moves):
         positive = target in expected
         assert (result["status"] == "reachable") == positive
         if positive:
-            actions, complete = playback(proof["words"], result["program"], 10000, unlimited())
-            assert complete
+            played = page(points, proof["words"], checked[0], result["program"], target, 0, 10000, unlimited())
+            actions = played["steps"]
+            assert played["playback_complete"] and int(played["word_length"]) == len(actions)
             board = tuple(range(n))
             for action in actions:
                 move = moves[action["move"]]
@@ -88,7 +90,7 @@ def tamper():
             raise AssertionError(name)
 
 def command(*args, code=0):
-    result = subprocess.run([sys.executable, "sieve.py", *args], capture_output=True, text=True)
+    result = subprocess.run([sys.executable, "-B", "sieve.py", *args], capture_output=True, text=True)
     assert result.returncode == code, result
     return json.loads(result.stdout if code == 0 else result.stderr)
 

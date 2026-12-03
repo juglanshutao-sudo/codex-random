@@ -1,6 +1,6 @@
 """Read the certificate algebraically, independently of BFS representative choices."""
 from math import prod
-from core import MAX_NODES, Invalid, inverse, require, then
+from core import MAX_NODES, inverse, require, then
 
 
 def interpret(nodes, moves, ident, budget):
@@ -107,34 +107,3 @@ def query(points, target, proof, checked):
     require(playback == target, "factor program misses target")
     return {"status": "reachable", "order": order, "trace": trace, "program": roots}
 
-
-def playback(nodes, roots, limit, budget):
-    """Signed expansion in execution order; omit zero-length subtrees."""
-    nonempty = []
-    for row in nodes:
-        op, *args = row
-        if op == "move":
-            value = True
-        elif op == "id":
-            value = False
-        else:
-            value = any(nonempty[i] for i in args)
-        nonempty.append(value)
-    stack = [(i, False) for i in reversed(roots)]
-    result = []
-    while stack:
-        budget.tick()
-        i, rev = stack.pop()
-        if not nonempty[i]:
-            continue
-        op, *args = nodes[i]
-        if op == "move":
-            if len(result) == limit:
-                return result, False
-            result.append({"move": args[0], "direction": -1 if rev else 1})
-        elif op == "inv":
-            stack.append((args[0], not rev))
-        elif op == "then":
-            for child in (args if rev else reversed(args)):
-                stack.append((child, rev))
-    return result, True

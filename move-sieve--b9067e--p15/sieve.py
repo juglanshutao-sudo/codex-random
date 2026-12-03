@@ -6,8 +6,9 @@ import os
 from pathlib import Path
 import sys
 import tempfile
-from audit import playback, query, verify
-from core import Budget, Invalid, Limit, construct, instance, inverse, require, then
+from audit import query, verify
+from replay import page, read_offset
+from core import Budget, Limit, construct, instance, require
 
 MAX_FILE = 4 * 1024 * 1024
 
@@ -51,11 +52,15 @@ def main():
         else:
             cmd.add_argument("chain", type=Path)
         cmd.add_argument("--budget", type=int, default=500000, help="operation cap (default 500000)")
+        cmd.add_argument("--display-budget", type=int, default=500000, help="separate playback traversal cap")
+        cmd.add_argument("--offset", default="0", help="zero-based start offset in physical moves")
         cmd.add_argument("--steps", type=int, default=32, help="maximum expanded playback steps 0..10000")
     options = parser.parse_args()
     try:
         budget = Budget(options.budget)
+        display_budget = Budget(options.display_budget)
         require(0 <= options.steps <= 10000, "steps outside 0..10000")
+        offset = read_offset(options.offset)
         points, moves, target = instance(load(options.instance))
         if options.cmd == "solve":
             if options.save:
@@ -66,18 +71,19 @@ def main():
         checked = verify(points, moves, proof, budget)
         report = query(points, target, proof, checked)
         report["chain_verified"] = True
-        if "program" in report:
-            steps, complete = playback(proof["words"], report["program"], options.steps, budget)
-            state = tuple(range(len(points)))
-            for step in steps:
-                move = moves[step["move"]]
-                state = then(state, move if step["direction"] == 1 else inverse(move))
-                step["images"] = [points[i] for i in state]
-            require(not complete or state == target, "expanded playback misses target")
-            report.update(steps=steps, playback_complete=complete)
+        export_error = None
         if options.cmd == "solve" and options.save:
-            save(options.save, proof)
+            try:
+                save(options.save, proof)
+            except (OSError, Limit) as exc:
+                export_error = {"status": "export_error", "reason": str(exc)}
+        if "program" in report:
+            report.update(page(points, proof["words"], checked[0], report["program"],
+                               target, offset, options.steps, display_budget))
         print(json.dumps(report, ensure_ascii=False, indent=2))
+        if export_error:
+            print(json.dumps(export_error), file=sys.stderr)
+            return 2
         return 0
     except Limit as exc:
         print(json.dumps({"status": "unknown", "reason": str(exc)}), file=sys.stderr)

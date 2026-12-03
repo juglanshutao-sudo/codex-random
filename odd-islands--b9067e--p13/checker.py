@@ -62,3 +62,32 @@ def verify(graph, cert):
     return {"valid": True, "pairs": len(matching), "upper_bound": bound,
             "odd_components": odd, "barrier_size": len(barrier),
             "unmatched_count": len(graph) - 2 * bound}
+
+COVER_FORMAT = "odd-islands/cover/1"
+
+
+def verify_cover(graph, report, person):
+    """Bind the query result to the requested name as well as the input graph."""
+    keys(report, ("format", "person", "outcome", "certificate"), "个人证书")
+    if report["format"] != COVER_FORMAT:
+        raise InputError("个人证书格式版本未知")
+    if person not in graph:
+        raise InputError("查询者未登记在 vertices")
+    if person != report["person"]:
+        raise InputError("个人证书不属于所查询的人")
+    cert = report["certificate"]
+    proof = verify(graph, cert)
+    partner = None
+    if report["outcome"] == "covered":
+        for a, b in cert["matching"]:
+            if a == person or b == person:
+                partner = b if a == person else a
+                break
+        if partner is None:
+            raise InputError("证书中的最优名单未给查询者配对")
+    elif report["outcome"] == "isolated":
+        if graph[person]:
+            raise InputError("查询者存在兼容边，孤立证明无效")
+    else:
+        raise InputError("个人证书的结论未知")
+    return {**proof, "person": person, "outcome": report["outcome"], "partner": partner}
