@@ -1,0 +1,12 @@
+{
+  "title": "河流基流分割台",
+  "project_id": "20261202-1a2cc08d37-P05",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "C",
+  "core_mechanism": "分段极小值经相邻块转折判据连接，守恒限幅并按实际支撑区间积分基流。",
+  "version": "V1",
+  "status": "V1 已冻结，待独立评审",
+  "run": "python baseflow.py examples/difficult-run.csv my-water-year",
+  "demo": "examples/water-year-2002/hydrograph.svg",
+  "review": "evidence/iterations.md"
+}
