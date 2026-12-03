@@ -48,7 +48,7 @@ class ShadowTests(unittest.TestCase):
         script = str(Path(__file__).with_name("shadow.py"))
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "run"
-            run = subprocess.run([sys.executable, script, "sweep", "--output", str(output)],
+            run = subprocess.run([sys.executable, "-B", script, "sweep", "--output", str(output)],
                                  capture_output=True, check=True, text=True)
             self.assertEqual(json.loads(run.stdout)["families_checked"], 41011)
             with gzip.open(output / "families.csv.gz", "rt") as stream:
@@ -64,7 +64,7 @@ class ShadowTests(unittest.TestCase):
             errors = [["sweep", "--output", str(output)], ["layer", "6", "3", "10"],
                       ["layer", "5", "2", "1", "--mask", "3"]]
             for args in errors:
-                bad = subprocess.run([sys.executable, script] + args, capture_output=True)
+                bad = subprocess.run([sys.executable, "-B", script] + args, capture_output=True)
                 self.assertEqual(bad.returncode, 2)
                 self.assertNotIn(b"Traceback", bad.stderr)
 

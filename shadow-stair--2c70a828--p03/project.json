@@ -4,8 +4,15 @@
   "core_mechanism": "Kruskal–Katona 二项界、全体有标号极值族、多源 BFS 与交集距离交叉核对",
   "project_id": "20261202-2c70a828-P03",
   "batch_id": "20261202-2c70a828",
-  "version": "V1",
-  "status": "v1_frozen",
+  "version": "V2",
+  "status": "v2_verified_by_owner",
   "run": "python3 shadow.py sweep --output run",
-  "demo": "python3 shadow.py layer 6 2 9 --mask 4060"
+  "demo": "evidence/v2/path11.json",
+  "keywords": [
+    "组合数学",
+    "下影",
+    "Kruskal–Katona",
+    "极值稳定性",
+    "集合族距离"
+  ]
 }

@@ -12,6 +12,8 @@ from itertools import combinations
 from math import comb
 from pathlib import Path
 
+from path_certificate import path_certificate
+
 
 def kk_minimum(n, k, size):
     """Apply the integer Kruskal–Katona binomial expansion."""
@@ -189,8 +191,13 @@ def main():
     single.add_argument("--mask", type=int, help="also replay this labelled family from the raw CSV")
     sweep = commands.add_parser("sweep", help="write the full registered grid and witnesses")
     sweep.add_argument("--output", type=Path, required=True, help="new directory")
+    path = commands.add_parser("path", help="certify a spanning-path complement")
+    path.add_argument("n", type=int)
     args = parser.parse_args()
     try:
+        if args.command == "path":
+            show(path_certificate(args.n))
+            return
         if args.command == "sweep":
             show(run_sweep(args.output))
             return
