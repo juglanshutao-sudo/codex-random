@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "木芯余量",
   "category": "C",
-  "status": "审查中",
-  "version": "V1",
+  "status": "待独立复验",
+  "version": "V3",
   "core_mechanism": "把木芯板的纹向与湿度变化换算成槽内余量，检查卡死及脱槽边界。",
   "mechanism_detail": "Apply species- and grain-specific USDA movement coefficients to opposite moisture extremes. Invert both dry-edge engagement and wet-bottom clearance inequalities to produce an admissible interval, then snap inward to the shop cutting increment.",
   "owner": "/root/p05",
@@ -14,8 +14,8 @@
   "keywords": [
     "slot-season"
   ],
-  "review_status": "独立初审",
+  "review_status": "复验中",
   "run": "README.md",
-  "demo": "README.md",
-  "code_commit": "001f0d8f3e4a0ff1641cc29b25884cbd0d1695df"
+  "demo": "evidence/v3/shop-wet.txt",
+  "code_commit": "ba5e5d6e07535c62f2c44b01591fd6b9ca822262"
 }

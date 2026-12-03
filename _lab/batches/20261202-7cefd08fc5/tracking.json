@@ -17,6 +17,16 @@
         "reproduce.py",
         "--out",
         "{output}"
+      ],
+      [
+        "node",
+        "reviews-check.mjs"
+      ],
+      [
+        "python3",
+        "event-check.py",
+        "--out",
+        "{output}"
       ]
     ],
     "launch": [
@@ -28,7 +38,7 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/desktop.png"
   },
   "P02": {
     "status": "待独立复验",
@@ -47,6 +57,15 @@
         "python3",
         "tests/reproduce.py",
         "{output}"
+      ],
+      [
+        "node",
+        "tests/degeneracy.js"
+      ],
+      [
+        "python3",
+        "tests/sensitivity.py",
+        "{output}"
       ]
     ],
     "launch": [
@@ -58,7 +77,7 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/desktop-sensitivity.png"
   },
   "P03": {
     "status": "待独立复验",
@@ -77,31 +96,14 @@
         "python3",
         "study/reproduce.py",
         "{output}"
-      ]
-    ],
-    "launch": [
-      "python3",
-      "-m",
-      "http.server",
-      "{port}",
-      "--bind",
-      "127.0.0.1"
-    ],
-    "run": "README.md",
-    "demo": "README.md"
-  },
-  "P04": {
-    "status": "审查中",
-    "review": "独立初审",
-    "version": "V1",
-    "title": "递减捕获",
-    "path": "depletion-passes--7cefd08fc5--p04",
-    "category": "F",
-    "code_commit": "b0bda3886bb5acac79d65497dab9c2e77c756828",
-    "checks": [
+      ],
+      [
+        "node",
+        "tests/review.mjs"
+      ],
       [
         "python3",
-        "experiments/reproduce.py",
+        "study/compare_models.py",
         "{output}"
       ]
     ],
@@ -114,16 +116,47 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/spherical-desktop.png"
+  },
+  "P04": {
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
+    "title": "递减捕获",
+    "path": "depletion-passes--7cefd08fc5--p04",
+    "category": "F",
+    "code_commit": "8ecddcb22acf82dcbeaa283244295947a914f875",
+    "checks": [
+      [
+        "python3",
+        "experiments/reproduce.py",
+        "{output}"
+      ],
+      [
+        "python3",
+        "experiments/tail.py",
+        "{output}"
+      ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
+    ],
+    "run": "README.md",
+    "demo": "evidence/v3/desktop.png"
   },
   "P05": {
-    "status": "审查中",
-    "review": "独立初审",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "木芯余量",
     "path": "slot-season--7cefd08fc5--p05",
     "category": "C",
-    "code_commit": "001f0d8f3e4a0ff1641cc29b25884cbd0d1695df",
+    "code_commit": "ba5e5d6e07535c62f2c44b01591fd6b9ca822262",
     "checks": [
       [
         "python3",
@@ -136,7 +169,7 @@
       "examples/cabinet.json"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/shop-wet.txt"
   },
   "P06": {
     "status": "审查中",
@@ -160,16 +193,16 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/dusk.txt"
   },
   "P07": {
-    "status": "审查中",
-    "review": "独立初审",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "放映场记卡",
     "path": "reel-cuecard--7cefd08fc5--p07",
     "category": "C",
-    "code_commit": "8acee7dacc032f6d3a87d527b08304ffe91ef8ff",
+    "code_commit": "2cd71d8b7855ec67f69fe18b30f305e92317b512",
     "checks": [
       [
         "python3",
@@ -183,16 +216,16 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/revision-print.pdf"
   },
   "P08": {
-    "status": "审查中",
-    "review": "独立初审",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "跨页拼印",
     "path": "poster-seams--7cefd08fc5--p08",
     "category": "C",
-    "code_commit": "34ae30a2e7674725d725377d63a11d0fd54ef113",
+    "code_commit": "a40e7556bc445c917b8fc0b7179a6bfe6b7acaa6",
     "checks": [
       [
         "python3",
@@ -206,7 +239,7 @@
       "{port}"
     ],
     "run": "README.md",
-    "demo": "README.md"
+    "demo": "evidence/v3/desktop.png"
   },
   "P09": {
     "status": "审查中",
@@ -230,7 +263,7 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/desktop-compare.png",
     "code_commit": "35dc491aa5d20bd6a710d1077f3550e0dbdf9278"
   },
   "P10": {
@@ -255,7 +288,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "examples/the-last-window.mp4",
     "code_commit": "c17f4917073041097a30f94c24aaee8eb54499d2"
   },
   "P11": {
@@ -280,7 +313,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "examples/pricking.svg",
     "code_commit": "20037ad9736b0ea795c0f64bc8eac1c55f6afdaf"
   },
   "P12": {
@@ -305,7 +338,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/v1/score.svg",
     "code_commit": "b9068c05390dec54ceb163605ead3cd87905637d"
   },
   "P13": {
@@ -327,7 +360,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/v1-forward.txt",
     "code_commit": "bbcab31bdf8b8ab184bca3a6fb1e6e7aee7e8c6e"
   },
   "P14": {
@@ -350,7 +383,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/replay.html",
     "code_commit": "cfe875601e40494b3b1d8a626360d35e8aa7007e"
   },
   "P15": {
@@ -383,7 +416,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/v1-hemisphere.json",
     "code_commit": "83fc8936dc979a32ec6964e4620d6375bf215ec2"
   },
   "P16": {
@@ -405,7 +438,7 @@
       ]
     ],
     "run": "README.md",
-    "demo": "README.md",
+    "demo": "evidence/balanced.json",
     "code_commit": "dd296fae731ad86ae2c59498d719dc68d38641a6"
   }
 }
