@@ -5,8 +5,18 @@
   "category": "C",
   "core_mechanism": "Lex and validate a scored GIFT subset, compile bounded QTI 3 response processing into an item-bank ZIP, and independently replay every legal response against the source.",
   "version": "V4",
-  "status": "ready_for_independent_reverification",
+  "status": "已通过独立复验",
   "run": "python press.py convert examples/field-notes.gift -o bank.zip",
   "demo": "examples/field-notes.zip",
-  "review": "reviews/final-product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "117774177229a6a0ec50b65691fae3d017b66200",
+  "independent_review": {
+    "frozen_commit": "117774177229a6a0ec50b65691fae3d017b66200",
+    "reviewers": [
+      {
+        "reviewer": "/root/data_review",
+        "report": "reviews/final-decimal.md"
+      }
+    ]
+  }
 }

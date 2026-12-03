@@ -79,3 +79,5 @@ python tools/player_check.py /tmp/moodle.zip /tmp/moodle.csv --cache /tmp/press-
 ```
 
 [调研与样本说明](evidence/references.md) · [阶段记录](evidence/stages.md) · [V1 运行输出](evidence/v1.txt) · [V2 回归](evidence/v2.txt) · [V1 独立评审](reviews/product.md) · [V3 独立终验](reviews/final-product.md)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。
