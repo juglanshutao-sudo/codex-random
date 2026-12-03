@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 from itertools import accumulate
 from pathlib import Path
@@ -96,8 +97,13 @@ def solve(data, method="both"):
     replay = sum(node["weight"] * node["comparisons"] for node in tree["nodes"])
     if replay != cost:
         raise ArithmeticError("重建树的比较成本与最优成本不一致")
-    return dict(weight=weight, weighted_comparisons=cost,
-                mean=str(Fraction(cost, weight)) if weight else None,
+    mean = None
+    if weight:
+        exact = Fraction(cost, weight)
+        mean = format(Decimal(exact.numerator), "f")
+        if exact.denominator != 1:
+            mean += "/" + format(Decimal(exact.denominator), "f")
+    return dict(weight=weight, weighted_comparisons=cost, mean=mean,
                 dummy_visit_cost=cost + sum(q), tree_cost=replay,
                 candidates={name: t.candidates for name, t in tables.items()},
                 tree=tree, roots_by_start=[row[i + 1:] for i, row in enumerate(first.root[:n])])
@@ -108,12 +114,23 @@ def main():
     parser.add_argument("input", help="UTF-8 JSON 文件路径，或 - 从标准输入读取")
     parser.add_argument("--method", choices=("both", "full", "knuth"), default="both")
     args = parser.parse_args()
+    previous_limit = getattr(sys, "get_int_max_str_digits", lambda: 0)()
     try:
         source = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
+        # Each input numeral has at most L digits. At most L terms are
+        # multiplied by depths at most L; two length factors cover all outputs.
+        length = len(source)
+        limit = length + 2 * len(str(length + 1)) + 2
+        if previous_limit and previous_limit < limit:
+            sys.set_int_max_str_digits(limit)
         result = solve(json.loads(source), args.method)
+        encoded = json.dumps(result, ensure_ascii=True, indent=2)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"输入错误：{exc}\n")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    finally:
+        if previous_limit:
+            sys.set_int_max_str_digits(previous_limit)
+    print(encoded)
 
 
 if __name__ == "__main__":
