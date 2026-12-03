@@ -1,0 +1,5 @@
+unaltered | exit 0 | verified 8 steps | complete | path 1 | joint 1/2
+wrong product sign | exit 2 | invalid: line 8: signed-product witness disagrees with replay
+missing factor | exit 2 | invalid: line 8: witness rows do not multiply to the measured observable
+false random witness | exit 2 | invalid: line 7: invalid anticommuting generator index
+modified probability | exit 2 | invalid: line 9 disagrees with replay

@@ -31,11 +31,13 @@ export const recipes = [
   {id:'carrot', name:'鲜蔬小杯', base:12, lines:[{form:'carrot',q:'3',unit:'cup'}]},
   {id:'bean', name:'温豆泥', base:32, lines:[{form:'bean',q:'8',unit:'cup'}]}
 ];
-export const labels = {lb:'lb',oz:'oz',g:'g',kg:'kg',cup:'杯',can:'罐'};
+export const labels = {lb:'lb',oz:'oz',g:'g',kg:'kg',cup:'杯',can:'罐',each:'个'};
 export function initialPlan(){
   return {
-    version:1, name:'午餐备料',
+    version:3, name:'午餐备料', custom:[], supplies:[],
     dishes:Object.fromEntries(recipes.map((r,i)=>[r.id,{on:i<3, servings:r.base}])),
     choices:{}, increments:{}, local:[]
   };
 }
+
+export function menuRecipes(plan){ return [...recipes,...(plan.custom??[])]; }

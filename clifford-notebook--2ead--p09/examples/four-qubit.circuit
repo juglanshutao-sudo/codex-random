@@ -1,0 +1,10 @@
+# Four-qubit example from independent review: read q2 first.
+QUBITS 4
+H 0
+CNOT 0 1
+CNOT 1 2
+CNOT 2 3
+M 2
+M 0
+M 1
+M 3

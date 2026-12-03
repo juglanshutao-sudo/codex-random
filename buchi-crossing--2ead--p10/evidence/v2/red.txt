@@ -1,0 +1,96 @@
+test_detect_split_and_merge (test_empty.EmptyProof.test_detect_split_and_merge) ... ERROR
+test_false_negative_cannot_drop_positive_witness (test_empty.EmptyProof.test_false_negative_cannot_drop_positive_witness) ... ERROR
+test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) ... 
+  test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='left_marks') ... ERROR
+  test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='cyclic') ... ERROR
+  test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='excluded_by') ... ERROR
+  test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='states') ... ERROR
+test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) ... ERROR
+test_negative_cli_and_omitted_component (test_empty.EmptyProof.test_negative_cli_and_omitted_component) ... FAIL
+test_unreachable_accepting_cycle_and_long_chain (test_empty.EmptyProof.test_unreachable_accepting_cycle_and_long_chain) ... ERROR
+
+======================================================================
+ERROR: test_detect_split_and_merge (test_empty.EmptyProof.test_detect_split_and_merge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 64, in test_detect_split_and_merge
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_false_negative_cannot_drop_positive_witness (test_empty.EmptyProof.test_false_negative_cannot_drop_positive_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 91, in test_false_negative_cannot_drop_positive_witness
+    crossing.verify_empty(crossing.parse(raw), report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='left_marks')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 42, in test_marks_cyclicity_counts_and_classification
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='cyclic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 42, in test_marks_cyclicity_counts_and_classification
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='excluded_by')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 42, in test_marks_cyclicity_counts_and_classification
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification) (field='states')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 42, in test_marks_cyclicity_counts_and_classification
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_marks_cyclicity_counts_and_classification (test_empty.EmptyProof.test_marks_cyclicity_counts_and_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 47, in test_marks_cyclicity_counts_and_classification
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+ERROR: test_unreachable_accepting_cycle_and_long_chain (test_empty.EmptyProof.test_unreachable_accepting_cycle_and_long_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 80, in test_unreachable_accepting_cycle_and_long_chain
+    crossing.verify_empty(problem, report)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'crossing' has no attribute 'verify_empty'
+
+======================================================================
+FAIL: test_negative_cli_and_omitted_component (test_empty.EmptyProof.test_negative_cli_and_omitted_component)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_empty.py", line 24, in test_negative_cli_and_omitted_component
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : crossing: replay requires a nonempty solve report
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.065s
+
+FAILED (failures=1, errors=8)

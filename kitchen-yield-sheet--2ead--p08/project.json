@@ -5,15 +5,34 @@
   "directory": "kitchen-yield-sheet--2ead--p08",
   "title": "净料采购单",
   "category": "C",
-  "version": "V1",
-  "status": "V1 已冻结，待独立审查",
+  "version": "V3",
+  "status": "V3 候选冻结，待独立终验",
   "purpose": "学校食堂按多道菜净料需求订购供应品",
-  "actions": "勾选固定配方、设定份数、匹配采购形态和出成来源、选择包装、导出及恢复方案",
+  "actions": "新建食谱与供货食材、登记出处、选择人数与包装、核对换算、备份恢复及导出数量单",
   "core_mechanism": "有向的食品专属出成记录与有理数分餐换算，跨菜按料号合并后一次进位并反算采购余量",
   "technology": "离线静态 Web、BigInt 分数、localStorage、CSV 与 JSON",
-  "keywords": ["食堂备餐", "净料率", "供货形态", "采购单", "有理数", "USDA Food Buying Guide"],
+  "keywords": [
+    "食堂备餐",
+    "净料率",
+    "供货形态",
+    "采购单",
+    "有理数",
+    "USDA Food Buying Guide"
+  ],
   "demo": "index.html",
   "run": "python3 -m http.server 8028 --bind 127.0.0.1",
-  "evidence": ["evidence/v0-oracle.txt", "evidence/v1-source.sha256", "evidence/v1-tests.txt", "evidence/v1-browser.json", "evidence/v1-desktop.png", "evidence/v1-mobile.png"],
-  "stages": "STAGES.md"
+  "evidence": [
+    "evidence/v0-oracle.txt",
+    "evidence/frozen/v1-source.zip",
+    "evidence/frozen/v2-source.zip",
+    "evidence/v2-browser.json",
+    "evidence/v3-source.sha256",
+    "evidence/v3-tests.txt",
+    "evidence/v3-browser.json",
+    "examples/school-order.csv",
+    "evidence/v3-own-stock.png",
+    "evidence/v3-mobile-stock.png"
+  ],
+  "stages": "STAGES.md",
+  "review": "reviews/independent.md"
 }

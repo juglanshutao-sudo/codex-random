@@ -1,4 +1,4 @@
-import {products, recipes, factors, labels, forms} from './catalog.mjs';
+import {products, recipes, factors, labels, forms, menuRecipes} from './catalog.mjs';
 
 function gcd(a,b) { while(b) [a,b]=[b,a%b]; return a<0n ? -a : a; }
 export class Q {
@@ -7,6 +7,7 @@ export class Q {
     const g=gcd(n,d)*(d<0n?-1n:1n); this.n=n/g; this.d=d/g;
   }
   static from(value){
+    if(typeof value!=='number' && typeof value!=='string') throw Error('数量格式无效');
     const s=String(value);
     if(!/^(0|[1-9]\d{0,6})(\.\d{1,6})?$/.test(s)) throw Error('数量请填写最多六位小数的正数');
     const [a,b='']=s.split('.'); return new Q(BigInt(a+b),10n**BigInt(b.length));
@@ -41,22 +42,108 @@ function requireOnly(obj,allowed,msg){
 function positive(value){
   const q=Q.from(value); if(q.n<=0n) throw Error('数量必须大于零'); return q;
 }
-export function resolveLocal(record){
+const countedUnits=new Set(['each','can']);
+function shortText(value,max){return typeof value==='string' && value.trim().length>0 && value.length<=max;}
+export function planCatalog(plan){
+  const stock={...products}, prep={...forms}, mappings=[...factors];
+  const supplies=plan.supplies??[];
+  if(!Array.isArray(supplies)||supplies.length>80) throw Error('每份方案最多登记 80 个供货料号');
+  for(const item of supplies){
+    requireOnly(item,['sku','name','apForm','epForm','apUnit','epUnit','steps','value','source','url','identity','linkForm','origin'],'供货记录字段无效');
+    if(typeof item.sku!=='string'||!/^[A-Z][A-Z0-9_-]{1,19}$/.test(item.sku)||Object.hasOwn(stock,item.sku)) throw Error('采购料号重复或无效，使用 2 至 20 位大写字母、数字、横线或下划线');
+    if(![item.name,item.apForm,item.epForm].every(x=>shortText(x,50))||!shortText(item.source,100)) throw Error('请填写采购品名、供货形态、净料形态与出成出处');
+    if(!Object.hasOwn(labels,item.apUnit)||!Object.hasOwn(labels,item.epUnit)) throw Error('未知采购或净料单位');
+    if(!['published','kitchen','supplier'].includes(item.origin)) throw Error('请选择出成出处类型');
+    if(typeof item.identity!=='boolean') throw Error('请选择出成模式');
+    const yieldAmount=positive(item.value);
+    if(item.identity && (item.apUnit!==item.epUnit||yieldAmount.exact()!=='1')) throw Error('同形态直用要求相同单位，出成值为 1');
+    if(!Array.isArray(item.steps)||!item.steps.length||item.steps.length>8) throw Error('请输入 1 至 8 个购买增量');
+    const increments=item.steps.map(step=>{
+      if(typeof step!=='string') throw Error('请用十进制字符串记录购买增量');
+      const n=positive(step);
+      if(countedUnits.has(item.apUnit)&&n.d!==1n) throw Error('按个或罐购买的增量应为整数');
+      return n.show(6);
+    });
+    if(new Set(increments).size!==increments.length) throw Error('购买增量重复');
+    if(typeof item.url!=='string'||item.url.length>400) throw Error('出处网址过长或无效');
+    if(item.url){
+      let u;try{u=new URL(item.url);}catch{throw Error('出处网址应为完整 HTTP(S) 链接');}
+      if(!['http:','https:'].includes(u.protocol)) throw Error('出处网址应为 HTTP(S) 链接');
+    }
+    if(typeof item.linkForm!=='string')throw Error('净料形态关联无效');
+    const form=item.linkForm||'form-'+item.sku;
+    if(item.linkForm){
+      const linked=mappings.find(f=>f.form===item.linkForm);
+      if(!linked) throw Error('关联净料形态缺少出成记录');
+      convert(Q.from(1),item.epUnit,linked.unit);
+      if(item.epForm!==prep[form]) throw Error('关联净料的名称与记录不一致');
+    }else{
+      if(Object.values(prep).some(name=>normalizedName(name)===normalizedName(item.epForm))) throw Error('已有同名净料形态，请选择关联或填写不同名称');
+      prep[form]=item.epForm.trim();
+    }
+    stock[item.sku]={name:item.name.trim(),form:item.apForm.trim(),unit:item.apUnit,steps:increments};
+    mappings.push({id:'spec-'+item.sku,sku:item.sku,form,unit:item.epUnit,value:item.value,source:item.source.trim(),url:item.url,identity:item.identity,origin:item.origin});
+  }
+  return {products:stock,forms:prep,factors:mappings};
+}
+export function resolveLocal(record,catalog={products,factors}){
   requireOnly(record,['id','basis','value','source'],'本地记录的字段不正确');
   if(typeof record.id!=='string'||!/^local-[a-zA-Z0-9-]{1,64}$/.test(record.id)) throw Error('本地记录编号无效');
-  const basis=factors.find(f=>f.id===record.basis);
+  const basis=catalog.factors.find(f=>f.id===record.basis);
   if(!basis || basis.identity) throw Error('同形态采购品不能重复扣除损耗');
   const val=positive(record.value);
-  if(basis.unit===products[basis.sku].unit && val.n>val.d) throw Error('本表生鲜净料重量不能超过采购重量');
+  if(basis.unit===catalog.products[basis.sku].unit && Object.hasOwn(products,basis.sku) && val.n>val.d) throw Error('本表生鲜净料重量不能超过采购重量');
   if(typeof record.source!=='string'||!record.source.trim()||record.source.length>100) throw Error('本地记录需注明来源，最多 100 字');
-  return {...basis,id:record.id,value:record.value,source:record.source.trim(),url:undefined,local:true};
+  return {...basis,id:record.id,value:record.value,source:record.source.trim(),url:undefined,local:true,origin:'kitchen'};
 }
-export function available(plan){return [...factors,...plan.local.map(resolveLocal)];}
+export function originLabel(factor){
+  const names={published:'公开出成表',kitchen:'厨房称量',supplier:'供货规格'};
+  return names[factor.origin??(factor.identity?'supplier':'published')];
+}
+export function available(plan,catalog=planCatalog(plan)){
+  return [...catalog.factors,...plan.local.map(record=>resolveLocal(record,catalog))];
+}
+function normalizedName(value){return value.normalize('NFKC').trim().toLocaleLowerCase('zh-CN');}
+function checkRecipes(plan,all,formNames){
+  if(!Array.isArray(plan.custom)||plan.custom.length>50) throw Error('每份方案最多保存 50 道自有食谱');
+  const ids=new Set(recipes.map(r=>r.id)), names=new Set(recipes.map(r=>normalizedName(r.name)));
+  for(const recipe of plan.custom){
+    requireOnly(recipe,['id','name','base','lines'],'自有食谱字段无效');
+    if(typeof recipe.id!=='string'||!/^recipe-[a-z0-9-]{1,64}$/.test(recipe.id)||ids.has(recipe.id)) throw Error('食谱编号重复或无效');
+    if(typeof recipe.name!=='string'||!recipe.name.trim()||recipe.name.length>50) throw Error('菜名请填写 1 至 50 字');
+    if(names.has(normalizedName(recipe.name))) throw Error('已有同名菜品，请用不同名称区分');
+    ids.add(recipe.id); names.add(normalizedName(recipe.name));
+    if(!Number.isSafeInteger(recipe.base)||recipe.base<1||recipe.base>100000) throw Error('原配方产份应为 1 至 100000 的整数');
+    if(!Array.isArray(recipe.lines)||!recipe.lines.length||recipe.lines.length>24) throw Error('每道食谱需 1 至 24 行净料');
+    recipe.lines.forEach((line,index)=>{
+      requireOnly(line,['form','q','unit'],'净料行字段无效');
+      if(typeof line.form!=='string'||!Object.hasOwn(formNames,line.form)) throw Error('第 '+(index+1)+' 行缺少已登记的净料形态及出成记录');
+      try{
+        const quantity=positive(line.q);
+        const factor=all.find(f=>f.form===line.form);
+        if(!factor) throw Error('缺少出成记录');
+        convert(quantity,line.unit,factor.unit);
+      }catch(error){throw Error('第 '+(index+1)+' 行：'+error.message);}
+    });
+  }
+}
+export function storeRecipe(plan,recipe,selected){
+  const editing=plan.custom.some(r=>r.id===recipe.id);
+  const custom=editing?plan.custom.map(r=>r.id===recipe.id?recipe:r):[...plan.custom,recipe];
+  const dishes={...plan.dishes,[recipe.id]:plan.dishes[recipe.id]??{on:true,servings:recipe.base}};
+  const choices=Object.fromEntries(Object.entries(plan.choices).filter(([key])=>!key.startsWith(recipe.id+'.')));
+  selected.forEach((id,i)=>{choices[recipe.id+'.'+i]=id;});
+  return validate({...plan,custom,dishes,choices});
+}
 export function validate(plan){
-  requireOnly(plan,['version','name','dishes','choices','increments','local'],'方案格式不正确');
-  if(plan.version!==1 || typeof plan.name!=='string'||!plan.name.trim()||plan.name.length>60) throw Error('方案版本或名称无效');
+  if(plan?.version===1 && !Object.hasOwn(plan,'custom')) plan={...plan,version:2,custom:[]};
+  if(plan?.version===2 && !Object.hasOwn(plan,'supplies')) plan={...plan,version:3,supplies:[]};
+  requireOnly(plan,['version','name','dishes','choices','increments','local','custom','supplies'],'方案格式不正确');
+  if(plan.version!==3 || typeof plan.name!=='string'||!plan.name.trim()||plan.name.length>60) throw Error('方案版本或名称无效');
   if(!Array.isArray(plan.local)||plan.local.length>100) throw Error('本地出成记录最多 100 条');
-  const all=available(plan), ids=new Set(), values=new Set();
+  if(!Array.isArray(plan.supplies)) throw Error('供货登记清单无效');
+  const catalog=planCatalog(plan);
+  const all=available(plan,catalog), ids=new Set(), values=new Set();
   for(const f of all){
     if(ids.has(f.id)) throw Error('出成记录编号重复');
     ids.add(f.id);
@@ -64,13 +151,15 @@ export function validate(plan){
     if(values.has(key)) throw Error('同一因子和来源已经登记');
     values.add(key);
   }
-  requireOnly(plan.dishes,recipes.map(r=>r.id),'菜谱编号无效');
-  requireOnly(plan.choices,recipes.flatMap(r=>r.lines.map((_,i)=>r.id+'.'+i)),'配方行编号无效');
-  requireOnly(plan.increments,Object.keys(products),'商品编号无效');
+  checkRecipes(plan,all,catalog.forms);
+  const menu=menuRecipes(plan);
+  requireOnly(plan.dishes,menu.map(r=>r.id),'菜谱编号无效');
+  requireOnly(plan.choices,menu.flatMap(r=>r.lines.map((_,i)=>r.id+'.'+i)),'配方行编号无效');
+  requireOnly(plan.increments,Object.keys(catalog.products),'商品编号无效');
   for(const [sku,step] of Object.entries(plan.increments)){
-    if(!products[sku].steps.includes(step)) throw Error('该商品没有此购买增量');
+    if(!catalog.products[sku].steps.includes(step)) throw Error('该商品没有此购买增量');
   }
-  for(const r of recipes){
+  for(const r of menu){
     const d=plan.dishes[r.id];
     requireOnly(d,['on','servings'],'缺少菜谱份数');
     if(typeof d.on!=='boolean'||!Number.isSafeInteger(d.servings)||d.servings<1||d.servings>100000) throw Error(r.name+'的份数应为 1 至 100000 的整数');
@@ -82,19 +171,19 @@ export function validate(plan){
   return plan;
 }
 export function calculate(plan){
-  validate(plan);
-  const all=available(plan), lines=[], groups=new Map();
-  for(const recipe of recipes){
+  plan=validate(plan);
+  const catalog=planCatalog(plan), all=available(plan,catalog), lines=[], groups=new Map();
+  for(const recipe of menuRecipes(plan)){
     const d=plan.dishes[recipe.id]; if(!d.on) continue;
     recipe.lines.forEach((ingredient,i)=>{
       const key=recipe.id+'.'+i, candidates=all.filter(f=>f.form===ingredient.form);
       const factor=candidates.find(f=>f.id===plan.choices[key])??candidates[0];
       const ep=Q.from(ingredient.q).mul(Q.from(d.servings)).div(Q.from(recipe.base));
       const need=convert(ep,ingredient.unit,factor.unit).div(positive(factor.value));
-      const row={key,recipe,ingredient,factor,ep,need,servings:d.servings};
+      const row={key,recipe,ingredient,factor,ep,need,servings:d.servings,formLabel:catalog.forms[ingredient.form],product:catalog.products[factor.sku]};
       lines.push(row);
       const sku=factor.sku;
-      if(!groups.has(sku)) groups.set(sku,{sku,product:products[sku],need:Q.from(0),lines:[]});
+      if(!groups.has(sku)) groups.set(sku,{sku,product:catalog.products[sku],need:Q.from(0),lines:[]});
       const group=groups.get(sku); group.need=group.need.plus(need); group.lines.push(row);
     });
   }
@@ -115,9 +204,9 @@ export function exportCsv(plan){
   const rows=[
     ['方案',plan.name],
     ['料号','采购品','供货形态','采购单位','未进位需求（精确）','购买增量','增量数','订购量','采购余量（精确）'],
-    ...groups.map(g=>[g.sku,g.product.name,g.product.form,labels[g.product.unit],g.need.exact(),g.step.show(),g.packs.exact(),g.order.show(),g.left.exact()]),
-    [],['菜品','基准份数','安排份数','净料形态','基准用量','净料量（精确）','净料单位','采购料号','每采购单位产出','出成单位','采购当量（精确）','采购单位','记录来源','出处链接'],
-    ...lines.map(l=>[l.recipe.name,l.recipe.base,l.servings,forms[l.ingredient.form],l.ingredient.q,l.ep.exact(),labels[l.ingredient.unit],l.factor.sku,l.factor.value,labels[l.factor.unit],l.need.exact(),labels[products[l.factor.sku].unit],l.factor.source,l.factor.url])
+    ...groups.map(g=>[g.sku,g.product.name,g.product.form,labels[g.product.unit],g.need.exact(),g.step.show(6),g.packs.exact(),g.order.show(6),g.left.exact()]),
+    [],['菜品','基准份数','安排份数','净料形态','基准用量','净料量（精确）','净料单位','采购料号','每采购单位产出','出成单位','采购当量（精确）','采购单位','记录来源','出处链接','出处类型'],
+    ...lines.map(l=>[l.recipe.name,l.recipe.base,l.servings,l.formLabel,l.ingredient.q,l.ep.exact(),labels[l.ingredient.unit],l.factor.sku,l.factor.value,labels[l.factor.unit],l.need.exact(),labels[l.product.unit],l.factor.source,l.factor.url,originLabel(l.factor)])
   ];
   return '\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }

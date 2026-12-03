@@ -9,10 +9,29 @@
   "action": "编写 Clifford 线路，选择一个概率非零的测量分支，重放并核对每步状态。",
   "mechanism": "带相位二元辛生成元、反对易测量更新、有符号消元、精确分支概率",
   "form": "Python 3.10+ 标准库 CLI，文字与 JSON",
-  "keywords": ["量子信息", "稳定子", "Clifford", "条件测量", "态矢量"],
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "keywords": [
+    "量子信息",
+    "稳定子",
+    "Clifford",
+    "条件测量",
+    "态矢量"
+  ],
+  "status": "completed",
+  "version": "V3",
   "entrypoint": "python3 notebook.py examples/bell.circuit",
-  "source": ["notebook.py", "stabilizer.py"],
-  "evidence": ["STAGES.md", "METHOD.md", "evidence/v0.sha256", "evidence/v1.sha256", "evidence/v1-tests.txt", "evidence/bell-one.txt"]
+  "source": [
+    "circuit.py",
+    "notebook.py",
+    "stabilizer.py",
+    "verify_trace.py"
+  ],
+  "evidence": [
+    "STAGES.md",
+    "METHOD.md",
+    "reviews/independent.md",
+    "evidence/v3.sha256",
+    "evidence/v3-tests.txt",
+    "evidence/v3-replay.txt",
+    "evidence/v3-four-one.json"
+  ]
 }

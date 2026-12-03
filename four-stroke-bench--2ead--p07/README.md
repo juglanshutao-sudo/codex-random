@@ -7,9 +7,26 @@
 将本目录原样保存，在普通浏览器打开 `index.html`。也可在目录运行 `python3 -m http.server 8077 --bind 127.0.0.1`，浏览器访问 `http://127.0.0.1:8077/`。界面使用本地 HTML、CSS、JavaScript，运行时没有包安装、网络请求或服务账号。浏览器对本机文件存储的策略各异，可用本地服务保留已提交的设置。
 
 1. 打开后是原创匿名演练场次“冬训组内接力”。同距同池制有六名队员，另有一行长池成绩会被排除。首发沈舟、程澈、叶青、许岸分游仰、蛙、蝶、自，参考合计 1:49.00。
-2. 选择“确认首发”。同总成绩有多套时可选择其中任一套。候补上限为一人时，系统建议登记林溪 E05。点击沈舟 B02，可见程澈从蛙泳换到仰泳、林溪接蛙泳，参考合计增加 1.00 秒。
+2. 选择“确认首发”。同总成绩有多套时，点“比较首发”查看各组的候补、覆盖数、最差及合计增时，再选中整套阵容。候补上限为一人时，系统建议登记林溪 E05。点击沈舟 B02，可见程澈从蛙泳换到仰泳、林溪接蛙泳，参考合计增加 1.00 秒。
 3. 在“报名设置”中变更候补上限、池制、棒长或参赛资格；点击“生成换棒单”才会保存。设零名候补时四种缺席均无法完赛。导入新文件后需重新勾选已核实资格的队员。可从 [样例 CSV](examples/winter-meet.csv) 开始。
-4. “打印整套卡”一次打印首发与四种具名缺席。CSV 按一棒一行带出编号、来源、百分秒和调动。已生成的[演练纸卡](evidence/sample-cards.pdf)与[演练数据](evidence/sample-cards.csv)可直接查看。
+4. “打印整套卡”一次打印首发与四种具名缺席。CSV 按一棒一行带出编号、来源、百分秒和调动。已生成的[演练纸卡](evidence/v3/sample-cards.pdf)与[演练数据](evidence/v3/sample-cards.csv)可直接查看。
+
+## 两套同速首发如何选
+
+在报名设置导入[七人同分样例](examples/tied-starters.csv)，选 25 米短池、50 米棒长与一名候补，勾选七人。点“比较 2 套首发”。两套都是 41.50 秒，候补风险可在确认前核对。
+
+|按仰、蛙、蝶、自排序的编号|登记候补|覆盖|四位首发依次缺席时的增时|最差|合计|
+|---|---|---|---|---|---|
+|F / D / B / C|E|4/4|+0.70、+0.00、+0.40、+0.30 秒|0.70 秒|1.40 秒|
+|F / E / B / C|A|4/4|+0.60、+0.10、+0.50、+0.20 秒|0.60 秒|1.40 秒|
+
+点第二组后确认，纸卡和导出都会采用 FEBC；第一张缺席卡对应 F，参考合计 42.10 秒。[手机对照](evidence/v3/compare-mobile.png) · [桌面对照](evidence/v3/compare-starters.png) · [FEBC 整套纸卡](evidence/v3/tied-selected.pdf) · [FEBC 数据](evidence/v3/tied-selected.csv)
+
+### 覆盖范围与规模
+
+每个场次最多 40 名已导入的同场制同距离队员、4 棒、0–2 名候补。40 人同速且全泳姿均有成绩时共 2,193,360 套首发。界面按编号展示，每页至多 4 套，页码能直接到第 548,340 页。总数和当前区间始终显示，确认后重开会定位已选页。
+
+后缀动态规划统计达到最快总时间的完成数，从而直接跳过整段编号。每套显示的风险都精确枚举其名额上限内的候补集合；最多检查 1 + 36 + 630 = 667 组，各有 4 种缺席情形。比较窗口按需计算当前页，未汇总跨页的全局风险排名。大平局第一页、中间页、末页的本机节点计时见 [规模记录](evidence/v3/compare.txt)；机器、浏览器和负载会影响时延。
 
 ## 输入与决策口径
 
@@ -42,8 +59,12 @@ Woodson Y Northern Swimmers 在给队员的说明中提到，最快单项选手�
 ```sh
 node tests/core.test.js
 node tests/data.test.js
-python tests/browser.py
-sha256sum -c evidence/v1.sha256
+node tests/pages.test.js
+node tests/compare.test.js
+python tests/browser.py /tmp/p07-recheck
+sha256sum -c evidence/v3.sha256
 ```
 
-算法与数据测试仅依赖 Node。浏览器测试使用 Python Playwright、系统 Chromium，默认选择 `/usr/bin/chromium`，可用 `CHROMIUM` 指向另一路径；测试在随机回环端口运行。可用 `python tests/browser.py /tmp/p07-recheck` 将新证据写到别处。原始[核心测试](evidence/v0-core.txt)、[数据测试](evidence/v1-data.txt)、[浏览器记录](evidence/v1-browser.json)、[桌面](evidence/desktop.png)、[手机](evidence/mobile.png)与[手机编辑](evidence/mobile-settings.png)均可核对。阶段状态见 [STAGES.md](STAGES.md) 与 [project.json](project.json)。
+算法与数据测试仅依赖 Node。浏览器测试使用 Python Playwright、系统 Chromium，默认选择 `/usr/bin/chromium`，可用 `CHROMIUM` 指向另一路径；测试在随机回环端口运行。可用 `python tests/browser.py /tmp/p07-recheck` 将新证据写到别处。原始[核心测试](evidence/v3/core.txt)、[数据测试](evidence/v3/data.txt)、[浏览器记录](evidence/v3/browser.json)、[桌面](evidence/v3/desktop.png)、[手机](evidence/v3/mobile.png)与[手机编辑](evidence/v3/mobile-settings.png)均可核对。阶段状态见 [STAGES.md](STAGES.md) 与 [project.json](project.json)。
+
+V1 与 V2 的可运行源码及各自的校验清单保存在 [V1 归档](evidence/v1-source.zip) 和 [V2 归档](evidence/v2-source.zip)。解包后可在独立目录执行对应阶段的测试。

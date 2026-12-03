@@ -41,8 +41,8 @@
   ],
   "batch_id": "20261202-2ead8e54c8",
   "project_id": "20261202-2ead8e54c8-P07",
-  "version": "V1",
-  "status": "V1 frozen for independent review",
+  "version": "V3",
+  "status": "V3 frozen after V1 independent review; independent retest pending",
   "owner": "/root/p07",
   "technical_form": "Offline browser application, classic JavaScript and CSS",
   "keywords": [
@@ -54,18 +54,38 @@
   ],
   "entry": "index.html",
   "stages": "STAGES.md",
-  "source_manifest": "evidence/v1.sha256",
+  "source_manifest": "evidence/v3.sha256",
   "verification": [
-    "evidence/v0-core.txt",
-    "evidence/v1-data.txt",
-    "evidence/v1-browser.json"
+    "evidence/v3/core.txt",
+    "evidence/v3/data.txt",
+    "evidence/v3/pages.txt",
+    "evidence/v3/compare.txt",
+    "evidence/v3/browser.json",
+    "evidence/v3/print-check.txt"
   ],
   "artifacts": [
-    "evidence/desktop.png",
-    "evidence/mobile.png",
-    "evidence/mobile-settings.png",
-    "evidence/sample-cards.csv",
-    "evidence/sample-cards.pdf"
+    "evidence/v3/desktop.png",
+    "evidence/v3/mobile.png",
+    "evidence/v3/mobile-settings.png",
+    "evidence/v3/compare-starters.png",
+    "evidence/v3/compare-mobile.png",
+    "evidence/v3/sample-cards.csv",
+    "evidence/v3/sample-cards.pdf",
+    "evidence/v3/tied-selected.csv",
+    "evidence/v3/tied-selected.pdf"
   ],
-  "independent_review": "pending"
+  "independent_review": {
+    "report": "reviews/independent.md",
+    "reviewed_stage": "V1",
+    "resolution": "V2 exact ranked selection and V3 pre-confirmation risk comparison",
+    "retest": "pending independent reviewer"
+  },
+  "limits": {
+    "people": 40,
+    "reserve_limit": 2,
+    "page_size": 4,
+    "max_fastest_lineups": 2193360,
+    "max_reserve_sets_per_lineup": 667,
+    "risk_scope": "all candidate reserve sets for each visible lineup; no global risk rank among off-page fastest lineups"
+  }
 }

@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import sys
 
+from empty_proof import verify_empty
+
 
 def fields(value, keys, where):
     if not isinstance(value, dict) or set(value) != set(keys):
@@ -154,7 +156,19 @@ def make_witness(graph, parent, group, left_mark, right_mark):
         # A nonempty cycle still has to be taken when both marks coincide.
         first = next(edge for edge in graph[left_mark] if edge[1] in allowed)
         loop = [first] + path_inside(graph, allowed, first[1], left_mark)
-    return {"prefix": segment(start, stem), "loop": segment(left_mark, loop)}
+    # Move the boundary left while the actual labeled pair-run follows the
+    # same cycle backwards. Rotation preserves both projected infinite runs.
+    positions = [left_mark, *(dest for _, dest in loop[:-1])]
+    offset = 0
+    while stem:
+        previous = (offset - 1) % len(loop)
+        source = stem[-2][1] if len(stem) > 1 else start
+        if stem[-1] != loop[previous] or source != positions[previous]:
+            break
+        stem.pop()
+        offset = previous
+    return {"prefix": segment(start, stem),
+            "loop": segment(positions[offset], loop[offset:] + loop[:offset])}
 
 
 def verify(problem, witness):
@@ -217,9 +231,45 @@ def summary(problem, report):
     lines = [f"EMPTY   {report['reachable_states']} reachable pairs in {len(report['components'])} components"]
     if not report["components"]:
         lines.append("There is no initial state pair.")
+    graph, parent = reachable(*problem)
+    discovery = {p: i for i, p in enumerate(parent)}
+    def label(value):
+        return json.dumps(value, ensure_ascii=False)
+
+    def draw(source, symbol, destination):
+        return f"{label(source)} --{label(symbol)}--> {label(destination)}"
+
     for index, comp in enumerate(report["components"], 1):
-        states = json.dumps(comp["states"], ensure_ascii=False)
+        group = {tuple(p) for p in comp["states"]}
+        states = label(comp["states"])
         lines.append(f"{index}. {states}  —  {', '.join(comp['excluded_by'])}")
+        first = min(group, key=discovery.__getitem__)
+        if parent[first] is None:
+            lines.append(f"   initial pair: {label(first)}")
+        else:
+            source, symbol = parent[first]
+            lines.append("   entry: " + draw(source, symbol, first))
+        examples = {}
+        for state in sorted(group):
+            for symbol, target in graph[state]:
+                kind = "internal" if target in group else "exit"
+                if kind not in examples:
+                    examples[kind] = draw(state, symbol, target)
+        for kind, example in examples.items():
+            lines.append(f"   {kind}: {example}")
+        if not examples:
+            if problem[0]:
+                symbol = problem[0][0]
+                blocked = [side for coordinate, (side, machine) in enumerate(zip(("left", "right"), problem[1:]))
+                           if not machine.edges.get((first[coordinate], symbol))]
+                lines.append(f"   blocked at {label(first)} on {label(symbol)}: {' and '.join(blocked)}")
+            else:
+                lines.append("   no outgoing symbol: the alphabet is empty")
+        for i, (side, machine) in enumerate(zip(("left", "right"), problem[1:])):
+            if not comp[f"{side}_marks"]:
+                values = sorted({state[i] for state in group})
+                lines.append(f"   {side} projection {label(values)} misses "
+                             f"{side} accepting states {label(sorted(machine.accepting))}")
     return "\n".join(lines)
 
 
@@ -255,7 +305,7 @@ def main(argv=None):
     check = subs.add_parser("solve", help="decide whether a common infinite word exists")
     check.add_argument("input", help="JSON input file, or - for stdin")
     check.add_argument("--text", action="store_true", help="show a compact classroom trace")
-    replay = subs.add_parser("replay", help="verify and replay a saved positive solve result")
+    replay = subs.add_parser("replay", help="verify either verdict and replay a positive witness")
     replay.add_argument("input", help="original pair of automata")
     replay.add_argument("result", help="saved solve result (JSON)")
     replay.add_argument("--cycles", type=int, default=2, help="number of loop repetitions (1–100)")
@@ -268,11 +318,18 @@ def main(argv=None):
             if args.input == args.result == "-":
                 raise ValueError("only one input may use stdin")
             report = read_json(args.result)
-            if not isinstance(report, dict) or report.get("verdict") != "nonempty":
-                raise ValueError("replay requires a nonempty solve report")
-            witness = report.get("witness")
-            verify(problem, witness)
-            print(replay_text(problem, witness, args.cycles))
+            if not isinstance(report, dict):
+                raise ValueError("expected a solve report")
+            if report.get("verdict") == "empty":
+                verify_empty(problem, report)
+                print("Verified empty intersection.")
+                print(summary(problem, report))
+            elif report.get("verdict") == "nonempty":
+                witness = report.get("witness")
+                verify(problem, witness)
+                print(replay_text(problem, witness, args.cycles))
+            else:
+                raise ValueError("unknown report verdict")
         else:
             answer = solve(problem)
             print(summary(problem, answer) if args.text else json.dumps(answer, ensure_ascii=False, indent=2))

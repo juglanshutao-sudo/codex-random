@@ -2,49 +2,11 @@
 """Explore an exact Clifford measurement branch, replaying from |0...0>."""
 import argparse
 import json
-import sys
+import hashlib
 from fractions import Fraction
-from pathlib import Path
+from circuit import MAX_OPERATIONS, parse, read_circuit
 
 from stabilizer import State
-
-MAX_BYTES = 262144
-MAX_QUBITS = 64
-MAX_OPERATIONS = 4096
-
-
-def parse(source):
-    n = None
-    ops = []
-    for line, raw in enumerate(source.splitlines(), 1):
-        words = raw.partition('#')[0].upper().split()
-        if not words:
-            continue
-        op, *args = words
-        if n is None:
-            if op != 'QUBITS' or len(args) != 1 or not args[0].isascii() or not args[0].isdecimal():
-                raise ValueError(f'line {line}: expected QUBITS <count>')
-            n = int(args[0])
-            if not 1 <= n <= MAX_QUBITS:
-                raise ValueError(f'line {line}: qubit count must be 1..{MAX_QUBITS}')
-            continue
-        arity = {'H': 1, 'S': 1, 'CNOT': 2, 'M': 1}
-        if op not in arity or len(args) != arity[op]:
-            raise ValueError(f'line {line}: expected H q, S q, CNOT control target, or M q')
-        if not all(a.isascii() and a.isdecimal() and len(a) <= 5 for a in args):
-            raise ValueError(f'line {line}: qubit index must be a nonnegative integer')
-        qs = tuple(map(int, args))
-        if any(q >= n for q in qs):
-            raise ValueError(f'line {line}: qubit index must be 0..{n-1}')
-        if op == 'CNOT' and qs[0] == qs[1]:
-            raise ValueError(f'line {line}: control and target must differ')
-        ops.append((line, op, qs))
-        if len(ops) > MAX_OPERATIONS:
-            raise ValueError(f'line {line}: limit is {MAX_OPERATIONS} operations')
-    if n is None:
-        raise ValueError('missing QUBITS header')
-    return n, ops
-
 
 def labels(state):
     return [row.label(state.n) for row in state.rows]
@@ -58,7 +20,9 @@ def replay(source, choices=''):
     used = 0
     probability = Fraction(1)
     steps = []
-    report = {'qubits': n, 'pauli_order': 'q0 first', 'initial': labels(state),
+    report = {'format': 'clifford-notebook/1',
+              'source_sha256': hashlib.sha256(source.encode('utf-8')).hexdigest(),
+              'qubits': n, 'pauli_order': 'q0 first', 'initial': labels(state),
               'steps': steps, 'status': 'complete'}
     for line, op, qs in ops:
         step = {'line': line, 'op': op, 'qubits': list(qs)}
@@ -66,7 +30,7 @@ def replay(source, choices=''):
             state.gate(op, *qs)
         else:
             q, = qs
-            options = state.measure_options(q)
+            options, step['witness'] = state.measurement(q)
             local = Fraction(1, len(options))
             step['conditional'] = {str(k): str(local) for k in options}
             if len(options) == 2 and used == len(choices):
@@ -108,6 +72,13 @@ def render(report):
         if step['op'] == 'M':
             distribution = ', '.join(f"P({k})={p}" for k, p in step['conditional'].items())
             print(f'{title}{distribution}')
+            witness = step['witness']
+            if witness['kind'] == 'signed_product':
+                factors = ' × '.join(f'g{i}' for i in witness['rows'])
+                print(f"      pre-measurement: {factors} = {witness['product']}")
+            else:
+                print(f"      pre-measurement: g{witness['row']} = {witness['generator']} "
+                      f"anticommutes with {witness['observable']}")
             if 'branches' in step:
                 for child in step['branches']:
                     print(f"      --choose {child['choice']}  outcome {child['outcome']}  "
@@ -125,14 +96,7 @@ def main():
     parser.add_argument('--json', action='store_true', help='emit machine-readable trace')
     args = parser.parse_args()
     try:
-        if args.circuit == '-':
-            data = sys.stdin.buffer.read(MAX_BYTES + 1)
-        else:
-            with Path(args.circuit).open('rb') as stream:
-                data = stream.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            raise ValueError(f'input exceeds {MAX_BYTES} bytes')
-        report = replay(data.decode('utf-8'), args.choose)
+        report = replay(read_circuit(args.circuit), args.choose)
     except (OSError, ValueError) as error:
         parser.exit(2, f'error: {error}\n')
     if args.json:

@@ -19,9 +19,9 @@
 <label>候补上限<select id="limit"><option value="0">0 人</option><option value="1">1 人</option><option value="2">2 人</option></select></label></div>
 <label>单项计时 CSV<textarea id="raw" rows="6" spellcheck="false"></textarea></label>
 <p class="hint">仰、蛙、蝶、自成绩填整数百分秒，空格代表缺测。每行末列填写成绩来源。</p>
-<div class="files"><label class="filepick">导入 CSV<input type="file" id="upload" accept=".csv,text/csv"></label><a href="examples/winter-meet.csv" download>下载示例</a><button type="button" id="preview">核对队员</button></div>
+<div class="files"><label class="filepick">导入 CSV<input type="file" id="upload" accept=".csv,text/csv"></label><a href="examples/winter-meet.csv" download>冬训示例</a><a href="examples/tied-starters.csv" download>同分示例</a><button type="button" id="preview">核对队员</button></div>
 <div id="draft-error" role="alert"></div><fieldset><legend>本场资格已确认的队员</legend><div id="eligible"></div></fieldset>
 <button type="submit" class="primary">生成换棒单</button></form></dialog>
-<dialog id="starters"><form id="starter-form"><div class="dialogtop"><h2>确认最快首发</h2><button type="button" id="close-starters">关闭</button></div><p id="starter-hint"></p><div id="starter-inputs"></div><div id="starter-error" role="alert"></div><button class="primary">确认并重算候补</button></form></dialog>
+<dialog id="starters"><form id="starter-form"><div class="dialogtop"><h2>比较最快首发</h2><button type="button" id="close-starters">关闭</button></div><p id="starter-hint"></p><div id="starter-inputs" role="radiogroup" aria-label="完整首发阵容"></div><div class="paging" id="paging"><button type="button" id="prev-lineups">上一页</button><label>跳到第 <input id="lineup-page" type="number" min="1" step="1"> 页</label><button type="button" id="jump-lineups">跳转</button><button type="button" id="next-lineups">下一页</button></div><p class="hint" id="chosen-name"></p><div id="starter-error" role="alert"></div><button class="primary">确认并重算候补</button></form></dialog>
 <div id="printout"></div><span id="message" role="status"></span>
 </body></html>

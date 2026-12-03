@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "code": "000",
+      "download": "冰川只借六个词-000.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "001",
+      "download": "冰川只借六个词-001.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "010",
+      "download": "冰川只借六个词-010.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "011",
+      "download": "冰川只借六个词-011.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "100",
+      "download": "冰川只借六个词-100.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "101",
+      "download": "冰川只借六个词-101.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "110",
+      "download": "冰川只借六个词-110.txt",
+      "verse_lines": 39
+    },
+    {
+      "code": "111",
+      "download": "冰川只借六个词-111.txt",
+      "verse_lines": 39
+    }
+  ],
+  "screens": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "comparison",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "mobile-river",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "issues": [],
+  "checks": [
+    "desktop keyboard: help + escape",
+    "8 full routes via UI + reload + real UTF-8 download",
+    "39-line full compare → 13 changed → 6 containing 碗",
+    "manual performance 1–39",
+    "print layout has 39 labelled verses",
+    "touch + reload + first-decision revision",
+    "corrupt-save recovery",
+    "no horizontal overflow at captured states"
+  ]
+}

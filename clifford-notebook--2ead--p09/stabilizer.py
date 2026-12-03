@@ -58,28 +58,48 @@ class State:
         # Row elimination keeps phase. A pure stabilizer state contains +/-Zq
         # whenever Zq commutes with every generator.
         pivots = {}
-        for row in self.rows:
+        for index, row in enumerate(self.rows):
+            factors = 1 << index
             while vec := row.x | (row.z << self.n):
                 k = vec.bit_length() - 1
                 if k not in pivots:
-                    pivots[k] = row
+                    pivots[k] = (row, factors)
                     break
-                row = row * pivots[k]
+                other, members = pivots[k]
+                row = row * other
+                factors ^= members
         row = Pauli(0, 1 << q)
+        factors = 0
         while vec := row.x | (row.z << self.n):
-            row = row * pivots[vec.bit_length() - 1]
-        return row.p // 2
+            other, members = pivots[vec.bit_length() - 1]
+            row = row * other
+            factors ^= members
+        return row.p // 2, factors
+
+    def measurement(self, q):
+        bit = 1 << q
+        observable = Pauli(0, bit).label(self.n)
+        for i, row in enumerate(self.rows):
+            if row.x & bit:
+                return (0, 1), {
+                    'kind': 'anticommutation', 'observable': observable,
+                    'row': i + 1, 'generator': row.label(self.n)
+                }
+        outcome, factors = self._deterministic(q)
+        return (outcome,), {
+            'kind': 'signed_product', 'observable': observable,
+            'rows': [i + 1 for i in range(self.n) if factors & (1 << i)],
+            'product': Pauli(0, bit, 2 * outcome).label(self.n)
+        }
 
     def measure_options(self, q):
-        if any(row.x & (1 << q) for row in self.rows):
-            return (0, 1)
-        return (self._deterministic(q),)
+        return self.measurement(q)[0]
 
     def select(self, q, outcome):
         bit = 1 << q
         pivot = next((i for i, row in enumerate(self.rows) if row.x & bit), None)
         if pivot is None:
-            if outcome != self._deterministic(q):
+            if outcome != self._deterministic(q)[0]:
                 raise ValueError('zero-probability outcome')
             return
         if outcome not in (0, 1):

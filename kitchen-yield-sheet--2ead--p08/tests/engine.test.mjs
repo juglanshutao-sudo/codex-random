@@ -64,3 +64,46 @@ test('空菜单、完整字段、引号及公式字符导出',()=>{
   for(const d of Object.values(p.dishes))d.on=false;
   assert.equal(calculate(p).lines.length,0);assert.throws(()=>exportCsv(p),/选择菜品/);
 });
+
+test('厨房自有食谱可跨菜归并、编辑、恢复，旧备份仍可载入',async()=>{
+  const {storeRecipe}=await import('../engine.mjs');
+  const old=initialPlan();old.version=1;delete old.custom;delete old.supplies;
+  let p=validate(old);
+  const dish={id:'recipe-local',name:'厨房双拼',base:12,lines:[{form:'melon',unit:'oz',q:'12'},{form:'bean',unit:'cup',q:'3'}]};
+  p=storeRecipe(p,dish,['melon-whole','bean-can']);
+  assert.equal(calculate(p).groups.find(g=>g.sku==='WM-01').need.exact(),'400/61');
+  assert.equal(calculate(validate(JSON.parse(JSON.stringify(p)))).lines.at(-1).need.exact(),'15/62');
+  assert.throws(()=>storeRecipe(p,{...dish,id:'recipe-copy',name:' 厨房双拼 '},[]),/同名/);
+  assert.throws(()=>storeRecipe(p,{...dish,lines:[{form:'melon',unit:'cup',q:'1'}]},[]),/第 1 行/);
+  assert.throws(()=>storeRecipe(p,{...dish,lines:[{form:'squash',unit:'cup',q:'1'}]},[]),/缺少/);
+  p=storeRecipe(p,{...dish,lines:[dish.lines[1]]},['bean-can']);
+  assert.equal(p.choices['recipe-local.0'],'bean-can');assert.ok(!Object.hasOwn(p.choices,'recipe-local.1'));
+});
+
+test('西兰花两条供餐线复核官方 7 lb 采购及实际 CSV',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const p=JSON.parse(readFileSync(new URL('../examples/school-lunch.json',import.meta.url)));
+  const {groups:[g]}=calculate(p);
+  assert.equal(g.lines.length,2);assert.equal(g.need.exact(),'125/18');assert.equal(g.order.show(),'7');assert.equal(g.left.exact(),'1/18');
+  assert.equal(g.lines.reduce((s,l)=>s.plus(l.need.up(g.step)),Q.from(0)).show(),'7.5');
+  assert.equal(exportCsv(p),readFileSync(new URL('../examples/school-order.csv',import.meta.url),'utf8'));
+  for(const bad of [
+    {sku:'WM-01'}, {url:'not an address'}, {steps:['0.5','0.5000']},
+    {apUnit:'can'}, {epForm:'西瓜 · 去皮半英寸丁'}, {linkForm:'missing'},
+    {identity:true}
+  ]){
+    const copy=structuredClone(p);Object.assign(copy.supplies[0],bad);assert.throws(()=>validate(copy));
+  }
+  const p2=structuredClone(p);
+  p2.supplies.push({...p2.supplies[0],sku:'BR-02',apForm:'已修整分装',linkForm:'form-BR-01',identity:true,value:'1',steps:['1'],source:'供货标签'});
+  p2.choices['recipe-side.0']='spec-BR-02';
+  assert.equal(calculate(p2).groups[1].need.exact(),'13/8');
+});
+test('厨房用公制、整件和微量包装，订购增量保留六位小数',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const p=JSON.parse(readFileSync(new URL('../examples/school-lunch.json',import.meta.url)));
+  Object.assign(p.supplies[0],{apUnit:'kg',epUnit:'g',value:'810',steps:['0.000001']});
+  const {groups:[g]}=calculate(p);assert.equal(g.step.exact(),'1/1000000');assert.ok(exportCsv(p).includes('"0.000001"'));
+  Object.assign(p.supplies[0],{apUnit:'each',steps:['6']});
+  assert.equal(calculate(p).groups[0].order.div(Q.from('6')).d,1n);
+});
