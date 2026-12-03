@@ -140,7 +140,7 @@ class Simulation:
             self.busy += (t - self.now) * (self.high > self.acked)
             self.now = t
             row = {"t_ms": t, "event": kind, "seq": item, "reason": None,
-                   "sample_seq": None, "sample_ms": None, "attempt": None}
+                   "sample_seq": None, "sample_ms": None, "attempt": None, "resent_in_ack": []}
             if kind == "send":
                 self.high = item
                 self.transmit(item)
@@ -166,6 +166,7 @@ class Simulation:
                 row["reason"] = "duplicate" if item == self.acked else "stale-ack"
             else:
                 resent = [n for n in range(self.acked + 1, item + 1) if self.sent[n][2] > 1]
+                row["resent_in_ack"] = resent
                 self.acked = item
                 if resent and self.policy != "ambiguous":
                     row["reason"] = "karn-ambiguous"
@@ -195,11 +196,13 @@ class Simulation:
 
 
 def table(result):
-    lines = ["时刻ms  事件     段   判读                         样本ms   SRTT      RTTVAR    RTO  期限    代"]
+    lines = ["时刻ms  事件     段   判读                         样本ms   SRTT      RTTVAR    RTO  期限    代   在途段       采样段    本次确认中的重传段"]
     for r in result["trace"]:
         def f(k):
             return "—" if r[k] is None else str(r[k])
-        lines.append(f"{r['t_ms']:6}  {r['event']:<7} {r['seq']:3}  {r['reason']:<26} {f('sample_ms'):>6}   {f('srtt_ms'):>8} {f('rttvar_ms'):>8} {r['rto_ms']:6} {f('deadline_ms'):>6} {r['generation']:3}")
+        window = "—" if r["oldest"] is None else f"{r['oldest']}..{r['high']}"
+        resent = ",".join(map(str, r["resent_in_ack"])) or "—"
+        lines.append(f"{r['t_ms']:6}  {r['event']:<7} {r['seq']:3}  {r['reason']:<26} {f('sample_ms'):>6}   {f('srtt_ms'):>8} {f('rttvar_ms'):>8} {r['rto_ms']:6} {f('deadline_ms'):>6} {r['generation']:3}   {window:<10} {f('sample_seq'):<7} {resent}")
     lines.append(json.dumps(result["summary"], ensure_ascii=False))
     return "\n".join(lines) + "\n"
 
@@ -211,7 +214,7 @@ def render(result, fmt):
         return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     buf = io.StringIO(newline="")
     fields = ("t_ms event seq reason sample_seq sample_ms attempt acked oldest high srtt_ms "
-              "rttvar_ms rto_ms deadline_ms generation").split()
+              "rttvar_ms rto_ms deadline_ms generation resent_in_ack").split()
     writer = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     writer.writerows(result["trace"])

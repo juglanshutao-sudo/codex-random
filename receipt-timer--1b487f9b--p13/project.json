@@ -5,10 +5,16 @@
   "project_id": "20261202-1b487f9b-P13",
   "batch_id": "20261202-1b487f9b",
   "owner": "/root/p13",
-  "keywords": ["RFC 6298", "离散事件", "Karn", "重传计时器", "累计确认"],
-  "status": "awaiting_review",
-  "version": "V1",
+  "keywords": [
+    "RFC 6298",
+    "离散事件",
+    "Karn",
+    "重传计时器",
+    "累计确认"
+  ],
+  "status": "账本证据已修正",
+  "version": "V2",
   "run": "python timer.py examples/ledger.json",
-  "demo": "python timer.py examples/ferry.json --compare",
+  "demo": "evidence/ledger.txt",
   "review": "reviews/"
 }

@@ -33,6 +33,8 @@ class Protocol(unittest.TestCase):
         a = next(x for x in r if x["seq"] == 3 and x["event"]=="ack")
         self.assertEqual((a["reason"],a["srtt_ms"],a["rto_ms"]),("karn-ambiguous","600",3600))
         self.assertEqual(r[-1]["rto_ms"],1763)
+        self.assertEqual(a["resent_in_ack"],[2])
+        self.assertEqual(a["oldest"],None)
 
     def test_cap_backoff_and_censoring(self):
         r = sim([[0,"send",1]],200000)
