@@ -1,0 +1,82 @@
+{
+  "n": 32,
+  "cp": [
+    0,
+    2,
+    4,
+    8
+  ],
+  "cfo": [
+    0.0,
+    0.05,
+    0.25
+  ],
+  "offsets": [
+    -10,
+    6
+  ],
+  "seeds": [
+    7,
+    19,
+    73,
+    101
+  ],
+  "raw_rows": 4896,
+  "seed_groups": 1224,
+  "zero_cfo_rows": 1632,
+  "zero_cfo_outside_rows": 1392,
+  "zero_cfo_safe_rows": 240,
+  "safe_zero_max_timing_evm": 6.4057679785576415e-15,
+  "safe_all_cfo_max_oracle_evm": 9.151935473407968e-15,
+  "flat_no_cp_nominal_max": 1.4686870114880517e-16,
+  "outside_groups_without_seed_witness": 0,
+  "outside_rows_accidentally_clean": 0,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "tolerance": 1e-10,
+  "checks": [
+    {
+      "control": "full_basis_geometry",
+      "cases": 408,
+      "mismatches": 0
+    },
+    {
+      "control": "single_tone_dirichlet",
+      "max_error": 1.1449174941446927e-16
+    },
+    {
+      "control": "identical_dc_outside",
+      "count": 12,
+      "max_error": 0.0
+    },
+    {
+      "control": "pure_delay_signed_phase",
+      "max_error": 2.482534153247273e-16
+    },
+    {
+      "control": "complex_holdout",
+      "safe": [
+        -1,
+        1
+      ],
+      "max_inside": 3.8659043403122315e-16,
+      "min_outside": 0.01599780641153728
+    }
+  ],
+  "tones": [
+    {
+      "cfo": 0.05,
+      "observed": 0.008189693788906997,
+      "analytic": 0.008189693788906882,
+      "abs_error": 1.1449174941446927e-16
+    },
+    {
+      "cfo": 0.25,
+      "observed": 0.18926775083361383,
+      "analytic": 0.1892677508336139,
+      "abs_error": 8.326672684688674e-17
+    }
+  ],
+  "controls_passed": true,
+  "passed": true
+}
