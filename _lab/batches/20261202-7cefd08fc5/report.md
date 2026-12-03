@@ -39,3 +39,5 @@ python3 _lab/batches/20261202-7cefd08fc5/run_checks.py P09
 [22 个候选及避重理由](candidates.json) · [环境基线](environment.json) · [研发与验收约定](workflow.md) · [项目版本与可执行检查](tracking.json) · [独立评审报告](reviews/)
 
 [整合验证与边界](validation.md)
+
+[远端保存回执](delivery.json)
