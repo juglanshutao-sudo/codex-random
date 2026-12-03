@@ -28,6 +28,8 @@ class ExactStudy(unittest.TestCase):
         pairs = [[-3, 0], [2, 8], [7, -1], [5, 5], [2, 4]]
         rows = profile(pairs)
         for row in rows:
+            if not row["paired_reachable"]:
+                continue
             alpha = row["paired_p"]
             self.assertLessEqual(rejection_rates(rows, alpha)["paired_risk"], alpha)
 
@@ -40,6 +42,18 @@ class ExactStudy(unittest.TestCase):
         tied = profile([[2, 2]] * 3)
         self.assertEqual(tied[0]["paired_p"], 1)
         self.assertEqual(rejection_rates(tied, Fraction(1, 20))["balanced_risk"], 0)
+
+    def test_unreachable_score_has_tail_counts_but_no_observed_p(self):
+        rows = profile([[0, 0]] * 3 + [[0, 1]] + [[1, 1]] * 3)
+        row = next(row for row in rows if row["score"] == 7)
+        self.assertFalse(row["paired_reachable"])
+        self.assertEqual((row["paired_tail"], row["balanced_tail"]), (0, 2))
+        self.assertIsNone(row["paired_p"])
+        self.assertIsNone(row["balanced_p"])
+
+    def test_all_tied_at_alpha_one(self):
+        rows = profile([[5, 5]] * 7)
+        self.assertEqual(rejection_rates(rows, Fraction(1)), {"paired_risk": 1, "balanced_risk": 1})
 
     def run_cli(self, *args):
         return subprocess.run([sys.executable, "-B", str(ROOT / "run.py"), *args],

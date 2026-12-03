@@ -1,16 +1,31 @@
 {
+  "project_id": "20261202-4870ed28-P02",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P02",
   "id": "pairflip-ledger--4870ed28--p02",
   "title": "配对投签簿 · Pairflip Ledger",
   "category": "F",
   "owner": "/root/p02",
-  "batch": "20261202-4870ed28",
   "runtime": "Python >= 3.9, standard library",
   "entry": "run.py",
-  "demo": "python3 -B run.py inspect examples/observation.json",
+  "demo": "evidence/demo.json",
   "commands": {
     "inspect": "python3 -B run.py inspect examples/observation.json --alpha 1/20",
     "study": "python3 -B run.py study /tmp/pairflip-results",
-    "test": "python3 -B -m unittest discover -s tests -v"
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "matchings": "python3 -B run.py matchings /tmp/pairflip-results"
   },
-  "evidence": ["evidence/demo.json", "evidence/distribution.csv", "evidence/risk.csv", "evidence/v0.json"]
+  "evidence": [
+    "evidence/demo.json",
+    "evidence/distribution.csv",
+    "evidence/risk.csv",
+    "evidence/v0.json",
+    "evidence/matching-structures.csv",
+    "evidence/matching-marginals.csv",
+    "evidence/matching-scores.csv"
+  ],
+  "run": "python3 -B run.py inspect examples/observation.json --alpha 1/20",
+  "core_mechanism": "在固定配对下按真实投签计权两种检验，再按有标号完美匹配数积分求均匀随机配对的边际风险。",
+  "exploratory": true,
+  "version": "V3"
 }

@@ -5,6 +5,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 
+from matchings import compare_matchings
 from pairflip import observed_score, profile, rejection_rates, validate_pairs
 
 
@@ -75,6 +76,28 @@ def experiment(spec, output):
     return {"cases": len(cases), "score_rows": len(raw), "risk_rows": len(summary)}
 
 
+def matching_experiment(spec, output):
+    if not isinstance(spec, dict) or not isinstance(spec.get("pools"), dict) or not spec["pools"]:
+        raise ValueError("the matching experiment needs a nonempty pools object")
+    if not isinstance(spec.get("alphas"), list) or not spec["alphas"]:
+        raise ValueError("the matching experiment needs a nonempty list of alphas")
+    alphas = [as_probability(value) for value in spec["alphas"]]
+    if len(set(alphas)) != len(alphas):
+        raise ValueError("distinct alpha values are required")
+    structures, marginals, scores = [], [], []
+    for name, values in spec["pools"].items():
+        rows, summary, distribution = compare_matchings(name, values, alphas)
+        structures.extend(rows)
+        marginals.extend(summary)
+        scores.extend(distribution)
+    output.mkdir(parents=True, exist_ok=True)
+    write_table(output / "matching-structures.csv", structures)
+    write_table(output / "matching-marginals.csv", marginals)
+    write_table(output / "matching-scores.csv", scores)
+    return {"pools": len(spec["pools"]), "structure_rows": len(structures),
+            "marginal_rows": len(marginals), "score_rows": len(scores)}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Exact paired randomization and balanced-label comparison.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -84,10 +107,15 @@ def main():
     study = commands.add_parser("study", help="write exact score distributions and null rejection rates")
     study.add_argument("output", type=Path)
     study.add_argument("--spec", type=Path, default=ROOT / "examples/study.json")
+    match = commands.add_parser("matchings", help="average over uniformly formed labelled pairings")
+    match.add_argument("output", type=Path)
+    match.add_argument("--spec", type=Path, default=ROOT / "examples/matchings.json")
     args = parser.parse_args()
     try:
         if args.command == "inspect":
             result = inspect(read_json(args.case), as_probability(args.alpha))
+        elif args.command == "matchings":
+            result = matching_experiment(read_json(args.spec), args.output)
         else:
             result = experiment(read_json(args.spec), args.output)
     except (OSError, ValueError) as error:
