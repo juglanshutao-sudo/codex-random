@@ -134,6 +134,10 @@ def run(cfg, out, trials, seed, sigma):
     from figure import draw
     rng = random.Random(seed)
     baseline, stations, pegs = experiment(cfg, rng, 0.)
+    ds = cfg["peg"]["distance_pairs_m"]
+    leverage = abs((ds[1][0]-ds[1][1]) - (ds[0][0]-ds[0][1]))
+    for row in pegs:
+        row.update(abs_delta_q_m=leverage, slope_sd_mm_per_m=2*sigma/leverage)
     samples, grouped = [], {}
     for trial in range(1,trials+1):
         result, _, _ = experiment(cfg, rng, sigma)
@@ -150,7 +154,7 @@ def run(cfg, out, trials, seed, sigma):
         write_table(out/(name+".csv"), rows)
     (out/"settings.json").write_text(json.dumps(dict(seed=seed, trials=trials, read_sd_mm=sigma, route=cfg),
                                                ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
-    draw(stations, summary, out/"figure.svg")
+    draw(stations, summary, cfg, out/"figure.svg")
     for row in summary:
         print(f"{row['layout']:11s} {row['mode']:13s} {row['noiseless_mm']:+9.4f}  {row['mean_mm']:+9.4f}  [{row['p025_mm']:+.3f}, {row['p975_mm']:+.3f}]")
 

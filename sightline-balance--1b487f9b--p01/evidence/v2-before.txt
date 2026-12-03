@@ -1,0 +1,16 @@
+test_review_profiles (test_review.ReviewInputs.test_review_profiles) ... ok
+test_weak_peg_report (test_review.ReviewInputs.test_weak_peg_report) ... ERROR
+
+======================================================================
+ERROR: test_weak_peg_report (test_review.ReviewInputs.test_weak_peg_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_review.py", line 35, in test_weak_peg_report
+    self.assertAlmostEqual(float(row["abs_delta_q_m"]), .01, places=9)
+                                 ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'abs_delta_q_m'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (errors=1)

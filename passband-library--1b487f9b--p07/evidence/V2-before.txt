@@ -1,0 +1,64 @@
+test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) ... 
+  test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400'], dst=['401.2', '1.2'], unit='nm') ... FAIL
+  test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400'], dst=['401.2', '1.2'], unit='µm') ... FAIL
+  test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400', '401.3'], dst=['400.65', '2.6'], unit='nm') ... FAIL
+  test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400', '401.3'], dst=['400.65', '2.6'], unit='µm') ... FAIL
+test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) ... FAIL
+
+======================================================================
+FAIL: test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400'], dst=['401.2', '1.2'], unit='nm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_decimal_edges.py", line 52, in test_peer_edges_and_real_small_intervals
+    self.assertEqual(b['status'], expected)
+AssertionError: 'partial' != 'no_overlap'
+- partial
++ no_overlap
+
+
+======================================================================
+FAIL: test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400'], dst=['401.2', '1.2'], unit='µm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_decimal_edges.py", line 52, in test_peer_edges_and_real_small_intervals
+    self.assertEqual(b['status'], expected)
+AssertionError: 'partial' != 'no_overlap'
+- partial
++ no_overlap
+
+
+======================================================================
+FAIL: test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400', '401.3'], dst=['400.65', '2.6'], unit='nm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_decimal_edges.py", line 52, in test_peer_edges_and_real_small_intervals
+    self.assertEqual(b['status'], expected)
+AssertionError: 'partial' != 'full'
+- partial
++ full
+
+
+======================================================================
+FAIL: test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) (cs=['400', '401.3'], dst=['400.65', '2.6'], unit='µm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_decimal_edges.py", line 52, in test_peer_edges_and_real_small_intervals
+    self.assertEqual(b['status'], expected)
+AssertionError: 'partial' != 'full'
+- partial
++ full
+
+
+======================================================================
+FAIL: test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_decimal_edges.py", line 64, in test_peer_edges_and_real_small_intervals
+    self.assertEqual(outputs[0], outputs[1])
+AssertionError: {'ban[26 chars]00.65, 'fwhm_nm': 2.6, 'value': 0.73, 'status'[595 chars]12}]} != {'ban[26 chars]00.65000000000003, 'fwhm_nm': 2.6, 'value': 0.[615 chars]58}]}
+Diff is 2755 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=5)

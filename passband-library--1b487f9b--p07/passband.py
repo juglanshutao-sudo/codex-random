@@ -6,16 +6,21 @@ import math
 import struct
 import sys
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 
 
 @dataclass(frozen=True)
 class Band:
     name: str
-    center: float
-    width: float
+    center: Fraction
+    width: Fraction
 
     def __post_init__(self):
+        for field in ('center', 'width'):
+            value = getattr(self, field)
+            exact = value if isinstance(value, Fraction) else Fraction(str(value))
+            object.__setattr__(self, field, exact)
         for x in (self.center, self.width):
             if not math.isfinite(x) or x <= 0:
                 raise ValueError('中心与 FWHM 必须为有限正数')
@@ -82,8 +87,8 @@ def read_band_table(path):
             if None in row or any(not row[k] or not row[k].strip() for k in columns):
                 raise ValueError(f'CSV 第 {i} 行有空值或多余列')
             scale = factor(row['unit'])
-            bands.append(Band(row['name'].strip(), float(row['center']) * scale,
-                              float(row['fwhm']) * scale))
+            bands.append(Band(row['name'].strip(), Fraction(row['center']) * scale,
+                              Fraction(row['fwhm']) * scale))
     if not bands or len({b.name for b in bands}) != len(bands):
         raise ValueError('通带表为空或名称重复')
     return bands
@@ -114,7 +119,7 @@ def read_library(header, binary=None, band_table=None):
     if dtype is None or endian is None:
         raise ValueError('仅接受类型 4/5 和端序 0/1')
     scale = factor(h['wavelength units'])
-    centers = [x * scale for x in values(h['wavelength'], samples, float, 'wavelength')]
+    centers = [x * scale for x in values(h['wavelength'], samples, Fraction, 'wavelength')]
     if any(a >= b for a, b in zip(centers, centers[1:])):
         raise ValueError('源中心波长须严格递增')
     if band_table:
@@ -124,7 +129,7 @@ def read_library(header, binary=None, band_table=None):
             raise ValueError('外部通带表未与源中心逐列对齐')
         bands = [Band(b.name, c, b.width) for b, c in zip(bands, centers)]
     else:
-        widths = values(h['fwhm'], samples, float, 'fwhm')
+        widths = values(h['fwhm'], samples, Fraction, 'fwhm')
         bands = [Band(str(i), c, w * scale) for i, (c, w) in enumerate(zip(centers, widths), 1)]
     good = values(h['bbl'], samples, int, 'bbl') if 'bbl' in h else [1] * samples
     if any(x not in (0, 1) for x in good):
@@ -148,8 +153,17 @@ def read_library(header, binary=None, band_table=None):
 
 
 def gaussian_mass(band, lo, hi):
-    k = 2 * math.sqrt(math.log(2)) / band.width
-    return (math.erf((hi - band.center) * k) - math.erf((lo - band.center) * k)) / 2
+    # Subtract exact decimal endpoints before converting relative positions to floats.
+    span = float((hi - lo) / band.width)
+    midpoint = float(((lo + hi) / 2 - band.center) / band.width)
+    alpha = 2 * math.sqrt(math.log(2))
+    if span < 1e-7:
+        # The midpoint expansion avoids subtracting two almost equal erf values.
+        # Its relative truncation error is O(span**2) inside the target FWHM.
+        return alpha / math.sqrt(math.pi) * span * math.exp(-(alpha * midpoint) ** 2)
+    a = float((lo - band.center) / band.width) * alpha
+    b = float((hi - band.center) / band.width) * alpha
+    return (math.erf(b) - math.erf(a)) / 2
 
 
 def union(intervals):
@@ -198,10 +212,12 @@ def evaluate(lib, row, dst, matches, nominal):
         e['weight'] = e['gaussian_mass'] / weighted_mass
         e['contribution'] = e['weight'] * e['value']
     segments = union(e['interval_nm'] for e in usable)
+    for entry in entries:
+        entry['interval_nm'] = [float(endpoint) for endpoint in entry['interval_nm']]
     status = 'no_overlap' if not matches else 'no_valid_data'
     if usable:
         status = 'full' if segments == [(dst.left, dst.right)] else 'partial'
-    return {'band': dst.name, 'center_nm': dst.center, 'fwhm_nm': dst.width,
+    return {'band': dst.name, 'center_nm': float(dst.center), 'fwhm_nm': float(dst.width),
             'value': math.fsum(e['contribution'] for e in usable) if usable else None,
             'status': status, 'nominal': nominal, 'valid': coverage(segments, dst), 'sources': entries}
 
@@ -216,7 +232,7 @@ def run(header, targets, binary=None, source_bands=None):
     spectra = [{'row': i, 'name': name, 'bands': [evaluate(library, row, *p) for p in plans]}
                for i, (name, row) in enumerate(zip(library.names, library.rows), 1)]
     return {'model': 'gaussian-fwhm', 'reflectance_scale_factor': library.scale,
-            'source_bands': [{'index': i, 'name': b.name, 'center_nm': b.center, 'fwhm_nm': b.width,
+            'source_bands': [{'index': i, 'name': b.name, 'center_nm': float(b.center), 'fwhm_nm': float(b.width),
                               'good': bool(ok)} for i, (b, ok) in enumerate(zip(library.bands, library.good), 1)],
             'spectra': spectra}
 

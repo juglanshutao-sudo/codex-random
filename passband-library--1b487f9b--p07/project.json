@@ -3,7 +3,7 @@
   "core_mechanism": "源带与目标高斯通带的交叠积分，按有效源测量归一并列示逐项贡献、区间并集覆盖",
   "project_id": "20261202-1b487f9b-P07", "batch_id": "20261202-1b487f9b", "owner": "/root/p07",
   "keywords": ["ENVI谱库", "FWHM", "遥感", "波段积分", "光谱重采样"],
-  "status": "awaiting_independent_review", "version": "V1",
+  "status": "review_findings_corrected", "version": "V2",
   "run": "python3 passband.py examples/teaching.hdr examples/targets.csv",
   "demo": "examples/demo.json", "review": "reviews/"
 }

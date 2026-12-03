@@ -19,7 +19,7 @@ def extent(vals):
     return floor(lo/step)*step, ceil(hi/step)*step, step
 
 
-def draw(stations, summary, path):
+def draw(stations, summary, cfg, path):
     layouts=list(dict.fromkeys(r["layout"] for r in stations))
     height = 205+143*len(layouts)
     svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="{height}" viewBox="0 0 1060 {height}" role="img" aria-labelledby="title desc">',
@@ -31,7 +31,13 @@ def draw(stations, summary, path):
     def line(x1,y1,x2,y2,color,width=1,dash=""):
         svg.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{color}" stroke-width="{width}" stroke-dasharray="{dash}"/>')
     label(36,48,"双桩视距台",33,weight=700)
-    label(37,77,"水准路线模拟实验   /   端点偏高为正值",15)
+    cs = cfg["slope_mm_per_m"]
+    knots = cfg["calibration_stations"]
+    delta = (cs[-1]-cs[0])/(len(cs)-1)
+    linear = all(abs(c-cs[0]-i*delta) < 1e-10 for i,c in enumerate(cs))
+    shape = "线性" if linear else "非线性"
+    anchors = "、".join(map(str, knots)) if len(knots) <= 8 else f"{knots[0]} 至 {knots[-1]}，共 {len(knots)} 处"
+    label(37,77,f"{len(cs)} 站模拟 · 首末斜率 {cs[0]:+.3f} 至 {cs[-1]:+.3f} mm/m（{shape}） · 校准站 {anchors} · 端点偏高为正",15)
     line(36,95,1024,95,INK,1.5)
     label(36,123,"逐站累计误差",19,weight=650)
     label(36,148,"无噪声原始读数 · 单位 mm",13)

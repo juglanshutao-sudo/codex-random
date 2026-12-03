@@ -52,3 +52,7 @@ python3 passband.py relab-example/relab.hdr examples/targets.csv --source-bands 
 ```
 
 导入器先核对原表 SHA-256，再按产品标签给定的字节位置读取。`evidence/V1-relab.txt` 保存上述真实输入的四个波段结果。完整离线演示使用原创数据，可运行 `python3 examples/make_demo.py` 重新生成 ENVI 对。
+
+### V2 端点语义
+
+输入的十进制中心与宽度用于精确的单位换算和区间判断。只有单点接触时返回缺测；刚好接合的源通带算连续覆盖。回归保留 1e−11 nm 的真交叠与真缺口。[审查反例修正和验证](evidence/V2.md)
