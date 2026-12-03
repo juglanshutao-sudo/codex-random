@@ -41,6 +41,7 @@ function stack(s){
 }
 function inspect(b){
   const s=b[inspected];
+  for(const button of $('board').querySelectorAll('.cell'))button.classList.toggle('inspected',Number(button.dataset.cell)===inspected);
   $('site').textContent=R.coord(inspected)+' / '+(s.length?s.length+' 层':'空格');
   $('layers').innerHTML=s?'<div class="sample-stack">'+stack(s)+'</div><ol class="level-list">'+[...s].map((f,j)=>'<li><i class="mark '+f+'"></i>'+names[f]+'<small>'+(j===0?'冠片 · 控制方':j===s.length-1?'底片':'第 '+(j+1)+' 层')+'</small></li>').join('')+'</ol>':'<p>此格为空。选择一根棋柱查看各层。</p>';
 }
@@ -68,7 +69,7 @@ function render(restoreFocus=false){
     }
     if(frame?.to===i)cell.classList.add('last');
     cell.setAttribute('aria-label',R.coord(i)+'，'+(s?[...s].map(f=>names[f]).join('、'):'空格')+(cell.classList.contains('target')?'，可落子':''));
-    if(s)cell.innerHTML=stack(s);
+    cell.innerHTML=(s?stack(s):'')+'<span class="inspect-tag" aria-hidden="true">'+R.coord(i)+'</span>';
     cell.onfocus=()=>{cursor=i;inspected=i;inspect(b);for(const q of root.querySelectorAll('button'))q.tabIndex=q===cell?0:-1;};
     cell.onkeydown=e=>{
       const row=Math.floor(i/5),col=i%5;
@@ -102,19 +103,19 @@ function render(restoreFocus=false){
   }else{
     const isStudy=game.mode==='study';
     $('chapter').textContent=isStudy?'残局手册 / FIELD STUDY':game.mode==='cpu'?'人机对弈 / MATCH':game.mode==='record'?'导入棋谱 / ARCHIVE':'双人对弈 / MATCH';
-    $('progress').textContent=isStudy?String(game.id+1).padStart(2,'0')+' / 06':'第 '+(game.moves.length+1)+' 手';
+    $('progress').textContent=isStudy?String(game.id+1).padStart(2,'0')+' / 06':(x.done||game.mode==='record'?'已走 '+game.moves.length:'第 '+(game.moves.length+1))+' 手';
     $('name').textContent=isStudy?study.name:game.mode==='record'?'棋谱终盘':'林间对局';
     $('en').textContent=isStudy?study.en:game.mode==='record'?'Imported Match':'Open Woodland';
-    $('tip').textContent=isStudy?study.tip:game.mode==='cpu'?'你执冷杉。琥珀由搜索三手的电脑执棋。':game.mode==='local'?'冷杉先行，双方轮流执棋。困住对手即可获胜。':'此处显示棋谱最后的局面。可从开局逐跳查看。';
+    $('tip').textContent=isStudy?study.tip:game.mode==='cpu'?'你执冷杉。琥珀由搜索三手的电脑执棋。':game.mode==='local'?names[game.first]+'先行，双方轮流执棋。困住对手即可获胜。':'此处显示棋谱最后的局面。可从开局逐跳查看。';
     $('objective').textContent=isStudy?'目标 · 冷杉在 '+Math.ceil(study.plies/2)+' 个自己的回合内取胜。':'同一柱序及执棋方已出现 '+(x.seen.get(R.key(x.b,x.s))||1)+' 次，第三次即和局。';
     if(x.done&&isStudy){
       if(x.end==='F'&&!x.missed){if(!completed.includes(game.id)){completed.push(game.id);save();}
         if(game.id<5)action(a,'下一题 →',()=>begin('study',game.id+1),true);else action(a,'查看手册',studies,true);
       }else action(a,'重试这题',()=>begin('study',game.id),true);
     }
-    if(x.done||game.mode==='record') action(a,'逐跳回放',()=>{replay=0;render();});
     if(game.mode==='record'&&!x.done)action(a,'接续双人对局',()=>{game.mode='local';save();render();});
   }
+  $('board-review').hidden=review||!(x.done||game.mode==='record');
   $('turn').textContent=review?'回放 · 第 '+frame.turn+' 手':x.missed?'未达残局目标':x.end?x.end==='draw'?'三次重复 · 和局':names[x.end]+'获胜':names[x.s]+(activeCpu(x)?'思考中…':'执棋');
   const note=review?frame.text:x.missed?'回合用尽或冷杉失势，可以重试这题。':x.end?x.end==='draw'?'相同局面第三次出现，本局和棋。':names[R.other(x.end)]+'已无合法走法，'+names[x.end]+'胜出。':game.mode==='record'?'选择“逐跳回放”读谱。':activeCpu(x)?'琥珀正在选择应手。':p.length>1?'必须续跳 · 选择圆环落点，继续同一根柱。':p.length?'已选 '+R.coord(p[0])+' · 点击圆环落点。':(jump?'有吃必吃':'斜向移动')+' · 选择虚线框内的'+names[x.s]+'柱。';
   $('guide').textContent=note+(storageError?' '+storageError:'');
@@ -148,7 +149,13 @@ $('rules').onclick=()=>{
   const c=modal('林间棋规');c.className='dtext';c.innerHTML='<p><b>胜负</b>　轮到对手时，若对手没有合法走法，你便获胜。冷杉先行。</p><p><b>棋柱</b>　冠片决定整根柱的归属。树形是冷杉，日纹是琥珀。斜向相邻的空深格都可以落子，双方始终可朝四个斜向移动。</p><p><b>跳吃</b>　隔着敌柱有空格时必须跳过去，只拿走它的冠片，垫到自己柱的最底下。余柱原地立即按新冠片归属。</p><p><b>续跳</b>　同一根柱还有跳法就必须继续，在分岔处自己选路。一手内每根敌柱最多跳过一次，无升变。</p><p><b>和局</b>　每手结束，若同一方执棋且全盘所有层序第三次相同，立即和棋。开局算第一次。</p><p><b>键盘</b>　Tab 进入棋盘，方向键逐格检查柱序，回车或空格选柱与落点。Esc 取消尚未起跳的选择。</p>';
 };
 $('close').onclick=()=>$('dialog').close();
-$('restart').onclick=()=>begin(game.mode,game.id);
+$('board-review').onclick=()=>{replay=0;render();};
+$('restart').onclick=()=>{
+  game.moves=[];game.partial=[];replay=null;
+  cursor=R.legal(game.start,game.first)[0]?.[0]??R.cells[0];
+  inspected=game.mode==='study'&&game.id===0?R.index('D4'):cursor;
+  save();render();
+};
 $('undo').onclick=()=>{
   if(game.partial.length)game.partial=[];
   else{game.moves.pop();if(['cpu','study'].includes(game.mode)&&game.moves.length%2)game.moves.pop();}

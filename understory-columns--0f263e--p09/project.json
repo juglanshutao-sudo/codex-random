@@ -1,17 +1,31 @@
 {
-  "title":"底片翻身 · Understory Columns",
-  "project_id":"20261202-0f263ef70aef-P09",
-  "batch_id":"20261202-0f263ef70aef",
-  "category":"B",
-  "status":"V1 frozen for independent review",
-  "version":"V1",
-  "summary":"原创五乘五叠柱棋，六道强制胜残局与人机、双人短局。",
-  "core_mechanism":"跳过敌柱只取冠片垫底，残柱立即易主。保存层序与完整跳径，第三次重复和棋。",
-  "keywords":["策略棋","Lasca","连跳","残局","离线","棋谱"],
-  "run":"python -m http.server 8080 --bind 127.0.0.1",
-  "entry":"index.html",
-  "demo":"docs/demo.md",
-  "review":"reviews/",
-  "author":"/root/p09",
-  "evidence":["evidence/oracle.json","evidence/rules.txt","evidence/v1/browser.txt","evidence/v1/desktop-opening.png","evidence/v1/mobile-chain.png","evidence/v1/source.sha256"]
+  "title": "底片翻身 · Understory Columns",
+  "project_id": "20261202-0f263ef70aef-P09",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "B",
+  "status": "V2 frozen after review fixes",
+  "version": "V2",
+  "summary": "原创五乘五叠柱棋，六道强制胜残局与人机、双人短局。",
+  "core_mechanism": "跳过敌柱只取冠片垫底，残柱立即易主。保存层序与完整跳径，第三次重复和棋。",
+  "keywords": [
+    "策略棋",
+    "Lasca",
+    "连跳",
+    "残局",
+    "离线",
+    "棋谱"
+  ],
+  "run": "python -m http.server 8080 --bind 127.0.0.1",
+  "entry": "index.html",
+  "demo": "docs/demo.md",
+  "review": "reviews/",
+  "author": "/root/p09",
+  "evidence": [
+    "evidence/oracle.json",
+    "evidence/rules.txt",
+    "evidence/v1/browser.txt",
+    "evidence/v1/desktop-opening.png",
+    "evidence/v1/mobile-chain.png",
+    "evidence/v1/source.sha256"
+  ]
 }

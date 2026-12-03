@@ -17,3 +17,9 @@
 | 320px 窄屏及错误输入 | 棋规对话框可打开，页面无横向滚动；无效 JSON 结构在导入对话框显示错误，运行中没有未捕获的页面异常。 |
 
 [原始枚举](../evidence/oracle.json) · [规则运行输出](../evidence/rules.txt) · [浏览器运行输出](../evidence/v1/browser.txt) · [下载所得 JSON](../evidence/v1/roundtrip.json)。独立评审另存 reviews。
+
+## V2 · 2026-12-03
+
+按 V1 独立审查修复自定义局重开、先手与已完成手数。重开清空手顺和进行中的续跳，保留导入时的所有柱序与先手；重新选择自由对弈仍开启标准十片局。棋盘检查格现显示与剖面一致的坐标签，终局回放入口移到胜负说明旁。
+
+实际重跑独立评审的 512 局面规则检查及手机实走脚本。另以 `python tests/restart.py /tmp/understory-restart` 验证琥珀先行小局经过接续、走子、刷新、重开后，完整 JSON 与原谱相同。20 手终盘正确显示「已走 20 手」，390×844 首屏中回放按钮底边在 648px。全套六题及 20 手端到端再次通过。参见 [运行源摘要](../evidence/v2/source.sha256)、[复现输出](../evidence/v2/reviewer-repro.txt)、[新增断言](../evidence/v2/restart.txt)、[全流程](../evidence/v2/browser.txt) 和 [触屏终局](../evidence/v2/mobile-end.png)。
