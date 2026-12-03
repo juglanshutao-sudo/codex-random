@@ -23,7 +23,7 @@ function rotateWheel() {
 function setPlay(on) {
   state.playing = on;
   state.lastTime = null;
-  byId("play").innerHTML = on ? '<span aria-hidden="true">Ⅱ</span> Pause loop' : '<span aria-hidden="true">▶</span> Play loop';
+  byId("play").innerHTML = on ? '<span aria-hidden="true" class="pause-icon"></span> Pause loop' : '<span aria-hidden="true" class="play-icon"></span> Play loop';
   byId("play").setAttribute("aria-pressed", String(on));
   if (!on) { state.position = Math.floor(state.position); rotateWheel(); }
 }
@@ -34,6 +34,8 @@ function selectChapter(index) {
   state.position = 0;
   state.frame = -1;
   byId("geometry").innerHTML = PLATES.wheels[index];
+  byId("print-sheet").src = "editions/plate-" + (index+1) + ".svg";
+  byId("print").textContent = "Print disc " + PLATES.roman[index];
   byId("name").textContent = PLATES.names[index];
   byId("translation").textContent = PLATES.cn[index];
   byId("plate-label").textContent = "PLATE " + PLATES.roman[index] + "  /  " + PLATES.routes[index].toUpperCase();
@@ -72,6 +74,11 @@ document.addEventListener("keydown", event => {
     setPlay(!state.playing);
   }
 });
+byId("print").onclick = async () => {
+  setPlay(false);
+  await byId("print-sheet").decode();
+  window.print();
+};
 document.addEventListener("visibilitychange",()=> { if(document.hidden) setPlay(false); });
 function tick(time) {
   if (state.playing) {

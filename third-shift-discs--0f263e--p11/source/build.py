@@ -62,5 +62,7 @@ if __name__=='__main__':
         for i in range(12):
             x=30+(i%6)*184; y=70+c*290+(i//6)*120
             s=f'<svg x="{x}" y="{y}" width="111" height="102.675" viewBox="0 0 160 148">{frame(c,i)}</svg>'
+            clip_id=f'contact-clip-{c}-{i}'
+            s=f'<defs><clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="111" height="102.675"/></clipPath></defs><g clip-path="url(#{clip_id})">{s}</g>'
             panels+=s+label(x+120,y+22,f'{i+1:02}',16,COLORS[c],'start')
     (ROOT/'editions'/'contact.svg').write_text(f'<svg {NS} viewBox="0 0 1140 895" width="1140" height="895">{rect(0,0,1140,895,INK)}{panels}</svg>')
