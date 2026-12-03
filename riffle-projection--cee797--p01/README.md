@@ -10,6 +10,8 @@
 python3 riffle.py
 python3 riffle.py --deck RBRB --focus R --hands 2 --deal both --rounds 4 --tolerance 1/5 --json result.json
 python3 -B -m unittest -v
+python3 -B riffle.py --deck RBRRBR --deal round --rounds 9 --tolerance 1/140 --json examples/rebound.json
+python3 -B verify_rebound.py
 python3 -B verify_physical.py
 python3 -B reproduce.py
 ```
@@ -17,6 +19,25 @@ python3 -B reproduce.py
 每个字符代表一张牌的颜色，从牌顶开始。手数可从 1 取到牌数，余牌依次给前几个座位。block 从牌顶成块分给各手，round 从第一个座位依次轮流发牌。hands 两列都是各个有名座位的张数组成的**联合分布**。屏幕输出各轮总变差、首次小于或等于容忍度的轮数、末轮绝对偏差最大的单一结果。并列时按程序的稳定排序取首项。指定颜色在牌堆中缺席时，每手张数均为零。
 
 JSON 含从第 0 轮到指定末轮的逐结果整数质量。每条结果的正向概率是 shuffle_weight 除以当轮 shuffle_denominator，均匀概率是 uniform_fibers 除以 uniform_denominator。标号层按逆下降点数分组，两个分子都是组内**单个排列**的分子，multiplicity 用于恢复整组质量。label_class_examples_0based 给每组一个从 0 开始的标号排列实例。first_at_or_below 中的 null 表示观察轮数内尚未达标。可直接查看[六张牌完整数据](examples/RRRBBB.json)和[八张牌终端输出](examples/RRRRBBBB.txt)。
+
+## 第一次过线后还会反弹吗？
+
+将六张牌从上到下放成 RBRRBR，轮流发给两人，观察各手的红牌数，阈值取 1/140。首家拿 1、2、3 张红牌的均匀参照概率为 1/5、3/5、1/5。第二家的红牌数由第一家决定。
+
+|洗牌轮数|首家 1、2、3 张红牌的物理交错计数|共同分母|手牌总变差|达标|
+|---:|---|---:|---:|---|
+|0|0，1，0|1|2/5|否|
+|1|13，38，13|64|1/160|是|
+|2|836，2424，836|4096|21/2560|否|
+|3|52752，156640，52752|262144|101/40960|是|
+
+手牌首次过线在第 1 轮，第 2 轮反弹，从第 3 轮起永久达标。凡阈值落在 **[1/160, 21/2560)**，第 1 到 2 轮都发生由达标变为超标的转换。左端点满足小于等于判定，右端点在第 2 轮仍达标。程序对每一层报告窗口内所有严格回升对应的阈值区间。[终端演示](examples/rebound.txt) · [精确分布及证书](examples/rebound.json)
+
+永久性由一个有限证书证明。每次正向洗牌都是独立随机位置置换，故全标号排列的均匀律 U 平稳。对转移核 K，任意分布 μ 满足 TV(μK,U) = TV(μK,UK) ≤ TV(μ,U)。牌色串和手牌计数是全排列的确定函数，其总变差均受同轮标号总变差控制。第 9 轮标号总变差为 273730070125/70368744177664 ≤ 1/140，由此证实第 9 轮及以后全部过线。逐轮结果覆盖了第 3 至 8 轮，第 2 轮又确实超标，因此 3 是最早的永久达标轮数。
+
+窗口截至第 8 轮时，样本仍显示 3 至 8 轮连续达标，程序将永久起点标作“尚未认证”。当某层的均匀原像只有一种可能结果时，程序可在零轮用总变差恒为零直接认证。其他投影可能另有更早可用的理论上界，本工具采用全标号链收缩作为通用证书。[八轮短窗](examples/rebound-short.txt)
+
+JSON 字段 first_above_after_crossing 是过线后首次超标，null 表示所算窗口未见反弹。in_range_since 给出延续到末轮的连续达标起点，末轮超标时为 null。tail_certificates 记录证明方法、取得上界的轮数和数值、永久起点；证据不足时值为 null。rebound_intervals 的每条记录包含相邻两轮及其左闭右开的反弹阈值区间。独立复算器对每个切点逐种枚举交错，直接传播 720 个标号排列的质量，再从牌面数红牌。第 0 至 12 轮的两层 TV 共 26 项与产品逐项相等。[原始交错计数与全标号上界](evidence/v3-physical-rebound.tsv)
 
 ## 同一副牌的发法会改变结论
 
@@ -43,6 +64,7 @@ JSON 含从第 0 轮到指定末轮的逐结果整数质量。每条结果的正
 
 ## 资料与原创范围
 
+- 最接近的先行研究是 Balázs 与 Szabó（2014）。发表版第 618–619 页把四个座位收到的各色张数组成手牌结果，对洗后与均匀分牌两种手牌分布计算总变差。第 4 节比较分块、轮流与往返发牌的一阶渐近项，第 5 节讨论未排序初态。本项目在指定有限轮数上同时给出整序、色串及指定颜色手牌计数的精确有理质量，四牌对照说明起始牌序可改变有限阈值下的达标先后。[发表版第 618–619 页](https://alea.impa.br/articles/v11/11-29.pdf#page=4) · [预印本](https://arxiv.org/abs/1208.0695)
 - Bayer 与 Diaconis 的定理 1 给出升段数决定的整副排列质量，是本实验的数学基准。[论文](https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf)
 - Conger 与 Viswanath 研究重复牌和两类起始牌序，本实验将可观测色串与手牌数分开计算。[论文](https://arxiv.org/abs/math/0503233)
 - Conger 与 Howald 研究发牌顺序的影响，本实验独立比较有限牌副的分块、轮流规则。[论文](https://websites.umich.edu/~mconger/monthly686-700.pdf)
@@ -55,3 +77,7 @@ JSON 含从第 0 轮到指定末轮的逐结果整数质量。每条结果的正
 |---|---|---|---|
 |V0|先单独枚举两包切分与交错，确认正向排列约定|n≤6 的全部 873 个排列整数权重吻合|尚无多轮与手牌输出|
 |V1|加入三层概率、终端入口、逐项导出、规则对照和完整复现|七项测试通过，四张牌出现规则优劣翻转；六张牌已遍历全部平衡色串|大 n 受阶乘约束；独立评审待执行|
+|V2|按方法审查加入过线后首次超标和窗口末连续达标起点。按理论审查补核最相近的 Balázs–Szabó 发表版|同一六牌输入，V1 仅报手牌首次为 1；V2 另报首次重新超标 2、截至末轮持续达标起点 3。新增回归在 V1 上失败，改后 8 项通过|有限窗口仍不能单独证明尾部|
+|V3|加入标号收缩与单结果两类证书，并求回升对应的阈值区间。实现逐交错复算|同样输入的 9 轮窗口证实永久起点 3，8 轮窗口保留未知。区间两端回归通过，10 项测试全部通过|阶乘枚举仍限制牌副规模；认证的适用假设为独立重复 GSR|
+
+[V1 实跑](evidence/v1-rebound-before.txt) · [V2 失败回归](evidence/v2-regression-before.txt) · [V2 改后实跑](evidence/v2-rebound-after.txt) · [V2 测试](evidence/v2-tests.txt) · [V3 改前回归](evidence/v3-regression-before.txt) · [V3 测试](evidence/v3-tests.txt)

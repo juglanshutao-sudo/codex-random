@@ -1759,5 +1759,49 @@
     "colors": 3,
     "hands_block": 3,
     "hands_round": 2
+  },
+  "first_above_after_crossing": {
+    "labeled": null,
+    "colors": null,
+    "hands_block": null,
+    "hands_round": null
+  },
+  "in_range_since": {
+    "labeled": 5,
+    "colors": 3,
+    "hands_block": 3,
+    "hands_round": 2
+  },
+  "tail_certificates": {
+    "labeled": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 5
+    },
+    "colors": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 3
+    },
+    "hands_block": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 3
+    },
+    "hands_round": {
+      "method": "labeled_contraction",
+      "verified_at": 5,
+      "upper_bound": "4167021/67108864",
+      "permanent_from": 2
+    }
+  },
+  "rebound_intervals": {
+    "labeled": [],
+    "colors": [],
+    "hands_block": [],
+    "hands_round": []
   }
 }

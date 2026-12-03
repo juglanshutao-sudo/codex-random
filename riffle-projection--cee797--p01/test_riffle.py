@@ -56,6 +56,38 @@ class Tests(unittest.TestCase):
         self.assertIsNone(experiment("RRBB", rounds=0)["first_at_or_below"]["labeled"])
         self.assertEqual(experiment("RRBB",tolerance=F(1,2))["first_at_or_below"]["labeled"],1)
 
+    def test_rebound_in_observation_window(self):
+        report = experiment("RBRRBR", rules=("round",), rounds=3, tolerance=F(1,140))
+        self.assertEqual(report["first_at_or_below"]["hands_round"], 1)
+        self.assertEqual(report["first_above_after_crossing"]["hands_round"], 2)
+        self.assertEqual(report["in_range_since"]["hands_round"], 3)
+        self.assertEqual([r["layers"]["hands_round"]["tv"] for r in report["rounds"]],
+                         ["2/5", "1/160", "21/2560", "101/40960"])
+        self.assertIsNone(experiment("RBRRBR", rules=("round",), rounds=2, tolerance=F(1,140))
+                          ["in_range_since"]["hands_round"])
+
+    def test_permanent_certificate_and_short_window(self):
+        opts = dict(deck="RBRRBR", rules=("round",), tolerance=F(1,140))
+        long = experiment(**opts, rounds=9)
+        cert = long["tail_certificates"]["hands_round"]
+        self.assertEqual(cert, {"method":"labeled_contraction", "verified_at":9,
+                                "upper_bound":"273730070125/70368744177664", "permanent_from":3})
+        self.assertEqual(long["rebound_intervals"]["hands_round"],
+                         [{"from_k":1, "to_k":2, "lower_inclusive":"1/160", "upper_exclusive":"21/2560"}])
+        short = experiment(**opts, rounds=8)
+        self.assertEqual(short["in_range_since"]["hands_round"], 3)
+        self.assertIsNone(short["tail_certificates"]["hands_round"])
+        for tol, observed in ((F(1,160),2),(F(21,2560),None)):
+            run = experiment("RBRRBR", rules=("round",), tolerance=tol, rounds=3)
+            self.assertEqual(run["first_above_after_crossing"]["hands_round"], observed)
+
+    def test_constant_certificate_without_full_order_bound(self):
+        report = experiment("RRRR",rounds=0,tolerance=0)
+        self.assertIsNone(report["tail_certificates"]["labeled"])
+        cert = report["tail_certificates"]["hands_block"]
+        self.assertEqual(cert, {"method":"single_outcome", "verified_at":0,
+                                "upper_bound":"0", "permanent_from":0})
+
     def test_invalid(self):
         for args in ({"deck":""},{"deck":"B"*10},{"deck":"RB","players":3},
                      {"deck":"RB","rounds":-1},{"deck":"RB","tolerance":F(-1,9)}):

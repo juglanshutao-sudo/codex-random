@@ -2,20 +2,22 @@
   "title": "发完牌还剩多少次序偏差？",
   "category": "F",
   "core_mechanism": "按正向 Gilbert–Shannon–Reeds 模型，在每个标号排列上用逆位置序列的下降点数得到 a=2^k 次序概率。把质量分别投影到牌色串与每手指定颜色的张数，计算相对于均匀标号排列的对应总变差。",
-  "status": "待独立评审",
+  "status": "待独立复验",
   "project_id": "20261202-cee797083aff-P01",
   "batch_id": "20261202-cee797083aff",
-  "version": "V1",
+  "version": "V3",
   "owner": "/root/p01",
   "path": "riffle-projection--cee797--p01",
-  "run": "python3 riffle.py",
-  "demo": "examples/RRRBBB.txt",
+  "run": "python3 -B riffle.py --deck RBRRBR --deal round --rounds 9 --tolerance 1/140",
+  "demo": "examples/rebound.txt",
   "keywords": [
     "正向GSR洗牌",
     "精确概率",
     "总变差",
     "发牌规则",
     "随机排列",
-    "手牌投影"
+    "手牌投影",
+    "过线反弹",
+    "持续达标证书"
   ]
 }

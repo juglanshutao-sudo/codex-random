@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_permanent_certificate_and_short_window (test_riffle.Tests.test_permanent_certificate_and_short_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/ember-work/riffle-projection--cee797--p01/test_riffle.py", line 72, in test_permanent_certificate_and_short_window
+    cert = long["tail_certificates"]["hands_round"]
+           ~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'tail_certificates'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)

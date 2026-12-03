@@ -93,7 +93,6 @@ def experiment(deck, focus="R", players=2, rules=("block", "round"), rounds=5, t
     report = {"deck": deck, "focus": focus, "players": players, "seats_0based": {
         rule: seats(n, players, rule) for rule in rules}, "tolerance": str(tolerance),
         "uniform_denominator": total, "label_class_examples_0based": examples, "rounds": []}
-    crossing = dict.fromkeys(["labeled", *layers])
     for k in range(rounds + 1):
         a = 2**k
         weights = [comb(a+n-1-d, n) for d in range(n)]
@@ -104,12 +103,42 @@ def experiment(deck, focus="R", players=2, rules=("block", "round"), rounds=5, t
             entries = ((key, 1, sum(weights[d]*v for d, v in h.items()), sum(h.values()))
                        for key, h in sorted(counts.items()))
             result[layer] = evaluate(entries, total, denominator)
-        for layer, stats in result.items():
-            if crossing[layer] is None and Fraction(stats["tv"]) <= tolerance:
-                crossing[layer] = k
         report["rounds"].append({"k": k, "shuffle_denominator": denominator, "layers": result})
-    report["first_at_or_below"] = crossing
+    summarize_thresholds(report, tolerance)
     return report
+
+
+def summarize_thresholds(report, tolerance):
+    rounds = report["rounds"]
+    labeled_bound_at = next((row["k"] for row in rounds
+                             if Fraction(row["layers"]["labeled"]["tv"]) <= tolerance), None)
+    crossing, rebound, since, certificates, increases = {}, {}, {}, {}, {}
+    for layer in rounds[0]["layers"]:
+        values = [Fraction(row["layers"][layer]["tv"]) for row in rounds]
+        inside = [tv <= tolerance for tv in values]
+        first = next((k for k, passed in enumerate(inside) if passed), None)
+        crossing[layer] = first
+        rebound[layer] = next((k for k, passed in enumerate(inside)
+                               if first is not None and k > first and not passed), None)
+        last_above = max((k for k, passed in enumerate(inside) if not passed), default=-1)
+        since[layer] = last_above + 1 if inside[-1] else None
+        increases[layer] = [
+            {"from_k": k, "to_k": k+1, "lower_inclusive": str(lo), "upper_exclusive": str(hi)}
+            for k, (lo, hi) in enumerate(zip(values, values[1:])) if lo < hi
+        ]
+        # These rows cover the full uniform support, including zero shuffle masses.
+        outcomes = sum(r["multiplicity"] for r in rounds[0]["layers"][layer]["masses"])
+        if outcomes == 1:
+            certificates[layer] = {"method":"single_outcome", "verified_at":0,
+                                   "upper_bound":"0", "permanent_from":0}
+        elif labeled_bound_at is not None:
+            full_tv = rounds[labeled_bound_at]["layers"]["labeled"]["tv"]
+            certificates[layer] = {"method":"labeled_contraction", "verified_at":labeled_bound_at,
+                                   "upper_bound":full_tv, "permanent_from":since[layer]}
+        else:
+            certificates[layer] = None
+    report.update(first_at_or_below=crossing, first_above_after_crossing=rebound, in_range_since=since,
+                  tail_certificates=certificates, rebound_intervals=increases)
 
 
 def display(report):
@@ -122,6 +151,21 @@ def display(report):
         print(str(row["k"])+"\t"+"\t".join(row["layers"][key]["tv"] for key in keys))
     print("首次达标\t" + "\t".join("范围内未到" if x is None else str(x)
                               for x in report["first_at_or_below"].values()))
+    print("首次重新超标\t" + "\t".join("窗口内未见" if x is None else str(x)
+                              for x in report["first_above_after_crossing"].values()))
+    print("截至末轮持续达标的起点\t" + "\t".join("末轮超标" if x is None else str(x)
+                              for x in report["in_range_since"].values()))
+    print("经证实永久达标的起点\t" + "\t".join(
+        "尚未认证" if cert is None else str(cert["permanent_from"])
+        for cert in report["tail_certificates"].values()))
+    for key, cert in report["tail_certificates"].items():
+        if cert is not None:
+            reason = "惟一可能结果" if cert["method"] == "single_outcome" else "标号总变差收缩"
+            print(f"  {key}  {reason}，第 {cert['verified_at']} 轮起的上界 {cert['upper_bound']}")
+    for key, increases in report["rebound_intervals"].items():
+        for change in increases:
+            print(f"  {key}  第 {change['from_k']}→{change['to_k']} 轮，由达标变为超标的阈值区间 "
+                  f"[{change['lower_inclusive']}, {change['upper_exclusive']})")
     print("末轮最大单结果绝对偏差（保留符号）")
     for key, layer in report["rounds"][-1]["layers"].items():
         worst = layer["worst"]
