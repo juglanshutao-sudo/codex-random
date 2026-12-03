@@ -127,6 +127,7 @@ function ledger(count) {
   row(0,name(states[0].ball),'开球 · '+side(states[0].team)+'门方向');
 }
 function draw() {
+  const previouslyFocused = document.activeElement?.id;
   const s=state(),cfg=config(),duel=current.id==='duel',replaying=cursor!==null;
   $('tactics').classList.toggle('active',!duel);$('duel').classList.toggle('active',duel);
   $('fieldmode').textContent=replaying?'局谱回放':duel?'双人对局':'战术演练';
@@ -144,7 +145,7 @@ function draw() {
       const done=saved&&validate(saved).at(-1).result===v.team;
       o.textContent='第 '+(i+1)+' 章　'+v.title+(done?'　✓ 已攻破':'');sel.append(o);
     });
-    sel.value=current.id;sel.onchange=()=>{warning='';enter(sel.value);};ch.append(sel);
+    sel.value=current.id;sel.onchange=()=>{warning='';enter(sel.value);$('grid').querySelector('[tabindex="0"]').focus();};ch.append(sel);
   }
   const liveText=duel?(s.chain.length?'可继续跳，或停球交给对方。':'点内场空格放桥，或点虚线圆环跳球。'):'点虚线圆环跳球，一手内攻入'+side(s.team)+'门。';
   $('status').textContent=warning||verdict(s)||(replaying?'按步查看球与桥子的变化。':liveText);
@@ -152,7 +153,7 @@ function draw() {
   const add=(...args)=>buttons.append(makeButton(...args));
   if(replaying) {
     add('上一步','prev',()=>step(cursor-1),{disabled:cursor===0});add('下一步','next',()=>step(cursor+1),{disabled:cursor===current.actions.length,primary:true});
-    add('退出回放','exit',()=>enter(source.saved));
+    add('退出回放','exit',()=>{enter(source.saved);$('replay').focus();});
   } else {
     if(duel && !s.result && !s.chain.length && leaps(s.ball,s.bridges).some(h=>!goal(h.to))) add(placeOnly?'取消放桥':'只放桥','placeMode',()=>{placeOnly=!placeOnly;warning=placeOnly?'放桥模式：选择内场空格，含虚线圈。':'';draw();},{primary:placeOnly});
     if(!s.result && duel && s.chain.length)add('停球换手','stop',()=>act({type:'stop'}),{primary:true});
@@ -163,6 +164,15 @@ function draw() {
   $('replay').disabled=replaying||!current.actions.length;
   $('persist').textContent=replaying?(source.imported?'正在查看导入的局谱。':'正在查看本局记录。'):(storageOK?'进度已自动保存在此浏览器。':'浏览器存储不可用，请导出局谱留存。');
   board(s);ledger(cursor??current.actions.length);
+  $('changeChapter').hidden=duel||replaying;
+  $('changeChapter').textContent=cfg.title+' · 换章';
+  if(previouslyFocused && document.activeElement===document.body){
+    let target=$(previouslyFocused);
+    if(!target || target.disabled){
+      target=replaying?($('next').disabled?$('exit'):$('next')):$('grid').querySelector('[tabindex="0"]');
+    }
+    target?.focus({preventScroll:true});
+  }
 }
 for(let x=0;x<W;x++){const c=textEl('span',String.fromCharCode(65+x));c.className='coord x';c.style.left=((x+.5)/W*100)+'%';$('coords').append(c);}
 for(let y=0;y<H;y++){const c=textEl('span',String(y+1));c.className='coord y';c.style.top=((y+.5)/H*100)+'%';$('coords').append(c);}
@@ -174,7 +184,8 @@ $('rules').onclick=()=>{
 };
 $('tactics').onclick=()=>{warning='';enter(book.chapter);};
 $('duel').onclick=()=>{warning='';enter('duel');};
-$('replay').onclick=()=>startReplay(current,false);
+$('changeChapter').onclick=()=>$('chapterSelect')?.focus();
+$('replay').onclick=()=>{startReplay(current,false);$('next').focus();};
 $('save').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='endline-'+current.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -37,7 +37,7 @@ def run(capture=False):
                 page.reload();assert "球" in cell("F2").get_attribute("aria-label")
                 click("F5")
                 assert page.locator("#log .logline").count()==3
-                if capture:page.screenshot(path=ROOT/"evidence"/f"v1-{'mobile' if width<500 else 'desktop'}.png",full_page=True)
+                if capture:page.screenshot(path=ROOT/"evidence"/f"v2-{'mobile' if width<500 else 'desktop'}.png",full_page=True)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 click("I5");assert "进球" in status()
                 page.click("#advance");assert "回撤借道" in page.locator("#title").inner_text()
@@ -49,7 +49,11 @@ def run(capture=False):
                 exported=json.loads(download.value.path().read_text())
                 assert exported==json.loads((ROOT/"examples/derby.json").read_text())
                 page.click("#replay");assert "00 / 06" in page.locator("#turn").inner_text()
-                for _ in range(6):page.click("#next")
+                assert page.evaluate("document.activeElement.id")== "next"
+                for frame in range(1,7):
+                    page.keyboard.press("Enter")
+                    assert f"{frame:02d} / 06" in page.locator("#turn").inner_text()
+                assert page.evaluate("document.activeElement.id")== "exit"
                 assert "橙方进球" in status();page.click("#prev");assert "球" in cell("G4").get_attribute("aria-label")
                 page.click("#exit")
                 page.locator("#file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"format":"endline/1","id":"duel","actions":[{"type":"jump","to":0}]}'})
@@ -59,6 +63,9 @@ def run(capture=False):
                 page.locator("#next").wait_for();page.click("#next")
                 assert "桥子" in cell("F4").get_attribute("aria-label")
                 page.click("#exit");page.click("#tactics")
+                if width<500:
+                    page.click("#changeChapter")
+                    assert page.evaluate("document.activeElement.id")=="chapterSelect"
                 page.select_option("#chapterSelect","switchback");page.click("#restart");page.click("#resetConfirm")
                 cell("D4").focus();page.keyboard.press("ArrowRight");page.keyboard.press("ArrowRight")
                 page.keyboard.press("ArrowUp");page.keyboard.press("ArrowUp");page.keyboard.press("Enter")
