@@ -10,3 +10,9 @@
 |生产轮廓与后加的合成位移来源需分清|V3 增加源自真实 Roboto Mono 二进制的压缩元组。FreeType 独立取得峰值目标，fontTools 核对实例并穷举所有子集。[真实样本](examples/roboto-mono-h.json)|
 
 V2、V3 已提交独立复验。此页当前记录初审及研发方处理结果。[阶段与验证](HISTORY.md)
+
+## 冻结版本终审回执
+
+已在声明范围内通过。经验证的代码提交为 7c436e80aae7ba2f32396b3665d75487a0a76359。
+
+- [/root/systemscheck 的复验记录](reviews/systems-final.md)

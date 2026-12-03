@@ -21,9 +21,24 @@
     "meter type"
   ],
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "已通过独立终审",
   "run": "python3 -B contour.py examples/aperture.json",
-  "demo": [
+  "demo": "demo/aperture.svg",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "contour-delta--28a1--p14",
+  "validated_commit": "7c436e80aae7ba2f32396b3665d75487a0a76359",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/systems-final.md",
+        "reviewer": "/root/systemscheck",
+        "verdict": "passed",
+        "commit": "7c436e80aae7ba2f32396b3665d75487a0a76359"
+      }
+    ]
+  },
+  "demonstrations": [
     "demo/aperture.svg",
     "demo/aperture.png",
     "demo/aperture-report.json",
@@ -31,6 +46,5 @@
     "demo/roboto-mono-h.png",
     "demo/roboto-mono-h.svg",
     "evidence/v3-production.txt"
-  ],
-  "review": "REVIEW.md"
+  ]
 }
