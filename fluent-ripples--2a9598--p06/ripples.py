@@ -110,12 +110,20 @@ def read_pattern(source, symbol, pattern, edges):
     return scopes
 
 
-def load_bundle(root):
+def load_bundle(root, side=None):
     files = bundle_files(Path(root))
     parser = FluentParser(with_spans=True)
     entries, defs, scopes, edges = {}, {}, {}, []
     for relative, path in files:
-        source = Source(relative, path.read_text(encoding="utf-8-sig"))
+        # Decode before dropping the BOM so diagnostic offsets address the original file.
+        raw = path.read_bytes()
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as error:
+            label = f"{side} bundle " if side else ""
+            raise UnicodeError(f"{label}{relative}: invalid UTF-8 at byte {error.start} (0-based): {error.reason}") from error
+        text = text.removeprefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+        source = Source(relative, text)
         for entry in parser.parse(source.text).body:
             if isinstance(entry, ast.Junk):
                 ann = entry.annotations[0]
@@ -163,8 +171,8 @@ def routes(graph, seeds):
 
 
 def compare(before, after):
-    old, old_graph = load_bundle(before)
-    new, new_graph = load_bundle(after)
+    old, old_graph = load_bundle(before, "old")
+    new, new_graph = load_bundle(after, "new")
     changes = {}
     for key in sorted(old.keys() | new.keys()):
         a, b = old.get(key, {}), new.get(key, {})
