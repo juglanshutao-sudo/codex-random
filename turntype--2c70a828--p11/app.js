@@ -91,11 +91,12 @@ function paintTo(point){
     if(twice>=dy){error+=dy;x+=sx;}
     if(twice<=dx){error+=dx;y+=sy;}
   }
-  stroke.last=point;if(dirty){proofs();drawBoard();}
+  cursor=point;stroke.last=point;if(dirty){proofs();drawBoard();}
 }
 const board=byId('board');
+board.onfocus=()=>{keyboard=true;drawBoard();};
 board.onpointerdown=e=>{
-  if(e.button!==0||stroke)return;e.preventDefault();keyboard=false;board.focus();drawBoard();
+  if(e.button!==0||stroke)return;e.preventDefault();board.focus();keyboard=false;drawBoard();
   board.setPointerCapture(e.pointerId);stroke={id:e.pointerId,before:snapshot(),last:null};paintTo(cell(e));
 };
 board.onpointermove=e=>{if(stroke&&stroke.id===e.pointerId)paintTo(cell(e));};
