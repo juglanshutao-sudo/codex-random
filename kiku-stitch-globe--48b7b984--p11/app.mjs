@@ -35,7 +35,7 @@ function displayStep() {
   $('step').max=seg.length;$('step').value=step;$('stepOut').textContent=step+' / '+seg.length;
   $('prev').disabled=step===0;$('next').disabled=step===seg.length;
   const s=seg[Math.max(0,step-1)];
-  $('stepText').textContent=step?'第 '+(s.row+1)+' 圈 · '+s.group+' 组　M'+s.a.line+' → M'+s.b.line+'　'+(s.j%2?(s.level?'内折，绕住前圈':'内折，固定首圈'):'外尖，小针固定')+(step===seg.length?'　·　全图完成':''):'尚未落针 · 从 M'+s.a.line+' 的近极点出针';
+  $('stepText').textContent=step?'正在预览 · 第 '+(s.row+1)+' 圈 · '+s.group+' 组　M'+s.a.line+' → M'+s.b.line+'　'+(s.j%2?(s.level?'内折，绕住前圈':'内折，固定首圈'):'外尖，小针固定')+(step===seg.length?'　·　全图完成':'　·　白点为当前针尖'):'正在预览 · 尚未落针，从 M'+s.a.line+' 的近极点出针';
 }
 function render(){
   $('nameDisplay').textContent=d.name;$('circ').value=d.circumference;$('thread').value=d.thread;
@@ -51,7 +51,7 @@ function render(){
     b.textContent=row.group+' '+String(i+1).padStart(2,'0');b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label','第 '+(i+1)+' 圈，'+row.group+' 组');
     b.onclick=()=>{selected=i;group=row.group;render();$('rows').children[i].focus({preventScroll:true});};fragment.append(b);
   });$('rows').replaceChildren(fragment);
-  const row=d.rows[selected];$('rowLabel').textContent='第 '+(selected+1)+' 圈 · '+row.group+' 组';
+  const row=d.rows[selected];$('rowLabel').textContent='正在编辑 · 第 '+(selected+1)+' 圈 · '+row.group+' 组';
   $('color').value=row.color;$('gap').value=mm(q*row.gap);$('gap').min=mm(q*.004);$('gap').max=mm(q*.1);
   const first=!d.rows.slice(0,selected).some(r=>r.group===row.group);
   $('gap').disabled=first;$('gapLabel').title=first?'每组首圈由定位点决定':'至同组前一圈的距离';
