@@ -2,9 +2,25 @@
 
 把本地 PNG 或 JPEG 印成指定毫米宽的教学挂图、纸样或展板。普通打印机逐张输出，按行列编号、成对套准十字和拼装图定位。示例原图为原创教学插图，棋盘、非对称箭头、红圆和跨缝波线便于发现翻转或缺片。
 
+## V3 演示与补印
+
+打开[新版拼装图](examples/v3/assembly.pdf)可在页首看到印张用纸和朝向。对照[四页原件](examples/v3/tiles.pdf)与[两张补印页](examples/v3/replacement.pdf)，补印依序为 R2C2、R1C2，保留原件编号、页面大小、裁切线和套准十字。[新版坐标与原件 SHA-256](examples/v3/manifest.json)
+
+```bash
+python studio.py --port 8765
+# 在 http://127.0.0.1:8765 点一张纸，再点 Reprint R2C2（名称随选页更新）
+python reprint.py examples/v3/tiles.pdf R2C2 R1C2 --out replacements.pdf
+python verify_reprint.py
+python verify.py
+python check_upload.py
+python check_studio.py /tmp/poster-v3-shots
+```
+
+关闭网页后，用 CLI 指向之前保管的原版 tiles.pdf 即可补印。工具直接复制保存的 PDF 页，原图可已移走。补印顺序由参数指定，用现有输出文件名会报错。旁有 manifest.json 时自动核对页码、纸规、新版原件摘要，可用 `--manifest PATH` 指定归档清单。旧作业缺少摘要时会提示核验级别，仅凭原版页标和现有坐标结构定位。浏览器当前作业支持单张补印，归档批次或多张选印使用 CLI。[逐像素补印实测](evidence/v3-reprint.json) · [桌面工作台](evidence/v3/desktop.png) · [手机工作台](evidence/v3/narrow.png)
+
 ## 使用
 
-在本目录运行，Python 3.10+、Pillow 10.1+、ReportLab 4+。依赖装好后，命令行和网页均可断网运行。若需首次安装，可使用 `python -m pip install -r requirements.txt`。两种入口共用同一排版实现。
+在本目录运行，Python 3.10+、Pillow 10.1+、ReportLab 4+、pypdf 5+。依赖装好后，命令行和网页均可断网运行。若需首次安装，可使用 `python -m pip install -r requirements.txt`。两种入口共用同一排版实现。
 
 ```bash
 python studio.py --port 8765
@@ -16,7 +32,7 @@ python studio.py --port 8765
 python poster.py examples/wave-field.png --width 460 --paper A4 --margins 7 9 12 10 --overlap 12 --out print-job
 ```
 
-`--out` 指向一个新目录。460 × 331.44 mm 的示例产生 4 张横向 A4（纵向需要 6 张）。可直接打开 [示例印张](examples/print/tiles.pdf)、[拼装与量尺](examples/print/assembly.pdf)、[坐标](examples/print/manifest.json) 和[渲染重拼图](evidence/stitched.png)。自定义纸用 `--custom 220 320`；指定方向用 `--orientation portrait`。机印边距的顺序为左、上、右、下，始终对应最终看到的纸面朝向。
+`--out` 指向一个新目录。460 × 331.44 mm 的示例产生 4 张横向 A4（纵向需要 6 张）。可直接打开 [示例印张](examples/v3/tiles.pdf)、[拼装与量尺](examples/v3/assembly.pdf)、[坐标](examples/v3/manifest.json) 和[渲染重拼图](evidence/stitched.png)。自定义纸用 `--custom 220 320`；指定方向用 `--orientation portrait`。机印边距的顺序为左、上、右、下，始终对应最终看到的纸面朝向。
 
 按对应纸规、单面、实际大小 100% 打印 tiles.pdf。先在 A4 上用相同的实际大小设置印 assembly.pdf，用直尺检查 0 到 100 mm 的刻度距离。按拼装图铺纸，沿同色十字之间的直线裁上层纸，在下层同位置十字对齐切口。先拼每一行，再连接各行；最后沿黑色角线裁外周。重叠为零时沿窗边对接，需要背面固定。
 
@@ -47,4 +63,4 @@ python check_studio.py /tmp/poster-screens
 - Pillow 的 ImageOps 文档说明 exif_transpose 会按 Orientation 标签变换像素并去除该方向信息。输入宽高取方向归一后的像素，透明区在 RGB 印张上合成白色。项目没有颜色配置文件打样流程。[Pillow ImageOps](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose)
 - 视觉实现参考固定提交的 SKILL.md 和两份设计材料；[方向比较](evidence/design.md)。[Codex Designer](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)
 
-Pillow 使用 HPND 许可，ReportLab 使用 BSD 许可；可选的验证依赖为 PyMuPDF、NumPy、Playwright 和 Chromium。没有内嵌远程图片、字体文件或上述工具的源码。
+Pillow 使用 HPND 许可，ReportLab 和 pypdf 使用 BSD 许可；可选的验证依赖为 PyMuPDF、NumPy、Playwright 和 Chromium。没有内嵌远程图片、字体文件或上述工具的源码。

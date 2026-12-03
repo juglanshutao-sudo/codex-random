@@ -1,6 +1,7 @@
 """Physical poster imposition. Coordinates in the manifest start at top left."""
 import argparse
 from fractions import Fraction
+from hashlib import sha256
 from io import BytesIO
 import json
 import math
@@ -155,6 +156,9 @@ def make_map(img, doc):
     c.setFont("Helvetica",10)
     w,h=doc["art_mm"]
     c.drawString(16*mm,266*mm,f"{w:.2f} x {h:.2f} mm    /    {len(doc['tiles'])} sheets    /    {doc['overlap_mm']:g} mm overlap")
+    pw, ph = doc["paper_mm"]
+    stock = next((name for name, dims in PAPER.items() if sorted(dims) == sorted((pw, ph))), "Custom")
+    c.drawString(16*mm,260*mm,f"Tile stock: {stock} | {pw:g} x {ph:g} mm | {doc['orientation']}")
     s=min(177/w,147/h)*mm
     x,top=16*mm,254*mm
     thumb=img.copy()
@@ -200,10 +204,16 @@ def make_map(img, doc):
     return out.getvalue()
 
 
+def archived_tiles(img, doc):
+    pdf = make_tiles(img, doc)
+    doc["tiles_pdf_sha256"] = sha256(pdf).hexdigest()
+    return pdf
+
+
 def render(src, **settings):
     img=read_image(src)
     doc=plan(img.size, **settings)
-    return doc, {"tiles.pdf":make_tiles(img,doc),"assembly.pdf":make_map(img,doc),
+    return doc, {"tiles.pdf":archived_tiles(img,doc),"assembly.pdf":make_map(img,doc),
                  "manifest.json":(json.dumps(doc,indent=2)+"\n").encode()}
 
 

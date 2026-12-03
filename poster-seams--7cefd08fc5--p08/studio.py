@@ -7,7 +7,9 @@ from io import BytesIO
 import json
 from pathlib import Path
 from PIL import Image
-from poster import make_map, make_tiles, plan, read_image
+from poster import archived_tiles, make_map, plan, read_image
+from reprint import extract_sheets
+from pypdf.errors import PyPdfError
 
 ROOT=Path(__file__).resolve().parent
 MAX_REQUEST=16*1024*1024
@@ -27,18 +29,31 @@ class Handler(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self):
-        if self.path!="/compose" or self.headers.get_content_type()!="application/json":
-            return self.send_error(415)
         try:
+            if self.path == "/reprint" and self.headers.get_content_type() == "application/pdf":
+                size = int(self.headers.get("Content-Length","-1"))
+                if not 0 < size <= 128 * 1024 * 1024:
+                    raise ValueError("Original PDF exceeds the 128 MiB browser limit. Use the reprint CLI.")
+                expected = self.headers.get("X-Poster-Digest","")
+                chosen = self.headers.get("X-Poster-Sheet","")
+                pdf = extract_sheets(self.rfile.read(size), [chosen], expected)
+                return self.reply(200,"application/pdf",pdf)
+            if self.path != "/compose" or self.headers.get_content_type() != "application/json":
+                return self.send_error(415)
             size=int(self.headers.get("Content-Length","-1"))
             if not 0<size<=MAX_REQUEST:
                 raise ValueError("Choose an image below 11 MB.")
             request=json.loads(self.rfile.read(size))
-            image=request.get("image")
-            source=BytesIO(base64.b64decode(image,validate=True)) if image else ROOT/"examples/wave-field.png"
+            image=request["image"]
+            if image is None:
+                source=ROOT/"examples/wave-field.png"
+            elif image == "":
+                raise ValueError("The selected image is empty. Choose a PNG or JPEG with image data.")
+            else:
+                source=BytesIO(base64.b64decode(image,validate=True))
             img=read_image(source)
             doc=plan(img.size,**request["settings"])
-            pdf=make_tiles(img,doc)
+            pdf=archived_tiles(img,doc)
             overview=make_map(img,doc)
             img.thumbnail((1400,1000))
             preview=BytesIO()
@@ -46,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             enc=lambda b:base64.b64encode(b).decode()
             response=dict(plan=doc,preview=enc(preview.getvalue()),tiles=enc(pdf),assembly=enc(overview))
             self.reply(200,"application/json",json.dumps(response).encode())
-        except (ValueError,TypeError,KeyError,OSError,binascii.Error,Image.DecompressionBombError) as e:
+        except (ValueError,TypeError,KeyError,OSError,binascii.Error,PyPdfError,Image.DecompressionBombError) as e:
             self.reply(400,"text/plain; charset=utf-8",str(e).encode())
 
 

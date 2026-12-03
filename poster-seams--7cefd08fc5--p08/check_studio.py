@@ -34,17 +34,24 @@ def main():
                 tile.press("Enter")
                 assert page.locator("#result").text_content().startswith("R2C2")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                page.screenshot(path=str(args.out/f"{name}.png"),full_page=True)
                 with page.expect_download() as job:
                     page.get_by_text("Print tiles ↓").click()
                 with fitz.open(job.value.path()) as pdf:
                     assert len(pdf)==4
+                    before=pdf[3].get_pixmap().samples
+                with page.expect_download() as reprint:
+                    page.get_by_role("button",name="Reprint R2C2").click()
+                with fitz.open(reprint.value.path()) as pdf:
+                    assert len(pdf)==1 and "R2C2" in pdf[0].get_text()
+                    assert pdf[0].get_pixmap().samples==before
+                page.locator("#reprintStatus").get_by_text("1 sheet at original scale",exact=False).wait_for()
+                page.screenshot(path=str(args.out/f"{name}.png"),full_page=True)
                 page.locator("summary").click()
                 page.locator("#overlap").fill("900")
                 page.locator("#compose").click()
                 page.get_by_text("Need a 50 mm image window",exact=False).wait_for()
                 assert page.locator('a[download="tiles.pdf"]').count()==0
-                print(name,"upload, 465 mm, R2C2 keyboard selection, PDF 4 sheets, error recovery state, no horizontal overflow")
+                print(name,"upload, 465 mm, R2C2 keyboard selection, PDF 4 sheets, selected reprint 1/4 pixel identical, error recovery state, no horizontal overflow")
                 page.close()
             browser.close()
     finally:
