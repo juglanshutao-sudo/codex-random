@@ -13,6 +13,10 @@ for(const n of [8,12,16]){
    assert(d.strip/2+6<=277 && d.facet*n+6<=277 && d.height+140<192);
    const page=MirrorArt.filmSheet(n,diameter,'marks');
    assert(page.includes('width="297mm" height="210mm"')&&page.includes('50 mm 校准尺'));
+   for(const sheet of [page,MirrorArt.registrationJig(n,diameter)]){
+     assert(sheet.includes('@page { size: A4 landscape; margin: 0; }'));
+     assert(sheet.includes('100% · 无页边距'));
+   }
    assert.equal((page.match(/data-rule="cut"/g)||[]).length,3);
    assert.equal((page.match(/data-rule="fold"/g)||[]).length,n-1);
    assert.equal((page.match(/data-rule="cell"/g)||[]).length,n-2);

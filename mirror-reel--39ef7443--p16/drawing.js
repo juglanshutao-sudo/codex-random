@@ -29,10 +29,11 @@
   const plateText=(x,y,size,body,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+body+'</text>';
   const line=(x1,y1,x2,y2,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+extra+'/>';
   function plate(body,title){
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" lang="zh-CN"><title>'+title+'</title><rect width="297" height="210" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#26313c">'+body+'</g></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" lang="zh-CN"><title>'+title+'</title><style>@page { size: A4 landscape; margin: 0; }</style><rect width="297" height="210" fill="white"/><g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#26313c">'+body+'</g></svg>';
   }
   function ruler(x,y){
-    return '<g transform="translate('+x+' '+y+')"><path id="scale-50mm" d="M0 -1.5v3m0 -1.5h50m0 -1.5v3" fill="none" stroke="#222" stroke-width=".35"/>'+plateText(0,5,2.8,'50 mm 校准尺 · A4 横向 · 100%')+'</g>';
+    return '<g transform="translate('+x+' '+y+')"><path id="scale-50mm" d="M0 -1.5v3m0 -1.5h50m0 -1.5v3" fill="none" stroke="#222" stroke-width=".35"/>'+plateText(0,5,2.8,'50 mm 校准尺 · A4 横向 · 100% · 无页边距')+
+      plateText(0,9,2.6,'预览应为一页，试印后实量 50 mm 再制作。')+'</g>';
   }
   function stripOutline(width,height){
     const end=width+6;
