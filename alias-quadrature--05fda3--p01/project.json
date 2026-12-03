@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P01",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P01",
+  "category": "F",
+  "purpose": "数值分析学习者",
+  "core_mechanism": "同一预算下对周期梯形求积做相位平移，检验嵌套网格虚假收敛和多相位共同盲点",
+  "main_user_action": "改变周期频率、采样节点数和平移组",
+  "inputs_outputs": "傅里叶系数、节点预算→真误差与检出盲区",
+  "project_path": "alias-quadrature--05fda3--p01",
+  "title": "错格积分",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "owner": "/root/p01",
+  "demo": "examples/common-blind.png",
+  "run": "python alias_lab.py inspect examples/common-blind.json",
+  "verified_code_commit": "400f891132616240ba08d2d6ce8888180d53aaa0",
+  "claim_event": "20261202-05fda3b412/P01/1",
+  "review": "reviews/README.md"
+}

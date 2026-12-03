@@ -1,0 +1,91 @@
+{
+  "max_side": 10,
+  "matching_designs": 7,
+  "scope": "finite constructive family; counts include rotated designs",
+  "holes_observed": [
+    0,
+    1
+  ],
+  "witnesses": [
+    {
+      "family": "corner cut",
+      "rings": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ]
+      ],
+      "area": "32",
+      "boundary": 32,
+      "interior": 17,
+      "inferred_holes": 0
+    },
+    {
+      "family": "frame",
+      "rings": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "area": "32",
+      "boundary": 32,
+      "interior": 16,
+      "inferred_holes": 1
+    }
+  ]
+}

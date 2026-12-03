@@ -1,0 +1,18 @@
+IDENTICAL 88c7b98599fbd8b140eddff715984bb7c2c02165e1a7b00ea23f2e8da0908d49 docs/evidence/v0-output.txt
+IDENTICAL 44af58e3a62f1d1d1ae2b85d02dd85fe1b886acb7b7c100272adbe85c6982184 docs/evidence/v1-demo.txt
+IDENTICAL 13724670fc98de71bc733a0c440018ed189295f4d2502dfa8b75daac943f67c7 docs/evidence/v1-sine.txt
+IDENTICAL 931f91f85302292511dd1000651cf18329a59da1f002c799b807eed1d18635a5 docs/evidence/v1-study.txt
+IDENTICAL 0480848639233328730afad70bf410a805dd14a9722e3fcd88ce21bb3950336c examples/trials.csv
+test_bad_input (test_quadrature.QuadratureTest.test_bad_input) ... ok
+test_call_budget_by_observing_evaluations (test_quadrature.QuadratureTest.test_call_budget_by_observing_evaluations) ... ok
+test_cli_json_and_error (test_quadrature.QuadratureTest.test_cli_json_and_error) ... ok
+test_joint_blind_spot_and_custom_true_alarm (test_quadrature.QuadratureTest.test_joint_blind_spot_and_custom_true_alarm) ... ok
+test_separate_decision_and_accuracy_thresholds (test_quadrature.QuadratureTest.test_separate_decision_and_accuracy_thresholds) ... ok
+test_shift_sign_with_sine (test_quadrature.QuadratureTest.test_shift_sign_with_sine) ... ok
+test_study_budget_oracle_and_predeclared_criteria (test_quadrature.QuadratureTest.test_study_budget_oracle_and_predeclared_criteria) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.131s
+
+OK
+

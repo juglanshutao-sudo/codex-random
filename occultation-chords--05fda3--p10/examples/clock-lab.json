@@ -1,0 +1,13 @@
+{
+  "event":"Shared clock and a half-second exposure | synthetic",
+  "axes":"f-east,g-north:km",
+  "velocity_convention":"station-minus-shadow:km/s",
+  "epoch_utc":"2026-01-01T00:00:00Z",
+  "grid":{"f":[0],"g":[0],"a":[1,2,3,4],"b":[1],"angle_deg":[0]},
+  "stations":[
+    {"id":"D-R","kind":"positive","fg_km":[0,0],"relative_km_s":[1,0],"clock_add_s":0,
+     "contacts_utc":["2025-12-31T23:59:58Z","2026-01-01T00:00:02Z"],"tolerance_s":[3,3]},
+    {"id":"exposure","kind":"negative","fg_km":[0,0],"relative_km_s":[1,0],"clock_add_s":0,
+     "live_s":[[-0.25,0.25]],"detect_s":0.5}
+  ]
+}

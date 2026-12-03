@@ -1,0 +1,23 @@
+oracle key opened [] subsets 1024 survivors [ [ 'i', 'pum' ] ] minimum 2 bases [ [ 'r0', 'p1' ], [ 'r2', 'p1' ], [ 'r6', 'p1' ] ]
+oracle shuttle opened [ 1 ] subsets 2048 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 0, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 2, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle shuttle opened [ 2, 0, 1 ] subsets 8192 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]
+oracle weight opened [] subsets 1024 survivors [ [ 'u', 'sun' ], [ 'u', 'zun' ] ] minimum 2 bases [ [ 'r1', 'r3' ], [ 'r3', 'r5' ], [ 'r3', 'r7' ] ]
+✔ key opened  agrees with independent exhaustive oracle (14.79809ms)
+✔ shuttle opened 1 agrees with independent exhaustive oracle (13.398728ms)
+✔ shuttle opened 0,1 agrees with independent exhaustive oracle (23.507385ms)
+✔ shuttle opened 2,1 agrees with independent exhaustive oracle (12.909965ms)
+✔ shuttle opened 2,0,1 agrees with independent exhaustive oracle (51.488319ms)
+✔ weight opened  agrees with independent exhaustive oracle (3.257182ms)
+✔ an unopened slip and the withheld seal cannot serve as evidence (0.971669ms)
+✔ duplicate selected IDs do not count a card twice (0.155921ms)
+✔ a deletion-minimal set need not have the fewest cards (0.427583ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.898756

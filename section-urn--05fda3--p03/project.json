@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P03",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P03",
+  "category": "F",
+  "purpose": "材料定量人员检验一份粗分箱报告实际能约束哪些粒径数量比例，并选择补测边界",
+  "core_mechanism": "使用截断后的截圆正演矩阵，以可正演复核的极值见证求多档组成部分可辨识区间；在声明的规划组成情景中量化增加观测箱边对区间的收窄，检验不改善的反例",
+  "main_user_action": "给定检测下限、多个真实半径档、观测箱与待选细分位置，求指定组成的可行上下界并对候选补测做条件比较",
+  "inputs_outputs": "粒径档、观测截断及箱比例、目标档和候选分界→等观测异组成见证、识别区间、分箱补测条件比较",
+  "project_path": "section-urn--05fda3--p03",
+  "title": "截圆的可辨识边界",
+  "version": "V4",
+  "status": "已通过独立复验",
+  "owner": "/root/p03",
+  "demo": "examples/design/report.json",
+  "run": "python plan.py examples/design/report.json",
+  "verified_code_commit": "aad8ab38e1417f5f0b7e5a44593f039bb2eb2cb9",
+  "claim_event": "20261202-05fda3b412/P03/2",
+  "review": "reviews/README.md"
+}

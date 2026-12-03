@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P04",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P04",
+  "category": "F",
+  "purpose": "空间统计学习者",
+  "core_mechanism": "扫描滑动圆窗测点数方差，比较抖动格点与同密度固定总数随机点，分析有限尺寸误判",
+  "main_user_action": "改变位置抖动、周期边界与窗口尺度",
+  "inputs_outputs": "点列、窗口半径、种子→方差尺度曲线与误判证据",
+  "project_path": "window-grain--05fda3--p04",
+  "title": "圆窗里的点",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "owner": "/root/p04",
+  "demo": "results/comparisons.csv",
+  "run": "python window_grain.py inspect examples/seam.csv --radii .11 .45",
+  "verified_code_commit": "400f891132616240ba08d2d6ce8888180d53aaa0",
+  "claim_event": "20261202-05fda3b412/P04/1",
+  "review": "reviews/README.md"
+}
