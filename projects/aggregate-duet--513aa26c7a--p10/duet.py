@@ -58,8 +58,13 @@ def run(args):
         save(folder/'score.json', score)
         save(folder/'certificate.json', certificate)
         midi(folder/'duet.mid', events, score['bpm'])
-        waveform(folder/'duet.wav', events, score['bpm'])
+        limits = waveform(folder/'duet.wav', events, score['bpm'])
+        if limits:
+            save(folder/'preview-limits.json', limits)
         folder.rename(args.output)
+    if limits:
+        print(f"试听提示 · {len(limits)} 个音短于一个基频周期，可听起音，音高难辨。"
+              f"详见 {args.output/'preview-limits.json'}")
     print(f"{score['title']} · {len(score['sections'])} 乐段 · {len(events)} 音 · {args.output}")
 
 if __name__ == '__main__':

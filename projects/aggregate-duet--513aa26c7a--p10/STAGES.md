@@ -13,3 +13,9 @@
 运行 `SDL_AUDIODRIVER=dummy ffplay -hide_banner -nostats -nodisp -autoexit examples/performance/duet.wav` 完整走过播放器，另用 ffprobe 回读格式。运行 `python3 -B evidence/v1/acoustic.py`，从渲染 PCM 测量 48 个基频；最大绝对误差 0.003 音分，峰值 −12.31 dBFS。[播放日志](evidence/v1/playback.txt) · [逐音测量](evidence/v1/fundamentals.txt)
 
 V1 的可审材料摘要在 [SHA-256 清单](evidence/v1/SHA256SUMS)。实际扬声器、耳机、硬件 MIDI 和课堂节时尚未测试。外部独立审查与基于其发现的修订待进行。
+
+## V2 · 短低音试听
+
+[首轮独立审查](reviews/independent-v1.md)指出 240 BPM、[0,11] 音域和 [1,32,32,32,32,32] 权重会让首音量化为数字零。修复前将该配置延伸至两段，四个半组起点的前 50 帧均为全零。短时槽现在按实际长度同比缩短攻释音包络；不足一个周期时调整起始相位以保留瞬态，同时输出逐音辨识限制。MIDI 和证书共用原事件表。
+
+运行 `python3 -B evidence/v2/extreme.py`，首槽峰值由 0 增至 9491（16 位整数）。在实际 WAV 中拆分声部，首槽上下声部分别达到 8415 和 7006；第一音只长 1.03125 ms，相当于 0.00843 个基频周期。四个分界的 MIDI 音序、起点和聚合均已复核。再次运行 `python3 -B verify.py`，常规样稿导出与 V1 四个文件逐字节一致；逐音 PCM 检验保留 0.003 音分的最大误差。[复现前](evidence/v2/before.txt) · [修复后](evidence/v2/after.txt) · [极端音例](evidence/v2/fixture/edge/duet.wav) · [回归](evidence/v2/regression.txt)
