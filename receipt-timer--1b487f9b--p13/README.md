@@ -50,3 +50,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 - Wireshark 能从真实包迹标注重传、乱序等；本作读取本地 JSON，输出明确的发送端状态及选样依据，不读取 pcap。 [Wireshark TCP Analysis](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html)
 
 [阶段笔记](evidence/stages.md) 记载预设验收条件与验证命令。源码、用例和两条路线均为本批原创。
+
+## 对照同一副本的去程与回程
+
+`python timer.py examples/ferry.json --contrast rfc6298 fixed` 并排报告首个计时或事件差异、共有重发前缀及首个不同的重发尝试。每个到达和由它生成的 ACK 保留原发段号和尝试次数。这样可以区分“ACK 的累积编号”和“触发这条 ACK 的副本”。一个策略此后没有重发会给出空见证，显式回执脚本的来源未知，`route_provenance` 为 false。[逐事件对照](evidence/contrast.json) · [数值与因果回归](evidence/test-v3.txt)

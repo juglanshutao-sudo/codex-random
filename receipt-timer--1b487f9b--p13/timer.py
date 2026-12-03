@@ -118,7 +118,7 @@ class Simulation:
             ways = self.routes[str(n)]
             path = ways[min(count, len(ways) - 1)]
             if path is not None:
-                self.push(self.now + path[0], "data", (n, path[1]))
+                self.push(self.now + path[0], "data", (n, count + 1, path[1]))
 
     def sample(self, r):
         r = Fraction(r)
@@ -139,8 +139,12 @@ class Simulation:
                 continue
             self.busy += (t - self.now) * (self.high > self.acked)
             self.now = t
+            origin_seq = origin_attempt = None
+            if kind == "ack" and isinstance(item, tuple):
+                item, origin_seq, origin_attempt = item
             row = {"t_ms": t, "event": kind, "seq": item, "reason": None,
-                   "sample_seq": None, "sample_ms": None, "attempt": None, "resent_in_ack": []}
+                   "sample_seq": None, "sample_ms": None, "attempt": None, "resent_in_ack": [],
+                   "origin_seq": origin_seq, "origin_attempt": origin_attempt}
             if kind == "send":
                 self.high = item
                 self.transmit(item)
@@ -148,14 +152,15 @@ class Simulation:
                 if self.deadline is None:
                     self.arm()
             elif kind == "data":
-                n, back = item
+                n, attempt, back = item
+                row.update(origin_seq=n, origin_attempt=attempt)
                 row["seq"] = n
                 row["reason"] = "receiver-duplicate" if n in self.received else "receiver-new"
                 self.received.add(n)
                 while self.prefix + 1 in self.received:
                     self.prefix += 1
                 if back is not None:
-                    self.push(t + back, "ack", self.prefix)
+                    self.push(t + back, "ack", (self.prefix, n, attempt))
             elif kind == "timeout":
                 n = self.acked + 1
                 self.transmit(n)
@@ -214,11 +219,44 @@ def render(result, fmt):
         return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     buf = io.StringIO(newline="")
     fields = ("t_ms event seq reason sample_seq sample_ms attempt acked oldest high srtt_ms "
-              "rttvar_ms rto_ms deadline_ms generation resent_in_ack").split()
+              "rttvar_ms rto_ms deadline_ms generation resent_in_ack origin_seq origin_attempt").split()
     writer = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     writer.writerows(result["trace"])
     return buf.getvalue()
+
+
+def contrast(doc, left, right):
+    """Compare sender decisions, then trace a differing copy to its own replies."""
+    if left == right:
+        raise ValueError("请选择两个不同的策略")
+    results = [Simulation(doc, name).run() for name in (left, right)]
+    traces = [result["trace"] for result in results]
+    decisions = [[(r["t_ms"], r["seq"], r["attempt"]) for r in trace
+                  if r["event"] == "timeout"] for trace in traces]
+    shared = 0
+    while shared < min(map(len,decisions)) and decisions[0][shared] == decisions[1][shared]:
+        shared += 1
+    states = ["t_ms","event","seq","rto_ms","deadline_ms","reason"]
+    divergence = None
+    for index in range(max(map(len,traces))):
+        pair = [{k: trace[index][k] for k in states} if index < len(trace) else None
+                for trace in traces]
+        if pair[0] != pair[1]:
+            divergence = pair
+            break
+    paths = []
+    for policy, result, sends in zip((left,right),results,decisions):
+        entry = {"policy":policy, "first_different_retransmit":None, "observations":[]}
+        if shared < len(sends):
+            t, seq, attempt = sends[shared]
+            entry["first_different_retransmit"] = dict(t_ms=t,seq=seq,attempt=attempt)
+            entry["observations"] = [
+                {k:r[k] for k in ("t_ms","event","seq","reason","origin_seq","origin_attempt")}
+                for r in result["trace"] if r["origin_seq"] == seq and r["origin_attempt"] == attempt]
+        paths.append(entry)
+    return dict(policies=[left,right], first_event_or_timer_difference=divergence,
+                common_retransmit_prefix=shared, route_provenance="routes" in doc, paths=paths)
 
 
 def main():
@@ -227,11 +265,15 @@ def main():
     p.add_argument("--policy", choices=POLICIES, default="rfc6298")
     p.add_argument("--format", choices=("table", "json", "csv"), default="table")
     p.add_argument("--output", type=Path)
-    p.add_argument("--compare", action="store_true", help="以 JSON 汇总三个策略")
+    comparison = p.add_mutually_exclusive_group()
+    comparison.add_argument("--contrast", nargs=2, choices=POLICIES, help="追踪两个策略首个不同重发与同一副本的到达和回执")
+    comparison.add_argument("--compare", action="store_true", help="以 JSON 汇总三个策略")
     a = p.parse_args()
     try:
         d = json.loads(a.script.read_text(encoding="utf-8"))
-        if a.compare:
+        if a.contrast:
+            data = json.dumps(contrast(d, *a.contrast),ensure_ascii=False,indent=2) + "\n"
+        elif a.compare:
             data = json.dumps([Simulation(d, mode).run()["summary"] for mode in POLICIES],
                               ensure_ascii=False, indent=2) + "\n"
         else:

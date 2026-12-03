@@ -4,7 +4,7 @@ import unittest
 from decimal import Decimal as D, getcontext, ROUND_CEILING
 from pathlib import Path
 
-from timer import Simulation, validate
+from timer import Simulation, validate, contrast
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,6 +14,22 @@ def sim(events, end, **opts):
 
 
 class Protocol(unittest.TestCase):
+    def test_first_differing_copy_and_receiver_provenance(self):
+        doc = json.loads((ROOT/"examples/ferry.json").read_text())
+        out = contrast(doc, "rfc6298", "fixed")
+        self.assertTrue(out["route_provenance"])
+        self.assertIsNotNone(out["first_event_or_timer_difference"])
+        self.assertNotEqual(*(p["first_different_retransmit"] for p in out["paths"]))
+        for path in out["paths"]:
+            witness = path["first_different_retransmit"]
+            for event in path["observations"]:
+                self.assertEqual((event["origin_seq"], event["origin_attempt"]),
+                                 (witness["seq"], witness["attempt"]))
+                self.assertGreater(event["t_ms"],witness["t_ms"])
+        empty = contrast({"end_ms":500,"events":[]},"rfc6298","fixed")
+        self.assertIsNone(empty["first_event_or_timer_difference"])
+        self.assertFalse(empty["route_provenance"])
+
     def test_new_sample_old_mean_used(self):
         result = sim([[0,"send",1],[600,"ack",1],[700,"send",2],[1000,"ack",2]], 2500)
         last = result["trace"][-1]

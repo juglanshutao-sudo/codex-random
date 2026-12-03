@@ -1,0 +1,80 @@
+{
+  "policies": [
+    "rfc6298",
+    "fixed"
+  ],
+  "first_event_or_timer_difference": [
+    {
+      "t_ms": 600,
+      "event": "ack",
+      "seq": 1,
+      "rto_ms": 1800,
+      "deadline_ms": null,
+      "reason": "sample"
+    },
+    {
+      "t_ms": 600,
+      "event": "ack",
+      "seq": 1,
+      "rto_ms": 1000,
+      "deadline_ms": null,
+      "reason": "sample"
+    }
+  ],
+  "common_retransmit_prefix": 0,
+  "route_provenance": true,
+  "paths": [
+    {
+      "policy": "rfc6298",
+      "first_different_retransmit": {
+        "t_ms": 2500,
+        "seq": 2,
+        "attempt": 2
+      },
+      "observations": [
+        {
+          "t_ms": 2600,
+          "event": "data",
+          "seq": 2,
+          "reason": "receiver-duplicate",
+          "origin_seq": 2,
+          "origin_attempt": 2
+        },
+        {
+          "t_ms": 2670,
+          "event": "ack",
+          "seq": 3,
+          "reason": "karn-ambiguous",
+          "origin_seq": 2,
+          "origin_attempt": 2
+        }
+      ]
+    },
+    {
+      "policy": "fixed",
+      "first_different_retransmit": {
+        "t_ms": 1700,
+        "seq": 2,
+        "attempt": 2
+      },
+      "observations": [
+        {
+          "t_ms": 1800,
+          "event": "data",
+          "seq": 2,
+          "reason": "receiver-duplicate",
+          "origin_seq": 2,
+          "origin_attempt": 2
+        },
+        {
+          "t_ms": 1870,
+          "event": "ack",
+          "seq": 3,
+          "reason": "karn-ambiguous",
+          "origin_seq": 2,
+          "origin_attempt": 2
+        }
+      ]
+    }
+  ]
+}

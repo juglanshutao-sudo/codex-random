@@ -12,9 +12,9 @@
     "重传计时器",
     "累计确认"
   ],
-  "status": "账本证据已修正",
-  "version": "V2",
+  "status": "待独立终验",
+  "version": "V3",
   "run": "python timer.py examples/ledger.json",
-  "demo": "evidence/ledger.txt",
+  "demo": "evidence/contrast.json",
   "review": "reviews/"
 }
