@@ -18,7 +18,7 @@ def path(x, start, stop, steps, nodes):
         transition = 2 * math.atanh(m) / m
     else:
         transition = (math.log1p(-x) - math.log(x)) / m
-    spinodal = 1/(2*x*(1-x))
+    spinodal = 2/(1-m*m) if abs(m) < 0.5 else 1/(2*x*(1-x))
     if not math.isfinite(spinodal):
         raise ValueError("local-instability threshold exceeds the numerical range")
     samples = {start + i*(stop-start)/(steps-1) for i in range(steps)}
