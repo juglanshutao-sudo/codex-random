@@ -1,0 +1,11 @@
+python3 -B dimer.py study --out <new_directory> (exit 0)
+  report.md: identical, SHA256 a116e53c1718bc4931658089427c335bc9402230b88193ed601e0de2f735a416
+  summary.json: identical, SHA256 805ac254cdbd9d8eeeb2b10f60cf77fd73166c12cd358b47f3eb0441daa4613b
+  trials.csv: identical, SHA256 3a18744c4da40190375b7ad3a5137921103a31a32b192b9ea7b2a45b11da8e6c
+  unique trial keys: 4800 / 4800
+python3 -B dimer.py explore --out <new_directory> (exit 0)
+  report.md: identical, SHA256 34612b5da1ad4c64c95a54ec88e9435c20c6c330dcdfaeb99bac334630920eff
+  summary.json: identical, SHA256 7bd12f1e8f81a0b55bccf023375fe10b158534e2eba386e1b56f839f6ddfcec6
+  trials.csv: identical, SHA256 602bfd24959c2a1bbf38c85b272f4eb2aaea86940bd1b42a71ac9dab43dfb256
+  unique trial keys: 10800 / 10800
+nested under a file: 输出失败（examples/registered/report.md/nested）：父路径中包含普通文件：examples/registered/report.md。请指定可写的新目录。 exit 2

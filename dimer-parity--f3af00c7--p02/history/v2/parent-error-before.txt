@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/dimer-parity--f3af00c7--p02/dimer.py", line 173, in <module>
+    main()
+  File "/workspace/lab-f3af00c7/dimer-parity--f3af00c7--p02/dimer.py", line 161, in main
+    args.out.mkdir(parents=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+NotADirectoryError: [Errno 20] Not a directory: 'examples/registered/report.md/nested'

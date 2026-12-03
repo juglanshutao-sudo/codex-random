@@ -4,19 +4,32 @@
 
 [查看四种布局的报告](examples/registered/report.md) · [逐次实验数据](examples/registered/trials.csv) · [精确分数与模拟分层结果](examples/registered/summary.json) · [实验前登记](PREREGISTRATION.md)
 
+## 控制空档方差后，还差多少？
+
+探索性对照固定 8 个障碍和同样多的自由格。偶数组用一段 m−2、六段 m、一段 m+2。奇数组用四段 m−1 和四段 m+1。两组的均长相同，总体方差都为 1 格²。下表以可用格为分母，给出两组终态覆盖率的解析差值。
+
+|平均空档 m|均匀组减奇数组（百分点）|等方差偶数组减奇数组（百分点）|
+|---:|---:|---:|
+|4|8.3333|9.1667|
+|6|0.7407|0.9788|
+|8|0.0397|0.0617|
+
+平均空档 4 格时，控制方差后仍可见约 9 点的差距。8 格时，等方差差值只有 5/81 个百分点，1,200 次/组的模拟点估计甚至反号。6 格等方差组的近似 95% 模拟区间略高于精确差值，保留的三组种子可用于检查这一波动。两组的四阶中心矩仍分别为 4 与 1 格⁴，故对照可排除仅以均值和方差解释结果，尚不足以识别普适的奇偶效应。9 个探索布局的结果与 4 个预登记布局单列。[探索报告](examples/exploratory/report.md) · [含每种终态精确概率和实测频数的 JSON](examples/exploratory/summary.json) · [10,800 条探索试次](examples/exploratory/trials.csv)
+
 ## 独立运行
 
 在本目录运行，验证环境为 Linux、CPython 3.12.14，仅需标准库。默认实验在普通 CPU 上几秒内完成。版本间随机数实现可能改变逐行样本，解析结果与实现版本无关。
 
 ```sh
 python3 -B dimer.py study
+python3 -B dimer.py explore --out my-exploration
 python3 -B dimer.py study --means 4,6 --blocks 8 --reps 400 --seeds 17,83,907 --out my-study
 python3 -B dimer.py layout --gaps 0,4,3,1 --seeds 11 --reps 20
 python3 -B -m unittest discover -s tests -v
 python3 -B history/v0/kernel.py
 ```
 
-`study` 中的平均空档与阻塞数均为正偶数。模板按登记的两种布局各跑一遍。`layout` 依次输入每个障碍之后的自由格数，0 代表相邻障碍；分母需要至少一个自由格。两个模式均可调整每个种子的重复数与互异的整数种子。输出目录必须是一个新路径。可另给目录名保留此前的数据。[自定布局输出](examples/custom/report.md)
+`study` 中的平均空档与阻塞数均为正偶数。模板按登记的两种布局各跑一遍。`layout` 依次输入每个障碍之后的自由格数，0 代表相邻障碍；分母需要至少一个自由格。三个模式均可调整每个种子的重复数与互异的整数种子。输出目录必须是一个新路径。程序在目标旁写临时目录，三份文件就绪后一次更名发布。路径含普通文件时，换用可写的新目录即可重试。[自定布局输出](examples/custom/report.md)
 
 ## 方法与数据复核
 
@@ -26,19 +39,26 @@ python3 -B history/v0/kernel.py
 4. CSV 一行表示一次全环排列。将每布局的占用数取均值，除以其自由格数即得模拟覆盖率。独立样本均值差的标准误使用两组样本方差除以各自样本量后相加再开方。报告给出均值差 ±1.96 个标准误；此正态近似在很少重复时不可靠。判定 5 个百分点阈值使用解析分数。
 5. 所有 4,800 次登记实验均保留。JSON 的 `exact_sites` 与 `exact_difference_pp` 分别以分数字符串表示格数和百分点，`se_sites` 单位为格。容量与占用的差按格数计；逐种子平均也用格数。小路径另由全排列枚举校验，覆盖 0 至 8 格。测试也枚举细小整环并核对阻塞不变、首尾接边、终态极大与上界。
 
+6. 探索性实验额外计算占用数的完整概率分布。短路径状态用自由格位掩码表示。从当前全部可行边中等概率选择下一次落子，递归到无可行落子。全环均匀排列在各空档内诱导出独立的边序，故路径分布逐项卷积得到整环分布。程序以分布均值检查 U(n) 解、以支持集端点检查容量，还输出精确终态方差、理论均值标准误与达到容量的概率。穷举限于内置的短路径，用户自选的更长布局仍使用线性步数的有理数期望递推。
+
 ## 研究依据与边界
 
+- Flory 在 1939 年研究乙烯基聚合物相邻取代基的成对反应。Redner 将无障碍无限链的终态结果追溯至这项工作。本项目使用有限路径的相邻配对条件，并显式指定杂质布局。[Flory 原始论文](https://doi.org/10.1021/ja01875a053)
 - Redner 的讲义第 2.1 节给出无障碍、无限均匀一维晶格的堵塞极限 1−exp(−2)。本实验固定有限间距和障碍数，测终态；讲义中的时间演化没有纳入本版。[Four Lectures on Non-Equilibrium Statistical Physics](https://boulderschool.yale.edu/sites/default/files/files/boulder-lectures-sr_02.pdf)
 - Lee 的无序基底研究比较杂质初始条件、堵塞极限的解析解与模拟，说明初态的选择有物理含义。本实验将障碍位置固定，直接控制空档长度多重集；无法据此推断随机杂质密度扫描的极小值。依据出版商摘要。[Effects of impurities in random sequential adsorption on a one-dimensional substrate](https://journals.aps.org/pre/abstract/10.1103/PhysRevE.55.3731)
 - Privman 与 Yan 研究格点定位容差，发现收敛速率和部分参数下的终态覆盖率都会变化。本文将格位当作精确点，不能外推到允许沉积在小区间的实验体系。依据作者摘要。[Random sequential adsorption on imprecise lattice](https://pubmed.ncbi.nlm.nih.gov/27369530/)
 
-同一多重集仅调换顺序不会改变解析期望。该模型较适合研究固定障碍之间的有限段，单靠这两个尺度无法推出普适奇偶定律。输出的数值为模型与仿真结果。
+同一多重集仅调换顺序不会改变解析期望。该模型较适合研究固定障碍之间的有限段，单靠所选的三个尺度无法推出普适奇偶定律。输出的数值为模型与仿真结果。
 
 ## 开发证据与归属
 
 |阶段|目标与改动|验证|保留的问题|
 |---|---|---|---|
 |V0|先冻结问题、阈值和种子，再以枚举与朴素递推检验首落分割|[可执行探针](history/v0/kernel.py) 与 [0–8 格输出](history/v0/enumeration.csv) 逐项一致|未建跨越首尾的整环模拟与覆盖率统计|
-|V1|新增整环采样、精确容量和期望、固定种子分层、CLI 以及 CSV/JSON/报告|[测试实录](history/v1/tests.txt) 与 [主报告](examples/registered/report.md)|等待独立复现和审查|
+|V1|新增整环采样、精确容量和期望、固定种子分层、CLI 以及 CSV/JSON/报告|[测试实录](history/v1/tests.txt) 与 [主报告](examples/registered/report.md)|独立复现一致，A 提出方差匹配，B 复现输出路径报错，C 提议检验 m=8|
+|V2|修复 B 指出的报错与部分文件写入，依 A 增加方差相同的对照|[V2 差异](history/v2/dimer-v1-to-v2.patch)、[9 项测试](history/v2/tests.txt)、[双尺度对照](history/v2/control-report.md)|需检验大尺度微小差值、几何容量的达到概率|
+|V3|依 C 扩到 m=8，结合 B 的独立状态枚举思路求完整终态分布，增加容量达到率和精确方差|[探索设计](history/v3/EXPLORATION.md)、[10 项测试](history/v3/tests.txt)、[复现记录](history/v3/reproduction.txt)|等方差组的高阶矩不同，V3 等待独立复验|
+
+V1 三项独立评审绑定提交 7695ce8a74004e1910cb1d84980c95a15f490c79。A 检查了文献和问题范围，B 检查了方法及导出工作流，C 逐项复现原始数据并测试反例。V2 的变更文件和哈希记录对应 V2 时点。
 
 项目 P02，批次 20261202-f3af00c7，目录 dimer-parity--f3af00c7--p02，负责人 /root/p02。使用 Python 标准库、命令行与公开文献。代码、说明和本项目产生的实验数据按 [MIT 许可证](LICENSE) 发布。文献版权归原权利人，链接指向作者或发布机构。
