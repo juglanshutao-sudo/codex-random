@@ -1,0 +1,23 @@
+Python 3.12.14
+tutorial MD 3600 NE/TVD (27.21832858, 19.45077376, 94.01234328) DLS 12.95165072
+volve-f1 MD 3540.5 NE/TVD (7.64747883, -12.40891385, 3099.02725426) DLS 0.05392096
+volve-f1 MD 3580.5 NE/TVD (15.17539908, -24.56945652, 3136.3829766) DLS 0.15010269
+volve-f1 MD 3620.3 NE/TVD (22.73812243, -36.57418373, 3173.56806042) DLS 0.13456771
+volve-f1 MD 3632 NE/TVD (24.97724013, -40.0943152, 3184.49898108) DLS 0.00000000
+PASS: published tutorial and four real-field intervals
+test_antipodal_and_almost_antipodal_report_interval (test_cli.TrajectoryCLI.test_antipodal_and_almost_antipodal_report_interval) ... ok
+test_archive_reopens_without_csv_and_rejects_tamper (test_cli.TrajectoryCLI.test_archive_reopens_without_csv_and_rejects_tamper) ... ok
+test_atomic_output_and_protect_source (test_cli.TrajectoryCLI.test_atomic_output_and_protect_source) ... ok
+test_bad_inputs_and_frame (test_cli.TrajectoryCLI.test_bad_inputs_and_frame) ... ok
+test_cross_north_and_arc_subdivision (test_cli.TrajectoryCLI.test_cross_north_and_arc_subdivision) ... ok
+test_field_reference (test_cli.TrajectoryCLI.test_field_reference) ... ok
+test_near_parallel_resolves_tiny_arc (test_cli.TrajectoryCLI.test_near_parallel_resolves_tiny_arc) ... ok
+test_published_two_station_example (test_cli.TrajectoryCLI.test_published_two_station_example) ... ok
+test_quarter_circle_arbitrary_md_and_left_interval (test_cli.TrajectoryCLI.test_quarter_circle_arbitrary_md_and_left_interval) ... ok
+test_vertical_tie_in_and_rising_leg (test_cli.TrajectoryCLI.test_vertical_tie_in_and_rising_leg) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.567s
+
+OK
+PASS: offline archive matches CSV input and the published demo transcript byte for byte
