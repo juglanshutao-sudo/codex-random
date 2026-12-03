@@ -8,6 +8,42 @@
   "title": "最后一块版",
   "summary": "观者观看同一木版不可逆地逐次减刻怎样累积一组彩印",
   "core_mechanism": "不可逆存留掩模、逐层叠印与套印偏移，通过阶段试样展示被后续刻除的色层",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V3",
+  "status": "已冻结，独立读图复验通过",
+  "form": "原创数字减版木刻三联、交互图册、A4 PDF、镜像刻制单、分色 CLI",
+  "name": "最后一块版 · 过汊",
+  "purpose": "观者观看同一木版不可逆地逐次减刻怎样累积一组彩印",
+  "interaction": "从成品选一道墨、翻转纸版、逐格查看受墨历程、下载镜像刻制单",
+  "keywords": [
+    "reduction woodcut",
+    "progressive proof",
+    "misregistration",
+    "heron",
+    "减版木刻"
+  ],
+  "run": "python3 -m http.server 8016 --bind 127.0.0.1",
+  "demo": "index.html",
+  "entry": "index.html",
+  "review": "review.md",
+  "verification": "python3 -B verify.py",
+  "examples": [
+    "output/folio.pdf",
+    "output/edition.jpg",
+    "examples/target.png",
+    "examples/fitted/fit.json"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-edition.jpg",
+    "evidence/v2-edition.jpg",
+    "evidence/verification.json",
+    "evidence/browser.json",
+    "output/witness.png"
+  ],
+  "stages": {
+    "V0": "probe.py",
+    "V1": "evidence/v1-states.json",
+    "V2": "review.md",
+    "V3": "witness.py"
+  }
 }

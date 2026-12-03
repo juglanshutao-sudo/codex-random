@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from artwork import compose, W, H, GAP
 from witness import locate, witness_sheet
+from booklet import make_book
 from press import INKS, PAPER, Ink, palette, reductions, shift, coat, fit, soften_single_cells
 
 OUT=Path('output')
@@ -149,6 +150,7 @@ def edition():
                 stress=cases,witness=spot)
     (OUT/'run.json').write_text(json.dumps(report,indent=2))
     (OUT/'atlas.js').write_text('window.ATLAS='+json.dumps(dict(report=report,compressedGrid=grid_data(depth)),separators=(',',':'))+';')
+    make_book(OUT,report,font)
     return report
 
 def custom(args):
