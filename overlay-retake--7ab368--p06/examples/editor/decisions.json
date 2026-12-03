@@ -1,0 +1,54 @@
+{
+  "old_sha256": "8da4b8daaf299c5acd17cc60ceed0ccaca2659616cd281b24110fadd16061e8a",
+  "new_sha256": "1d842e0ee0eec4a45336d121b1e20ba2373047260d21c4b210cbe6ff8f67d6ec",
+  "decisions": [
+    {
+      "target": "EPUB/revised-1.xhtml#repeat-a",
+      "action": "REUSE",
+      "source": "EPUB/old-1.xhtml#repeat-a",
+      "note": "样书编辑按脚本旧定位选定此提示的版本。"
+    },
+    {
+      "target": "EPUB/revised-1.xhtml#repeat-b",
+      "action": "REUSE",
+      "source": "EPUB/old-1.xhtml#repeat-b",
+      "note": "样书编辑按脚本旧定位选定此提示的版本。"
+    },
+    {
+      "target": "EPUB/revised-1.xhtml#scale",
+      "action": "RECORDED",
+      "file": "pickups.mp3",
+      "begin": "0s",
+      "end": "1.99s",
+      "note": "样书新读段；时间按合成 PCM 样本计数。",
+      "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+    },
+    {
+      "target": "EPUB/revised-1.xhtml#turn1",
+      "action": "RECORDED",
+      "file": "pickups.mp3",
+      "begin": "1.99s",
+      "end": "2.975s",
+      "note": "样书新读段；时间按合成 PCM 样本计数。",
+      "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+    },
+    {
+      "target": "EPUB/revised-1.xhtml#turn2",
+      "action": "RECORDED",
+      "file": "pickups.mp3",
+      "begin": "2.975s",
+      "end": "4.22s",
+      "note": "样书新读段；时间按合成 PCM 样本计数。",
+      "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+    },
+    {
+      "target": "EPUB/revised-2.xhtml#new",
+      "action": "RECORDED",
+      "file": "pickups.mp3",
+      "begin": "4.22s",
+      "end": "5.465s",
+      "note": "样书新读段；时间按合成 PCM 样本计数。",
+      "sha256": "08521f9295112d7597d8f6cc7bbbaafe4d553bd7a06cdf9e0c923e84d322490f"
+    }
+  ]
+}

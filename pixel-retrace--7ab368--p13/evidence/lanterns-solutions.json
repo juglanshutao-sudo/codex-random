@@ -1,0 +1,230 @@
+{
+  "before": [
+    "nnnknnnnnknnnnnknnn",
+    "nncccnnncccnnncccnn",
+    "ncccccncccccncccccn",
+    "nckckcnckckcnckckcn",
+    "nncccnnncccnnncccnn",
+    "nnnknnnnnknnnnnknnn",
+    "nnncnnnnncnnnnncnnn",
+    "nnnnnnnnnnnnnnnnnnn"
+  ],
+  "enumerated": 12,
+  "rejected": {
+    "goal": 9
+  },
+  "candidates": [
+    {
+      "id": "literal/b",
+      "source_lines": 1,
+      "collateral": 2,
+      "delta": [
+        [
+          3,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          15,
+          2,
+          "c",
+          "b"
+        ]
+      ],
+      "diff": [
+        "--- before.loom",
+        "+++ after.loom",
+        "@@ -8,7 +8,7 @@",
+        " tile lamp",
+        " ..k..",
+        " .ccc.",
+        "-ccccc",
+        "+ccbcc",
+        " ckckc",
+        " .ccc.",
+        " ..k.."
+      ],
+      "after": [
+        "nnnknnnnnknnnnnknnn",
+        "nncccnnncccnnncccnn",
+        "nccbccnccbccnccbccn",
+        "nckckcnckckcnckckcn",
+        "nncccnnncccnnncccnn",
+        "nnnknnnnnknnnnnknnn",
+        "nnncnnnnncnnnnncnnn",
+        "nnnnnnnnnnnnnnnnnnn"
+      ],
+      "source": "// Lantern festival. Three impressions share one carved block.\ncanvas 19 8 n\nink n #182A37\nink c #F3BB64\nink k #66503E\nink r #E85A50\nink b #68BCCC\ntile lamp\n..k..\n.ccc.\nccbcc\nckckc\n.ccc.\n..k..\n..c..\nend\ndraw row lamp 1 0 3 6 0 -\n"
+    },
+    {
+      "id": "shade/b",
+      "source_lines": 1,
+      "collateral": 14,
+      "delta": [
+        [
+          8,
+          1,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          1,
+          "c",
+          "b"
+        ],
+        [
+          10,
+          1,
+          "c",
+          "b"
+        ],
+        [
+          7,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          8,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          10,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          11,
+          2,
+          "c",
+          "b"
+        ],
+        [
+          7,
+          3,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          3,
+          "c",
+          "b"
+        ],
+        [
+          11,
+          3,
+          "c",
+          "b"
+        ],
+        [
+          8,
+          4,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          4,
+          "c",
+          "b"
+        ],
+        [
+          10,
+          4,
+          "c",
+          "b"
+        ],
+        [
+          9,
+          6,
+          "c",
+          "b"
+        ]
+      ],
+      "diff": [
+        "--- before.loom",
+        "+++ after.loom",
+        "@@ -15,3 +15,4 @@",
+        " ..c..",
+        " end",
+        " draw row lamp 1 0 3 6 0 -",
+        "+shade row 1 c b"
+      ],
+      "after": [
+        "nnnknnnnnknnnnnknnn",
+        "nncccnnnbbbnnncccnn",
+        "ncccccnbbbbbncccccn",
+        "nckckcnbkbkbnckckcn",
+        "nncccnnnbbbnnncccnn",
+        "nnnknnnnnknnnnnknnn",
+        "nnncnnnnnbnnnnncnnn",
+        "nnnnnnnnnnnnnnnnnnn"
+      ],
+      "source": "// Lantern festival. Three impressions share one carved block.\ncanvas 19 8 n\nink n #182A37\nink c #F3BB64\nink k #66503E\nink r #E85A50\nink b #68BCCC\ntile lamp\n..k..\n.ccc.\nccccc\nckckc\n.ccc.\n..k..\n..c..\nend\ndraw row lamp 1 0 3 6 0 -\nshade row 1 c b\n"
+    },
+    {
+      "id": "fork/b",
+      "source_lines": 10,
+      "collateral": 0,
+      "delta": [
+        [
+          9,
+          2,
+          "c",
+          "b"
+        ]
+      ],
+      "diff": [
+        "--- before.loom",
+        "+++ after.loom",
+        "@@ -15,3 +15,13 @@",
+        " ..c..",
+        " end",
+        " draw row lamp 1 0 3 6 0 -",
+        "+tile fork",
+        "+..k..",
+        "+.ccc.",
+        "+ccbcc",
+        "+ckckc",
+        "+.ccc.",
+        "+..k..",
+        "+..c..",
+        "+end",
+        "+swap row 1 fork"
+      ],
+      "after": [
+        "nnnknnnnnknnnnnknnn",
+        "nncccnnncccnnncccnn",
+        "ncccccnccbccncccccn",
+        "nckckcnckckcnckckcn",
+        "nncccnnncccnnncccnn",
+        "nnnknnnnnknnnnnknnn",
+        "nnncnnnnncnnnnncnnn",
+        "nnnnnnnnnnnnnnnnnnn"
+      ],
+      "source": "// Lantern festival. Three impressions share one carved block.\ncanvas 19 8 n\nink n #182A37\nink c #F3BB64\nink k #66503E\nink r #E85A50\nink b #68BCCC\ntile lamp\n..k..\n.ccc.\nccccc\nckckc\n.ccc.\n..k..\n..c..\nend\ndraw row lamp 1 0 3 6 0 -\ntile fork\n..k..\n.ccc.\nccbcc\nckckc\n.ccc.\n..k..\n..c..\nend\nswap row 1 fork\n"
+    }
+  ],
+  "anchor": [
+    9,
+    2
+  ]
+}

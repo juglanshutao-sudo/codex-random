@@ -1,0 +1,8 @@
+options () rc 0 err 
+options ('--check', '--sample', 'U1488A-14H-3-113-115') rc 0 err 
+evidence lookup fields ['summary', 'pieces'] sample U1488A-14H-3-113-115 decision lost pieces 1
+options ('--check', '--reverse') rc 2 err splice-recall: replay differs in manifest.json; check case, direction and archived report
+options ('--check', '--sample', 'absent') rc 2 err splice-recall: unknown sample in checked report: 'absent'
+options ('--check',) rc 2 err splice-recall: replay differs in manifest.json; check case, direction and archived report
+options ('--check',) rc 2 err splice-recall: replay differs in pieces.csv; check case, direction and archived report
+verified read-only behavior on original and altered archive
