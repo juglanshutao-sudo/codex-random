@@ -7,9 +7,9 @@
 | P01 | [岸槛上的静水](../../../sill-balance--1a2cc0--p01/) | F | 更改底形、水深和扰动幅值，重放两种通量更新的岸线和误差。 | V1 冻结，独立评审排队或进行中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/0dfe6b064ac820a9b663f29d87d6932c64516078) |
 | P02 | [浅拱的折返平衡线](../../../arch-turn--1a2cc0--p02/) | F | 调矢高跨比和步长，逐点追踪双杆桁架平衡曲线。 | V1 冻结，待三方评审 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/36eae7ec87a47ea74de1a3a848d1a8e21ccf44dd) |
 | P03 | [前缀之外的载波](../../../prefix-window--1a2cc0--p03/) | F | 改前缀长度、FFT 窗起点与载波频偏，在连续符号流中测等化后 EVM。 | V1 定版，等待独立评审或复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/fecd5f6993a1b2442c6260d97f94a36439d3f8c3) |
-| P04 | 曲线移动后的久期 | F | 输入零息现金流期限和合成即期曲线，扫描平移、扭转与凸起，比较资金匹配、久期匹配、关键期限对冲。 | 已登记 |
+| P04 | [曲线移动后的久期](../../../curve-hedge--1a2cc0--p04/) | F | 输入零息现金流期限和合成即期曲线，扫描平移、扭转与凸起，比较资金匹配、久期匹配、关键期限对冲。 | 预注册冲击实验已冻结，三方评审中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d6cecf25e6a31d5eba7b2faef9c492446520bea8) |
 | P05 | [河流基流分割台](../../../baseflow-turns--1a2cc0--p05/) | C | 导入 USGS 测站日均流量，选定连续分析时段与分块参数，导出基流、快流、转折证据和水文过程图。 | V1 冻结，独立评审排队或进行中 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/0dfe6b064ac820a9b663f29d87d6932c64516078) |
-| P06 | 乐队变调双谱夹 | C | 打开 ChordPro 歌谱，指定升降半音和演奏变调夹，导出对应两份可打印/可再编辑的谱。 | 已登记 |
+| P06 | [乐队变调双谱夹](../../../capo-bandbook--1a2cc0--p06/) | C | 打开 ChordPro 歌谱，指定升降半音和演奏变调夹，导出对应两份可打印/可再编辑的谱。 | 双谱生成、回读及打印 V1 已冻结 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d4aa6f48443423dac653ba41f365218255f39fb8) |
 | P07 | 电台通联方格成绩单 | C | 导入 ADIF，选择本台地点及波段，检查每个方格的代表 QSO、确认来源和待补记录，导出方格表。 | 已登记 |
 | P08 | 测站无冻期年历 | C | 导入实测站 GHCN 日最低温，指定冻结阈值和试种起止月日，导出年历并计算历史上整个试种窗口无冻结的年份比例。 | 已登记 |
 | P09 | [合队之线 · Gather Lines](../../../gather-lines--1a2cc0--p09/) | B | 选择行外围棋子，读出整条直线的棋子总数，按该距离跃过己子或吃掉敌子，以八邻连通全军取胜。可从定式、原创残局或常规开局挑战电脑与同机朋友。 | V1 定版，等待独立评审或复验 · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/fecd5f6993a1b2442c6260d97f94a36439d3f8c3) |
