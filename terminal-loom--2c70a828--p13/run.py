@@ -3,12 +3,12 @@
 import argparse
 from contextlib import ExitStack
 import json
-import os
 from pathlib import Path
 import sys
 import tempfile
 
 from loom import Fault, MAX_PROGRAM, expand
+from publish import publish
 
 
 def unescape(text):
@@ -114,10 +114,12 @@ def main(argv=None):
                 raw.close()
             if trace:
                 trace.close()
+            files = []
             if args.out:
-                os.replace(raw.name, args.out)
+                files.append((raw.name, args.out))
             if trace:
-                os.replace(trace.name, args.trace)
+                files.append((trace.name, args.trace))
+            publish(files)
             print(data.hex())
     except (Fault, ValueError, OSError, ImportError) as exc:
         print(f"loom: {exc}", file=sys.stderr)
