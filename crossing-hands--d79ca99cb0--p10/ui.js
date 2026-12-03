@@ -79,8 +79,15 @@
   function positionText(s) {
     return s.pos.map((n,i)=>colors[i]+" "+pad(n)+" · "+(s.load[i]===null?"empty":names[s.load[i]].toLowerCase())).join("   /   ");
   }
-  function stopsText(s) {
-    return s.stops.map(p=>names[p.cargo]+(p.delivered?" delivered":" stamped")+" at "+pad(p.at)).join(". ");
+  function renderRecord() {
+    const completedStates=states.slice(1,completed+1);
+    $("log").innerHTML=completedStates.map((state,i)=>{
+      const card=level().deck[queue[i]];
+      const events=PostScore.cardEvents(states[i],state,card);
+      const count=state.exchanges.length;
+      const details=events.map(e=>'<div class="entry"><span class="time">t = '+e.time+'</span><div><strong>'+e.title+'</strong><span>'+e.detail+'</span></div></div>').join("");
+      return '<li><details '+(i===completed-1?'open':'')+'><summary>Card '+idLabel(queue[i])+' · '+count+(count===1?' exchange':' exchanges')+'</summary><div class="eventlist"><p>Departure · '+positionText(states[i])+'</p>'+details+'<p>After arrival · '+PostScore.owners(state.load)+'</p></div></details></li>';
+    }).join("");
   }
   function status(title,detail) {
     $("status").textContent=title;
@@ -121,7 +128,7 @@
     $("dial").setAttribute("aria-label",positionText(current));
     $("logwrap").hidden=!completed;
     $("logcount").textContent=completed+" / "+queue.length+" CARDS";
-    $("log").innerHTML=states.slice(1,completed+1).map((s,i)=>'<li><b>Card '+idLabel(queue[i])+' · '+(s.exchanges.length===1?'1 exchange':s.exchanges.length+' exchanges')+'</b>'+positionText(s)+'. '+stopsText(s)+'</li>').join("");
+    renderRecord();
     $("storemsg").textContent=storageNotice;
     $("bestcount").textContent=Object.keys(data.best).length+" / "+Routes.length+" ROUTES DELIVERED";
   }

@@ -19,3 +19,11 @@ Ran `python tests/browser.py evidence` with real Chromium, a temporary localhost
 Opened the saved screenshots. On desktop the dial, both current destinations and instruction buttons share one view. Phone stacking keeps the card buttons visible near the bottom of the initial viewport; the Run button and record require scrolling. In the paused image both hands physically moved away from their departure marks. On completion the marker icons clear, both slips receive checks, and the two-card dispatch record accounts for the letter and parcel independently. [Desktop](evidence/v1-desktop.png) · [Delivered](evidence/v1-delivered.png) · [Phone](evidence/v1-mobile.png) · [Paused touch replay](evidence/v1-touch-pause.png)
 
 Independent review is scheduled by the batch lead after freezing V1. No independent score or player study is claimed.
+
+## V2 · account for every handoff
+
+Read the independent V1 arts review for this batch, then reproduced its exact fourth-route BE example in a reduced-motion browser. The frozen V1 record ended with two exchanges and the final positions. [Reproduction text](evidence/v2-before.txt)
+
+Crossing calculations now retain exact integer travel and speed. A shared score enumerates each meeting in temporal order with its simplified fraction of the card duration, clockwise station interval and before/after load assignment. Arrival and service form a separate row, even when the last meeting and a stamp share t=1. Every completed card has a keyboard-accessible disclosure. Both motion modes read the same permanent event sequence.
+
+`node tests/score.js` checks the two carrier reversals, time fractions, cross-seam position, a card with no meeting, empty hands and endpoint ordering. `PYTHONDONTWRITEBYTECODE=1 python tests/event_browser.py evidence` actually dispatched BE and CE on desktop and phone-sized Chromium. In BE the exchanged parcel rides blue from 3/16 to 15/16; CE shows a 00 exchange before blue stamps the letter. Tested closing and reopening the disclosure by keyboard. [Engine result](evidence/v2-score.txt) · [Browser result](evidence/v2-browser.txt) · [Desktop record](evidence/v2-desktop-record.png) · [Phone record](evidence/v2-mobile-record.png)

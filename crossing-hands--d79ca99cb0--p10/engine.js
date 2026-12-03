@@ -11,7 +11,7 @@
     const events = [];
     for (let distance = first; distance <= speed; distance += size) {
       const time = distance / speed;
-      events.push({time, angle: mod(a + clockwise * time)});
+      events.push({time, distance, speed, angle: mod(a + clockwise * time)});
     }
     return events;
   }
