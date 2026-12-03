@@ -1,0 +1,45 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+chain {"final_closed_peaks": 15, "reason": "closed", "rounds": 4, "status": "closed", "verified": true}
+byte-identical export b362f218e6451cd73ec95759dae77af9fc15063a97af0d05180e936a2a524f81
+结果 closed / closed
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+R4  "aba" → "b"   （第 2 轮分歧）
+R5  "ba" → "ab"   （第 3 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  add
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+第 3 轮  已检查 3 个峰  add
+  "abaa" —R1@2→ "ab"
+  "abaa" —R4@0→ "ba"
+第 4 轮  已检查 15 个峰  closed
+查询 canonical  "aab" —R1@0→ "b"
+查询 canonical  "baba" —R5@0→ "abba" —R2@0→ "a"
+查询 canonical  ε
+查询 canonical  "aaa" —R1@0→ "a"
+budget {"final_closed_peaks": null, "reason": "new_rules", "rounds": 2, "status": "budget", "verified": true}
+byte-identical export 4398998c3bfc8b08de4379df22f985e182e2909486da96b2df5308705ad1601d
+结果 budget / new_rules
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  new_rules
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+查询 irreducible  "b"
+查询 irreducible  "aab" —R1@0→ "b"
+containment {"final_closed_peaks": 18, "reason": "closed", "rounds": 4, "status": "closed", "verified": true}
+shortlex {"final_closed_peaks": 2, "reason": "closed", "rounds": 1, "status": "closed", "verified": true}
+edited word bbbbbb -> a
+wrong original 错误：外部输入绑定失败：报告与指定原始输入不符
+missing peak 错误：漏检临界峰
+write over input 错误：输出路径与输入相同
+duplicate key 错误：JSON 含重复字段 alphabet
+unknown symbol 错误：等式 1 须为两个仅含表内符号且至多 64 码点的字符串

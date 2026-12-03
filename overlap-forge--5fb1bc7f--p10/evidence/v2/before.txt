@@ -1,0 +1,106 @@
+test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) ... 
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding=None) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding=[]) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={}) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={'alphabet': []}) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={'alphabet': ['z', 'a'], 'equations': [['za', 'az'], ['zz', '']], 'words': ['azaz', 'zzaaaz', 'az', '']}) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding=None) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding=[]) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={}) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={'alphabet': []}) ... FAIL
+  test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={'alphabet': ['z', 'a'], 'equations': [['za', 'az'], ['zz', '']], 'words': ['azaz', 'zzaaaz', 'az', '']}) ... FAIL
+test_direct_explicit_null (test_binding.ExternalBinding.test_direct_explicit_null) ... FAIL
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 28, in test_cli_external_input_matrix
+    self.assertEqual(proc.returncode, 0 if index == len(values)-1 else 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：输入须为 JSON 对象\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：字母表须含 1–32 个字母\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={'alphabet': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：字母表须含 1–32 个字母\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='verify', binding={'alphabet': ['z', 'a'], 'equations': [['za', 'az'], ['zz', '']], 'words': ['azaz', 'zzaaaz', 'az', '']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：报告与指定原始输入不符\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 28, in test_cli_external_input_matrix
+    self.assertEqual(proc.returncode, 0 if index == len(values)-1 else 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：输入须为 JSON 对象\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：字母表须含 1–32 个字母\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={'alphabet': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：字母表须含 1–32 个字母\n'
+
+======================================================================
+FAIL: test_cli_external_input_matrix (test_binding.ExternalBinding.test_cli_external_input_matrix) (mode='explain', binding={'alphabet': ['z', 'a'], 'equations': [['za', 'az'], ['zz', '']], 'words': ['azaz', 'zzaaaz', 'az', '']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 31, in test_cli_external_input_matrix
+    self.assertIn("绑定", proc.stderr)
+AssertionError: '绑定' not found in '错误：报告与指定原始输入不符\n'
+
+======================================================================
+FAIL: test_direct_explicit_null (test_binding.ExternalBinding.test_direct_explicit_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/overlap-forge--5fb1bc7f--p10/tests/test_binding.py", line 36, in test_direct_explicit_null
+    with self.assertRaisesRegex(ValueError, "绑定"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.599s
+
+FAILED (failures=11)

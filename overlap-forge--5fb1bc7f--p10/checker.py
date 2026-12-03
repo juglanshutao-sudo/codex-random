@@ -64,11 +64,20 @@ def check_trace(w, trace, rules, allowance):
     return w, done
 
 
-def verify(report, against=None):
+UNBOUND = object()
+
+
+def verify(report, against=UNBOUND):
     require(isinstance(report, dict) and report.get("format") == "overlap-forge/1", "报告格式错误")
+    require(set(report) == {"format", "input", "status", "reason", "rules", "rounds", "used", "queries"},
+            "报告字段不完整或含未知字段")
     inp = specification(report.get("input"))
-    if against is not None:
-        same(inp, specification(against), "报告与指定原始输入不符")
+    if against is not UNBOUND:
+        try:
+            bound = specification(against)
+        except ValueError as err:
+            raise ValueError(f"外部输入绑定失败：{err}") from err
+        same(inp, bound, "外部输入绑定失败：报告与指定原始输入不符")
     limits = inp["limits"]
 
     def larger_first(a, b):

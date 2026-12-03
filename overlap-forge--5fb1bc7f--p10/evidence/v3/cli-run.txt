@@ -1,0 +1,36 @@
+chain steps 16 old {'new_rules': 3, 'peaks': 21, 'steps': 16} from scratch {'peaks': 24, 'tail_steps': 23} resume {'peaks': 3, 'tail_steps': 7} final closed peaks 15 identical SHA256 b362f218e6451cd73ec95759dae77af9fc15063a97af0d05180e936a2a524f81
+chain new_rules 1 old {'new_rules': 1, 'peaks': 6, 'steps': 2} from scratch {'peaks': 24, 'tail_steps': 23} resume {'peaks': 18, 'tail_steps': 21} final closed peaks 15 identical SHA256 b362f218e6451cd73ec95759dae77af9fc15063a97af0d05180e936a2a524f81
+chain rule_length 1 old {'new_rules': 0, 'peaks': 2, 'steps': 0} from scratch {'peaks': 24, 'tail_steps': 23} resume {'peaks': 22, 'tail_steps': 23} final closed peaks 15 identical SHA256 b362f218e6451cd73ec95759dae77af9fc15063a97af0d05180e936a2a524f81
+containment peaks 11 old {'new_rules': 3, 'peaks': 11, 'steps': 9} from scratch {'peaks': 28, 'tail_steps': 41} resume {'peaks': 17, 'tail_steps': 32} final closed peaks 18 identical SHA256 78fe229c13892e8e55321fd6739fcf21fda713352bea2d76a98add3e7752656e
+self steps 1 old {'new_rules': 0, 'peaks': 2, 'steps': 1} from scratch {'peaks': 2, 'tail_steps': 2} resume {'peaks': 0, 'tail_steps': 1} final closed peaks 2 identical SHA256 23d687957712ee3f2e0debe8a07608b5e5e1091b830c1877b8c9f9213bde2a1c
+verified mid-peak
+结果 budget / steps
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+R4  "aba" → "b"   （第 2 轮分歧）
+R5  "ba" → "ab"   （第 3 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  add
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+第 3 轮  已检查 3 个峰  add
+  "abaa" —R1@2→ "ab"
+  "abaa" —R4@0→ "ba"
+第 4 轮  完整检查 11 个峰，另有 1 个峰归约中断  steps
+  "bba" —R3@0→ "aa" —R1@0→ ε
+  "bba" —R5@1→ "bab" —R5@0→ "abb"
+查询 irreducible  "aab" —R1@0→ "b"
+查询 irreducible  "baba" —R5@0→ "abba" —R2@0→ "a"
+查询 irreducible  ε
+查询 irreducible  "aaa" —R1@0→ "a"
+empty file exit 2, destination preserved 错误：Expecting value: line 1 column 1 (char 0)
+null report exit 2, destination preserved 错误：报告格式错误
+empty object exit 2, destination preserved 错误：报告格式错误
+malformed input exit 2, destination preserved 错误：Expecting value: line 1 column 2 (char 1)
+changed partial trace exit 2, destination preserved 错误：路径中的规则或位置错误
+null external binding 错误：外部输入绑定失败：输入须为 JSON 对象
+closed report 错误：报告已闭合，无待续跑的补全断点
+multi-hop totals [{'new_rules': 3, 'peaks': 21, 'steps': 15}, {'new_rules': 3, 'peaks': 21, 'steps': 16}, {'new_rules': 3, 'peaks': 22, 'steps': 17}]

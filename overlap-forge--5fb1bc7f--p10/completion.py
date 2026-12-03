@@ -1,5 +1,8 @@
 """Bounded completion by signed alignment. Rules are append-only."""
-from spec import specification
+from copy import deepcopy
+
+from checker import UNBOUND, verify
+from spec import require, specification
 
 
 def orient(a, b, ranks):
@@ -8,11 +11,18 @@ def orient(a, b, ranks):
     return (a, b) if key(a) > key(b) else (b, a)
 
 
-def overlaps(rules):
-    for i, (a, _) in enumerate(rules):
-        for j in range(i, len(rules)):
+def overlaps(rules, start=None):
+    # start is an inclusive (rule index, rule index, signed displacement) cursor.
+    # Jump directly to its pair and offset when reopening a verified round.
+    first_i, first_j, first_delta = start if start is not None else (0, 0, None)
+    for i in range(first_i, len(rules)):
+        a = rules[i][0]
+        for j in range(first_j if i == first_i else i, len(rules)):
             b = rules[j][0]
-            for delta in range(1 if i == j else 1-len(b), len(a)):
+            delta0 = 1 if i == j else 1 - len(b)
+            if first_delta is not None and (i, j) == (first_i, first_j):
+                delta0 = first_delta
+            for delta in range(delta0, len(a)):
                 lo, hi = max(0, delta), min(len(a), delta+len(b))
                 if a[lo:hi] != b[lo-delta:hi-delta]:
                     continue
@@ -45,60 +55,64 @@ def normalize(w, rules, allowance):
         w = substitute(w, step, rules)
 
 
-def complete(raw):
-    inp = specification(raw)
+def peak_cursor(peak, after=False):
+    (i, x), (j, y) = peak["arms"]
+    return i-1, j-1, y-x+int(after)
+
+
+def advance(inp, entries, rounds, used, cursor=None, active=None):
+    """Extend one verified history in place. active is an already charged peak."""
     limits = inp["limits"]
     ranks = {c: n for n, c in enumerate(inp["alphabet"])}
-    rules, entries = [], []
+    rules = [(r["lhs"], r["rhs"]) for r in entries]
 
-    def add(pair, kind, index):
-        rules.append(pair)
-        entries.append({"lhs": pair[0], "rhs": pair[1], kind: index})
-
-    for n, (a, b) in enumerate(inp["equations"], 1):
-        pair = orient(a, b, ranks)
-        if a != b and pair not in rules:
-            add(pair, "equation", n)
-
-    rounds = []
-    peaks = steps = additions = 0
     while True:
-        visits = []
-        record = {"visits": visits}
-        rounds.append(record)
-        for peak in overlaps(rules):
-            if peaks == limits["peaks"]:
-                record.update(stop="peaks", pending=peak)
-                break
-            peaks += 1
-            ends = [substitute(peak["word"], arm, rules) for arm in peak["arms"]]
-            traces = [[], []]
-            visits.append({**peak, "traces": traces, "ends": ends})
-            for i in range(2):
-                trace, ends[i], done = normalize(ends[i], rules, limits["steps"] - steps)
-                traces[i] = trace
-                steps += len(trace)
-                if not done:
-                    record["stop"] = "steps"
+        record = rounds[-1]
+        stream = overlaps(rules, cursor)
+        while True:
+            if active is None:
+                peak = next(stream, None)
+                if peak is None:
+                    record["stop"] = "closed"
                     break
-            if "stop" in record:
+                if used["peaks"] == limits["peaks"]:
+                    record.update(stop="peaks", pending=peak)
+                    break
+                used["peaks"] += 1
+                ends = [substitute(peak["word"], arm, rules) for arm in peak["arms"]]
+                active = {**peak, "traces": [[], []], "ends": ends}
+                record["visits"].append(active)
+
+            # The two current endpoints and their paths may include work already
+            # certified at a step boundary. Extend only the remaining suffixes.
+            ends = active["ends"]
+            for side in range(2):
+                tail, ends[side], done = normalize(ends[side], rules, limits["steps"] - used["steps"])
+                active["traces"][side].extend(tail)
+                used["steps"] += len(tail)
+                if not done:
+                    break
+            if not done:
+                record["stop"] = "steps"
                 break
             if ends[0] == ends[1]:
+                active = None
                 continue
-            pair = orient(*ends, ranks)
-            if additions == limits["new_rules"]:
+            lhs, rhs = orient(*ends, ranks)
+            if used["new_rules"] == limits["new_rules"]:
                 record["stop"] = "new_rules"
-            elif len(pair[0]) > limits["rule_length"]:
+            elif len(lhs) > limits["rule_length"]:
                 record["stop"] = "rule_length"
             else:
                 record["stop"] = "add"
-                add(pair, "round", len(rounds))
-                additions += 1
+                entries.append({"lhs": lhs, "rhs": rhs, "round": len(rounds)})
+                rules.append((lhs, rhs))
+                used["new_rules"] += 1
             break
-        else:
-            record["stop"] = "closed"
         if record["stop"] != "add":
             break
+        rounds.append({"visits": []})
+        cursor = active = None
 
     status = "closed" if record["stop"] == "closed" else "budget"
     queries = []
@@ -108,4 +122,39 @@ def complete(raw):
         queries.append({"word": w, "trace": trace, "end": end, "status": label})
     return {"format": "overlap-forge/1", "input": inp, "status": status,
             "reason": record["stop"], "rules": entries, "rounds": rounds,
-            "used": {"new_rules": additions, "peaks": peaks, "steps": steps}, "queries": queries}
+            "used": used, "queries": queries}
+
+
+def complete(raw):
+    inp = specification(raw)
+    ranks = {c: n for n, c in enumerate(inp["alphabet"])}
+    entries, seen = [], set()
+    for n, (a, b) in enumerate(inp["equations"], 1):
+        pair = orient(a, b, ranks)
+        if a != b and pair not in seen:
+            entries.append({"lhs": pair[0], "rhs": pair[1], "equation": n})
+            seen.add(pair)
+    return advance(inp, entries, [{"visits": []}], {"new_rules": 0, "peaks": 0, "steps": 0})
+
+
+def resume(report, overrides, against=UNBOUND):
+    verify(report, against)
+    require(report["status"] == "budget", "报告已闭合，无待续跑的补全断点")
+    old = specification(report["input"])
+    require(isinstance(overrides, dict), "续跑预算须为对象")
+    inp = specification({**old, "limits": {**old["limits"], **overrides}})
+    limits = inp["limits"]
+    require(all(limits[k] >= v for k, v in old["limits"].items()), "续跑总预算不可降低")
+    reason = report["reason"]
+    require(limits[reason] > old["limits"][reason], f"须提高触发断点的总预算 {reason}")
+
+    rounds = deepcopy(report["rounds"])
+    last = rounds[-1]
+    last.pop("stop")
+    active = None
+    if reason == "peaks":
+        cursor = peak_cursor(last.pop("pending"))
+    else:
+        active = last["visits"][-1]
+        cursor = peak_cursor(active, after=True)
+    return advance(inp, deepcopy(report["rules"]), rounds, report["used"].copy(), cursor, active)
