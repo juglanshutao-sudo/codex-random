@@ -1,73 +1,41 @@
 {
-  "label": "Freeze P02 and P03 experiments; replay their interfaces and the tape shift",
+  "label": "Freeze P04 and P06, preserve observed screenshots and verify the official BCF fixture",
   "tasks": [
     {
-      "directory": "imaginary-step--aab35e--p02",
+      "directory": "sideband-fold--aab35e--p04",
+      "commands": [
+        [
+          "python3",
+          "verify.py",
+          "--scipy"
+        ]
+      ]
+    },
+    {
+      "directory": "sfz-portpack--aab35e--p06",
       "commands": [
         [
           "python3",
           "verify.py"
-        ],
-        [
-          "node",
-          "check-model.js"
-        ],
-        [
-          "python3",
-          "browser_check.py",
-          "--out",
-          "evidence/screens"
         ]
-      ],
-      "capture": [
-        "evidence/screens/desktop.png",
-        "evidence/screens/mobile.png",
-        "evidence/screens/cusp.png"
       ]
     },
     {
-      "directory": "matching-sensitivity--aab35e--p03",
+      "directory": "bcf-rounds--aab35e--p05",
       "commands": [
         [
-          "python3",
-          "verify.py"
+          "curl",
+          "-fsSL",
+          "https://raw.githubusercontent.com/buildingSMART/BCF-XML/bc48611d0d7a1587f028a2b69677a1aafd5cd0a8/Test%20Cases/v3.0/Markup/Document%20Reference%20External/document%20reference%20external.bcf",
+          "-o",
+          "/tmp/p05-official.bcf"
         ],
         [
           "python3",
-          "matching.py",
-          "examples/shift.json",
-          "--edge",
-          "0",
-          "0"
-        ],
-        [
-          "python3",
-          "browser_check.py",
-          "--out",
-          "evidence/screens",
-          "--chromium",
-          "/usr/bin/google-chrome"
+          "verify.py",
+          "--reference",
+          "/tmp/p05-official.bcf"
         ]
-      ],
-      "capture": [
-        "evidence/screens/board-1280.png",
-        "evidence/screens/board-390.png",
-        "evidence/screens/loss-1280.png"
-      ]
-    },
-    {
-      "directory": "spoolshift--aab35e--p16",
-      "port": 8116,
-      "commands": [
-        [
-          "python3",
-          "../_lab/batches/20261202-aab35e60dc/verify-spool-browser.py"
-        ]
-      ],
-      "capture": [
-        "evidence/screens/desktop.png",
-        "evidence/screens/mobile.png",
-        "evidence/screens/comparison.png"
       ]
     }
   ]

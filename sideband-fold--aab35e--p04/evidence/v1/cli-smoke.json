@@ -1,0 +1,20 @@
+{
+  "engine": "2026-12-03 managed V8 isolate; exact CLI main with in-memory fs/path adapters. Ubuntu filesystem and Python wrapper are separate checks.",
+  "case": {
+    "name": "lower",
+    "signedHz": -10,
+    "observedHz": 10,
+    "kind": "reflected",
+    "amplitude": 0.3,
+    "phase": -0.09999999999999998
+  },
+  "existingOutput": "Output already exists: /out/demo",
+  "invalidInput": "require fs>0, fc>0, fm>=0, fc+fm strictly below fs/2 (Nyquist)",
+  "invalidDirCreated": false,
+  "csvMatches": true,
+  "console": [
+    "Lower sideband: -10 Hz (reflected); Hilbert RMSE 0.312356; fit RMSE 2.63591e-15; rank 3/3",
+    "Wrote case.json, waves.csv, waves.svg to /out/demo",
+    "Wrote sweep.csv, observations.csv, primary.json, sweep.svg, folded.svg to /out/experiment"
+  ]
+}

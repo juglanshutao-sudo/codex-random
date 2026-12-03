@@ -1,0 +1,180 @@
+"""Verification entry point: python3 verify.py (stdlib only)."""
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+import zipfile
+
+from sfzarchive import check, inventory, pack
+from sfzdeps import PackError
+
+
+PROJECT = Path(__file__).resolve().parent
+ENTRY = "Keys/Studio.sfz"
+REGIONS = "Keys/Layers/regions.sfz"
+FELT = "Media/Felt/Warm Note.wav"
+BRIGHT = "Media/Bright/Warm Note.wav"
+
+
+class PortpackTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.root = self.base / "source library"
+        shutil.copytree(PROJECT / "examples" / "library", self.root)
+        self.output = self.base / "Delivered.zip"
+
+    def cli(self, *args, success=True):
+        proc = subprocess.run([sys.executable, str(PROJECT / "sfzpack.py"), *map(str, args)],
+                              cwd=self.base, text=True, capture_output=True)
+        if success:
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+        else:
+            self.assertNotEqual(proc.returncode, 0, proc.stdout)
+            self.assertNotIn("Traceback", proc.stderr)
+        return proc
+
+    def replace_zip(self, source, transform):
+        changed = self.base / "Modified.zip"
+        with zipfile.ZipFile(source) as before, zipfile.ZipFile(changed, "w") as after:
+            for info in before.infolist():
+                payload = transform(info.filename, before.read(info))
+                if payload is not None:
+                    after.writestr(info, payload)
+        return changed
+
+    def test_cli_scan_pack_move_and_reopen(self):
+        wanted = {ENTRY, "Keys/Layers/dispatch.sfz", REGIONS, FELT, BRIGHT}
+        original = {p.relative_to(self.root).as_posix(): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+        manifest = json.loads(self.cli("scan", self.root, ENTRY).stdout)
+        self.assertEqual({row["path"] for row in manifest["files"]}, wanted)
+        for row in manifest["files"]:
+            data = original[row["path"]]
+            self.assertEqual(row["sha256"], hashlib.sha256(data).hexdigest())
+            self.assertEqual(row["bytes"], len(data))
+        refs = manifest["references"]
+        self.assertEqual({r["target"] for r in refs if r["source"] == REGIONS and r["line"] == 2},
+                         {FELT, BRIGHT})
+        self.assertTrue(any(r["opcode"] == "builtin" and r["target"] == "*sine" for r in refs))
+        with wave.open(str(self.root / FELT), "rb") as sample:
+            self.assertEqual((sample.getnchannels(), sample.getframerate()), (1, 8000))
+            self.assertGreater(sample.getnframes(), 0)
+        self.cli("pack", self.root, ENTRY, self.output)
+        self.assertEqual(original, {p.relative_to(self.root).as_posix(): p.read_bytes()
+                                    for p in self.root.rglob("*") if p.is_file()})
+        moved = self.base / "A different destination"
+        moved.mkdir()
+        delivery = self.output.rename(moved / "My instrument.zip")
+        shutil.rmtree(self.root)
+        self.cli("check", delivery)
+        with zipfile.ZipFile(delivery) as archive:
+            self.assertEqual(json.loads(archive.read("manifest.json")), manifest)
+            self.assertEqual({s[8:] for s in archive.namelist() if s.startswith("library/") and not s.endswith("/")},
+                             wanted)
+            archive.extractall(moved)
+        self.assertEqual(json.loads(self.cli("scan", moved / "library", ENTRY).stdout), manifest)
+
+    def test_missing_case_and_cycle_source_locations(self):
+        src = self.root / FELT
+        data = src.read_bytes()
+        src.unlink()
+        error = self.cli("pack", self.root, ENTRY, self.output, success=False).stderr
+        self.assertIn(f"{REGIONS}:2: missing", error)
+        self.assertFalse(self.output.exists())
+        src.with_name("warm note.wav").write_bytes(data)
+        self.assertIn(f"{REGIONS}:2: case mismatch", self.cli("scan", self.root, ENTRY, success=False).stderr)
+        src.with_name("warm note.wav").rename(src)
+        (self.root / REGIONS).write_text('// nested cycle\n#include "Layers/dispatch.sfz"\n', encoding="utf8")
+        self.assertIn(f"{REGIONS}:2: include cycle", self.cli("scan", self.root, ENTRY, success=False).stderr)
+
+    def test_colliding_case_on_case_sensitive_volume(self):
+        src = self.root / FELT
+        second = src.with_name("WARM NOTE.WAV")
+        if second.exists():
+            self.skipTest("requires a case-sensitive volume")
+        second.write_bytes(b"other")
+        with self.assertRaisesRegex(PackError, r"regions.sfz:2: case collision"):
+            inventory(self.root, ENTRY)
+
+    def test_path_escape_macro_and_unknown_directive(self):
+        text_cases = [
+            ('#include "../../escape.sfz"', "leaves library root"),
+            ('<region> sample=C:\\Drums\\x.wav', "literal relative path"),
+            ("<control> default_path=../../", "leaves library root"),
+            ("<region> sample=$HERE/take.wav", "macros"),
+            ("#define PATH foo", "preprocessor directive"),
+            ("<region> sample=*mystery", "unknown built-in"),
+        ]
+        for instruction, message in text_cases:
+            with self.subTest(instruction=instruction):
+                (self.root / REGIONS).write_text("// line 1\n" + instruction, encoding="utf-8")
+                error = self.cli("scan", self.root, ENTRY, success=False).stderr
+                self.assertIn(f"{REGIONS}:2:", error)
+                self.assertIn(message, error)
+
+    def test_inline_state_reset_comments_quoted_names_and_directories(self):
+        home = self.root / "Keys"
+        (home / "navigate").mkdir()
+        (home / "empty").mkdir()
+        filename = "Local key=60.wav"
+        (home / filename).write_bytes(b"fixture")
+        (home / "Studio.sfz").write_text(
+            '<control> default_path=empty\n'
+            '#include "Layers/dispatch.sfz"\n'
+            '<region> sample="Local key=60.wav" key=64 // sample=missing.wav\n',
+            encoding="utf-8-sig",
+        )
+        (self.root / REGIONS).write_text(
+            '/* ignored\nsample=bad.wav */ <control> default_path=\n'
+            '<region> sample="navigate\\..\\Local key=60.wav" key=63\n', encoding="utf-8"
+        )
+        built = pack(self.root, ENTRY, self.output)
+        self.assertEqual(check(self.output), built)
+        self.assertIn("Keys/empty", built["directories"])
+        self.assertIn("Keys/navigate", built["directories"])
+        self.assertEqual({r["path"] for r in built["files"] if "sample" in r["roles"]}, {"Keys/" + filename})
+
+    def test_deterministic_and_existing_destinations(self):
+        pack(self.root, ENTRY, self.output)
+        second = self.base / "again.zip"
+        pack(self.root, ENTRY, second)
+        self.assertEqual(self.output.read_bytes(), second.read_bytes())
+        sample = self.root / FELT
+        before = sample.read_bytes()
+        self.assertIn("already exists", self.cli("pack", self.root, ENTRY, sample, success=False).stderr)
+        self.assertEqual(sample.read_bytes(), before)
+
+    def test_rejects_corrupt_content_and_missing_member(self):
+        pack(self.root, ENTRY, self.output)
+        def tamper(name, payload):
+            if name == "library/" + FELT:
+                return payload[:-1] + bytes([payload[-1] ^ 1])
+            return payload
+        modified = self.replace_zip(self.output, tamper)
+        self.assertIn(FELT, self.cli("check", modified, success=False).stderr)
+        modified = self.replace_zip(self.output, lambda name, data: None if name == "library/" + FELT else data)
+        self.assertIn(f"{REGIONS}:2: missing", self.cli("check", modified, success=False).stderr)
+
+    def test_rejects_extra_and_unsafe_members(self):
+        pack(self.root, ENTRY, self.output)
+        for name, message in [("library/drop.wav", "dependency closure"),
+                              ("library/../outside.wav", "invalid ZIP path"),
+                              ("library/media/drop.wav", "case collision")]:
+            with self.subTest(name=name):
+                changed = self.base / "extra.zip"
+                shutil.copyfile(self.output, changed)
+                with zipfile.ZipFile(changed, "a") as archive:
+                    archive.writestr(name, b"extra")
+                self.assertIn(message, self.cli("check", changed, success=False).stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

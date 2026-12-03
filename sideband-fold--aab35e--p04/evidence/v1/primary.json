@@ -1,0 +1,266 @@
+[
+  {
+    "id": "primary-5",
+    "parameters": {
+      "fs": 1024,
+      "n": 1024,
+      "start": 0,
+      "fc": 20,
+      "fm": 5,
+      "pc": 0.2,
+      "pm": 0.3,
+      "m": 0.6,
+      "noise": 0,
+      "seed": 42,
+      "trim": 0.1,
+      "fitFc": 20,
+      "fitFm": 5
+    },
+    "integerCycles": true,
+    "trimEachEnd": 102,
+    "innerN": 820,
+    "nyquistHz": 512,
+    "nyquistBin": 512,
+    "binWidthHz": 1,
+    "terms": [
+      {
+        "name": "carrier",
+        "signedHz": 20,
+        "observedHz": 20,
+        "kind": "positive",
+        "amplitude": 1,
+        "phase": 0.2
+      },
+      {
+        "name": "upper",
+        "signedHz": 25,
+        "observedHz": 25,
+        "kind": "positive",
+        "amplitude": 0.3,
+        "phase": 0.5
+      },
+      {
+        "name": "lower",
+        "signedHz": 15,
+        "observedHz": 15,
+        "kind": "positive",
+        "amplitude": 0.3,
+        "phase": -0.09999999999999998
+      }
+    ],
+    "fit": {
+      "coeff": [
+        0.9999999999999988,
+        0.5732018934753637,
+        -0.1773121239968039
+      ],
+      "rank": 3,
+      "condition": 1.4142135623730951,
+      "singular": [
+        22.627416997969522,
+        16.000000000000004,
+        16
+      ],
+      "cutoff": 5.1448789686149945e-12
+    },
+    "rmse": {
+      "hilbert": {
+        "all": 2.4332945853751733e-15,
+        "inner": 2.428836254629142e-15
+      },
+      "fit": {
+        "all": 1.256010477411914e-15,
+        "inner": 1.226661348039887e-15
+      },
+      "line": {
+        "all": 1.6815896144960639e-15,
+        "inner": 1.6573713105142745e-15
+      },
+      "fft_vs_line": {
+        "all": 2.940028774122779e-15,
+        "inner": 2.9212168874127125e-15
+      },
+      "signal_fit": {
+        "all": 8.909995420863523e-16,
+        "inner": 8.71124071105641e-16
+      }
+    },
+    "pass": true
+  },
+  {
+    "id": "primary-15",
+    "parameters": {
+      "fs": 1024,
+      "n": 1024,
+      "start": 0,
+      "fc": 20,
+      "fm": 15,
+      "pc": 0.2,
+      "pm": 0.3,
+      "m": 0.6,
+      "noise": 0,
+      "seed": 42,
+      "trim": 0.1,
+      "fitFc": 20,
+      "fitFm": 15
+    },
+    "integerCycles": true,
+    "trimEachEnd": 102,
+    "innerN": 820,
+    "nyquistHz": 512,
+    "nyquistBin": 512,
+    "binWidthHz": 1,
+    "terms": [
+      {
+        "name": "carrier",
+        "signedHz": 20,
+        "observedHz": 20,
+        "kind": "positive",
+        "amplitude": 1,
+        "phase": 0.2
+      },
+      {
+        "name": "upper",
+        "signedHz": 35,
+        "observedHz": 35,
+        "kind": "positive",
+        "amplitude": 0.3,
+        "phase": 0.5
+      },
+      {
+        "name": "lower",
+        "signedHz": 5,
+        "observedHz": 5,
+        "kind": "positive",
+        "amplitude": 0.3,
+        "phase": -0.09999999999999998
+      }
+    ],
+    "fit": {
+      "coeff": [
+        1.0000000000000009,
+        0.5732018934753634,
+        -0.17731212399680327
+      ],
+      "rank": 3,
+      "condition": 1.414213562373097,
+      "singular": [
+        22.627416997969522,
+        15.999999999999995,
+        15.99999999999998
+      ],
+      "cutoff": 5.1448789686149945e-12
+    },
+    "rmse": {
+      "hilbert": {
+        "all": 2.5345467627253345e-15,
+        "inner": 2.5493137910032927e-15
+      },
+      "fit": {
+        "all": 1.2295604479477708e-15,
+        "inner": 1.2148775608430473e-15
+      },
+      "line": {
+        "all": 2.6585513106329665e-15,
+        "inner": 2.609777303044235e-15
+      },
+      "fft_vs_line": {
+        "all": 3.5114089889524383e-15,
+        "inner": 3.491180949090272e-15
+      },
+      "signal_fit": {
+        "all": 8.661903345796425e-16,
+        "inner": 8.632088051288641e-16
+      }
+    },
+    "pass": true
+  },
+  {
+    "id": "primary-30",
+    "parameters": {
+      "fs": 1024,
+      "n": 1024,
+      "start": 0,
+      "fc": 20,
+      "fm": 30,
+      "pc": 0.2,
+      "pm": 0.3,
+      "m": 0.6,
+      "noise": 0,
+      "seed": 42,
+      "trim": 0.1,
+      "fitFc": 20,
+      "fitFm": 30
+    },
+    "integerCycles": true,
+    "trimEachEnd": 102,
+    "innerN": 820,
+    "nyquistHz": 512,
+    "nyquistBin": 512,
+    "binWidthHz": 1,
+    "terms": [
+      {
+        "name": "carrier",
+        "signedHz": 20,
+        "observedHz": 20,
+        "kind": "positive",
+        "amplitude": 1,
+        "phase": 0.2
+      },
+      {
+        "name": "upper",
+        "signedHz": 50,
+        "observedHz": 50,
+        "kind": "positive",
+        "amplitude": 0.3,
+        "phase": 0.5
+      },
+      {
+        "name": "lower",
+        "signedHz": -10,
+        "observedHz": 10,
+        "kind": "reflected",
+        "amplitude": 0.3,
+        "phase": -0.09999999999999998
+      }
+    ],
+    "fit": {
+      "coeff": [
+        0.9999999999999998,
+        0.5732018934753645,
+        -0.177312123996805
+      ],
+      "rank": 3,
+      "condition": 1.4142135623730954,
+      "singular": [
+        22.627416997969522,
+        16,
+        15.999999999999998
+      ],
+      "cutoff": 5.1448789686149945e-12
+    },
+    "rmse": {
+      "hilbert": {
+        "all": 0.3110063192345542,
+        "inner": 0.3108546252730893
+      },
+      "fit": {
+        "all": 2.8700469108053425e-15,
+        "inner": 2.803267558948983e-15
+      },
+      "line": {
+        "all": 0.3110063192345539,
+        "inner": 0.31085462527308894
+      },
+      "fft_vs_line": {
+        "all": 4.5877447637536296e-15,
+        "inner": 4.6547559776415085e-15
+      },
+      "signal_fit": {
+        "all": 2.0170330677553766e-15,
+        "inner": 1.966678969454529e-15
+      }
+    },
+    "pass": true
+  }
+]
