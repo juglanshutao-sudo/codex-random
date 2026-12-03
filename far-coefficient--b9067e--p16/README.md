@@ -26,9 +26,34 @@ JSON 对象包含四个必填字段。示例中的 c₁=3 乘紧邻前项，c₄
 ```
 
 - `initial`、`coefficients` 为等长、非空的整数数组，长度为阶数 d。系数按滞后 1 至 d 排列，初项按下标 0 至 d−1 排列。
-- 模数为大于等于 2 的整数。下标可写为非负 JSON 整数或十进制数字字符串。与会将大整数转成浮点数的系统交换时请用字符串。输出的 index 总为十进制字符串。数组与模值使用 JSON 整数。
+- 模数为大于等于 2 的整数。下标可写为非负 JSON 整数或十进制数字字符串。输出的 index 总为十进制字符串。原有 `--json` 的其他整数采用 JSON 数值类型，适用于能精确读取整数的程序。JavaScript 的 JSON.parse 默认将数值读入 Number，超过 2⁵³−1 的整数可能舍入。
 - 以文件名 `-` 从标准输入读取。加 `--index N` 可覆盖文件中的有效下标。输入错误会说明原因并返回退出码 2，内部校验失配为 1，成功为 0。改好数据后直接重跑。
 - 文本与 `--json` 默认返回结果、起始 P/Q、轮数及独立余式。加 `--trace` 记录全部轮次，包括剩余索引、最低位、Q(−x)、分子及分母乘积、分母奇次消失的检查结果与取样后的 P/Q。JSON 还含首尾多项式和归一化初项与系数。多项式数组由低次到高次，P 固定 d 个槽，Q 固定 d+1 个槽，高次零也保留。[N=5 完整文本记录](demo/five.txt)
+
+## 跨语言传递宽整数
+
+添加 `--exact-json` 后，初项、系数、模数还可输入十进制整数字符串，系数和初项可为负数。除零本身外，有符号的整数参数字符串不带前导零。索引沿用原有输入规则。输出中的所有整数都用规范十进制字符串表示，真假值保持 JSON 布尔类型。Node 等二进制浮点数值读取器可先读取字符串，再调用 `BigInt(value)` 做整数运算。
+
+```sh
+python3 far.py examples/wide-integers.json --exact-json
+node tests/exact-roundtrip.mjs emit | python3 -B far.py - --trace --exact-json | node tests/exact-roundtrip.mjs check
+```
+
+第二条命令为可选跨语言测试，需要 Node.js 18+ 与 Python 3.10+。Node 读取并重新序列化有符号输入，接收方检查每个数值的传输类型，并用 BigInt 确认下标 2¹²⁸ 的 129 次奇偶选择、模数 1152921504606846979 与答案 1152921504606846977。[原始输出](evidence/V2-node.txt)
+
+## 核对保存的演算
+
+教师或学生可将独立保管的原始输入和收到的演算文件交给回放器。下面第一条命令核对仓库附带的文件，另外两条演示自行录制与传入不同编码。
+
+```sh
+python3 replay.py examples/asymmetric.json demo/five.json
+python3 far.py examples/coin-ways.json --index 25 --trace --json | python3 replay.py examples/coin-ways.json - --index 25
+python3 far.py examples/wide-integers.json --trace --exact-json | python3 replay.py examples/wide-integers.json -
+```
+
+回放器识别两种完整轨迹的线格式。它用外部输入重新构造 P/Q，按幂次逐个求和复算每个乘积，再核对最低位、剩余索引、抽取后的 P/Q、终值和独立余式。两侧若使用了 `--index N`，需给出同一下标。模意义下相同的初项与系数视为同一个递推。摘要文件缺少逐轮记录，回放器会提示加 `--trace`。
+
+例如将 [三轮演算](demo/five.json) 第二轮的 `numerator_product[1]` 从 3 改为 0，报告仍可写着 `match=true`，运行回放会返回 `replay failed: round 2.numerator_product[1]: expected 3, got 0`。轮号从 1 开始，数组位置从 0 开始。退出码 0 表示全部相符，1 表示演算与输入不符，2 表示输入文件或 JSON 格式有误。回放按轮比对，仍需将提交的 JSON 文件读入内存。[正常与篡改回放原始记录](evidence/V3-replay.txt)
 
 ## 按位读数与复核
 
@@ -52,4 +77,4 @@ JSON 对象包含四个必填字段。示例中的 c₁=3 乘紧邻前项，c₄
 
 历史检索线索来自批次工单。相近的碰撞生存概率项目逐项计算特定模型；多元理想成员项目处理多项式归属。这里输入可变递推、读取遥远的一项，并保留逐位证明。差异属于基于项目描述的判断。
 
-[开发日志](STAGES.md) · [评审状态](REVIEW.md) · [测试原始输出](evidence/V1-tests.txt) · [许可](LICENSE)
+[开发日志](STAGES.md) · [独立评审](../_lab/batches/20261202-b9067e688427/reviews/P16/README.md) · [当前测试输出](evidence/V3-tests.txt) · [许可](LICENSE)

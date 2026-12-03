@@ -25,12 +25,35 @@ def unique_object(pairs):
     return obj
 
 
-def parse_case(source, override=None):
+def exact_input_integer(value):
+    if isinstance(value, str) and re.fullmatch(r"-?(?:0|[1-9][0-9]*)", value):
+        return int(value)
+    return value
+
+
+def decimal_wire(value):
+    """Represent every integer losslessly even in a binary64-only JSON reader."""
+    if type(value) is int:
+        return str(value)
+    if isinstance(value, list):
+        return [decimal_wire(item) for item in value]
+    if isinstance(value, dict):
+        return {name: decimal_wire(item) for name, item in value.items()}
+    return value
+
+
+def parse_case(source, override=None, *, exact=False):
     case = json.load(source, object_pairs_hook=unique_object)
     required = {"initial", "coefficients", "modulus", "index"}
     if not isinstance(case, dict) or set(case) != required:
         raise ValueError("provide exactly the fields initial, coefficients, modulus, index")
     initial, coefficients, modulus = case["initial"], case["coefficients"], case["modulus"]
+    if exact:
+        if isinstance(initial, list):
+            initial = [exact_input_integer(value) for value in initial]
+        if isinstance(coefficients, list):
+            coefficients = [exact_input_integer(value) for value in coefficients]
+        modulus = exact_input_integer(modulus)
     for key, values in (("initial", initial), ("coefficients", coefficients)):
         if not isinstance(values, list) or not values or any(type(v) is not int for v in values):
             raise ValueError(f"{key} must be a nonempty array of JSON integers")
@@ -110,20 +133,24 @@ def main():
     parser.add_argument("case", help="input JSON file, or - for standard input")
     parser.add_argument("--index", metavar="N", help="query another zero-based index")
     parser.add_argument("--trace", action="store_true", help="include every polynomial product and parity choice")
-    parser.add_argument("--json", action="store_true", help="write machine-readable JSON")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="write machine-readable JSON")
+    output.add_argument("--exact-json", action="store_true",
+                        help="accept decimal strings in the case; write every result integer as a decimal string")
     args = parser.parse_args()
     # This local CLI intentionally accepts full-size decimal integers in files/stdin.
     if hasattr(sys, "set_int_max_str_digits"):
         sys.set_int_max_str_digits(0)
     try:
         if args.case == "-":
-            case = parse_case(sys.stdin, args.index)
+            case = parse_case(sys.stdin, args.index, exact=args.exact_json)
         else:
             with Path(args.case).open(encoding="utf-8") as source:
-                case = parse_case(source, args.index)
+                case = parse_case(source, args.index, exact=args.exact_json)
         result = lookup(*case, trace=args.trace)
-        if args.json:
-            print(json.dumps(result, separators=(",", ":")))
+        if args.json or args.exact_json:
+            payload = decimal_wire(result) if args.exact_json else result
+            print(json.dumps(payload, separators=(",", ":")))
         else:
             display(result)
     except (OSError, ValueError, RecursionError) as exc:
