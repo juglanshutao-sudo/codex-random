@@ -161,3 +161,33 @@ def move(node, path, operation, indices=()):
     if sorted(indices) != list(range(len(node.children))):
         raise ValueError("请将全部子项编号各写一次")
     return group("P", [node.children[i] for i in indices])
+
+
+def numbered_frontier(tree, index):
+    """Unrank a frontier using a stable orientation of this tree, without listing permutations."""
+    if not 0 <= index < tree.count():
+        raise ValueError("序号不在当前合法挂法数范围内")
+    if tree.kind == "L":
+        return tree.frontier()
+
+    children = list(tree.children)
+    if tree.kind == "P":
+        children.sort(key=lambda node: min(node.ids))
+    elif min(children[-1].ids) < min(children[0].ids):
+        children.reverse()
+    # A node contributes a child ordering and one independent choice inside every child.
+    block = prod(child.count() for child in children)
+    order_rank, within = divmod(index, block)
+    if tree.kind == "P":
+        pool, order = children, []
+        while pool:
+            position, order_rank = divmod(order_rank, factorial(len(pool)-1))
+            order.append(pool.pop(position))
+    else:
+        order = children if order_rank == 0 else list(reversed(children))
+    result = []
+    for child in order:
+        block //= child.count()
+        child_rank, within = divmod(within, block)
+        result.extend(numbered_frontier(child, child_rank))
+    return result

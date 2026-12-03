@@ -7,7 +7,7 @@ import shlex
 import sys
 import tempfile
 
-from pq import Impossible, initial, move, orient, reduce_tree
+from pq import Impossible, initial, move, orient, reduce_tree, numbered_frontier
 
 LIMIT = 40
 SAMPLE = Path(__file__).parent / "examples" / "triangle.json"
@@ -81,7 +81,13 @@ class Gallery:
         card = Card(card_id, items)
         if self.tree is not None:
             try:
-                self.tree = reduce_tree(self.tree, items)
+                current = self.tree.frontier()
+                reduced = reduce_tree(self.tree, items)
+                selected = set(items)
+                positions = [i for i, item in enumerate(current) if item in selected]
+                if not positions or positions[-1] - positions[0] + 1 == len(positions):
+                    reduced = orient(reduced, current)
+                self.tree = reduced
             except Impossible as err:
                 self.tree, self.reason = None, str(err)
                 self.first_failure = card_id
@@ -214,6 +220,7 @@ show / cards / nodes        查看挂法、在场标签或可操作的分组编�
 add 卡号 展品ID ...         增加一组必须连挂的画；省略展品表示空卡
 p 节点 子项编号 ...         在 P 组里按所给编号重排全部子组
 q 节点                      翻转 Q 组的子组顺序
+pick 序号                   跳到一种合法挂法（从 1 开始），同一约简树下可重放
 drop 卡号                   取下指定卡，重新求解全墙
 isolate                     仅保留报告中的极小冲突卡，以便逐张取下
 save 路径                   保存题目、卡片和当前展墙
@@ -244,7 +251,11 @@ def execute(game, args):
         save(game, tail[0])
         print("已保存", tail[0])
         return
-    if cmd == "add" and tail:
+    if cmd == "pick" and len(tail) == 1:
+        if game.tree is None:
+            raise ValueError("先取下冲突卡，再选择挂法")
+        game.tree = orient(game.tree, numbered_frontier(game.tree, int(tail[0]) - 1))
+    elif cmd == "add" and tail:
         game.add(tail[0], tail[1:])
     elif cmd == "drop" and len(tail) == 1:
         game.drop(tail[0])

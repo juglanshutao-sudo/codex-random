@@ -79,3 +79,10 @@ python3 gallery.py play < examples/lesson.txt
 - 实际阅读 Fink 与 Peters 的论文及其第 2 节对配套网站的描述。其演示可编辑矩阵、枚举挂法、显示首次失败的限制。本项目用离线命令直接操作子组，在失败处能隔离极小卡族或重算整墙。对网站能力的比较依据论文说明。[Incremental and Interactive PQ- and PC-Trees](https://drops.dagstuhl.de/storage/00lipics/lipics-vol332-socg2025/html/LIPIcs.SoCG.2025.84/LIPIcs.SoCG.2025.84.html)
 
 历史邻项 Permutation Press 编译已给定的置换谱；时间偏序项目寻找一种合法线性化。这个展厅维护每次集合连续性限制之后的整个排列空间，并让学生直接操作树的剩余自由度。程序、虚构画名、题卡和教学脚本均为本项目编写；上述论文与文档用作算法参照。样例为自制教学材料。
+
+## 直接选择一种挂法
+
+交互时输入 `pick 1` 或 `pick 12` 可直接取出某种合法展墙。P 子组按最小展品 ID 排序，Q 组选定固定正向，再按阶乘进制选子组次序、混合进制选各子组内部次序。编号在同一棵树上不随手工翻转或重排而变。加卡改变可行集合时，请按新计数选择。
+
+- V2 修正了加卡后无谓改排的问题。先将墙排成 D C B A，再加入本已满足的 C/B 卡，墙会保留原顺序，计数收窄至 12。
+- V3 增加按号直接取挂法。`python -B verify_orders.py` 将四至七幅墙的每个编号与独立全排列逐一比对，手工翻转后逐号复验；40! 的末项可直接寻址。[核验输出](evidence/numbered-orders.txt)
