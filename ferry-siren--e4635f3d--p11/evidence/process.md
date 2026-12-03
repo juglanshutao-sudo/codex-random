@@ -39,3 +39,7 @@ python evidence/playback_check.py performance/study.wav --starts 0 2.35 4.70 7.0
 ```
 
 独立评审和本轮执行者都没有可监听的物理音频输出。首末章节的进入与退出、五度频率和缺孔已由谱、PCM 与数字播放链相互核对。声像舒适度及风噪质感仍需由听众在具体设备上判断。
+
+## 终验补测 · 点名受损文件
+
+在文件名含空格的发行副本给 rehearsal.svg 末尾多写一个换行。旧检查返回 AssertionError；更新后的 `check.py` 返回 2，点名 rehearsal.svg 的 SHA-256 不符，给出使用随包曲谱、采样率和过采样倍数的重建命令。直接执行所示命令，副本内 12 个文件逐字节恢复，正常校验 JSON 与改前相同。另从副本移去 stem-keel.wav，诊断同样列出该文件并返回 2。
