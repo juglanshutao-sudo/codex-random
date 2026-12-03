@@ -5,9 +5,17 @@
   "project_id": "20261202-c42c47b00d5e-P01",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V5",
-  "status": "待独立复验",
+  "status": "研发完成，独立复验通过",
   "run": "OPENBLAS_NUM_THREADS=1 python lab.py audit --out run-boundaries",
   "demo": "evidence/boundaries/boundary.png",
-  "review": "reviews/README.md",
-  "revision_maintainer": "/root"
+  "review": "reviews/acceptance.md",
+  "revision_maintainer": "/root",
+  "summary": "选网格与容许偏差，比较有限元弦频率、解析解以及不规则网格上的误差。",
+  "verified_code_commit": "04bd91d5347b35537fcce5f34379d6a4b52f389b",
+  "reviewers": [
+    "/root/research_literature",
+    "/root/research_methods",
+    "/root/research_replication"
+  ],
+  "review_count": 3
 }

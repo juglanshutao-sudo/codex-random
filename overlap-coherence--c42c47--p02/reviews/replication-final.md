@@ -97,3 +97,52 @@ for n,v in ((0,0.),(2,0.),(2,1e305),(15,-1e299)):
     print(n,v,r['msc'],r['threshold_model'],r['monte_carlo_p'],r['reject_model'],len(raw))
 PY
 ```
+
+## V5 丢弃尾长与模型检验复验 · 通过
+
+冻结提交 `04bd91d5347b35537fcce5f34379d6a4b52f389b`，评审人 `/root/research_replication`。通过 `git ls-tree` 与 `git cat-file blob` 将冻结对象提取至新目录 `/tmp/c42-v5ind.20dnlyk8`，在该副本设置 `OPENBLAS_NUM_THREADS=1`，环境版本同 V3。
+
+复跑 V4 发生判定反转的同一示例。分别追加 0 行、2 行零、2 行 1e305 和 15 行 −1e299，MSC 均为 0.37440090557989364，模型阈值均为 0.365966958322166，Monte Carlo p 均为 0.0458984375，`reject_model` 均为 true。四份 1,096 字节的逐段系数文件完全相同；逐字段比较回执，只有 `discarded_tail` 记录了行数的差异。
+
+再用种子 73629 生成新输入，以 Hamming 窗、2,047 个校准空白、校准种子 27401 和各自的 AR(1) 系数分别作 4 次尾长对照：0、1、半步长取整、步长减 1。奇数窗 L=55、步长 17、φ=−.82 的阈值为 .4505418697495916，p=.75732421875。无重叠 L=32、φ=.73 的阈值为 .3074966682771296，p=.07763671875。每组中校准结果、峰值、所有判定和系数文件均保持一致。
+
+```sh
+python - <<'PY'
+from pathlib import Path
+import numpy as np,subprocess,json
+def receipt(body, tail, val, label, args):
+    n=len(body); f=Path(label+'.csv'); coef=Path(label+'.coef')
+    np.savetxt(f,np.vstack([body,np.full((tail,2),val)]),delimiter=',')
+    cmd=['python','coherence_lab.py','measure',f,'--segments',coef,*args]
+    r=json.loads(subprocess.check_output(cmd)); assert r.pop('discarded_tail')==tail
+    return r,coef.read_bytes()
+data=np.loadtxt('examples/pair.csv',delimiter=',')
+ref=None
+for j,(tail,val) in enumerate([(0,0.),(2,0.),(2,1e305),(15,-1e299)]):
+    r,buf=receipt(data,tail,val,'example'+str(j),['--null-phi','0'])
+    if ref is None: ref=r,buf
+    assert ref==(r,buf)
+    print(tail,r['msc'],r['threshold_model'],r['monte_carlo_p'],r['reject_model'],len(buf))
+rng=np.random.default_rng(73629)
+for l,h,phi in [(55,17,-.82),(32,32,.73)]:
+    body=rng.normal(size=(l+8*h,2))
+    args=['--length',str(l),'--hop',str(h),'--bin','4','--window','hamming','--null-phi',str(phi),'--cal-seed','27401','--cal-trials','2047']
+    ref=None
+    for tail in (0,1,h//2,h-1):
+        rr,bb=receipt(body,tail,1e306,'new-'+str(l)+'-'+str(tail),args)
+        if ref is None: ref=rr,bb
+        assert ref==(rr,bb)
+    print('new',l,h,phi,rr['threshold_model'],rr['monte_carlo_p'],len(bb))
+PY
+```
+
+```sh
+python verify_revision.py
+python calibration.py --out full
+diff -qr results/heldout full
+python coherence_lab.py study --out formal
+cmp formal/summary.csv results/formal/summary.csv
+cmp <(gzip -dc formal/trials.csv.gz) <(gzip -dc results/formal/trials.csv.gz)
+```
+
+32 组拟合/留出数据及配套文件逐字节重建；11 种正式条件的 45,056 条试验与汇总数据逐字节相同。**V5 关闭了 V4 的尾长翻转反例。** 该不变性适用于尾部有限且短于组建下一完整窗所需的样本数，并以相同模型、种子和试验次数比较。

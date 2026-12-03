@@ -103,3 +103,59 @@ for label,L,c in [('small','1e-295','2e-295'),('unit','1','2'),('large','1e298',
     print(label,len(errors),max(errors))
 PY
 ```
+
+## V5 可表示频率与按模态输出复验 · 通过
+
+冻结提交 `04bd91d5347b35537fcce5f34379d6a4b52f389b`，评审人 `/root/research_replication`。通过 `git ls-tree` 与 `git cat-file blob` 将冻结对象提取至新目录 `/tmp/c42-v5ind.20dnlyk8`，在该副本设置 `OPENBLAS_NUM_THREADS=1`，环境版本同 V3。
+
+V4 的两个误拒案例均已从正常 CLI 得到频率输出。N=2、L=10⁻³⁰⁷、c=20 的集中质量第一阶为 9.003163161571061e307 Hz。N=4、L=10⁻³⁰⁶、c=70 的三阶分别为 3.410733754415515e307、6.302214213099743e307、8.23423968755364e307 Hz。连续频率用精度 90 位的 Decimal 对实际输入的 binary64 数值独立核算，离散频率再按均匀解析式核对，两例最大相对差为 2.23e−16 以下。
+
+测试还覆盖两个方向的选择边界。N=4、L=1、c=1.7e308 时，单取第 1 阶可输出 8.28321054643768e307 Hz；按 2、1 的逆序选取并给两个质量系数，4 条结果均保持所选顺序。显式加入第 3 阶则因其连续频率越界退出 2。N=4、L=1e150、c=3e−158 时，第 1 阶处于次正规数区间而被拒，单取第 2 阶则能输出 2.700948948471318e−308 Hz。这两个真实越界请求均未留下输出目录。下列独立复验共测试八次 CLI 调用。
+
+```sh
+python - <<'PY'
+import csv,subprocess,math
+from pathlib import Path
+from decimal import Decimal as D, localcontext
+cases=[
+ ('review-a','1e-307','20',2,'all','0',True),
+ ('review-b','1e-306','70',4,'all','0',True),
+ ('selected','1','1.7e308',4,'1','0',True),
+ ('reordered','1','1.7e308',4,'2,1','0,.375',True),
+ ('overflow','1','1.7e308',4,'1,3','0',False),
+ ('low-valid','1e150','5.1e-158',4,'1,2','0,.375,1',True),
+ ('low-invalid','1e150','3e-158',4,'1','0',False),
+ ('low-only-second','1e150','3e-158',4,'2','0',True),
+]
+for tag,length,c,n,modes,weights,ok in cases:
+    cmd=['python','lab.py','spectrum','--length',length,'--speed',c,'--elements',str(n),'--weights',weights,'--modes',modes,'--out',tag]
+    proc=subprocess.run(cmd,capture_output=True,text=True)
+    assert (proc.returncode==0)==ok
+    if not ok:
+        assert proc.returncode==2 and not Path(tag).exists()
+        print(tag,'rejected:',proc.stderr.strip()); continue
+    rows=list(csv.DictReader(open(tag+'/spectrum.csv'))); largest=0.
+    wanted=list(range(1,n)) if modes=='all' else list(map(int,modes.split(',')))
+    assert [int(r['mode']) for r in rows]==wanted*len(weights.split(','))
+    for r in rows:
+        j=int(r['mode']);a=float(r['weight'])
+        with localcontext() as dc:
+            dc.prec=90
+            ex=D(float(c))*D(j)/(2*D(float(length)))
+        t=j*math.pi/n;ratio=2*math.sin(t/2)/t/math.sqrt(1-2*a*math.sin(t/2)**2/3)
+        largest=max(largest,abs(float(r['exact_Hz'])/float(ex)-1),abs(float(r['fem_Hz'])/(float(ex)*ratio)-1))
+    assert largest<2e-13
+    print(tag,len(rows),'max relative difference',largest,'last Hz',rows[-1]['fem_Hz'])
+PY
+```
+
+```sh
+python verify.py
+python lab.py study --out formal
+cmp formal/measurements.csv evidence/study/measurements.csv
+cmp formal/orders.csv evidence/study/orders.csv
+python lab.py audit --out boundaries
+diff -qr boundaries evidence/boundaries
+```
+
+13 项测试通过。正式 1,584 个测量、27 条阶数记录、32 条网格对照、1,836 条周期谱检查、2 条拒绝记录及边界图重现。**V5 关闭了 V4 的两个高频反例，并通过仅请求可表示模态的独立复验。** 可输出范围仍要求本次需导出的频率和非零物理矩阵条目落在 binary64 正常数区间。

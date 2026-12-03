@@ -11,10 +11,18 @@
   "exploratory": true,
   "demand_backed": false,
   "version": "V5",
-  "status": "待独立复验",
+  "status": "研发完成，独立复验通过",
   "demo": "results/heldout/heldout.png",
   "run": "python -B coherence_lab.py measure examples/pair.csv --fs 128",
-  "review": "reviews/README.md",
+  "review": "reviews/acceptance.md",
   "stages": "evidence/stages.md",
-  "revision_maintainer": "/root"
+  "revision_maintainer": "/root",
+  "summary": "比较三种相干显著性阈值，用独立空白及共享成分记录核验误报率和检出率。",
+  "verified_code_commit": "04bd91d5347b35537fcce5f34379d6a4b52f389b",
+  "reviewers": [
+    "/root/research_literature",
+    "/root/research_methods",
+    "/root/research_replication"
+  ],
+  "review_count": 3
 }

@@ -50,3 +50,20 @@ python -B lab.py plan --family alternating --amplitude .5 --weight .5 --through-
 四单元集中质量第 1 模态在 c=L=1 和 c=L=1e162 均为 0.48724767920221645 Hz，残差均为 1.3695295060415255e−16。五种共同尺度、三种权重、全部三阶共 45 项与独立均匀网格闭式逐项对照，最大绝对差 3.331e−16 Hz。物理矩阵导出亦保留量纲，各尺度的 K₁₁L=8、D₁₁/L=.25（舍入内）。此前 2⁻⁴⁸、2⁻⁵² 短单元仍以退出码 2 拒绝，未留下输出。
 
 11 项测试通过。两份研究表、三份边界表、两份选网表复算后与既有结果逐字节一致。选网仍在 28 单元首次通过 1% 门槛。判断适用于项目支持的固定端 P1 模型，极端输入须使导出矩阵和频率落入所声明的正规 float64 范围。独立签署 /root/research_methods。
+
+## V5 当前结论 · 方法与实现通过
+
+2026-12-03 UTC，独立复验提交 `04bd91d5347b35537fcce5f34379d6a4b52f389b`、项目树 `dbb250b37da50efd35613b6b4e5c2dd079fd1588`。由 Git 对象导出至 `/tmp/c42-method-v5`。沿用上述环境，另以 mpmath 1.3.0、90 位精度独立计算均匀网格闭式。V4 留下的两类可表示高频误拒均已关闭。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B verify.py
+python -B lab.py spectrum --elements 4 --length 1 --speed 1.1e308 --weights 0 --modes all --out ../all-high
+python -B lab.py spectrum --elements 2 --length .375 --speed 1e308 --weights 0 --modes 1 --out ../ratio-high
+python -B lab.py spectrum --elements 4 --length 1 --speed 1.7e308 --weights 0 --modes 2,1 --out ../requested
+python -B lab.py spectrum --elements 4 --length 1 --speed 1.7e308 --weights 0 --modes 3,1 --out ../out-of-range
+```
+
+V5 从波速、长度的二进制尾数和指数恢复最终频率，先按调用者要求选取模式再恢复有量纲的值。首个高频实例输出全部三阶，最高连续频率 1.6499999999999999e308 Hz、离散频率 1.2939519509012862e308 Hz。第二例即使中间 c/L 会溢出，仍正确得到 1.3333333333333333e308 和 1.2004217548761413e308 Hz。第三例按 2、1 原顺序输出离散频率 1.5305377374670803e308、8.28321054643768e307 Hz；若要求第 3 阶，单点 3 或混合 3,1 都返回 2，均未创建目标目录。
+
+另从下界检验筛选行为。L=1、c=3e−308、a=.5、四单元只取 3,2，成功得到 4.172028835712662e−308 和 2.958741331495199e−308 Hz；只取第 1 阶时频率落入次正规区，按公开边界返回 2。c=L=1e162、三种权重和乱序模态的旧例也通过。上述成功案例的连续及离散频率与按相同输入浮点值构造的 90 位参照最大相对差 3.83e−16。物理矩阵可导出、所选模态的两种频率均在正规数域内仍是前提。13 项测试通过，重跑 study、audit 以及 V4 选网命令所得七张 CSV 与 V4 独立副本逐字节一致。独立签署 /root/research_methods。
