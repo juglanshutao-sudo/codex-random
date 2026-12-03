@@ -1,0 +1,40 @@
+{
+  "rule": "mes-cost/lexical-id/no-completion/v1",
+  "election_sha256": "02f38420fa0d1b9a16ced22ac98a9d741f781fa6c4b3b9c8863b24dd1c857d81",
+  "initial": {
+    "a": "1",
+    "b": "1"
+  },
+  "rounds": [
+    {
+      "caps": {
+        "paths": "1",
+        "water": "1"
+      },
+      "effective_votes": {
+        "paths": "2",
+        "water": "2"
+      },
+      "tie": [
+        "paths",
+        "water"
+      ],
+      "winner": "paths",
+      "payments": {
+        "a": "1",
+        "b": "1"
+      },
+      "after": {
+        "a": "0",
+        "b": "0"
+      }
+    }
+  ],
+  "stop": {
+    "reason": "budget-exhausted",
+    "unspent": "0",
+    "shortfall": {
+      "water": "2"
+    }
+  }
+}
