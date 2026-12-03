@@ -6,7 +6,7 @@
 
 ## 如何体验
 
-从仓库根目录启动本地静态服务，再打开下方路径。实验与 CLI 的独立运行命令见作品目录。
+从仓库根目录启动本地静态服务，再打开下方路径。实验与 CLI 的独立运行命令见作品目录。下载本批 ZIP 后，也可解压至任意目录，从包含 16 个项目文件夹的那一层启动服务，使用相同地址。
 
 ~~~sh
 python3 -m http.server 3000
@@ -17,6 +17,12 @@ http://localhost:3000/_lab/batches/20261202-bd335369/index.html
 建议从 P09 的一局纸牌开始，比较重拿一手后的盘面。P03 用两张网络图展示共享接点的代价，P08 可以在实际观测的同一像素上逐步读出校准值。
 
 [入口命令逐项实跑](verification/user-runs.json) · [独立终验绑定](verification/reviewed-sources.json) · [素材来源核查](verification/provenance.md)
+
+展示页随包提供。若修改了项目文档，可在仓库或解压包根目录重新生成阅读页。已实测 Python 3.12.14、Pandoc 3.1.11.1 和 lxml 6.1.1。
+
+~~~sh
+python3 _lab/batches/20261202-bd335369/build_gallery.py .
+~~~
 
 ## 版本与审查
 
