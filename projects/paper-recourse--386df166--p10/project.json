@@ -15,7 +15,7 @@
   ],
   "status": "研发与独立复验通过",
   "version": "830eec7c",
-  "run": "打开 index.html",
+  "run": "python -m http.server 8765 --bind 127.0.0.1",
   "demo": "index.html",
   "review": "reviews/README.md",
   "reviewers": [
@@ -25,5 +25,6 @@
   "demand_evidence": null,
   "references": "docs/design.md",
   "verified_scope": "中文互动小说五种结局、撤回证词、关页重开、双标签陈旧写入与小屏均经实玩。",
-  "source_baseline": "830eec7c"
+  "source_baseline": "830eec7c",
+  "browse": "http://127.0.0.1:8765/"
 }

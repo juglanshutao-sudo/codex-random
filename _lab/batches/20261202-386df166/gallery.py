@@ -28,10 +28,11 @@ def main():
             for name in ["README.md", row["demo"], row["review"], row["references"]]:
                 if not (directory / name).is_file():
                     raise ValueError(f"missing {directory / name}")
+            address = f' 打开 `{row["browse"]}`。' if row.get("browse") else ""
             out.extend([
                 f'### {row["slot"]} · {row["title"]}', "",
                 row["core_mechanism"] + "。", "",
-                f'运行 `{row["run"]}`。{row["verified_scope"]}', "",
+                f'运行 `{row["run"]}`。{address}{row["verified_scope"]}', "",
                 f'[源码与说明]({link}) · [演示或结果]({link}{row["demo"]}) · [独立评审]({link}{row["review"]})', "",
             ])
     body = "\n".join(out)
