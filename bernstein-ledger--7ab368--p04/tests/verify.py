@@ -2,6 +2,7 @@
 import csv
 from fractions import Fraction as F
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -43,6 +44,35 @@ class Study(unittest.TestCase):
             for _,row in ledger.point(F(3,8),7,x):
                 self.assertEqual(row['total'],row['storage']+row['evaluation'])
                 self.assertEqual(row['total_rel_p'] is None,x==.375)
+
+    def test_precision_ladder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            proc = subprocess.run([sys.executable,'-B',str(ROOT/'precision.py'),'--grid',
+                                   str(ROOT/'examples/grid.json'),'--out',tmp],capture_output=True)
+            self.assertEqual(proc.returncode,0,proc.stderr)
+            for name in ('precision.csv','precision.json'):
+                self.assertEqual((out/name).read_bytes(),(ROOT/'evidence/v3'/name).read_bytes())
+            with (out/'precision.csv').open() as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(len(rows),1900)
+            # Newton forward differences reconstruct the power coefficients.
+            from decimal import Decimal
+            for row in rows:
+                if row['digits'] != '272':
+                    continue
+                a,n,t = F(row['root']),int(row['degree']),F(float.fromhex(row['t_hex']))
+                diffs = [F(float(c)) for c in ledger.coefficients(a,n)]
+                q = 0
+                for k in range(n+1):
+                    q += math.comb(n,k)*diffs[0]*t**k
+                    diffs = [r-l for l,r in zip(diffs,diffs[1:])]
+                y = F(Decimal(row['y_decimal']))
+                self.assertEqual(ledger.sign(q),int(row['sign_q']))
+                self.assertEqual(row['abs_eval_error'],ledger.dec(abs(y-q)))
+            summary = json.loads((out/'precision.json').read_text())
+            self.assertEqual(summary['272']['wrong_stored_sign'],0)
+            self.assertEqual(summary['272']['wrong_original_sign'],69)
 
     def test_subnormal_exact_json(self):
         x = float.fromhex('0x1p-1074')

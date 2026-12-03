@@ -9,12 +9,13 @@
   "inputs_outputs": "根与浮点参数→精确误差分解、变号图与失败例",
   "nearest_difference": "Chord Error 比较曲线细分几何误差，此题研究数值求值和存储多项式变化",
   "owner": "/root/p04",
-  "status": "域边界与分层交付已修订，等待终审",
-  "version": "V2",
+  "status": "候选版本，待独立复验",
+  "version": "V3",
   "entry": "ledger.py",
-  "demo": "examples/grid.json",
-  "evidence": "evidence/v1/summary.json",
+  "demo": "README.md",
+  "evidence": "evidence/v3/precision.json",
   "verify": "python -B tests/verify.py",
   "run": "python -B ledger.py point --root 2/7 --degree 7 --t-hex 0x1.2592492492492p-2",
-  "exhibit_image": "evidence/v1/signs.svg"
+  "exhibit_image": "evidence/v1/signs.svg",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P04/"
 }
