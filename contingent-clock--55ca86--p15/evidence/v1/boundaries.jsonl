@@ -1,0 +1,18 @@
+{"test": "schedule budget", "exit": 0, "result": "UNKNOWN"}
+{"test": "game budget", "exit": 0, "result": "UNKNOWN"}
+{"test": "policy from another network", "exit": 2, "result": "clock: need a CONTROLLABLE policy with matching network and semantics"}
+{"test": "outside interval", "exit": 2, "result": "clock: Ready: duration outside inclusive interval"}
+{"test": "miss latest tick", "exit": 2, "result": "clock: tick 6: missing Ready at its deadline"}
+{"test": "premature EOF", "exit": 2, "result": "clock: tick 1: observation stream ended early"}
+{"test": "double signal", "exit": 2, "result": "clock: tick 4 observation: expected a list of distinct known events"}
+{"test": "extra tick", "exit": 2, "result": "clock: extra observations after horizon"}
+{"test": "wrong clock", "exit": 2, "result": "clock: expected tick 2"}
+{"test": "signal before minimum", "exit": 2, "result": "clock: tick 1: Ready outside its activated window"}
+{"test": "fractional horizon", "exit": 2, "result": "clock: horizon must be an integer"}
+{"test": "boolean duration", "exit": 2, "result": "clock: min must be an integer"}
+{"test": "zero duration", "exit": 2, "result": "clock: Ready: require 1 <= min <= max"}
+{"test": "cyclic activation", "exit": 2, "result": "clock: cyclic or unknown activation point"}
+{"test": "unknown endpoint", "exit": 2, "result": "clock: cue: check endpoints, interval order and unique rule id"}
+{"test": "duplicate event", "exit": 2, "result": "clock: Z, controls and observed events need unique names"}
+{"test": "origin only", "exit": 0, "result": "CONTROLLABLE"}
+{"test": "interactive transcript source", "exit": 0, "result": "{\"finished\": {\"Z\": 0, \"Ready\": 4, \"Curtain\": 5}}"}

@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "network_sha256": "cbdc8652ca496dc0e3b8078e8459d8cbb0c670df39e5029ebe379826b795b41f",
+  "schedule_checks_required": 40,
+  "schedule_budget": 100000,
+  "game_budget": 60000,
+  "scenarios": [
+    {
+      "durations": {
+        "Ready": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 3,
+        "Ready": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 4,
+        "Ready": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 4
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 5,
+        "Ready": 4
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 5
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 6,
+        "Ready": 5
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 6
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 7,
+        "Ready": 6
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    }
+  ],
+  "scenario_count": 5,
+  "every_scenario_feasible": true,
+  "status": "CONTROLLABLE",
+  "policy": {
+    "tick": 0,
+    "branches": [
+      {
+        "observe": [],
+        "act": [],
+        "next": {
+          "tick": 1,
+          "branches": [
+            {
+              "observe": [],
+              "act": [],
+              "next": {
+                "tick": 2,
+                "branches": [
+                  {
+                    "observe": [],
+                    "act": [],
+                    "next": {
+                      "tick": 3,
+                      "branches": [
+                        {
+                          "observe": [],
+                          "act": [],
+                          "next": {
+                            "tick": 4,
+                            "branches": [
+                              {
+                                "observe": [],
+                                "act": [],
+                                "next": {
+                                  "tick": 5,
+                                  "branches": [
+                                    {
+                                      "observe": [],
+                                      "act": [],
+                                      "next": {
+                                        "tick": 6,
+                                        "branches": [
+                                          {
+                                            "observe": [
+                                              "Ready"
+                                            ],
+                                            "act": [],
+                                            "next": {
+                                              "tick": 7,
+                                              "branches": [
+                                                {
+                                                  "observe": [],
+                                                  "act": [
+                                                    "Curtain"
+                                                  ],
+                                                  "next": {
+                                                    "done": true
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "observe": [
+                                        "Ready"
+                                      ],
+                                      "act": [],
+                                      "next": {
+                                        "tick": 6,
+                                        "branches": [
+                                          {
+                                            "observe": [],
+                                            "act": [
+                                              "Curtain"
+                                            ],
+                                            "next": {
+                                              "tick": 7,
+                                              "branches": [
+                                                {
+                                                  "observe": [],
+                                                  "act": [],
+                                                  "next": {
+                                                    "done": true
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "observe": [
+                                  "Ready"
+                                ],
+                                "act": [],
+                                "next": {
+                                  "tick": 5,
+                                  "branches": [
+                                    {
+                                      "observe": [],
+                                      "act": [
+                                        "Curtain"
+                                      ],
+                                      "next": {
+                                        "tick": 6,
+                                        "branches": [
+                                          {
+                                            "observe": [],
+                                            "act": [],
+                                            "next": {
+                                              "tick": 7,
+                                              "branches": [
+                                                {
+                                                  "observe": [],
+                                                  "act": [],
+                                                  "next": {
+                                                    "done": true
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "observe": [
+                            "Ready"
+                          ],
+                          "act": [],
+                          "next": {
+                            "tick": 4,
+                            "branches": [
+                              {
+                                "observe": [],
+                                "act": [
+                                  "Curtain"
+                                ],
+                                "next": {
+                                  "tick": 5,
+                                  "branches": [
+                                    {
+                                      "observe": [],
+                                      "act": [],
+                                      "next": {
+                                        "tick": 6,
+                                        "branches": [
+                                          {
+                                            "observe": [],
+                                            "act": [],
+                                            "next": {
+                                              "tick": 7,
+                                              "branches": [
+                                                {
+                                                  "observe": [],
+                                                  "act": [],
+                                                  "next": {
+                                                    "done": true
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "observe": [
+                      "Ready"
+                    ],
+                    "act": [],
+                    "next": {
+                      "tick": 3,
+                      "branches": [
+                        {
+                          "observe": [],
+                          "act": [
+                            "Curtain"
+                          ],
+                          "next": {
+                            "tick": 4,
+                            "branches": [
+                              {
+                                "observe": [],
+                                "act": [],
+                                "next": {
+                                  "tick": 5,
+                                  "branches": [
+                                    {
+                                      "observe": [],
+                                      "act": [],
+                                      "next": {
+                                        "tick": 6,
+                                        "branches": [
+                                          {
+                                            "observe": [],
+                                            "act": [],
+                                            "next": {
+                                              "tick": 7,
+                                              "branches": [
+                                                {
+                                                  "observe": [],
+                                                  "act": [],
+                                                  "next": {
+                                                    "done": true
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "game_work_units": 58
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "不确定时钟",
+  "category": "G",
+  "purpose": "时序策略研究者",
+  "main_user_action": "描述受控时刻与自然揭晓的时长，求可执行的反应式时间策略",
+  "core_mechanism": "在声明的有限离散时间/情景语义中对不可区分观察前缀求存在决策与全称环境的制胜策略",
+  "inputs_outputs": "有界时间网络→策略树或不可控决策见证、重放",
+  "distinct_from_related_projects": [
+    "与离线找一张时刻表不同，策略只能依赖届时可见的信息"
+  ],
+  "project_path": "contingent-clock--55ca86--p15",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "01f3f30eef0b4436b93b197cb1c73fd0",
+  "claim_event_id": "55ca865826-intake-P15",
+  "claim_sequence": 1334,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1_frozen_awaiting_review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立复核合成、边界语义与复现",
+  "version": "V1",
+  "run": "python3 -B clock.py check examples/after.json",
+  "demo": "python3 -B clock.py dispatch examples/after.json demo/after.policy.json --observations demo/ready4.jsonl",
+  "review": "V1 awaiting independent reviews",
+  "evidence": "evidence/v1"
+}
