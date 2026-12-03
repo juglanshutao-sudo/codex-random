@@ -16,9 +16,11 @@ def identifier(value):
 
 
 def number(value, field):
-    if type(value) not in (int, float) or abs(value) > 1e8 or not math.isfinite(value):
+    if type(value) not in (int, float, Decimal) or not (-100_000_000 <= value <= 100_000_000):
         raise ValueError(f"{field} 须为绝对值不超过 1e8 的有限数")
-    return value
+    if value != 0 and float(value) == 0:
+        raise ValueError(f"{field} 太小，无法用浮点求解器表示")
+    return float(value)
 
 
 def validate(model):
@@ -34,8 +36,9 @@ def validate(model):
         if key in nodes:
             raise ValueError(f"重复节点 {key}")
         field = "head" if "head" in node else "demand"
-        number(node[field], field)
-        nodes[key] = node
+        nodes[key] = {**node, field: number(node[field], field)}
+        if field == "demand":
+            nodes[key]["exact_demand"] = Fraction(Decimal(str(node[field])))
     for edge in model["edges"]:
         if not isinstance(edge, dict) or set(edge) != {"id", "from", "to", "r"}:
             raise ValueError("管段需要 id/from/to/r")
@@ -43,9 +46,10 @@ def validate(model):
         a, b = identifier(edge["from"]), identifier(edge["to"])
         if a not in nodes or b not in nodes or a == b or key in edges:
             raise ValueError(f"检查管段 {key} 的唯一标识、端点和自环")
-        if number(edge["r"], "r") < 1e-8:
+        resistance = number(edge["r"], "r")
+        if resistance < 1e-8:
             raise ValueError(f"{key} 的 r 须在 [1e-8, 1e8]")
-        edges[key] = edge
+        edges[key] = {**edge, "r": resistance}
     return nodes, edges
 
 
@@ -151,7 +155,7 @@ def audit(nodes, edges, heads, flows, cycles):
 def component(nodes, edges):
     anchors = [v for v in nodes if "head" in nodes[v]]
     root = (anchors or list(nodes))[0]
-    net_demand = sum((Fraction(Decimal(str(n.get("demand", 0)))) for n in nodes.values()), Fraction(0))
+    net_demand = sum((n.get("exact_demand", 0) for n in nodes.values()), Fraction(0))
     info = {"members": list(nodes), "anchors": anchors, "total_demand_L_s": float(net_demand)}
     if not anchors and net_demand != 0:
         return dict(info, status="infeasible", reason="无定水头源且子网总需求非零")

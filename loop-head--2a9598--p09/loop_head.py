@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+from decimal import Decimal
 from pathlib import Path
 
 from hydraulics import solve
@@ -18,7 +19,7 @@ def read(path):
             fields[key] = value
         return fields
 
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique, parse_float=Decimal)
 
 
 def save(path, result):
