@@ -44,6 +44,15 @@ def cost_summary(values, *, report_interval=True):
 STATS = ["datasets","infinite","mean","mean_low","mean_high","median","q90"]
 
 
+def report_mean_interval(cell, *, matrix_loss, includes_sample):
+    """Avoid t intervals when the loss need not have a finite second moment."""
+    if matrix_loss:
+        # One row of radius R can produce O(R^4) squared covariance loss.
+        # Elliptical t6 has a finite fourth moment but no eighth moment.
+        return cell["law"] != "t6"
+    return not (includes_sample and cell["n"] <= cell["p"]+3)
+
+
 def describe(archive, out):
     manifest = json.loads((archive/"manifest.json").read_text())
     out.mkdir(parents=True, exist_ok=True)
@@ -59,17 +68,17 @@ def describe(archive, out):
         fi, si, fcost, scost = oracle_cost(fg[i], sg[i])
         matrix_cost[i], pred_cost[i], chosen_f[i], chosen_s[i] = fcost, scost, fi, si
         for name, values in (("matrix_at_score_optimum",fcost),("score_at_matrix_optimum",scost)):
-            uncertain_tail = name == "score_at_matrix_optimum" and cell["n"] <= cell["p"]+3
-            grid_rows.append([*meta,name,*cost_summary(values,report_interval=not uncertain_tail)])
+            allow = report_mean_interval(cell,matrix_loss=(name == "matrix_at_score_optimum"),includes_sample=True)
+            grid_rows.append([*meta,name,*cost_summary(values,report_interval=allow)])
         for a, b in itertools.combinations(range(len(manifest["methods"])), 2):
             names = [manifest["methods"][j] for j in (a,b)]
             valid, flip, f, s = flip_cost(fs[i,:,a],fs[i,:,b],ss[i,:,a],ss[i,:,b])
             for name, values in (("matrix_at_score_winner",f),("score_at_matrix_winner",s)):
+                allow = report_mean_interval(cell,matrix_loss=(name == "matrix_at_score_winner"),
+                                             includes_sample=("sample" in names))
                 for subset, take in (("all_resolved",valid),("flips_only",flip)):
-                    uncertain_tail = (name == "score_at_matrix_winner" and "sample" in names
-                                      and cell["n"] <= cell["p"]+3)
                     pair_rows.append([*meta,*names,name,subset,nrep,np.count_nonzero(~valid),
-                                      np.count_nonzero(flip),*cost_summary(values[take],report_interval=not uncertain_tail)])
+                                      np.count_nonzero(flip),*cost_summary(values[take],report_interval=allow)])
     write_rows(out/"grid_cost.csv",[*META,"cost",*STATS],grid_rows)
     write_rows(out/"pair_cost.csv",[*META,"a","b","cost","subset","source_datasets","both_infinite",
                "strict_flips",*STATS],pair_rows)
@@ -112,6 +121,10 @@ def plot(out,cell,fs,ss,grid_cost,methods):
     right.legend(frameon=False,fontsize=8,loc="lower right")
     fig.suptitle(f"{cell['law'].capitalize()} / {cell['spectrum']} · p={cell['p']}, n={cell['n']} · {len(fs)} datasets",
                  x=.055,ha="left",fontsize=11,color="#444")
+    if cell["law"] == "t6":
+        left.set_title("A   Observed paired losses, CV minus OAS")
+        fig.supxlabel("The t6 matrix-cost summaries are descriptive. Their variance can be infinite.",
+                      fontsize=9,color="#444")
     for ax in (left,right):
         ax.spines[["top","right"]].set_visible(False)
         ax.grid(axis="y",alpha=.15)
