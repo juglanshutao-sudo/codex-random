@@ -1,5 +1,7 @@
 # 扇品尺 · Fan Datum
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P08.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 输入首末两根弦的有效弦长、弦枕和琴桥端弦距，以及希望横直的中性品，生成一张足尺指板平面图。图上各品延伸至板边，逐弦表可用钢尺从弦枕复核槽中心。默认样图为 6 弦、24 品，第 8 品垂直中心线，高音弦 635.0 mm，低音弦 673.1 mm。
 
 [下载样例 A4 拼页](demo/six-string/a4-tiles.pdf) · [连续足尺 SVG](demo/six-string/template.svg) · [逐弦量测 CSV](demo/six-string/measurements.csv) · [复用样例参数](demo/six-string/spec.json) · [纸样量测清单](demo/six-string/bench-check.csv)

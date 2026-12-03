@@ -18,7 +18,7 @@
     "SHA-256"
   ],
   "version": "V3",
-  "status": "V3 作者验证 19 项通过，待独立复验",
+  "status": "V3 已通过独立复验",
   "entry": "README.md",
   "demo": "evidence/reading-room/manifest.json",
   "source_version": "docs/v3.sha256",
@@ -34,5 +34,9 @@
     "docs/iterations.md"
   ],
   "reproduce": "python -B test_spool.py -v && python -B examples/recovery_demo.py",
-  "recovery_demo": "examples/recovery_demo.py"
+  "recovery_demo": "examples/recovery_demo.py",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P07.md",
+  "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623",
+  "exploratory": false,
+  "run": "python3 -B examples/recovery_demo.py"
 }

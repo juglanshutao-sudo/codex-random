@@ -1,5 +1,7 @@
 # Crossing Stakes · 交点押步
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P13.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 在五个行程日内把两支登山队都送到第 9 格。四枚骰子决定可走的路线。两条路线共享 3、6 号交点，一队跌过交点，会把另一队一起拖下去。
 
 [打开可操作棋盘](index.html) · [桌面实局](evidence/v3/desktop-crossing.png) · [手机失手现场](evidence/v3/mobile-cascade.png) · [固定骰序实战记录](examples/win.json)

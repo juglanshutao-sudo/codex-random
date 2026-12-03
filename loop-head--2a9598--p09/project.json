@@ -3,11 +3,11 @@
   "project_id": "20261202-2a9598eba2c8-P09",
   "slot": "P09",
   "title": "Loop Head · 闭环水头",
-  "category": "F",
+  "category": "C",
   "owner": "/root/p09",
   "project_path": "loop-head--2a9598--p09",
   "version": "V3",
-  "status": "V3 作者验证完成，待独立复验",
+  "status": "V3 已通过独立复验",
   "purpose": "在给排水课堂中复算合成环网分流，定位逆向管和断开子网",
   "main_user_action": "编辑管段阻力和节点需求后运行 CLI，追查环路有符号压降并导出结果",
   "core_mechanism": "树初流、基本环与定水头路径逐向校正、节点及管段独立残差审计",
@@ -39,5 +39,6 @@
   "demand_backed": true,
   "exploratory": false,
   "run": "python3 loop_head.py examples/fork.json --json fork.result.json",
-  "review": "../_lab/batches/20261202-2a9598eba2c8/reviews/method/P09.md"
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P09.md",
+  "verified_source": "03e49f2212e9e6c352a9ebb508d60c084ba45fc7"
 }

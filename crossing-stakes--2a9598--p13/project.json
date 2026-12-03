@@ -18,7 +18,7 @@
     "单人策略"
   ],
   "version": "V3",
-  "status": "V1 已独立实玩和盲审，V2、V3 已落实反馈并通过作者复测",
+  "status": "V3 已通过独立复验",
   "exploratory": false,
   "entry": "index.html",
   "demo": "index.html",
@@ -35,5 +35,8 @@
   ],
   "reproduce": "node v0.cjs && node verify.cjs",
   "source_version": "docs/v3.sha256",
-  "browser_verification": "python check_v2.py && python check_v3.py"
+  "browser_verification": "python check_v2.py && python check_v3.py",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P13.md",
+  "verified_source": "4e1e9e36c5025a2b3f9cb9510b50e2c4e41268d9",
+  "run": "python3 -m http.server 8000"
 }

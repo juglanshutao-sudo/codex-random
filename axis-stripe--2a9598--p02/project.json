@@ -4,7 +4,7 @@
   "title": "轴向条纹 · Axis Stripe",
   "category": "F",
   "owner": "/root/p02",
-  "status": "V3 源码与数据冻结，待独立复验",
+  "status": "V3 已通过独立复验",
   "version": "V3",
   "path": "axis-stripe--2a9598--p02",
   "summary": "识别网格拉伸和材料旋转时整线松弛的适用方向及成本回本点",
@@ -30,5 +30,8 @@
     "evidence/spectrum-and-stripes.png"
   ],
   "acceptance": "python verify.py",
-  "review": "../_lab/batches/20261202-2a9598eba2c8/reviews/method/P02.md"
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P02.md",
+  "slot": "P02",
+  "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+  "exploratory": true
 }

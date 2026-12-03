@@ -1,5 +1,7 @@
 # 永动的潮拍 · Tempo Undertow
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P14.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 一部 1 分 52 秒的立体声打击乐三章。开头的木块敲出三、三、二；三十六秒处，陶片和壳片在两侧接话；最后簧片拉长，每一小串籽响都留下更长的空隙。全曲的有调分音锁在同一个 D 上。可以先闭眼听第一分钟，再展开点谱，找出自己换了一次拍子的地方。
 
 **[播放全曲（Opus，内嵌章标）](media/undertow.opus) · [无损母带（FLAC）](media/undertow-master.flac) · [单页中文聆听谱（PDF）](media/listening-score.pdf) · [循环播放《折流》一圈（FLAC）](media/crosscurrent-loop.flac)**

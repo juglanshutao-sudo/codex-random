@@ -18,7 +18,7 @@
     "固定设计"
   ],
   "version": "V3",
-  "status": "V2 修正与 V3 扩展已完成作者验证，待独立复验",
+  "status": "V3 已通过独立复验",
   "exploratory": true,
   "entry": "README.md",
   "demo": "evidence/overview.png",
@@ -38,5 +38,7 @@
   ],
   "reproduce": "python loadmix.py study /tmp/loadmix-reproduction",
   "source_version": "docs/v3.sha256",
-  "run": "python loadmix.py inspect examples/reversal.json --n 16"
+  "run": "python loadmix.py inspect examples/reversal.json --n 16",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P01.md",
+  "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79"
 }

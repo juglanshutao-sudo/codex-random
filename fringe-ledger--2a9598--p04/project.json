@@ -18,7 +18,7 @@
   ],
   "project_path": "fringe-ledger--2a9598--p04",
   "version": "V3",
-  "status": "V3 frozen, awaiting independent recheck",
+  "status": "V3 已通过独立复验",
   "entry": "index.html",
   "sources": [
     "phase.js",
@@ -49,5 +49,8 @@
     "node test.js",
     "node experiment.js /tmp/fringe-check",
     "node column-experiment.js /tmp/fringe-check"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P04.md",
+  "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+  "exploratory": true
 }

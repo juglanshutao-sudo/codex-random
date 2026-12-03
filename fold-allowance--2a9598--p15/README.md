@@ -1,5 +1,7 @@
 # 书芯进退尺 · Fold Allowance
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P15.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 骑马订小册裁齐书口后，内张的外侧留白可能比封面窄。输入阅读顺序 PDF、成品尺寸和每一手的测量值，即可将版心逐层向书脊平移。你可以编辑页序、插空、分手、比较纸材，再交付带裁切线的双面拼版和可量测校样。
 
 [内张校样图](evidence/inner-proof.png)上沿的黑色刻线标出零位，两组橙色刻线分别向脊移动 12 pt，合计 24 pt。随附原创 16 页小册《The folded edge》介绍折样工序，每页有独立文字、矢量图和页码。[校样 PDF](example/output/proof.pdf) · [制版 PDF](example/output/press.pdf) · [分张报告 CSV](example/output/sheets.csv) · [分层标定表 CSV](example/output/calibration.csv) · [阅读顺序原稿](example/fold-notes.pdf)

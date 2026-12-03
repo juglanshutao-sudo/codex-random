@@ -20,7 +20,7 @@
     "精确有理数"
   ],
   "version": "V3",
-  "status": "V3 已冻结，待独立复验",
+  "status": "V3 已通过独立复验",
   "entry": "README.md",
   "demo": "evidence/demo.txt",
   "evidence": [
@@ -35,5 +35,8 @@
     "evidence/v3/tests.txt"
   ],
   "run": "python3 -B draw.py",
-  "review_status": "pending_independent_reverification"
+  "review_status": "已通过，见 review",
+  "owner": "/root/p03",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P03.md",
+  "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79"
 }

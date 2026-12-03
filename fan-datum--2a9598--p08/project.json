@@ -6,7 +6,7 @@
   "category": "D",
   "owner": "/root/p08",
   "path": "fan-datum--2a9598--p08",
-  "status": "V3 作者核验完成，待独立复验",
+  "status": "V3 已通过独立复验",
   "version": "V3",
   "exploratory": false,
   "demand_driven": true,
@@ -40,5 +40,6 @@
   ],
   "acceptance": "python -B -m unittest -v",
   "physical_prototype": false,
-  "review": "../_lab/batches/20261202-2a9598eba2c8/reviews/method/P08.md"
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P08.md",
+  "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623"
 }

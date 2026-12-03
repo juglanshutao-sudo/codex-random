@@ -36,11 +36,14 @@ def render():
         category = project['category']
         demo = project.get('demo')
         links = [link(directory, 'index.html', '打开作品'), link(directory, demo, '查看演示'),
-                 link(directory, 'README.md', '运行说明与源码'), link(directory, project.get('review'), '审查')]
+                 link(directory, 'README.md', '使用说明'), link(directory, project.get('review'), '审查')]
+        links.append('<a href="https://github.com/juglanshutao-sudo/codex-random/tree/main/' + quote(dirname) + '">GitHub 源码</a>')
+        run = html.escape(str(project.get('run') or '见项目说明'))
         if demo == 'index.html':
             links[1] = ''
         entries.append(f'<article data-category="{html.escape(category)}"><div class="slot">{slot}</div>'
                        f'<div class="work"><h2>{html.escape(title)}</h2><p>{html.escape(description)}</p>'
+                       f'<details><summary>本地运行</summary><code>{run}</code></details>'
                        f'<nav aria-label="{slot} 入口">{"".join(links)}</nav></div><div class="kind">'
                        f'{html.escape(CATEGORIES.get(category,category))}<small>{html.escape(project["status"])}</small></div></article>')
     filters = ['<button type="button" data-cat="" aria-pressed="true">全部</button>']

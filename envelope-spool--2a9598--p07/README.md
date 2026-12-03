@@ -1,5 +1,7 @@
 # Envelope Spool · 信封卷宗
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P07.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 把一份静止的 **mboxrd** 邮件卷拆成能单独打开的 EML。档案员可查看邮件、核对每封所占的原始字节范围，再从这些 EML 和清单重组原卷。输入和输出都留在本机。依赖 Python 3.9+ 标准库，交付测试环境是 Linux，输出文件系统须支持硬链接。
 
 ## 从样卷开始

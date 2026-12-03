@@ -1,5 +1,7 @@
 # 试牌者 · Induction Line
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P12.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 九张牌，十条可能的规则。裁判已经给了你三张主线牌和一张遭拒的旁例。接下来六次试牌，每次都要决定一个问题——你想知道裁判看重星纹、点数，还是它们怎样一起变化？
 
 ![试牌者桌面实局](evidence/v3-desktop.png)

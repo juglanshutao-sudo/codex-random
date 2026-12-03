@@ -21,7 +21,7 @@
     "标尺"
   ],
   "version": "V3",
-  "status": "V3 已完成作者验证，待独立复验",
+  "status": "V3 已通过独立复验",
   "entry": "README.md",
   "demo": "example/output/proof.pdf",
   "preview": "evidence/inner-proof.png",
@@ -42,5 +42,7 @@
   ],
   "test": "python -B scripts/verify.py",
   "exploratory": false,
-  "demand_driven": true
+  "demand_driven": true,
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P15.md",
+  "verified_source": "55799dc8d6b9ed1881640fe9edfcb87dbca8d623"
 }

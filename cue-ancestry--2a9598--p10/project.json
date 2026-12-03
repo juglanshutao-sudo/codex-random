@@ -18,7 +18,7 @@
     "时间继承"
   ],
   "version": "V3",
-  "status": "V2、V3 作者验证完成，待独立复验",
+  "status": "V3 已通过独立复验",
   "entry": "README.md",
   "demo": "evidence/studio/index.html",
   "evidence": [
@@ -36,5 +36,8 @@
   ],
   "reproduce": "python -B -m unittest -v",
   "source_version": "docs/v3.sha256",
-  "run": "python -B cue.py demo /tmp/cue-ancestry-demo"
+  "run": "python3 -B cue.py demo my-subtitles",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P10.md",
+  "verified_source": "a563d3ec7af9f69fe93e5e8ddcd2c518dd209289",
+  "exploratory": false
 }

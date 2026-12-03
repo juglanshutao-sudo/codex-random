@@ -1,5 +1,7 @@
 # Cue Ancestry · 字幕时间谱
 
+> V3 交付记录 · [独立复验与冻结源码](../_lab/batches/20261202-2a9598eba2c8/acceptance/P10.md) · [批次展页](../_lab/batches/20261202-2a9598eba2c8/index.html)
+
 字幕交换时，某条台词明明写在文件里，为什么在第 70 秒才出现？把 TTML 交给字幕时间谱，可以取得播放器可读的 WebVTT，按台词追查起点、终点和约束它的容器。全程离线，运行需要 Python 3.10 或更高版本。
 
 [打开录音棚演示](evidence/studio/index.html) · [查看导出的字幕](evidence/studio/subtitles.vtt) · [查看 AndroidX 报告样例的精确清单](evidence/issue-3246/trace.json)

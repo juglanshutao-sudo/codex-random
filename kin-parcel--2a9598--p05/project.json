@@ -1,10 +1,10 @@
 {
-  "project_id": "P05",
+  "project_id": "20261202-2a9598eba2c8-P05",
   "slot": "P05",
   "batch_id": "20261202-2a9598eba2c8",
   "title": "Kin Parcel · 家谱分送本",
   "name": "Kin Parcel · 家谱分送本",
-  "category": "离线家谱交换工具",
+  "category": "C",
   "owner": "/root/p05",
   "project_path": "kin-parcel--2a9598--p05",
   "purpose": "为指定亲属准备有代数界限的 GEDCOM 子树",
@@ -30,7 +30,7 @@
   "entrypoint": "python3 kinparcel.py --help",
   "demo": "evidence/v3-sample/share/tree.ged",
   "test": "python3 -m unittest discover -s tests -v",
-  "status": "v3_frozen_awaiting_independent_retest",
+  "status": "V3 已通过独立复验",
   "version": "V3",
   "evidence": [
     "evidence/v0-result.json",
@@ -48,5 +48,7 @@
     "evidence/v3-external.txt"
   ],
   "run": "python3 demo.py",
-  "summary": "为亲属按代数裁剪家谱，隐去指定姓名，分开生成可导入 GEDCOM 和可回放的私有审计。"
+  "summary": "为亲属按代数裁剪家谱，隐去指定姓名，分开生成可导入 GEDCOM 和可回放的私有审计。",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P05.md",
+  "verified_source": "807ee53a4d3abaa32cdfa70b148f0a4512318caf"
 }

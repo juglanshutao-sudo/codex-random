@@ -7,7 +7,7 @@
   "owner": "/root/p12",
   "project_path": "induction-line--2a9598--p12",
   "version": "V3",
-  "status": "已完成 V2 修正、V3 策略深化与持出实局验证",
+  "status": "V3 已通过独立复验",
   "purpose": "单人玩家在有限试验中辨认星纹纸牌的隐藏转移规则",
   "main_user_action": "从九张可复用牌选试牌，对比通过和拒绝旁例，提交并修订假说",
   "core_mechanism": "只用通过牌更新前驱；十个可区分的假说、六次试牌和两枚裁定印；错误猜测给出可达反例，种子及动作可复算整局",
@@ -41,5 +41,8 @@
     "evidence/v3-desktop-comparison.png"
   ],
   "demand_backed": false,
-  "exploratory": false
+  "exploratory": false,
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P12.md",
+  "verified_source": "1a321849c2b97e13fc777594d93c67908e7db8d7",
+  "run": "python3 -m http.server 8000"
 }

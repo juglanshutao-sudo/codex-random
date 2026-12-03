@@ -21,7 +21,7 @@
   ],
   "project_path": "contraction-ledger--2a9598--p16",
   "version": "V3",
-  "status": "V3 已冻结，待批次独立复验",
+  "status": "V3 已通过独立复验",
   "entry": "README.md",
   "run": "python3 -B cli.py optimize examples/budget.json",
   "demo": "evidence/budget-optimal.txt",
@@ -38,5 +38,7 @@
     "evidence/budget16-certificate.json",
     "evidence/budget-optimal.txt",
     "evidence/v3-path-oracle.txt"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P16.md",
+  "verified_source": "8a5b12a988ce34ea225bc06db2776fbb7152dc37"
 }
