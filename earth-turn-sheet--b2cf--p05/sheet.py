@@ -182,6 +182,8 @@ def handoff(eop, leap, exposures, policy, stream):
     for entry in reader:
         if None in entry or None in entry.values():
             raise ValueError(f"曝光 CSV 第 {reader.line_num} 行列数不符")
+        if not entry["id"].strip():
+            raise ValueError(f"曝光 CSV 第 {reader.line_num} 行缺少 id")
         raw = entry["mjd_utc"].strip()
         if not re.fullmatch(r"\d{1,5}(?:\.\d{1,18})?", raw):
             detail = dict(status="unavailable", ut1_reason="invalid_mjd", pm_reason="invalid_mjd")

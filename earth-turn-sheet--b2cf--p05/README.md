@@ -55,3 +55,11 @@ python evidence/compare_astropy.py
 ```
 
 [数据来源、版本与许可](samples/SOURCES.md) · [参照与验收对照](evidence/study.md) · [各阶段结果](evidence/stages.md) · [跨闰秒导出](evidence/handoff2016.csv) · [独立算法对照输出](evidence/astropy-v1.txt)
+
+## 复核收到的交接单
+
+保存交接单时一并记录当时的策略。在本目录运行下列命令即可从三份来源重新计算每一行，再逐字段核对交接单，分别诊断来源摘要、科学数值、缺行及多行。退出码 0 表示完全一致，1 表示观察到差异，2 表示输入或文件错误。输入必须包含非空曝光 ID；同一 ID 的多次曝光仍由源行号区分。
+
+```sh
+python -B verify_sheet.py samples/finals2000A.daily samples/leap-seconds.list samples/exposures.csv evidence/handoff.csv --policy observed
+```

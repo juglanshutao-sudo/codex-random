@@ -23,6 +23,7 @@ try{
   }
 }catch{message="无法读取本机存档，可继续比赛或读入记录。";}
 let track=T.find(t=>t.id===book.course), actions=book.runs[track.id]||[], frames=checked(actions,track);
+let imported=false;
 let selected=[1,0], watching=false, idx=frames.length-1, showGhost=true, bestFrames=null;
 const arrows=["↖","↑","↗","←","·","→","↙","↓","↘"], digits=[7,8,9,4,5,6,1,2,3];
 const pad2=x=>String(x).padStart(2,"0"), pair=(x,y)=>"("+x+", "+y+")";
@@ -36,7 +37,7 @@ function normalize(){
 }
 function best(){bestFrames=book.best[track.id]?checked(book.best[track.id],track):null;}
 function load(t){
-  track=t;actions=book.runs[t.id]||[];frames=checked(actions,t);idx=frames.length-1;watching=false;selected=[1,0];message="";normalize();best();save();paint();
+  imported=false;track=t;actions=book.runs[t.id]||[];frames=checked(actions,t);idx=frames.length-1;watching=false;selected=[1,0];message="";normalize();best();save();paint();
 }
 function paint(){
   const s=frames[idx].state, i=T.indexOf(track),count=track.stages.length, driving=!watching&&s.status==="racing";
@@ -51,16 +52,18 @@ function paint(){
   $("ghost").disabled=!bestFrames;$("ghost").setAttribute("aria-pressed",!!bestFrames&&showGhost);
   $("velocity").textContent=pair(s.vx,s.vy);$("target").textContent=s.stage>=count?"完赛":(s.stage===count-1?"FIN":"G"+pad2(s.stage+1));
   $("condition").textContent=watching?"回放 "+idx+"/"+(frames.length-1):s.status==="crashed"?"撞壁 · 退赛":s.status==="finished"?(s.turn===standard[i]?"金牌 · 完赛":"完赛"):"行驶中";
-  $("lock").textContent=s.lock?"本拍锁 "+s.lock+" 轴":"双轴可调";$("hint").disabled=!driving;
+  $("lock").textContent=s.lock?"本拍锁 "+s.lock+" 轴":"双轴可调";$("hint").disabled=!driving; $("compare").disabled=!driving;
+  $("restore").hidden=!imported;
   for(const [n,b] of [...$("pad").children].entries()){
     const a=E.moves[n],locked=s.lock==="X"&&a[0]||s.lock==="Y"&&a[1];
     b.classList.toggle("selected",driving&&a[0]===selected[0]&&a[1]===selected[1]);
     b.setAttribute("aria-pressed",b.classList.contains("selected"));b.disabled=!driving||!!locked;
   }
-  $("readout").textContent=preview?"预计"+(preview.state.status==="crashed"?"撞壁":preview.state.status==="finished"?"冲线":"落点")+" "+pair(+preview.state.x.toFixed(2),+preview.state.y.toFixed(2)):watching?"逐拍查看位置与分段计时":s.status==="crashed"?"碰线位置 "+pair(+s.x.toFixed(2),+s.y.toFixed(2)):"已计入此段成绩";
+  $("readout").textContent=preview?"预计"+(preview.state.status==="crashed"?"撞壁":preview.state.status==="finished"?"冲线":"落点")+" "+pair(+preview.state.x.toFixed(2),+preview.state.y.toFixed(2)):watching?"逐拍查看位置与分段计时":s.status==="crashed"?"碰线位置 "+pair(+s.x.toFixed(2),+s.y.toFixed(2)):"本场已冲线";
   $("drive").textContent=watching?(idx===frames.length-1?"返回驾驶台":"回放下一拍 →"):s.status==="finished"?(i<T.length-1?"进入下一赛段 →":"再挑战本段 →"):s.status==="crashed"?"重新发车 →":"提交第 "+pad2(s.turn+1)+" 拍 →";
   $("watch").textContent=watching?"退出回放":"回看本场";$("watch").disabled=!actions.length;
   $("restart").textContent=watching?"回放上一拍":"本段重开";$("restart").disabled=watching&&!idx;
+  if(imported) $("watch").textContent="退出外部回放";
   $("message").textContent=message||track.tip;
   $("saved").textContent=(savedOK?"本机自动存档":"本机存档不可用，请导出记录")+" · 战役 "+Object.keys(book.best).length+" / "+T.length+" 已完赛";
   const crossing=(fs,stage)=>fs?.find(f=>f.gates.some(g=>g.stage===stage))?.state.turn;
@@ -76,7 +79,7 @@ function score(){
   return false;
 }
 function drive(){
-  if(watching){if(idx<frames.length-1){idx++;}else{watching=false;normalize();}message="";paint();return;}
+  if(watching){if(idx<frames.length-1){idx++;}else if(imported){load(T.find(t=>t.id===book.course));return;}else{watching=false;normalize();}message="";paint();return;}
   const s=frames[idx].state;
   if(s.status==="crashed"){restart();return;}
   if(s.status==="finished"){if(T.indexOf(track)<T.length-1)load(T[T.indexOf(track)+1]);else restart();return;}
@@ -92,11 +95,28 @@ for(const [i,a] of E.moves.entries()){
   b.setAttribute("aria-label","加速度 "+a.join(","));b.onclick=()=>{selected=a;message="";paint();};$("pad").append(b);
 }
 $("drive").onclick=drive;$("restart").onclick=()=>{if(watching){idx=Math.max(0,idx-1);paint();}else restart();};
-$("watch").onclick=()=>{watching=!watching;idx=watching?0:frames.length-1;message="";normalize();paint();};
+$("watch").onclick=()=>{if(imported){load(T.find(t=>t.id===book.course));return;}watching=!watching;idx=watching?0:frames.length-1;message="";normalize();paint();};
 $("ghost").onclick=()=>{showGhost=!showGhost;paint();};
 $("hint").onclick=()=>{
   const route=E.solve(track,frames[idx].state);
   message=route?"最短余程 "+route.actions.length+" 拍；本拍可选 "+arrows[E.moves.findIndex(a=>a.join()===route.actions[0].join())]+" "+pair(...route.actions[0])+"。":"当前位置已无完赛路径，可回看或重开。";paint();
+};
+$("compare").onclick=()=>{
+  const state=frames[idx].state;
+  function outcome(acceleration){
+    const next=E.step(track,state,acceleration).state;
+    if(next.status==="crashed") return "本拍撞壁";
+    const route=E.solve(track,next);
+    return route ? "最快 "+(1+route.actions.length)+" 拍冲线" : "失去完赛路径";
+  }
+  message="从当前位置：选择 "+pair(...selected)+"，"+outcome(selected)+"；原速滑行，"+outcome([0,0])+"。";
+  paint();
+};
+$("restore").onclick=()=>{
+  if(!imported) return;
+  if((book.runs[track.id]||[]).length && !window.confirm("用这份记录替换本机该赛段的进度？个人最佳会保留。"))return;
+  imported=false;watching=false;idx=frames.length-1;selected=[0,0];save();
+  message="此段进度已恢复。个人最佳保持原记录。";paint();
 };
 $("guide").onclick=()=>$("rules").showModal();$("close").onclick=()=>$("rules").close();
 $("export").onclick=()=>{const blob=new Blob([JSON.stringify(record(track,actions),null,2)],{type:"application/json"});
@@ -106,7 +126,7 @@ $("file").onchange=async ev=>{
   const file=ev.target.files[0];if(!file) return;
   try{if(file.size>150000) throw Error("文件过大");
     const rec=JSON.parse(await file.text()), result=E.replay(T,rec);
-    track=result.t;frames=result.frames;actions=rec.actions;idx=frames.length-1;watching=false;selected=[1,0];normalize();best();score();save();message="记录已读入，每拍已重新演算。";
+    track=result.t;frames=result.frames;actions=rec.actions;idx=0;watching=true;imported=true;selected=[0,0];best();message="外部回放。退出可返回自己的比赛；恢复此赛段会写入本机进度。";
   }catch(e){message="读入失败，当前赛事仍可继续。"+(e instanceof SyntaxError?"JSON 无效。":e.message);}
   ev.target.value="";paint();
 };

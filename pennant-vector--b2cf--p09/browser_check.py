@@ -82,7 +82,11 @@ try:
         assert page.locator("h1").inner_text()=="落叶松谷"
         page.locator("#file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"format":"pennant/1","course":"larch","actions":[[9,9]]}'})
         assert "读入失败" in page.locator("#message").inner_text()
-        assert page.locator("#clock").inner_text()=="06"
+        assert page.locator("#clock").inner_text()=="00"
+        assert "退出外部回放" in page.locator("#watch").inner_text()
+        page.locator("#watch").click()
+        assert page.locator("#clock").inner_text()=="14"
+        page.locator("#courses button").nth(0).click()
         page.locator("#restart").click()
         for _ in range(4):
             if "退赛" in page.locator("#condition").inner_text():break
@@ -101,6 +105,26 @@ try:
         p.reload()
         assert p.locator("#clock").inner_text()=="01"
         assert p.evaluate("document.documentElement.scrollWidth===innerWidth")
+        saved_before=p.evaluate("localStorage.getItem('pennant-rally/1')")
+        p.locator("#file").set_input_files(root/"demo/larch.json")
+        assert p.evaluate("localStorage.getItem('pennant-rally/1')")==saved_before
+        assert "0 / 3" in p.locator("#saved").inner_text()
+        p.locator("#watch").click()
+        assert p.locator("#clock").inner_text()=="01"
+        p.locator("#file").set_input_files(root/"demo/hook.json")
+        p.once("dialog",lambda d:d.dismiss())
+        p.locator("#restore").click()
+        assert p.evaluate("localStorage.getItem('pennant-rally/1')")==saved_before
+        p.once("dialog",lambda d:d.accept())
+        p.locator("#restore").click()
+        assert p.locator("#clock").inner_text()=="14" and "0 / 3" in p.locator("#saved").inner_text()
+        p.locator("#restart").click()
+        log_actions=json.loads((root/"demo/hook.json").read_text())["actions"]
+        for a in log_actions[:5]: choose(p,a)
+        p.get_by_role("button",name="加速度 -1,0",exact=True).click()
+        p.locator("#compare").click()
+        assert "最快 9 拍" in p.locator("#message").inner_text() and "最快 10 拍" in p.locator("#message").inner_text()
+        snap(p,"brake")
         snap(p,"mobile")
         log["mobile"]=["390x844","touch steering and submit","current-state navigator", "reload restored", "no horizontal overflow"]
         log["browser"]=chrome.version
