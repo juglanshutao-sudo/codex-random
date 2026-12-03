@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P05",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P05",
+  "category": "C",
+  "purpose": "定向越野打卡裁判",
+  "core_mechanism": "有序重复控制号下寻找路线与选手打卡的最优对应，分清有效额外打卡、漏点和多种对齐解释，保存逐孔见证",
+  "main_user_action": "赛后比对电子打卡顺序与候选线路并复核重访",
+  "inputs_outputs": "线路与实际刷卡表→各线路判定和可回放错打明细",
+  "project_path": "punch-verdict--05fda3--p05",
+  "title": "错打复核台",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "owner": "/root/p05",
+  "demo": "examples/decision-certainty.txt",
+  "run": "python verdict.py examples/event.json examples/punches.csv --run DOUBLE --route 环线 --certainty",
+  "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
+  "claim_event": "20261202-05fda3b412/P05/1",
+  "review": "reviews/README.md"
+}

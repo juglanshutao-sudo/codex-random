@@ -1,0 +1,10 @@
+node tests/check.js
+fish shortest=5 initially_blocked_solution_faces=3 legal_neighbor_inverses=106 rejected_categories=4 certificate=PASS
+sail shortest=9 initially_blocked_solution_faces=6 legal_neighbor_inverses=167 rejected_categories=5 certificate=PASS
+key shortest=13 initially_blocked_solution_faces=7 legal_neighbor_inverses=338 rejected_categories=4 certificate=PASS
+python -B tests/browser.py
+desktop: six storage cases, six blocked-face categories, candidate preview/commit, same-name label E2a, zero/finish screenshots PASS
+desktop mouse/keyboard: three restores, replay, illegal move, persistence, hint, no overflow or runtime errors, screenshot saved
+mobile: six storage cases, six blocked-face categories, candidate preview/commit, same-name label E2a, zero/finish screenshots PASS
+mobile touch: three restores, replay, illegal move, persistence, hint, no overflow or runtime errors, screenshot saved
+Chromium 156.0.8078.79

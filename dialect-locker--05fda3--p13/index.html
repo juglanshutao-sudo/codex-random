@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143e38">
+<title>方言失物处 · 三埠对音簿</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap mast-in"><div class="brand"><svg viewBox="0 0 39 39" aria-hidden="true"><rect x="2" y="2" width="35" height="35" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 23q5-4 10 0t10 0m-20 5q5-4 10 0t10 0M10 18h18l-3 4H13zm6-3V8l9 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><div>方言失物处<small>FERRY LOST PROPERTY</small></div></div>
+<button id="guide-open" class="guide-button" type="button"><span aria-hidden="true">?</span> 办案手册</button></div></header>
+<main class="wrap"><nav id="files" aria-label="切换案卷"></nav><div id="hero"></div>
+<nav class="jumps" aria-label="案内导航"><a href="#ledger">查对音簿 ↓</a><a href="#work">填鉴定单 ↓</a></nav>
+<div class="desk"><section id="ledger" tabindex="-1"></section><section id="work" tabindex="-1" aria-labelledby="work-heading"></section></div>
+<footer><span>三埠联合寄存所</span><span id="progress"></span></footer></main>
+<dialog id="guide"><div class="dialoghead"><h2>办案手册</h2><button id="guide-close" aria-label="关闭手册">×</button></div>
+<p>三处渡口保存了同一批失物的词牌。每行是同一件物的旧名和三地读法。星号 * 表示祖形，也就是待重构的老读音。</p>
+<ol><li>对照旧标签和芦汊栏，找出声母在哪些元音前变读。其他两埠的规则写在对音簿下方。</li><li>用三地规则从每个可能的祖形向前推演，保留与所有可见标签相容的祖形。</li><li>如果不同候选预测不同盐湾读音，查看配件等旁证。把可推得的盐湾读音写入鉴定单，再拆封比对。</li><li>开封后，从词簿、本名牌和拆过的补证中选出张数最少的充分组合，使另一位登记员能复得同一条件和全部祖形。</li></ol>
+<p>一词只有一个音节。首字母为声母，第二个字母为元音，其余词尾不变。每埠单独从祖形变读。三份案卷都可直接办理，浏览器会在本机保存进度。</p></dialog>
+<script src="engine.js"></script><script src="proof.js"></script><script src="game.js"></script>
+</body></html>

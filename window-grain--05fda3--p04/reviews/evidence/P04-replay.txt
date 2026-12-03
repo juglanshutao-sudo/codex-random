@@ -1,0 +1,25 @@
+IDENTICAL 2f9b3eb053d73bd09b1537f86bef53749ed33bc985d8191aa0a16cab747ec198 docs/evidence/v0.txt
+IDENTICAL c6c62d63ed251fe6ea237710c5d11ca2dcf2c362ea3f9d14ae5a931fbf67fd4b docs/evidence/main.txt
+IDENTICAL 13c78154935a27482175694b28d843f459a3be0bc28195c9201e12702b4672f7 docs/evidence/inspect.csv
+IDENTICAL c432b9a450d224ce90af3a724edb3bde748a21871d4b2108052cff068958075c docs/evidence/lenses.csv
+IDENTICAL 84bf60d17b75e4910e15088fc58be2e3e36e69329beb0554249ffec5cceea4b7 docs/evidence/lenses.txt
+IDENTICAL 9f7b261750960d3ef7889eabf1480f5ada82b61a7d87ef59cb43510d289c3ed1 results/maps.csv
+IDENTICAL 39079d094af52d4f71230b21ef7c772d05b8a8d15e0099a0bcc6809d29ba13ce results/summary.csv
+IDENTICAL f4b60389b87a51d7a0df98a34e0c6e2423f4bb9669f42a95b80d234b4fe330fa results/comparisons.csv
+IDENTICAL 87d81cb45537cafcef96ebac5e15c6a099a066e57a4d6ec0ed7a7cbaa04bb692 results/counts_m12.npz
+IDENTICAL 7c1a6b24e08c4f5076d0b50816403b001fc66fefbfdd53d228fcd3ce1fb56d7a results/counts_m24.npz
+IDENTICAL 5e0d120aa7c309a083d22c67bb3be3e584fe96f18a896ec8c2016baca512370d results/counts_m48.npz
+IDENTICAL 4670fd0d5560c16a38abbdc73c4db8c997d007e930d3296c8e5d8ca70d907efd results/curves.png
+run.json changed fields: {'out': ['results', '/tmp/05frepro.Ta00IY/runs/p04/replay']}
+test_model_sizes_zero_jitter (test_window.WindowTests.test_model_sizes_zero_jitter) ... ok
+test_periodic_seam_and_clipping (test_window.WindowTests.test_periodic_seam_and_clipping) ... ok
+test_rejects_bad_inputs (test_window.WindowTests.test_rejects_bad_inputs) ... ok
+test_single_point_and_seam_lens (test_window.WindowTests.test_single_point_and_seam_lens) ... ok
+test_summary_keeps_groups_as_replicates (test_window.WindowTests.test_summary_keeps_groups_as_replicates) ... ok
+test_torus_shift_invariance_and_nine_tile_count (test_window.WindowTests.test_torus_shift_invariance_and_nine_tile_count) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK
+

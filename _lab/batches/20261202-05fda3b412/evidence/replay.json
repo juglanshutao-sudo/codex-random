@@ -1,0 +1,251 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "results": [
+    {
+      "project": "alias-quadrature--05fda3--p01",
+      "commands": [
+        {
+          "command": "python -B -m unittest -v",
+          "returncode": 0,
+          "output": "test_bad_input (test_quadrature.QuadratureTest.test_bad_input) ... ok\ntest_call_budget_by_observing_evaluations (test_quadrature.QuadratureTest.test_call_budget_by_observing_evaluations) ... ok\ntest_cli_json_and_error (test_quadrature.QuadratureTest.test_cli_json_and_error) ... ok\ntest_constructed_blind_spots (test_quadrature.QuadratureTest.test_constructed_blind_spots) ... ok\ntest_joint_blind_spot_and_custom_true_alarm (test_quadrature.QuadratureTest.test_joint_blind_spot_and_custom_true_alarm) ... ok\ntest_numerical_counterexamples (test_quadrature.QuadratureTest.test_numerical_counterexamples) ... ok\ntest_separate_decision_and_accuracy_thresholds (test_quadrature.QuadratureTest.test_separate_decision_and_accuracy_thresholds) ... ok\ntest_shift_sign_with_sine (test_quadrature.QuadratureTest.test_shift_sign_with_sine) ... ok\ntest_study_budget_oracle_and_predeclared_criteria (test_quadrature.QuadratureTest.test_study_budget_oracle_and_predeclared_criteria) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.301s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "hole-census--05fda3--p02",
+      "commands": [
+        {
+          "command": "python -B -m unittest -v",
+          "returncode": 0,
+          "output": "test_cli_count_error_and_success (test_census.GeometricStudy.test_cli_count_error_and_success) ... ok\ntest_collinear_vertices_and_closure (test_census.GeometricStudy.test_collinear_vertices_and_closure) ... ok\ntest_component_counterexample (test_census.GeometricStudy.test_component_counterexample) ... ok\ntest_concave_vertices_and_horizontal_shelf (test_census.GeometricStudy.test_concave_vertices_and_horizontal_shelf) ... ok\ntest_half_open_rays (test_census.GeometricStudy.test_half_open_rays) ... ok\ntest_invalid_topologies (test_census.GeometricStudy.test_invalid_topologies) ... ok\ntest_labels_and_invariance (test_census.GeometricStudy.test_labels_and_invariance) ... ok\ntest_large_translation_exact_arithmetic (test_census.GeometricStudy.test_large_translation_exact_arithmetic) ... ok\ntest_measurement_twins_and_area_ambiguity (test_census.GeometricStudy.test_measurement_twins_and_area_ambiguity) ... ok\ntest_reject_ill_formed_input (test_census.GeometricStudy.test_reject_ill_formed_input) ... ok\ntest_boundary_impossible (test_witnesses.Witnesses.test_boundary_impossible) ... ok\ntest_family_geometry (test_witnesses.Witnesses.test_family_geometry) ... ok\ntest_missing_measurement (test_witnesses.Witnesses.test_missing_measurement) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.219s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "section-urn--05fda3--p03",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_extreme_report_contains_its_fit (test_revision.CertificateTests.test_extreme_report_contains_its_fit) ... ok\ntest_impossible_or_unsupported_observations (test_revision.CertificateTests.test_impossible_or_unsupported_observations) ... ok\ntest_input_modes_and_sampling_band (test_revision.CertificateTests.test_input_modes_and_sampling_band) ... ok\ntest_near_and_unequal_radii (test_revision.CertificateTests.test_near_and_unequal_radii) ... ok\ntest_redundant_split_and_informative_split (test_revision.CertificateTests.test_redundant_split_and_informative_split) ... ok\ntest_three_class_near_rank_is_not_structural_redundancy (test_revision.CertificateTests.test_three_class_near_rank_is_not_structural_redundancy) ... ok\ntest_345_triangle (test_sections.SectionTests.test_345_triangle) ... ok\ntest_boundary_one_class_and_one_bin (test_sections.SectionTests.test_boundary_one_class_and_one_bin) ... ok\ntest_csv_contract_and_cli (test_sections.SectionTests.test_csv_contract_and_cli) ... ok\ntest_degenerate_witnesses_and_scale (test_sections.SectionTests.test_degenerate_witnesses_and_scale) ... ok\ntest_failure_paths (test_sections.SectionTests.test_failure_paths) ... ok\ntest_threshold_overall_conditioning (test_sections.SectionTests.test_threshold_overall_conditioning) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.291s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "window-grain--05fda3--p04",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_coincident_points (test_overlap.Overlap.test_coincident_points) ... ok\ntest_large_periodic_images (test_overlap.Overlap.test_large_periodic_images) ... ok\ntest_model_sizes_zero_jitter (test_window.WindowTests.test_model_sizes_zero_jitter) ... ok\ntest_periodic_seam_and_clipping (test_window.WindowTests.test_periodic_seam_and_clipping) ... ok\ntest_rejects_bad_inputs (test_window.WindowTests.test_rejects_bad_inputs) ... ok\ntest_single_point_and_seam_lens (test_window.WindowTests.test_single_point_and_seam_lens) ... ok\ntest_summary_keeps_groups_as_replicates (test_window.WindowTests.test_summary_keeps_groups_as_replicates) ... ok\ntest_torus_shift_invariance_and_nine_tile_count (test_window.WindowTests.test_torus_shift_invariance_and_nine_tile_count) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.101s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "punch-verdict--05fda3--p05",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_exhaustive (test_alignment.AlignmentTest.test_exhaustive) ... ok\ntest_large_family (test_alignment.AlignmentTest.test_large_family) ... ok\ntest_position_alias (test_alignment.AlignmentTest.test_position_alias) ... ok\ntest_against_every_witness (test_certainty.Certainty.test_against_every_witness) ... ok\ntest_empty_filter (test_certainty.Certainty.test_empty_filter) ... ok\ntest_bad_input (test_cli.CliTest.test_bad_input) ... ok\ntest_empty_run_requests_source (test_cli.CliTest.test_empty_run_requests_source) ... ok\ntest_forks_and_assignment (test_cli.CliTest.test_forks_and_assignment) ... ok\ntest_public_examples (test_cli.CliTest.test_public_examples) ... ok\ntest_rank_out_of_bounds (test_cli.CliTest.test_rank_out_of_bounds) ... ok\ntest_revisit_and_midnight (test_cli.CliTest.test_revisit_and_midnight) ... ok\ntest_spare_and_coverage (test_cli.CliTest.test_spare_and_coverage) ... ok\ntest_witness_navigation (test_cli.CliTest.test_witness_navigation) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.419s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "ink-inverse--05fda3--p06",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_chart_centres_and_blank_input_rejection (test_workflow.InkTests.test_chart_centres_and_blank_input_rejection) ... ok\ntest_cli_synthetic_corners (test_workflow.InkTests.test_cli_synthetic_corners) ... ok\ntest_color_roundtrip (test_workflow.InkTests.test_color_roundtrip) ... ok\ntest_continuity_reduces_speckle_without_edge_bleed (test_workflow.InkTests.test_continuity_reduces_speckle_without_edge_bleed) ... ok\ntest_delta (test_workflow.InkTests.test_delta) ... ok\ntest_minimum_ink_for_equal_color (test_workflow.InkTests.test_minimum_ink_for_equal_color) ... ok\ntest_recovery_quantization_and_limit (test_workflow.InkTests.test_recovery_quantization_and_limit) ... ok\ntest_reject_missing_cell_wrong_condition_and_leak (test_workflow.InkTests.test_reject_missing_cell_wrong_condition_and_leak) ... ok\ntest_repeat_and_holdout (test_workflow.InkTests.test_repeat_and_holdout) ... ok\ntest_target_color_and_resolution (test_workflow.InkTests.test_target_color_and_resolution) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.735s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "cone-density--05fda3--p07",
+      "commands": [
+        {
+          "command": "python -B -m unittest -v",
+          "returncode": 0,
+          "output": "test_archive (test_cone.ConeTests.test_archive) ... ok\ntest_binding_and_closure (test_cone.ConeTests.test_binding_and_closure) ... ok\ntest_calibration_install_and_dispersion (test_cone.ConeTests.test_calibration_install_and_dispersion) ... ok\ntest_duplicate_calibration (test_cone.ConeTests.test_duplicate_calibration) ... ok\ntest_equivalent_imperial_hole (test_cone.ConeTests.test_equivalent_imperial_hole) ... ok\ntest_overlap (test_cone.ConeTests.test_overlap) ... ok\ntest_per_hole_failures (test_cone.ConeTests.test_per_hole_failures) ... ok\ntest_public_sheet (test_cone.ConeTests.test_public_sheet) ... ok\ntest_tare (test_cone.ConeTests.test_tare) ... ok\ntest_against_physical_row_removal (test_influence.InfluenceTests.test_against_physical_row_removal) ... ok\ntest_closure_of_perturbed_calibration (test_influence.InfluenceTests.test_closure_of_perturbed_calibration) ... ok\ntest_criteria (test_influence.InfluenceTests.test_criteria) ... ok\ntest_extreme_two_holes (test_influence.InfluenceTests.test_extreme_two_holes) ... ok\ntest_inadmissible_omission_keeps_baseline (test_influence.InfluenceTests.test_inadmissible_omission_keeps_baseline) ... ok\ntest_missing_repeats_and_old_archive (test_influence.InfluenceTests.test_missing_repeats_and_old_archive) ... ok\ntest_shared_correction_cancels (test_influence.InfluenceTests.test_shared_correction_cancels) ... ok\ntest_symmetric_sources_with_recurring_dry_mass (test_influence.InfluenceTests.test_symmetric_sources_with_recurring_dry_mass) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.169s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "treadle-cover--05fda3--p08",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_budget_status (test_compiler.Compiler.test_budget_status) ... ok\ntest_compile_replay_foot_score_and_wif (test_compiler.Compiler.test_compile_replay_foot_score_and_wif) ... ok\ntest_different_threading_requires_different_drawdown (test_compiler.Compiler.test_different_threading_requires_different_drawdown) ... ok\ntest_independent_four_shaft_oracle (test_compiler.Compiler.test_independent_four_shaft_oracle) ... ok\ntest_inputs (test_compiler.Compiler.test_inputs) ... ok\ntest_private_text_and_core_errors (test_compiler.Compiler.test_private_text_and_core_errors) ... ok\ntest_public_table_both_transcriptions (test_compiler.Compiler.test_public_table_both_transcriptions) ... ok\ntest_single_pedal_and_rest (test_compiler.Compiler.test_single_pedal_and_rest) ... ok\ntest_span_counterexample (test_compiler.Compiler.test_span_counterexample) ... ok\ntest_endpoints_may_differ (test_cycle.Cycles.test_endpoints_may_differ) ... ok\ntest_every_board_and_route (test_cycle.Cycles.test_every_board_and_route) ... ok\ntest_published_case_repeat (test_cycle.Cycles.test_published_case_repeat) ... ok\ntest_single_pick_and_single_pedal (test_cycle.Cycles.test_single_pick_and_single_pedal) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.048s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "profile-quartercar--05fda3--p09",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_decimal_cut_inside_window_is_real_even_one_ulp (test_events.Events.test_decimal_cut_inside_window_is_real_even_one_ulp) ... ok\ntest_decimal_exclusion_endpoints (test_events.Events.test_decimal_exclusion_endpoints) ... ok\ntest_decimal_touch_and_disabled_or_empty_results (test_events.Events.test_decimal_touch_and_disabled_or_empty_results) ... ok\ntest_events_cross_labels_and_stop_at_data_gaps (test_events.Events.test_events_cross_labels_and_stop_at_data_gaps) ... ok\ntest_filter_support_distinct_from_initialization (test_events.Events.test_filter_support_distinct_from_initialization) ... ok\ntest_no_partial_tail_window (test_events.Events.test_no_partial_tail_window) ... ok\ntest_repeated_peak_first_chainage (test_events.Events.test_repeated_peak_first_chainage) ... ok\ntest_tiny_exclusion_splits_events (test_events.Events.test_tiny_exclusion_splits_events) ... ok\ntest_filtered_slopes_fine_sampling (test_roadiri.GoldenCar.test_filtered_slopes_fine_sampling) ... ok\ntest_flat_and_constant_grade (test_roadiri.GoldenCar.test_flat_and_constant_grade) ... ok\ntest_sign_and_scale (test_roadiri.GoldenCar.test_sign_and_scale) ... ok\ntest_file_stitch_and_point_provenance (test_roadiri.Survey.test_file_stitch_and_point_provenance) ... ok\ntest_gaps_and_joint_support (test_roadiri.Survey.test_gaps_and_joint_support) ... ok\ntest_invalid_cli_does_not_create_output (test_roadiri.Survey.test_invalid_cli_does_not_create_output) ... ok\ntest_irregular_samples_refused (test_roadiri.Survey.test_irregular_samples_refused) ... ok\ntest_reference_segments_in_normal_entry (test_roadiri.Survey.test_reference_segments_in_normal_entry) ... ok\ntest_short_runs_and_partial_interval_exclusion (test_roadiri.Survey.test_short_runs_and_partial_interval_exclusion) ... ok\ntest_state_reset_after_actual_gap (test_roadiri.Survey.test_state_reset_after_actual_gap) ... ok\ntest_units_and_statistics_do_not_reset (test_roadiri.Survey.test_units_and_statistics_do_not_reset) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.351s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "occultation-chords--05fda3--p10",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test_end_to_end_and_empty_family (test_chords.ChordTests.test_end_to_end_and_empty_family) ... mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'\nMatplotlib created a temporary cache directory at /tmp/matplotlib-h88p9xsm because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nok\ntest_gap_and_detection_equality (test_chords.ChordTests.test_gap_and_detection_equality) ... ok\ntest_invalid_frame_order_and_model (test_chords.ChordTests.test_invalid_frame_order_and_model) ... ok\ntest_no_summing_subthreshold_frames (test_chords.ChordTests.test_no_summing_subthreshold_frames) ... ok\ntest_roots_mirror_and_tangent (test_chords.ChordTests.test_roots_mirror_and_tangent) ... ok\ntest_rotated_oblique (test_chords.ChordTests.test_rotated_oblique) ... ok\ntest_shared_clock_across_midnight (test_chords.ChordTests.test_shared_clock_across_midnight) ... ok\ntest_support_union_two_disconnected_shapes (test_chords.ChordTests.test_support_union_two_disconnected_shapes) ... ok\ntest_closed_exclusions_open_survivor_and_singleton (test_projection_clock.GeometryAndTimingTests.test_closed_exclusions_open_survivor_and_singleton) ... ok\ntest_direct_overlap_on_grid_and_all_boundaries (test_projection_clock.GeometryAndTimingTests.test_direct_overlap_on_grid_and_all_boundaries) ... ok\ntest_frame_one_ulp_short_and_different_impact_parameter (test_projection_clock.GeometryAndTimingTests.test_frame_one_ulp_short_and_different_impact_parameter) ... ok\ntest_invalid_duplicate_clock_and_reversed_prior (test_projection_clock.GeometryAndTimingTests.test_invalid_duplicate_clock_and_reversed_prior) ... ok\ntest_published_contact_calibration_and_membership (test_projection_clock.GeometryAndTimingTests.test_published_contact_calibration_and_membership) ... ok\ntest_records_share_one_clock (test_projection_clock.GeometryAndTimingTests.test_records_share_one_clock) ... ok\ntest_two_frames_block_complementary_halves (test_projection_clock.GeometryAndTimingTests.test_two_frames_block_complementary_halves) ... ok\ntest_whole_frame_decimal_and_limiting_thresholds (test_projection_clock.GeometryAndTimingTests.test_whole_frame_decimal_and_limiting_thresholds) ... ok\ntest_zero_tolerance_345_and_one_microsecond_outside (test_projection_clock.GeometryAndTimingTests.test_zero_tolerance_345_and_one_microsecond_outside) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 13.931s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "statute-rubble--05fda3--p11",
+      "commands": [
+        {
+          "command": "node scripts/v0.cjs",
+          "returncode": 0,
+          "output": "{\"before\":{\"actor\":2,\"bars\":[7],\"sealed\":0},\"action\":\"S0\",\"result\":{\"state\":{\"actor\":2,\"bars\":[7],\"sealed\":1},\"reason\":\"\"},\"closed\":false}\n{\"before\":{\"actor\":2,\"bars\":[7],\"sealed\":0},\"action\":\"S0\",\"result\":{\"state\":{\"actor\":2,\"bars\":[7],\"sealed\":0},\"reason\":\"法条覆住护碑，须先移开\"},\"closed\":true}\npushed stamp B3,C3,D3"
+        },
+        {
+          "command": "node scripts/check.cjs",
+          "returncode": 0,
+          "output": "石门初印 {\"length\":8,\"visited\":140,\"baseline\":{\"path\":null,\"visited\":268},\"stamps\":[{\"turn\":5,\"law\":\"水禁行\",\"wall\":[\"B3\",\"C3\",\"D3\"]}]}\n折廊双眼 {\"length\":16,\"visited\":582,\"baseline\":{\"path\":null,\"visited\":338},\"stamps\":[{\"turn\":12,\"law\":\"水禁行\",\"wall\":[\"D5\",\"E5\",\"F5\"]}]}\n二关合契 {\"length\":22,\"visited\":1019,\"baseline\":{\"path\":null,\"visited\":882},\"stamps\":[{\"turn\":4,\"law\":\"山禁行\",\"wall\":[\"F3\",\"F4\",\"F5\"]},{\"turn\":16,\"law\":\"水禁行\",\"wall\":[\"C6\",\"D6\",\"E6\"]}]}"
+        },
+        {
+          "command": "node scripts/trial.cjs",
+          "returncode": 0,
+          "output": "{\"prefix\":\"UU\",\"law\":\"水禁行\",\"footprint\":[\"B3\",\"C3\",\"D3\"],\"remaining\":null,\"visited\":68}\n{\"prefix\":\"URR\",\"law\":\"山禁行\",\"footprint\":[\"F3\",\"F4\",\"F5\"],\"remaining\":18,\"visited\":409}"
+        },
+        {
+          "command": "python -B scripts/browser.py",
+          "returncode": 0,
+          "output": "chromium 156.0.8078.79\nviewport 1280 900 actual [1280, 900, 1280]\npass 1280 1 8 undo/replay/certificate\npass 1280 2 16 undo/replay/certificate\npass 1280 3 22 undo/replay/certificate\ntrial UU S0 dead 68; URR S1 open E1, cover F3, remaining 18; live snapshot unchanged; replay step 4 selects S1; close restores S0\nviewport 390 844 actual [390, 844, 390]\npass 390 1 8 undo/replay/certificate\npass 390 2 16 undo/replay/certificate\npass 390 3 22 undo/replay/certificate\ntrial UU S0 dead 68; URR S1 open E1, cover F3, remaining 18; live snapshot unchanged; replay step 4 selects S1; close restores S0"
+        }
+      ]
+    },
+    {
+      "project": "hinge-shadows--05fda3--p12",
+      "commands": [
+        {
+          "command": "node tests/spike.mjs",
+          "returncode": 0,
+          "output": "{\n  \"frontPlus\": [\n    [\n      20,\n      0\n    ],\n    [\n      20,\n      0\n    ],\n    [\n      20,\n      13\n    ]\n  ],\n  \"frontMinus\": [\n    [\n      20,\n      0\n    ],\n    [\n      20,\n      0\n    ],\n    [\n      20,\n      13\n    ]\n  ],\n  \"sidePlus\": [\n    [\n      0,\n      0\n    ],\n    [\n      12,\n      0\n    ],\n    [\n      4,\n      13\n    ]\n  ],\n  \"sideMinus\": [\n    [\n      0,\n      0\n    ],\n    [\n      -12,\n      0\n    ],\n    [\n      -4,\n      13\n    ]\n  ],\n  \"peak45\": [\n    22.82842712474619,\n    2.82842712474619,\n    13\n  ],\n  \"oneLampFalseAccept\": 1,\n  \"twoLampFalseAccept\": 0\n}"
+        },
+        {
+          "command": "node tests/paper.mjs",
+          "returncode": 0,
+          "output": "{\"act\":1,\"widthMm\":130,\"creases\":2,\"holes\":6,\"hingeMm\":6}\n{\"act\":2,\"widthMm\":153,\"creases\":3,\"holes\":3,\"hingeMm\":6}\n{\"act\":3,\"widthMm\":185,\"creases\":4,\"holes\":5,\"hingeMm\":6}"
+        },
+        {
+          "command": "node tests/check.mjs",
+          "returncode": 0,
+          "output": "{\"act\":1,\"title\":\"港口点灯\",\"reachable\":25,\"solutions\":1,\"shortestFromStart\":[[1,90],[2,-90]],\"frontOnly\":[-90,90],\"sideOnly\":[90,90],\"rejectedDirectedMoves\":0}\n{\"act\":2,\"title\":\"鲸过潮口\",\"reachable\":125,\"solutions\":1,\"shortestFromStart\":[[1,0],[2,90],[3,-90]],\"frontOnly\":[0,-90,90],\"sideOnly\":[0,90,90],\"rejectedDirectedMoves\":0}\n{\"act\":3,\"title\":\"芦岸归信\",\"reachable\":625,\"solutions\":1,\"shortestFromStart\":[[1,90],[2,-90],[3,90],[4,-90]],\"frontOnly\":[-90,90,-90,90],\"sideOnly\":[90,-90,90,90],\"rejectedDirectedMoves\":32}\n{\"crossingOnly\":{\"act\":3,\"angles\":[-90,-45,-90,-90],\"joint\":2,\"attempt\":-90,\"hit\":[0,4]}}"
+        },
+        {
+          "command": "node tests/revision.mjs",
+          "returncode": 0,
+          "output": "{\"act\":\"港口点灯\",\"legalDescendingHints\":24,\"maxDistance\":2}\n{\"act\":\"鲸过潮口\",\"legalDescendingHints\":124,\"maxDistance\":3}\n{\"act\":\"芦岸归信\",\"legalDescendingHints\":624,\"maxDistance\":4}\n{\"reviewPose\":[-90,-45,-90,-90],\"certifiedHint\":{\"joint\":2,\"value\":90,\"remaining\":3}}\n{\"paper\":\"港口点灯\",\"axis\":0,\"D\":400,\"S\":220,\"vertexDriftMm\":31.062,\"placementBoundMm\":1.282}\n{\"paper\":\"港口点灯\",\"axis\":1,\"D\":400,\"S\":220,\"vertexDriftMm\":25.927,\"placementBoundMm\":1.004}\n{\"paper\":\"鲸过潮口\",\"axis\":0,\"D\":400,\"S\":220,\"vertexDriftMm\":49.058,\"placementBoundMm\":1.918}\n{\"paper\":\"鲸过潮口\",\"axis\":1,\"D\":400,\"S\":220,\"vertexDriftMm\":16.5,\"placementBoundMm\":0.658}\n{\"paper\":\"芦岸归信\",\"axis\":0,\"D\":400,\"S\":220,\"vertexDriftMm\":34.201,\"placementBoundMm\":1.563}\n{\"paper\":\"芦岸归信\",\"axis\":1,\"D\":400,\"S\":220,\"vertexDriftMm\":24.942,\"placementBoundMm\":1.135}"
+        },
+        {
+          "command": "python -B tests/browser.py",
+          "returncode": 0,
+          "output": "{\"browser\": \"156.0.8078.79\", \"views\": {\"desktop\": {\"viewport\": {\"width\": 1360, \"height\": 860}, \"firstMove\": [\"吻合 56%\", \"吻合 61%\"], \"allThreeSolved\": true, \"singleLampFalseAcceptPrevented\": true, \"download\": true, \"reload\": true, \"restartReplay\": true, \"selfContactRejected\": true, \"corruptSaveFallback\": true, \"keyboardFocus\": true, \"reportedPoseHintSolved\": true, \"zoom\": true, \"nearLampControlsAndExport\": true}, \"mobile\": {\"viewport\": {\"width\": 390, \"height\": 844}, \"firstMove\": [\"吻合 56%\", \"吻合 61%\"], \"allThreeSolved\": true, \"singleLampFalseAcceptPrevented\": true, \"download\": true, \"reload\": true, \"restartReplay\": true, \"selfContactRejected\": true, \"corruptSaveFallback\": true, \"keyboardFocus\": true, \"reportedPoseHintSolved\": true, \"zoom\": true, \"nearLampControlsAndExport\": true}}, \"pageErrors\": []}"
+        }
+      ]
+    },
+    {
+      "project": "dialect-locker--05fda3--p13",
+      "commands": [
+        {
+          "command": "node tests/engine.test.js",
+          "returncode": 0,
+          "output": "✔ 24 distinct original calibration labels exclude each sealed root in its own file (1.357339ms)\n✔ public condition menu admits one condition per ledger, each error has a concrete row (0.479272ms)\n✔ all 72 manually transcribed observations agree with forward derivation (1.657022ms)\n✔ northern merger and reed contrast uniquely recover key (0.243582ms)\n✔ shuttle allows two roots with different withheld predictions (0.207409ms)\n✔ only reed accessory changes feasible roots; probe order and repetitions preserve evidence (0.200269ms)\n✔ irreducibly equivalent old forms give a common prediction (0.140542ms)\n✔ seals are separate literals and match every final candidate (0.291801ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10.446427"
+        },
+        {
+          "command": "node tests/proof.test.js",
+          "returncode": 0,
+          "output": "oracle key opened [] subsets 1024 survivors [ [ 'i', 'pum' ] ] minimum 2 bases [ [ 'r0', 'p1' ], [ 'r2', 'p1' ], [ 'r6', 'p1' ] ]\noracle shuttle opened [ 1 ] subsets 2048 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]\noracle shuttle opened [ 0, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]\noracle shuttle opened [ 2, 1 ] subsets 4096 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]\noracle shuttle opened [ 2, 0, 1 ] subsets 8192 survivors [ [ 'i', 'gim' ] ] minimum 2 bases [ [ 'r5', 'w1' ] ]\noracle weight opened [] subsets 1024 survivors [ [ 'u', 'sun' ], [ 'u', 'zun' ] ] minimum 2 bases [ [ 'r1', 'r3' ], [ 'r3', 'r5' ], [ 'r3', 'r7' ] ]\n✔ key opened  agrees with independent exhaustive oracle (13.689155ms)\n✔ shuttle opened 1 agrees with independent exhaustive oracle (14.634766ms)\n✔ shuttle opened 0,1 agrees with independent exhaustive oracle (18.350799ms)\n✔ shuttle opened 2,1 agrees with independent exhaustive oracle (14.961608ms)\n✔ shuttle opened 2,0,1 agrees with independent exhaustive oracle (30.419811ms)\n✔ weight opened  agrees with independent exhaustive oracle (3.879055ms)\n✔ an unopened slip and the withheld seal cannot serve as evidence (3.827333ms)\n✔ duplicate selected IDs do not count a card twice (0.274395ms)\n✔ a deletion-minimal set need not have the fewest cards (0.43998ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 113.92944"
+        },
+        {
+          "command": "python -B tests/play.py",
+          "returncode": 0,
+          "output": "Chromium 156.0.8078.79\n1280x900 key: wildcard -> pan contradiction; tum contradicted; invalid, wrong and normalized correct seal all handled\n1280x900 shuttle: both plausible -> north accessory + copy still ambiguous -> reed gan excludes kim -> gim sealed\n1280x900 weight: two roots, one prediction; three archives survive reload; case-only reset confirmed; browser errors []\n1280x900 proofs: insufficient + redundant + minimum 2 + deletion witness on every file; saved drafts and V1 archive supplementation verified\n390x844 jump: primary control visible at y=664\n390x844 key: wildcard -> pan contradiction; tum contradicted; invalid, wrong and normalized correct seal all handled\n390x844 shuttle: both plausible -> north accessory + copy still ambiguous -> reed gan excludes kim -> gim sealed\n390x844 weight: two roots, one prediction; three archives survive reload; case-only reset confirmed; browser errors []\n390x844 proofs: insufficient + redundant + minimum 2 + deletion witness on every file; saved drafts and V1 archive supplementation verified\n320x680 loopback-only resources: local illustration loaded, then network disabled; storage blocked, rule submitted, no horizontal overflow"
+        }
+      ]
+    },
+    {
+      "project": "remainder-letter--05fda3--p14",
+      "commands": [
+        {
+          "command": "node tests/probe.js",
+          "returncode": 0,
+          "output": "exhaustive exact pairs = 36409 ; mismatches = 0\nsingle-side accepts 你走灯灭; actual remainder = 我留潮起 ; requested 我走潮起; dual count = 0\n人人人 -> 人/人人: positions 1, 2, 3; DP count = 3"
+        },
+        {
+          "command": "node tests/collection.js",
+          "returncode": 0,
+          "output": "退潮以前 等水落 字位 25 题签地址解 1 \n  我把船票藏进袖口。／等潮退。 | 你把潮声寄给码头。／等我。\n退潮以前 等一个人 字位 25 题签地址解 1 \n  我把船票藏进袖口。／你等我。 | 把潮声寄给码头。／等潮退。\n给晚归的人 守灯 字位 28 题签地址解 2 \n  把灯留给晚归的人。／夜，我醒着。 | 把门留给过路的风。／夜雪落。\n给晚归的人 借门 字位 28 题签地址解 1 \n  把灯留给晚归的人。／风雪落。 | 把门留给过路的。／夜夜，我醒着。\n绿的回信 报春 字位 31 题签地址解 1 \n  母亲写道：春天到了。／等一封绿的回信。 | 信里躺着一粒豆。／我松了土。\n绿的回信 报信 字位 31 题签地址解 1 \n  母亲写道：信里躺着一粒豆。／等一封绿的回信。 | 春天到了。／我松了土。\n重复地址交换、通配符、无解及自由断行均通过。"
+        },
+        {
+          "command": "node tests/addresses.js",
+          "returncode": 0,
+          "output": "exact groups = 2591 ; all ordered addresses checked = 5461\n100 repeated 夜, 50 per poem; paths = 100891344545564193334812497256 ; first, middle and last rank round-tripped\nliteral wildcard, impossible lengths, invalid masks and out-of-range ranks verified"
+        },
+        {
+          "command": "python -B tests/browser.py",
+          "returncode": 0,
+          "output": "1280x900 original box = {'x': 146, 'y': 385.125, 'width': 812, 'height': 91}\nsolved 退潮以前 1\nsolved 退潮以前 2\nSVG address reconstruction = 28 positions in two layers, edition 2 of 2\nSVG address reconstruction = 28 positions in two layers, edition 1 of 2\nSVG address reconstruction = 28 positions in two layers, edition 2 of 2\n相同双诗，配字号 2 → 1 → 2 ; 两个原稿地址 = [19, 20] ; 原选法及两份 SVG 已核对\nsolved 给晚归的人 1\nsolved 给晚归的人 2\nsolved 绿的回信 1\nsolved 绿的回信 2\nSVG address reconstruction = 31 positions in two layers, edition 1 of 1\nfree lines, empty-side rejection, reload, reset, undo, alternate reading verified\n390x844 original box = {'x': 25, 'y': 328.46875, 'width': 340, 'height': 176}\nvisible V2 landmarks: 22→朱, 第 14 位「寄」 → 青笺第 5 字 ; unread color = rgb(98, 99, 80)\nSVG address reconstruction = 25 positions in two layers, edition 1 of 1\nSVG address reconstruction = 28 positions in two layers, edition 1 of 2\nSVG address reconstruction = 28 positions in two layers, edition 2 of 2\nSVG address reconstruction = 28 positions in two layers, edition 1 of 2\n相同双诗，配字号 1 → 2 → 1 ; 两个原稿地址 = [19, 20] ; 原选法及两份 SVG 已核对\nSVG address reconstruction = 28 positions in two layers, edition 1 of 2\nSVG address reconstruction = 28 positions in two layers, edition 2 of 2\n自由断行在换稿后保留： 把灯夜／我\nJS errors = 0; external HTTP(S) requests = 0"
+        }
+      ]
+    },
+    {
+      "project": "peg-isotopy--05fda3--p15",
+      "commands": [
+        {
+          "command": "node tests/check.js",
+          "returncode": 0,
+          "output": "fish shortest=5 initially_blocked_solution_faces=3 legal_neighbor_inverses=106 rejected_categories=4 certificate=PASS\nsail shortest=9 initially_blocked_solution_faces=6 legal_neighbor_inverses=167 rejected_categories=5 certificate=PASS\nkey shortest=13 initially_blocked_solution_faces=7 legal_neighbor_inverses=338 rejected_categories=4 certificate=PASS"
+        },
+        {
+          "command": "node tests/obstacles.js",
+          "returncode": 0,
+          "output": "fish face=42 {\"kind\":\"peg\",\"face\":42,\"node\":null,\"strands\":[[24,33]]}\nfish face=26 {\"kind\":\"occupied\",\"face\":26,\"node\":15,\"strands\":[[16,15],[15,4]]}\nfish face=40 {\"kind\":\"crossing\",\"face\":40,\"node\":33,\"strands\":[[24,33],[33,42],[22,33],[33,44]]}\nfish face=0 {\"kind\":\"empty\",\"face\":0,\"node\":null,\"strands\":[]}\nsail face=86 {\"kind\":\"anchor\",\"face\":86,\"node\":48,\"strands\":[[47,48],[48,57]]}\nsail face=74 {\"kind\":\"seam\",\"face\":74,\"node\":41,\"strands\":[[41,42],[52,41]]}\nall non-empty rejected faces along three certificates [[\"fish\",54],[\"sail\",83],[\"key\",169]]"
+        },
+        {
+          "command": "node verify.js examples/fish.json",
+          "returncode": 0,
+          "output": "梭鱼 / 5 步 / 局部证书有效 / 轮廓已复原"
+        },
+        {
+          "command": "node verify.js examples/sail.json",
+          "returncode": 0,
+          "output": "帆舟 / 9 步 / 局部证书有效 / 轮廓已复原"
+        },
+        {
+          "command": "node verify.js examples/key.json",
+          "returncode": 0,
+          "output": "齿钥 / 13 步 / 局部证书有效 / 轮廓已复原"
+        },
+        {
+          "command": "python -B tests/browser.py",
+          "returncode": 0,
+          "output": "desktop: six storage cases, six blocked-face categories, candidate preview/commit, same-name label E2a, zero/finish screenshots PASS\ndesktop mouse/keyboard: three restores, replay, illegal move, persistence, hint, no overflow or runtime errors, screenshot saved\nmobile: six storage cases, six blocked-face categories, candidate preview/commit, same-name label E2a, zero/finish screenshots PASS\nmobile touch: three restores, replay, illegal move, persistence, hint, no overflow or runtime errors, screenshot saved\nChromium 156.0.8078.79"
+        }
+      ]
+    },
+    {
+      "project": "linked-ring-latches--05fda3--p16",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests -v",
+          "returncode": 0,
+          "output": "test写入失败保留上个证书 (test_output.SafeOutput.test写入失败保留上个证书) ... ok\ntest拒绝输入与输出同一文件 (test_output.SafeOutput.test拒绝输入与输出同一文件) ... ok\ntest原证书与新证书可独立携带 (test_pairs.PairBounds.test原证书与新证书可独立携带) ... ok\ntest抽象负例与全排奇偶负例 (test_pairs.PairBounds.test抽象负例与全排奇偶负例) ... ok\ntest每个可达态投影下界可采纳且相邻一致 (test_pairs.PairBounds.test每个可达态投影下界可采纳且相邻一致) ... ok\ntest预算不把残库当不可达 (test_pairs.PairBounds.test预算不把残库当不可达) ... ok\ntest公开样例与发行证书 (test_rings.Rings.test公开样例与发行证书) ... ok\ntest原子回退与畸形输入 (test_rings.Rings.test原子回退与畸形输入) ... ok\ntest拒绝篡改 (test_rings.Rings.test拒绝篡改) ... ok\ntest随机板独立广搜 (test_rings.Rings.test随机板独立广搜) ... ok\ntest预算和零步 (test_rings.Rings.test预算和零步) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.756s\n\nOK"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+test_filter_support_distinct_from_initialization (test_events.Events.test_filter_support_distinct_from_initialization) ... FAIL
+test_repeated_peak_first_chainage (test_events.Events.test_repeated_peak_first_chainage) ... FAIL
+
+======================================================================
+FAIL: test_filter_support_distinct_from_initialization (test_events.Events.test_filter_support_distinct_from_initialization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-05fda3b412/profile-quartercar--05fda3--p09/tests/test_events.py", line 44, in test_filter_support_distinct_from_initialization
+    self.assertEqual([s['reason'] for s in r['unavailable']], ['filter_tail']*2)
+AssertionError: Lists differ: ['short_initialization', 'short_initialization'] != ['filter_tail', 'filter_tail']
+
+First differing element 0:
+'short_initialization'
+'filter_tail'
+
+- ['short_initialization', 'short_initialization']
++ ['filter_tail', 'filter_tail']
+
+======================================================================
+FAIL: test_repeated_peak_first_chainage (test_events.Events.test_repeated_peak_first_chainage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-05fda3b412/profile-quartercar--05fda3--p09/tests/test_events.py", line 39, in test_repeated_peak_first_chainage
+    self.assertEqual(r['short_windows'][side]['peak']['from_m'], 0.5)
+AssertionError: np.float64(50.5) != 0.5
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=2)
