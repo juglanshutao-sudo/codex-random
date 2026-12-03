@@ -3,9 +3,27 @@
   "title": "芽线棋桌",
   "category": "B",
   "entry": "index.html",
-  "run": "python3 -m http.server 8000",
+  "run": "python3 -m http.server 8923 --bind 127.0.0.1",
   "description": "手绘曲线、选择种点，以平面嵌入判定胜负的本地 Sprouts 棋桌。",
   "runtime": "Modern browser with ES modules, SVG and Pointer Events",
-  "tests": ["node tests/rules.mjs", "python3 tests/browser.py"],
-  "stage": "V3"
+  "tests": [
+    "node tests/rules.mjs",
+    "python3 tests/browser.py"
+  ],
+  "stage": "V3",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P13",
+  "slot": "P13",
+  "project_path": "sprout-atlas--09cc1f--p13",
+  "core_mechanism": "保存带半边旋转顺序的平面嵌入、边界环及孤点所属面。普通连线各消耗两端一个自由度，自连消耗同点两个；新点有一度可用。用同一面内可消费的端点判终。",
+  "owner": "/root/p13",
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "demo": "evidence/reroute-conflict.png",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_ui"
+  ],
+  "verified_source_commit": "7c651ea70ffbbded5de4714ff1230cfdf1478aa9",
+  "verified_source_tree": "6cf996cf1e41020f1b63bd4392b0ba639e81d761"
 }

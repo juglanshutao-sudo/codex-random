@@ -1,5 +1,7 @@
 # 环轨吃子 · Loopward
 
+V3 已通过独立复验。[独立终审与冻结版本](REVIEW.md) · [演示或实验产物](evidence/desktop-route.png)
+
 一款可离线运行的苏拉卡尔塔棋。先在残局中点选两枚棋子，看路线如何沿切线进入外环、回到棋盘并碰到敌子，再选择同屏双人或执青挑战内置对手。每一手都可以用选定的原路线复盘。
 
 ![在 B5 向北出发，经左上内环捕获 C5](evidence/desktop-route.png)
@@ -39,6 +41,6 @@ python3 checks/browser.py
 
 [设计与规则参照](DESIGN.md) · [阶段记录](STAGES.md) · [可打印反例棋图](evidence/v0.txt) · [浏览器记录](evidence/browser.txt) · [窄屏路线](evidence/mobile-route.png) · [桌面终局](evidence/desktop-ending.png)
 
-项目自制棋图、字标、棋子图形和测试棋谱。运行时只使用浏览器及设备字体。当前保存到 V1，等待独立评审。暂无真人新手可用性测量。
+项目自制棋图、字标、棋子图形和测试棋谱。运行时只使用浏览器及设备字体。V3 已通过独立复验。暂无真人新手可用性测量。
 
 在吃子预览或回看已完成的一手时，可拖动「分段看路线」检查每一个交点。键盘聚焦滑杆后使用方向键逐段移动，文字会标出何时接入哪一条外环。[实测路线](evidence/v3-browser.txt)

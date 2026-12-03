@@ -11,7 +11,7 @@
   "code_directory": "loopward-capture--09cc1f--p15",
   "owner": "/root/p15",
   "batch": "20261202-09cc1fc359",
-  "status": "V3 待独立复验",
+  "status": "已完成（V3 已独立复验）",
   "version": "V3",
   "technology": "原生 HTML/CSS/SVG/ECMAScript 模块，本机浏览器运行，无前端依赖",
   "keywords": [
@@ -41,7 +41,7 @@
       "observation": "同样采用邻格普通步与外环捕获，但还列有成排连吃的版本，应在规则选择上明确区分。"
     }
   ],
-  "demo": "evidence/local-match.json",
+  "demo": "evidence/desktop-route.png",
   "preview": "evidence/desktop-route.png",
   "versions": {
     "V0": {
@@ -74,6 +74,40 @@
         "evidence/mobile-ending.png",
         "STAGES.md"
       ]
+    },
+    "V2": {
+      "implementation": [
+        "app.mjs",
+        "checks/browser.py"
+      ],
+      "evidence": [
+        "STAGES.md",
+        "evidence/v3-browser.txt"
+      ],
+      "change": "非法目标撤回过时吃子预览"
+    },
+    "V3": {
+      "implementation": [
+        "app.mjs",
+        "index.html",
+        "style.css"
+      ],
+      "evidence": [
+        "STAGES.md",
+        "evidence/v3-browser.txt"
+      ],
+      "change": "着前与完局均可逐段复读吃子路径"
     }
-  }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P15",
+  "project_path": "loopward-capture--09cc1f--p15",
+  "core_mechanism": "有向状态记录所在交点、来向和是否过环，沿既定切线转移，遇首个占位即停，检测重复状态防止空轨死循环；普通移动独立采用八邻接。",
+  "run": "python3 -m http.server 8925 --bind 127.0.0.1",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_ui"
+  ],
+  "verified_source_commit": "f14f3bd23234011f7a0f0acbe6537d97e46bff56",
+  "verified_source_tree": "bd747ca848986853e2841a08b17193aa5e57c593"
 }

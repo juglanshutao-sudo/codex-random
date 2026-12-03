@@ -1,0 +1,395 @@
+评审乙 /root/review_b，批次 20261202-09cc1fc359
+冻结树 a4a7f93f751611d769df1bda2d922243cfd2aa5e:partition-tilt-window--09cc1f--p01
+导出命令 git archive --prefix=partition-tilt-window--09cc1f--p01/ -o <导出目录>/partition-tilt-window--09cc1f--p01.tar a4a7f93f751611d769df1bda2d922243cfd2aa5e:partition-tilt-window--09cc1f--p01
+运行路径 /tmp/09-rev-b-final/partition-tilt-window--09cc1f--p01
+Python 3.12.14；P02/P11 NumPy 2.3.5；P04 以 PYTHONPATH=/tmp/p04-networkx-3.4.2.whl 指定 NetworkX 3.4.2。
+
+项目命令及其实际输出
+$ bash /tmp/09-rev-b/reproduce-b.sh 01 /tmp/09-rev-b-final
+$ python --version
+Python 3.12.14
+$ python -B certify.py
+{
+  "n": [
+    0,
+    12
+  ],
+  "q": [
+    "1/3",
+    "2/3",
+    "5/6"
+  ],
+  "all_k": true,
+  "certified_cases": 273,
+  "shape_masses": 8754,
+  "independently_enumerated_counts": [
+    1,
+    1,
+    2,
+    3,
+    5,
+    7,
+    11,
+    15,
+    22,
+    30,
+    42,
+    56,
+    77
+  ]
+}
+$ python -B verify.py
+{
+  "certificate": {
+    "n": [
+      0,
+      12
+    ],
+    "q": [
+      "1/3",
+      "2/3",
+      "5/6"
+    ],
+    "all_k": true,
+    "certified_cases": 273,
+    "shape_masses": 8754,
+    "independently_enumerated_counts": [
+      1,
+      1,
+      2,
+      3,
+      5,
+      7,
+      11,
+      15,
+      22,
+      30,
+      42,
+      56,
+      77
+    ]
+  },
+  "diagnostic_n": 6,
+  "diagnostic_df": 10,
+  "diagnostic_fixed_seed": 45,
+  "rng_diagnostics": [
+    {
+      "method": "whole",
+      "k": 0,
+      "mode": "exact",
+      "chi_square": 14.1864,
+      "attempts": 31298,
+      "accepted": 2500
+    },
+    {
+      "method": "whole",
+      "k": 0,
+      "mode": "float",
+      "chi_square": 3.5472,
+      "attempts": 31755,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "mode": "exact",
+      "chi_square": 14.1864,
+      "attempts": 31298,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "mode": "float",
+      "chi_square": 3.5472,
+      "attempts": 31755,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "mode": "exact",
+      "chi_square": 20.4608,
+      "attempts": 5651,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "mode": "float",
+      "chi_square": 8.88,
+      "attempts": 5743,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "mode": "exact",
+      "chi_square": 9.6808,
+      "attempts": 2592,
+      "accepted": 2500
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "mode": "float",
+      "chi_square": 5.2808,
+      "attempts": 2582,
+      "accepted": 2500
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "mode": "exact",
+      "chi_square": 12.2944,
+      "attempts": 2500,
+      "accepted": 2500
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "mode": "float",
+      "chi_square": 12.2944,
+      "attempts": 2500,
+      "accepted": 2500
+    }
+  ],
+  "empty_cases": 3,
+  "cli_errors": 8,
+  "replayed_files": 2
+}
+$ python -B experiment.py --output independent-rerun
+$ python -B analyze.py --input independent-rerun
+{
+  "raw_rows": 900,
+  "comparisons": 100,
+  "strict_primary_window": false,
+  "primary": [
+    {
+      "n": 128,
+      "tilt": "central",
+      "batch": 1,
+      "k": 4,
+      "whole_delta_low_us": -1972.467,
+      "whole_delta_median_us": -390.78999999999996,
+      "whole_delta_high_us": 38.227,
+      "dp_delta_low_us": -499.33,
+      "dp_delta_median_us": -233.84199999999998,
+      "dp_delta_high_us": -101.331,
+      "beats_both": false
+    },
+    {
+      "n": 128,
+      "tilt": "central",
+      "batch": 32,
+      "k": 4,
+      "whole_delta_low_us": -54445.338,
+      "whole_delta_median_us": -35282.1455,
+      "whole_delta_high_us": -26202.12,
+      "dp_delta_low_us": -16144.279,
+      "dp_delta_median_us": 270.8075,
+      "dp_delta_high_us": 869.33,
+      "beats_both": false
+    },
+    {
+      "n": 128,
+      "tilt": "central",
+      "batch": 512,
+      "k": 4,
+      "whole_delta_low_us": -653858.159,
+      "whole_delta_median_us": -530102.745,
+      "whole_delta_high_us": -435340.689,
+      "dp_delta_low_us": 4710.8,
+      "dp_delta_median_us": 5997.469,
+      "dp_delta_high_us": 6740.913,
+      "beats_both": false
+    }
+  ],
+  "double_baseline_wins": 5,
+  "win_counts_by_batch": {
+    "1": 5,
+    "32": 0,
+    "512": 0
+  }
+}
+$ python -B /workspace/lab-09cc1fc359/_lab/batches/20261202-09cc1fc359/reviews/P01/b-probe.py
+independent restricted enumeration and unranking: 190 grids, n=0..18
+matching seeded columns: ['n', 'tilt', 'q', 'batch', 'block', 'position', 'seed', 'method', 'k', 'attempts', 'accepted', 'overshoot', 'weight_reject', 'bits', 'retained_bytes', 'theory_p'] raw rows: 900 archived six-block wins: 8
+archived primary both-baseline wins: []
+tampered q exit: 2 first error: ['audit failed: line 2: q/seed/position differs from design schedule']
+tampered position exit: 2 first error: ['audit failed: line 2: q/seed/position differs from design schedule']
+original probe exit 0
+$ python -B revision_checks.py
+{
+  "paper_example": {
+    "n": 10,
+    "k": 3,
+    "large": [
+      4
+    ],
+    "residual": 6,
+    "completions": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "paper_rank_27_one_based": [
+      1,
+      1,
+      3,
+      5
+    ],
+    "published_x": 0.6665914979119437,
+    "w_0": 1.0,
+    "positive_only_max_w": 0.8886884501769777,
+    "published_positive_only_gate_r6": 0.6910462662932139,
+    "full_support_gate_r6": 0.6141248353927032,
+    "positive_only_gate_r0": 1.1252537374609237,
+    "r0_possible_large_parts": [
+      10
+    ],
+    "exact_gate_r6_at_q_2_3": "448/729"
+  },
+  "rejected_corruptions": {
+    "q": "line 2: q/seed/position differs from design schedule",
+    "position": "line 2: q/seed/position differs from design schedule",
+    "seed": "line 2: q/seed/position differs from design schedule",
+    "theory_p": "line 2: theoretical rate differs from design",
+    "k": "line 2: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 257)",
+    "sample_ns": "line 2: invalid cost or negative counter",
+    "attempts": "line 2: inconsistent attempt accounting",
+    "missing": "missing 1 planned measurements",
+    "duplicate": "line 902: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 1)",
+    "wrong_legal_position": "line 2: q/seed/position differs from design schedule"
+  }
+}
+$ python -B experiment.py --study large-batch --output b-large
+$ python -B analyze.py --study large-batch --input b-large
+{
+  "raw_rows": 432,
+  "comparisons": 48,
+  "double_baseline_wins": 0,
+  "win_counts_by_batch": {
+    "1": 0,
+    "32": 0,
+    "512": 0
+  },
+  "study": "post-hoc B=512 full grid"
+}
+$ python -B prefix_checks.py
+{
+  "two_digit_interval_checks": 548864,
+  "deep_tie_cases": 2,
+  "prefix_sample_replay": true,
+  "empty_case": true,
+  "diagnostics": [
+    {
+      "method": "whole",
+      "k": 0,
+      "chi_square_df10": 2.5088
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "chi_square_df10": 2.5088
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "chi_square_df10": 12.4352
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "chi_square_df10": 6.5127999999999995
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "chi_square_df10": 12.2944
+    }
+  ]
+}
+$ python -B exact_costs.py --output b-exact
+{"rows": 120, "paired_comparisons": 8, "verified_sample_batches": 0}
+$ python -B exact_costs.py --output b-exact --analyze-only --verify-samples
+{"rows": 120, "paired_comparisons": 8, "verified_sample_batches": 120}
+
+独立核验脚本（在导出项目目录执行）
+import csv,json,sys
+from pathlib import Path
+from fractions import Fraction as Q
+from statistics import median
+from collections import defaultdict
+sys.path.insert(0,str(Path.cwd()))
+from sampler import prefix_bernoulli,prefix_threshold
+class Draw:
+    def __init__(self, digits):self.it=iter(digits)
+    def getrandbits(self,k):
+        assert k==4
+        return next(self.it)
+for p in [Q(0),Q(1),Q(1,16),Q(1,256),Q(1,3),Q(31,32),Q(1,17),Q(999,1000)]:
+    for n in range(4096):
+        # Infinite base-16 number with the first 3 digits n and then zeros.
+        digits=[n>>8, (n>>4)%16, n%16]+[0]*30
+        assert prefix_bernoulli(Draw(digits),prefix_threshold(p.numerator,p.denominator))==(Q(n,4096)<p)
+for last in (4,6):
+    assert prefix_bernoulli(Draw([5]*100+[last]),prefix_threshold(1,3))==(last==4)
+print('32,768 fixed digit points including equality/zero and two 101-digit 1/3 near-ties verified')
+for a,b in [('evidence/v2-large/raw.csv','b-large/raw.csv'),('evidence/v3-exact/raw.csv','b-exact/raw.csv')]:
+    first=list(csv.DictReader(open(a))); second=list(csv.DictReader(open(b)))
+    keys=set(first[0])-{'total_ns','sample_ns','build_ns'}
+    assert len(first)==len(second)
+    assert all(x[k]==y[k] for x,y in zip(first,second) for k in keys)
+    print(a,len(first),'rows reproduced all non-time fields')
+pairs=defaultdict(dict)
+for r in second:
+    if r['method']!='dp':
+        pairs[tuple(r[k] for k in ['n','k','batch','method','block'])][r['mode']]=int(r['bits'])
+assert all(v['exact']>v['exact-prefix'] for v in pairs.values()) and len(pairs)==48
+ratios=[v['exact']/v['exact-prefix'] for k,v in pairs.items() if k[:4]==('128','4','32','window')]
+print('reduced bit counts in',len(pairs),'pairs; representative range and median:',min(ratios),median(ratios),max(ratios))
+
+实测输出
+32,768 fixed digit points including equality/zero and two 101-digit 1/3 near-ties verified
+evidence/v2-large/raw.csv 432 rows reproduced all non-time fields
+evidence/v3-exact/raw.csv 120 rows reproduced all non-time fields
+reduced bit counts in 48 pairs; representative range and median: 126.84022079420004 210.77426667062898 293.9506334643949

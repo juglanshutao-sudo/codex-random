@@ -1,7 +1,7 @@
 {
   "reviewer": "/root",
-  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
-  "tree": "335f1020c897df4081677c7a00b5ab204d77c57b",
+  "commit": "a7d35bfbdd80f15d4af748db21d4a83b61c6a15f",
+  "tree": "e21deb0be28cb182cc4874f87e172a131491814f",
   "success": true,
   "checks": [
     {
@@ -12,7 +12,7 @@
     {
       "cmd": "verify.py",
       "exit": 0,
-      "output": "PASS: 48 open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.\nPASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.\nPASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.\n"
+      "output": "PASS: public CLI scores (s+2)^2 correctly for four methods; signed repeated and symmetric roots through degree 8, genuine boundary vs unknown.\nPASS: 48 open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.\nPASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.\nPASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.\n"
     }
   ]
 }

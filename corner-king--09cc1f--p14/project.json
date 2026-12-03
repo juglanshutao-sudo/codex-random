@@ -22,7 +22,7 @@
     "棋谱"
   ],
   "version": "V3",
-  "status": "awaiting_independent_recheck",
+  "status": "已完成（V3 已独立复验）",
   "entry": "index.html",
   "versions": {
     "V0": {
@@ -92,5 +92,19 @@
         "evidence/v3-choice.png"
       ]
     }
-  }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P14",
+  "slot": "P14",
+  "project_path": "corner-king--09cc1f--p14",
+  "core_mechanism": "Fetlar 11×11 主动夹击、王座敌性、边缘孤王、同一闭环围城、无步与重复终局",
+  "owner": "/root/p14",
+  "run": "python3 -m http.server 8924 --bind 127.0.0.1",
+  "demo": "evidence/v3-gap.png",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_ui"
+  ],
+  "verified_source_commit": "04cef619e336320e0049dfc049eb9871c70c0011",
+  "verified_source_tree": "83d498c337f6f8c2b88335cb1a932885c8bc7eba"
 }

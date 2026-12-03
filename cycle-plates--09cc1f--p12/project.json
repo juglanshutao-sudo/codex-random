@@ -18,11 +18,19 @@
     "sprite sheet"
   ],
   "directory": "cycle-plates--09cc1f--p12",
-  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "run": "python3 -m http.server 8922 --bind 127.0.0.1",
   "verify": "node tests/spike.cjs && python -B tests/browser.py && python -B tests/touch.py",
-  "demo": "evidence/desktop.png",
+  "demo": "samples/coast-frames.zip",
   "version": "V3",
-  "status": "V2 修复与 V3 创作改进已冻结，待独立复验",
-  "release_ready": false,
-  "review_baseline": "8c6d611e18245410008b992cd0ca9735447b0ff5"
+  "status": "已完成（V3 已独立复验）",
+  "release_ready": true,
+  "review_baseline": "8c6d611e18245410008b992cd0ca9735447b0ff5",
+  "project_path": "cycle-plates--09cc1f--p12",
+  "core_mechanism": "稳定索引与分带整数置换，最小公倍数时间环与预算内片段导出",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_ui"
+  ],
+  "verified_source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "verified_source_tree": "5766a04dc171c0aff436d53f8dbee926f4d11119"
 }

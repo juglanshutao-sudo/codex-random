@@ -4,7 +4,7 @@
   "title": "有限历史能学准末次成功停止点吗",
   "category": "F",
   "version": "V3",
-  "status": "修订待独立复验",
+  "status": "已完成（V3 已独立复验）",
   "owner": "/root/p03",
   "directory": "last-success-learning--09cc1f--p03",
   "user": "研究有限时域最优停止与样本效率的概率实验者",
@@ -19,7 +19,7 @@
     "ASLS",
     "配对实验"
   ],
-  "run": "python3 -B run.py study --out reproduction",
+  "run": "python3 -B run.py demo samples/shift.json",
   "demo": "results/demo.json",
   "protocol": "PROTOCOL.md",
   "evidence": {
@@ -27,5 +27,15 @@
     "V1": "EVIDENCE.md",
     "V2": "results/audit.json",
     "V3": "EXTENSION.md"
-  }
+  },
+  "slot": "P03",
+  "project_path": "last-success-learning--09cc1f--p03",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+  "verified_source_tree": "f34c1b53a61fe28c606bd76dc4bc19135ee3a051"
 }

@@ -1,26 +1,42 @@
-# 20261202-09cc1fc359 · 作品与进度
+# 16 项创作与实验 · 20261202-09cc1fc359
 
-模式 create_batch。共同登记为 [13f2c352](https://github.com/juglanshutao-sudo/codex-random/commit/13f2c35241b015b4e12a1b6788cc6da8a72c988e)。本表按实际阶段列出各入口。
+16 项完成 V0–V3 和独立复验。6 项探索各有三名独立评审，其余 10 项各有一名，共 28 项终审结论。6 项有具体使用者或作者的需求证据。逐项读过 3–4 个参照，共 50 项次。
 
-| 槽位 | 作品与源码 | 类别 | 核心体验 | 可复制入口 | 当前阶段 |
-|---|---|---|---|---|---|
-| P01 | [整数分拆均匀抽样的余量窗口](../../../partition-tilt-window--09cc1f--p01/) | F | 设定总和、批量与可缓存的小部件种数，寻找预计算成本可以摊销的区间，并查看被拒绝的抽样与理论概率。 | [使用说明](../../../partition-tilt-window--09cc1f--p01/README.md) | V3 待独立终验 |
-| P02 | [状态合并后，记住前一步何时值得](../../../macrostate-memory--09cc1f--p02/) | F | 指定微观转移与分组，观察宏观一步模型、二阶模型和知道微观结构的过滤器在不同训练长度下的预测损失。 | `python3 -B study.py run` | V3 待独立终验 |
-| P03 | [有限历史能学准末次成功停止点吗](../../../last-success-learning--09cc1f--p03/) | F | 生成各时刻成功机会不同的独立伯努利序列，只向策略提供过去若干完整序列，比较它们停在最后一次成功的概率。 | `python3 -B run.py study --out reproduction` | V3 待独立终验 |
-| P04 | [容量一处变动后还能沿用多少最小割](../../../cut-tree-reuse--09cc1f--p04/) | F | 选图族、更新一条边的容量，再发起一批端点查询；逐项检查原割树是否足以证明新答案，以及何时重建更省。 | [使用说明](../../../cut-tree-reuse--09cc1f--p04/README.md) | V3 待独立终验 |
-| P05 | [鼓轨换谱器](../../../drum-map-press--09cc1f--p05/) | C | 选中 SMF 的轨和通道，逐音高确认用途，查看目标音高碰撞，保存可直接导入的新 MIDI。 | [使用说明](../../../drum-map-press--09cc1f--p05/README.md) | V3 待独立终验 |
-| P06 | [街机分卷归档台](../../../clonezip-forge--09cc1f--p06/) | C | 指定目标 machine、同版本清单与本地父/子 ZIP，检查所需芯片的实际来源，生成单机可审核的 ROM ZIP。 | `python3 clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj` | V3 待独立终验 |
-| P07 | [OBS 素材迁移台](../../../obs-media-rehome--09cc1f--p07/) | C | 提供原导出、本地媒体根和旧新目录映射，核对候选与歧义，把确定的本地媒体写入可重新导入的场景副本。 | `python3 -B demo.py` | V1 已冻结，按反馈改进 |
-| P08 | [双面贴片坐标转换台](../../../placement-turntable--09cc1f--p08/) | C | 导入贴片位置文件，声明单位、参考视角及零点，叠加指定封装或位号修正，审核每个贴片的目标坐标和方向，导出 CPL。 | `python3 turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-delivery` | V3 待独立终验 |
-| P09 | [音系排序证据簿](../../../strata-tableau--09cc1f--p09/) | G | 编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。 | [使用说明](../../../strata-tableau--09cc1f--p09/README.md) | V3 待独立终验 |
-| P10 | [缺失的晶面](../../../bragg-ledger--09cc1f--p10/) | F | 在体心、面心与原始立方常规晶胞中改变基元散射权重，查看某个 hkl 为何由强变弱或保持消失。 | [使用说明](../../../bragg-ledger--09cc1f--p10/README.md) | V3 待独立终验 |
-| P11 | [临界点环绕簿](../../../nyquist-witness--09cc1f--p11/) | F | 输入低阶连续时间环路，扫增益并重放复平面采样；对照闭环右半平面根数找出固定频网漏判的实例。 | `python -B run.py examples/lesson.json --out replay` | V3 待独立终验 |
-| P12 | [流色印版](../../../cycle-plates--09cc1f--p12/) | D | 在索引画布上画图，标记独立色带，设置正反方向、步长和相位，播放并导出普通播放器可读的逐帧精灵表。 | `python -m http.server 8000 --bind 127.0.0.1` | V1 已冻结，按反馈改进 |
-| P13 | [芽线棋桌](../../../sprout-atlas--09cc1f--p13/) | B | 从种点拖出不交叉的曲线再种下新点，封住对手最后一条路；可本地换手、重试残局和逐手重放。 | `python3 -m http.server 8000` | V1 已冻结，按反馈改进 |
-| P14 | [四角归王](../../../corner-king--09cc1f--p14/) | B | 攻方封路并夹吃，守方开道护送王至任一角堡；用内置攻守残局熟悉王座与边缘的特殊情况。 | [使用说明](../../../corner-king--09cc1f--p14/README.md) | V1 已冻结，按反馈改进 |
-| P15 | [环轨吃子](../../../loopward-capture--09cc1f--p15/) | B | 在六乘六棋盘移动棋子，切向驶入一个或多个外环，沿畅通的轨道吃掉首个敌子；从练习残局进入完整对局。 | [使用说明](../../../loopward-capture--09cc1f--p15/README.md) | V3 待独立终验 |
-| P16 | [回录之室](../../../room-palimsest--09cc1f--p16/) | A | 播放一段原创读音与敲击，选定一个房间，逐代将上一代输出送回同一房间，切换第0、1、4、8代或导出一段演出。 | `python3 -m http.server 8016 --bind 127.0.0.1` | V1 已冻结，按反馈改进 |
+[逐项体验导览与实际输出](SHOWCASE.md) · [五项浏览器作品离线包](browser-pack.zip) · [离线包操作](BROWSER-PACK.md) · [已核实的冻结版本](validated.json)
 
-目前仅在独立工作分支保存，合格交付 0/16。P01–04 与 P10–11 按研究标准配置三项独审职责；P05–09、P12–16 按作品性质安排实际使用检查。V2 修复和 V3 深化按下方审查意见推进。
+建议从「流色印版」开始，在触控放大区改两个相邻的索引格后导出帧表。想试听，可在「回录之室」对照同一个元音的原声和第八代。研究可从「状态合并后，记住前一步何时值得」入手，复现二步残差为零却仍有记忆的例子。
 
-[选题与并发查重](selection.md) · [研究候选池](candidates.json) · [视觉方法](design.md) · [独立审查证据](reviews/) · [首次登记回执](registration.json)
+| 项目与源码 | 类别 | 核心机制 | 验证结果 | 演示 · 审查 |
+|---|---|---|---|---|
+| P01 [整数分拆均匀抽样的余量窗口](../../../partition-tilt-window--09cc1f--p01/README.md) | F | 余量抽样与精确接纳 | 三种抽样器覆盖 n=6 的全部 11 个分拆；补测 B=512 未出现预设的双基线速度优势。 | [演示](../../../partition-tilt-window--09cc1f--p01/samples/exact-replay.json) · [终审](../../../partition-tilt-window--09cc1f--p01/REVIEW.md) |
+| P02 [状态合并后，记住前一步何时值得](../../../macrostate-memory--09cc1f--p02/README.md) | F | 粗粒化马尔可夫链记忆 | 带噪 XOR 的两步残差为零，条件互信息仍有 0.192745 nat；弱通道四态链的稳态解逐项通过。 | [演示](../../../macrostate-memory--09cc1f--p02/evidence/v3-xor.json) · [终审](../../../macrostate-memory--09cc1f--p02/REVIEW.md) |
+| P03 [有限历史能学准末次成功停止点吗](../../../last-success-learning--09cc1f--p03/README.md) | F | 有限训练的末次成功停止 | 逐位置和邻域合并规则在渐变与尖峰模型上的效果反向；98,304 条追加记录可重算。 | [演示](../../../last-success-learning--09cc1f--p03/results/demo.json) · [终审](../../../last-success-learning--09cc1f--p03/REVIEW.md) |
+| P04 [容量一处变动后还能沿用多少最小割](../../../cut-tree-reuse--09cc1f--p04/README.md) | F | 最小割树证书复用 | 在 360 个扰动查询批中，93 批完全沿用旧证据、204 批按点对回退、63 批重建。 | [演示](../../../cut-tree-reuse--09cc1f--p04/evidence/adaptive-tree.json) · [终审](../../../cut-tree-reuse--09cc1f--p04/REVIEW.md) |
+| P05 [鼓轨换谱器](../../../drum-map-press--09cc1f--p05/README.md) | C | 鼓谱映射与键压力 | 同时迁移音符和复音键压力；Java Sound 回读三个同键消息均为新键 36。 | [演示](../../../drum-map-press--09cc1f--p05/evidence/demo/recovered.ogg) · [终审](../../../drum-map-press--09cc1f--p05/REVIEW.md) |
+| P06 [街机分卷归档台](../../../clonezip-forge--09cc1f--p06/README.md) | C | MAME 分卷扫描与重建 | MAME 0.276 对原包、不完整拆卷、重建包依次返回 0、2、0；错误输入留有逐片诊断。 | [演示](../../../clonezip-forge--09cc1f--p06/evidence/rebuilt/audit.json) · [终审](../../../clonezip-forge--09cc1f--p06/REVIEW.md) |
+| P07 [OBS 素材迁移台](../../../obs-media-rehome--09cc1f--p07/README.md) | C | OBS 场景素材迁移 | 同名图源重排后按 UUID 绑定；原生 OBS 重开图卡逐像素一致，视频取得 6 帧不同画面。 | [演示](../../../obs-media-rehome--09cc1f--p07/evidence/uuid/obs/reopen.json) · [终审](../../../obs-media-rehome--09cc1f--p07/REVIEW.md) |
+| P08 [双面贴片坐标转换台](../../../placement-turntable--09cc1f--p08/README.md) | C | 双面贴片坐标与参照点 | 底面 X 或角度声明错误时阻止交付；KiCad 原生重导三个基准点后可恢复交付。 | [演示](../../../placement-turntable--09cc1f--p08/evidence/v3/verified/cpl.csv) · [终审](../../../placement-turntable--09cc1f--p08/REVIEW.md) |
+| P09 [音系排序证据簿](../../../strata-tableau--09cc1f--p09/README.md) | G | 严格约束排序与冲突见证 | 在相同约束表中找到两位可能严格胜者，各有合法见证；独立穷举核对 841 张表。 | [演示](../../../strata-tableau--09cc1f--p09/evidence/revision/predictions.txt) · [终审](../../../strata-tableau--09cc1f--p09/REVIEW.md) |
+| P10 [缺失的晶面](../../../bragg-ledger--09cc1f--p10/README.md) | F | 晶格消光与相位 | 用精确相位区分金刚石 200 的强制消光与 222 的基元抵消；81 个阈值组合可复算。 | [演示](../../../bragg-ledger--09cc1f--p10/evidence/bond-phases.csv) · [终审](../../../bragg-ledger--09cc1f--p10/REVIEW.md) |
+| P11 [临界点环绕簿](../../../nyquist-witness--09cc1f--p11/README.md) | F | 奈奎斯特环绕采样 | 把锚点作用与自适应细分分开；4,608 条消融可复现，远离虚轴的闭环重根回归通过。 | [演示](../../../nyquist-witness--09cc1f--p11/evidence/v3/lesson-four/summary.csv) · [终审](../../../nyquist-witness--09cc1f--p11/REVIEW.md) |
+| P12 [流色印版](../../../cycle-plates--09cc1f--p12/README.md) | D | 索引画布与色带循环 | 局部放大后精绘两个相邻索引格；48 帧共 675,840 个像素与独立计算和导出图一致。 | [演示](../../../cycle-plates--09cc1f--p12/samples/coast-frames.zip) · [终审](../../../cycle-plates--09cc1f--p12/REVIEW.md) |
+| P13 [芽线棋桌](../../../sprout-atlas--09cc1f--p13/README.md) | B | 手绘平面连线 | 保留碰撞前的笔段，显示首个交点后可改线继续；3 个残局与 4 种双人开局实走至终局。 | [演示](../../../sprout-atlas--09cc1f--p13/evidence/reroute-conflict.png) · [终审](../../../sprout-atlas--09cc1f--p13/REVIEW.md) |
+| P14 [四角归王](../../../corner-king--09cc1f--p14/README.md) | B | 角堡逃逸与围城 | F9 留出七格通道，F8 八子合围；末手夹吃与双方和议在棋谱中可以分别回放。 | [演示](../../../corner-king--09cc1f--p14/evidence/v3-gap.png) · [终审](../../../corner-king--09cc1f--p14/REVIEW.md) |
+| P15 [环轨吃子](../../../loopward-capture--09cc1f--p15/README.md) | B | 外环吃子路径 | B5→E1 的第二条吃子路线可逐段查看；完整复盘 69 手双人局及 40 手人机局。 | [演示](../../../loopward-capture--09cc1f--p15/evidence/desktop-route.png) · [终审](../../../loopward-capture--09cc1f--p15/REVIEW.md) |
+| P16 [回录之室](../../../room-palimsest--09cc1f--p16/README.md) | A | 房间响应逐代回录 | 切换代数保留播放位置，原声与第八代可在同一个元音处对听；导出四段 PCM 逐段一致。 | [演示](../../../room-palimsest--09cc1f--p16/evidence/v3/same-vowel-ab.wav) · [终审](../../../room-palimsest--09cc1f--p16/REVIEW.md) |
+
+## 运行与复现
+
+导览给出了可从仓库根目录复制的 16 条命令、依赖和对应输出。11 条非浏览器演示命令已从冻结提交逐项目导出后重新运行，5 项浏览器作品在本地 HTTP 服务上验证桌面和触控窗口。下载离线包可以只取五项互动作品。[命令输出](demo-checks.json) · [浏览器包验证](BROWSER-PACK.md)
+
+运行环境为 Linux x86_64、Python 3.12、Node 24 和 Chromium 156。OBS 30.2.3、KiCad 9.0.2、MAME 0.276 和 Java Sound 分别用于有关文件或原生工作流的核对。作者材料记录来源、依赖、实验范围与截图。
+
+## 组织、选题与边界
+
+批内上限为 7 个并发席位（含主智能体）。16 个项目分别由 /root/p01 至 /root/p16 负责，四名选题专项与设计专项先研究近项与参照，再分波开发、交叉审查。数值研究由 /root/review_a、/root/review_b 与未实现这些研究的 /root 分别审查。实用、游戏与声音项目的独立评审身份见各自 REVIEW.md。批次负责人协助 P06 与 P15 实现 V2/V3，两者由其他智能体终审，原负责人亦已再验。用户委托的普通选题、类别和技术选择由本批自主决定。
+
+6 份需求依据来自鼓机用户、MAME 分卷工具作者、OBS 迁移用户、贴片坐标问题报告、音系教学工具作者及像素画用户。每份都在项目 brief.json 保存来源和观察；每个研究在其预设实验、补充实验和复核中保持可追溯。
+
+实体手机与 Safari、实体贴片首件和鼓机、真人棋力与学习效果、耳机听辨阈值均未验证。MAME 对 CHD、多 BIOS 等情况给出阻断诊断；相关硬件或数据超出此实现范围。实验结论依赖样本、模型和预算，详见逐项证据。
+
+[启动环境与说明书版本](start.md) · [并发查重与弃题](selection.md) · [登记回读](registration.json) · [源码及证据分支](https://github.com/juglanshutao-sudo/codex-random/tree/batch/20261202-09cc1fc359) · [协调分支中记录实际 main 提交的交付回执](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-09cc1fc359) · [全仓索引](../../catalog/README.md)

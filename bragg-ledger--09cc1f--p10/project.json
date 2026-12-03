@@ -11,7 +11,7 @@
   "batch": "20261202-09cc1fc359",
   "mode": "create_batch",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "已完成（V3 已独立复验）",
   "form": "offline Python CLI and reproducible finite-grid study",
   "keywords": [
     "衍射",
@@ -48,5 +48,19 @@
   },
   "references": "protocol.md",
   "independent_reviews": 3,
-  "review_scope": "V1 initial reviews (a, b, root); V2/V3 independent recheck pending"
+  "review_scope": "V1 初审、V2 修复与 V3 深化均有独立复验。详见 REVIEW.md。",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P10",
+  "project_path": "bragg-ledger--09cc1f--p10",
+  "core_mechanism": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+  "run": "python3 -B bragg.py inspect examples/diamond.json 2 2 2",
+  "demo": "evidence/bond-phases.csv",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "b7ec6ff9fc861468ec63f07be0997373332fcc08",
+  "verified_source_tree": "933dd394c98ee3a22fe8cea2b8f2d9f92834ae21"
 }

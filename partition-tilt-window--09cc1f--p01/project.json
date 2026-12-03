@@ -29,7 +29,7 @@
   "batch": "20261202-09cc1fc359",
   "owner": "/root/p01",
   "version": "V3",
-  "status": "ready_for_independent_reverification",
+  "status": "已完成（V3 已独立复验）",
   "form": "Python 3 标准库 CLI 与可复现实验",
   "keywords": [
     "integer partitions",
@@ -113,5 +113,19 @@
       ],
       "outcome": "增加 exact-prefix 有理阈值，548864 个数位区间通过，120 条代表配置精确抽样记录逐个复放。"
     }
-  }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P01",
+  "project_path": "partition-tilt-window--09cc1f--p01",
+  "core_mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+  "run": "python3 -B run.py --n 12 --k 3 --q 2/3 --batch 8 --seed 17 --trace 24",
+  "demo": "samples/exact-replay.json",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+  "verified_source_tree": "4abcb4cc8f60884cce7e537924ecc32ac7c16cb5"
 }

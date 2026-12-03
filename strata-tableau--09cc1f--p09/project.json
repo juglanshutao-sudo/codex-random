@@ -47,7 +47,7 @@
   "owner": "/root/p09",
   "batch": "20261202-09cc1fc359",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "已完成（V3 已独立复验）",
   "form": "Python 3.10+ 标准库离线 CLI",
   "keywords": [
     "优选论",
@@ -121,5 +121,17 @@
       ]
     }
   },
-  "review_scope": "V1 由 /root 独立评审，V2/V3 已自验冻结，待独立复验。"
+  "review_scope": "V1 初审、V2 修复与 V3 深化均有独立复验。详见 REVIEW.md。",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P09",
+  "project_path": "strata-tableau--09cc1f--p09",
+  "core_mechanism": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
+  "run": "python3 -B strata.py predict examples/prediction-training.tsv examples/unseen.tsv --check",
+  "demo": "evidence/revision/predictions.txt",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root"
+  ],
+  "verified_source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "verified_source_tree": "d1f09fb8914d1b99edd18a065f164ac27cf0b1eb"
 }

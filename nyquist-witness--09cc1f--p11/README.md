@@ -1,5 +1,7 @@
 # 临界点环绕簿 · Nyquist Witness
 
+V3 已通过独立复验。[独立终审与冻结版本](REVIEW.md) · [演示或实验产物](evidence/v3/lesson-four/summary.csv)
+
 这个离线实验供反馈控制课程复现一个看似稳定的频率响应。打开 [课堂样例](examples/lesson.json)，在每种方法都调用 48 次频率响应的条件下，固定频网在 K=0.05 时推断闭环稳定，自适应法推断有两个右半平面根。直接求解特征多项式得到两个右半平面根。两个方法使用完全相同的有限闭合轮廓。
 
 ## 运行
@@ -84,6 +86,6 @@ status 为未决时 z_est 留空。w、z_raw 记录已完成折线的原始诊�
 | V0 | `python -B v0.py` 使用 24、12,000、120,000 个正频点。在 K/Kcrit=1.01 时，前两者误得 Z=0，最密一组恢复 Z=2。在 0.99 时三网均正确。[原始终端输出](evidence/v0/stdout.txt) | 验证相同调用预算和边界处理，纳入 V1。 |
 | V1 | `python -B experiment.py` 完成 1,152 行判定；`python -B run.py` 对上述三个样例各实际执行一次；`python -B verify.py` 检查符号、方向、费用、临界穿越、故障状态和样例重放。[自检结果](evidence/v1/verification.txt) | 独立评审发现三重轴极点除零，并要求分离锚点与细分贡献。 |
 | V2 | 修复重复轴极点、舍入不可靠的除法和未决导出计数；`python -B verify.py` 覆盖 48 组重数/频率/方法、近轴与边界回归。[前后记录与命令](evidence/v2/NOTES.md) | 病态近轴情形可保守未决。 |
-| V3 | `python -B ablation.py` 完成两个种子的四组消融、4,608 次判定。[实际运行输出](evidence/v3/stdout.txt) | 等待作者以外的最终复验；结果适用于本三阶生成器。 |
+| V3 | `python -B ablation.py` 完成两个种子的四组消融、4,608 次判定。[实际运行输出](evidence/v3/stdout.txt) | 三名独立评审完成最终复验；结果适用于本三阶生成器。 |
 
 乙审在最终复验中还发现，(s+2)² 的零导数使旧参考程序把四个正确判断记错。修订后的四法均从公开命令行输出 stable、Z_est=Z_ref=0、correct、48 次；回归同时覆盖左右半平面远轴重根、对称非轴根及真正的重复轴根。[前后输出与公开复现命令](evidence/v3/reference-recheck/NOTES.md)

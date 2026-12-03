@@ -3,7 +3,7 @@
   "batch_id": "20261202-09cc1fc359",
   "slot": "P06",
   "owner": "/root/p06",
-  "title": "街机分卷归档台 · Clonezip Forge",
+  "title": "街机分卷归档台",
   "category": "C",
   "directory": "clonezip-forge--09cc1f--p06",
   "purpose": "从自己持有的 MAME split 套件选取少数游戏供离线使用的收藏者。",
@@ -20,9 +20,9 @@
     "分卷",
     "街机ROM"
   ],
-  "status": "V3 待独立复验",
+  "status": "已完成（V3 已独立复验）",
   "version": "V3",
-  "run": "python3 clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
+  "run": "python3 -B clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
   "demo": "evidence/rebuilt/audit.json",
   "stages": "STAGES.md",
   "evidence": {
@@ -46,5 +46,12 @@
       "evidence/v3-native.json"
     ]
   },
-  "demand_evidence": "brief.json"
+  "demand_evidence": "brief.json",
+  "project_path": "clonezip-forge--09cc1f--p06",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a"
+  ],
+  "verified_source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+  "verified_source_tree": "86442bbed66ff47462d6ef885246349d3d5bbb04"
 }

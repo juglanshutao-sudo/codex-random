@@ -1,0 +1,311 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "chd_report": {
+    "format": 1,
+    "machine": "clockj",
+    "status": "blocked",
+    "manifest": "/workspace/lab-09cc1fc359/_lab/batches/20261202-09cc1fc359/reviews/P06/a-chd.xml",
+    "sources": [
+      {
+        "machine": "clockj",
+        "archive": "examples/input/clockj.zip"
+      }
+    ],
+    "ancestry": [
+      {
+        "machine": "clockj",
+        "relationship": "romof",
+        "source": "clock"
+      },
+      {
+        "machine": "clockj",
+        "relationship": "cloneof",
+        "source": "clock"
+      }
+    ],
+    "members": [
+      {
+        "name": "boot.u2",
+        "merge": [],
+        "expected": {
+          "size": 2628,
+          "crc": "69f8a30a",
+          "sha1": "040a0557a65b796a0342713e50f74b4e98e8cf21"
+        },
+        "name_mismatches": [],
+        "selected": {
+          "source_id": 0,
+          "machine": "clockj",
+          "archive": "examples/input/clockj.zip",
+          "ordinal": 0,
+          "member": "boot.u2",
+          "size": 2628,
+          "crc": "69f8a30a",
+          "sha1": "040a0557a65b796a0342713e50f74b4e98e8cf21"
+        },
+        "match": "name"
+      },
+      {
+        "name": "tiles-j.u4",
+        "merge": [
+          "tiles-p.u4"
+        ],
+        "expected": {
+          "size": 1332,
+          "crc": "da6a7443",
+          "sha1": "06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc"
+        },
+        "name_mismatches": [],
+        "selected": null
+      },
+      {
+        "name": "pattern.u8",
+        "merge": [
+          "pattern.u8"
+        ],
+        "expected": {
+          "size": 1645,
+          "crc": "a0db23cc",
+          "sha1": "72bddd846c3a184e496bf9a43f1fc62ad13f4a44"
+        },
+        "name_mismatches": [
+          {
+            "source_id": 0,
+            "machine": "clockj",
+            "archive": "examples/input/clockj.zip",
+            "ordinal": 1,
+            "member": "pattern.u8",
+            "size": 2628,
+            "crc": "8b36be22",
+            "sha1": "bc63063627bdf863b682741f27b4976b9eea634f"
+          }
+        ],
+        "selected": null
+      }
+    ],
+    "blockers": [
+      "Unsupported CHD dependency: clockj",
+      "Missing required ROM: tiles-j.u4",
+      "Missing required ROM: pattern.u8"
+    ],
+    "mame_build": "fixture-1",
+    "source_scope": [
+      "clockj",
+      "clock"
+    ],
+    "device_refs_checked": [
+      "fixture_cpu"
+    ],
+    "scan": {
+      "non_directory": 2,
+      "skipped_size": 0,
+      "skipped_crc": 0,
+      "hashed_members": 2,
+      "hashed_bytes": 5256
+    }
+  },
+  "blocked_directory": [
+    "audit.json"
+  ],
+  "same_size_archive_benchmark": {
+    "irrelevant_chips": 384,
+    "irrelevant_uncompressed_bytes": 1009152,
+    "archive_sha256": "5326e6364c10ee750d3e65dcdfafd0fc527d28deb3f61bc2389b4b47be4d3d19",
+    "scan": {
+      "non_directory": 389,
+      "skipped_size": 1,
+      "skipped_crc": 384,
+      "hashed_members": 4,
+      "hashed_bytes": 8233
+    },
+    "resolved": [
+      [
+        "boot.u2",
+        "name"
+      ],
+      [
+        "tiles-j.u4",
+        "merge"
+      ],
+      [
+        "pattern.u8",
+        "content_alias"
+      ]
+    ]
+  },
+  "independent_native_mame": {
+    "machine": "supertnk",
+    "source": "https://www.mamedev.org/roms/supertnk/",
+    "source_zip_sha256": "c24002ca4e4a63ffe11f45cc96bed4441c2a95930bff79da413fd6197eca31c0",
+    "mame_version": "MAME v0.276 (unknown)",
+    "baseline": {
+      "exit": 0,
+      "text": "romset supertnk is good\n1 romsets found, 1 were OK."
+    },
+    "split": {
+      "supertan.2d": [
+        "supertnk.zip",
+        "supertan.2d"
+      ],
+      "supertnk.3d": [
+        "second.zip",
+        "operator-label.bin"
+      ],
+      "supertnk.4d": [
+        "supertnk.zip",
+        "supertnk.4d"
+      ],
+      "supertnk.8d": [
+        "second.zip",
+        "supertnk.8d"
+      ],
+      "supertnk.9d": [
+        "supertnk.zip",
+        "supertnk.9d"
+      ],
+      "supertnk.clr": [
+        "second.zip",
+        "supertnk.clr"
+      ],
+      "supertnk.s": [
+        "supertnk.zip",
+        "supertnk.s"
+      ],
+      "supertnk.t": [
+        "second.zip",
+        "supertnk.t"
+      ]
+    },
+    "partial": {
+      "exit": 2,
+      "text": "supertnk    : supertnk.3d (4096 bytes) - NOT FOUND\nsupertnk    : supertnk.8d (4096 bytes) - NOT FOUND\nsupertnk    : supertnk.clr (32 bytes) - NOT FOUND\nsupertnk    : supertnk.t (32 bytes) - NOT FOUND\nromset supertnk is bad\n1 romsets found, 0 were OK."
+    },
+    "tool": "Verified 8 ROM members: rebuilt/supertnk.zip (audit: rebuilt/audit.json)",
+    "members": [
+      {
+        "name": "supertan.2d",
+        "match": "name",
+        "selected": {
+          "source_id": 0,
+          "machine": "supertnk",
+          "archive": "volumes/supertnk.zip",
+          "ordinal": 0,
+          "member": "supertan.2d",
+          "size": 2048,
+          "crc": "1656a2c1",
+          "sha1": "1d49945aed105003a051cfbf646af7a4be1b7e86"
+        }
+      },
+      {
+        "name": "supertnk.3d",
+        "match": "content_alias",
+        "selected": {
+          "source_id": 1,
+          "machine": "supertnk",
+          "archive": "volumes/second.zip",
+          "ordinal": 0,
+          "member": "operator-label.bin",
+          "size": 4096,
+          "crc": "8b023a9a",
+          "sha1": "1afdc8d75f2ca04153bac20c0e3e123e2a7acdb7"
+        }
+      },
+      {
+        "name": "supertnk.4d",
+        "match": "name",
+        "selected": {
+          "source_id": 0,
+          "machine": "supertnk",
+          "archive": "volumes/supertnk.zip",
+          "ordinal": 1,
+          "member": "supertnk.4d",
+          "size": 4096,
+          "crc": "b8249e5c",
+          "sha1": "ef4bb714b0c1b97890a067f05fc50ab3426ce37f"
+        }
+      },
+      {
+        "name": "supertnk.8d",
+        "match": "name",
+        "selected": {
+          "source_id": 1,
+          "machine": "supertnk",
+          "archive": "volumes/second.zip",
+          "ordinal": 1,
+          "member": "supertnk.8d",
+          "size": 4096,
+          "crc": "d8175a4f",
+          "sha1": "cba7b426773ac86c81a9eac81087a2db268cd0f9"
+        }
+      },
+      {
+        "name": "supertnk.9d",
+        "match": "name",
+        "selected": {
+          "source_id": 0,
+          "machine": "supertnk",
+          "archive": "volumes/supertnk.zip",
+          "ordinal": 2,
+          "member": "supertnk.9d",
+          "size": 4096,
+          "crc": "a34a494a",
+          "sha1": "9b7f0560e9d569ee25eae56f31886d50a3153dcc"
+        }
+      },
+      {
+        "name": "supertnk.clr",
+        "match": "name",
+        "selected": {
+          "source_id": 1,
+          "machine": "supertnk",
+          "archive": "volumes/second.zip",
+          "ordinal": 2,
+          "member": "supertnk.clr",
+          "size": 32,
+          "crc": "9ae1faee",
+          "sha1": "19de4bb8bc389d98c8f8e35c755fad96e1a6a0cd"
+        }
+      },
+      {
+        "name": "supertnk.s",
+        "match": "name",
+        "selected": {
+          "source_id": 0,
+          "machine": "supertnk",
+          "archive": "volumes/supertnk.zip",
+          "ordinal": 3,
+          "member": "supertnk.s",
+          "size": 32,
+          "crc": "91722fcf",
+          "sha1": "f77386014b459cc151d2990ac823b91c04e8d319"
+        }
+      },
+      {
+        "name": "supertnk.t",
+        "match": "name",
+        "selected": {
+          "source_id": 1,
+          "machine": "supertnk",
+          "archive": "volumes/second.zip",
+          "ordinal": 3,
+          "member": "supertnk.t",
+          "size": 32,
+          "crc": "154390bd",
+          "sha1": "4dc0fd7bd8999d2670c8d93aaada835d2a84d4db"
+        }
+      }
+    ],
+    "rebuilt_sha256": "a32b9fb1fccb8e31e6c181cb0e72291f57dfe9882f7759dd4adba393a33cda8f",
+    "isolated_rompath_contents": [
+      "audit.json",
+      "supertnk.zip"
+    ],
+    "isolated": {
+      "exit": 0,
+      "text": "romset supertnk is good\n1 romsets found, 1 were OK."
+    }
+  },
+  "tests": "...................\n----------------------------------------------------------------------\nRan 19 tests in 2.629s\n\nOK\n"
+}

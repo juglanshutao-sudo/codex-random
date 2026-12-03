@@ -29,9 +29,9 @@
     }
   ],
   "version": "V3",
-  "status": "修订完成，待独立复验",
-  "run": "python3 -B study.py run",
-  "demo": "evidence/demo.json",
+  "status": "已完成（V3 已独立复验）",
+  "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000",
+  "demo": "evidence/v3-xor.json",
   "evidence": [
     "PROTOCOL.md",
     "EVIDENCE.md",
@@ -45,5 +45,14 @@
     "evidence/v3-xor.json",
     "evidence/xor-cli.json"
   ],
-  "research_conclusion": "在一组稳态慢混合条件中短样本和长样本的优胜阶数翻转；有六个预算与参数对组合显示两步 CK 残差和有限样本收益排序相反。 带噪 XOR 的两步 CK 残差为 0，三步为 .18，二阶理论增益 .1927447570 nat，所有 48 个配对均二阶胜。"
+  "research_conclusion": "在一组稳态慢混合条件中短样本和长样本的优胜阶数翻转；有六个预算与参数对组合显示两步 CK 残差和有限样本收益排序相反。 带噪 XOR 的两步 CK 残差为 0，三步为 .18，二阶理论增益 .1927447570 nat，所有 48 个配对均二阶胜。",
+  "title": "状态合并后，记住前一步何时值得",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+  "verified_source_tree": "3ee27552472940d214b12fd089d110d34ece34f8"
 }

@@ -1,0 +1,280 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "a7d35bfbdd80f15d4af748db21d4a83b61c6a15f",
+  "python": "3.12.14",
+  "real_evaluation_budget_checked_rows": 4608,
+  "paired_quartets": 1152,
+  "stdout": "seed=27411 primary, budget=48, correct/wrong/undecided\nfixed\t0\t63\t1\nanchored_static\t19\t39\t6\nunanchored_adaptive\t38\t25\t1\nadaptive\t64\t0\t0\nseed=27412 primary, budget=48, correct/wrong/undecided\nfixed\t0\t63\t1\nanchored_static\t12\t40\t12\nunanchored_adaptive\t39\t23\t2\nadaptive\t64\t0\t0\n4608 method outputs; 1152 matched-cost quartets.\n",
+  "compared_payloads": {
+    "cells.csv": "ae46f03c482afe36e9babea78b496f25ce666323a941e3cb0adfab1044f042bd",
+    "matrix.csv": "9d5b22ba622512b593dfd0b94e199bc33ba248104b08bb9eb1378294e500108b",
+    "effects.csv": "ac59c0dc32829bc804d87c3c34427d3bc74f4e13fd049fff3b21e4d65a77d515",
+    "trials.csv.gz": "c855dd654039909174d1b9d0949ddbe369958442bb8783944fbd3b89b1cc9045"
+  },
+  "failed_example": "fixed    K=0.00500205 status=stable            Z_est=0 Z_raw=0 Z_ref=2 calls=16\nadaptive K=0.00500205 status=stable            Z_est=0 Z_raw=0 Z_ref=2 calls=16\n",
+  "verification": "PASS: 48 open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.\nPASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.\nPASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.\n",
+  "initial_reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "closed_loop_repeat_recheck": {
+    "commands": [
+      "python -B run.py examples/repeated-closed-loop.json --out NEW --methods fixed anchored_static unanchored_adaptive adaptive",
+      "python -B verify.py",
+      "python -B experiment.py --out ORIGINAL",
+      "python -B ablation.py --out ABLATION"
+    ],
+    "before_rows": [
+      {
+        "method": "fixed",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.02405985780668746",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "6.166724876779646e-18",
+        "reference_z": "",
+        "outcome": "wrong",
+        "contour": "gain-00-fixed.csv"
+      },
+      {
+        "method": "anchored_static",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.02405985780668746",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "6.166724876779646e-18",
+        "reference_z": "",
+        "outcome": "wrong",
+        "contour": "gain-00-anchored_static.csv"
+      },
+      {
+        "method": "unanchored_adaptive",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.024059857806687502",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "1.1170852793578799e-17",
+        "reference_z": "",
+        "outcome": "wrong",
+        "contour": "gain-00-unanchored_adaptive.csv"
+      },
+      {
+        "method": "adaptive",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.024059857806687502",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "1.1170852793578799e-17",
+        "reference_z": "",
+        "outcome": "wrong",
+        "contour": "gain-00-adaptive.csv"
+      }
+    ],
+    "corrected_rows": [
+      {
+        "method": "fixed",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.02405985780668746",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "6.166724876779646e-18",
+        "reference_z": "0",
+        "reference_status": "counted",
+        "outcome": "correct",
+        "contour": "gain-00-fixed.csv"
+      },
+      {
+        "method": "anchored_static",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.02405985780668746",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "6.166724876779646e-18",
+        "reference_z": "0",
+        "reference_status": "counted",
+        "outcome": "correct",
+        "contour": "gain-00-anchored_static.csv"
+      },
+      {
+        "method": "unanchored_adaptive",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.024059857806687502",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "1.1170852793578799e-17",
+        "reference_z": "0",
+        "reference_status": "counted",
+        "outcome": "correct",
+        "contour": "gain-00-unanchored_adaptive.csv"
+      },
+      {
+        "method": "adaptive",
+        "gain": "1.0",
+        "budget": "48",
+        "evaluations": "48",
+        "p": "0",
+        "w": "0",
+        "z_raw": "0",
+        "z_est": "0",
+        "status": "stable",
+        "boundary_omega": "",
+        "open_axis_omega": "",
+        "max_step": "0.024059857806687502",
+        "min_sample": "0.9683149793889051",
+        "min_chord": "0.9683149793889051",
+        "turns_raw": "1.1170852793578799e-17",
+        "reference_z": "0",
+        "reference_status": "counted",
+        "outcome": "correct",
+        "contour": "gain-00-adaptive.csv"
+      }
+    ],
+    "independent_known_factor_test": {
+      "analytic_factors": [
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            -3
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            6,
+            10
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            -4,
+            13
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            0,
+            9
+          ],
+          null
+        ],
+        [
+          [
+            1,
+            0,
+            -4
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          null
+        ]
+      ],
+      "total": 1085,
+      "reference_groups": {
+        "counted": 293,
+        "axis_boundary": 792
+      },
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "score_for_stable_zero": {
+        "(None, 'unknown')": "unscored",
+        "(None, 'axis_boundary')": "wrong",
+        "(0, 'counted')": "correct",
+        "(2, 'counted')": "wrong"
+      }
+    },
+    "independent_test_definition": "from collections import Counter\nfrom itertools import combinations_with_replacement\nfrom pathlib import Path\nimport json, sys\nsys.path.insert(0,str(Path.cwd()))\nfrom nyquist import Loop,reference_result,score\n# Factors have analytically known roots. All products and scalar edits below\n# are integers of modest magnitude and are exactly represented as binary64.\nfactors=[([1,2],0),([1,-3],1),([1,6,10],0),([1,-4,13],2),([1,0,9],None),([1,0,-4],1),([1,0],None)]\ndef multiply(a,b):\n    c=[0]*(len(a)+len(b)-1)\n    for i,v in enumerate(a):\n        for j,w in enumerate(b):c[i+j]+=v*w\n    return c\nstats=Counter();fail=[]\nfor number in range(1,9):\n for ids in combinations_with_replacement(range(len(factors)),number):\n    if sum(len(factors[i][0])-1 for i in ids)>8:continue\n    target=[1]\n    for i in ids:target=multiply(target,factors[i][0])\n    den=target.copy();den[-1]-=1\n    known=[factors[i][1] for i in ids]\n    expected=(None,'axis_boundary') if None in known else (sum(known),'counted')\n    actual=reference_result(Loop.build([1],den),1)\n    stats[expected[1]]+=1\n    if actual!=expected:fail.append({'factors':ids,'expected':expected,'actual':actual})\nsamples={}\nfor truth,status in [(None,'unknown'),(None,'axis_boundary'),(0,'counted'),(2,'counted')]:\n samples[str((truth,status))]=score(dict(status='stable',z_est=0),truth,status)\ndata=dict(analytic_factors=factors,total=sum(stats.values()),reference_groups=stats,mismatch_count=len(fail),first_mismatches=fail[:8],score_for_stable_zero=samples)\nprint(json.dumps(data,indent=2))\nassert not fail\n",
+    "reference_score_impact": {
+      "registered": {
+        "rows": 1152,
+        "scoring_disagreements_with_cubic_Routh": 0,
+        "changes_in_reference_or_outcome_from_old_freeze": 0,
+        "ordered_key_score_sha256": "54a450c6df9738bf1543790cdeb14e661f39c73894e62d9e339a7d0591a62ce9"
+      },
+      "ablation": {
+        "rows": 4608,
+        "scoring_disagreements_with_cubic_Routh": 0,
+        "changes_in_reference_or_outcome_from_old_freeze": 0,
+        "ordered_key_score_sha256": "d5d6701375c52cc8ac653eb654ed29330d4b55d81798629666b6fd9732f43091"
+      }
+    },
+    "corrected_verification": "PASS: public CLI scores (s+2)^2 correctly for four methods; signed repeated and symmetric roots through degree 8, genuine boundary vs unknown.\nPASS: 48 open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.\nPASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.\nPASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.\n",
+    "corrected_ablation": "seed=27411 primary, budget=48, correct/wrong/undecided\nfixed\t0\t63\t1\nanchored_static\t19\t39\t6\nunanchored_adaptive\t38\t25\t1\nadaptive\t64\t0\t0\nseed=27412 primary, budget=48, correct/wrong/undecided\nfixed\t0\t63\t1\nanchored_static\t12\t40\t12\nunanchored_adaptive\t39\t23\t2\nadaptive\t64\t0\t0\n4608 method outputs; 1152 matched-cost quartets.\n"
+  }
+}

@@ -21,7 +21,7 @@
     "ffmpeg_source",
     "image_source"
   ],
-  "status": "V3 作者端冻结，待独立复验",
+  "status": "已完成（V3 已独立复验）",
   "version": "V3",
   "run": "python3 -B demo.py",
   "demo": "evidence/uuid/obs/reopen.json",
@@ -49,5 +49,12 @@
       "evidence/v3-tests.txt"
     ]
   },
-  "demand_evidence": "brief.json"
+  "demand_evidence": "brief.json",
+  "project_path": "obs-media-rehome--09cc1f--p07",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root"
+  ],
+  "verified_source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "verified_source_tree": "38c9b5394c27e8f934b4e6993b3dda1806c79094"
 }

@@ -1,5 +1,7 @@
 # 街机分卷归档台 · Clonezip Forge
 
+V3 已通过独立复验。[独立终审与冻结版本](REVIEW.md) · [演示或实验产物](evidence/rebuilt/audit.json)
+
 从自己持有的 MAME 分卷 ZIP 中重建一台机器所需的 ROM，按 listxml 的成员名交付可复核的单机 ZIP。收藏者指定模拟器版本对应的 XML、目标机、已知来源 ZIP 与新目录。工具逐片解释选中来源和失败原因。
 
 ## 设计与验收
