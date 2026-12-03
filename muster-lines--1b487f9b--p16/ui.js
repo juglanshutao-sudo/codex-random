@@ -13,23 +13,28 @@ function aiTurn(){
  timer=setTimeout(()=>{let m=G.choose(game);if(m)update(m,m.shift)},75);
 }
 function button(label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;return b}
+function offeredMoves(s){
+ if(selected===null)return [];
+ const moves=E.moves(s,selected);
+ return axis===null?moves:moves.filter(move=>move.axis===axis);
+}
 function cellAction(p){
  let s=game.positions[cursor];if(game.results[cursor]||cursor!==game.actions.length||mode==='ai'&&s.turn===2)return;
  focus=p;notice='';
  if(s.board[p]===s.turn){selected=p;target=null;axis=null}
- else if(selected!==null){let m=E.moves(s,selected).find(m=>m.to===p);
-  if(m){target=m;axis=m.axis}else{notice='该格不能落子，请选带圆环的格子。';target=null}}
+ else if(selected!==null){let m=offeredMoves(s).find(m=>m.to===p);
+  if(m){target=m;axis=m.axis}else{notice=axis===null?'该格不能落子，请选带圆环的格子。':'当前只显示'+directions[axis]+'落点。再点该方向可恢复全部落点。';target=null}}
  paint();
 }
 function board(s){
- const g=$('grid');g.replaceChildren();let legal=selected===null?[]:E.moves(s,selected);
+ const g=$('grid');g.replaceChildren();const legal=new Set(offeredMoves(s).map(m=>m.to));
  for(let p=0;p<64;p++){
   const c=E.coord(p),occupied=s.board[p],mark=p===s.mark;
   const b=button('',()=>cellAction(p),'cell'+((p%8+Math.floor(p/8))%2?' alt':''));
   if(selected===p)b.classList.add('sel');if(target?.to===p)b.classList.add('foc');
   if(selected!==null&&axis!==null&&E.lines[selected][axis].includes(p))b.classList.add('line');
-  if(legal.some(m=>m.to===p&&(axis===null||m.axis===axis)))b.classList.add('landing');
-  b.dataset.pos=c;b.tabIndex=focus===p?0:-1;b.setAttribute('aria-label',c+' '+(names[occupied]||(mark?'潮标':'空格'))+(legal.some(m=>m.to===p)?' 可落':''));
+  if(legal.has(p))b.classList.add('landing');
+  b.dataset.pos=c;b.tabIndex=focus===p?0:-1;b.setAttribute('aria-label',c+' '+(names[occupied]||(mark?'潮标':'空格'))+(legal.has(p)?' 可落':''));
   b.innerHTML=(occupied?'<i class="piece '+(occupied===2?'coral':'')+'"></i>':mark?'<i class="buoy"></i>':'')+(p%8===0?'<small class="label rank">'+c[1]+'</small>':'')+(p>=56?'<small class="label">'+c[0]+'</small>':'');
   b.onkeydown=ev=>{let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];if(d){ev.preventDefault();let q=E.at(p,...d);if(q>=0){focus=q;b.tabIndex=-1;g.children[q].tabIndex=0;g.children[q].focus()}}};
   g.append(b);
@@ -44,7 +49,10 @@ function panel(s,end,past){
  if(end){a.append(button('再开一局',()=>newGame(game.id),'primary'));return}
  if(selected===null)return;
  const chips=document.createElement('div');chips.className='chips';
- directions.forEach((d,i)=>chips.append(button(d+' '+E.count(s,selected,i),()=>{axis=axis===i?null:i;target=null;paint()},axis===i?'active':'')));a.append(chips);
+ directions.forEach((d,i)=>{
+  const chip=button(d+' '+E.count(s,selected,i),()=>{axis=axis===i?null:i;target=null;notice='';paint();$('action').querySelectorAll('.chips button')[i].focus({preventScroll:true})},axis===i?'active':'');
+  chip.setAttribute('aria-pressed',String(axis===i));chips.append(chip);
+ });a.append(chips);
  if(!target)return;
  const m=target,cap=s.board[m.to]?'（吃子）':'',p=document.createElement('p');p.className='delta';p.textContent=G.moveKey(m)+' · '+m.n+' 格'+cap;a.append(p);
  const opts=document.createElement('div');opts.className='chips';opts.append(button('落子 · 保留潮标',()=>update(m,false),'primary'));if(s.rights[s.turn-1])opts.append(button('落子 · 移标至 '+E.coord(m.from),()=>update(m,true)));a.append(opts);

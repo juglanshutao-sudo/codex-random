@@ -29,6 +29,24 @@ with sync_playwright() as p:
     cell("b8")
     assert page.locator(".landing").count() == 3
     shot(page,"desktop")
+    def offered():
+        rings = set(page.locator(".landing").evaluate_all("(cells)=>cells.map(c=>c.dataset.pos)"))
+        spoken = set(page.locator('#grid button[aria-label$=" 可落"]').evaluate_all("(cells)=>cells.map(c=>c.dataset.pos)"))
+        assert rings == spoken, (rings, spoken)
+        return rings
+    direction = page.get_by_role("button", name="竖线 2", exact=True)
+    direction.click()
+    assert offered() == {"b6"}
+    cell("h8")
+    assert page.locator("#action .primary").count() == 0
+    page.locator('[data-pos="h8"]').press("Enter")
+    assert page.locator("#action .primary").count() == 0
+    cell("b6")
+    assert "b8→b6" in page.locator("#action").inner_text()
+    direction.click()
+    assert offered() == {"b6", "d6", "h8"}
+    page.locator('[data-pos="h8"]').press("Enter")
+    assert "b8→h8" in page.locator("#action").inner_text()
     page.locator("#scene").select_option("beacon")
     cell("e4")
     cell("e7")
