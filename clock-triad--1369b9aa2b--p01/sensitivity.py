@@ -7,31 +7,33 @@ import sys
 from contextlib import nullcontext
 from pathlib import Path
 
-from run import measure, population, record_stream, summarize, validate
+from run import exact_theory, measure, paired_loss, record_stream, reported_theory, summarize, validate
 
 
 def comparison(sigma, loading, n, reference):
-    triad = population(sigma, loading, n)
-    target = triad[0]
-    # Baselines for A are pair AB (A's cyclic row) and CA (C's cyclic row).
-    p = triad[0 if reference == "B" else 2]["base_expectation"]
-    mse = 2*p*p/(n-1) + (p-target["truth"])**2
-    return {**target, "base_expectation":p, "base_mse":mse}
+    return reported_theory(sigma,loading,n,0,1 if reference == "B" else 2)
 
 
 def crossings(sigmas, loading, n, grid, reference):
+    ref = 1 if reference == "B" else 2
+
     def delta(b):
-        theory = comparison([sigmas[0],b,sigmas[2]],loading,n,reference)
-        return theory["hat_mse"] - theory["base_mse"]
+        return exact_theory([sigmas[0],b,sigmas[2]],loading,n,0,ref)["loss_delta"]
 
     values = [delta(b) for b in grid]
     roots = [b for b, y in zip(grid, values) if y == 0]
     for lo, hi, left, right in zip(grid, grid[1:], values, values[1:]):
-        if left*right >= 0:
+        if not (left < 0 < right or right < 0 < left):
             continue
-        for _ in range(54):
-            mid = (lo+hi)/2
-            if (delta(mid) < 0) == (left < 0):
+        while True:
+            mid = lo + (hi-lo)/2
+            if mid == lo or mid == hi:
+                break
+            value = delta(mid)
+            if value == 0:
+                lo = hi = mid
+                break
+            if (value < 0) == (left < 0):
                 lo = mid
             else:
                 hi = mid
@@ -57,7 +59,8 @@ def sweep(bench, plan, raw=None):
     if bench["repeats"] * n * len(grid) * len(names) > 12_000_000:
         raise ValueError("网格超过一千二百万个三钟时刻")
     if raw is not None:
-        raw.writerow(["scenario","n","sigma_B","trial","truth_A","hat_A","baseline_AB","baseline_AC"])
+        raw.writerow(["scenario","n","sigma_B","trial","truth_A","hat_A","baseline_AB","baseline_AC",
+                      "truth_residual","paired_loss_AB","paired_loss_AC"])
     result = []
     for name in names:
         loading = bench["scenarios"][name]
@@ -65,19 +68,20 @@ def sweep(bench, plan, raw=None):
         for b in grid:
             sigma = [bench["sigma"][0], b, bench["sigma"][2]]
             rng = record_stream(bench["seed"], name, n)
+            theories = [comparison(sigma,loading,n,ref) for ref in ("B","C")]
             rows = []
             for trial in range(bench["repeats"]):
                 hat,pairs = measure(rng,n,sigma,loading)
                 row = (hat[0],pairs[0],pairs[2])
                 rows.append(row)
                 if raw is not None:
-                    truth = sigma[0]**2 + loading[0]**2
-                    raw.writerow([name,n,b,trial,truth,*row])
-            for idx, reference in enumerate(("B","C"),1):
-                theory = comparison(sigma,loading,n,reference)
+                    truth = theories[0]
+                    raw.writerow([name,n,b,trial,truth["truth"],*row,truth["truth_residual"],
+                                  paired_loss(row[0],row[1],truth),paired_loss(row[0],row[2],truth)])
+            for idx, (reference,theory) in enumerate(zip(("B","C"),theories),1):
                 stats = summarize([(row[0],row[idx]) for row in rows],theory)
                 cases.append({"sigma_B":b,"reference":reference,
-                              "analytic_delta":theory["hat_mse"]-theory["base_mse"],
+                              "analytic_delta":theory["loss_delta"],
                               "paired_delta":stats["loss_delta"],"paired_se":stats["loss_delta_se"],
                               "ci95":stats["loss_delta_ci95"]})
         roots = {ref:crossings(bench["sigma"],loading,n,grid,ref) for ref in ("B","C")}
@@ -111,8 +115,8 @@ def main():
             print(case["scenario"],"   B 独立标准差   参考    解析差   配对模拟差       95% 模拟区间")
             for row in case["cells"]:
                 lo,hi = row["ci95"]
-                print(f"{row['sigma_B']:18.3g}     {row['reference']} {row['analytic_delta']:10.4f}"
-                      f" {row['paired_delta']:10.4f}  [{lo:10.4f}, {hi:10.4f}]")
+                print(f"{row['sigma_B']:18.3g}     {row['reference']} {row['analytic_delta']:11.6g}"
+                      f" {row['paired_delta']:11.6g}  [{lo:11.6g}, {hi:11.6g}]")
             print("解析差符号交叉点（B 的标准差）",case["bracketed_crossings"])
 
 

@@ -35,6 +35,12 @@ python -B -m unittest -v
 
 精确证书将长度 8 的同一序列逐项加到三个钟上。与原钟正交的附加分量使绝对样本方差从 8/7 变为 40/7，三条差分的每一项均相同。完整输入值和两套绝对读数见 [V0 证书](evidence/v0.json)。
 
+## 强共模反例
+
+运行 `python -B run.py examples/common-carrier.json`，或用 `python -B sensitivity.py examples/common-reference.json` 改换参考。此处三钟的共同载荷均为 10⁶，独立噪声的标准差均为 10⁻⁵。默认参考 B 下，两种估计的绝对均方误差都接近 10²⁴，分别舍入再相减会报 0。解析损失差约 200；400 次记录的配对均值为 198.00479，模拟标准误为 2.40328，95% 区间 [193.29436, 202.71521]。两种参考在此配置的两个网格点均为正。[评审反例回放](evidence/v4-loss-replay.txt) · [逐次记录](evidence/common-trials.csv) · [双参考结果](evidence/common-reference-demo.txt)
+
+V4 逐试次用 (帽−基线)×(帽+基线−2×真值) 计算配对差。CSV 的 truth_residual 保存真值舍入的低位，paired_loss_delta 保存该试次比较结果。理论计算将输入所代表的数值转为精确有理数，单独输出解析 loss_delta，交叉点按精确符号二分。JSON 中单独报告的 hat_mse 与 base_mse 可因浮点舍入而相同；复核差值请读取 analytic.loss_delta。模拟读数与输出仍使用双精度浮点数。
+
 ## 参照与来源
 
 - Riley 的《Handbook of Frequency Stability Analysis》印本第 93–95 页给出同时配对、参考噪声修正与负估计的限制。这里采用固定采样间隔的白频率噪声与普通样本方差，没有推广到色噪声或多 τ Allan 稳定度曲线。[NIST SP 1065](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf)

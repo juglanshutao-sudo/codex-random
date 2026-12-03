@@ -12,7 +12,7 @@ class ReferenceSensitivityTests(unittest.TestCase):
                                   ([3,0,3],(69.38301,11.28683))]:
             for ref, delta in zip(("B","C"),expected):
                 t = comparison([1,1.7,.8],loading,96,ref)
-                self.assertAlmostEqual(t["hat_mse"]-t["base_mse"],delta,places=5)
+                self.assertAlmostEqual(t["loss_delta"],delta,places=5)
 
     def test_same_records_and_period(self):
         bench = dict(seed=1,repeats=12,lengths=[17],sigma=[1,1.7,.8],
@@ -33,7 +33,7 @@ class ReferenceSensitivityTests(unittest.TestCase):
             signed = []
             for b in (root-.001,root+.001):
                 t = comparison([1,b,.8],loading,96,ref)
-                signed.append(t["hat_mse"]-t["base_mse"])
+                signed.append(t["loss_delta"])
             self.assertLess(signed[0]*signed[1],0)
         self.assertEqual(crossings([1,1.7,.8],[3,0,3],96,grid,"C"),[])
 

@@ -7,6 +7,7 @@ import math
 import random
 import statistics
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 from v0.check import witness
@@ -46,20 +47,35 @@ def validate(config):
         raise ValueError("一次实验最多合成一千二百万个三钟时刻")
 
 
+def exact_theory(sigma, loading, n, pivot, reference):
+    """Use exact arithmetic on the supplied parameters; only a few cells per run."""
+    other = 3 - pivot - reference
+    s = [Fraction(x)**2 for x in sigma]
+    load = [Fraction(x) for x in loading]
+    a = load[pivot] - load[reference]
+    b = load[pivot] - load[other]
+    truth = s[pivot] + load[pivot]**2
+    p, q = s[pivot]+s[reference]+a*a, s[pivot]+s[other]+b*b
+    h = s[pivot] + a*b
+    hat_var = (p*q + h*h)/(n-1)
+    base_var = 2*p*p/(n-1)
+    # Difference of squares retains the difference of biases even with huge common noise.
+    delta = hat_var-base_var + (h-p)*(h+p-2*truth)
+    return {"truth":truth, "hat_expectation":h, "base_expectation":p,
+            "hat_mse":hat_var+(h-truth)**2, "base_mse":base_var+(p-truth)**2,
+            "loss_delta":delta}
+
+
+def reported_theory(sigma, loading, n, pivot, reference):
+    exact = exact_theory(sigma, loading, n, pivot, reference)
+    report = {key:float(value) for key,value in exact.items()}
+    # A rounded absolute variance may hide a small term. Keep its rounding residual.
+    report["truth_residual"] = float(exact["truth"] - Fraction(report["truth"]))
+    return report
+
+
 def population(sigma, loading, n):
-    truth = [a*a + b*b for a, b in zip(sigma, loading)]
-    pair = [sigma[i]**2 + sigma[(i+1)%3]**2 + (loading[i]-loading[(i+1)%3])**2
-            for i in range(3)]
-    out = []
-    for i in range(3):
-        j, k = (i+1)%3, (i+2)%3
-        expected = sigma[i]**2 + (loading[i]-loading[j]) * (loading[i]-loading[k])
-        # Hat is the sample covariance of two contrasts with the same pivot.
-        var_hat = (pair[i]*pair[k] + expected**2) / (n-1)
-        out.append({"truth":truth[i], "hat_expectation":expected, "base_expectation":pair[i],
-                    "hat_mse":var_hat + (expected-truth[i])**2,
-                    "base_mse":2*pair[i]**2/(n-1) + (pair[i]-truth[i])**2})
-    return out
+    return [reported_theory(sigma,loading,n,i,(i+1)%3) for i in range(3)]
 
 
 def measure(rng, n, sigma, loading):
@@ -83,18 +99,24 @@ def measure(rng, n, sigma, loading):
     return [s/(n-1) for s in products], [s/(n-1) for s in sums]
 
 
+def paired_loss(hat, base, theory):
+    signed_sum = math.fsum((hat,base,-2*theory["truth"],-2*theory["truth_residual"]))
+    return (hat-base)*signed_sum
+
+
 def summarize(rows, theory):
     h, b = zip(*rows)
     truth = theory["truth"]
-    diffs = [(hat-truth)**2 - (base-truth)**2 for hat, base in rows]
+    residual = theory["truth_residual"]
+    diffs = [paired_loss(hat,base,theory) for hat,base in rows]
     delta = statistics.mean(diffs)
     se = statistics.stdev(diffs) / math.sqrt(len(diffs))
     result = {"analytic":theory,"loss_delta":delta,"loss_delta_se":se,
               "loss_delta_ci95":[delta-1.96*se, delta+1.96*se]}
     for key, estimates in (("hat",h), ("base",b)):
         result[key] = {
-            "bias": statistics.mean(estimates) - truth,
-            "mse": statistics.mean((x-truth)**2 for x in estimates),
+            "bias": statistics.mean(math.fsum((x,-truth,-residual)) for x in estimates),
+            "mse": statistics.mean(math.fsum((x,-truth,-residual))**2 for x in estimates),
             "negative_fraction": sum(x < 0 for x in estimates)/len(estimates),
             "mean_se": statistics.stdev(estimates)/math.sqrt(len(estimates))
         }
@@ -110,7 +132,8 @@ def experiment(config, raw=None):
     validate(config)
     results = []
     if raw is not None:
-        raw.writerow(["scenario","n","trial","clock","true_variance","hat","baseline"])
+        raw.writerow(["scenario","n","trial","clock","true_variance","hat","baseline",
+                      "truth_residual","paired_loss_delta"])
     for name, loading in config["scenarios"].items():
         for n in config["lengths"]:
             # Named, stable streams make case order immaterial.
@@ -122,7 +145,8 @@ def experiment(config, raw=None):
                 for i in range(3):
                     rows[i].append((hat[i],base[i]))
                     if raw is not None:
-                        raw.writerow([name,n,trial,LABELS[i],theory[i]["truth"],hat[i],base[i]])
+                        raw.writerow([name,n,trial,LABELS[i],theory[i]["truth"],hat[i],base[i],
+                                      theory[i]["truth_residual"],paired_loss(hat[i],base[i],theory[i])])
             results.append({"scenario":name,"n":n,"clocks":{
                 LABELS[i]:summarize(rows[i], theory[i]) for i in range(3)}})
     return {"config":config,"results":results,"identifiability":witness()}
@@ -156,8 +180,8 @@ def main():
             a = case["clocks"]["A"]
             lo,hi = a["loss_delta_ci95"]
             th = a["analytic"]
-            print(f"{case['scenario']:13} {case['n']:4} {a['loss_delta']:10.3f} "
-                  f"[{lo:9.3f}, {hi:9.3f}] {th['hat_mse']-th['base_mse']:10.3f}"
+            print(f"{case['scenario']:13} {case['n']:4} {a['loss_delta']:11.6g} "
+                  f"[{lo:11.6g}, {hi:11.6g}] {th['loss_delta']:11.6g}"
                   f" {a['hat']['negative_fraction']:10.1%}")
         w = report["identifiability"]
         print("整数证书：相同的三条差分序列，样本方差从",w["world_1_sample_variances"],
