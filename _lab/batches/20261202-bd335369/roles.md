@@ -10,4 +10,4 @@
 
 评审者接收冻结提交、验收目标、环境与参照，不修改作品。独立实跑主流程，尝试非示例输入、边界或反例。报告需写明评审人、版本、职责、操作命令及观察，问题对应位置、影响和复验方式。普通项目至少一位独立审查者。探索项目分别指派问题与文献、方法与实现、复现与反例三位独立审查者。审查、修正与最终独立复验各有版本和证据。终验、远端保存和默认分支交付分别核实。
 
-[界面设计指南](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3) · [实验室说明书](../../../Codex_自主研发实验室_项目说明书_v4.md)
+[界面设计指南](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3) · [实验室说明书](https://github.com/juglanshutao-sudo/codex-random/blob/436ec0b8cd312866dffca63d97bc39883b2d591d/Codex_自主研发实验室_项目说明书_v4.md)

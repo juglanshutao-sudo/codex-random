@@ -15,4 +15,8 @@
 
 2026-12-03 查阅 Open XML 的注释 ID 与类型定义。正文引用通过 ID 关联到对应种类的注，缺省类型是普通注；特殊分隔符另有类型。程序依据关系表及原注号建立定位，脚注与尾注各自计数。[注释标识](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.footnoteendnoteseparatorreferencetype.id) · [注释类型](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.footnoteendnotetype.type)
 
-本项目程序、测试、通告和路线图为本批次原创，Policy 样本来自本批独立评审者，见 [MIT 许可](LICENSE)。引用资料、软件及上游测试样本保有各自许可。
+本项目程序、测试、通告和路线图为本批次原创。Policy 样本的正文、修订和测试用例由本批独立评审者编写，采用[本项目 MIT 许可](LICENSE)。
+
+`examples/policy-review.docx` 保留了 python-docx 1.2.0 默认文档 `docx/templates/default.docx` 的八个原样部件，包括 Word 样式与主题、字体表、网页设置、应用程序属性、缩略图和两项参考文献元数据。python-docx 的 MIT 声明署名 Steve Canny，版权年份为 2013 年。[python-docx 1.2.0 发行页](https://pypi.org/project/python-docx/1.2.0/) · [随附上游许可全文](licenses/python-docx-MIT.txt)
+
+引用资料、软件及上游测试样本保有各自许可。
