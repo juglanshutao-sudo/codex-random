@@ -1,0 +1,38 @@
+/tmp/practical-repeat-05-p8vyi0hv
+> station.py build /tmp/practical-repeat-05-p8vyi0hv/copied /tmp/practical-repeat-05-p8vyi0hv/media_only => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/media_only marsh 1 => 0 
+media_only NA 0.0 []
+> station.py build /tmp/practical-repeat-05-p8vyi0hv/copied /tmp/practical-repeat-05-p8vyi0hv/outside => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/outside marsh 1 => 0 
+outside NA 0.0 ['marsh,2,weird,3,A,,2025-03-02T05:00:00Z,2025-03-02T05:00:00Z,event,animal,Vulpes vulpes,outside_deployment']
+> station.py build /tmp/practical-repeat-05-p8vyi0hv/copied /tmp/practical-repeat-05-p8vyi0hv/outage => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/outage marsh 1 => 0 
+outage NA 0.0 ['marsh,1,weird,3,A,,2025-03-01T13:00:00Z,2025-03-01T13:00:00Z,event,animal,Vulpes vulpes,during_outage']
+> station.py build /tmp/practical-repeat-05-p8vyi0hv/copied /tmp/practical-repeat-05-p8vyi0hv/valid => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/valid marsh 1 => 0 
+valid 1 21.0 []
+> station.py build /tmp/practical-repeat-05-p8vyi0hv/copied /tmp/practical-repeat-05-p8vyi0hv/blank => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/blank marsh 1 => 0 
+blank 0 21.0 []
+> station.py build examples/wetland /tmp/practical-repeat-05-p8vyi0hv/wet => 0 
+> station.py explain /tmp/practical-repeat-05-p8vyi0hv/wet reed 1 => 0 
+1 22.0 30.0
+tion.SurveyChecks.test_valid_fractional_hour_offsets) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.056s
+
+OK
+
+
+V3 independent checks
+standard 21/21 independent cell comparisons passed
+StationA history 0,1,0,0,1,0,0 days 6.5,7.0,7.0,7.0,7.0,7.0,0.5
+StationB history 0,1,0,1,0,0,0 days 6.5,7.0,7.0,7.0,7.0,7.0,1.5
+StationC history 0,0,1,0,0,0,0 days 6.5,7.0,7.0,7.0,7.0,7.0,1.5
+one-minute 21/21 independent cell comparisons passed
+StationA history 0,1,0,0,1,0,0 days 6.5,7.0,7.0,7.0,7.0,7.0,0.5
+StationB history 1,1,0,1,0,0,0 days 6.500694444444444,7.0,7.0,7.0,7.0,7.0,1.4993055555555554
+StationC history 0,0,1,0,0,0,0 days 6.5,7.0,7.0,7.0,7.0,7.0,1.5
+invalid return 2 output exists False error: invalid.json anchor StationA: require YYYY-MM-DDTHH:MM:SS with UTC offset
+quarter return 0 output exists True 

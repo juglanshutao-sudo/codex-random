@@ -1,0 +1,13 @@
+exact reachability oracle [(1, 0, 2), (1, 1, 1), (3, 0, 0)] 64 targets 12 covered 0
+certificate re-open {   "verified": true,   "complete": true,   "nodes_checked": 4,   "edges_checked": 3,   "accelerations_checked": 0,   "traces_replayed": 12,   "open_edges": 0 }
+incorrect open branch 2 invalid: nodes[0]: enabled branches mismatch
+one enabled firing, budget 1 symbolic / 2 concrete [('covered', {'trace': ['send'], 'final': [0, 1]}), ('unknown', None)] 0
+model as export 2 preserved True
+boolean arc 2 invalid: transitions[0].pre: expected 2 nonnegative integers
+requery 1 ['covered', 'unknown', 'covered', 'covered'] node table identical True positive witness {'trace': ['split'], 'final': [0, 1, 1]}
+new certificate 0 {'verified': True, 'complete': False, 'nodes_checked': 1, 'edges_checked': 0, 'accelerations_checked': 0, 'traces_replayed': 3, 'open_edges': 1}
+attempt to overwrite seed 2 True
+requery 2 ['covered', 'uncoverable', 'covered', 'covered'] node table identical True positive witness {'trace': ['split'], 'final': [0, 1, 1]}
+new certificate 0 {'verified': True, 'complete': True, 'nodes_checked': 2, 'edges_checked': 1, 'accelerations_checked': 0, 'traces_replayed': 3, 'open_edges': 0}
+attempt to overwrite seed 2 True
+bad source proof 2 previous export preserved True invalid: nodes[1].raw: expected [0, 1, 1], received [2, 0, 0]
