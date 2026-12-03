@@ -12,8 +12,8 @@
     return new Uint8Array(await b.arrayBuffer());
    }finally{URL.revokeObjectURL(url);}
  }
- async function pdf(p){
-   const pages=Drawing.sheets(p),objects=[],enc=new TextEncoder(),asBytes=v=>typeof v==='string'?enc.encode(v):v;
+ async function pdf(pages){
+   const objects=[],enc=new TextEncoder(),asBytes=v=>typeof v==='string'?enc.encode(v):v;
    const add=(...pieces)=>{objects.push(pieces.map(asBytes));return objects.length;};
    add('<< /Type /Catalog /Pages 2 0 R >>');
    add('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');

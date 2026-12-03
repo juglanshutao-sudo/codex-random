@@ -11,25 +11,53 @@ function showBoard(){
  svg.innerHTML=Drawing.board(p,back,{fault:report.faults[activeFault],mark});
  $('coord').textContent=Strip.label(cursor);
 }
-function faultText(f){
- if(f.kind==='open')return f.groups.map((g,i)=>'岛 '+(i+1)+'：'+g.map(a=>a.id+' '+Strip.label(a.at)).join('、')).join(' ｜ ');
- let txt=f.pins[0].id+' '+Strip.label(f.path[0].at),via=null,end=null;
- for(const n of f.path.slice(1)){
-  if(via!==n.via){if(end)txt+=' → '+Strip.label(end);txt+=' ['+n.via+']';via=n.via;}end=n.at;
+function viewportNote(){
+ const pan=$('pan'),rect=pan.getBoundingClientRect(),matrix=svg.getScreenCTM();
+ if(!matrix)return;
+ const visible=[];
+ for(let x=0;x<p.cols;x++){
+  const [a,b]=Drawing.xy(p,back,[x,0]),screen=new DOMPoint(a,b).matrixTransform(matrix);
+  if(screen.x>=rect.left+4&&screen.x<=rect.right-4)visible.push(x+1);
  }
- return txt+' → '+Strip.label(end)+' '+f.pins[1].id;
+ $('viewport-note').textContent=visible.length&&visible.length<p.cols?'可见 '+Math.min(...visible)+'–'+Math.max(...visible)+' 列 / '+p.cols:'';
 }
+function seek(pos,{focus=false}={}){
+ cursor=pos;mark=pos;showBoard();
+ const pad=svg.querySelector('[data-pad="'+Strip.key(pos)+'"]');
+ if(!pad){message('该坐标没有铜孔。');return;}
+ const pan=$('pan'),r=pan.getBoundingClientRect(),dot=pad.getBoundingClientRect(),x=(dot.left+dot.right)/2;
+ if(x<r.left+24||x>r.right-24)pan.scrollLeft+=x-(r.left+r.right)/2;
+ if(focus){svg.scrollIntoView({block:'nearest'});svg.focus({preventScroll:true});}
+ $('find-hole').value=Strip.label(pos);viewportNote();
+}
+function probeButton(pin){return '<button type="button" data-seek="'+Strip.key(pin.at)+'">'+esc(pin.id)+' · '+Strip.label(pin.at)+'</button>';}
+$('pan').onscroll=viewportNote;window.addEventListener('resize',viewportNote);
+$('find-form').onsubmit=e=>{
+ e.preventDefault();const m=/^([A-X])0?([1-9]|[1-3][0-9]|40)$/.exec(get('find-hole').toUpperCase());
+ if(!m)return message('请输入孔号，如 B04。');
+ const at=[+m[2]-1,m[1].charCodeAt(0)-65];
+ if(at[0]>=p.cols||at[1]>=p.rows)return message('孔号超出这块板的范围。');
+ if(!p.strips.some(([y,a,b])=>y===at[1]&&a<=at[0]&&at[0]<=b))return message('该坐标没有铜孔。');
+ seek(at,{focus:true});message('已定位 '+Strip.label(at)+'。');
+};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-seek]');if(!b)return;
+ if($('modal').open)$('modal').close();const at=b.dataset.seek.split(',').map(Number);
+ seek(at,{focus:true});message('已定位 '+b.textContent+'。');
+});
 function draw(note){
  report=Strip.analyze(p);$('title').textContent=p.name;$('front').setAttribute('aria-pressed',!back);$('back').setAttribute('aria-pressed',back);
  $('face').textContent=back?'B / 铜箔面 · 水平镜像':'A / 元件面';$('dim').textContent=p.cols+' × '+p.rows+' 孔  /  '+p.pitch+' mm';
  for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===tool);
  $('undo').disabled=!history.length;const count=report.faults.length;
- $('status').className=count?'bad':'';$('status').innerHTML='<i class="dot"></i><b>'+(count?count+' 项冲突':'网络相符')+'</b><small>'+report.nets.length+' 个设计网络</small>';
+ $('status').className=count?'bad':'';$('status').innerHTML='<i class="dot"></i><b>'+(count?count+' 项冲突':report.nets.length?'网络相符':'未标注网络')+'</b><small>'+report.nets.length+' 个设计网络</small>';
  $('faults').innerHTML=report.faults.map((f,i)=>'<button data-fault="'+i+'" aria-pressed="'+(i===activeFault)+'">'+(f.kind==='short'?'短接 · '+esc(f.nets.join(' / ')):'断开 · '+esc(f.net))+'</button>').join('');
- $('witness').textContent=report.faults[activeFault]?faultText(report.faults[activeFault]):count?'点选冲突查看路径或岛上的引脚。':p.parts.length?'所有已标注引脚的物理导通与设计网络一致。':'放入带有网络名的引脚后开始核对。';
+ $('witness').textContent=report.faults[activeFault]?Field.detail(report.faults[activeFault]):count?'点选冲突查看路径或岛上的引脚。':p.parts.length?'所有已标注引脚的物理导通与设计网络一致。':'放入带有网络名的引脚后开始核对。';
+ const fault=report.faults[activeFault];
+ $('probes').innerHTML=fault?Field.groups(fault).map(probeButton).join(''):'';
  $('parts-count').textContent=p.parts.length+' 件 / '+p.wires.length+' 线';
  $('parts').innerHTML=p.parts.map(c=>rowButton(c.id,c.value,c.pins.map(n=>Strip.label(n.at)).join('·'))).join('')+p.wires.map(w=>rowButton(w.id,'跨线',Strip.label(w.a)+'·'+Strip.label(w.b))).join('');
- showBoard();message(note||help[tool]);
+ showBoard();viewportNote();message(note||help[tool]);
 }
 function saveLocal(){try{localStorage.setItem(storage,JSON.stringify(p));return '';}catch{return ' 本机草稿空间不可用，请保存工程文件。';}}
 function commit(next,note){
@@ -96,15 +124,15 @@ svg.onclick=e=>{const a=boardPos(e);if(a)hit(a);};
 svg.onpointermove=e=>{const a=boardPos(e);if(a)$('coord').textContent=Strip.label(a);};
 svg.onkeydown=e=>{
  const v={ArrowRight:[back?-1:1,0],ArrowLeft:[back?1:-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
- if(v){e.preventDefault();cursor=[Math.min(p.cols-1,Math.max(0,cursor[0]+v[0])),Math.min(p.rows-1,Math.max(0,cursor[1]+v[1]))];mark=cursor;showBoard();}
+ if(v){e.preventDefault();cursor=[Math.min(p.cols-1,Math.max(0,cursor[0]+v[0])),Math.min(p.rows-1,Math.max(0,cursor[1]+v[1]))];seek(cursor);}
  if(['Enter',' '].includes(e.key)){e.preventDefault();hit(cursor);}
 };
 for(const btn of document.querySelectorAll('[data-tool]'))btn.onclick=()=>btn.dataset.tool==='part'?draftPart():choose(btn.dataset.tool);
-$('front').onclick=()=>{back=false;draw();};$('back').onclick=()=>{back=true;draw();};$('undo').onclick=undo;
-$('faults').onclick=e=>{const b=e.target.closest('[data-fault]');if(b){activeFault=+b.dataset.fault;draw('已标出对应孔位。');}};
+$('front').onclick=()=>{back=false;draw();if(mark)seek(mark);};$('back').onclick=()=>{back=true;draw();if(mark)seek(mark);};$('undo').onclick=undo;
+$('faults').onclick=e=>{const b=e.target.closest('[data-fault]');if(b){activeFault=+b.dataset.fault;draw('已标出对应孔位，点选测点可定位。');seek(Field.groups(report.faults[activeFault])[0].at);}};
 $('parts').onclick=e=>{const b=e.target.closest('[data-item]');if(!b)return;const c=p.parts.find(v=>v.id===b.dataset.item);
- if(!c){const w=p.wires.find(v=>v.id===b.dataset.item);mark=w.a;showBoard();return message(w.id+'：'+Strip.label(w.a)+' → '+Strip.label(w.b));}
- mark=c.pins[0].at;showBoard();modal('编辑 '+c.id,'<form id="form">'+field('value','标称值 / 名称',c.value)+c.pins.map((n,i)=>field('pin'+i,'引脚 '+(i+1)+' · '+Strip.label(n.at),n.net)).join('')+'<p id="error" class="err"></p><button class="primary">应用</button></form>');
+ if(!c){const w=p.wires.find(v=>v.id===b.dataset.item);seek(w.a);return modal('跨线 '+w.id,'<p>定位焊接端点</p><div class="actions">'+[w.a,w.b].map((at,i)=>probeButton({at,id:w.id+'.'+(i+1)})).join('')+'</div>');}
+ seek(c.pins[0].at);modal('编辑 '+c.id,'<form id="form">'+field('value','标称值 / 名称',c.value)+c.pins.map((n,i)=>field('pin'+i,'引脚 '+(i+1)+' · '+Strip.label(n.at),n.net)).join('')+'<p id="error" class="err"></p><button class="primary">应用</button></form><p>定位引脚</p><div class="actions">'+c.pins.map((pin,i)=>probeButton({at:pin.at,id:c.id+'.'+(i+1)})).join('')+'</div>');
  $('form').onsubmit=ev=>{ev.preventDefault();const next=copy(p),target=next.parts.find(v=>v.id===c.id);target.value=get('value');target.pins.forEach((pin,i)=>pin.net=get('pin'+i));try{Strip.validate(next);}catch(ex){return err(ex.message);}commit(next,'已更新 '+c.id);$('modal').close();};};
 $('close').onclick=()=>$('modal').close();
 $('new').onclick=()=>{modal('新建条板','<form id="form">'+field('name','工程名称','我的条板')+field('cols','列数',16,'number','min="3" max="40"')+field('rows','行数',9,'number','min="3" max="24"')+field('pitch','孔距 / mm',2.54,'number','min="1.27" max="3.81" step="0.01"')+'<p id="error" class="err"></p><button class="primary">建立空板</button></form>');
@@ -114,10 +142,10 @@ $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('工程文件超过 1 MiB');const data=Strip.validate(JSON.parse(await f.text()));tool='select';back=false;commit(data,'已打开 '+f.name);}catch(ex){message('打开失败：'+ex.message);}e.target.value='';};
 $('save').onclick=()=>Output.download(p.name+'.json',new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
 $('export').onclick=()=>{
- const pages=Drawing.sheets(p);
- modal('导出施工页','<p>A4 实尺双面模板 · '+p.pitch+' mm 孔距。按 100% 打印，先测量页脚的 50 mm 校准尺。</p><p>'+esc(report.faults.length?'当前有 '+report.faults.length+' 项连通冲突。':'连通检查通过。')+'</p><div class="actions"><button id="pdf" class="primary">下载整套 PDF</button><button id="csv">切口 CSV</button></div><p>单页矢量模板</p><div class="actions">'+pages.map((s,i)=>'<button data-sheet="'+i+'">'+(s.back?'背面':'正面')+(s.page?'续 '+s.page:'')+' SVG</button>').join('')+'</div><p aria-live="polite" id="progress"></p>');
- $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;$('progress').textContent='正在生成 PDF…';try{const blob=await Output.pdf(p);Output.download(p.name+'.pdf',blob);$('progress').textContent='已生成 '+pages.length+' 页 PDF。';}catch(e){$('progress').textContent=e.message;}finally{b.disabled=false;}};
- $('csv').onclick=()=>Output.download(p.name+'-cuts.csv',new Blob(['\uFEFF孔号,元件面列,背面从左列,行\r\n'+p.cuts.map(([x,y])=>[Strip.label([x,y]),x+1,p.cols-x,String.fromCharCode(65+y)].join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const snapshot=p,pages=Drawing.sheets(snapshot),snapshotReport=report;
+ modal('导出施工页','<p>A4 实尺双面模板 · '+p.pitch+' mm 孔距。按 100% 打印，先测量页脚的 50 mm 校准尺。</p><p>'+esc(Field.status(snapshotReport)+' · 工程 '+Field.fingerprint(snapshot))+'</p><div class="actions"><button id="pdf" class="primary">下载整套 PDF</button><button id="csv">切口 CSV</button></div><p>单页矢量模板</p><div class="actions">'+pages.map((s,i)=>'<button data-sheet="'+i+'">'+esc(s.title)+' SVG</button>').join('')+'</div><p aria-live="polite" id="progress"></p>');
+ $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;$('progress').textContent='正在生成 PDF…';try{const blob=await Output.pdf(pages);Output.download(snapshot.name+'.pdf',blob);$('progress').textContent='已生成 '+pages.length+' 页 PDF。';}catch(e){$('progress').textContent=e.message;}finally{b.disabled=false;}};
+ $('csv').onclick=()=>Output.download(snapshot.name+'-cuts.csv',new Blob([Field.cutCsv(snapshot,snapshotReport)],{type:'text/csv;charset=utf-8'}));
  for(const b of document.querySelectorAll('[data-sheet]'))b.onclick=()=>Output.download(p.name+'-'+(+b.dataset.sheet+1)+'.svg',new Blob([pages[+b.dataset.sheet].svg],{type:'image/svg+xml'}));
 };
 document.addEventListener('keydown',e=>{if($('modal').open)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}else if(e.key==='Escape')choose('select');});

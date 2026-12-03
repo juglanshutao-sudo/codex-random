@@ -69,25 +69,40 @@
    ...p.wires.map(w=>[w.id+'  绝缘跨线',label(w.a)+' → '+label(w.b)])];
  }
  function sheets(p){
-  const all=[];
+  const all=[],r=Strip.analyze(p),stamp=Field.fingerprint(p),faultRows=Field.records(r);
+  const t=(x,y,s,size=3.3,attrs='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+attrs+'>'+esc(s)+'</text>';
+  const root=body=>'<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Noto Sans CJK SC, sans-serif" fill="#1d3129">'+body+'</svg>';
+  function band(){
+   const sample=r.faults.slice(0,3),h=sample.length*5+10,col=sample.length?'#783220':'#234e3e';
+   let body='<rect x="17" y="47" width="176" height="'+h+'" fill="'+(sample.length?'#faecdc':'#eaf2e6')+'"/>';
+   body+=t(20,53,Field.status(r),3.8,'font-weight="bold" fill="'+col+'"')+
+     t(190,53,'工程 '+stamp+(sample.length?'  /  见故障复测页':''),3,'text-anchor="end"');
+   sample.forEach((f,i)=>{
+    const s='F'+(i+1)+'  '+Field.shortLabel(f)+'    '+Field.probe(f);
+    body+=t(20,59+i*5,s,3.1,Field.wrap(s,52).length>1?'textLength="168" lengthAdjust="spacingAndGlyphs"':'');
+   });
+   return {body,bottom:47+h};
+  }
+  const head=band();
   for(const back of [false,true]){
    const rows=schedule(p,back), chunks=[rows.slice(0,12)];for(let i=12;i<rows.length;i+=29)chunks.push(rows.slice(i,i+29));
    chunks.forEach((items,page)=>{
     const name=back?'背面切铜':'正面放件',title=page?name+' · 续表':name;
     let body='<rect width="210" height="297" fill="white"/>';
-    const t=(x,y,s,size=3.3,attrs='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+attrs+'>'+esc(s)+'</text>';
     body+=t(17,18,'STRIPBOOK   /   施工工单',3.6)+t(193,18,(back?'B':'A')+'   /   '+(page+1)+'–'+chunks.length,3.6,'text-anchor="end"')+line([17,22],[193,22],'stroke="#243f34" stroke-width=".55"');
     body+=t(17,35,title,8,'font-weight="bold"')+t(17,44,p.name+'   ·   '+p.cols+' × '+p.rows+'   ·   '+p.pitch+' mm',4);
+    body+=head.body;
+    const ty=head.bottom+12;
     if(!page){
-     const scale=p.pitch/step, tx=(210-width(p)*scale)/2,ty=58;
-     body+=t(17,53,back?'沿垂直轴翻面。列号从右向左，× 为切孔。':'元件面朝上。列号从左向右，跨线只在两端焊接。');
+     const scale=p.pitch/step, tx=(210-width(p)*scale)/2;
+     body+=t(17,ty-4,back?'沿垂直轴翻面。列号从右向左，× 为切孔。':'元件面朝上。列号从左向右，跨线只在两端焊接。');
      body+='<g transform="translate('+tx+' '+ty+') scale('+scale+')">'+board(p,back,{paper:true})+'</g>';
      const base=ty+height(p)*scale+7;
      body+=t(17,base,'共用基准  ① '+label(p.refs[0])+' 单环    ② '+label(p.refs[1])+' 双环',3.2)+t(17,base+7,'孔号始终按元件面命名。两页叠合前请先翻面。',3.1);
     }
-    const start=page?58:Math.max(132,58+height(p)*p.pitch/step+24);
+    const start=page?head.bottom+9:Math.max(132,ty+height(p)*p.pitch/step+24);
     body+=t(17,start,back?'切口清单  /  '+p.cuts.length:'装配清单  /  '+rows.length,4.8,'font-weight="bold"');
-    const rowStep=page?6.4:Math.min(7,(262-start-6)/Math.max(items.length,1));
+    const rowStep=Math.min(7,(262-start-6)/Math.max(items.length,1));
     items.forEach(([a,b],i)=>{
      const y=start+7+i*rowStep;
      body+=line([17,y+1.8],[193,y+1.8],'stroke="#c9c9c0" stroke-width=".2"');
@@ -99,8 +114,23 @@
     body+=line([17,278],[67,278],'stroke="#111" stroke-width=".35"');
     for(let i=0;i<=50;i+=5)body+=line([17+i,278],[17+i,278-(i%10===0?3:1.6)],'stroke="#111" stroke-width=".28"');
     body+=t(17,284,'0',3)+t(67,284,'50 mm',3,'text-anchor="end"')+t(193,281,'A4   ·   100% 实际大小   ·   禁用适应页面',3.2,'text-anchor="end"');
-    all.push({back,page,svg:'<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Noto Sans CJK SC, sans-serif" fill="#1d3129">'+body+'</svg>'});
+    all.push({back,page,title,svg:root(body)});
    });
+  }
+  const perPage=23,total=Math.ceil(faultRows.length/perPage);
+  for(let page=0;page<total;page++){
+   let body='<rect width="210" height="297" fill="white"/>';
+   body+=t(17,18,'STRIPBOOK   /   故障复测单',3.6)+t(193,18,'D   /   '+(page+1)+'–'+total,3.6,'text-anchor="end"')+
+    line([17,22],[193,22],'stroke="#243f34" stroke-width=".55"')+t(17,35,'故障复测',8,'font-weight="bold"')+t(17,44,p.name,4)+head.body;
+   let y=head.bottom+9;
+   body+=t(17,y,'按元件面孔号定位。断电后，在仅有铜条、跨线的阶段比较两测点。',3.2);
+   body+=t(17,y+6,'表中预期来自设计网络。将通断表读数另行记录，再修复和重新导出。',3.2);
+   y+=17;
+   for(const [tag,value] of faultRows.slice(page*perPage,(page+1)*perPage)){
+    body+=t(17,y,tag,3.2,'font-weight="bold"')+t(57,y,value,3.2)+line([17,y+2],[193,y+2],'stroke="#c9c9c0" stroke-width=".2"');y+=6.9;
+   }
+   body+=t(17,284,'工程 '+stamp+'   ·   测点孔名始终按元件面命名',3.1);
+   all.push({diagnostic:true,page,title:'故障复测 '+(page+1),svg:root(body)});
   }
   return all;
  }
