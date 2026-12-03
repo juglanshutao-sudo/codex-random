@@ -44,3 +44,14 @@ python3 -B evidence/check_demo.py
 | V1 | 完成 CLI、逐格来源、可防碰撞的缺值标记、按列计数、验证后发布 | 8 个测试通过，含真实 8×6 单元格回译和无效输入；两个演示共 68 格完成逐格来源/计数反查。[测试输出](evidence/v1-tests.txt) · [反查输出](evidence/v1-roundtrip.txt) | 尚未测量极宽表的写盘成本；此处证据覆盖本页列出的格式子集 |
 
 公开样本运行命令为 `python3 -B unfold.py examples/lenses.arff result-lenses`。第一条记录仅写出索引 0 的 ID，CSV 会依据各列声明补齐五项标签，逐项恢复成 UCI 的原始编码为 `1 1 1 1 1 3`。其余 7 行均由测试对照原始记录。完整测试及已生成示范的复核只依赖标准库。V0 参考脚本另外需要 scikit-learn 1.8.0 自带的 liac-arff 2.4.0。
+
+## 交接时复核任意一包（V2）
+
+```sh
+python3 -B verify.py examples/lenses.arff demo/lenses
+python3 -B evidence/handoff_case.py
+```
+
+将命令中的两处路径换成手边的原 ARFF 和交接包。核对程序按 ARFF 的声明及实际行顺序重新解释输入，逐格比对两张 CSV 的表头、列宽、显式数值拼写、标签、缺值标记与来源，再复核整份 JSON，包括枚举顺序、默认值、行统计及每列的六项计数。成功退出 0；首处差异或文件缺失、损坏退出 2，输入和包都保持原样。按报告中的 ARFF 物理行和数据行（从 1 起计）及列名回查。交接需要更正时，从确认过的原件导出到**新目录**，再核对新包。
+
+独立评审 R1 给出的误改情境已复现：在复制的站点包中把第 4 行 visits 的显式值 8 改为 88，V1 示例检查仍退出 0；V2 准确报出 ARFF 第 11 行、data.csv 数据行 4、列 3 的差异。测试覆盖只读性、计数、字典类型、来源、文件缺失、截断、额外行和损坏 CSV。核对和导出共用 ARFF 解析器，格式解释的正确性另由 V0 外部读法和 UCI 原始编码夹具验证。[复现输出](evidence/v2-before-after.txt) · [14 项测试](evidence/v2-tests.txt) · [V2 核心摘要](evidence/v2-core.sha256)
