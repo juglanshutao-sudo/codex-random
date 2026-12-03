@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from sensitivity import plot as plot_scale, regroup, sensitivity_rows
 from falling_ball import ROOT, dfaxen, faxen, haberman_sayre, literature, load_measurement
 
 
@@ -79,9 +80,16 @@ def main(dest):
                      "faxen_box_contains_one":sum(p["faxen_box_contains_one"] for p in sub),
                      "faxen_abs_error_over_100pct":sum(abs(p["faxen_error_pct"])>100 for p in sub)}
     write_json(dest/"summary.json",stats)
-    for key in ("ma_glycerol","lab_interval"):
+    for key in ("ma_glycerol","lab_interval","shared_ruler"):
         write_json(dest/(key+".json"),load_measurement(ROOT/"examples"/(key+".json")))
     build_plot(rows,dest/"wall_effect.png")
+    sensitivity = sensitivity_rows(rows)
+    with (dest/"scale_and_rounding.csv").open("w",newline="",encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=sensitivity[0].keys())
+        writer.writeheader()
+        writer.writerows(sensitivity)
+    write_json(dest/"regrouped.json", regroup(sensitivity))
+    plot_scale(sensitivity, dest/"shared_scale.png")
     print(f"{len(rows)} geometries; low-ratio median |error| (%) = {stats['small']['median_absolute_error_pct']}")
     print(f"Strong confinement: {stats['strong']['faxen_abs_error_over_100pct']}/{stats['strong']['n']} above 100% error")
 

@@ -1,10 +1,12 @@
 """Numerical invariants, source anchors, interval global extrema, public CLI recovery."""
 import json
+import math
 import random
 import subprocess
 import sys
 import unittest
 
+from sensitivity import sensitivity_rows, regroup
 from falling_ball import ROOT, FIELDS, box, compare, estimate, faxen, haberman_sayre, literature, measure
 
 def sample():
@@ -33,6 +35,30 @@ class Physics(unittest.TestCase):
         self.assertLess(p["speed_observed_lo"], p["speed_observed_hi"])
         self.assertGreater(p["faxen_ratio_box_lo"],8)
         self.assertFalse(p["faxen_box_contains_one"])
+
+    def test_faxen_zero_width_and_adjacent_floats(self):
+        for r in (.002, .003, .006, .028, .31, .89):
+            golden = 1/faxen(r)
+            for k in (math.nextafter(golden, 0), golden, math.nextafter(golden, math.inf)):
+                p = compare(r, k, 0, 0)
+                self.assertEqual(p["faxen_box_contains_one"], k == golden)
+                self.assertEqual(p["faxen_in_k_interval"], k == golden)
+                self.assertEqual(p["faxen_ratio_box_lo"] <= 1 <= p["faxen_ratio_box_hi"], k == golden)
+                if k == golden:
+                    self.assertEqual(p["faxen_ratio"], 1)
+
+    def test_faxen_rectangle_and_closed_endpoints(self):
+        r, ur = .3, .01
+        ends = [1/faxen(r-ur), 1/faxen(r+ur)]
+        for k in (ends[0], ends[1], 1/faxen(r)):
+            self.assertTrue(compare(r, k, 0, ur)["faxen_box_contains_one"])
+        for k in (math.nextafter(ends[0], 0), math.nextafter(ends[1], math.inf)):
+            self.assertFalse(compare(r, k, 0, ur)["faxen_box_contains_one"])
+        k, halfwidth = 1/faxen(r), 2**-10
+        for signed in (-halfwidth, halfwidth):
+            p = compare(r, k+signed, halfwidth, 0)
+            self.assertTrue(p["faxen_box_contains_one"])
+            self.assertTrue(p["faxen_in_k_interval"])
 
     def test_ma_absolute_units_and_reference(self):
         doc=json.loads((ROOT/"examples/ma_glycerol.json").read_text())
@@ -95,6 +121,90 @@ class Physics(unittest.TestCase):
             measure(s)
         with self.assertRaises(ValueError):
             compare(.91,10,1,.1)
+
+    def test_exact_point_measurement_bounds(self):
+        for name in ("ma_glycerol", "lab_interval"):
+            doc = json.loads((ROOT/"examples"/(name+".json")).read_text())
+            p = measure(doc | {"halfwidths": dict.fromkeys(FIELDS, 0)})
+            for key in ("stokes_Pa_s", "faxen_Pa_s", "lambda"):
+                self.assertEqual(p["input_box_bounds"][key], [p[key]]*2)
+
+    def test_shared_scale_exact_endpoints(self):
+        doc = json.loads((ROOT/"examples/shared_ruler.json").read_text())
+        p = measure(doc)
+        result = p["input_box_bounds"]
+        independent = p["length_scale_comparison"]["independent_same_marginals"]
+        self.assertEqual(result["lambda"], [p["lambda"]]*2)
+        for i, scale in enumerate((.99, 1.01)):
+            for key in ("stokes_Pa_s", "faxen_Pa_s"):
+                self.assertEqual(result[key][i], p[key]*scale)
+        self.assertAlmostEqual(independent["faxen_Pa_s"][0], 1.068126823, places=9)
+        self.assertAlmostEqual(independent["faxen_Pa_s"][1], 1.1341783655, places=9)
+        self.assertLess(independent["lambda"][0], p["lambda"])
+        self.assertGreater(independent["lambda"][1], p["lambda"])
+
+    def test_mixed_private_and_shared_scale(self):
+        doc = sample() | {"common_length_scale_halfwidth": .015}
+        p = measure(doc)
+        shared = p["input_box_bounds"]
+        other = p["length_scale_comparison"]["independent_same_marginals"]
+        independent = measure(sample())["input_box_bounds"]
+        self.assertEqual(shared["lambda"], independent["lambda"])
+        rng = random.Random(310)
+        ranges = [(doc[k]-doc["halfwidths"][k],doc[k]+doc["halfwidths"][k]) for k in FIELDS]
+        for _ in range(500):
+            e = rng.uniform(-.015, .015)
+            values = [rng.uniform(*span) for span in ranges]
+            for idx in (0,1,4):
+                values[idx] *= 1+e
+            _, stokes, corrected = estimate(values)
+            for key,value in (("stokes_Pa_s",stokes),("faxen_Pa_s",corrected),("lambda",values[0]/values[1])):
+                self.assertLessEqual(shared[key][0], value)
+                self.assertGreaterEqual(shared[key][1], value)
+                self.assertLessEqual(other[key][0], shared[key][0])
+                self.assertGreaterEqual(other[key][1], shared[key][1])
+
+    def test_scale_invalid_and_crossing_independent_contact(self):
+        doc = sample() | {"d_mm": 11.9, "D_mm": 12, "halfwidths": dict.fromkeys(FIELDS,0)}
+        r = measure(doc | {"common_length_scale_halfwidth": .01})
+        self.assertIsNone(r["length_scale_comparison"]["independent_same_marginals"])
+        self.assertLess(r["input_box_bounds"]["lambda"][1], 1)
+        for fraction in (-.01, 1, float("inf"), True):
+            with self.assertRaises(ValueError):
+                measure(doc | {"common_length_scale_halfwidth": fraction})
+        with self.assertRaises(ValueError):
+            measure(doc | {"common_length_scale_halfwidth": .01, "halfwidths": None})
+
+    def test_regroup_source_geometry_and_width_comparisons(self):
+        rows = sensitivity_rows(literature())
+        moved = [p["printed_lambda"] for p in rows if p["geometry_group"] != p["printed_group"]]
+        self.assertEqual(moved, [.31])
+        for p in rows:
+            self.assertEqual(p["shared_lambda_lo"], p["geometry_lambda"])
+            self.assertEqual(p["shared_lambda_hi"], p["geometry_lambda"])
+            self.assertAlmostEqual(p["shared_faxen_mu_ratio_lo"], .99)
+            self.assertAlmostEqual(p["shared_faxen_mu_ratio_hi"], 1.01)
+            self.assertGreater(p["independent_over_shared_width"], 3.0)
+        small = [x for x in regroup(rows) if x["group"]=="small"]
+        self.assertEqual([x["n"] for x in small], [3,3,2])
+        for x,expect in zip(small, (4.5890,4.3989,3.6319)):
+            self.assertAlmostEqual(x["faxen_median_abs_error_pct"],expect,places=3)
+        for x in regroup(rows):
+            if x["group"]=="strong":
+                self.assertEqual(x["faxen_abs_error_over_100pct"], 5)
+
+    def test_independent_scale_ranges_against_direct_grid(self):
+        def normalized_mu(d, diameter, travel):
+            r = d/diameter
+            return (1-2.10444*r+2.08877*r**3-.94813*r**5)*d*d/travel
+
+        for row in sensitivity_rows(literature()):
+            d, tube = row["d_mm"], row["D_mm"]
+            nominal = normalized_mu(d,tube,1)
+            grid = [normalized_mu(d*(.99+.02*i/1024),tube*scale,travel)/nominal
+                    for i in range(1025) for scale in (.99,1.01) for travel in (.99,1.01)]
+            self.assertAlmostEqual(min(grid),row["independent_faxen_mu_ratio_lo"],places=7)
+            self.assertAlmostEqual(max(grid),row["independent_faxen_mu_ratio_hi"],places=7)
 
     def test_command_error_and_recovery(self):
         def call(*args):
