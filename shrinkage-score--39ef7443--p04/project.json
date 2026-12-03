@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "收缩矩阵的两把尺",
+  "project_id": "20261202-39ef7443-P04",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P04",
+  "category": "F",
+  "purpose": "研究样本协方差收缩的不同损失目标何时改变方法排序",
+  "core_mechanism": "在同一球形目标收缩路径上比较LW、OAS和训练内交叉验证，同时计算已知总体的Frobenius风险与高斯预测损失",
+  "user_action": "切换样本维数比与真谱，比较估计量对矩阵恢复和预测分数的影响",
+  "input_output": "预设真谱、样本预算与种子 → 成对损失、排序翻转、控制和反例",
+  "status": "已通过独立终审",
+  "version": "V4",
+  "reviewed_code": "dc6941be67e5214c8c8f5b69c61b91ec987548b2",
+  "owner": "/root/p04",
+  "path": "shrinkage-score--39ef7443--p04",
+  "run": "python decisions.py case --archive evidence/v1 --p 16 --n 21 --spectrum spike --rep 0 --a OAS --b CV",
+  "demo": "evidence/v3/decision_cost.png",
+  "review": "docs/reviews/README.md",
+  "keywords": [
+    "shrinkage-score",
+    "探索实验"
+  ]
+}
