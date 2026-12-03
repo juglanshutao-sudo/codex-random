@@ -1,0 +1,4 @@
+{"localKeyboardForward": [["FRAME 01 / 03", "F2", "next"], ["FRAME 02 / 03", "F5", "next"], ["FRAME 03 / 03", "I5", "exit"]], "localKeyboardBack": [["FRAME 02 / 03", "F5", "prev"], ["FRAME 01 / 03", "F2", "prev"], ["FRAME 00 / 03", "D4", "next"]]}
+{"branchChoices": "D2\n本手无法进目标门\n试看\nF2\n可进门 · 最少 3 跳\n试看\nB6\n本手无法进目标门\n试看", "deadBranch": {"format": "endline/1", "id": "switchback", "actions": [{"type": "jump", "to": 46}]}, "liveRestore": ["TURN 01 / 01", "I5", "replay"]}
+{"importedKeyboardForward": [["FRAME 01 / 05", "E4", "next"], ["FRAME 02 / 05", "E4", "next"], ["FRAME 03 / 05", "E4", "next"], ["FRAME 04 / 05", "E4", "next"], ["FRAME 05 / 05", "A4", "exit"]], "importedKeyboardBack": [["FRAME 04 / 05", "E4", "prev"], ["FRAME 03 / 05", "E4", "prev"], ["FRAME 02 / 05", "E4", "prev"], ["FRAME 01 / 05", "E4", "prev"], ["FRAME 00 / 05", "E4", "next"]], "restoreAndReload": true, "width": 320, "uncaught": []}
+exit=0

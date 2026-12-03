@@ -1,0 +1,35 @@
+{
+  "family_settings": 63,
+  "non_monge_settings": 28,
+  "settings_with_mixed_strict_outcomes_within_a_mass": 24,
+  "integer_masses": [
+    2,
+    8
+  ],
+  "cases": {
+    "all": 309141,
+    "positive": 51156
+  },
+  "loss_cases": {
+    "all": 36064,
+    "positive": 11648
+  },
+  "overall_gap_histogram": {
+    "0": 273077,
+    "1": 8265,
+    "2": 10872,
+    "3": 4486,
+    "4": 7315,
+    "5": 152,
+    "6": 2532,
+    "7": 152,
+    "8": 1546,
+    "9": 269,
+    "10": 168,
+    "12": 288,
+    "14": 8,
+    "16": 11
+  },
+  "monge_counterexamples": 0,
+  "sparse_witness_checks": 32
+}

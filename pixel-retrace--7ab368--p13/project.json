@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P13",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "像素反求语言",
+  "category": "G",
+  "core_mechanism": "前向执行记录来源，在有界源码编辑域反向枚举，以改动及连带像素排序给出歧义",
+  "purpose": "纹样作者修改目标格并追溯可解释的最小源码更改",
+  "main_user_action": "运行小语言、提出像素目标、比较补丁副作用、重放",
+  "inputs_outputs": "源程序和像素要求→补丁、差分与重算纹样",
+  "nearest_difference": "织谱反推和纹理等价类均无源程序回写和编辑代价证据",
+  "owner": "/root/p13",
+  "status": "已完成",
+  "version": "V3",
+  "entry": "retrace.py",
+  "demo": "README.md",
+  "evidence": "evidence/v3/search.json",
+  "verify": "sh verify.sh",
+  "run": "python3 search.py examples/ribbons.loom --want 0,0=b --want 4,0=c --pin 2,0",
+  "exhibit_image": "evidence/before.svg",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P13/",
+  "technical_form": "Python 纹样语言、可重放源码修补",
+  "keywords": [
+    "逆向编辑",
+    "纹样",
+    "来源",
+    "约束搜索"
+  ],
+  "directory": "pixel-retrace--7ab368--p13",
+  "reviewed_commit": "68a7c6b89a66bbf2f98a9ee2c36416923571dbb5",
+  "reviewed_project_tree": "de01b7dec8405e2bde616f02ffe4fb8304b1a6ce",
+  "verified_result": "独立保存并重开八条双目标修补路径，得到四幅可区分终图，全部保留中间两处锁点。",
+  "verified_evidence": "evidence/v3/search.json"
+}

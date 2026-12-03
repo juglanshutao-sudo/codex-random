@@ -1,0 +1,13 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+RFC 8627 Figure 6 source packets 2 and 6 {'groups': 4, 'depth': 3, 'source_hex': '000102030405060708090a0b', 'erased_slots': [1, 5]} returncode 0
+counts_by_group [0, 2, 0, 0] unknown [3, 4]
+two distinct residue classes {'groups': 4, 'depth': 3, 'source_hex': '000102030405060708090a0b', 'erased_slots': [0, 3]} returncode 0
+counts_by_group [1, 0, 0, 1] unknown []
+same residue and complete parity {'groups': 4, 'depth': 3, 'source_hex': '000102030405060708090a0b', 'erased_slots': [0, 4]} returncode 0
+counts_by_group [2, 0, 0, 0] unknown [0, 1]
+repair lost as well {'groups': 4, 'depth': 3, 'source_hex': '000102030405060708090a0b', 'erased_slots': [0, 3, 12]} returncode 0
+counts_by_group [1, 0, 0, 1] unknown [0]
+first burst wider than group count {'groups': 4, 'depth': 3, 'source_hex': '000102030405060708090a0b', 'erased_slots': [0, 1, 2, 3, 4, 8]} returncode 0
+counts_by_group [3, 1, 1, 1] unknown [0, 1, 2]
+PASS
+probe_exit_code=0
