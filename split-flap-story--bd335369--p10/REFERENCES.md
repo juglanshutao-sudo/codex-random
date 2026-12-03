@@ -20,3 +20,11 @@
 纸色底、暗绿黑字板和暗朱红操作色。有衬线中文大字区分故事标题，数字帧号及字板用无衬线和等宽回退字体。初始静止不自动播放，触控操作与键盘焦点均可到达。减少动态效果关闭字面过渡，逐帧与停留仍可操作。附图是原创 SVG 地形示意，以水线、等高线和两站交代临时改站的空间关系。
 
 V3 追问了 Vestaboard 单块独立电机带来的一个具体后果：快轮在等，慢轮能让整行留言失去共同窗口。V1 的手拨台只显示一列，无法看出延迟影响其他列的可读时刻。V3 从两个真实停点之间提取全部六列的起点与齿数，允许推迟一只电机，在相同截止时间内比较可读拍数。这个模型用于研究作者编排的十二齿字环与固定截止，不代表商业硬件的调度法。
+
+## 可打印 PDF 中的字体
+
+使用 pdffonts 核查随附 PDF，嵌入的子集包含Noto Sans CJK SC 常规与粗体、DejaVu Sans Mono 常规与粗体，以及 Liberation Sans 粗体。网页依赖设备字体。以下保留生成环境所用 Debian 字体包的版权和许可原文。
+
+- [fonts-noto-cjk](licenses/fonts-noto-cjk.txt)
+- [fonts-dejavu-core](licenses/fonts-dejavu-core.txt)
+- [fonts-liberation](licenses/fonts-liberation.txt)

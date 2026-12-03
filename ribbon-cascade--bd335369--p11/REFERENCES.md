@@ -9,3 +9,9 @@
 | [驹形克己，Little Eyes ① First Look，ONE STROKE](https://www.one-stroke.co.jp/product-page/first-look?lang=en) 与 [法国国家图书馆作品书目](https://cnlj.bnf.fr/sites/default/files/bibliographies/DOSSIER_628.pdf) | 工作室列出 12 张 13 cm 方卡。书目描述简单几何形色经开合呈现。 | 用一只轮廓鲜明的手套与一只伸出的手在同一窗景形成两套因果线索，每个图面均重新绘制。 |
 
 十二幅图、窗边绳索、花叶、鸽子、篮子、手和手套均出自本目录的矢量路径；正文和两条故事为项目原创。外部作品未复制入包。运行时使用设备本地字体。重建时所用 Noto CJK 为 SIL Open Font License 1.1，Chromium 采用 BSD 类许可及其第三方声明，Playwright 为 Apache-2.0，PyMuPDF 为 AGPL-3.0 或商业许可，Pillow 为 HPND 类许可。依赖包未随项目分发。PyMuPDF 只用于验收和栅格化，不参与网页运行。
+
+## 可打印 PDF 中的字体
+
+使用 pdffonts 核查随附 PDF，嵌入的子集包含Noto Sans CJK SC 常规与粗体，以及 Noto Serif CJK SC 粗体。网页依赖设备字体。以下保留生成环境所用 Debian 字体包的版权和许可原文。
+
+- [fonts-noto-cjk](licenses/fonts-noto-cjk.txt)
