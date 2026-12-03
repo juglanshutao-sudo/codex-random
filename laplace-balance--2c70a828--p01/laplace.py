@@ -41,20 +41,45 @@ def transform(name, s):
     raise ValueError(f'unknown family {name}')
 
 
-def analytic(name, t):
-    if name != 'sine':
-        return (-t).exp() * (t if name == 'double_pole' else 1)
-    # Extra digits absorb the intermediate growth of the Taylor terms at t=32.
+def sine_series(t, digits):
     with localcontext() as ctx:
-        ctx.prec += 30
+        ctx.prec = digits
         value = term = t
-        for k in range(1, 1000):
+        k = 1
+        while True:
             term = -term * t * t / ((2 * k) * (2 * k + 1))
             updated = value + term
             if updated == value:
                 return updated
             value = updated
-    raise ArithmeticError('sine series did not converge')
+            k += 1
+
+
+def analytic_reference(name, t):
+    """For sin, refine after cancellation until two target-rounded results agree."""
+    with localcontext() as ctx:
+        target = ctx.prec
+        if name != 'sine':
+            with localcontext() as guard:
+                guard.prec += 20
+                estimate = (-t).exp() * (t if name == 'double_pole' else 1)
+            return +estimate, target + 20
+        working = target + 30
+        previous = None
+        while True:
+            estimate = sine_series(t, working)
+            rounded = +estimate
+            if rounded and rounded == previous:
+                return rounded, working
+            # At t<=32 intermediate terms can dwarf a near-zero result.
+            # Add digits lost to cancellation before comparing again.
+            lost = max(0, -rounded.adjusted()) if rounded else working
+            previous = rounded
+            working = max(working + 32, target + lost + 40)
+
+
+def analytic(name, t):
+    return analytic_reference(name, t)[0]
 
 
 def decimal_replay(name, t, coeffs, digits):
@@ -91,7 +116,7 @@ def point(name, time, order, digits):
     coeffs = weights(order)
     with localcontext() as ctx:
         ctx.prec = REFERENCE_DIGITS
-        truth = +analytic(name, t)
+        truth, reference_working = analytic_reference(name, t)
         baseline, cancellation = decimal_replay(name, t, coeffs, REFERENCE_DIGITS)
         sequential, accurate_sum = binary_replay(name, t, coeffs)
         trial, _ = decimal_replay(name, t, coeffs, digits)
@@ -105,10 +130,21 @@ def point(name, time, order, digits):
         return {
             'family': name, 'time': str(t), 'order': order, 'decimal_digits': digits,
             'truth': str(truth), 'replay_150': str(baseline),
+            'truth_accuracy': {'significant_digits': REFERENCE_DIGITS, 'working_digits': reference_working,
+                               'basis': 'two_agreeing_rounded_evaluations' if name == 'sine' else 'guarded_decimal_exp'},
             'approximation_abs_error': str(abs(baseline - truth)),
             'sum_condition': str(cancellation) if cancellation is not None else None,
             'methods': methods,
         }
+
+
+def exact_total(values):
+    """Sum the exported nonnegative finite decimal observations without rounding."""
+    with localcontext() as ctx:
+        highest_digit = max(v.adjusted() for v in values)
+        lowest_digit = min(v.as_tuple().exponent for v in values)
+        ctx.prec = max(1, highest_digit - lowest_digit + len(str(len(values))) + 2)
+        return str(sum(values, D(0)))
 
 
 def summarize(rows, digits):
@@ -123,6 +159,7 @@ def summarize(rows, digits):
             errors = [D(r['methods'][method]['abs_error']) for r in series]
             winner = min(range(len(errors)), key=errors.__getitem__)
             best[method] = {'best_order': series[winner]['order'], 'best_abs_error': str(errors[winner]),
+                            'total_abs_error': exact_total(errors), 'points': len(errors),
                             'last_to_best': str(errors[-1] / errors[winner]) if errors[winner] else None}
             if method == 'double' and split == 'calibration' and any(b > a for a, b in zip(errors, errors[1:])):
                 rises += 1
@@ -146,8 +183,10 @@ def summarize(rows, digits):
         row = max(rows, key=lambda r: D(r['methods'][method]['abs_error']))
         worst[method] = {'family': row['family'], 'time': row['time'], 'order': row['order'],
                          'abs_error': row['methods'][method]['abs_error']}
+    totals = {method: exact_total([D(row['methods'][method]['abs_error']) for row in rows])
+              for method in METHODS}
     return {
-        'points': len(rows),
+        'points': len(rows), 'total_abs_error': totals,
         'h1': {'calibration_tracks_with_rise': rises, 'calibration_tracks': 12, 'supported': rises > 0},
         'h2': {'preregistered_precision': digits == 60,
                'supported': sum(case['meets_both'] for case in holdout) >= 2 if digits == 60 else None,
@@ -163,7 +202,7 @@ def survey(digits):
     for name, t, split in cases:
         for order in range(6, 41, 2):
             rows.append(dict(point(name, t, order, digits), split=split))
-    return {'schema': 1, 'decimal_digits': digits, 'summary': summarize(rows, digits), 'rows': rows}
+    return {'schema': 2, 'decimal_digits': digits, 'summary': summarize(rows, digits), 'rows': rows}
 
 
 def save_json(result, destination):

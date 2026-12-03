@@ -41,6 +41,30 @@ class InversionTests(unittest.TestCase):
                     self.assertLess(abs(D(row['replay_150']) - extra), D('1e-118'))
             self.assertLess(abs(analytic('sine', D('3.141592653589793238462643383279502884'))), D('1e-36'))
 
+    def test_near_zero_significant_digits_against_external_fixtures(self):
+        external = json.loads((ROOT / 'evidence/v2/near-zero.json').read_text())
+        with localcontext() as ctx:
+            ctx.prec = 170
+            for r in external['rows']:
+                row = point('sine', r['time'], 40, 60)
+                expected = D(r['expected_170_digits'])
+                self.assertLess(abs(D(row['truth']) / expected - 1), D('5e-150'))
+                self.assertGreater(row['truth_accuracy']['working_digits'], 180)
+
+    def test_exported_totals_are_exact_sums_of_rows(self):
+        output = survey(60)
+        summary = output['summary']
+        for strategy in ('double', 'fsum', 'decimal'):
+            def reference(rows):
+                return sum(Fraction(row['methods'][strategy]['abs_error']) for row in rows)
+            self.assertEqual(Fraction(summary['total_abs_error'][strategy]), reference(output['rows']))
+            for trajectory in summary['trajectories']:
+                subset = [row for row in output['rows'] if (row['family'], row['time']) ==
+                          (trajectory['family'], trajectory['time'])]
+                metrics = trajectory['best'][strategy]
+                self.assertEqual(metrics['points'], len(subset))
+                self.assertEqual(Fraction(metrics['total_abs_error']), reference(subset))
+
     def test_design_and_reproducible_classification(self):
         result = survey(60)
         self.assertEqual(270, len(result['rows']))
