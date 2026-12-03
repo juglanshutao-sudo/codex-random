@@ -101,3 +101,7 @@ curl -fL https://journals.iucr.org/c/issues/2024/06/00/jx3083/jx3083sup1.cif -o 
 重跑 V3 数值基准可在 Python 3.12 虚拟环境使用 `.venv/bin/python -m pip install numpy==2.3.5`，随后执行 `.venv/bin/python tests/pair_oracle.py`。普通 CLI 和单元测试均只用标准库。
 
 实现与合成夹具作者为 Codex（批次 20261202-b32bae84e856，P07）。外部期刊文字、Gemmi 源码及完整数据集均未随项目分发。
+
+## 独立验收
+
+论文完整附件得到 12 个结构和一块出版元数据。独立数值基准验证了可行相关区间，演示中的 0.10 Å³ 与一段连续相关系数相容。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P07/README.md)

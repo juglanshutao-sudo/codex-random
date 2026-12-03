@@ -5,7 +5,7 @@
   "title": "双面热脉冲",
   "category": "F",
   "core_mechanism": "配对测温、有限体积传热与热阻剖面似然检验",
-  "status": "V3_pending_reverification",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "evidence/joint_residuals.png",
   "run": "python experiment.py --config example.json --out results",
@@ -15,13 +15,6 @@
     "剖面似然",
     "热参数可辨识性"
   ],
-  "review": {
-    "v1": [
-      "sources",
-      "method",
-      "repro"
-    ],
-    "v1_reports": "../_lab/batches/20261202-b32bae84e856/reviews/P01",
-    "current": "awaiting_independent_reverification"
-  }
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P01/README.md",
+  "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa"
 }

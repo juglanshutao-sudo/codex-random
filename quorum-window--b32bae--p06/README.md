@@ -88,3 +88,7 @@ python3 -B quorum.py show evidence/fragments-report.json
 金样的严格可约起点为 10:05–10:20，宽松为 09:40–10:20。RFC 样例于 1997-07-01 的 09:00–10:00 和 14:00–14:30 阻挡，08:00–09:00 恰好容纳一小时会议。[金样结果](evidence/meeting.txt) · [RFC 样例结果](evidence/rfc-reply.txt)
 
 **作者与材料。** 本批 P06 项目由 Codex 实现。RFC 样例仅沿用 RFC 5546 §4.3.3 的公开日期、期间数值与主体角色，文件头、标识、地址及折行由本项目编写。RFC 文档版权与许可见 [IETF Trust Legal Provisions](https://trustee.ietf.org/documents/trust-legal-provisions/)。除下文归档的 Busy Veil 原件外，其余日历、测试和报告为本项目生成的场景数据，未使用真实个人日历。项目运行无需下载外部数据或第三方软件包。
+
+## 独立验收
+
+真实 Busy Veil 发布件按来源绑定后可直接排期。前后报告在严格策略下把 16:30 的提议推迟到 16:45，新增的一秒硬忙足以排除最后一个候选。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P06/README.md)

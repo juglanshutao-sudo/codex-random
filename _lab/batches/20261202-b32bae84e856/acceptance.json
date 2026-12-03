@@ -1,0 +1,116 @@
+{
+  "P01": {
+    "accepted": true,
+    "exploration": true,
+    "demand_evidence": "",
+    "owner": "/root/p01",
+    "reviewers": [
+      "/root/science_sources",
+      "/root/science_method",
+      "/root/science_repro"
+    ],
+    "reports": [
+      "reviews/P01/sources-final.md",
+      "reviews/P01/method-final.md",
+      "reviews/P01/repro-final.md"
+    ],
+    "review": "reviews/P01/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa",
+    "tested_tree": "e2c8ae229e2a447031b07edf95c6a219c8d13a14",
+    "conclusion": "修正冷端边界后，独立矩阵指数复算与仿真吻合。按采集单位给重复读数加权，指定噪声模型下的覆盖率达到 955/1000。"
+  },
+  "P03": {
+    "accepted": true,
+    "exploration": true,
+    "demand_evidence": "",
+    "owner": "/root/p03",
+    "reviewers": [
+      "/root/science_sources",
+      "/root/science_method",
+      "/root/science_repro"
+    ],
+    "reports": [
+      "reviews/P03/sources-final.md",
+      "reviews/P03/method-final.md",
+      "reviews/P03/repro-final.md"
+    ],
+    "review": "reviews/P03/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa",
+    "tested_tree": "fe2f8a8f77c0536d448e0c72b038f6b1f4b38703",
+    "conclusion": "保留每位置相同缺陷率的两种排列可得 0/48 与 48/48 批超板；固定三件缺陷的均匀重排风险独立算得 756/1081。"
+  },
+  "P04": {
+    "accepted": true,
+    "exploration": true,
+    "demand_evidence": "",
+    "owner": "/root/p04",
+    "reviewers": [
+      "/root/science_sources",
+      "/root/science_method",
+      "/root/science_repro"
+    ],
+    "reports": [
+      "reviews/P04/sources-final.md",
+      "reviews/P04/method-final.md",
+      "reviews/P04/repro-final.md"
+    ],
+    "review": "reviews/P04/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa",
+    "tested_tree": "fbab6f8ab2a2b79791843182802ae237e9ed5aae",
+    "conclusion": "零宽输入在相邻浮点数下判据一致。十二组已发表几何上，假设共享标尺与独立长度误差所得区间宽度可相差 3.00 至 4.64 倍。"
+  },
+  "P05": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "briefs/P05.md",
+    "owner": "/root/p05",
+    "reviewers": [
+      "/root/review_cli"
+    ],
+    "reports": [
+      "reviews/P05/product-final.md"
+    ],
+    "review": "reviews/P05/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "a5ea3262b21d12614725aacc66f98b1d4387a129",
+    "tested_tree": "2ed25af70084ca5529916206ac8735aa8fc5a1e5",
+    "conclusion": "独立实跑两个同名动态插件，定位到抬高 liblzma5 下限的插件及快照第 51 行；截断该对象后工具拒绝提取并保留原清单。"
+  },
+  "P06": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "briefs/P06.md",
+    "owner": "/root/p06",
+    "reviewers": [
+      "/root/review_cli"
+    ],
+    "reports": [
+      "reviews/P06/product-final.md"
+    ],
+    "review": "reviews/P06/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "d369c71cb182d9a6fbe5cf4cda8698f04cdb96c4",
+    "tested_tree": "dcc3ffdacae6f29d1fa405a9e1c224df068a5823",
+    "conclusion": "真实 Busy Veil 发布件按来源绑定后可直接排期。前后报告在严格策略下把 16:30 的提议推迟到 16:45，新增的一秒硬忙足以排除最后一个候选。"
+  },
+  "P07": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "briefs/P07.md",
+    "owner": "/root/p07",
+    "reviewers": [
+      "/root/review_cli"
+    ],
+    "reports": [
+      "reviews/P07/product-final.md"
+    ],
+    "review": "reviews/P07/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "d369c71cb182d9a6fbe5cf4cda8698f04cdb96c4",
+    "tested_tree": "6a35d86663b5217ce84f9902fb0e99aca1663d99",
+    "conclusion": "论文完整附件得到 12 个结构和一块出版元数据。独立数值基准验证了可行相关区间，演示中的 0.10 Å³ 与一段连续相关系数相容。"
+  }
+}

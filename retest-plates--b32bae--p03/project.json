@@ -5,7 +5,7 @@
   "title": "复测批板",
   "category": "F",
   "core_mechanism": "逐组整数卷积比较板位成本，以逐批掩码重放实际排列，并按缺陷数精确计数全部等可能重排以对照超板概率。",
-  "status": "V3待复验",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "evidence/spatial-risk.png",
   "run": "python -B plates.py examples/spatial.json --batches examples/spatial.csv --output report.json",
@@ -16,5 +16,7 @@
     "板位取整",
     "超限概率",
     "相关缺陷"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P03/README.md",
+  "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa"
 }

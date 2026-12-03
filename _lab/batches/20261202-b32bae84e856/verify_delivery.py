@@ -54,6 +54,16 @@ def inspect(strict):
                 ["git", "rev-parse", f"{test_commit}:{row['path']}"], cwd=ROOT, text=True
             ).strip()
             assert subtree == record["tested_tree"], slot
+            for report in record["reports"]:
+                body = (HERE / report).read_text()
+                assert test_commit in body and subtree in body, f"{slot}: final report binding"
+            assert data.get("tested_commit") == test_commit, slot
+            assert (project / data["review"]).resolve() == (HERE / record["review"]).resolve(), slot
+            differences = subprocess.check_output(
+                ["git", "diff", "--name-only", "-z", test_commit, "--", row["path"]], cwd=ROOT)
+            permitted = {f"{row['path']}/{f}" for f in ("README.md", "project.json")}
+            changed = {path.decode() for path in differences.split(b"\0") if path}
+            assert changed <= permitted, f"{slot}: implementation changed after review: {changed-permitted}"
             complete.append(slot)
             if record["exploration"]:
                 studies.append(slot)

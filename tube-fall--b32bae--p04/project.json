@@ -5,7 +5,7 @@
   "title": "管中落球｜用实测壁阻因子核查黏度修正",
   "category": "F",
   "core_mechanism": "对比三种落球壁阻模型，在实测直径比与名义尺寸分组上复算，并传播球、管与行程的共享刻度及独立读数区间",
-  "status": "V3 待第三方复验",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "evidence/wall_effect.png",
   "run": "python -B run.py row 0.89",
@@ -20,5 +20,7 @@
     "落球黏度",
     "共享标定误差",
     "直径比舍入"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P04/README.md",
+  "tested_commit": "205a1328ba2c4fd500931e969853110ac04c05fa"
 }
