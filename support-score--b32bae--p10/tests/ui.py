@@ -9,8 +9,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
-out = root / "evidence"
-out.mkdir(exist_ok=True)
+out = root / "evidence" / "v3" / "full-flow"
+out.mkdir(parents=True,exist_ok=True)
 results = {}
 server=ThreadingHTTPServer(('127.0.0.1',48110),partial(SimpleHTTPRequestHandler, directory=root))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -41,6 +41,12 @@ with sync_playwright() as p:
     page.mouse.up()
     expect(page.locator('#weight')).to_have_text("右脚")
     results["gesture_at_2"] = page.locator("#weight").inner_text()
+    # The following right step now lacks support. Keep its right weight in place.
+    expect(page.locator("#issues")).to_contain_text("右脚起步缺少对侧承托")
+    page.locator('[data-fix="s2"]').first.click()
+    page.locator('[name=kind]').select_option("hold")
+    page.get_by_role("button",name="应用",exact=True).click()
+    expect(page.locator("#issues")).not_to_be_visible()
     # Edit and local save / fresh reload / restore.
     page.locator('.symbol[data-id="s1"]').click()
     page.locator('[name=dur]').fill("3/2")

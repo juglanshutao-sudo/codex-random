@@ -6,18 +6,19 @@ const clone=v=>JSON.parse(JSON.stringify(v));
 const wName={L:"左脚",R:"右脚",both:"双脚均分",transfer:"换重中","?":"未指定"};
 const contactName=v=>v==="?"?"未指定":v?"触地":"离地";
 const key="support-score.draft.v1";
-let score=clone(Phrases[0]), compiled, reflected=false, tick=0, bar=0, frame=0, noticeTimer;
+let score=clone(Phrases[0]), compiled, range=null, undoState=null, pass=1, reflected=false, tick=0, bar=0, frame=0, noticeTimer;
 const display=()=>reflected?mirror(score):score;
 const barLength=()=>score.meter*UNIT;
 function toast(msg){clearTimeout(noticeTimer);$("notice").textContent=msg;noticeTimer=setTimeout(()=>$("notice").textContent="",2800);}
-function dialog(title,html){stop();$("dialogTitle").textContent=title;$("dialogBody").innerHTML=html;if(!$("modal").open)$("modal").showModal();}
+function dialog(title,html){clearTimeout(noticeTimer);$("notice").textContent="";stop();$("dialogTitle").textContent=title;$("dialogBody").innerHTML=html;if(!$("modal").open)$("modal").showModal();}
 function close(){$("modal").close();}
 $("close").onclick=close;
 $("modal").onclick=e=>{if(e.target===$("modal")){const r=$("modal").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) close();}};
 function stop(){if(frame) cancelAnimationFrame(frame);frame=0;$("play").textContent="▶ 播放";}
 const stateFoot=(s,f)=>s.air[f]?("姿态 · "+dirs[s.air[f].dir]):contactName(s.contact[f]);
 function sync(){
-  compiled=compile(display());bar=Math.min(bar,score.bars-1);tick=Math.min(tick,compiled.end);
+  compiled=compile(display());range=Score.practiceRange(score);bar=Math.min(bar,score.bars-1);tick=Math.min(tick,compiled.end);
+  $("undoBtn").hidden=!undoState;
   $("title").textContent=score.title;
   $("phraseMeta").textContent=score.bars+" 小节　/　"+score.meter+"/4　/　♩ "+score.bpm;
   $("instructions").textContent=reflected?"镜像复放中。左右脚与左右方向已互换，正面仍朝向上方。":score.instructions||"固定面向上方。选择符号，查看同一方向写入不同谱栏后的承重变化。";
@@ -137,6 +138,9 @@ function drawTime(){
   const p=tick-bar*barLength(),cursor=$("cursor");
   cursor.style.display=p>=0&&p<=barLength()?"":"none";
   cursor.setAttribute("transform","translate(0 "+(Y+H-p/barLength()*H)+")");
+  $("staff").querySelectorAll(".symbol").forEach(g=>g.classList.toggle("playing",s.active.includes(g.dataset.id)));
+  $("rangeInfo").textContent=range?"A "+frac(range.a)+" → B "+frac(range.b)+" 拍 · 第 "+pass+" 遍":"全曲播放";
+  $("rangeA").hidden=$("rangeB").hidden=!range;
   const rows=[...$("tbody").rows];const selected=rows.findLast(tr=>Number(tr.dataset.t)<=tick);
   rows.forEach(tr=>tr.classList.toggle("current",tr===selected));
   $("prev").disabled=tick===0;$("next").disabled=tick===compiled.end;drawFloor();
@@ -155,17 +159,34 @@ $("mirrorBtn").onclick=()=>{stop();reflected=!reflected;sync();};
 $("play").onclick=()=>{
   if(frame)return stop();
   if(compiled.issues.length)return;
-  if(tick>=compiled.end)seek(0);
+  pass=1;
+  if(range && (tick<range.a || tick>=range.b))seek(range.a);
+  else if(tick>=compiled.end)seek(0);
   const start=performance.now(),initial=tick;
   $("play").textContent="Ⅱ 暂停";
   function advance(now){
     const value=Math.floor(initial+(now-start)*score.bpm*UNIT/60000);
-    if(value!==tick)seek(value);
-    if(tick<compiled.end)frame=requestAnimationFrame(advance);else stop();
+    if(range) {
+      const span=range.b-range.a;
+      pass=1+Math.floor((value-range.a)/span);
+      seek(range.a+(value-range.a)%span);
+    } else if(value!==tick)seek(value);
+    if(range || tick<compiled.end)frame=requestAnimationFrame(advance);else stop();
   }
   frame=requestAnimationFrame(advance);
 };
-function commit(draft){compile(draft);score=reflected?mirror(draft):draft;sync();}
+function commit(draft){
+  compile(draft);undoState={score,tick};score=reflected?mirror(draft):draft;sync();
+}
+$("undoBtn").onclick=()=>{
+  if(!undoState)return;
+  stop();const previous=undoState;undoState=null;score=previous.score;pass=1;sync();seek(previous.tick);toast("已撤销上次编辑");
+};
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.shiftKey&&!$("modal").open&&undoState){
+    e.preventDefault();$("undoBtn").click();
+  }
+});
 function opt(list,selected){return Object.entries(list).map(([v,label])=>'<option value="'+esc(v)+'"'+(String(selected)===v?' selected':'')+'>'+esc(label)+'</option>').join('');}
 const field=(label,input,full=false)=>'<label class="field'+(full?' full':'')+'">'+label+input+'</label>';
 function form(html,handler){
@@ -195,22 +216,57 @@ $("settingsBtn").onclick=()=>{
     field("跟练说明",'<input name="instructions" maxlength="240" value="'+esc(d.instructions||"")+'">',true),
     data=>{Object.assign(d,data,...["meter","bars","bpm","stride"].map(k=>({[k]:+data[k]})));commit(d);});
 };
-function loadScore(s){compile(s);stop();score=clone(s);reflected=false;tick=0;bar=0;sync();close();}
+function loadScore(s){compile(s);clearTimeout(noticeTimer);$("notice").textContent="";stop();score=clone(s);reflected=false;undoState=null;pass=1;tick=0;bar=0;sync();close();}
 $("libraryBtn").onclick=()=>{
-  dialog("短句谱库",'<p class="ds">选择一份原创短句或空白谱页。切换前可在「文件」保存当前谱。</p><div class="libList">'+Phrases.map((p,i)=>'<button data-p="'+i+'"><strong>'+esc(p.title)+'</strong><small>'+p.bars+' 小节　·　'+p.meter+'/4　·　♩ '+p.bpm+'</small></button>').join('')+'<button id="blank">＋ 新建空白谱页</button></div>');
+  dialog("短句谱库",'<p class="ds">选择一份原创短句或空白谱页。切换前可在「文件」保存当前谱。</p><div class="libList">'+Phrases.map((p,i)=>'<button data-p="'+i+'"><strong>'+esc(p.title)+'</strong><small>'+p.bars+' 小节　·　'+p.meter+'/4　·　♩ '+p.bpm+'</small></button>').join('')+'<button id="isolate"><strong>同一张向前卡</strong><small>一小节换栏练习 · 右脚起始承重</small></button><button id="blank">＋ 新建空白谱页</button></div>');
   $("dialogBody").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>loadScore(Phrases[+b.dataset.p]));
+  $("isolate").onclick=()=>loadScore({...Phrases[0],bars:1,title:"同一张向前卡",instructions:"先走两拍，再把向前符号拖到左腿姿态栏，逐半拍比较左右脚。",events:[Phrases[0].events[0]]});
   $("blank").onclick=()=>loadScore({...Phrases[0],title:"我的短句",instructions:"",events:[]});
 };
 function download(text,type,suffix){
   const a=document.createElement("a"),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=score.title.replace(/[\\/:*?"<>|]/g,"_")+(reflected?"-镜像":"")+suffix;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function csv(){
+function csv(segment=false){
   if(compiled.issues.length) return toast("先修正谱面冲突再导出。");
   const value=v=>'"'+String(v).replaceAll('"','""')+'"';
-  const rows=[["经过拍数","小节","阶段","左脚","右脚","承重","活动符号"],...compiled.rows.map(s=>[frac(s.t),Math.min(score.bars,Math.floor(s.t/barLength())+1),s.phase,stateFoot(s,"L"),stateFoot(s,"R"),wName[s.support],s.active.join(" ")])];
-  download("\uFEFF"+rows.map(row=>row.map(value).join(",")).join("\r\n"),"text/csv;charset=utf-8","-拍位.csv");
+  const samples=segment?Score.practiceRows(compiled,range):compiled.rows;
+  const headings=["经过拍数","小节","阶段","左脚","右脚","承重","活动符号"];
+  if(segment)headings.unshift("片段内拍数");
+  const rows=[headings,...samples.map(s=>{
+    const row=[frac(s.t),Math.min(score.bars,Math.floor(s.t/barLength())+1),s.phase,stateFoot(s,"L"),stateFoot(s,"R"),wName[s.support],s.active.join(" ")];
+    if(segment)row.unshift(frac(s.t-range.a));
+    return row;
+  })];
+  download("\uFEFF"+rows.map(row=>row.map(value).join(",")).join("\r\n"),"text/csv;charset=utf-8",segment?"-排练片段.csv":"-拍位.csv");
 }
-$("csvBtn").onclick=csv;
+$("csvBtn").onclick=()=>csv();
+$("rangeA").onclick=()=>{stop();pass=1;seek(range.a);};
+$("rangeB").onclick=()=>{stop();seek(range.b);};
+$("rangeBtn").onclick=()=>{
+  const draft=clone(display()),original=range||{a:bar*barLength(),b:(bar+1)*barLength()};
+  dialog("片段排练","");
+  form(field("A · 起点（全曲拍数）",'<input name="from" required value="'+frac(original.a)+'">')+
+       field("B · 交接点（全曲拍数）",'<input name="to" required value="'+frac(original.b)+'">')+
+       '<div class="rangePreview full" id="rangePreview" aria-live="polite"></div>',
+       data=>{draft.rehearsal=data;commit(draft);pass=1;seek(range.a);});
+  const formEl=$("form"),preview=$("rangePreview");
+  const show=()=>{
+    try{
+      const r=Score.practiceRange({...draft,rehearsal:Object.fromEntries(new FormData(formEl))});
+      preview.innerHTML=[["入段",r.a],["交接",r.b]].map(([label,t])=>{
+        const s=compiled.at(t),barNo=Math.min(score.bars,1+Math.floor(t/barLength()));
+        return '<div><b>'+label+'</b> 第 '+barNo+' 小节 · '+s.phase+' · '+wName[s.support]+'</div>';
+      }).join("")+'<small>循环 '+frac(r.b-r.a)+' 拍。B 为下一动作的交接点，回放到此从 A 重新开始。</small>';
+    }catch(err){preview.textContent=err.message;}
+  };
+  formEl.oninput=show;show();$("actions").querySelector('[type="submit"]').textContent="设为循环";
+  if(range){
+    const clear=document.createElement("button");clear.type="button";clear.className="danger";clear.id="clearRange";clear.textContent="恢复全曲";
+    clear.onclick=()=>{delete draft.rehearsal;pass=1;commit(draft);close();};
+    const exp=document.createElement("button");exp.type="button";exp.className="outline";exp.id="rangeCsv";exp.textContent="导出已设片段 CSV";exp.disabled=!!compiled.issues.length;exp.onclick=()=>csv(true);
+    $("actions").prepend(clear,exp);
+  }
+};
 function svgExport(){
   const sc=display(),cols=Math.min(2,sc.bars),width=cols*443+24,height=Math.ceil(sc.bars/cols)*273+104;
   const panels=Array.from({length:sc.bars},(_,i)=>'<g transform="translate('+(12+(i%cols)*443)+' '+(84+Math.floor(i/cols)*273)+')"><text x="10" y="16" font-size="15">第 '+(i+1)+' 小节</text>'+sheetSVG(compiled,sc,i,false).replace('<svg ','<svg x="0" y="23" width="423" height="231" ')+'</g>');
@@ -222,7 +278,7 @@ $("fileBtn").onclick=()=>{
   $("saveLocal").onclick=()=>{try{localStorage.setItem(key,JSON.stringify(display()));toast("已保存本机草稿");close();}catch(err){$("fileError").textContent="本机存储不可用，请下载 JSON。";}};
   $("restore").onclick=()=>{try{const raw=localStorage.getItem(key);if(!raw)throw Error("本机尚无已保存的草稿。");loadScore(JSON.parse(raw));}catch(err){$("fileError").textContent=err.message;}};
   $("json").onclick=()=>download(JSON.stringify(display(),null,2)+"\n","application/json",".json");
-  $("exportCsv").onclick=csv;$("exportSvg").onclick=svgExport;
+  $("exportCsv").onclick=()=>csv();$("exportSvg").onclick=svgExport;
   $("import").onchange=async ev=>{try{const f=ev.target.files[0];if(!f)return;if(f.size>150000)throw Error("单份谱文件上限为 150 KB。");loadScore(JSON.parse(await f.text()));toast("舞谱已打开");}catch(err){$("fileError").textContent="打开失败。"+err.message;ev.target.value="";}};
 };
 sync();

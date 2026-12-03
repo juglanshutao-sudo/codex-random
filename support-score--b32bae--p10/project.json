@@ -1,14 +1,22 @@
 {
-  "batch_id":"20261202-b32bae84e856",
-  "project_id":"20261202-b32bae84e856-P10",
-  "slot":"P10",
-  "owner":"20261202-b32bae84e856/P10",
-  "title":"支撑谱 · 单人舞谱的支撑与姿态",
-  "category":"D",
-  "core_mechanism":"用有理数拍位及四个谱栏编译足部接触、承接、释放、持重与空中姿态，联动谱页、足印和拍位表",
-  "status":"V1 complete",
-  "version":"V1",
-  "demo":"index.html",
-  "run":"python -m http.server 48110 --bind 127.0.0.1",
-  "keywords":["舞谱","足部支撑","Labanotation","换重","分数拍","离线编辑"]
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P10",
+  "slot": "P10",
+  "owner": "20261202-b32bae84e856/P10",
+  "title": "支撑谱 · 单人舞谱的支撑与姿态",
+  "category": "D",
+  "core_mechanism": "用有理数拍位及四个谱栏编译足部接触、承接、释放、持重与空中姿态，联动谱页、足印和拍位表",
+  "status": "V3 待独立复验",
+  "version": "V3",
+  "demo": "index.html",
+  "run": "python -m http.server 48110 --bind 127.0.0.1",
+  "keywords": [
+    "舞谱",
+    "足部支撑",
+    "Labanotation",
+    "换重",
+    "分数拍",
+    "离线编辑",
+    "跨小节片段排练"
+  ]
 }
