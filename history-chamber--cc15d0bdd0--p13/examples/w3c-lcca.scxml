@@ -1,0 +1,13 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="studio">
+    <state id="cut">
+      <onexit><log label="stop cutting"/></onexit>
+      <state id="trim"><onexit><log label="release blade"/></onexit></state>
+      <transition event="finish" target="mix"><log label="carry clip"/></transition>
+    </state>
+    <state id="audio">
+      <onentry><log label="power mixer"/></onentry>
+      <state id="mix"><onentry><log label="load tracks"/></onentry></state>
+    </state>
+  </state>
+</scxml>

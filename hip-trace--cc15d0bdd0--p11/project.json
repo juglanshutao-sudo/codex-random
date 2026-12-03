@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "交脊实形",
+  "category": "D",
+  "project_path": "hip-trace--cc15d0bdd0--p11",
+  "purpose": "建筑制模者把两片非等坡屋面沿交线展成按比例纸样",
+  "main_user_action": "输入两面平面和模型边界，导出脊线端点、真长、两面可裁实形和定位标记",
+  "core_mechanism": "求两个高度场交线、裁切屋面边界，再分别等距变换到各自纸面，重合边可复量",
+  "distinct_from_related_projects": "riser-type将轮廓逆投影到楼梯；本作求两屋面的实际相交边并平展，服务纸模型",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P11/",
+  "run": "python3 -B hiptrace.py examples/pavilion.json my-pavilion",
+  "demo": "examples/pattern/face-A.svg",
+  "reviewed_commit": "0637240ab8e7f94cacbf23c176b5872c2d72caa3",
+  "reviewers": [
+    "p05"
+  ],
+  "result": "两张 1∶25 展开纸样的交脊边均量得 131.522396 mm。窄片靠单线、双线对接；另有垂直脊线测量的可裁折角样板。",
+  "preview_asset": "evidence/plate.png",
+  "supplementary_demos": [
+    [
+      "另一片屋面",
+      "examples/pattern/face-B.svg"
+    ],
+    [
+      "折角样板",
+      "examples/pattern/angle-gauge.svg"
+    ]
+  ]
+}

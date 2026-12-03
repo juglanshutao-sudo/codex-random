@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "晶位合账",
+  "category": "C",
+  "project_path": "disorder-seats--cc15d0bdd0--p07",
+  "purpose": "晶体结构整理者检查无序位点的占据率声明",
+  "main_user_action": "输入小分子CIF的atom_site与指定组分关系，导出对象到来源行的分组核查与不确定项",
+  "core_mechanism": "用assembly/group识别替代构型并检查组内占据一致、替代占据总和；不盲加同组多个原子",
+  "distinct_from_related_projects": "star-section-ledger 标记CIF语法和环表，本作检查无序组件的定量关系",
+  "exploration": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P07/",
+  "run": "python seats.py examples/mw2156-block1-sites.cif",
+  "demo": "evidence/v3-real.txt",
+  "reviewed_commit": "765b852b1e8ca09d63a43cc06686f57c2817554c",
+  "reviewers": [
+    "p02"
+  ],
+  "result": "真实期刊 CIF 中两个无序组各含八个位点。从原子行追溯标称值分歧；共同一倍标准不确定度允许占据和在 0.992–1.008 内，仍保留待审。"
+}

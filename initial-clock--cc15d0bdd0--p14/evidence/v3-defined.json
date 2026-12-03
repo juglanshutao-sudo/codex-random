@@ -1,0 +1,68 @@
+{
+  "node": "chain",
+  "root": 1,
+  "facts": [
+    {
+      "id": 1,
+      "label": "y",
+      "tick": 2,
+      "value": 4,
+      "operation": "if",
+      "dependencies": [
+        {
+          "role": "condition",
+          "fact": 2
+        },
+        {
+          "role": "then",
+          "fact": 3
+        }
+      ],
+      "at": "6:7"
+    },
+    {
+      "id": 2,
+      "label": "gate",
+      "tick": 2,
+      "value": true,
+      "operation": "input",
+      "dependencies": []
+    },
+    {
+      "id": 3,
+      "label": "b",
+      "tick": 2,
+      "value": 4,
+      "operation": "pre",
+      "dependencies": [
+        {
+          "role": "previous sample",
+          "fact": 4
+        }
+      ],
+      "at": "5:7"
+    },
+    {
+      "id": 4,
+      "label": "a",
+      "tick": 1,
+      "value": 4,
+      "operation": "pre",
+      "dependencies": [
+        {
+          "role": "previous sample",
+          "fact": 5
+        }
+      ],
+      "at": "4:7"
+    },
+    {
+      "id": 5,
+      "label": "x",
+      "tick": 0,
+      "value": 4,
+      "operation": "input",
+      "dependencies": []
+    }
+  ]
+}

@@ -1927,6 +1927,21 @@
     "path": "brownian-barrier--a9e47c31--p02"
   },
   {
+    "title": "刷痕声谱",
+    "summary": "用有向轨迹速度驱动摩擦激励、压力控制接触频谱，抬刷切断接触，保留回程的变化",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "brush-contact--cc15d0bdd0--p16/project.json",
+    "source_sha256": "19c6afdde6d4de27e170ace1818e4c514a55da0d2986ed93614cf0e09b9ba1b1",
+    "project_id": "20261202-cc15d0bdd0-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P16/",
+    "demo": "demo/performance.wav",
+    "run": "python brush.py demo --out brush-performance",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "brush-contact--cc15d0bdd0--p16"
+  },
+  {
     "title": "Bucket Join · 有预算的磁盘等值连接",
     "summary": "Grace 分桶散列连接，极端热点组通过有界磁盘重放",
     "category": "G",
@@ -2031,6 +2046,21 @@
       "码流"
     ],
     "path": "burst-loom--7ab368--p01"
+  },
+  {
+    "title": "突发织边",
+    "summary": "固定SECDED码穷举连续突发的全部位置，将误纠、静默交付、检测拒收和正确数据分开",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "burst-selvedge--cc15d0bdd0--p02/project.json",
+    "source_sha256": "fea4f11dcfb5fd24567adc7dbf41c4cb5c36ec74bb90b34378a9e7b17f06a032",
+    "project_id": "20261202-cc15d0bdd0-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P02/",
+    "demo": "evidence/risk.png",
+    "run": "python burst.py scan --out /tmp/burst-selvedge-demo",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "burst-selvedge--cc15d0bdd0--p02"
   },
   {
     "title": "只发布忙时",
@@ -4162,6 +4192,21 @@
     "path": "count-canopy--4870ed28--p03"
   },
   {
+    "title": "重项逆流",
+    "summary": "固定多重集改变到达顺序，用SpaceSaving、Misra–Gries和精确计数进行等预算对照",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "counter-current--cc15d0bdd0--p03/project.json",
+    "source_sha256": "c9468235671049d3393bd2898dbf5d5be83d2507a6cfdb7bc38d64fa900dd46f",
+    "project_id": "20261202-cc15d0bdd0-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P03/",
+    "demo": "evidence/order-effects.png",
+    "run": "python counter_current.py replay evidence/tiny-replay.json",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "counter-current--cc15d0bdd0--p03"
+  },
+  {
     "title": "Counter Eclipse · 饱和计数器双解",
     "summary": "逐光子重启死时间的平稳计数器，双曝光滤光反演与等时长单曝光基线的种子级配对试验",
     "category": "F",
@@ -4498,6 +4543,21 @@
     "path": "crossing-drift--af1d--p01"
   },
   {
+    "title": "交错印痕",
+    "summary": "由线段交点事件置换垂直次序，按相邻线带成形并在跨越点交换印色，记录空间累积",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "crossing-impressions--cc15d0bdd0--p10/project.json",
+    "source_sha256": "5a9db6ddb4ec18aecc04bfc1f5aa80ef761cfb42f4cfaba5630a2282b818c636",
+    "project_id": "20261202-cc15d0bdd0-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P10/",
+    "demo": "index.html",
+    "run": "python -m http.server 8010 --bind 127.0.0.1",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "crossing-impressions--cc15d0bdd0--p10"
+  },
+  {
     "title": "交会线 · Crossing Lines",
     "summary": "06:09，K101 和 K102 同时进入石门与岚桥之间的单线区间。你可以让其中一班车在站里多等几分钟。哪班等，在哪站等，才能赶上 06:22 的收车时限？",
     "category": "历史",
@@ -4527,6 +4587,21 @@
       "单人策略"
     ],
     "path": "crossing-stakes--2a9598--p13"
+  },
+  {
+    "title": "顺序留下多少分",
+    "summary": "分序列AB/BA对照，用闭式期望交叉核对独立蒙特卡洛并揭示首期估计的代价",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "crossover-ledger--cc15d0bdd0--p01/project.json",
+    "source_sha256": "6dd29a48ecb58f319deed4b3fa1753c7ca1f9013d8de84ff47bf39fc239a5bcd",
+    "project_id": "20261202-cc15d0bdd0-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P01/",
+    "demo": "results/comparison.png",
+    "run": "python -B crossover.py analyze results/example.csv",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "crossover-ledger--cc15d0bdd0--p01"
   },
   {
     "title": "Cue Ancestry · 字幕时间谱",
@@ -5199,6 +5274,21 @@
     "path": "defence-extension--28a1--p13"
   },
   {
+    "title": "积温切片",
+    "summary": "把单三角及单正弦温度曲线按上下限截取面积，用独立的逐小时曲线积分作观测对照，不插补缺日",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "degree-slice--cc15d0bdd0--p06/project.json",
+    "source_sha256": "80948b73f388c92296b291596046d35812cb9f608cb3411f72e02a895f872005",
+    "project_id": "20261202-cc15d0bdd0-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P06/",
+    "demo": "evidence/fine-summary.json",
+    "run": "python degree_slice.py --daily examples/daily.csv --hourly examples/hourly.csv --lower 10 --upper 20 --unit C",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "degree-slice--cc15d0bdd0--p06"
+  },
+  {
     "title": "Degree Witness",
     "summary": "Gale–Ryser 前缀不等式反例或构造性实现，独立核对边集",
     "category": "G",
@@ -5537,6 +5627,21 @@
     "run": "python3 render.py --edition vespers -o plate.svg",
     "batch_id": "20261201-a9e47c31",
     "path": "disk-vespers--a9e47c31--p10"
+  },
+  {
+    "title": "晶位合账",
+    "summary": "用assembly/group识别替代构型并检查组内占据一致、替代占据总和；不盲加同组多个原子",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "disorder-seats--cc15d0bdd0--p07/project.json",
+    "source_sha256": "e989f9dbd3fb6c0ccda2cfec329ac5950cf4b3d927daab2e75a3bce00c5d3cb2",
+    "project_id": "20261202-cc15d0bdd0-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P07/",
+    "demo": "evidence/v3-real.txt",
+    "run": "python seats.py examples/mw2156-block1-sites.cif",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "disorder-seats--cc15d0bdd0--p07"
   },
   {
     "title": "Disparity Horizon · 视差测距的无界置信集",
@@ -6164,6 +6269,21 @@
     "run": "bash verify.sh",
     "batch_id": "20261201-2cf221aeab",
     "path": "epoch-ladder--2cf221aeab--p05"
+  },
+  {
+    "title": "星历成对",
+    "summary": "定列逐行校验、卫星号交叉配对、两位年与分数历元比较，按as-of避免使用未来记录",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "epoch-pair--cc15d0bdd0--p08/project.json",
+    "source_sha256": "8681ec2c6a69e5222d99cb0eff550c9282e2cecd13c81ae88042f8f8e60dbc4b",
+    "project_id": "20261202-cc15d0bdd0-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P08/",
+    "demo": "evidence/v3-full.json",
+    "run": "python epoch_pair.py examples/vallado.tle examples/damaged.tle --as-of 2000-06-28T00:00:00Z",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "epoch-pair--cc15d0bdd0--p08"
   },
   {
     "title": "Epoch Ribbon · 测站历元覆盖审计",
@@ -7819,6 +7939,21 @@
     "path": "gesture-folio--003c--p08"
   },
   {
+    "title": "词尾质询",
+    "summary": "有限词库前缀允许虚构，挑战时以私下拟词作证，终词与无证分开结算",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "ghost-deposition--cc15d0bdd0--p09/project.json",
+    "source_sha256": "faa5843580a28a425eefe5c674bac1e33fc9e0e5dcb954ee9606399375fd8d57",
+    "project_id": "20261202-cc15d0bdd0-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P09/",
+    "demo": "evidence/v3/desktop-match.json",
+    "run": "python3 -B play.py",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "ghost-deposition--cc15d0bdd0--p09"
+  },
+  {
     "title": "Gibbs Margin",
     "summary": "普通傅里叶截断与 Fejér 加权抑制振铃，比较过冲和跃变宽度",
     "category": "F",
@@ -8514,6 +8649,36 @@
     "path": "hinge-shadows--05fda3--p12"
   },
   {
+    "title": "交脊实形",
+    "summary": "求两个高度场交线、裁切屋面边界，再分别等距变换到各自纸面，重合边可复量",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "hip-trace--cc15d0bdd0--p11/project.json",
+    "source_sha256": "bd314c373f1812c9f3844b2d55fd4c6f8e651623309683fd305e16b1b46c2488",
+    "project_id": "20261202-cc15d0bdd0-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P11/",
+    "demo": "examples/pattern/face-A.svg",
+    "run": "python3 -B hiptrace.py examples/pavilion.json my-pavilion",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "hip-trace--cc15d0bdd0--p11"
+  },
+  {
+    "title": "状态回廊",
+    "summary": "记录历史伪状态在复合状态离开时的直接子状态或叶配置，重放返回与首次缺省转移",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "history-chamber--cc15d0bdd0--p13/project.json",
+    "source_sha256": "0170c7ef56658820c18ca6dec231a3d00b3cbe7affac028ce62514f8f354e954",
+    "project_id": "20261202-cc15d0bdd0-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P13/",
+    "demo": "evidence/witness.txt",
+    "run": "python3 run.py run examples/editor.scxml examples/deep.json",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "history-chamber--cc15d0bdd0--p13"
+  },
+  {
     "title": "History Witness · 并发历史证词",
     "summary": "事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性",
     "category": "G",
@@ -8847,6 +9012,21 @@
     "run": "python3 rank.py compare examples/classic.json",
     "batch_id": "20261202-bd335369",
     "path": "inherited-rank--bd335369--p13"
+  },
+  {
+    "title": "首拍时钟",
+    "summary": "实现有明确定义的Lustre子集，首拍箭头与pre分时求值，并分离即时依赖和迟一拍反馈",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "initial-clock--cc15d0bdd0--p14/project.json",
+    "source_sha256": "957abc30eb26ba7ce16ad397993be12b61251a1682c202c3059c85fc6f49afdd",
+    "project_id": "20261202-cc15d0bdd0-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P14/",
+    "demo": "evidence/v3-demo.txt",
+    "run": "python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 1",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "initial-clock--cc15d0bdd0--p14"
   },
   {
     "title": "墨点群岛 · Ink Archipelago",
@@ -9671,6 +9851,21 @@
       "静态分析"
     ],
     "path": "keybed-map--6e0609a3--p05"
+  },
+  {
+    "title": "非八度键盘铸谱",
+    "summary": "把带跳键的键盘周期映到任意音阶周期，用绝对音高14位小数编码并反解量化误差",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "keymap-foundry--cc15d0bdd0--p12/project.json",
+    "source_sha256": "a7a54bc64b75693069c7332deb02cc083037d39de0d12322541eba6938257405",
+    "project_id": "20261202-cc15d0bdd0-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P12/",
+    "demo": "demo/stride2/stair.wav",
+    "run": "python3 -B foundry.py build examples/lantern.scl examples/lantern.kbm result --chunk 8",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "keymap-foundry--cc15d0bdd0--p12"
   },
   {
     "title": "旋坯 · Kiln Profile",
@@ -12670,6 +12865,21 @@
       "证书"
     ],
     "path": "overlap-court--4326--p12"
+  },
+  {
+    "title": "叠窗自由度",
+    "summary": "按窗重叠内积近似段间周期图相关，对照真实白噪声谱值与蒙特卡洛覆盖，检查边缘频点限制",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "overlap-degrees--cc15d0bdd0--p04/project.json",
+    "source_sha256": "f9f7567e861e637dd7baec263a253f9cf4c8cf5ea7d26977842837ef8e48caec",
+    "project_id": "20261202-cc15d0bdd0-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P04/",
+    "demo": "evidence/default/coverage.png",
+    "run": "python -B welch_lab.py --out spectrum",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "overlap-degrees--cc15d0bdd0--p04"
   },
   {
     "title": "有声书补录单",
@@ -24043,6 +24253,21 @@
     "path": "trace-residency--18dc73--p16"
   },
   {
+    "title": "同行时标",
+    "summary": "按平行when/coord数组的位置保留轨迹段与空槽，明确报告不可配对位置，避免时刻错位",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "track-twins--cc15d0bdd0--p05/project.json",
+    "source_sha256": "6cf4fb79d523e7c9b8ea750f0a78e2b18eb4b6f5c1a4920e1cf6365bfc82b751",
+    "project_id": "20261202-cc15d0bdd0-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P05/",
+    "demo": "evidence/edge705/audit.json",
+    "run": "python track_twins.py fixtures/edge705-excerpt.kml new-output",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "track-twins--cc15d0bdd0--p05"
+  },
+  {
     "title": "轨迹校对台",
     "summary": "从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练",
     "category": "E",
@@ -24767,6 +24992,21 @@
     "run": "python3 -B unitquill.py --constraints examples/rc.uq",
     "batch_id": "20261201-55f5acddbf",
     "path": "unit-quill--55f5--p14"
+  },
+  {
+    "title": "单位根拆账",
+    "summary": "用 x^n−1 的整除递推构造圆分因子、反复整除原式并核验乘积与余因子；限定搜索范围",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "unity-factors--cc15d0bdd0--p15/project.json",
+    "source_sha256": "b984be79bb1f1bc5475e0d439280eea6194d51fc98c337117e88b4228604733b",
+    "project_id": "20261202-cc15d0bdd0-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P15/",
+    "demo": "examples/mixed.certificate.json",
+    "run": "python3 -B unity.py examples/mixed.json | python3 -B verify.py --explain examples/mixed.json -",
+    "batch_id": "20261202-cc15d0bdd0",
+    "path": "unity-factors--cc15d0bdd0--p15"
   },
   {
     "title": "灯位编址 · Universe Patch",

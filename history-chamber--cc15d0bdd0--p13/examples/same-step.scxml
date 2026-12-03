@@ -1,0 +1,12 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="P">
+  <state id="P" initial="B">
+    <transition event="resume" type="internal" target="H"/>
+    <state id="B" initial="draft">
+      <history id="H" type="deep">
+        <transition target="draft"><log label="fallback"/></transition>
+      </history>
+      <state id="draft"><transition event="check" target="proof"/></state>
+      <state id="proof"/>
+    </state>
+  </state>
+</scxml>

@@ -1,0 +1,7 @@
+node chain(x: int; gate: bool) returns(y: int);
+var a, b: int;
+let
+  a = pre x;
+  b = pre a;
+  y = if gate then b else -9;
+tel
