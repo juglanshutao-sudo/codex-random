@@ -1,5 +1,6 @@
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.integrate import quad
@@ -63,6 +64,41 @@ class AreaTests(unittest.TestCase):
             with self.subTest(length=len(y)):
                 z = b.asls(y, 1e5, .01)
                 np.testing.assert_allclose(z, y, atol=1e-12, rtol=0)
+
+    def test_nearly_affine_signal_recovers_scaled_reference(self):
+        chord = np.linspace(.1, 2, 361)
+        wave = np.sin(np.linspace(0, 6, 361))
+        n = len(chord)
+        d = diags([1., -2., 1.], [0, 1, 2], shape=(n-2, n), format="csc")
+        # Solve only the unit-size sinusoid with an independent sparse solver.
+        for lam in (1e4, 1e5, 1e6):
+            w = np.ones(n)
+            for _ in range(50):
+                ref = spsolve((lam * (d.T @ d) + diags(w)).tocsc(), w * wave)
+                updated = np.where(wave > ref, .01, .99)
+                if np.array_equal(w, updated):
+                    break
+                w = updated
+            else:
+                self.fail("Sparse reference failed to converge")
+            for amp in (1e-8, 1e-10, 1e-12, 1e-14, 1e-15, 1e-16, 1e-17):
+                with self.subTest(lam=lam, amp=amp):
+                    y = chord + amp * wave
+                    z = b.asls(y, lam, .01)
+                    np.testing.assert_allclose(z, chord + amp * ref, rtol=0, atol=1e-15)
+                    if amp >= 1e-14:
+                        self.assertGreater(np.max(abs(z-y)), amp * .1)
+                    if amp == 1e-17:
+                        np.testing.assert_array_equal(y, chord)
+                        np.testing.assert_array_equal(z, chord)
+
+    def test_unstable_solver_still_reports_failure(self):
+        # Force the residual signs to alternate throughout the iteration budget.
+        signs = iter(([1., -1.] * 25))
+        with patch("band_area.solveh_banded",
+                   side_effect=lambda lhs, rhs, lower: np.full_like(rhs, 2 * next(signs))):
+            with self.assertRaisesRegex(ArithmeticError, "50"):
+                b.asls(np.array([0., 1., .5, 0.]), 1e5, .01)
 
     def test_mirrored_spacing_flips_density_at_fixed_endpoints(self):
         left = b.grid("warped")

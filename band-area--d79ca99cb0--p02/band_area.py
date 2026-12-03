@@ -73,12 +73,17 @@ def asls(y, lam, p):
         raise ValueError("AsLS requires at least four finite ordinates")
     if not np.isfinite(lam) or lam <= 0 or not 0 < p < .5:
         raise ValueError("Require lambda > 0 and 0 < p < 0.5 for positive bands")
-    # An affine trace lies in the nullspace of the second-difference penalty.
-    # Its optimal baseline is the trace itself, up to endpoint roundoff.
-    chord = np.linspace(y[0], y[-1], len(y))
-    roundoff = 8 * np.finfo(float).eps * np.max(np.abs(y))
-    if np.max(np.abs(y - chord)) <= roundoff:
+    # A power-of-two scaling keeps the endpoint subtraction in range. Shifting
+    # by an affine trend leaves D2 unchanged. A positive rescaling preserves
+    # residual signs and multiplies the whole objective by a common factor.
+    exponent = int(np.frexp(np.max(np.abs(y)))[1])
+    scaled = np.ldexp(y, -exponent)
+    chord = np.linspace(scaled[0], scaled[-1], len(y))
+    residual = scaled - chord
+    amplitude = np.max(np.abs(residual))
+    if amplitude == 0:
         return y.copy()
+    residual /= amplitude
     penalty = np.zeros((3, len(y)))
     penalty[0] = 6
     penalty[0, [0, 1, -2, -1]] = [1, 5, 5, 1]
@@ -90,10 +95,13 @@ def asls(y, lam, p):
     for _ in range(50):
         lhs = penalty.copy()
         lhs[0] += weights
-        estimate = solveh_banded(lhs, weights * y, lower=True)
-        updated = np.where(y > estimate, p, 1 - p)
+        estimate = solveh_banded(lhs, weights * residual, lower=True)
+        if not np.all(np.isfinite(estimate)):
+            raise ArithmeticError("AsLS solve produced a non-finite normalized baseline")
+        updated = np.where(residual > estimate, p, 1 - p)
         if np.array_equal(weights, updated):
-            return estimate
+            with np.errstate(over="raise"):
+                return np.ldexp(chord + amplitude * estimate, exponent)
         weights = updated
     raise ArithmeticError("AsLS weights failed to stabilize after 50 solves")
 
