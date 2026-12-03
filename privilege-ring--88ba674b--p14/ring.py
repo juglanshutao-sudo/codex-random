@@ -99,12 +99,12 @@ def analyze(n, k, start=None):
         witness = trace(unpack(s), k, moves[seen[s]:], "illegal-cycle")
     else:
         s = max(range(size), key=rank.__getitem__)
-        start = unpack(s)
+        longest_start = unpack(s)
         moves = []
         while rank[s]:
             node, s = next((node, t) for node, t in graph[s] if rank[t] == rank[s] - 1)
             moves.append(node)
-        witness = trace(start, k, moves, "max-recovery")
+        witness = trace(longest_start, k, moves, "max-recovery")
     selected = None
     if start is not None:
         if len(start) != n:

@@ -6,6 +6,13 @@ from replay import check
 
 
 class SchedulerChoice(unittest.TestCase):
+    def test_selected_state_in_globally_bounded_ring(self):
+        self.assertIsNone(analyze(4, 4)["selected"])
+        row = analyze(4, 4, [0]*4)["selected"]
+        self.assertEqual((row["start"], row["fastest"]["moves"], row["worst_steps"]), ([0]*4, [], 0))
+        with self.assertRaises(ValueError):
+            analyze(4, 4, [9]*4)
+
     def test_mislabeled_recovery(self):
         document = copy.deepcopy(analyze(4, 4)["witness"])
         document["frames"] = document["frames"][-2:]
