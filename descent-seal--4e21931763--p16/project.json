@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P16",
+  "title": "递降印契",
+  "category": "G",
+  "core_mechanism": "从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性",
+  "status": "V1 ready for independent review",
+  "version": "V1",
+  "keywords": ["终止性", "大小变化原理", "互递归", "SCT", "证书", "size-change termination"],
+  "run": "python3 -B seal.py check examples/relay.json",
+  "demo": "evidence/demo.txt",
+  "review": "REVIEW.md"
+}

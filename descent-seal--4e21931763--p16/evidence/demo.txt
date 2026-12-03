@@ -1,0 +1,114 @@
+$ python3 -B seal.py check examples/relay.json --save evidence/relay.cert.json
+PROVED | 2 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+5 graphs | 2 idempotents
+CALL left.p: left -> right
+     source  label  count
+  remaining      .      <
+        tag      =      .
+CALL right: right -> left
+  source  remaining  tag
+   label          .    =
+   count          =    .
+#2 left -> left | strict: remaining
+#3 right -> right | strict: count
+[exit 0]
+
+$ python3 -B replay.py examples/relay.json evidence/relay.cert.json
+VERIFIED proved | 2 call sites | 5 graphs | 2 idempotents
+[exit 0]
+
+$ python3 -B seal.py explain examples/relay.json evidence/relay.cert.json 2
+VERIFIED proved | 2 call sites | 5 graphs | 2 idempotents
+CALL left.p: left -> right
+     source  label  count
+  remaining      .      <
+        tag      =      .
+  accumulated #0: left -> right
+       source  label  count
+    remaining      .      <
+          tag      =      .
+CALL right: right -> left
+  source  remaining  tag
+   label          .    =
+   count          =    .
+  accumulated #2: left -> left
+       source  remaining  tag
+    remaining          <    .
+          tag          .    =
+[exit 0]
+
+$ python3 -B seal.py run examples/relay.json left 3 19 --trace
+    0  left(3, 19)
+    1  right(19, 2)
+    2  left(2, 19)
+    3  right(19, 1)
+    4  left(1, 19)
+    5  right(19, 0)
+    6  left(0, 19)
+{"status": "returned", "value": 19, "calls": 6}
+[exit 0]
+
+$ python3 -B seal.py check examples/arity.json
+PROVED | 2 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+5 graphs | 2 idempotents
+CALL f.p: f -> g
+   source  left
+  counter     <
+      tag     .
+CALL g: g -> f
+  source  counter  tag
+    left        =    .
+#2 f -> f | strict: counter
+#3 g -> g | strict: left
+[exit 0]
+
+$ python3 -B seal.py check examples/stuck.json
+UNPROVED | 1 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+1 graphs | 1 idempotents
+CALL stay: stay -> stay
+  source  x
+       x  =
+#0 stay -> stay | strict: (none)
+Abstract cycle: stay
+[exit 1]
+
+$ python3 -B seal.py run examples/stuck.json stay 3 --fuel 2 --trace
+    0  stay(3)
+    1  stay(3)
+    2  stay(3)
+{"status": "fuel", "function": "stay", "args": [3], "calls": 2}
+[exit 3]
+
+$ python3 -B seal.py check examples/lost.json --save evidence/lost.cert.json
+UNPROVED | 1 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+1 graphs | 1 idempotents
+CALL once.z: once -> once
+  source  n
+       n  .
+#0 once -> once | strict: (none)
+Abstract cycle: once.z
+[exit 1]
+
+$ python3 -B replay.py examples/lost.json evidence/lost.cert.json
+VERIFIED unproved | 1 call sites | 1 graphs | 1 idempotents
+[exit 0]
+
+$ python3 -B seal.py run examples/lost.json once 0 --trace
+    0  once(0)
+    1  once(7)
+{"status": "returned", "value": 7, "calls": 1}
+[exit 0]
+
+$ python3 -B seal.py check examples/relay.json --budget 4
+BUDGET | 2 functions
+Retained 4 graphs; limit 4; 4 extensions tried. Increase --budget to retry.
+[exit 3]
+
+$ python3 -B seal.py check examples/unsafe-pred.json
+ERROR: bad: expected natural, parameter, or pred of a known positive parameter
+[exit 2]
+
