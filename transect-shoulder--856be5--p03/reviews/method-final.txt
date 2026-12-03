@@ -1,0 +1,14 @@
+distance sample [40.0, 24.0, 15.0] flat 49 30.612244897959183
+near-flat MP reference [40.0, 24.0, 14.999999999999998] 3797832396.0638 3797832396.0638
+distance sample [40.0, 24.0, 14.999999999999998] interior 49.0 30.612244897959183
+near-flat MP reference [39.99999999999999, 24.000000000000004, 15.0] 1389864342.1368618 1389864342.136862
+distance sample [39.99999999999999, 24.000000000000004, 15.0] interior 48.999999999999986 30.61224489795919
+distance sample [40.00000000000001, 24.0, 15.0] flat 49 30.612244897959183
+CSV input ['distance_m,distance_m', '99,1'] 2 input/output error: CSV requires unique column names
+CSV input ['distance_m', '5e-324'] 2 input/output error: corrected density is outside the numerical range
+CSV input ['distance_m'] 0 
+paired MAE difference 1 288 -10.52012376273821 -13.956052846210227 -7.084194679266194
+paired MAE difference 80 400 10.33259228538156 10.16573415461785 10.49945041614527
+paired calibration 1 300 19.743220218385307 30.400843270636 theoretical target 30
+paired calibration 0.8 300 19.743220218385307 24.385253117579246 theoretical target 24.0
+one calibration individual 19 unreportable among 40
