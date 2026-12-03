@@ -1,0 +1,12 @@
+{
+  "title": "左右棋值册 · Partizan Desk",
+  "category": "G",
+  "core_mechanism": "短有偏常规制游戏的递归偏序、析取和、取负与带证据的规范化，显式双盘树独立校验",
+  "project_id": "20261202-c42c47b00d5e-P16",
+  "batch_id": "20261202-c42c47b00d5e",
+  "version": "1.0",
+  "status": "V1 待独立评审",
+  "run": "python3 -B desk.py --book examples/workbook.pzn compare 蓝一 蓝二 --context 红一",
+  "demo": "examples/walkthrough.txt",
+  "review": "reviews/README.md"
+}
