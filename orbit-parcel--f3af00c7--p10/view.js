@@ -25,3 +25,30 @@ function drawChart(box,p,a,onCell,highlight=[]){
   for(let y=0;y<p.h;y++)label('axis y',y+1,null,(y+.5)/p.h*100);
   p.cores.forEach(([x,y],k)=>label('core',Orbit.letter(k),(x+1)/(2*p.w)*100,(y+1)/(2*p.h)*100).style.setProperty('--color',swatches[k%swatches.length]));
 }
+
+// Render the hypothetical board after replaying one complete refutation branch.
+function drawProof(box,p,leaf,ordinal,total){
+  const article=document.createElement('article');article.className='proof-leaf';
+  if(total>1){
+    const heading=document.createElement('h3');heading.textContent='分支 '+ordinal+' / '+total;article.append(heading);
+  }
+  const trail=document.createElement('ol');
+  for(const step of leaf.steps){
+    const li=document.createElement('li');li.textContent=step;trail.append(li);
+  }
+  article.append(trail);
+  const grid=document.createElement('div');grid.className='chart witness';grid.setAttribute('aria-hidden','true');
+  drawChart(grid,p,leaf.board,null,leaf.rootPair);
+  const node=leaf.leaf;
+  (node.island||[]).forEach(i=>grid.children[i].classList.add('island'));
+  (node.walls||[]).forEach(i=>grid.children[i].classList.add('wall'));
+  if(node.type==='blocked')grid.children[node.i].classList.add('impossible');
+  const legend=document.createElement('p');legend.className='proof-key';
+  legend.textContent=node.type==='cut'?'方框：假设格对　斜纹：被隔开的格　虚线：封路格':'方框：假设格对　×：无主格';
+  const end=document.createElement('p');end.className='conclusion';end.textContent=leaf.conclusion;
+  article.append(grid,legend,end);box.append(article);
+}
+function proofLink(p,board,k){
+  const marks=board.map(owner=>owner<0?'.':Orbit.letter(owner)).join('');
+  return 'proof.html?'+new URLSearchParams({id:p.id,marks,core:Orbit.letter(k)});
+}

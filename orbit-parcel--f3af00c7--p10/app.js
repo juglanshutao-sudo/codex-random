@@ -16,6 +16,16 @@ function render(){
  const before=document.activeElement?.dataset.i;
  drawChart($('chart'),p,board,play,pending?[pending.i,pending.j]:[]);
  if(before!==undefined)$('chart').querySelector('[data-i="'+before+'"]')?.focus({preventScroll:true});
+ $('proofs').replaceChildren();
+ for(const proof of pending?.proofs||[]){
+   const section=document.createElement('details'),title=document.createElement('summary');
+   title.textContent='逐步排除星核 '+Orbit.letter(proof.k);section.append(title);
+   const leaves=Orbit.proofLeaves(p,board,proof);
+   leaves.forEach((leaf,i)=>drawProof(section,p,leaf,i+1,leaves.length));
+   const link=document.createElement('a');link.className='proof-link';link.href=proofLink(p,board,proof.k);link.textContent='打开这份反证题纸 ↗';
+   section.append(link);
+   $('proofs').append(section);
+ }
  $('palette').replaceChildren();
  for(let k=0;k<=p.cores.length;k++){
    const tool=k===p.cores.length?-1:k,btn=document.createElement('button');
@@ -41,7 +51,7 @@ function play(i){
  const seed=Orbit.base(p)[i];
  if(seed>=0&&active>=0){active=seed;pending=null;render();say('当前星核 '+Orbit.letter(seed),'已选中星核 '+Orbit.letter(seed)+'。点空格认领。');return;}
  const result=Orbit.move(p,board,i,active);
- if(result.error){say('未更改',result.error);return;}
+ if(result.error){pending=null;render();say('未更改',result.error);return;}
  commit(result.board);say(active<0?'擦除':'已认领',active<0?'格对已擦除。':Orbit.coord(p,i)+' 与 '+Orbit.coord(p,Orbit.partner(p,i,active))+' 已归属 '+Orbit.letter(active)+'。');
 }
 $('hint').onclick=()=>{

@@ -10,7 +10,10 @@ lines.on('line',line=>{
  const [cmd,...args]=line.trim().toLowerCase().split(/\s+/);
  if(cmd==='quit'){lines.close();return;}
  if(cmd==='show'){show();return;}
- if(cmd==='hint'){const h=E.hint(p,board);console.log([h.text,...(h.reasons||[])].join('\n'));return;}
+ if(cmd==='hint'){const h=E.hint(p,board);console.log([h.text,...(h.reasons||[])].join('\n'));
+   for(const proof of h.proofs||[])for(const leaf of E.proofLeaves(p,board,proof))
+     console.log([...leaf.steps,leaf.conclusion].join('\n'));
+   return;}
  if(cmd==='undo'){if(history.length)board=history.pop();show();return;}
  if(cmd==='reset'){history.push(board.slice());board=E.base(p);show();return;}
  if(cmd==='submit'){console.log(E.check(p,board)||'核验通过');return;}

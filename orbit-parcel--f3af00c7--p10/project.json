@@ -4,11 +4,16 @@
   "title": "星核分野 · Orbit Parcel",
   "category": "B",
   "summary": "在四幅原创星图上，以纸笔可核的半转配对和四邻连通划分领地。",
-  "core_mechanism": "认领半转格对、搜索强制归属、检查分区连通，保存与重玩。",
-  "status": "V1 待独立审查",
-  "version": "V1",
-  "keywords": ["逻辑谜题","半转对称","连通性","精确搜索"],
+  "core_mechanism": "半转成对认领与连通分区，精确反证树定位不可通的格区或无候选格，可打印坐标证明。",
+  "status": "V3 待独立复验",
+  "version": "V3",
+  "keywords": [
+    "逻辑谜题",
+    "半转对称",
+    "连通性",
+    "精确搜索"
+  ],
   "demo": "index.html",
   "run": "node cli.js perihelion < examples/replay.txt",
-  "review": null
+  "review": "V1 独立审查 9568d826，V2、V3 修正待独立复验"
 }
