@@ -16,10 +16,12 @@
     "证书重放",
     "整数守恒见证"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "3.0.0",
   "run": "python3 ledger.py check examples/counter.once",
   "demo": "demo.py",
   "verify": "python3 -m unittest discover -s tests -v",
-  "license": "MIT"
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409"
 }
