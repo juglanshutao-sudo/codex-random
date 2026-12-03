@@ -43,6 +43,7 @@ def evaluate(events, slots, threshold):
 
 def run_study(out):
     shoulder, tiny = (read(EXAMPLES / name) for name in ("shoulder.json", "tiny.json"))
+    n, threshold = sum(shoulder.values()), 160
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for order in ORDERS:
@@ -51,7 +52,7 @@ def run_study(out):
             events = list(arrange(shoulder, order, seed))
             stream_sha = digest(events)
             for slots in (4, 8, 16, 32):
-                exact, results = evaluate(events, slots, 160)
+                exact, results = evaluate(events, slots, threshold)
                 assert exact == shoulder
                 for algorithm, result in results.items():
                     for policy, report in result["reports"].items():
@@ -89,9 +90,10 @@ def run_study(out):
              and r["policy"] == "possible"]
     paired = {r["order"]: r["fp"] for r in focus if r["order"] in ("hot-first", "hot-last")}
     shuffled = [r["fp"] for r in focus if r["order"] == "unit-shuffle"]
-    guarantee = [r for r in rows if r["slots"] >= 16 and r["policy"] == "possible"]
-    summary = dict(n=sum(shoulder.values()), distinct=len(shoulder), true_heavy=["A", "B", "C", "D"],
-                   strict_threshold=160, large_orders=len({r["stream_sha256"] for r in rows}),
+    guarantee = [r for r in rows if n <= r["slots"] * threshold and r["policy"] == "possible"]
+    summary = dict(n=n, distinct=len(shoulder),
+                   true_heavy=sorted(k for k, count in shoulder.items() if count > threshold),
+                   strict_threshold=threshold, large_orders=len({r["stream_sha256"] for r in rows}),
                    paired_rows=len(rows), exhaustive_orders=total, observed=paired,
                    H1=dict(fp_gap=abs(paired["hot-first"] - paired["hot-last"]),
                            supported=abs(paired["hot-first"] - paired["hot-last"]) >= 2),

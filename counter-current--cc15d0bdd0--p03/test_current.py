@@ -9,6 +9,7 @@ from itertools import product
 from pathlib import Path
 
 from counters import MisraGries, SpaceSaving, assess, scores, summarize
+from naming import candidates, contrast, trace
 from orders import ORDERS, arrange, permutations, validate_bag
 from study import EXAMPLES, evaluate, read
 
@@ -63,6 +64,41 @@ class CounterTests(unittest.TestCase):
         for cls in (SpaceSaving, MisraGries):
             with self.assertRaises(ValueError):
                 cls(0)
+
+    def test_label_bijection_controls_and_observed_victim(self):
+        names = dict(A="Z", B="Y", C="X")
+        before, after = ("AABCB", "ZZYXY")
+        first = candidates(before, 2, 1)
+        second = candidates(after, 2, 1)
+        self.assertEqual(first[0], {"B", "C"})
+        self.assertEqual(second[0], {"Z", "Y"})
+        self.assertEqual(contrast(first[0], second[0], names, {"A", "B"}), (1, 1, 1, -1))
+        for left, right in zip(first[1:], second[1:]):
+            self.assertEqual(contrast(left, right, names, {"A", "B"}), (0, 0, 0, 0))
+        record = trace(before, names, 2, 1)
+        self.assertEqual(record["lexical_ties"],
+                         [dict(position=5, arrival="Y", minimum=2, tied=["X", "Z"], evicted="X")])
+        self.assertEqual(record["possible"], sorted(second[0]))
+
+    def test_replay_integrity_and_unsigned_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = (Path(tmp) / n for n in ("source.json", "out.json"))
+            archive = read(EXAMPLES.parent / "evidence/tiny-replay.json")
+            archive["replay"]["events"].reverse()
+            sentinel = "previous report\n"
+            output.write_text(sentinel)
+            cli = [sys.executable, "-B", str(EXAMPLES.parent / "counter_current.py"),
+                   "replay", str(source), "--output", str(output)]
+            for document in (archive, dict(**archive["replay"], stream_sha256="bad")):
+                source.write_text(json.dumps(document))
+                check = subprocess.run(cli, capture_output=True)
+                self.assertEqual(check.returncode, 2)
+                self.assertIn(b"stream_sha256 mismatch", check.stderr)
+                self.assertEqual(check.stdout, b"")
+                self.assertEqual(output.read_text(), sentinel)
+            source.write_text(json.dumps(archive["replay"]))
+            subprocess.run(cli, capture_output=True, check=True)
+            self.assertEqual(read(output)["replay"], archive["replay"])
 
     def test_cli_replay_is_lossless(self):
         with tempfile.TemporaryDirectory() as tmp:

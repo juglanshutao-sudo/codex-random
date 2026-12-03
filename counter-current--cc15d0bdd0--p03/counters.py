@@ -13,9 +13,12 @@ class Bounds:
 class SpaceSaving:
     name = "SpaceSaving"
 
-    def __init__(self, slots):
+    def __init__(self, slots, tie_rule="lexical"):
         if slots < 1:
             raise ValueError("slots must be positive")
+        if tie_rule not in ("lexical", "oldest"):
+            raise ValueError("unknown tie rule")
+        self.tie_rule = tie_rule
         self.slots = slots
         self.values = {}  # key -> (estimate, inherited error)
         self.evictions = 0
@@ -26,11 +29,17 @@ class SpaceSaving:
             self.values[key] = count + 1, error
             return
         minimum = 0
+        victim = None
         if len(self.values) == self.slots:
-            victim = min(self.values, key=lambda k: (self.values[k][0], k))
+            if self.tie_rule == "lexical":
+                victim = min(self.values, key=lambda k: (self.values[k][0], k))
+            else:
+                # dict iteration keeps residence order; updates do not move a key.
+                victim = min(self.values, key=lambda k: self.values[k][0])
             minimum, _ = self.values.pop(victim)
             self.evictions += 1
         self.values[key] = minimum + 1, minimum
+        return victim
 
     def absent_ceiling(self):
         if len(self.values) < self.slots:
