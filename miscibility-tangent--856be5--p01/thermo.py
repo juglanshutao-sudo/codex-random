@@ -107,7 +107,7 @@ class Hull:
             stride = self.grid[first:last+1]
             chord = np.interp(stride, self.gap, [self.energy[first], self.energy[last]])
             lift = float(np.max(self.energy[first:last+1] - chord))
-            rounding = 16 * EPS * max(1, abs(chi))
+            rounding = 16 * EPS * max(float(np.max(abs(chord))), float(np.max(abs(self.energy[first:last+1]))), TINY)
             if lift <= rounding:
                 self.grid_tie = True
                 self.gap = None
