@@ -23,7 +23,7 @@
     "集句"
   ],
   "version": "V3",
-  "status": "已交独立终审",
+  "status": "已通过独立终审",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "review": "REVIEW.md",
@@ -36,5 +36,16 @@
     "evidence/v3/touch.jpg",
     "evidence/v3/raster.txt",
     "evidence/v3/browser.txt"
-  ]
+  ],
+  "validated_commit": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf"
+      }
+    ]
+  }
 }
