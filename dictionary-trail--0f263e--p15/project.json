@@ -4,13 +4,26 @@
   "batch_id": "20261202-0f263ef70aef",
   "category": "G",
   "status": "in_review",
-  "version": "V1",
+  "version": "V2",
   "summary": "输入实例声明和地面目标，生成证据字典，辨认头重叠、缺失和循环，并重放路径选择。",
   "core_mechanism": "按实例局部变量单向匹配，递归代入有序前提；证据检查器验证替换及字典子项。",
-  "keywords": ["类型类", "字典传递", "实例重叠", "证据检查"],
+  "keywords": [
+    "类型类",
+    "字典传递",
+    "实例重叠",
+    "证据检查"
+  ],
   "run": "python3 trail.py solve examples/nested.json",
   "demo": "demo/nested.replay.json",
   "review": "reviews/",
   "author": "/root/p15",
-  "evidence": ["evidence/research.md", "evidence/stages.md", "evidence/v1-tests.txt", "evidence/v1-sha256.txt"]
+  "evidence": [
+    "evidence/research.md",
+    "evidence/stages.md",
+    "evidence/v1-tests.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/v2-review-cases.json",
+    "evidence/v2-tests.txt",
+    "evidence/v2-sha256.txt"
+  ]
 }

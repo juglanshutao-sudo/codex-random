@@ -35,19 +35,30 @@ def limits(depth, nodes):
         raise Invalid("nodes must be an integer from 1 to 2048")
 
 
+def has_guide(choices, path):
+    return path in choices or any(p.startswith(path + ".") for p in choices)
+
+
 def solve(program, choices, depth=24, nodes=512):
     validate_choices(choices)
     limits(depth, nodes)
     used = set()
     visited = 0
+    deferred = {}
 
-    def visit(goal, path, ancestors):
+    def defer(path, reason):
+        for key in choices:
+            if key == path or key.startswith(path + "."):
+                deferred[key] = reason
+
+    def visit(goal, path, ancestors, level):
         nonlocal visited
         visited += 1
         node = {"path": path, "goal": str(goal)}
-        if goal in ancestors:
+        if goal in ancestors and not has_guide(choices, path):
             return dict(node, status="cycle", ancestor=ancestors[goal])
-        if len(ancestors) > depth:
+        if level > depth:
+            defer(path, "depth_limit")
             return dict(node, status="depth_limit")
         matches = program.matching(goal)
         node["matches"] = sorted(matches)
@@ -68,22 +79,29 @@ def solve(program, choices, depth=24, nodes=512):
         for i, predicate in enumerate(program.rules[instance].needs):
             child_path = path + "." + str(i)
             if visited >= nodes:
+                for j in range(i, len(program.rules[instance].needs)):
+                    defer(path + "." + str(j), "node_limit")
                 return dict(node, status="node_limit", pending=i)
             try:
                 child_goal = instantiate(predicate, bindings)
             except TooLarge:
+                for j in range(i, len(program.rules[instance].needs)):
+                    defer(path + "." + str(j), "term_limit")
                 return dict(node, status="term_limit", pending=i)
-            child = visit(child_goal, child_path, {**ancestors, goal: path})
+            child = visit(child_goal, child_path, {**ancestors, goal: path}, level + 1)
             node["children"].append(child)
         status = "proved" if all(c["status"] == "proved" for c in node["children"]) else "unsatisfied"
         return dict(node, status=status)
 
-    tree = visit(program.goal, "root", {})
-    unused = set(choices) - used
+    tree = visit(program.goal, "root", {}, 0)
+    unused = set(choices) - used - set(deferred)
     if unused:
         raise Invalid("unreached choice: " + sorted(unused)[0])
-    return {"format": "dictionary-trail/1", "policy": "guided" if choices else "strict",
+    report = {"format": "dictionary-trail/1", "policy": "guided" if choices else "strict",
             "choices": choices, "limits": {"depth": depth, "nodes": nodes}, "tree": tree}
+    if deferred:
+        report["deferred_choices"] = deferred
+    return report
 
 
 def replay(program, report):
@@ -99,10 +117,10 @@ def replay(program, report):
     used = set()
     count = 0
 
-    def check(node, expected, path, ancestors):
+    def check(node, expected, path, ancestors, level):
         nonlocal count
         count += 1
-        if len(ancestors) > depth or count > nodes or expected in ancestors:
+        if level > depth or count > nodes or (expected in ancestors and not has_guide(choices, path)):
             raise Invalid("proof exceeds its limits or contains a cycle at " + path)
         fields(node, {"path", "goal", "matches", "instance", "bindings", "children", "status"})
         if node["path"] != path or str(expected) != node["goal"] or node["status"] != "proved":
@@ -124,11 +142,11 @@ def replay(program, report):
         children = node["children"]
         if not isinstance(children, list) or len(children) != len(rule.needs):
             raise Invalid("prerequisite count differs at " + path)
-        args = [check(child, instantiate(need, bindings), path + "." + str(i), ancestors | {expected})
+        args = [check(child, instantiate(need, bindings), path + "." + str(i), ancestors | {expected}, level + 1)
                 for i, (child, need) in enumerate(zip(children, rule.needs))]
         return name + ("(" + ",".join(args) + ")" if args else "")
 
-    dictionary = check(report["tree"], program.goal, "root", set())
+    dictionary = check(report["tree"], program.goal, "root", set(), 0)
     if used != set(choices):
         raise Invalid("certificate contains unused selections")
     return {"verified": True, "policy": report["policy"], "goal": str(program.goal),

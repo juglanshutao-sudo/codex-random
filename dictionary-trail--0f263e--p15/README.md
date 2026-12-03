@@ -22,3 +22,10 @@ python3 -m unittest -v
 **资源和退出码。** 根深度为 0，默认 `--depth 24 --nodes 512`；设置范围分别为 0–40 和 1–2048。类型项最多 255 个符号、48 层，最多接收 128 个实例，每个实例至多 16 项前提。`depth_limit`、`node_limit`、`term_limit` 表示搜索受限；后二者带上下文及首个未能展开的前提索引 `pending`。成功退出 0，未证明的目标退出 1 并输出 JSON 诊断，输入或重放无效退出 2 并写入标准错误。本模型适用于有限、一阶的课程练习。它不处理超类、类型族、Haskell 源码或方法体。
 
 **材料。** [输入来源和能力比较](evidence/research.md)、[试验与阶段记录](evidence/stages.md)、[V0 原始表](evidence/v0-rows.txt)、[测试日志](evidence/v1-tests.txt)、[GHC 例题运行结果](demo/ghc-overlap.json)。独立评审写入 reviews/。
+
+**显式终止递归。** 同一地面目标再次出现且当前路径或后续路径有显式选择时，可继续展开，直到用完选择、达到预算或得到有限证据。没有相关选择的祖先回返仍报告循环。被资源边界阻断的选择列于失败报告的 `deferred_choices`。
+
+```sh
+python3 trail.py solve examples/recursive.json --choices examples/stop.json > /tmp/recursive.proof.json
+python3 trail.py replay examples/recursive.json /tmp/recursive.proof.json
+```
