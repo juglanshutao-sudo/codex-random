@@ -1,0 +1,11 @@
+输入  seed=0
+结论  多个自洽解
+静止  无新增确定位
+线值  latch=?  lamp=?  mirror=?
+反馈分量  latch
+  latch 的未决端 {latch}  到环 latch
+  lamp 的未决端 {latch}  到环 lamp → latch
+  mirror 的未决端 {lamp}  到环 mirror → lamp → latch
+经典解  2 个（检查 8 种赋值，最多展示 3 个解）
+  latch=0  lamp=1  mirror=0
+  latch=1  lamp=1  mirror=0
