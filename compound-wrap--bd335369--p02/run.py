@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import math
 from pathlib import Path
 
 from compound import CASES, audit, donors
@@ -111,7 +110,7 @@ def main():
     row = one["inspected"]
     print(f'bucket {row["k"]}: reference={row["reference"]:.12g}, DFT={row["estimate"]:.12g}')
     print(f'signed error={row["signed_error"]:.6g}, explained wrap={row["explained_wrap"]:.6g}, '
-          f'residual={row["residual"]:.6g}, omitted <= {row["omitted_wrap_bound"]:.4g}')
+          f'residual={row["residual"]:.6g}, omitted <= {row["omitted_wrap_bound_decimal"]}')
     print("source     probability        weighted contribution")
     for item in one["donors"]:
         print(f'{item["source"]:6}     {item["probability"]:.7e}      {item["contribution"]:.7e}')

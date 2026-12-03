@@ -4,14 +4,42 @@
   "path": "compound-wrap--bd335369--p02",
   "title": "折回零格的概率",
   "category": "F",
-  "version": "V1",
-  "status": "V1 完整实验，待独立审查",
+  "version": "V3",
+  "status": "V3 完成作者自验，待独立终验",
   "purpose": "量化同余折回与过强指数倾斜对复合泊松概率桶的影响",
   "user_action": "改变强度、幅值概率、长度和倾斜量，查看每个来源桶及误差",
   "core_mechanism": "在同长离散傅里叶变换上比较指数倾斜，以 Panjer 递推和次数卷积核验分布及折回分解。",
   "form": "纯 Python 标准库离线实验 CLI",
-  "keywords": ["compound Poisson", "Panjer", "指数倾斜", "同余折回", "离散傅里叶变换"],
+  "keywords": [
+    "compound Poisson",
+    "Panjer",
+    "指数倾斜",
+    "同余折回",
+    "离散傅里叶变换"
+  ],
   "run": "python3 -B run.py inspect",
-  "demo": "results/demo.txt",
-  "evidence": {"V0": ["risk.py", "results/risk.json"], "V1": ["run.py", "verify.py", "results/grid.csv", "results/worst.json"]}
+  "demo": "demo.md",
+  "evidence": {
+    "V0": [
+      "risk.py",
+      "results/risk.json"
+    ],
+    "V1": [
+      "run.py",
+      "verify.py",
+      "results/grid.csv",
+      "results/worst.json"
+    ],
+    "V2": [
+      "check_bounds.py",
+      "results/followup/v2-bounds.json"
+    ],
+    "V3": [
+      "followup.md",
+      "followup.py",
+      "results/followup/budget.csv",
+      "results/followup/precision.csv"
+    ]
+  },
+  "review": "reviews/README.md"
 }
