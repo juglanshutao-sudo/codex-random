@@ -1,0 +1,37 @@
+{
+  "name": "cupyard-sprint",
+  "title": "十二只杯子的冲刺 · Cupyard Sprint",
+  "category": "B",
+  "core_mechanism": "把桌面、嵌套杯列、金字塔承托位和左右手各自持有的杯建成游戏状态。抓取时按持杯组拆分，放杯时检查底座或两只支承杯；先从一侧依次搭好三站，再沿同一方向收回三列。三杯和六杯的拆放动作不同。错角释放触发掉杯，须把杯收回才能继续。",
+  "owner": "/root/p09",
+  "project_id": "20261203-28a1b902efaa-P09",
+  "slot": "P09",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "cupyard-sprint--28a1--p09",
+  "keywords": [
+    "sport stacking",
+    "cup stacking",
+    "speed stacks",
+    "cup pyramid",
+    "3-6-3",
+    "3-3-3",
+    "upstack",
+    "downstack",
+    "stacking cups",
+    "竞技叠杯",
+    "速叠杯",
+    "竞速叠杯",
+    "飞叠杯",
+    "双手分杯"
+  ],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": [
+    "index.html",
+    "evidence/desktop-upstack.png",
+    "evidence/touch-pyramid.png",
+    "evidence/sample-run.json"
+  ],
+  "review": "REVIEW.md"
+}
