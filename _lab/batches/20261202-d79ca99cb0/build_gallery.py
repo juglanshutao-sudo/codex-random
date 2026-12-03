@@ -13,7 +13,7 @@ def render():
     text = [
         '# 自主研发实验室 · 20261202-d79ca99cb0', '',
         '各入口按槽位和用途排列。能直接运行的命令均从相应项目目录执行。',
-        '', '[选题与查重](discovery.md) · [登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/d0028e907100e97f7d1fdf8cae7a4accfa9d091e) · [全仓分类索引](../../catalog/README.md)',
+        '', '[交付与研究结论](DELIVERY.md) · [选题与查重](discovery.md) · [登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/d0028e907100e97f7d1fdf8cae7a4accfa9d091e) · [全仓分类索引](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)',
         '', '| 项目 | 类别与机制 | 实际状态 | 体验、运行与审查 |',
         '|---|---|---|---|',
     ]
@@ -59,10 +59,12 @@ def render_html():
                        f'alt="{escape(record["title"])}演示画面"></a>')
         if str(record.get('demo', '')).lower().endswith(('.ogg', '.opus', '.mp3', '.wav', '.flac')):
             links.append(f'<audio controls preload="none" aria-label="试听" src="{escape(prefix + record["demo"])}"></audio>')
+        verdict = record.get('research_result')
+        result = f'<p class="result">研究结论 · {escape(verdict)}</p>' if verdict else ''
         key = record['category']
         rows.append(f'<article data-category="{key}"><span class="slot">{item["slot"]}</span><div>'
                     f'<h2>{escape(record["title"])}</h2><p>{escape(record["core_mechanism"])}</p>'
-                    f'<nav class="links">{"".join(links)}</nav>{run}</div>'
+                    f'{result}<nav class="links">{"".join(links)}</nav>{run}</div>'
                     f'<div class="state">{preview}<strong>{categories[key]}</strong>{escape(record["status"])}</div></article>')
     return (HERE / 'gallery-template.html').read_text().replace('@@OPTIONS@@', ''.join(options)).replace('@@ROWS@@', '\n'.join(rows))
 

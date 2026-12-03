@@ -57,3 +57,7 @@ python check_audio.py
 每个乐章有独立页码。节点较少时，可从主谱右侧的小表读出走位。节点数超过六个或数字较宽时，主谱列出坐标表所在页，附页逐行给出时刻、敲击者与听者的平面位置。超过三行的动作提示也有专用提示页；换页时会重印当下的时刻并标记 *continued*。地图根据木条及两人路线取景，可使用负坐标或高于 5 米的纵坐标。
 
 绘制中文谱可安装 Noto Sans CJK。使用 CFF 轮廓的该字体时，还需 Poppler 的 `pdftocairo`，用于把可选择的中文文字嵌入 PDF。印谱回归测试使用 Poppler 的 `pdftotext`，运行 `python -m unittest -v test_score`。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

@@ -18,6 +18,10 @@ def exercise(browser, url, width, height, name):
         page.evaluate('document.fonts.ready')
         rows = page.locator('article:visible')
         assert rows.count() == 16
+        assert rows.get_by_role('link', name='体验与演示').count() == 16
+        assert rows.get_by_role('link', name='独立审查').count() == 16
+        assert rows.get_by_role('link', name='运行说明').count() == 16
+        page.screenshot(path=OUT / f'{name}-catalogue.png')
         page.get_by_label('类别', exact=True).select_option('F')
         assert rows.count() == 4
         page.get_by_label('查找项目').fill('潮峰')
