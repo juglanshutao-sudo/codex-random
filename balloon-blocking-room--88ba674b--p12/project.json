@@ -10,7 +10,7 @@
   "summary": "给三格漫画安排对白、尾尖与读序，定位遮住字或脸的气泡，导出 SVG 字层。",
   "user_action": "导入页图和带角色名的剧本，为分格标出说话者及遮挡保护区；拖气泡、改宽度和尾尖，按预定台词顺序逐格预读，再把对白层放回绘图软件。",
   "inputs_outputs": "本地 PNG/JPEG、分格与角色标注、分行脚本 → 带稳定对白 ID 的透明 SVG 字幕层、合成 PNG 校样及可携原图重开的工程。",
-  "status": "独立终验中",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "source_commit": "3ebdb191a7a7fc55ad44fb95ea1dd030b5555dbd",
   "run": "python -m http.server 8000 --bind 127.0.0.1",

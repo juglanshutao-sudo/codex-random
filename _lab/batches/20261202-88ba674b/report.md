@@ -1,6 +1,6 @@
 # 20261202-88ba674b · 作品与交付记录
 
-本批有 16 个独立项目。当前 13/16 项的最终源码已由独立评审通过。研究项目 P01–P04 各设文献、方法、复现三项独立责任。P05–P08 的需求依据来自馆藏知识库、气象探空与行星和海洋数据处理流程；P12 的依据来自漫画出版社和职业字师的交稿要求。[逐项立项、需求出处与三个参照](briefs.json) · [主索引](../../catalog/README.md)
+本批有 16 个独立项目。当前 16/16 项的最终源码已由独立评审通过。研究项目 P01–P04 各设文献、方法、复现三项独立责任。P05–P08 的需求依据来自馆藏知识库、气象探空与行星和海洋数据处理流程；P12 的依据来自漫画出版社和职业字师的交稿要求。[逐项立项、需求出处与三个参照](briefs.json) · [主索引](../../catalog/README.md)
 
 ## 先体验哪一项
 
@@ -20,12 +20,14 @@
 | P08 | [浮标等压剖面对照](../../../float-isobars--88ba674b--p08/) · 实用软件 | 对同一 Argo 浮标两期等压温盐值做差，追查原始层号，并比较质控门槛的后果。 | V3 · 研发与独立复验通过 | [演示](../../../float-isobars--88ba674b--p08/evidence/gap-policy.tsv) · [运行](../../../float-isobars--88ba674b--p08/README.md) · [产品](reviews/P08-product.md) · `363878f` |
 | P09 | [最后一接 · The Last Catch](../../../last-catch--88ba674b--p09/) · 完整游戏 | 分开录制飞人与接手的动作，再把两轨放在一起演四幕空中飞人。 | V3 · 研发与独立复验通过 | [演示](../../../last-catch--88ba674b--p09/evidence/performance.mp4) · [运行](../../../last-catch--88ba674b--p09/README.md) · [产品](reviews/P09-product.md) · `65ba885c` |
 | P10 | [失落的字幕卡 · Intertitle Splicer](../../../intertitle-splicer--88ba674b--p10/) · 完整游戏 | 比对默片前后镜头与档案原页，恢复或补写字幕，并输出有署名的样片。 | V3 · 研发与独立复验通过 | [演示](../../../intertitle-splicer--88ba674b--p10/sample/roof.webm) · [运行](../../../intertitle-splicer--88ba674b--p10/README.md) · [产品](reviews/P10-product.md) · `baf05c2a` |
-| P11 | [檐下风弦 · Eave Strings](../../../eave-strings--88ba674b--p11/) · 视觉与交互 | 绘制风力与风向，合成四组弦的泛音交替，独听并保存自己的风谱。 | V3 · 独立终验中 | [演示](../../../eave-strings--88ba674b--p11/samples/through-draft.wav) · [运行](../../../eave-strings--88ba674b--p11/README.md) · [产品](reviews/P11-product.md) · `1b5fba72` |
-| P12 | [对白落位 · Balloon Blocking Room](../../../balloon-blocking-room--88ba674b--p12/) · 创作工具 | 给三格漫画安排对白、尾尖与读序，定位遮住字或脸的气泡，导出 SVG 字层。 | V3 · 独立终验中 | [演示](../../../balloon-blocking-room--88ba674b--p12/samples/coast-proof.png) · [运行](../../../balloon-blocking-room--88ba674b--p12/README.md) · [产品](reviews/P12-product.md) · `3ebdb191` |
+| P11 | [檐下风弦 · Eave Strings](../../../eave-strings--88ba674b--p11/) · 视觉与交互 | 绘制风力与风向，合成四组弦的泛音交替，独听并保存自己的风谱。 | V3 · 研发与独立复验通过 | [演示](../../../eave-strings--88ba674b--p11/samples/through-draft.wav) · [运行](../../../eave-strings--88ba674b--p11/README.md) · [产品](reviews/P11-product.md) · `1b5fba72` |
+| P12 | [对白落位 · Balloon Blocking Room](../../../balloon-blocking-room--88ba674b--p12/) · 创作工具 | 给三格漫画安排对白、尾尖与读序，定位遮住字或脸的气泡，导出 SVG 字层。 | V3 · 研发与独立复验通过 | [演示](../../../balloon-blocking-room--88ba674b--p12/samples/coast-proof.png) · [运行](../../../balloon-blocking-room--88ba674b--p12/README.md) · [产品](reviews/P12-product.md) · `3ebdb191` |
 | P13 | [回不到原调的合唱](../../../comma-pump-choir--88ba674b--p13/) · 基础系统 | 用精确频率比查出各声部无法同时满足的要求，逐案试听由哪一声部承担音差。 | V3 · 研发与独立复验通过 | [演示](../../../comma-pump-choir--88ba674b--p13/examples/choices/L008-T.wav) · [运行](../../../comma-pump-choir--88ba674b--p13/README.md) · [产品](reviews/P13-product.md) · `94846a83` |
 | P14 | [令牌在哪里长回来](../../../privilege-ring--88ba674b--p14/) · 基础系统 | 为同一令牌环初态找到最快恢复、有限的最慢调度或能永久拖延的闭环。 | V3 · 研发与独立复验通过 | [演示](../../../privilege-ring--88ba674b--p14/evidence/one-start.txt) · [运行](../../../privilege-ring--88ba674b--p14/README.md) · [产品](reviews/P14-product.md) · `23b70246` |
-| P15 | [四人两绳的分数舞台](../../../tangle-fraction-stage--88ba674b--p15/) · 基础系统 | 从两绳的分数生成盲发指挥卡，让四位持绳者通过旋转与换位回到零态。 | V3 · 独立终验中 | [演示](../../../tangle-fraction-stage--88ba674b--p15/examples/dance.pdf) · [运行](../../../tangle-fraction-stage--88ba674b--p15/README.md) · [产品](reviews/P15-product.md) · `1a479e77` |
+| P15 | [四人两绳的分数舞台](../../../tangle-fraction-stage--88ba674b--p15/) · 基础系统 | 从两绳的分数生成盲发指挥卡，让四位持绳者通过旋转与换位回到零态。 | V3 · 研发与独立复验通过 | [演示](../../../tangle-fraction-stage--88ba674b--p15/examples/dance.pdf) · [运行](../../../tangle-fraction-stage--88ba674b--p15/README.md) · [产品](reviews/P15-product.md) · `1a479e77` |
 | P16 | [不能拆散的展墙](../../../consecutive-gallery--88ba674b--p16/) · 基础系统 | 为有连续陈列约束的展品计数、按编号选挂法，并展示冲突卡与撤卡见证。 | V3 · 研发与独立复验通过 | [演示](../../../consecutive-gallery--88ba674b--p16/evidence/lesson.txt) · [运行](../../../consecutive-gallery--88ba674b--p16/README.md) · [产品](reviews/P16-product.md) · `3bf83193` |
+
+四件浏览器作品另有[图像入口](play.html)，可在本地从仓库目录开启 HTTP 服务后进入。全部 16 个项目的本地链接、媒体、PDF 与运行入口另经[打包巡检](package-check.md)。
 
 ## 本地运行
 
