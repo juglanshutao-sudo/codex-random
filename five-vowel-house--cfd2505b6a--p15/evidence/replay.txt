@@ -1,0 +1,16 @@
+Ledger matches all 426 original tokens at their inclusive source columns.
+normal: both accept
+wrong vowel: both reject at 2:8
+hidden Y: both reject at 1:3
+Unicode lookalike: both reject at 1:4
+zero vowel: both reject at 1:1
+numeric substitution: both reject at 1:4
+hyphen: both reject at 1:4
+empty: both reject at 1:1
+orphan apostrophe: both reject at 1:4
+PDF page 2: 16 printed lines match a.txt exactly.
+PDF page 3: 16 printed lines match e.txt exactly.
+PDF page 4: 16 printed lines match i.txt exactly.
+PDF page 5: 16 printed lines match o.txt exactly.
+PDF page 6: 15 printed lines match u.txt exactly.
+PDF: all 8 pages and bookmarks present; notes above footer.
