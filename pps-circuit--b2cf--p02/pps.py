@@ -97,12 +97,19 @@ def describe(result):
     return f"{' → '.join(result['order'])}   方差 {result['variance']}   零对 {len(result['zero_pairs'])}"
 
 
+def parse_start(text):
+    try:
+        return F(text)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise argparse.ArgumentTypeError("起点须为有限有理数，分母须非零") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs="?", default="samples/main.csv")
     parser.add_argument("-n", type=int, default=3, help="样本数")
     parser.add_argument("--all", action="store_true", help="固定首项遍历循环顺序")
-    parser.add_argument("--start", type=F, help="检查输入清册的起点，可用分数")
+    parser.add_argument("--start", type=parse_start, help="检查输入清册的起点，可用分数")
     parser.add_argument("--json", type=Path, help="保存起点、矩阵、样本和比较")
     args = parser.parse_args()
     try:

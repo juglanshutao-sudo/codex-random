@@ -1,5 +1,7 @@
 import itertools
 import unittest
+import subprocess
+import sys
 from fractions import Fraction as F
 
 from experiment import check
@@ -27,6 +29,16 @@ class DesignTests(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError):
                             design(units, n)
+
+    def test_start_cli(self):
+        for value, code, message in [("1/0", 2, "分母须非零"), ("abc", 2, "起点须为"),
+                                     ("4", 2, "起点必须在"), ("3/2", 0, "HT 46")]:
+            with self.subTest(value=value):
+                proc = subprocess.run([sys.executable, "-B", "pps.py", "--start", value],
+                                      capture_output=True, text=True)
+                self.assertEqual(proc.returncode, code)
+                self.assertIn(message, proc.stdout + proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
 
     def test_invalid_inputs(self):
         for frame, n in [([], 1), ([Unit("", 1, 0)], 1), ([Unit("a", 0, 0)], 1),
