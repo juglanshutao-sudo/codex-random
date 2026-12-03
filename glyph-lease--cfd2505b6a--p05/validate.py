@@ -62,6 +62,25 @@ def main():
     assert check_program(scene)["stats"]["loads"] == 9
     all_blank = dict(width=1,height=1,glyphs={"off":[0]*8},frames=[{"cells":[["off"]],"ms":65535}])
     assert check_program(all_blank)["ops"] == [["WAIT",65535]]
+    # Single-controller 20x4 shares CGRAM across all four physical display lines.
+    panel = dict(width=20, height=4, glyphs=bank, frames=[
+        {"cells":[[names[(c+r)%8] for c in range(20)] for r in range(4)], "ms":300},
+        {"cells":[[names[1+(c+r)%8] for c in range(20)] for r in range(4)], "ms":500}])
+    assert check_program(panel)["stats"]["guard_blanks"] > 0
+    from PIL import Image
+    from preview import export_gif
+    long_hold = {"width":1, "height":1, "glyphs":{}, "frames":[{"cells":[[None]],"ms":65535}]*11}
+    snaps, hazards = replay(check_program(long_hold))
+    with tempfile.TemporaryDirectory() as temp:
+        target = Path(temp)/"hold.gif"
+        export_gif(target,snaps,1,1)
+        with Image.open(target) as animation:
+            times = []
+            for i in range(animation.n_frames):
+                animation.seek(i)
+                times.append(animation.info["duration"])
+            assert len(times)==11 and sum(times)==720890
+        print("长驻留 GIF：11 个稳定画面，共 720890 ms；20×4 跨行字模逐格通过。")
     rng = random.Random(44780)
     bank = {f"p{i}":[i+1]*8 for i in range(14)}
     bank["twin"] = bank["p0"]

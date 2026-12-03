@@ -1,15 +1,23 @@
 {
-  "batch_id":"20261202-cfd2505b6a",
-  "project_id":"20261202-cfd2505b6a-P05",
-  "title":"第九个字模",
-  "category":"D",
-  "core_mechanism":"在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
-  "keywords":["HD44780","CGRAM","DDRAM","5×8","字符液晶","槽分配","独立重放"],
-  "status":"v1_review_ready",
-  "version":"V1",
-  "run":"python glyph.py compile examples/ferry.json -o ferry.ops.json",
-  "demo":"python glyph.py replay examples/ferry.ops.json --frame 7",
-  "artifact":"examples/ferry.gif",
-  "validation":"python validate.py",
-  "license":"MIT"
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P05",
+  "title": "第九个字模",
+  "category": "D",
+  "core_mechanism": "在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
+  "keywords": [
+    "HD44780",
+    "CGRAM",
+    "DDRAM",
+    "5×8",
+    "字符液晶",
+    "槽分配",
+    "独立重放"
+  ],
+  "status": "V2 修正待复验",
+  "version": "V2",
+  "run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+  "demo": "examples/ferry.gif",
+  "artifact": "examples/ferry.gif",
+  "validation": "python validate.py",
+  "license": "MIT"
 }

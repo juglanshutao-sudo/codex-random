@@ -18,22 +18,36 @@ def terminal(snap, w, h):
 
 
 def export_gif(path, frames, w, h):
+    from io import BytesIO
     from PIL import Image, ImageDraw
-    # Keep one end-to-end pass; the controller starts with a cleared window.
+    # One global palette permits independent full-screen image blocks.
+    # Saving all frames through Pillow would coalesce adjacent identical images,
+    # then overflow the GIF delay field on long, perfectly valid holds.
     pitch, margin = 5, 10
-    images = []
-    for snap in frames:
-        image = Image.new("RGB", (w*6*pitch + 2*margin, h*10*pitch + 2*margin), "#bed0a2")
-        pen = ImageDraw.Draw(image)
-        for i, glyph in enumerate(snap.pixels):
-            row, col = divmod(i, w)
-            for y, bits in enumerate(glyph):
-                for x in range(5):
-                    left = margin + (col*6+x)*pitch
-                    top = margin + (row*10+y)*pitch
-                    color = "#1d4235" if bits & (16 >> x) else "#b1c699"
-                    pen.rectangle((left, top, left+pitch-2, top+pitch-2), fill=color)
-        images.append(image)
-    # GIF delays use centiseconds; retain original integer times in WAIT.
-    images[0].save(path, format="GIF", save_all=True, append_images=images[1:],
-                   duration=[max(10, (s.ms+5)//10*10) for s in frames], disposal=1)
+    palette = (190, 208, 162, 29, 66, 53, 177, 198, 153, 0, 0, 0)
+    total_ms = emitted_cs = 0
+    with open(path, "wb") as output:
+        for n, snap in enumerate(frames):
+            image = Image.new("P", (w*6*pitch + 2*margin, h*10*pitch + 2*margin), 0)
+            image.putpalette(palette)
+            pen = ImageDraw.Draw(image)
+            for i, glyph in enumerate(snap.pixels):
+                row, col = divmod(i, w)
+                for y, bits in enumerate(glyph):
+                    for x in range(5):
+                        left = margin + (col*6+x)*pitch
+                        top = margin + (row*10+y)*pitch
+                        pen.rectangle((left, top, left+pitch-2, top+pitch-2),
+                                      fill=1 if bits & (16 >> x) else 2)
+            total_ms += snap.ms
+            delay_cs = max(1, (total_ms+5)//10 - emitted_cs)
+            emitted_cs += delay_cs
+            block = BytesIO()
+            image.save(block, format="GIF", optimize=False, duration=10*delay_cs, disposal=1)
+            data = block.getvalue()
+            # Header + logical screen descriptor + global colour table.
+            start = 13 + 3*(2 << (data[10] & 7))
+            if n == 0:
+                output.write(data[:start])
+            output.write(data[start:-1])  # GCE and image, excluding the trailer
+        output.write(b";")

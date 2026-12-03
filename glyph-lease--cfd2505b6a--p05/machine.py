@@ -14,8 +14,8 @@ def dimensions(obj):
     if not isinstance(obj, dict):
         raise ValueError("根节点须为对象")
     w, h = obj.get("width"), obj.get("height")
-    if not integer(w, 1, 40) or not integer(h, 1, 2):
-        raise ValueError("width 须为 1–40，height 须为 1–2")
+    if not integer(h, 1, 4) or h == 3 or not integer(w, 1, 20 if h == 4 else 40):
+        raise ValueError("单控制器支持 1 或 2 行 × 1–40 列，以及 4 行 × 1–20 列")
     return w, h
 
 
