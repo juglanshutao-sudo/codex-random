@@ -1,0 +1,13 @@
+[001] C1 ← C0 调用 out(X,Y) 栈底界=0 取 C1/K6 out(X,Y)@6:1；待试 C1/K7 out(c,c)@7:1
+[002] C2 ← C1 调用 choose(X,Y) 栈底界=1 取 C2/K4 choose(X,Y)@4:1；待试 C2/K5 choose(z,z)@5:1
+[003] C3 ← C2 调用 shade(X) 栈底界=2 取 C3/K1 shade(a)@1:1；待试 C3/K2 shade(b)@2:1 | C3/K3 shade(b)@3:1
+[004] !@4:26 属于 C2 界=1
+      移除 C3/K2 shade(b)@2:1 | C3/K3 shade(b)@3:1 | C2/K5 choose(z,z)@5:1
+      保留 C1/K7 out(c,c)@7:1
+[005] C4 ← C2 调用 shade(Y) 栈底界=1 取 C4/K1 shade(a)@1:1；待试 C4/K2 shade(b)@2:1 | C4/K3 shade(b)@3:1
+[006] !@1:11 属于 C0 界=0
+      移除 C4/K2 shade(b)@2:1 | C4/K3 shade(b)@3:1 | C1/K7 out(c,c)@7:1
+      保留 无
+[007] 答案 1  X=a, Y=a
+      证明 C1/K6 out(X,Y)@6:1 → C2/K4 choose(X,Y)@4:1 → C3/K1 shade(a)@1:1 → C4/K1 shade(a)@1:1
+exhausted · 1 个答案 · 7 步

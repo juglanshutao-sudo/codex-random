@@ -25,7 +25,13 @@ def describe(event):
     if kind == "redo":
         return prefix + "回溯至 " + event["candidate"]
     binding = ", ".join(f"{k}={v}" for k, v in event["binding"].items()) or "true"
-    return prefix + f'答案 {event["index"]}  {binding}'
+    output = prefix + f'答案 {event["index"]}  {binding}'
+    if "proof" in event:
+        if event["same_binding_as"] is not None:
+            output += f' （与第 {event["same_binding_as"]} 解同值）'
+        steps = " → ".join(event["proof"]) or "查询直接成功"
+        output += "\n      证明 " + steps
+    return output
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="逐解执行微型 Horn 程序，查看 ! 的调用边界")
@@ -36,11 +42,12 @@ def main(argv=None):
     mode.add_argument("--json", action="store_true", help="输出完整 JSON 事件数组")
     mode.add_argument("--next", action="store_true", help="每个答案后按回车继续，q 结束")
     ap.add_argument("--trace", action="store_true", help="输出调用、选择与剪枝事件")
+    ap.add_argument("--proofs", action="store_true", help="逐解打印成功使用的子句，标出先前同值答案")
     args = ap.parse_args(argv)
     try:
         clauses = program(args.file.read_text(encoding="utf-8"), args.file.name)
         goals, variables = query(args.query)
-        stream = walk(clauses, goals, variables, args.limit)
+        stream = walk(clauses, goals, variables, args.limit, proofs=args.proofs)
         if args.json:
             events = list(stream)
             print(json.dumps(events, ensure_ascii=False, indent=2))

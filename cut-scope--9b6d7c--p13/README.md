@@ -91,3 +91,17 @@ python3 tests/compare.py swi
 - *Simply Logical* 第 3.1 节以 `brother_of` 的无限 SLD 子树展示按深度遍历可能永远到不了后面的成功叶。本例 `truncated.pl` 把一个外层 gold 放在递归之后，用预算返回部分答案，有限的无 cut 对照则在边表上逐枝枚举。[Simply Logical · SLD-resolution](https://book.simply-logical.space/src/text/1_part_i/3.1.html)
 
 源码按职责分为[语法与项](horn.py)、[合一与搜索](solver.py)、[终端入口](cut_scope.py)。V0 仅检验栈边界；V1 加入解析、求解、交互逐解、轨迹和外部比对。此轮验证覆盖所列有限输入和显式截断，独立评审尚待进行。
+
+## V2 · 同一个绑定为什么出现两次
+
+独立评审的程序含两行相同的事实。V1 在答案行只能看到相同的值，需要逐步倒查两次回溯。V2 的 `--proofs` 将每次成功真正用过的子句与答案放在一起，并标出第一次出现该绑定的答案号。它可以和 `--next`、`--json` 分别组合。
+
+```sh
+python3 cut_scope.py examples/proofs.pl 'out(X,Y)' --trace --proofs
+python3 cut_scope.py examples/proofs.pl 'out(X,Y), !' --trace --proofs
+python3 tests/proofs.py
+```
+
+第 2、3 解都是 `X=a, Y=b`，各自证明的最后一步分别选中第 2、3 行。第 4 解 `c,c` 的证明只有外层事实。加入查询层 cut 后，内部 cut 先保留外层，外层 cut 再删除外层备用子句与右侧的两个 shade 候选，只剩第 1 解。两项专门测试检查同值标记、复原的证明链和两个 cut 各自删除的候选号。[逐解证明](evidence/proofs.txt) · [双 cut 回放](evidence/two-cuts.txt) · [首轮独立评审](reviews/systems-v1.md)
+
+证明列记录成功分支；失败尝试及已移除的可能性仍在 `--trace` 的调用和剪枝事件里。V2 保持 V1 的平坦项输入范围。
