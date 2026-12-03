@@ -1,0 +1,11 @@
+V1 f491df993a66eefaccb07e18b9bcd5dd1abbe24e / independent reviewer A / Python 3.12.14
+python -B study.py run --input a-case.json --lengths 100 10000
+{'stationary': [0.24999999999999994, 0.25000000000000006, 0.24999999999999997, 0.24999999999999994], 'positive_groups': [True, True], 'lag1': [[0.5, 0.5000000000000001], [0.49999999999999994, 0.5000000000000001]], 'lag2': [[0.5, 0.5], [0.5000000000000001, 0.5]], 'ck_max': 2.220446049250313e-16, 'exit_spread': 0.6000000000000001, 'order1': 0.6931471805599452, 'order2': 0.5004024235381878, 'cmi': 0.19274475702175742}
+[{'seed': 20261202, 'n': 100, 'loss1': 0.694093332656906, 'loss2': 0.5069977031389654, 'gain': 0.18709562951794056, 'filter': 0.5041569707662209, 'population1': 0.6940285092011378, 'population2': 0.5036086624019609, 'unseen_histories': 0}, {'seed': 20261202, 'n': 10000, 'loss1': 0.6932093689809989, 'loss2': 0.504388321084706, 'gain': 0.18882104789629295, 'filter': 0.5041569707662209, 'population1': 0.6932653012517606, 'population2': 0.500670473196541, 'unseen_histories': 0}]
+('ln2-h(.2)', 0.19274475702175742)
+('stationary', 100, 'wins / seeds', 2, 16)
+('stationary', 1000, 'wins / seeds', 9, 16)
+('stationary', 10000, 'wins / seeds', 14, 16)
+('point', 100, 'wins / seeds', 1, 16)
+('point', 1000, 'wins / seeds', 5, 16)
+('point', 10000, 'wins / seeds', 12, 16)

@@ -1,0 +1,48 @@
+{
+  "commit": "aeb6fe2c8ce1e7aa002700dc55ae4e4c285282ea",
+  "reviewer": "/root",
+  "result": "真实导出添加未知顶层 groups 后，写出与重开成功，未知结构逐值保持。修改的来源均只变更各自的 file 或 local_file。",
+  "commands": [
+    [
+      [
+        "python",
+        "-B",
+        "demo.py"
+      ],
+      0,
+      "{\n  \"native_input_sha256\": \"3876e945ad5abc62d6c3bb1b3e171df06f3c2eb9e3f029725995f624084c47fb\",\n  \"unbound_preview\": {\n    \"counts\": {\n      \"ambiguous\": 2,\n      \"matched\": 1,\n      \"external\": 1,\n      \"unsupported_source\": 1\n    },\n    \"unresolved\": 2\n  },\n  \"confirmed\": {\n    \"bound\": 2,\n    \"mapped\": 1,\n    \"external\": 1,\n    \"unsupported_source\": 1\n  },\n  \"all_json_differences\": [\n    \"/sources/0/settings/file\",\n    \"/sources/1/settings/loca",
+      ""
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      0,
+      "",
+      "......\n----------------------------------------------------------------------\nRan 6 tests in 0.494s\n\nOK\n"
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "rehome.py",
+        "/tmp/tmpv8_2mrq2/input.json",
+        "--root",
+        "samples/media",
+        "--config",
+        "sample-rules.json",
+        "--output",
+        "/tmp/tmpv8_2mrq2/copy.json"
+      ],
+      0,
+      "{\n  \"mode\": \"apply\",\n  \"changed\": 3,\n  \"unresolved\": 0,\n  \"counts\": {\n    \"bound\": 2,\n    \"mapped\": 1,\n    \"external\": 1,\n    \"unsupported_source\": 1\n  },\n  \"entries\": [\n    {\n      \"source_index\": 0,\n      \"name\": \"Amber card\",\n      \"uuid\": \"61e489dc-0458-475f-b5e8-91fc7fad4edc\",\n      \"kind\": \"image_source\",\n      \"pointer\": \"/sources/0/settings/file\",\n      \"old\": \"/tmp/obs07-test/old-media/prelude/title.png\",\n      \"status\": \"bound\",\n      \"",
+      ""
+    ]
+  ]
+}
