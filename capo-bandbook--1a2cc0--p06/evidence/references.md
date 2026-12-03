@@ -23,3 +23,5 @@
 核对日期 2026-12-02（文档与使用者原帖，未运行这三项商业/参考程序）。能力对照重点为 ChordPro 的 key/capo 元数据和音节锚点、OnSong 的固定实音与吉他调形、SongBook 的临时转调与原稿保全。范围差距包括 ChordPro 的完整绘谱格式、OnSong 舞台控制、SongBook 曲库。来源文章说明了单个排练者的流程；双文件和打印夹为本项目推断的解决方式。
 
 [ChordPro CLI 原生 decapo](https://www.chordpro.org/chordpro/using-chordpro/) 文档专门举出贝斯手随变调夹吉他合奏的场景。[官方 Preview Tasks](https://chordpro.org/chordpro/chordpro-gui-tasks/) 提供半音步数、随调号和统一升/降号的拼写选择。本项目 V1 以目标调的字母级数拼写，未提供统一升降号选择。
+
+V3 实测能力与参照差距（2026-12-03）。ChordPro 的入门原谱实测 17 行均成功导入并保留副歌与演奏提示，源 capo=2 的独立样例则分别导出两谱。程序支持固定调与常用 ChordPro 的严格子集，大型 songbook、动态转调和插件指令超出当前范围。OnSong 的固定实音及独立夹位以三品和一品实核，分别得到 C/E 和 D/F# 的按法，同为实音 Eb/G；舞台脚踏与实时乐队同步仍由原有演出软件承担。SongBook 的升降号统一已加入 CLI，读回结果见 v3-spelling.txt，曲库和播放列表管理仍由使用者已有的工具承担。依据为参考产品官方文档及本项目实测。

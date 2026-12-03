@@ -5,6 +5,10 @@ import re
 NATURAL = dict(zip("CDEFGAB", [0, 2, 4, 5, 7, 9, 11]))
 MAJOR = "C Db D Eb E F F# G Ab A Bb B".split()
 MINOR = "C C# D Eb E F F# G G# A Bb B".split()
+SPELLINGS = {
+    "sharps": "C C# D D# E F F# G G# A A# B".split(),
+    "flats": "C Db D Eb E F Gb G Ab A Bb B".split(),
+}
 NOTE = r"[A-G](?:#{1,2}|b{1,2}|♯{1,2}|♭{1,2})?"
 KEY = re.compile(rf"({NOTE})(m?)")
 QUALITY = re.compile(r"(?:(?:maj|min|dim|aug|sus|add|omit|alt|no|M|m|Δ|°|ø|o|[-+()#,b♯♭0-9])|/9)*")
@@ -52,20 +56,22 @@ class Key:
         return Key(names[(pitch(self.tonic) + semitones) % 12], self.mode)
 
 
-def spell(note, before, after):
+def spell(note, before, after, spelling):
+    target = pitch(note) + pitch(after.tonic) - pitch(before.tonic)
+    if spelling in SPELLINGS:
+        return SPELLINGS[spelling][target % 12]
     letters = list(NATURAL)
     distance = letters.index(after.tonic[0]) - letters.index(before.tonic[0])
     letter = letters[(letters.index(note[0]) + distance) % 7]
-    target = pitch(note) + pitch(after.tonic) - pitch(before.tonic)
     alteration = (target - NATURAL[letter] + 6) % 12 - 6
     if abs(alteration) <= 2:
         return letter + ("#" * alteration if alteration > 0 else "b" * -alteration)
     return MAJOR[target % 12]
 
 
-def chord(text, before, after):
+def split_chord(text):
     if text.startswith("*") or text.upper() in {"N.C.", "NC", "N.C"}:
-        return text
+        return None
     wrapped = text.startswith("(") and text.endswith(")")
     token = text[1:-1] if wrapped else text
     root_match = re.match(NOTE, token)
@@ -76,17 +82,25 @@ def chord(text, before, after):
     quality = suffix[:bass.start()] if bass else suffix
     if not QUALITY.fullmatch(quality) or quality.count("(") != quality.count(")") or quality.count("/9") > 1:
         raise ChartError(f"unsupported chord [{text}]; check its suffix and slash bass")
-    out = spell(root_match.group(), before, after) + quality
+    return root_match.group(), quality, bass[1] if bass else None, wrapped
+
+
+def chord(text, before, after, spelling):
+    parts = split_chord(text)
+    if parts is None:
+        return text
+    root, quality, bass, wrapped = parts
+    out = spell(root, before, after, spelling) + quality
     if bass:
-        out += "/" + spell(bass[1], before, after)
+        out += "/" + spell(bass, before, after, spelling)
     return "(" + out + ")" if wrapped else out
 
 
-def rewrite_line(line, before, after):
+def rewrite_line(line, before, after, spelling="key"):
     remainder = BRACKET.sub("", line)
     if "[" in remainder or "]" in remainder:
         raise ChartError("unmatched chord bracket")
-    return BRACKET.sub(lambda m: "[" + chord(m[1], before, after) + "]", line)
+    return BRACKET.sub(lambda m: "[" + chord(m[1], before, after, spelling) + "]", line)
 
 
 @dataclass
@@ -103,15 +117,15 @@ class Song:
     capo: int
     meta: dict
 
-    def part(self, key, capo):
+    def part(self, key, capo, spelling):
         output = []
         for line in self.lines:
             if line.kind in {"key", "capo"}:
                 continue
             if line.kind == "lyric":
-                output.append(rewrite_line(line.raw, self.key, key))
+                output.append(rewrite_line(line.raw, self.key, key, spelling))
             elif line.kind in COMMENTS:
-                output.append("{" + line.kind + ": " + rewrite_line(line.value, self.key, key) + "}")
+                output.append("{" + line.kind + ": " + rewrite_line(line.value, self.key, key, spelling) + "}")
             else:
                 output.append(line.raw)
         return "\n".join(["{key: " + str(key) + "}", "{capo: " + str(capo) + "}", *output]) + "\n"
@@ -181,11 +195,15 @@ def parse(text, source_key=None):
     return Song(lines, Key.parse(key_text), int(meta.get("capo", 0)), meta)
 
 
-def arrange(song, target, transpose, capo):
+def arrange(song, target, transpose, capo, spelling="key"):
     if not 0 <= capo <= 11:
         raise ChartError("target capo must be an integer from 0 through 11")
     concert = Key.parse(target) if target else song.key.shift(song.capo + transpose)
     if concert.mode != song.key.mode:
         raise ChartError("target key must retain the original major/minor mode")
     shape = concert.shift(-capo)
-    return song.part(concert, 0), song.part(shape, capo)
+    if spelling in SPELLINGS:
+        names = SPELLINGS[spelling]
+        concert = Key(names[pitch(concert.tonic)], concert.mode)
+        shape = Key(names[pitch(shape.tonic)], shape.mode)
+    return song.part(concert, 0, spelling), song.part(shape, capo, spelling)

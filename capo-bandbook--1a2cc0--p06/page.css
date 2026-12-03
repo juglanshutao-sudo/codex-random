@@ -23,7 +23,9 @@ h3{font:600 1.35rem Georgia,serif;margin:1.65rem 0 .55rem;break-after:avoid}
 .cell b{font:650 .88rem/1.2 "IBM Plex Mono",monospace;color:var(--green);min-height:1.1em;padding-right:.06em}
 .cell b:empty{padding:0}
 .cell span{white-space:pre-wrap;min-height:1.35em}
-.instrumental .cell b:not(:empty){padding-right:.7em}
+.instrumental{display:flex;flex-wrap:wrap;gap:.32em .65em;font:600 1rem/1.7 "IBM Plex Mono",monospace}
+.measure{display:inline-flex;flex-wrap:wrap;gap:.4em;align-items:baseline;max-width:100%;color:var(--muted)}
+.measure b{font:inherit;color:var(--green)}
 .space{height:.55rem}
 .cue{color:var(--muted);border-left:2px solid #9ca98c;padding-left:.6rem;margin:1rem 0}
 .cue .line{font:.92rem/1.4 "Source Sans 3",system-ui,sans-serif}

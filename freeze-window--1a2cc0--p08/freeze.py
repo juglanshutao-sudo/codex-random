@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from report import calendar_svg
+from report import calendar_svg, evidence_page, year_evidence
 
 DAY = timedelta(days=1)
 
@@ -42,7 +42,12 @@ def csv_records(stream):
             raise ValueError(f"row {reader.line_num}: expected YYYY-MM-DD")
         raw = row["tmin_c"].strip()
         value = None if raw in ("", "-9999") else numeric(raw)
-        yield row["station"].strip(), day, value, row["qflag"].strip()
+        flag = row["qflag"].strip()
+        # A normalized daily export materializes absent dates. Preserve that
+        # distinction when someone recalculates directly from the export.
+        absent = ({"quality","day_state","in_window"}.issubset(fields)
+                  and row["quality"] == "missing_row" and value is None and not flag)
+        yield row["station"].strip(), day, value, flag, absent
 
 
 def dly_records(stream):
@@ -57,7 +62,7 @@ def dly_records(stream):
             slot = raw[21 + 8*i : 29 + 8*i]
             value = int(slot[:5])
             yield (raw[:11].strip(), date(year,month,i+1),
-                   None if value == -9999 else Decimal(value).scaleb(-1), slot[6].strip())
+                   None if value == -9999 else Decimal(value).scaleb(-1), slot[6].strip(), False)
 
 
 def load(path, first, last):
@@ -67,7 +72,7 @@ def load(path, first, last):
     records = {}
     sites = set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        for site, day, value, flag in (dly_records(stream) if suffix == ".dly" else csv_records(stream)):
+        for site, day, value, flag, absent in (dly_records(stream) if suffix == ".dly" else csv_records(stream)):
             if (first and day.year < first) or (last and day.year > last):
                 continue
             if not site:
@@ -77,7 +82,7 @@ def load(path, first, last):
                 raise ValueError("input must contain a single station")
             if day in records:
                 raise ValueError(f"duplicate station/date: {site} {day}")
-            quality = "flagged" if flag else "missing_value" if value is None else "valid"
+            quality = "missing_row" if absent else "flagged" if flag else "missing_value" if value is None else "valid"
             records[day] = Reading(value, flag, quality)
     if not records:
         raise ValueError("no daily TMIN rows in selected years")
@@ -171,15 +176,17 @@ def run(args):
         stage = Path(temp)/"result"
         stage.mkdir()
         rows = []
+        chapters = []
         with (stage/"daily.csv").open("w",encoding="utf-8",newline="") as daily:
             writer = None
             for year in range(lower,upper+1):
                 row,audit = analyze(year,records,threshold,args.start,args.end)
                 rows.append(row)
+                chapters.append(year_evidence(row,audit))
                 if writer is None:
-                    writer = csv.DictWriter(daily,fieldnames=audit[0].keys())
+                    writer = csv.DictWriter(daily,fieldnames=["station", *audit[0]])
                     writer.writeheader()
-                writer.writerows(audit)
+                writer.writerows(dict(station=station, **entry) for entry in audit)
         counts = Counter(r["window_status"] for r in rows)
         decided = counts["clear"] + counts["freeze"]
         eligible = decided + counts["unknown"]
@@ -192,6 +199,7 @@ def run(args):
         write_csv(stage/"years.csv",rows)
         write_csv(stage/"summary.csv",[summary])
         (stage/"calendar.svg").write_text(calendar_svg(station,rows,summary),encoding="utf-8")
+        (stage/"evidence.html").write_text(evidence_page(summary,chapters),encoding="utf-8")
         os.rename(stage,dest)
     print(f'{station}: {counts["clear"]} clear / {decided} decided; {counts["freeze"]} froze, {counts["unknown"]} unknown, {counts["not_applicable"]} not applicable. {dest}')
 

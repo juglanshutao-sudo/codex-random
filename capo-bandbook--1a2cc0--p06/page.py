@@ -9,7 +9,37 @@ def pretty(text):
     return text.replace("#", "♯").replace("b", "♭")
 
 
+def instrumental_line(raw):
+    """Keep a measure together, with chords and beat marks on one baseline."""
+    measures, measure = [], []
+    tokens = re.findall(r"\[[^\]]+\]|:\|:|:\||\|:|\|\||\||[^\s\[|:]+|:", raw)
+    has_content = False
+    for token in tokens:
+        if token.startswith("["):
+            symbol = token[1:-1]
+            label = symbol[1:] if symbol.startswith("*") else pretty(symbol)
+            measure.append("<b>" + escape(label) + "</b>")
+            has_content = True
+        else:
+            if token == "|:" and has_content:
+                measures.append(measure)
+                measure, has_content = [], False
+            measure.append("<span>" + escape(token) + "</span>")
+            if "|" in token and token != "|:" and has_content:
+                measures.append(measure)
+                measure, has_content = [], False
+            elif "|" not in token:
+                has_content = True
+    if measure:
+        measures.append(measure)
+    return '<div class="line instrumental">' + "".join(
+        '<span class="measure">' + " ".join(items) + '</span>' for items in measures
+    ) + '</div>'
+
+
 def lyric_line(raw):
+    if BRACKET.search(raw) and re.fullmatch(r"[|:\s%./–—-]*", BRACKET.sub("", raw)):
+        return instrumental_line(raw)
     # Unbreakable chord/syllable cells carry the chord through a line wrap.
     pieces = []
     matches = list(BRACKET.finditer(raw))
@@ -28,8 +58,7 @@ def lyric_line(raw):
                 label = pretty(symbol) if symbol else ""
             pieces.append('<span class="cell"><b>' + escape(label) + '</b><span>' + escape(word) + '</span></span>')
             symbol = ""
-    style = "line instrumental" if matches and re.fullmatch(r"[|: %./–—-]*", BRACKET.sub("", raw)) else "line"
-    return f'<div class="{style}">' + "".join(pieces) + '</div>'
+    return '<div class="line">' + "".join(pieces) + '</div>'
 
 
 def sheet(song, role, concert_key):

@@ -1,0 +1,6 @@
+Madison: 25 annual rows, 9132 daily rows, 20/25 clear; longer window 6/25. All five exports reproduce.
+Evidence CSV round-trip preserves station, absent dates, missing values and quality-flagged observations.
+Hand seasons: all-warm leap year 366; equality freezes; irrelevant gap before last freeze; gap after it; frozen window despite missing day; absent year and flagged cold input stay unknown.
+Feb 29: 2 applicable leap years; 3 common years excluded. Empty denominator emits a blank fraction.
+Fixed width: 0.1°C value scaling, quality slot and -9999 parsed; non-calendar padding ignored.
+Duplicate station-day, non-finite threshold, invalid dates, reversed window and existing output are rejected.

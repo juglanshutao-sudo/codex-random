@@ -42,7 +42,7 @@ def main():
         assert ElementTree.parse(product/"calendar.svg").getroot().tag.endswith("svg")
         cli(SOURCE,home/"long","--start","05-01","--end","10-10")
         assert read(home/"long"/"summary.csv")[0]["clear"] == "6"
-        print("Madison: 25 annual rows, 9132 daily rows, 20/25 clear; longer window 6/25. All four exports reproduce.")
+        print("Madison: 25 annual rows, 9132 daily rows, 20/25 clear; longer window 6/25. All five exports reproduce.")
         src = home/"hand.csv"
         with src.open("w",newline="") as stream:
             w = csv.writer(stream)
@@ -67,6 +67,10 @@ def main():
         assert years[2]["spring_status"]=="unknown" and years[2]["observed_last_spring"]=="2022-05-02" and not years[2]["freeze_free_days"]
         assert years[3]["valid_days"]=="0" and years[3]["window_unknown"]=="2"
         assert years[-1]["autumn_status"]=="confirmed" and years[-1]["first_window_gap"]=="2024-05-02"
+        cli(home/"hand"/"daily.csv",home/"reimport","--start","05-02","--end","05-03")
+        for f in (home/"hand").iterdir():
+            assert f.read_bytes()==(home/"reimport"/f.name).read_bytes()
+        print("Evidence CSV round-trip preserves station, absent dates, missing values and quality-flagged observations.")
         stat = read(home/"hand"/"summary.csv")[0]
         assert (stat["decided"],stat["clear_fraction_min_applicable"],stat["clear_fraction_max_applicable"])==("3","0.2","0.6")
         print("Hand seasons: all-warm leap year 366; equality freezes; irrelevant gap before last freeze; gap after it; frozen window despite missing day; absent year and flagged cold input stay unknown.")
@@ -81,6 +85,8 @@ def main():
         dly.write_text("USW00000001202402TMIN"+"".join(slots)+"\n")
         cli(dly,home/"raw","--start","02-01","--end","02-03","--threshold","-0.1")
         feb = read(home/"raw"/"daily.csv")[31:60]
+        cli(home/"raw"/"daily.csv",home/"repeat-raw","--start","02-01","--end","02-03","--threshold","-0.1")
+        assert (home/"raw"/"daily.csv").read_bytes()==(home/"repeat-raw"/"daily.csv").read_bytes()
         assert len(feb)==29 and [x["quality"] for x in feb[:3]]==["valid","missing_value","flagged"]
         assert [x["day_state"] for x in feb[:3]]==["freeze","unknown","unknown"]
         assert feb[-1]["date"]=="2024-02-29"
