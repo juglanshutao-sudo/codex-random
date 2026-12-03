@@ -1,12 +1,12 @@
 {
   "batch_id": "20261202-427db095",
-  "project_id": "P04",
+  "project_id": "20261202-427db095-P04",
   "title": "恒温采样偏向哪一维",
   "category": "F",
   "core_mechanism": "组合谐振 Langevin 分裂的离散仿射映射，比较 Lyapunov 固定点、Gibbs 基线与独立物理子步轨迹二阶矩。",
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "status": "V3候独立终审",
+  "version": "V3",
   "run": "python thermostat.py",
   "demo": "evidence/scan.txt",
-  "review": "review.md"
+  "review": "reviews/"
 }

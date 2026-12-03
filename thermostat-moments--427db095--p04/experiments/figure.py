@@ -33,4 +33,6 @@ axes[0].set(ylabel='Second moment / Gibbs value', ylim=(.94,1.08))
 axes[1].set_yscale('log')
 axes[1].legend(frameon=False, fontsize=8, loc='upper left')
 fig.suptitle('Full-step equilibrium at γ = 2,  m = k = kBT = 1', fontsize=13)
+fig.supxlabel('Solid curves: closed form     •     Markers: chain means     •     Bars: independent-chain 95% t intervals',
+               fontsize=9, color='#36433f')
 fig.savefig(root/'evidence/moments.png', dpi=160)

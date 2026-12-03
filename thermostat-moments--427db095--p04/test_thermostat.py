@@ -27,7 +27,7 @@ class EquilibriumTests(unittest.TestCase):
             decay = math.exp(-gamma*h)
             for q, p, z in [(1.2, -.8, 1.3), (0., 0., 1.), (1., 0., 0.)]:
                 by_formula = scales*(A @ ([q, p]/scales) + b*z)
-                physical = th.physical_step(scheme, q, p, z, h, mass, k, decay,
+                physical = th.physical_step(scheme, q, p, z, *th.substep_scales(h, mass, k), decay,
                                             math.sqrt(mass*thermal*(1-decay**2)))
                 np.testing.assert_allclose(physical, by_formula, atol=1e-14)
 
@@ -57,6 +57,61 @@ class EquilibriumTests(unittest.TestCase):
         chain_q = [v[0] for v in case['chain_moments_q2_p2_qp']]
         self.assertEqual(len(set(chain_q)), len(chain_q))
         self.assertTrue(self.run_case(burn=200)['burn_adequate_1pct'])
+
+    def test_exact_stability_neighbors(self):
+        for scheme in th.SCHEMES:
+            for m, k, h in [(98., 8., 7.), (75., 12., 5.), (1., 1., 2.)]:
+                for step, truth in [(math.nextafter(h, 0), 'stable'), (h, 'boundary'),
+                                    (math.nextafter(h, math.inf), 'unstable')]:
+                    row = self.run_case(scheme, mass=m, k=k, h=step)
+                    self.assertEqual(row['math_stability'], truth)
+                    self.assertEqual(row['status'], 'unresolved_precision' if truth=='stable' else truth)
+                    self.assertNotIn('discrete_cov', row)
+            self.assertEqual(self.run_case(scheme, mass=math.nextafter(1., 2.), h=2.)['math_stability'], 'stable')
+            self.assertEqual(self.run_case(scheme, mass=.16, h=.8)['status'], 'unstable')
+
+    def test_extreme_mass_invariance_and_export_range(self):
+        for scheme in th.SCHEMES:
+            for m in (1., 1e308):
+                length, momentum = math.sqrt(.01/m), math.sqrt(.01*m)
+                q, p = th.physical_step(scheme, .7*length, -.3*momentum, .6,
+                                        *th.substep_scales(1., m, m), math.exp(-2),
+                                        momentum*math.sqrt(1 - math.exp(-4)))
+                if m == 1.:
+                    control = [q/length, p/momentum]
+                np.testing.assert_allclose([q/length, p/momentum], control, rtol=1e-10)
+                row = self.run_case(scheme, mass=m, k=m, thermal=.01, h=1., gamma=2.,
+                                    seed=42004, burn=40, steps=80, chains=8)
+                self.assertTrue(.4 < row['sample_normalized_q2_p2_qp'][0] < 1.6)
+                self.assertTrue(all(v[0]>0 for v in row['chain_moments_q2_p2_qp']))
+            with self.assertRaisesRegex(ValueError, 'physical precision'):
+                self.run_case(scheme, mass=1e308, k=1e308, thermal=4.)
+
+    def test_finite_gaussian_sampling_budget(self):
+        for scheme in th.SCHEMES:
+            A, b = th.linear_step(scheme, .8, .54)
+            from scipy.linalg import solve_discrete_lyapunov
+            C = solve_discrete_lyapunov(A, np.outer(b, b))
+            for steps in (1, 2, 9):
+                frames, sd = th.quadratic_sampling_budget(A, C, steps)
+                # Independent construction: each recorded coordinate is a linear
+                # combination of a stationary initial state and independent kicks.
+                initial = np.linalg.cholesky(C)
+                loadings = np.zeros((2, 2 + steps))
+                loadings[:, :2] = initial
+                path = []
+                for i in range(steps):
+                    path.append(loadings.copy())
+                    loadings = A @ loadings
+                    loadings[:, 2+i] += b
+                for axis in (0, 1):
+                    L = np.array([frame[axis] for frame in path])
+                    full_cov = L @ L.T
+                    exact_sd = math.sqrt(2 * np.sum(full_cov**2)) / steps
+                    self.assertAlmostEqual(sd[axis], exact_sd, places=12)
+                    self.assertAlmostEqual(frames[axis], 2*(C[axis,axis]/exact_sd)**2, places=12)
+                    self.assertLessEqual(frames[axis], steps)
+                    self.assertGreaterEqual(frames[axis], 1)
 
     def test_invalid(self):
         for kwargs in [dict(mass=0), dict(thermal=math.inf), dict(h=-1),
