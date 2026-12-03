@@ -1,0 +1,11 @@
+tput 0 ci-site cols bytes= 38300a rc= 0
+tput 0 ci-site bel bytes= 07 rc= 0
+tput 0 ci-kiosk cols bytes= 38300a rc= 0
+tput 0 ci-kiosk bel bytes=  rc= 1
+tput 1 ci-site cols bytes= 3133320a rc= 0
+tput 1 ci-site bel bytes=  rc= 1
+tput 1 ci-kiosk cols bytes= 38300a rc= 0
+tput 1 ci-kiosk bel bytes=  rc= 1
+infocmp_calls 2 native_binary /usr/bin/infocmp
+-x -1 -T -A /tmp/cap-inheritance-cxp34_yn/before/db rr-0
+-x -1 -T -A /tmp/cap-inheritance-cxp34_yn/after/db rr-0

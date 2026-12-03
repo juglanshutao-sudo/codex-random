@@ -6,9 +6,15 @@
   "category": "C",
   "title": "终端能力谱",
   "core_mechanism": "分别编译两份自包含 terminfo 源，比较每个终端名的生效能力与别名归属，沿继承关系回看覆盖和取消。",
-  "keywords": ["terminfo", "ncurses", "继承", "终端", "差异"],
-  "version": "V1",
-  "status": "V1 已验证，待独立审查",
-  "run": "python3 run.py examples/before.ti examples/after.ti",
-  "demo": "evidence/demo.txt"
+  "keywords": [
+    "terminfo",
+    "ncurses",
+    "继承",
+    "终端",
+    "差异"
+  ],
+  "version": "V3",
+  "status": "V3 已验证，待独立复验",
+  "run": "python3 run.py examples/dec/before.ti examples/dec/after.ti --term ci-desk --term ci-locked --cap dch1 --explain",
+  "demo": "evidence/trace-dec.txt"
 }

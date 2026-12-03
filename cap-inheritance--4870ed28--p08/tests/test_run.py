@@ -1,5 +1,7 @@
 import json
 import os
+import shlex
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -92,6 +94,80 @@ class TerminalTests(unittest.TestCase):
         malformed = "ci-a|parent a,\n cols=bad,\n"
         self.assertIn("诊断", self.inputs(malformed, AFTER.read_text(), success=False))
 
+    def test_selection_reads_only_unique_primary_names(self):
+        # Record real executable invocations from the CLI, including its database side.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "calls"
+            infocmp = shutil.which("infocmp")
+            proxy = root / "infocmp"
+            proxy.write_text('#!/bin/sh\nprintf "%s %s\\n" "$5" "$6" >> ' + shlex.quote(str(log))
+                             + '\nexec ' + shlex.quote(infocmp) + ' "$@"\n')
+            proxy.chmod(0o755)
+            env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"]}
+            a, b = root / "before.ti", root / "after.ti"
+            entries = [f"rr-{i}|serial unit {i},\n cols#{80+i},\n" for i in range(64)]
+            a.write_text("".join(entries).replace("rr-0|", "rr-0|same|moving|"))
+            b.write_text("".join(entries).replace("rr-0|", "rr-0|same|")
+                         .replace("rr-1|", "rr-1|moving|").replace("cols#80", "cols#200"))
+
+            def read(*names):
+                log.write_text("")
+                args = [sys.executable, "-B", ROOT / "run.py", a, b, "--json", "--explain", "--cap", "cols"]
+                for name in names:
+                    args.extend(["--term", name])
+                native = subprocess.check_output(args, env=env, text=True)
+                calls = []
+                for line in log.read_text().splitlines():
+                    path, name = line.rsplit(" ", 1)
+                    calls.append((Path(path).parent.name, name))
+                return json.loads(native), calls
+
+            single, calls = read("rr-0", "same", "same")
+            self.assertCountEqual(calls, [("before", "rr-0"), ("after", "rr-0")])
+            self.assertEqual(single["terminals"][1]["changes"]["cols"], [80, 200])
+            moved, calls = read("moving")
+            self.assertCountEqual(calls, [("before", "rr-0"), ("after", "rr-1")])
+            self.assertEqual(moved["terminals"][0]["status"], "retargeted")
+            all_rows, calls = read()
+            self.assertEqual(len(all_rows["terminals"]), 66)
+            self.assertEqual(len(calls), 128)
+            self.assertEqual(len(set(calls)), 128)
+
+    def test_unselected_bad_parent_still_fails(self):
+        src = "ci-good|good terminal,\n cols#80,\nci-bad|bad terminal,\n use=xterm,\n"
+        self.assertIn("use=xterm", self.inputs(src, src, "--term", "ci-good", success=False))
+        cycle = src.replace("use=xterm", "use=ci-bad")
+        self.assertIn("tic 诊断", self.inputs(cycle, cycle, "--term", "ci-good", success=False))
+
+    def test_trace_three_level_cancel_and_alias(self):
+        dec = ROOT / "examples/dec"
+        report = self.cli(dec / "before.ti", dec / "after.ti", "--term", "ci-locked",
+                          "--term", "ci-desk", "--cap", "dch1", "--explain")
+        desk, locked = report["terminals"]
+        inherited = desk["explanations"]["dch1"]["after"]
+        self.assertEqual(inherited["witnesses"][0]["path"], ["ci-station", "vt102"])
+        traced = locked["explanations"]["dch1"]["after"]
+        self.assertIsNone(traced["effective"])
+        self.assertEqual(traced["kind"], "local_cancel")
+        direct, behind = traced["witnesses"]
+        self.assertEqual(direct["field"], "dch1@")
+        self.assertEqual(behind["path"], ["ci-locked", "ci-station", "vt102"])
+        self.assertEqual(behind["blocked_by"], "ci-locked")
+        self.assertEqual(behind["field"], r"dch1=\E[P")
+
+    def test_trace_shared_ancestor_with_open_and_blocked_paths(self):
+        src = ("ci-base|ci-alias|parent data,\n cols#80,\nci-mask|mask terminal,\n"
+               " cols#40, use=ci-alias,\nci-pass|pass terminal,\n use=ci-alias,\n"
+               "ci-both|two parents,\n use=ci-mask, use=ci-pass,\n")
+        report = self.inputs(src, src, "--term", "ci-both", "--cap", "cols", "--explain")
+        trace = report["terminals"][0]["explanations"]["cols"]["before"]
+        origins = {(w["path"][-1], w["blocked_by"]) for w in trace["witnesses"]}
+        self.assertEqual(trace["effective"], 40)
+        self.assertEqual(trace["kind"], "multiple")
+        self.assertEqual(origins, {("ci-mask", None), ("ci-base", "ci-mask"), ("ci-base", None)})
+        self.assertEqual(trace["witnesses"][1]["via"][-1], "ci-alias")
+
     def test_native_database_diff(self):
         a = ROOT / "examples/dec/before.ti"
         b = ROOT / "examples/dec/after.ti"
@@ -114,6 +190,10 @@ class TerminalTests(unittest.TestCase):
                     read = subprocess.run(["tput", "-T", "ci-desk", cap],
                                           env={**os.environ, "TERMINFO": str(db)},
                                           capture_output=True)
+                    locked = subprocess.run(["tput", "-T", "ci-locked", cap],
+                                            env={**os.environ, "TERMINFO": str(db)},
+                                            capture_output=True)
+                    self.assertEqual((locked.returncode, locked.stdout), (1, b""))
                     observed.append((read.returncode, read.stdout))
                 self.assertEqual(observed, [(1, b""), (0, value.replace(r"\E", "\x1b").encode())])
         self.assertEqual(report["terminals"][0]["changes"]["dch1"], [None, r"\E[P"])

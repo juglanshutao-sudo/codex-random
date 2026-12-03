@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare the compiled effects of two self-contained terminfo sources."""
 import argparse
+from collections import deque
 from dataclasses import dataclass
 import json
 import os
@@ -106,7 +107,7 @@ def capabilities(text):
     return values
 
 
-def snapshot(source, root):
+def snapshot(source, root, terms):
     root.mkdir()
     db = root / "db"
     db.mkdir()
@@ -116,7 +117,8 @@ def snapshot(source, root):
     owners, parents, declarations = source_directory(listing)
     invoke(["tic", "-x", "-o", str(db), "input.ti"], root, warnings)
     values = {}
-    for primary in parents:
+    selected = {owners[name] for name in terms if name in owners} if terms else parents
+    for primary in sorted(selected):
         text = invoke(["infocmp", "-x", "-1", "-T", "-A", str(db), primary], root, warnings)
         values[primary] = capabilities(text)
     return Snapshot(owners, parents, declarations, values, warnings)
@@ -139,17 +141,65 @@ def source_context(snapshot, names, caps):
     return dict(sorted(result.items()))
 
 
-def read_side(label, path, temp):
+def trace_capability(snapshot, primary, cap):
+    """Show source declarations along reachable paths; keep tic's effective value."""
+    if primary is None:
+        return {"kind": "no_entry", "effective": None, "witnesses": []}
+
+    # The two states retain a diamond's masked and open routes. Each state gets
+    # one shortest path, with ties resolved in the source's use= order.
+    queue = deque([(primary, None)])
+    previous = {(primary, None): None}
+    via_alias = {}
+    witnesses = []
+    seen = {(primary, False)}
+    while queue:
+        state = queue.popleft()
+        entry, masked = state
+        blocker = masked
+        field = snapshot.declarations[entry].get(cap)
+        if field is not None:
+            path, via = [], []
+            node = state
+            while node is not None:
+                path.append(node[0])
+                if node in via_alias:
+                    via.append(via_alias[node])
+                node = previous[node]
+            witnesses.append({"path": path[::-1], "via": via[::-1], "field": field,
+                              "blocked_by": blocker})
+            blocker = blocker or entry
+        for alias in snapshot.parents[entry]:
+            parent = snapshot.owners[alias]
+            # Bound visits independently of how many routes lead to a blocker.
+            visit_key = (parent, blocker is not None)
+            if visit_key in seen:
+                continue
+            seen.add(visit_key)
+            child = (parent, blocker)
+            previous[child] = state
+            via_alias[child] = alias
+            queue.append(child)
+    local = snapshot.declarations[primary].get(cap)
+    if local is not None:
+        kind = "local_cancel" if local == cap + "@" else "local"
+    else:
+        visible = sum(record["blocked_by"] is None for record in witnesses)
+        kind = "multiple" if visible > 1 else "inherited" if visible == 1 else "no_declaration"
+    return {"kind": kind, "effective": snapshot.values[primary].get(cap), "witnesses": witnesses}
+
+
+def read_side(label, path, temp, terms):
     try:
-        return snapshot(path, Path(temp) / label)
+        return snapshot(path, Path(temp) / label, terms)
     except (InputError, OSError) as err:
         raise InputError(f"{label} ({path}): {err}") from None
 
 
-def compare(before, after, terms=(), caps=()):
+def compare(before, after, terms=(), caps=(), explain=False):
     with tempfile.TemporaryDirectory(prefix="cap-inheritance-") as temp:
-        old = read_side("before", before, temp)
-        new = read_side("after", after, temp)
+        old = read_side("before", before, temp, terms)
+        new = read_side("after", after, temp, terms)
     names = sorted(set(terms) or old.owners.keys() | new.owners.keys())
     rows = []
     impact = {}
@@ -179,6 +229,17 @@ def compare(before, after, terms=(), caps=()):
         rows.append(dict(name=name, before=a, after=b, status=status,
                          changes=changes, queried=queried))
     context_caps = set(caps) or set(impact)
+    if explain:
+        for row in rows:
+            row["explanations"] = {cap: {} for cap in sorted(context_caps)}
+        for side, snapshot_ in [("before", old), ("after", new)]:
+            cache = {}
+            for row in rows:
+                for cap, sides in row["explanations"].items():
+                    key = (row[side], cap)
+                    if key not in cache:
+                        cache[key] = trace_capability(snapshot_, *key)
+                    sides[side] = cache[key]
     return {"diagnostics": {"before": old.warnings, "after": new.warnings},
             "terminals": rows, "affected_by_capability": dict(sorted(impact.items())),
             "source_context": {"before": source_context(old, names, context_caps),
@@ -187,6 +248,10 @@ def compare(before, after, terms=(), caps=()):
 
 LABELS = {"added": "新增", "removed": "移除", "retargeted": "更换主条目",
           "changed": "生效值改变", "unchanged": "生效值一致"}
+
+
+TRACE_LABELS = {"local_cancel": "本条目取消", "local": "本条目声明", "multiple": "多条候选声明",
+                "inherited": "父链声明", "no_declaration": "父链中未见声明", "no_entry": "查询名不存在"}
 
 
 def show_value(value):
@@ -207,6 +272,17 @@ def render(report):
         lines.append(f"\n{row['name']}  {label}  [{row['before'] or '无'} → {row['after'] or '无'}]")
         for cap, (old, new) in (row["queried"] or row["changes"]).items():
             lines.append(f"  {cap:<12} {show_value(old)} → {show_value(new)}")
+        for cap, sides in row.get("explanations", {}).items():
+            for side, trace in sides.items():
+                label = TRACE_LABELS[trace["kind"]]
+                lines.append(f"  {side} {cap} · {label} · 编译值 {show_value(trace['effective'])}")
+                for witness in trace["witnesses"]:
+                    path = witness["path"][0]
+                    for alias, parent in zip(witness["via"], witness["path"][1:]):
+                        path += f" ─use={alias}→ {parent}"
+                    blocked = witness["blocked_by"]
+                    suffix = f"（该路线先遇 {blocked} 的本地声明）" if blocked else ""
+                    lines.append(f"    {path}  {witness['field']}{suffix}")
     if report["affected_by_capability"]:
         lines.append("\n每项能力受影响的终端名")
         for cap, terms in report["affected_by_capability"].items():
@@ -231,10 +307,12 @@ def main():
                         help="终端名或别名，可重复。默认比较两侧并集。")
     parser.add_argument("--cap", metavar="CAP", action="append", default=[],
                         help="能力短名，可重复。仅比较选中能力，同时显示两侧值。")
+    parser.add_argument("--explain", action="store_true",
+                        help="追溯所选能力的声明与阻断路径；未指定能力时追溯此次差异涉及的能力。")
     parser.add_argument("--json", action="store_true", help="输出结构化报告")
     args = parser.parse_args()
     try:
-        report = compare(args.before, args.after, args.term, args.cap)
+        report = compare(args.before, args.after, args.term, args.cap, args.explain)
     except (InputError, OSError) as err:
         parser.exit(2, f"错误：{err}\n")
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else render(report))
