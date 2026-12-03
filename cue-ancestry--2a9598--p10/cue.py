@@ -7,16 +7,11 @@ from pathlib import Path
 import sys
 import tempfile
 
-from timing import InputError, LIMIT, resolve
+from fractions import Fraction
 
-STATUS = {"exported": "已导出", "outside": "超出上界", "zero": "空区间", "below-ms": "不足毫秒精度"}
+from timing import InputError, LIMIT, nearest_ms, resolve
 
-
-def stamp(ms):
-    hours, part = divmod(ms, 3600000)
-    minutes, part = divmod(part, 60000)
-    seconds, ms = divmod(part, 1000)
-    return f"{hours:02d}:{minutes:02d}:{seconds:02d}.{ms:03d}"
+from report import STATUS, page, stamp
 
 
 def vtt(report):
@@ -41,43 +36,48 @@ def lineage(report, path):
     return reversed(chain)
 
 
+def both(value):
+    return f'{value}s ({stamp(nearest_ms(Fraction(value)))})'
+
+
 def describe(path, node):
     attrs = " ".join(f"{k}={v}" for k, v in node["attrs"].items()) or "无显式时间"
     ident = f' #{node["xml_id"]}' if node["xml_id"] else ""
-    ends = "，".join(f"{k}→{v}s" for k, v in node["candidates_s"].items())
+    ends = "，".join(f"{k}→{both(v)}" for k, v in node["candidates_s"].items())
     return (f'{path}{ident} [{node["mode"]}] {attrs}\n'
-            f'  原点 {node["anchor"]} @ {node["anchor_s"]}s → 开始 {node["start_s"]}s\n'
-            f'  终点 {node["end_s"]}s ← {node["end_source"]}' + (f' ({ends})' if ends else ""))
+            f'  原点 {node["anchor"]} @ {both(node["anchor_s"])} → 开始 {both(node["start_s"])}\n'
+            f'  终点 {both(node["end_s"])} ← {node["end_source"]}' + (f' ({ends})' if ends else ""))
 
 
 def explain(report, cue):
     lines = [f'{cue["id"]}  {cue["text"]}', f'{cue["start_s"]}s → {cue["end_s"]}s  {STATUS[cue["status"]]}']
-    lines.extend(describe(p, n) for p, n in lineage(report, cue["path"]))
+    ancestors = list(lineage(report, cue["path"]))
+    lines.extend(describe(p, n) for p, n in ancestors)
+    # Follow end dependencies off the structural ancestor chain. Use a visited
+    # set because parallel branches may share a clipping ancestor.
+    seen = {p for p, _ in ancestors}
+    pending = []
+    for path, node in ancestors:
+        if node["anchor"].endswith(":end"):
+            pending.append(("顺序前驱", node["anchor"].rsplit(":", 1)[0]))
+    while pending:
+        relation, path = pending.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        node = report["nodes"][path]
+        lines.append(relation + " · " + describe(path, node))
+        if node["end_source"] == "children":
+            children = node.get("end_children")
+            if children is None:  # Bundles produced by V1 carry only parent paths.
+                children = [p for p, child in report["nodes"].items()
+                            if child["parent"] == path and child["end_s"] == node["end_s"]]
+                if node["mode"] == "seq":
+                    children = children[-1:]
+            pending.extend(("决定组终点的子项", p) for p in reversed(children))
+        elif node["end_source"] in report["nodes"]:
+            pending.append(("终点约束", node["end_source"]))
     return "\n".join(lines)
-
-
-def page(report):
-    esc = html.escape
-    items = []
-    for cue in report["cues"]:
-        chain = (esc(describe(p, n)) for p, n in lineage(report, cue["path"]))
-        items.append('<details id="' + cue["id"] + '"><summary><code>' + cue["id"] + '</code>'
-            + '<span>' + esc(cue["text"]) + '</span><small>' + stamp(cue["start_ms"]) + ' → '
-            + stamp(cue["end_ms"]) + ' · ' + STATUS[cue["status"]] + '</small></summary><pre>'
-            + '\n\n'.join(chain) + '</pre></details>')
-    return '''<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>字幕时间谱</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#192f31;font:16px/1.6 system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:clamp(20px,6vw,76px) 5vw}
-h1{font-size:clamp(34px,5vw,64px);line-height:1.1;letter-spacing:-.04em;margin:.25em 0}
-header{border-top:5px solid #1c7062;padding:16px 0 28px}h2{font-size:18px}a{color:#185f53}
-details{margin:10px 0;background:#fff;border:1px solid #c8d1ca;border-radius:4px}
-summary{cursor:pointer;padding:15px}summary span{white-space:pre-line;font-weight:600}
-code{color:#1c6659;margin-right:14px}small{display:block;margin-left:25px;color:#465b57}
-pre{margin:0;padding:18px;font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf1eb}
-</style><main><header><div>CUE ANCESTRY</div><h1>字幕时间谱</h1><div>''' + esc(report["source"]) + ' · ' + str(len(items)) + ''' 个文本段</div></header>
-<nav><a href="subtitles.vtt" download>下载 WebVTT</a>　<a href="trace.json" download>下载精确时间清单</a></nav>
-<h2>选择字幕，展开时间来源</h2>''' + "".join(items) + '</main></html>\n'
 
 
 def export(source, target):
@@ -103,13 +103,16 @@ def main():
     build = cmds.add_parser("export", help="把 TTML 展开到新目录")
     build.add_argument("input", type=Path)
     build.add_argument("output", type=Path)
+    demo = cmds.add_parser("demo", help="用录音棚样例生成可离线打开的追踪报告")
+    demo.add_argument("output", type=Path, help="新目录")
     read = cmds.add_parser("inspect", help="重开 trace.json 并打印指定字幕的来源")
     read.add_argument("bundle", type=Path)
     read.add_argument("cue", help="C0001 等清单编号；可在 index.html 查看")
     args = parser.parse_args()
     try:
-        if args.command == "export":
-            report = export(args.input, args.output)
+        if args.command in ("export", "demo"):
+            source = args.input if args.command == "export" else Path(__file__).with_name("examples") / "studio.ttml"
+            report = export(source, args.output)
             count = sum(c["status"] == "exported" for c in report["cues"])
             print(f'已导出 {count}/{len(report["cues"])} 段 · {args.output / "index.html"}')
         else:

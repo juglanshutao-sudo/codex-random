@@ -72,11 +72,22 @@ class Rates:
         raise InputError(f"{where} 不支持的时间表达式 {raw!r}")
 
 
+def elements_with_paths(el, path="/tt", depth=0):
+    if depth > 64:
+        raise InputError("XML 嵌套超过 64 层")
+    yield el, path
+    counts = Counter()
+    for child in el:
+        name = child.tag.rsplit("}", 1)[-1]
+        counts[name] += 1
+        yield from elements_with_paths(child, f"{path}/{name}[{counts[name]}]", depth + 1)
+
+
 def validate_profile(tt):
     if tt.tag != TT + "tt":
         raise InputError("根元素必须是 TTML 命名空间中的 tt")
     ids = set()
-    for el in tt.iter():
+    for el, path in elements_with_paths(tt):
         ident = el.get(XML + "id")
         if ident is not None:
             if not ident or ident in ids:
@@ -89,7 +100,7 @@ def validate_profile(tt):
         for property_name, default in (("display", "auto"), ("visibility", "visible"), ("opacity", "1")):
             value = el.get(STYLE + property_name)
             if value is not None and value.strip() != default:
-                raise InputError(f"纯文本导出不能保留可见性属性 tts:{property_name}={value!r}")
+                raise InputError(f"{path} 纯文本导出不能保留可见性属性 tts:{property_name}={value!r}")
         for name in el.attrib:
             local = name.rsplit("}", 1)[-1]
             if local in {"condition", "repeatCount", "repeatDur"}:
@@ -139,13 +150,6 @@ def resolve(raw, filename):
         tt = ET.fromstring(raw, parser=ET.XMLParser(target=Builder()))
     except (ET.ParseError, LookupError) as exc:
         raise InputError(f"XML 解析失败 {exc}") from exc
-    # Bound tree traversal, including inline spans that do not create clock nodes.
-    stack = [(tt, 0)]
-    while stack:
-        el, depth = stack.pop()
-        if depth > 64:
-            raise InputError("XML 嵌套超过 64 层")
-        stack.extend((child, depth + 1) for child in el)
     body = validate_profile(tt)
     rates = Rates.read(tt)
     nodes, cues = {}, []
@@ -176,6 +180,7 @@ def resolve(raw, filename):
         node = nodes[path] = dict(parent=parent, xml_id=el.get(XML + "id"), role=kind,
             mode=mode, attrs=attrs, anchor=anchor, anchor_s=str(base), start_s=str(start),
             candidates_s={k: str(v) for k, v in candidates.items()})
+        witnesses = []
         if kind == "p":
             txt = paragraph(el, path)
             if limit is None and txt:
@@ -207,10 +212,15 @@ def resolve(raw, filename):
                 previous_end = visit(child, child_path, path, previous_end if serial else start,
                     previous + ":end" if serial else path + ":begin", limit, bound_by)
                 previous = child_path
+                if previous_end > last_end or (mode == "seq" and previous_end == last_end):
+                    witnesses.clear()
+                if previous_end >= last_end:
+                    witnesses.append(child_path)
                 last_end = max(last_end, previous_end)
             end = limit if own_end is not None else min(last_end, limit) if limit is not None else last_end
-            end_source = bound_by if end == limit else "children"
-        node.update(end_s=str(end), end_source=end_source)
+            end_source = bound_by if end == limit else ("children" if witnesses else "empty")
+        node.update(end_s=str(end), end_source=end_source,
+                    end_children=witnesses if end_source == "children" else [])
         # A fully clipped child cannot move a sequence beyond its container.
         return end
 

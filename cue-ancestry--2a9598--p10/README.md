@@ -4,9 +4,20 @@
 
 [打开录音棚演示](evidence/studio/index.html) · [查看导出的字幕](evidence/studio/subtitles.vtt) · [查看 AndroidX 报告样例的精确清单](evidence/issue-3246/trace.json)
 
+## 试用来源追踪
+
+[直接查看 C0004 的起止来源](evidence/studio/index.html#C0004)。从“顺序前驱 · 终点”进入 `div #headphones`，再选“决定组终点的子项”即可看到 **C0003 右侧耳机**。回到 C0004，点击“祖先上界 · 终点”可确认 `div #studio` 的 8 秒限制。浏览器的返回键可逐步回溯，窄屏在“返回字幕目录”处重新选句。
+
+每个时间点同时给出毫秒时钟和精确秒数。00:00:15.502 对应 7751/500 秒；并行组中两个子项同刻结束时，两条支路都会列出。使用键盘可通过 Tab 和 Enter 选句。独立的 HTML 含全部内容和样式，无需登录或请求外部资源。
+
+```sh
+python -B cue.py demo /tmp/cue-ancestry-demo
+python -B cue.py inspect /tmp/cue-ancestry-demo C0004
+```
+
 ## 用自己的 TTML
 
-在本项目目录运行下列命令。第二个路径是要创建的新目录。打开其中的 `index.html`，点击某句展开来源；把同目录的 `subtitles.vtt` 作为视频的文本轨道，或用 `inspect` 重开其中的 `trace.json`。
+在本项目目录运行下列命令。第二个路径是要创建的新目录。打开其中的 `index.html`，选中某句即可查看其原点和上界；把同目录的 `subtitles.vtt` 作为视频的文本轨道，或用 `inspect` 重开其中的 `trace.json`。
 
 ```sh
 python cue.py export examples/studio.ttml /tmp/studio-cues
@@ -25,7 +36,7 @@ python cue.py inspect /tmp/studio-cues C0004
 
 ## 支持范围
 
-接受 TTML 命名空间 `http://www.w3.org/ns/ttml` 的独立媒体时间文档。支持 `body/div/p` 嵌套、`body/div` 上的 `seq/par`、无定时行内 `span` 和 `br`。段内空白折叠，空白行略去。颜色、样式、布局与区域位置仅用作源文件信息，导出的台词记录文字时间。检查针对这里列出的提取范围，无整份 TTML 配置文件的合规性判定。
+接受 TTML 命名空间 `http://www.w3.org/ns/ttml` 的独立媒体时间文档。支持 `body/div/p` 嵌套、`body/div` 上的 `seq/par`、无定时行内 `span` 和 `br`。段内空白折叠，空白行略去。整个文档（含 head 样式表）出现非默认 `tts:display`、`tts:visibility`、`tts:opacity` 时，导出失败并报告 XML 路径。即使该样式未被使用，也会拒绝；接受的显式属性值分别为 auto、visible、1。颜色、样式、布局与区域位置仅用作源文件信息，导出的台词记录文字时间。检查针对这里列出的提取范围，无整份 TTML 配置文件的合规性判定。
 
 时间可写作 `hh:mm:ss[.fraction]`、`hh:mm:ss:ff[.subframe]` 或带 h、m、s、ms、f、t 单位的非负数。有效帧率包含 `frameRateMultiplier`，tick 按显式频率或 TTML 默认规则。提供的输入轮廓只覆盖常规秒 00–59，最长 8 MiB，最多 64 层嵌套。不支持的时基（clock、smpte）、时间属性位置、段内定时、条件显示、动画、图片、xml:space=preserve 和 DTD 会给出错误。封装媒体的分段偏移量需要在进入本工具前处理。
 
@@ -44,7 +55,16 @@ python -B v0.py
 python -B -m unittest -v
 python -B cue.py export examples/issue-3246.ttml /tmp/issue-3246-cues
 ffprobe -v error -show_entries packet=pts_time,duration_time -of csv=p=0 /tmp/issue-3246-cues/subtitles.vtt
-sha256sum -c docs/v1.sha256
+sha256sum -c docs/v3.sha256
 ```
 
-V0 的段落时间直接提取命中 0/2，继承父时间后还原两段。V1 的样例由 FFprobe 回读到 69.583 秒起、持续 1.542 秒，以及 87.208 秒起、持续 1.625 秒。FFprobe 仅用于交叉检查，非运行依赖。[V0 原始输出](evidence/v0.txt) · [V1 测试输出](evidence/v1-tests.txt) · [FFprobe 回读](evidence/issue-ffprobe.json) · [阶段记录](docs/iterations.md)
+V0 的段落时间直接提取命中 0/2，继承父时间后还原两段。V1 的样例由 FFprobe 回读到 69.583 秒起、持续 1.542 秒，以及 87.208 秒起、持续 1.625 秒。V1 的冻结清单与当时版本 6b0d7bf 对应。FFprobe 仅用于交叉检查，非运行依赖。[V0 原始输出](evidence/v0.txt) · [V1 测试输出](evidence/v1-tests.txt) · [FFprobe 回读](evidence/issue-ffprobe.json) · [阶段记录](docs/iterations.md)
+
+
+V3 的 15 项测试包含同时到达组终点、旧版清单重开、空容器、竞争时间约束和已存演示逐字节重建。两种视口均操作了前驱、子项、父界与下载。重跑浏览器检查需要 Python Playwright 和 Chromium。
+
+```sh
+python -B verify_ui.py /tmp/cue-ancestry-views
+```
+
+[桌面截图](evidence/v3-views/desktop.png) · [窄屏截图](evidence/v3-views/mobile.png) · [浏览器操作结果](evidence/v3-ui.txt) · [评审外部样例的作者复测](evidence/v3-external.txt) · [V3 测试输出](evidence/v3-tests.txt) · [四种布局比较](docs/design.md)

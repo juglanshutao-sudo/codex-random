@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -92,6 +93,59 @@ class Timeline(unittest.TestCase):
             self.assertEqual(cli("export",bad,Path(tmp)/"other").returncode, 2)
             self.assertFalse((Path(tmp)/"other").exists())
             self.assertEqual(cli("inspect",dest,"C9999").returncode, 2)
+
+    def test_visibility_inline_and_styles(self):
+        for attr, hidden, default in (("display", "none", "auto"), ("visibility", "hidden", "visible"),
+                                      ("opacity", "0", "1")):
+            for where in ("span", "style"):
+                def sample(value):
+                    ns = 'xmlns:tts="http://www.w3.org/ns/ttml#styling"'
+                    if where == "span":
+                        return doc(f'<div><p dur="1s">A<span tts:{attr}="{value}">B</span></p></div>', ns)
+                    head = f'<head><styling><style xml:id="x" tts:{attr}="{value}"/></styling></head>'
+                    return doc('<div><p dur="1s">A<span style="x">B</span></p></div>', ns).replace(b"<body>",head.encode() + b"<body>")
+                with self.subTest(where=where, attr=attr):
+                    with self.assertRaises(InputError) as error:
+                        resolve(sample(hidden), "visibility.ttml")
+                    self.assertIn(f"/{where}[1]", str(error.exception))
+                    self.assertIn(f"tts:{attr}", str(error.exception))
+                    self.assertEqual(resolve(sample(default), "visibility.ttml")["cues"][0]["text"], "AB")
+
+    def test_branch_witnesses_and_equal_ends(self):
+        report = result('<div timeContainer="seq"><div><p dur="2s">A</p><p begin="1s" dur="1s">B</p></div>'
+                        '<p dur="1s">C</p></div>')
+        group = "/tt/body[1]/div[1]/div[1]"
+        children = [group + "/p[1]", group + "/p[2]"]
+        self.assertEqual(report["nodes"][group]["end_children"], children)
+        origin = report["nodes"][report["cues"][2]["path"]]["anchor"]
+        self.assertEqual(origin, group + ":end")
+        output = cue.explain(report, report["cues"][2])
+        self.assertEqual(output.count("决定组终点的子项 · "), 2)
+        # V1 bundles store parent pointers but lack explicit winner lists.
+        for node in report["nodes"].values():
+            del node["end_children"]
+        self.assertEqual(cue.explain(report, report["cues"][2]), output)
+
+    def test_empty_and_tied_explicit_end(self):
+        report = result('<div timeContainer="seq"><div/><p dur="1s" end="1s">&lt;OK&gt;</p></div>')
+        markup = cue.page(report)
+        self.assertIn("空内容 · 结束于起点", markup)
+        self.assertIn("本节点的 end / dur", markup)
+        self.assertIn("媒体时间零点", markup)
+        self.assertIn("&lt;OK&gt;", markup)
+        self.assertNotIn("<OK>", markup)
+        targets = re.findall(r' id="([^"]+)"', markup)
+        jumps = re.findall(r' href="#([^"]+)"', markup)
+        self.assertEqual(len(targets),len(set(targets)))
+        self.assertLessEqual(set(jumps),set(targets))
+        self.assertIn("文档没有包含文字的段落", cue.page(result("<div/>")))
+
+    def test_demo_matches_saved_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp) / "studio"
+            self.assertEqual(cli("demo", bundle).returncode, 0)
+            for part in ("trace.json", "subtitles.vtt", "index.html"):
+                self.assertEqual((bundle / part).read_bytes(), (ROOT / "evidence/studio" / part).read_bytes())
 
     def test_broken_saved_chain(self):
         with tempfile.TemporaryDirectory() as tmp:

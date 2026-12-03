@@ -1,41 +1,52 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>字幕时间谱</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#192f31;font:16px/1.6 system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:clamp(20px,6vw,76px) 5vw}
-h1{font-size:clamp(34px,5vw,64px);line-height:1.1;letter-spacing:-.04em;margin:.25em 0}
-header{border-top:5px solid #1c7062;padding:16px 0 28px}h2{font-size:18px}a{color:#185f53}
-details{margin:10px 0;background:#fff;border:1px solid #c8d1ca;border-radius:4px}
-summary{cursor:pointer;padding:15px}summary span{white-space:pre-line;font-weight:600}
-code{color:#1c6659;margin-right:14px}small{display:block;margin-left:25px;color:#465b57}
-pre{margin:0;padding:18px;font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#ecf1eb}
-</style><main><header><div>CUE ANCESTRY</div><h1>字幕时间谱</h1><div>issue-3246.ttml · 2 个文本段</div></header>
-<nav><a href="subtitles.vtt" download>下载 WebVTT</a>　<a href="trace.json" download>下载精确时间清单</a></nav>
-<h2>选择字幕，展开时间来源</h2><details id="C0001"><summary><code>C0001</code><span>Lara.</span><small>00:01:09.583 → 00:01:11.125 · 已导出</small></summary><pre>/tt/body[1] [par] 无显式时间
-  原点 media:0 @ 0s → 开始 0s
-  终点 88833/1000s ← children
-
-/tt/body[1]/div[1] [par] 无显式时间
-  原点 /tt/body[1]:begin @ 0s → 开始 0s
-  终点 88833/1000s ← children
-
-/tt/body[1]/div[1]/div[1] #d0 [par] begin=00:01:09.583 end=00:01:11.125
-  原点 /tt/body[1]/div[1]:begin @ 0s → 开始 69583/1000s
-  终点 569/8s ← /tt/body[1]/div[1]/div[1] (end→569/8s)
-
-/tt/body[1]/div[1]/div[1]/p[1] [par] 无显式时间
-  原点 /tt/body[1]/div[1]/div[1]:begin @ 69583/1000s → 开始 69583/1000s
-  终点 569/8s ← /tt/body[1]/div[1]/div[1]</pre></details><details id="C0002"><summary><code>C0002</code><span>Stil.</span><small>00:01:27.208 → 00:01:28.833 · 已导出</small></summary><pre>/tt/body[1] [par] 无显式时间
-  原点 media:0 @ 0s → 开始 0s
-  终点 88833/1000s ← children
-
-/tt/body[1]/div[1] [par] 无显式时间
-  原点 /tt/body[1]:begin @ 0s → 开始 0s
-  终点 88833/1000s ← children
-
-/tt/body[1]/div[1]/div[2] #d1 [par] begin=00:01:27.208 end=00:01:28.833
-  原点 /tt/body[1]/div[1]:begin @ 0s → 开始 10901/125s
-  终点 88833/1000s ← /tt/body[1]/div[1]/div[2] (end→88833/1000s)
-
-/tt/body[1]/div[1]/div[2]/p[1] [par] 无显式时间
-  原点 /tt/body[1]/div[1]/div[2]:begin @ 10901/125s → 开始 10901/125s
-  终点 88833/1000s ← /tt/body[1]/div[1]/div[2]</pre></details></main></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>字幕时间谱 · Cue Ancestry</title>
+<style>
+:root{--ink:#1c312b;--muted:#4d635b;--rule:#c7d1c9;--green:#164c3c;--paper:#f5f5ee;--accent:#8a4b1f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green)}a:focus-visible{outline:3px solid #bc702d;outline-offset:2px}
+header{background:var(--green);color:#fff;padding:24px max(5vw,20px) 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mast{display:flex;align-items:center;gap:25px;min-width:0}.mast div{border-left:1px solid #80a18b;padding-left:24px;min-width:0;overflow-wrap:anywhere}
+h1{font:600 clamp(30px,3.6vw,50px)/1.15 "Noto Serif CJK SC",serif;letter-spacing:.03em;margin:0;white-space:nowrap}
+.mast small, .row-id, .row-text, .time small,footer small,footer code{display:block}.mast small{color:#d3e4da}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:white;border:1px solid #8aab9e;border-radius:3px;padding:7px 12px;text-decoration:none;font-size:14px}
+main{width:min(1400px,100%);margin:0 auto;padding:30px 5vw 64px;display:grid;grid-template-columns:minmax(245px,29%) minmax(0,1fr);gap:32px;align-items:start}
+aside{scroll-margin-top:12px}aside h2{font-size:19px;margin:0 0 12px}ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}li{border-bottom:1px solid var(--rule)}li a{display:block;text-decoration:none;padding:11px 12px 12px;border-left:3px solid transparent}
+li a:hover,.jump:hover,nav a:hover{background:#e1eadf;color:var(--ink)}li a[aria-current=true]{border-color:var(--green);background:#e1eadf}
+code,.time,.row-id,li small{font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+.row-id,li small{font-size:12px;color:var(--muted)}.row-text{font-weight:600;margin:3px 0}.panel{background:#fffefa;border:1px solid var(--rule);padding:clamp(17px,2.4vw,33px);scroll-margin-top:14px;overflow-wrap:anywhere}.panel:focus{outline:none}
+.js .panel:not(.active){display:none}.meta{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)}.meta code{font-weight:700;color:var(--green)}
+.list-back{margin-left:auto}.panel h2{font-size:clamp(24px,2.5vw,38px);line-height:1.35;margin:14px 0 20px;white-space:pre-line}
+.bounds{display:grid;grid-template-columns:1fr 1fr;background:#e8efe6;border-top:2px solid var(--green)}.bounds>div{padding:12px 14px;min-width:0}.bounds>div+div{border-left:1px solid #c2d0c2}
+.bounds h3{font-weight:500;font-size:13px;margin:0 0 5px;color:var(--muted)}.time{display:block}.time b{font-size:clamp(14px,1.5vw,21px);letter-spacing:-.035em}.time small{font-size:13px;color:var(--muted)}
+section h3{font-size:17px;margin:19px 0 4px}.line{display:grid;grid-template-columns:85px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
+.line>span{font-size:13px;color:var(--muted)}.line>div,.line>code{min-width:0}.line .time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.line .time b{font-size:14px}.line .time small{font-size:13px}.line code{font-size:14px}
+.source{font-size:14px}.jump{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;width:fit-content;max-width:100%;padding:4px 8px;margin:2px 0 4px;background:#edf3ec;border:1px solid #c3d4c5;border-radius:2px;text-decoration:none;font-weight:600}
+.jump small{font-size:12px;font-weight:500;color:var(--muted)}.jump i{font-style:normal}.jump span{text-decoration:underline;text-underline-offset:3px}.problem,em{color:var(--accent)}em{font-size:12px;margin-left:6px;font-style:normal}
+footer{margin-top:15px}footer small{font-size:12px;color:var(--muted)}footer code{font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:14px;padding:15px 17px}.mast{gap:16px}.mast div{padding-left:13px}.mast small{font-size:12px}
+.js main:has(.panel:target) aside{display:none}.jump{display:grid;grid-template-columns:minmax(0,1fr) auto}.jump small{grid-column:1/-1}.jump i{align-self:center}
+main{padding:18px 12px 38px;display:flex;flex-direction:column;gap:16px}aside,#inspector{width:100%}ul{max-height:280px;overflow:auto}li a{padding:8px 10px}.row-id{display:inline;margin-right:8px}.row-text{display:inline}li small{display:block}
+.bounds>div{padding:9px 8px}.line{grid-template-columns:64px minmax(0,1fr);gap:6px}.panel{padding:15px 12px}.panel h2{margin:10px 0 14px}section h3{margin-top:15px}.jump{font-size:14px}
+}
+@media print{header{background:white;color:black}nav,aside,.list-back{display:none}main{display:block;padding:0}.panel{border:0}}
+</style></head><body>
+<header><div class="mast"><h1>字幕时间谱</h1><div><span>issue-3246.ttml</span><small>2 / 2 段已导出</small></div></div><nav aria-label="导出文件"><a href="subtitles.vtt" download>下载 WebVTT ↓</a><a href="trace.json" download>精确时间清单 ↓</a></nav></header><main><aside id="cue-list" tabindex="-1"><h2>字幕目录</h2><ul><li><a href="#C0001"><span class="row-id">C0001</span><span class="row-text">Lara.</span><small>00:01:09.583 → 00:01:11.125</small></a></li><li><a href="#C0002"><span class="row-id">C0002</span><span class="row-text">Stil.</span><small>00:01:27.208 → 00:01:28.833</small></a></li></ul></aside><div id="inspector"><article id="N0001" tabindex="-1" class="panel"><div class="meta"><code>N0001</code><span>并行容器</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>body[1]</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:28.833</b><small>88833/1000 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><span class="source">媒体时间零点</span><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div></div><div class="line"><span>开始偏移</span><code>0s</code></div></section><section><h3>终点来源</h3><div class="line"><span>决定来源</span><div><a class="jump" href="#N0002"><small>决定组终点的子项</small><span>div[1]</span><i aria-hidden="true">↗</i></a></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]</code><code>无显式时间属性</code></footer></article><article id="N0002" tabindex="-1" class="panel"><div class="meta"><code>N0002</code><span>并行容器</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>div[1]</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:28.833</b><small>88833/1000 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><a class="jump" href="#N0001"><small>父容器 · 起点</small><span>body[1]</span><i aria-hidden="true">↗</i></a><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div></div><div class="line"><span>开始偏移</span><code>0s</code></div></section><section><h3>终点来源</h3><div class="line"><span>决定来源</span><div><a class="jump" href="#N0005"><small>决定组终点的子项</small><span>div #d1</span><i aria-hidden="true">↗</i></a></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]/div[1]</code><code>无显式时间属性</code></footer></article><article id="N0003" tabindex="-1" class="panel"><div class="meta"><code>N0003</code><span>并行容器</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>div #d0</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:01:09.583</b><small>69583/1000 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:11.125</b><small>569/8 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><a class="jump" href="#N0002"><small>父容器 · 起点</small><span>div[1]</span><i aria-hidden="true">↗</i></a><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div></div><div class="line"><span>开始偏移</span><code>00:01:09.583</code></div></section><section><h3>终点来源</h3><div class="line"><span>候选终点</span><div><code>end=00:01:11.125</code><span class="time"><b>00:01:11.125</b><small>569/8 s</small></span></div></div><div class="line"><span>决定来源</span><div><span class="source">本节点的 end</span></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]/div[1]/div[1]</code><code>begin=&quot;00:01:09.583&quot; end=&quot;00:01:11.125&quot;</code></footer></article><article id="C0001" tabindex="-1" class="panel"><div class="meta"><code>C0001</code><span>已导出</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>Lara.</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:01:09.583</b><small>69583/1000 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:11.125</b><small>569/8 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><a class="jump" href="#N0003"><small>父容器 · 起点</small><span>div #d0</span><i aria-hidden="true">↗</i></a><span class="time"><b>00:01:09.583</b><small>69583/1000 s</small></span></div></div><div class="line"><span>开始偏移</span><code>0s</code></div></section><section><h3>终点来源</h3><div class="line"><span>决定来源</span><div><a class="jump" href="#N0003"><small>祖先上界 · 终点</small><span>div #d0</span><i aria-hidden="true">↗</i></a></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]/div[1]/div[1]/p[1]</code><code>无显式时间属性</code></footer></article><article id="N0005" tabindex="-1" class="panel"><div class="meta"><code>N0005</code><span>并行容器</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>div #d1</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:01:27.208</b><small>10901/125 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:28.833</b><small>88833/1000 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><a class="jump" href="#N0002"><small>父容器 · 起点</small><span>div[1]</span><i aria-hidden="true">↗</i></a><span class="time"><b>00:00:00.000</b><small>0 s</small></span></div></div><div class="line"><span>开始偏移</span><code>00:01:27.208</code></div></section><section><h3>终点来源</h3><div class="line"><span>候选终点</span><div><code>end=00:01:28.833</code><span class="time"><b>00:01:28.833</b><small>88833/1000 s</small></span></div></div><div class="line"><span>决定来源</span><div><span class="source">本节点的 end</span></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]/div[1]/div[2]</code><code>begin=&quot;00:01:27.208&quot; end=&quot;00:01:28.833&quot;</code></footer></article><article id="C0002" tabindex="-1" class="panel"><div class="meta"><code>C0002</code><span>已导出</span><a class="list-back" href="#cue-list">返回字幕目录 ↑</a></div><h2>Stil.</h2><div class="bounds"><div><h3>开始时间</h3><span class="time"><b>00:01:27.208</b><small>10901/125 s</small></span></div><div><h3>有效终点</h3><span class="time"><b>00:01:28.833</b><small>88833/1000 s</small></span></div></div><section><h3>起点来源</h3><div class="line"><span>原点</span><div><a class="jump" href="#N0005"><small>父容器 · 起点</small><span>div #d1</span><i aria-hidden="true">↗</i></a><span class="time"><b>00:01:27.208</b><small>10901/125 s</small></span></div></div><div class="line"><span>开始偏移</span><code>0s</code></div></section><section><h3>终点来源</h3><div class="line"><span>决定来源</span><div><a class="jump" href="#N0005"><small>祖先上界 · 终点</small><span>div #d1</span><i aria-hidden="true">↗</i></a></div></div></section><footer><small>XML 路径</small><code>/tt/body[1]/div[1]/div[2]/p[1]</code><code>无显式时间属性</code></footer></article></div></main>
+<script>
+(function(){
+  const panels = document.querySelectorAll(".panel"), links = document.querySelectorAll("#cue-list li a");
+  const initial = "C0001";
+  function select(move){
+    const id = location.hash.slice(1), target = document.getElementById(id);
+    if(id === "cue-list" && document.querySelector(".active")) return;
+    const selected = target && target.matches(".panel") ? target : document.getElementById(initial);
+    panels.forEach(p => p.classList.toggle("active", p === selected));
+    links.forEach(a => {if(a.hash.slice(1) === selected.id) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current")});
+    if(move && target === selected) {
+      selected.focus({preventScroll:true});
+      const top = selected.getBoundingClientRect().top;
+      if(top < 0 || top > window.innerHeight * 0.45) selected.scrollIntoView({block:"start"});
+    }
+  }
+  document.documentElement.classList.add("js"); select(Boolean(location.hash));
+  addEventListener("hashchange", () => select(true));
+})();
+</script></body></html>
