@@ -1,0 +1,10 @@
+{
+  "description": "合成台架夹具，刻度近似绕 z 正转四分之一周。偏置光条模拟一次装夹读数偏差。坐标值是方向分量，不含位置。",
+  "observations": [
+    {"id":"基座刻线", "reference":[1,0,0], "measured":[0.001,0.999,-0.003], "weight":4},
+    {"id":"横向定位销", "reference":[0,1,0], "measured":[-1,0.002,0.005], "weight":4},
+    {"id":"铅垂标线", "reference":[0,0,1], "measured":[0.001,-0.003,1], "weight":2},
+    {"id":"斜面准直杆", "reference":[1,0,1], "measured":[0.014,0.696,0.719], "weight":2},
+    {"id":"偏置光条", "reference":[0,1,1], "measured":[-0.65,0.12,0.75], "weight":1}
+  ]
+}

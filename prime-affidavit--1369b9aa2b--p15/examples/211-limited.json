@@ -1,0 +1,25 @@
+{
+  "format": "prime-affidavit/1",
+  "n": 211,
+  "status": "inconclusive",
+  "reason": "insufficient-factorization",
+  "F": 2,
+  "R": 105,
+  "factors": [
+    {
+      "q": 2,
+      "e": 1
+    }
+  ],
+  "minimum_F": 15,
+  "additional_F_needed": 13,
+  "retry": [
+    "Raise --trial up to 100000 or add a divisor of 211-1 to --hints."
+  ],
+  "budget": {
+    "trial_limit": 2,
+    "bases_per_q": 64,
+    "nodes": 512,
+    "visited": 2
+  }
+}

@@ -1,0 +1,15 @@
+board cap mode status solution abstract joint total producer_ms verifier_ms
+three 120 rank shortest 13 0 53 53 0.508 1.003
+three 120 pairs shortest 13 32 35 67 0.981 0.972
+three 250 rank shortest 13 0 53 53 0.433 0.948
+three 250 pairs shortest 13 96 21 117 0.487 0.788
+long 3500 rank budget — 0 3500 3500 28.661 —
+long 3500 pairs shortest 61 1536 1713 3249 25.720 62.244
+long 5000 rank shortest 61 0 4751 4751 49.647 122.458
+long 5000 pairs shortest 61 1536 1713 3249 26.582 62.795
+sealed 64 rank unreachable — 0 32 32 0.262 0.317
+sealed 64 pairs unreachable — 32 0 32 0.134 0.244
+parity 50 rank unreachable — 0 4 4 0.039 0.113
+parity 50 pairs unreachable — 12 4 16 0.075 0.048
+three 0 rank budget — 0 0 0 0.020 —
+three 0 pairs budget — 0 0 0 0.022 —

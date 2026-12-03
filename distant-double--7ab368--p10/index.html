@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借远看我 · 双频版画册</title><link rel="stylesheet" href="style.css">
+<header><span class="press"><i></i> 视距印社</span><span>双频版画册 <b>/</b> DISTANCE STUDIES</span></header>
+<main>
+<section class="intro"><div><div class="kicker">A STUDY IN SPATIAL FREQUENCY</div><h1>借远看我<span>。</span></h1></div><p>三张版画，每张藏着两种形象。<br>把同一张画慢慢缩小，看谁会留下。</p></section>
+<div class="spread">
+<aside><h2 class="shelf">馆藏目录 <small>PLATES</small></h2><nav id="plates" aria-label="选择版画"></nav>
+<div class="note"><span class="cross">✳</span><h3>观画手记</h3><p id="poem"></p></div></aside>
+<article>
+<div class="platebar"><div><span class="index" id="plateNo"></span><strong id="title"></strong></div><button id="download">↓ &nbsp;存印样 <span>PNG</span></button></div>
+<div class="mount">
+<div class="stamp"><span id="plateCode"></span><span id="dimensions"></span></div>
+<div id="well"><figure id="paper"><canvas id="plate" width="640" height="480" aria-label="当前复合版画"></canvas></figure></div>
+<div class="mountfoot"><i></i><span id="edition" role="status">正在制版</span><b>⊕</b></div></div>
+<div class="controls"><div class="controllabel"><label for="scale">观看尺度</label><output id="scaleout" for="scale"></output></div>
+<div class="track"><button id="far">远读</button><input id="scale" type="range" min="8" max="100" value="100"><button id="near">近读</button></div></div>
+<details id="proof"><summary>打开分频校样 <span>两层原形与印版参数</span></summary><div class="proofbody"><div class="proofs"><figure><canvas id="low" width="640" height="480"></canvas><figcaption id="lowtext"></figcaption></figure><figure><canvas id="high" width="640" height="480"></canvas><figcaption id="hightext"></figcaption></figure></div><p id="align"></p><div class="bands"><label>远层模糊半径 <output id="lowN"></output><input id="sigmaL" type="range" min="2" max="15" value="6"></label><label>近层细节半径 <output id="highN"></output><input id="sigmaH" type="range" min="1" max="5" step=".5" value="2"></label></div><div class="proofactions"><button id="reset">恢复本幅原版</button><button id="saveRecipe">保存校样参数</button><button id="loadRecipe">打开参数文件</button><input id="recipeFile" type="file" accept=".json" hidden></div></div></details>
+<button id="startReading" class="readingEntry">盲读观察 · 三种尺度</button><p role="status" id="status"></p>
+</article></div>
+</main>
+<footer><span>视距印社 · 原创双频版画</span><span>OPTICAL PRINTS &nbsp; / &nbsp; 01—03</span></footer>
+<dialog id="reading" aria-labelledby="readingTitle"><div class="readinghead"><h2 id="readingTitle">盲读观察</h2><button id="closeReading" aria-label="关闭盲读">×</button></div><p id="readingPrompt"></p><div id="blindWell"><canvas id="blindPlate" aria-label="当前盲读印样"></canvas></div><form id="answerForm"><label for="answer">你先看见了什么？</label><input id="answer" maxlength="120" autocomplete="off" placeholder="记下第一印象，或留空跳过"><button id="answerNext">记下并继续</button></form><div id="observations"></div></dialog>
+<script src="engine.js"></script><script src="app.js"></script><script src="readings.js"></script></html>

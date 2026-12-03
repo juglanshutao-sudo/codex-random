@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263f37"><title>白杓渡最后一班 · 白杓档案馆</title><link rel="stylesheet" href="style.css"><script src="story.js" defer></script><script src="reader.js" defer></script></head>
+<body><header><div class="bar"><span class="brand"><i aria-hidden="true">杓</i> 白杓档案馆</span><div class="top-actions"><button id="guide">阅读说明</button><span aria-hidden="true">/</span><button id="restart">重新开卷</button></div></div></header>
+<main><section class="cover" aria-label="白杓渡案卷封面"><div class="cover-text"><span class="classify">渡运档案 <b></b> 卷宗七十四</span><h1>白杓渡<span>最后一班</span></h1><p>一部关于记忆与改写的互动小说</p></div><div class="print"><img src="assets/ferry.webp" alt="原创版画：两岸群山之间，一艘篷船正驶过白杓渡。"><span>白杓渡口旧影 · 图一</span></div></section>
+<div class="reader"><article aria-labelledby="chapter"><div class="byline"><span id="sceneNo"></span><span id="sceneTime"></span></div><h2 id="chapter" tabindex="-1"></h2><div id="copy"></div><div class="mobile-note"><strong id="mobileMark"></strong><a href="#notes">卷边手记 ↓</a><span id="mobileCost"></span></div><div class="choices" id="choices"></div>
+<details class="casefile" id="casefile" hidden>
+  <summary>回看本卷 <span>阅卷不耗联</span></summary>
+  <p id="filingSummary"></p><h3>留在卷上的段落</h3><p id="paperTrail"></p>
+  <h3>按取得顺序重读证词</h3><div id="sourceList"></div>
+</details></article>
+<aside id="notes" aria-label="书签与证词"><div class="side-head"><span class="bookmark-icon" aria-hidden="true"></span><h2>卷边手记</h2></div>
+<div class="section-title"><h3>我的书签</h3><span id="pageMark"></span></div><p class="bookmark-label" id="currentMark"></p><div class="actions"><button id="pin">夹在此页</button><button id="undo">撤回至书签</button></div>
+<div class="ticket"><span>可用撤回联</span><span id="counter"></span></div><p class="hint" id="costHint">每次撤回撕去一联，已读证词随你回到书签。</p>
+<div class="section-title second"><h3>留存证词</h3><span id="factCount"></span></div><div id="known"></div>
+</aside></div></main><footer><span>白杓县地方档案 · 渡运卷</span><span id="saveState" role="status"></span></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><form method="dialog"><h2 id="dialogTitle"></h2><div id="dialogCopy"></div><div class="dialog-buttons"><button value="cancel" autofocus>返回阅读</button><button id="accept" value="accept"></button></div></form></dialog>
+<div id="notice" role="status"></div>
+</body></html>

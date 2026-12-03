@@ -1,0 +1,18 @@
+{
+  "original": {
+    "exit": 0,
+    "message": "{\"verified\": true, \"leaves\": 378, \"stations\": 9}"
+  },
+  "parameter": {
+    "exit": 2,
+    "message": "核验失败：receipt.stations[1].parameters[0].t[0] 数值不符"
+  },
+  "prefix": {
+    "exit": 2,
+    "message": "核验失败：receipt.stations[1].witness.prefix[0] 数值不符"
+  },
+  "box": {
+    "exit": 2,
+    "message": "核验失败：receipt.stations[1].bbox[2] 数值不符"
+  }
+}

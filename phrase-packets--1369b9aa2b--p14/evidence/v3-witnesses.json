@@ -1,0 +1,59 @@
+{
+  "source": "ABBAAAB",
+  "manual_phrases": [
+    "AB",
+    "B",
+    "AAA",
+    "B"
+  ],
+  "bare_hex": "00000007b3",
+  "bound_hex": "b1a763a44b2719058100000007b3",
+  "swapped_bare_decode": "BAABBBA",
+  "swapped_bound": {
+    "exit": 2,
+    "stderr": "phrase-packets: model tag mismatch: frame a763a44b27190581, local 6dd6bd67230e57a4"
+  },
+  "truncations": [
+    {
+      "bytes_kept": 0,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated bound format marker"
+    },
+    {
+      "bytes_kept": 1,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated 64-bit model tag"
+    },
+    {
+      "bytes_kept": 8,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated 64-bit model tag"
+    },
+    {
+      "bytes_kept": 9,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated 32-bit symbol count at frame bit 72"
+    },
+    {
+      "bytes_kept": 12,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated 32-bit symbol count at frame bit 72"
+    },
+    {
+      "bytes_kept": 13,
+      "exit": 2,
+      "stderr": "phrase-packets: truncated phrase ID at frame bit 104"
+    }
+  ],
+  "bound_cost": {
+    "source_symbols": 7,
+    "header_bits": 32,
+    "format_bits": 8,
+    "model_tag_bits": 64,
+    "payload_bits": 8,
+    "alignment_bits": 0,
+    "frame_bits": 112,
+    "frame_bytes": 14,
+    "frame_bits_per_symbol": "16"
+  }
+}

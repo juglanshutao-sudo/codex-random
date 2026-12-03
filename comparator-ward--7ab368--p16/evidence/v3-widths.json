@@ -1,0 +1,62 @@
+[
+  {
+    "wires": 3,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 3,
+    "network": "damaged",
+    "wrong_binary": 1,
+    "wrong_permutations": 2
+  },
+  {
+    "wires": 4,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 4,
+    "network": "damaged",
+    "wrong_binary": 1,
+    "wrong_permutations": 4
+  },
+  {
+    "wires": 5,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 5,
+    "network": "damaged",
+    "wrong_binary": 2,
+    "wrong_permutations": 32
+  },
+  {
+    "wires": 6,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 6,
+    "network": "damaged",
+    "wrong_binary": 2,
+    "wrong_permutations": 88
+  },
+  {
+    "wires": 7,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 7,
+    "network": "damaged",
+    "wrong_binary": 3,
+    "wrong_permutations": 992
+  }
+]

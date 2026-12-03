@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-386df166-P02",
+  "batch_id": "20261202-386df166",
+  "slot": "P02",
+  "title": "Pilot Strata · 先导样本的代价",
+  "category": "F",
+  "owner": "/root/p02",
+  "purpose": "抽样设计研究者",
+  "main_user_action": "设有限总体、先导规模与固定总预算",
+  "core_mechanism": "对超几何先导计数积分，比较付费先导下Neyman、收缩与按规模分配的风险",
+  "inputs_outputs": "总体和预算→精确MSE、配对模拟和MCSE",
+  "project_path": "projects/pilot-strata--386df166--p02",
+  "distinct_from_related_projects": [
+    "现有分层估算项目不度量购买先导信息的风险"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "41c86946",
+  "run": "python study.py sweep",
+  "demo": "evidence/breakdown.csv",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p01",
+    "/root/p04",
+    "/root/p03"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "等观测成本的双点有限总体，精确枚举与配对模拟。",
+  "source_baseline": "41c86946"
+}

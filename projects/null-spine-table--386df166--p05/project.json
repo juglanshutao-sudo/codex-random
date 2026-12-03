@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P05",
+  "batch_id": "20261202-386df166",
+  "slot": "P05",
+  "title": "Null Spine · 天文表列提取",
+  "category": "C",
+  "owner": "/root/p05",
+  "purpose": "离线处理天文表的研究者",
+  "main_user_action": "指定VOTable表与列，从内嵌BINARY2提取结构化值",
+  "core_mechanism": "按FIELD格式消耗每个单元字节，依据逐行空值位图投影，提供截断位置",
+  "inputs_outputs": "VOTable XML→指定列JSON记录",
+  "project_path": "projects/null-spine-table--386df166--p05",
+  "distinct_from_related_projects": [
+    "已有FITS/表格检查不同于按BINARY2空值掩码与动态行宽解码"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "53f63847",
+  "run": "python nullspine.py examples/survey.vot -t stars -c source_id -c flux -c snr",
+  "demo": "examples/expected.jsonl",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root"
+  ],
+  "research": false,
+  "demand_evidence": "README.md",
+  "references": "README.md",
+  "verified_scope": "离线内嵌 BINARY2，跳过列的峰值与落盘回滚经检查。",
+  "source_baseline": "53f63847"
+}

@@ -1,0 +1,25 @@
+$ OPENBLAS_NUM_THREADS=1 python3 -B "$review_dir/challenge.py"
+Exact power-basis Horner oracle passed method rows: 128
+custom grid exit 0 {
+  "points": 7,
+  "unique_points": 3,
+  "rows": 14,
+  "classes": {
+    "direct": {
+      "all_agree": 6,
+      "evaluation_changed": 1
+    },
+    "casteljau": {
+      "all_agree": 6,
+      "evaluation_changed": 1
+    }
+  },
+  "smaller_absolute_evaluation_error": {
+    "casteljau": 2,
+    "tie": 5
+  }
+}
+
+point valid subnormal; bare Python: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', 'ledger.py', 'point', '--root', '1/3', '--degree', '20', '--t-hex', '0x0.0000000000001p-1022'] exit 2 output bytes 0 stderr input error: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+point valid subnormal; extended conversion limit: exit 0 output chars 309110
+review_script_exit=0

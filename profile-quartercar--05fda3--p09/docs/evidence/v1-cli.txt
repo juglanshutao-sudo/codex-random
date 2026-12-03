@@ -1,0 +1,8 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] NumPy 2.3.5 SciPy 1.17.0 Matplotlib 3.10.8
+good exit 0
+report.json sha256 a09be66fcd4383808654373d1e3fe974e2f28a175d0d3a038c4e73a4c4d8b3d0 matches checked-in True
+intervals.csv sha256 421cf24e5e9077c07aee73ca563ed68e5200c3f6cac6d43be9aa385657803b63 matches checked-in True
+sample_count 466 audit intervals 465
+joint distance, IRI {'covered_m': 109.0, 'suspension_travel_m': 0.3214439775010202, 'iri_m_per_km': 2.9490273165231216}
+short window {'complete_windows': 316, 'peak': {'from_m': 63.5, 'to_m': 71.12, 'raw_bracket': ['F2:80', 'F2:111'], 'station_spans': [{'from_m': 63.5, 'to_m': 71.12, 'branch': '短链后', 'station_from_m': 12033.5, 'station_to_m': 12041.12}], 'iri_m_per_km': 10.318502327187304}}
+bad exit 2 roadiri: F1:4: distance must increase; conflicting or repeated endpoint

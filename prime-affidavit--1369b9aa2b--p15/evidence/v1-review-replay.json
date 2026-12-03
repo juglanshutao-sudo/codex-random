@@ -1,0 +1,22 @@
+{
+  "format": "prime-affidavit/1",
+  "n": 47,
+  "status": "inconclusive",
+  "reason": "insufficient-factorization",
+  "F": 2,
+  "R": 23,
+  "factors": [
+    {
+      "q": 2,
+      "e": 1
+    }
+  ],
+  "minimum_F": 7,
+  "additional_F_needed": 5,
+  "budget": {
+    "trial_limit": 10,
+    "bases_per_q": 0,
+    "nodes": 512,
+    "visited": 8
+  }
+}

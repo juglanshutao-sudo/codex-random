@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P14",
+  "batch_id": "20261202-386df166",
+  "slot": "P14",
+  "title": "Parse Mass · 句法后验谱",
+  "category": "G",
+  "owner": "/root/p14",
+  "purpose": "概率语法学习者",
+  "main_user_action": "输入严格CNF概率语法和词列，查成分与产生式后验",
+  "core_mechanism": "在内外图表累积总概率与规则期望计数，将多个歧义推导的后验质量分解",
+  "inputs_outputs": "PCFG和句子→配分函数、跨度后验与期望",
+  "project_path": "projects/parse-mass--386df166--p14",
+  "distinct_from_related_projects": [
+    "Forest Witness列举符号歧义，本题计算全部推导概率和软计数"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "607a731b",
+  "run": "python parse_mass.py examples/ambiguous.json",
+  "demo": "evidence/v3-demo.json",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p13"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "RESEARCH.md",
+  "verified_scope": "对严格CNF文法给出全句与局部后验；极小概率、重规则与分割事件经独立复算。",
+  "source_baseline": "607a731b"
+}

@@ -1,0 +1,368 @@
+{
+  "target": 66990992482109972239851690247,
+  "bits": 96,
+  "trials": [
+    {
+      "trial": 2,
+      "bases": 64,
+      "hint_rows": 0,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 2,
+      "root_known_F": 2
+    },
+    {
+      "trial": 2,
+      "bases": 64,
+      "hint_rows": 1,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 4,
+      "root_known_F": 2
+    },
+    {
+      "trial": 2,
+      "bases": 64,
+      "hint_rows": 4,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 10,
+      "root_known_F": 2
+    },
+    {
+      "trial": 2,
+      "bases": 64,
+      "hint_rows": 5,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 12,
+      "root_known_F": 2
+    },
+    {
+      "trial": 2,
+      "bases": 64,
+      "hint_rows": 6,
+      "status_at_512_nodes": "prime",
+      "first_successful_node_budget": 8
+    },
+    {
+      "trial": 100000,
+      "bases": 64,
+      "hint_rows": 0,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 14,
+      "root_known_F": 10074
+    },
+    {
+      "trial": 100000,
+      "bases": 64,
+      "hint_rows": 1,
+      "status_at_512_nodes": "inconclusive",
+      "visited_at_512_nodes": 24,
+      "root_known_F": 10074
+    },
+    {
+      "trial": 100000,
+      "bases": 64,
+      "hint_rows": 4,
+      "status_at_512_nodes": "prime",
+      "first_successful_node_budget": 38
+    },
+    {
+      "trial": 100000,
+      "bases": 64,
+      "hint_rows": 5,
+      "status_at_512_nodes": "prime",
+      "first_successful_node_budget": 25
+    },
+    {
+      "trial": 100000,
+      "bases": 64,
+      "hint_rows": 6,
+      "status_at_512_nodes": "prime",
+      "first_successful_node_budget": 8
+    }
+  ],
+  "composite_hint": [
+    656287519,
+    131074
+  ],
+  "composite_hint_result": {
+    "q": 131074,
+    "status": "composite",
+    "witness": {
+      "factor": 2
+    }
+  },
+  "isolated": {
+    "copied_files": [
+      "proof.json",
+      "verify.py"
+    ],
+    "verified": "Verified prime 66990992482109972239851690247",
+    "rejections": [
+      {
+        "location": [
+          "n"
+        ],
+        "changed_to": 66990992482109972239851690248,
+        "rejection": "Rejected: $.proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 66990992482109972239851690246,
+        "rejection": "Rejected: $.proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 6649890061754017494525680,
+        "rejection": "Rejected: $.proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 6649890061754017494525678,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 664856034968408067840,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 664856034968408067838,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 66207531863016140,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 66207531863016138,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 6595689565952,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 6595689565950,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 656287520,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 656287518,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 65538,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "a"
+        ],
+        "changed_to": 65536,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one"
+      },
+      {
+        "location": [
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "factors",
+          0,
+          "proof",
+          "n"
+        ],
+        "changed_to": 3,
+        "rejection": "Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch"
+      }
+    ]
+  }
+}

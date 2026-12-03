@@ -1,0 +1,14 @@
+{
+  "distance_unit": "m",
+  "elevation_unit": "m",
+  "sample_step_m": 0.25,
+  "init_m": 11.11111111111111,
+  "segment_edges_m": [478, 500, 600, 700, 800, 860, 950, 1022],
+  "window_m": 4,
+  "window_step_m": 0.25,
+  "event_threshold_m_per_km": 6,
+  "stations": [
+    {"at_m": 478, "station_m": 10478, "direction": 1, "branch": "练习主线"},
+    {"at_m": 861, "station_m": 10830, "direction": -1, "branch": "练习反桩"}
+  ]
+}

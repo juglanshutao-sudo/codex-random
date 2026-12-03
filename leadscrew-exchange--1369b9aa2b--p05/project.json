@@ -1,0 +1,22 @@
+{
+  "title": "车床挂轮选配台 · Leadscrew Exchange",
+  "category": "C",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "core_mechanism": "精确分数挂轮搜索、库存件数和轴位中心距约束、保存与复算安装次序",
+  "keywords": [
+    "change gears",
+    "挂轮",
+    "车床",
+    "丝杠",
+    "库存",
+    "螺距"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python3 gears.py plan examples/shaft-window.json --mode compound",
+  "demo": "evidence/v3-shaft.txt",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P05/README.md"
+}

@@ -1,0 +1,133 @@
+{
+  "unit": {
+    "argv": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "test_actual_cli_and_recovery (test_gears.GearTests.test_actual_cli_and_recovery) ... ok\ntest_all_mounting_orders (test_gears.GearTests.test_all_mounting_orders) ... ok\ntest_bad_machine_and_legacy_export (test_gears.GearTests.test_bad_machine_and_legacy_export) ... ok\ntest_direct_mesh_applies_only_AD (test_gears.GearTests.test_direct_mesh_applies_only_AD) ... ok\ntest_exact_conversion (test_gears.GearTests.test_exact_conversion) ... ok\ntest_malformed_inputs (test_gears.GearTests.test_malformed_inputs) ... ok\ntest_manufacturer_table (test_gears.GearTests.test_manufacturer_table) ... ok\ntest_physical_stock_oracle (test_gears.GearTests.test_physical_stock_oracle) ... ok\ntest_relative_error (test_gears.GearTests.test_relative_error) ... ok\ntest_saved_order_versions (test_gears.GearTests.test_saved_order_versions) ... ok\ntest_shaft_windows_independent_permutations (test_gears.GearTests.test_shaft_windows_independent_permutations) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.269s\n\nOK\n"
+  },
+  "reverse": {
+    "argv": [
+      "gears.py",
+      "plan",
+      "examples/grizzly-13.json",
+      "--pick",
+      "2",
+      "--layout",
+      "2",
+      "--save",
+      "/tmp/tmp6ninzaqw/order.json"
+    ],
+    "code": 0,
+    "stdout": "G8688 · 13 TPI 复核工件\n丝杠 127/80 mm/r  ·  目标 127/65 mm/r  ·  检验长度 254/5 mm\n序号  传动（主动→从动）          实际 mm/r        误差 ppm        累积偏差 mm\n   1  40→30 × 60→65              1.9538462          0.000         0.000000\n      1.1  40→30 × 60→65\n      1.2  60→65 × 40→30\n*  2  40→65 × 60→30              1.9538462          0.000         0.000000\n      2.1  40→65 × 60→30\n      2.2  60→30 × 40→65  ← 选定装法\n   3  40→30                      2.1166667      83333.333         4.233333\n      3.1  40→30\n   4  65→60                      1.7197917    -119791.667        -6.085417\n      4.1  65→60\n   5  40→30 × 65→60              2.2930556     173611.111         8.819444\n      5.1  40→30 × 65→60\n      5.2  65→60 × 40→30\n   6  40→60 × 65→30              2.2930556     173611.111         8.819444\n      6.1  40→60 × 65→30\n      6.2  65→30 × 40→60\n   7  60→40                      2.3812500     218750.000        11.112500\n      7.1  60→40\n   8  60→65                      1.4653846    -250000.000       -12.700000\n      8.1  60→65\n选定 2  ·  精确匹配  ·  比值 16/13  ·  13 TPI\n按单线螺纹、主轴前置比 1 计算。请依据机床规格核对齿轮模数、挂架行程及惰轮。\n",
+    "stderr": ""
+  },
+  "reopen": {
+    "argv": [
+      "gears.py",
+      "show",
+      "/tmp/tmp6ninzaqw/order.json"
+    ],
+    "code": 0,
+    "stdout": "G8688 · 13 TPI 复核工件\n丝杠 127/80 mm/r  ·  目标 127/65 mm/r  ·  检验长度 254/5 mm\n序号  传动（主动→从动）          实际 mm/r        误差 ppm        累积偏差 mm\n   1  40→30 × 60→65              1.9538462          0.000         0.000000\n      1.1  40→30 × 60→65\n      1.2  60→65 × 40→30\n*  2  40→65 × 60→30              1.9538462          0.000         0.000000\n      2.1  40→65 × 60→30\n      2.2  60→30 × 40→65  ← 选定装法\n   3  40→30                      2.1166667      83333.333         4.233333\n      3.1  40→30\n   4  65→60                      1.7197917    -119791.667        -6.085417\n      4.1  65→60\n   5  40→30 × 65→60              2.2930556     173611.111         8.819444\n      5.1  40→30 × 65→60\n      5.2  65→60 × 40→30\n   6  40→60 × 65→30              2.2930556     173611.111         8.819444\n      6.1  40→60 × 65→30\n      6.2  65→30 × 40→60\n   7  60→40                      2.3812500     218750.000        11.112500\n      7.1  60→40\n   8  60→65                      1.4653846    -250000.000       -12.700000\n      8.1  60→65\n选定 2  ·  精确匹配  ·  比值 16/13  ·  13 TPI\n按单线螺纹、主轴前置比 1 计算。请依据机床规格核对齿轮模数、挂架行程及惰轮。\n",
+    "stderr": ""
+  },
+  "export": {
+    "argv": [
+      "gears.py",
+      "csv",
+      "/tmp/tmp6ninzaqw/order.json",
+      "/tmp/tmp6ninzaqw/order.csv"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "exported_choice": {
+    "rank": "2",
+    "layout": "2",
+    "selected": "1",
+    "driver1": "60",
+    "driven1": "30",
+    "driver2": "40",
+    "driven2": "65",
+    "ratio": "16/13",
+    "pitch_mm": "127/65",
+    "tpi": "13",
+    "error_ppm": "0",
+    "drift_mm": "0"
+  },
+  "v1_legacy": {
+    "argv": [
+      "gears.py",
+      "csv",
+      "examples/grizzly-order.json",
+      "/tmp/tmp6ninzaqw/legacy.csv"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "v2_legacy": {
+    "argv": [
+      "gears.py",
+      "csv",
+      "examples/reversed-order.json",
+      "/tmp/tmp6ninzaqw/legacy.csv"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "enumerated_exact_window": [
+    [
+      60,
+      30,
+      40,
+      65
+    ]
+  ],
+  "fit": {
+    "argv": [
+      "gears.py",
+      "plan",
+      "examples/shaft-window.json",
+      "--mode",
+      "compound",
+      "--save",
+      "/tmp/tmp6ninzaqw/fit"
+    ],
+    "code": 0,
+    "stdout": "13 TPI · 假设挂架的轴位与中心距\n丝杠 127/80 mm/r  ·  目标 127/65 mm/r  ·  检验长度 254/5 mm\n轴位 A 可用齿数  60\nAB 中心距窗口  45–45 mm  ·  模数 1 mm\nCD 中心距窗口  105/2–105/2 mm  ·  模数 1 mm\n序号  传动（主动→从动）          实际 mm/r        误差 ppm        累积偏差 mm\n*  1  60→30 × 40→65              1.9538462          0.000         0.000000\n      1.1  60→30 × 40→65  ← 选定装法\n   2  60→30 × 65→40              5.1593750    1640625.000        83.343750\n      2.1  60→30 × 65→40\n选定 1  ·  精确匹配  ·  比值 16/13  ·  13 TPI\n选定装法 AB 标准中心距 45 mm\n选定装法 CD 标准中心距 105/2 mm\n按单线螺纹、主轴前置比 1 计算。请依据机床规格核对齿轮模数、挂架行程及惰轮。\n",
+    "stderr": ""
+  },
+  "fit_csv": {
+    "argv": [
+      "gears.py",
+      "csv",
+      "/tmp/tmp6ninzaqw/fit",
+      "/tmp/tmp6ninzaqw/fit.csv"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "miss": {
+    "argv": [
+      "gears.py",
+      "plan",
+      "/tmp/tmp6ninzaqw/no.json",
+      "--mode",
+      "compound"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "输入或保存错误：当前库存、轴位约束及模式没有方案。请核对挂轮、中心距范围或切换 all 模式。\n"
+  }
+}

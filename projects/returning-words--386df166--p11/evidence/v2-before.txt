@@ -1,0 +1,27 @@
+test_envoi_interior_before_terminal (test_desk.ProofTests.test_envoi_interior_before_terminal) ... ok
+test_short_wrong_end (test_desk.ProofTests.test_short_wrong_end) ... ok
+test_six_rows_and_clean_39_lines (test_desk.ProofTests.test_six_rows_and_clean_39_lines) ... ok
+test_spaced_alias_is_visible (test_desk.ProofTests.test_spaced_alias_is_visible) ... FAIL
+test_word_owners_share_matching_normalization (test_desk.ProofTests.test_word_owners_share_matching_normalization) ... FAIL
+
+======================================================================
+FAIL: test_spaced_alias_is_visible (test_desk.ProofTests.test_spaced_alias_is_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/returning-words--386df166--p11/tests/test_desk.py", line 30, in test_spaced_alias_is_visible
+    self.assertIn("blue ink", variants[0])
+AssertionError: 'blue ink' not found in "§1.1 [source 5] end A uses 'blue  ink'"
+
+======================================================================
+FAIL: test_word_owners_share_matching_normalization (test_desk.ProofTests.test_word_owners_share_matching_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/returning-words--386df166--p11/tests/test_desk.py", line 21, in test_word_owners_share_matching_normalization
+    with self.assertRaisesRegex(ValueError, "already belongs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=2)

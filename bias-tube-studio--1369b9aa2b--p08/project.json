@@ -1,0 +1,21 @@
+{
+  "title": "斜裁包边制图台 · Bias Tube Studio",
+  "category": "C",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "core_mechanism": "Reconstruct the pressed parallelogram, intersect cut boundaries with inset tube seams, and trace open-boundary strip components at signed offsets.",
+  "keywords": [
+    "bias binding",
+    "continuous tube",
+    "seam allowance",
+    "quilt",
+    "strip tracing"
+  ],
+  "status": "已完成",
+  "version": "3.0.0",
+  "run": "python -m http.server 8000",
+  "demo": "demo/satomi-18in.pdf",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P08/README.md"
+}

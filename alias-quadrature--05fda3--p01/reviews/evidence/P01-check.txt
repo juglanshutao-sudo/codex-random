@@ -1,0 +1,10 @@
+First miss in deterministic search of seeds for k=64: 162501 [-0.9991137124165721, -0.9921980395097617, -0.9904437887019845, -0.9921101276445935]
+random miss n, k, coefficients, seed: 32 64 1 0 162501
+{'method': 'nested', 'estimate': 1.0, 'diagnostic': 0.0, 'wrong': True, 'accepted': True, 'oracle_delta': 0.0, 'calls': 64}
+{'method': 'fixed', 'estimate': 1.0, 'diagnostic': 0.0, 'wrong': True, 'accepted': True, 'oracle_delta': 0.0, 'calls': 64}
+{'method': 'random', 'estimate': -0.9934664170682274, 'diagnostic': 0.008669923714588523, 'wrong': True, 'accepted': True, 'oracle_delta': 1.2212453270876722e-15, 'calls': 64}
+roundoff n, k, coefficients, seed: 18 65535 10000000000.0 10000000000.0 8931
+{'method': 'nested', 'estimate': 0.01378337542215983, 'diagnostic': 0.00371930334303114, 'wrong': True, 'accepted': True, 'oracle_delta': 0.01378337542215983, 'calls': 36}
+{'method': 'fixed', 'estimate': 0.01378337542215983, 'diagnostic': 0.021372159322102863, 'wrong': True, 'accepted': False, 'oracle_delta': 0.02075015174018012, 'calls': 36}
+{'method': 'random', 'estimate': 0.010351445939805772, 'diagnostic': 0.14607503679063585, 'wrong': True, 'accepted': False, 'oracle_delta': 0.08470270368787977, 'calls': 36}
+Independent k mod (N/2,N,2N): [6, 15, 15]
