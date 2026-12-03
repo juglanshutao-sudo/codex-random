@@ -61,3 +61,5 @@ FHWA 学员教材第 122 页列出 27、22、17 击与三组质量。按原称�
 V0 留下[可独立执行的计算探针](evidence/v0_probe.py)。V1 跑通真实教学样例、多样本 CSV、独立 PL 重复、NP、外推和坏称量，保存[十二项测试输出](evidence/unit-tests.txt)及[复验入口](reviews/README.md)。[立项和参照](EVIDENCE.md)说明实际查阅的工作表、教材、工程手册和独立软件。此版本只复核多点击实杯台账，现场操作、仪器校准、法定标准版本适用性及最终签发由实验室确定。
 
 V2 修正记录及 V3 导入、复测、图表和 18 项测试见[阶段核验](evidence/v3/stages.md)。
+
+[独立终验与受审提交](reviews/accepted.md)

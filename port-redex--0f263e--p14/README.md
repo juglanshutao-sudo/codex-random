@@ -57,3 +57,5 @@ python3 port_redex.py replay evidence/v1-limited.json --input demo/two-sums.json
 输入以无 BOM 的 UTF-8 JSON 保存，限 2,000,000 字节。回放文件限 64,000,000 字节。默认 256 步及 4096 节点，可用 `--steps` 与 `--nodes` 调整至 10000 与 20000。预算中断的 JSON 会包含完整的当前网、可选对和已完成的步骤。非法文档在标准错误中产生 JSON 错误，退出码 2。所有已执行差分的紧凑 JSON 总量限定为 4,000,000 字节，超过后在整步边界返回 trace-limit。inspect 的数字读数使用 Z（0 个辅口）与 S（1 个辅口）这一约定；其他节点报告停在何处，普通端口探针也可用于自定义符号。每步会扫描当前连线并保留编辑记录，适合小网教学；大型或需要并行吞吐的计算另有专用运行时。
 
 [立项、参照和阶段记录](evidence/worklog.md) · [V0 组合探针](evidence/v0.py) · [V2 回放核验](evidence/v2-tests.txt) · [V3 检视与完整回归](evidence/v3-tests.txt) · [真实轨迹上限实验](evidence/v3-budget.txt)
+
+[独立终验与受审提交](reviews/accepted.md)

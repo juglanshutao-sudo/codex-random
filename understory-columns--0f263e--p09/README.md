@@ -43,3 +43,5 @@ python tests/browser.py --output /tmp/understory-browser
 ## 许可
 
 项目代码、六道局面、自编棋谱及原创插画以 [MIT 许可](LICENSE) 提供。`art/woodcut.py` 用 Pillow 确定性绘制随包封面。页面棋片图案为原创内联路径。字体使用系统回退；未捆绑字体、资料文字、外部图片或第三方运行时。
+
+[独立终验与受审提交](reviews/accepted.md)

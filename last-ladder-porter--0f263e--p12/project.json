@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P12",
   "batch_id": "20261202-0f263ef70aef",
   "category": "B",
-  "status": "in_review",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "八班原创记忆梯谜题。调档、逐层放行并核对车票，可检查单档继承，交换旅客顺序对照首次改变的横越。",
   "core_mechanism": "乘客从箭尾跨至相邻轨并翻转该档，下一人继承状态。穷举所有开局验证完整有序出口与最少改档。",
@@ -16,7 +16,7 @@
   ],
   "run": "python3 -m http.server 8122 --bind 127.0.0.1",
   "demo": "evidence/v3-desktop.png",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "author": "/root/p12",
   "evidence": [
     "commitments.md",
@@ -37,5 +37,9 @@
     "evidence/v3-sha256.txt",
     "evidence/order-desktop.png",
     "evidence/v3-mobile.png"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p11"
+  ],
+  "reviewed_source": "64663e06a10d8c68170fb633f2040ef9d0da5aaa"
 }

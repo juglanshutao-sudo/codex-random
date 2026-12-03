@@ -69,3 +69,5 @@ A 常转 B 时，按 0.25 重选订货的首选满足率升至 57.91%，相对�
 - Vulcano、van Ryzin、Ratliff（2012），查阅摘要与第 1 节对首选、流失与被替代品吸收的需求定义。论文以 MNL、非平稳泊松到达和 EM 处理多种商品；本实验要求每时段最多一笔成交，允许 A、B 转购率独立。[作者论文](https://business.columbia.edu/sites/default/files-efs/pubfiles/5397/vanRyzin_Estimating.pdf)
 
 仓内 `stockout-lens--6e2fc8--p02` 研究单品 Kaplan–Meier 分位数，`projects/shelf-shadow--3eeb--p04` 研究单品删失泊松均值。本项目检验的是两品之间转购的方向和有限容量的配置。三个参照均在 2026-12-02 查阅，仅使用发表的信息与方法背景，未引入其代码、图表或门店数据。
+
+[独立终验与受审提交](reviews/accepted.md)

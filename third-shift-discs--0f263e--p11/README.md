@@ -38,3 +38,5 @@ python -B tests/check_trail.py --images /tmp/night-post-proof
 测试将完整印张反旋转，逐格对照直立联系表，另从 Chromium 捕获镜窗画素，比对每章的正向与反向候选；验证导出文件、A4 PDF 页面、换盘、播放暂停、双向环回与窄屏触控。审阅最终[桌面图](evidence/v3/desktop.png)、[手机图](evidence/v3/mobile.png)和[第二张盘的实际打印文件栅格图](evidence/v3/print-proof.png)。[版本、复现与其余限制](evidence/stages.md)。
 
 原创代码采用 MIT 许可，图形、动画和文字采用 CC BY 4.0，署名为 Night Post / The Third Shift。历史藏品用作研究参照，作品中没有复制藏品图片。详见 [LICENSE](LICENSE)。
+
+[独立终验与受审提交](reviews/accepted.md)

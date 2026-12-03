@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P01",
   "batch_id": "20261202-0f263ef70aef",
   "category": "F",
-  "status": "V3 作者冻结，待独立终审",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "在同一批合成到站和负荷下比较接驳放行策略，估计校准和误差漂移时各群体的人分钟。",
   "core_mechanism": "按信号质量拟合经验残差分布，选有界等候窗，配对独立运行日结算错乘、车上和下游成本。",
@@ -17,7 +17,7 @@
   ],
   "run": "python -B pulsehold.py study --out run",
   "demo": "evidence/drift-frontier.png",
-  "review": "reviews/README.md",
+  "review": "reviews/accepted.md",
   "author": "/root/p01",
   "evidence": [
     "PROTOCOL.md",
@@ -36,5 +36,11 @@
     "evidence/v3/paired-days.csv",
     "evidence/v3/ranges.json",
     "evidence/v3/checks.txt"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/research_context",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ],
+  "reviewed_source": "4c0c6467b4ec9f224993cef62df28582e9a6044a"
 }

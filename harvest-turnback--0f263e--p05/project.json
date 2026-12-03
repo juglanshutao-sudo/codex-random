@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P05",
   "batch_id": "20261202-0f263ef70aef",
   "category": "C",
-  "status": "v4-frozen-awaiting-independent-recheck",
+  "status": "独立终验通过",
   "version": "4.0",
   "summary": "从 OAI-PMH 原始响应与实际请求日志，恢复可核查的覆盖水位、重放请求、删除与冲突记录。",
   "core_mechanism": "绑定仓库、格式和集合，通过不透明令牌串接有界时窗；在闭合尝试中提交水位并保留所有观察版本的页来源。",
@@ -17,7 +17,7 @@
   ],
   "run": "python3 turnback.py demo/interruption/completed.json --as-of 2026-09-09T10:13:00Z --next-until 2026-09-06",
   "demo": "demo/interruption/receipt.json",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "author": "/root/p05",
   "evidence": [
     "evidence/provenance.md",
@@ -32,5 +32,9 @@
     "evidence/v4-zenodo.json",
     "evidence/v4-tests.txt",
     "demo/zenodo/empty-recovery.zip"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p07"
+  ],
+  "reviewed_source": "41a396966a8e4767074de238a0678962b852d5ee"
 }

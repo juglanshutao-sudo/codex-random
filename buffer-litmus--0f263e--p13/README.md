@@ -56,3 +56,5 @@ python litmus.py replay /tmp/sb-fences.json --trial 1
 每个方案最多探索 `--limit` 个状态，最多测试 `--max-trials` 个放置方案（默认 64）。有见证即证明该方案仍容许目标。确认排除必须穷尽此方案的状态空间。确认最少数量还要求更小的每一个方案均有存活反例；同等数量的其他位置可能尚未全部核实，详见 `all_minimum_placements_known`。若所有方案都产生存活反例，报告 `no-solution`。设置 `--limit 31` 后仍能证明双侧可排除 00，但三个更小方案均是未知，故最低数量留空。[预算边界](demo/fences-limited.txt)
 
 输入文件、查询和凭据各层的键必须唯一。含重复地址、寄存器或模型字段的输入会显示冲突的键并以状态 2 退出。[评审原始反例](reviews/independent-v1.md) · [修复验证](evidence/v2-after.txt) · [最终测试记录](evidence/v3-tests.txt)
+
+[独立终验与受审提交](reviews/accepted.md)

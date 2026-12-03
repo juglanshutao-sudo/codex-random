@@ -44,3 +44,5 @@ python3 trail.py explain examples/generality.json --proof /tmp/display.proof.jso
 输出末尾提供可执行的各分支命令。第二条命令显式探索 generic，在第二项前提找到失败的类型构造器比较。第三条保存 specific 的成功字典。最后一条先检查整个证书，再解释对应节点；可附 `--at root.0` 等实际存在的路径。无证书时 `explain` 会基于当前输入生成轨迹，成功展示一个失败节点也退出 0。`solve` 和 `explain` 均支持多次 `--select PATH=INSTANCE`；同一路径只允许给一次。重放已有成功证书时采用证书记录的选择和预算。
 
 [歧义的原始解释](demo/explain-overlap.txt) · [失败前提](demo/explain-missing.txt) · [已验证递归证据定位](demo/explain-proof.txt) · [V3 测试](evidence/v3-tests.txt)
+
+[独立终验与受审提交](reviews/accepted.md)

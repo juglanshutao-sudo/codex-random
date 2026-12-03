@@ -53,3 +53,5 @@ python silicon_zero.py examples/640f.json examples/640f_low.csv --survey example
 640f 真实前三峰的装高标准误为 **0.15312 mm**。预计中心不确定度同为 0.005°，再测 111、400 或 533 后分别为 **0.12819、0.08964、0.01958 mm**。若 533 只能做到 0.035°，则标准误为 **0.09448 mm**，实际精度足以改变两候选的优先次序。留出 8 个真实峰复核，绝对标准化偏差最大的是 422，为 0.433。533 的预测标准差达 0.04516°，低角组对它的约束仍较弱。[各候选及各留出峰的数字](demo/scan-design/report.json)
 
 实际排查时先读 `loo_coverage.tested/total`。叉号表示该峰无法留一，JSON 和 CSV 保存原因。若某峰的 `diagnostic_reason` 为 `remaining-design-rank-deficient`，该峰单独撑起一个角域，此时可比较哪项补测能清空 `untestable_after`。有解的行可比较 `height_se_without_mm` 与全组装高标准误，找出精度主要依赖的峰。对可检验峰，结合标准化残差与留一时参数变化，回查原始轮廓、晶面标记和谱线定义。独立留出预测的分母包含峰的测量标准差和从训练组推得的预测均值标准差；各留出结果共享同一个拟合，这些标准化量之间会相关。
+
+[独立终验与受审提交](reviews/accepted.md)

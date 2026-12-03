@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P07",
   "batch_id": "20261202-0f263ef70aef",
   "category": "C",
-  "status": "v3-frozen-awaiting-independent-review",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "从已指认的硅粉标准峰表内分离角度零偏与表观装样高度，检查窄角域的不可辨识性及错峰影响。",
   "core_mechanism": "按晶格和单谱线求布拉格角，中心化加权回归常数与 cosθ 项，通过半径换算高度，并逐峰留一比较。",
@@ -17,7 +17,7 @@
   ],
   "run": "python silicon_zero.py examples/640f.json examples/640f_observed.csv --out run-measured",
   "demo": "demo/README.md",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "author": "/root/p07",
   "evidence": [
     "evidence/brief.md",
@@ -29,5 +29,9 @@
     "evidence/v3-tests.txt",
     "evidence/v3-review-replay.txt",
     "evidence/v3-sha256.txt"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p05"
+  ],
+  "reviewed_source": "1c42ba0ee82b985f91357c71bc625c695b3eaeec"
 }

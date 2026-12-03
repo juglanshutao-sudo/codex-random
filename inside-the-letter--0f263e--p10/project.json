@@ -6,7 +6,7 @@
   "slot": "P10",
   "author": "/root/p10",
   "category": "D",
-  "status": "V3 frozen for independent review",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "给中文图像诗作者的器形工作台，支持绘外缘及孔洞、保存工程、检索印刷 SVG 和顺读原文。",
   "core_mechanism": "整字高度覆盖带与边界投影求交，奇偶判断可排线段，跨孔按指定读序安排字素，保留原文与溢出尾稿。",
@@ -21,7 +21,7 @@
   ],
   "run": "python -m http.server 8010 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "evidence": [
     "evidence/design.md",
     "evidence/v0.txt",
@@ -37,5 +37,9 @@
     "evidence/v3/mobile-read.png",
     "evidence/v3/source.sha256"
   ],
-  "registration": "8bbee24"
+  "registration": "8bbee24",
+  "independent_reviewers": [
+    "/root/p09"
+  ],
+  "reviewed_source": "1c42ba0ee82b985f91357c71bc625c695b3eaeec"
 }

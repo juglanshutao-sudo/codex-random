@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P02",
   "batch_id": "20261202-0f263ef70aef",
   "category": "F",
-  "status": "V3 冻结，待独立终审",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "九条定锚转调谱面的纯律误差前沿、96 个循环起点敏感性对照及逐音可核查的双调律录音。",
   "core_mechanism": "时序音高差分约束、负环下界与同约束最优固定音律比较",
@@ -16,7 +16,7 @@
   ],
   "run": "python -B compass.py solve examples/pump.json --budget 8 --mode adaptive",
   "demo": "evidence/frontier.png",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "author": "/root/p02",
   "evidence": [
     "protocol.md",
@@ -27,5 +27,11 @@
     "stages.md",
     "evidence/origins/summary.json",
     "evidence/listening/render.json"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/research_context",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ],
+  "reviewed_source": "4c0c6467b4ec9f224993cef62df28582e9a6044a"
 }

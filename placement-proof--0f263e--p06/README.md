@@ -29,3 +29,5 @@ python verify.py
 实板样例使用 Opulo v4.1.0 发布的 83 行位置数据。随附生成器仅模拟厂方的 +90° 旋转和原点变化，并引入两个明确偏差。坐标表相等只证明给定输入及约定相符；物理引脚一、中心定义、相机标定、基板翘曲仍需工程师确认。圆形或对称封装也按完整 360° 比较，不自动豁免 180°。不处理 Gerber、面板拼板、任意缩放、电子表格二进制或相机操作。
 
 [V2/V3 记录、实板再导出与哈希](evidence/stages.md) · [立项与三份外部依据](evidence/design.md) · [上游素材与许可](fixtures/opulo/SOURCE.md) · [V0 几何试验](evidence/v0.txt) · [V1 测试记录](evidence/v1-tests.txt) · [项目原创源码许可](LICENSE) · [独立评审入口](reviews/)
+
+[独立终验与受审提交](reviews/accepted.md)

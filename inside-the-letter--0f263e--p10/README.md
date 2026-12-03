@@ -41,3 +41,5 @@ python tests/browser.py
 打开 [可续编的双窗印样](evidence/v3/two-windows.svg) 可看印刷成品。把同一 SVG 从「工程文件 → 打开 JSON 或 SVG」载入工作台，就能继续改文、移孔、换序、撤销。样张的 metadata 内保存校样时的工程；在其他软件中仅改画面并不会更新其中的工程。裁平或移除 metadata 的样张仍可印刷，重排使用原 JSON。
 
 [最终桌面与触屏校读](evidence/v3/results.md) · [最终桌面](evidence/v3/desktop.png) · [触屏编辑轮廓](evidence/v3/mobile-edited.png) · [V2 评审修正与实测](evidence/v2/results.md)。独立审查资料在 reviews/。
+
+[独立终验与受审提交](reviews/accepted.md)

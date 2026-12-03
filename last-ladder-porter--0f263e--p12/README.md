@@ -57,3 +57,5 @@ python3 checks/order.py /tmp/porter-order
 浏览器脚本自启临时本地 HTTP 端口并将三个截图、一份真实下载写入给定输出目录。首版覆盖桌面 Chromium、模拟触屏与窄屏，不含真机 Safari 或用户可用性研究。[V0 顺序反例](evidence/v0.txt) · [最终浏览器结果](evidence/v3-browser.txt) · [窄屏单步](evidence/v3-mobile.png) · [八关完成画面](evidence/v3-all-eight.png) · [盲审入口](evidence/blind.md) · [版本记录](evidence/stages.md) · [独立审查目录](reviews/)
 
 三项游戏参照为阿弥陀签、Net、Inertia；实际读取范围、差异和保留差距见[立项记录](commitments.md)。游戏地址和轨道不使用现实交通数据，八关布局、旅客、界面图标和输出均为本项目创作。测试不依赖线上服务。局面固定，新关卡需要作者调整规则数据并重新穷举。
+
+[独立终验与受审提交](reviews/accepted.md)

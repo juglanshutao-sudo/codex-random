@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P08",
   "batch_id": "20261202-0f263ef70aef",
   "category": "C",
-  "status": "V3 已冻结，待独立终审",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "从击数和带罐称量复核 25 击液限、重复塑限和塑性指数，输出按罐追溯的复测依据",
   "core_mechanism": "干土质量含水率、log10 击数多点回归、重复塑限极差与人工非塑性观察",
@@ -16,7 +16,7 @@
   ],
   "run": "python3 -B flow.py examples/fhwa.csv out-fhwa",
   "demo": "evidence/v3/reversal/curve-001.svg",
-  "review": "reviews/README.md",
+  "review": "reviews/accepted.md",
   "author": "/root/p08",
   "evidence": [
     "EVIDENCE.md",
@@ -35,5 +35,9 @@
   "dependencies": [
     "Python >=3.10",
     "PDF only: pypdf==6.21.4"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p06"
+  ],
+  "reviewed_source": "9c1d6babfb3c9f2b01bbe3f6c603918b1aff104f"
 }

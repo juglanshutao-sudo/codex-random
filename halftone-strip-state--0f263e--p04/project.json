@@ -7,7 +7,7 @@
   "author": "/root/p04",
   "owner_task": "/root/p04",
   "research": true,
-  "status": "V3 待独立终审",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "断点保存误差行并续印，在同位接缝测量重置的局部与整图代价。",
   "core_mechanism": "绝对行号与双精度跨带误差向量的持久化，以及固定图像网格的配对接缝剖面。",
@@ -19,7 +19,7 @@
   ],
   "run": "python strip_lab.py study --out my-study",
   "demo": "evidence/study/plate.png",
-  "review": "reviews/README.md",
+  "review": "reviews/accepted.md",
   "evidence": [
     "evidence/study/summary.json",
     "evidence/study/rasters.npz",
@@ -31,5 +31,11 @@
     "evidence/v3/study-replay.json",
     "evidence/v3/tests.txt"
   ],
-  "iteration_record": "docs/iterations.md"
+  "iteration_record": "docs/iterations.md",
+  "independent_reviewers": [
+    "/root/research_context",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ],
+  "reviewed_source": "4c0c6467b4ec9f224993cef62df28582e9a6044a"
 }

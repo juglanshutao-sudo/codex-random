@@ -3,7 +3,7 @@
   "project_id": "20261202-0f263ef70aef-P15",
   "batch_id": "20261202-0f263ef70aef",
   "category": "G",
-  "status": "in_review",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "输入实例声明和地面目标，生成证据字典，辨认头重叠、缺失和循环，并重放路径选择。",
   "core_mechanism": "按实例局部变量单向匹配，递归代入有序前提；证据检查器验证替换及字典子项。",
@@ -15,7 +15,7 @@
   ],
   "run": "python3 trail.py solve examples/nested.json",
   "demo": "demo/explain-overlap.txt",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "author": "/root/p15",
   "evidence": [
     "evidence/research.md",
@@ -28,5 +28,9 @@
     "evidence/v3-review-cases.json",
     "evidence/v3-tests.txt",
     "evidence/v3-sha256.txt"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p16"
+  ],
+  "reviewed_source": "40c77f2f7ca2f78cb38dbba47872e325a5535ae5"
 }

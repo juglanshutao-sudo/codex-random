@@ -7,7 +7,7 @@
   "project_path": "crumb-parity--0f263e--p16",
   "category": "F",
   "title": "分糕见证册",
-  "status": "V3 frozen for independent final review",
+  "status": "独立终验通过",
   "version": "V3",
   "summary": "导出三人无嫉妒分糕轨迹，逐人审阅主块与余料的偏好差及支撑证明。",
   "core_mechanism": "Selfridge–Conway 精确有理数分配、最左切点、独立轨迹和完整无嫉妒证书核验",
@@ -29,7 +29,7 @@
     ]
   ],
   "demo": "evidence/workshop.txt",
-  "review": "reviews/independent-v1.md",
+  "review": "reviews/accepted.md",
   "readme": "README.md",
   "evidence": [
     "RESEARCH.md",
@@ -43,5 +43,9 @@
     "evidence/v3-tests.txt",
     "evidence/v3.sha256",
     "evidence/cutter-proof.json"
-  ]
+  ],
+  "independent_reviewers": [
+    "/root/p15"
+  ],
+  "reviewed_source": "6f300c0c5ffdf61ceb587eb6f0a73728195a96d8"
 }

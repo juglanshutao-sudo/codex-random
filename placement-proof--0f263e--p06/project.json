@@ -5,7 +5,7 @@
   "batch_id": "20261202-0f263ef70aef",
   "slot": "P06",
   "category": "C",
-  "status": "V3 已冻结，待独立终审",
+  "status": "独立终验通过",
   "version": "V3",
   "author": "/root/p06",
   "summary": "复核 KiCad 位置表与 CPL 的面别、双面坐标系及封装方向，输出异常位号和两端行号。",
@@ -21,7 +21,7 @@
   ],
   "run": "python placement.py fixtures/duplex/cad.csv fixtures/duplex/cpl.csv fixtures/duplex/profile.json --out my-duplex",
   "demo": "evidence/v3-duplex/overlay.svg",
-  "review": "reviews/",
+  "review": "reviews/accepted.md",
   "evidence": [
     "evidence/design.md",
     "evidence/v0.txt",
@@ -40,5 +40,9 @@
     "Python >=3.10 (stdlib)"
   ],
   "registration": "8bbee24",
-  "exploration": false
+  "exploration": false,
+  "independent_reviewers": [
+    "/root/p08"
+  ],
+  "reviewed_source": "8c176af7e5f0d3770267ad51d46d0e1ae6144a61"
 }

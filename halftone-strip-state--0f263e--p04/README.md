@@ -79,3 +79,5 @@ python stream_benchmark.py --out tall-run.json
 python edge_reference.py evidence/study/rasters.npz edge-reference.csv
 python -m unittest -v test_raster test_outputs test_stream
 ```
+
+[独立终验与受审提交](reviews/accepted.md)
