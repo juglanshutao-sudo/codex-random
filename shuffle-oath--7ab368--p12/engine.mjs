@@ -51,3 +51,26 @@ export function counter(record,rule) {
   if (!RULES.slice(1).includes(rule)) throw new Error('未知反事实')
   return check({...record,rule})
 }
+
+// Exhaust all order-preserving merges for the same packets. For equal distance,
+// keep the first in L-before-R lexicographic order for repeatable certificates.
+export function nearestFailure(record,rule) {
+  check(record)
+  if(!RULES.slice(1).includes(rule))throw new Error('请选择一种反事实准备')
+  let witness=null,firstGroup=null,distance=Infinity,examined=0,failures=0
+  function visit(prefix,left,right,diff) {
+    if(left||right) {
+      if(left)visit(prefix+'L',left-1,right,diff+Number(record.moves[prefix.length]!=='L'))
+      if(right)visit(prefix+'R',left,right-1,diff+Number(record.moves[prefix.length]!=='R'))
+      return
+    }
+    examined++
+    const attempt={...record,rule,moves:prefix}
+    const bad=groups(attempt).findIndex(group=>!group.good)
+    if(bad<0)return
+    failures++
+    if(diff<distance){distance=diff;witness=attempt;firstGroup=bad+1}
+  }
+  visit('',record.dealt,record.k*4-record.dealt,0)
+  return {examined,failures,witness,firstGroup,distance:witness?distance:null}
+}

@@ -1,7 +1,8 @@
-import {SIGNS,prepare,trace,groups,check,counter} from './engine.mjs'
+import {SIGNS,prepare,trace,groups,check,counter,nearestFailure} from './engine.mjs'
 const $=s=>document.querySelector(s)
 const blank=()=>({format:'shuffle-oath/1',k:3,cut:0,dealt:0,rule:'deal',moves:'',prediction:''})
 let rec=blank(),stage='deal',viewRule='deal',step=null,messageTimer
+let search=null,origin=null
 const phase=['deal','mix','predict','show']
 const ruleNames={deal:'逐张反发',lift:'整叠搬起',swap:'先交换顶上两张',offset:'分组起点移一张'}
 const symbols=[
@@ -16,7 +17,7 @@ function action(key,label,cls='secondary',disabled=false){return '<button data-a
 function modal(content){$('#dialogbody').innerHTML=content;$('#dialog').showModal()}
 function disk(){try{return check(JSON.parse(localStorage.getItem('shuffle-oath-last')))}catch{return null}}
 function stash(){try{localStorage.setItem('shuffle-oath-last',JSON.stringify(rec))}catch{}}
-function start(){rec=blank();stage='deal';step=null;viewRule='deal';render()}
+function start(){search=null;origin=null;rec=blank();stage='deal';step=null;viewRule='deal';render()}
 function pile(side,n,clickable,operation){
   const which=side==='left'?'左':'右'
   return '<button class="pile '+side+'" '+(clickable?'data-a="'+operation+'"':'disabled')+' aria-label="'+which+'叠，'+n+' 张'+(clickable?'，'+(operation==='give'?'发一张至左叠':'取一张'):'')+'"><span class="'+(n?'cardback':'emptycard')+'">'+(n?'':'<b>◇</b>空叠')+'</span><span class="pilelabel">'+which+'叠 · <b>'+n+'</b> 张</span></button>'
@@ -55,12 +56,12 @@ function render(){
     if(step===null){table.innerHTML=label('摊牌 · THE REVEAL')+spread(gs)+'<div class="tablefoot">'+ruleNames[viewRule]+' · '+(bad<0?'四组都集齐':'最先出错的是第 '+(bad+1)+' 组')+'</div>'}else{
       replayTable(examine,n)
     }
-    below.innerHTML='<div class="review"><h3>复演这场牌局</h3><p>从切点 '+rec.cut+' 起步，向左发 '+rec.dealt+' 张。L 表示左叠，R 表示右叠。</p><div class="log">'+rec.moves.split('').join(' ')+'</div><label>复演手数 <input id="scrub" type="range" min="0" max="'+n+'" value="'+(step===null?n:step)+'"> <output>'+(step===null?n:step)+' / '+n+'</output></label><div class="row">'+action('full','摊开各组')+action('why','读解魔术')+'</div><h3>若改变一个条件</h3><p>保留你的每一手，改变准备或分组后再看。某些错洗也会碰巧集齐。</p><div class="row">'+Object.entries(ruleNames).map(([key,name])=>'<button data-a="rule-'+key+'" aria-pressed="'+(viewRule===key)+'">'+(viewRule===key?'✓ ':'')+name+'</button>').join('')+'</div>'+action('example','打开必败示例牌序','minor')+'</div>'
+    below.innerHTML='<div class="review"><h3>复演这场牌局</h3><p>从切点 '+rec.cut+' 起步，向左发 '+rec.dealt+' 张。L 表示左叠，R 表示右叠。</p><div class="log">'+rec.moves.split('').join(' ')+'</div><label>复演手数 <input id="scrub" type="range" min="0" max="'+n+'" value="'+(step===null?n:step)+'"> <output>'+(step===null?n:step)+' / '+n+'</output></label><div class="row">'+action('full','摊开各组')+action('why','读解魔术')+'</div><h3>若改变一个条件</h3><p>保留你的每一手，改变准备或分组后再看。某些错洗也会碰巧集齐。</p><div class="row">'+Object.entries(ruleNames).map(([key,name])=>'<button data-a="rule-'+key+'" aria-pressed="'+(viewRule===key)+'">'+(viewRule===key?'✓ ':'')+name+'</button>').join('')+'</div>'+action('example','打开必败示例牌序','minor')+(viewRule!=='deal'?'<h3>寻找离本局最近的反例</h3><p>保留切点与左右叠张数，只换取牌顺序。以不同手的数量衡量距离。</p>'+action('find','搜索这种准备的全部洗序'):'')+(search?'<p id="certificate" role="status">共 '+search.examined+' 条洗序，'+search.failures+' 条出现重复。'+(search.witness?'最近的反例需改变 '+search.distance+' 手，第 '+search.firstGroup+' 组最先重复。':'在这个切点和这副分叠下，没有反例。')+'</p>'+(search.witness?action('load-witness','复演这条反例'):''):'')+(origin?action('origin','回到搜索前的局谱'):'')+'</div>'
     $('#scrub').oninput=e=>{step=Number(e.target.value);replayTable(examine,n);below.querySelector('output').textContent=step+' / '+n}
   }
   restoreFocus(active)
 }
-function openRecord(raw){const valid=check(raw);rec=valid;stage='show';step=null;viewRule=rec.rule;render()}
+function openRecord(raw){const valid=check(raw);search=null;origin=null;rec=valid;stage='show';step=null;viewRule=rec.rule;render()}
 function cutOptions(k){return Array.from({length:4*k},(_,i)=>'<option '+(rec.cut===i?'selected':'')+' value="'+i+'">'+i+'</option>').join('')}
 function act(a){
   if(a==='give'&&stage==='deal'&&rec.dealt<rec.k*4){rec.dealt++;render();return}
@@ -72,7 +73,10 @@ function act(a){
     render();return
   }
   if(a==='all'||a==='repeat'){rec.prediction=a;stage='show';viewRule=rec.rule;stash();render();return}
-  if(a.startsWith('rule-')){viewRule=a==='rule-deal'?'deal':counter(rec,a.slice(5)).rule;step=null;render();return}
+  if(a.startsWith('rule-')){search=null;viewRule=a==='rule-deal'?'deal':counter(rec,a.slice(5)).rule;step=null;render();return}
+  if(a==='find'){search=nearestFailure(rec,viewRule);render();return}
+  if(a==='load-witness'&&search?.witness){const prior=rec;openRecord(search.witness);origin=prior;render();return}
+  if(a==='origin'&&origin){openRecord(origin);return}
   if(a==='full'){step=null;render();return}
   if(a==='again'){start();return}
   if(a==='last'){openRecord(disk());$('#dialog').close();return}

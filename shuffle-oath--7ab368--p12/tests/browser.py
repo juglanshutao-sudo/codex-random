@@ -73,6 +73,14 @@ def run(browser,url,name,width,height):
     page.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':json.dumps(bad).encode()})
     page.wait_for_function("document.querySelector('#notice').textContent.includes('空叠')")
     assert page.locator('.mini').count()==3
+    act('rule-lift')
+    act('find')
+    assert '共 792 条洗序' in page.locator('#certificate').inner_text()
+    act('load-witness')
+    assert page.locator('.cluster.bad').count()>0
+    if '--capture' in sys.argv: page.screenshot(path=str(ROOT/'evidence'/f'{name}-v3-witness.png'),full_page=True)
+    act('origin')
+    assert page.locator('.cluster:not(.bad)').count()==4
     act('example')
     assert page.locator('.cluster.bad').count()>0
     page.reload()

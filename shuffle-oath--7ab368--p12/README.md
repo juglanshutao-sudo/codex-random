@@ -21,3 +21,7 @@
 | [Assaf、Diaconis、Soundararajan，Riffle shuffles of a deck with repeated cards](https://dmtcs.episciences.org/articles/2733/download) | 阅读交错红黑牌与反色顶牌条件的论例，核对保持包内顺序和独立牌标识；不把手工任意交织宣称为统计均匀随机 |
 
 程序、图形、示例及合成素材为本批原创，随附 [MIT 许可](LICENSE)。参考链接为原作者的资料。
+
+## 给自己的洗法找反例
+
+打开 [两手之差](examples/change-two-hands.json)，选择“整叠搬起”。原洗序碰巧成功。搜索全部 792 种保序交织，离原局最近的失败例只改两手，在第 2 组出现重复。点“复演这条反例”看具体牌号，也可回到搜索之前的局谱。两种牌叠的总张数不变，因而改变取牌方向的手数必为偶数。
