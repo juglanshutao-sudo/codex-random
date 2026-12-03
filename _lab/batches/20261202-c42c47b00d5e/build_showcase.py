@@ -9,18 +9,18 @@ BATCH = HERE.name
 CATEGORIES = {'A':'视觉艺术', 'B':'游戏', 'C':'实用软件', 'D':'创作工具',
               'E':'AI 工作流', 'F':'工程与科研', 'G':'基础系统'}
 THUMBS = {
-    'P01':'evidence/study/dispersion.png', 'P02':'results/formal/calibration.png',
-    'P03':'evidence/repetition.png', 'P04':'results/figure.png',
-    'P05':'demo/overlay.png', 'P06':'demo/selected/review.png',
-    'P07':'evidence/print-proof.png', 'P08':'evidence/v1/witness.png',
-    'P09':'evidence/v1/print-contact.jpg', 'P10':'evidence/v1/desktop.png', 'P11':'evidence/desktop.png',
-    'P12':'evidence/desktop.png', 'P13':'examples/twin-closed.png',
+    'P01':'evidence/boundaries/boundary.png', 'P02':'results/heldout/heldout.png',
+    'P03':'evidence/order-controls.png', 'P04':'results/v4/figure.png',
+    'P05':'review-demo/overlay.png', 'P06':'demo/v3-selected/review.png',
+    'P07':'evidence/print-proof.png', 'P08':'evidence/v3/back-witness.png',
+    'P09':'evidence/v3/print-contact.jpg', 'P10':'evidence/v3/final/branch-victory.png', 'P11':'evidence/v3/comparison.png',
+    'P12':'evidence/v3-desktop.png', 'P13':'examples/corner-difference.png', 'P14':'examples/width-transition.png',
 }
 
 EDITIONS = {
     'P07':('双卡印样','demo/双卡印样.pdf'),
-    'P08':('施工工单','evidence/v1/workorder.pdf'),
-    'P09':('双面印本','print/booklet-a4.pdf'),
+    'P08':('施工工单','evidence/v3/three-faults/workorder.pdf'),
+    'P09':('双面印本','evidence/v3/personal-a4.pdf'),
     'P10':('双面题卡','demo/cards-a4.pdf'),
     'P12':('修订校样','examples/after/index.html'),
 }
