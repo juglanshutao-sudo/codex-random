@@ -93,6 +93,8 @@ python3 tests/test_filing_map.py
 python3 tests/official_oracle.py demo/official-map.json
 ```
 
-第二条命令需要可选的 lxml，独立执行 XPath 查询、核对三个原始文件的 SHA-256，并逐行比较双方的角色、状态、母公司和原因。已保存的[逐行比对](evidence/v1-xpath.json)、[CLI 回归输出](evidence/v1-tests.txt)、[阶段记录](evidence/stages.md)和[来源与能力边界](evidence/research.md)可离线查阅。[V1 独立评审意见](reviews/product.md) 与 [V2 反例回归](evidence/v2-counterexamples.json) 已归档。[V3 独立复验](reviews/final-product.md) 记录了 PFM-3 的四个混合反例。[V4 回归证据](evidence/v4-review-visibility.json) 涵盖 15 种情形，可运行 `python3 -B tests/test_review_visibility.py` 重现。V4 等待独立复验。
+第二条命令需要可选的 lxml，独立执行 XPath 查询、核对三个原始文件的 SHA-256，并逐行比较双方的角色、状态、母公司和原因。已保存的[逐行比对](evidence/v1-xpath.json)、[CLI 回归输出](evidence/v1-tests.txt)、[阶段记录](evidence/stages.md)和[来源与能力边界](evidence/research.md)可离线查阅。[V1 独立评审意见](reviews/product.md) 与 [V2 反例回归](evidence/v2-counterexamples.json) 已归档。[V3 独立复验](reviews/final-product.md) 记录了 PFM-3 的四个混合反例。[V4 回归证据](evidence/v4-review-visibility.json) 涵盖 15 种情形，可运行 `python3 -B tests/test_review_visibility.py` 重现。V4 的独立复验已通过。
 
 本表用于特定快照的会计合并关系申报核对。样本文件还含有 GLEIF 为演示编制的实体。生产使用时需换成所需日期和发布范围的完整数据。程序按流读取 XML，只保留清单和命中证据。它检查计算所需字段，没有执行完整 XSD 或全部 GLEIF 数据质量规则。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。
