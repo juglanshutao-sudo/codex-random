@@ -1,0 +1,68 @@
+{
+  "sqlite": "3.53.1",
+  "steps": [
+    {
+      "sql": "SAVEPOINT outer_tx",
+      "result": "ok",
+      "transaction": true,
+      "violations": []
+    },
+    {
+      "sql": "SAVEPOINT inner_edit",
+      "result": "ok",
+      "transaction": true,
+      "violations": []
+    },
+    {
+      "sql": "INSERT INTO child VALUES (1, 9)",
+      "result": "ok",
+      "transaction": true,
+      "violations": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    {
+      "sql": "RELEASE inner_edit",
+      "result": "ok",
+      "transaction": true,
+      "violations": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    {
+      "sql": "RELEASE outer_tx",
+      "result": "SQLITE_CONSTRAINT_FOREIGNKEY",
+      "transaction": true,
+      "violations": [
+        [
+          "child",
+          1,
+          "parent",
+          0
+        ]
+      ]
+    },
+    {
+      "sql": "INSERT INTO parent VALUES (9)",
+      "result": "ok",
+      "transaction": true,
+      "violations": []
+    },
+    {
+      "sql": "RELEASE outer_tx",
+      "result": "ok",
+      "transaction": false,
+      "violations": []
+    }
+  ]
+}
