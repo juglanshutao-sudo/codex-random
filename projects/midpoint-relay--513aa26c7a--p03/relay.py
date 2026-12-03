@@ -6,6 +6,7 @@ from fractions import Fraction
 import json
 import sys
 
+from geometry import midpoint_geometry
 from rounding import MODES, read_tick, scan, trace, validate
 
 
@@ -29,7 +30,9 @@ def cli():
     one.add_argument("--strata", action="store_true", help="按目标下邻数奇偶与到中点距离分组")
     matrix = pages.add_parser("matrix", help="输出 p=2…8、q=p+1…p+5 的完整 CSV")
     matrix.add_argument("--grid-bits", default=14, type=int)
-    matrix.add_argument("--runs", action="store_true", help="逐个输出非零偏差区间，可无损还原全部反例")
+    matrix_formats = matrix.add_mutually_exclusive_group()
+    matrix_formats.add_argument("--baseline", action="store_true", help="在汇总表附加解析预测和差值")
+    matrix_formats.add_argument("--runs", action="store_true", help="逐个输出非零偏差区间，可无损还原全部反例")
     for sub in (one, matrix):
         sub.add_argument("--check", action="store_true", help="对每次转换使用独立邻值表比对")
     args = parser.parse_args()
@@ -62,6 +65,7 @@ def cli():
             else:
                 print(json.dumps({"grid_bits": args.grid_bits, "q": args.q, "p": args.p,
                                   "inputs": 1 << args.grid_bits, "oracle_checked": args.check,
+                                  "geometry": midpoint_geometry(args.grid_bits, args.q, args.p),
                                   "modes": stats}, indent=2))
         else:
             validate(args.grid_bits, 13, 8)
@@ -85,7 +89,8 @@ def matrix_output(args):
         writer.writerow([*fields, "first_tick", "last_tick", "signed_ulp"])
     else:
         writer.writerow([*fields, "eligible", "count", "rate", "least_tick", "least",
-                         "shortest_tick", "shortest", "max_abs_ulp"])
+                         "shortest_tick", "shortest", "max_abs_ulp",
+                         *(["predicted_count", "count_minus_predicted"] if args.baseline else [])])
     for p in range(2, 9):
         for q in range(p + 1, p + 6):
             stats, _, runs = scan(args.grid_bits, q, p, args.check, with_runs=args.runs)
@@ -97,7 +102,9 @@ def matrix_output(args):
                     row = stats[mode]
                     writer.writerow([args.grid_bits, p, q, mode, 1 << args.grid_bits,
                                      row["count"], row["rate"], row["least_tick"], row["least"],
-                                     row["shortest_tick"], row["shortest"], row["max_abs_ulp"]])
+                                     row["shortest_tick"], row["shortest"], row["max_abs_ulp"],
+                                     *([row["predicted_count"], row["count_minus_predicted"]]
+                                       if args.baseline else [])])
 
 
 if __name__ == "__main__":

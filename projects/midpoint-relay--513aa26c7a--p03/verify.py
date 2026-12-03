@@ -64,6 +64,24 @@ class EndToEnd(unittest.TestCase):
         exact_grid = json.loads(invoke("scan", "--grid-bits", "3", "--check"))["modes"]
         self.assertEqual([v["count"] for v in exact_grid.values()], [0, 0])
 
+    def test_closed_counts_and_grid_boundaries(self):
+        expected = [(14, 3, 4, 4092, 8188), (14, 3, 5, 2048, 0),
+                    (12, 11, 12, 0, 1024), (12, 11, 13, 0, 0),
+                    (6, 3, 6, 4, 0), (6, 3, 7, 0, 0)]
+        for g, p, q, nearest, odd in expected:
+            data = json.loads(invoke("scan", "--grid-bits", str(g), "--p", str(p),
+                                     "--q", str(q), "--check"))
+            geometry = data["geometry"]
+            for mode, count in (("nearest", nearest), ("odd", odd)):
+                row = data["modes"][mode]
+                self.assertEqual((row["count"], row["predicted_count"],
+                                  row["count_minus_predicted"]), (count, count, 0))
+                self.assertEqual(geometry["midpoints"] * geometry["width_per_midpoint"][mode], count)
+        out = invoke("matrix", "--baseline", "--check")
+        self.assertEqual(out, (HERE / "evidence/v2/matrix-baseline.csv").read_text())
+        self.assertTrue(all(int(r["count_minus_predicted"]) == 0
+                            for r in csv.DictReader(out.splitlines())))
+
     def test_matrix_and_exact_raw_failure_sets(self):
         for option, file in (("--check", "matrix"), ("--runs", "failure-runs")):
             self.assertEqual(invoke("matrix", option), (HERE / f"evidence/{file}.csv").read_text())

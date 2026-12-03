@@ -3,6 +3,8 @@ from bisect import bisect_left
 from collections import defaultdict
 from fractions import Fraction
 
+from geometry import midpoint_geometry
+
 MODES = ("nearest", "odd")
 
 
@@ -153,7 +155,13 @@ def scan(grid_bits, q, p, check=False, with_strata=False, with_runs=False):
                 bucket[k] += 1
     for mode, (start, _, delta) in active.items():
         runs.append((mode, start, 2 * denominator - 1, delta))
-    for stats in totals.values():
+    geometry = midpoint_geometry(grid_bits, q, p)
+    for mode, stats in totals.items():
+        predicted = geometry["midpoints"] * geometry["width_per_midpoint"][mode]
+        stats["predicted_count"] = predicted
+        stats["count_minus_predicted"] = stats["count"] - predicted
+        if check and stats["count_minus_predicted"]:
+            raise ArithmeticError(f"{mode} analytic count disagreement")
         stats["rate"] = str(Fraction(stats["count"], denominator))
         for key in ("least", "shortest"):
             tick = stats[f"{key}_tick"]

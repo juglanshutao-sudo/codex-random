@@ -59,3 +59,14 @@ python3 -B relay.py matrix --runs > /tmp/midpoint-runs.csv
 - GNU MPFR 描述显式有效位精度与 MPFR_RNDN；此处采用纯整数候选表作第二种预言机，未调用 MPFR 或 SoftFloat。[MPFR 手册](https://www.mpfr.org/mpfr-current/mpfr.html)
 
 三个参照仅用于说明数学定义及比较范围，文档和程序各依原许可。本目录 Python 源码、测试与样例数据为独立编写和生成，运行时无需第三方代码、网络或浮点环境设置。
+
+## 用精度参数重算分歧数
+
+每个目标格有一个中点，共 M=2ᵖ⁻¹ 个。令 S=2ᵍ⁻ᑫ⁺¹ 为中间步长所含源 tick 数。中点右侧或左侧只有一侧可能误选，取决于目标下端的有效数字奇偶。双 nearest 的危险侧宽度为 max(0, ⌊S/2⌋ − [q=p+1])。仅多一位时，目标中点在中间格上为奇，距中点恰为半个中间步长的平局会舍向外；至少多两位时，该平局会舍向中点。向奇中转仅在 q=p+1 时有宽度 S−1，其他情况下宽度为零。危险侧包含的 tick 数乘 M，便是该策略的全域预测。
+
+例如 g=14、p=3、q=4 时 M=4，S=2048，最近偶数的预测为 4×1023=4092，向奇为 4×2047=8188。`scan` 同时给出实测 `count`、`predicted_count` 和二者之差 `count_minus_predicted`。运行以下命令可复核完整矩阵。中间精度接近源精度时，S=1 两路径都精确；S=2 且 q=p+1 时，双 nearest 的分歧数为零，向奇仍可能失败。[70 行实测与预测](evidence/v2/matrix-baseline.csv) · [边界运行记录](evidence/v2/boundaries.txt)
+
+```sh
+python3 -B relay.py matrix --baseline --check
+python3 -B relay.py scan --grid-bits 12 --q 12 --p 11 --check
+```
