@@ -71,10 +71,19 @@ const Ferry = (() => {
     return stages;
   }
   function read(word, chain) { return trace(word,chain).at(-1).join(""); }
+  // Compare only player-selected cards and the three published inquiry roots.
+  // No modern observation or sealed record is consulted by this calculation.
+  function compareProbes(c, chain) {
+    const reversed = [...chain].reverse();
+    return c.ask.map(([gloss, root]) => {
+      const paths = [chain, reversed].map(order => trace(root, order).map(stage => stage.join("")));
+      return {gloss, root, paths, splits: paths[0][2] !== paths[1][2]};
+    });
+  }
   function hypotheses(c, records) {
     return c.cards.flatMap(a => c.cards.filter(b => a !== b).map(b => [a,b]))
       .filter(chain => records.every(row => read(row[1],chain) === row[c.target+2]));
   }
-  return {rules,ports,cases,step,trace,read,hypotheses};
+  return {rules,ports,cases,step,trace,read,hypotheses,compareProbes};
 })();
 if (typeof module !== "undefined") module.exports = Ferry;

@@ -50,6 +50,43 @@ with sync_playwright() as pw:
             if n==0:
                 page.locator("#examine").click()
                 assert "区分" in page.locator("#message").inner_text()
+            # Probe both orders before obtaining the diagnostic observation.
+            before_asking = page.locator("[data-row]").count()
+            for q in range(3):
+                page.locator(f"[data-probe='{q}']").click()
+            expected_hits = [1,1,0][n]
+            assert f"{expected_hits} 个" in page.locator(".domain").inner_text()
+            page.locator(f"[data-probe='{ask}']").click()
+            comparison = page.locator(".comparison")
+            def paths():
+                return [cell.all_inner_texts() for cell in [
+                    comparison.locator(f"tbody tr td:nth-child({column}) .phon") for column in (2,3)
+                ]]
+            expected = [
+                [["soke","soki","sochi"],["soke","soke","soki"]],
+                [["nasi","nasu","nasu"],["nasi","nashi","nashu"]],
+                [["tom","tsom","tson"],["tom","ton","tson"]],
+            ][n]
+            assert paths()==expected
+            comparison.locator("caption").scroll_into_view_if_needed()
+            page.locator("#probe-replay").click()
+            assert all(len(side)==1 for side in paths())
+            page.locator("#probe-replay").focus()
+            page.keyboard.press("Enter")
+            assert all(len(side)==2 for side in paths())
+            page.reload()
+            assert all(len(side)==2 for side in paths())
+            page.locator("#probe-replay").click()
+            assert paths()==expected
+            assert page.locator("[data-row]").count()==before_asking
+            assert page.locator(f"[data-ask='{ask}']").is_enabled()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            log.append({"viewport":[width,height],"case":n+1,"probe_paths":paths(),
+                        "distinguishing_roots":expected_hits,"predictions_only":True,
+                        "replay_and_refresh":True})
+            if n in (0,2):
+                page.locator("#probe-desk").evaluate("node => node.scrollIntoView({block:'start'})")
+                page.screenshot(path=str(out/f"{tag}-probe-{n+1}.png"))
             query(ask)
             page.locator(f"[data-verdict='{1-int(verdict)}']").click()
             page.locator("#examine").click()
@@ -81,6 +118,12 @@ with sync_playwright() as pw:
             page.locator("#stamp").click()
             assert ("本册归档" if n<2 else "三渡归档") in page.locator(".ending h3").inner_text()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            if n==2:
+                assert paths()==expected
+                assert "0 个" in page.locator(".domain").inner_text()
+                page.locator("[data-probe='2']").click()
+                assert "岸鸟" in comparison.locator("caption").inner_text()
+                page.locator("[data-probe='0']").click()
             log.append({"viewport":[width,height],"case":n+1,"ending":page.locator(".resultnote").inner_text(),"chain":[a,b],"picks":picks})
             if n<2: page.locator("#next").click()
         page.screenshot(path=str(out/f"{tag}-ending.png"))

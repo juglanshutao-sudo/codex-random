@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const {rules,ports,cases,read,trace,hypotheses} = Ferry;
+  const {rules,ports,cases,read,trace,hypotheses,compareProbes} = Ferry;
   const play = document.querySelector("#play");
   const dialog = document.querySelector("#manual");
   const live = document.querySelector("#announcer");
@@ -54,6 +54,35 @@
     try {localStorage.setItem(storage,JSON.stringify(book));} catch {}
     if(focus) play.querySelector(focus)?.focus({preventScroll:true});
   }
+  function probeDesk(c,p) {
+    const heading = '<section class="probe" id="probe-desk"><h4>换序探词</h4>';
+    if (p.chain.length !== 2) return heading + '<p>先选两张音变卡，再试哪一个祖词能让两种次序读出不同结果。</p><a href="#rule-cards">前往排列音变卡 ↓</a></section>';
+    const all = compareProbes(c, p.chain);
+    const index = [0,1,2].includes(p.probe) ? p.probe : 0;
+    const step = [0,1,2].includes(p.probeStep) ? p.probeStep : 2;
+    const probe = all[index];
+    const order = [p.chain, [...p.chain].reverse()];
+    const tabs = all.map((item, i) => '<button data-probe="'+i+'" aria-pressed="'+(i===index)+'">'+item.gloss+' '+phon(item.root.replaceAll(" ",""))+'</button>').join("");
+    const row = (n, label) => '<tr><th scope="row">'+label+'</th>'+probe.paths.map((path,i) =>
+      n > step ? '<td><small>尚未推到</small></td>' :
+      '<td><small>'+(n ? rules[order[i][n-1]][0] : '同一祖词')+'</small>'+phon(path[n])+'</td>').join("")+'</tr>';
+    const replay = step===2 ? "从祖录重放" : step===0 ? "推演第一步" : "推演第二步";
+    const summary = !step ? '祖录相同。下一步分别应用各列排在第一位的卡。' :
+      step===1 ? (probe.paths[0][1]===probe.paths[1][1] ? '第一步的读音相同。' : '第一步的读音已经不同。')+'再比较两列的末读。' :
+      probe.splits ? '两种末读不同。询到目标岸的实录，就能检验这两个预测。' :
+      '两种末读相同。这个词的岸音无法判定这两张卡的先后。';
+    const hits = all.filter(item=>item.splits).length;
+    let domain = "";
+    if (step===2 && (p.phase==="end" || new Set(p.probesTried||[]).size===3)) {
+      domain = '<p class="domain">本册三个可询祖词中，<strong>'+hits+' 个</strong>能区分这两种排列。';
+      if (!hits && p.chain.includes("close") && p.chain.includes("burst")) domain += '词首卡只改 t → ts，词尾卡只改 m → n。两卡互不产生或消除对方需要的音位，任一先后都有相同末读。';
+      domain += '</p>';
+    }
+    return heading+'<p>选一个可询祖词，同时推演你的排列与反序。这里只做预测，船工的实录另行询问。</p>'+
+      '<div class="probe-tabs" role="group" aria-label="选择探词">'+tabs+'</div><table class="comparison"><caption>'+probe.gloss+'的两条派生</caption><thead><tr><th scope="col">步次</th><th scope="col">所选先后</th><th scope="col">对调先后</th></tr></thead><tbody>'+
+      row(0,"祖录")+row(1,"第一步")+row(2,"第二步")+'</tbody></table><p class="probe-result">'+summary+'</p>'+domain+
+      '<button class="probe-replay" id="probe-replay">'+replay+'</button></section>';
+  }
   function field(c,p) {
     const rows=records(c,p);
     const row=rows[p.row]||rows[0];
@@ -66,8 +95,8 @@
       return '<button class="card '+(n>=0?'chosen':'')+'" data-card="'+id+'" aria-pressed="'+(n>=0)+'"><span class="num">'+(n<0?'＋':n+1)+'</span><span><b>'+name+'</b><small>'+desc+'</small></span><code>'+from+' → '+to+' / '+left+'_'+right+'</code></button>';
     }).join('');
     const stages=trace(row[1],p.chain).map((s,i)=>'<span class="stage"><small>'+(i?rules[p.chain[i-1]][0]:'祖录')+'</small>'+phon(s.join(''))+'</span>').join('<i>→</i>');
-    return '<div class="spread"><article class="sheet"><div class="sectionhead"><div class="kicker">FIELD LEDGER</div><h3>三岸见证词</h3></div><p class="muted">每册独立取样，邻岸只供本册对读。点词义查看推演。</p><table><thead><tr><th>词义</th><th>祖录</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table><div class="ask"><div class="kicker">ASK THE FERRYMAN</div><h3>向船工询词</h3><p class="muted">哪个祖词能检验先后？选词后抄入三地读音。</p><div class="queries">'+queries+'</div>'+(p.location==='ask'?feedback(p):'')+'</div></article>'+
-    '<article class="bench"><div class="kicker">RULE WORKBENCH</div><h3>排列音变卡</h3><p>从三张里选两张，先点的先发生。再点可撤下。</p><div class="cards">'+cards+'</div><div class="test"><div class="trail-label">试推 · '+row[0]+' <span>实录 '+phon(row[c.target+2])+'</span></div><div class="trail">'+stages+(p.chain.length===2?'':'<i>→</i><span class="vacant">待选规则</span>')+'</div></div>'+
+    return '<div class="spread"><article class="sheet"><div class="sectionhead"><div class="kicker">FIELD LEDGER</div><h3>三岸见证词</h3></div><p class="muted">每册独立取样，邻岸只供本册对读。点词义查看推演。</p><table><thead><tr><th>词义</th><th>祖录</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table>'+probeDesk(c,p)+'<div class="ask"><div class="kicker">ASK THE FERRYMAN</div><h3>向船工询词</h3><p class="muted">哪个祖词能检验先后？选词后抄入三地读音。</p><div class="queries">'+queries+'</div>'+(p.location==='ask'?feedback(p):'')+'</div></article>'+
+    '<article class="bench" id="rule-cards"><div class="kicker">RULE WORKBENCH</div><h3>排列音变卡</h3><p>从三张里选两张，先点的先发生。再点可撤下。</p><div class="cards">'+cards+'</div><div class="test"><div class="trail-label">试推 · '+row[0]+' <span>实录 '+phon(row[c.target+2])+'</span></div><div class="trail">'+stages+(p.chain.length===2?'':'<i>→</i><span class="vacant">待选规则</span>')+'</div></div>'+(p.chain.length===2?'<a class="probe-link" href="#probe-desk">到探词台比较反序 ↑</a>':'')+
     '<fieldset><legend>现有证据能确定次序吗？</legend><div class="verdicts">'+["次序唯一","目前无法判断"].map((label,i)=>'<button data-verdict="'+i+'" aria-pressed="'+(p.verdict===String(i))+'">'+label+'</button>').join('')+'</div></fieldset>'+(p.location==='ask'?'':feedback(p))+'<button class="primary" id="examine">核对推断，打开封存词 <span>→</span></button></article></div>';
   }
   function sealed(c,p) {
@@ -79,7 +108,7 @@
     const model=hypotheses(c,records(c,p));
     return '<article class="fold ending"><div class="kicker">'+(last?'VOYAGE COMPLETE':'RECORD VERIFIED')+'</div><h3>'+(last?'三渡归档':'本册归档')+'</h3><p>'+c.ending+'</p><p class="resultnote">证据相容的次序有 '+model.length+' 种 · 两枚封存词均读对</p>'+
       c.seal.map(r=>'<div class="answer"><strong>'+r[0]+'</strong> '+trace(r[1],p.chain).map(s=>phon(s.join(''))).join(' <span>→</span> ')+'</div>').join('')+
-      '<div class="actions">'+(last?'<button class="primary" id="again">重新启航 <span>↺</span></button>':'<button class="primary" id="next">前往'+ports[book.current+1]+' <span>→</span></button>')+'<button class="plain" id="retry">重查本册</button></div></article>';
+      probeDesk(c,p)+'<div class="actions">'+(last?'<button class="primary" id="again">重新启航 <span>↺</span></button>':'<button class="primary" id="next">前往'+ports[book.current+1]+' <span>→</span></button>')+'<button class="plain" id="retry">重查本册</button></div></article>';
   }
   function jump(destination) {
     book.current=destination; render();
@@ -89,6 +118,20 @@
     const btn=event.target.closest("button"); if(!btn||btn.disabled)return;
     const {p,c}=get(); const ds=btn.dataset; const rows=records(c,p);
     if(ds.port!==undefined){jump(Number(ds.port));return;}
+    if(ds.probe!==undefined) {
+      p.probe=Number(ds.probe);p.probeStep=2;
+      p.probesTried=[...new Set([...(p.probesTried||[]),p.probe])];
+      render('[data-probe="'+p.probe+'"]');
+      live.textContent=play.querySelector(".probe-result").textContent;
+      return;
+    }
+    if(btn.id==="probe-replay") {
+      const oldStep=[0,1,2].includes(p.probeStep)?p.probeStep:2;
+      p.probeStep=(oldStep+1)%3;
+      render("#probe-replay");
+      live.textContent=play.querySelector(".probe-result").textContent;
+      return;
+    }
     if(ds.row!==undefined){p.row=Number(ds.row);render('[data-row="'+ds.row+'"]');return;}
     if(ds.ask!==undefined){
       const q=Number(ds.ask); const before=hypotheses(c,rows).length;
@@ -100,6 +143,7 @@
     if(ds.card!==undefined){
       const id=ds.card;const pos=p.chain.indexOf(id);
       if(pos>=0)p.chain.splice(pos,1);else if(p.chain.length===2){tell(p,"两步已满。先点一张已选卡撤下，再换入新卡。",true);render('[data-card="'+id+'"]');return;}else p.chain.push(id);
+      p.probeStep=2;p.probesTried=[];
       tell(p,"当前顺序："+(p.chain.map(k=>rules[k][0]).join(" → ")||"尚未选卡"));render('[data-card="'+id+'"]');return;
     }
     if(ds.verdict!==undefined){p.verdict=ds.verdict;tell(p,ds.verdict==="0"?"已记下：次序唯一。":"已记下：目前无法判断。");render('[data-verdict="'+ds.verdict+'"]');return;}
@@ -121,7 +165,7 @@
     if(btn.id==="stamp"){
       const wrong=c.seal.filter((r,i)=>r[2]!==p.picks[i]);
       if(wrong.length){tell(p,p.picks.includes("")?"两枚词签各需一个预测。":"「"+wrong.map(r=>r[0]).join("、")+"」的预测与封签不合。再按两步各推一次。",true);render("#stamp");return;}
-      p.phase="end";book.archives[book.current]=archived(p);book.unlocked=Math.max(book.unlocked,Math.min(2,book.current+1));jump(book.current);return;
+      p.phase="end";p.probe=0;p.probeStep=2;book.archives[book.current]=archived(p);book.unlocked=Math.max(book.unlocked,Math.min(2,book.current+1));jump(book.current);return;
     }
     if(btn.id==="next"){jump(book.current+1);return;}
     if(btn.id==="retry"){book.leaves[book.current]=fresh();jump(book.current);return;}
