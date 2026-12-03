@@ -39,6 +39,18 @@ python -m http.server 8013 --bind 127.0.0.1
 - Cary Ravitz《Notes on Choreography》给出 improper 队形及单次推进的组中心变化。本作在 B2 末固定推进一次。[原文](https://www.dance.ravitz.us/choreography.pdf)
 - Jeff Kaufman《Dialectical Variation in Contra Dance》第 11 页图 1 解释不正位队形、端点候一轮、交换左右再入场。立项所列学校地址在本次直接下载返回 404，作者主页保存同名论文。[作者副本](https://www.jefftk.com/final-papers/thesis/contra-thesis-1-0-0.pdf#page=11)
 
+## 排练包中的字体
+
+三份归档 PDF（V1 四对、V3 四对、V3 回场单练）都嵌入了以下字体子集。名称由 `pdffonts` 读回，版本和版权取自导出机所用字体的 OpenType 名称表。
+
+| 字体与字重 | 字体版本 | 本机 Debian 软件包 | 版权及适用许可 |
+| --- | --- | --- | --- |
+| Noto Sans CJK SC Regular、Bold | 2.004 | fonts-noto-cjk 1:20240730+repack1-1 | © 2014–2021 Adobe，SIL Open Font License 1.1 |
+| Noto Serif CJK SC Bold | 2.003 | fonts-noto-cjk 1:20240730+repack1-1 | © 2017–2024 Adobe，SIL Open Font License 1.1 |
+| DejaVu Sans Mono Bold | 2.37 | fonts-dejavu-core 2.37-8 | © 2003 Bitstream, Inc.，Bitstream Vera 字体许可。DejaVu 的修改属于公有领域 |
+
+Noto 随附通知保留了 Debian 软件包对上游文件列出的 Google Corporation 版权声明。DejaVu 随附通知保留了 Bitstream Vera 商标声明。两份许可文本均取自本机对应软件包的 `/usr/share/doc/<包名>/copyright`。[Noto 上游](https://github.com/notofonts/noto-cjk) · [Noto 版权与 OFL 全文](licenses/Noto-CJK-OFL.txt) · [DejaVu 上游](https://dejavu-fonts.github.io/) · [DejaVu 版权与许可全文](licenses/DejaVu-Bitstream-Vera.txt)
+
 ## 复验与边界
 
 ```sh
