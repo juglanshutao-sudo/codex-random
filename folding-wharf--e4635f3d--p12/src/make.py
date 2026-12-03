@@ -102,6 +102,11 @@ def card(doc,arts,phys,back):
         stop_marks(p,b,phys,True)
         text(p,X+10,Y+13,f"图 {n} 正在窗中",5,TEAL)
         text(p,X+10,Y+26,st["title"],8.2)
+        # The rails cover the first and last 6 mm of the trimmed card.
+        # Keep the physical ID in the actor's same sightline as the cue.
+        b.rect(171,7.5,58,21.5,"#f0deba")
+        text(p,X+174,Y+20.5,"手中背卡",4.4,TEAL)
+        text(p,X+207,Y+24.2,f"{phys:02d}",12.4,INK,True)
         b.line([(10,32),(229,32)],SEA,.4)
         y=Y+43
         for voice,words in st["lines"]:
@@ -117,7 +122,7 @@ def card(doc,arts,phys,back):
         else: text(p,X+168,Y+96,"全抽" if n==5 else "遮窗闭幕",5.2,RED)
         b.line([(10,115),(229,115)],SEA,.45)
         para(p,X+10,Y+124,st["action"],214,4.0,6.3)
-        text(p,X+10,Y+140,f"手中这张是背 {phys}。开演时六号在堆尾。",2.95,TEAL)
+
     crop(p,X,Y,CW,CH);calibration(p)
 
 
@@ -162,7 +167,8 @@ def guide(doc):
         text(p,184,54+i*12,f"{timed(t)}–{timed(t+st['time'])}   图 {i}    {st['title']}",3.8,CREAM)
         t+=st['time']
     para(p,184,142,"表内含对白、侧移、插尾及静默。先走无声场，再按表朗读；末幕用手帕遮窗复位。",89,3.8,6.5,CREAM)
-    text(p,19,200,"实物试印、纸厚和实际演时，请在现场量记。数字校样见随附排演图。",3.8,TEAL)
+    text(p,19,185,"错序时先遮窗",4.9,TEAL)
+    para(p,19,192,"摊开看「手中背卡」，按 1 到 6 由前到后装好。先不揭窗，逐张抽到堆尾，手中应依次看到 01、02、03、04、05、06。六次后开窗。",260,3.9,6.1)
 
 
 def main():
@@ -175,7 +181,7 @@ def main():
     doc.set_metadata({"title":"半张月台 · 抽片纸芝居","author":"Folding Wharf / P12","subject":"Six plates and a four-minute performance score"})
     doc.subset_fonts()
     OUT.parent.mkdir(parents=True,exist_ok=True)
-    doc.save(OUT,garbage=4,deflate=True)
+    doc.save(OUT,garbage=4,deflate=True,no_new_id=True)
     print(f"{OUT.name}: {len(doc)} A4 landscape pages")
 
 

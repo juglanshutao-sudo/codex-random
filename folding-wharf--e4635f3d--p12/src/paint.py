@@ -17,6 +17,8 @@ CLAY = "#c86b51"
 RED = "#b44740"
 BLUE = "#577e88"
 PAPER = "#fff8e7"
+WATER = "#76a9b0"
+GLINT = "#cee4d5"
 
 
 def rgb(value):
@@ -129,6 +131,55 @@ def arc_umbrella(b,x,y,s):
     c.line([(26,18),(26,33),(24,35),(21,35),(20,33)],YELLOW,1.5)
 
 
+def property_desk(b,x,y,scale=1):
+    """The ledger, open cubbies, lost scarf and glove repeat at two scales."""
+    c=b.child(x,y,scale)
+    c.poly([(0,7),(51,1),(66,7),(11,15)],YELLOW)
+    c.poly([(11,15),(66,7),(66,37),(11,46)],CLAY)
+    c.poly([(0,7),(11,15),(11,46),(0,37)],RED)
+    c.poly([(14,18),(61,12),(61,29),(14,36)],INK)
+    c.poly([(36,15.3),(38,15.1),(38,32.6),(36,32.8)],CLAY)
+    for xx,yy in ((3,37),(12,45),(61,37)):
+        c.poly([(xx,yy),(xx+3,yy-.4),(xx+3,yy+5),(xx,yy+6)],INK)
+    # Striped scarf draped over the left cubby; a lost yellow mitten in right.
+    c.poly([(16,26),(22,22),(28,22),(31,26),(29,35),(28,41),(23,42),(25,29),(21,27),(18,30)],RED)
+    for yy in (31,35,39):
+        c.line([(24.3,yy),(28.9,yy-.7)],CREAM,.7)
+    c.poly([(43,27),(42,23),(43,22),(46,24),(45,20),(46,18),(48,18),(50,21),(52,25),(51,29),(47,30)],YELLOW)
+    # Open book with visible gutter, ruled paper and bright ribbon bookmark.
+    c.poly([(10,5),(22,2),(31,4),(42,1.5),(51,3),(37,8),(30,8.5),(19,11)],PAPER)
+    c.line([(30,4.1),(30,8.5)],CLAY,.7)
+    c.line([(15,5.3),(21,4)],SEA,.45)
+    c.line([(34,5.4),(41,3.6)],SEA,.45)
+    c.poly([(27,6),(29,5.6),(29,11),(26,13)],RED)
+    c.poly([(38,33),(59,30),(59,35.2),(38,38.2)],CREAM)
+    # The sign is part of the pictured object; its inscription stays legible
+    # on the full-size second card. Use PyMuPDF's embedded CJK face.
+    if scale>.7:
+        face=fitz.Font(fontname="cjk")
+        c.page.insert_font(fontname="DeskHan",fontbuffer=face.buffer)
+        c.page.insert_text(c.xy(40,35.6),"失物柜",fontname="DeskHan",
+                           fontsize=3.2*c.s*MM,color=rgb(INK))
+
+def wet_print(b,x,y,s=1,flip=False):
+    """Separated toe pad and heel. Alternate sides as a person walking."""
+    c=b.child(x,y,s)
+    toe=[(0,2),(1,0),(6,0),(10,1),(12,3),(11,5),(8,6),(3,5)]
+    heel=[(-5,2),(-2,1),(-1,2),(-1,5),(-4,5),(-6,4)]
+    def tilted(points):
+        return [(xx,(-yy if flip else yy)-xx*.21) for xx,yy in points]
+    c.poly(tilted(toe),WATER)
+    c.poly(tilted(heel),WATER)
+    c.line(tilted([(3,1),(8,1.4)]),GLINT,.65)
+
+
+def ripple(b,x,y,w,h):
+    # Leave the lower left of the ring open, as rain disturbs the surface.
+    b.oval(x,y,w,h,WATER,GLINT,.65)
+    b.oval(x+w*.28,y+h*.30,w*.43,h*.36,WATER,CREAM,.53)
+    b.line([(x+w*.08,y+h*.79),(x+w*.27,y+h*.91)],WATER,1.1)
+
+
 def scene(b,n):
     backdrop(b,n)
     if n==1:
@@ -143,18 +194,26 @@ def scene(b,n):
         b.poly([(31,39),(34,35),(35,29),(38,26),(41,30),(42,35),(46,39)],YELLOW,INK,.7)
         b.oval(36,39,4,3,CLAY)
         bench(b,51,93,63)
+        property_desk(b,201,87,.55)
     if n==2:
         b.poly([(0,43),(60,40),(60,77),(0,84)],TEAL)
         b.oval(20,26,13,13,INK,YELLOW,1)
         b.oval(24.5,30.5,4,4,CLAY)
         b.line([(26,32),(85,32)],YELLOW,1.7)
         b.line([(26,32),(18,52),(17,57)],YELLOW,1.5)
-        b.poly([(152,63),(215,57),(223,69),(158,77)],YELLOW)
-        b.poly([(156,77),(221,69),(221,102),(156,110)],CLAY)
-        b.poly([(169,61),(192,59),(198,64),(173,67)],CREAM)
-        b.line([(173,62),(187,61)],TEAL,.5)
-        b.poly([(0,106),(19,105),(37,101),(60,103),(54,106),(71,107),(52,110),(19,111),(0,110)],SEA)
-        b.line([(0,108),(27,108),(45,106)],CREAM,1.3)
+        b.poly([(16,54),(20,55),(20,58),(17,62),(15,61),(14,58)],CLAY,CREAM,.55)
+        property_desk(b,153,64)
+        # Water occupies a broad, irregular silhouette on either side
+        # of the edge. A falling drop and two ring ripples locate the puddle.
+        b.poly([(0,103),(15,102),(22,101),(35,102),(48,100),(55,101),(48,104),
+                (59,104),(69,107),(63,111),(50,112),(45,115),(28,114),(14,117),(0,116)],INK)
+        b.poly([(0,105),(14,104),(20,103),(36,104),(49,102),(53,103),(45,106),
+                (58,106),(65,108),(59,110),(48,110),(43,113),(27,112),(14,115),(0,114)],WATER)
+        b.line([(0,108),(8,108),(15,107)],CREAM,1.4)
+        ripple(b,21,106,22,5)
+        ripple(b,50,106,10,2.8)
+        b.poly([(31,96),(32,100),(32,102),(30,103),(29,102),(29,100)],GLINT)
+        b.line([(31,94),(32,90)],GLINT,.6)
         for x,y in [(91,105),(102,104),(116,101),(128,100)]:
             b.oval(x,y,4,1.7,MIST)
     if n==3:
@@ -168,12 +227,27 @@ def scene(b,n):
         for x in (67,70,73): b.line([(x,64),(x+1,69)],RED,.5)
         b.line([(66,66),(73,65)],RED,.5)
         b.line([(126,66),(134,66)],CREAM,.95)
-        b.poly([(55,105),(72,104),(80,102),(88,104),(103,105),(110,108),(90,110),(69,109)],SEA)
-        b.line([(63,108),(108,108)],CREAM,1.3)
-        for x,y in [(21,118),(36,114),(49,111)]: b.oval(x,y,5,2.1,MIST)
-        b.poly([(176,36),(192,34),(201,48),(196,74),(177,78),(171,63)],INK)
-        b.poly([(179,46),(190,43),(194,51),(191,66),(180,69),(176,61)],YELLOW)
-        b.line([(178,47),(190,66)],CREAM,.8)
+        wet_print(b,17,124,.69)
+        wet_print(b,33,119,.78,True)
+        wet_print(b,49,116,.86)
+        wet_print(b,66,111,.91,True)
+        b.poly([(73,110),(79,105),(88,104),(94,102),(107,103),(112,106),(109,112),
+                (97,116),(83,114),(71,114)],INK)
+        b.poly([(75,111),(80,107),(89,106),(95,104),(106,105),(110,107),(107,111),
+                (96,114),(85,112),(73,113)],WATER)
+        b.line([(79,110),(87,109),(96,108),(108,108)],CREAM,1.4)
+        b.line([(85,112),(90,111.7)],GLINT,.7)
+        # Suspended caged station lamp. Its chain, roof and square panes
+        # distinguish a fixture from the concealed young passenger.
+        b.line([(181,10),(181,28)],CREAM,1.05)
+        b.oval(178.5,25.5,5,6,DEEP,CREAM,.75)
+        b.poly([(167,40),(171,36),(178,33),(179,30),(184,30),(186,33),(193,35),(198,39)],INK)
+        b.line([(168,40),(197,39)],MIST,1.0)
+        b.poly([(171,41),(194,40),(191,63),(186,69),(178,70),(173,64)],INK)
+        b.poly([(174,43),(190.5,42),(188,61),(184,65),(179,65),(176,61)],YELLOW)
+        b.line([(182,43),(183,65)],INK,1.15)
+        b.line([(175,54),(189,53)],INK,1)
+        b.line([(176,65),(189,64)],MIST,1.0)
     if n==4:
         figure(b,143,39,1.5,True,True,look_left=True)
         # A bent elbow remains on the left side of the half pull. The
@@ -183,9 +257,14 @@ def scene(b,n):
         b.poly([(99,76),(104,72),(111,78),(107,83)],CREAM)
         b.poly([(104,72),(110,68),(114,68),(120,69),(123,71),(122,73),(118,72),(124,74),(123,76),(117,75),(121,77),(118,78),(113,77),(110,79)],YELLOW)
         b.line([(114,72),(120,74)],CLAY,.5)
+        # A low counter supports the same ledger (ruled pages, red bookmark).
+        b.poly([(0,109),(48,99),(58,107),(58,112),(0,124)],CLAY)
+        b.poly([(4,120),(8,119),(8,126),(4,127)],INK)
+        b.poly([(51,111),(55,110),(55,119),(51,120)],INK)
         b.poly([(0,96),(18,93),(32,95),(49,92),(57,109),(36,112),(25,111),(0,117)],CREAM)
         b.line([(0,108),(19,104),(23,104)],CLAY,.8)
         b.line([(30,97),(34,110)],CLAY,.6)
+        b.poly([(29,103),(31,102.5),(34,113),(32,112),(30,115)],RED)
         for x in (35,39,43): b.line([(x,99),(x+5,98)],SEA,.5)
         bench(b,177,91,49)
     if n==5:
@@ -207,5 +286,9 @@ def scene(b,n):
         figure(b,67,67,.93)
         figure(b,88,78,.74,True)
         arc_umbrella(b,52,46,1.17)
+        b.poly([(88,52),(93,54),(95,60),(89,59)],CREAM)
+        b.line([(90,53),(92,59)],RED,.45)
+        b.line([(92,54),(94,59.5)],RED,.45)
+        b.line([(89,56),(93.4,57)],RED,.45)
         for x,y in [(82,123),(96,120),(109,123),(119,120)]:
             b.oval(x,y,5,1.8,MIST)
