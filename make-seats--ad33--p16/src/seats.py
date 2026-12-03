@@ -40,6 +40,8 @@ class Fifo:
             if not os.path.samestat(info, os.fstat(self.write_fd)):
                 os.close(self.write_fd)
                 raise ValueError("jobserver path changed during open")
+            self.readable = select.poll()
+            self.readable.register(self.read_fd, select.POLLIN)
         except BaseException:
             os.close(self.read_fd)
             raise
@@ -74,6 +76,11 @@ def read_tasks(stream):
         if (not isinstance(argv, list) or not argv or not all(
                 isinstance(s, str) and "\0" not in s for s in argv) or not argv[0]):
             raise ValueError(f"line {n}: expected a non-empty array of argv strings")
+        try:
+            for argument in argv:
+                os.fsencode(argument)
+        except UnicodeEncodeError as exc:
+            raise ValueError(f"line {n}: argument cannot be encoded for exec") from exc
         tasks.append((n, argv))
     return tasks
 
@@ -185,7 +192,7 @@ class Runner:
                         continue
                 # No blocking read: a released implicit seat must also wake progress.
                 if self.fifo and pending:
-                    select.select([self.fifo.read_fd], [], [], 0.025)
+                    self.fifo.readable.poll(25)
                 else:
                     time.sleep(0.025)
         finally:
