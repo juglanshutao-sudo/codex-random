@@ -1,0 +1,10 @@
+curve,menu,interval,shock_bp,duration_pvbp,key_rates_pvbp
+rising | covered | (1, 5) | 100 | 15.124233836268985 | -35.985224683072616
+rising | covered | (5, 12) | 100 | 34.17684820189069 | -1.3470191307956547
+rising | short_tail | (1, 5) | 100 | 0.7215103654760316 | 28.78990752983458
+rising | short_tail | (5, 12) | 100 | -71.96934895082472 | -164.19102253803212
+rising | outside_keys | (1, 5) | 100 | 14.461057580588268 | -47.52820107344789
+rising | outside_keys | (5, 12) | 100 | 30.91034235150812 | 19.32279405719901
+rising | replica | (1, 5) | 100 | 17.837503461689103 | 0.0
+rising | replica | (5, 12) | 100 | -3.134531780921388 | 0.0
+absolute-reversal counts by interval {(1, 5): [48, 64], (5, 12): [16, 64]}
