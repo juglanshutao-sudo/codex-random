@@ -1,0 +1,5 @@
+python3 -B shadow.py family examples/k44.json
+python3 -B shadow.py family examples/triples.json
+python3 -B audit_rows.py evidence/v1/families.csv.gz
+python3 -B verify_path.py evidence/v2/path11.json
+python3 -B -m unittest -v

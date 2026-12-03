@@ -13,6 +13,7 @@ from math import comb
 from pathlib import Path
 
 from path_certificate import path_certificate
+from support_distance import from_document
 
 
 def kk_minimum(n, k, size):
@@ -193,8 +194,13 @@ def main():
     sweep.add_argument("--output", type=Path, required=True, help="new directory")
     path = commands.add_parser("path", help="certify a spanning-path complement")
     path.add_argument("n", type=int)
+    family = commands.add_parser("family", help="certify a JSON family by minimum face supports")
+    family.add_argument("file", type=Path)
     args = parser.parse_args()
     try:
+        if args.command == "family":
+            show(from_document(json.loads(args.file.read_text(encoding="utf8"))))
+            return
         if args.command == "path":
             show(path_certificate(args.n))
             return
