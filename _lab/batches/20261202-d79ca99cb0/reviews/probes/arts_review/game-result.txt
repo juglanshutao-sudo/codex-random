@@ -1,0 +1,109 @@
+09 invalid seed dialog True True
+09 probe C3 Probed C3 · 8 cells mapped, 3 fossil traces. 6
+09 cut C1 Cut C / D · lifted Trilobite. 4 Vertical cut · C1 True That edge is outside this section. Move the guide inward.
+09 after reload CORE-24 Cut C / D · lifted Trilobite. 4 Probe window · D3 True This section has already been lifted.
+09 independent victory 3 intact, 0 fractured, 0 left in rock. All specimens recovered with 2 shifts left.
+09 terminal 3 intact, 0 fractured, 0 left in rock. All specimens recovered with 2 shifts left.
+09 retry 7 CORE-24
+09 bad cut Cut B / C · fractured Trilobite. Trilobite
+FRACTURED
+Ammonite
+IN SITU
+Fern frond
+IN SITU
+09 bad summary 1 intact, 2 fractured, 0 left in rock. The cut faces reveal the original traces.
+09 reload bad 1 intact, 2 fractured, 0 left in rock. The cut faces reveal the original traces.
+09 corrupt MARL-01 Previous journal unreadable · fresh survey opened 7
+10 disabled empty True
+10 AB Route unfinished Card A · 0 exchanges
+Blue 01 · letter / Red 03 · parcel.
+Card B · 1 exchange
+Blue 04 · empty / Red 00 · letter. Parcel delivered at 04
+10 shortest 1 [1, 0]
+10 restored B
+›
+A
+10 outcome Both items delivered Card B · 1 exchange
+Blue 03 · parcel / Red 02 · empty. Letter delivered at 02
+Card A · 0 exchanges
+Blue 04 · empty / Red 00 · empty. Parcel delivered at 04
+10 shortest 2 [0, 2, 1]
+10 restored A
+›
+C
+›
+B
+10 outcome Both items delivered Card A · 1 exchange
+Blue 05 · parcel / Red 04 · letter.
+Card C · 1 exchange
+Blue 01 · letter / Red 08 · empty. Parcel delivered at 08
+Card B · 0 exchanges
+Blue 05 · empty / Red 07 · empty. Letter delivered at 05
+10 best replay Card A · 1 exchange
+Blue 05 · parcel / Red 04 · letter.
+Card C · 1 exchange
+Blue 01 · letter / Red 08 · empty. Parcel delivered at 08
+Card B · 0 exchanges
+Blue 05 · empty / Red 07 · empty. Letter delivered at 05
+10 shortest 3 [2, 4, 5, 1]
+10 restored C
+›
+E
+›
+F
+›
+B
+10 outcome Both items delivered Card C · 1 exchange
+Blue 08 · parcel / Red 01 · letter.
+Card E · 1 exchange
+Blue 00 · letter / Red 00 · parcel. Letter stamped at 00
+Card F · 0 exchanges
+Blue 03 · letter / Red 10 · empty. Parcel delivered at 10
+Card B · 0 exchanges
+Blue 05 · empty / Red 06 · empty. Letter delivered at 05
+10 shortest 4 [1, 4, 5, 2, 0]
+10 restored B
+›
+E
+›
+F
+›
+C
+›
+A
+10 outcome Both items delivered Card B · 0 exchanges
+Blue 04 · letter / Red 07 · parcel.
+Card E · 2 exchanges
+Blue 00 · letter / Red 11 · parcel. Parcel stamped at 11
+Card F · 0 exchanges
+Blue 03 · letter / Red 07 · parcel. Letter stamped at 03
+Card C · 1 exchange
+Blue 04 · empty / Red 04 · letter. Parcel delivered at 04
+Card A · 0 exchanges
+Blue 09 · empty / Red 01 · empty. Letter delivered at 01
+10 shortest 5 [1, 6, 2, 4, 3, 0]
+10 restored B
+›
+G
+›
+C
+›
+E
+›
+D
+›
+A
+10 outcome Both items delivered Card B · 1 exchange
+Blue 06 · parcel / Red 04 · letter.
+Card G · 1 exchange
+Blue 02 · letter / Red 08 · parcel. Letter stamped at 02
+Card C · 0 exchanges
+Blue 06 · letter / Red 07 · parcel. Parcel stamped at 07
+Card E · 1 exchange
+Blue 08 · parcel / Red 03 · letter. Parcel stamped at 08
+Card D · 0 exchanges
+Blue 11 · empty / Red 01 · letter. Parcel delivered at 11. Letter stamped at 01
+Card A · 1 exchange
+Blue 00 · empty / Red 10 · empty. Letter delivered at 00
+10 malformed At the depot Saved data could not be read. A new round is ready. Choose the first card
+errors []
