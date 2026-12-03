@@ -1,0 +1,323 @@
+{
+  "purpose": "Controlled test: model snapshot falsely merges two independently opened descriptors at offset zero.",
+  "passive": {
+    "kernel_checked": true,
+    "offset_domain": {
+      "basis": "scratch-filesystem",
+      "maximum": 17592186040320,
+      "overflow_error": "EINVAL",
+      "first_rejected": 17592186040321,
+      "probe_calls": 64
+    },
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "p": "parent",
+          "op": "open",
+          "path": "x",
+          "fd": "first"
+        },
+        "result": {},
+        "processes": {
+          "parent": {
+            "first": {
+              "ofd": "d1",
+              "cloexec": false
+            }
+          }
+        },
+        "descriptions": {
+          "d1": {
+            "path": "x",
+            "offset": 0,
+            "refs": 1
+          }
+        },
+        "kernel": {
+          "result": {},
+          "processes": {
+            "parent": {
+              "first": {
+                "offset": 0,
+                "cloexec": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "step": 2,
+        "action": {
+          "p": "parent",
+          "op": "open",
+          "path": "x",
+          "fd": "second"
+        },
+        "result": {},
+        "processes": {
+          "parent": {
+            "first": {
+              "ofd": "d1",
+              "cloexec": false
+            },
+            "second": {
+              "ofd": "d1",
+              "cloexec": false
+            }
+          }
+        },
+        "descriptions": {
+          "d1": {
+            "path": "x",
+            "offset": 0,
+            "refs": 2
+          }
+        },
+        "kernel": {
+          "result": {},
+          "processes": {
+            "parent": {
+              "first": {
+                "offset": 0,
+                "cloexec": false
+              },
+              "second": {
+                "offset": 0,
+                "cloexec": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "differences": []
+  },
+  "probed": {
+    "kernel_checked": true,
+    "offset_domain": {
+      "basis": "scratch-filesystem",
+      "maximum": 17592186040320,
+      "overflow_error": "EINVAL",
+      "first_rejected": 17592186040321,
+      "probe_calls": 64
+    },
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "p": "parent",
+          "op": "open",
+          "path": "x",
+          "fd": "first"
+        },
+        "result": {},
+        "processes": {
+          "parent": {
+            "first": {
+              "ofd": "d1",
+              "cloexec": false
+            }
+          }
+        },
+        "descriptions": {
+          "d1": {
+            "path": "x",
+            "offset": 0,
+            "refs": 1
+          }
+        },
+        "kernel": {
+          "result": {},
+          "processes": {
+            "parent": {
+              "first": {
+                "offset": 0,
+                "cloexec": false
+              }
+            }
+          }
+        },
+        "ofd_probe": {
+          "groups": [
+            [
+              [
+                "parent",
+                "first"
+              ]
+            ]
+          ],
+          "experiments": [
+            {
+              "source": [
+                "parent",
+                "first"
+              ],
+              "marker": 1,
+              "observations": [
+                {
+                  "slot": [
+                    "parent",
+                    "first"
+                  ],
+                  "before": 0,
+                  "during": 1,
+                  "restored": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "action": {
+          "p": "parent",
+          "op": "open",
+          "path": "x",
+          "fd": "second"
+        },
+        "result": {},
+        "processes": {
+          "parent": {
+            "first": {
+              "ofd": "d1",
+              "cloexec": false
+            },
+            "second": {
+              "ofd": "d1",
+              "cloexec": false
+            }
+          }
+        },
+        "descriptions": {
+          "d1": {
+            "path": "x",
+            "offset": 0,
+            "refs": 2
+          }
+        },
+        "kernel": {
+          "result": {},
+          "processes": {
+            "parent": {
+              "first": {
+                "offset": 0,
+                "cloexec": false
+              },
+              "second": {
+                "offset": 0,
+                "cloexec": false
+              }
+            }
+          }
+        },
+        "ofd_probe": {
+          "groups": [
+            [
+              [
+                "parent",
+                "first"
+              ]
+            ],
+            [
+              [
+                "parent",
+                "second"
+              ]
+            ]
+          ],
+          "experiments": [
+            {
+              "source": [
+                "parent",
+                "first"
+              ],
+              "marker": 1,
+              "observations": [
+                {
+                  "slot": [
+                    "parent",
+                    "first"
+                  ],
+                  "before": 0,
+                  "during": 1,
+                  "restored": 0
+                },
+                {
+                  "slot": [
+                    "parent",
+                    "second"
+                  ],
+                  "before": 0,
+                  "during": 0,
+                  "restored": 0
+                }
+              ]
+            },
+            {
+              "source": [
+                "parent",
+                "second"
+              ],
+              "marker": 1,
+              "observations": [
+                {
+                  "slot": [
+                    "parent",
+                    "first"
+                  ],
+                  "before": 0,
+                  "during": 0,
+                  "restored": 0
+                },
+                {
+                  "slot": [
+                    "parent",
+                    "second"
+                  ],
+                  "before": 0,
+                  "during": 1,
+                  "restored": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "differences": [
+      {
+        "step": 2,
+        "source": "kernel",
+        "field": "/ofd_groups",
+        "expected": [
+          [
+            [
+              "parent",
+              "first"
+            ],
+            [
+              "parent",
+              "second"
+            ]
+          ]
+        ],
+        "actual": [
+          [
+            [
+              "parent",
+              "first"
+            ]
+          ],
+          [
+            [
+              "parent",
+              "second"
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

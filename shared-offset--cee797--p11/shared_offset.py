@@ -5,7 +5,7 @@ import argparse
 import copy
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 
@@ -19,6 +19,15 @@ REQUIRED = {
     "read": {"fd", "count"}, "close": {"fd"}, "set_cloexec": {"fd", "value"}
 }
 EXPECTED = {"error", "hex", "offset"}
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise InputError(f"duplicate JSON key {key!r}")
+        obj[key] = value
+    return obj
 
 
 def read_spec(document):
@@ -88,8 +97,9 @@ class Description:
 
 
 class Model:
-    def __init__(self, files):
+    def __init__(self, files, domain):
         self.files = files
+        self.domain = domain
         self.processes = {"parent": {}}
         self.descriptions = {}
 
@@ -132,6 +142,8 @@ class Model:
             new_offset = base + step["offset"]
             if new_offset < 0:
                 return {"error": "EINVAL"}
+            if new_offset > self.domain["maximum"]:
+                return {"error": self.domain["overflow_error"]}
             desc.offset = new_offset
             return {"offset": desc.offset}
         return {}
@@ -164,8 +176,18 @@ def differences(want, got, path=""):
     return [] if want == got else [{"field": path, "expected": want, "actual": got}]
 
 
-def replay(files, steps, kernel=None):
-    model = Model(files)
+def model_groups(state):
+    bindings = defaultdict(list)
+    for proc, table in state["processes"].items():
+        for fd, binding in table.items():
+            bindings[binding["ofd"]].append([proc, fd])
+    return sorted(sorted(group) for group in bindings.values())
+
+
+def replay(files, steps, kernel=None, probe_aliases=False):
+    domain = kernel.domain if kernel is not None else {
+        "basis": "signed-64-model", "maximum": (1 << 63) - 1, "overflow_error": "EOVERFLOW"}
+    model = Model(files, domain)
     rows = []
     failures = []
     for index, step in enumerate(steps, 1):
@@ -181,9 +203,15 @@ def replay(files, steps, kernel=None):
             snapshot = kernel.snapshot()
             row["kernel"] = {"result": actual, "processes": snapshot}
             issues = differences({"result": result, "processes": observable(state)}, row["kernel"])
+            if probe_aliases:
+                probe = kernel.probe_aliases(snapshot)
+                row["ofd_probe"] = probe
+                expected_groups = model_groups(state)
+                if expected_groups != probe["groups"]:
+                    issues.append({"field": "/ofd_groups", "expected": expected_groups, "actual": probe["groups"]})
             failures.extend({"step": index, "source": "kernel", **issue} for issue in issues)
         rows.append(row)
-    return {"kernel_checked": kernel is not None, "steps": rows, "differences": failures}
+    return {"kernel_checked": kernel is not None, "offset_domain": domain, "steps": rows, "differences": failures}
 
 
 def pretty(report):
@@ -198,6 +226,8 @@ def pretty(report):
             entries = [f'{fd}={entry["ofd"]}@{row["descriptions"][entry["ofd"]]["offset"]}'
                        + ("[C]" if entry["cloexec"] else "") for fd, entry in table.items()]
             print(f'     {proc}: ' + (", ".join(entries) or "∅"))
+        if "ofd_probe" in row:
+            print("     kernel cursor groups:", json.dumps(row["ofd_probe"]["groups"], ensure_ascii=False))
     print(f'{len(report["steps"])} steps | kernel={"on" if report["kernel_checked"] else "off"}'
           f' | differences={len(report["differences"])}')
     if report["differences"]:
@@ -208,19 +238,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", help="trace JSON path, or - for stdin")
     parser.add_argument("--kernel", action="store_true", help="cross-check on a POSIX host with fork")
+    parser.add_argument("--probe-aliases", action="store_true",
+                        help="use real reversible seeks after each step to identify shared cursors (implies --kernel)")
     parser.add_argument("--json", action="store_true", help="emit the entire machine-readable report")
     args = parser.parse_args()
     try:
         if args.trace == "-":
-            spec = json.load(sys.stdin)
+            spec = json.load(sys.stdin, object_pairs_hook=unique_object)
         else:
             with open(args.trace, encoding="utf-8") as stream:
-                spec = json.load(stream)
+                spec = json.load(stream, object_pairs_hook=unique_object)
         files, steps = read_spec(spec)
-        if args.kernel:
+        if args.kernel or args.probe_aliases:
             from kernel_replay import Kernel
             with Kernel(files) as kernel:
-                report = replay(files, steps, kernel)
+                report = replay(files, steps, kernel, args.probe_aliases)
         else:
             report = replay(files, steps)
     except (OSError, ValueError, RuntimeError, EOFError) as exc:
