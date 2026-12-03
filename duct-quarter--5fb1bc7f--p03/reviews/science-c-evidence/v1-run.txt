@@ -1,0 +1,82 @@
+{
+  "conditions": 60,
+  "methods": 180,
+  "sampled_frequencies_per_curve": 361,
+  "nominal_design_r": {
+    "2": 6.631650754120986e-33,
+    "4": 2.109037194368237e-33,
+    "9": 6.6655990340527e-33,
+    "16": 1.3181482464801485e-32
+  },
+  "nominal_band": {
+    "2": [
+      0.5504706682632837,
+      1.4495293317367162
+    ],
+    "4": [
+      0.802093614129932,
+      1.197906385870068
+    ],
+    "9": [
+      0.8899142424972394,
+      1.1100857575027605
+    ],
+    "16": [
+      0.9219106751390778,
+      1.078089324860922
+    ]
+  },
+  "max_energy_error": 7.771561172376096e-16,
+  "max_interface_error": 5.58613282369245e-16,
+  "width_order_violations": [
+    {
+      "length_pct": -10,
+      "area_pct": -10,
+      "pair": [
+        9,
+        16
+      ],
+      "widths": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "length_pct": 10,
+      "area_pct": -10,
+      "pair": [
+        9,
+        16
+      ],
+      "widths": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "excluded_design_points": {
+    "geometric": 8,
+    "arithmetic": 39,
+    "direct": 60
+  }
+}
+test_analytic_band (__main__.Model.test_analytic_band) ... ok
+test_design_and_frequency (__main__.Model.test_design_and_frequency) ... ok
+test_edges (__main__.Model.test_edges) ... ok
+test_invalid (__main__.Model.test_invalid) ... ok
+test_roundtrip (__main__.Model.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.140s
+
+OK
+Traceback (most recent call last):
+  File "/tmp/lab41-science-c/duct-quarter--5fb1bc7f--p03/verify_ui.py", line 57, in <module>
+    if not url: raise RuntimeError('本机实验服务无法启动')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 本机实验服务无法启动
+
+The sandbox initially blocked the localhost socket. Re-run with local-network permission: python verify_ui.py (exit 0)
+Chromium 156.0.8078.79 desktop 1280x860; mobile 390x844 full-page
+Nominal → ratio 16, length +10%, area +10% → reflection 8.669%, design point excluded
+Downloaded JSON re-opened after reload; CSV: 361 rows, f0 checked; invalid JSON schema and numeric input rejected
