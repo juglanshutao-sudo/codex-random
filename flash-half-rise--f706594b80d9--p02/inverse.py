@@ -62,7 +62,7 @@ def normalize(t, y):
 
 
 def half_crossing(t, y):
-    hits = np.flatnonzero((t[1:] > 0) & (y[:-1] < .5) & (y[1:] >= .5))
+    hits = np.flatnonzero((y[:-1] < .5) & (y[1:] >= .5))
     if not len(hits):
         return np.nan
     i = hits[0]

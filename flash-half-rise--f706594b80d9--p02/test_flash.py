@@ -1,5 +1,4 @@
 import csv
-import io
 import json
 import subprocess
 import sys
@@ -10,8 +9,9 @@ from pathlib import Path
 import numpy as np
 from scipy.integrate import quad
 
-from flash import record
+from flash import record, summary
 from inverse import box, estimates, half_crossing, impulse, normalize
+from joint import fit_clock
 from slab import finite_volume
 
 
@@ -40,6 +40,25 @@ class FlashTests(unittest.TestCase):
         self.assertTrue(np.isnan(result["centroid"]))
         self.assertGreater(result["onset"], 0)
 
+    def test_review_early_half_rise_and_recrossing(self):
+        t, _, y = record(1, 10, 0, .001388, -.01388, .055, 9)
+        norm = normalize(t, y)
+        self.assertAlmostEqual(half_crossing(t, norm), -.0015514338429121093)
+        self.assertGreater(half_crossing(t[t >= 0], norm[t >= 0]), 0)
+        result = summary(t, y, 1, 10, 0)
+        for method in ("onset", "centroid"):
+            self.assertIsNone(result[method]["alpha_mm2_s"])
+            self.assertEqual(result[method]["reason"], "nonpositive_first_half_time")
+
+    def test_review_sample_cap(self):
+        ideal = .1388/10
+        dt = ideal/1600
+        t, _, _ = record(1, 10, 798.5*dt, dt, 0, 0, 0)
+        self.assertEqual(len(t), 20000)
+        for width, step in [(799.5*dt, dt), (0, 8.328208205205129e-06)]:
+            with self.assertRaisesRegex(ValueError, "20000"):
+                record(1, 10, width, step, 0, 0, 0)
+
     def test_unusable_record(self):
         with self.assertRaises(ValueError):
             normalize(np.arange(20), np.ones(20))
@@ -53,6 +72,23 @@ class FlashTests(unittest.TestCase):
         np.testing.assert_array_equal(t, tt)
         np.testing.assert_array_equal(clean, cc)
         np.testing.assert_array_equal(noise, yy)
+
+    def test_joint_unknown_clock(self):
+        for offset in (-.006, .006):
+            t, _, y = record(1, 10, .007, .0005, offset, .002, 7)
+            fixed = estimates(t, y, 1, .007)["box_fit"]
+            result = fit_clock(t, y, 1, .007, fixed)
+            self.assertEqual(result["status"], "resolved")
+            self.assertAlmostEqual(result["alpha_mm2_s"], 10, delta=.1)
+            self.assertAlmostEqual(result["offset_s"], offset, delta=.0001)
+
+    def test_joint_information_diagnostic(self):
+        ideal = .1388/10
+        t, _, y = record(1, 10, 12*ideal, ideal, .6*ideal, .04, 0)
+        fixed = estimates(t, y, 1, 12*ideal)["box_fit"]
+        result = fit_clock(t, y, 1, 12*ideal, fixed)
+        self.assertIn(result["status"], ("weak", "unresolved"))
+        self.assertTrue(result["reason"])
 
     def test_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

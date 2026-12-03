@@ -3,10 +3,10 @@
   "project_id": "20261202-f706594b80d9-P02",
   "title": "闪射后的半升温时间",
   "category": "F",
-  "core_mechanism": "独立保守型一维有限体积背面温升生成器与 Parker、重心和方脉冲卷积三法的配对反演实验",
-  "version": "V1",
-  "status": "awaiting_independent_review",
-  "run": "python flash.py --out flash-output",
+  "core_mechanism": "保守有限体积背温仿真，比较半升温、重心、固定或未知触发的方脉冲卷积拟合，并用灵敏度与残差剖面探测双参数可识别性",
+  "version": "V3",
+  "status": "awaiting_final_review",
+  "run": "python flash.py --fit-clock --offset -.0016656 --seed 0 --out flash-output",
   "demo": "evidence/bias.png",
-  "review": null
+  "review": "reviews/method.md"
 }
