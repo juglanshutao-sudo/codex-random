@@ -49,12 +49,21 @@ class Family:
     def first_conflict(self, rule, letters):
         return next((card for card in letters if self.word(card[0], card[1], rule) != card[2]), None)
 
-    def mismatch(self, name, fragments, rules):
-        for writer, axis, word, _ in fragments:
-            predicted = self.word(writer, name, rules[axis])
+    def mismatches(self, recipients, fragments, rules):
+        for writer, reader, axis, word, _ in fragments:
+            writer = recipients.get(writer, writer)
+            reader = recipients.get(reader, reader)
+            predicted = self.word(writer, reader, rules[axis])
             if predicted != word:
-                return writer, word, predicted
-        return None
+                yield writer, reader, word, predicted
+
+
+def parcel_labels(chapter):
+    return dict(zip(("@X", "@Y"), chapter["parcels"]))
+
+
+def endpoint(name, labels):
+    return labels[name] + "的收件人" if name in labels else name
 
 
 def tree(rows):
@@ -82,6 +91,8 @@ def reading(rules, recipients):
             for writer, reader, term, _ in chapter[kind]:
                 yield f"  {writer} → {reader}　{full_word(train, writer, reader, rules)}　〔留字 {term}〕"
         destination = Family(chapter["family"])
-        for writer, _, term, _ in chapter["fragments"]:
-            path = " → ".join(destination.path(writer, recipient))
-            yield f"  落款 {writer} → {recipient}　{full_word(destination, writer, recipient, rules)}　〔留字 {term}〕　家谱路径 {path}"
+        for writer, reader, _, term, _ in chapter["fragments"]:
+            writer = recipient.get(writer, writer)
+            reader = recipient.get(reader, reader)
+            path = " → ".join(destination.path(writer, reader))
+            yield f"  落款 {writer} → {reader}　{full_word(destination, writer, reader, rules)}　〔留字 {term}〕　家谱路径 {path}"

@@ -10,10 +10,10 @@ with sync_playwright() as pw:
     page.set_content((ROOT/"editions/letters.html").read_text(encoding="utf-8"))
     page.evaluate("document.fonts.ready")
     assert page.locator(".sheet").count()==9
-    page.locator(".sheet").first.screenshot(path=ROOT/"evidence/paper-desktop.png")
+    page.locator(".sheet").nth(5).screenshot(path=ROOT/"evidence/v3-desk.png")
     page.pdf(path=ROOT/"editions/letters.pdf",prefer_css_page_size=True,print_background=True)
     page.set_viewport_size({"width":390,"height":844})
-    page.locator(".sheet").first.screenshot(path=ROOT/"evidence/paper-mobile.png")
+    page.locator(".sheet").nth(5).screenshot(path=ROOT/"evidence/v3-mobile.png")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     summary=page.locator("summary").first
     summary.focus()

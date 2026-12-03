@@ -1,12 +1,12 @@
 {
-  "batch_id":"20261202-f706594b80d9",
-  "project_id":"20261202-f706594b80d9-P14",
-  "title":"没有署名的家书",
-  "category":"B",
-  "core_mechanism":"玩家比较两个亲属称谓模型的预测，花有限邮票选择能区分它们的回信，在新家系中通过词头和尾字共同锁定收件人。",
-  "version":"V1",
-  "status":"ready_for_independent_review",
-  "run":"python3 -B play.py",
-  "demo":"editions/letters.pdf",
-  "review":null
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P14",
+  "title": "没有署名的家书",
+  "category": "B",
+  "core_mechanism": "有限回邮辨出三套称谓规则，在新家系给不同旧物投递。末章两封信的收件人彼此有称谓，三条字迹共同约束一对有序收件人。",
+  "version": "V3",
+  "status": "ready_for_reverification",
+  "run": "python3 -B play.py",
+  "demo": "editions/letters.pdf",
+  "review": "reviews/product.md"
 }

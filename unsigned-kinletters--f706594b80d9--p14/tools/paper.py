@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kin import ATLAS, Family, full_word
+from kin import ATLAS, Family, endpoint, full_word, parcel_labels
 from tools.oracle import evaluate
 
 CH = ATLAS["chapters"]
@@ -39,7 +39,10 @@ def pedigree(rows):
         if row[2] == root[0]:
             kids = "".join(f'<span class="kid">{person(k)}</span>' for k in rows if k[2]==row[0])
             branches.append(f'<div class="branch"><strong>{person(row)}</strong><div class="kids">{kids}</div></div>')
-    return f'<div class="ped"><div class="root">{person(root)}</div><div class="pedgrid">{"".join(branches)}</div></div>'
+    family=Family(rows)
+    lower="".join(f'<div class="descendant">{r[2]}的孩子　<span>{person(r)}</span></div>' for r in rows if len(family.lineage(r[0]))>3)
+    return f'<div class="ped"><div class="root">{person(root)}</div><div class="pedgrid">{"".join(branches)}</div>{lower}</div>'
+
 
 
 def cards(rows):
@@ -60,14 +63,22 @@ def teaching(i, c):
 
 
 def delivery(i,c):
-    head = f'<div class="pagehead"><div class="kicker">第 {i+1} 封　·　待投递</div><h1>寄往{c["destination"]}</h1><p>这是一户新家人。辨认笔迹后，把残字放回各自写信人的位置。{len(c["fragments"])} 处笔迹指向同一位收件人。</p></div>'
-    slips = "".join(f'<div class="card"><span class="pair">{w} 留下{CH[f]["focus"]}</span><i class="term">{word}</i><span class="words">{prose}</span></div>' for w,f,word,prose in c['fragments'])
-    head += f'<div class="envelope"><h2>{c["object"]}</h2>{slips}</div>'
-    chart = heading(c["destination"]+"生年簿","全户的姓名都在簿内；写信人不称呼自己") + pedigree(c["family"])
-    head += '<section class="block">'+chart+'</section>'
-    head += heading("投递记录")+'<div class="poss">'+' '.join('□ '+r[0] for r in c["family"])+'</div>'
-    head += '<div class="write"><b>收到旧物的人　</b>________________________________</div><div class="write"><b>定案的词与亲属路径　</b>________________________</div>'
-    head += f'<p class="extra">可重读各章已圈出的规则。写下理由后，用一张白纸遮住第 8 页的其他回执，只核验第 {i+1} 封。退信时可订正再投。三件都妥投后再翻第 9 页。</p>'
+    labels=parcel_labels(c)
+    paired=len(labels)==2
+    instruction="两封分交两人。先读两个信封上的不同称呼，再用钥匙收件人写给拓片收件人的那一笔，把两人配成一对。" if paired else "这是一户新家人。辨认笔迹后，把残字放回写信人的位置，挑出收件人。"
+    head=f'<div class="pagehead"><div class="kicker">第 {i+1} 封　·　待投递</div><h1>寄往{c["destination"]}</h1><p>{instruction}</p></div>'
+    slips="".join(f'<div class="card"><span class="pair">{endpoint(w,labels)} → {endpoint(r,labels)}</span><i class="term">{word}</i><span class="words">{prose}</span></div>' for w,r,f,word,prose in c["fragments"])
+    head+=f'<div class="envelope"><h2>{c["object"]}</h2>{slips}</div>'
+    chart=heading(c["destination"]+"生年簿","全户的姓名都在簿内。写信人不称呼自己。")+pedigree(c["family"])
+    head+='<section class="block">'+chart+'</section>'+heading("投递记录")
+    if paired:
+        head+='<p class="note">分别划下符合第一、第二道残字的人，再连出符合第三道残字的一对。</p>'
+        head+='<div class="choicegrid">'+''.join('<div><b>'+label+'</b><div class="choices">'+' '.join('<span>□ '+r[0]+'</span>' for r in c["family"])+'</div></div>' for label in labels.values())+'</div>'
+    else:
+        head+='<div class="poss">'+' '.join('□ '+r[0] for r in c["family"])+'</div>'
+    head+=''.join(f'<div class="write"><b>{obj}交给　</b><span class="writeline"></span></div>' for obj in labels.values())
+    head+='<div class="write"><b>定案的词与亲属路径　</b><span class="writeline"></span></div>'
+    head+=f'<p class="extra">可重读各章已圈出的规则。写下理由后，用一张白纸遮住第 8 页的其他回执，只核验第 {i+1} 封。退信时可订正再投。三包妥投后再翻第 9 页。</p>'
     return head
 
 
@@ -92,22 +103,25 @@ def answers():
         a,b,t,_=c["queries"][sol["critical_query"]-1]
         counter=Family(ATLAS["training"]).word(a,b,wrong)
         out+='<div class="block">'+heading(c["title"],f"第 {i+1} 封")
-        out+=f'<div class="receipt"><b>词簿 {tag}　／　由{sol["destination"]}签收</b><br>回条 {i+1}–{sol["critical_query"]} 中，{a}对{b}写的是 {t}。另一种解释会写成 {counter}。</div><p>{c["receipt"]}</p></div>'
+        sign="、".join(f"{parcel}交给{name}" for parcel,name in zip(c["parcels"],sol["destination"]))
+        out+=f'<div class="receipt"><b>词簿 {tag}　／　{sign}</b><br>回条 {i+1}–{sol["critical_query"]} 中，{a}对{b}写的是 {t}。另一种解释会写成 {counter}。</div><p>{c["receipt"]}</p></div>'
     return out
 
 
 def ledger():
-    out='<div class="pagehead"><div class="kicker">封底　·　三件均妥投后翻阅</div><h1>称呼复原簿</h1><p>两段合起来才是完整称呼。下列各行依次复原所有已拆家书、三封可选回信和投递信。</p></div><div class="tight">'
+    out='<div class="pagehead"><div class="kicker">封底　·　三包均妥投后翻阅</div><h1>称呼复原簿</h1><p>两段合起来才是完整称呼。下列各行依次复原所有已拆家书、三封可选回信和投递信。</p></div><div class="tight">'
     axes=[x["surviving"] for x in SOL]
     for i,c in enumerate(CH):
         train=Family(ATLAS["training"])
         final=Family(c["family"])
-        recipient=SOL[i]["destination"]
+        recipients=dict(zip(parcel_labels(c),SOL[i]["destination"]))
         out+='<div class="block">'+heading(c["title"],c["destination"]+'签收')
         for kind in ("letters","queries"):
             for a,b,t,_ in c[kind]:
                 out+=f'<div class="ledgerline">{a} → {b}　<b>{full_word(train,a,b,axes)}</b>　·　曾留下 {t}</div>'
-        for w,_,word,_ in c["fragments"]:
+        for w,r,_,word,_ in c["fragments"]:
+            w=recipients.get(w,w)
+            recipient=recipients.get(r,r)
             path=' → '.join(final.path(w,recipient))
             out+=f'<div class="ledgerline">落款 {w} → {recipient}　<b>{full_word(final,w,recipient,axes)}</b>　·　{path}</div>'
         out+='</div>'

@@ -38,9 +38,14 @@ def models(clues, options, table):
     return [r for r in options if all(table[r].get((w,t))==term for w,t,term,*_ in clues)]
 
 
-def recipients(rows, clues, axes, table):
-    return [name for name,_,_ in rows
-            if all(table[axes[f]].get((w,name))==token for w,f,token,_ in clues)]
+def recipients(rows, clues, axes, table, slots):
+    found=[]
+    for choice in itertools.permutations([name for name,_,_ in rows],slots):
+        targets=dict(zip(("@X","@Y"),choice))
+        if all(table[axes[f]].get((targets.get(w,w), targets.get(r,r)))==token
+               for w,r,f,token,_ in clues):
+            found.append(choice)
+    return found
 
 
 def evaluate():
@@ -55,27 +60,42 @@ def evaluate():
         table = tables(chapter["family"])
         assert set(row[0] for row in chapter["family"]).isdisjoint(row[0] for row in DATA["training"])
         assert len({row[0] for row in chapter["family"]})==len(chapter["family"])
+        slots=len(chapter["parcels"])
         checks,keys = [],[]
         for n in range(4):
             for subset in itertools.combinations(range(len(qs)),n):
                 left=models(start+[qs[i] for i in subset],opts,train)
                 assert true in left
-                destinations=sorted({p for opt in left for p in recipients(chapter["family"],chapter["fragments"],settled+[opt],table)})
-                checks.append(dict(asked=[i+1 for i in subset],models=left,recipients=destinations))
+                destinations=sorted({p for opt in left for p in recipients(chapter["family"],chapter["fragments"],settled+[opt],table,slots)})
+                checks.append(dict(asked=[i+1 for i in subset],models=left,recipients=[list(p) for p in destinations]))
                 if n==1 and len(left)==1:keys.append(subset[0])
         assert len(keys)==1
         rem=models(start+[q for i,q in enumerate(qs) if i!=keys[0]],opts,train)
         assert len(rem)==2
         assert len(checks[0]["recipients"])>1
-        result,=recipients(chapter["family"],chapter["fragments"],settled+[true],table)
+        result,=recipients(chapter["family"],chapter["fragments"],settled+[true],table,slots)
         one=[z for z in checks if len(z["asked"])==1]
         two=[z for z in checks if len(z["asked"])==2]
-        report.append(dict(chapter=idx+1, surviving=true, destination=result, critical_query=keys[0]+1,
+        report.append(dict(chapter=idx+1, surviving=true, destination=list(result), critical_query=keys[0]+1,
                            removed_critical_card=rem, subsets=checks,
                            single_random=f"{sum(len(x['models'])==1 for x in one)}/{len(one)}",
                            two_random=f"{sum(len(x['models'])==1 for x in two)}/{len(two)}",
                            informed_first="1/1"))
         settled.append(true)
+        if slots==2:
+            clues=chapter["fragments"]
+            omitted=[]
+            for i in range(len(clues)):
+                pairs=recipients(chapter["family"],clues[:i]+clues[i+1:],settled,table,slots)
+                omitted.append([list(p) for p in pairs])
+                assert len(pairs)>1
+            alternate=[]
+            for model in itertools.product(*OPTIONS):
+                pairs=recipients(chapter["family"],clues,model,table,slots)
+                alternate.append({"axes":list(model),"pairs":[list(p) for p in pairs]})
+            report[-1]["ordered_pairs_tested"]=len(chapter["family"])*(len(chapter["family"])-1)
+            report[-1]["omit_each_fragment"]=omitted
+            report[-1]["all_rule_combinations"]=alternate
     return report
 
 
