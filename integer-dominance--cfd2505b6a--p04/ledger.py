@@ -69,8 +69,10 @@ class Pool:
         }
 
 
-def dispatch(pool, policy="dominant", tie="AB"):
-    """每次发一件，到达与平局属于可见输入；无新任务可放时终止。"""
+def schedule(pool, policy="dominant", tie="AB", admission="skip"):
+    """发一件后重新选人；stop 按已到达者先选，skip 先剔除放不下者。"""
+    if admission not in ("skip", "stop"):
+        raise ValueError("准入模式应为 skip 或 stop")
     counts = [0, 0]
     arrival_order = [ord(ch) - ord("A") for ch in tie]
     weights = {"dominant": pool.weights, "count": (1, 1),
@@ -81,21 +83,39 @@ def dispatch(pool, policy="dominant", tie="AB"):
     while True:
         remaining = pool.remaining(counts)
         fits = [i for i in arrival_order if all(x <= r for x, r in zip(specs[i], remaining))]
-        if not fits:
-            break
-        candidates = [i for i in fits if pool.arrival[i] <= t]
+        ready = [i for i in arrival_order if pool.arrival[i] <= t]
+        if admission == "stop":
+            candidates = ready
+        else:
+            if not fits:
+                reason, blocked = "no_fit", None
+                break
+            candidates = [i for i in fits if i in ready]
         if not candidates:
-            t = min(pool.arrival[i] for i in fits)
+            pending = arrival_order if admission == "stop" else fits
+            t = min(pool.arrival[i] for i in pending)
             continue
         scores = [weights[i] * counts[i] for i in range(2)]
         chosen = min(candidates, key=scores.__getitem__)
+        if chosen not in fits:
+            reason, blocked = "selected_blocked", "AB"[chosen]
+            break
         counts[chosen] += 1
         trace.append({"tick": t, "eligible": "".join("AB"[i] for i in candidates),
                       "equal_priority": len(candidates) == 2 and scores[0] == scores[1],
                       "award": "AB"[chosen], "counts": counts.copy(),
                       "remaining": [Q(x, pool.split) for x in pool.remaining(counts)]})
         t += 1
-    return tuple(counts), trace
+    terminal = {"tick": t, "reason": reason, "blocked_tenant": blocked,
+                "ready": "".join("AB"[i] for i in ready),
+                "ready_and_fit": "".join("AB"[i] for i in ready if i in fits),
+                "remaining": [Q(x, pool.split) for x in remaining]}
+    return tuple(counts), trace, terminal
+
+
+def dispatch(pool, policy="dominant", tie="AB"):
+    counts, steps, _ = schedule(pool, policy, tie)
+    return counts, steps
 
 
 def fluid(pool):
@@ -157,18 +177,21 @@ def lattice(pool):
     return {"feasible": total, "fair": fair, "volume": volume, "frontier": sorted(frontier)}
 
 
-def run(pool, tie="AB", trace=False):
+def run(pool, tie="AB", trace=False, admission="skip", explain_stop=False):
     reference = lattice(pool)
     report = {"capacity": pool.capacity, "a": pool.a, "b": pool.b,
               "arrival": pool.arrival, "split": pool.split, "tie": tie,
               "feasible": reference["feasible"], "policies": {}}
     for name in POLICIES:
-        counts, steps = dispatch(pool, name, tie)
+        counts, steps, stop = schedule(pool, name, tie, admission)
         row = pool.describe(counts)
         remaining = pool.remaining(counts)
         row["blocked_by"] = {
             tenant: [dim for dim, x, r in zip(("CPU", "memory"), spec, remaining) if x > r]
             for tenant, spec in zip("AB", (pool.a, pool.b))}
+        if explain_stop or admission == "stop":
+            row["termination"] = stop
+            report["admission"] = admission
         if trace:
             row["trace"] = steps
         report["policies"][name] = row
@@ -198,13 +221,15 @@ def main():
         parser.add_argument("--" + key, type=pair, help=title)
     parser.add_argument("--split", type=int, default=1, help="每个原任务细分为 K 件")
     parser.add_argument("--tie", choices=["AB", "BA"], default="AB", help="同优先级的决胜顺序")
+    parser.add_argument("--admission", choices=["skip", "stop"], default="skip",
+                        help="skip 跳过装不下者，stop 遇首个被选中且装不下者即停")
     parser.add_argument("--trace", action="store_true", help="逐步显示策略决策")
     parser.add_argument("--json", action="store_true", help="输出完整的机器可读记录")
     args = parser.parse_args()
     values = [getattr(args, key) or default for key, default in
               zip(("capacity", "a", "b", "arrival"), CASES[args.case])]
     try:
-        report = run(Pool(*values, args.split), args.tie, args.trace)
+        report = run(Pool(*values, args.split), args.tie, args.trace, args.admission, explain_stop=True)
     except ValueError as e:
         parser.error(str(e))
     if args.json:
@@ -212,6 +237,7 @@ def main():
         return
     print(f"两种资源的一席  /  总容量 {values[0]}   A {values[1]}   B {values[2]}")
     print(f"到达 {values[3]}   平局 {args.tie}   细分 {args.split}   可行整数点 {report['feasible']}")
+    print("准入规则", {"skip": "跳过受阻者", "stop": "首选受阻即停"}[args.admission])
     print("策略      | A,B 细件数 | A,B 主导份额 | 原任务等价数 | CPU,内存余量")
     for name, row in report["policies"].items():
         cells = [", ".join(map(str, row[k])) for k in ("counts", "shares", "remaining")]
@@ -223,9 +249,13 @@ def main():
                 flag = "（平局）" if s["equal_priority"] else ""
                 print(f"  t={s['tick']} 可选 {s['eligible']} → {s['award']}{flag}  "
                       f"累计 {s['counts']}  余量 {', '.join(map(str, s['remaining']))}")
+        if "termination" in row and (args.trace or args.admission == "stop"):
+            e = row["termination"]
+            cause = "无作业可放" if e["reason"] == "no_fit" else f"选中 {e['blocked_tenant']}，需求超出余量"
+            print(f"  t={e['tick']} 停止 · {cause} · 此刻仍可放 {e['ready_and_fit'] or '无'}")
     online = report["policies"]["dominant"]
     print("主导策略终局利用率（CPU,内存）", ", ".join(map(str, online["utilization"])))
-    print("下一件被哪些资源挡住", "  ".join(f"{i} → {','.join(dims)}" for i, dims in online["blocked_by"].items()))
+    print("下一件被哪些资源挡住", "  ".join(f"{i} → {','.join(dims) or '可放'}" for i, dims in online["blocked_by"].items()))
     print("公平与件数的非支配点（A,B 细件数）", report["frontier"])
 
 

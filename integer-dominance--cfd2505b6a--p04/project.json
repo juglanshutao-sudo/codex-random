@@ -5,9 +5,15 @@
   "title": "两种资源的一席",
   "category": "F",
   "core_mechanism": "按 dominant share 的离散调度对照整数公平前沿，分离碎片、平局与利用率",
-  "keywords": ["多资源公平", "离散调度", "整数枚举", "主导份额", "可复现研究"],
-  "status": "v1_review_ready",
-  "version": "V1",
+  "keywords": [
+    "多资源公平",
+    "离散调度",
+    "整数枚举",
+    "主导份额",
+    "可复现研究"
+  ],
+  "status": "v2_review_ready",
+  "version": "V2",
   "run": "python ledger.py --case tradeoff --trace",
   "demo": "evidence/v1/two-pool.png",
   "license": "MIT"
