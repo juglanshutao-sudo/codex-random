@@ -1,7 +1,6 @@
 """Dispatcher takes current observations only. Simulation owns hidden durations."""
-import json
 from model import Invalid, fields, integer, parse
-from game import SEMANTICS
+from strategy import Program
 
 
 def event_set(value, allowed, label):
@@ -11,15 +10,11 @@ def event_set(value, allowed, label):
     return sorted(value)
 
 
-def check_header(net, report):
-    if (not isinstance(report, dict) or report.get("status") != "CONTROLLABLE"
-            or report.get("network_sha256") != net.digest or report.get("semantics") != SEMANTICS):
-        raise Invalid("need a CONTROLLABLE policy with matching network and semantics")
-
-
 def execute(net, report, observe, emit):
-    check_header(net, report)
-    node, times = report.get("policy"), {"Z": 0}
+    program = report if isinstance(report, Program) else Program(net, report)
+    if program.digest != net.digest:
+        raise Invalid("program belongs to a different network")
+    node, times = program.root, {"Z": 0}
     for tick in range(net.h + 1):
         seen = event_set(observe(tick, dict(times)), net.events, f"tick {tick} observation")
         if any(k in times for k in seen):
@@ -31,19 +26,12 @@ def execute(net, report, observe, emit):
             elif (link.event not in times and link.start in times
                   and tick >= times[link.start] + link.high):
                 raise Invalid(f"tick {tick}: missing {link.event} at its deadline")
-        if not isinstance(node, dict) or node.get("tick") != tick or not isinstance(node.get("branches"), list):
-            raise Invalid(f"tick {tick}: malformed policy")
-        matches = [b for b in node["branches"] if isinstance(b, dict) and b.get("observe") == seen]
-        if len(matches) != 1:
-            raise Invalid(f"tick {tick}: observation absent or ambiguous in policy")
-        branch = matches[0]
-        act = event_set(branch.get("act"), net.controls, f"tick {tick} action")
+        act, node = program.step(node, tick, seen)
         if any(k in times for k in act):
             raise Invalid(f"tick {tick}: repeated action in policy")
         times.update(dict.fromkeys(seen + act, tick))
         emit({"tick": tick, "observe": seen, "act": act})
-        node = branch.get("next")
-    if node != {"done": True} or set(times) != set(net.names):
+    if not program.finished(node) or set(times) != set(net.names):
         raise Invalid("unfinished schedule or missing terminal policy node")
     errors = net.violations(times)
     if errors:

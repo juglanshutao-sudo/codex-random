@@ -1,0 +1,288 @@
+{
+  "required_steps": 40,
+  "replay_budget": 100000,
+  "verified": 5,
+  "status": "VERIFIED",
+  "runs": [
+    {
+      "durations": {
+        "Ready": 2
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 2,
+          "observe": [
+            "Ready"
+          ],
+          "act": []
+        },
+        {
+          "tick": 3,
+          "observe": [],
+          "act": [
+            "Curtain"
+          ]
+        },
+        {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 5,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 6,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 7,
+          "observe": [],
+          "act": []
+        }
+      ],
+      "times": {
+        "Z": 0,
+        "Ready": 2,
+        "Curtain": 3
+      }
+    },
+    {
+      "durations": {
+        "Ready": 3
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 3,
+          "observe": [
+            "Ready"
+          ],
+          "act": []
+        },
+        {
+          "tick": 4,
+          "observe": [],
+          "act": [
+            "Curtain"
+          ]
+        },
+        {
+          "tick": 5,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 6,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 7,
+          "observe": [],
+          "act": []
+        }
+      ],
+      "times": {
+        "Z": 0,
+        "Ready": 3,
+        "Curtain": 4
+      }
+    },
+    {
+      "durations": {
+        "Ready": 4
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 3,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 4,
+          "observe": [
+            "Ready"
+          ],
+          "act": []
+        },
+        {
+          "tick": 5,
+          "observe": [],
+          "act": [
+            "Curtain"
+          ]
+        },
+        {
+          "tick": 6,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 7,
+          "observe": [],
+          "act": []
+        }
+      ],
+      "times": {
+        "Z": 0,
+        "Ready": 4,
+        "Curtain": 5
+      }
+    },
+    {
+      "durations": {
+        "Ready": 5
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 3,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 5,
+          "observe": [
+            "Ready"
+          ],
+          "act": []
+        },
+        {
+          "tick": 6,
+          "observe": [],
+          "act": [
+            "Curtain"
+          ]
+        },
+        {
+          "tick": 7,
+          "observe": [],
+          "act": []
+        }
+      ],
+      "times": {
+        "Z": 0,
+        "Ready": 5,
+        "Curtain": 6
+      }
+    },
+    {
+      "durations": {
+        "Ready": 6
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 1,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 2,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 3,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 4,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 5,
+          "observe": [],
+          "act": []
+        },
+        {
+          "tick": 6,
+          "observe": [
+            "Ready"
+          ],
+          "act": []
+        },
+        {
+          "tick": 7,
+          "observe": [],
+          "act": [
+            "Curtain"
+          ]
+        }
+      ],
+      "times": {
+        "Z": 0,
+        "Ready": 6,
+        "Curtain": 7
+      }
+    }
+  ]
+}

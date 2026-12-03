@@ -1,9 +1,7 @@
 """AND over observation classes, OR over simultaneous action sets."""
 from collections import Counter, defaultdict
 from itertools import combinations, product
-from model import Limit
-
-SEMANTICS = "integer-closed/observe-then-act/v1"
+from model import Limit, SEMANTICS
 
 
 def actions(remaining):

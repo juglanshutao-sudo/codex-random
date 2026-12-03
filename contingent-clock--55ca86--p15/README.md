@@ -2,6 +2,8 @@
 
 投影机在启动后第 2 至第 6 分钟之间就绪。如果规定就绪后一刻拉幕，操作员可以等信号。若规定提前一刻拉幕，每个已知工期都有排程，但操作者在第 1 分钟既不能放心拉幕，也不能放心等待。这个命令行研究工具允许流程设计者写下自己的时间窗，检查这两个问题并拿着同一份导出策略按信号逐刻执行。
 
+当前版本 V3 支持保存可执行策略图、重新打开正策略做全情景回放，以及独立核验负证书。
+
 ## 三分钟演示
 
 在本目录下使用 Python 3.10 或更新版本。只需标准库。所有命令都可离线运行。
@@ -68,10 +70,10 @@ python3 -B experiments/verify.py > /tmp/clock-trials.json
 cmp /tmp/clock-trials.json evidence/v1/trials.json
 python3 -B experiments/boundaries.py > /tmp/clock-bounds.jsonl
 cmp /tmp/clock-bounds.jsonl evidence/v1/boundaries.jsonl
-sha256sum -c evidence/v1/SHA256SUMS
+sha256sum -c evidence/v3/SHA256SUMS
 ```
 
-[逐例原始网络与指标](evidence/v1/trials.json) · [18 项接口与边界实测](evidence/v1/boundaries.jsonl) · [五种工期的完整动作轨迹](evidence/v1/after.replays.json) · [人手可改的观测输入](demo/ready4.jsonl)。研究边界仍有两处值得检验：负证书能否用独立程序逐节点验真；随着时间域和事件数增加，在何种规模下先触及枚举或策略预算。
+[逐例原始网络与指标](evidence/v1/trials.json) · [18 项接口与边界实测](evidence/v1/boundaries.jsonl) · [五种工期的完整动作轨迹](evidence/v1/after.replays.json) · [人手可改的观测输入](demo/ready4.jsonl)。V1 留下的两项问题是负证书能否独立核验，以及规模与预算如何约束使用。V2、V3 的测量见下文。
 
 ## 需求与参照
 
@@ -92,3 +94,29 @@ python3 -B experiments/replay_budget.py
 `verify-counter` 从原始网络重新列举每个世界的合法排程，核对情景表、时刻和输入指纹，再用已执行动作及外界工期重建这一刻真实可见的信号。每个反制节点必须覆盖全部尚可选动作，每个失败叶的证人必须属于该观察组并确实无法完成相应动作。工具接受弱不可行与仅动态不可控两种证书；错误返回退出码 2，超过 `--verify-budget` 返回 UNKNOWN。示例结果为 5 个世界、2 个决策节点、3 个失败叶。判定逻辑位于独立模块 certificate.py，与游戏搜索共享输入解析和类型校验。
 
 全情景回放现以 `情景数 × (H+1)` 世界刻计费，单情景只需 H+1 刻。可用 `--replay-budget` 调整默认的 100000 世界刻；不足时输出 UNKNOWN，未执行任何回放。真实单情景 16 刻回归和预算临界点，以及 81 份原始证书和 8 种篡改的运行结果，见 [V2 迭代记录](iterations/v2.md)。V1 的 SHA 清单对应其冻结快照；迭代后请对当前版本使用同版本清单。
+
+## V3 · 将策略装入分派器
+
+```sh
+python3 -B clock.py compact examples/after.json demo/after.policy.json --out /tmp/show.graph.json
+python3 -B clock.py dispatch examples/after.json /tmp/show.graph.json --observations demo/ready4.jsonl
+python3 -B clock.py replay examples/after.json /tmp/show.graph.json --all
+python3 -B clock.py verify-counter examples/before.json demo/before.counter.json
+python3 -B experiments/scale.py > /tmp/clock-scale.json
+cmp /tmp/clock-scale.json evidence/v3/scale.json
+```
+
+`compact` 将同一时刻的相同策略后缀合并，保存节点数组与整数目标编号。节点相同要求其全部可观测分支、执行动作以及后继逐项相同。分派时保留真实历史的时间表，图节点只指定下一步行动。加载阶段校验节点编号、可达性、逐刻前进及唯一终点；执行时仍检查时间窗与完整性。压缩只保留原树已有的分派选择。负证书继续使用完整动作的反制树。
+
+规模实验固定 H=7，将各自取 1 或 2 刻的独立偶发边从 0 增到 8；有信号时 Cue 固定在 S0 后一刻，其余信号构成可观测扰动。可证伪预期是后缀相同的正策略经合并后，在任何世界的每个动作仍与原树一致。比较双方时只计策略主体的紧凑 JSON UTF-8 字节，均去除报告元数据与离线情景表。节点数包括终点。
+
+| 独立边 | 情景 | 树节点 → 图节点 | 树字节 → 图字节 | 回放世界刻 |
+|---|---:|---:|---:|---:|
+| 0 | 1 | 9 → 9 | 458 → 495 | 8 |
+| 2 | 4 | 30 → 13 | 1632 → 869 | 32 |
+| 4 | 16 | 114 → 25 | 6448 → 2247 | 128 |
+| 8 | 256 | 1794 → 265 | 107088 → 34292 | 2048 |
+
+九个规模点共 511 个世界逐刻相同；原有 46 个正网络的 127 条回放也全部一致。零偶发边的图比树多 37 字节，展示索引开销。每个规模点实测合成排程预算和游戏预算恰好足够、各少一单位的边界。最大点分别需 2048 次候选排程检查与 3843 个游戏工作单位。这个系列不测墙钟速度，不证明一般网络有同比压缩，也不构造连续 STNU 的最少边数可分派图。
+
+额外攻击样例把失败叶换成另一个满足工期区间、却与已经看到的 Badge 历史不符的世界，核验器拒绝。另一例用真正可控网络的正确指纹与真实情景表伪造负报告，因所声称的失败动作存在合法续排而被拒绝。图上引入环或删除观测分支也被拒绝。完整输入、逐例指标、轨迹摘要及原始错误见 [规模实验](evidence/v3/scale.json)。[可执行图](demo/after.graph.json) · [重新打开后的五条轨迹](demo/v3/after-graph-runs.json) · [迭代记录](iterations/v3.md)。

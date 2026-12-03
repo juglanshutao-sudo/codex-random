@@ -41,7 +41,7 @@ def explain_core(net, slots, nodes):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
-    for cmd in ("check", "core", "replay", "dispatch", "verify-counter"):
+    for cmd in ("check", "core", "replay", "dispatch", "verify-counter", "compact"):
         p = commands.add_parser(cmd)
         p.add_argument("network")
         if cmd in ("check", "core"):
@@ -49,7 +49,7 @@ def cli():
             p.add_argument("--game-budget", type=int, default=60000)
         else:
             p.add_argument("policy")
-        if cmd in ("check", "core", "replay", "verify-counter"):
+        if cmd in ("check", "core", "replay", "verify-counter", "compact"):
             p.add_argument("--out")
         if cmd == "verify-counter":
             p.add_argument("--verify-budget", type=int, default=2000000)
@@ -73,12 +73,17 @@ def cli():
             print(result.get("status") or result["initial_status"], args.out)
         return
     policy = load(args.policy)
+    if args.cmd == "compact":
+        from strategy import compact
+        dump(compact(net, policy), args.out)
+        return
     if args.cmd == "verify-counter":
         from certificate import verify
         dump(verify(net, policy, args.verify_budget), args.out)
         return
     if args.cmd == "replay":
-        from dispatch import check_header, driver
+        from dispatch import driver
+        from strategy import check_header
         check_header(net, policy)
         if args.replay_budget < 0:
             raise Invalid("replay budget must be nonnegative")
@@ -95,7 +100,9 @@ def cli():
             worlds = (dict(zip(net.events, w)) for w in net.scenarios())
         else:
             worlds = (single,)
-        runs = [replay(net, policy, world) for world in worlds]
+        from strategy import Program
+        program = Program(net, policy)
+        runs = [replay(net, program, world) for world in worlds]
         dump({**result, "status": "VERIFIED", "verified": len(runs), "runs": runs}, args.out)
         return
     if args.interactive and args.observations:

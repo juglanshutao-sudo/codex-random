@@ -7,6 +7,9 @@ from math import prod
 import re
 
 
+SEMANTICS = "integer-closed/observe-then-act/v1"
+
+
 class Invalid(ValueError):
     pass
 

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "status": "CONTROLLABLE",
+  "network_sha256": "cbdc8652ca496dc0e3b8078e8459d8cbb0c670df39e5029ebe379826b795b41f",
+  "policy_graph": {
+    "root": 16,
+    "nodes": [
+      {
+        "done": true
+      },
+      {
+        "tick": 7,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Curtain"
+            ],
+            "next": 0
+          }
+        ]
+      },
+      {
+        "tick": 6,
+        "branches": [
+          {
+            "observe": [
+              "Ready"
+            ],
+            "act": [],
+            "next": 1
+          }
+        ]
+      },
+      {
+        "tick": 7,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 0
+          }
+        ]
+      },
+      {
+        "tick": 6,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Curtain"
+            ],
+            "next": 3
+          }
+        ]
+      },
+      {
+        "tick": 5,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 2
+          },
+          {
+            "observe": [
+              "Ready"
+            ],
+            "act": [],
+            "next": 4
+          }
+        ]
+      },
+      {
+        "tick": 6,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 3
+          }
+        ]
+      },
+      {
+        "tick": 5,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Curtain"
+            ],
+            "next": 6
+          }
+        ]
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 5
+          },
+          {
+            "observe": [
+              "Ready"
+            ],
+            "act": [],
+            "next": 7
+          }
+        ]
+      },
+      {
+        "tick": 5,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 6
+          }
+        ]
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Curtain"
+            ],
+            "next": 9
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 8
+          },
+          {
+            "observe": [
+              "Ready"
+            ],
+            "act": [],
+            "next": 10
+          }
+        ]
+      },
+      {
+        "tick": 4,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 9
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "branches": [
+          {
+            "observe": [],
+            "act": [
+              "Curtain"
+            ],
+            "next": 12
+          }
+        ]
+      },
+      {
+        "tick": 2,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 11
+          },
+          {
+            "observe": [
+              "Ready"
+            ],
+            "act": [],
+            "next": 13
+          }
+        ]
+      },
+      {
+        "tick": 1,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 14
+          }
+        ]
+      },
+      {
+        "tick": 0,
+        "branches": [
+          {
+            "observe": [],
+            "act": [],
+            "next": 15
+          }
+        ]
+      }
+    ]
+  },
+  "compression": {
+    "tree_nodes_including_terminals": 27,
+    "graph_nodes_including_terminal": 17
+  }
+}

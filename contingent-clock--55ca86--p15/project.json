@@ -20,13 +20,13 @@
   "claim_event_id": "55ca865826-intake-P15",
   "claim_sequence": 1334,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2_frozen_awaiting_retest",
+  "status": "V3_frozen_awaiting_retest",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "规模/边界深化与外部复验",
-  "version": "V2",
+  "blocker_or_next_action": "外部复验",
+  "version": "V3",
   "run": "python3 -B clock.py check examples/after.json",
-  "demo": "python3 -B clock.py dispatch examples/after.json demo/after.policy.json --observations demo/ready4.jsonl",
-  "review": "V1 independent product review received; V2 corrections await recheck",
-  "evidence": "evidence/v2"
+  "demo": "python3 -B clock.py dispatch examples/after.json demo/after.graph.json --observations demo/ready4.jsonl",
+  "review": "V1 independent review received; V2/V3 author tests recorded, external retest pending",
+  "evidence": "evidence/v3"
 }
