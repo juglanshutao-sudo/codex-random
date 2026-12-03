@@ -105,6 +105,8 @@ def infer(area, boundary, interior):
     h = 1 + area - interior - Fraction(boundary, 2)
     if h.denominator != 1 or h < 0:
         raise DomainError(f"counts contradict the connected-domain formula (h={h})")
+    if boundary < 3 * (h + 1):
+        raise DomainError(f"{h+1} separate rings need at least {3*(h+1)} boundary points")
     return int(h)
 
 

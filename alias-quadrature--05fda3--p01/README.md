@@ -42,3 +42,15 @@ python -m unittest -v
 随机相对嵌套的配对假收敛比例差依次为 0、−100、−50 个百分点。共振族随机法拒绝全部 64 例，其中 63 例最终积分仍然超差。测试揭示了预设频谱与容差上的诊断表现，换用其他频谱、相位数或阈值可能得到不同结果。[逐信号原始数据](examples/trials.csv) · [完整计数与最大误差](docs/evidence/v1-study.txt)
 
 研究动机、三项文献、冻结的假设与反驳条件见 [实验协议](DESIGN.md)。各阶段操作、环境、异常路径和已知限制见 [验证索引](docs/evidence/README.md)。图源和频谱是原创样例，重画教学图需额外安装 matplotlib 并运行 `python examples/plot_demo.py`。
+
+## 为自己的平移组构造反例
+
+```sh
+python alias_lab.py blind --n 32 --shifts .17 .26 .32 .98 > my-signal.json
+python alias_lab.py inspect my-signal.json --n 32 --shifts .17 .26 .32 .98
+python alias_lab.py inspect examples/common-blind.json --seed 162501
+```
+
+对每个选定偏移 s，因子 1−cos(2π(mx−s)) 在该网格每个节点都为零。把四个因子相乘，其积分为正；构造器展开至多四阶，再以常数系数归一。四组样点现在都测到约零，真实积分为 1。先确定偏移再构造信号，与预先确定信号后抽取独立随机偏移是两个不同的实验。固定信号上也确实存在漏报种子。[构造结果](docs/evidence/v3-blind.txt) · [随机漏报](docs/evidence/v3-random-miss.txt)
+
+独立评审指出，高频率乘已经舍入的节点坐标会改变绝对阈值判定。V2 将格点和二进制平移量表示为有理数，把相位在整数域约到最近的四分之一周期后求三角值。两例曾错误分类的高幅信号现在通过，576 条主实验记录的最大解析偏差为 4.44×10⁻¹⁶。节点上的函数值及最终累加仍使用双精度。V3 加入上述可导出、可回读的反例构造器，覆盖任选四相位、重复相位和对称相位。[回归及边界测试](docs/evidence/v3-tests.txt) · [修订后数据](examples/trials-v3.csv) · [修订后统计](docs/evidence/v3-study.txt)

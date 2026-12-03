@@ -1,6 +1,7 @@
 """Node-sampled quadrature and independent finite-spectrum checks, one period."""
 from dataclasses import dataclass
-from math import cos, fsum, isfinite, remainder, sin, tau
+from fractions import Fraction
+from math import cos, fsum, isfinite, sin, tau
 from random import Random
 
 
@@ -36,19 +37,44 @@ class Signal:
         return cls(const, tuple(out))
 
     def at(self, x):
-        values = [self.constant]
-        for k, a, b in self.terms:
-            angle = tau * remainder(k * x, 1.0)
-            values.append(a * cos(angle) + b * sin(angle))
-        return fsum(values)
+        numerator, denominator = x.as_integer_ratio()
+        return fsum([self.constant] + [harmonic(k * numerator, denominator, a, b)
+                                       for k, a, b in self.terms])
 
     def oracle(self, m, shift):
-        values = [self.constant]
-        for k, a, b in self.terms:
-            if k % m == 0:
-                angle = tau * remainder((k // m) * shift, 1.0)
-                values.append(a * cos(angle) + b * sin(angle))
-        return fsum(values)
+        numerator, denominator = shift.as_integer_ratio()
+        return fsum([self.constant] + [harmonic((k // m) * numerator, denominator, a, b)
+                                       for k, a, b in self.terms if k % m == 0])
+
+
+def harmonic(numerator, denominator, a, b):
+    """Reduce exact grid phase to the nearest cardinal angle before libm."""
+    quadrant, offset = divmod(4 * numerator, denominator)
+    if 2 * offset > denominator:
+        quadrant += 1
+        offset -= denominator
+    theta = (tau / 4) * (offset / denominator)
+    c, s = cos(theta), sin(theta)
+    return (a*c + b*s, -a*s + b*c, -a*c - b*s, a*s - b*c)[quadrant % 4]
+
+
+def blind_signal(n, shifts):
+    """Fourier coefficients of product(1-cos(2*pi*(m*x-shift))), unit mean."""
+    check_inputs(n, 0, 0, shifts)
+    m = n // 2
+    coefficients = {0: 1 + 0j}
+    for shift in shifts:
+        angle = tau * shift
+        first = -complex(cos(angle), -sin(angle)) / 2
+        following = {}
+        for k, coefficient in coefficients.items():
+            for step, factor in ((-1, first.conjugate()), (0, 1), (1, first)):
+                following[k+step] = following.get(k+step, 0) + coefficient * factor
+        coefficients = following
+    average = coefficients[0].real
+    terms = [[k*m, 2*c.real/average, -2*c.imag/average]
+             for k, c in sorted(coefficients.items()) if k > 0]
+    return {"constant": 1.0, "terms": terms}
 
 
 @dataclass(frozen=True)
@@ -88,7 +114,7 @@ def finish(signal, method, grids, means, estimate, calls, tolerance, error_limit
 
 def compare(signal, n, rng, tolerance=0.01, error_limit=0.01, shifts=None):
     check_inputs(n, tolerance, error_limit, shifts)
-    fine = [signal.at(j / (2 * n)) for j in range(2 * n)]
+    fine = [signal.at(Fraction(j, 2 * n)) for j in range(2 * n)]
     means = (fsum(fine[::2]) / n, fsum(fine) / (2 * n))
     results = [finish(signal, "nested", [(n, 0), (2 * n, 0)], means, means[-1],
                       len(fine), tolerance, error_limit)]
@@ -102,7 +128,8 @@ def compare(signal, n, rng, tolerance=0.01, error_limit=0.01, shifts=None):
         means = []
         calls = 0
         for _, s in grids:
-            values = [signal.at((j + s) / m) for j in range(m)]
+            offset = Fraction(s)
+            values = [signal.at((j + offset) / m) for j in range(m)]
             means.append(fsum(values) / m)
             calls += len(values)
         results.append(finish(signal, method, grids, means, fsum(means) / 4, calls,

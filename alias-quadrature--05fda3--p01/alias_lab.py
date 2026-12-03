@@ -8,7 +8,7 @@ from math import fsum
 from pathlib import Path
 from random import Random
 
-from quadrature import Signal, cases, compare
+from quadrature import Signal, blind_signal, cases, compare
 
 
 def inspect(args):
@@ -85,6 +85,10 @@ def main():
     run.add_argument("--error-limit", type=float, default=0.01, help="绝对误差判定阈值")
     run.add_argument("--json", action="store_true", help="输出完整数值 JSON")
     run.set_defaults(func=inspect)
+    blind = commands.add_parser("blind", help="针对给定四个平移，构造对全部平移漏报的单位积分信号")
+    blind.add_argument("--n", type=int, default=32)
+    blind.add_argument("--shifts", nargs=4, type=float, required=True)
+    blind.set_defaults(func=lambda a: print(json.dumps(blind_signal(a.n, a.shifts), indent=2)))
     exp = commands.add_parser("study", help="复现预登记的 192 个同预算配对试验")
     exp.add_argument("--csv", type=Path, help="逐信号、逐方法导出完整记录")
     exp.set_defaults(func=study)

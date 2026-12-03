@@ -146,7 +146,8 @@ def render(rows, sizes, target):
         axes[0, column].set_yscale("log")
         axes[0, column].set_title(f"{m} × {m} points")
         axes[1, column].set_xlabel("Window radius / cell width")
-        axes[1, column].set_ylim(.50, 1.07)
+        low, high = axes[1, column].get_ylim()
+        axes[1, column].set_ylim(min(.50, low), max(1.07, high))
     axes[0, 0].set_ylabel("Window-count variance")
     axes[1, 0].set_ylabel("Mean count / nominal mean")
     axes[0, 0].legend(fontsize=8)
@@ -195,10 +196,10 @@ def inspect_points(args):
     print("radius,mean,sample_variance,exact_torus_variance")
     for radius, column in zip(radii, raw.T):
         reference = ""
-        if args.boundary == "torus" and radius < 0.25 and len(points) <= 300:
-            from v0_check import small_disk_variance
-            reference = f"{small_disk_variance(points, radius):.9f}"
-        print(f"{radius:g},{column.mean():.9f},{column.var(ddof=1):.9f},{reference}")
+        if args.boundary == "torus" and len(points) <= 300:
+            from disk_overlap import torus_disk_variance
+            reference = f"{torus_disk_variance(points, radius):.9f}"
+        print(f"{float(radius)!r},{column.mean():.9f},{column.var(ddof=1):.9f},{reference}")
 
 
 def main():

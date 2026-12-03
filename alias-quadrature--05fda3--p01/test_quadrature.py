@@ -7,7 +7,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from quadrature import Signal, cases, compare
+from quadrature import Signal, blind_signal, cases, compare
 
 HERE = Path(__file__).resolve().parent
 
@@ -58,6 +58,19 @@ class QuadratureTest(unittest.TestCase):
         self.assertEqual(count, 192)
         self.assertEqual(missed[:2], [64, 64])
         self.assertLess(missed[2], missed[0])
+
+    def test_numerical_counterexamples(self):
+        for n, k, amplitude in [(18, 65535, 1e10), (4094, 65536, 1e12)]:
+            signal = Signal(0, ((k, amplitude, amplitude),))
+            for result in compare(signal, n, Random(1)):
+                self.assertTrue(result.accepted and not result.wrong, result)
+
+    def test_constructed_blind_spots(self):
+        for offsets in ([.17,.26,.32,.98], [0,0,0,0], [.125,.375,.625,.875]):
+            signal = Signal.from_record(blind_signal(32, offsets))
+            result = compare(signal, 32, Random(1), shifts=offsets)[-1]
+            self.assertTrue(result.accepted and result.wrong)
+            self.assertAlmostEqual(result.error, 1, places=12)
 
     def test_bad_input(self):
         for record in [

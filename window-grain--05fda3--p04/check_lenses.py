@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-from v0_check import small_disk_variance
+from disk_overlap import torus_disk_variance
 from window_grain import draw_maps, MODELS
 
 
@@ -15,8 +15,8 @@ def check(directory, output):
     with np.load(directory/f"counts_m{m}.npz") as archive:
         counts = archive["counts"]
         radii = archive["radii"]
-    if m > 24 or not (radii < .25).any():
-        raise ValueError("choose m <= 24 and at least one r < 1/4 for the pair audit")
+    if m > 24:
+        raise ValueError("choose m <= 24 for the pair audit")
     differences = {}
     writer = csv.writer(output)
     writer.writerow(["m","model","group","radius","lens","sample_variance","error"])
@@ -24,9 +24,7 @@ def check(directory, output):
         maps, _ = draw_maps(m, parameters["jitter"], parameters["seed"], group)
         for model, points in enumerate(maps):
             for i, r in enumerate(radii):
-                if r >= .25:
-                    continue
-                exact = small_disk_variance(points, r)
+                exact = torus_disk_variance(points, r)
                 sample = counts[group,model,0,:,:,i].var(axis=1, ddof=1).mean()
                 delta = sample - exact
                 differences.setdefault((model,r), []).append(delta)
