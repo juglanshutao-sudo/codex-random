@@ -1,5 +1,5 @@
 {
-  "schema": "fieldcard/1",
+  "schema": "fieldcard/2",
   "mode": "modal",
   "summary": {
     "boundary": 1,
@@ -36,8 +36,47 @@
         "syenogranite"
       ],
       "next_observation": [
+        "Reported precision permits multiple QAP fields; inspect the feasible fields.",
         "Recount Q/A/P on a representative area to resolve the dividing line."
       ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "399/20",
+            "high": "401/20",
+            "open": false
+          },
+          "A": {
+            "low": "1039/20",
+            "high": "1041/20",
+            "open": false
+          },
+          "P": {
+            "low": "559/20",
+            "high": "561/20",
+            "open": false
+          },
+          "M": {
+            "low": "0",
+            "high": "1/20",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "8*",
+          "7*",
+          "3b",
+          "3a"
+        ],
+        "crosses_boundary": true,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      },
       "M_percent": "0",
       "QAP_percent_exact": {
         "Q": "20",
@@ -48,8 +87,7 @@
       "barycentric_xy": [
         0.38,
         0.173205081
-      ],
-      "rounding_note": "Point estimate from reported modes; field membership may differ within rounding or sampling uncertainty."
+      ]
     },
     {
       "line": 3,
@@ -69,8 +107,43 @@
       "fields": [],
       "names": [],
       "next_observation": [
-        "Quantify the censored group or bound its effect before assigning a field."
-      ]
+        "See rounding.possible_fields and quantify the censored group for a point estimate."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "A": {
+            "low": "999/20",
+            "high": "1001/20",
+            "open": false
+          },
+          "P": {
+            "low": "799/20",
+            "high": "801/20",
+            "open": false
+          },
+          "M": {
+            "low": "199/20",
+            "high": "201/20",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          },
+          "Q": {
+            "low": "0",
+            "high": "1/10",
+            "open": true
+          }
+        },
+        "possible_fields": [
+          "8"
+        ],
+        "crosses_boundary": false,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      }
     },
     {
       "line": 4,
@@ -132,6 +205,41 @@
         "syenogranite"
       ],
       "next_observation": [],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "599/20",
+            "high": "601/20",
+            "open": false
+          },
+          "A": {
+            "low": "801/20",
+            "high": "803/20",
+            "open": false
+          },
+          "P": {
+            "low": "399/20",
+            "high": "401/20",
+            "open": false
+          },
+          "M": {
+            "low": "199/20",
+            "high": "201/20",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "3a"
+        ],
+        "crosses_boundary": false,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      },
       "M_percent": "10",
       "QAP_percent_exact": {
         "Q": "30000/901",
@@ -142,8 +250,7 @@
       "barycentric_xy": [
         0.38845727,
         0.28835474
-      ],
-      "rounding_note": "Point estimate from reported modes; field membership may differ within rounding or sampling uncertainty."
+      ]
     }
   ]
 }

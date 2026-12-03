@@ -70,6 +70,12 @@ def render(cards):
         names = ' / '.join(card['names'])
         caption = names if len(names)<=37 else 'fields '+', '.join(card['fields'])+' · see JSON for names'
         label(757,ly+20,caption)
+        uncertainty = card.get('rounding', {})
+        possible = uncertainty.get('possible_fields', [])
+        if uncertainty.get('crosses_boundary') or (uncertainty and possible != card['fields']):
+            label(757,ly+36,'Rounding: ' + ', '.join(possible or ['outside QAP']))
+        elif uncertainty.get('crosses_scope_boundary'):
+            label(757,ly+36,'Rounding reaches M = 90%')
     if not plotted:
         label(756,243,'See per-sample reasons in the JSON archive.')
     return '\n'.join([*doc,'</svg>',''])

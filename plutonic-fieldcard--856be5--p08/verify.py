@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import fieldcard
 from fractions import Fraction as R
 from xml.etree import ElementTree as ET
 from fieldcard import classify, fields_for
@@ -69,6 +71,69 @@ class Verification(unittest.TestCase):
         self.assertEqual(rows[1]['raw']['trace_limit'],'0.1')
         self.assertEqual(rows[1]['raw']['Q'],'tr')
         self.assertEqual(rows[0]['raw']['Q'],'20.0')
+
+    def test_output_pair_preflight_and_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            svg, archive = root/'a.svg', root/'a.json'
+            self.assertEqual(cli('modal','examples/chelmsford.csv','--svg',svg,'--json',archive).returncode, 0)
+            before = (svg.read_bytes(), archive.read_bytes())
+            for invalid in (root, root/'missing'/'report.json'):
+                failure = cli('counts','examples/edges.csv','--svg',svg,'--json',invalid)
+                self.assertEqual(failure.returncode, 2, failure.stderr)
+                self.assertEqual((svg.read_bytes(),archive.read_bytes()), before)
+            archive.chmod(0o400)
+            try:
+                if not os.access(archive, os.W_OK):
+                    self.assertEqual(cli('counts','examples/edges.csv','--svg',svg,'--json',archive).returncode, 2)
+                    self.assertEqual((svg.read_bytes(),archive.read_bytes()), before)
+            finally:
+                archive.chmod(0o600)
+            self.assertEqual(cli('counts','examples/edges.csv','--svg',svg,'--json',archive).returncode, 1)
+            self.assertNotEqual(svg.read_bytes(), before[0])
+            self.assertEqual(len(json.loads(archive.read_text())['samples']), 10)
+
+    def test_late_rename_failure_restores_or_removes_first_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            svg, archive = root/'a.svg', root/'a.json'
+            archive.write_bytes(b'original JSON bytes')
+            replace = os.replace
+            def fail_second(source, destination):
+                if Path(destination) == archive:
+                    raise PermissionError('busy second target')
+                replace(source, destination)
+            for initial_svg in (None, b'original SVG bytes'):
+                with self.subTest(initial_svg=initial_svg):
+                    if initial_svg:
+                        svg.write_bytes(initial_svg)
+                    args = ['fieldcard.py','counts',str(ROOT/'examples/edges.csv'),'--svg',str(svg),'--json',str(archive)]
+                    with patch.object(sys, 'argv', args), patch.object(os, 'replace', fail_second):
+                        self.assertEqual(fieldcard.main(), 2)
+                    self.assertEqual(svg.read_bytes() if svg.exists() else None, initial_svg)
+                    self.assertEqual(archive.read_bytes(), b'original JSON bytes')
+                    self.assertEqual(set(root.iterdir()), {archive,svg} if initial_svg else {archive})
+
+    def test_joint_rounding_regions(self):
+        def modal(q,a,p,m,f='0',limit=''):
+            row = dict(zip(('Q','A','P','M','F'),map(str,[q,a,p,m,f])))
+            return classify(dict(sample_id='test',resolution='1',trace_limit=limit,**row),'modal')
+        coupled = modal(19,51,28,2)
+        self.assertEqual(set(coupled.get('rounding',{}).get('possible_fields',[])), {'8*','7*','3b'})
+        self.assertTrue(coupled['rounding']['crosses_boundary'])
+        self.assertEqual(modal(20,52,28,2)['rounding']['possible_fields'], ['7*'])
+        junction = modal(20,52,28,0)
+        self.assertEqual(set(junction['rounding']['possible_fields']), {'3a','3b','7*','8*'})
+        borderline = modal(2,5,3,90)
+        self.assertTrue(borderline['rounding']['possible_fields'])
+        self.assertTrue(borderline['rounding']['crosses_scope_boundary'])
+        traced = modal('tr',50,40,10,limit='0.1')
+        self.assertEqual(traced['status'], 'needs_review')
+        self.assertEqual(traced['rounding']['possible_fields'], ['8'])
+        self.assertEqual(modal(30,40,20,10,'tr','0.1')['rounding']['possible_fields'], [])
+        self.assertEqual(modal(2,'tr',14,83,limit='1.5')['rounding']['possible_fields'], ['10*'])
+        apex = modal(100,0,0,0)
+        self.assertEqual(apex['rounding']['possible_fields'], ['1a'])
 
     def test_pole_and_scale(self):
         for factor in (1,19,1221):

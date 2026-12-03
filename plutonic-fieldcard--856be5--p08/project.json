@@ -4,10 +4,18 @@
   "title": "Plutonic Fieldcard · 显晶岩模态计数鉴名卡",
   "category": "C",
   "core_mechanism": "对 QAPF 模态计数执行适用性检查及 QAP 精确有理数归一化，按相接图域集合和矿物学判别条件出具可追溯归档及三角图。",
-  "keywords": ["岩石学", "QAPF", "三角图", "模态计数", "IUGS", "显晶岩", "CLI"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "keywords": [
+    "岩石学",
+    "QAPF",
+    "三角图",
+    "模态计数",
+    "IUGS",
+    "显晶岩",
+    "CLI"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_retest",
   "run": "python3 fieldcard.py modal examples/chelmsford.csv",
   "demo": "demo/chelmsford.svg",
-  "review": null
+  "review": "reviews/practical.md"
 }

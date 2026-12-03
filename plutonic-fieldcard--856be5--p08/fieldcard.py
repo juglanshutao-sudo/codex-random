@@ -6,10 +6,14 @@ import json
 import os
 import re
 import sys
-import tempfile
+import shutil
+import stat
+from hashlib import sha256
 from collections import Counter
 from fractions import Fraction as R
 from pathlib import Path
+
+import rounding
 
 MINERALS = ('Q', 'A', 'P', 'M', 'F')
 CUTS = (0, 10, 35, 65, 90, 100)  # A as a percentage of A+P, increasing.
@@ -79,18 +83,21 @@ def classify(row, mode):
         n = number(raw['points_counted'], 'points_counted', integral=True)
         if not n or (counts and n != total):
             raise ValueError('points_counted must be positive and match count-mode total')
-    if not counts:
-        low = sum(max(0, v-step/2) for v in quantities.values())
-        high = sum(min(100, v+step/2) for v in quantities.values()) + len(has_trace)*limit
-        if low > 100 or high < 100 or (has_trace and (low == 100 or high == 100)):
-            raise ValueError('modal composition cannot close to 100 at supplied resolution and trace limit')
     result = {'status':'', 'reason':'', 'fields':[], 'names':[], 'next_observation':[]}
+    if not counts:
+        bounds = rounding.intervals(quantities, has_trace, step, limit)
+        result['rounding'] = rounding.analyze(bounds, BANDS, CUTS)
+        if result['rounding']['crosses_boundary']:
+            result['next_observation'].append('Reported precision permits multiple QAP fields; inspect the feasible fields.')
+        if result['rounding']['crosses_scope_boundary']:
+            result['next_observation'].append('Rounded modes straddle the M = 90% scope limit; verify the whole-rock mode.')
     def stop(status, reason, advice):
-        result.update(status=status, reason=reason, next_observation=[advice])
+        result.update(status=status, reason=reason)
+        result['next_observation'].append(advice)
         return result
     if has_trace:
         return stop('needs_review', 'trace_in_group:' + ','.join(has_trace),
-                    'Quantify the censored group or bound its effect before assigning a field.')
+                    'See rounding.possible_fields and quantify the censored group for a point estimate.')
     q, a, p, m, f = [quantities[k] for k in MINERALS]
     m_pct = m * 100/total if counts else m
     result['M_percent'] = str(m_pct)
@@ -105,6 +112,8 @@ def classify(row, mode):
     qap = [100*v/(q+a+p) for v in (q,a,p)]
     r = 100*a/(a+p) if a+p else None
     fields = fields_for(qap[0],r)
+    if not counts and set(fields) - set(result['rounding']['possible_fields']):
+        result['next_observation'].append('Some nominal fields are incompatible with 100% closure at the reported precision.')
     names = [name for field in fields for name in ROOTS[field]]
     status = 'boundary' if len(fields)>1 else 'composite' if len(names)>1 else 'field'
     result.update(status=status, fields=fields, names=names,
@@ -118,8 +127,6 @@ def classify(row, mode):
         result['next_observation'].append('Determine average plagioclase anorthite content (An mol%).')
     if any(field.rstrip('*')=='10' for field in fields):
         result['next_observation'].append('Check colour index and plagioclase abundance for anorthosite; examine mafic mineral proportions for gabbroic subtypes.')
-    if not counts:
-        result['rounding_note'] = 'Point estimate from reported modes; field membership may differ within rounding or sampling uncertainty.'
     return result
 
 def read_cards(path, mode):
@@ -153,19 +160,52 @@ def read_cards(path, mode):
             raise ValueError('no sample records')
         return cards
 
-def atomic_write(path, content):
-    with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',dir=path.parent,delete=False) as stream:
-        temp = Path(stream.name)
-        try:
-            stream.write(content)
-            stream.flush()
-        except BaseException:
-            temp.unlink(missing_ok=True)
-            raise
+def publish(outputs):
+    """Stage every destination and its original before replacing any destination."""
+    staging = {}
+    replaced = []
+    recovery = set()
     try:
-        os.replace(temp,path)
+        for path, content in outputs:
+            # Acquiring per-target directories excludes competing fieldcard writers.
+            # A prior interrupted process leaves its recovery material discoverable.
+            key = sha256(os.fsencode(path.name)).hexdigest()[:24]
+            folder = path.parent / ('.fieldcard-' + key)
+            try:
+                folder.mkdir(mode=0o700)
+            except FileExistsError:
+                raise ValueError(f'{path}: output busy; inspect {folder} before retrying') from None
+            staging[path] = folder
+            try:
+                mode = path.lstat().st_mode
+            except FileNotFoundError:
+                mode = None
+            if mode is not None:
+                if not stat.S_ISREG(mode) or not os.access(path, os.W_OK):
+                    raise ValueError(f'{path}: expected a writable regular output file')
+                shutil.copy2(path, folder / 'old')
+            (folder / 'new').write_text(content, encoding='utf8')
+        for path, folder in staging.items():
+            os.replace(folder / 'new', path)
+            replaced.append(path)
+    except BaseException as publication_error:
+        for path in reversed(replaced):
+            folder = staging[path]
+            try:
+                if (folder / 'old').exists():
+                    os.replace(folder / 'old', path)
+                else:
+                    path.unlink()
+            except OSError:
+                recovery.add(folder)
+        if recovery:
+            locations = ', '.join(map(str, sorted(recovery)))
+            raise OSError(f'{publication_error}; rollback needs attention at {locations}') from publication_error
+        raise
     finally:
-        temp.unlink(missing_ok=True)
+        for folder in staging.values():
+            if folder not in recovery:
+                shutil.rmtree(folder)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -176,18 +216,21 @@ def main():
     args = parser.parse_args()
     try:
         paths = [path.resolve() for path in (args.input,args.json,args.svg) if path]
-        if len(set(paths))!=len(paths):
+        existing = [path for path in paths if path.exists()]
+        if len(set(paths))!=len(paths) or any(a.samefile(b) for i,a in enumerate(existing) for b in existing[i+1:]):
             raise ValueError('input and output paths must be distinct')
         cards = read_cards(args.input,args.mode)
         summary = dict(Counter(c['status'] for c in cards))
-        report = json.dumps({'schema':'fieldcard/1','mode':args.mode,'summary':summary,
+        report = json.dumps({'schema':'fieldcard/2','mode':args.mode,'summary':summary,
                              'samples':cards},ensure_ascii=False,indent=2)+'\n'
+        outputs = []
         if args.svg:
             from triangle import render
-            atomic_write(args.svg,render(cards))
+            outputs.append((args.svg, render(cards)))
         if args.json:
-            atomic_write(args.json,report)
-        else:
+            outputs.append((args.json, report))
+        publish(outputs)
+        if not args.json:
             sys.stdout.write(report)
         print(' | '.join(f'{key} {n}' for key,n in summary.items()),file=sys.stderr)
         return 1 if summary.get('invalid') else 0
