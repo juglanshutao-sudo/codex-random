@@ -13,12 +13,31 @@ def ticks(value):
         number = Decimal(str(value))
     except InvalidOperation as exc:
         raise ValueError(f"invalid time {value!r}") from exc
-    if not number.is_finite() or abs(number) > 10**12:
+    if not number.is_finite() or number.copy_abs() > 10**12:
         raise ValueError(f"time outside supported range: {value}")
-    scaled = number * SCALE
-    if scaled != scaled.to_integral_value():
-        raise ValueError(f"time must be a multiple of 0.000001: {value}")
-    return int(scaled)
+    if number.is_zero():
+        return 0
+    sign, digits, exponent = number.as_tuple()
+    shift = exponent + 6
+    if shift < 0:
+        if -shift > len(digits) or any(digits[shift:]):
+            raise ValueError(f"time must be a multiple of 0.000001: {value}")
+        digits = digits[:shift]
+        shift = 0
+    coefficient = 0
+    for digit in digits:
+        coefficient = 10 * coefficient + digit
+    result = coefficient * 10**shift
+    return -result if sign else result
+
+
+def seconds(t):
+    """Convert integer microticks exactly without decimal-context arithmetic."""
+    if t is None:
+        return None
+    whole, fraction = divmod(abs(t), SCALE)
+    decimal_part = f"{fraction:06d}".rstrip("0") or "0"
+    return Decimal(f"{'-' if t < 0 else ''}{whole}.{decimal_part}")
 
 
 @dataclass(frozen=True)
@@ -85,6 +104,7 @@ class Routing:
     start: int
     finish: int
     wait: int
+    other_wait: int
     wrong: bool
 
 
@@ -128,6 +148,8 @@ def simulate(jobs, n, policy, period=0):
                 server = (a, b)[job.tie]
             else:
                 server = a if u < v else b
+        alternate = queues[b if server == a else a]
+        other_wait = max(0, alternate[-1] - t) if alternate else 0
         queue = queues[server]
         start = max(t, queue[-1]) if queue else t
         finish = start + job.service
@@ -135,7 +157,7 @@ def simulate(jobs, n, policy, period=0):
         busy[server] += finish - start
         wrong = (x if server == a else y) > min(x, y)
         routes.append(Routing(index, server, stamp, u, v, x, y,
-                              start, finish, start - t, wrong))
+                              start, finish, start - t, other_wait, wrong))
     drain = max((q[-1] for q in queues if q), default=0)
     for i in range(n):
         release(i, drain)

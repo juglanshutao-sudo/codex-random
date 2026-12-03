@@ -1,0 +1,5 @@
+random [0, 0, 1, 0, 0, 1, 2]
+fresh [0, 2, 1, 0, 1, 2, 0]
+stale [0, 0, 1, 2, 1, 2, 0]
+large timestamps exported ['100000000000.000001', '100000000000.000002']
+invalid sub-tick exit 2 error: /tmp/tmp7on6lk_t/jobs.csv:2: time must be a multiple of 0.000001: 1.00000000000000000000000000001

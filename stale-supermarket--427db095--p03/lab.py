@@ -8,7 +8,7 @@ from pathlib import Path
 from random import Random
 from statistics import fmean
 
-from queue_model import SCALE, generate, load_jobs, simulate, ticks
+from queue_model import SCALE, generate, load_jobs, simulate, ticks, seconds
 
 
 def csv_out(path, rows, fields=None):
@@ -16,10 +16,6 @@ def csv_out(path, rows, fields=None):
         writer = csv.DictWriter(stream, fieldnames=fields or list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-
-
-def seconds(t):
-    return None if t is None else t / SCALE
 
 
 def audit(jobs, n, rows, completed, busy):
@@ -70,7 +66,7 @@ def bootstrap(values):
 
 
 TRACE_FIELDS = ('id', 'arrival', 'service', 'a', 'b', 'tie', 'snapshot', 'age', 'seen_a',
-                'seen_b', 'true_a', 'true_b', 'server', 'wrong', 'wait', 'start', 'finish')
+                'seen_b', 'true_a', 'true_b', 'server', 'wrong', 'wait', 'other_wait', 'start', 'finish')
 
 
 def sample(args):
@@ -108,7 +104,8 @@ def replay(args):
                                 a=job.a, b=job.b, tie=job.tie, snapshot=seconds(row.snapshot),
                                 age=seconds(age), seen_a=row.seen_a, seen_b=row.seen_b,
                                 true_a=row.true_a, true_b=row.true_b, server=row.server,
-                                wrong=int(row.wrong), wait=seconds(row.wait), start=seconds(row.start),
+                                wrong=int(row.wrong), wait=seconds(row.wait), other_wait=seconds(row.other_wait),
+                                start=seconds(row.start),
                                 finish=seconds(row.finish)))
         csv_out(args.out / f'{policy}.csv', records, TRACE_FIELDS)
         summary.append(dict(policy=policy, **metrics(jobs, rows, 0)))
@@ -118,6 +115,26 @@ def replay(args):
         print(f"{item['policy']:7}  n={item['measured']}  mean_wait={item['mean_wait']:.4f}  "
               f"p95={item['p95_wait']:.4f}  longer_candidate={item['wrong_rate']:.2%}")
     print(f'Wrote request traces and drained server ledger to {args.out}')
+
+
+PHASE_FIELDS = ('batch', 'seed', 'period', 'quarter', 'measured', 'longer_queue',
+                'longer_queue_shorter_wait', 'excess_wait_sum')
+
+
+def phases(jobs, routes, warm, period):
+    counts = [[0, 0, 0, 0] for _ in range(4)]
+    for job, route in zip(jobs, routes):
+        if job.arrival < warm:
+            continue
+        age = job.arrival - route.snapshot
+        group = counts[4 * age // period]
+        group[0] += 1
+        group[1] += route.wrong
+        group[2] += route.wrong and route.wait < route.other_wait
+        group[3] += max(0, route.wait - route.other_wait)
+    for quarter, (total, longer, faster, excess) in enumerate(counts, 1):
+        yield dict(quarter=quarter, measured=total, longer_queue=longer,
+                   longer_queue_shorter_wait=faster, excess_wait_sum=seconds(excess))
 
 
 def study(args):
@@ -133,6 +150,7 @@ def study(args):
     rows = []
     summaries = []
     ledgers = []
+    phase_rows = []
     for batch in batches:
         by_policy = {}
         for seed in range(args.seed, args.seed + args.reps):
@@ -144,6 +162,9 @@ def study(args):
                 key = dict(batch=batch, seed=seed, policy=policy, period=seconds(period) if policy == 'stale' else '')
                 for entry in audited:
                     ledgers.append(dict(**key, **entry))
+                if policy == 'stale' and period > 0:
+                    phase_rows.extend(dict(batch=batch, seed=seed, period=seconds(period), **p)
+                                      for p in phases(jobs, routes, warm, period))
                 m = metrics(jobs, routes, warm)
                 rows.append(dict(**key, arrivals=len(jobs), completed=sum(completed),
                                  service=seconds(sum(busy)), **m))
@@ -163,11 +184,12 @@ def study(args):
     args.out.mkdir(exist_ok=True, parents=True)
     csv_out(args.out / 'replicates.csv', rows)
     csv_out(args.out / 'paired.csv', summaries)
+    csv_out(args.out / 'phase.csv', phase_rows, PHASE_FIELDS)
     csv_out(args.out / 'servers.csv', ledgers)
     settings = dict(servers=args.servers, load=args.load, batches=batches, periods=list(map(seconds, periods)),
                     warmup=seconds(warm), horizon=seconds(horizon), first_seed=args.seed, reps=args.reps,
                     bootstrap_seed=72031, resamples=4000, time_ticks_per_unit=SCALE)
-    (args.out / 'settings.json').write_text(json.dumps(settings, indent=2) + '\n', encoding='utf-8')
+    (args.out / 'settings.json').write_text(json.dumps(settings, indent=2, default=str) + '\n', encoding='utf-8')
     print('batch  period  baseline   stale−baseline    paired 95% interval  wrong')
     for x in summaries:
         print(f"{x['batch']:5d}  {x['period']:6g}  {x['baseline']:8}  {x['mean_difference']:14.3f}"
