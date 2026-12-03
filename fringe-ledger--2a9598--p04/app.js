@@ -8,7 +8,7 @@ function blend(a,b,t) {
 const colors=Array.from({length:256},(_,v)=>{
   const h=v*6/256,i=Math.floor(h);return blend(lookup[i],lookup[i+1],h-i);
 });
-let result, selected, seed=7;
+let result, selected, seed=7, edgeIndex=0, activeTrace=null;
 const cell=12;
 function coords(i) {return [i%result.data.width,Math.floor(i/result.data.width)];}
 function ref(i) {return '('+coords(i).join(', ')+')';}
@@ -75,12 +75,16 @@ function updateProbe(){
   const anchor=active?' 当前锚点 '+ref(scan.anchor[selected])+'。':'';
   const split=scan.components>1?' 两岸各自固定锚点，岸间的整周偏移不可由观测确定。':'';
   const jump=$('step').value==='256'?' 与无台阶场景逐格比较，包裹值相同。':'';
+  prepareTrace();
   $('notes').textContent=scan.components+' 个连通分量，'+result.charges.length+' 个非零闭环残差。'+anchor+split+jump+($('showCharges').checked?' 白底 + 为正环流，黑底 − 为负环流。':'');
 }
 function compute(){
   if($('seed').checkValidity() && $('seed').value) seed=Number($('seed').value);
   const amplitude=Number($('amp').value);
-  result=Phase.run({seed,amplitude,step:Number($('step').value),mask:$('mask').value});
+  const options={seed,amplitude,step:Number($('step').value),mask:$('mask').value};
+  result=Phase.run(options,$('baseline').value);
+  const witness=Phase.witnesses(options);
+  $('witnessDetail').textContent=witness.observed+' 个有效像素中，'+witness.truthsChanged+' 个真值相差一周，'+witness.observationsChanged+' 个包裹值不同。';
   if(selected==null) selected=24*result.data.width+64;
   $('ampLabel').textContent=amplitude;
   $('scanRate').textContent=percent(result.scanScore.rate);
@@ -112,16 +116,50 @@ document.querySelectorAll('[data-move]').forEach(button=>{
   button.onclick=()=>move(...button.dataset.move.split(',').map(Number));
 });
 $('hideFine').onclick=()=>$('fine').classList.remove('open');
-for(const id of ['amp','step','mask'])$(id).oninput=compute;
+for(const id of ['amp','step','mask','baseline'])$(id).oninput=compute;
 $('seed').onchange=()=>{
   if(!$('seed').checkValidity() || !$('seed').value){$('seed').value=seed;}
   compute();
 };
 $('reset').onclick=()=>{
   $('amp').value=120;$('mask').value='none';$('step').value=0;$('seed').value=7;
-  $('showCharges').checked=false;selected=null;compute();
+  $('showCharges').checked=false;$('baseline').value='scan';$('edgeMethod').value='scan';$('fine').classList.remove('open');selected=null;compute();
 };
 $('showCharges').oninput=updateProbe;
+function prepareTrace() {
+  const tree=result[$('edgeMethod').value];
+  activeTrace=Phase.trace(result.data,tree,selected);
+  const {path,first}=activeTrace;
+  edgeIndex=first?path.indexOf(first[1]):Math.max(0,path.length-1);
+  renderEdge();
+}
+function renderEdge() {
+  const {path,first}=activeTrace;
+  $('previousEdge').disabled=edgeIndex<=1;
+  $('nextEdge').disabled=edgeIndex>=path.length-1;
+  $('findFirst').disabled=!first;
+  if(path.length<=1){
+    $('edgeDetail').textContent=path.length?'当前像素是分量锚点，没有积分边。':'当前像素被遮挡。';
+    return;
+  }
+  const a=path[edgeIndex-1],b=path[edgeIndex],d=result.data;
+  const observed=Phase.gradient(d.wrapped,a,b), actual=d.truth[b]-d.truth[a];
+  const contribution=(observed-actual)/256;
+  $('edgeDetail').textContent='第 '+edgeIndex+' / '+(path.length-1)+' 边　'+ref(a)+' → '+ref(b)+'　｜　观测边差 '+observed+' 格，真实边差 '+actual+' 格，本边贡献 '+contribution+' 周。'+(first && a===first[0] && b===first[1]?' 这是第一条错误边。':'');
+}
+$('edgeMethod').oninput=prepareTrace;
+$('previousEdge').onclick=()=>{edgeIndex--;renderEdge();};
+$('nextEdge').onclick=()=>{edgeIndex++;renderEdge();};
+$('findFirst').onclick=()=>{edgeIndex=activeTrace.path.indexOf(activeTrace.first[1]);renderEdge();};
+for(const [id,step] of [['witnessA',0],['witnessB',256]]) {
+  $(id).onclick=()=>{
+    $('step').value=step;compute();
+    $('measured').scrollIntoView({block:'center'});
+    if(matchMedia('(max-width:700px)').matches) $('fine').classList.add('open');
+  };
+}
+const last=columnSummary.at(-1);
+$('posthoc').textContent='同样的 32 个种子、振幅 120、同一锚点，将扫描改成沿列积分，错格数由 '+pairedSummary[3].rowErrors.toLocaleString('en-US')+' 降到 '+last.column.toLocaleString('en-US')+'。质量引导仍错 '+last.quality.toLocaleString('en-US')+' 格，改善缩至 '+((last.column-last.quality)/last.count*100).toFixed(2)+' 个百分点。用图上的扫描方向选择器可检查每个种子。';
 for (const r of pairedSummary) {
   const tr=document.createElement('tr');
   for (const value of [r.amplitude,percent(r.rowRate),percent(r.qualityRate),[r.wins,r.ties,r.losses].join(' / ')]) {

@@ -52,3 +52,22 @@ diff evidence/summary.json /tmp/fringe-check/summary.json
 - V0 完成整数差、闭环与最小森林验证，涵盖半周平局、两岸、不可辨识台阶以及局部质量判断输掉的反例。独立重跑入口为 `test.js`。
 - V1 将求解和评分接入同一个可交互视图，完成 128 个配对实验、真实桌面与触控操作及数据导出。页面取用同一个 phase.js；样本与算法均可回读。视觉方案比较见[四种构图](docs/design.md)。
 - 负责人为 /root/p04；目录为 fringe-ledger--2a9598--p04。设计与功能自查不替代独立评审，证据与版本见 [project.json](project.json)。
+
+## V2 修正和 V3 深化
+
+V2 按三名独立评审指出的偏差修正生成模型说明，保留原随机生成器；按触屏盲审补上 44 × 44 CSS 像素的四向逐格按钮、贴在视口底部的坐标与双法误差。原图点选 (28,20) 后，两种手机视口曾需向下找探针；复验 390 × 844 和 320 × 640 时，读数上缘分别为 753.5 和 549.5 像素。两次均从 (28,20) 进至 (29,20)，再沿三边返回；四步操作均未滚动。划分重新取样和端点概率的说明见模型段；原实验 CSV 与 JSON 重新生成后逐字节相同。[旧版手机](evidence/v1/mobile.png) · [390 像素触屏](evidence/touch-390.png) · [320 像素触屏](evidence/touch-320.png)
+
+V3 将评审提出的列扫描加入界面，并增加单独的事后配对实验。列树优先选择所有垂直边，再用同行水平边连接，各分量锚点沿用行扫描规则。在振幅 80 / 120，列扫描分别错 9,790 / 13,233 格，同盘质量引导错 1,954 / 7,314 格。高噪声下，基线从行扫描改成列扫描，质量法平均改善从 22.96 降至 5.78 个百分点。方向敏感性属于针对这组场的事后分析，增量 128 组只写入单独文件。[逐种子列扫描计数](evidence/column-seeds.csv) · [事后摘要](evidence/column-summary.json)
+
+打开“逐边核对所选路径”，可切换两棵树，前进或后退一条边、跳到首错，并读取有向两端、观测差、真实差及该边贡献的整数周。默认种子点选 (56,22) 后，行扫描第 49 边 (26,22)→(27,22) 的观测差为 −125 格，真实差为 +131 格，本边少计一周。打开“验算一个无法观测的整周台阶”，可逐格比较同一噪声和遮罩下的两份场；无遮挡时 1,600 个真值变化，3,200 个包裹值中没有一个变化。带孔场另加入了真实反例测试，一圈环流为 1 周，所有局部方格仍无非零残差。
+
+```sh
+node test.js
+node column-experiment.js /tmp/fringe-check
+diff evidence/column-seeds.csv /tmp/fringe-check/column-seeds.csv
+diff evidence/column-summary.json /tmp/fringe-check/column-summary.json
+python evidence/check_touch.py
+python evidence/capture.py
+```
+
+界面入口为 [index.html](index.html)，可在目录下执行 `python -m http.server 4424` 体验。实验运行入口为 `node experiment.js /tmp/fringe-check` 和 `node column-experiment.js /tmp/fringe-check`。V3 作者复验运行了 10 项机制测试、两套数据的逐字节重算、三种视口的交互复验；原图、更新截图均已打开核对。设备覆盖限于 Chromium 的桌面和触控模拟，原始真值与合成噪声模型不代表真实传感器。V3 已冻结，独立复验由评审另行记录。

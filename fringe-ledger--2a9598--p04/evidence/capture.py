@@ -37,7 +37,27 @@ with sync_playwright() as p:
         else:
             canvas.tap(position=point)
             assert "(55, 22)" in page.locator("#coord").inner_text()
-        page.locator(".brand").focus()
+        if name=="mobile":
+            page.locator("#hideFine").tap()
+        page.locator("#edgePanel summary").click()
+        assert "第一条错误边" in page.locator("#edgeDetail").inner_text()
+        old=page.locator("#edgeDetail").inner_text()
+        page.locator("#previousEdge").click()
+        assert page.locator("#edgeDetail").inner_text()!=old
+        page.locator("#findFirst").click()
+        assert page.locator("#edgeDetail").inner_text()==old
+        page.select_option("#baseline","column")
+        assert page.locator("#scanRate").inner_text()!="29.6%"
+        page.select_option("#baseline","scan")
+        page.locator("#witnessPanel summary").click()
+        assert "1600 个真值相差一周，0 个包裹值不同" in page.locator("#witnessDetail").inner_text()
+        page.locator("#witnessB").click()
+        assert page.locator("#step").input_value()=="256"
+        if name=="mobile": page.locator("#hideFine").tap()
+        page.locator("#witnessA").click()
+        if name=="mobile": page.locator("#hideFine").tap()
+        assert page.locator("#step").input_value()=="0"
+        page.evaluate("document.activeElement.blur()")
         page.evaluate("scrollTo(0,0)")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert len(page.locator("#summary tr").all())==4
