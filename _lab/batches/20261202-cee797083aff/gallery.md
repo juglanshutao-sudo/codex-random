@@ -108,25 +108,37 @@ python kam.py inspect data/sdss.ang --at 5 0 --threshold 5
 
 对叶类型按内建异常继承关系切分，保留祖先、原始叶身份和次序。每个处理器只看前序剩余子树，再把原样重抛和未命中的叶按原树结构投影合并，将处理器中新抛的异常独立归集。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../exception-bough--cee797--p09)
+```text
+python3 bough.py examples/batch.json
+```
+
+[源码与说明](../../../exception-bough--cee797--p09) · [演示或结果](../../../exception-bough--cee797--p09/examples/batch.trace.json)
 
 ### P10　保存点外键账
 
 按行构造父键与子键、在语句末或最外层提交结算约束。用保存点栈重放 ROLLBACK TO / RELEASE；为受限子集区分 NO ACTION 和 RESTRICT 对父记录改删的检查时机，保留失败事务的后续修复能力。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../savepoint-debt--cee797--p10)
+```text
+python3 -B replay.py samples/repair.json --check
+```
+
+[源码与说明](../../../savepoint-debt--cee797--p10) · [演示或结果](../../../savepoint-debt--cee797--p10/evidence/repair-trace.json)
 
 ### P11　共用游标
 
 显式分开进程 fd 表、打开文件描述（共享偏移）和底层文件内容。fork 复制 fd 表但保留描述引用；dup2 原子替换目的项并在新旧相同时保留标志；另一次 open 独立建立描述。
 
-状态为在研。
+状态为V1待独立评审。
 
-[源码与说明](../../../shared-offset--cee797--p11)
+```text
+python3 shared_offset.py examples/family.json --kernel
+```
+
+[源码与说明](../../../shared-offset--cee797--p11) · [演示或结果](../../../shared-offset--cee797--p11/examples/family.json)
 
 ### P12　跨块合字
 
@@ -146,25 +158,37 @@ python3 -B splice.py inspect examples/seams.json
 
 为一支原创 duple minor improper 单次推进舞编排 A1、A2、B1、B2 共 64 拍。每个 figure 作用于有伴侣、相邻对与朝向身份的舞位。乐句结束重组四人小组，在无邻队端等待一轮并换向，贯穿完整往返。
 
-状态为在研。
+状态为V1 可独立评审。
 
-[源码与说明](../../../next-neighbors--cee797--p13)
+```text
+python -m http.server 8013 --bind 127.0.0.1
+```
+
+[源码与说明](../../../next-neighbors--cee797--p13) · [演示或结果](../../../next-neighbors--cee797--p13/demo/four-pairs.pdf)
 
 ### P14　最后一筐床单
 
 原创中文 pantoum 三联诗，每首四节四行，八个独立原句按 ABCD / BEDF / EGFH / GCHA 重现；新邻行与断句使旧句改变说话对象。三个时点各完成一个叙事转折。
 
-状态为在研。
+状态为V1 待独立评审。
 
-[源码与说明](../../../last-laundry--cee797--p14)
+```text
+python build.py && python verify.py
+```
+
+[源码与说明](../../../last-laundry--cee797--p14) · [演示或结果](../../../last-laundry--cee797--p14/edition/last-laundry.pdf)
 
 ### P15　渡口两岸
 
 借鉴 première partie / contre-partie 镶饰法，把两张坐标固定的不同原创纹纸叠在一份分区刀路下；逐区从上下两层各取一片，分别发到正板与副板，邻接边共用切线。水纹的深浅和方向决定潮水、船影与屋檐的前后关系，依两种底纹分别组织视觉重心。
 
-状态为在研。
+状态为待独立评审。
 
-[源码与说明](../../../ferry-counterpart--cee797--p15)
+```text
+./run.sh
+```
+
+[源码与说明](../../../ferry-counterpart--cee797--p15) · [演示或结果](../../../ferry-counterpart--cee797--p15/edition/diptych.pdf)
 
 ### P16　芽在圈里
 
