@@ -33,3 +33,11 @@ python roadiri.py examples/job.json examples/bad-order.csv
 运行 `MPLBACKEND=Agg python tools/reference_events.py --oracle /workspace/scratch/05f-iri-oracle --save examples/reference/events.json`，Python 环境及公开样本与 V1 相同。脚本实际调用 CLI、单独执行作者的滑动 method 0、从作者输出独立建立事件，逐一核对达标窗起点、事件两端和峰窗。2161 个候选中，173 个达标起点及 13 个事件的位置全部一致，事件峰最大绝对误差 3.58e-11 m/km。此处的 6 m/km 是验证配置，样本没有项目验收阈值或实际换桩记录。[完整原始输出](v3-reference.txt) · [公开样本事件表](../../examples/reference/events.json)
 
 运行 `python -m unittest discover -s tests -v` 通过 16 项。覆盖三重复峰、滤波基长支持不足、改变统计界线与桩号后的物理位置守恒、采集缺口与极窄免计缝隔开事件、十进制相接窗口、无事件及关闭事件模式。另复跑旧 20 m 双轨论文对照与交付样例。ProVAL 实机及现场合同验收仍待有相应环境与现场资料时核对。[测试输出](v3-tests.txt) · [最终复跑](v3-verification.txt)
+
+## V3 独立复验 · 短窗与免计区间恰好接触
+
+独立评审提供两组十进制端点。原版的 7.62 m 窗保留 19/50，0.1 m 窗保留 198/200；另在非零首桩上发现，末边界比完整末窗短 1e-12 m 时也会被容差进位收录。[修前失败记录](v3-grid-before.txt)
+
+修后按配置十进制坐标推导公共整数刻度，一次求出每个候选的两个端点和完整候选数。积分、有效性判断、事件边界和峰窗查询使用相同端点。与免计区间只有端点相接时保留，发生正长度覆盖时剔除。实跑正常 CLI，左右与共同轮迹均得到 20/50 和 199/200，首个 7.62 m 事件终于 8.12 m。将免计起点向前移动 1e-10 m 以及仅一个可表示浮点数间隔时均变为 19/50，首事件终于 7.87 m。原短排除缝切断事件测试继续通过。[四组 CLI 输出](v3-grid-cli.txt)
+
+执行 `python -m unittest discover -s tests -v`，19 项通过；重新运行 `python tools/reference_events.py --oracle /workspace/scratch/05f-iri-oracle`，2161 个候选中 173 个达标起点及 13 处事件仍与作者程序一致。发布的双轨示例报告、区间审计及公开单轨事件表均逐字节复现。[修后测试输出](v3-grid-tests.txt)

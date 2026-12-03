@@ -83,3 +83,36 @@ class Events(unittest.TestCase):
         self.assertEqual(empty['short_windows']['paired']['events'], [])
         with self.assertRaisesRegex(ValueError, 'event_threshold'):
             self.run_job({**cfg,'event_threshold_m_per_km':-4}, rows)
+
+    def test_decimal_exclusion_endpoints(self):
+        rows = self.repeated()[:81]
+        for width, step, exclusion, total, expected, first_end in (
+                (7.62, 0.25, [8.12,8.20], 50, 20, 8.12),
+                (0.1, 0.1, [0.3,0.4], 200, 199, 0.3)):
+            with self.subTest(width=width):
+                cfg = {**self.cfg, 'segment_edges_m':[0,20], 'window_m':width,
+                       'window_step_m':step, 'exclusions_m':[exclusion],
+                       'event_threshold_m_per_km':1e-7}
+                result = self.run_job(cfg, rows)['short_windows']
+                self.assertEqual(result['grid_starts'], total)
+                for side in ('left','right','paired'):
+                    self.assertEqual(result[side]['complete_windows'], expected)
+                    self.assertEqual(result[side]['qualifying_windows'], expected)
+                    self.assertEqual(result[side]['events'][0]['to_m'], first_end)
+
+    def test_decimal_cut_inside_window_is_real_even_one_ulp(self):
+        rows = self.repeated()[:81]
+        for cutoff in (8.12 - 1e-10, math.nextafter(8.12, -math.inf)):
+            cfg = {**self.cfg, 'segment_edges_m':[0,20], 'window_m':7.62,
+                   'window_step_m':0.25, 'exclusions_m':[[cutoff,8.20]],
+                   'event_threshold_m_per_km':1e-7}
+            field = self.run_job(cfg, rows)['short_windows']['paired']
+            self.assertEqual(field['complete_windows'], 19)
+            self.assertEqual(field['events'][0]['to_m'], 7.87)
+
+    def test_no_partial_tail_window(self):
+        rows = self.repeated()[:81]
+        cfg = {**self.cfg, 'segment_edges_m':[0.25,19.949999999999],
+               'window_m':0.1, 'window_step_m':0.1}
+        short = self.run_job(cfg, rows)['short_windows']
+        self.assertEqual(short['grid_starts'], 196)

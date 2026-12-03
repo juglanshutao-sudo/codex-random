@@ -1,7 +1,7 @@
 """Audit regular two-track road profiles in physical chainage."""
 import argparse
 import csv
-from decimal import Decimal
+from fractions import Fraction
 import json
 import math
 import sys
@@ -187,6 +187,22 @@ def station_spans(a, b, anchors):
     return spans
 
 
+def window_grid(a, b, width, step):
+    """Construct both edges from integer ticks of the configured decimal metre grid."""
+    distances = [Fraction(str(n)) for n in (a, b, width, step)]
+    scale = math.lcm(*(n.denominator for n in distances))
+    first, last, span, stride = [n.numerator * (scale // n.denominator) for n in distances]
+    count = max(0, (last - first - span) // stride + 1)
+    if count > 1_000_000:
+        raise ValueError('window grid exceeds one million starts; increase window_step_m')
+
+    def coordinates(origin):
+        ticks = range(origin, origin + count * stride, stride)
+        return np.fromiter((tick / scale for tick in ticks), dtype=float, count=count)
+
+    return coordinates(first), coordinates(first + span), span // stride
+
+
 class Statistics:
     """Prefix integrals on a partition split at raw points and exclusion bounds."""
     def __init__(self, x, travel, cfg, refs):
@@ -229,35 +245,32 @@ class Statistics:
                          'iri_m_per_km': 1000*travel/distance if distance > 0 else None}
         return row
 
-    def peak_location(self, starts, scores, candidates, width, end):
+    def peak_location(self, starts, ends, scores, candidates):
         # IRI resolution is far below field precision; equivalent peaks use first chainage.
         peak_value = scores[candidates].max()
         tie = np.isclose(scores[candidates], peak_value, rtol=1e-12, atol=1e-9)
         i = candidates[np.flatnonzero(tie)[0]]
-        row = self.bounds(starts[i], min(end, starts[i] + width))
+        row = self.bounds(starts[i], ends[i])
         row['iri_m_per_km'] = scores[i]
         return row
 
-    def events(self, starts, scores, qualifying, width, end):
+    def events(self, starts, ends, scores, qualifying, max_shift):
         if not qualifying.size:
             return []
-        # Compare grid-index differences using the configured decimal distances.
-        # Subtracting absolute positions can create false gaps between touching windows.
-        max_shift = int(Decimal(str(width)) / Decimal(str(self.cfg['window_step_m'])))
         cuts = np.flatnonzero(np.diff(qualifying) > max_shift) + 1
         groups = np.split(qualifying, cuts)
         edges = np.asarray(self.cfg['segment_edges_m'])
         result = []
         for group in groups:
             a = starts[group[0]]
-            b = min(end, starts[group[-1]] + width)
+            b = ends[group[-1]]
             row = self.bounds(a, b)
             row['window_count'] = len(group)
             start_runs = np.split(group, np.flatnonzero(np.diff(group) > 1) + 1)
             row['qualifying_starts'] = [
                 {'first_m': starts[g[0]], 'last_m': starts[g[-1]], 'count': len(g)}
                 for g in start_runs]
-            row['peak'] = self.peak_location(starts, scores, group, width, end)
+            row['peak'] = self.peak_location(starts, ends, scores, group)
             begin = max(0, int(np.searchsorted(edges, a, 'right')) - 1)
             stop = int(np.searchsorted(edges, b, 'left'))
             row['section_overlaps'] = [
@@ -268,11 +281,7 @@ class Statistics:
 
     def peaks(self, a, b):
         width, step = self.cfg['window_m'], self.cfg['window_step_m']
-        count = max(0, math.floor((b-a-width)/step+1e-9) + 1)
-        if count > 1_000_000:
-            raise ValueError('window grid exceeds one million starts; increase window_step_m')
-        starts = a + np.arange(count) * step
-        ends = np.minimum(starts + width, b)
+        starts, ends, max_shift = window_grid(a, b, width, step)
         totals = self.integral(ends) - self.integral(starts)
         peaks = {}
         threshold = self.cfg.get('event_threshold_m_per_km')
@@ -285,13 +294,13 @@ class Statistics:
             scores = totals[:, k+4] * 1000 / width
             entry = {'complete_windows': len(indices), 'peak': None}
             if indices.size:
-                entry['peak'] = self.peak_location(starts, scores, indices, width, b)
+                entry['peak'] = self.peak_location(starts, ends, scores, indices)
             if threshold is not None:
                 qualifying = np.flatnonzero(valid & (scores >= threshold))
                 entry['qualifying_windows'] = len(qualifying)
-                entry['events'] = self.events(starts, scores, qualifying, width, b)
+                entry['events'] = self.events(starts, ends, scores, qualifying, max_shift)
             peaks[side] = entry
-        return {'grid_starts': count, 'width_m': width, 'step_m': step, **peaks}
+        return {'grid_starts': len(starts), 'width_m': width, 'step_m': step, **peaks}
 
 
 def missing_ranges(x, status, refs):

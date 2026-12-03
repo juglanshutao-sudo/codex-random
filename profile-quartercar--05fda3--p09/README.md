@@ -51,7 +51,7 @@ JSON 所有带 `_m` 的距离都用米。模型逐侧读取包含分段边界之
 
 ## 查找一条长路上的多个粗糙位置
 
-在配置中填入项目指定的 `event_threshold_m_per_km`。打开 short_windows 中对应轮迹的 events，按里程查看每个位置。一个事件是达到该阈值的完整短窗在物理里程上的相交或接触并集。事件覆盖内可以包含不足阈值的**其他起点窗**；qualifying_starts 按滑步连续的起点组列出所有实际达标的起点。免计或缺测范围会隔开可用窗。section_overlaps 为输出表中从 1 起算的统计段号及物理交集，station_spans 记录每一桩号分支。事件及峰窗的 raw_bracket 均可回看原始点位。
+在配置中填入项目指定的 `event_threshold_m_per_km`。打开 short_windows 中对应轮迹的 events，按里程查看每个位置。一个事件是达到该阈值的完整短窗在物理里程上的相交或接触并集。事件覆盖内可以包含不足阈值的**其他起点窗**；qualifying_starts 按滑步连续的起点组列出所有实际达标的起点。窗口端点按配置中的十进制距离求出。窗端与免计边界恰好相接时仍可用，正长度的免计或缺测范围会隔开可用窗。section_overlaps 为输出表中从 1 起算的统计段号及物理交集，station_spans 记录每一桩号分支。事件及峰窗的 raw_bracket 均可回看原始点位。
 
 ```sh
 python tools/reference_events.py --save local-events.json
