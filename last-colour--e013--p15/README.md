@@ -55,3 +55,14 @@ python3 -B test_game.py
 | Oink，打开官方仓库 README 的算法列表与并行实现说明。[仓库](https://github.com/trolando/oink) | 对照同一博弈可由不同算法求解，采用独立轨迹枚举检查小图答案 | 当前只实现单一顺序求解器，未与 Oink 运行计时或作性能对照 |
 
 上述论文由 Elsevier 出版。PGSolver 仓库标明 BSD-3-Clause，Oink 标明 Apache-2.0。本项目未复制这些来源的代码和样本。原创部分按 [MIT 许可证](LICENSE) 发布，唯一运行依赖为 Python 标准库。
+
+## V2 · 可往返的管道输出
+
+独立评审在 ASCII 标准输出上重定向含中文标识的证书时得到编码异常。按公开 CLI 重放后，同时观察到非 BMP 字符的格式诊断会产生 JSON 不接受的转义。修改正常输出及错误输出的序列化选项，始终以 ASCII 字节表达 JSON 转义。中文、非 BMP 字符及输入中已经转义的孤立代理码都按原标识往返。遇到错误证书仍输出实际环并返回 1，输入不符合格式则输出 JSON 诊断并返回 2。
+
+```sh
+python3 -B evidence/probe_unicode.py
+python3 -B test_game.py
+```
+
+探针用 `PYTHONIOENCODING=ascii` 启动新进程，输入包含“灯🌙”和孤立高代理码两种名称，均测试求解、读取重定向证书、错误胜区产生反例，以及输入诊断。完整参数和输入由该脚本生成。可向脚本传入解包后的 V1 项目目录复跑旧行为。V1 冻结版本为 `cac5ac33d26f4b521df838e16cd75abb50d58a24`。修订前后八项实测记录分别在 [修前](evidence/v2-before.jsonl) 和 [修后](evidence/v2-after.jsonl)，修后 8 项均通过。原有 6 组测试也通过，见 [V2 回归](evidence/v2-tests.txt) 和 [核心摘要](evidence/v2.sha256)。本阶段尚有评审指出的长链重复搜索问题。

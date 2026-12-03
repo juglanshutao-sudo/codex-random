@@ -4,12 +4,21 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from model import Model
+from model import Model, ModelError
 from warp import Engine
 
 
+def distinct_keys(pairs):
+    values = {}
+    for key, value in pairs:
+        if key in values:
+            raise ModelError(f"重复 JSON 键 {key!r}")
+        values[key] = value
+    return values
+
+
 def read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=distinct_keys)
 
 
 def main():

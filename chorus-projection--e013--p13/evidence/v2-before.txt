@@ -1,0 +1,13 @@
+examples/dispatch.chor 0 {'Client': 4, 'Desk': 6, 'Courier': 4}  0 
+examples/dispatch.chor examples/retry.trace 0 {} complete 16 
+examples/dispatch.chor examples/cancel.trace 0 {} complete 4 
+examples/dispatch.chor examples/wrong-head.trace 1 {}  0 trace line 2: Desk ? Client cancel, FIFO head Client->Desk is pack
+examples/hidden.chor 1 {}  0 role Press, states green (line 4), red (line 5): uninformed output labels ['print'] vs ['shelve']
+3-channel, 720 orders; accepted 6 mismatches 0
+state 'stage:' 0 
+state 'start:' 0 
+state 'roles:' 0 
+state 'stage :' 0 
+state 'start :' 1 line 3: expected one start declaration with one state
+state 'roles :' 1 line 3: expected one roles declaration with at least two identifiers
+silent-branch (1, 'role C, states end/silent loop, live (line 5): conflicting actions end and receive')

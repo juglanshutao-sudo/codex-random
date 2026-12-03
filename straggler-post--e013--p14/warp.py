@@ -1,6 +1,7 @@
 """Single-thread interleaving of logical processes and a reorderable network."""
 from dataclasses import dataclass, field
 from math import inf
+import json
 import random
 
 from model import Event, ModelError, serial
@@ -154,14 +155,21 @@ class Engine:
             if self.steps >= limit:
                 raise ModelError(f"step limit {limit} reached")
             self.steps += 1
-        for cmd in script:
-            step()
-            self.script_step(cmd)
+        for index, cmd in enumerate(script, start=1):
+            try:
+                step()
+                self.script_step(cmd)
+            except ModelError as error:
+                versions = [f"{sign}{p.event.identity}#{p.token}" for sign, p in self.wire]
+                command = json.dumps(cmd, ensure_ascii=False)
+                raise ModelError(f"脚本第 {index} 项 {command}：{error}；在途 {versions}") from error
         while True:
             actions = [("deliver", i) for i in range(len(self.wire))]
             actions += [("run", k) for k, lp in self.lps.items() if lp.ready]
             if not actions:
                 break
+            if self.steps >= limit:
+                raise ModelError(f"自动排空已用尽步数预算 {limit} (step limit {limit} reached)")
             step()
             op, arg = actions[0] if seed is None else rng.choice(actions)
             self.deliver(arg) if op == "deliver" else self.run(arg)

@@ -59,19 +59,19 @@ def parse(text):
             raise ProjectionError(f"line {number}: {message}")
 
         fields = line.split()
-        if fields[0] == "roles":
+        match = re.fullmatch(rf"({ID})\s*:\s*(.*)", line)
+        if not match and fields[0] == "roles":
             if roles or len(fields) < 3 or any(not re.fullmatch(ID, r) for r in fields[1:]):
                 fail("expected one roles declaration with at least two identifiers")
             roles = fields[1:]
             if len(set(roles)) != len(roles):
                 fail("duplicate role")
             continue
-        if fields[0] == "start":
+        if not match and fields[0] == "start":
             if start is not None or len(fields) != 2 or not re.fullmatch(ID, fields[1]):
                 fail("expected one start declaration with one state")
             start, start_line = fields[1], number
             continue
-        match = re.fullmatch(rf"({ID})\s*:\s*(.*)", line)
         if not match:
             fail("expected STATE: Sender -> Receiver { label: next, ... } or STATE: goto target")
         name, body = match.groups()
@@ -136,22 +136,31 @@ def frontier(seed, role, nodes):
     """Follow invisible transitions; a silent infinite run has no next local action."""
     visible = set()
     finished = set()
-    active = set()
+    active = {}
+    path = []
+    terminal = {}
     stack = [(seed, False)]
     while stack:
         name, leaving = stack.pop()
         if leaving:
-            active.remove(name)
+            del active[name]
+            path.pop()
             finished.add(name)
-        elif name == END or nodes[name].visible(role):
+        elif name == END:
+            visible.add(END)
+            terminal.setdefault("end", tuple(path[-1:]))
+        elif nodes[name].visible(role):
             visible.add(name)
         elif name in active:
             visible.add(END)
+            if "cycle" not in terminal:
+                terminal["cycle"] = tuple(path[active[name]:]) + (name,)
         elif name not in finished:
-            active.add(name)
+            active[name] = len(path)
+            path.append(name)
             stack.append((name, True))
             stack.extend((target, False) for target in nodes[name].branches.values())
-    return frozenset(visible)
+    return frozenset(visible), terminal
 
 
 def machine(role, start, nodes, limit):
@@ -162,7 +171,8 @@ def machine(role, start, nodes, limit):
             closures[seed] = frontier(seed, role, nodes)
         return closures[seed]
 
-    initial = close(start)
+    initial, initial_terminal = close(start)
+    witnesses = {initial: initial_terminal}
     pending = deque([initial])
     ids = {initial: 0}
     states = []
@@ -170,6 +180,7 @@ def machine(role, start, nodes, limit):
         sources = pending.popleft()
         actions = []
         continuations = defaultdict(set)
+        terminal_sources = defaultdict(dict)
         origin = []
         for name in sorted(sources):
             if name == END:
@@ -181,12 +192,23 @@ def machine(role, start, nodes, limit):
             actions.append((kind, peer, set(node.branches)))
             origin.append({"state": name, "line": node.line})
             for label, target in node.branches.items():
-                continuations[label].update(close(target))
+                next_nodes, terminal = close(target)
+                continuations[label].update(next_nodes)
+                for cause, path in terminal.items():
+                    terminal_sources[label].setdefault(cause, path or (name,))
         try:
             kind, peer = action_shape(actions)
         except ProjectionError as error:
-            locations = ", ".join(f"{o['state']} (line {o['line']})" if "line" in o else "end/silent loop" for o in origin)
-            raise ProjectionError(f"role {role}, states {locations}: {error}") from None
+            def location(name):
+                return f"{name} (line {nodes[name].line})"
+
+            locations = [location(o["state"]) for o in origin if "line" in o]
+            for cause, path in witnesses.get(sources, {}).items():
+                if cause == "cycle":
+                    locations.append("silent cycle " + " -> ".join(map(location, path)))
+                else:
+                    locations.append("explicit end" + (" from " + location(path[0]) if path else ""))
+            raise ProjectionError(f"role {role}, states {', '.join(locations)}: {error}") from None
         transitions = {}
         for label in sorted(continuations):
             after = frozenset(continuations[label])
@@ -195,6 +217,7 @@ def machine(role, start, nodes, limit):
                     raise ProjectionError(f"role {role}: state limit {limit} reached; increase --max-states")
                 ids[after] = len(ids)
                 pending.append(after)
+                witnesses[after] = terminal_sources[label]
             transitions[label] = ids[after]
         states.append({"kind": kind, "peer": peer or None, "on": transitions, "origin": origin})
     return {"start": 0, "states": states}

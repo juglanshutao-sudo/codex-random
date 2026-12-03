@@ -23,9 +23,9 @@ def main():
             from verify import verify
             output = verify(graph, read_json(args.certificate))
     except (OSError, ValueError, RecursionError) as error:
-        print(json.dumps({"error": str(error)}, ensure_ascii=False), file=sys.stderr)
+        print(json.dumps({"error": str(error)}, ensure_ascii=True), file=sys.stderr)
         return 2
-    print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+    print(json.dumps(output, ensure_ascii=True, indent=2, sort_keys=True))
     return int(output.get("valid") is False)
 
 

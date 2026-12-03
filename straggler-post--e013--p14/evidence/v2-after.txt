@@ -1,0 +1,9 @@
+op 2 输入或调度错误：重复 JSON 键 'op'
+r 2 输入或调度错误：重复 JSON 键 'r'
+p 2 输入或调度错误：重复 JSON 键 'p'
+valid 0 True {'p': 9} [None]
+third 2 输入或调度错误：脚本第 3 项 ["deliver", "+x"]：message is not in flight: +x；在途 []
+first 2 输入或调度错误：脚本第 1 项 ["deliver", "-x"]：message is not in flight: -x；在途 ['+x#1']
+budget-script 2 输入或调度错误：脚本第 2 项 ["run", "p"]：step limit 1 reached；在途 []
+budget-drain 2 输入或调度错误：自动排空已用尽步数预算 1 (step limit 1 reached)
+anti-first 0 True {'desk': 17, 'clearing': 17, 'ledger': 17} [6, None]

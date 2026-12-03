@@ -69,3 +69,11 @@ printf 'Writer ! Reader red\n' | python3 -B chorus.py replay examples/ahead.chor
 | V1 | 接通文本至 JSON 机器和日志的完整入口。`python3 -B -m unittest -v` 通过 11 项检查，含两个消息四个动作全部 24 种排列的手算答案，只有两种完整合法序列。[原始结果](evidence/v1-tests.txt) | 批次独立审查及后续工作由协调者安排。 |
 
 核心实现见 [chorus.py](chorus.py)。验算入口见 [局部规则](test_projection.py) 与 [端到端检查](test_workflow.py)。
+
+### V2 · 语法和终止诊断
+
+初审提供的六组同构协议中，V1 把冒号前有空白的两个状态名当成重复声明。V2 先识别状态定义，再解析顶层声明，六项都成功。重复声明与保留名 `end` 仍指明错误行。对看不见的无限循环，投影器保留实际闭合回边的状态名和行号；显式终止则指出通往 `end` 的源状态。原探针的结果从 `end/silent loop` 改为 `silent cycle spin (line 4) -> spin (line 4)`。纯旁观循环仍能成功投影。
+
+独立探针中的 720 种事件排列仍有 6 种合法，与偏序答案的差异为 0。运行 `python3 -B -m unittest -v` 可复验 15 项（含本轮四项），专门回归用 `python3 -B -m unittest -v test_revisions`。原探针可从项目目录运行 `python3 -B ../_lab/batches/20261202-e013739f2ac3/reviews/P13/probe.py`。[修前探针](evidence/v2-before.txt) · [修后探针](evidence/v2-after.txt) · [V2 测试](evidence/v2-tests.txt) · [V2 核心源码 SHA256](evidence/v2-core.sha256)
+
+当时尚待深化的能力是自动寻找消息缓冲中的运行证人。V2 只重放作者已经写出的轨迹。
