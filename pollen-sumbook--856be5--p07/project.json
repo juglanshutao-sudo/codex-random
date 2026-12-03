@@ -4,9 +4,16 @@
   "title": "Pollen Sumbook · 古生态花粉计数核算簿",
   "category": "C",
   "core_mechanism": "按独立制样与非重叠镜检范围汇总，分别核算声明的花粉和百分比与石松标记体积浓度，保存原始 CSV、分母与逐项证据。",
-  "keywords": ["palynology","pollen sum","Lycopodium","计数核算","Füramoos","科研复现"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "keywords": [
+    "palynology",
+    "pollen sum",
+    "Lycopodium",
+    "计数核算",
+    "Füramoos",
+    "科研复现"
+  ],
+  "version": "3.0-rc1",
+  "status": "V2 修正与 V3 深化已实施，待独立复验",
   "run": "python3 demo/run.py",
   "demo": "demo/transcript.txt",
   "review": null

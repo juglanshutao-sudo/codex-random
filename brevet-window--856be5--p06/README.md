@@ -50,3 +50,7 @@ python3 tests/test_brevet.py
 ```
 
 [V0 算例](evidence/V0.md) 与 [V1 验证](evidence/V1.md) 保留重跑方式、公开值、分歧及剩余范围。源码和本项目原创内容采用 [MIT 许可证](LICENSE)。外部规则、历史样表和第三方计算器返回值归各自权利人。
+
+## 审查后的改进
+
+V2 将途中建议窗超过正式终点的情况同时标注到骑手卡和 controls.csv，并拒绝分钟超出 59 的 UTC 偏移。V3 在整个活动的 UTC 时间轴上对同名负责人作跨站排班冲突检测，输出 staff-conflicts.csv。用 examples/event.json、examples/route.csv 和 evidence/v3/overbooked.csv 生成工作包，同一人被同时派往两站达 420 分钟。只检查实际重叠，未计路程时间。[重叠记录](evidence/v3/staff-conflicts.csv)

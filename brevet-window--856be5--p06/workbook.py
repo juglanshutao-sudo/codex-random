@@ -83,6 +83,8 @@ def rider(event, stations):
                  "Visit controls in order. Intermediate times guide pacing. Follow the listed proof instructions.", ""]
         for s in stations[pos:pos + 2]:
             lines.extend(station_lines(s))
+            if s.role == "control" and s.close_min > stations[-1].close_min:
+                lines.append("Advisory closing extends past the official event finish: " + local(stations[-1].end, s.zone))
             for shift in s.shifts:
                 lines.append(f"Support      {span(shift.begin, shift.end, s.zone)} | {shift.service}")
             if not s.shifts:
@@ -131,6 +133,23 @@ def csv_text(headers, data):
     return stream.getvalue()
 
 
+def staff_conflicts(stations):
+    """Find a named lead scheduled at distinct stations at overlapping UTC times."""
+    by_lead = {}
+    for s in stations:
+        for shift in s.shifts:
+            by_lead.setdefault(shift.lead, []).append((shift.begin, shift.end, s.id))
+    for lead, assignments in sorted(by_lead.items()):
+        active = []
+        for start, end, station in sorted(set(assignments)):
+            active = [prior for prior in active if prior[1] > start]
+            for _, prior_end, prior_station in active:
+                if prior_station != station:
+                    until = min(end, prior_end)
+                    yield (lead, prior_station, station, start.isoformat(), until.isoformat(), minutes(start,until))
+            active.append((start,end,station))
+
+
 def exports(event, stations):
     controls, roster, intervals = [], [], []
     for s in stations:
@@ -138,16 +157,18 @@ def exports(event, stations):
         controls.append((event.name, event.nominal, decimal_text(stations[-1].km), *common,
                          s.role, ROLES[s.role], s.raw, s.unit, decimal_text(s.km), s.clock_km,
                          s.address, s.proof, local(s.begin, s.zone), local(s.end, s.zone),
-                         s.open_min, s.close_min, rule_keys(s)))
+                         s.open_min, s.close_min, rule_keys(s), local(stations[-1].end, s.zone),
+                         s.role == "control" and s.close_min > stations[-1].close_min))
         for sh in s.shifts:
             roster.append((*common, sh.lead, sh.service, local(sh.begin, s.zone), local(sh.end, s.zone),
                            minutes(sh.begin, sh.end), max(0, minutes(max(s.begin, sh.begin), min(s.end, sh.end)))))
         for kind, a, b in coverage(s):
             intervals.append((*common, kind, local(a, s.zone), local(b, s.zone), minutes(a, b)))
     return {
+        "staff-conflicts.csv": csv_text("lead station_a station_b start_utc end_utc overlap_minutes", staff_conflicts(stations)),
         "rider-card.txt": rider(event, stations),
         "station-sheets.txt": duty(event, stations),
-        "controls.csv": csv_text("event nominal_km actual_total_km station name timezone role timing raw_distance unit actual_km timing_km address proof opens closes opens_elapsed_min closes_elapsed_min rules", controls),
+        "controls.csv": csv_text("event nominal_km actual_total_km station name timezone role timing raw_distance unit actual_km timing_km address proof opens closes opens_elapsed_min closes_elapsed_min rules official_finish pacing_past_finish", controls),
         "duty.csv": csv_text("station name timezone lead service shift_from shift_until shift_min inside_window_min", roster),
         "coverage.csv": csv_text("station name timezone status interval_from interval_until minutes", intervals),
         "rules.csv": csv_text("rule_id meaning source_url", ((key, *value) for key, value in RULES.items())),

@@ -13,7 +13,7 @@ LIMITS = {200: 810, 300: 1200, 400: 1620, 600: 2400, 1000: 4500}
 BANDS = [(200, 34, 15), (400, 32, 15), (600, 30, 15),
          (1000, 28, Fraction("11.428")), (1200, 26, Fraction("13.333"))]
 ROLES = {"start": "Timed start", "control": "Advisory pacing", "finish": "Timed finish"}
-STAMP = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?:Z|[+-]\d\d:\d\d)?\Z", re.ASCII)
+STAMP = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?\Z", re.ASCII)
 UTC = timezone.utc
 
 

@@ -86,10 +86,12 @@ class Ledger:
                       for k in SCHEMA}
         self.batches, self.preps, self.policy = {}, {}, {}
         self.scopes, self.counts = defaultdict(dict), {}
+        self.batch_sources = {}
         for w, r in table(self.blobs['batches.csv'], 'batches.csv'):
             require(r, 'batch_id', w)
             mean = num(r['mean_spores_per_tablet'], w, positive=True, optional=True)
             insert(self.batches, r['batch_id'], mean, w)
+            self.batch_sources[r['batch_id']] = w
         samples = {}
         for w, r in table(self.blobs['preparations.csv'], 'preparations.csv'):
             require(r, 'prep_id sample_id core depth_cm', w)
@@ -101,6 +103,7 @@ class Ledger:
             key = r['core'], r['sample_id']
             if samples.setdefault(key, r['depth_cm']) != r['depth_cm']:
                 raise DataError(f'{w}: conflicting sample depth for {key!r}')
+            r['source_row'] = w
             insert(self.preps, r['prep_id'], r, w)
         if not self.preps:
             raise DataError('preparations.csv: at least one preparation is required')
@@ -108,6 +111,7 @@ class Ledger:
             require(r, 'taxon definition', w)
             if r['in_sum'] not in ('0', '1'):
                 raise DataError(f'{w}: in_sum must be 0 or 1')
+            r['source_row'] = w
             insert(self.policy, r['taxon'], r, w)
         if not any(r['in_sum'] == '1' for r in self.policy.values()):
             raise DataError('policy.csv: include at least one taxon')
@@ -156,6 +160,8 @@ class Ledger:
         markers = total(scope['marker_count'] for scope in scopes.values())
         mean = self.batches.get(p['batch_id'])
         added = mean * p['tablets'] if mean is not None and p['tablets'] is not None else None
+        if p['tablets'] == 0:
+            added = 0
         percent_issues, conc_issues = [], []
         if denominator is None:
             percent_issues.append('pollen_sum_incomplete')
@@ -196,12 +202,14 @@ class Ledger:
             for t, rule in self.policy.items():
                 n, line = self.counts.get((prep, sid, t), (None, None))
                 parts.append(dict(taxon=t, count=fmt(n), in_sum=rule['in_sum'],
-                                  definition=rule['definition'], source=line))
+                                  definition=rule['definition'], source=line, policy_row=rule['source_row']))
             scopes.append(dict(scope=sid, slide=s['slide'], first_field=s['first_field'],
                                last_field=s['last_field'], marker_count=fmt(s['marker_count']),
                                source=s['source_row'], counts=parts))
         return dict(profile=[dict(zip(PROFILE, row)) for row in profile],
-                    audit=dict(zip(AUDIT, audit)), scopes=scopes)
+                    audit=dict(zip(AUDIT, audit)), scopes=scopes,
+                    preparation_row=self.preps[prep]['source_row'],
+                    batch_row=self.batch_sources.get(self.preps[prep]['batch_id']))
 
     def export(self, dest):
         paths = ('profile.csv', 'audit.csv', 'missing.csv')

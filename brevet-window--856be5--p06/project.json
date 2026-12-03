@@ -4,9 +4,15 @@
   "title": "Brevet Window · 长途骑行检查站工作单",
   "category": "C",
   "core_mechanism": "按计时公里跨段积分，名义距离决定 ACP 终点限时；以 UTC 分钟统一计算并发支援班次和未覆盖区间，再按各站当地时区打印骑手卡与值守单。",
-  "keywords": ["randonneuring", "ACP brevet", "interval union", "timezone", "volunteer scheduling"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "keywords": [
+    "randonneuring",
+    "ACP brevet",
+    "interval union",
+    "timezone",
+    "volunteer scheduling"
+  ],
+  "version": "3.0-rc1",
+  "status": "V2 修正与 V3 深化已实施，待独立复验",
   "run": "python3 main.py examples/event.json examples/route.csv --shifts examples/shifts.csv --print stations --station MILL",
   "demo": "demo/mill-duty.txt",
   "review": null
