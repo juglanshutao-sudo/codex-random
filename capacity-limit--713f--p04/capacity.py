@@ -67,6 +67,9 @@ def thermal(e, c):
     # reconstructible from a finite capacity times a measured temperature change.
     residual = None if c == 0 else HOT_CAPACITY*((HOT_IN-hot_out) - (cold_out-COLD_IN)/c)
     return {"duty_W": duty, "hot_out_C": hot_out, "cold_out_C": cold_out,
+            "hot_drop_K": e*span, "cold_rise_K": c*e*span,
+            "hot_change_lost": e*span > 0 and hot_out == HOT_IN,
+            "cold_change_lost": c*e*span > 0 and cold_out == COLD_IN,
             "energy_residual_W": residual}
 
 
@@ -93,23 +96,32 @@ def grid():
         yield from observations(0., c, "zero_ntu")
 
 
+def worst_case(rows):
+    worst = max(rows, key=lambda row: D(row["abs_error"]))
+    case = {key: worst[key] for key in ("group", "ntu", "k", "cr_hex", "epsilon", "reference",
+                                        "abs_error", "rel_error", "duty_W", "energy_residual_W")}
+    case["reference_duty_W"] = float(D(worst["reference"]) * D(90000))
+    return case
+
+
 def summarize(rows):
     result = {}
     for method in METHODS:
         sample = [r for r in rows if r["method"] == method and r["group"] == "primary"]
-        worst = max(sample, key=lambda r: D(r["abs_error"]))
+        all_cases = [r for r in rows if r["method"] == method]
+        boundaries = [r for r in all_cases if r["group"] != "primary"]
         upward = []
         for n in NTUS:
             values = [r["epsilon"] for r in sample if r["ntu"] == n]
             upward.extend(v - u for u, v in zip(values, values[1:]) if v > u)
-        result[method] = dict(worst={key: worst[key] for key in
-                                     ("ntu", "k", "cr_hex", "epsilon", "reference", "abs_error")},
+        result[method] = dict(worst=worst_case(sample), all_worst=worst_case(all_cases),
+                              boundary_worst=worst_case(boundaries),
                               outside_unit_interval=sum(not 0 <= r["epsilon"] <= 1 for r in sample),
                               increasing_steps=len(upward), neighbor_pairs=5*48,
                               largest_upward_step=max(upward, default=0),
                               max_abs_energy_residual_W=max(abs(r["energy_residual_W"]) for r in sample))
     return {"primary_points": sum(r["group"] == "primary" and r["method"] == "stable" for r in rows),
-            "total_rows": len(rows), "methods": result,
+            "total_points": len(rows) // len(METHODS), "total_rows": len(rows), "methods": result,
             "direct_above_1e-4": D(result["direct"]["worst"]["abs_error"]) > D("1e-4"),
             "stable_below_1e-14": D(result["stable"]["worst"]["abs_error"]) < D("1e-14")}
 

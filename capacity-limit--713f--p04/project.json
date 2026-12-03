@@ -7,12 +7,26 @@
   "purpose": "量化逆流换热器近等热容率工况的有效度与出口温度舍入误差",
   "core_mechanism": "预注册网格的直接分式、expm1 全分式和阈值基线与精确输入 Decimal 参照交叉比较",
   "format": "Python 数值研究 CLI",
-  "keywords": ["换热器", "有效度", "逆流", "浮点相消", "expm1", "NTU"],
+  "keywords": [
+    "换热器",
+    "有效度",
+    "逆流",
+    "浮点相消",
+    "expm1",
+    "NTU"
+  ],
   "directory": "capacity-limit--713f--p04",
   "owner": "/root/p04",
   "run": "python3 -B capacity.py sweep --out /tmp/capacity-replay",
   "demo": "evidence/capacity.png",
   "evidence": "docs/iterations.md",
-  "status": "independent_review_pending",
-  "version": "V1"
+  "status": "final_review_pending",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "source_manifest": "evidence/v3.sha256",
+  "initial_reviewers": [
+    "/root/demand",
+    "/root/ledger",
+    "/root/creative"
+  ]
 }

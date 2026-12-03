@@ -2,6 +2,7 @@ import math
 import unittest
 from decimal import Decimal as D
 
+from mesh import cell_effectiveness
 from capacity import evaluate, grid, observations, reference, summarize, thermal
 
 
@@ -37,6 +38,36 @@ class Counterflow(unittest.TestCase):
         for n,c in ((-1.,0.), (1.,-1.), (1.,1.1), (math.inf,1.), (1.,math.nan)):
             with self.assertRaises(ValueError):
                 evaluate(n,c)
+
+    def test_lost_outlet_temperature_and_neighbor_duty(self):
+        row = next(r for r in observations(1., 1e-18) if r["method"] == "stable")
+        self.assertTrue(row["cold_change_lost"])
+        self.assertFalse(row["hot_change_lost"])
+        self.assertEqual(row["cold_out_C"], 20.)
+        self.assertAlmostEqual(row["cold_rise_K"]/1e-17, 3.79272335297135)
+        self.assertAlmostEqual(row["energy_residual_W"], row["duty_W"])
+        rows = list(grid())
+        summary = summarize(rows)["methods"]["direct"]
+        self.assertEqual(summary["worst"]["group"], "primary")
+        self.assertEqual(summary["all_worst"], summary["boundary_worst"])
+        neighbor = summary["all_worst"]
+        self.assertEqual((neighbor["group"], neighbor["duty_W"], neighbor["energy_residual_W"]),
+                         ("last_float", 0., 0.))
+        self.assertEqual(D(neighbor["rel_error"]), 1)
+        self.assertAlmostEqual(neighbor["reference_duty_W"], 20769.23076923077)
+        self.assertAlmostEqual(evaluate(.3, 1.)["direct"], .3/1.3)
+
+    def test_independent_cell_refinement(self):
+        n, c = 3., .35
+        ref = float(reference(n, c))
+        errors = [abs(cell_effectiveness(n,c,m)-ref) for m in (16,64,256,1024)]
+        for old, new in zip(errors, errors[1:]):
+            self.assertTrue(15 < old/new < 17)
+        near = math.nextafter(1., 0.)
+        self.assertAlmostEqual(cell_effectiveness(.3,near,64), 3/13, places=15)
+        self.assertGreater(cell_effectiveness(.3, near, 64) - evaluate(.3, near)["direct"], .23)
+        with self.assertRaises(ValueError):
+            cell_effectiveness(10., 0., 1)
 
     def test_experiment_endpoints(self):
         rows = list(grid())
