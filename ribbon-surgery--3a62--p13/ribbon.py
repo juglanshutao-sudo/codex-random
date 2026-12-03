@@ -201,7 +201,12 @@ def load(source):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Inspect and edit orientable ribbon graphs on named darts.")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("record", "compose", "verify"):
+        from journal import main as journal_main
+        return journal_main(argv)
+    parser = argparse.ArgumentParser(description="Inspect and edit orientable ribbon graphs on named darts.",
+        epilog="Portable journals: ribbon.py compose GRAPH PLAN, or ribbon.py verify JOURNAL. Use each with --help.")
     sub = parser.add_subparsers(dest="op", required=True)
     for op, desc in [("inspect", "trace boundary walks and component Euler ledgers"),
                      ("dual", "turn each boundary into a vertex"),
@@ -213,12 +218,23 @@ def main(argv=None):
         if op in ("delete", "contract"):
             cmd.add_argument("edge", help="edge name from the JSON")
         if op != "inspect":
-            cmd.add_argument("--graph-only", action="store_true", help="emit reusable graph JSON")
+            output = cmd.add_mutually_exclusive_group()
+            output.add_argument("--graph-only", action="store_true", help="emit reusable graph JSON")
+            output.add_argument("--record", action="store_true", help="emit a self-contained, verifiable journal")
     args = parser.parse_args(argv)
     try:
         graph = load(sys.stdin.read() if args.graph == "-" else Path(args.graph).read_text(encoding="utf-8"))
         if args.op == "inspect":
             payload = graph.analyze()
+        elif args.record:
+            from journal import create
+            if args.op == "double-dual":
+                plan = [{"op": "dual"}, {"op": "dual"}]
+            elif args.op == "dual":
+                plan = [{"op": "dual"}]
+            else:
+                plan = [{"op": args.op, "edge": args.edge}]
+            payload = create(graph, plan)
         else:
             if args.op == "dual":
                 result, witness = graph.dual()
@@ -236,7 +252,7 @@ def main(argv=None):
                            "witness": witness, "graph": result.data()}
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
-    except (GraphError, OSError, UnicodeError, json.JSONDecodeError, RecursionError) as err:
+    except (ValueError, OSError, RecursionError) as err:
         print(f"ribbon: {err}", file=sys.stderr)
         return 2
 

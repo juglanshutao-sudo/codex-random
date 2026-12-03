@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 base = Path(__file__).resolve().parent
 def run(op, example, *args, ok=True):
@@ -31,6 +32,29 @@ def main():
     print("\n双对偶顶点对应",r["vertex_map"],"原名半边逐项后继对",r["successor_checks"])
     bad = run("inspect","broken",ok=False)
     print("\n错误输入",bad.returncode,bad.stderr.strip())
+
+    print("\n三步手术记录 · 复核磁盘文件")
+    cli = [sys.executable, "-B", str(base/"ribbon.py")]
+    source = base/"examples/disjoint.json"
+    plan = base/"examples/itinerary.json"
+    with tempfile.TemporaryDirectory() as temp:
+        record = Path(temp)/"journey.json"
+        with record.open("w", encoding="utf-8") as output:
+            subprocess.run(cli + ["compose", source, plan], stdout=output, check=True)
+        receipt = json.loads(subprocess.check_output(cli + ["verify", record, "--source", source,
+                                                           "--plan", plan]))
+        print("操作", receipt["operations"])
+        print("记录 SHA-256", receipt["journal_sha256"])
+        journal = json.loads(record.read_text())
+        for step in journal["steps"]:
+            print(" ", step["number"], step["operation"], compact(step["euler"]))
+        print("半边 p 的去向", journal["provenance"]["darts"]["p"])
+        print("半边 B 的去向", journal["provenance"]["darts"]["B"])
+        print("分裂来源", journal["steps"][0]["discs"]["hub/split"])
+        print("孤点来源", journal["provenance"]["final_discs"]["atoll"])
+        stale = subprocess.run(cli + ["verify", record, "--plan", base/"examples/stale-plan.json"],
+                               text=True, capture_output=True)
+        print("错误计划", stale.returncode, stale.stderr.strip())
 
 if __name__ == "__main__":
     main()
