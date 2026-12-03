@@ -52,10 +52,11 @@ def save(path, pcm):
         f.setparams((pcm.shape[1],2,RATE,0,'NONE','raw'))
         f.writeframes(pcm.astype('<i2').tobytes())
 
-def render():
+def mix_score(focus=None, window=(0, 120)):
+    """Render a performance and optionally retain one part in a requested interval."""
     RNG.bit_generator.state = np.random.PCG64(91208).state
-    audio = ROOT/'audio'
-    audio.mkdir(exist_ok=True)
+    left_bound, right_bound = (int(t * RATE) for t in window)
+    voice = None if focus is None else np.zeros((right_bound-left_bound, 2))
     mix = np.zeros((120*RATE,2), dtype=np.float64)
     rows = []
     for bar in read_score():
@@ -70,11 +71,30 @@ def render():
             for delay, amplitude, lr in [(0,1,(left,right)),(.013,.13,(right,left)),(.031,.066,(left,right)),(.057,.033,(right,left))]:
                 idx = h.frame+round(delay*RATE)
                 length = min(len(x),len(mix)-idx)
-                mix[idx:idx+length] += amplitude*x[:length,None]*lr
+                signal = amplitude*x[:length,None]*lr
+                mix[idx:idx+length] += signal
+                if h.lane == focus:
+                    lo, hi = max(idx,left_bound), min(idx+length,right_bound)
+                    if lo < hi:
+                        voice[lo-left_bound:hi-left_bound] += signal[lo-idx:hi-idx]
             rows.append([h.bar,bpm(h.bar),h.lane,h.tick,h.mark or 'x',h.frame])
     tail = round(RATE*.16)
     mix[-tail:] *= np.linspace(1,0,tail)[:,None]
-    pcm = np.rint(mix*(29190/np.abs(mix).max())).astype('<i2')
+    gain = 29190/np.abs(mix).max()
+    pcm = np.rint(mix*gain).astype('<i2')
+    if focus is not None:
+        # Match the master fade if the practice range includes the board closure.
+        begin = max(left_bound,len(mix)-tail)
+        if right_bound > begin:
+            fade = np.linspace(1,0,tail)[begin-(len(mix)-tail):right_bound-(len(mix)-tail)]
+            voice[begin-left_bound:] *= fade[:,None]
+        voice = np.rint(voice*gain).astype('<i2')
+    return pcm, voice, rows
+
+def render():
+    audio = ROOT/'audio'
+    audio.mkdir(exist_ok=True)
+    pcm, _, rows = mix_score()
     save(audio/'01-one-length.wav',pcm)
     with (ROOT/'evidence/events.csv').open('w') as f:
         w = csv.writer(f)
