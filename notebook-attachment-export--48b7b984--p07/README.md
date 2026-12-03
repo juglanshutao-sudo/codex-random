@@ -64,3 +64,5 @@ python checks/check_package.py upstream-out attachment.ipynb
 ```
 
 [需求、参照与取舍](evidence/references.md) · [独立发现与作者修复](reviews/tool-v1.md) · [验收约定](evidence/plan.md) · [阶段记录](evidence/versions.md) · [独立评审入口](review/README.md) · [原创部分许可](LICENSE)
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

@@ -59,3 +59,5 @@ MOCPy 默认存储的两份 RANGE 亦可直接传入。上面的 range_oracle �
 高水平目标是让第三方从任一输出格式完整还原所得区域，并能核对每一个整数区间。验收包括低阶枚举、无损父格回压、输入校验、真实 FITS 三种操作和独立库重读。版本过程见 [V0 验证](evidence/V0.md)、[V1 验证](evidence/V1.md)、[V2 并发修复](evidence/V2.md)、[V3 RANGE 互换](evidence/V3.md)。本工具以足迹作为几何区域取精确集合。对于以源数密度讨论不同分辨率下的非空像元，需另外确定科学工作分辨率。
 
 自创源码、合成示例及文档使用 [MIT 许可](LICENSE)。真实输入文件在 [sources.json](examples/sources.json) 逐项记录来源，仅提供重建脚本；真实示例制品为本项目计算的派生结果。GALEX、SDSS 与 CDS/MOCPy 保留各自原始资料的署名和权利。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

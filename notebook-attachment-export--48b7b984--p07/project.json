@@ -5,10 +5,10 @@
   "project_id": "20261202-48b7b984-P07",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_recheck",
+  "status": "研发通过独立复验",
   "run": "python export.py examples/cooling.ipynb lesson-out",
   "demo": "demo/lesson/book.md",
-  "review": "reviews/tool-v1.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "Jupyter",
     "nbformat",
@@ -17,5 +17,6 @@
     "MIME bundle",
     "图像导出",
     "内容寻址"
-  ]
+  ],
+  "verified_commit": "d0cad65e922f183b2dabcc16d7c4577283ec3a55"
 }

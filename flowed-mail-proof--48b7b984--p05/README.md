@@ -48,3 +48,5 @@ python tools/case_result.py newline.eml
 - 传输错误、解码错误、NUL 与部件选择错误退出 2。每份制品只处理一个 text/plain 部件。参考日期、决策与许可见[参照记录](evidence/references.md)。阶段记录见[验收记录](evidence/stages.md)。
 
 传输保护及两次改进的比较见[阶段证据](evidence/stages.md)。[独立评审](reviews/alpha-v1.md)发现的三处问题已修正。[最终独立复验](reviews/alpha-final.md)在固定版本重测通过。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

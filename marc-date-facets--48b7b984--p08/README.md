@@ -71,3 +71,5 @@ python -B -m unittest discover -s tests -v
 在 [1972 年样例](demo/calendar/facets.csv) 中，`e19uu0229` 有 24 个相容年。CSV 给出窗口内的 1972 和窗口外的 1904，二者都能组成合法的 2 月 29 日。如果只查 1971，窗口内见证为空，判定为 miss。年月日校验使用向前推算的公历；早期编目的原历法需要另行核对。
 
 `overlap_example` 是能使命中成立的一个解释，`disjoint_example` 是能使排除成立的一个解释。两列都有值就能核查 possible 的两个方向。点和 q 的值为单个年份，`compatible_year_count` 表示可选事件年的总数。跨度的示例如 `1970..1978`，表示一种与原编码相容的起止年推演。开放或未知终点的示例年份仅用于证明判定。两个见证均空时该角色证据不足。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)
