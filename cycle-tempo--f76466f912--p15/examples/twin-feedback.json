@@ -1,0 +1,12 @@
+{
+  "nodes": ["infeed", "sensor", "press", "handoff"],
+  "edges": [
+    {"id":"sample-A","from":"infeed","to":"sensor","weight":4},
+    {"id":"sample-B","from":"infeed","to":"sensor","weight":4},
+    {"id":"ack","from":"sensor","to":"infeed","weight":4},
+    {"id":"fixture","from":"press","to":"press","weight":4},
+    {"id":"enable","from":"sensor","to":"press","weight":4},
+    {"id":"send","from":"press","to":"handoff","weight":4},
+    {"id":"return","from":"handoff","to":"infeed","weight":0}
+  ]
+}

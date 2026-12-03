@@ -3,11 +3,11 @@
   "project_id":"20261202-f76466f912-P15",
   "title":"循环节拍",
   "category":"G",
-  "core_mechanism":"Karp 精确最大循环均值与临界环/节点势上下界证书",
+  "core_mechanism":"Karp 精确最大循环均值、紧边分量及带可验阈值的单边延时预算",
   "keywords":["重复事件图","最大循环均值","平行边","临界环","节点势","时序分析"],
-  "status":"V2 已修复独立评审边界",
-  "version":"V2",
+  "status":"V3 冻结，待独立复验",
+  "version":"V3",
   "run":"python3 tempo.py solve examples/inspection-cell.json",
-  "demo":"evidence/demo.txt",
-  "review":"studio V1 已评，大整数读回已修订，待复验"
+  "demo":"evidence/v3-demo.txt",
+  "review":"studio 已评 V1；V2 大整数读回与 V3 临界族、预算阈值待独立复验"
 }

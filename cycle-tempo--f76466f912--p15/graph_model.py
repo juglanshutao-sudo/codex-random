@@ -71,7 +71,8 @@ def allow_derived_decimal_width(graph):
     max_weight = max(abs(e.weight) for e in graph.edges)
     # b <= n; |a| <= n*max_weight. A simple transformed path has at most
     # n-1 edges, each of magnitude <= 2*n*max_weight.
-    bound = 2 * n * n * max(1, max_weight)
+    # The slack length of a return path additionally includes h[end]-h[start].
+    bound = 4 * n * n * max(1, max_weight)
     digits = 1 + bound.bit_length() * 30103 // 100000
     if digits > getter():
         sys.set_int_max_str_digits(digits)

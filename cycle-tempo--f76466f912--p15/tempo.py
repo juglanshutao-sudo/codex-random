@@ -6,7 +6,8 @@ import sys
 sys.dont_write_bytecode = True
 
 from graph_model import allow_derived_decimal_width, parse_graph, read_json
-from proof import verify
+from bottlenecks import critical_families, edge_budget
+from proof import verify, verify_budget
 from solver import solve
 
 
@@ -37,6 +38,13 @@ def main():
     compare.add_argument("graph")
     compare.add_argument("edge_id")
     compare.add_argument("weight", type=int)
+    family = commands.add_parser("families", help="list every critical component and its edges")
+    family.add_argument("graph")
+    family.add_argument("--json", action="store_true")
+    budget = commands.add_parser("budget", help="find the sharp delay-increase limit on one edge")
+    budget.add_argument("graph")
+    budget.add_argument("edge_id")
+    budget.add_argument("--json", action="store_true", help="export an independently verifiable threshold")
     args = cli.parse_args()
     try:
         graph = parse_graph(read_json(args.graph))
@@ -48,6 +56,29 @@ def main():
                 print(json.dumps(cert, ensure_ascii=False, indent=2))
             else:
                 summary(graph, cert)
+        elif args.command == "families":
+            report = critical_families(graph, cert)
+            if args.json:
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+            else:
+                print(f"Period {ratio(cert)}; {len(report['families'])} critical families")
+                for family in report["families"]:
+                    print("  Nodes:", ", ".join(family["nodes"]))
+                    print("  Critical edges:", ", ".join(family["edges"]))
+                print("Tight edges between components:", ", ".join(report["tight_between_components"]) or "(none)")
+        elif args.command == "budget":
+            report = edge_budget(graph, cert, args.edge_id)
+            status = verify_budget(graph, report)
+            if args.json:
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+            else:
+                print(f"Baseline period {ratio(cert)}; changing only {args.edge_id}")
+                print(f"Allowable increase: {report['headroom']}; absolute limit: {report['weight_limit']}")
+                print(f"Last safe integer: {report['max_safe_integer']}")
+                print("Threshold witness cycle:", " -> ".join([args.edge_id] + report["return_path"]))
+                print(f"At weight {report['first_breaching_integer']} this cycle averages "
+                      f"{report['first_breach_witness_mean']} time units / step")
+                print(status)
         else:
             changed = graph.changed(args.edge_id, args.weight)
             old = next(e.weight for e in graph.edges if e.id == args.edge_id)
