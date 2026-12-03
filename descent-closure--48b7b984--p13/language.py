@@ -104,7 +104,10 @@ def generators(functions):
                 continue
             rows = [["."] * len(rule["args"]) for _ in body["params"]]
             for j, expr in enumerate(rule["args"]):
-                if isinstance(expr, str):
+                if type(expr) is int and expr == 0:
+                    for old, name_of_param in enumerate(body["params"]):
+                        rows[old][j] = "<" if rule["when"].get(name_of_param) == "pos" else "="
+                elif isinstance(expr, str):
                     rows[body["params"].index(expr)][j] = "="
                 elif isinstance(expr, dict) and "pred" in expr:
                     rows[body["params"].index(expr["pred"])][j] = "<"

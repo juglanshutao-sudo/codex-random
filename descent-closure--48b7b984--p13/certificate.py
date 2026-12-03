@@ -34,7 +34,7 @@ def analyze(program, functions, budget):
             idempotents.append({"node":i, "strict_diagonal":diagonal})
             if not diagonal and witness is None:
                 witness = {"node":i, "path":path(table,i)}
-    return {"format":"descent-closure/1", "program_sha256":digest(program),
+    return {"format":"descent-closure/2", "program_sha256":digest(program),
             "budget":budget, "generators":{k:view(g) for k,g in edges.items()},
             "table":table, "idempotents":idempotents, "witness":witness,
             "omitted":node_view(omitted) if omitted else None,

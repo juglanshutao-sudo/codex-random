@@ -10,7 +10,7 @@ def same(a, b):
     return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 
 
-def direct(functions):
+def direct(functions, version):
     edges = {}
     for source, body in functions.items():
         for i, rule in enumerate(body["rules"], 1):
@@ -19,6 +19,8 @@ def direct(functions):
             rel = set()
             for old, param in enumerate(body["params"]):
                 for new, expr in enumerate(rule["args"]):
+                    if version >= 2 and type(expr) is int and expr == 0:
+                        rel.add((old, new, rule["when"].get(param) == "pos"))
                     if expr == param:
                         rel.add((old, new, False))
                     if expr == {"pred":param}:
@@ -50,13 +52,13 @@ def verify(program, functions, cert):
     fields = {"format", "program_sha256", "budget", "generators", "table", "idempotents",
               "omitted", "witness", "status"}
     require(isinstance(cert, dict) and set(cert) == fields, "invalid report fields")
-    require(cert["format"] == "descent-closure/1" and cert["program_sha256"] == digest(program),
+    require(cert["format"] in ("descent-closure/1","descent-closure/2") and cert["program_sha256"] == digest(program),
             "wrong certificate version or program digest")
     budget = cert["budget"]
     require(type(budget) is int and 1 <= budget <= 2048, "invalid budget")
     table = cert["table"]
     require(isinstance(table, list) and len(table) <= budget, "invalid table size")
-    edges = direct(functions)
+    edges = direct(functions, int(cert["format"].split("/")[-1]))
     expected_edges = {key:display(g,functions) for key,g in edges.items()}
     require(same(expected_edges,cert["generators"]), "generator mismatch")
     keys = []
