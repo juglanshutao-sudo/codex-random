@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "tokens": [
+    "a",
+    "a",
+    "a"
+  ],
+  "partition": 0.06911999999999997,
+  "log_partition": -2.671911154486337,
+  "spans": [
+    {
+      "i": 0,
+      "j": 1,
+      "label": "S",
+      "log_inside": -0.5108256237659907,
+      "log_outside": -2.1610855307203463,
+      "posterior": 1.0,
+      "log_posterior": 0.0
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "label": "S",
+      "log_inside": -1.9379419794061366,
+      "log_outside": -1.4271163556401458,
+      "posterior": 0.49999999999999994,
+      "log_posterior": -0.6931471805599454
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "label": "S",
+      "log_inside": -2.671911154486337,
+      "log_outside": 0.0,
+      "posterior": 1.0,
+      "log_posterior": 0.0
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "label": "S",
+      "log_inside": -0.5108256237659907,
+      "log_outside": -2.161085530720346,
+      "posterior": 1.0,
+      "log_posterior": 0.0
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "label": "S",
+      "log_inside": -1.9379419794061366,
+      "log_outside": -1.4271163556401458,
+      "posterior": 0.49999999999999994,
+      "log_posterior": -0.6931471805599454
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "label": "S",
+      "log_inside": -0.5108256237659907,
+      "log_outside": -2.1610855307203463,
+      "posterior": 1.0,
+      "log_posterior": 0.0
+    }
+  ],
+  "rules": [
+    {
+      "id": "fork",
+      "expected": 2.0000000000000004,
+      "log_expected": 0.6931471805599456
+    },
+    {
+      "id": "leaf-one",
+      "expected": 1.0000000000000007,
+      "log_expected": 5.551115123125783e-16
+    },
+    {
+      "id": "leaf-two",
+      "expected": 2.0000000000000004,
+      "log_expected": 0.6931471805599456
+    }
+  ]
+}

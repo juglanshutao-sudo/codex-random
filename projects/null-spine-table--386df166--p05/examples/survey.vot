@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" version="1.5">
+  <RESOURCE>
+    <TABLE ID="exposure" nrows="1">
+      <FIELD ID="run" name="run" datatype="short" />
+      <DATA>
+        <BINARY2>
+          <STREAM encoding="base64">AAAr</STREAM>
+        </BINARY2>
+      </DATA>
+    </TABLE>
+    <TABLE ID="stars" nrows="3">
+      <FIELD ID="source_id" name="source_id" datatype="long" />
+      <FIELD ID="ra" name="ra" datatype="double" />
+      <FIELD ID="dec" name="dec" datatype="double" />
+      <FIELD ID="band" name="band" datatype="char" arraysize="2" />
+      <FIELD ID="good" name="good" datatype="boolean" />
+      <FIELD ID="flags" name="flags" datatype="bit" arraysize="9" />
+      <FIELD ID="visit" name="visit" datatype="short" />
+      <FIELD ID="flux" name="flux" datatype="float" arraysize="*" />
+      <FIELD ID="snr" name="snr" datatype="float" />
+      <DATA>
+        <BINARY2>
+          <STREAM encoding="base64">AYAAAAAAAAAAZUApAAAAAAAAwCAAAAAAAABnAFSAgAABAAAAAkLGAABCxAAAQrAAAAAAAAAAAAAAAGZAKwAAAAAAAMAhAAAAAAAAcgBGAQAAAgAAAABAyAAAAAAAAAAAAAAAZ0AtAAAAAAAAwCIAAAAAAABpAFRAAAADAAAAAz/AAAC/AAAAQIAAAEBgAAA=</STREAM>
+        </BINARY2>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

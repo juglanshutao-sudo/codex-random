@@ -1,0 +1,5 @@
+line,block,station,date,time,reported,x_nt,y_nt,z_nt,vector_nt,reported_f_nt,reported_g_nt,difference_nt,method,quality,indicators
+7,1,TST,2024-02-29,00:00:00.000,DHZF,0.000000,300.000000,400.000000,500.000000,500.000000,,0.000000,f_independent,within,
+8,1,TST,2024-02-29,00:01:00.000,DHZF,0.000000,300.000000,400.000000,500.000000,490.000000,,10.000000,f_independent,exceeds,
+9,1,TST,2024-02-29,00:02:00.000,DHZF,,,400.000000,500.000000,502.000000,,-2.000000,f_independent,exceeds,D=missing
+10,1,TST,2024-02-29,00:03:00.000,DHZF,0.000000,300.000000,,,500.000000,,,f_independent,unavailable,Z=unobserved

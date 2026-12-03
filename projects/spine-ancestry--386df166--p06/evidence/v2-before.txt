@@ -1,0 +1,43 @@
+test_bom_pipe_matches_file (test_review.ReviewRegression.test_bom_pipe_matches_file) ... FAIL
+test_embedded_punctuation_is_data (test_review.ReviewRegression.test_embedded_punctuation_is_data) ... ok
+test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) ... 
+  test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t*^') ... FAIL
+  test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t!note') ... FAIL
+  test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t*M4/4') ... FAIL
+
+======================================================================
+FAIL: test_bom_pipe_matches_file (test_review.ReviewRegression.test_bom_pipe_matches_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/spine-ancestry--386df166--p06/tests/test_review.py", line 33, in test_bom_pipe_matches_file
+    self.assertEqual(piped.returncode, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t*^')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/spine-ancestry--386df166--p06/tests/test_review.py", line 21, in test_mixed_record_in_either_order
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t!note')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/spine-ancestry--386df166--p06/tests/test_review.py", line 21, in test_mixed_record_in_either_order
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_mixed_record_in_either_order (test_review.ReviewRegression.test_mixed_record_in_either_order) (row='4c\t*M4/4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/spine-ancestry--386df166--p06/tests/test_review.py", line 21, in test_mixed_record_in_either_order
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.590s
+
+FAILED (failures=4)
