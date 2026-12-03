@@ -89,6 +89,43 @@
     if (!Array.isArray(moves) || moves.length > 20) throw Error('回放过长或格式错误');
     return moves.reduce((s,m) => step(level,s,m), start(level));
   }
+  // Losing states have no winning descendants, so a doomed history crosses this
+  // boundary once. Prefer preserving the played swap to isolate the dispatch choice.
+  function diagnose(level, moves) {
+    const final = replay(level, moves);
+    if (solve(level, final).moves !== null) return null;
+    for (let turn = moves.length - 1; turn >= 0; turn--) {
+      const prefix = moves.slice(0, turn);
+      const before = replay(level, prefix);
+      const actual = moves[turn];
+      const other = actual[0] === 'L' ? 'R' : 'L';
+      for (const swap of [actual[0], other]) {
+        const forecast = preview(level, before, swap);
+        if (forecast.burnt.length) continue;
+        let best = null;
+        for (const sale of [...forecast.ready, '-']) {
+          const candidate = swap + sale;
+          if (candidate === actual) continue;
+          const next = step(level, before, candidate);
+          const tail = solve(level, next).moves;
+          if (tail !== null && (!best || tail.length < best.tail.length)) {
+            best = { candidate, tail };
+          }
+          // A deferred handoff changes only the sale decision, preserving the shelf swap.
+          if (swap === actual[0] && sale === '-' && tail !== null) {
+            best = { candidate, tail };
+            break;
+          }
+        }
+        if (best) {
+          return { beat:turn+1, prefix, actual, alternate:best.candidate,
+            witness:[...prefix, best.candidate, ...best.tail] };
+        }
+      }
+    }
+    return null;
+  }
+
   function encode(level, moves) {
     replay(level,moves);
     return ['HR1',level.id,...moves].join('/');
@@ -100,5 +137,5 @@
     if (version !== 'HR1' || !level) throw Error('回放版本或合约编号无效');
     return { level, moves, state:replay(level,moves) };
   }
-  globalThis.Heatwork = { start,preview,step,solve,replay,encode,decode,ruleFor,idFor };
+  globalThis.Heatwork = { start,preview,step,solve,replay,diagnose,encode,decode,ruleFor,idFor };
 })();

@@ -53,6 +53,9 @@
   function render(){
     const lIndex=levels.indexOf(level), predicted=pending?E.preview(level,state,pending):null;
     const shown=predicted || state;
+    const dueNow=predicted ? level.rules.map((r,i)=>({ id:E.idFor(i), due:r[2] }))
+      .filter(row=>row.due===predicted.beat && !state.ledger.some(p=>p.id===row.id))
+      .map(row=>row.id) : [];
     $('book').value=level.id;
     $('brief').textContent=level.brief;
     $('beat').innerHTML=pad(state.beat)+'<span> / '+pad(Math.max(...level.rules.map(r=>r[2])))+'</span>';
@@ -87,15 +90,18 @@
         (lIndex<levels.length-1?'<button class="primary" id="next">下一册 →</button>':'<span>终册完成</span>')+
         '<button id="see-ledger">查看交单记录</button>';
     }else if(state.status==='lost'){
-      html='<strong>本班失约</strong><span>'+loss(state)+'</span><button class="primary" id="retry">撤销末拍</button>';
+      html='<strong>本班失约</strong><span>'+loss(state)+'</span><button class="primary" id="retry">撤销末拍</button><button id="inspect-loss">回看分岔</button>';
     }else if(!predicted){
       html='<span class="step">第一步</span><span>选一对相邻器架，预演换位后的点数。</span>';
     }else if(predicted.burnt.length){
       html='<span class="step">超窗预警</span><span>'+predicted.burnt.map(id=>order(id).short).join('、')+' 将超窗。可改换另一对。</span><button data-sale="-" id="confirm">照此结算</button>';
     }else{
       html='<span class="step">第二步</span><span>'+(predicted.ready.length?'交一件，或暂缓。':'尚无可交件，暂缓进入下一拍。')+'</span>'+
-        predicted.ready.map(id=>'<button class="primary" data-sale="'+id+'">交'+order(id).short+'</button>').join('')+
+        predicted.ready.map(id=>'<button class="primary" data-sale="'+id+'">交'+order(id).short+(dueNow.includes(id)?' · 本拍截止':'')+'</button>').join('')+
         '<button data-sale="-" id="confirm">暂缓交单</button>';
+    }
+    if(dueNow.length) {
+      html='<div class="due-note">本拍截止 · '+dueNow.map(id=>order(id).short).join('、')+'</div>'+html;
     }
     $('decision').innerHTML=html;
     $('undo').disabled=!moves.length&&!pending;
@@ -130,7 +136,15 @@
   function hint(){
     if(state.status!=='play')return;
     const p=E.solve(level,state);
-    if(p.moves===null){say('从当前局面已无完整交付路径。撤销上一拍可回查分岔。');return;}
+    if(p.moves===null){
+      const trace=E.diagnose(level,moves);
+      say('从当前局面已无完整交付路径。第 '+trace.beat+' 拍仍有可行替代。 ');
+      const button=document.createElement('button');
+      button.textContent='回看分岔';
+      button.onclick=()=>showFork(trace);
+      $('message').append(button);
+      return;
+    }
     const [s,d]=p.moves[0];
     say('最短余程 '+p.moves.length+' 拍。下一拍换'+(s==='L'?'左':'右')+'两架，'+(d==='-'?'暂缓交单':'交'+order(d).short)+'。');
   }
@@ -138,6 +152,45 @@
     $('dialog-title').textContent=title;
     $('dialog-body').innerHTML=body;
     if(!$('modal').open)$('modal').showModal();
+  }
+  function describeMove(move){
+    return '换'+(move[0]==='L'?'左':'右')+'两架，'+(move[1]==='-'?'暂缓交单':'交'+order(move[1]).short);
+  }
+  function handoff(before,after){
+    const additions=after.racks.flatMap((item,i)=>{
+      if(!item || item.id.charCodeAt(0)-65<before.front)return [];
+      return [order(item.id).short+'以 0 点补入架 '+['I','II','III'][i]];
+    });
+    if(additions.length)return additions.join('、')+'。';
+    if(before.front<level.rules.length)return '队首'+order(E.idFor(before.front)).short+'仍在候补。';
+    return '队列已空。';
+  }
+  function showFork(trace){
+    if(!trace)return;
+    const before=E.replay(level,trace.prefix);
+    const actual=E.step(level,before,trace.actual);
+    const alternate=E.step(level,before,trace.alternate);
+    modal('第 '+trace.beat+' 拍的分岔',
+      '<p>这是本次记录中，最后一次仍能选择完整交付路线的时刻。</p>'+
+      '<div class="fork-cards"><section><h3>实际走法</h3><strong>'+describeMove(trace.actual)+'</strong><p>'+handoff(before,actual)+'</p><p>'+
+      (actual.status==='lost'?loss(actual):'从拍末起，所有后续分支均无法交齐。')+'</p></section>'+
+      '<section><h3>可行替代</h3><strong>'+describeMove(trace.alternate)+'</strong><p>'+handoff(before,alternate)+'</p><p>这条路径在第 '+trace.witness.length+' 拍交齐。</p></section></div>'+
+      '<h3>试读替代路径</h3><div class="record-state" id="fork-frame" aria-live="polite"></div>'+
+      '<div class="row"><button id="fork-prev">← 前一拍</button><button id="fork-next" class="primary">后一拍 →</button></div>'+
+      '<p class="fork-note">试读保留当前局面。回到原局，撤销 '+(moves.length-trace.prefix.length)+' 拍可亲自改选。</p>');
+    let index=trace.beat;
+    function update(){
+      const s=E.replay(level,trace.witness.slice(0,index));
+      const step=index===trace.prefix.length?'分岔前':describeMove(trace.witness[index-1]);
+      $('fork-frame').innerHTML='<strong>第 '+pad(index)+' / '+pad(trace.witness.length)+' 拍</strong><span>'+step+'</span><span>'+
+        s.racks.map(item=>item?order(item.id).short+' '+item.heat:'空架').join(' ｜ ')+'</span><span>'+
+        '已交 '+s.ledger.length+' / '+level.rules.length+(s.status==='won'?' · 本班齐单':'')+'</span>';
+      $('fork-prev').disabled=index===trace.prefix.length;
+      $('fork-next').disabled=index===trace.witness.length;
+    }
+    $('fork-prev').onclick=()=>{index--;update();};
+    $('fork-next').onclick=()=>{index++;update();};
+    update();
   }
   function showRecord(){
     displayIndex=moves.length;
@@ -174,6 +227,7 @@
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.sale)commit(b.dataset.sale);
     else if(b.id==='retry')undo();
+    else if(b.id==='inspect-loss')showFork(E.diagnose(level,moves));
     else if(b.id==='next')change(levels[levels.indexOf(level)+1]);
     else if(b.id==='see-ledger')showRecord();
   };

@@ -62,3 +62,30 @@ test('malformed, stale, terminal and oversized input rejects atomically',()=>{
   assert.throws(()=>E.replay(night,Array(22).fill('L-')));
   assert.throws(()=>E.preview(intro,E.start(intro),'N'));
 });
+test('forensics locate the earlier boundary even after multiple doomed turns and do not mutate history',()=>{
+  const history=['L-','LB','RD','L-'];
+  const s=E.replay(slow,history);
+  assert.equal(s.status,'play');
+  const result=E.diagnose(slow,history);
+  assert.deepEqual(result.prefix,['L-','LB']);
+  assert.equal(result.beat,3);assert.equal(result.actual,'RD');assert.equal(result.alternate,'R-');
+  assert.equal(result.witness[result.beat-1],result.alternate);
+  assert.equal(E.replay(slow,result.witness).status,'won');
+  assert.equal(E.solve(slow,E.replay(slow,history.slice(0,3))).moves,null);
+  assert.deepEqual(E.replay(slow,history),s);
+  const alternate=E.replay(slow,result.witness.slice(0,3));
+  assert.equal(alternate.front,4);assert.equal(s.front,5);
+});
+test('diagnosis finds a losing swap, a late sale, an overfire; viable or malformed records are handled',()=>{
+  for(const [l,moves,beat] of [[wings,['R-'],1],[intro,['LB','L-','LA'],3],[intro,['L-','R-'],2]]){
+    const d=E.diagnose(l,moves);
+    assert.equal(d.beat,beat);
+    assert.equal(d.actual,moves[beat-1]);
+    assert.equal(E.replay(l,d.witness).status,'won');
+    assert.deepEqual(d.prefix,moves.slice(0,beat-1));
+    if(l===wings)assert.equal(d.alternate,'L-');
+  }
+  assert.equal(E.diagnose(intro,[]),null);
+  assert.equal(E.diagnose(intro,['LB','LC','LA']),null);
+  assert.throws(()=>E.diagnose(intro,['QQ']));
+});
