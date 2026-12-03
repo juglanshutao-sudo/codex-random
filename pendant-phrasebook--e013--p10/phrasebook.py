@@ -1,0 +1,75 @@
+"""Compile an editable melody into rehearsal materials."""
+import argparse
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+from model import name, solve, validate
+
+
+def load(path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"重复字段 {key!r}。")
+            obj[key] = value
+        return obj
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def serial(value):
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="四孔练习簿 · 制作纸卡与节拍试听")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for action, desc in [("check", "查看完整移调证明"), ("build", "导出练习包到全新目录")]:
+        cmd = commands.add_parser(action, help=desc)
+        cmd.add_argument("source", type=Path)
+        if action == "build":
+            cmd.add_argument("output", type=Path)
+            cmd.add_argument("--shift", type=int, help="固定移调半音数")
+    args = parser.parse_args()
+    score = load(args.source)
+    chart, events = validate(score)
+    proof = solve(chart, events)
+    legal = proof["legal_shifts"]
+    if args.command == "check" or not legal:
+        print(serial(proof), end="")
+        return 0 if legal else 2
+    shift = args.shift if args.shift is not None else score.get("shift")
+    if shift is None:
+        shift = min(legal, key=lambda v: (abs(v), v))
+    if type(shift) is not int or shift not in legal:
+        raise ValueError(f"移调 {shift!r} 不可用；可行半音数为 {legal}。")
+    from engrave import cards
+    from rehearsal import write_wav
+    target = args.output
+    if target.exists() or target.is_symlink():
+        raise ValueError(f"目录 {target} 已存在。请给新版取一个新目录名。")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=target.parent) as sandbox:
+        bundle = Path(sandbox) / "bundle"
+        bundle.mkdir()
+        cards(bundle / "teacher.pdf", score, events, chart, shift, False)
+        cards(bundle / "recall.pdf", score, events, chart, shift, True)
+        write_wav(bundle / "rehearsal.wav", score, events, shift)
+        (bundle / "source.json").write_text(serial({**score, "shift": shift}), encoding="utf-8")
+        proof["chosen_shift"] = shift
+        proof["mapping"] = {name(p): name(p+shift) for p in sorted(
+            {e.pitch for e in events if e.pitch is not None})}
+        (bundle / "proof.json").write_text(serial(proof), encoding="utf-8")
+        bundle.rename(target)
+    print(f"{target} · 移调 {shift:+d} 半音 · {len(score['bars'])} 小节 · {score['tempo']} BPM")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, ImportError) as exc:
+        print(f"排练卡未生成：{exc}", file=sys.stderr)
+        sys.exit(1)
