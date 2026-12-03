@@ -10,8 +10,8 @@
   "run": "python -B experiment.py --rise-span .075 --arc-step .14 --load-step .27 --out /tmp/arch-demo",
   "demo": "evidence/matrix/rise-0.075/equilibrium.png",
   "verify": "python -B verify.py",
-  "review": "reviews/",
+  "review": "reviews/acceptance.md",
   "version": "V3",
-  "status": "V3 能量深化与原始方法回归已冻结，待三方终审",
+  "status": "V3 已通过独立终验",
   "energy_demo": "evidence/matrix/rise-0.075/energy.png"
 }

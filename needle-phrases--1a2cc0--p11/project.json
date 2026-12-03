@@ -1,14 +1,14 @@
 {
   "title": "针尖断句 · Needle Phrases",
-  "project_id": "needle-phrases--1a2cc0--p11",
+  "project_id": "20261202-1a2cc08d37-P11",
   "batch_id": "20261202-1a2cc08d37",
   "category": "D",
   "core_mechanism": "独立的读头关键帧轨和十六分推子轨生成可重演的分数帧重采样、倒放与停盘，导出原创短句和逐拍频带表。",
   "version": "V3",
-  "status": "V3 作者冻结，已提交独立复验",
+  "status": "V3 已通过独立终验",
   "run": "打开 index.html，或 python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/design-v1.md",
+  "review": "reviews/acceptance.md",
   "artifacts": [
     "examples/velvet-relay.wav",
     "examples/open-pendulum.wav",

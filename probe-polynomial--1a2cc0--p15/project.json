@@ -13,7 +13,7 @@
   "owner": "/root/p15",
   "claim_commit": "7c4a94f07264b10404333b11b5fcc7541e88faff",
   "version": "V3",
-  "status": "V3 已冻结，待独立复验",
+  "status": "V3 已通过独立终验",
   "format": "Python 标准库本地 CLI",
   "research": false,
   "keywords": [
@@ -25,7 +25,7 @@
   ],
   "run": "python probe.py recover examples/observations.json",
   "demo": "evidence/v1/reading.txt",
-  "review": "reviews/systems-v1.md",
+  "review": "reviews/acceptance.md",
   "source_and_evidence": "evidence/v3/freeze.sha256",
   "value_evidence": "REFERENCES.md"
 }

@@ -8,9 +8,9 @@
   "main_user_action": "运行带绑定冲突的宏，比较两条核心树，沿引用查回定义。",
   "core_mechanism": "固定元数词法模板宏、携带使用点环境的实参、定义点自由名、每次实例化的新绑定身份，以及朴素替换对照与按身份求值。",
   "version": "V3",
-  "status": "V3 已冻结，待独立终验",
+  "status": "V3 已通过独立终验",
   "run": "python -B cli.py examples/invoice.scm --explain 7:16",
   "verify": "python -B check_all.py",
   "demo": "evidence/v3-routes.txt",
-  "review": "reviews/systems-v1.md"
+  "review": "reviews/acceptance.md"
 }

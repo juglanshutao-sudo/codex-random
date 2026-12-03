@@ -23,16 +23,16 @@
   "research": true,
   "format": "离线 Python 科学实验 CLI 与数据图",
   "version": "V3",
-  "status": "V3 已冻结，待三方独立复验",
+  "status": "V3 已通过独立终验",
   "run": "python experiment.py measure --channel strong --cp 8 --offset -5",
-  "demo": "evidence/v1/window-response.png",
-  "review": "reviews/method-v1.md",
+  "demo": "evidence/v3/noise-frontier.png",
+  "review": "reviews/acceptance.md",
   "value_evidence": "PREREGISTRATION.md",
-  "source_and_evidence": "evidence/v3/freeze.sha256",
+  "source_and_evidence": "evidence/v3/release.sha256",
   "reviews": [
-    "reviews/sources-v1.md",
-    "reviews/method-v1.md",
-    "reviews/repro-v1.md"
+    "reviews/sources-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
   ],
   "summary": "在连续 QPSK 符号上扫描接收窗口，并用相同噪声对比零迫和正则化均衡的条件误差。"
 }

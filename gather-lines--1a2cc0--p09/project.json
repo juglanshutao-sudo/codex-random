@@ -5,8 +5,8 @@
   "category": "B",
   "core_mechanism": "整线计数与八邻连通对弈；可在当前或历史局面穷举每一着后的全部应手，按实盘规则标明一步胜着，并逐帧复现。",
   "version": "V3",
-  "status": "V3 已冻结，待原评审独立复验",
+  "status": "V3 已通过独立终验",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "reviews/p10-v1.md"
+  "review": "reviews/acceptance.md"
 }

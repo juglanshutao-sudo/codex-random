@@ -5,8 +5,8 @@
   "category": "G",
   "core_mechanism": "命名关联表或 Matrix Market 稀疏矩阵精确装配、交替图 Dulmage–Mendelsohn 粗细分解、局部 Hall 缺陷与命名块依赖证书。",
   "version": "V3",
-  "status": "Matrix Market 入口与公开稀疏基准已核验，待独立终审",
+  "status": "V3 已通过独立终验",
   "run": "python -B run.py examples/cooling-loop.json",
   "demo": "evidence/demo.txt",
-  "review": "reviews/p07-v1.md"
+  "review": "reviews/acceptance.md"
 }

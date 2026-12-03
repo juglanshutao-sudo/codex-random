@@ -5,8 +5,8 @@
   "category": "C",
   "core_mechanism": "按连续观测段的极小值转折分割基流与快流，在所有分块相位的共有日期上对比体积和基流指数。",
   "version": "V3",
-  "status": "V3 已冻结，待独立复验",
+  "status": "V3 已通过独立终验",
   "run": "python baseflow.py examples/difficult-run.csv my-water-year",
   "demo": "examples/water-year-2002/hydrograph.svg",
-  "review": "reviews/p08-v1.md"
+  "review": "reviews/acceptance.md"
 }

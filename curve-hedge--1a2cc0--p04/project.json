@@ -9,7 +9,7 @@
   "purpose": "测量曲线扭转和节点间局部变化下的固定现金流对冲误差",
   "core_mechanism": "逐笔指数折现、关键期限解析敞口、等资金权重约束投影和独立全价重估",
   "version": "V3",
-  "status": "待三方独立终审",
+  "status": "V3 已通过独立终验",
   "research": true,
   "demand_evidence": false,
   "keywords": [
@@ -19,7 +19,7 @@
   ],
   "run": "python3 -B curve_hedge.py --table examples/covered.json",
   "demo": "evidence/curve-shifts.png",
-  "review": "stages.md",
+  "review": "reviews/acceptance.md",
   "reviewers": [
     "/root/research_sources",
     "/root/research_methods",

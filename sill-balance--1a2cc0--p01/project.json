@@ -12,8 +12,8 @@
   "inputs_outputs": "河床形状、初始湖面、扰动幅值、网格与时间 → 配对流量剖面、背景与信号、守恒和网格对照",
   "research": true,
   "version": "V3",
-  "status": "V3 候选已冻结，待独立复验",
+  "status": "V3 已通过独立终验",
   "run": "python -B run.py case examples/sill.json --out /tmp/sill-example",
   "demo": "evidence/comparison.png",
-  "review": "reviews/method-v1.md"
+  "review": "reviews/acceptance.md"
 }
