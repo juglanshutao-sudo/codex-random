@@ -1,0 +1,13 @@
+{
+  "title": "运量对偶账 · Shipment Dual",
+  "project_id": "20261202-b2cfc3913f-P13",
+  "batch_id": "20261202-b2cfc3913f",
+  "category": "G",
+  "core_mechanism": "消去合同下界，辅助最大流找可行基线或阻割；全图残量负环消除，导出逐弧可独立验证的整数对偶势。",
+  "status": "V1 frozen; awaiting independent review",
+  "version": "V1",
+  "run": "python3 -B ship.py examples/harbor.json | python3 -B verify.py examples/harbor.json - --details",
+  "demo": "examples/harbor.json",
+  "review": "",
+  "keywords": ["最小费用流", "下界运输", "对偶势", "割证书", "独立验算", "negative cycle"]
+}

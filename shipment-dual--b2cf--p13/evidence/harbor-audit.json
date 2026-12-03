@@ -1,0 +1,86 @@
+{
+  "verified": "optimal",
+  "cost": 47,
+  "dual_bound": 47,
+  "gap": 0,
+  "net_shipments": {
+    "Port": 8,
+    "Hub": 0,
+    "City": -5,
+    "River": -3
+  },
+  "ledger": [
+    {
+      "arc": "city-contract",
+      "from": "Port",
+      "to": "City",
+      "lower": 2,
+      "flow": 2,
+      "upper": 6,
+      "unit_cost": 8,
+      "line_cost": 16,
+      "forward_rc": 4,
+      "reverse_rc": null
+    },
+    {
+      "arc": "hub-trunk",
+      "from": "Port",
+      "to": "Hub",
+      "lower": 0,
+      "flow": 7,
+      "upper": 9,
+      "unit_cost": 2,
+      "line_cost": 14,
+      "forward_rc": 0,
+      "reverse_rc": 0
+    },
+    {
+      "arc": "city-feeder",
+      "from": "Hub",
+      "to": "City",
+      "lower": 0,
+      "flow": 3,
+      "upper": 4,
+      "unit_cost": 2,
+      "line_cost": 6,
+      "forward_rc": 0,
+      "reverse_rc": 0
+    },
+    {
+      "arc": "river-feeder",
+      "from": "Hub",
+      "to": "River",
+      "lower": 0,
+      "flow": 4,
+      "upper": 5,
+      "unit_cost": 3,
+      "line_cost": 12,
+      "forward_rc": 0,
+      "reverse_rc": 0
+    },
+    {
+      "arc": "return-credit",
+      "from": "River",
+      "to": "Port",
+      "lower": 1,
+      "flow": 1,
+      "upper": 1,
+      "unit_cost": -1,
+      "line_cost": -1,
+      "forward_rc": null,
+      "reverse_rc": null
+    },
+    {
+      "arc": "river-direct",
+      "from": "Port",
+      "to": "River",
+      "lower": 0,
+      "flow": 0,
+      "upper": 3,
+      "unit_cost": 7,
+      "line_cost": 0,
+      "forward_rc": 2,
+      "reverse_rc": null
+    }
+  ]
+}
