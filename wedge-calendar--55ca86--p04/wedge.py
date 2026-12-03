@@ -80,10 +80,6 @@ class Frame:
         self.p = np.array([j for _, j in self.cells], dtype=int)
         sizes = calendar.sizes[self.c, self.p]
         self.n_people = int(sizes.sum())
-        delta = abs(self.p[:, None] - self.p)
-        cov = float(calendar.rho) * (self.c[:, None] == self.c) * calendar.decay**delta
-        cov += np.diag((1 - calendar.rho) / sizes)
-        self.factor = np.linalg.cholesky(cov)
         self.model = model
         if model == "period":
             self.z = np.eye(t)[self.p]
@@ -93,7 +89,22 @@ class Frame:
             self.z = np.ones((len(self.p), 1))
         else:
             raise ValueError("unknown time model")
-        self.zw = np.linalg.solve(self.factor, self.z)
+        # Lambda_min is bounded below by the independent sampling variance;
+        # lambda_max is bounded above by the largest row sum. Switch before
+        # double precision can erase the positive diagonal during construction.
+        self.precise = None
+        self.factor = None
+        floor = (1 - calendar.rho) / max(sizes, default=1)
+        bound = (t * calendar.rho + (1 - calendar.rho) / min(sizes, default=1)) / floor
+        if self.cells and bound > 1e7:
+            from precision import PrecisionGLS
+            self.precise = PrecisionGLS(self)
+        else:
+            delta = abs(self.p[:, None] - self.p)
+            cov = float(calendar.rho) * (self.c[:, None] == self.c) * calendar.decay**delta
+            cov += np.diag((1 - calendar.rho) / sizes)
+            self.factor = np.linalg.cholesky(cov)
+            self.zw = np.linalg.solve(self.factor, self.z)
         self.rank = int(np.linalg.matrix_rank(self.z)) if self.cells else 0
 
     def fit(self, switch):
@@ -109,13 +120,18 @@ class Frame:
             coef = np.linalg.lstsq(self.z, x, rcond=None)[0]
             answer["alias_time_coefficients"] = coef.tolist()
             return answer, None
-        xw = np.linalg.solve(self.factor, x)
-        residual = xw - self.zw @ np.linalg.lstsq(self.zw, xw, rcond=None)[0]
-        info = float(residual @ residual)
-        share = info / float(xw @ xw)
-        answer.update(information=info, se=1 / math.sqrt(info),
+        if self.precise is None:
+            xw = np.linalg.solve(self.factor, x)
+            residual = xw - self.zw @ np.linalg.lstsq(self.zw, xw, rcond=None)[0]
+            info = float(residual @ residual)
+            share = info / float(xw @ xw)
+            weights = np.linalg.solve(self.factor.T, residual / info)
+            backend = "binary64-cholesky"
+        else:
+            info, share, weights = self.precise.fit(x)
+            backend = "80-digit-block-gls"
+        answer.update(information=info, se=1 / math.sqrt(info), numerical_backend=backend,
                       residual_energy_fraction=share, weak_numerical_contrast=share < 1e-8)
-        weights = np.linalg.solve(self.factor.T, residual / info)
         return answer, weights
 
     def minimal_loss(self, switch):

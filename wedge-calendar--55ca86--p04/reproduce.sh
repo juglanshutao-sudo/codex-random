@@ -13,3 +13,4 @@ python3 wedge.py search demo/service.json --csv "$out/schedules.csv" > "$out/ran
 python3 study.py --out "$out"
 python3 verify.py > "$out/verification.txt"
 cat "$out/verification.txt"
+python3 review_checks.py --out "$out"
