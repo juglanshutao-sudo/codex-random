@@ -1,0 +1,14 @@
+test_all_histories_through_ten (test_mint.MintTests.test_all_histories_through_ten) ... ok
+test_coin_subsets_and_first_lock (test_mint.MintTests.test_coin_subsets_and_first_lock) ... ok
+test_poison_and_proof_tampering (test_mint.MintTests.test_poison_and_proof_tampering) ... ok
+test_rules_and_reference (test_mint.MintTests.test_rules_and_reference) ... ok
+test_collision_resume_and_parallel_turn (test_save.SaveTests.test_collision_resume_and_parallel_turn) ... ok
+test_copy_and_missing_directory (test_save.SaveTests.test_copy_and_missing_directory) ... ok
+test_failed_publication_preserves_previous_bytes (test_save.SaveTests.test_failed_publication_preserves_previous_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.590s
+
+OK
+Histories checked: 45491 poison endings: 45491 distinct positions: 237
+Coin subsets checked: 1023
