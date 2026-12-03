@@ -55,29 +55,42 @@ def sample_variance(values):
 
 
 def pearson(xs, ys, names, tolerance):
+    xs, ys = list(map(Fraction, xs)), list(map(Fraction, ys))
     for values, label in zip((xs, ys), names):
-        span = max(values) - min(values)
+        maximum = max(values)
+        span = maximum - min(values)
         if span == 0:
             return dict(value=None, status=f'constant:{label}')
-        if span <= max(values)*tolerance:
+        if span / maximum <= tolerance:
             return dict(value=None, status=f'near_constant:{label}')
     xbar, ybar = mean(xs), mean(ys)
     dx = [x-xbar for x in xs]
     dy = [y-ybar for y in ys]
     gram = sum(x*y for x,y in zip(dx,dy))
-    scale = (sum(x*x for x in dx)*sum(y*y for y in dy)).sqrt()
-    return dict(value=float(gram/scale), status='defined')
+    squared = gram**2 / (sum(x*x for x in dx)*sum(y*y for y in dy))
+    magnitude = (D(squared.numerator)/D(squared.denominator)).sqrt()
+    return dict(value=float(-magnitude if gram < 0 else magnitude), status='defined')
+
+
+def exact_sum(values):
+    # The least base-10 exponent fixes the integer unit of an exact sum.
+    # Extra places allow a carry when several values share the leading exponent.
+    places = max(v.adjusted() for v in values) - min(v.as_tuple().exponent for v in values)
+    with localcontext() as ctx:
+        ctx.prec = max(ctx.prec, places + len(str(len(values))) + 2)
+        return sum(values)
 
 
 def summarize(rows, ids, keep, pair, tolerance, proportional):
     records, ratios, xs, ys = [], [], [], []
     a,b = pair
     for sample, row in zip(ids, rows):
-        total = sum(row[k] for k in keep)
+        total = exact_sum([row[k] for k in keep])
         percentages = {k:100*row[k]/total for k in keep}
         x,y = percentages[a],percentages[b]
-        xs.append(x)
-        ys.append(y)
+        denominator = Fraction(total)
+        xs.append(Fraction(row[a]) / denominator)
+        ys.append(Fraction(row[b]) / denominator)
         if not proportional:
             ratios.append((x/y).ln())
         records.append(dict(sample=sample, denominator=str(total),
