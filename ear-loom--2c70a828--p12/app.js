@@ -88,20 +88,29 @@ function draw() {
     html+='<path class="gridline" d="M'+left+' '+y(n)+'H'+w+'"/><text class="axislabel" y="'+(y(n)+3)+'" x="1">'+note(n)+'</text>';
   }
   for(let i=0;i<8;i++) html+='<path stroke="#e4e2d9" stroke-dasharray="2 4" d="M'+col(i)+' 0V'+h+'"/>';
+  let strokes = '', markers = '';
   for (const ear of [0,1]) {
     if (pairs[0][ear]===null) continue;
     const color=ear===0?'#ad442d':'#34638a';
     const points=pairs.map((p,i)=>col(i)+','+y(p[ear])).join(' ');
-    html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.8" '+(ear?'stroke-dasharray="6 4"':'')+' points="'+points+'"/>';
+    strokes+='<polyline fill="none" stroke="'+color+'" stroke-width="2.8" '+(ear?'stroke-dasharray="6 4"':'')+' points="'+points+'"/>';
     pairs.forEach((p,i)=>{
       const pitch=p[ear], x=col(i), yy=y(pitch);
-      if(ear) html+='<rect x="'+(x-3.7)+'" y="'+(yy-3.7)+'" width="7.4" height="7.4" fill="'+color+'" transform="rotate(45 '+x+' '+yy+')"/>';
-      else html+='<circle cx="'+x+'" cy="'+yy+'" r="4.4" fill="'+color+'"/>';
-      const other=p[1-ear], above=other===null||pitch>other||(pitch===other&&ear===0);
-      html+='<text text-anchor="middle" class="pitchlabel" fill="'+color+'" x="'+x+'" y="'+(yy+(above?-8:16))+'">'+note(pitch)+'</text>';
+      const other=p[1-ear], unison=pitch===other;
+      if (ear===1) {
+        const half=unison ? 2.5 : 3.7;
+        markers+='<rect x="'+(x-half)+'" y="'+(yy-half)+'" width="'+(2*half)+'" height="'+(2*half)+'" fill="'+color+'" transform="rotate(45 '+x+' '+yy+')"/>';
+      } else if (unison) {
+        markers+='<circle cx="'+x+'" cy="'+yy+'" r="6.6" stroke="'+color+'" stroke-width="2.5" fill="var(--sheet)"/>';
+      } else {
+        markers+='<circle cx="'+x+'" cy="'+yy+'" r="4.4" fill="'+color+'"/>';
+      }
+      const above=other===null||pitch>other||(unison&&ear===0);
+      const labelOffset=above ? (unison ? -11 : -8) : (unison ? 18 : 16);
+      markers+='<text text-anchor="middle" class="pitchlabel" fill="'+color+'" x="'+x+'" y="'+(yy+labelOffset)+'">'+note(pitch)+'</text>';
     });
   }
-  svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.innerHTML=html;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.innerHTML=html+strokes+markers;
 }
 function refreshHistory() {
   const history=$('history'), prior=history.value;
@@ -115,6 +124,11 @@ function refreshHistory() {
 }
 function refresh() {
   const i=model.selected, beat=model.beats[i], pair=channels(beat,model.mode);
+  ['legendLeft','legendRight'].forEach((id,side)=>{
+    const silent=pair[side]===null;
+    $(id).classList.toggle('muted-ear',silent);
+    $(id).querySelector('.mute').textContent=silent ? '静音' : '';
+  });
   $('beatNo').textContent=String(i+1).padStart(2,'0');
   $('a').value=String(beat.a); $('b').value=String(beat.b); $('route').value=String(beat.reverse);
   beatButtons.forEach((btn,j)=>{
