@@ -43,6 +43,34 @@ python3 -B test_protocol.py
 
 第一种 `send` 应答进入 `timer-armed`，接下来无 `cancel` 出边；第二种进入 `cancel-armed`，接下来无 `retry` 出边。修订仅在旧实现末尾增加两条边，分别允许这两个应答。改后 `pending` 能与两个实现状态各自闭合，总关系为四对。独立的子集乘积遍历在修改前后均只到达四种子集对，左右集合的空性始终相同，故任意长度的有限迹均相同。参见[修订模型及前后证书](examples/protocol)和[实际命令输出](evidence/v2/workflow.txt)。
 
+## 把失败分支保存成可重放的协议性质
+
+`formula` 从已经复验的失败证书提取一条 Hennessy–Milner 公式，导出前分别验证它在左初态为真、右初态为假。`holds` 只需一张新模型和公式文件，适用于针对旧故障的回归检查。协议案例生成的性质为 **〈send〉(〈cancel〉真 ∧ 〈retry〉真)**，即存在一次发送，其同一个后继能接受取消和重试。
+
+```sh
+cd examples/protocol
+python3 -B ../../branch_reply.py formula spec.json before.json before-proof.json -o /tmp/p16-send.json
+python3 -B ../../branch_reply.py holds before.json /tmp/p16-send.json --states
+python3 -B ../../branch_reply.py holds partial.json /tmp/p16-send.json --states
+python3 -B ../../branch_reply.py holds partial.json /tmp/p16-send.json --subformula 3 --states
+python3 -B ../../branch_reply.py holds after.json /tmp/p16-send.json --subformula 3 --states
+python3 -B ../../branch_reply.py compare spec.json partial.json -o /tmp/p16-partial.json
+python3 -B ../../branch_reply.py walk spec.json partial.json /tmp/p16-partial.json --choose 1
+cd ../..
+```
+
+| 实现版本 | 初态满足整式 | 满足子式 3「可取消且可重试」的状态 | 与规格强互模拟 |
+| --- | --- | --- | --- |
+| 旧实现 | 否 | 空集 | 否 |
+| 仅给计时器路径增加取消 | 是 | `timer-armed` | 否 |
+| 也给取消路径增加重试 | 是 | `timer-armed`、`cancel-armed` | 是 |
+
+部分修订让一个 `send` 后继满足了存在性要求。完整比较仍给出一个来自右方的攻击，沿 `send → cancel-armed` 可定位该路径缺失的 `retry`。修订后是否完全等价由新一轮比较及闭合关系核验确认。[逐步输出](evidence/v3/workflow.txt)
+
+**公式文件。** `branch-reply/hml-1` 是可重开的 JSON。每个结点仅引用较早的子式，根和子式编号从 0 起。相同子式可共享。算子 `diamond` 表示存在一条指定动作边，`box` 表示该动作的所有边；没有匹配边时，前者为假、后者为真。`and` 与 `or` 分别是合取与析取，零项时分别为真与假。动作保留输入 JSON 值。重放时 `holds` 输出 JSON 的 `holds` 布尔量，`--states` 列出满足当前子式的状态标识，命令正常执行退出 0。
+
+**构造原理。** 每个失败状态对有一条左真右假的子式。对于左侧攻击，用存在动作后继的模态包住所有防守子式的合取；左后继满足每一项，每个右应答至少违反自己的那一项。对于右侧攻击，将所有防守子式的析取置于全称动作模态下；每个左应答有一项成立，指定右后继违反全部项。由剔除轮次递增编译，避免在有共享分支的证书上展开重复的公式树。求值按子式一次计算各状态的真值集合。公式记录当前策略的一项可观察区别，规模随证书增长，未做全局最短公式优化或外部 HML 语法互换。
+
 ## 数据约定
 
 每个 UTF-8 JSON 输入包含且仅包含三个字段。以下是只有一条自环的完整输入。
@@ -70,7 +98,7 @@ python3 -B -m unittest -v
 python3 -B evidence/v0/probe.py
 python3 -B test_branch_reply.py --samples > /tmp/p16-repeated.jsonl
 cmp evidence/v1-random.jsonl /tmp/p16-repeated.jsonl
-sha256sum -c evidence/v2/sha256.txt
+sha256sum -c evidence/v3/sha256.txt
 ```
 
 固定种子 934922，共 120 对 1～6 状态图，44 对成立、76 对失败。每次保存两图、求解结论、签名基线和证书大小。另穷举全部 256 对二状态单标号图，直接枚举所有候选关系验证基线。回归覆盖左右交换、复制等价后继、重复边、重命名、不可达结点、循环、DAG 汇合、精确标签、删错分支、改轮次、残缺的正证书、导出重开和输入异常。阶段命令、变更及边界见 [阶段记录](STAGES.md)，实际原始结果见 [evidence](evidence)。

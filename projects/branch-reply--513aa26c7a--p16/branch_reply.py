@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 from lts import Invalid, load_graph, read_json, show
+from modal import distinguish, satisfy
 from solve import compare
 from verify import verify
 
@@ -86,38 +87,65 @@ def main():
     parser = argparse.ArgumentParser(description="比较有限标号迁移系统的强互模拟关系")
     sub = parser.add_subparsers(dest="command", required=True)
     for cmd, description in (("compare", "求解并导出证书"), ("check", "独立复验证书"),
-                             ("walk", "查看一次攻击及其所有合法应答")):
+                             ("walk", "查看一次攻击及其所有合法应答"),
+                             ("formula", "由失败证书导出对左初态成立的区分公式")):
         child = sub.add_parser(cmd, help=description)
         child.add_argument("left")
         child.add_argument("right")
-        if cmd == "compare":
-            child.add_argument("-o", "--output", help="证书路径，默认输出至 stdout")
-        else:
+        if cmd != "compare":
             child.add_argument("certificate")
+        if cmd in ("compare", "formula"):
+            child.add_argument("-o", "--output", help="写入 JSON，默认输出至 stdout")
         if cmd == "walk":
             group = child.add_mutually_exclusive_group()
             group.add_argument("--choose", nargs="+", type=int, default=[], help="从根开始的应答序号（从 1 起）")
             group.add_argument("--pair", nargs=2, type=int, help="成功证书中的左右状态索引（从 0 起）")
+    holds = sub.add_parser("holds", help="在单份模型上重放 Hennessy–Milner 公式")
+    holds.add_argument("model")
+    holds.add_argument("formula")
+    holds.add_argument("--subformula", type=int, help="改为检查指定的子公式编号")
+    holds.add_argument("--states", action="store_true", help="列出全部满足状态的原始标识")
     args = parser.parse_args()
     try:
+        if args.command == "holds":
+            model = load_graph(args.model)
+            formula, _ = read_json(args.formula)
+            chosen, satisfied = satisfy(model, formula, args.subformula)
+            result = {"subformula": chosen, "initial": model.states[model.initial],
+                      "holds": model.initial in satisfied}
+            if args.states:
+                result["satisfying_states"] = [model.states[i] for i in sorted(satisfied)]
+            print(show(result))
+            return 0
         left, right = load_graph(args.left), load_graph(args.right)
+        inputs = [args.left, args.right]
         if args.command == "compare":
             cert = compare(left, right)
             result = json.dumps(cert, indent=2) + "\n"
-            if args.output:
-                if Path(args.output).resolve() in (Path(args.left).resolve(), Path(args.right).resolve()):
-                    raise Invalid("输出路径与图输入相同")
-                save(args.output, result)
-                print("强互模拟" + ("成立" if cert["equivalent"] else "失败") + "。证书已写入", args.output)
-            else:
-                sys.stdout.write(result)
+            message = "强互模拟" + ("成立" if cert["equivalent"] else "失败") + "。证书已写入"
         else:
+            inputs.append(args.certificate)
             cert, _ = read_json(args.certificate)
             verify(left, right, cert)
             if args.command == "walk":
                 inspect(left, right, cert, args.choose, args.pair)
-            else:
+                return 0
+            if args.command == "check":
                 print("证书有效。强互模拟" + ("成立。" if cert["equivalent"] else "失败。"))
+                return 0
+            formula = distinguish(left, right, cert)
+            if left.initial not in satisfy(left, formula)[1] or right.initial in satisfy(right, formula)[1]:
+                raise Invalid("区分公式未在原模型对上复现结论")
+            # Preserve arbitrary exact-decimal labels in the portable JSON formula.
+            result = show(formula) + "\n"
+            message = "已核实公式在左初态为真、右初态为假。公式已写入"
+        if args.output:
+            if Path(args.output).resolve() in [Path(path).resolve() for path in inputs]:
+                raise Invalid("输出路径与输入相同")
+            save(args.output, result)
+            print(message, args.output)
+        else:
+            sys.stdout.write(result)
     except (OSError, ValueError, RecursionError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return 2
