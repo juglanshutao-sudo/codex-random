@@ -1,5 +1,6 @@
 """Continuous-domain coverage of two simple linear regression confidence bands."""
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, localcontext
 import math
 
 import numpy as np
@@ -9,7 +10,8 @@ from scipy.stats import f, t
 @dataclass
 class Design:
     x: np.ndarray
-    center: float
+    anchor: float
+    center_offset: float
     scale: float
     z: np.ndarray
 
@@ -18,14 +20,47 @@ class Design:
         x = np.asarray(values, dtype=float)
         if x.ndim != 1 or x.size < 3 or not np.isfinite(x).all():
             raise ValueError("design requires at least three finite numbers")
-        center = float(x.mean())
-        scale = float(np.linalg.norm(x-center)/math.sqrt(x.size))
-        if not math.isfinite(scale) or scale == 0:
-            raise ValueError("design must have finite positive spread")
-        return cls(x, center, scale, (x-center)/scale)
+        # All fits and queries share one local frame. The mean itself can fall
+        # between adjacent representable values of the original coordinate.
+        anchor = float(x[0])
+        with np.errstate(over="ignore", invalid="ignore"):
+            offsets = x-anchor
+            span = np.max(np.abs(offsets))
+            if not 0 < span < np.inf:
+                raise ValueError("design spread must be positive and representable")
+            center_offset = float(np.mean(offsets/span)*span)
+            centered = offsets-center_offset
+            scale = float(span*np.sqrt(np.mean((centered/span)**2)))
+        if not 0 < scale < np.inf:
+            raise ValueError("design scale must be positive and representable")
+        return cls(x, anchor, center_offset, scale, centered/scale)
+
+    @property
+    def center(self):
+        """Nearest floating-point display value; fit calculations use local offsets."""
+        return self.anchor+self.center_offset
+
+    def offset(self, x):
+        if x is None:
+            return self.center_offset
+        if isinstance(x, str):
+            try:
+                with localcontext() as ctx:
+                    ctx.prec = 1100
+                    delta = float(Decimal(x)-Decimal.from_float(self.anchor))
+            except (InvalidOperation,OverflowError):
+                raise ValueError("query coordinate must be a finite number") from None
+        else:
+            delta = float(x)-self.anchor
+        if not math.isfinite(delta):
+            raise ValueError("query offset must be finite")
+        return delta
 
     def standardize(self, x):
-        return (x-self.center)/self.scale
+        z = (self.offset(x)-self.center_offset)/self.scale
+        if not math.isfinite(z):
+            raise ValueError("standardized coordinate exceeds floating-point range")
+        return z
 
 
 def values_for(n, layout):
@@ -53,6 +88,8 @@ def projection(a, b, z):
 def interval_score(a, b, lo, hi):
     if not np.isfinite([lo, hi]).all() or hi < lo:
         raise ValueError("interval endpoints must be finite and ordered")
+    if lo == hi:
+        return projection(a, b, lo)
     endpoints = np.maximum(projection(a, b, lo), projection(a, b, hi))
     # The interior maximizing direction is parallel to (a,b).
     # modulo pi identifies opposite directions for absolute projection.
@@ -85,7 +122,7 @@ def fit(d, error):
     return centered*np.sqrt(n)/s, slope*np.sqrt(n)/s, s
 
 
-def generate(d, law, seed, repetitions):
+def generate(d, law, seed, repetitions, *, include_error=False):
     if not 2 <= repetitions <= 2000000:
         raise ValueError("use between 2 and 2000000 repetitions")
     rng = np.random.default_rng(seed)
@@ -96,9 +133,11 @@ def generate(d, law, seed, repetitions):
     for offset in range(0, repetitions, batch):
         err = draw(rng,min(batch,repetitions-offset),d,law)
         if first is None:
-            first = 1.5-.75*d.x+err[0]
+            first = err[0].copy()
         chunks.append(np.column_stack(fit(d,err)))
-    return np.vstack(chunks), first
+    raw = np.vstack(chunks)
+    y = 1.5-.75*d.x+first
+    return (raw, y, first) if include_error else (raw, y)
 
 
 def domain_scores(raw, z_point, intervals):
@@ -137,16 +176,27 @@ def summarize(d, raw, level, law, z_point, intervals):
             "domains":rows}
 
 
-def example(d, y, raw_row, level, xs):
+def example(d, y, raw_row, level, xs, first_error=None):
     a,b,s = raw_row
     n = len(y)
     c = critical(n,level)
     out = []
     for x in xs:
         z = d.standardize(x)
-        truth = 1.5-.75*x
-        fitted = truth+s*(a+b*z)/np.sqrt(n)
+        displayed_x = d.center if x is None else float(x)
+        truth = 1.5-.75*displayed_x
+        deviation = s*(a+b*z)/np.sqrt(n)
+        fitted = truth+deviation
         se = s*np.hypot(1,z)/np.sqrt(n)
-        out.append({"x":x,"mean":truth,"fit":fitted,
-                    **{m:[fitted-k*se,fitted+k*se] for m,k in c.items()}})
-    return {"x":d.x.tolist(),"y":y.tolist(),"s":float(s),"estimates":out}
+        relative_bounds = {m:[deviation-k*se,deviation+k*se] for m,k in c.items()}
+        out.append({"x":displayed_x,"x_offset":d.offset(x),"z":z,
+                    "mean":truth,"fit":fitted,"fit_minus_mean":deviation,
+                    "limits_minus_mean":relative_bounds,
+                    **{m:[truth+lo,truth+hi] for m,(lo,hi) in relative_bounds.items()}})
+    result = {"x":d.x.tolist(),"x_anchor":d.anchor,"center_offset":d.center_offset,
+              "y":y.tolist(),"s":float(s),"estimates":out}
+    if first_error is not None:
+        recovered = y-(1.5-.75*d.x)
+        result.update(error=first_error.tolist(),
+                      max_abs_error_lost_in_y=float(np.max(np.abs(first_error-recovered))))
+    return result

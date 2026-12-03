@@ -4,11 +4,17 @@
   "title": "整线置信带",
   "category": "F",
   "core_mechanism": "Working–Hotelling 回归带与点态 t 带，整线解析最坏方向和有限区间检验",
-  "keywords": ["regression", "Working–Hotelling", "simultaneous confidence band", "均值回归", "连续域覆盖"],
-  "status": "v1_frozen_for_review",
-  "version": "V1",
+  "keywords": [
+    "regression",
+    "Working–Hotelling",
+    "simultaneous confidence band",
+    "均值回归",
+    "连续域覆盖"
+  ],
+  "status": "v2_corrected",
+  "version": "V2",
   "run": "python run.py",
   "demo": "evidence/v1/demo.json",
-  "review": "待独立评审",
+  "review": "reproduction, literature, methods initial findings addressed; final review pending",
   "validation": "python -m unittest -v"
 }

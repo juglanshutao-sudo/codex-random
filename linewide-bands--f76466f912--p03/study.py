@@ -27,12 +27,12 @@ def study(dest):
         d = Design.build(values_for(n,layout))
         key = f"n{n}-{layout}-{law}"
         for seed in SEEDS:
-            raw,y = generate(d,law,seed,8000)
+            raw,y,err = generate(d,law,seed,8000,include_error=True)
             # Level changes reuse identical responses; one copy of the evidence.
             case = f"{key}-{seed}"
             if case not in samples:
-                np.savez_compressed(dest/(case+".npz"),stats=raw,x=d.x,first_y=y)
-                samples[case] = example(d,y,raw[0],.95,[d.center,d.x.min(),d.x.max()])
+                np.savez_compressed(dest/(case+".npz"),stats=raw,x=d.x,first_y=y,first_error=err)
+                samples[case] = example(d,y,raw[0],.95,[None,d.x.min(),d.x.max()],err)
             result = summarize(d,raw,level,law,0,BOUNDS)
             for row in result["domains"]:
                 rows.append(dict(n=n,layout=layout,law=law,level=level,seed=seed,
