@@ -213,9 +213,8 @@ def pair(s):
         raise ValueError("输入须为两个以逗号分隔的整数") from None
 
 
-def main():
-    parser = ArgumentParser(description="两种资源的一席 · 整任务准入实验")
-    parser.add_argument("--case", choices=CASES, default="tradeoff", help="内置案例")
+def add_pool_arguments(parser, cases=CASES, default="tradeoff"):
+    parser.add_argument("--case", choices=cases, default=default, help="内置案例")
     for key, title in (("capacity", "CPU,内存"), ("a", "A 每原任务需求"), ("b", "B 每原任务需求"),
                        ("arrival", "A,B 到达的派发时点")):
         parser.add_argument("--" + key, type=pair, help=title)
@@ -223,20 +222,30 @@ def main():
     parser.add_argument("--tie", choices=["AB", "BA"], default="AB", help="同优先级的决胜顺序")
     parser.add_argument("--admission", choices=["skip", "stop"], default="skip",
                         help="skip 跳过装不下者，stop 遇首个被选中且装不下者即停")
+
+
+def pool_from_args(args, cases=CASES):
+    values = [getattr(args, key) or default for key, default in
+              zip(("capacity", "a", "b", "arrival"), cases[args.case])]
+    return Pool(*values, args.split)
+
+
+def main():
+    parser = ArgumentParser(description="两种资源的一席 · 整任务准入实验")
+    add_pool_arguments(parser)
     parser.add_argument("--trace", action="store_true", help="逐步显示策略决策")
     parser.add_argument("--json", action="store_true", help="输出完整的机器可读记录")
     args = parser.parse_args()
-    values = [getattr(args, key) or default for key, default in
-              zip(("capacity", "a", "b", "arrival"), CASES[args.case])]
     try:
-        report = run(Pool(*values, args.split), args.tie, args.trace, args.admission, explain_stop=True)
+        pool = pool_from_args(args)
+        report = run(pool, args.tie, args.trace, args.admission, explain_stop=True)
     except ValueError as e:
         parser.error(str(e))
     if args.json:
         print(dumps(report, default=str, ensure_ascii=False, indent=2))
         return
-    print(f"两种资源的一席  /  总容量 {values[0]}   A {values[1]}   B {values[2]}")
-    print(f"到达 {values[3]}   平局 {args.tie}   细分 {args.split}   可行整数点 {report['feasible']}")
+    print(f"两种资源的一席  /  总容量 {pool.capacity}   A {pool.a}   B {pool.b}")
+    print(f"到达 {pool.arrival}   平局 {args.tie}   细分 {args.split}   可行整数点 {report['feasible']}")
     print("准入规则", {"skip": "跳过受阻者", "stop": "首选受阻即停"}[args.admission])
     print("策略      | A,B 细件数 | A,B 主导份额 | 原任务等价数 | CPU,内存余量")
     for name, row in report["policies"].items():

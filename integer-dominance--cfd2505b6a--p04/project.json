@@ -12,9 +12,9 @@
     "主导份额",
     "可复现研究"
   ],
-  "status": "v2_review_ready",
-  "version": "V2",
-  "run": "python ledger.py --case tradeoff --trace",
-  "demo": "evidence/v1/two-pool.png",
+  "status": "review_ready",
+  "version": "V3",
+  "run": "python frontier.py --case bend --floor 7/24",
+  "demo": "evidence/v3/frontier.png",
   "license": "MIT"
 }
