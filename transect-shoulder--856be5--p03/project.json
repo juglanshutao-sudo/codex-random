@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P03",
+  "title": "样线之外的漏检",
+  "category": "F",
+  "core_mechanism": "泊松样带抽稀、半正态条件距离似然与同观测有效半宽密度比较",
+  "keywords": [
+    "样线调查",
+    "有效半带宽",
+    "条件似然",
+    "可识别性",
+    "中心漏检"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python transect.py survey --out run/one",
+  "demo": "demo/study/density.png",
+  "review": "reviews/README.md",
+  "conclusion": "80公里、中心必检的窄尺度模拟中，校正降低平均绝对误差10.33个体/km²；中心检出率0.65时，估计接近19.5而真密度为30。",
+  "scope": "均匀泊松单个体、双侧矩形样线、精确距离和半正态单观察者检测。",
+  "reviewed_commit": "554c5da851b2c85143d75bf8f18adf9f6d37f1e6",
+  "conclusion_status": "在声明范围内获得支持"
+}

@@ -424,6 +424,29 @@
     "path": "asian-control--c7a91--p03"
   },
   {
+    "title": "从器型共存矩阵恢复相对年代",
+    "summary": "枚举反向等价类并最小化出现区间内缺口，配对比较 Jaccard 双端贪心和年代误差",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "assemblage-seriation--856be5--p04/project.json",
+    "source_sha256": "6d5ab2c32e9e2f06472fcd7c174f6c51dd106a6c3cbbbc782a293c4a1f4827c7",
+    "project_id": "20261202-856be5fa6d-P04",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/v2/study/comparison.png",
+    "run": "python seriate.py solve examples/chain.csv --anchor Mica Ochre",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "考古学",
+      "出现序列",
+      "二值矩阵",
+      "等分候选",
+      "锚点定向",
+      "模拟对照"
+    ],
+    "path": "assemblage-seriation--856be5--p04"
+  },
+  {
     "title": "周转器材台 · Asset Turn",
     "summary": "按固定套件成员合并含清洁时长的禁止开始区间，解释共同空档；版本化计划与采纳事务重新核对真实借还、维修、逾期和候补状态",
     "category": "C",
@@ -452,6 +475,28 @@
     "run": "python axis_cabinet.py inspect fixtures/NotoSansArmenian-VF.ttf",
     "batch_id": "20261201-e903cee0",
     "path": "axis-cabinet--e903cee0--p08"
+  },
+  {
+    "title": "Azimuth Scene",
+    "summary": "Shared-history FFT overlap-save followed by sample-accurate circular interpolation of adjacent binaural FIR outputs",
+    "category": "D",
+    "status": "已完成 · 独立复验通过",
+    "source": "azimuth-scene--856be5--p16/project.json",
+    "source_sha256": "fb02d99c71d018277814a2ebce4700acc547b746b0922d10c68bc58da4304d9c",
+    "project_id": "20261202-856be5fa6d-P16",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/travel/stereo.wav",
+    "run": "python azimuth.py demo/travel.json renders/my-travel",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "HRIR",
+      "binaural",
+      "convolution",
+      "sound design",
+      "azimuth"
+    ],
+    "path": "azimuth-scene--856be5--p16"
   },
   {
     "title": "预约回填实验 · Backfill Lane",
@@ -1221,6 +1266,29 @@
     "path": "borrow-lens--d5305138--p10"
   },
   {
+    "title": "借步过街",
+    "summary": "交替选取公开成对步票，按自己朝向执行一张，将余票按对方朝向强制执行。玩家可在同一棋盘上预览双方落点，并从选票记录还原完整对局。复盘可从同一局面改选另一票，对照自走、强制步与双方最优续局。",
+    "category": "B",
+    "status": "已完成 · 独立复验通过",
+    "source": "borrowed-stride--856be5--p09/project.json",
+    "source_sha256": "16ce3b85dafde1c0da3a4ac6148b73725fde8a9a41e5c17ca243f09740c846df",
+    "project_id": "20261202-856be5fa6d-P09",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/winning-preview.png",
+    "run": "python3 -m http.server 16509 --bind 127.0.0.1",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "确定性策略游戏",
+      "公开步法",
+      "借步",
+      "双人同屏",
+      "棋谱复盘",
+      "离线浏览器游戏"
+    ],
+    "path": "borrowed-stride--856be5--p09"
+  },
+  {
     "title": "海洋瓶采质量清册",
     "summary": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
     "category": "C",
@@ -1511,6 +1579,28 @@
       "帕累托前沿"
     ],
     "path": "breakwater-type--d389ba24--p04"
+  },
+  {
+    "title": "Brevet Window · 长途骑行检查站工作单",
+    "summary": "按计时公里跨段积分，名义距离决定 ACP 终点限时；以 UTC 分钟统一计算并发支援班次和未覆盖区间，再按各站当地时区打印骑手卡与值守单。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "brevet-window--856be5--p06/project.json",
+    "source_sha256": "cf11aa5cf9b17df326e17c58a8bf1a7729beb8d27b1b002fc088619a76438863",
+    "project_id": "20261202-856be5fa6d-P06",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/mill-duty.txt",
+    "run": "python3 main.py examples/event.json examples/route.csv --shifts examples/shifts.csv --print stations --station MILL",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "randonneuring",
+      "ACP brevet",
+      "interval union",
+      "timezone",
+      "volunteer scheduling"
+    ],
+    "path": "brevet-window--856be5--p06"
   },
   {
     "title": "Brickbill",
@@ -3755,6 +3845,29 @@
     "path": "crossing-lines"
   },
   {
+    "title": "倒针二重奏 · Cue Cut Duet",
+    "summary": "盘位和音门双轨决定八拍干音的读头与切音。分轨录制后可选区倒转、从另一拍复制、预听再写入，按拍追查开闭差异，导出可重演的动作谱与 WAV。",
+    "category": "A",
+    "status": "已完成 · 独立复验通过",
+    "source": "cue-cut-duet--856be5--p10/project.json",
+    "source_sha256": "b11b95c9bc8536ee1209e2b6ed89faa200c6b7c1f6b8f1ec955829faa8c6c810",
+    "project_id": "20261202-856be5fa6d-P10",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/reverse-duet.wav",
+    "run": "python3 -m http.server 16510 --bind 127.0.0.1",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "搓碟",
+      "读头轨迹",
+      "音门",
+      "手势录制",
+      "原创声音",
+      "Web Audio"
+    ],
+    "path": "cue-cut-duet--856be5--p10"
+  },
+  {
     "title": "Cue Loom",
     "summary": "Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics",
     "category": "C",
@@ -4507,6 +4620,29 @@
     "run": "python3 demo.py",
     "batch_id": "20261201-f33702",
     "path": "dice-foundry--f33702--p08"
+  },
+  {
+    "title": "夜班词典",
+    "summary": "用三册词序改写末班车三首诗。跨册钉词、逐行调距，可只读重演作者每步决定；同站双稿逐词取舍、撤回换谱、凭两枚纸码分别重建。",
+    "category": "A",
+    "status": "已完成 · 独立复验通过",
+    "source": "dictionary-night-shift--856be5--p11/project.json",
+    "source_sha256": "2ccf001d97afb58d6efd76596f0ea5517d07c83f6eb3b4372465ee0e7ef08d3c",
+    "project_id": "20261202-856be5fa6d-P11",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/parallel-poem.pdf",
+    "run": "python3 -m http.server 8011 --bind 127.0.0.1",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "组合文学",
+      "S+7",
+      "中文诗",
+      "武汉",
+      "循环词典",
+      "可还原纸谱"
+    ],
+    "path": "dictionary-night-shift--856be5--p11"
   },
   {
     "title": "Die Atelier · 骰面工坊",
@@ -9685,6 +9821,30 @@
     "path": "mirror-folio--55f5--p12"
   },
   {
+    "title": "共存线与失稳线之间",
+    "summary": "对称正规溶液的离散自由能下凸包和杠杆混合，与连续共切端点及局部曲率判据对照",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "miscibility-tangent--856be5--p01/project.json",
+    "source_sha256": "ba818caff0e7b510bcc1e81c1c15fa2c184b5332f617e9693afe409e9bb4c9ae",
+    "project_id": "20261202-856be5fa6d-P01",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/current/phase-map.png",
+    "run": "python phase.py query --chi 2.5 --nodes 51 --bulk 0.2",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "相平衡",
+      "共切线",
+      "正规溶液",
+      "杠杆定则",
+      "spinodal",
+      "亚稳区",
+      "convex hull"
+    ],
+    "path": "miscibility-tangent--856be5--p01"
+  },
+  {
     "title": "错综 · Mispick",
     "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
     "category": "历史",
@@ -10428,6 +10588,52 @@
     "run": "python3 ogg_stitch.py inspect examples/interleaved.ogg",
     "batch_id": "20261201-6e0609a3",
     "path": "ogg-stitch--6e0609a3--p07"
+  },
+  {
+    "title": "Omega Marking Tree · 无界网覆盖树",
+    "summary": "在同路径祖先上逐次加速至固定点的 Karp–Miller 覆盖树，独立复算每条使能边、加速与闭合，并重放有限射击见证。",
+    "category": "G",
+    "status": "已完成 · 独立复验通过",
+    "source": "omega-marking-tree--856be5--p15/project.json",
+    "source_sha256": "af2508fed07f19e7f6a35285dbc1a3002ddcb29ab591d75ee4e7f0c1b8eb210c",
+    "project_id": "20261202-856be5fa6d-P15",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo.sh",
+    "run": "python3 omega.py examples/pipeline.json",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "Petri net",
+      "coverability",
+      "Karp–Miller",
+      "ω",
+      "证书核验",
+      "并发建模"
+    ],
+    "path": "omega-marking-tree--856be5--p15"
+  },
+  {
+    "title": "只许一声",
+    "summary": "双轨敲击核的有限延迟按拍异或；两种独立库存和尾音均受约束，逐拍前沿动态规划给出最少击数及贴近玩家谱面的提示。可回溯尾音原敲击、计算全部最省谱与不同首击，逐拍比较不同谱的抵消来源。",
+    "category": "B",
+    "status": "已完成 · 独立复验通过",
+    "source": "one-ring-only--856be5--p12/project.json",
+    "source_sha256": "bfa646f0799aca63b42a9a2bd15d84c058d7dc6197954e590a805d8446534c45",
+    "project_id": "20261202-856be5fa6d-P12",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/alternate-scores.png",
+    "run": "python3 -m http.server 16512 --bind 127.0.0.1",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "节奏解谜",
+      "奇偶",
+      "离散卷积",
+      "动态规划",
+      "Web Audio",
+      "回放"
+    ],
+    "path": "one-ring-only--856be5--p12"
   },
   {
     "title": "书价属地审计",
@@ -11787,6 +11993,30 @@
     "path": "plural-press--33f78d6c--p08"
   },
   {
+    "title": "Plutonic Fieldcard · 显晶岩模态计数鉴名卡",
+    "summary": "对 QAPF 模态计数执行适用性检查及 QAP 精确有理数归一化，按相接图域集合和矿物学判别条件出具可追溯归档及三角图。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "plutonic-fieldcard--856be5--p08/project.json",
+    "source_sha256": "1057cc01e4b84289bc7276fe536d2b9f69361d4c59c0322f4c33c7f5bf48c67b",
+    "project_id": "20261202-856be5fa6d-P08",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/chelmsford.svg",
+    "run": "python3 fieldcard.py modal examples/chelmsford.csv",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "岩石学",
+      "QAPF",
+      "三角图",
+      "模态计数",
+      "IUGS",
+      "显晶岩",
+      "CLI"
+    ],
+    "path": "plutonic-fieldcard--856be5--p08"
+  },
+  {
     "title": "译稿发布差分",
     "summary": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
     "category": "C",
@@ -11848,6 +12078,29 @@
     "source": "polar-room/README.md",
     "source_sha256": "221da90aed25dc52c62fef2ca9bc68545c91363808d1cbe1b7226770a400cab3",
     "path": "polar-room"
+  },
+  {
+    "title": "Pollen Sumbook · 古生态花粉计数核算簿",
+    "summary": "按独立制样与非重叠镜检范围汇总，分别核算声明的花粉和百分比与石松标记体积浓度，保存原始 CSV、分母与逐项证据。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "pollen-sumbook--856be5--p07/project.json",
+    "source_sha256": "ee22689e4225b99f74934c8f240ae9ee8d927bbbda8e17cf555f90dad256d041",
+    "project_id": "20261202-856be5fa6d-P07",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/transcript.txt",
+    "run": "python3 demo/run.py",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "palynology",
+      "pollen sum",
+      "Lycopodium",
+      "计数核算",
+      "Füramoos",
+      "科研复现"
+    ],
+    "path": "pollen-sumbook--856be5--p07"
   },
   {
     "title": "Port of Masks",
@@ -15184,6 +15437,29 @@
     "path": "rational-lantern--fadabdc2--p14"
   },
   {
+    "title": "Rational Word Witness · 权序列等价台",
+    "summary": "有理加权自动机差直和的前向可达行空间、可重放的闭包坐标证书及按精确后缀长度验证的最短区别词",
+    "category": "G",
+    "status": "已完成 · 独立复验通过",
+    "source": "rational-word-witness--856be5--p13/project.json",
+    "source_sha256": "1a8fca6ea980c11ec9a038676d29e71d7ffce1d3798574dcc55d8db708e6a828",
+    "project_id": "20261202-856be5fa6d-P13",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/run.py",
+    "run": "python3 demo/run.py",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "加权自动机",
+      "有理级数",
+      "行为等价",
+      "可检验证书",
+      "最短区别词",
+      "线性代数"
+    ],
+    "path": "rational-word-witness--856be5--p13"
+  },
+  {
     "title": "电台文字校样 · RDS Typesetter",
     "summary": "按 PI、地址、A/B 切换和 CR 管理 RadioText 缓冲，显示每字符来源及缺段，导出经核对的消息",
     "category": "C",
@@ -15398,6 +15674,28 @@
       "创意写作"
     ],
     "path": "refrain-press--a27f--p10"
+  },
+  {
+    "title": "Region Step",
+    "summary": "按退出集及祖先优先级筛选相容迁移，执行并行区域的退出、转移、进入三阶段，逐宏步清空无事件迁移和内部 FIFO。",
+    "category": "G",
+    "status": "已完成 · 独立复验通过",
+    "source": "region-step--856be5--p14/project.json",
+    "source_sha256": "a73c5d25a78b9d9d2fad7cd098fbacf43879a6b846d6f7cba7410cf63e71e226",
+    "project_id": "20261202-856be5fa6d-P14",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/paired-targets.json",
+    "run": "python3 region_step.py examples/release.scxml --script examples/release.json",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "SCXML",
+      "并行状态图",
+      "宏步",
+      "退出集",
+      "事件回放"
+    ],
+    "path": "region-step--856be5--p14"
   },
   {
     "title": "台词抽页室 · Rehearsal Sides",
@@ -15783,6 +16081,29 @@
       "bus routing"
     ],
     "path": "return-bus--0c9c--p05"
+  },
+  {
+    "title": "阶梯反转点会偏向哪里",
+    "summary": "受限 2-down/1-up 阶梯按实际移动识别反转，与同轨迹条件 Bernoulli 似然阈值进行配对比较。",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "reversal-threshold--856be5--p02/project.json",
+    "source_sha256": "ef4fdfd45adc6474cfeb56915e59ad21fbb60f56eb2f4cb105847aed0e515c43",
+    "project_id": "20261202-856be5fa6d-P02",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/trace/trajectory.png",
+    "run": "python lab.py trace --seed 20263902 --out output/trace",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "心理物理",
+      "自适应阶梯",
+      "蒙特卡洛",
+      "反转均值",
+      "最大似然",
+      "边界"
+    ],
+    "path": "reversal-threshold--856be5--p02"
   },
   {
     "title": "逆页机 · Reverse Leaf",
@@ -18709,6 +19030,28 @@
     "path": "statement-relay--b19e--p15"
   },
   {
+    "title": "Station Occasion · 红外相机检出历史整理器",
+    "summary": "按部署扣除重叠停机段，合并同站工作机会，依有效覆盖、目标层级与观察行生成逐窗检出历史。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "station-occasion--856be5--p05/project.json",
+    "source_sha256": "0008283788f7f334657d4e1a012386106c81b3c2e046a905418d42cf1db41c15",
+    "project_id": "20261202-856be5fa6d-P05",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/wetland/history.csv",
+    "run": "python3 -B station.py build examples/wetland results-01",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "Camtrap DP",
+      "占域调查",
+      "采样努力量",
+      "相机故障",
+      "检出历史"
+    ],
+    "path": "station-occasion--856be5--p05"
+  },
+  {
     "title": "Station Thread",
     "summary": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
     "category": "C",
@@ -20693,6 +21036,28 @@
       "编译转导规则并串联检查字符串"
     ],
     "path": "transducer-desk--1cb6--p13"
+  },
+  {
+    "title": "样线之外的漏检",
+    "summary": "泊松样带抽稀、半正态条件距离似然与同观测有效半宽密度比较",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "transect-shoulder--856be5--p03/project.json",
+    "source_sha256": "aa0c62e5ee25d64aa67f797e320b9c4633146a2151ebebe92c04fe998c8b6aeb",
+    "project_id": "20261202-856be5fa6d-P03",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/study/density.png",
+    "run": "python transect.py survey --out run/one",
+    "batch_id": "20261202-856be5fa6d",
+    "keywords": [
+      "样线调查",
+      "有效半带宽",
+      "条件似然",
+      "可识别性",
+      "中心漏检"
+    ],
+    "path": "transect-shoulder--856be5--p03"
   },
   {
     "title": "换乘余量账",

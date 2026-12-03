@@ -1,0 +1,6 @@
+['--step', '0'] 2 lab.py: error: slope and step must be positive
+['--guess', '0.8'] 2 lab.py: error: require 0 <= guess < target < 1-lapse <= 1
+['--fit-slope', 'nan'] 2 lab.py: error: fit slope must be finite and positive and grid needs >=3 points
+['--low', '8', '--high', '4'] 2 lab.py: error: require low < high and start inside the stimulus range
+seed 20261477: 2 turns, reversal estimate null, likelihood 0.99
+repeat invocation: trials.csv, profile.csv and result.json byte identical

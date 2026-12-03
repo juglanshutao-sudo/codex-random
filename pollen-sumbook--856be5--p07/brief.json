@@ -1,0 +1,53 @@
+{
+  "slot": "P07",
+  "slug": "pollen-sumbook",
+  "title": "Pollen Sumbook · 古生态花粉计数核算簿",
+  "purpose": "古生态研究人员以化石花粉计数和已知数量的石松标记粒计算丰度，归档百分比和每体积浓度。",
+  "action": "导入样点、镜检计数、标记片批次与计数范围，声明各分类群是否进入花粉和，核对某个深度的估值来源。",
+  "mechanism": "按样品汇总镜检范围；百分比使用用户声明的分类群和，浓度使用目标颗数/观察到的标记数×批次标记总数/样本体积，两类分母独立。输出分母组成及有效性；同一体积、同份制样的计数重复可归并。",
+  "io": "样点深度/体积、片数与批次平均标记数、逐分类群原始计数、分母分类表 → 百分比及 grains/cm³ 剖面、逐项核算表、缺失原因表。",
+  "differences": [
+    "bottle-flags--8e47ad13--p06 配对海洋瓶样字段与质量旗；本题把原始计数、标记与体积转成两个有不同定义的指标。",
+    "rare-count--7e91ac--p04 检验异质失效概率近似，没有标记比值或分类群分母。"
+  ],
+  "challenges": [
+    "实测 0、未观察、标记完全缺失分别传播，避免一项失效抹掉另一项有效的结果。",
+    "片批浓度、样本体积与标记数绑定到同一份制样；重复镜检允许合计，独立制样按各自基准计算，拒绝重复记录。"
+  ],
+  "uncertainty": "花粉和的纳入定义随研究改变。需记录每个数据集自己的分类表；计数比例无法提供未经建模的真实沉积通量。",
+  "validation": "Füramoos 研究公开标记批次与排除 Cyperaceae、水生类群等分母定义；以其补充计数表复算适用比例，并用 2 cm³、20000 个标记、实数 40 个标记、100 个目标粒的例子核出 25000 粒/cm³。删尽标记应仅使浓度缺失。",
+  "requirements": "导入/保存原始 CSV 与分母配置、重开核算、按样本深度导出含单位的长表；每个值可追到样品、计数和批次。",
+  "value": "切换不同论文的‘陆生花粉和’后可以解释百分比为何改变、绝对浓度为何保持，缺标记的历史样品仍能发布其有效比例。",
+  "sources": [
+    {
+      "name": "USGS sediment-core pollen counts",
+      "url": "https://pubs.usgs.gov/of/2000/of00-306/chapter7/",
+      "observation": "记录岩芯化石花粉分析以石松标记计算绝对浓度的实际工作。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "Füramoos raw counts and percentages",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2352340921009252",
+      "observation": "同行评议数据论文提供原计数、转换百分比、批次信息与具体分母排除组。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "Canadian Association of Palynologists, Maher notes",
+      "url": "https://canadapaly.ca/library-resources/lou-mahers-tips/",
+      "observation": "说明批次、片数、批次均值及其变异处理，是样品元数据与不确定性表述参照。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "University of Manchester methodology, concentration formula",
+      "url": "https://pure.manchester.ac.uk/ws/files/33615144/FULL_TEXT.PDF#page=61",
+      "observation": "逐项明确片数、每片标记数、计数与样品体积的量纲关系。",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "category": "C",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P07",
+  "owner": "/root/p07",
+  "project_path": "pollen-sumbook--856be5--p07",
+  "claim_sequence": 1714
+}

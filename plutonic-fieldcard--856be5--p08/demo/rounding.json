@@ -1,0 +1,420 @@
+{
+  "schema": "fieldcard/2",
+  "mode": "modal",
+  "summary": {
+    "field": 1,
+    "boundary": 2,
+    "out_of_scope": 1,
+    "needs_review": 2
+  },
+  "samples": [
+    {
+      "line": 2,
+      "sample_id": "coupled",
+      "raw": {
+        "sample_id": "coupled",
+        "Q": "19",
+        "A": "51",
+        "P": "28",
+        "M": "2",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": ""
+      },
+      "status": "field",
+      "reason": "",
+      "fields": [
+        "8*"
+      ],
+      "names": [
+        "quartz monzonite"
+      ],
+      "next_observation": [
+        "Reported precision permits multiple QAP fields; inspect the feasible fields."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "37/2",
+            "high": "39/2",
+            "open": false
+          },
+          "A": {
+            "low": "101/2",
+            "high": "103/2",
+            "open": false
+          },
+          "P": {
+            "low": "55/2",
+            "high": "57/2",
+            "open": false
+          },
+          "M": {
+            "low": "3/2",
+            "high": "5/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "8*",
+          "7*",
+          "3b"
+        ],
+        "crosses_boundary": true,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      },
+      "M_percent": "2",
+      "QAP_percent_exact": {
+        "Q": "950/49",
+        "A": "2550/49",
+        "P": "200/7"
+      },
+      "A_of_feldspars_percent_exact": "5100/79",
+      "barycentric_xy": [
+        0.382653061,
+        0.167902884
+      ]
+    },
+    {
+      "line": 3,
+      "sample_id": "closure-point",
+      "raw": {
+        "sample_id": "closure-point",
+        "Q": "20",
+        "A": "52",
+        "P": "28",
+        "M": "2",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": ""
+      },
+      "status": "boundary",
+      "reason": "",
+      "fields": [
+        "8*",
+        "7*",
+        "3b",
+        "3a"
+      ],
+      "names": [
+        "quartz monzonite",
+        "quartz syenite",
+        "monzogranite",
+        "syenogranite"
+      ],
+      "next_observation": [
+        "Some nominal fields are incompatible with 100% closure at the reported precision.",
+        "Recount Q/A/P on a representative area to resolve the dividing line."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "39/2",
+            "high": "41/2",
+            "open": false
+          },
+          "A": {
+            "low": "103/2",
+            "high": "105/2",
+            "open": false
+          },
+          "P": {
+            "low": "55/2",
+            "high": "57/2",
+            "open": false
+          },
+          "M": {
+            "low": "3/2",
+            "high": "5/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "7*"
+        ],
+        "crosses_boundary": false,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      },
+      "M_percent": "2",
+      "QAP_percent_exact": {
+        "Q": "20",
+        "A": "52",
+        "P": "28"
+      },
+      "A_of_feldspars_percent_exact": "65",
+      "barycentric_xy": [
+        0.38,
+        0.173205081
+      ]
+    },
+    {
+      "line": 4,
+      "sample_id": "four-fields",
+      "raw": {
+        "sample_id": "four-fields",
+        "Q": "20",
+        "A": "52",
+        "P": "28",
+        "M": "0",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": ""
+      },
+      "status": "boundary",
+      "reason": "",
+      "fields": [
+        "8*",
+        "7*",
+        "3b",
+        "3a"
+      ],
+      "names": [
+        "quartz monzonite",
+        "quartz syenite",
+        "monzogranite",
+        "syenogranite"
+      ],
+      "next_observation": [
+        "Reported precision permits multiple QAP fields; inspect the feasible fields.",
+        "Recount Q/A/P on a representative area to resolve the dividing line."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "39/2",
+            "high": "41/2",
+            "open": false
+          },
+          "A": {
+            "low": "103/2",
+            "high": "105/2",
+            "open": false
+          },
+          "P": {
+            "low": "55/2",
+            "high": "57/2",
+            "open": false
+          },
+          "M": {
+            "low": "0",
+            "high": "1/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "8*",
+          "7*",
+          "3b",
+          "3a"
+        ],
+        "crosses_boundary": true,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      },
+      "M_percent": "0",
+      "QAP_percent_exact": {
+        "Q": "20",
+        "A": "52",
+        "P": "28"
+      },
+      "A_of_feldspars_percent_exact": "65",
+      "barycentric_xy": [
+        0.38,
+        0.173205081
+      ]
+    },
+    {
+      "line": 5,
+      "sample_id": "M-threshold",
+      "raw": {
+        "sample_id": "M-threshold",
+        "Q": "2",
+        "A": "5",
+        "P": "3",
+        "M": "90",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": ""
+      },
+      "status": "out_of_scope",
+      "reason": "M_ge_90",
+      "fields": [],
+      "names": [],
+      "next_observation": [
+        "Reported precision permits multiple QAP fields; inspect the feasible fields.",
+        "Rounded modes straddle the M = 90% scope limit; verify the whole-rock mode.",
+        "Use the ultramafic mineral assemblage and its classification diagrams."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "3/2",
+            "high": "5/2",
+            "open": false
+          },
+          "A": {
+            "low": "9/2",
+            "high": "11/2",
+            "open": false
+          },
+          "P": {
+            "low": "5/2",
+            "high": "7/2",
+            "open": false
+          },
+          "M": {
+            "low": "179/2",
+            "high": "181/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          }
+        },
+        "possible_fields": [
+          "8*",
+          "7*",
+          "3b",
+          "3a"
+        ],
+        "crosses_boundary": true,
+        "possible_out_of_scope": [
+          "M_ge_90"
+        ],
+        "crosses_scope_boundary": true
+      },
+      "M_percent": "90"
+    },
+    {
+      "line": 6,
+      "sample_id": "trace-quartz",
+      "raw": {
+        "sample_id": "trace-quartz",
+        "Q": "tr",
+        "A": "50",
+        "P": "40",
+        "M": "10",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": "0.1"
+      },
+      "status": "needs_review",
+      "reason": "trace_in_group:Q",
+      "fields": [],
+      "names": [],
+      "next_observation": [
+        "See rounding.possible_fields and quantify the censored group for a point estimate."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "A": {
+            "low": "99/2",
+            "high": "101/2",
+            "open": false
+          },
+          "P": {
+            "low": "79/2",
+            "high": "81/2",
+            "open": false
+          },
+          "M": {
+            "low": "19/2",
+            "high": "21/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          },
+          "Q": {
+            "low": "0",
+            "high": "1/10",
+            "open": true
+          }
+        },
+        "possible_fields": [
+          "8"
+        ],
+        "crosses_boundary": false,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      }
+    },
+    {
+      "line": 7,
+      "sample_id": "strict-trace-edge",
+      "raw": {
+        "sample_id": "strict-trace-edge",
+        "Q": "2",
+        "A": "tr",
+        "P": "14",
+        "M": "83",
+        "F": "0",
+        "resolution": "1",
+        "trace_limit": "1.5"
+      },
+      "status": "needs_review",
+      "reason": "trace_in_group:A",
+      "fields": [],
+      "names": [],
+      "next_observation": [
+        "See rounding.possible_fields and quantify the censored group for a point estimate."
+      ],
+      "rounding": {
+        "component_intervals_percent": {
+          "Q": {
+            "low": "3/2",
+            "high": "5/2",
+            "open": false
+          },
+          "P": {
+            "low": "27/2",
+            "high": "29/2",
+            "open": false
+          },
+          "M": {
+            "low": "165/2",
+            "high": "167/2",
+            "open": false
+          },
+          "F": {
+            "low": "0",
+            "high": "0",
+            "open": false
+          },
+          "A": {
+            "low": "0",
+            "high": "3/2",
+            "open": true
+          }
+        },
+        "possible_fields": [
+          "10*"
+        ],
+        "crosses_boundary": false,
+        "possible_out_of_scope": [],
+        "crosses_scope_boundary": false
+      }
+    }
+  ]
+}

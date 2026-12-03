@@ -1,0 +1,175 @@
+{
+  "format": "omega-tree/1",
+  "model_sha256": "8132c16c012e1a850e8fefd602f402361b46e555c24ac4218408344deb6ff90b",
+  "node_budget": 10000,
+  "complete": true,
+  "nodes": [
+    {
+      "parent": null,
+      "via": null,
+      "raw": [
+        0,
+        0
+      ],
+      "mark": [
+        0,
+        0
+      ],
+      "accelerations": [],
+      "repeat": null,
+      "missing": []
+    },
+    {
+      "parent": 0,
+      "via": "supply",
+      "raw": [
+        2,
+        0
+      ],
+      "mark": [
+        "ω",
+        0
+      ],
+      "accelerations": [
+        {
+          "ancestor": 0,
+          "places": [
+            0
+          ]
+        }
+      ],
+      "repeat": null,
+      "missing": []
+    },
+    {
+      "parent": 1,
+      "via": "supply",
+      "raw": [
+        "ω",
+        0
+      ],
+      "mark": [
+        "ω",
+        0
+      ],
+      "accelerations": [],
+      "repeat": 1,
+      "missing": []
+    },
+    {
+      "parent": 1,
+      "via": "assemble",
+      "raw": [
+        "ω",
+        1
+      ],
+      "mark": [
+        "ω",
+        "ω"
+      ],
+      "accelerations": [
+        {
+          "ancestor": 1,
+          "places": [
+            1
+          ]
+        }
+      ],
+      "repeat": null,
+      "missing": []
+    },
+    {
+      "parent": 3,
+      "via": "supply",
+      "raw": [
+        "ω",
+        "ω"
+      ],
+      "mark": [
+        "ω",
+        "ω"
+      ],
+      "accelerations": [],
+      "repeat": 3,
+      "missing": []
+    },
+    {
+      "parent": 3,
+      "via": "assemble",
+      "raw": [
+        "ω",
+        "ω"
+      ],
+      "mark": [
+        "ω",
+        "ω"
+      ],
+      "accelerations": [],
+      "repeat": 3,
+      "missing": []
+    }
+  ],
+  "queries": [
+    {
+      "target": [
+        0,
+        3
+      ],
+      "status": "covered",
+      "node": 3,
+      "witness": {
+        "trace": [
+          "supply",
+          "supply",
+          "supply",
+          "supply",
+          "supply",
+          "assemble",
+          "assemble",
+          "assemble"
+        ],
+        "final": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "target": [
+        4,
+        2
+      ],
+      "status": "covered",
+      "node": 3,
+      "witness": {
+        "trace": [
+          "supply",
+          "supply",
+          "supply",
+          "supply",
+          "supply",
+          "assemble",
+          "assemble"
+        ],
+        "final": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "places": [
+    {
+      "place": "raw",
+      "status": "unbounded",
+      "maximum": null,
+      "omega_node": 1
+    },
+    {
+      "place": "finished",
+      "status": "unbounded",
+      "maximum": null,
+      "omega_node": 3
+    }
+  ]
+}

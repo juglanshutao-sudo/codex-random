@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P14",
+  "title": "Region Step",
+  "category": "G",
+  "core_mechanism": "按退出集及祖先优先级筛选相容迁移，执行并行区域的退出、转移、进入三阶段，逐宏步清空无事件迁移和内部 FIFO。",
+  "keywords": [
+    "SCXML",
+    "并行状态图",
+    "宏步",
+    "退出集",
+    "事件回放"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python3 region_step.py examples/release.scxml --script examples/release.json",
+  "demo": "evidence/paired-targets.json",
+  "review": "reviews/README.md",
+  "reviewed_commit": "c823d7361afb0b0ee346ea6f6afcebca8ee17bfb"
+}

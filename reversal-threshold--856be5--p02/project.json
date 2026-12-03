@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P02",
+  "title": "阶梯反转点会偏向哪里",
+  "category": "F",
+  "core_mechanism": "受限 2-down/1-up 阶梯按实际移动识别反转，与同轨迹条件 Bernoulli 似然阈值进行配对比较。",
+  "keywords": [
+    "心理物理",
+    "自适应阶梯",
+    "蒙特卡洛",
+    "反转均值",
+    "最大似然",
+    "边界"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python lab.py trace --seed 20263902 --out output/trace",
+  "demo": "demo/trace/trajectory.png",
+  "review": "reviews/README.md",
+  "conclusion": "主要条件下 RMSE 差（有界似然减反转）为 −0.473 u，95% 配对模拟区间 [−0.572, −0.383]，70/300 条拟合落在上界。中央阈值的另一条件中反转均值误差较低。",
+  "scope": "平稳独立的 logistic 模拟观察者，固定预算、已知猜测率与失误率，受限 801 候选阈值；未经真人实验验证。",
+  "reviewed_commit": "01dad5ee8e63323728b016de22a87949f6736d5b",
+  "conclusion_status": "在声明范围内获得支持"
+}

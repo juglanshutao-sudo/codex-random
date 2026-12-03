@@ -1,0 +1,6 @@
+single pulse [] 0 stable ['steady'] [('initial', None, ['pulse']), ('internal', 'pulse', [])]
+single pulse ['-O'] 0 completed ['wrong'] [('initial', None, ['pulse']), ('internal', 'pulse', ['pulse']), ('internal', 'pulse', ['pulse'])]
+parallel prefix 0 ['a1', 'b1'] ['a1/t1', 'b1/t1'] [('exit', 'b1'), ('exit', 'a1'), ('take', None), ('take', None), ('enter', 'a2'), ('enter', 'b2')] ['a2', 'b2']
+limit 3 ['s'] ['later'] True
+unsupported (2, {'schema': 1, 'status': 'error', 'error': '1:76: unsupported element <history>'})
+transition without event or target 3 limit macro 0: microstep budget 2 exhausted before eventless

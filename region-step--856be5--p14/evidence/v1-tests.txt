@@ -1,0 +1,24 @@
+test_both_regions_move_in_one_microstep (test_region.MacroTests.test_both_regions_move_in_one_microstep) ... ok
+test_deep_target_omits_ancestor_initial_action_and_fills_sibling_region (test_region.MacroTests.test_deep_target_omits_ancestor_initial_action_and_fills_sibling_region) ... ok
+test_event_descriptors_and_same_source_document_order (test_region.MacroTests.test_event_descriptors_and_same_source_document_order) ... ok
+test_eventless_before_fifo_and_ignored_event_receipts (test_region.MacroTests.test_eventless_before_fifo_and_ignored_event_receipts) ... ok
+test_internal_limit_does_not_consume_pending_event (test_region.MacroTests.test_internal_limit_does_not_consume_pending_event) ... ok
+test_internal_vs_external_compound_source (test_region.MacroTests.test_internal_vs_external_compound_source) ... ok
+test_later_child_preempts_earlier_parent (test_region.MacroTests.test_later_child_preempts_earlier_parent) ... ok
+test_limit_preserves_pending_selection (test_region.MacroTests.test_limit_preserves_pending_selection) ... ok
+test_region_done_before_parallel_done (test_region.MacroTests.test_region_done_before_parallel_done) ... ok
+test_stable_boundaries (test_region.MacroTests.test_stable_boundaries) ... ok
+test_targetless_transition_can_coexist_with_global_exit (test_region.MacroTests.test_targetless_transition_can_coexist_with_global_exit) ... ok
+test_terminal_retains_unconsumed_external_and_internal (test_region.MacroTests.test_terminal_retains_unconsumed_external_and_internal) ... ok
+test_unrelated_conflicts_use_earlier_selecting_leaf (test_region.MacroTests.test_unrelated_conflicts_use_earlier_selecting_leaf) ... ok
+test_w3c_null_harness_models (test_region.MacroTests.test_w3c_null_harness_models) ... ok
+test_whole_parallel_exit_and_inherited_dedup (test_region.MacroTests.test_whole_parallel_exit_and_inherited_dedup) ... ok
+test_cli_json_human_and_error_codes (test_region.ProfileTests.test_cli_json_human_and_error_codes) ... ok
+test_malformed_dtd_and_invalid_version (test_region.ProfileTests.test_malformed_dtd_and_invalid_version) ... ok
+test_rejections_include_line_and_cause (test_region.ProfileTests.test_rejections_include_line_and_cause) ... ok
+test_script_validation (test_region.ProfileTests.test_script_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.265s
+
+OK

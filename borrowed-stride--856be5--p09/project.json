@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P09",
+  "title": "借步过街",
+  "category": "B",
+  "core_mechanism": "交替选取公开成对步票，按自己朝向执行一张，将余票按对方朝向强制执行。玩家可在同一棋盘上预览双方落点，并从选票记录还原完整对局。复盘可从同一局面改选另一票，对照自走、强制步与双方最优续局。",
+  "keywords": [
+    "确定性策略游戏",
+    "公开步法",
+    "借步",
+    "双人同屏",
+    "棋谱复盘",
+    "离线浏览器游戏"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python3 -m http.server 16509 --bind 127.0.0.1",
+  "demo": "evidence/winning-preview.png",
+  "review": "reviews/README.md",
+  "reviewed_commit": "c776ffcdb5187400cd7f196e31df54c63ffac264"
+}

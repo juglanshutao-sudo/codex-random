@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P15",
+  "title": "Omega Marking Tree · 无界网覆盖树",
+  "category": "G",
+  "core_mechanism": "在同路径祖先上逐次加速至固定点的 Karp–Miller 覆盖树，独立复算每条使能边、加速与闭合，并重放有限射击见证。",
+  "keywords": [
+    "Petri net",
+    "coverability",
+    "Karp–Miller",
+    "ω",
+    "证书核验",
+    "并发建模"
+  ],
+  "version": "3.0",
+  "status": "已完成 · 独立复验通过",
+  "run": "python3 omega.py examples/pipeline.json",
+  "demo": "demo.sh",
+  "review": "reviews/README.md",
+  "evidence": "evidence/stages.md",
+  "reviewed_commit": "c9743910bcc7969d0c2f48ff96243b317686389d"
+}

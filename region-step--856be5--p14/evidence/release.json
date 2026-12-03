@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "macros": [
+    {
+      "index": 0,
+      "external": null,
+      "before": [],
+      "steps": [
+        {
+          "kind": "initial",
+          "event": null,
+          "before": [],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "enter",
+              "state": "desk"
+            },
+            {
+              "op": "enter",
+              "state": "picture"
+            },
+            {
+              "op": "enter",
+              "state": "p_wait"
+            },
+            {
+              "op": "enter",
+              "state": "caption"
+            },
+            {
+              "op": "enter",
+              "state": "c_wait"
+            }
+          ],
+          "after": [
+            "p_wait",
+            "c_wait"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "p_wait",
+        "c_wait"
+      ]
+    },
+    {
+      "index": 1,
+      "external": "go",
+      "before": [
+        "p_wait",
+        "c_wait"
+      ],
+      "steps": [
+        {
+          "kind": "external",
+          "event": "go",
+          "before": [
+            "p_wait",
+            "c_wait"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "c_wait"
+            },
+            {
+              "op": "enqueue",
+              "event": "audit.caption.left",
+              "owner": "c_wait",
+              "phase": "onexit"
+            },
+            {
+              "op": "exit",
+              "state": "p_wait"
+            },
+            {
+              "op": "enqueue",
+              "event": "audit.picture.left",
+              "owner": "p_wait",
+              "phase": "onexit"
+            },
+            {
+              "op": "take",
+              "transition": "p_wait/t1"
+            },
+            {
+              "op": "enqueue",
+              "event": "audit.picture.go",
+              "owner": "p_wait/t1",
+              "phase": "transition"
+            },
+            {
+              "op": "take",
+              "transition": "c_wait/t1"
+            },
+            {
+              "op": "enqueue",
+              "event": "audit.caption.go",
+              "owner": "c_wait/t1",
+              "phase": "transition"
+            },
+            {
+              "op": "enter",
+              "state": "p_stage"
+            },
+            {
+              "op": "enqueue",
+              "event": "picture.loaded",
+              "owner": "p_stage",
+              "phase": "onentry"
+            },
+            {
+              "op": "enter",
+              "state": "c_load"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "p_wait/t1",
+              "source": "p_wait",
+              "target": "p_stage",
+              "line": 11,
+              "selected_by": [
+                "p_wait"
+              ],
+              "exit_set": [
+                "p_wait"
+              ]
+            },
+            {
+              "transition": "c_wait/t1",
+              "source": "c_wait",
+              "target": "c_load",
+              "line": 23,
+              "selected_by": [
+                "c_wait"
+              ],
+              "exit_set": [
+                "c_wait"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "p_wait/t1",
+            "c_wait/t1"
+          ],
+          "after": [
+            "p_stage",
+            "c_load"
+          ],
+          "queue_after": [
+            "audit.caption.left",
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "eventless",
+          "event": null,
+          "before": [
+            "p_stage",
+            "c_load"
+          ],
+          "queue_before": [
+            "audit.caption.left",
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "p_stage"
+            },
+            {
+              "op": "take",
+              "transition": "p_stage/t1"
+            },
+            {
+              "op": "enter",
+              "state": "p_check"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "p_stage/t1",
+              "source": "p_stage",
+              "target": "p_check",
+              "line": 15,
+              "selected_by": [
+                "p_stage"
+              ],
+              "exit_set": [
+                "p_stage"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "p_stage/t1"
+          ],
+          "after": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_after": [
+            "audit.caption.left",
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "audit.caption.left",
+          "before": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_before": [
+            "audit.caption.left",
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_after": [
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "audit.picture.left",
+          "before": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_before": [
+            "audit.picture.left",
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_after": [
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "audit.picture.go",
+          "before": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_before": [
+            "audit.picture.go",
+            "audit.caption.go",
+            "picture.loaded"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_after": [
+            "audit.caption.go",
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "audit.caption.go",
+          "before": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_before": [
+            "audit.caption.go",
+            "picture.loaded"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_after": [
+            "picture.loaded"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "picture.loaded",
+          "before": [
+            "p_check",
+            "c_load"
+          ],
+          "queue_before": [
+            "picture.loaded"
+          ],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "c_load"
+            },
+            {
+              "op": "take",
+              "transition": "c_load/t1"
+            },
+            {
+              "op": "enter",
+              "state": "c_check"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "c_load/t1",
+              "source": "c_load",
+              "target": "c_check",
+              "line": 25,
+              "selected_by": [
+                "c_load"
+              ],
+              "exit_set": [
+                "c_load"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "c_load/t1"
+          ],
+          "after": [
+            "p_check",
+            "c_check"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "p_check",
+        "c_check"
+      ]
+    },
+    {
+      "index": 2,
+      "external": "advance",
+      "before": [
+        "p_check",
+        "c_check"
+      ],
+      "steps": [
+        {
+          "kind": "external",
+          "event": "advance",
+          "before": [
+            "p_check",
+            "c_check"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "c_check"
+            },
+            {
+              "op": "take",
+              "transition": "c_check/t1"
+            },
+            {
+              "op": "enter",
+              "state": "c_ok"
+            },
+            {
+              "op": "enqueue",
+              "event": "done.state.caption",
+              "owner": "caption",
+              "phase": "completion"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "desk/t1",
+              "source": "desk",
+              "target": "withdrawn",
+              "line": 6,
+              "selected_by": [
+                "p_check"
+              ],
+              "exit_set": [
+                "desk",
+                "picture",
+                "p_check",
+                "caption",
+                "c_check"
+              ]
+            },
+            {
+              "transition": "c_check/t1",
+              "source": "c_check",
+              "target": "c_ok",
+              "line": 26,
+              "selected_by": [
+                "c_check"
+              ],
+              "exit_set": [
+                "c_check"
+              ]
+            }
+          ],
+          "conflicts": [
+            {
+              "winner": "c_check/t1",
+              "loser": "desk/t1",
+              "reason": "descendant-source",
+              "shared_exit": [
+                "c_check"
+              ]
+            }
+          ],
+          "selected": [
+            "c_check/t1"
+          ],
+          "after": [
+            "p_check",
+            "c_ok"
+          ],
+          "queue_after": [
+            "done.state.caption"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "done.state.caption",
+          "before": [
+            "p_check",
+            "c_ok"
+          ],
+          "queue_before": [
+            "done.state.caption"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_check",
+            "c_ok"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "p_check",
+        "c_ok"
+      ]
+    },
+    {
+      "index": 3,
+      "external": "finish",
+      "before": [
+        "p_check",
+        "c_ok"
+      ],
+      "steps": [
+        {
+          "kind": "external",
+          "event": "finish",
+          "before": [
+            "p_check",
+            "c_ok"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "p_check"
+            },
+            {
+              "op": "take",
+              "transition": "p_check/t1"
+            },
+            {
+              "op": "enter",
+              "state": "p_ok"
+            },
+            {
+              "op": "enqueue",
+              "event": "done.state.picture",
+              "owner": "picture",
+              "phase": "completion"
+            },
+            {
+              "op": "enqueue",
+              "event": "done.state.desk",
+              "owner": "desk",
+              "phase": "completion"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "p_check/t1",
+              "source": "p_check",
+              "target": "p_ok",
+              "line": 17,
+              "selected_by": [
+                "p_check"
+              ],
+              "exit_set": [
+                "p_check"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "p_check/t1"
+          ],
+          "after": [
+            "p_ok",
+            "c_ok"
+          ],
+          "queue_after": [
+            "done.state.picture",
+            "done.state.desk"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "done.state.picture",
+          "before": [
+            "p_ok",
+            "c_ok"
+          ],
+          "queue_before": [
+            "done.state.picture",
+            "done.state.desk"
+          ],
+          "ops": [],
+          "candidates": [],
+          "conflicts": [],
+          "selected": [],
+          "after": [
+            "p_ok",
+            "c_ok"
+          ],
+          "queue_after": [
+            "done.state.desk"
+          ]
+        },
+        {
+          "kind": "internal",
+          "event": "done.state.desk",
+          "before": [
+            "p_ok",
+            "c_ok"
+          ],
+          "queue_before": [
+            "done.state.desk"
+          ],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "c_ok"
+            },
+            {
+              "op": "exit",
+              "state": "caption"
+            },
+            {
+              "op": "exit",
+              "state": "p_ok"
+            },
+            {
+              "op": "exit",
+              "state": "picture"
+            },
+            {
+              "op": "exit",
+              "state": "desk"
+            },
+            {
+              "op": "take",
+              "transition": "desk/t2"
+            },
+            {
+              "op": "enter",
+              "state": "published"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "desk/t2",
+              "source": "desk",
+              "target": "published",
+              "line": 7,
+              "selected_by": [
+                "p_ok",
+                "c_ok"
+              ],
+              "exit_set": [
+                "desk",
+                "picture",
+                "p_ok",
+                "caption",
+                "c_ok"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "desk/t2"
+          ],
+          "after": [
+            "published"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "published"
+      ]
+    }
+  ],
+  "unconsumed": [],
+  "leaves": [
+    "published"
+  ],
+  "shutdown": [
+    {
+      "op": "exit",
+      "state": "published"
+    }
+  ],
+  "pending_internal": []
+}
