@@ -70,3 +70,12 @@ V1 的枚举器先产生全部完美配对，再用端点交错测试排除交�
 - OEIS A000108 把圆周上 2n 点无交叉配对作为 Catalan 数的一种解释。此计数只判定枚举规模，因此另对乘积采用独立连通分量算法。[OEIS A000108](https://oeis.org/A000108)
 
 [立项与验收](DESIGN.md) · [迭代记录](HISTORY.md)
+
+## 重开证书并定位错误
+
+```sh
+python -B check_certificate.py examples/first.certificate.json --input examples/first.json
+python -B -m unittest -v test_certificate
+```
+
+检查器直接读取已保存的路线，核对每步 2n 条具名边是否恰好走一次，检查起止点、累计指数与最终判断。只给证书可检查内部一致性，另给 `--input` 可与手头的原题逐因子核对。试着在证书副本删除左式第二步的闭圈路线，错误会定位到该步漏走的 U3 和 L1。成功状态为 0，校验失败为 2。[示范证书](examples/first.certificate.json) · [验真器](check_certificate.py) · [V2 运行记录](evidence/v2.txt)

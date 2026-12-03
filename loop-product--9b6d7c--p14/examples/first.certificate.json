@@ -1,0 +1,482 @@
+{
+  "n": 3,
+  "ring": "Z[delta]",
+  "left": {
+    "exponent": 1,
+    "pairs": [
+      [
+        "T1",
+        "T2"
+      ],
+      [
+        "T3",
+        "B3"
+      ],
+      [
+        "B1",
+        "B2"
+      ]
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "factor": "e1",
+        "upper": [
+          [
+            "T1",
+            "B1"
+          ],
+          [
+            "T2",
+            "B2"
+          ],
+          [
+            "T3",
+            "B3"
+          ]
+        ],
+        "lower": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "walks": [
+          {
+            "kind": "path",
+            "vertices": [
+              "T1",
+              "M1",
+              "M2",
+              "T2"
+            ],
+            "edges": [
+              "U1",
+              "L1",
+              "U2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "T3",
+              "M3",
+              "B3"
+            ],
+            "edges": [
+              "U3",
+              "L2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "B1",
+              "B2"
+            ],
+            "edges": [
+              "L3"
+            ]
+          }
+        ],
+        "loops_added": 0,
+        "exponent": 0,
+        "pairs": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ]
+      },
+      {
+        "step": 2,
+        "factor": "e1",
+        "upper": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "lower": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "walks": [
+          {
+            "kind": "path",
+            "vertices": [
+              "T1",
+              "T2"
+            ],
+            "edges": [
+              "U1"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "T3",
+              "M3",
+              "B3"
+            ],
+            "edges": [
+              "U2",
+              "L2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "B1",
+              "B2"
+            ],
+            "edges": [
+              "L3"
+            ]
+          },
+          {
+            "kind": "loop",
+            "vertices": [
+              "M1",
+              "M2",
+              "M1"
+            ],
+            "edges": [
+              "U3",
+              "L1"
+            ]
+          }
+        ],
+        "loops_added": 1,
+        "exponent": 1,
+        "pairs": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ]
+      }
+    ]
+  },
+  "right": {
+    "exponent": 0,
+    "pairs": [
+      [
+        "T1",
+        "T2"
+      ],
+      [
+        "T3",
+        "B3"
+      ],
+      [
+        "B1",
+        "B2"
+      ]
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "factor": "e1",
+        "upper": [
+          [
+            "T1",
+            "B1"
+          ],
+          [
+            "T2",
+            "B2"
+          ],
+          [
+            "T3",
+            "B3"
+          ]
+        ],
+        "lower": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "walks": [
+          {
+            "kind": "path",
+            "vertices": [
+              "T1",
+              "M1",
+              "M2",
+              "T2"
+            ],
+            "edges": [
+              "U1",
+              "L1",
+              "U2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "T3",
+              "M3",
+              "B3"
+            ],
+            "edges": [
+              "U3",
+              "L2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "B1",
+              "B2"
+            ],
+            "edges": [
+              "L3"
+            ]
+          }
+        ],
+        "loops_added": 0,
+        "exponent": 0,
+        "pairs": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ]
+      },
+      {
+        "step": 2,
+        "factor": "e2",
+        "upper": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "lower": [
+          [
+            "T1",
+            "B1"
+          ],
+          [
+            "T2",
+            "T3"
+          ],
+          [
+            "B2",
+            "B3"
+          ]
+        ],
+        "walks": [
+          {
+            "kind": "path",
+            "vertices": [
+              "T1",
+              "T2"
+            ],
+            "edges": [
+              "U1"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "T3",
+              "M3",
+              "M2",
+              "M1",
+              "B1"
+            ],
+            "edges": [
+              "U2",
+              "L2",
+              "U3",
+              "L1"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "B2",
+              "B3"
+            ],
+            "edges": [
+              "L3"
+            ]
+          }
+        ],
+        "loops_added": 0,
+        "exponent": 0,
+        "pairs": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B1"
+          ],
+          [
+            "B2",
+            "B3"
+          ]
+        ]
+      },
+      {
+        "step": 3,
+        "factor": "e1",
+        "upper": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B1"
+          ],
+          [
+            "B2",
+            "B3"
+          ]
+        ],
+        "lower": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ],
+        "walks": [
+          {
+            "kind": "path",
+            "vertices": [
+              "T1",
+              "T2"
+            ],
+            "edges": [
+              "U1"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "T3",
+              "M1",
+              "M2",
+              "M3",
+              "B3"
+            ],
+            "edges": [
+              "U2",
+              "L1",
+              "U3",
+              "L2"
+            ]
+          },
+          {
+            "kind": "path",
+            "vertices": [
+              "B1",
+              "B2"
+            ],
+            "edges": [
+              "L3"
+            ]
+          }
+        ],
+        "loops_added": 0,
+        "exponent": 0,
+        "pairs": [
+          [
+            "T1",
+            "T2"
+          ],
+          [
+            "T3",
+            "B3"
+          ],
+          [
+            "B1",
+            "B2"
+          ]
+        ]
+      }
+    ]
+  },
+  "same_pairs": true,
+  "equal": false
+}
