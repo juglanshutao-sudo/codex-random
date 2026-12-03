@@ -1,0 +1,61 @@
+{
+  "totals": {
+    "envelopes": 1314,
+    "positive_breakpoints": 690,
+    "noninteger_positive_breakpoints": 0,
+    "checked_rates": 4008,
+    "three_or_more_volumes_at_a_rate": 64
+  },
+  "positive_breakpoint_histogram": {
+    "0": 726,
+    "1": 490,
+    "2": 94,
+    "3": 4
+  },
+  "examples": {
+    "two_switches": {
+      "supply": [
+        1,
+        1,
+        2
+      ],
+      "demand": [
+        1,
+        1,
+        2
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "thresholds": [
+        "2",
+        "8"
+      ]
+    },
+    "multiway": {
+      "supply": [
+        1,
+        2,
+        1
+      ],
+      "demand": [
+        1,
+        2,
+        1
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "rate": "2",
+      "volumes": [
+        0,
+        1,
+        2
+      ],
+      "optimum": "4",
+      "equal_best_tables": 4
+    }
+  }
+}

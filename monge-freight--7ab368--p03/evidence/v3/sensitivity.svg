@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 364" role="img">
+<title>Optimal cost as one lane becomes more expensive</title>
+<desc>With two shipments on this lane initially, the best plan drops to one above a surcharge of 2, and none above 8.</desc>
+<rect width="790" height="364" fill="#faf8f4"/>
+<g fill="#202e36" font-family="sans-serif">
+<text x="26" y="34" font-size="21">What does a surcharge change?</text>
+<text x="26" y="57" font-size="14">Supply and demand (1,1,2) · surcharge on the last diagonal cell</text>
+<path d="M72 288 h 660" fill="none" stroke="#dfded7"/>
+<text x="55" y="293" text-anchor="end" font-size="13">0</text>
+<path d="M72 238 h 660" fill="none" stroke="#dfded7"/>
+<text x="55" y="243" text-anchor="end" font-size="13">5</text>
+<path d="M72 188 h 660" fill="none" stroke="#dfded7"/>
+<text x="55" y="193" text-anchor="end" font-size="13">10</text>
+<path d="M72 138 h 660" fill="none" stroke="#dfded7"/>
+<text x="55" y="143" text-anchor="end" font-size="13">15</text>
+<path d="M72 88 h 660" fill="none" stroke="#dfded7"/>
+<text x="55" y="93" text-anchor="end" font-size="13">20</text>
+<text x="72" y="311" text-anchor="middle" font-size="13">0</text>
+<text x="180" y="311" text-anchor="middle" font-size="13">2</text>
+<text x="288" y="311" text-anchor="middle" font-size="13">4</text>
+<text x="396" y="311" text-anchor="middle" font-size="13">6</text>
+<text x="504" y="311" text-anchor="middle" font-size="13">8</text>
+<text x="612" y="311" text-anchor="middle" font-size="13">10</text>
+<text x="720" y="311" text-anchor="middle" font-size="13">12</text>
+<defs><clipPath id="plot"><rect x="72" y="85" width="656" height="207"/></clipPath></defs><g clip-path="url(#plot)">
+<polyline points="72,188 720,188" fill="none" stroke="#928b80" stroke-dasharray="4 4"/>
+<polyline points="72,268 720,148" fill="none" stroke="#928b80" stroke-dasharray="4 4"/>
+<polyline points="72,288 720,48" fill="none" stroke="#928b80" stroke-dasharray="4 4"/>
+</g>
+<polyline points="72,288 180,248 504,188 720,188" fill="none" stroke="#006966" stroke-width="5"/>
+<circle cx="180" cy="248" r="5" stroke="#fff" fill="#ad4431"/>
+<circle cx="504" cy="188" r="5" stroke="#fff" fill="#ad4431"/>
+<text x="635" y="338" font-size="14">Surcharge / unit</text>
+<text x="25" y="81" font-size="13">Cost</text>
+<text x="140" y="272" font-size="14">2 units</text>
+<text x="330" y="237" font-size="14">1 unit</text>
+<text x="590" y="208" font-size="14">0 units</text>
+</g></svg>

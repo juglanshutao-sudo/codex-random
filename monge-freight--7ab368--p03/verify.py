@@ -87,6 +87,19 @@ def verify():
         costs = [[rng.randint(-9, 9) for _ in b] for _ in a]
         result = analyze(*parse_case({"supply": a, "demand": b, "costs": costs}))
         check_certificate(result)
+    for case,cell,query in (("sensitivity",(2,2),"5/2"),("tied-rates",(1,1),"2")):
+        output = cli("tariffs.py",f"examples/{case}.json","--cell",*cell,"--at",query).stdout
+        assert output == (ROOT/f"evidence/v3/{case}.json").read_text()
+    tied = json.loads((ROOT/"evidence/v3/tied-rates.json").read_text())
+    assert tied["query"]["equal_best_tables"]==4 and tied["query"]["volumes"]==[0,1,2]
+    assert any(b["units"]==1 and b["start"]==b["end"]=="2" for b in tied["bands"])
+    sensitivity = json.loads((ROOT/"evidence/v3/sensitivity.json").read_text())
+    assert [q["fee"] for q in sensitivity["boundaries"]]==["0","2","8"]
+    assert sensitivity["query"]["optimum_cost"]=="9/2" and sensitivity["query"]["gap"]=="1/2"
+    cli("tariffs.py","examples/tariff.json","--cell",3,0,code=2)
+    cli("tariffs.py","examples/tariff.json","--cell",1,1,"--at","-1/2",code=2)
+    assert cli("tariff_study.py").stdout == (ROOT/"evidence/v3/tariff-study.json").read_text()
+    assert cli("draw_example.py").stdout == (ROOT/"evidence/v3/sensitivity.svg").read_text()
     with tempfile.TemporaryDirectory() as out:
         cli("experiment.py", out)
         for name in ("summary.json", "sweep.csv"):
@@ -99,7 +112,7 @@ def verify():
         expected = comb(n+2, 2)**2 if r["stratum"] == "all" else comb(n-1, 2)**2
         assert int(r["cases"]) == expected
     assert cli("evidence/v0_probe.py").stdout == (ROOT/"evidence/v0.json").read_text()
-    print("PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual and stepwise cycle certificates, full sweep (309141 cases; 882 strata)")
+    print("PASS  V0 pilot, margin replay, cycle control, invalid inputs, 100 dual and stepwise cycle certificates, full sweep (309141 cases; 882 strata), 1314 fee envelopes and 4008 exact rate/tie comparisons")
 
 
 if __name__ == "__main__":

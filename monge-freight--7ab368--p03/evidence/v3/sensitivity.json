@@ -1,0 +1,126 @@
+{
+  "bands": [
+    {
+      "units": 0,
+      "base_cost": 10,
+      "equal_plans": 1,
+      "example": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "start": "8",
+      "end": null
+    },
+    {
+      "units": 1,
+      "base_cost": 2,
+      "equal_plans": 1,
+      "example": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "start": "2",
+      "end": "8"
+    },
+    {
+      "units": 2,
+      "base_cost": 0,
+      "equal_plans": 1,
+      "example": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "start": "0",
+      "end": "2"
+    }
+  ],
+  "cell": [
+    2,
+    2
+  ],
+  "northwest_units": 2,
+  "northwest_base": 0,
+  "boundaries": [
+    {
+      "fee": "0",
+      "optimum_cost": "0",
+      "northwest_cost": "0",
+      "gap": "0",
+      "volumes": [
+        2
+      ],
+      "equal_best_tables": 1
+    },
+    {
+      "fee": "2",
+      "optimum_cost": "4",
+      "northwest_cost": "4",
+      "gap": "0",
+      "volumes": [
+        1,
+        2
+      ],
+      "equal_best_tables": 2
+    },
+    {
+      "fee": "8",
+      "optimum_cost": "10",
+      "northwest_cost": "16",
+      "gap": "6",
+      "volumes": [
+        0,
+        1
+      ],
+      "equal_best_tables": 2
+    }
+  ],
+  "query": {
+    "fee": "5/2",
+    "optimum_cost": "9/2",
+    "northwest_cost": "5",
+    "gap": "1/2",
+    "volumes": [
+      1
+    ],
+    "equal_best_tables": 1
+  }
+}
