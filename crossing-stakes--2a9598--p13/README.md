@@ -2,7 +2,15 @@
 
 在五个行程日内把两支登山队都送到第 9 格。四枚骰子决定可走的路线。两条路线共享 3、6 号交点，一队跌过交点，会把另一队一起拖下去。
 
-[打开可操作棋盘](index.html) · [桌面实局](evidence/desktop-play.png) · [手机失手现场](evidence/mobile-slide.png) · [固定骰序实战记录](examples/win.json)
+[打开可操作棋盘](index.html) · [桌面实局](evidence/v3/desktop-crossing.png) · [手机失手现场](evidence/v3/mobile-cascade.png) · [固定骰序实战记录](examples/win.json)
+
+## V3 中的交点演练与复盘
+
+行进日志旁点击「交点演练」，从第二天的 3 号交点出发。设锚前先看「下一掷立刻失手」的两种停留位置。设锚后按提示走脊、溪、溪，每步再掷，此时的失手会产生下表中的分叉。结算与逐帧回放都会写出滑落方向、跌过的交点、被牵动的队伍、以及截停它的锚。
+
+从这步重玩可先打开「决策回放」，退回想改变的交点，然后按「从此交点另开一局」。骰序和此前操作完整保留，新选择写入本局，旧的行动序列保存在「上一局」。重新演练、重开和换图都采用同一规则，最多保存本局与一局历史。图幅不同的两场完整游戏也可以通过回放选择框切换。手机可用「放大地图」横向滑动查看格号和交点。
+
+[桌面两局操作记录](evidence/v3/desktop.json) · [手机两局操作记录](evidence/v3/mobile.json) · [第二场实局复盘截图](evidence/v3/mobile-second-replay.png)
 
 ## 开局
 
@@ -40,11 +48,17 @@ node v0.cjs
 node verify.cjs
 # 先在另一终端启动上述 HTTP 服务。本次实测使用 Python Playwright 与 /usr/bin/chromium。
 python browser_check.py http://127.0.0.1:4443 /tmp/crossing-check
-sha256sum -c docs/v1.sha256
+python check_v2.py http://127.0.0.1:4443 /tmp/crossing-a11y
+python check_v3.py http://127.0.0.1:4443 /tmp/crossing-branches
+sha256sum -c docs/v3.sha256
 ```
 
 V0 先检验首日失手两个分支、一个三段传播及每个交点单次触发。V1 按 6,050 个合法位置与锚点组合逐个验证边界与传播终止，实际有 2,970 个发生牵动。有限状态搜索找出固定骰序的通关和败局，再由 Chromium 点过同一批动作。1440×960 桌面实测胜败、失手、保本、回放与重开，390×844 触摸模拟实测跨轨失手、回放和刷新续局。触摸证据来自 Chromium 模拟设备。随机图幅的通关率未作统计。
 
-[规则核验](evidence/engine.txt) · [浏览器操作记录](evidence/browser.json) · [V0 原始证据](evidence/v0.json) · [视觉取舍与参照差距](docs/design.md) · [源码校验](docs/v1.sha256)
+[规则核验](evidence/engine.txt) · [浏览器操作记录](evidence/browser.json) · [V0 原始证据](evidence/v0.json) · [视觉取舍与参照差距](docs/design.md) · [V3 源码与证据校验](docs/v3.sha256)
+
+V2 根据独立实玩反馈补齐配对明细，回放显示所选两骰、余组、总和及实际前进距离。状态区域报告同一决策，沿用批次负责人修正的终点可访问名称，并在 Chromium 的无障碍角色和名称上实测常规 +2 与登顶截成 +1。未使用实体读屏软件或真人语音输出。V2 历史可玩源码含练习胜局和核验脚本。[V2 冻结源码](evidence/v2/playable-source.tar.gz) · [V2 验证结果](evidence/v2/accessibility.json)
+
+V3 在 1366×920 桌面与 390×844 触摸模拟中分别实点两种锚位。第九掷得到 0/2 与 2/3 两局，并核对了旧局切换和回退分支。随后两端各自完成图幅 024 的 34 步胜局（9/9）与图幅 mountain-review 的 17 步败局（3/6）。后者始终选首个合法配对、优先扎营、遇交点锚溪线。换图后可同时回看两局终局。[V3 无障碍回归](evidence/v3/accessibility.json) · [评审回应与三项实测参照](docs/iterations.md)
 
 地图由原创连续高程场生成等高线，分辨率与栅格固定，网页运行直接读取静态 SVG。可选重生成命令为 `python terrain.py`，需 NumPy 与 Matplotlib。
