@@ -55,3 +55,7 @@ python scripts/verify.py
 3. Open Navigation Surface 规范记录了西南起点、中心定位、米制高程、未知不确定度的零值以及 VR 打包顺序。细层只要求节点中心归属父单元，边缘支撑面积须裁切。本项目面向 BAG 1.x 常见的 HDF5、ISO 19115、GML 坐标对和 WKT；要求两个主数据层都有显式 HDF5 填充值。BAG 2 的替代元数据体系、签名验证、跟踪表验证和测绘合规认证超出此工具范围。[基本网格](https://bag.readthedocs.io/en/master/fsd/FSD-BAGStructure.html) · [变分辨率扩展](https://bag.readthedocs.io/en/master/fsd/FSD-Extension-VRGrid.html)
 
 大量过阈值时，每层异常明细和区域索引目前驻留内存，内存与该层异常数成正比。面积结论随选层和上述节点支撑口径变化。源码与文档采用 [MIT](LICENSE)，NOAA 输入与测试派生另见样本许可。运行栈为 Python、HDF5/h5py、NumPy、PROJ/pyproj；交叉核验使用 GDAL CLI。
+
+### 实数阈值核查
+
+阈值按输入的十进制数比较。真实细层 `fine-2-3` 中原生行 8、列 22 的不确定度为 25.67462158203125 米；输入 `--threshold 25.6746215` 命中，输入其精确值或稍高值均不命中。需要时，report.json 的 `options.threshold_decimal` 保留输入字符串，`options.threshold` 是计算使用的最大不超过输入值的 binary64 边界。`python scripts/verify_threshold.py` 在两种分块尺寸测试五种边界。[V2 回归](evidence/v2-threshold-replay.json)

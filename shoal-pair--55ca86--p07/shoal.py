@@ -3,6 +3,7 @@
 import argparse
 import csv
 from contextlib import nullcontext
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
@@ -34,6 +35,20 @@ def table(path, columns, records):
 def digest(path):
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def comparison_limit(text):
+    """Largest binary64 number <= the finite decimal limit typed by the user."""
+    try:
+        decimal = Decimal(text)
+        rounded = float(decimal)
+        if not decimal.is_finite() or decimal < 0 or not math.isfinite(rounded):
+            raise ValueError
+    except (InvalidOperation, ValueError, OverflowError):
+        raise argparse.ArgumentTypeError("threshold must be finite, non-negative and fit binary64")
+    if Decimal.from_float(rounded) > decimal:
+        return math.nextafter(rounded, -math.inf)
+    return rounded
 
 
 def printable(value):
@@ -92,7 +107,7 @@ def scan(group, grid, opts, refined):
                      orphan_uncertainty=chosen & ~has_z & has_u,
                      negative_uncertainty=chosen & has_u & (u < 0),
                      zero_uncertainty=depth & (u==0),
-                     over_threshold=pair & (u>opts.threshold) if opts.threshold is not None
+                     over_threshold=pair & (u.astype(np.float64,copy=False)>opts.threshold) if opts.threshold is not None
                      else np.zeros_like(pair))
         for key,mask in masks.items():
             counts[key] += int(mask.sum())
@@ -181,6 +196,8 @@ def audit(opts, folder):
         report = dict(source=opts.bag.name, sha256=digest(opts.bag),metadata=meta,options=dict(
                       layer=opts.layer,bbox=opts.bbox,threshold=opts.threshold),fine_grids_available=len(children),
                       index="0-based native HDF5; row increases north, column east",coverage=coverage)
+        if opts.threshold_text is not None and Decimal.from_float(opts.threshold) != Decimal(opts.threshold_text):
+            report["options"]["threshold_decimal"] = opts.threshold_text
         dump(folder/"report.json",report)
         return report
 
@@ -192,10 +209,14 @@ def main():
     parser.add_argument("--layer",default="all",help="all | parent | fine | fine-ROW-COL")
     parser.add_argument("--block",type=int,default=64,help="native rows per read")
     parser.add_argument("--bbox",type=float,nargs=4,metavar=("W","S","E","N"),help="native CRS, half-open node-center bounds")
-    parser.add_argument("--threshold",type=float,help="flag paired uncertainty strictly above this value in metres")
+    parser.add_argument("--threshold",dest="threshold_text",help="flag paired uncertainty strictly above this value in metres")
     opts=parser.parse_args()
-    if opts.block <= 0 or opts.threshold is not None and (not math.isfinite(opts.threshold) or opts.threshold < 0):
-        parser.error("block must be positive and threshold a finite non-negative number")
+    try:
+        opts.threshold = comparison_limit(opts.threshold_text) if opts.threshold_text is not None else None
+    except argparse.ArgumentTypeError as exc:
+        parser.error(str(exc))
+    if opts.block <= 0:
+        parser.error("block must be positive")
     if opts.bbox:
         w,s,e,n=opts.bbox
         if not all(map(math.isfinite,opts.bbox)) or w>=e or s>=n:
