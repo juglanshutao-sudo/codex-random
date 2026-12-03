@@ -1,6 +1,8 @@
 """Use local Chromium to exercise the ordinary interface and reopen its downloads."""
 import argparse
 import json
+import io
+from PIL import Image, ImageChops
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -54,6 +56,48 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     page.locator('#file').set_input_files(str(out/'studio.json'))
     page.wait_for_function("document.querySelector('#title').value==='折潮 · 林版'")
     assert page.locator('#scanvalue').inner_text()==mark
+    click('compare')
+    left=page.locator('#left-proof')
+    right=page.locator('#right-proof')
+    left.select_option('1')
+    assert right.input_value()=='0'
+    right.select_option('1')
+    assert left.input_value()=='0'
+    # Compare actual pixels at matching page coordinates across three wipe settings.
+    wipe=page.locator('#wipe')
+    wipe.focus()
+    plates={}
+    for key in ['Home','End']:
+        page.keyboard.press(key)
+        plates[key]=Image.open(io.BytesIO(page.locator('#overlay-paper').screenshot())).convert('RGB')
+    wipe.press('Home')
+    for _ in range(5):wipe.press('PageUp')
+    assert wipe.input_value()=='50'
+    combined=Image.open(io.BytesIO(page.locator('#overlay-paper').screenshot())).convert('RGB')
+    width,height=combined.size
+    fidelity={}
+    for key,area in [('End',(5,4,width//2-5,height-4)),('Home',(width//2+5,4,width-5,height-4))]:
+        dif=ImageChops.difference(combined.crop(area),plates[key].crop(area))
+        hist=dif.histogram()
+        channels=dif.width*dif.height*3
+        fidelity[key]={'max_delta':max(r[1] for r in dif.getextrema()),'mean_channel_delta':sum((i%256)*v for i,v in enumerate(hist))/channels,'fraction_over_8':sum(v for i,v in enumerate(hist) if i%256>8)/channels}
+        assert fidelity[key]['mean_channel_delta']<1 and fidelity[key]['fraction_over_8']<.01,fidelity
+    assert ImageChops.difference(plates['Home'],plates['End']).getbbox()
+    page.screenshot(path=out/'compare-desktop.png')
+    page.get_by_role('checkbox',name='借用右版墨 2').uncheck()
+    click('remix')
+    assert page.locator('#title').input_value().endswith('借墨')
+    click('pull')
+    download(page.locator('#save'),'remixed-studio.json')
+    remix=json.loads((out/'remixed-studio.json').read_text())
+    assert remix['proofs'][:2]==original['proofs'] and len(remix['proofs'])==3
+    base,donor=original['proofs']
+    assert remix['work']['lines']==base['lines'] and remix['work']['scan']==base['scan']
+    assert remix['work']['inks']==[donor['inks'][0],base['inks'][1],donor['inks'][2]]
+    third=page.locator('.proof').nth(2)
+    download(third.get_by_text('导出 SVG'),'remixed.svg')
+    page.locator('#file').set_input_files(str(out/'remixed-studio.json'))
+    page.wait_for_function("document.querySelector('#status').textContent.includes('架上 3 张')")
     first.get_by_text('重开').click()
     assert page.locator('#title').input_value()=='折潮 · 试印'
     original_title=page.locator('#title').input_value()
@@ -69,7 +113,7 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     page.locator('#scan').focus()
     page.keyboard.press('Home')
     click('next')
-    assert 'A×B' in page.locator('#order').inner_text() and 'C › B › A' in page.locator('#order').inner_text()
+    assert '3 对' in page.locator('#crossings').inner_text() and 'C › B › A' in page.locator('#order').inner_text()
     page.locator('#scan').focus()
     page.keyboard.press('End')
     assert page.locator('#next').is_disabled()
@@ -97,6 +141,30 @@ with TemporaryDirectory() as temp, sync_playwright() as p:
     mobile.locator('#file').set_input_files(str(out/'mobile-studio.json'))
     mobile.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
     assert mobile.locator('.proof').count()==1
-    print(json.dumps({'browser':browser.version,'desktop':'1366×944','mobile':'390×844','paper':'reopened SVG as a browser document','ink_layers_checked':[3,1,1,1],'saved_proofs':2,'next_event':mark,'mobile_proofs':1,'bad_file':'rejected and current work retained','triple':'A×B, A×C, B×C at 1/2','javascript_errors':errors},ensure_ascii=False,indent=2))
+    mobile.get_by_role('button',name='紫铜暮色').tap()
+    mobile.locator('#pull').tap()
+    mobile.locator('#compare').tap()
+    mobile.locator('#overlay-paper').tap(position={'x':76,'y':54})
+    assert 10<int(mobile.locator('#wipe').input_value())<40
+    mobile.screenshot(path=out/'compare-mobile.png')
+    mobile.get_by_role('checkbox',name='借用右版墨 1').uncheck()
+    mobile.locator('#remix').tap()
+    mobile.locator('#pull').tap()
+    with mobile.expect_download() as saved:mobile.locator('#save').tap()
+    saved.value.save_as(str(out/'mobile-remixed.json'))
+    mobile.locator('#reroll').tap()
+    mobile.locator('#file').set_input_files(str(out/'mobile-remixed.json'))
+    mobile.wait_for_function("document.querySelector('#status').textContent.includes('架上 3 张')")
+    mobile_saved=json.loads((out/'mobile-remixed.json').read_text())
+    assert mobile_saved['work']['inks'][0]==mobile_saved['proofs'][0]['inks'][0]
+    mobile_proof=mobile.locator('.proof').last
+    mobile_proof.locator('select').select_option('1')
+    with mobile.expect_download() as actual:mobile_proof.get_by_text('导出 SVG').tap()
+    actual.value.save_as(str(out/'mobile-remixed-plate2.svg'))
+    reopened=browser.new_page()
+    for file in ['mobile-remixed-plate2.svg','remixed.svg']:
+        reopened.goto('http://127.0.0.1:'+str(output_server.server_port)+'/'+file)
+        assert reopened.locator('svg').count()==1 and not reopened.locator('[data-live-guide]').count()
+    print(json.dumps({'browser':browser.version,'desktop':'1366×944','mobile':'390×844','paper':'reopened SVG as a browser document','ink_layers_checked':[3,1,1,1],'saved_proofs':2,'next_event':mark,'mobile_remixed_proofs':3,'desktop_remixed_proofs':3,'registered_wipe_pixel_deltas':fidelity,'borrowed_inks_desktop':[1,3],'borrowed_inks_mobile':[2,3],'bad_file':'rejected and current work retained','triple':'A×B, A×C, B×C at 1/2','javascript_errors':errors},ensure_ascii=False,indent=2))
     assert not errors,errors
     browser.close()

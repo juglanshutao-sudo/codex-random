@@ -1,24 +1,56 @@
 'use strict';
-const {motifs,palettes,analyze,validateFile,validateWork,family}=PressCore;
-const {sheet,field}=PressPrint;
+const {motifs,palettes,analyze,validateFile,validateWork,family,crossingSites,lineLabel}=PressCore;
+const {sheet,field,inkIndex}=PressPrint;
 const $=id=>document.getElementById(id);
 const sample={title:'折潮',lines:motifs[0].lines,inks:palettes[0].colors,scan:.78};
 let work=structuredClone(sample),proofs=[],timer=null,drag=null;
 const announce=(msg,error=false)=>{ $('status').textContent=msg; $('status').className=error?'error':''; };
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 连续扫印';}
+function renderCrossings(sites){
+  const panel=$('crossings');panel.replaceChildren();
+  const span=(className,text)=>{const el=document.createElement('span');el.className=className;el.textContent=text;return el;};
+  sites.forEach((site,index)=>{
+    const row=document.createElement('div');row.className='cross-row';
+    row.append(span('site-no',String(index+1)),span('site-height','距上沿 '+Number(site.height.toFixed(2))+'%'));
+    const seq=ids=>ids.map(lineLabel).join(' ');
+    const orderLine=document.createElement('span');orderLine.className='site-change';
+    if(site.before.length<=4){
+      for(const [side,ids] of [site.before,site.after].entries()){
+        if(side)orderLine.append(' → ');
+        ids.forEach((id,k)=>{
+          if(k)orderLine.append(' ');
+          const chip=span('line-chip',lineLabel(id));chip.style.setProperty('--ink',work.inks[inkIndex(id)]);
+          orderLine.append(chip);
+        });
+      }
+    }else{
+      const short=ids=>lineLabel(ids[0])+'…'+lineLabel(ids.at(-1));
+      orderLine.textContent=short(site.before)+' → '+short(site.after);
+    }
+    row.append(orderLine);panel.append(row);
+    if(site.pairs.length>1){
+      const details=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent='展开 '+site.before.length+' 线 / '+site.pairs.length+' 对相交明细';
+      const order=span('full-order',seq(site.before)+' → '+seq(site.after));
+      const pairs=span('pair-list',site.pairs.map(p=>p.map(lineLabel).join('×')).join('、'));
+      details.append(summary,order,pairs);panel.append(details);
+    }
+  });
+}
 function renderScan(){
-  const {events,slabs}=analyze(work.lines);
+  const analysis=analyze(work.lines),{events,slabs}=analysis;
   const passed=events.filter(e=>e.x<=work.scan+1e-12).length;
   const slab=slabs[passed];
-  $('sheet').innerHTML=sheet(work,{live:true,id:'press'});
+  const current=events[passed-1];
+  const sites=current && Math.abs(current.x-work.scan)<1e-10?crossingSites(analysis,passed-1):[];
+  const unit=800/Math.max(200,$('sheet').clientWidth);
+  $('sheet').innerHTML=sheet(work,{live:true,id:'press',sites,unit});
+  renderCrossings(sites);
   $('scan').value=Math.round(work.scan*10000);
   $('scanvalue').textContent=(work.scan*100).toFixed(1)+'%';
   $('bedmeta').textContent=work.lines.length+' 根线段 · 三色套印';
   $('eventcount').textContent='交点组 '+passed+' / '+events.length;
-  const label=i=>String.fromCharCode(65+i);
-  $('order').textContent='由上至下　'+slab.order.map(label).join(' › ');
-  const current=events[passed-1];
-  if(current && Math.abs(current.x-work.scan)<1e-10) $('order').textContent+='　·　相交 '+current.pairs.map(p=>p.map(label).join('×')).join('、');
+  $('order').textContent='当前切面（上→下）　'+slab.order.map(lineLabel).join(' › ')+'　·　纸右字母标示终点';
   $('prev').disabled=work.scan===0;$('next').disabled=work.scan===1;
 }
 function renderWork(){
@@ -39,6 +71,7 @@ function saveBlob(text,type,filename){
 }
 const safeName=s=>s.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_');
 function renderProofs(){
+  $('compare').hidden=proofs.length<2;
   const holder=$('proofs');holder.replaceChildren();$('proofcount').textContent=proofs.length+' / 24 张';
   if(!proofs.length){const p=document.createElement('p');p.textContent='留取当前印样，即可比较版本、重开或导出 SVG 墨版。';holder.append(p);return;}
   proofs.forEach((w,i)=>{
@@ -114,4 +147,13 @@ $('file').onchange=async e=>{
   try{if(file.size>256000)throw Error('作品文件超过 256 KB。');const obj=validateFile(JSON.parse(await file.text()));stop();work=obj.work;proofs=obj.proofs;renderWork();renderProofs();announce('已打开作品「'+work.title+'」，架上 '+proofs.length+' 张印样。');}
   catch(err){announce('打开失败：'+(err instanceof SyntaxError?'JSON 格式错误。':err.message),true);}finally{e.target.value='';}
 };
+$('compare').onclick=()=>{
+  stop();
+  openComparison(proofs,derived=>{
+    work=derived;renderWork();
+    announce('已将借墨稿上版，可调节并留取为新印样。');
+    $('scan').focus();
+  });
+};
 renderWork();renderProofs();
+new ResizeObserver(renderScan).observe($('sheet'));

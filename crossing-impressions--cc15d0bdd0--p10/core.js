@@ -37,6 +37,27 @@
     });
     return {events,slabs,lines};
   }
+  function crossingSites(analysis,eventIndex) {
+    const event=analysis.events[eventIndex];
+    if(!event) return [];
+    // Same scan fraction for all pairs: an integer numerator identifies a physical height.
+    const [num,den]=event.at.split('/').map(Number);
+    const heights=new Map();
+    for(const pair of event.pairs){
+      const [a,b]=analysis.lines[pair[0]];
+      const key=a*den+(b-a)*num;
+      if(!heights.has(key))heights.set(key,{height:key/den,pairs:[],members:new Set()});
+      const site=heights.get(key);
+      site.pairs.push(pair);
+      pair.forEach(i=>site.members.add(i));
+    }
+    return [...heights.values()].sort((a,b)=>a.height-b.height).map(site=>({
+      height:site.height,pairs:site.pairs,
+      before:analysis.slabs[eventIndex].order.filter(i=>site.members.has(i)),
+      after:analysis.slabs[eventIndex+1].order.filter(i=>site.members.has(i))
+    }));
+  }
+  const lineLabel=i=>String.fromCharCode(65+i);
   function validateWork(w) {
     if(!w||typeof w.title!=='string'||!w.title.trim()||w.title.length>40||/[\u0000-\u001f\u007f]/u.test(w.title)) throw Error('作品名称需为 1 至 40 个字符。');
     if(!Array.isArray(w.inks)||w.inks.length!==3||w.inks.some(c=>typeof c!=='string'||!/^#[0-9a-f]{6}$/i.test(c))) throw Error('需要三种六位十六进制印色。');
@@ -55,7 +76,7 @@
     for(let i=count-1;i>0;i--){const j=Math.floor(random()*(i+1));[right[i],right[j]]=[right[j],right[i]];}
     return left.map((a,i)=>[a,right[i]]);
   }
-  const api={motifs,palettes,y,analyze,validateWork,validateFile,family};
+  const api={motifs,palettes,y,analyze,crossingSites,lineLabel,validateWork,validateFile,family};
   root.PressCore=api;
   if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
