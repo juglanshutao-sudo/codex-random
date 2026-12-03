@@ -1,0 +1,9 @@
+{
+  "files": {"data": {"hex": "00 ff 42"}},
+  "steps": [
+    {"op": "open", "fd": "stream", "path": "data"},
+    {"op": "fork", "child": "decoder"},
+    {"p": "decoder", "op": "read", "fd": "stream", "count": 1, "expect": {"hex": "00"}},
+    {"op": "read", "fd": "stream", "count": 1, "expect": {"hex": "00", "offset": 1}}
+  ]
+}

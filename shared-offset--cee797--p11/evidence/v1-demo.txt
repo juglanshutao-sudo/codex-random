@@ -1,0 +1,51 @@
+  1  parent  open fd="src" path="letters" cloexec=true  →  ok
+     parent: src=d1@0[C]
+  2  parent  dup2 fd="src" to="src"  →  ok
+     parent: src=d1@0[C]
+  3  parent  dup fd="src" to="alias"  →  ok
+     parent: src=d1@0[C], alias=d1@0
+  4  parent  open fd="separate" path="letters"  →  ok
+     parent: src=d1@0[C], alias=d1@0, separate=d4@0
+  5  parent  fork child="child"  →  ok
+     parent: src=d1@0[C], alias=d1@0, separate=d4@0
+     child: src=d1@0[C], alias=d1@0, separate=d4@0
+  6  parent  read fd="src" count=1  →  {"hex": "61", "offset": 1}
+     parent: src=d1@1[C], alias=d1@1, separate=d4@0
+     child: src=d1@1[C], alias=d1@1, separate=d4@0
+  7  child  read fd="alias" count=1  →  {"hex": "62", "offset": 2}
+     parent: src=d1@2[C], alias=d1@2, separate=d4@0
+     child: src=d1@2[C], alias=d1@2, separate=d4@0
+  8  child  read fd="separate" count=1  →  {"hex": "61", "offset": 1}
+     parent: src=d1@2[C], alias=d1@2, separate=d4@1
+     child: src=d1@2[C], alias=d1@2, separate=d4@1
+  9  child  set_cloexec fd="alias" value=true  →  ok
+     parent: src=d1@2[C], alias=d1@2, separate=d4@1
+     child: src=d1@2[C], alias=d1@2[C], separate=d4@1
+ 10  parent  dup2 fd="absent" to="alias"  →  {"error": "EBADF"}
+     parent: src=d1@2[C], alias=d1@2, separate=d4@1
+     child: src=d1@2[C], alias=d1@2[C], separate=d4@1
+ 11  parent  read fd="alias" count=1  →  {"hex": "63", "offset": 3}
+     parent: src=d1@3[C], alias=d1@3, separate=d4@1
+     child: src=d1@3[C], alias=d1@3[C], separate=d4@1
+ 12  child  seek fd="src" whence="END" offset=-1  →  {"offset": 5}
+     parent: src=d1@5[C], alias=d1@5, separate=d4@1
+     child: src=d1@5[C], alias=d1@5[C], separate=d4@1
+ 13  parent  read fd="alias" count=4  →  {"hex": "66", "offset": 6}
+     parent: src=d1@6[C], alias=d1@6, separate=d4@1
+     child: src=d1@6[C], alias=d1@6[C], separate=d4@1
+ 14  parent  dup2 fd="separate" to="src"  →  ok
+     parent: src=d4@1, alias=d1@6, separate=d4@1
+     child: src=d1@6[C], alias=d1@6[C], separate=d4@1
+ 15  child  close fd="alias"  →  ok
+     parent: src=d4@1, alias=d1@6, separate=d4@1
+     child: src=d1@6[C], separate=d4@1
+ 16  child  close fd="src"  →  ok
+     parent: src=d4@1, alias=d1@6, separate=d4@1
+     child: separate=d4@1
+ 17  parent  close fd="alias"  →  ok
+     parent: src=d4@1, separate=d4@1
+     child: separate=d4@1
+ 18  parent  read fd="src" count=1  →  {"hex": "62", "offset": 2}
+     parent: src=d4@2, separate=d4@2
+     child: separate=d4@2
+18 steps | kernel=on | differences=0
