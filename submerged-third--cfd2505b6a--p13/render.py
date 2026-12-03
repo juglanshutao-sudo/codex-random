@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
+from study import make_edition
 
 ROOT = Path(__file__).resolve().parent
 FS = 48000
@@ -172,6 +173,7 @@ def main():
         stems.mkdir(parents=True,exist_ok=True)
         chapters = render(json.loads((ROOT/"score.json").read_text()),stems,args.evidence)
         encode(stems,args.release,chapters)
+        make_edition(stems,args.release,args.evidence)
     print("48 kHz |",round(chapters[-1][1]/FS,3),"s |",len(chapters),"movements")
 
 if __name__ == "__main__":

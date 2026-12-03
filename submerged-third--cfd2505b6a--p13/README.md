@@ -2,7 +2,7 @@
 
 一首 53 秒的电子室内乐。左边先唱，右边把同一封信换一种口气读出来。八秒后，两条线之间第一次露出一个低音。记住它的四个音 **D–A–F–E**，到末乐章，你可以单凭这句话认出开头。
 
-**[播放立体声成品 · M4A](release/concert.m4a)**　　[分轨试听版 · MKA](release/listening-room.mka)　　[查看导听谱](evidence/listening-score.png)
+**[播放立体声成品 · M4A](release/concert.m4a)**　　[播放《同句五听》· 无损 M4A](release/five-listenings.m4a)　　[分轨试听版 · MKA](release/listening-room.mka)
 
 ## 跟着听
 
@@ -16,6 +16,28 @@
 
 ![分三乐章的完整导听谱，列出载波、差频及每句起点](evidence/listening-score.png)
 
+## 同句五听
+
+想找到低音从哪里来，可以播放这份 74.56 秒的对照编辑。三乐章各取一整句，在同一音量下连续重复五遍，每遍之间留 0.32 秒。表内为文件开头起算的秒数。用 VLC 的「播放 → 章节」可直接选择，也可在普通进度条定位。[播放《同句五听》](release/five-listenings.m4a)
+
+| 段落（原曲起点） | 两干声相加 | 两干声相乘 | 只听滤出的低音 | 合奏关低音 | 原合奏 |
+|---|---:|---:|---:|---:|---:|
+| I　水线显影（8.28 s） | 0.00 | 5.84 | 11.68 | 17.51 | 23.35 |
+| II　倒流（20.85 s） | 29.19 | 32.94 | 36.68 | 40.43 | 44.18 |
+| III　底栖（42.52 s） | 47.93 | 53.32 | 58.71 | 64.10 | 69.49 |
+
+第一遍听两条上行、下行的高声部。第二遍听相乘后才在录音里出现的低音及更高的亮音。第三遍顺着滤出低音的走向哼唱。第四、五遍来自实际母带，只抽掉、再还原当时已配好的中央低通支路，声像、门控、高侧带和反射保留原样。在「底栖」的第四遍，多数时间接近静音；第五遍回来时，独留主题占满了这一句。这两遍之间的变化，在「倒流」更像低音牵起其他声部。
+
+例如，下面的命令从第二乐章的第四遍起，播放「关低音」和「原合奏」这对剪辑。各段统一衰减到 0.56 倍，起末各做 16 ms 收放，没有逐段响度归一化。[逐章剪辑采样坐标](evidence/edit-cues.json)
+
+```sh
+ffplay -nodisp -autoexit -ss 40.432 -t 7.497 release/five-listenings.m4a
+```
+
+对照编辑使用 ALAC 无损编码。在第三乐章同一稳态窗中，两干声线性相加时 146.83 Hz 读数为 −145.34 dBFS，乘积时为 −17.78 dBFS；实际合奏抽掉低音后为 −143.17 dBFS，恢复后为 −17.18 dBFS。图中所有幅度都从发行文件解码测量。[逐章实测、重建误差及 FFplay 播放结果](evidence/edit-audit.json)
+
+![三组同句五听的发行文件差频与和频测量](evidence/edit-spectrum.png)
+
 ## 谱从低音写起
 
 [总谱](score.json) 的每句话先写目标低音、锚定音和时值。I 固定 X，再令 Y = X + 目标频率；II 固定 Y，反求 X；III 写定中心频率，让 X 与 Y 各偏离半个目标频率。于是每章有各自的高声部走向。两条连续相位的正弦分别经过起音、门控、力度和收音，然后直接逐样本相乘。谱面上的休止和换弓会传给乘积，两个源音同时响起的部分才能维持低音。[逐音采样位置、载波及和差频表](evidence/notes.csv)
@@ -26,12 +48,13 @@
 
 ## 再生与验算
 
-需 Python 3.10+、NumPy、SciPy、Matplotlib、FFmpeg（含 ffprobe、ffplay、AAC 与 libopus）。从项目根执行。三个命令分别重建 PCM 与发行文件、解码测量、绘制两张图。
+需 Python 3.10+、NumPy、SciPy、Matplotlib、FFmpeg（含 ffprobe、ffplay、AAC、ALAC 与 libopus）。从项目根执行。先生成 PCM 和三份发行文件，再检查合奏、绘制谱图，最后完整解码并播放对照编辑。
 
 ```sh
 python render.py --stems /tmp/third-stems --release /tmp/third-release --evidence /tmp/third-evidence
 OPENBLAS_NUM_THREADS=1 python verify.py /tmp/third-stems --release /tmp/third-release --evidence /tmp/third-evidence
 python figures.py /tmp/third-stems --evidence /tmp/third-evidence
+OPENBLAS_NUM_THREADS=1 python check_study.py /tmp/third-stems --release /tmp/third-release --evidence /tmp/third-evidence
 ```
 
 生成的 master.wav 为合奏，x.wav 与 y.wav 为源干声，product.wav 为未滤波乘积，difference.wav 为低通支路。五轨采样率 48 kHz、16 位，均为 2,563,858 帧。合奏包含门控、声像和早期反射，直接加总五轨会叠加重复成分。如仅需制作发行文件，运行 `python render.py`。要在音响设备上播放，运行 `ffplay -nodisp -autoexit release/concert.m4a`。
