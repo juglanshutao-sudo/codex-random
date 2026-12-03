@@ -155,7 +155,7 @@ class Heap:
         self.roots[dest] = obj
         return show(obj)
 
-    def graph(self):
+    def graph(self, with_addresses=False):
         """Address-free graph. Labels use first encounter from sorted root names."""
         labels, objects = {}, []
         queue = deque()
@@ -172,7 +172,10 @@ class Heap:
         while queue:
             obj = queue.popleft()
             objects.append([encode(self.arena[self.slot(obj, i)]) for i in range(self.fields(obj))])
-        return dict(roots=roots, objects=objects)
+        graph = dict(roots=roots, objects=objects)
+        if with_addresses:
+            return graph, [ref.at for ref in labels]
+        return graph
 
     def run(self, tokens):
         op, *args = tokens

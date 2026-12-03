@@ -1,0 +1,5 @@
+alloc a 0
+alloc b 1
+read $b
+gc
+read $b

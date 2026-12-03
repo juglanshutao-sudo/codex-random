@@ -75,11 +75,13 @@ class Model:
             self.next_id += 1
             self.names[dst] = obj
             self.table[obj] = values
+            return obj
         elif op == 'bind' and len(a) == 2:
             key, val = identifier(a[0]), self.get(a[1])
             if isinstance(val, int):
                 raise BadInstruction("reference required")
             self.names[key] = val
+            return val
         elif op == 'drop' and len(a) == 1:
             if identifier(a[0]) not in self.names:
                 raise BadInstruction("missing root")
@@ -103,7 +105,7 @@ class Model:
         else:
             raise BadInstruction("unknown instruction or operand count")
 
-    def graph(self):
+    def graph(self, with_ids=False):
         keys = list(dict.fromkeys(self.names[k] for k in sorted(self.names)))
         ids = {value: i for i, value in enumerate(keys)}
         roots = {k: {"ref": ids[v]} for k, v in sorted(self.names.items())}
@@ -119,4 +121,7 @@ class Model:
                         keys.append(v)
                     row.append({"ref": ids[v]})
             rows.append(row)
-        return dict(roots=roots, objects=rows)
+        graph = dict(roots=roots, objects=rows)
+        if with_ids:
+            return graph, keys
+        return graph

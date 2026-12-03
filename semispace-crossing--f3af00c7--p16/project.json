@@ -5,10 +5,16 @@
   "category": "G",
   "project_id": "20261202-f3af00c7-P16",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["垃圾收集", "Cheney", "堆", "内存管理", "别名"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "垃圾收集",
+    "Cheney",
+    "堆",
+    "内存管理",
+    "别名"
+  ],
   "demo": "examples/crossing.txt",
   "run": "python3 crossing.py examples/crossing.heap --capacity 20 --verify",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "V1 独立首审 c424e1ba，SC-01 与 SC-02 已修正，V3 待独立复验。"
 }

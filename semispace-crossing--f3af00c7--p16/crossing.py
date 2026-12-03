@@ -5,13 +5,13 @@ import json
 import sys
 from pathlib import Path
 
-from oracle import BadInstruction, Model
-from semispace import Fault, Heap, show
+from audit import AuditError, TraceOracle
+from semispace import Fault, Forward, Heap, Ref, show
 
 
 def replay(source, capacity, verify=False, keep_going=False):
     heap = Heap(capacity)
-    model = Model(capacity) if verify else None
+    model = TraceOracle(capacity) if verify else None
     steps = []
     for lineno, raw in enumerate(source.splitlines(), 1):
         instruction = raw.partition("#")[0].strip()
@@ -24,28 +24,27 @@ def replay(source, capacity, verify=False, keep_going=False):
             row["result"] = heap.run(tokens)
         except Fault as exc:
             row["error"] = str(exc)
-        if model is not None:
-            expected_error = False
-            try:
-                expected = model.execute(tokens)
-            except BadInstruction:
-                expected_error = True
-            same = expected_error == ("error" in row)
-            if not expected_error and same and tokens[0] in ("read", "alias"):
-                if tokens[0] == "read" and isinstance(expected, str):
-                    same = isinstance(row["result"], str) and row["result"].startswith("@")
-                else:
-                    same = expected == row["result"]
-            if not same or heap.graph() != model.graph() or heap.free - heap.base != model.occupied():
-                raise AssertionError(f"stable-ID oracle disagrees at line {lineno}: {instruction}")
         row["collections"] = heap.collections[count:]
         row["space"] = "B" if heap.base else "A"
         row["used"] = heap.free - heap.base
         row["roots"] = {k: show(v) for k, v in sorted(heap.roots.items())}
+        if model is not None:
+            model.check_step(tokens, row, lineno)
+            for gc in model.collections:
+                for move in gc["moves"]:
+                    if heap.arena[move["old"]] != Forward(Ref(move["new"])):
+                        raise AuditError(f"line {lineno}: wrong forwarding header at @{move['old']}")
+            graph, addresses = heap.graph(with_addresses=True)
+            reference, ids = model.graph(with_ids=True)
+            if graph != reference or addresses != [model.locations[key] for key in ids]:
+                raise AuditError(f"stable-ID heap graph disagrees at line {lineno}: {instruction}")
         steps.append(row)
         if "error" in row and not keep_going:
             break
-    return dict(capacity=capacity, steps=steps, graph=heap.graph(), verified=verify)
+    report = dict(capacity=capacity, steps=steps, graph=heap.graph(), verified=verify)
+    if model is not None:
+        report["audit"] = model.counts()
+    return report
 
 
 def render(report):
@@ -71,7 +70,9 @@ def render(report):
     lines.append("\nReachable graph (BFS labels, field order preserved)")
     lines.append(json.dumps(report["graph"], ensure_ascii=False))
     if report["verified"]:
-        lines.append(f"Stable-ID cross-check passed for {len(report['steps'])} instructions.")
+        counts = report["audit"]
+        lines.append(f"Stable-ID cross-check passed for {len(report['steps'])} instructions. "
+                     f"Audited {counts['collections']} collections and {counts['events']} events.")
     return "\n".join(lines)
 
 

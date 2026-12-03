@@ -10,6 +10,7 @@
 python3 crossing.py examples/crossing.heap --capacity 20 --verify
 python3 crossing.py examples/transit.heap --capacity 6 --verify --json
 python3 crossing.py examples/recovery.heap --capacity 6 --keep-going --verify
+python3 audit.py examples/transit.heap examples/transit.json --capacity 6
 python3 -m unittest discover -s tests -v
 ```
 
@@ -41,7 +42,18 @@ python3 -m unittest discover -s tests -v
 
 在新半区，已完全扫描的区域为 `[base,scan)`，待追踪的副本为 `[scan,free)`。每次首次遇到旧对象，复制整个对象并把旧头改成转发头，后续引用命中同一个目的地址。两个游标相遇时，根和新半区的所有活动字段都已重写。自环、共享与深链用同一循环处理。
 
-`--json` 输出每条指令的结果、根地址、占用、错误，以及触发收集时的移动表和每个游标事件。最后附可达图。有序字段中 `{"int":0}` 表示数值，`{"ref":0}` 表示图中编号 0 的对象；编号只对当前图有效。
+`--json` 输出每条指令的结果、根地址、占用、错误，以及触发收集时的移动表和每个游标事件。最后附可达图，启用验证时另附通过审计的回收次数与事件总数。有序字段中 `{"int":0}` 表示数值，`{"ref":0}` 表示图中编号 0 的对象；编号只对当前图有效。
+
+## 独立重读一次收集
+
+`audit.py` 读取原程序和已经落盘的 JSON 回放。它用稳定对象编号、根及待写入参数独立重放指令。每次收集前，它从旧对象编号到物理地址的账本出发，预测按照根名、实参及字段顺序首次发现的对象队列，计算各副本应占用的连续地址与游标。依次核对每个 copy、reuse、scanned 事件、来源、转发表、根和读取结果。重放含错误的完整程序时，加上与原运行一致的 `--keep-going`。成功返回 0；发现差异返回 2，指出原程序行与 JSON 字段路径。
+
+```sh
+python3 crossing.py examples/crossing.heap --capacity 20 --json > crossing.json
+python3 audit.py examples/crossing.heap crossing.json --capacity 20
+```
+
+例如，身份探针先后读同一个根，输出 `@2` 和 `@22`。末次结果若改成同区另一对象 `@20` 或旧区 `@2`，审计都会在第 5 行给出期望地址 `@22`。运行时的 `--verify` 还直接读取旧区每个活动对象的实际转发头，并比较实现与模型每条指令后的对象图与地址。文件审计能检查报告记录的事实，访问不到原进程的内存。[五行身份探针](examples/identity.heap) · [篡改后的逐项诊断](evidence/v3-audit.txt)
 
 ## 依据与范围
 
@@ -57,4 +69,4 @@ python3 -m unittest discover -s tests -v
 
 `semispace.py` 实现两块定长半区和实际转发槽。`oracle.py` 使用稳定对象编号、字典和显式标记清扫独立重放。`crossing.py` 比较每步可达图、占用、成功／失败及读取与别名观测，输出文本或 JSON。代码与例程按项目内 [MIT 许可](LICENSE) 提供。三份参考资料保留各自权利。维护与开发负责人为本批次 P16，工作目录为当前项目目录。工具为 Python 标准库与 unittest，运行全部离线。
 
-[V0 与 V1 的开发记录](evidence/iterations.md) · [测试原始结果](evidence/v1-tests.txt)
+[V0 至 V3 开发与复核记录](evidence/iterations.md) · [18 项测试结果](evidence/v3-tests.txt)
