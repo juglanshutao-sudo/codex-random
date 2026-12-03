@@ -14,6 +14,21 @@ python -B shadow.py examples/degree-1.json --compare examples/degree-7.json --pr
 
 第一对在 F₂ 的维数序列都是 (1,1,1)，在 F₃、F₅ 都是 (1,0,0)。两者的整数一阶群依次为 Z/2、Z/4。第二对的一阶群依次为零群、Z/7，加入 F₇ 就能将它们区分。程序末尾的两行分别比较有限域维数与整数群。所有表格从 H₀ 开始，采用普通同调。
 
+## 已知两群都有 16 个元素，还能区分吗？
+
+考虑两个二维胞腔分别沿两条环附着。把附着次数设为 (2,8) 和 (4,4)，得到 H₁ 分别为 Z/2 ⊕ Z/8 和 Z/4 ⊕ Z/4。两群同为 16 阶，前者含 8 阶元素，后者每个元素乘 4 都为零。在 F₂ 中两例的三个维数都是 (1,2,2)。在任意奇特征中，两张对角矩阵均可逆，两例都只剩零维的一个类。因此，即使知道总阶，穷遍素数域的维数也无法区分这对群。
+
+```bash
+python -B shadow.py examples/order16-2x8.json --compare examples/order16-4x4.json --primes 2 3 5 7 --modulus 4
+python -B same_order.py --max-power 7 --out replay-order
+```
+
+第一条命令加入系数环 Z/4。程序逐个枚举链向量，在每一维计算核与像的元素数，再相除得到同调群阶。两题的 H₁ 来自同样的 16 个循环，第一题的边界有 2 个，商群有 8 个元素。第二题的边界只有 1 个，商群有 16 个元素。在 Z/4 中乘以 2 仍能留下非零边界，这一操作区分了两个整同调群。[逐维核、像与群阶](evidence/order16-ring.json)
+
+第二条命令在固定阶 2ᵉ 的有限阿贝尔群中检索碰撞。取 e 的每一个无序正整数分拆 (a₁,…,aᵣ)，用对角矩阵 diag(2^a₁,…,2^aᵣ) 构造胞腔模型。有限阿贝尔群分类定理保证每个同构类正好出现一次。e=1…7 共得到 44 个模型，阶 2、4、8 都没有同阶碰撞。阶 16 的五个同构类恰有上述一对碰撞。阶 128 的十五个同构类有十三对碰撞。穷举范围限于这些 2 群，四素数面板覆盖了相关的特征 2 和奇特征两种情况。[44 个模型与维数](evidence/order-groups.csv) · [固定阶逐项汇总](evidence/order-collisions.csv)
+
+`--modulus m` 对每个链群最多枚举 50000 个向量，m 的范围为 2…65521，超过上限时会在枚举前报错。普通素域计算使用消元。环系数结果给出每维的元素个数，群结构相异时仍可能同阶。对一般复形，此命令在某一维阶数不同时提供可区分的见证。
+
 ## 从矩阵到同调
 
 例如，克莱因瓶的胞腔包含一个顶点、两条边和一个面。附着字 aba⁻¹b 中 a 的总系数为零，b 的总系数为 2。输入见 [examples/klein-bottle.json](examples/klein-bottle.json)。
@@ -63,7 +78,7 @@ result = json.loads(Path("result.json").read_text(), parse_int=Decimal)
 
 ```bash
 python -B experiment.py --limit 120 --primes 2 3 5 7 --out replay
-python -B -m unittest -v test_shadow
+python -B -m unittest -v
 python -B oracle.py
 ```
 

@@ -1,0 +1,359 @@
+{
+  "primes": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "results": [
+    {
+      "cells": [
+        1,
+        2,
+        2
+      ],
+      "integral": [
+        {
+          "free_rank": 1,
+          "torsion_orders": []
+        },
+        {
+          "free_rank": 0,
+          "torsion_orders": [
+            2,
+            8
+          ]
+        },
+        {
+          "free_rank": 0,
+          "torsion_orders": []
+        }
+      ],
+      "fields": {
+        "2": {
+          "boundary_ranks": [
+            0,
+            0
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 2,
+              "free": 0,
+              "tensor_torsion": 2,
+              "tor_below": 0
+            },
+            {
+              "dimension": 2,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 2
+            }
+          ]
+        },
+        "3": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        },
+        "5": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        },
+        "7": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        }
+      },
+      "boundaries": [
+        {
+          "degree": 1,
+          "rank_over_Q": 0,
+          "determinantal_divisors": [
+            1
+          ],
+          "smith_factors": []
+        },
+        {
+          "degree": 2,
+          "rank_over_Q": 2,
+          "determinantal_divisors": [
+            1,
+            2,
+            16
+          ],
+          "smith_factors": [
+            2,
+            8
+          ]
+        }
+      ],
+      "ring": {
+        "modulus": 4,
+        "homology": [
+          {
+            "cycles": 4,
+            "boundaries": 1,
+            "homology_order": 4
+          },
+          {
+            "cycles": 16,
+            "boundaries": 2,
+            "homology_order": 8
+          },
+          {
+            "cycles": 8,
+            "boundaries": 1,
+            "homology_order": 8
+          }
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        2,
+        2
+      ],
+      "integral": [
+        {
+          "free_rank": 1,
+          "torsion_orders": []
+        },
+        {
+          "free_rank": 0,
+          "torsion_orders": [
+            4,
+            4
+          ]
+        },
+        {
+          "free_rank": 0,
+          "torsion_orders": []
+        }
+      ],
+      "fields": {
+        "2": {
+          "boundary_ranks": [
+            0,
+            0
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 2,
+              "free": 0,
+              "tensor_torsion": 2,
+              "tor_below": 0
+            },
+            {
+              "dimension": 2,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 2
+            }
+          ]
+        },
+        "3": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        },
+        "5": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        },
+        "7": {
+          "boundary_ranks": [
+            0,
+            2
+          ],
+          "homology": [
+            {
+              "dimension": 1,
+              "free": 1,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            },
+            {
+              "dimension": 0,
+              "free": 0,
+              "tensor_torsion": 0,
+              "tor_below": 0
+            }
+          ]
+        }
+      },
+      "boundaries": [
+        {
+          "degree": 1,
+          "rank_over_Q": 0,
+          "determinantal_divisors": [
+            1
+          ],
+          "smith_factors": []
+        },
+        {
+          "degree": 2,
+          "rank_over_Q": 2,
+          "determinantal_divisors": [
+            1,
+            4,
+            16
+          ],
+          "smith_factors": [
+            4,
+            4
+          ]
+        }
+      ],
+      "ring": {
+        "modulus": 4,
+        "homology": [
+          {
+            "cycles": 4,
+            "boundaries": 1,
+            "homology_order": 4
+          },
+          {
+            "cycles": 16,
+            "boundaries": 1,
+            "homology_order": 16
+          },
+          {
+            "cycles": 16,
+            "boundaries": 1,
+            "homology_order": 16
+          }
+        ]
+      }
+    }
+  ],
+  "equal_field_signatures": true,
+  "equal_integral_homology": false,
+  "equal_ring_orders": false
+}
