@@ -1,5 +1,6 @@
 """Exact undirected Chinese postman CLI."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from functools import lru_cache
 from heapq import heappop, heappush
@@ -214,15 +215,26 @@ def replay(graph, plan):
         claimed.extend((source, target))
         extra += path_cost
     require(sorted(claimed) == graph.odd, "pair endpoints must partition odd vertices")
-    require(all(counts[edge] == 1 + copies[edge] for edge in graph.edges), "pair copies disagree with walk")
+    # Both the closed walk and the base graph plus the claimed paths have
+    # even degree at every vertex. Their nonnegative difference is even too,
+    # so its edge instances split into closed detours (including self-loops).
+    free_steps = 0
+    for edge, (_, _, weight) in graph.edges.items():
+        spare = counts[edge] - 1 - copies[edge]
+        require(spare >= 0, f"walk lacks a claimed copy of {edge!r}")
+        require(spare == 0 or weight == 0, f"unmatched repeat has positive cost on {edge!r}")
+        free_steps += spare
     base = sum(row[2] for row in graph.edges.values())
     expected = {"base": base, "extra": extra, "total": total}
     fields(plan["cost"], expected)
     require(all(integer(v) for v in plan["cost"].values()) and plan["cost"] == expected, "wrong cost breakdown")
     optimum, _ = matching(graph)
     require(extra == optimum and total == base + optimum, "walk is not optimal")
-    return {"valid": True, "closed_at": here, "edges_covered": len(counts), "steps": len(plan["walk"]),
-            "cost": expected}
+    report = {"valid": True, "closed_at": here, "edges_covered": len(counts), "steps": len(plan["walk"]),
+              "cost": expected}
+    if free_steps:
+        report["zero_cost_detour_steps"] = free_steps
+    return report
 
 
 def unique_keys(pairs):
@@ -235,6 +247,33 @@ def unique_keys(pairs):
 
 def load(path):
     return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique_keys)
+
+
+def import_csv(path, start, columns):
+    logical = ("id", "u", "v", "weight")
+    require(len(set(columns)) == len(logical), "CSV column mapping must use four distinct names")
+    rows = []
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        try:
+            header = next(reader, [])
+            require(len(header) == 4 and set(header) == set(columns),
+                    f"CSV header must contain exactly these columns: {columns}")
+            positions = [header.index(name) for name in columns]
+            for row in reader:
+                require(len(rows) < MAX_EDGES, f"CSV exceeds {MAX_EDGES} edges")
+                require(len(row) == 4, f"CSV line {reader.line_num}: expected 4 fields")
+                mapped = dict(zip(logical, (row[pos] for pos in positions)))
+                weight = mapped["weight"].strip()
+                require(weight.isascii() and weight.isdecimal(),
+                        f"CSV line {reader.line_num}: weight must be a nonnegative decimal integer")
+                mapped["weight"] = int(weight)
+                rows.append(mapped)
+        except csv.Error as error:
+            raise Invalid(f"CSV line {reader.line_num}: {error}") from error
+    data = {"start": start, "directed": False, "edges": rows}
+    Graph(data)
+    return data
 
 
 def emit(obj, path):
@@ -260,14 +299,23 @@ def main():
     check = modes.add_parser("verify", help="replay the saved walk and check optimality")
     check.add_argument("graph", type=Path)
     check.add_argument("plan", type=Path)
+    convert = modes.add_parser("import-csv", help="convert an undirected CSV edge table to a validated JSON graph")
+    convert.add_argument("graph", metavar="CSV", type=Path)
+    convert.add_argument("--start", required=True, help="vertex label to start and end at")
+    convert.add_argument("--columns", nargs=4, default=["id", "u", "v", "weight"],
+                         metavar=("ID", "FROM", "TO", "WEIGHT"), help="header names in role order")
+    convert.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
     try:
-        graph = Graph(load(args.graph))
-        if args.command == "solve":
-            require(args.output is None or args.output.resolve() != args.graph.resolve(), "output would replace input")
-            emit(solve(graph), args.output)
+        if args.command == "verify":
+            emit(replay(Graph(load(args.graph)), load(args.plan)), None)
         else:
-            emit(replay(graph, load(args.plan)), None)
+            require(args.output is None or args.output.resolve() != args.graph.resolve(), "output would replace input")
+            if args.command == "import-csv":
+                result = import_csv(args.graph, args.start, args.columns)
+            else:
+                result = solve(Graph(load(args.graph)))
+            emit(result, args.output)
     except (ValueError, OSError, RecursionError) as error:
         print(f"route-spool: {error}", file=sys.stderr)
         return 2

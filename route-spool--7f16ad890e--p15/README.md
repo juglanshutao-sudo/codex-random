@@ -19,6 +19,18 @@ python3 -B oracle.py examples/quay.json
 python3 -B validate.py
 ```
 
+## 从巡检表导入
+
+若路段已登记在电子表格中，将四列导出为 UTF-8 CSV。示例原表保留 `segment_id,from,to,distance` 这些业务列名和原有列序。下列命令将其转换为可检查的图文件，然后求解并在新进程中复核。和 JSON 码头输入相比，生成的行程文件逐字相同。
+
+```bash
+python3 -B spool.py import-csv examples/quay.csv --start Depot --columns segment_id from to distance -o imported.json
+python3 -B spool.py solve imported.json -o imported-route.json
+python3 -B spool.py verify imported.json imported-route.json
+```
+
+未指定 `--columns` 时，表头为 `id,u,v,weight`，顺序任意。自定义映射的参数顺序固定为边 ID、第一端点、第二端点、权重。列名和 ID 大小写敏感，保留 ID 的前导零、引号内逗号与换行。权重列允许外围空白与十进制非负整数字符。额外列将被拒绝，以免悄悄忽略单向通行等约束。只有表头时，以指定起点生成可求解的空图。编码兼容 UTF-8 BOM，支持 CRLF 或 LF。失败返回 2，保留原有输出。打开[原始 CSV](examples/quay.csv)、[导入结果](evidence/v3/quay.graph.json)、[原始测量与负例](evidence/v3/csv-test.json)。
+
 ## 输入与结果
 
 顶层字段为 `start`（非空白字符串）、`edges` 数组，可附 `directed: false`。每条边严格包含 `id,u,v,weight`。三个标签均为非空白字符串，ID 全局唯一，权重为非负 JSON 整数。以同一最小计量单位表示费用，例如分或米。端点即顶点，空数组代表只有起点的零步闭行。有边时所有边均须从起点可达。最多 20,000 条边与 20 个奇度顶点。单向边、可选边、转弯罚时等约束超出模型，额外字段将被拒绝。
@@ -29,7 +41,7 @@ python3 -B validate.py
 python3 -B spool.py solve examples/disconnected.json
 ```
 
-`odd` 列出奇度顶点（自环贡献 2 度），`pairs` 保存每组奇点之间实际复制的原边 ID 路径。`walk` 是有序行程，每条原边从第二次经过开始标为 `repeat`。`cost.base` 为每条原边一次的费用，`extra` 为重走费用，`total` 为闭行费用。相同输入的遍历顺序稳定，若有多条同价方案，文件中记录其中一个。验算逐步从原图查 ID 与端点、重算原权、检查闭合、覆盖、复制次数与配对路径，最后重新求最小配对费用。它也能接受不同的等价最优行程。
+`odd` 列出奇度顶点（自环贡献 2 度），`pairs` 保存每组奇点之间实际复制的原边 ID 路径。`walk` 是有序行程，每条原边从第二次经过开始标为 `repeat`。`cost.base` 为每条原边一次的费用，`extra` 为重走费用，`total` 为闭行费用。相同输入的遍历顺序稳定，若有多条同价方案，文件中记录其中一个。验算逐步从原图查 ID 与端点、重算原权、检查闭合、覆盖、复制次数与配对路径，最后重新求最小配对费用。等价最优行程可附与实际重走相符的另一组配对。核销配对副本后允许任意零费用闭环，回放会报告其合计步数。可运行 `python3 -B spool.py verify examples/free-ring.json examples/free-ring.plan.json` 检查零费用自环走两次的实例。
 
 ## 为什么最优
 
@@ -49,4 +61,4 @@ python3 -B spool.py solve examples/disconnected.json
 |---|---|---|
 | [JGraphT ChinesePostman](https://jgrapht.org/javadoc/org.jgrapht.core/org/jgrapht/alg/cycle/ChinesePostman.html) | 支持环、平行边、正权有向或无向图。无向实现用加权完美匹配。这里用位掩码获得可重建的奇点配对，并接受零权。 | 参照给出多项式时间实现，本项目的奇点上限限制大网。 |
 | [NetworkX eulerize](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.euler.eulerize.html) | 文档将目标定义为最少新增边数，返回可供其他图运算复用的 MultiGraph。这里直接按整数费用优化并分项回放。 | 输出是路线 JSON，缺乏通用图对象的互操作性。 |
-| [postman_problems](https://github.com/brooksandrew/postman_problems) | 提供 CSV 输入、边 ID、重走费用、可选图形与动画，另支持特定 Rural Postman 情形。借鉴其路线明细的可检查性。 | 本项目要求每段必走，V1 只读 JSON，没有动画或 CSV 入口。 |
+| [postman_problems](https://github.com/brooksandrew/postman_problems) | 提供 CSV 输入、边 ID、重走费用、可选图形与动画，另支持特定 Rural Postman 情形。借鉴其路线明细的可检查性。 | V3 支持 CSV 列名映射。路线要求每段必走，尚未提供可选路段建模或动画。 |
