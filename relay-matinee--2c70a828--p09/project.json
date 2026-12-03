@@ -2,7 +2,7 @@
   "title": "双班放映室",
   "category": "B",
   "version": "V4",
-  "status": "候选冻结，待独立复验",
+  "status": "已完成独立终验",
   "core_mechanism": "按拍重映第一班的实际位置，两班共享门触点；回放逐格区分起步判门、落脚开关、撞门和穿门。",
   "project_id": "20261202-2c70a828-P09",
   "batch_id": "20261202-2c70a828",
@@ -14,5 +14,6 @@
     "逐拍调试"
   ],
   "run": "python -m http.server 8000 --bind 127.0.0.1",
-  "demo": "evidence/desktop.png"
+  "demo": "evidence/desktop.png",
+  "review": "reviews/README.md"
 }

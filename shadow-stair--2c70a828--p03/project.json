@@ -5,7 +5,7 @@
   "project_id": "20261202-2c70a828-P03",
   "batch_id": "20261202-2c70a828",
   "version": "V3",
-  "status": "v3_frozen_for_review",
+  "status": "已完成独立终验",
   "run": "python3 -B shadow.py family examples/k44.json",
   "demo": "evidence/v3/k44.json",
   "keywords": [
@@ -14,5 +14,6 @@
     "Kruskal–Katona",
     "极值稳定性",
     "集合族距离"
-  ]
+  ],
+  "review": "reviews/README.md"
 }

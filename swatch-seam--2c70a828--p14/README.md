@@ -59,3 +59,5 @@ python -B swatch.py replay prints/protected prints/protected-reopened
 - [立项、参照与验收](DESIGN.md) · [迭代记录](STAGES.md) · [数据和依赖许可](LICENSES.md)。本项目负责人为 P14。
 
 V2 小尺寸见证与写盘回归执行 `python -B verify_witness.py`。保留已有见证图和失败时清除临时产物使用同目录硬链接发布，目标文件系统须支持硬链接。V3 的锁块保护、全黑稿一致、三文件搬移、派生改版、素材来源和异常输入执行 `python -B verify_protection.py`。
+
+[独立审查、修正与 V3 复验](reviews/README.md)

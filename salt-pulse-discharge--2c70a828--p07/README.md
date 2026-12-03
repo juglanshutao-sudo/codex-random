@@ -60,3 +60,5 @@ python3 saltbook.py samples/window-edge/hole.csv samples/window-edge/review.json
 ## 立项与验证
 
 USGS 发布的响应曲线与异法流量对照、INRAE 软件的选窗及报告工作流、教学笔记的实测尾部与标定冲突构成可查的需求证据。我们据此推断，复核人员需要保留每一笔间隔面积、输入来源以及拒发流量的理由。此处测量依赖质量守恒与地点标定；同批次按横截面宽深和流速求流量的方案使用不同的观测量。最大未知是单点记录末尾能否与自然背景漂移区分。验收命令 `python3 verify.py` 覆盖线性漂移、非等间距、缺口、未回归尾部、截断真实曲线、重复时间与报告保全。开发记录见 [STAGES.md](STAGES.md)，真实与解析样本的命令输出见 [evidence](evidence/)。
+
+[独立审查、修正与 V3 复验](reviews/README.md)

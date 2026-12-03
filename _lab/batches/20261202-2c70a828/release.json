@@ -1,0 +1,413 @@
+{
+  "P01": {
+    "project_id": "20261202-2c70a828-P01",
+    "project_path": "laplace-balance--2c70a828--p01",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "343e61f1954783c89dd299e9f27631d49aa77b11",
+    "finding": "将反演误差拆成有限阶近似与算术舍入。独立高精度求值在振荡区间找到了四处有异号端点的过零区间。",
+    "evidence": [
+      "evidence/v3/oscillation.json",
+      "evidence/v3/external.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/literature",
+        "baseline": "343e61f1954783c89dd299e9f27631d49aa77b11",
+        "verdict": "accepted",
+        "report": "reviews/literature-final.md"
+      },
+      {
+        "reviewer": "/root/method",
+        "baseline": "343e61f1954783c89dd299e9f27631d49aa77b11",
+        "verdict": "accepted",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/reproduction",
+        "baseline": "343e61f1954783c89dd299e9f27631d49aa77b11",
+        "verdict": "accepted",
+        "report": "reviews/reproduction-final.md"
+      }
+    ]
+  },
+  "P02": {
+    "project_id": "20261202-2c70a828-P02",
+    "project_path": "axis-noise--2c70a828--p02",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "a685db32b57cef9dcde4d380919c4e6f38989e96",
+    "finding": "同一批带误差观测交给两种斜率估计器。逐次结果显示，在弱信号和重尾样本里，少数近竖直拟合足以改变平均绝对误差的比较。",
+    "evidence": [
+      "evidence/v3/FINDINGS.md",
+      "evidence/v3/reproduction.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/literature",
+        "baseline": "a685db32b57cef9dcde4d380919c4e6f38989e96",
+        "verdict": "accepted",
+        "report": "reviews/literature-final.md"
+      },
+      {
+        "reviewer": "/root/method",
+        "baseline": "a685db32b57cef9dcde4d380919c4e6f38989e96",
+        "verdict": "accepted",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/reproduction",
+        "baseline": "a685db32b57cef9dcde4d380919c4e6f38989e96",
+        "verdict": "accepted",
+        "report": "reviews/reproduction-final.md"
+      }
+    ]
+  },
+  "P03": {
+    "project_id": "20261202-2c70a828-P03",
+    "project_path": "shadow-stair--2c70a828--p03",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "b83231663868fd6f1f75f11f0aebf1971145a61f",
+    "finding": "枚举 41,011 个有标号集合族，再用显式图补构造证明：下影仅比最小值多一，离最近极小族的替换距离仍可无界增长。",
+    "evidence": [
+      "evidence/v3/k44.json",
+      "evidence/v3/audit.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/literature",
+        "baseline": "b83231663868fd6f1f75f11f0aebf1971145a61f",
+        "verdict": "accepted",
+        "report": "reviews/literature-final.md"
+      },
+      {
+        "reviewer": "/root/method",
+        "baseline": "b83231663868fd6f1f75f11f0aebf1971145a61f",
+        "verdict": "accepted",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/reproduction",
+        "baseline": "b83231663868fd6f1f75f11f0aebf1971145a61f",
+        "verdict": "accepted",
+        "report": "reviews/reproduction-final.md"
+      }
+    ]
+  },
+  "P04": {
+    "project_id": "20261202-2c70a828-P04",
+    "project_path": "phase-frontload--2c70a828--p04",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "30ffe1d2889d468797a91d27114b025ea74fcb65",
+    "finding": "将同一组频率幅度交给倒谱和代数谱因子两种估计器。给出三个幅值样本完全相同、两个解都严格圆内的反例，并附能量图与解码音样。",
+    "evidence": [
+      "results/phase-atlas.png",
+      "evidence/v3/comparison.txt"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/literature",
+        "baseline": "30ffe1d2889d468797a91d27114b025ea74fcb65",
+        "verdict": "accepted",
+        "report": "reviews/literature-final.md"
+      },
+      {
+        "reviewer": "/root/method",
+        "baseline": "30ffe1d2889d468797a91d27114b025ea74fcb65",
+        "verdict": "accepted",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/reproduction",
+        "baseline": "30ffe1d2889d468797a91d27114b025ea74fcb65",
+        "verdict": "accepted",
+        "report": "reviews/reproduction-final.md"
+      }
+    ],
+    "poster": "results/phase-atlas.png"
+  },
+  "P05": {
+    "project_id": "20261202-2c70a828-P05",
+    "project_path": "demag-window--2c70a828--p05",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "stage": "V3",
+    "source_commit": "bcd82a49a5b990f1b856ff434abea2c27fe4c808",
+    "finding": "选择标本的退磁步，查看主方向、MAD 与逐点投影。公开标本的 13 行测量可逐一追到两组共 26 个图点。",
+    "evidence": [
+      "evidence/v3-eba24a/zijderveld.svg",
+      "evidence/v3-eba24a/points.csv",
+      "evidence/v3-eba24a/chromium-focus.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/p08",
+        "baseline": "bcd82a49a5b990f1b856ff434abea2c27fe4c808",
+        "verdict": "accepted",
+        "report": "reviews/field-final.md"
+      }
+    ],
+    "poster": "evidence/v3-eba24a/chromium-focus.png"
+  },
+  "P06": {
+    "project_id": "20261202-2c70a828-P06",
+    "project_path": "rim-equivalents--2c70a828--p06",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "stage": "V3",
+    "source_commit": "539d3efe7174fbe34ac64f6115207e6a1ff52ecd",
+    "finding": "从碎片、明确接合与口沿弧度追溯器数。公开发掘资料中两份来源相差 3 片、37 克，报告保留了两组分母和相同的 EVE 0.92。",
+    "evidence": [
+      "evidence/v3/training/component-groups.csv",
+      "evidence/claverham-reconciliation.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/p07",
+        "baseline": "539d3efe7174fbe34ac64f6115207e6a1ff52ecd",
+        "verdict": "accepted",
+        "report": "reviews/field-final.md"
+      }
+    ]
+  },
+  "P07": {
+    "project_id": "20261202-2c70a828-P07",
+    "project_path": "salt-pulse-discharge--2c70a828--p07",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "stage": "V3",
+    "source_commit": "00f8ef2eb1a0527422e98b9037a259ec14a134aa",
+    "finding": "用 868 行现场电导记录复算盐峰流量，分别改变盐量、标定和背景窗。背景数据跨过允许缺口时保留面积并暂缓给出流量。",
+    "evidence": [
+      "evidence/v3/field-audit.md",
+      "evidence/v3/field-summary.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/p06",
+        "baseline": "00f8ef2eb1a0527422e98b9037a259ec14a134aa",
+        "verdict": "accepted",
+        "report": "reviews/field-final.md"
+      }
+    ]
+  },
+  "P08": {
+    "project_id": "20261202-2c70a828-P08",
+    "project_path": "meteor-exposure--2c70a828--p08",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "stage": "V3",
+    "source_commit": "fafef5c2901cb39d3e1fc0072b067106f69397e2",
+    "finding": "从流星数和各段有效曝光复算发表的四组流星率，用组内统一扰动显示群体指数对结果的影响；稀少计数的置信区间单独列出。",
+    "evidence": [
+      "evidence/v3/leonids-r.txt",
+      "evidence/v3/mixed-lm.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/p05",
+        "baseline": "fafef5c2901cb39d3e1fc0072b067106f69397e2",
+        "verdict": "accepted",
+        "report": "reviews/field-final.md"
+      }
+    ]
+  },
+  "P09": {
+    "project_id": "20261202-2c70a828-P09",
+    "project_path": "relay-matinee--2c70a828--p09",
+    "category": "B",
+    "research": false,
+    "demand": false,
+    "stage": "V4",
+    "source_commit": "185a63871f7f54b5b8b9fb7b921767b249d59c82",
+    "finding": "在五卷谜题中录下第一班，再与重放的搭档配合过门。逐拍记录能解释上一步谁踩住触点、门从哪一拍开始生效。",
+    "evidence": [
+      "evidence/desktop.png",
+      "evidence/mobile.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/visual",
+        "baseline": "185a63871f7f54b5b8b9fb7b921767b249d59c82",
+        "verdict": "accepted",
+        "report": "reviews/visual-v4.md"
+      }
+    ],
+    "poster": "evidence/desktop.png"
+  },
+  "P10": {
+    "project_id": "20261202-2c70a828-P10",
+    "project_path": "scratch-horizon--2c70a828--p10",
+    "category": "A",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "940f9e7c627931f75553af210aa6bd6c6dabba3f",
+    "finding": "将三个深度层刻成不同半径的弧。移动观察角后可输出三相对照片；在导出的 PNG 上实测三层位移，与模型的最大差异为 0.763 个板面单位。",
+    "evidence": [
+      "examples/moonpass.json",
+      "evidence/v3/proof.json",
+      "examples/moonpass-phases.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/visual",
+        "baseline": "940f9e7c627931f75553af210aa6bd6c6dabba3f",
+        "verdict": "accepted",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "poster": "examples/moonpass-phases.png"
+  },
+  "P11": {
+    "project_id": "20261202-2c70a828-P11",
+    "project_path": "turntype--2c70a828--p11",
+    "category": "D",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "3dc163bcdc625f06668d36283572a91a063e3e71",
+    "finding": "在两个读向共用的字格中改刻。隐藏目标后可记录误读，点回对应物理格修整，再打开校样复看当时的字形与答案。",
+    "evidence": [
+      "examples/mom-wow.turntype.json",
+      "evidence/v3/verification.json",
+      "evidence/v3/desktop-findings.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/visual",
+        "baseline": "3dc163bcdc625f06668d36283572a91a063e3e71",
+        "verdict": "accepted",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "poster": "evidence/v3/desktop-findings.png"
+  },
+  "P12": {
+    "project_id": "20261202-2c70a828-P12",
+    "project_path": "ear-loom--2c70a828--p12",
+    "category": "A",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "e8d1d2eb94d758bd055e0c67ea4af590f654181e",
+    "finding": "把两条旋律逐拍分配给左右耳。可以独听、换耳、盲记听感，再揭开物理声道谱；左右下载声道与浏览器播放走同一套乐谱。",
+    "evidence": [
+      "demo/meeting-points.json",
+      "demo/headphone-check.wav",
+      "evidence/v3/revealed-desktop.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/visual",
+        "baseline": "e8d1d2eb94d758bd055e0c67ea4af590f654181e",
+        "verdict": "accepted",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "poster": "evidence/v3/revealed-desktop.png"
+  },
+  "P13": {
+    "project_id": "20261202-2c70a828-P13",
+    "project_path": "terminal-loom--2c70a828--p13",
+    "category": "G",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "883f5c52a66ea3e0ef2cc0ef17390b16d130c723",
+    "finding": "逐指令展开 terminfo 并追查输出字节。可对比两个参数在哪个分支分开，或区分送往终端的控制字节与带填充标记的原始展开。",
+    "evidence": [
+      "evidence/v3/color-fork.json",
+      "evidence/v3/terminals.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/literature",
+        "baseline": "883f5c52a66ea3e0ef2cc0ef17390b16d130c723",
+        "verdict": "accepted",
+        "report": "reviews/literature-final.md"
+      }
+    ]
+  },
+  "P14": {
+    "project_id": "20261202-2c70a828-P14",
+    "project_path": "swatch-seam--2c70a828--p14",
+    "category": "D",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "e7d1f34085471210ea971dc2971df8f9fb6d4165",
+    "finding": "给纹理样片画一张保护稿，固定相同 54 个样本块比较接缝。保护后触及花叶的跨块邻边由 493 条降至 341 条，代价是平均跨块色差上升。",
+    "evidence": [
+      "demo/night-orchard/protection.png",
+      "evidence/v3/orchard-witness.png"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/design",
+        "baseline": "e7d1f34085471210ea971dc2971df8f9fb6d4165",
+        "verdict": "accepted",
+        "report": "reviews/art-final.md"
+      }
+    ],
+    "poster": "demo/night-orchard/protection.png"
+  },
+  "P15": {
+    "project_id": "20261202-2c70a828-P15",
+    "project_path": "three-door-chimes--2c70a828--p15",
+    "category": "A",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "34050326c9db1cbd4e6b0bab7654b10eb3fa3da7",
+    "finding": "一首分三幕的立体声打击乐。可连续播放母带、比较同一敲击的干湿投影，也可改动总谱重新渲染。",
+    "evidence": [
+      "audio/three-doors.wav",
+      "evidence/edition.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/design",
+        "baseline": "34050326c9db1cbd4e6b0bab7654b10eb3fa3da7",
+        "verdict": "accepted",
+        "report": "reviews/art-final.md"
+      }
+    ]
+  },
+  "P16": {
+    "project_id": "20261202-2c70a828-P16",
+    "project_path": "nameless-triples--2c70a828--p16",
+    "category": "G",
+    "research": false,
+    "demand": false,
+    "stage": "V3",
+    "source_commit": "b97a0f227fc9a46a15dfd70ad947fcb8fca172e6",
+    "finding": "以受预算限制的搜索检查含空白节点的三元组图。独立验证器可逐边重放肯定见证，或枚举双射验证否定见证；预算不足时报告未决。",
+    "evidence": [
+      "evidence/v2/w3c-comparison.json",
+      "evidence/v3/prism-k33-verified.json"
+    ],
+    "reviews": [
+      {
+        "reviewer": "/root/p13",
+        "baseline": "b97a0f227fc9a46a15dfd70ad947fcb8fca172e6",
+        "verdict": "accepted",
+        "report": "reviews/system-final.md"
+      }
+    ]
+  }
+}

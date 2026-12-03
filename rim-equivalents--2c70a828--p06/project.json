@@ -2,11 +2,18 @@
   "title": "陶缘器量账",
   "category": "C",
   "version": "V3",
-  "status": "awaiting_independent_revalidation",
+  "status": "已完成独立终验",
   "project_id": "20261202-2c70a828-P06",
   "batch_id": "20261202-2c70a828",
   "core_mechanism": "逐片实测口缘百分数累加、确认接合的传递合并与分组器数上限复核",
-  "keywords": ["考古陶器", "口缘当量", "EVE", "接合", "跨单元审计"],
+  "keywords": [
+    "考古陶器",
+    "口缘当量",
+    "EVE",
+    "接合",
+    "跨单元审计"
+  ],
   "run": "python3 rim.py examples/training out-training",
-  "demo": "evidence/v3/training/component-groups.csv"
+  "demo": "evidence/v3/training/component-groups.csv",
+  "review": "reviews/README.md"
 }

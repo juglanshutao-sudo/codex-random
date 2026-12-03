@@ -26,3 +26,5 @@
 - [立项、四个界面方向、三个公开参照](DESIGN.md) · [阶段与剩余限制](STAGES.md)
 
 地图、图形、录制格式与示例为本项目原创，没有引入商业参照的源码、图片或音频。运行端仅用标准浏览器 API。测试工具 Node.js（MIT）、Python（PSF）、Playwright（Apache-2.0）、Chromium（BSD 及其第三方组件）均未随成品分发。各设备使用系统字体。键盘和触屏均可操作，回放以外没有自动倒计时。
+
+[独立审查、修正与 V4 复验](reviews/README.md)

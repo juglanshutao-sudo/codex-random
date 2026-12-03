@@ -17,7 +17,7 @@ def read_json(path):
 
 def shipped_file(directory, relative):
     path = (directory / relative).resolve()
-    if not path.is_relative_to(ROOT) or not path.is_file():
+    if not path.is_relative_to(directory.resolve()) or not path.is_file():
         raise ValueError(f"Missing or external file: {directory.name}/{relative}")
     return path
 
@@ -25,6 +25,7 @@ def shipped_file(directory, relative):
 def verify(catalog_path):
     proposals = read_json(HERE / "proposals.json")["candidates"]
     release = read_json(HERE / "release.json")
+    stages = read_json(HERE / "stages.json")
     rows = read_json(catalog_path)
     catalog = {row["project_id"]: row for row in rows if row.get("batch_id") == BATCH_ID}
     assert len(proposals) == len(release) == len(catalog) == 16
@@ -44,13 +45,16 @@ def verify(catalog_path):
         shipped_file(directory, metadata["review"])
         for path in item["evidence"]:
             shipped_file(directory, path)
+        assert {"V0", "V1", "V2", "V3"} <= stages[slot].keys(), slot
+        assert item["source_commit"] == stages[slot][item["stage"]]["commit"], slot
+        shipped_file(directory, stages[slot]["V0"]["evidence"])
         research = item["research"]
         reviewers = [r["reviewer"] for r in item["reviews"]]
         assert len(set(reviewers)) == len(reviewers) and proposal["owner"] not in reviewers, slot
         assert len(reviewers) >= (3 if research else 1), slot
         for review in item["reviews"]:
             assert review["verdict"] == "accepted", slot
-            assert len(review["baseline"]) == 40, slot
+            assert review["baseline"] == item["source_commit"] and len(review["baseline"]) == 40, slot
             shipped_file(directory, review["report"])
         row = catalog[metadata["project_id"]]
         assert row["source_sha256"] == hashlib.sha256(metadata_path.read_bytes()).hexdigest(), slot

@@ -5,7 +5,7 @@
   "project_id": "20261202-2c70a828-P12",
   "batch_id": "20261202-2c70a828",
   "version": "V3",
-  "status": "V3 candidate frozen for independent review",
+  "status": "已完成独立终验",
   "run": "python -m http.server 8012 --bind 127.0.0.1",
   "demo": "demo/meeting-points.json",
   "keywords": [
@@ -14,5 +14,6 @@
     "音阶错觉",
     "主观听感",
     "WAV"
-  ]
+  ],
+  "review": "reviews/README.md"
 }

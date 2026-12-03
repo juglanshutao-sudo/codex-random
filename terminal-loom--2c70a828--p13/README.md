@@ -51,3 +51,5 @@ python -B inspect_trace.py evidence/color16.jsonl --byte 3
 颜色 7 和 16 的第一次路径分歧发生在程序偏移 13 的 %t，分别走向 15 和 23。第一个不相同的**输出**在下标 3。颜色 7 的这个字节源于偏移 19 的数字输出，颜色 16 的同一位置来自另一条指令。单个查询给出产生该字节的指令、进出栈、该指令占据的输出范围与此前走过的分支。查询器检查事件间的偏移连续性，给出损坏行号；独立 JSONL 没有原程序和终点签名，无法认证来源或证明未截去完整的末尾事件。[差异报告](evidence/v3/color-fork.json) · [反查示例](evidence/v3/output-byte3.json)
 
 `python -B verify_terminals.py` 在各自独立进程中装入 vt100、linux、screen-256color 和 xterm-256color，分别捕获系统 tparm 与 tput 的字节。vt100 / cup(2,9) 的参数结果有 11 字节，含 $<5>；本机 tput 输出 7 字节。程序没有向终端硬件发包。验证覆盖 6 个样例中全部 50 个输出位置。[实机记录](evidence/v3/terminals.json)
+
+[独立审查、修正与 V3 复验](reviews/README.md)

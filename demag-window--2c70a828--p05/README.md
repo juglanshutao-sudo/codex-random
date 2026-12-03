@@ -75,3 +75,5 @@ python -B checks/verify.py
 ```
 
 独立 SVD 直接从源方向和强度求解。它与生产路径的散布矩阵特征分解分别执行。四组基准窗口、解析样本、缺陷处理的实测见 [阶段记录](STAGES.md)。
+
+[独立审查、修正与 V3 复验](reviews/README.md)

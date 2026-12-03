@@ -45,3 +45,5 @@ python tests/listen_first.py
 - [立项目标、先验假设、四种界面方向、三项实读参照及许可边界](DESIGN.md)
 - [阶段记录](STAGES.md)　[逐声道原始测量](evidence/v0-channel-measurements.json)　[浏览器运行证据](evidence/v1-browser.json)
 - 试听、WAV 共用逐样本正弦合成，峰值约 0.198 满刻度，每拍首尾以 5 ms 包络归零。输出不含第三方录音。乐谱按十二平均律 A4=440 Hz，范围 C3–C6。核对音仅帮助使用者自行判断左右定位。离线文件与浏览器音频图证实数字分配；实物耳机输出、佩戴、系统空间化和个人听感未作实测。没有收集真人受试听感。
+
+[独立审查、修正与 V3 复验](reviews/README.md)

@@ -69,3 +69,5 @@ e 为超额，d 为到全部极小下影族中最近者的成员替换距离。�
 | [evidence/v1/families.csv.gz](evidence/v1/families.csv.gz) | 每个族一条，记录家族编号、下影大小、超额和两种距离 |
 | [evidence/v1/witnesses.json](evidence/v1/witnesses.json) | 所有非空 e=1 层的并列最坏见证及逐步路径 |
 | [STAGES.md](STAGES.md) | 探查与全网格运行记录 |
+
+[独立审查、修正与 V3 复验](reviews/README.md)

@@ -37,3 +37,5 @@
 - `python tests/editing_probe.py` 验证触屏弧线命中、交叠图层隔离和键盘暂停。修前、修后观测见 [V2 复验数据](evidence/v2/after.json)。
 - 安装 Pillow 后运行 `python tests/proof_flow.py`，从真实下载的三相 PNG 定位三层标记，检查逆向角序的位移符号、同角输出同像素、SVG 校准尺寸、主画面状态与手机对照视图。[V3 数据](evidence/v3/proof.json) · [桌面试印](evidence/v3/desktop-proof.png) · [手机画笔](evidence/v3/mobile.png)。
 - [V1 操作结果](evidence/v1-browser.json) · [桌面截图](evidence/v1-desktop.png) · [窄屏截图](evidence/v1-mobile.png) · [阶段记录](STAGES.md)。
+
+[独立审查、修正与 V3 复验](reviews/README.md)

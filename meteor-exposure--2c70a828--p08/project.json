@@ -5,7 +5,7 @@
   "project_id": "20261202-2c70a828-P08",
   "batch_id": "20261202-2c70a828",
   "version": "V3",
-  "status": "候选冻结，待独立复验",
+  "status": "已完成独立终验",
   "run": "python -B meteor.py examples/leonids-1999.csv --r-relative .10",
   "demo": "evidence/v3/leonids-r.txt",
   "keywords": [
@@ -20,5 +20,6 @@
     "evidence/v3/mixed-lm.json",
     "evidence/v3/tests.txt",
     "STAGES.md"
-  ]
+  ],
+  "review": "reviews/README.md"
 }

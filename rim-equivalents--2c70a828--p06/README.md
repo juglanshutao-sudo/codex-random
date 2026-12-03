@@ -66,3 +66,5 @@ python3 rim.py examples/training out-form --by form
 ```
 
 按出土单元，T01 分量跨两组，直接边 T02–T03 见 J02；101 的 0.60 EVE 和 102 的缺测分别留在原组。按器形，三件成员同属 jar，局部计数合计由 5 变为 4，全档计数始终为 4。[按单元查重](evidence/v3/training/component-groups.csv) · [按器形查重](evidence/v3/by-form/component-groups.csv)
+
+[独立审查、修正与 V3 复验](reviews/README.md)

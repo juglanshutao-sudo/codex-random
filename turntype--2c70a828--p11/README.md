@@ -46,3 +46,5 @@ python checks/reading.py
 前三项只需 Node.js。Python 检查需要 Python Playwright 和 Chromium，可用环境变量 CHROMIUM 指定可执行文件。脚本在随机回环端口启动本项目，可用 TURNTYPE_EVIDENCE 指定复验输出目录，保留归档截图及实测结果。
 
 [桌面操作截图](evidence/desktop.png) · [手机操作截图](evidence/mobile.png) · [浏览器实测](evidence/v1-browser.json) · [改刻后的工程](evidence/edited.turntype.json) · [改刻后正向名签](evidence/edited-front.svg) · [改刻后倒向名签](evidence/edited-reverse.svg)
+
+[独立审查、修正与 V3 复验](reviews/README.md)

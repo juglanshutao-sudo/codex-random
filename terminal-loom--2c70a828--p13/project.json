@@ -7,7 +7,7 @@
   "owner": "/root/p13",
   "category": "G",
   "path": "terminal-loom--2c70a828--p13",
-  "status": "冻结待独立终验",
+  "status": "已完成独立终验",
   "version": "V3",
   "purpose": "解释本机终端能力在指定参数下的分支和字节结果",
   "user_action": "载入能力、传参、单步、保存轨迹和原始字节",
@@ -24,5 +24,6 @@
   "evidence": "evidence/v3/terminals.json",
   "verification": "python -B verify.py",
   "stages": "STAGES.md",
-  "core_mechanism": "前向跳转回填、类型检查的栈机、字节打印格式"
+  "core_mechanism": "前向跳转回填、类型检查的栈机、字节打印格式",
+  "review": "reviews/README.md"
 }
