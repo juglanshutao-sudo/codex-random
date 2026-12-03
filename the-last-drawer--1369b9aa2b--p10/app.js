@@ -19,22 +19,89 @@ function valid(s) {
 const main = document.querySelector('main');
 const saveNotice = document.querySelector('#save');
 const ledger = document.querySelector('#ledger');
+const privateKey = key + '.this-tab';
+const conflict = document.querySelector('#conflict');
+const returnShared = document.querySelector('#return-shared');
 let state = fresh();
-try {
-  const raw = localStorage.getItem(key);
-  if (raw !== null) {
-    const candidate = JSON.parse(raw);
-    if (!valid(candidate)) throw new Error('invalid record');
-    state = candidate;
-    saveNotice.textContent = '已恢复本机进度';
+let observed = null;
+let mode = 'shared';
+let moving = false;
+function decode(raw) {
+  if (raw === null) return fresh();
+  const candidate = JSON.parse(raw);
+  if (!valid(candidate)) throw new Error('invalid record');
+  return candidate;
+}
+function readShared() {
+  observed = localStorage.getItem(key);
+  state = decode(observed);
+  mode = 'shared';
+  returnShared.hidden = true;
+  saveNotice.textContent = observed === null ? '本机自动存档' : '已恢复本机进度';
+}
+function openPrivate() {
+  mode = 'private';
+  returnShared.hidden = false;
+  try {
+    sessionStorage.setItem(privateKey, JSON.stringify(state));
+    saveNotice.textContent = '单独读程 · 本页存档';
+  } catch {
+    mode = 'memory';
+    saveNotice.textContent = '仅本次阅读保留进度';
   }
+}
+try {
+  const branch = sessionStorage.getItem(privateKey);
+  if (branch === null) readShared();
+  else {state = decode(branch);openPrivate();}
 } catch { saveNotice.textContent = '未能读取存档，从门口开始'; }
 function save() {
   try {
-    localStorage.setItem(key, JSON.stringify(state));
+    if (mode === 'memory') return;
+    if (mode === 'private') {openPrivate();return;}
+    const next = JSON.stringify({...state, revision:(state.revision || 0)+1});
+    localStorage.setItem(key, next);
+    observed = next;
+    state.revision = JSON.parse(next).revision;
     saveNotice.textContent = '已保存到本机';
-  } catch { saveNotice.textContent = '仅本次阅读保留进度'; }
+  } catch {
+    mode = 'memory';
+    saveNotice.textContent = '仅本次阅读保留进度';
+  }
 }
+async function protectMove(act) {
+  if (moving) return;
+  moving = true;
+  try {
+    if (mode !== 'shared') {advance(act);return;}
+    if (!navigator.locks) {openPrivate();advance(act);return;}
+    await navigator.locks.request(key, () => {
+      let raw;
+      try { raw = localStorage.getItem(key); }
+      catch { openPrivate();advance(act);return; }
+      if (raw === observed) {advance(act);return;}
+      let next;
+      try { next=decode(raw); } catch { next=null; }
+      document.querySelector('#latest-info').textContent = next && next.stage === 'receipt'
+        ? '另一页已经写完《'+endings[next.ending].title+'》。你可以取回这张收据，或在本页单独重读。'
+        : '另一页更新了读程。你可以接着共用存档读，也可以从眼前这一页单独继续。';
+      conflict.showModal();
+    });
+  } finally { moving = false; }
+}
+function attachShared() {
+  try {
+    readShared();
+    sessionStorage.removeItem(privateKey);
+  } catch {state=fresh();mode='shared';saveNotice.textContent='未能读取存档，从门口开始';}
+  if (conflict.open) conflict.close();
+  render();
+}
+document.querySelector('#load-latest').addEventListener('click',attachShared);
+returnShared.addEventListener('click',attachShared);
+document.querySelector('#fork').addEventListener('click',()=>{
+  openPrivate();conflict.close();render();
+});
 const btn = (label, action, css='') => '<button class="'+css+'" type="button" data-act="'+action+'">'+label+'</button>';
 function home() {
   return `<section class="spread"><figure class="coverArt"><div class="photo"><img src="assets/worktable.webp" alt="旧木线轴卧在墨绿桌布上，一缕红线绕过铜顶针，旁边压着折旧的纸样。"></div><figcaption class="cap"><span>FIG. 01 — 03</span><span>青浦巷 · 裁衣台上的遗留物</span></figcaption></figure>
@@ -92,7 +159,10 @@ main.addEventListener('click', event=>{
     main.querySelector('[data-act="cancel"]').focus();return;
   }
   if (act==='cancel') {document.querySelector('#confirm').replaceChildren();main.querySelector('[data-act="restart"]').focus();return;}
-  if (act==='reset') state=fresh();
+  protectMove(act);
+});
+function advance(act) {
+  if (act==='reset') state={...fresh(),revision:state.revision || 0};
   else if (act==='begin' && state.stage==='door') state.stage='visit';
   else if (act==='flip' && state.stage==='visit') {
     state.back=!state.back; state.seen=true;
@@ -107,6 +177,6 @@ main.addEventListener('click', event=>{
   else if (act==='next' && state.stage==='hand') state.stage=state.path.length===3?'bottom':'visit';
   else return;
   save();render();
-});
+}
 document.querySelector('#dismiss').addEventListener('click',()=>ledger.close());
 render(false);

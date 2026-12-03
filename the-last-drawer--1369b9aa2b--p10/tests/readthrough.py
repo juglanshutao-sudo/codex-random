@@ -38,6 +38,7 @@ with sync_playwright() as p:
         def act(name):
             b = page.locator(f'[data-act="{name}"]')
             b.tap() if phone else b.click()
+            page.wait_for_function('!moving')
         if r < 2:
             # JPEG extension reflects the actual encoded screenshot.
             page.screenshot(path=output / ('door-'+('mobile' if phone else 'desktop')+'.jpg'),quality=78)
@@ -45,6 +46,7 @@ with sync_playwright() as p:
             page.keyboard.press('Tab')
             assert page.locator(':focus').get_attribute('data-act') == 'begin'
             page.keyboard.press('Enter')
+            page.wait_for_function('!moving')
         else: act('begin')
         for i,d in enumerate(route[:3]):
             assert page.locator('.objectCard').is_visible()
@@ -104,6 +106,7 @@ with sync_playwright() as p:
     for _ in range(3):
         for a in ('flip','choose0','next'):page.locator(f'[data-act="{a}"]').click()
     page.locator('[data-act="choose1"]').click()
+    page.locator('.receipt').wait_for()
     assert '仅本次' in page.locator('#save').inner_text() and page.locator('.receipt').is_visible()
     print(browser.version)
     browser.close()
