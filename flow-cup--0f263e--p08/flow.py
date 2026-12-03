@@ -12,6 +12,7 @@ import statistics
 import tempfile
 
 from chart import curve_svg
+from retakes import write_retakes
 
 COLUMNS = ['sample','test','tin','blows','tare_g','wet_g','dry_g','note']
 MASS = ('tare_g','wet_g','dry_g')
@@ -76,7 +77,27 @@ def whole(value):
     return math.floor(value + 0.5)
 
 
-def analyze(sample, records, spread):
+def strongest_reversal(rows):
+    """Return the largest moisture increase between distinct increasing blow counts."""
+    by_count = defaultdict(list)
+    for row in rows:
+        by_count[row['n']].append(row)
+    lowest = None
+    pair = None
+    largest = 0.0
+    for n in sorted(by_count):
+        for row in by_count[n]:
+            if lowest is not None:
+                increase = row['moisture_pct'] - lowest['moisture_pct']
+                if increase > largest:
+                    largest, pair = increase, [lowest, row]
+        candidate = min(by_count[n], key=lambda r: r['moisture_pct'])
+        if lowest is None or candidate['moisture_pct'] < lowest['moisture_pct']:
+            lowest = candidate
+    return largest, pair
+
+
+def analyze(sample, records, spread, reversal_limit=1.0):
     obs = [observe(record) for record in records]
     # Same tin reused between LL and PL is allowed. Within a test the ID must be unique.
     ids = Counter((r['test'], r['tin']) for r in obs if r['tin'])
@@ -85,8 +106,11 @@ def analyze(sample, records, spread):
             r['errors'].append('DUPLICATE_TIN')
     issues = []
 
-    def issue(scope, code, rows):
-        issues.append(dict(scope=scope, code=code, lines=[r['line'] for r in rows]))
+    def issue(scope, code, rows, **details):
+        entry = dict(scope=scope, code=code, lines=[r['line'] for r in rows], **details)
+        if not rows:
+            entry['context_lines'] = [r['line'] for r in obs]
+        issues.append(entry)
 
     for r in obs:
         for code in r['errors']:
@@ -116,6 +140,9 @@ def analyze(sample, records, spread):
             if not in_bands:
                 issue('LL','COUNT_BANDS',valid)
         if len(set(n)) >= 2:
+            rise, pair = strongest_reversal(valid)
+            if rise > reversal_limit + 1e-10:
+                issue('LL', 'MOISTURE_REVERSAL', pair, increase_pp=rise, limit_pp=reversal_limit)
             x = [math.log10(count) for count in n]
             y = [r['moisture_pct'] for r in valid]
             b, a = statistics.linear_regression(x,y)
@@ -157,14 +184,22 @@ def analyze(sample, records, spread):
                 pi_basis=basis,fit=fit,issues=issues,observations=obs)
 
 
-def run(source, destination, spread):
+def run(source, destination, spread, reversal_limit=1.0):
+    if not math.isfinite(reversal_limit) or reversal_limit < 0:
+        raise ValueError('LL reversal limit must be a finite nonnegative number of percentage points')
     if not math.isfinite(spread) or spread < 0:
         raise ValueError('PL spread must be a finite number of percentage points ≥ 0')
     if destination.exists():
         raise ValueError(f'output already exists: {destination} (choose a new directory)')
     raw = source.read_bytes()
-    groups = load(StringIO(raw.decode('utf-8-sig'), newline=''))
-    samples = [analyze(sample, records, spread) for sample, records in groups.items()]
+    worksheet = None
+    if source.suffix.lower() == '.pdf':
+        from form1624 import form_input
+        original_csv, worksheet = form_input(raw, COLUMNS)
+    else:
+        original_csv = raw.decode('utf-8-sig')
+    groups = load(StringIO(original_csv, newline=''))
+    samples = [analyze(sample, records, spread, reversal_limit) for sample, records in groups.items()]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
         out = Path(tmp) / 'audit'
@@ -183,8 +218,22 @@ def run(source, destination, spread):
                 writer.writerow([s['sample'],s['status'],s['ll_whole'],
                                  'NP' if s['pi_basis']=='OPERATOR_OBSERVATION' else s['pl_whole'],
                                  s['pi'],s['pi_basis'], '|'.join(i['code'] for i in s['issues']),s['chart']])
-        audit = dict(input=source.name,input_sha256=sha256(raw).hexdigest(),pl_spread_limit_pp=spread,
+        write_retakes(out/'retakes.csv', samples, spread)
+        audit = dict(input=source.name,input_sha256=sha256(raw).hexdigest(),pl_spread_limit_pp=spread,ll_reversal_limit_pp=reversal_limit,
                      fit_method='OLS of water % on log10(blows), equal tin weights', samples=samples)
+        if worksheet:
+            (out/'normalized.csv').write_bytes(original_csv.encode('utf-8'))
+            audit['worksheet'] = worksheet
+            fitted = samples[0]['ll_pct']
+            for field in ('ws.liquid.LL', 'ws.liquid.LL2'):
+                saved = worksheet['recorded_final_fields'][field]
+                if saved and fitted is not None:
+                    try:
+                        value = float(saved)
+                    except ValueError:
+                        continue
+                    if math.isfinite(value):
+                        worksheet.setdefault('ll_comparison_pp', {})[field] = fitted - value
         (out/'audit.json').write_text(json.dumps(audit,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
         out.rename(destination)
     return samples
@@ -192,17 +241,21 @@ def run(source, destination, spread):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('csv', type=Path, help='UTF-8 raw observations')
+    parser.add_argument('csv', type=Path, help='UTF-8 raw CSV or saved FHWA 1624 Rev 02-07 fillable PDF')
     parser.add_argument('output', type=Path, help='new directory for ledger, audit and curves')
     parser.add_argument('--pl-spread', type=float, default=2.0, metavar='PP',
                         help='local repeat spread gate, percentage points (default 2)')
+    parser.add_argument('--ll-reversal', type=float, default=1.0, metavar='PP',
+                        help='hold LL when water content rises by more than this with higher blows (default 1 pp)')
     args = parser.parse_args()
     try:
-        samples = run(args.csv,args.output,args.pl_spread)
+        samples = run(args.csv,args.output,args.pl_spread,args.ll_reversal)
     except (ValueError,OSError,csv.Error) as exc:
         parser.exit(2,f'flow: {exc}\n')
     for s in samples:
         pl_display = 'NP' if s['pi_basis'] == 'OPERATOR_OBSERVATION' else s['pl_whole']
         print(f"{s['status']:5} {s['sample']}  LL={s['ll_whole']}  PL={pl_display}  PI={s['pi']}")
         for issue in s['issues']:
-            print('      ',issue['scope'],issue['code'],'CSV lines',issue['lines'])
+            origin = ('measurement lines', issue['lines']) if issue['lines'] else (
+                'no measurement rows; sample context lines', issue['context_lines'])
+            print('      ',issue['scope'],issue['code'],*origin)

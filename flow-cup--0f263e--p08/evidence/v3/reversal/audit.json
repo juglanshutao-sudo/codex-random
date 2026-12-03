@@ -1,0 +1,125 @@
+{
+  "input": "reversal.csv",
+  "input_sha256": "57dc94b66cbe284c212d92bec513ed93b2cd805e2dc9f625f7d86a8133dc25c4",
+  "pl_spread_limit_pp": 2.0,
+  "ll_reversal_limit_pp": 1.0,
+  "fit_method": "OLS of water % on log10(blows), equal tin weights",
+  "samples": [
+    {
+      "sample": "QC-REV",
+      "status": "HOLD",
+      "ll_pct": null,
+      "ll_whole": null,
+      "pl_pct": 18.5,
+      "pl_whole": 19,
+      "pl_span_pp": 1.0,
+      "pi": null,
+      "pi_basis": "PENDING",
+      "fit": {
+        "slope": -25.346249352107417,
+        "intercept": 61.45945734022362,
+        "diagnostic_ll25": 26.026921301134948,
+        "min_blows": 15,
+        "max_blows": 35
+      },
+      "issues": [
+        {
+          "scope": "LL",
+          "code": "MOISTURE_REVERSAL",
+          "lines": [
+            3,
+            4
+          ],
+          "increase_pp": 30.0,
+          "limit_pp": 1.0
+        }
+      ],
+      "observations": [
+        {
+          "sample": "QC-REV",
+          "test": "LL",
+          "tin": "L15",
+          "blows": "15",
+          "tare_g": "10",
+          "wet_g": "24.0",
+          "dry_g": "20",
+          "note": "independent review counterexample",
+          "line": 2,
+          "errors": [],
+          "water_g": 4.0,
+          "soil_g": 10.0,
+          "moisture_pct": 40.0,
+          "n": 15,
+          "residual_pp": 8.350044972635636
+        },
+        {
+          "sample": "QC-REV",
+          "test": "LL",
+          "tin": "L25",
+          "blows": "25",
+          "tare_g": "10",
+          "wet_g": "20.5",
+          "dry_g": "20",
+          "note": "",
+          "line": 3,
+          "errors": [],
+          "water_g": 0.5,
+          "soil_g": 10.0,
+          "moisture_pct": 5.0,
+          "n": 25,
+          "residual_pp": -21.026921301134948
+        },
+        {
+          "sample": "QC-REV",
+          "test": "LL",
+          "tin": "L35",
+          "blows": "35",
+          "tare_g": "10",
+          "wet_g": "23.5",
+          "dry_g": "20",
+          "note": "",
+          "line": 4,
+          "errors": [],
+          "water_g": 3.5,
+          "soil_g": 10.0,
+          "moisture_pct": 35.0,
+          "n": 35,
+          "residual_pp": 12.676876328499318
+        },
+        {
+          "sample": "QC-REV",
+          "test": "PL",
+          "tin": "P01",
+          "blows": "",
+          "tare_g": "10",
+          "wet_g": "21.8",
+          "dry_g": "20",
+          "note": "",
+          "line": 5,
+          "errors": [],
+          "water_g": 1.8,
+          "soil_g": 10.0,
+          "moisture_pct": 18.0,
+          "n": null
+        },
+        {
+          "sample": "QC-REV",
+          "test": "PL",
+          "tin": "P02",
+          "blows": "",
+          "tare_g": "10",
+          "wet_g": "21.9",
+          "dry_g": "20",
+          "note": "",
+          "line": 6,
+          "errors": [],
+          "water_g": 1.9,
+          "soil_g": 10.0,
+          "moisture_pct": 19.0,
+          "n": null
+        }
+      ],
+      "chart": "curve-001.svg"
+    }
+  ]
+}

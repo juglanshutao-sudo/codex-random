@@ -58,6 +58,26 @@ class FlowTests(unittest.TestCase):
         self.assertIn('MASS_ORDER', str(out['issues']))
         self.assertEqual(len(out['observations']), 5)
 
+    def test_reversal_holds_only_ll_and_worst_pair_is_in_blow_order(self):
+        rows = [trial('LL','high',35,35),trial('LL','low',40,15),trial('LL','mid',5,25)] + pl()
+        out = inspect(rows)
+        issue = next(i for i in out['issues'] if i['code'] == 'MOISTURE_REVERSAL')
+        self.assertEqual((issue['lines'],issue['increase_pp'],issue['limit_pp']),([4,2],30,1))
+        self.assertEqual((out['status'],out['ll_pct'],out['pl_whole'],out['pi']),('HOLD',None,21,None))
+        self.assertAlmostEqual(out['fit']['diagnostic_ll25'],26.0269212,5)
+
+    def test_reversal_border_and_context(self):
+        rows = [trial('LL','A',40,15),trial('LL','B',30,25),trial('LL','C',31,35)]
+        out=inspect(rows)
+        self.assertIsNotNone(out['ll_pct'])
+        self.assertEqual(out['issues'][0]['context_lines'],[2,3,4])
+        self.assertEqual(out['issues'][0]['lines'],[])
+        strict=analyze('TEST',dataset(rows)['TEST'],2,0.99)
+        self.assertIsNone(strict['ll_pct'])
+        incomplete=inspect(ll()+pl()[:1])
+        self.assertEqual(incomplete['issues'][0]['lines'],[5])
+        self.assertNotIn('context_lines',incomplete['issues'][0])
+
     def test_same_side(self):
         rows = [trial('LL', str(n), 70-n, n) for n in (26,30,35)]
         out = inspect(rows + pl())

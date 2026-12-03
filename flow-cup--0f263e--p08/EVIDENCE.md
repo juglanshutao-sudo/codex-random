@@ -15,9 +15,11 @@
 | [FHWA Geotechnical Aspects of Pavements，第 5 章表 5-21 及图 5-9](https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/05a.cfm) | 工程指南把液塑限与土体稠度区间关联，说明闭槽和搓条需实验员观察，并指出判断的主观性 | 允许携带实测 NP 原因。软件无法从质量数据重建试样制备及现场观察 |
 | [GEOSYSTEM LabSuite 实现的计算说明，§1.1–1.4](https://geosystemsoftware.com/products/labsuite4/downloads/limits4calculations.pdf)及[录入帮助，LL、PL 与 NP](https://www.geosystemsoftware.com/products/labsuite5/webmanual/tlmtestentry.html) | 真实软件从罐重与击数计算多点回归、平均 PL；先按选择精度取整再算 PI。允许在没有塑限数据时选择 NP | 本程序公开所有原始行与计算式，整数台账和复测策略明确。对照软件还提供罐重数据库、不同土样状态、单点法及含水率相关指标 |
 
-由公开工作表与软件流程推断，带出处的批量复核有现实用处。来源未给出采用意愿、节省工时或错误率，因此没有量化这些效果。输入只转录联邦机构公开教材的数值事实；原图和厂商软件均未打包。交班数据、代码、SVG 与测试为本项目原创。运行使用 Python 标准库，没有远程服务或额外依赖。
+由公开工作表与软件流程推断，带出处的批量复核有现实用处。来源未给出采用意愿、节省工时或错误率，因此没有量化这些效果。输入只转录联邦机构公开教材的数值事实；V1 未收录原图。V3 随附用公开联邦工作表填写的教学副本，见阶段记录。交班数据、代码、SVG 与测试为本项目原创。CSV 计算使用 Python 标准库。V3 可填写 PDF 的可选输入使用 pypdf，离线运行。
 
 ## 版本
 
 - V0 于 2026-12-02 独立重算三点，保存可执行探针和输出。
 - V1 于 2026-12-03 完成运行、导出和 12 个单元／集成测试。复验使用 examples/fhwa.csv 及 examples/shift.csv，两次导出保存在 evidence/fhwa 与 evidence/shift。源码签名见 evidence/v1.sha256。独立评审结论由评审人填写。
+
+- V2、V3 于 2026-12-03 完成。[版本证据和使用范围](evidence/v3/stages.md)

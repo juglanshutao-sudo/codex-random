@@ -29,7 +29,9 @@ def curve_svg(sample, points):
                 f'fill="{color}">{escape(str(value))}</text>')
 
     result = sample['ll_pct']
-    height = 475 + 26*len(points)
+    reversal = next((i for i in sample['issues'] if i['code']=='MOISTURE_REVERSAL'), None)
+    flagged = set(reversal['lines']) if reversal else set()
+    height = 475 + 26*len(points) + (35 if reversal else 0)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {height}" role="img" font-family="system-ui,sans-serif">',
            '<title>Liquid limit flow curve · '+escape(sample['sample'])+'</title>',
            '<desc>Measured water content against logarithmic blow count. Observations are listed below the plot.</desc>',
@@ -60,9 +62,14 @@ def curve_svg(sample, points):
         svg.append(f'<circle cx="{x(25):.2f}" cy="{fit_y(25):.2f}" r="6" fill="#faf8f1" stroke="#875736" stroke-width="2"/>')
     for idx,r in enumerate(points):
         px,py = x(r['n']),y(r['moisture_pct'])
+        if r['line'] in flagged:
+            svg.append(f'<rect x="{px-7:.2f}" y="{py-7:.2f}" width="14" height="14" fill="none" stroke="#a2492e" stroke-width="2"/>')
         svg.extend([f'<circle cx="{px:.2f}" cy="{py:.2f}" r="4.5" fill="#17443c"><title>Line {r["line"]}, tin {escape(r["tin"])}</title></circle>',
                     txt(48,475+26*idx,f'Line {r["line"]} · Tin {r["tin"][:32]}',13),
                     txt(390,475+26*idx,f'{r["n"]} blows',13),
                     txt(650,475+26*idx,f'{r["moisture_pct"]:.4f}%',13,anchor='end')])
+    if reversal:
+        a,b = reversal['lines']
+        svg.append(txt(48,height-18,f'□ Recheck lines {a} and {b} · moisture rises {reversal["increase_pp"]:.2f} pp',14,'#933d25'))
     svg.extend([line(42,426,675,426,'#adb6ac'),txt(48,449,'Measured tins',15),'</svg>'])
     return '\n'.join(svg)+'\n'
