@@ -5,6 +5,7 @@ import csv
 import gzip
 import json
 import os
+from collections import deque
 from contextlib import ExitStack
 from decimal import Decimal
 from pathlib import Path
@@ -19,6 +20,7 @@ NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
 PARAM = re.compile(r"\s*([A-Z])\s*(" + NUMBER + r")?", re.I)
 COMMAND = re.compile(r"([GMT])([0-9]+)(?![.0-9])", re.I)
 UNCHARGED = set("G4 G28 M18 M73 M84 M104 M105 M106 M107 M109 M140 M190 M201 M203 M204 M205 M220 M400".split())
+TOOL_INDEX_COMMANDS = {"M104", "M105", "M109", "M200", "M201", "M203", "M221"}
 REASONS = {
     "G10": "firmware retraction has no explicit E length", "G11": "firmware recovery has no explicit E length",
     "G20": "inch units are outside the millimetre model", "M200": "volumetric extrusion requires a different E unit",
@@ -69,11 +71,17 @@ def read_command(src, line):
     return cmd, parse_words(code[m.end():], line)
 
 
-def analyze(lines, diameter, density, available, write_row=None):
+def analyze(lines, diameter, density, available, write_row=None, *, net_error=ZERO):
     factor = PI * diameter ** 2 * density / 4000
     absolute = True
     position = debt = total = positive = ZERO
-    first = None
+    low = max(ZERO, available - net_error)
+    high = available + net_error
+    limits = [("nominal", available)]
+    if net_error:
+        limits = [("low", low), *limits, ("high", high)]
+    pending = deque(limits)
+    crossings = {}
     segments = []
     layer, layer_start, segment_base, layer_index = "preamble", 1, ZERO, -1
     line = moves = pulls = 0
@@ -95,7 +103,7 @@ def analyze(lines, diameter, density, available, write_row=None):
         cmd, p = read_command(src, line)
         if cmd is None:
             continue
-        if "T" in p and p["T"] != 0:
+        if cmd in TOOL_INDEX_COMMANDS and "T" in p and p["T"] != 0:
             raise InputError(f"line {line}: multiple tools are outside the single-spool model")
         if cmd in UNCHARGED or cmd == "M117":
             continue
@@ -110,7 +118,7 @@ def analyze(lines, diameter, density, available, write_row=None):
         if cmd in ("M200", "M209", "M221"):
             non_tool = {k:v for k,v in p.items() if k != "T"}
             if (cmd == "M200" and non_tool in ({"D": ZERO}, {"S": ZERO}) or
-                cmd == "M209" and non_tool == {"S": ZERO} or
+                cmd == "M209" and p == {"S": ZERO} or
                 cmd == "M221" and non_tool == {"S": D(100)}):
                 continue
         if cmd not in ("G0", "G1", "G92"):
@@ -134,23 +142,33 @@ def analyze(lines, diameter, density, available, write_row=None):
             total += fresh
             pulls += delta < 0
         grams = total * factor
-        crossing = first is None and grams > available
-        if write_row or crossing:
+        if write_row or (pending and grams > pending[0][1]):
             row = dict(zip(FIELDS, [line, layer, cmd, "absolute" if absolute else "relative",
                                     *map(plain, (position, delta, repaid, debt, fresh, total, grams)), src]))
-            if crossing:
-                first = {**row, "before_g": plain((total - fresh) * factor)}
+            while pending and grams > pending[0][1]:
+                name, _ = pending.popleft()
+                crossings[name] = {**row, "before_g": plain((total - fresh) * factor)}
             if write_row:
                 write_row(row)
     if not moves:
         raise InputError("file contains no supported extrusion moves")
     segment(line)
-    return {"file_lines": line, "extrusion_moves": moves, "retraction_moves": pulls,
+    first = crossings.get("nominal")
+    result = {"file_lines": line, "extrusion_moves": moves, "retraction_moves": pulls,
             "diameter_mm": plain(diameter), "density_g_cm3": plain(density),
             "available_g": plain(available), "fresh_mm": plain(total),
             "fresh_g": plain(total * factor), "remaining_g": plain(available - total * factor),
             "positive_mm": plain(positive), "final_retraction_debt_mm": plain(debt),
             "status": "short" if first else "enough", "first_short": first, "segments": segments}
+    if net_error:
+        used = total * factor
+        result["status"] = "enough" if used <= low else "short" if used > high else "uncertain"
+        result["weighing_interval"] = {
+            "net_error_g": plain(net_error), "available_min_g": plain(low), "available_max_g": plain(high),
+            "remaining_min_g": plain(low - used), "remaining_max_g": plain(high - used),
+            "first_possible_short": crossings.get("low"), "first_certain_short": crossings.get("high"),
+        }
+    return result
 
 
 def decimal_arg(value):
@@ -164,12 +182,28 @@ def main():
     parser.add_argument("file", type=Path, help="UTF-8 .gcode or .gcode.gz")
     parser.add_argument("--diameter", type=decimal_arg, required=True, metavar="MM")
     parser.add_argument("--density", type=decimal_arg, required=True, metavar="G/CM3")
-    parser.add_argument("--available", type=decimal_arg, required=True, metavar="G")
+    inventory = parser.add_mutually_exclusive_group(required=True)
+    inventory.add_argument("--available", type=decimal_arg, metavar="G", help="net mass reading")
+    inventory.add_argument("--gross", type=decimal_arg, metavar="G", help="spool plus filament mass")
+    parser.add_argument("--tare", type=decimal_arg, metavar="G", help="empty spool mass, used with --gross")
+    parser.add_argument("--scale-error", type=decimal_arg, default=ZERO, metavar="G",
+                        help="absolute error bound per reading; gross minus tare uses two readings")
     parser.add_argument("--json", action="store_true", help="report exact decimal strings and layer totals")
     parser.add_argument("--trace", type=Path, help="write a CSV of every explicit E move and reset")
     args = parser.parse_args()
-    if args.diameter <= 0 or args.density <= 0 or args.available < 0:
-        parser.error("diameter and density must be positive; available grams must be nonnegative")
+    if (args.gross is None) != (args.tare is None):
+        parser.error("--gross and --tare must appear together")
+    if args.diameter <= 0 or args.density <= 0 or args.scale_error < 0:
+        parser.error("diameter and density must be positive; scale error must be nonnegative")
+    available = args.available
+    net_error = args.scale_error
+    if args.gross is not None:
+        if not ZERO <= args.tare <= args.gross:
+            parser.error("require 0 <= tare <= gross")
+        available = args.gross - args.tare
+        net_error *= 2
+    if available < 0:
+        parser.error("available grams must be nonnegative")
     tmp = None
     try:
         if args.trace and (args.trace.resolve() == args.file.resolve() or
@@ -186,7 +220,14 @@ def main():
                 writer = csv.DictWriter(f, FIELDS)
                 writer.writeheader()
                 row_writer = writer.writerow
-            result = analyze(lines, args.diameter, args.density, args.available, row_writer)
+            result = analyze(lines, args.diameter, args.density, available, row_writer, net_error=net_error)
+            if args.gross is not None or args.scale_error:
+                result["weighing"] = {
+                    "method": "gross_minus_tare" if args.gross is not None else "net",
+                    "per_reading_error_g": plain(args.scale_error),
+                }
+                if args.gross is not None:
+                    result["weighing"].update(gross_g=plain(args.gross), tare_g=plain(args.tare))
         if tmp:
             os.replace(tmp, args.trace)
             tmp = None
@@ -199,15 +240,22 @@ def main():
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        enough = result["status"] == "enough"
-        print("按指令估算：" + ("余量足够" if enough else "余量不足"))
+        labels = {"enough": "余量足够", "short": "余量不足", "uncertain": "称重误差范围内，是否够料未定"}
+        print("按指令估算：" + labels[result["status"]])
         print(f"新料 {result['fresh_mm']} mm / {D(result['fresh_g']):.6f} g，"
               f"可用 {result['available_g']} g，预计结余 {D(result['remaining_g']):+.6f} g")
+        if "weighing_interval" in result:
+            band = result["weighing_interval"]
+            print(f"净重范围 {band['available_min_g']} 至 {band['available_max_g']} g，"
+                  f"结余范围 {D(band['remaining_min_g']):+.6f} 至 {D(band['remaining_max_g']):+.6f} g")
+            for key, label in (("first_possible_short", "最早可能不足"), ("first_certain_short", "必定不足")):
+                event = band[key]
+                print(f"{label}：第 {event['line']} 行" if event else f"{label}：此文件内未达到")
         if result["first_short"]:
             r = result["first_short"]
-            print(f"首次超过余量在第 {r['line']} 行（{r['layer']}），{r['source']}")
+            print(f"首次超过标称余量在第 {r['line']} 行（{r['layer']}），{r['source']}")
             print(f"该行新料 {r['fresh_mm']} mm，累计从 {D(r['before_g']):.6f} 到 {D(r['total_g']):.6f} g")
-    return 1 if result["status"] == "short" else 0
+    return {"enough": 0, "short": 1, "uncertain": 3}[result["status"]]
 
 
 if __name__ == "__main__":

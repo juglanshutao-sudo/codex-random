@@ -3,6 +3,7 @@ from decimal import Decimal as D
 import gzip
 import hashlib
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -54,6 +55,16 @@ class SpoolTests(unittest.TestCase):
             with self.subTest(command=command), self.assertRaisesRegex(InputError, "line 2"):
                 test_input("G1 E1\n" + command)
 
+    def test_travel_parameters_and_actual_tool_selectors(self):
+        for cmd in ("M204 P500 T1000", "M205 T1", "M104 T0 S170"):
+            with self.subTest(cmd=cmd):
+                self.assertEqual(test_input(cmd + "\nG1E2")["fresh_mm"], "2")
+        with (EXAMPLE / "slicer-travel.gcode").open() as f:
+            self.assertEqual(analyze(f, D("1.75"), D("1.24"), D(1))["fresh_mm"], "2")
+        for cmd in ("T1", "M104 T1 S170", "M109 T1 S170", "M200 T1 D0", "M221 T1 S100"):
+            with self.subTest(cmd=cmd), self.assertRaisesRegex(InputError, "line 2"):
+                test_input("G1 E2\n" + cmd)
+
     def test_no_valid_moves(self):
         with self.assertRaisesRegex(InputError, "no supported extrusion"):
             test_input("; G1 E100\nG1 X10")
@@ -73,6 +84,40 @@ class SpoolTests(unittest.TestCase):
             self.assertIn(b"line 4", no.stderr)
             self.assertEqual(trace.read_bytes(), saved)
 
+    def test_uncertainty_extremes_and_equality(self):
+        lines = ["M83", "G1E10", "G1E5"]
+        used = D(analyze(lines, D(2), D(1), D(1))["fresh_g"])
+        error = D("0.001")
+        def check(value):
+            return analyze(lines, D(2), D(1), value, net_error=error)
+
+        self.assertEqual(check(used + error)["status"], "enough")  # equal at lower end
+        at_upper = check(used - error)
+        self.assertEqual(at_upper["status"], "uncertain")  # equal at upper end
+        self.assertIsNone(at_upper["weighing_interval"]["first_certain_short"])
+        self.assertEqual(check(used - error - D("0.0000001"))["status"], "short")
+        clipped = check(D("0.00001"))["weighing_interval"]
+        self.assertEqual(clipped["available_min_g"], "0")
+        self.assertEqual(clipped["first_possible_short"]["line"], 2)
+
+    def test_scale_cli_propagates_each_reading(self):
+        cmd = [sys.executable, "-B", str(ROOT / "spool.py"), str(EXAMPLE / "relative.gcode"),
+               "--diameter", "1.75", "--density", "1.24", "--json"]
+        for inputs, code, lower, upper in [
+            (["--available", ".045", "--scale-error", ".002"], 0, ".043", ".047"),
+            (["--gross", "2.045", "--tare", "2", "--scale-error", ".002"], 3, ".041", ".049"),
+            (["--gross", "2.03", "--tare", "2", "--scale-error", ".002"], 1, ".026", ".034"),
+        ]:
+            with self.subTest(inputs=inputs):
+                run = subprocess.run([*cmd, *inputs], capture_output=True)
+                self.assertEqual(run.returncode, code, run.stderr)
+                band = json.loads(run.stdout)["weighing_interval"]
+                self.assertEqual((D(band["available_min_g"]), D(band["available_max_g"])),
+                                 (D(lower), D(upper)))
+        for args in (["--gross", "2"], ["--available", "1", "--tare", "1"],
+                     ["--gross", "1", "--tare", "2"], ["--available", "1", "--scale-error", "-.01"]):
+            self.assertEqual(subprocess.run([*cmd, *args], capture_output=True).returncode, 2)
+
     def test_full_public_cura_file_with_independent_frontier_oracle(self):
         content = gzip.decompress((EXAMPLE / "bp_case.gcode.gz").read_bytes())
         self.assertEqual(hashlib.sha256(content).hexdigest(),
@@ -82,7 +127,7 @@ class SpoolTests(unittest.TestCase):
         # Track the actual physical coordinate and a changing origin; no retraction ledger here.
         relative = False
         physical = origin = high = D(0)
-        first = None
+        first = {D(v): None for v in ("10", "11", "11.2", "11.4")}
         factor = D("3.141592653589793238462643383") * D("2.85") ** 2 * D("1.24") / 4000
         for i, line in enumerate(lines, 1):
             parts = line.partition(";")[0].split()
@@ -99,11 +144,19 @@ class SpoolTests(unittest.TestCase):
             elif command == "G1":
                 physical = physical + e if relative else origin + e
                 high = max(high, physical)
-                if first is None and high * factor > 10:
-                    first = i
+                for threshold in first:
+                    if first[threshold] is None and high * factor > threshold:
+                        first[threshold] = i
         result = analyze(lines, D("2.85"), D("1.24"), D(10))
-        self.assertEqual((high, first), (D("1407.43451"), 43253))
-        self.assertEqual((D(result["fresh_mm"]), result["first_short"]["line"]), (high, first))
+        self.assertEqual((high, first[D(10)]), (D("1407.43451"), 43253))
+        self.assertEqual((D(result["fresh_mm"]), result["first_short"]["line"]), (high, first[D(10)]))
+        sampled = analyze(lines, D("2.85"), D("1.24"), D("11.2"), net_error=D(".2"))
+        interval = sampled["weighing_interval"]
+        self.assertEqual(sampled["status"], "uncertain")
+        self.assertEqual(first[D(11)], 55091)
+        self.assertEqual(interval["first_possible_short"]["line"], first[D(11)])
+        self.assertEqual(interval["first_certain_short"], first[D("11.4")])
+        self.assertEqual(sampled["first_short"], first[D("11.2")])
         self.assertEqual(sum(D(s["fresh_mm"]) for s in result["segments"]), high)
         self.assertEqual(len(result["segments"]), 71)
 
