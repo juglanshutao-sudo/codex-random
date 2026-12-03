@@ -66,7 +66,7 @@ python3 -B evidence/measure_crease.py
 
 - CGAL 提供以粗网格驱动多级细分的 CAD 示例，并分别定义 PQQ 的三类模板与边界 1∶6∶1 规则。本项目的单位方片与共享内边检查采用这些定义。[CGAL 3D Surface Subdivision Methods](https://doc.cgal.org/6.1.1/Subdivision_method_3/index.html)
 - OpenSubdiv 描述平滑边界和固定仅邻接单面的角点两种插值规则。本工具将选择暴露为可复现的命令行参数。[OpenSubdiv Subdivision Surfaces](https://opensubdiv.org/docs/subdivision_surfaces.html)
-- DeRose、Kass、Truong 的角色造型实例说明了控制笼、非常规价数和轮廓锐度的作用。本实现可标记内边链，在指定的整级细分内传播折痕，并在后续层恢复平滑。[Subdivision Surfaces in Character Animation](https://graphics.pixar.com/library/Geri/paper.pdf)
+- DeRose、Kass、Truong 的角色造型实例说明了控制笼、非常规价数和轮廓锐度的作用。本实现可标记内边链，在指定的整级细分内传播折痕，并在后续层恢复平滑。[Subdivision Surfaces in Character Animation](https://doi.org/10.1145/280814.280826) · [作者版 PDF](https://research.pixar.com/docs/1998.SiggraphPapers.DKT.pdf)
 
 源码、合成控制笼、数据和预览均为本项目生成。三项参照用于方法与需求说明，其软件、示例模型、论文插图均未打包。Inkscape 用于渲染随附检视图，运行程序不依赖 Inkscape。实测环境为 Linux 与 Python 3.12。
 
