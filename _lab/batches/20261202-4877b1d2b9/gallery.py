@@ -19,7 +19,7 @@ def main():
         rows.append(row)
     rows.sort(key=lambda r: r["slot"])
     assert [r["slot"] for r in rows] == [f"P{i:02d}" for i in range(1, 17)]
-    lines = ["# 自主研发实验室 · 4877 批次", "", f"批次号 `{BATCH}`。选择下表中的项目名可打开源码和使用说明。", "", "[全仓作品索引](../../catalog/README.md) · [选题依据与备选](discovery.md) · [立项数据](candidates.tsv)", ""]
+    lines = ["# 自主研发实验室 · 4877 批次", "", f"批次号 `{BATCH}`。选择下表中的项目名可打开源码和使用说明。", "", "[逐项体验、运行命令与实测结果](delivery.md) · [干净源码试运行](clean-run.md) · [全仓作品索引](../../catalog/README.md) · [选题依据与备选](discovery.md) · [立项数据](candidates.tsv)", ""]
     for code, category in categories.items():
         lines += [f"## {category}", "", "| 槽位与作品 | 可体验的机制 | 状态与入口 |", "| --- | --- | --- |"]
         for r in rows:
