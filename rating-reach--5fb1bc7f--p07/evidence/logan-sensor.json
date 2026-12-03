@@ -1,0 +1,117 @@
+{
+  "schema": "rating-reach/1",
+  "station": "10109000",
+  "input_sha256": {
+    "manifest": "4442363850ae261b24f683f8d4b5df207c79db54e5e1cdfc7e6fb8f68ae4d171",
+    "rdb": {
+      "USGS.10109000.base.rdb": "2a0c25d63e46eef31b729d73318bada8c088c61e06f429039f2c76a2fa12e273",
+      "USGS.10109000.corr.rdb": "a9d2a202b9d79ea95ace17e985e93ddbbc3a949e72f47e254172d5e0f9c46a7c"
+    },
+    "measurements": "8f01e3326ee6e88cc01725bb193813ce30aa93c0579c0c1bbd551c3e47463604"
+  },
+  "periods": [
+    {
+      "id": "LOGAN-RAW-scenario",
+      "start": "2026-10-14T21:30:00Z",
+      "end": "2026-10-15T06:55:02Z",
+      "basis": "sensor_raw",
+      "rating": "USGS.10109000.base.rdb",
+      "method": "single_offset_log",
+      "source": "人为仪器原值试算。起点来自归档 CORR2_PREV，结束同回放窗；仪器与水力修正各一次。",
+      "rating_shift": [
+        [
+          "1.80",
+          "-0.10"
+        ],
+        [
+          "3.00",
+          "-0.10"
+        ],
+        [
+          "4.50",
+          "0.00"
+        ],
+        [
+          "5.85",
+          "0.00"
+        ]
+      ],
+      "stage_correction": "USGS.10109000.corr.rdb",
+      "rating_id": "15.1",
+      "log_offset_ft": "1.2"
+    }
+  ],
+  "counts": {
+    "OK": 1
+  },
+  "rows": [
+    {
+      "input": {
+        "id": "sensor-check",
+        "station": "10109000",
+        "time": "2026-10-14T21:49:11Z",
+        "basis": "sensor_raw",
+        "stage_ft": "2.62",
+        "measured_cfs": "97",
+        "source": "人为逆推的传感器原值；流量取同日真实测次"
+      },
+      "period": "LOGAN-RAW-scenario",
+      "trace": {
+        "stage_correction_segment": {
+          "rows": [
+            83,
+            83
+          ],
+          "x": [
+            "2.62",
+            "2.62"
+          ],
+          "y": [
+            "-0.02",
+            "-0.02"
+          ],
+          "weight": "0"
+        },
+        "stage_correction_ft": "-0.02",
+        "gage_height_ft": "2.6",
+        "hydraulic_shift_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.8",
+            "3"
+          ],
+          "y": [
+            "-0.1",
+            "-0.1"
+          ],
+          "weight": "0.6666666666666666666666666667"
+        },
+        "hydraulic_shift_applied_ft": "-0.1",
+        "lookup_stage_ft": "2.5",
+        "rating_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.7",
+            "2.9"
+          ],
+          "y": [
+            "7.46",
+            "203.01"
+          ],
+          "weight": "0.7807898576300922061980638863"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "98.40097671683768990230550549",
+      "residual_cfs": "-1.40097671683768990230550549",
+      "residual_pct": "-1.444305893647102992067531433",
+      "percent_status": "OK"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "python": "3.12.14",
+  "grid": [
+    {
+      "p": 2,
+      "e": 1,
+      "cases": 27,
+      "roots_compared": 22
+    },
+    {
+      "p": 2,
+      "e": 2,
+      "cases": 27,
+      "roots_compared": 26
+    },
+    {
+      "p": 2,
+      "e": 3,
+      "cases": 27,
+      "roots_compared": 34
+    },
+    {
+      "p": 2,
+      "e": 4,
+      "cases": 27,
+      "roots_compared": 46
+    },
+    {
+      "p": 3,
+      "e": 1,
+      "cases": 27,
+      "roots_compared": 27
+    },
+    {
+      "p": 3,
+      "e": 2,
+      "cases": 27,
+      "roots_compared": 33
+    },
+    {
+      "p": 3,
+      "e": 3,
+      "cases": 27,
+      "roots_compared": 51
+    },
+    {
+      "p": 3,
+      "e": 4,
+      "cases": 27,
+      "roots_compared": 117
+    },
+    {
+      "p": 5,
+      "e": 1,
+      "cases": 27,
+      "roots_compared": 33
+    },
+    {
+      "p": 5,
+      "e": 2,
+      "cases": 27,
+      "roots_compared": 57
+    },
+    {
+      "p": 5,
+      "e": 3,
+      "cases": 27,
+      "roots_compared": 157
+    },
+    {
+      "p": 5,
+      "e": 4,
+      "cases": 27,
+      "roots_compared": 697
+    }
+  ],
+  "prefixes": [
+    {
+      "input": {
+        "coefficients": [
+          0
+        ],
+        "prime": 3,
+        "exponent": 3
+      },
+      "cuts_verified": 16
+    },
+    {
+      "input": {
+        "coefficients": [
+          9
+        ],
+        "prime": 3,
+        "exponent": 3
+      },
+      "cuts_verified": 16
+    },
+    {
+      "input": {
+        "coefficients": [
+          -7,
+          0,
+          1
+        ],
+        "prime": 3,
+        "exponent": 4
+      },
+      "cuts_verified": 10
+    },
+    {
+      "input": {
+        "coefficients": [
+          0,
+          0,
+          1
+        ],
+        "prime": 2,
+        "exponent": 4
+      },
+      "cuts_verified": 8
+    },
+    {
+      "input": {
+        "coefficients": [
+          1,
+          0,
+          1
+        ],
+        "prime": 3,
+        "exponent": 2
+      },
+      "cuts_verified": 4
+    },
+    {
+      "input": {
+        "coefficients": [
+          0,
+          -1,
+          0,
+          1
+        ],
+        "prime": 5,
+        "exponent": 3
+      },
+      "cuts_verified": 12
+    }
+  ],
+  "cli": {
+    "runs": [
+      {
+        "args": [
+          "orchard.py",
+          "solve",
+          "examples/singular.json",
+          "-o",
+          "work.json",
+          "--budget",
+          "4"
+        ],
+        "exit": 0,
+        "stdout": "partial | 模 2^4 = 16 | 已证目标根 0 | 种子 2/2 | 已展开 2 | 待展开 3",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "orchard.py",
+          "export",
+          "work.json",
+          "-o",
+          "roots.csv"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "错误：仍有未完成的工作，请先 resume；只导出完整根集"
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 0,
+        "stdout": "验证通过 partial",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "orchard.py",
+          "resume",
+          "work.json",
+          "-o",
+          "work.json",
+          "--budget",
+          "3"
+        ],
+        "exit": 0,
+        "stdout": "complete | 模 2^4 = 16 | 已证目标根 4 | 种子 2/2 | 已展开 5 | 待展开 0",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "orchard.py",
+          "solve",
+          "examples/singular.json",
+          "-o",
+          "direct.json"
+        ],
+        "exit": 0,
+        "stdout": "complete | 模 2^4 = 16 | 已证目标根 4 | 种子 2/2 | 已展开 5 | 待展开 0",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "orchard.py",
+          "inspect",
+          "work.json"
+        ],
+        "exit": 0,
+        "stdout": "complete | 模 2^4 = 16 | 已证目标根 4 | 种子 2/2 | 已展开 5 | 待展开 0\n模 p 已发现的根 [0]\n父层   唯一   全部分裂   消亡\n   1      0          1      0\n   2      0          1      1\n   3      0          2      0\n首个消亡见证：层 2，根 2，商余数 1，导数余数 0\n根族 0 + 8·j，0 ≤ j < 2\n根族 4 + 8·j，0 ≤ j < 2",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "orchard.py",
+          "export",
+          "work.json",
+          "-o",
+          "roots.csv"
+        ],
+        "exit": 0,
+        "stdout": "complete | 模 2^4 = 16 | 已证目标根 4 | 种子 2/2 | 已展开 5 | 待展开 0",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "验证失败：证书不符：第 3 个分支，层 2，父根 2"
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "验证失败：证书不符：第 1 个分支，层 1，父根 0"
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "验证失败：证书不符：已知目标层根族"
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "验证失败：证书不符：已知目标层根族"
+      },
+      {
+        "args": [
+          "checker.py",
+          "work.json",
+          "--problem",
+          "examples/singular.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "验证失败：证书不符：已知目标层根族"
+      },
+      {
+        "args": [
+          "orchard.py",
+          "solve",
+          "bad-input.json",
+          "-o",
+          "direct.json"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "错误：prime 必须是 2 至 251 的素数"
+      }
+    ],
+    "restored_csv": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "attacks": [
+      {
+        "case": "删除中间的消亡见证",
+        "error": "验证失败：证书不符：第 3 个分支，层 2，父根 2"
+      },
+      {
+        "case": "将奇异分裂删成消亡",
+        "error": "验证失败：证书不符：第 1 个分支，层 1，父根 0"
+      },
+      {
+        "case": "重复末端根族",
+        "error": "验证失败：证书不符：已知目标层根族"
+      },
+      {
+        "case": "删去分裂子根",
+        "error": "验证失败：证书不符：已知目标层根族"
+      },
+      {
+        "case": "将根族中的 0 改作 false",
+        "error": "验证失败：证书不符：已知目标层根族"
+      }
+    ],
+    "direct_equals_resumed_bytes": true
+  },
+  "external": {
+    "sympy": "1.14.0",
+    "cases": [
+      {
+        "polynomial": "x**2",
+        "modulus": 16,
+        "roots": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      {
+        "polynomial": "x**2 - 7",
+        "modulus": 243,
+        "roots": [
+          68,
+          175
+        ]
+      },
+      {
+        "polynomial": "x**2 + 7",
+        "modulus": 256,
+        "roots": [
+          53,
+          75,
+          181,
+          203
+        ]
+      },
+      {
+        "polynomial": "x**2 + 1",
+        "modulus": 3,
+        "roots": []
+      },
+      {
+        "polynomial": "x**3 - x",
+        "modulus": 125,
+        "roots": [
+          0,
+          1,
+          124
+        ]
+      },
+      {
+        "polynomial": "3*x**2 - 3",
+        "modulus": 81,
+        "roots": [
+          1,
+          26,
+          28,
+          53,
+          55,
+          80
+        ]
+      }
+    ]
+  }
+}

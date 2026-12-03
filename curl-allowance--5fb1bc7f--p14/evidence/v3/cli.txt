@@ -1,0 +1,55 @@
+$ curl.py new <tmp>/score.json exit 0
+已保存可编辑项目 <tmp>/score.json
+$ curl.py export <tmp>/score.json <tmp>/kit exit 0
+已导出 <tmp>/kit
+潮池的三枝  |  1 套 × 16 件  |  可按上界备料
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 已排 5 件，启用 3/4 条。
+  O: 已排 4 件，启用 1/2 条。
+$ curl.py reopen <tmp>/kit exit 0
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+潮池的三枝  |  1 套 × 16 件  |  可按上界备料
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 已排 5 件，启用 3/4 条。
+  O: 已排 4 件，启用 1/2 条。
+$ curl.py trial-sheet <tmp>/kit <tmp>/blank.json exit 0
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+已生成待填试卷表，请记录操作者、数据来源、修短量与捏形前实测直径。
+已保存 <tmp>/blank.json
+$ curl.py trial-report <tmp>/kit /workspace/lab41-isolated/curl-allowance--5fb1bc7f--p14/examples/trial-session.json <tmp>/report.json exit 0
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+潮池的三枝 · 独立试卷记录 · 模拟量测 · 2026-12-03 · 教学模拟操作者 A
+来源 本项目另行构造的留出教学读数，含短料、直径偏离和未测项。无实体操作或实物量测。
+J（原区间 模拟量测，纸厚 模拟量测）：直径达标 2 件，其中区间内 1、低于 1、高于 0；达标件超预裁 0 件（最大缺 0 mm）。直径未达标 0，待测 0。
+V（原区间 模拟量测，纸厚 模拟量测）：直径达标 1 件，其中区间内 0、低于 0、高于 1；达标件超预裁 1 件（最大缺 10 mm）。直径未达标 1，待测 0。
+  T007 / V1 达到目标直径时用 216 mm，原预裁 206 mm。
+O（原区间 模拟量测，纸厚 模拟量测）：直径达标 2 件，其中区间内 1、低于 0、高于 1；达标件超预裁 0 件（最大缺 0 mm）。直径未达标 0，待测 1。
+已保存 <tmp>/report.json
+PASS per-trial independent hand ledger; original five production files byte-identical
+Stock conservation J {'stock': 2150, 'cut': 1140, 'kerf': 7, 'trim': 12, 'reusable': 78, 'scrap': 53, 'unopened': 860}
+Stock conservation V {'stock': 1720, 'cut': 1030, 'kerf': 5, 'trim': 12, 'reusable': 219, 'scrap': 24, 'unopened': 430}
+Stock conservation O {'stock': 680, 'cut': 319, 'kerf': 4, 'trim': 4, 'reusable': 0, 'scrap': 13, 'unopened': 340}
+$ curl.py trial-report <tmp>/kit <tmp>/incomplete.json <tmp>/incomplete-out.json exit 2
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+无法完成： T001 — 修短量与放卷读数需成对填写
+$ curl.py trial-report <tmp>/kit <tmp>/foreign-score.json <tmp>/foreign-score-out.json exit 2
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+无法完成： score_sha256 — 记录绑定的课件不同，请使用最初预留数据对应的课件
+$ curl.py trial-report <tmp>/kit <tmp>/foreign-plan.json <tmp>/foreign-plan-out.json exit 2
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+无法完成： plan_sha256 — 记录绑定的预测计划不同，请使用最初导出的排料包
+$ curl.py trial-report <tmp>/kit <tmp>/no-operator.json <tmp>/no-operator-out.json exit 2
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+无法完成： operator — 请输入 1 至 60 个可打印字符
+$ curl.py trial-report <tmp>/kit <tmp>/duplicate.json <tmp>/duplicate-out.json exit 2
+项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+无法完成： T001 — 试卷编号重复
+PASS incomplete records, foreign score, foreign plan, missing operator and duplicate identities refused

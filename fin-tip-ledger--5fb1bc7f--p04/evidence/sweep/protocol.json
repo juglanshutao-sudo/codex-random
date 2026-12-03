@@ -1,0 +1,48 @@
+{
+  "revision": "V0-before-sweep",
+  "question": "在恒截面一维翅片上，细化控制体积能否消除尖端边界的模型误差？",
+  "predictions": [
+    "在所有登记的 h_tip/h_side=1 条件下，修正长度绝热法的基部热流绝对相对误差比真实长度绝热法小。",
+    "h_tip=0 时真实长度绝热解与 Robin 基线一致，修正长度解存在正偏差。",
+    "保持物理边界不变，将 N 从 16 加倍到 128 时，Robin 有限体积基部热流的绝对相对误差下降。两种解析近似的误差与 N 无关。"
+  ],
+  "mL": [
+    0.2,
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "Bi_side": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "tip_to_side_h": [
+    0,
+    0.25,
+    1,
+    4
+  ],
+  "cells": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "threshold_abs_relative_error": 0.01,
+  "fixture": {
+    "shape": "circular",
+    "diameter_m": 0.004,
+    "k_W_mK": 20,
+    "T_base_K": 370,
+    "T_air_K": 300
+  },
+  "report": [
+    "all signed errors",
+    "worst absolute and all threshold violations",
+    "energy residual",
+    "empirical orders",
+    "matched-tip and insulated-tip predictions"
+  ]
+}

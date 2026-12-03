@@ -1,0 +1,14 @@
+9414290  ·  1983-2001  ·  mdapi / STND  ·  米
+基准来源  https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric
+  下段  MLLW → MSL  标石差 0.9512  表列差 0.951  残差 0.0002  容许 ±0.0011  within_rounding
+  上段  MSL → MHW  标石差 0.6428  表列差 0.643  残差 -0.0002  容许 ±0.0011  within_rounding
+  跨段  MHW → MLLW  标石差 -1.5940  表列差 -1.594  残差 0.0000  容许 ±0.0011  exact
+  MLLW → MHW  共同可行范围 [1.5939, 1.5941] m
+  MLLW → MSL  共同可行范围 [0.9511, 0.9513] m
+  MSL → MHW  共同可行范围 [0.6427, 0.6429] m
+  全网约束 MLLW → MHW  可行升高量 [1.5939, 1.5941] m
+  全网约束 MLLW → NAVD88  可行升高量 [-0.0189, -0.0170] m
+  示例观测-01  2.000 MLLW → 0.406 MHW  直接核验标石 1 枚
+  示例观测-02  -0.100 MLLW → -0.082 NAVD88  该对无直接标石核验
+审核通过
+exit=0

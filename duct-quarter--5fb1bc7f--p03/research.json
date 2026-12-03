@@ -1,0 +1,33 @@
+{
+  "name": "Duct Quarter",
+  "slug": "duct-quarter",
+  "category": "F",
+  "selection": "primary",
+  "goal": "比较无耗管道突变与带中段的压力反射，预测截面和长度公差何时破坏匹配带。",
+  "user": "工程声学与波动课程实验者",
+  "mechanism": "以声压/体积速度为状态，阻抗为ρc/S。由均匀中段的复传输矩阵求反射、反向核算透射功率，搜索设计频点处相连的阈值带。",
+  "io": "各段截面/声速/密度/设计频率/公差 → 逐频反射功率、能量守恒与匹配带边缘",
+  "difficulties": "不能以压强透射振幅代替功率；阈值带被扫频边界截断时标注删失。",
+  "uncertainty": "改善设计频点能否同时保住容差下整个目标带。",
+  "hypothesis": "无耗单一平面模中，几何平均截面及四分之一波长中段在 f0 消除设计反射；在相同长度误差下大阻抗比的连续匹配带更窄。",
+  "baseline": "直连突变及同长度但中段面积算术平均，另以双界面干涉公式交叉核对矩阵解。",
+  "preregistered_plan": "面积比 2/4/9/16，长度误差−10/−5/0/5/10%，面积误差±10%；在 0.1–1.9 f0 扫频并二分阈值，预定 |R|²≤0.05，报告所有结果。f0 残差>1e−10、能量守恒失败或预定顺序反例均单独标注。",
+  "conditions": "CPU Python 标准库复数；仅限平面波、无耗、无流、理想接头，未验证真实管路。",
+  "observed_reference_date_utc": "2026-12-02",
+  "references": [
+    {
+      "url": "https://ecs.syr.edu/faculty/zigunov/teaching/MAE600_Acoustics/files/06%20-%20Surface%20Reflection%20and%20Transmission.pdf",
+      "observation": "阅读课程中直管面积突变与体积速度，校对特性阻抗。"
+    },
+    {
+      "url": "https://ntrs.nasa.gov/api/citations/20140017344/downloads/20140017344.pdf",
+      "observation": "阅读 NASA 技术报告的几何平均阻抗层与四分之一波长条件；映射到同介质不同面积。"
+    },
+    {
+      "url": "https://essay.utwente.nl/fileshare/file/80945/harmsen2018bsc.pdf",
+      "observation": "阅读附录 C 的传输矩阵与零反射条件。聚焦尺寸公差下的带宽，并离线交叉验证。"
+    }
+  ],
+  "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+  "value": "研究；候选阶段没有实验结果"
+}

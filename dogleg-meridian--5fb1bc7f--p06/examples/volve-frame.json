@@ -1,0 +1,23 @@
+{
+  "name": "Volve F-1 · 末段五站",
+  "length_unit": "m",
+  "north_reference": "grid",
+  "vertical_datum": "Equinor 示例 TVD（海床起算）",
+  "tie_north": 0,
+  "tie_east": 0,
+  "tie_tvd": 3061.134053,
+  "md_datum": "Equinor F-1 测深表原始 MD",
+  "provenance": {
+    "source_url": "https://equinor.github.io/geodetic-engine/dev/examples/notebooks/welltrajectory_examples.html#a-real-well-volve-f-1",
+    "source_record": "Volve F-1，第 7 节末五行、索引 95–99。MD 3499.9–3632 m，首站 TVD 3061.134053 m。",
+    "attribution": "Equinor 和 Volve 许可合作伙伴 ExxonMobil Exploration & Production Norway AS、Bayerngas Norge AS",
+    "rights": "Equinor Open Data Licence；保留署名与条款链接，原数据不得出售。",
+    "rights_url": "https://www.equinor.com/content/dam/statoil/documents/what-we-do/Equinor-HRS-Terms-and-conditions-for-licence-to-data-Volve.pdf",
+    "fields": {
+      "md": "md，m",
+      "inc_deg": "inclination，度",
+      "azi_deg": "azimuth_grid，度；自格网北顺时针"
+    }
+  },
+  "horizontal_datum": "Volve F-1 / ED50 UTM 31N 格网轴 / 水平原点 MD 3499.9 m"
+}

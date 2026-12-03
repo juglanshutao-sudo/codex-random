@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Reliability ranking on a masked, wrapped phase field",
+  "frozen_before": "V0 and all simulation runs",
+  "truth_radians": "0.62*x+0.33*y+1.4*sin(x/9)*cos(y/11)",
+  "shape": [48,48],
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "stripe_noise_sigma_rad": [1.1,2.0],
+  "quiet_noise_sigma_rad": 0.11,
+  "sensor_stripe": "abs(x-(n//2+floor(3*sin(y/7))))<=2",
+  "observation": "PCG64(seed), first standard_normal(shape) noise scaled by sensor stripe or quiet sigma; then independent uniform(0,0.08) plus 0.12 on stripe or 0.86 elsewhere as confidence. Truth never used to rank.",
+  "masks": ["full","hole","split"],
+  "mask_definition": "hole removes centered disk radius n/6; split removes column n//3 plus the same disk",
+  "algorithms": "Four-neighbor undirected graph. Baseline BFS anchored at each smallest row-major index, visiting neighbors by index; weighted Kruskal by decreasing minimum endpoint confidence then oriented edge (u,v) ascending. Same anchor in both. No periodic boundary.",
+  "metric": "Round (estimate-truth)/(2*pi) to nearest integer with floor(t+0.5). Subtract each component's lower median integer (minimizes absolute turns), report all valid pixels with nonzero corrected integer / valid count.",
+  "decision": "For 60 equally weighted paired cases delta=baseline rate - weighted rate. Support iff median(delta)>0. Report wins/ties/losses, subgroup medians, all nonpositive cases. Descriptive only; paired masks reuse noise.",
+  "negative_controls": ["invert confidence in all 60 cases", "clean ramp, separate components and arbitrary component gauge shifts", "one-row ramp with true slope 3.6 rad/pixel showing zero loop evidence can coexist with aliasing"],
+  "cycle_certificate": "For every nontree edge in canonical orientation u<v, compare lift difference to principal wrapped difference. Report integral signed turns and endpoint count/rank. A conflicting loop does not identify which edge is false.",
+  "scope": "Synthetic data only; no prior claim for real interferograms."
+}

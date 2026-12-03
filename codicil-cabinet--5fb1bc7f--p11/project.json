@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-5fb1bc7f-P11",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Codicil Cabinet",
+  "category": "B",
+  "status": "研发及独立终验通过",
+  "version": "V3",
+  "core_mechanism": "候选遗嘱的逐步分物语义与证物排除，线索预算和终局回放",
+  "user": "推理谜题玩家",
+  "operation": "查看物证再锁定遗嘱修订序列和分配结果",
+  "inputs_outputs": "案件与调查动作→分物、推理轨迹和输赢",
+  "project_path": "codicil-cabinet--5fb1bc7f--p11",
+  "owner": "/root/p11",
+  "code_commit": "ed65fcb497f2939728ea01f6a8cf53993d4796c7",
+  "keywords": [
+    "推理游戏",
+    "条件遗嘱",
+    "有限调查预算",
+    "案件回放"
+  ],
+  "technology": "Python / 浏览器",
+  "demo": "evidence/v3/T58-judgment.png",
+  "review": "reviews/README.md",
+  "run": "python3 -B serve.py"
+}

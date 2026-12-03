@@ -1,0 +1,29 @@
+{
+  "case": "seed",
+  "version": 2,
+  "ruleset": "nanpu-1",
+  "volume": "S83",
+  "events": [
+    {
+      "kind": "open",
+      "clue": 0
+    },
+    {
+      "kind": "open",
+      "clue": 3
+    },
+    {
+      "kind": "open",
+      "clue": 4
+    },
+    {
+      "kind": "verdict",
+      "route": "BBA",
+      "owners": [
+        0,
+        2,
+        2
+      ]
+    }
+  ]
+}

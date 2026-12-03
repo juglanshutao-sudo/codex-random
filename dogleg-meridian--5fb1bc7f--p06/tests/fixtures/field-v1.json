@@ -1,0 +1,45 @@
+{
+  "format": "dogleg-meridian/1",
+  "sha256": "d7367ab8c571225ac7cf0716b08a29c301d84dc346b419e1a603cb2941e06158",
+  "survey": {
+    "frame": {
+      "name": "Volve F-1 · 末段五站",
+      "length_unit": "m",
+      "north_reference": "grid",
+      "vertical_datum": "Equinor 示例 TVD（海床起算）",
+      "tie_north": 0.0,
+      "tie_east": 0.0,
+      "tie_tvd": 3061.134053,
+      "md_datum": "Equinor F-1 测深表原始 MD"
+    },
+    "stations": [
+      [
+        3499.9,
+        21.06,
+        301.73
+      ],
+      [
+        3540.5,
+        21.02,
+        301.56
+      ],
+      [
+        3580.5,
+        20.88,
+        301.96
+      ],
+      [
+        3620.3,
+        20.89,
+        302.46
+      ],
+      [
+        3632.0,
+        20.89,
+        302.46
+      ]
+    ],
+    "source_file": "volve-f1.csv",
+    "source_sha256": "171cb4661ca93ba3ad5443b43b5eafa3148d86185c60aca2e9f8c490a19c2ded"
+  }
+}

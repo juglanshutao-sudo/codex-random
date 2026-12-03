@@ -1,0 +1,92 @@
+$ python verify.py  test_analytic_band (__main__.Model.test_analytic_band) ... ok
+test_design_and_frequency (__main__.Model.test_design_and_frequency) ... ok
+test_edges (__main__.Model.test_edges) ... ok
+test_invalid (__main__.Model.test_invalid) ... ok
+test_roundtrip (__main__.Model.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.135s
+
+OK
+$ python duct.py study /tmp/tmpyp6v6_ep/study {
+  "conditions": 60,
+  "methods": 180,
+  "sampled_frequencies_per_curve": 361,
+  "nominal_design_r": {
+    "2": 6.631650754120986e-33,
+    "4": 2.109037194368237e-33,
+    "9": 6.6655990340527e-33,
+    "16": 1.3181482464801485e-32
+  },
+  "nominal_band": {
+    "2": [
+      0.5504706682632837,
+      1.4495293317367162
+    ],
+    "4": [
+      0.802093614129932,
+      1.197906385870068
+    ],
+    "9": [
+      0.8899142424972394,
+      1.1100857575027605
+    ],
+    "16": [
+      0.9219106751390778,
+      1.078089324860922
+    ]
+  },
+  "max_energy_error": 7.771561172376096e-16,
+  "max_interface_error": 5.58613282369245e-16,
+  "width_order_violations": [
+    {
+      "length_pct": -10,
+      "area_pct": -10,
+      "pair": [
+        9,
+        16
+      ],
+      "widths": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "length_pct": 10,
+      "area_pct": -10,
+      "pair": [
+        9,
+        16
+      ],
+      "widths": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "excluded_design_points": {
+    "geometric": 8,
+    "arithmetic": 39,
+    "direct": 60
+  }
+} 
+$ python duct.py analyze /tmp/tmpyp6v6_ep/input.json /tmp/tmpyp6v6_ep/run {"design_r": 0.06812647707398838, "length_mm": 96.8975, "middle_cm2": 3.0000000000000004, "energy_error": 6.661338147750939e-16, "interface_error": 3.3766115072321297e-16, "band": {"status": "censored", "low": 0.1, "high": 1.7699114984886024, "width": 1.6699114984886023, "left_censored": true, "right_censored": false}} 
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 0 direct 1.1102230246251565e-16 0.6400000000000001 outside 0.0
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 0 geometric 5.551115123125783e-16 0.06812647707398838 censored 1.6699114984886023
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 0 arithmetic 4.996003610813204e-16 0.25697753299395437 censored 1.6699114984886023
+$ python duct.py analyze /tmp/tmpyp6v6_ep/input.json /tmp/tmpyp6v6_ep/run {"design_r": 0.06812647707398838, "length_mm": 96.8975, "middle_cm2": 0.3, "energy_error": 4.440892098500626e-16, "interface_error": 3.3766115072321297e-16, "band": {"status": "censored", "low": 0.1, "high": 1.9, "width": 1.7999999999999998, "left_censored": true, "right_censored": true}} 
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.1 0.9 0 direct 1.1102230246251565e-16 0.6399999999999999 censored 1.7999999999999998
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.1 0.9 0 geometric 4.996003610813204e-16 0.06812647707398838 censored 1.7999999999999998
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.1 0.9 0 arithmetic 4.440892098500626e-16 0.25697753299395437 censored 1.7999999999999998
+$ python duct.py analyze /tmp/tmpyp6v6_ep/input.json /tmp/tmpyp6v6_ep/run {"design_r": 0.0681264770739884, "length_mm": 96.8975, "middle_cm2": 3.0000000000000004, "energy_error": 5.551115123125783e-16, "interface_error": 3.510833468576701e-16, "band": {"status": "censored", "low": 0.1, "high": 1.9, "width": 1.7999999999999998, "left_censored": true, "right_censored": true}} 
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 9 1 0 direct 1.1102230246251565e-16 0.6399999999999999 censored 1.7999999999999998
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 9 1 0 geometric 4.440892098500626e-16 0.0681264770739884 censored 1.7999999999999998
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 9 1 0 arithmetic 4.440892098500626e-16 0.2569775329939545 censored 1.7999999999999998
+$ python duct.py analyze /tmp/tmpyp6v6_ep/input.json /tmp/tmpyp6v6_ep/run {"design_r": 0.06812647707398838, "length_mm": 96.8975, "middle_cm2": 1.7999999999999998, "energy_error": 6.661338147750939e-16, "interface_error": 3.510833468576701e-16, "band": {"status": "censored", "low": 0.1, "high": 1.7699114955756496, "width": 1.6699114955756496, "left_censored": true, "right_censored": false}} 
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.6 5.4 0 direct 1.1102230246251565e-16 0.6400000000000001 outside 0.0
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.6 5.4 0 geometric 5.551115123125783e-16 0.06812647707398838 censored 1.6699114955756496
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 0.6 5.4 0 arithmetic 4.440892098500626e-16 0.2569775329939545 censored 1.6699114911510846
+$ python duct.py analyze /tmp/tmpyp6v6_ep/input.json /tmp/tmpyp6v6_ep/run {"design_r": 0.09648219054897217, "length_mm": 96.8975, "middle_cm2": 2.49, "energy_error": 5.551115123125783e-16, "interface_error": 4.440892098500626e-16, "band": {"status": "censored", "low": 0.1, "high": 1.7699114984886024, "width": 1.6699114984886023, "left_censored": true, "right_censored": false}} 
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 -17 direct 1.1102230246251565e-16 0.6400000000000001 outside 0.0
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 -17 geometric 4.440892098500626e-16 0.09648219054897217 censored 1.6699114984886023
+S1,S3,dA,method,max_curve_delta,design_R,band_status,width: 1 9 -17 arithmetic 5.551115123125783e-16 0.15086466400862913 censored 1.6699114984886023

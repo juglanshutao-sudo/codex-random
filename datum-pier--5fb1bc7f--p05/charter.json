@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P05",
+  "slot": "P05",
+  "name": "Datum Pier",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-5fb1bc7f/P05/2",
+  "transaction_id": "ef42f26f-eb32-4d10-a3a0-69f4c6d56f78",
+  "claim_sequence": 1843,
+  "based_on_coordination_commit": "151900653f59a8615556ebeb8551abc0d5e7a954",
+  "purpose": "潮位基准资料核验者",
+  "main_user_action": "选择同站同期基准高程，核对多个水准标石提供的差值并换算观测",
+  "core_mechanism": "利用标石在两基准的高度差建立有向差值图，与官方潮位站标差闭合校验并保留路径和舍入证据",
+  "inputs_outputs": "CO-OPS 基准及标石、观测与来源→转换值、每段差值、异常或拒绝",
+  "distinct_from_related_projects": [
+    "与已登记 bids-sidecar-impact 相同的旧题释放；新题限定站期的标石闭合"
+  ],
+  "project_path": "datum-pier--5fb1bc7f--p05",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:59:09.634972+00:00",
+  "replaces_claim_event": "20261202-5fb1bc7f/P05/1"
+}

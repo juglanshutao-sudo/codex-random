@@ -1,0 +1,249 @@
+{
+  "schema": "rating-reach/1",
+  "station": "99999999",
+  "input_sha256": {
+    "manifest": "10432ebbed78423fada544ac47b79f20aa59fe9473c2358c3df94321429bff45",
+    "rdb": {
+      "base.rdb": "e6bb54b5876989064c98f67c7e74451fb9075efa3586a31bac1962ab02a6adda",
+      "corr-A.rdb": "6a753862552792997f20c3517e87782d200f72b0069c047da7253ee5a09c4e83",
+      "corr-B.rdb": "274ecd708011b5b913647fa99c33c6bb98ad9c3e8f86797d5822a6439e37a5ac"
+    },
+    "measurements": "399b08a1c4ec6fd5cf51529258049edd54f64eed4e6c837492dba43c34607746"
+  },
+  "periods": [
+    {
+      "id": "before",
+      "start": "2020-01-01T00:00:00Z",
+      "end": "2020-02-01T00:00:00Z",
+      "basis": "sensor_raw",
+      "method": "expanded_base",
+      "rating": "base.rdb",
+      "stage_correction": "corr-A.rdb",
+      "rating_shift": "0",
+      "source": "人为参考时段；仪器修正 0.00 ft，水力偏移 0。",
+      "rating_id": "bench",
+      "log_offset_ft": null
+    },
+    {
+      "id": "after",
+      "start": "2020-02-01T00:00:00Z",
+      "end": "2020-03-01T00:00:00Z",
+      "basis": "sensor_raw",
+      "method": "expanded_base",
+      "rating": "base.rdb",
+      "stage_correction": "corr-B.rdb",
+      "rating_shift": "0",
+      "source": "人为参考时段；仪器修正 +0.01 ft，水力偏移 0。",
+      "rating_id": "bench",
+      "log_offset_ft": null
+    }
+  ],
+  "counts": {
+    "OK": 3,
+    "CORRECTION_OUT_OF_RANGE": 1,
+    "STATION_MISMATCH": 1,
+    "NO_PERIOD": 1
+  },
+  "rows": [
+    {
+      "input": {
+        "id": "before",
+        "station": "99999999",
+        "time": "2020-01-31T23:59:59Z",
+        "basis": "sensor_raw",
+        "stage_ft": "1.005",
+        "measured_cfs": "12",
+        "source": "时段边界前 1 秒"
+      },
+      "period": "before",
+      "trace": {
+        "stage_correction_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1",
+            "1.01"
+          ],
+          "y": [
+            "0",
+            "0"
+          ],
+          "weight": "0.5"
+        },
+        "stage_correction_ft": "0",
+        "gage_height_ft": "1.005",
+        "hydraulic_shift_applied_ft": "0",
+        "lookup_stage_ft": "1.005",
+        "rating_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1",
+            "1.01"
+          ],
+          "y": [
+            "10",
+            "12"
+          ],
+          "weight": "0.5"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "11",
+      "residual_cfs": "1",
+      "residual_pct": "8.333333333333333333333333333",
+      "percent_status": "OK"
+    },
+    {
+      "input": {
+        "id": "edge",
+        "station": "99999999",
+        "time": "2020-01-31T19:00:00-05:00",
+        "basis": "sensor_raw",
+        "stage_ft": "1.005",
+        "measured_cfs": "12",
+        "source": "边界时刻等同 UTC 二月一日零时"
+      },
+      "period": "after",
+      "trace": {
+        "stage_correction_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1",
+            "1.01"
+          ],
+          "y": [
+            "0.01",
+            "0.01"
+          ],
+          "weight": "0.5"
+        },
+        "stage_correction_ft": "0.01",
+        "gage_height_ft": "1.015",
+        "hydraulic_shift_applied_ft": "0",
+        "lookup_stage_ft": "1.015",
+        "rating_segment": {
+          "rows": [
+            2,
+            3
+          ],
+          "x": [
+            "1.01",
+            "1.02"
+          ],
+          "y": [
+            "12",
+            "16"
+          ],
+          "weight": "0.5"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "14",
+      "residual_cfs": "-2",
+      "residual_pct": "-16.66666666666666666666666667",
+      "percent_status": "OK"
+    },
+    {
+      "input": {
+        "id": "zero",
+        "station": "99999999",
+        "time": "2020-02-02T00:00:00Z",
+        "basis": "sensor_raw",
+        "stage_ft": "1.03",
+        "measured_cfs": "0",
+        "source": "实测零流量"
+      },
+      "period": "after",
+      "trace": {
+        "stage_correction_segment": {
+          "rows": [
+            4,
+            4
+          ],
+          "x": [
+            "1.03",
+            "1.03"
+          ],
+          "y": [
+            "0.01",
+            "0.01"
+          ],
+          "weight": "0"
+        },
+        "stage_correction_ft": "0.01",
+        "gage_height_ft": "1.04",
+        "hydraulic_shift_applied_ft": "0",
+        "lookup_stage_ft": "1.04",
+        "rating_segment": {
+          "rows": [
+            5,
+            5
+          ],
+          "x": [
+            "1.04",
+            "1.04"
+          ],
+          "y": [
+            "24",
+            "24"
+          ],
+          "weight": "0"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "24",
+      "residual_cfs": "-24",
+      "residual_pct": null,
+      "percent_status": "ZERO_MEASURED"
+    },
+    {
+      "input": {
+        "id": "outside",
+        "station": "99999999",
+        "time": "2020-02-02T00:00:00Z",
+        "basis": "sensor_raw",
+        "stage_ft": "1.04",
+        "measured_cfs": "30",
+        "source": "仪器修正表越界"
+      },
+      "period": "after",
+      "trace": {},
+      "status": "REJECTED",
+      "reason": "CORRECTION_OUT_OF_RANGE"
+    },
+    {
+      "input": {
+        "id": "wrong",
+        "station": "99999998",
+        "time": "2020-02-02T00:00:00Z",
+        "basis": "sensor_raw",
+        "stage_ft": "1.01",
+        "measured_cfs": "12",
+        "source": "错站"
+      },
+      "status": "REJECTED",
+      "reason": "STATION_MISMATCH"
+    },
+    {
+      "input": {
+        "id": "expired",
+        "station": "99999999",
+        "time": "2020-03-01T00:00:00Z",
+        "basis": "sensor_raw",
+        "stage_ft": "1.01",
+        "measured_cfs": "12",
+        "source": "覆盖终点"
+      },
+      "status": "REJECTED",
+      "reason": "NO_PERIOD"
+    }
+  ]
+}

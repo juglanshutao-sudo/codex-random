@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-5fb1bc7f-P03",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Duct Quarter",
+  "category": "F",
+  "status": "研发及独立终验通过",
+  "version": "V3",
+  "core_mechanism": "一维传输矩阵比较面积突变与单层四分之一波匹配",
+  "user": "声学实验学习者",
+  "operation": "改变管径和匹配段长度查看反射带宽与公差",
+  "inputs_outputs": "管面积、频率、长度误差→反射曲线与带宽",
+  "project_path": "duct-quarter--5fb1bc7f--p03",
+  "owner": "/root/p03",
+  "code_commit": "19479f602d45c85667343874fd589178c9951ff3",
+  "keywords": [
+    "quarter-wave transformer",
+    "管道声阻抗",
+    "频带边缘",
+    "反射谱"
+  ],
+  "technology": "Python / 浏览器",
+  "demo": "evidence/v3/off-design.png",
+  "review": "reviews/README.md",
+  "run": "python3 serve.py --port 8043"
+}

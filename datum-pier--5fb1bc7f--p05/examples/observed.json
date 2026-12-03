@@ -1,0 +1,26 @@
+{
+  "format": "datum-pier/case/1",
+  "reference": {
+    "kind": "sheet",
+    "file": "sources/9414290-sheet.html",
+    "source": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+    "step_m": "0.001"
+  },
+  "marks": {
+    "file": "sources/9414290-marks.csv",
+    "source": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+    "step_m": "0.001"
+  },
+  "observations": [
+    {
+      "id": "NOAA 2000-01-01 00:00 GMT",
+      "station": "9414290",
+      "epoch": "1983-2001",
+      "unit": "m",
+      "from": "MLLW",
+      "to": "MHW",
+      "height": "0.518",
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20000101&end_date=20000101&station=9414290&product=hourly_height&datum=MLLW&time_zone=gmt&units=metric&format=json"
+    }
+  ]
+}

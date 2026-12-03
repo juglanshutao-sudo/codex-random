@@ -1,0 +1,514 @@
+{
+  "schema": "curl-plan/1",
+  "title": "潮池的三枝",
+  "kits": 1,
+  "status": "packed",
+  "calibrations": {
+    "J": {
+      "loose": {
+        "fill": [
+          0.1395673288453739,
+          0.17423808318442677
+        ],
+        "release_span": [
+          7.85,
+          15.15
+        ],
+        "samples": 3,
+        "origin": "simulated",
+        "source": "本项目教学构造，海松绿示范读数；无实体标定。",
+        "date": "2026-12-03"
+      }
+    },
+    "V": {
+      "loose": {
+        "fill": [
+          0.1491859104525711,
+          0.1893284732779353
+        ],
+        "release_span": [
+          6.85,
+          14.15
+        ],
+        "samples": 3,
+        "origin": "simulated",
+        "source": "本项目教学构造，珊瑚朱示范读数；无实体标定。",
+        "date": "2026-12-03"
+      }
+    },
+    "O": {
+      "loose": {
+        "fill": [
+          0.151703618310189,
+          0.19621517675917025
+        ],
+        "release_span": [
+          5.85,
+          11.15
+        ],
+        "samples": 3,
+        "origin": "simulated",
+        "source": "本项目教学构造，潮沙金闭口示范读数；无实体标定。",
+        "date": "2026-12-03"
+      },
+      "open": {
+        "fill": [
+          0.11353236331793212,
+          0.13529428241173197
+        ],
+        "release_span": [
+          8.85,
+          13.15
+        ],
+        "samples": 2,
+        "origin": "simulated",
+        "source": "本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。",
+        "date": "2026-12-03"
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "J1",
+      "batch": "J",
+      "shape": "marquise",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 143.29273338940288,
+      "length_high_mm": 203.01229680945323,
+      "cut_mm": 204,
+      "kerf_mm": 1,
+      "consumed_mm": 205
+    },
+    {
+      "id": "J2",
+      "batch": "J",
+      "shape": "marquise",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 121.63262685730305,
+      "length_high_mm": 172.9061172935263,
+      "cut_mm": 173,
+      "kerf_mm": 1,
+      "consumed_mm": 174
+    },
+    {
+      "id": "J3",
+      "batch": "J",
+      "shape": "marquise",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 143.29273338940288,
+      "length_high_mm": 203.01229680945323,
+      "cut_mm": 204,
+      "kerf_mm": 1,
+      "consumed_mm": 205
+    },
+    {
+      "id": "J4",
+      "batch": "J",
+      "shape": "marquise",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 101.72637510513037,
+      "length_high_mm": 145.17987291719837,
+      "cut_mm": 146,
+      "kerf_mm": 1,
+      "consumed_mm": 147
+    },
+    {
+      "id": "J5",
+      "batch": "J",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 121.63262685730305,
+      "length_high_mm": 172.9061172935263,
+      "cut_mm": 173,
+      "kerf_mm": 1,
+      "consumed_mm": 174
+    },
+    {
+      "id": "J6",
+      "batch": "J",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 83.57397813288479,
+      "length_high_mm": 119.83356368046937,
+      "cut_mm": 120,
+      "kerf_mm": 1,
+      "consumed_mm": 121
+    },
+    {
+      "id": "V1",
+      "batch": "V",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 140.99713668500894,
+      "length_high_mm": 205.39440270254536,
+      "cut_mm": 206,
+      "kerf_mm": 1,
+      "consumed_mm": 207
+    },
+    {
+      "id": "V2",
+      "batch": "V",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 140.99713668500894,
+      "length_high_mm": 205.39440270254536,
+      "cut_mm": 206,
+      "kerf_mm": 1,
+      "consumed_mm": 207
+    },
+    {
+      "id": "V3",
+      "batch": "V",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 140.99713668500894,
+      "length_high_mm": 205.39440270254536,
+      "cut_mm": 206,
+      "kerf_mm": 1,
+      "consumed_mm": 207
+    },
+    {
+      "id": "V4",
+      "batch": "V",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 140.99713668500894,
+      "length_high_mm": 205.39440270254536,
+      "cut_mm": 206,
+      "kerf_mm": 1,
+      "consumed_mm": 207
+    },
+    {
+      "id": "V5",
+      "batch": "V",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 140.99713668500894,
+      "length_high_mm": 205.39440270254536,
+      "cut_mm": 206,
+      "kerf_mm": 1,
+      "consumed_mm": 207
+    },
+    {
+      "id": "O1",
+      "batch": "O",
+      "shape": "round",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 34.057362240289066,
+      "length_high_mm": 51.58856315658866,
+      "cut_mm": 52,
+      "kerf_mm": 1,
+      "consumed_mm": 53
+    },
+    {
+      "id": "O2",
+      "batch": "O",
+      "shape": "scroll",
+      "group": "open",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 75.11422480065644,
+      "length_high_mm": 102.2836361801608,
+      "cut_mm": 103,
+      "kerf_mm": 1,
+      "consumed_mm": 104
+    },
+    {
+      "id": "O3",
+      "batch": "O",
+      "shape": "scroll",
+      "group": "open",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 61.44178132312483,
+      "length_high_mm": 84.17695247065157,
+      "cut_mm": 85,
+      "kerf_mm": 1,
+      "consumed_mm": 86
+    },
+    {
+      "id": "J7",
+      "batch": "J",
+      "shape": "teardrop",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 83.57397813288479,
+      "length_high_mm": 119.83356368046937,
+      "cut_mm": 120,
+      "kerf_mm": 1,
+      "consumed_mm": 121
+    },
+    {
+      "id": "O4",
+      "batch": "O",
+      "shape": "round",
+      "group": "loose",
+      "origin": "simulated",
+      "extrapolated": false,
+      "length_low_mm": 52.8562283898701,
+      "length_high_mm": 78.95797336421543,
+      "cut_mm": 79,
+      "kerf_mm": 1,
+      "consumed_mm": 80
+    }
+  ],
+  "groups": {
+    "J": {
+      "status": "packed",
+      "nodes": 7,
+      "stocks": [
+        {
+          "id": "J01",
+          "units": [
+            "01.J1",
+            "01.J3"
+          ],
+          "remaining": 16,
+          "cuts": [
+            {
+              "unit": "01.J1",
+              "start_mm": 2,
+              "end_mm": 206,
+              "kerf_end_mm": 207
+            },
+            {
+              "unit": "01.J3",
+              "start_mm": 207,
+              "end_mm": 411,
+              "kerf_end_mm": 412
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "scrap"
+        },
+        {
+          "id": "J02",
+          "units": [
+            "01.J2",
+            "01.J5"
+          ],
+          "remaining": 78,
+          "cuts": [
+            {
+              "unit": "01.J2",
+              "start_mm": 2,
+              "end_mm": 175,
+              "kerf_end_mm": 176
+            },
+            {
+              "unit": "01.J5",
+              "start_mm": 176,
+              "end_mm": 349,
+              "kerf_end_mm": 350
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "reusable"
+        },
+        {
+          "id": "J03",
+          "units": [
+            "01.J4",
+            "01.J6",
+            "01.J7"
+          ],
+          "remaining": 37,
+          "cuts": [
+            {
+              "unit": "01.J4",
+              "start_mm": 2,
+              "end_mm": 148,
+              "kerf_end_mm": 149
+            },
+            {
+              "unit": "01.J6",
+              "start_mm": 149,
+              "end_mm": 269,
+              "kerf_end_mm": 270
+            },
+            {
+              "unit": "01.J7",
+              "start_mm": 270,
+              "end_mm": 390,
+              "kerf_end_mm": 391
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "scrap"
+        },
+        {
+          "id": "J04",
+          "units": [],
+          "remaining": 430,
+          "cuts": [],
+          "length_mm": 430,
+          "offcut_kind": "unopened"
+        },
+        {
+          "id": "J05",
+          "units": [],
+          "remaining": 430,
+          "cuts": [],
+          "length_mm": 430,
+          "offcut_kind": "unopened"
+        }
+      ]
+    },
+    "V": {
+      "status": "packed",
+      "nodes": 5,
+      "stocks": [
+        {
+          "id": "V01",
+          "units": [
+            "01.V1",
+            "01.V2"
+          ],
+          "remaining": 12,
+          "cuts": [
+            {
+              "unit": "01.V1",
+              "start_mm": 2,
+              "end_mm": 208,
+              "kerf_end_mm": 209
+            },
+            {
+              "unit": "01.V2",
+              "start_mm": 209,
+              "end_mm": 415,
+              "kerf_end_mm": 416
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "scrap"
+        },
+        {
+          "id": "V02",
+          "units": [
+            "01.V3",
+            "01.V4"
+          ],
+          "remaining": 12,
+          "cuts": [
+            {
+              "unit": "01.V3",
+              "start_mm": 2,
+              "end_mm": 208,
+              "kerf_end_mm": 209
+            },
+            {
+              "unit": "01.V4",
+              "start_mm": 209,
+              "end_mm": 415,
+              "kerf_end_mm": 416
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "scrap"
+        },
+        {
+          "id": "V03",
+          "units": [
+            "01.V5"
+          ],
+          "remaining": 219,
+          "cuts": [
+            {
+              "unit": "01.V5",
+              "start_mm": 2,
+              "end_mm": 208,
+              "kerf_end_mm": 209
+            }
+          ],
+          "length_mm": 430,
+          "offcut_kind": "reusable"
+        },
+        {
+          "id": "V04",
+          "units": [],
+          "remaining": 430,
+          "cuts": [],
+          "length_mm": 430,
+          "offcut_kind": "unopened"
+        }
+      ]
+    },
+    "O": {
+      "status": "packed",
+      "nodes": 4,
+      "stocks": [
+        {
+          "id": "O01",
+          "units": [
+            "01.O2",
+            "01.O3",
+            "01.O4",
+            "01.O1"
+          ],
+          "remaining": 13,
+          "cuts": [
+            {
+              "unit": "01.O2",
+              "start_mm": 2,
+              "end_mm": 105,
+              "kerf_end_mm": 106
+            },
+            {
+              "unit": "01.O3",
+              "start_mm": 106,
+              "end_mm": 191,
+              "kerf_end_mm": 192
+            },
+            {
+              "unit": "01.O4",
+              "start_mm": 192,
+              "end_mm": 271,
+              "kerf_end_mm": 272
+            },
+            {
+              "unit": "01.O1",
+              "start_mm": 272,
+              "end_mm": 324,
+              "kerf_end_mm": 325
+            }
+          ],
+          "length_mm": 340,
+          "offcut_kind": "scrap"
+        },
+        {
+          "id": "O02",
+          "units": [],
+          "remaining": 340,
+          "cuts": [],
+          "length_mm": 340,
+          "offcut_kind": "unopened"
+        }
+      ]
+    }
+  }
+}

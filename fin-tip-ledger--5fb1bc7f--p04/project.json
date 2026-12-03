@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-5fb1bc7f-P04",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Fin Tip Ledger",
+  "category": "F",
+  "status": "研发及独立终验通过",
+  "version": "V3",
+  "core_mechanism": "绝热尖端和修正长度法对流尖端解析及有限体积平衡对照",
+  "user": "传热数值研究者",
+  "operation": "选择长宽、换热系数和网格判定尖端近似误差",
+  "inputs_outputs": "尺寸、材料和对流→基部热流、误差和收敛数据",
+  "project_path": "fin-tip-ledger--5fb1bc7f--p04",
+  "owner": "/root/p04",
+  "code_commit": "49f707c9e3828c4d473888c24d01df0ab17a34b1",
+  "keywords": [
+    "Robin 尖端",
+    "FVM",
+    "修正长度",
+    "翅片传热"
+  ],
+  "technology": "Python CLI",
+  "demo": "evidence/v3/cold-band.png",
+  "review": "reviews/README.md",
+  "run": "python3 ledger.py solve examples/pin.json --out runs/pin"
+}

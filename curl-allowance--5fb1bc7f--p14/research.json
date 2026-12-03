@@ -1,0 +1,44 @@
+{
+  "name": "Curl Allowance",
+  "slug": "curl-allowance",
+  "category": "D – alternate",
+  "users": "Quilling teachers designing cut plans for classroom kits",
+  "mechanism": "Author arrays of pinched coils and scrolls; calibrate strip thickness and measured release on sample coils, propagate uncertainty to required paper cut lengths per colour, and pack a finite stock.",
+  "inputs": "original layout, shape families, sample caliper/coil measurements, stock lengths and scrap rule",
+  "outputs": "art sheet, calibrated ranges, per-stock cut map, rejected impossible cuts, editable score",
+  "novelty": "A calibration-aware material plan localizes measured and assumed factors per stock and marks risky kit packings; standard guides give nominal lengths.",
+  "difficulties": [
+    "Distinguish dense coil length from empirical loose-coil fill factor",
+    "Avoid representing interval uncertainty in strips as exact cut guarantees"
+  ],
+  "uncertainty": "Loose coils spring back differently across paper batches; avoid claims of physical reproducibility without maker trials.",
+  "acceptance": "Check calibrated and uncalibrated examples, known area and hand-packed small stock as oracle; every unit assigned once, no negative offcut, reopen artwork and cut map.",
+  "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+  "references": [
+    {
+      "title": "Quilling Guild terminology chart",
+      "url": "https://quilling-guild.weebly.com/uploads/1/3/5/9/13590118/techniques_and_terminology_chart_from_the_quilling_guild_april_2015_version.pdf",
+      "observed": "Glossary distinguishes loose, closed, open and pinched coils.",
+      "target": "Document supported shape families.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "Crafting Communities tutorial",
+      "url": "https://www.craftingcommunities.net/paperquillingtutorial",
+      "observed": "Gives rolling, releasing and gluing workflow.",
+      "target": "Preserve loose-coil calibration as a user input.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "Made Good Designs kit sheets",
+      "url": "https://madegooddesigns.com/tools/quilling-patterns/",
+      "observed": "Outputs lettered placement guides and cut lists; explicitly distinguishes ideal estimates from measured material.",
+      "target": "Compare stock plan and flag variation.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    }
+  ],
+  "demand": "Documented workflow kits use total strip length, counts, templates. Actual savings unmeasured."
+}

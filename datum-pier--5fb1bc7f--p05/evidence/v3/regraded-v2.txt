@@ -1,0 +1,17 @@
+已按归档版本核对结果；以下为当前版本重算
+9414290  ·  1983-2001  ·  mdapi / STND  ·  米
+基准来源  https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric
+  下段  MLLW → MSL  标石差 0.9514  表列差 0.951  残差 0.0004  容许 ±0.0011  within_rounding
+  上段  MSL → MHW  标石差 0.6434  表列差 0.643  残差 0.0004  容许 ±0.0011  within_rounding
+  跨段  MHW → MLLW  标石差 -1.5936  表列差 -1.594  残差 0.0004  容许 ±0.0011  within_rounding
+  MLLW → MHW  共同可行范围 [1.5935, 1.5937] m
+  MLLW → MSL  共同可行范围 [0.9513, 0.9515] m
+  MSL → MHW  共同可行范围 [0.6433, 0.6435] m
+  基准环冲突  各段上界合计 -0.0009 m，闭合至少差 0.0009 m
+    MHW → MSL  高程差上界 -0.6433 m  上段（CSV 行 3）
+    MSL → MLLW  高程差上界 -0.9513 m  下段（CSV 行 2）
+    MLLW → MHW  高程差上界 1.5937 m  跨段（CSV 行 4）
+  示例观测-01  拒绝  多基准约束环不闭合，整张表的换算暂缓
+  示例观测-02  拒绝  多基准约束环不闭合，整张表的换算暂缓
+审核有拒绝项
+exit=2

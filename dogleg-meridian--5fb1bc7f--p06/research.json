@@ -1,0 +1,54 @@
+{
+  "slot": "P06",
+  "name": "Dogleg Meridian",
+  "slug": "dogleg-meridian",
+  "category": "C",
+  "value": "需求",
+  "user": "接收方向测量表、要校核几何进尺的地下测量资料人员",
+  "mechanism": "把测深、井斜和方位变为单位切向量，将相邻切向沿球面短弧积分得到 N/E/TVD 和区段弯曲强度；在指定 MD 重算弧内点。",
+  "input_output": "CSV 测站及起点、单位、任意 MD → 轨迹和 DLS 表、按区段定位的查询。",
+  "novelty": "LogStride 和 Pass Splice 从 LAS 读曲线、查缺测、拼接；井轨以空间曲线积分恢复位置并给出分段几何证据。",
+  "technical_challenges": [
+    "零狗腿极限及近反平行端点的弧平面不确定性",
+    "跨零方位角、单位/深度基准、任意内点精确插值"
+  ],
+  "largest_uncertainty": "现场测站未注明方位参照或顺序，不能猜定坐标框架。",
+  "acceptance": "垂直段、90°恒曲率圆弧、跨 359→1° 和内点分割一致性；对比公开数值例并拒绝未定义的反向弧。",
+  "conditions": "离线 CSV 和已声明坐标约定；展示参考教程的测站几何；坐标仅作资料复核。",
+  "need": {
+    "observed": "WITSML 规定如何从 MD/Incl/Azi 描述测站；wellpathpy 的实际接口提供转 TVD/N/E 和重采样工作流。",
+    "inference": "将每处可疑坐标追溯至上下测站与单位，使交接者能复核成果。",
+    "primary_source": "https://wellpathpy.readthedocs.io/en/latest/api.html",
+    "access_date": "2026-12-02 UTC"
+  },
+  "references": [
+    {
+      "name": "wellpathpy minimum_curvature API",
+      "url": "https://wellpathpy.readthedocs.io/en/latest/api.html",
+      "observed": "阅读 position_log、重采样和相对井口坐标接口。",
+      "benchmark": "支持任意测深回查并给出所属原始区段。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "Energistics RESQML minimum-curvature splines",
+      "url": "https://docs.energistics.org/RESQML/RESQML_TOPICS/RESQML-000-168-0-C-sv2010.html",
+      "observed": "标准将切向、参数与两测站之间的圆弧联系。",
+      "benchmark": "用圆弧解析算例复核几何。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "welleng",
+      "url": "https://github.com/jonnymaserati/welleng",
+      "observed": "查看工程 README 与 survey 数据机构。",
+      "benchmark": "项目只承诺测量几何复核；welleng 的防碰和误差建模不在目标。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "WITSML trajectory station best practice",
+      "url": "https://docs.energistics.org/WITSML/WITSML_TOPICS/WITSML-000-042-0-C-sv2000.html",
+      "observed": "读取坐标正方向、MD/Incl/Azi、TVD/DispNs/DispEw 约定。",
+      "benchmark": "公开明示井斜从铅垂向下，N/E 正向。",
+      "access": "document or source inspection; no local run claimed"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 5% 合格宽厚比 [13.235226, 32]
+thin_strip · twist · 5% 合格宽厚比 [12.604978, 32]
+green_eq10 · J · 5% 合格宽厚比 [1.1860451, 32]
+green_eq10 · twist · 5% 合格宽厚比 [1.1965624, 32]
+已写入 ../s1
+test_export_reopen_and_scan (__main__.PublicEntry.test_export_reopen_and_scan) ... ok
+test_boundaries_and_crossing (__main__.Science.test_boundaries_and_crossing) ... ok
+test_dense_probe_discrete_solution (__main__.Science.test_dense_probe_discrete_solution) ... ok
+test_metrics_and_units (__main__.Science.test_metrics_and_units) ... ok
+test_source_values_and_tail (__main__.Science.test_source_values_and_tail) ... ok
+test_transpose_and_scale (__main__.Science.test_transpose_and_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.448s
+
+OK
+test_independent_boundaries (__main__.Selection.test_independent_boundaries) ... ok
+test_reviewer_12_8_and_no_load (__main__.Selection.test_reviewer_12_8_and_no_load) ... ok
+test_user_tolerance_and_reopen (__main__.Selection.test_user_tolerance_and_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.997s
+
+OK
+test_continuous_acceptance_regions (__main__.Engineering.test_continuous_acceptance_regions) ... ok
+test_public_engineering_report (__main__.Engineering.test_public_engineering_report) ... ok
+test_published_approximation_and_limits (__main__.Engineering.test_published_approximation_and_limits) ... ok
+test_unresolved_domain_and_units (__main__.Engineering.test_unresolved_domain_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.507s
+
+OK
+raw 192 ratio count 12 max absolute finite difference rel error 0.0007930773425506299
+series 1.0 project 1405.7701496124007 double-sine 1405.7701491526261 relative 3.2706237718116427e-10
+series 1.25 project 2146.656778076913 double-sine 2146.656777377183 relative 3.259625902529706e-10
+series 1.5 project 2936.410633194024 double-sine 2936.4106321608906 relative 3.5183544966344016e-10
+series 2.0 project 4573.633542452279 double-sine 4573.633540397307 relative 4.493083682888255e-10
+series 3.0 project 7899.507930105867 double-sine 7899.507924064713 relative 7.64750707205053e-10
+series 4.0 project 11232.51833236796 double-sine 11232.518318756514 relative 1.2117893355423348e-09
+series 8.0 project 24565.83707916551 double-sine 24565.836975626702 relative 4.214747884034864e-09
+series 10.0 project 31232.503745781403 double-sine 31232.50354487332 relative 6.4326601822983775e-09
+series 12.0 project 37899.17041244797 double-sine 37899.17006661151 relative 9.125172617530097e-09
+series 16.0 project 51232.50374578131 double-sine 51232.50292970149 relative 1.592894682822532e-08
+series 20.0 project 64565.837079114644 double-sine 64565.835489688405 relative 2.461714032619966e-08
+series 32.0 project 104565.83707911464 double-sine 104565.83060572944 relative 6.190727086519132e-08
+5% reference-J error 13.235229319842455
+5% reference-twist error 12.604979928142747
+offgrid 1.37 4.3 -7.0 J from field 86.07028314524726 exported J 86.07028314524726 strip relative J/twist 0.8110111773559605 -0.4478222925934783
+offgrid 12.8 10.0 1.0 J from field 40536.60128463602 exported J 40536.601284636025 strip relative J/twist 0.051788148324286354 -0.049238193458250645
+offgrid 12.8 10.0 0.0 J from field 40536.60128463602 exported J 40536.601284636025 strip relative J/twist 0.051788148324286354 None
+offgrid 31.125 0.12 2.4 J from field 0.0021063582439892303 exported J 0.0021063582439892303 strip relative J/twist 0.020667454333643587 -0.020248959880019513

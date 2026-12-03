@@ -1,5 +1,26 @@
 [
   {
+    "title": "Abel Rim",
+    "summary": "壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较",
+    "category": "F",
+    "status": "研发及独立终验通过",
+    "source": "abel-rim--5fb1bc7f--p02/project.json",
+    "source_sha256": "a1bf578cca545855ba9a04f6d0c9bcca298972f378c18b5dc3c81756cbb48c72",
+    "project_id": "20261202-5fb1bc7f-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/seed1-diagnosis.json",
+    "run": "python rim.py invert examples/double.csv /tmp/radial.csv --lambda 0.06",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "Abel inversion",
+      "轴对称投影",
+      "正则化",
+      "双峰分辨率"
+    ],
+    "path": "abel-rim--5fb1bc7f--p02"
+  },
+  {
     "title": "伴随磁带",
     "summary": "逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式",
     "category": "G",
@@ -1886,6 +1907,27 @@
       "海洋水文"
     ],
     "path": "bottle-flags--8e47ad13--p06"
+  },
+  {
+    "title": "Boundary Twins",
+    "summary": "空间相邻声明与三维共面多边形、容差及反向法线配对",
+    "category": "C",
+    "status": "研发及独立终验通过",
+    "source": "boundary-twins--5fb1bc7f--p08/project.json",
+    "source_sha256": "d8d31faed82dbe8c99155fd3818349edf016fcb0a9d0990f99d1dd5af58a27ea",
+    "project_id": "20261202-5fb1bc7f-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/comparison.txt",
+    "run": "sh demo.sh",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "gbXML",
+      "空间邻接",
+      "共面多边形",
+      "重复面积"
+    ],
+    "path": "boundary-twins--5fb1bc7f--p08"
   },
   {
     "title": "内容边界快照 · Boundary Vault",
@@ -4141,6 +4183,27 @@
     "path": "codec-verdict--68f0cdf3--p15"
   },
   {
+    "title": "Codicil Cabinet",
+    "summary": "候选遗嘱的逐步分物语义与证物排除，线索预算和终局回放",
+    "category": "B",
+    "status": "研发及独立终验通过",
+    "source": "codicil-cabinet--5fb1bc7f--p11/project.json",
+    "source_sha256": "2bc3ea57dde32277d59bdab64d1d076a1286bb6d97c3555124763db97220f6dc",
+    "project_id": "20261202-5fb1bc7f-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/T58-judgment.png",
+    "run": "python3 -B serve.py",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "推理游戏",
+      "条件遗嘱",
+      "有限调查预算",
+      "案件回放"
+    ],
+    "path": "codicil-cabinet--5fb1bc7f--p11"
+  },
+  {
     "title": "衍纸定长尺",
     "summary": "用阿基米德螺线弧长反解紧卷圈数，安排量尺、检定线、裁切清单与可测量图版。",
     "category": "D",
@@ -5709,6 +5772,27 @@
     "path": "cupyard-sprint--28a1--p09"
   },
   {
+    "title": "Curl Allowance",
+    "summary": "紧卷面积关系和松卷标定区间估计各形状纸长，再按颜色与最坏需求排料、检验余料",
+    "category": "D",
+    "status": "研发及独立终验通过",
+    "source": "curl-allowance--5fb1bc7f--p14/project.json",
+    "source_sha256": "4896cbfa6f529c79ff03ca10494578c17c769f488225259a08b5a4b82a3f11b9",
+    "project_id": "20261202-5fb1bc7f-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "demo/kit.pdf",
+    "run": "python curl.py check examples/tidal-garden.json",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "quilling",
+      "衍纸",
+      "纸批校准",
+      "区间排料"
+    ],
+    "path": "curl-allowance--5fb1bc7f--p14"
+  },
+  {
     "title": "流线版画",
     "summary": "向量场双向积分与空间间隔抑制使墨线疏密显形",
     "category": "A",
@@ -6060,6 +6144,27 @@
       "replay"
     ],
     "path": "dart-finish--f9ea--p10"
+  },
+  {
+    "title": "Datum Pier",
+    "summary": "利用标石在两基准的高度差建立有向差值图，与官方潮位站标差闭合校验并保留路径和舍入证据",
+    "category": "C",
+    "status": "研发及独立终验通过",
+    "source": "datum-pier--5fb1bc7f--p05/project.json",
+    "source_sha256": "18c509010fbb15d93ccc1536f216bdc25bf60c4bab965f11061df97a8e9b53b6",
+    "project_id": "20261202-5fb1bc7f-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/observed-report.json",
+    "run": "python3 pier.py audit examples/observed.json",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "NOAA CO-OPS",
+      "潮位基准",
+      "标石高程",
+      "舍入区间"
+    ],
+    "path": "datum-pier--5fb1bc7f--p05"
   },
   {
     "title": "沉默电台双人案",
@@ -6994,6 +7099,27 @@
     "path": "dockshift--a27f--p09"
   },
   {
+    "title": "Dogleg Meridian",
+    "summary": "以最小曲率和球面切向插值重建测站区间内的空间位置",
+    "category": "C",
+    "status": "研发及独立终验通过",
+    "source": "dogleg-meridian--5fb1bc7f--p06/project.json",
+    "source_sha256": "caa561464a0efa715c92343be86a39ce7025b1ec32f2daeb4b94abbef7e3451c",
+    "project_id": "20261202-5fb1bc7f-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/control-report.csv",
+    "run": "python3 dogleg.py query examples/volve-f1.csv 3505 3580.5 3632 --frame examples/volve-frame.json",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "minimum curvature",
+      "测深",
+      "狗腿度",
+      "Volve"
+    ],
+    "path": "dogleg-meridian--5fb1bc7f--p06"
+  },
+  {
     "title": "显性位仲裁台 · Dominant Slot",
     "summary": "虚拟时钟维护各站 FIFO，逐拍合并显性位，独立记录填充与逻辑字段。",
     "category": "G",
@@ -7259,6 +7385,27 @@
     "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
     "batch_id": "20261202-f706594b80d9",
     "path": "duct-blind-bands--f706594b80d9--p01"
+  },
+  {
+    "title": "Duct Quarter",
+    "summary": "一维传输矩阵比较面积突变与单层四分之一波匹配",
+    "category": "F",
+    "status": "研发及独立终验通过",
+    "source": "duct-quarter--5fb1bc7f--p03/project.json",
+    "source_sha256": "3cae6c4d2f6a2604fca9acd3e31576444917bc1f6504e5dae335872186f68f08",
+    "project_id": "20261202-5fb1bc7f-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/off-design.png",
+    "run": "python3 serve.py --port 8043",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "quarter-wave transformer",
+      "管道声阻抗",
+      "频带边缘",
+      "反射谱"
+    ],
+    "path": "duct-quarter--5fb1bc7f--p03"
   },
   {
     "title": "针幕片场",
@@ -8319,6 +8466,27 @@
     "run": "python folio.py render examples/calibrated-tide my-tide-proofs",
     "batch_id": "20261202-a83f6b",
     "path": "filter-folio--a83f6b--p11"
+  },
+  {
+    "title": "Fin Tip Ledger",
+    "summary": "绝热尖端和修正长度法对流尖端解析及有限体积平衡对照",
+    "category": "F",
+    "status": "研发及独立终验通过",
+    "source": "fin-tip-ledger--5fb1bc7f--p04/project.json",
+    "source_sha256": "69056673a0668eb0c036c11f16ec53d72972f7ec86c6b875d2f155592c617de8",
+    "project_id": "20261202-5fb1bc7f-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/cold-band.png",
+    "run": "python3 ledger.py solve examples/pin.json --out runs/pin",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "Robin 尖端",
+      "FVM",
+      "修正长度",
+      "翅片传热"
+    ],
+    "path": "fin-tip-ledger--5fb1bc7f--p04"
   },
   {
     "title": "Finding Aid Pulls · 档案实体盒调卷单",
@@ -13220,6 +13388,27 @@
     "path": "lift-calendar--a9e47c31--p04"
   },
   {
+    "title": "Lift Orchard",
+    "summary": "Hensel 提升树区分单后继、整族奇异提升和消亡，预算耗尽保留可续前沿，独立检查器验证分支完整性",
+    "category": "G",
+    "status": "研发及独立终验通过",
+    "source": "lift-orchard--5fb1bc7f--p09/project.json",
+    "source_sha256": "a72fdfc1fc74166c5fa7da8094f05d6f16c4a4af124ece53d66797c431c59126",
+    "project_id": "20261202-5fb1bc7f-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/comparison.json",
+    "run": "./run solve examples/conrad.json -o conrad-proof.json",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "Hensel lifting",
+      "模素数幂根",
+      "奇异提升",
+      "可核验证书"
+    ],
+    "path": "lift-orchard--5fb1bc7f--p09"
+  },
+  {
     "title": "Lift Pyramid · 可逆整数图像金字塔",
     "summary": "整样本镜像延拓下的可逆整数 5/3 预测与更新，逐层行列分解、精确重建和子带编辑。",
     "category": "G",
@@ -16084,6 +16273,27 @@
     "path": "overlap-degrees--cc15d0bdd0--p04"
   },
   {
+    "title": "Overlap Forge",
+    "summary": "严格 shortlex 定向、临界对包含与交叠枚举、有界补全和可复查路径",
+    "category": "G",
+    "status": "研发及独立终验通过",
+    "source": "overlap-forge--5fb1bc7f--p10/project.json",
+    "source_sha256": "9738963ef7ff8e2c1f6098084875a34c7a115778d8da269607abadd1973f2e5f",
+    "project_id": "20261202-5fb1bc7f-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/README.md",
+    "run": "python3 forge.py explain evidence/chain-report.json --against examples/chain.json",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "Knuth–Bendix",
+      "shortlex",
+      "临界对",
+      "断点补全"
+    ],
+    "path": "overlap-forge--5fb1bc7f--p10"
+  },
+  {
     "title": "有声书补录单",
     "summary": "结合文字、上下文和确定锚点做单调对齐，重复语句与改词产生不同裁决",
     "category": "C",
@@ -17388,6 +17598,27 @@
       "约束解码"
     ],
     "path": "piano-fingers--7e91ac--p16"
+  },
+  {
+    "title": "Picot Ledger",
+    "summary": "有向施工解释器跟踪耳圈首次可用性、面向与接点引用",
+    "category": "D",
+    "status": "研发及独立终验通过",
+    "source": "picot-ledger--5fb1bc7f--p16/project.json",
+    "source_sha256": "4ebf1ae13e1841d78809628c71c0a0b909bce25065cb25c26d67212c81374915",
+    "project_id": "20261202-5fb1bc7f-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/two-joins.png",
+    "run": "python3 -m http.server 8716 --bind 127.0.0.1",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "tatting",
+      "梭编",
+      "耳圈",
+      "接点施工图"
+    ],
+    "path": "picot-ledger--5fb1bc7f--p16"
   },
   {
     "title": "梭线针样",
@@ -21913,6 +22144,27 @@
     "path": "rater-budget--7cefd08fc5--p02"
   },
   {
+    "title": "Rating Reach",
+    "summary": "日期生效的水位偏移与分段率定表联合计算残差及越界标记",
+    "category": "C",
+    "status": "研发及独立终验通过",
+    "source": "rating-reach--5fb1bc7f--p07/project.json",
+    "source_sha256": "911659a2e1f95014c0c93e68e0aaaf7506482157dd0bdee682807a09dfa6f0c5",
+    "project_id": "20261202-5fb1bc7f-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/logan.csv",
+    "run": "sh reproduce.sh",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "USGS rating curve",
+      "水位偏移",
+      "率定时段",
+      "测流残差"
+    ],
+    "path": "rating-reach--5fb1bc7f--p07"
+  },
+  {
     "title": "比值罗盘 · Ratio Compass",
     "summary": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
     "category": "F",
@@ -24843,6 +25095,27 @@
     "path": "session-seams--7e91ac--p03"
   },
   {
+    "title": "Sestina Relay",
+    "summary": "六节诗词尾置换和收束节内外词绑定位，三方合并定位格位冲突",
+    "category": "D",
+    "status": "研发及独立终验通过",
+    "source": "sestina-relay--5fb1bc7f--p15/project.json",
+    "source_sha256": "ec352ef41f0e44cf32d40b630414b57f480a2591da41fe55d0d1fe398c83c613",
+    "project_id": "20261202-5fb1bc7f-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v2/long/reading.pdf",
+    "run": "python examples/rehearse.py my-reading",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "sestina",
+      "六节诗",
+      "三方合稿",
+      "词尾对校"
+    ],
+    "path": "sestina-relay--5fb1bc7f--p15"
+  },
+  {
     "title": "码头七枚金币 · Sette Sweep",
     "summary": "从三个码头残局入手，在双人意式 Scopa 牌桌选择捕牌组合，与不看暗牌的对手打完四十张牌并复盘计分。",
     "category": "B",
@@ -25650,6 +25923,27 @@
     "run": "python3 -m singularity_route escape-study --out escape-run",
     "batch_id": "20261202-d5305138",
     "path": "singularity-route--d5305138--p04"
+  },
+  {
+    "title": "Sink Bell",
+    "summary": "离散拉普拉斯放电与烧灼检验，稳定和复发状态决定谜题进程",
+    "category": "B",
+    "status": "研发及独立终验通过",
+    "source": "sink-bell--5fb1bc7f--p12/project.json",
+    "source_sha256": "34e225296245208b2765dbb86177dc60f1e5bd2d41e6b20c9c257f17f08d4d09",
+    "project_id": "20261202-5fb1bc7f-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/gate-loss-desktop.png",
+    "run": "python3 serve.py",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "chip-firing",
+      "汇点",
+      "烧灼检验",
+      "铃谱解谜"
+    ],
+    "path": "sink-bell--5fb1bc7f--p12"
   },
   {
     "title": "六码头换班",
@@ -29492,6 +29786,27 @@
     "path": "torsion-chains--48b7b984--p14"
   },
   {
+    "title": "Torsion Table",
+    "summary": "Prandtl 应力函数 Poisson 边值解截面积分与奇数双曲正切级数交叉核对极惯性矩及薄带近似",
+    "category": "F",
+    "status": "研发及独立终验通过",
+    "source": "torsion-table--5fb1bc7f--p01/project.json",
+    "source_sha256": "95d052b85cd8da4bc1c21342fafe286c8a16f30bf85f68b4544ec2ad1e1a3aa9",
+    "project_id": "20261202-5fb1bc7f-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "results/v3/reopened/selection.json",
+    "run": "python cli.py solve examples/rectangle.json --out my-run",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "Saint-Venant 扭转",
+      "Prandtl 应力函数",
+      "矩形截面",
+      "角度容差"
+    ],
+    "path": "torsion-table--5fb1bc7f--p01"
+  },
+  {
     "title": "Torus Seeds",
     "summary": "环面 Bridson 活跃列表环带提案与均匀随机序贯拒绝对照",
     "category": "F",
@@ -30042,6 +30357,27 @@
     "run": "python3 -m http.server 18112 --bind 127.0.0.1",
     "batch_id": "20261201-f33702",
     "path": "turning-mill--f33702--p12"
+  },
+  {
+    "title": "Turnleaf Folio",
+    "summary": "纸层朝向、覆盖窗及显字约束决定共用字片赋值或冲突见证",
+    "category": "D",
+    "status": "研发及独立终验通过",
+    "source": "turnleaf-folio--5fb1bc7f--p13/project.json",
+    "source_sha256": "36ae253a3d84ce37fc399ae1c3f094fd053b5c1fb8aaa5a7e23a3c036b8f72f8",
+    "project_id": "20261202-5fb1bc7f-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "exports/duplex.pdf",
+    "run": "打开 index.html",
+    "batch_id": "20261202-5fb1bc7f",
+    "keywords": [
+      "活动书",
+      "折页视觉诗",
+      "逆向排字",
+      "双面套准"
+    ],
+    "path": "turnleaf-folio--5fb1bc7f--p13"
   },
   {
     "title": "距离还原簿",

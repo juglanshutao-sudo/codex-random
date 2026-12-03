@@ -1,0 +1,16 @@
+test_continuous_acceptance_regions (__main__.Engineering.test_continuous_acceptance_regions) ... FAIL
+test_published_approximation_and_limits (__main__.Engineering.test_published_approximation_and_limits) ... ok
+test_unresolved_domain_and_units (__main__.Engineering.test_unresolved_domain_and_units) ... ok
+
+======================================================================
+FAIL: test_continuous_acceptance_regions (__main__.Engineering.test_continuous_acceptance_regions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/torsion-table--5fb1bc7f--p01/verify_engineering.py", line 50, in test_continuous_acceptance_regions
+    self.assertLess(abs(root-(left+right)/2),5e-7)
+AssertionError: 9.272204799515293e-07 not less than 5e-07
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.126s
+
+FAILED (failures=1)

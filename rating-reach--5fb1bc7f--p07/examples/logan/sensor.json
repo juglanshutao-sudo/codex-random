@@ -1,0 +1,34 @@
+{
+  "schema": "rating-reach/1",
+  "station": "10109000",
+  "periods": [
+    {
+      "id": "LOGAN-RAW-scenario",
+      "start": "2026-10-14T21:30:00Z",
+      "end": "2026-10-15T06:55:02Z",
+      "basis": "sensor_raw",
+      "rating": "USGS.10109000.base.rdb",
+      "method": "single_offset_log",
+      "source": "人为仪器原值试算。起点来自归档 CORR2_PREV，结束同回放窗；仪器与水力修正各一次。",
+      "rating_shift": [
+        [
+          "1.80",
+          "-0.10"
+        ],
+        [
+          "3.00",
+          "-0.10"
+        ],
+        [
+          "4.50",
+          "0.00"
+        ],
+        [
+          "5.85",
+          "0.00"
+        ]
+      ],
+      "stage_correction": "USGS.10109000.corr.rdb"
+    }
+  ]
+}

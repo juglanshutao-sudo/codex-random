@@ -1,0 +1,8 @@
+Accepted reviewer input: 1,500 reversible AA notes, two stamps left.
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/codicil-cabinet--5fb1bc7f--p11/check_capacity.py", line 13, in <module>
+    full = play(case, dict(file, events=notes + ending))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab41-isolated/codicil-cabinet--5fb1bc7f--p11/engine.py", line 107, in play
+    raise GameError("操作记录格式错误或过长。")
+engine.GameError: 操作记录格式错误或过长。

@@ -1,0 +1,17 @@
+{
+  "project": "P06",
+  "tested_commit": "2b633ebae10bc5cb061c13555fd0299ed9f33388",
+  "command": [
+    "python",
+    "dogleg.py",
+    "query",
+    "examples/volve-f1.csv",
+    "3505",
+    "3580.5",
+    "3632",
+    "--frame",
+    "examples/volve-frame.json"
+  ],
+  "exit": 0,
+  "stdout": "kind,md,inc_deg,azi_deg,north,east,tvd,dogleg_deg,dls_deg,dls_span,from_station,to_station,from_md,to_md,fraction,name,length_unit,north_reference,md_datum,vertical_datum\ninterpolated,3505.0,21.05496609400658,301.7086792022101,0.9634280223354178,-1.5587457449069553,3065.8934771346026,0.07297302596810272,0.05392095514884449,30,1,2,3499.9,3540.5,0.12561576354679607,Volve F-1 · 末段五站,m,grid,Equinor F-1 测深表原始 MD,Equinor 示例 TVD（海床起算）\nstation,3580.5,20.88,301.96,15.175399083663626,-24.56945652100785,3136.3829766035446,0.2001369165801071,0.15010268743508032,30,2,3,3540.5,3580.5,1.0,Volve F-1 · 末段五站,m,grid,Equinor F-1 测深表原始 MD,Equinor 示例 TVD（海床起算）\nstation,3632.0,20.89,302.46,24.977240125962474,-40.094315201085955,3184.4989810780157,0.0,0.0,30,4,5,3620.3,3632.0,1.0,Volve F-1 · 末段五站,m,grid,Equinor F-1 测深表原始 MD,Equinor 示例 TVD（海床起算）\n"
+}

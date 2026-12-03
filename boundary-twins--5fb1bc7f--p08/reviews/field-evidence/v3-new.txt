@@ -1,0 +1,11 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/triple.gbxml --surface aim0194 --json $TMP/triple.json --csv $TMP/triple.csv => 0
+triple {'verified_surface_count': 3, 'pair_count': 3, 'raw_m2': 16.722547199999987, 'repeated_m2': 7.432243199999991, 'unique_m2': 9.290303999999995} pairs [('partial', 3.7161216), ('partial', 1.8580608), ('partial', 3.7161216)]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py show $TMP/triple.json --surface aim0194 => 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/seams.gbxml --surface aim0194 --json $TMP/seams.json --csv $TMP/seams.csv => 0
+seams {'verified_surface_count': 3, 'pair_count': 0, 'raw_m2': 9.290303999999999, 'repeated_m2': 0.0, 'unique_m2': 9.290303999999999} pairs []
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py show $TMP/seams.json --surface aim0194 => 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py scan $TMP/nested.gbxml --surface aim0194 --json $TMP/nested.json --csv $TMP/nested.csv => 0
+nested {'verified_surface_count': 3, 'pair_count': 3, 'raw_m2': 18.58060799999999, 'repeated_m2': 9.290303999999995, 'unique_m2': 9.290303999999995} pairs [('partial', 4.645152), ('partial', 4.645152), ('full', 4.645152)]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py show $TMP/nested.json --surface aim0194 => 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B twins.py show evidence/baseline.json --surface aim0194 => 0

@@ -1,0 +1,207 @@
+{
+  "format": "datum-pier/report/2",
+  "payload_sha256": "207716afd56cfe285f631ddbe322bcdca562a24dc82a0c4d0145651f6b95c471",
+  "payload": {
+    "case": {
+      "format": "datum-pier/case/1",
+      "reference": {
+        "kind": "mdapi",
+        "file": "sources/9414290-mdapi.json",
+        "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+        "step_m": "0.001"
+      },
+      "marks": {
+        "file": "sources/triangle-conflict.csv",
+        "source": "三石三基准合成核验；表源保留 NOAA 原始 MDAPI",
+        "step_m": "0.0001"
+      },
+      "observations": [
+        {
+          "id": "示例观测-01",
+          "station": "9414290",
+          "epoch": "1983-2001",
+          "unit": "m",
+          "from": "MLLW",
+          "to": "MHW",
+          "height": "2.000",
+          "source": "教学设定，非实测水位"
+        },
+        {
+          "id": "示例观测-02",
+          "station": "9414290",
+          "epoch": "1983-2001",
+          "unit": "m",
+          "from": "MLLW",
+          "to": "NAVD88",
+          "height": "-0.100",
+          "source": "教学设定，非实测水位"
+        }
+      ]
+    },
+    "reference": "ewogICJhY2NlcHRlZCI6ICJBcHIgMTcgMjAwMyIsCiAgInN1cGVyc2VkZWQiOiAiIiwKICAiZXBvY2giOiAiMTk4My0yMDAxIiwKICAidW5pdHMiOiAibWV0ZXJzIiwKICAiT3J0aG9tZXRyaWNEYXR1bSI6ICJOQVZEODgiLAogICJkYXR1bXMiOiBbCiAgICB7CiAgICAgICJuYW1lIjogIlNUTkQiLAogICAgICAiZGVzY3JpcHRpb24iOiAiU3RhdGlvbiBEYXR1bSIsCiAgICAgICJ2YWx1ZSI6IDAuMAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiTUhIVyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJNZWFuIEhpZ2hlci1IaWdoIFdhdGVyIiwKICAgICAgInZhbHVlIjogMy42MDIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIk1IVyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJNZWFuIEhpZ2ggV2F0ZXIiLAogICAgICAidmFsdWUiOiAzLjQxNgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiRFRMIiwKICAgICAgImRlc2NyaXB0aW9uIjogIk1lYW4gRGl1cm5hbCBUaWRlIExldmVsIiwKICAgICAgInZhbHVlIjogMi43MTIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIk1UTCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJNZWFuIFRpZGUgTGV2ZWwiLAogICAgICAidmFsdWUiOiAyLjc5MgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiTVNMIiwKICAgICAgImRlc2NyaXB0aW9uIjogIk1lYW4gU2VhIExldmVsIiwKICAgICAgInZhbHVlIjogMi43NzMKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIk1MVyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJNZWFuIExvdyBXYXRlciIsCiAgICAgICJ2YWx1ZSI6IDIuMTY4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJNTExXIiwKICAgICAgImRlc2NyaXB0aW9uIjogIk1lYW4gTG93ZXItTG93IFdhdGVyIiwKICAgICAgInZhbHVlIjogMS44MjIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIkdUIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkdyZWF0IERpdXJuYWwgUmFuZ2UiLAogICAgICAidmFsdWUiOiAxLjc4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJNTiIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJNZWFuIFJhbmdlIG9mIFRpZGUiLAogICAgICAidmFsdWUiOiAxLjI0OAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiREhRIiwKICAgICAgImRlc2NyaXB0aW9uIjogIk1lYW4gRGl1cm5hbCBIaWdoIFdhdGVyIEluZXF1YWxpdHkiLAogICAgICAidmFsdWUiOiAwLjE4NgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiRExRIiwKICAgICAgImRlc2NyaXB0aW9uIjogIk1lYW4gRGl1cm5hbCBMb3cgV2F0ZXIgSW5lcXVhbGl0eSIsCiAgICAgICJ2YWx1ZSI6IDAuMzQ2CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJIV0kiLAogICAgICAiZGVzY3JpcHRpb24iOiAiR3JlZW53aWNoIEhpZ2ggV2F0ZXIgSW50ZXJ2YWwgKGluIGhvdXJzKSIsCiAgICAgICJ2YWx1ZSI6IDcuNTM1CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJMV0kiLAogICAgICAiZGVzY3JpcHRpb24iOiAiR3JlZW53aWNoIExvdyBXYXRlciBJbnRlcnZhbCAoaW4gaG91cnMpIiwKICAgICAgInZhbHVlIjogMC44NDgKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIk5BVkQ4OCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJOb3J0aCBBbWVyaWNhbiBWZXJ0aWNhbCBEYXR1bSBvZiAxOTg4IiwKICAgICAgInZhbHVlIjogMS44MDQKICAgIH0KICBdLAogICJMQVQiOiAxLjIyNjgwMDksCiAgIkxBVGRhdGUiOiAiMjAwODA2MDQiLAogICJMQVR0aW1lIjogIjEzOjMwIiwKICAiSEFUIjogNC4wMjc4MDEsCiAgIkhBVGRhdGUiOiAiMjAwMzEyMjMiLAogICJIQVR0aW1lIjogIjE4OjI0IiwKICAibWluIjogMC45NDUsCiAgIm1pbmRhdGUiOiAiMTkzMzEyMTciLAogICJtaW50aW1lIjogIjE4OjAwIiwKICAibWF4IjogNC40NjIsCiAgIm1heGRhdGUiOiAiMTk4MzAxMjciLAogICJtYXh0aW1lIjogIjA5OjMwIiwKICAiZGlzY2xhaW1lcnMiOiB7CiAgICAiZGlzY2xhaW1lcnMiOiBbXSwKICAgICJzZWxmIjogbnVsbAogIH0sCiAgIkRhdHVtQW5hbHlzaXNQZXJpb2QiOiBbCiAgICAiMDEvMDEvMTk4MyAtIDEyLzMxLzIwMDEiCiAgXSwKICAiTkdTTGluayI6ICIiLAogICJjdHJsU3RhdGlvbiI6ICIiLAogICJzZWxmIjogImh0dHBzOi8vYXBpLnRpZGVzYW5kY3VycmVudHMubm9hYS5nb3YvbWRhcGkvcHJvZC93ZWJhcGkvc3RhdGlvbnMvOTQxNDI5MC9kYXR1bXMuanNvbiIKfQ==",
+    "marks": "c3RhdGlvbixlcG9jaCx1bml0LG1hcmssZGF0dW1fYSxoZWlnaHRfYSxkYXR1bV9iLGhlaWdodF9iCjk0MTQyOTAsMTk4My0yMDAxLG0s5LiL5q61LE1MTFcsMi45NTE0LE1TTCwyLjAwMDAKOTQxNDI5MCwxOTgzLTIwMDEsbSzkuIrmrrUsTVNMLDIuNjQzNCxNSFcsMi4wMDAwCjk0MTQyOTAsMTk4My0yMDAxLG0s6Leo5q61LE1IVywyLjAwMDAsTUxMVywzLjU5MzYK"
+  },
+  "result": {
+    "status": "pass",
+    "station": "9414290",
+    "epoch": "1983-2001",
+    "unit": "m",
+    "reference": {
+      "kind": "mdapi",
+      "origin": "STND",
+      "source": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+      "step_m": "0.001",
+      "elevations_m": {
+        "STND": "0.0",
+        "MHHW": "3.602",
+        "MHW": "3.416",
+        "DTL": "2.712",
+        "MTL": "2.792",
+        "MSL": "2.773",
+        "MLW": "2.168",
+        "MLLW": "1.822",
+        "NAVD88": "1.804"
+      },
+      "sha256": "7b5d1b79efb7656499fd91508fec05bce539f1eec177f42456ac6aa4b1b4c79f"
+    },
+    "mark_file_sha256": "8d2a21d10b9ba52bdfc3760fb6d8a5b84eba77f965af9117ab03f0a5d53b50e2",
+    "marks": [
+      {
+        "line": 2,
+        "mark": "下段",
+        "source": "三石三基准合成核验；表源保留 NOAA 原始 MDAPI",
+        "a": "MLLW",
+        "b": "MSL",
+        "height_a_m": "2.9514",
+        "height_b_m": "2.0000",
+        "inferred_rise_m": "0.9514",
+        "official_rise_m": "0.951",
+        "residual_m": "0.0004",
+        "rounding_bound_m": "0.0011",
+        "status": "within_rounding"
+      },
+      {
+        "line": 3,
+        "mark": "上段",
+        "source": "三石三基准合成核验；表源保留 NOAA 原始 MDAPI",
+        "a": "MSL",
+        "b": "MHW",
+        "height_a_m": "2.6434",
+        "height_b_m": "2.0000",
+        "inferred_rise_m": "0.6434",
+        "official_rise_m": "0.643",
+        "residual_m": "0.0004",
+        "rounding_bound_m": "0.0011",
+        "status": "within_rounding"
+      },
+      {
+        "line": 4,
+        "mark": "跨段",
+        "source": "三石三基准合成核验；表源保留 NOAA 原始 MDAPI",
+        "a": "MHW",
+        "b": "MLLW",
+        "height_a_m": "2.0000",
+        "height_b_m": "3.5936",
+        "inferred_rise_m": "-1.5936",
+        "official_rise_m": "-1.594",
+        "residual_m": "0.0004",
+        "rounding_bound_m": "0.0011",
+        "status": "within_rounding"
+      }
+    ],
+    "observations": [
+      {
+        "id": "示例观测-01",
+        "status": "converted",
+        "source": "教学设定，非实测水位",
+        "start": "MLLW",
+        "end": "MHW",
+        "input_m": "2.000",
+        "output_m": "0.406",
+        "add_m": "-1.594",
+        "path": [
+          {
+            "start": "MLLW",
+            "end": "STND",
+            "add_m": "1.822"
+          },
+          {
+            "start": "STND",
+            "end": "MHW",
+            "add_m": "-3.416"
+          }
+        ],
+        "direct_checks": [
+          "跨段"
+        ]
+      },
+      {
+        "id": "示例观测-02",
+        "status": "converted",
+        "source": "教学设定，非实测水位",
+        "start": "MLLW",
+        "end": "NAVD88",
+        "input_m": "-0.100",
+        "output_m": "-0.082",
+        "add_m": "0.018",
+        "path": [
+          {
+            "start": "MLLW",
+            "end": "STND",
+            "add_m": "1.822"
+          },
+          {
+            "start": "STND",
+            "end": "NAVD88",
+            "add_m": "-1.804"
+          }
+        ],
+        "direct_checks": []
+      }
+    ],
+    "pair_intersections": [
+      {
+        "a": "MLLW",
+        "b": "MHW",
+        "lower_m": "1.5935",
+        "upper_m": "1.5937",
+        "lower_sources": [
+          "跨段"
+        ],
+        "upper_sources": [
+          "跨段"
+        ],
+        "status": "feasible",
+        "gap_m": "0"
+      },
+      {
+        "a": "MLLW",
+        "b": "MSL",
+        "lower_m": "0.9513",
+        "upper_m": "0.9515",
+        "lower_sources": [
+          "下段"
+        ],
+        "upper_sources": [
+          "下段"
+        ],
+        "status": "feasible",
+        "gap_m": "0"
+      },
+      {
+        "a": "MSL",
+        "b": "MHW",
+        "lower_m": "0.6433",
+        "upper_m": "0.6435",
+        "lower_sources": [
+          "上段"
+        ],
+        "upper_sources": [
+          "上段"
+        ],
+        "status": "feasible",
+        "gap_m": "0"
+      }
+    ]
+  }
+}

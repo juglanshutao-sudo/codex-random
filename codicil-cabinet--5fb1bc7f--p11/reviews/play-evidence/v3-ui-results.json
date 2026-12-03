@@ -1,0 +1,136 @@
+{
+  "long-watch.json": {
+    "events": 1503,
+    "first": [
+      {
+        "kind": "mark",
+        "route": "AA"
+      },
+      {
+        "kind": "mark",
+        "route": "AA"
+      }
+    ],
+    "last": [
+      {
+        "kind": "open",
+        "clue": 0
+      },
+      {
+        "kind": "open",
+        "clue": 1
+      },
+      {
+        "kind": "verdict",
+        "route": "BA",
+        "owners": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "volume": "W17",
+    "byte_count": 82817
+  },
+  "T41.json": {
+    "events": 5,
+    "first": [
+      {
+        "kind": "open",
+        "clue": 1
+      },
+      {
+        "kind": "open",
+        "clue": 4
+      }
+    ],
+    "last": [
+      {
+        "kind": "hint"
+      },
+      {
+        "kind": "open",
+        "clue": 3
+      },
+      {
+        "kind": "verdict",
+        "route": "BAA",
+        "owners": [
+          1,
+          2,
+          1
+        ]
+      }
+    ],
+    "volume": "T41",
+    "byte_count": 402
+  },
+  "T58.json": {
+    "events": 5,
+    "first": [
+      {
+        "kind": "open",
+        "clue": 1
+      },
+      {
+        "kind": "open",
+        "clue": 4
+      }
+    ],
+    "last": [
+      {
+        "kind": "hint"
+      },
+      {
+        "kind": "open",
+        "clue": 2
+      },
+      {
+        "kind": "verdict",
+        "route": "BBA",
+        "owners": [
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "volume": "T58",
+    "byte_count": 402
+  },
+  "migrated-v1-tide.json": {
+    "events": 5,
+    "first": [
+      {
+        "kind": "mark",
+        "route": "AAA"
+      },
+      {
+        "kind": "open",
+        "clue": 1
+      }
+    ],
+    "last": [
+      {
+        "kind": "open",
+        "clue": 4
+      },
+      {
+        "kind": "open",
+        "clue": 3
+      },
+      {
+        "kind": "verdict",
+        "route": "BAA",
+        "owners": [
+          1,
+          2,
+          1
+        ]
+      }
+    ],
+    "volume": "T41",
+    "byte_count": 424
+  }
+}

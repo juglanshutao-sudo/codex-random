@@ -1,0 +1,44 @@
+{
+  "name": "Picot Ledger",
+  "slug": "picot-ledger",
+  "category": "D",
+  "users": "Pattern writers transcribing shuttle-tatted motifs for learners",
+  "mechanism": "Compile ordered double stitches, rings, chains, named picots, reverse-work steps and explicit joins. Resolve each target at the event it is used; annotate face and links in paired working instructions and a diagram.",
+  "inputs": "editable motif score and schematic placement or authored coordinates",
+  "outputs": "numbered SVG diagrams, ordered stitch ledger, join witness with source event and face, original motif collection",
+  "novelty": "Indexed textile mechanisms concern other structures; tatting has thread-on-ring closing and joins to already formed picots whose identity depends on working order.",
+  "difficulties": [
+    "Preserve previous-ring vs current-ring named targets across repeats and deliberate multi-joins",
+    "Flip working face explicitly and keep labels/joins readable in exported schematic"
+  ],
+  "uncertainty": "Topology validation alone cannot certify physical lace tension or flatness; deliberately shared picots are legal.",
+  "acceptance": "Work through an original linked ring/chain motif, detect unresolved/later picot, allow explicit multiple joins, count double stitches against a manual trace, preserve named sources after save/reopen and inspect print both visually and via parse.",
+  "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+  "references": [
+    {
+      "title": "Ring of Tatters glossary",
+      "url": "https://ringoftatters.org.uk/glossary.html",
+      "observed": "Documents distinct join, picot, chain, and reverse-work symbols; repeated joins depend on context.",
+      "target": "State exact supported notation subset.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "RustiKate diagram reading",
+      "url": "https://www.rustikate.com/tatting/read-diagram",
+      "observed": "Written instructions and schematic ring, chain and picot symbols are complementary; reverse work can be left implicit.",
+      "target": "Put reversal and target IDs in both outputs.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "Handy Hands / Simple Medallion",
+      "url": "https://www.hhtatting.com/wp-content/uploads/2019/04/HandyHandsSimpleMedallionCoaster.pdf",
+      "observed": "Worked pattern joins previous, first, and center rings; some picots receive multiple joins.",
+      "target": "Validate direction in time and preserve deliberate shared joins without copying pattern.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    }
+  ],
+  "demand": "RustiKate documents readers interpreting diagrams with unstated reversals; a paired order-aware diagram/ledger is an inferred improvement."
+}

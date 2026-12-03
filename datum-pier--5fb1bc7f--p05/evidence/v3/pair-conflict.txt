@@ -1,0 +1,9 @@
+9414290  ·  1983-2001  ·  mdapi / STND  ·  米
+基准来源  https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric
+  界限甲  MLLW → MHW  标石差 1.592  表列差 1.594  残差 -0.002  容许 ±0.002  within_rounding
+  界限乙  MHW → MLLW  标石差 -1.596  表列差 -1.594  残差 -0.002  容许 ±0.002  within_rounding
+  MLLW → MHW  共同区间为空  下界 1.595 (界限乙)  上界 1.593 (界限甲)  缺口 0.002 m
+  示例观测-01  拒绝  同一基准对的出版表与标石不存在共同可行偏移，整张表的换算暂缓
+  示例观测-02  拒绝  同一基准对的出版表与标石不存在共同可行偏移，整张表的换算暂缓
+审核有拒绝项
+exit=2

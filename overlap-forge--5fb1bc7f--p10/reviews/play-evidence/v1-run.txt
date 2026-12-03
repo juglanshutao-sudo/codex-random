@@ -1,0 +1,74 @@
+C2 × C2: all 63 strings of length 0..5 agree with independent two-parity normal forms
+$ python3 -B forge.py run examples/chain.json -o /tmp/forge-review-tfbqsclp/cert.json rc 0 
+$ python3 -B forge.py explain /tmp/forge-review-tfbqsclp/cert.json --against examples/chain.json rc 0 结果 closed / closed
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+R4  "aba" → "b"   （第 2 轮分歧）
+R5  "ba" → "ab"   （第 3 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  add
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+第 3 轮  已检查 3 个峰  add
+  "abaa" —R1@2→ "ab"
+  "abaa" —R4@0→ "ba"
+第 4 轮  已检查 15 个峰  closed
+查询 canonical  "aab" —R1@0→ "b"
+查询 canonical  "baba" —R5@0→ "abba" —R2@0→ "a"
+查询 canonical  ε
+查询 canonical  "aaa" —R1@0→ "a"
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against examples/chain.json rc 0 {
+  "verified": true,
+  "status": "closed",
+  "reason": "closed",
+  "rounds": 4,
+  "final_closed_peaks": 15
+}
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 2 错误：报告与指定原始输入不符
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/bad.json rc 2 错误：漏检临界峰
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 0 {
+  "verified": true,
+  "status": "closed",
+  "reason": "closed",
+  "rounds": 4,
+  "final_closed_peaks": 15
+}
+$ python3 -B forge.py explain /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 0 结果 closed / closed
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+R4  "aba" → "b"   （第 2 轮分歧）
+R5  "ba" → "ab"   （第 3 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  add
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+第 3 轮  已检查 3 个峰  add
+  "abaa" —R1@2→ "ab"
+  "abaa" —R4@0→ "ba"
+第 4 轮  已检查 15 个峰  closed
+查询 canonical  "aab" —R1@0→ "b"
+查询 canonical  "baba" —R5@0→ "abba" —R2@0→ "a"
+查询 canonical  ε
+查询 canonical  "aaa" —R1@0→ "a"
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 2 错误：输入须为 JSON 对象
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 2 错误：字母表须含 1–32 个字母
+$ python3 -B forge.py verify /tmp/forge-review-tfbqsclp/cert.json --against /tmp/forge-review-tfbqsclp/input.json rc 2 错误：字母表须含 1–32 个字母
+$ python3 -B forge.py run examples/budget.json -o /tmp/forge-review-tfbqsclp/cert.json rc 0 
+$ python3 -B forge.py explain /tmp/forge-review-tfbqsclp/cert.json --against examples/budget.json rc 0 结果 budget / new_rules
+R1  "aa" → ε   （等式 1）
+R2  "abb" → ε   （等式 2）
+R3  "bb" → "a"   （第 1 轮分歧）
+第 1 轮  已检查 2 个峰  add
+  "aabb" —R1@0→ "bb"
+  "aabb" —R2@1→ "a"
+第 2 轮  已检查 4 个峰  new_rules
+  "abbb" —R2@0→ "b"
+  "abbb" —R3@2→ "aba"
+查询 irreducible  "b"
+查询 irreducible  "aab" —R1@0→ "b"

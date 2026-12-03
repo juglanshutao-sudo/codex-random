@@ -1,0 +1,42 @@
++ python3 -m unittest -v test_ledger test_boundary
+test_direct_single_cell (test_ledger.Physics.test_direct_single_cell) ... ok
+test_incompatible_geometry_field_and_types (test_ledger.Physics.test_incompatible_geometry_field_and_types) ... ok
+test_long_fin_avoids_hyperbolic_overflow (test_ledger.Physics.test_long_fin_avoids_hyperbolic_overflow) ... ok
+test_reference_closed_form_and_robin_tip (test_ledger.Physics.test_reference_closed_form_and_robin_tip) ... ok
+test_uncooled_side_heating_and_zero_reference (test_ledger.Physics.test_uncooled_side_heating_and_zero_reference) ... ok
+test_export_reopen_change_and_reject (test_ledger.Workflow.test_export_reopen_change_and_reject) ... ok
+test_preregistered_convergence_and_counterexamples (test_ledger.Workflow.test_preregistered_convergence_and_counterexamples) ... ok
+test_cold_base_grid_exterior (test_boundary.ContinuousTip.test_cold_base_grid_exterior) ... ok
+test_degenerate_inputs (test_boundary.ContinuousTip.test_degenerate_inputs) ... ok
+test_registered_pairs_both_roots_with_dimensional_solver (test_boundary.ContinuousTip.test_registered_pairs_both_roots_with_dimensional_solver) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.351s
+
+OK
++ python3 ledger.py replay evidence/pin
+重新打开并从输入重算一致：case.json、profile.csv、summary.json
++ python3 ledger.py replay evidence/plate
+重新打开并从输入重算一致：case.json、profile.csv、summary.json
++ python3 ledger.py replay evidence/sweep
+重新打开并从输入重算一致：grids.csv、models.csv、protocol.json、results.json、threshold.csv
++ python3 ledger.py replay evidence/v2/cold
+重新打开并从输入重算一致：boundaries.json、boundary_case.json、witnesses.csv
++ python3 -
+M 0.2 Bi 0.001 rho_equal_accuracy 0.49827890036 rho_equal_flux 0.999666799946
+M 0.2 Bi 0.01 rho_equal_accuracy 0.493486043817 rho_equal_flux 0.99667994625
+M 0.2 Bi 0.05 rho_equal_accuracy 0.481380859403 rho_equal_flux 0.983660054604
+M 0.5 Bi 0.001 rho_equal_accuracy 0.496208951243 rho_equal_flux 0.999666799946
+M 0.5 Bi 0.01 rho_equal_accuracy 0.487121970548 rho_equal_flux 0.99667994625
+M 0.5 Bi 0.05 rho_equal_accuracy 0.468043118922 rho_equal_flux 0.983660054604
+M 1 Bi 0.001 rho_equal_accuracy 0.493888050407 rho_equal_flux 0.999666799946
+M 1 Bi 0.01 rho_equal_accuracy 0.480117922636 rho_equal_flux 0.99667994625
+M 1 Bi 0.05 rho_equal_accuracy 0.453819265522 rho_equal_flux 0.983660054604
+M 2 Bi 0.001 rho_equal_accuracy 0.492331481515 rho_equal_flux 0.999666799946
+M 2 Bi 0.01 rho_equal_accuracy 0.475496481274 rho_equal_flux 0.99667994625
+M 2 Bi 0.05 rho_equal_accuracy 0.444684402311 rho_equal_flux 0.983660054604
+M 4 Bi 0.001 rho_equal_accuracy 0.492061040567 rho_equal_flux 0.999666799946
+M 4 Bi 0.01 rho_equal_accuracy 0.474699657858 rho_equal_flux 0.99667994625
+M 4 Bi 0.05 rho_equal_accuracy 0.44312892793 rho_equal_flux 0.983660054604
+M=.2 Bi=.05 rho 0.95 corrected signed relative error 0.0169165742852
+M=.2 Bi=.05 rho 1 corrected signed relative error -0.00799389417363
