@@ -1,9 +1,8 @@
 """Compute minimum mean cycle certificates for directed integer multigraphs."""
 import argparse
-import json
 import sys
 from time import perf_counter_ns
-from graph_io import configure_cli_integers, graph_from_json, read_json
+from graph_io import configure_cli_integers, emit_json, graph_from_json, read_json
 from karp import component_mean
 
 
@@ -166,9 +165,9 @@ def main():
         cert, stats = solve(graph_from_json(read_json(args.graph)), args.potential_method)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"输入错误：{exc}\n")
-    print(json.dumps(cert, ensure_ascii=False, indent=2))
+    emit_json(cert, sys.stdout, indent=2)
     if args.stats:
-        print(json.dumps(stats), file=sys.stderr)
+        emit_json(stats, sys.stderr)
 
 
 if __name__ == "__main__":

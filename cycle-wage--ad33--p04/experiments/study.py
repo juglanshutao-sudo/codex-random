@@ -119,7 +119,7 @@ def main():
     scale(out, args.potential_method)
     result.update(potential_method=args.potential_method, python=platform.python_version(), seed=SEED, transformations=["w'=w+13", "w'=3w-7"],
                   mismatches=0, verified_scale_trials=12)
-    data = json.dumps(result, indent=2, ensure_ascii=False)
+    data = json.dumps(result, indent=2)
     (out / "summary.json").write_text(data + "\n", encoding="utf8")
     print(data)
 

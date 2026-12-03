@@ -88,4 +88,4 @@ def counterexamples():
 
 
 if __name__ == "__main__":
-    print(json.dumps(counterexamples(), indent=2, ensure_ascii=False))
+    print(json.dumps(counterexamples(), indent=2))

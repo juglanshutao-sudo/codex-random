@@ -1,0 +1,134 @@
+[
+  {
+    "codepoint": "U+D800",
+    "wire_key": "\"\\ud800\"",
+    "solve_exit": 0,
+    "verify": {
+      "valid": true,
+      "status": "optimal",
+      "mean": [
+        -4,
+        1
+      ],
+      "length": 1,
+      "weight": -4,
+      "edges_checked": 1,
+      "verify_ns": 21241
+    },
+    "stats": {
+      "scc_count": 1,
+      "cyclic_scc_count": 1,
+      "dp_scans": 1,
+      "dp_updates": 1,
+      "bf_scans": 0,
+      "bf_updates": 0,
+      "scc_cross_scans": 0,
+      "potential_method": "scc",
+      "value_ns": 18337,
+      "certificate_ns": 7711
+    },
+    "rejection": {
+      "valid": false,
+      "error": "\u91cd\u590d\u7684 JSON \u5b57\u6bb5 \ud800"
+    }
+  },
+  {
+    "codepoint": "U+DC00",
+    "wire_key": "\"\\udc00\"",
+    "solve_exit": 0,
+    "verify": {
+      "valid": true,
+      "status": "optimal",
+      "mean": [
+        -4,
+        1
+      ],
+      "length": 1,
+      "weight": -4,
+      "edges_checked": 1,
+      "verify_ns": 18988
+    },
+    "stats": {
+      "scc_count": 1,
+      "cyclic_scc_count": 1,
+      "dp_scans": 1,
+      "dp_updates": 1,
+      "bf_scans": 0,
+      "bf_updates": 0,
+      "scc_cross_scans": 0,
+      "potential_method": "scc",
+      "value_ns": 17756,
+      "certificate_ns": 7912
+    },
+    "rejection": {
+      "valid": false,
+      "error": "\u91cd\u590d\u7684 JSON \u5b57\u6bb5 \udc00"
+    }
+  },
+  {
+    "codepoint": "U+DC80",
+    "wire_key": "\"\\udc80\"",
+    "solve_exit": 0,
+    "verify": {
+      "valid": true,
+      "status": "optimal",
+      "mean": [
+        -4,
+        1
+      ],
+      "length": 1,
+      "weight": -4,
+      "edges_checked": 1,
+      "verify_ns": 18467
+    },
+    "stats": {
+      "scc_count": 1,
+      "cyclic_scc_count": 1,
+      "dp_scans": 1,
+      "dp_updates": 1,
+      "bf_scans": 0,
+      "bf_updates": 0,
+      "scc_cross_scans": 0,
+      "potential_method": "scc",
+      "value_ns": 17876,
+      "certificate_ns": 8092
+    },
+    "rejection": {
+      "valid": false,
+      "error": "\u91cd\u590d\u7684 JSON \u5b57\u6bb5 \udc80"
+    }
+  },
+  {
+    "codepoint": "U+1F30D",
+    "wire_key": "\"\\ud83c\\udf0d\"",
+    "solve_exit": 0,
+    "verify": {
+      "valid": true,
+      "status": "optimal",
+      "mean": [
+        -4,
+        1
+      ],
+      "length": 1,
+      "weight": -4,
+      "edges_checked": 1,
+      "verify_ns": 20060
+    },
+    "stats": {
+      "scc_count": 1,
+      "cyclic_scc_count": 1,
+      "dp_scans": 1,
+      "dp_updates": 1,
+      "bf_scans": 0,
+      "bf_updates": 0,
+      "scc_cross_scans": 0,
+      "potential_method": "scc",
+      "value_ns": 18698,
+      "certificate_ns": 8693
+    },
+    "rejection": {
+      "valid": false,
+      "error": "\u91cd\u590d\u7684 JSON \u5b57\u6bb5 \ud83c\udf0d"
+    }
+  }
+]

@@ -25,6 +25,12 @@ def configure_cli_integers():
         sys.set_int_max_str_digits(0)
 
 
+def emit_json(value, stream, *, indent=None):
+    """Emit a UTF-8-compatible byte stream, including escaped lone surrogates."""
+    line = json.dumps(value, ensure_ascii=True, indent=indent) + "\n"
+    stream.buffer.write(line.encode("ascii"))
+
+
 def read_json(path):
     def unique_keys(pairs):
         obj = {}

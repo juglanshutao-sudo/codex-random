@@ -1,9 +1,9 @@
 """Standalone linear certificate verification. Imports no solver or baseline."""
 import argparse
-import json
+import sys
 from math import gcd
 from time import perf_counter_ns
-from graph_io import configure_cli_integers, fields, graph_from_json, read_json
+from graph_io import configure_cli_integers, emit_json, fields, graph_from_json, read_json
 
 
 def check(graph, cert):
@@ -71,8 +71,9 @@ def main():
     try:
         result = check(graph_from_json(read_json(args.graph)), read_json(args.certificate))
     except (ValueError, OSError) as exc:
-        parser.exit(1, json.dumps(dict(valid=False, error=str(exc)), ensure_ascii=False) + "\n")
-    print(json.dumps(result, ensure_ascii=False))
+        emit_json(dict(valid=False, error=str(exc)), sys.stderr)
+        parser.exit(1)
+    emit_json(result, sys.stdout)
 
 
 if __name__ == "__main__":
