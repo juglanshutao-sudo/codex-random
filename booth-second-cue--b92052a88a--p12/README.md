@@ -56,3 +56,5 @@ node tools/check_practice.js
 python3 -B tools/practice_browser.py --capture /tmp/second-cue-rehearsal
 python3 -B verify.py
 ```
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

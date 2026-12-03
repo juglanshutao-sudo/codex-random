@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P14",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3-ready-for-independent-recheck",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 -B axial.py inspect examples/crossing.json --at 4",
   "demo": "evidence/crossing.txt",
-  "review": []
+  "review": "REVIEW.md",
+  "reviewed_commit": "666a893fbb37c59c7805a386166c7973006dc281",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

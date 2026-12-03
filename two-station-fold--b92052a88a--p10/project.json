@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P10",
   "batch_id": "20261202-b92052a88a",
-  "status": "awaiting-independent-retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python fold.py --out my-print",
   "demo": "demo/print.pdf",
-  "review": {}
+  "review": "REVIEW.md",
+  "reviewed_commit": "0f35d4581ac75196608730fe2734049d6fbfdd7c",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

@@ -76,3 +76,5 @@ python3 evidence/revision-replay.py --v3
 ```
 
 [修订记录与逐项证据](docs/design.md) · [实际导出测量](evidence/v2-long-labels.json) · [操作回放结果](evidence/v3-operation.json)
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

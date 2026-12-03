@@ -95,3 +95,5 @@ python verify.py
 | Jesse Myers，《A Performer’s Guide》 | 作者比较厚薄橡胶、配重、不同钢琴的弦距及螺帽意外共鸣，建议以邻键试听。 | 单键负对照检验准备物对其他键的隔离；完整曲用低声部作听觉参照。邻键物理串振与不同型号琴的偏差尚未模拟。[演奏者手记](https://www.seattlepianoteacher.com/a-performers-guide-to-the-sonatas-and-interludes-for-prepared-piano/) |
 
 由这些实践推得的体验目标，是让听众能够以一条认得出的旋律追踪接触位置和材料。短曲、主题和模型均为本项目原创，参照材料仅作说明。阶段记录见 [工作日志](docs/stages.md)，授权见 [LICENSE](LICENSE)。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

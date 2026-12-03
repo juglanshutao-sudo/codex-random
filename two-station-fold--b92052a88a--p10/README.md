@@ -101,3 +101,5 @@ python fold.py --job station-search/selected.json --out new-letter-print
 两幅样图是为本项目以程序逐笔绘制的原创插画，没有取用馆藏或第三方图像。`python examples/draw.py` 可重绘。两张原创 PNG、绘图脚本、制版与验证代码按 [MIT 许可证](LICENSE) 分发。PDF 嵌入 ReportLab 随附 Bitstream Vera 字体子集，字体按[原附许可](examples/font-license.txt)分发。四条彩带、黑白边和 V0 的几何样本均为合成测试输入。
 
 本次实测 NumPy 2.3.5（BSD-3-Clause）、Pillow 13.0.0（MIT-CMU）、ReportLab 4.4.9（BSD）及验收用 pypdf 6.21.4（BSD-3-Clause）。生成预置 PDF 截图时使用 Poppler 的 pdftoppm；运行制版、数值回读与日常验收无需该命令。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

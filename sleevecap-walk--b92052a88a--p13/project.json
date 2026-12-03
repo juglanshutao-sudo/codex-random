@@ -12,9 +12,13 @@
   ],
   "project_id": "20261202-b92052a88a-P13",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3 awaiting independent retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 -m http.server 8130 --bind 127.0.0.1",
-  "demo": "evidence/v3-desktop.png",
-  "review": null
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "reviewed_commit": "dcc0c2b4e0853350065c56e686b774c296442d7a",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

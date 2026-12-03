@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P11",
   "batch_id": "20261202-b92052a88a",
-  "status": "v3_pending_independent_retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python intermezzo.py scores/intermezzo.json out/intermezzo.wav --chart out/preparations.svg",
   "demo": "demo/intermezzo.wav",
-  "review": []
+  "review": "REVIEW.md",
+  "reviewed_commit": "3c6decfd4970434fe5ce201d29412327c29990f6",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

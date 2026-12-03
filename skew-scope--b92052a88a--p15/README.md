@@ -91,3 +91,5 @@ python probe/check-wave.py
 ## 运行环境
 
 HTML、CSS、JavaScript 全部本地，无第三方运行包。CLI 实测 Node.js 24.22.3（MIT 与所含组件许可）；验收脚本为 Python 3.12.14 标准库（PSF License）。可选截图环境为 Playwright 1.62.0（Apache-2.0）、Chromium 156.0.8078.79（BSD 类及各组件许可）。本项目未打包上述软件和字体。数值上界保证各乘加可用 JavaScript 精确整数表示。当前模型模拟一块输出驻留阵列及理想同步时钟。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

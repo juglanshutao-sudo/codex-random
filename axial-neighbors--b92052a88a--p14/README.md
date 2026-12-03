@@ -96,3 +96,5 @@ python3 -B axial.py lineage evidence/nested-replay.json --at 6 --depth 1 --json
 在预先定义的有限域中，逐位置比较显式树遍历与括号索引，再独立比较整代重写。12,212 个平衡词产生 58,950 对邻居结果。线性对照与树遍历有 11,172 对差异，轴向索引与树遍历有 0 对差异。另一项已发表的输入例给出相邻侧枝 `A[B][C]`，C 通过附着点找到 A。文法仅覆盖单模块、确定性、旧代上下文；支持范围和三项参照见[来源与样本](docs/sources.md)。
 
 [可证伪协议](experiments/protocol.md) · [阶段与实测记录](docs/stages.md) · [逐词原始数据，CSV.GZ](evidence/short-words.csv.gz) · [嵌套枝账本](evidence/nested.txt) · [改一个括号的对照](evidence/edited.txt)
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)
