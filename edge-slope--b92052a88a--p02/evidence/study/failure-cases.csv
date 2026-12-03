@@ -1,0 +1,8 @@
+case,result,details
+tricube-zero-tie,rejected,degree 2 needs 3 distinct positive-weight positions
+duplicate-zero-radius,rejected,zero or nonfinite radius
+outside-domain,rejected,target must be finite and inside the observed domain
+nonfinite-x,rejected,x must contain at least two finite positions
+condition-limit,rejected,"weighted design is ill-conditioned or rank deficient (rank=3, cond=1.7183e+14)"
+flat-truth,undefined direction,|true slope| < 1e-8
+one contaminated endpoint,outside Gaussian experiment,"single endpoint offset -0.15: clean=0.21543457, contaminated=-1.02893341, true=0.24"

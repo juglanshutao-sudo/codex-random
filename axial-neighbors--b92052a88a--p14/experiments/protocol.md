@@ -1,0 +1,7 @@
+# Protocol, before the indexed implementation
+
+Test whether a single predecessor and successor per source module reproduce an explicit ordered axis tree. Fix offsets to zero-based positions in the unmodified word. At a lateral axis root, borrow the attachment module as a left neighbor. At its tip, stop. Along the main continuation, skip complete lateral axes. Disregard declared turtle turns. Omitted rule conditions are wildcards. Resolve ties by file order. Assemble all successors only after observing the old word.
+
+V0 witness set: A[B]C, A[+B[C]D][-E]F, and XAAA. A flattened module list is the intentionally incorrect control. Predict a disagreement at A and B in A[B]C. Predict simultaneous XAAA → XXAA → XXXA → XXXX. A tree/index mismatch anywhere, a branch-tip edge to the trunk, or more than one signal advance per step falsifies the claim. Test rule ties and turned/empty axes separately.
+
+V1 exhaustive domain: all balanced words of length 0..7 over A, B, +, [, ] with bracket nesting at most two. Include empty branches, sibling axes and leading unattached axes. Compare every participating module's two neighbor offsets to a separately coded tree traversal. Keep source strings and first differing offsets for the fixed witnesses, plus aggregate test conditions for the exhaustive run. This measures semantic agreement over a finite domain, not compatibility with an entire external interpreter.

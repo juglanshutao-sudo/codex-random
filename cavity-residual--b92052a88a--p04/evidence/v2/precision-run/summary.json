@@ -1,0 +1,54 @@
+{
+  "budget": 10,
+  "target": 1e-05,
+  "memory": 4,
+  "patches": 2,
+  "reference": [
+    1456355555555555.5,
+    1456355555555555.5
+  ],
+  "oracle_kind": "exact_rational_elimination",
+  "reference_radius": 0.0,
+  "reference_exact": [
+    "13107200000000000/9",
+    "13107200000000000/9"
+  ],
+  "oracle_residual": 3.814697265625e-06,
+  "condition_inf": 29126.11111111111,
+  "q": 0.9999313354492188,
+  "q_exact": "131063/131072",
+  "methods": {
+    "plain": {
+      "first_true": null,
+      "first_true_status": "budget_exhausted",
+      "first_certified_hit": null,
+      "first_bound": null,
+      "first_residual": null,
+      "first_float_residual": null,
+      "final_error": 1455455802708338.0,
+      "final_error_interval": [
+        1455455802708337.8,
+        1455455802708338.0
+      ],
+      "final_residual": 99938218874.93166,
+      "restarts": 0,
+      "negative_candidates": 0
+    },
+    "anderson": {
+      "first_true": null,
+      "first_true_status": "budget_exhausted",
+      "first_certified_hit": null,
+      "first_bound": null,
+      "first_residual": 3,
+      "first_float_residual": 3,
+      "final_error": 0.05555555555555555,
+      "final_error_interval": [
+        0.05555555555555555,
+        0.05555555555555556
+      ],
+      "final_residual": 3.814697265625e-06,
+      "restarts": 0,
+      "negative_candidates": 0
+    }
+  }
+}

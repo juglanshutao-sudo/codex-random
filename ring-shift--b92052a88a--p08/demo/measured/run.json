@@ -1,0 +1,25 @@
+{
+  "method": "ring-shift/3",
+  "input_sha256": "8cc2d433d3165eceb0ed1499284c55e0ffd9dcea21657d1f0ed6eef9b526cce1",
+  "rows": 606,
+  "cores": 6,
+  "windows": 54,
+  "trees": 6,
+  "tree_map_sha256": null,
+  "tree_assignment": "each_core_assumed_independent",
+  "conflicts": 0,
+  "influence_trials": 0,
+  "parameters": {
+    "window": 30,
+    "step": 10,
+    "max_shift": 2,
+    "min_peers": 2,
+    "min_pairs": 15,
+    "min_r": 0.35,
+    "min_gain": 0.15
+  },
+  "statuses": {
+    "zero_best": 54
+  },
+  "intervals": 0
+}

@@ -1,0 +1,3 @@
+# V0 · Before recording
+
+Is a movable felt strip worth composing for? At one quarter of the speaking length a second string mode should lose substantially more energy to local damping than at one half, where this mode has a node. Hold pitch, touch, sample rate, gain, and decay selector fixed. Render the isolated second partial of D4 at all three positions (open, x=0.5, x=0.25) for 1.25 seconds, each preceded by 0.12 s of rest. Measure the ratio of RMS over 0.65–0.75 s to 0.15–0.25 s. Accept the model for the piece if half-length is within 0.1 dB of open and quarter-length has at least 12 dB more loss. The node is the negative control. All samples are generated oscillations. This comparison addresses the implementation only.

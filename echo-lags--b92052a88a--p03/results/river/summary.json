@@ -1,0 +1,37 @@
+{
+  "input_filter_check": {
+    "observations": 90,
+    "lags": 10,
+    "ljung_box": {
+      "raw": {
+        "q": 154.64201231981275,
+        "df": 10,
+        "p_approx": 4.127122839464648e-28,
+        "flag_05": true,
+        "unavailable_reason": null
+      },
+      "fitted": {
+        "q": 16.554451430716128,
+        "df": 9,
+        "p_approx": 0.05616789824332055,
+        "flag_05": false,
+        "unavailable_reason": null
+      }
+    }
+  },
+  "input_sha256": "6d20d1d0ad73ad27e907e3a43da36df20f017b27805ebab771d37fd50b8adcc2",
+  "n": 91,
+  "max_lag": 8,
+  "common_pairs": 82,
+  "fitted_rho": 0.8535875555162873,
+  "top_abs_lags": {
+    "raw": [
+      0,
+      1
+    ],
+    "fitted": [
+      0,
+      1
+    ]
+  }
+}

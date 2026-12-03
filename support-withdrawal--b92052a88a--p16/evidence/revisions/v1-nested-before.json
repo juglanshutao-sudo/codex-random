@@ -1,0 +1,26 @@
+{
+  "fact": "q",
+  "present": true,
+  "direct": false,
+  "alternatives": [
+    {
+      "rule": "last",
+      "premises": [
+        "z"
+      ],
+      "state": "grounded",
+      "proof": {
+        "a": {
+          "root": true
+        },
+        "z": {
+          "rule": "ra",
+          "premises": [
+            "a"
+          ]
+        }
+      }
+    }
+  ],
+  "unrooted_cycles": []
+}
