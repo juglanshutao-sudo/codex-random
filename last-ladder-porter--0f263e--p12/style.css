@@ -659,3 +659,50 @@ button, summary, select {
   -webkit-tap-highlight-color:transparent;
 }
 
+
+.inside {
+  background: #fffbed;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.inside label, .inside caption {
+  font-size: .85rem;
+  font-weight: bold;
+}
+.inside select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  margin-left: 8px;
+  border: 1px solid #829080;
+  border-radius: 4px;
+  background: #f1f1e4;
+}
+.inside p {
+  margin-block: 9px;
+  font-size: .87rem;
+}
+.inside h3 {
+  font: normal 21px Georgia, serif;
+  margin: 15px 0 9px;
+}
+.inside table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: .86rem;
+}
+.inside caption {
+  text-align: left;
+  margin-bottom: 5px;
+}
+.inside th, .inside td {
+  text-align: left;
+  border-bottom: 1px dotted #a9b29c;
+  padding: 5px 3px;
+}
+#compareLaunch {
+  margin-left: 3px;
+}

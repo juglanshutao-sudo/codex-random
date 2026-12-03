@@ -7,7 +7,13 @@
 <section class="panel" aria-label="Ladder control board"><div class="panelhead"><div><span class="kicker">LADDER DIAGRAM</span><h2 id="boardTitle"></h2></div><span id="phase" class="phase"></span></div>
 <div class="diagram" id="diagram"><div class="trackArea" id="trackArea"><svg id="rails" preserveAspectRatio="none" aria-hidden="true"></svg><div id="terminals"></div><div id="switches"></div></div></div>
 <div class="readout" aria-live="polite"><span class="light"></span><span id="readout"></span></div></section>
-<nav aria-label="Route controls" class="controls"><button id="run" class="primary">Run service</button><button id="step">Step ↓</button><button id="back">← Back</button><button id="edit">Edit plan</button></nav></div>
+<nav aria-label="Route controls" class="controls"><button id="run" class="primary">Run service</button><button id="step">Step ↓</button><button id="back">← Back</button><button id="edit">Edit plan</button></nav>
+<section class="inspection"><details id="inspection"><summary>Inspect rung memory</summary><div class="inside"><label for="memoryRung">Trace one rung</label><select id="memoryRung"></select>
+<p id="memoryEmpty">Step past this rung to see the direction each passenger inherits.</p>
+<table id="memoryTable"><caption>Observed crossings</caption><thead><tr><th>Passenger</th><th>Path</th><th>Before / after</th><th>Rung</th></tr></thead><tbody id="memoryRows"></tbody></table>
+<h3>What if two passengers traded places?</h3><p id="swapWait">Finish the queue to compare its order with a different departure.</p><div id="swap"><label for="pair">Swap neighbours</label><select id="pair"></select><p id="swapQueue"></p>
+<table><caption>Exits with the same starting arrows</caption><thead><tr><th>Passenger</th><th>Original</th><th>Swapped</th><th>Exit</th></tr></thead><tbody id="swappedRows"></tbody></table><p id="witness"></p></div></div></details></section>
+</div>
 <aside><section class="ticket" aria-labelledby="manifestTitle"><div class="tickethead"><span class="kicker">PASSENGER MANIFEST</span><span class="service" id="service"></span></div><h2 id="manifestTitle">Boarding order</h2><div id="passengers"></div><div class="ticketfoot"><span>Plan changes <strong id="cost"></strong></span><span>Minimum <strong id="par"></strong></span></div></section>
 <div class="asideActions"><button id="hint">Hint</button><button id="undo">Undo flip</button><button id="reset">Restart</button></div>
 <div id="notice" role="status"></div><section id="result" aria-live="polite"></section>

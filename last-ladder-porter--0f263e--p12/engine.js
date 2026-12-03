@@ -32,3 +32,25 @@ function nearestPlan(board, plan) {
   }
   return best;
 }
+
+/* Counterfactual keeps traveller identities. Only the adjacent departure order changes. */
+function compareNeighbours(board, plan, left) {
+  const order = board.entries.map((_, i) => i);
+  [order[left], order[left+1]] = [order[left+1], order[left]];
+  const baseline = traceRoute(board,plan);
+  const alternative = traceRoute({...board, entries:order.map(i=>board.entries[i]), goals:order.map(i=>board.goals[i])},plan);
+  const identities = order.map((_,id) => {
+    const position = order.indexOf(id);
+    return {id, actual:baseline.arrivals[id], alternative:alternative.arrivals[position]};
+  });
+  let witness = null;
+  for (const event of alternative.events) {
+    const id = order[event.traveller];
+    const original = baseline.events[id * board.rungs.length + event.rung];
+    if (event.from === original.from && event.crossed !== original.crossed) {
+      witness = {id, original, changed:event};
+      break;
+    }
+  }
+  return {order,identities,witness};
+}

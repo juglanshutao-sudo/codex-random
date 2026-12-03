@@ -123,6 +123,34 @@ function diagram(board, state, recent, bits) {
   $('terminals').innerHTML = signs;
   $('switches').innerHTML = controls;
 }
+let selectedRung = 0, selectedPair = 0;
+function inspectMemory(board, state, recent, finished) {
+  const select = $('memoryRung');
+  select.innerHTML = board.rungs.map((l,i) => '<option value="'+i+'">R'+(i+1)+' · '+lane(l)+'–'+lane(l+1)+'</option>').join('');
+  select.value = selectedRung;
+  const visited = recent.filter(e=>e.rung===selectedRung);
+  $('memoryRows').innerHTML = visited.map(e => '<tr><th scope="row">'+names[e.traveller]+'</th><td>'+lane(e.from)+' → '+lane(e.to)+'</td><td>'+arrow(e.before)+' / '+arrow(e.after)+'</td><td>'+(e.crossed?'Reversed':'Held')+'</td></tr>').join('');
+  $('memoryTable').hidden = !visited.length;
+  $('memoryEmpty').hidden = !!visited.length;
+  $('swap').hidden = !finished;
+  $('swapWait').hidden = finished;
+  if (!finished) return;
+  const control = $('pair');
+  control.innerHTML = board.entries.slice(1).map((_,i)=>'<option value="'+i+'">'+names[i]+' ↔ '+names[i+1]+'</option>').join('');
+  control.value = selectedPair;
+  const {order,identities,witness} = compareNeighbours(board,state.plan,selectedPair);
+  $('swapQueue').textContent = order.map(i=>names[i]).join(' → ');
+  $('swappedRows').innerHTML = identities.map(p=>'<tr><th scope="row">'+names[p.id]+'</th><td>'+lane(p.actual)+'</td><td>'+lane(p.alternative)+'</td><td>'+(p.actual===p.alternative?'Same':'Changed')+'</td></tr>').join('');
+  if (witness) {
+    const {id,original,changed} = witness;
+    $('witness').textContent = 'First changed crossing: '+names[id]+' approaches R'+(changed.rung+1)+' from '+lane(changed.from)+'. In the original queue the arrow points '+arrow(original.before)+' and '+names[id]+' exits this rung on '+lane(original.to)+'. In the swapped queue it points '+arrow(changed.before)+' and '+names[id]+' exits on '+lane(changed.to)+'.';
+  } else {
+    $('witness').textContent = 'Both travellers encounter the same crossing opportunities. Their reorder leaves all paths unchanged.';
+  }
+}
+$('memoryRung').onchange = event => { selectedRung=Number(event.target.value); render(); };
+$('pair').onchange = event => { selectedPair=Number(event.target.value); render(); };
+
 function render() {
   const board = CASES[index], state = saves[index];
   const {events, arrivals, success} = traceRoute(board, state.plan);
@@ -141,8 +169,10 @@ function render() {
   diagram(board, state, recent, bits);
   const last = recent.at(-1);
   const current = last?.traveller ?? 0;
-  const destination = names[current] + '’s ticket: ' + lane(board.entries[current]) + ' → ' + lane(board.goals[current]) + '.';
-  $('readout').textContent = last ? lineText(last) + ' ' + destination :
+  const ticketHolder = state.tick && state.tick % board.rungs.length === 0 && !finished ? current+1 : current;
+  const prefixText = ticketHolder !== current ? 'Next: ' : '';
+  const destination = prefixText + names[ticketHolder] + '’s ticket: ' + lane(board.entries[ticketHolder]) + ' → ' + lane(board.goals[ticketHolder]) + '.';
+  $('readout').textContent = last ? lineText(last) + ' Arrow ' + arrow(last.before) + ' before, ' + arrow(last.after) + ' after. ' + destination :
     'First up: ' + names[0] + ', platform ' + lane(board.entries[0]) + ' to exit ' + lane(board.goals[0]) + '. Flip a rung to plan.';
   $('passengers').innerHTML = board.entries.map((a,i) => {
     const settled = i < arrived;
@@ -168,17 +198,29 @@ function render() {
     $('result').innerHTML = '<strong>' + (success ? complete === CASES.length ? 'All eight services complete' : 'Service complete' : 'Missed connection') +
       '</strong><p>' + count + ' of ' + arrivals.length + ' passengers at their assigned exits. ' + (success ? complete + ' / 8 services complete.' : 'Rewind to inspect, or edit your plan.') +
       '</p>' + (success && next >= 0 ? '<button id="next" class="primary">Next service →</button>' : '');
+    $('result').insertAdjacentHTML('beforeend','<button id="compareLaunch">Compare queue order</button>');
+    $('compareLaunch').onclick = () => { $('inspection').open = true; $('pair').focus(); };
     if ($('next')) $('next').onclick = () => changeBoard(next);
   }
+  inspectMemory(board,state,recent,finished);
   $('saveState').textContent = storageOK ? 'Local progress enabled' : 'Storage unavailable';
 }
-function changeBoard(to) { stop(); index = to; restore(index); rememberPage(); announce(''); render(); }
+function changeBoard(to) {
+  stop();
+  index = to;
+  selectedRung = 0;
+  selectedPair = 0;
+  restore(index);
+  rememberPage();
+  announce('');
+  render();
+}
 function advance() {
   return editState(() => {
-  const s = saves[index], b = CASES[index], limit = b.rungs.length*b.entries.length;
-  s.tick = Math.min(limit, s.tick+1);
-  if (s.tick >= limit) stop();
-  announce('');
+    const s = saves[index], b = CASES[index], limit = b.rungs.length*b.entries.length;
+    s.tick = Math.min(limit, s.tick+1);
+    if (s.tick >= limit) stop();
+    announce('');
   });
 }
 $('switches').onclick = event => {
@@ -186,10 +228,10 @@ $('switches').onclick = event => {
   if (!btn || btn.disabled) return;
   const r = Number(btn.dataset.r);
   Promise.resolve(editState(() => {
-  const s = saves[index];
-  if (s.tick) return;
-  s.history.push([...s.plan]); if (s.history.length > 64) s.history.shift();
-  s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.');
+    const s = saves[index];
+    if (s.tick) return;
+    s.history.push([...s.plan]); if (s.history.length > 64) s.history.shift();
+    s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.');
   })).then(() => $('switches').querySelector('[data-r="' + r + '"]')?.focus({preventScroll:true}));
 };
 $('switches').onkeydown = e => {

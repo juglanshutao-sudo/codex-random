@@ -2,7 +2,7 @@
 
 八班旅客走同一座梯站。先把梯档拨向正确方向，让每个人从票面指定的出口抵达。每次横过梯档都会把它翻向，前一人的路线会改变下一人的选择。
 
-![第五关的实际运行画面](evidence/desktop.png)
+![第五关的实际运行画面](evidence/v3-desktop.png)
 
 ## 开始游戏
 
@@ -19,6 +19,14 @@ python3 -m http.server 8122 --bind 127.0.0.1
 5. Tab 选择控制件，空格或 Enter 激活；箭头聚焦时用上下键移动层位。本地存储保留各班的方案、最近 64 次改档、逐层进度和历史通关。刷新后停在原帧；私密浏览或禁用存储可能无法跨会话保留。下载文件是过程报告，没有导入功能。
 
 **第一班的验证走法**。原盘箭头从 B 指向 A。原样运行会把 Ada 留在 A。回到方案，翻转唯一的梯档使其指向 B。第一步 Ada 从 A 跨至 B 并反转梯档；第二步 Kit 因此从 B 跨至 A。两人均抵目标。[真实浏览器下载的逐层清单](demo/first-service.json)
+
+## 逐档回看与换序对照
+
+棋盘下展开 **Inspect rung memory**，选一层可查看已经经过该层的每位旅客。每行显示路径、到达前箭头、离开后箭头和是否翻档。一步走完后状态行会同时给出车票，遇到新旅客会给出下一张票。这些信息也出现在窄屏棋盘边。
+
+无论成功或失败，全队到齐后可点 **Compare queue order**，任选相邻的两人互换出发次序，保留原方案并按姓名比较各自实际出口。首关通关后交换 Ada 和 Kit，Kit 第一个从 B 出发，箭头此时仍指向 B，于是留在 B；Ada 仍到 B。界面列出首个改变的横越位置，以及原序和交换后分别遇到的方向。选择其他对照不会改动旅客车票、进度或本轮正式记录。[电脑换序示例](evidence/order-desktop.png) · [手机示例](evidence/order-mobile.png)
+
+本地存档按关隔离，历史奖章单独保存；多个标签页可处理不同班次。在本机 HTTP 或 HTTPS 且支持 Web Locks 的浏览器中，同时改同一关会同步最新方案、拒绝过期改动。不提供该 API 的浏览器只执行写前版本检查，未验证同时写入的原子性。旧版汇总档会在读取本关时接续。站点拒绝写入时仍能在本页继续，需在关闭前导出需要留存的日志。
 
 ## 关卡与核验
 
@@ -42,8 +50,10 @@ python3 checks/v0.py
 python3 checks/prove.py
 # 浏览器验收需可运行的 Chromium（chromium 在 PATH）及 Python playwright
 python3 checks/play.py /tmp/porter-verification
+python3 checks/recovery.py
+python3 checks/order.py /tmp/porter-order
 ```
 
-浏览器脚本自启临时本地 HTTP 端口并将三个截图、一份真实下载写入给定输出目录。首版覆盖桌面 Chromium、模拟触屏与窄屏，不含真机 Safari 或用户可用性研究。[V0 顺序反例](evidence/v0.txt) · [真实浏览器结果](evidence/v1-browser.txt) · [窄屏单步](evidence/mobile.png) · [八关完成画面](evidence/all-eight.png) · [盲审入口](evidence/blind.md) · [版本记录](evidence/stages.md) · [独立审查目录](reviews/)
+浏览器脚本自启临时本地 HTTP 端口并将三个截图、一份真实下载写入给定输出目录。首版覆盖桌面 Chromium、模拟触屏与窄屏，不含真机 Safari 或用户可用性研究。[V0 顺序反例](evidence/v0.txt) · [最终浏览器结果](evidence/v3-browser.txt) · [窄屏单步](evidence/v3-mobile.png) · [八关完成画面](evidence/v3-all-eight.png) · [盲审入口](evidence/blind.md) · [版本记录](evidence/stages.md) · [独立审查目录](reviews/)
 
 三项游戏参照为阿弥陀签、Net、Inertia；实际读取范围、差异和保留差距见[立项记录](commitments.md)。游戏地址和轨道不使用现实交通数据，八关布局、旅客、界面图标和输出均为本项目创作。测试不依赖线上服务。局面固定，新关卡需要作者调整规则数据并重新穷举。
