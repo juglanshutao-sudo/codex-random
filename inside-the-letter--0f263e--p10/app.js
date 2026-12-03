@@ -5,6 +5,7 @@ const style=document.createElement('style');
 const face="@font-face{font-family:'Vessel Serif';src:url("+vesselFont+") format('woff');font-display:swap}";
 style.textContent=face;document.head.append(style);
 const key='inside-the-letter/1', back=[], forward=[];
+let returnY=null;
 let doc=clone(Works[0]), editing=false, draft=null, pick=[0,0], drag=null, result, lastGroup=null, timer;
 try {const old=localStorage.getItem(key); if(old) doc=T.validate(JSON.parse(old));} catch(e){}
 function notice(msg){$('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',4600);}
@@ -25,6 +26,17 @@ function svg(tag,attrs={},label){
 const path=polys=>polys.map(p=>p.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ')+'Z').join(' ');
 const serif="'Vessel Serif','Noto Serif CJK SC','Songti SC',SimSun,serif";
 function letter(g,x,y,str,attrs={}){g.append(svg('text',{x,y,...attrs},str));}
+const measure=document.createElement('canvas').getContext('2d');
+function boundedText(str,px,family,max,spacing=0,weight=400){
+  measure.font=weight+' '+px+'px '+family;
+  const width=measure.measureText(str).width+spacing*T.units(str).length;
+  return width>max?{textLength:max,lengthAdjust:'spacingAndGlyphs'}:{};
+}
+function printable(value,paragraph){
+  // PDF page feeds become deliberate paragraph boundaries. Replace other non-XML
+  // scalars visibly before they can diverge from the stored and printed text.
+  return value.replace(/\r\n?|\f/g,paragraph?'\n':' ').replace(/[\u0000-\u0008\u000b\u000e-\u001f\ufffe\uffff]|[\ud800-\udfff]/gu,'�');
+}
 function illustration(target,live) {
   target.replaceChildren();
   const g=svg('g',{'font-family':serif,fill:'#183f36'});
@@ -32,8 +44,8 @@ function illustration(target,live) {
   g.append(svg('rect',{width:600,height:530,fill:'#faf8e9'}));
   // All marks belong to the print. Only the red vertex overlay is an editor layer.
   g.append(svg('path',{d:'M32 33h536M32 483h536',stroke:'#738977','stroke-width':.8,fill:'none'}));
-  letter(g,34,62,doc.subtitle,{'font-family':'Arial,sans-serif','font-size':12,'letter-spacing':2.1,'font-weight':600,...(doc.subtitle.length>44?{textLength:340,lengthAdjust:'spacingAndGlyphs'}:{})});
-  letter(g,32,112,doc.title,{'font-size':43,...(T.units(doc.title).length>9?{textLength:415,lengthAdjust:'spacingAndGlyphs'}:{})});
+  letter(g,34,62,doc.subtitle,{'font-family':'Arial,sans-serif','font-size':12,'letter-spacing':2.1,'font-weight':600,...boundedText(doc.subtitle,12,'Arial,sans-serif',416,2.1,600)});
+  letter(g,32,112,doc.title,{'font-size':43,...boundedText(doc.title,43,serif,440)});
   letter(g,566,62,'器 形 诗 谱',{'text-anchor':'end','font-size':14,fill:'#934328'});
   g.append(svg('rect',{x:530,y:82,width:35,height:35,rx:1,fill:'#a64b32'}));
   letter(g,547.5,107,'器',{'text-anchor':'middle','font-size':23,fill:'#fff7e5'});
@@ -72,6 +84,9 @@ function render(){
   $('counts').textContent=result.placed+' / '+result.total+' 字素 · '+(doc.polys.length-1)+' 孔';
   $('overflow-label').textContent='待排尾稿 · '+(result.total-result.placed)+' 字素'+(result.relaxed?' · '+result.relaxed+' 处避头尾放宽':'');
   $('tail').textContent=result.overflow||'全文已排入。';$('export').disabled=!!result.overflow||!doc.text||!!draft;
+  const pending=result.total-result.placed;
+  $('export-note').textContent=pending?'先排完剩余 '+pending+' 个字素，再导出印刷稿。':draft?'完成或退出绘制后可导出。':'';
+  $('jump-text').textContent=(pending?'待排 '+pending+' 字素':'已排 '+result.placed+' 字素')+' · 查看校样 ↑';
   $('export').title=result.overflow?'先适配字号或扩大轮廓，使原文全部排入。':'下载带可选文字的完整印刷版';
   $('geometry').hidden=!editing;$('proof').setAttribute('aria-pressed',String(!editing));$('shape').setAttribute('aria-pressed',String(editing));
   $('finish').disabled=!draft||draft.points.length<3;$('cancel').disabled=!draft;$('hole').disabled=!!draft;$('outline').disabled=!!draft;
@@ -91,7 +106,11 @@ for(const [id,k] of [['subtitle','subtitle'],['title','title'],['poem','text'],[
   const el=$(id);el.oninput=e=>{
     if(e.isComposing)return;
     if(k==='title'&&!el.value.trim()) return;
-    change({...doc,[k]:['size','leading'].includes(k)?Number(el.value):el.value},id);
+    const isText=['text','title','subtitle'].includes(k),original=el.value;
+    const v=isText?printable(original,k==='text'):['size','leading'].includes(k)?Number(original):original;
+    if(isText&&v!==original)el.value=v;
+    if(!change({...doc,[k]:v},id))render();
+    if(isText&&v!==original)notice('已将分页转为换行或空格，其他无效控制符显示为替代字符。');
   };
   el.oncompositionend=()=>el.oninput({});el.onblur=()=>{lastGroup=null;if(k==='title'&&!el.value.trim()){el.value=doc.title;notice('题名不能为空，已恢复题名。');}};
 }
@@ -144,7 +163,12 @@ $('read').onclick=()=>download(doc.title+'.txt','text/plain;charset=utf-8',doc.t
 $('open').onclick=()=>$('file-input').click();
 $('file-input').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{if(f.size>1000000)throw Error('工程文件超过 1 MB。');const p=T.validate(JSON.parse(await f.text()));draft=null;pick=[0,0];change(p);$('file-dialog').close();notice('已打开工程。');}catch(err){$('file-dialog').close();notice('打开失败：'+err.message);}
+  try{if(f.size>1000000)throw Error('工程文件超过 1 MB。');const raw=JSON.parse(await f.text());
+  let normalized=false;
+  for(const k of ['text','title','subtitle'])if(typeof raw?.[k]==='string'){
+    const updated=printable(raw[k],k==='text');normalized=normalized||updated!==raw[k];raw[k]=updated;
+  }
+  const p=T.validate(raw);draft=null;pick=[0,0];change(p);$('file-dialog').close();notice(normalized?'已打开工程，分页与控制符已规范化。':'已打开工程。');}catch(err){$('file-dialog').close();notice('打开失败：'+err.message);}
   e.target.value='';
 };
 $('export').onclick=()=>{
@@ -153,4 +177,13 @@ $('export').onclick=()=>{
   illustration(target,false);target.append(svg('metadata',{},vesselFontLicense));target.insertBefore(svg('style',{},face),target.firstChild);
   download(doc.title+'.svg','image/svg+xml',new XMLSerializer().serializeToString(target));notice('已导出完整印刷 SVG。');
 };
+$('jump-paper').onclick=()=>{
+  returnY=window.scrollY;$('jump-back').hidden=false;
+  document.querySelector('.canvas-heading').scrollIntoView({block:'start'});
+};
+$('jump-back').onclick=()=>{$('jump-back').hidden=true;if(returnY!==null)window.scrollTo(0,returnY);returnY=null;};
+new IntersectionObserver(([entry])=>{
+  $('jump-paper').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0;
+}).observe($('paper'));
+document.fonts.ready.then(()=>{illustration($('paper'),true);});
 render();
