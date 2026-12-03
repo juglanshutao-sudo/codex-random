@@ -92,6 +92,16 @@ with sync_playwright() as pw:
         for j,w in enumerate(answers):
             page.locator(".envelope").nth(j).get_by_role("button",name=w,exact=True).click()
         page.locator("#stamp").click()
+        page.locator("[data-port='1']").click()
+        page.locator("#retry").click()
+        page.reload()
+        previous = page.locator("details.resultnote")
+        previous.locator("summary").click()
+        assert "mosu、shiru" in previous.inner_text()
+        assert page.locator("[data-port='1']").inner_text().endswith("✓")
+        page.screenshot(path=str(out/f"{tag}-retrial.png"))
+        page.locator("[data-port='2']").click()
+        assert all("✓" in tab.inner_text() for tab in page.locator("[data-port]").all())
         page.locator("#again").click()
         assert page.locator("[data-port='1']").is_disabled()
         assert page.locator("button.card[aria-pressed=true]").count()==0

@@ -16,6 +16,16 @@
           p.chain.length<=2 && p.chain.every(id=>cases[i].cards.includes(id)) &&
           ["field","sealed","end"].includes(p.phase) && Array.isArray(p.picks) && p.picks.length===2)) book=saved;
   } catch {}
+  // Older saves only kept the active leaf. A later unlocked port proves the
+  // previous one was completed, even if the player subsequently reopened it.
+  const archived = (leaf) => ({chain:[...leaf.chain], picks:[...leaf.picks]});
+  function restoreArchives() {
+    if (!Array.isArray(book.archives) || book.archives.length !== cases.length) {
+      book.archives = book.leaves.map((leaf, i) => leaf.phase === "end" ? archived(leaf) :
+        i < book.unlocked ? {chain:[], picks:[]} : null);
+    }
+  }
+  restoreArchives();
   const chinese = ["一","二","三"];
   const escape = value => String(value).replace(/[<>&"']/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&#39;",'"':"&quot;"}[m]));
   const phon = word => '<b class="phon">'+escape(word)+'</b>';
@@ -25,9 +35,22 @@
   function tell(p,msg,warning=false,location="bench") {p.notice=msg;p.warning=warning;p.location=location;live.textContent=msg;}
   function render(focus) {
     const {c,p} = get();
-    const tabs = ports.map((name,i) => '<button data-port="'+i+'" '+(i>book.unlocked?'disabled':'')+' '+(i===book.current?'aria-current="step"':'')+'>'+String(i+1).padStart(2,"0")+' <strong>'+name+'</strong>'+(book.leaves[i].phase==="end"?' ✓':'')+'</button>').join('');
+    const tabs = ports.map((name,i) => '<button data-port="'+i+'" '+(i>book.unlocked?'disabled':'')+' '+(i===book.current?'aria-current="step"':'')+'>'+String(i+1).padStart(2,"0")+' <strong>'+name+'</strong>'+(book.archives[i]?' ✓':'')+'</button>').join('');
     play.innerHTML = '<nav class="route" aria-label="三站航程">'+tabs+'</nav><section class="title"><div><div class="strap">航次 '+chinese[book.current]+' <span>/</span> '+ports[c.target]+'方言</div><h2>'+c.name+'</h2><p>'+c.lead+'</p></div><span class="folio">FOLIO '+String(book.current+1).padStart(2,"0")+' / 03</span></section>'+
       (p.phase==="field"?field(c,p):p.phase==="sealed"?sealed(c,p):ending(c,p));
+    const previous = book.archives[book.current];
+    if (p.phase !== "end" && previous) {
+      const details = document.createElement("details");
+      details.className = "resultnote";
+      const title = document.createElement("summary");
+      title.textContent = "上次归档 · 本次重查单独记录";
+      const record = document.createElement("p");
+      record.textContent = previous.chain.length ?
+        previous.chain.map(id => rules[id][0]).join(" → ") + "；封存词 " + previous.picks.join("、") :
+        "旧版存档记有通关，未留下当时的推断。";
+      details.append(title, record);
+      play.querySelector(".title").after(details);
+    }
     try {localStorage.setItem(storage,JSON.stringify(book));} catch {}
     if(focus) play.querySelector(focus)?.focus({preventScroll:true});
   }
@@ -43,7 +66,7 @@
       return '<button class="card '+(n>=0?'chosen':'')+'" data-card="'+id+'" aria-pressed="'+(n>=0)+'"><span class="num">'+(n<0?'＋':n+1)+'</span><span><b>'+name+'</b><small>'+desc+'</small></span><code>'+from+' → '+to+' / '+left+'_'+right+'</code></button>';
     }).join('');
     const stages=trace(row[1],p.chain).map((s,i)=>'<span class="stage"><small>'+(i?rules[p.chain[i-1]][0]:'祖录')+'</small>'+phon(s.join(''))+'</span>').join('<i>→</i>');
-    return '<div class="spread"><article class="sheet"><div class="sectionhead"><div class="kicker">FIELD LEDGER</div><h3>三岸见证词</h3></div><p class="muted">横读同一个词。点词义可查看推演。</p><table><thead><tr><th>词义</th><th>祖录</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table><div class="ask"><div class="kicker">ASK THE FERRYMAN</div><h3>向船工询词</h3><p class="muted">哪个祖词能检验先后？选词后抄入三地读音。</p><div class="queries">'+queries+'</div>'+(p.location==='ask'?feedback(p):'')+'</div></article>'+
+    return '<div class="spread"><article class="sheet"><div class="sectionhead"><div class="kicker">FIELD LEDGER</div><h3>三岸见证词</h3></div><p class="muted">每册独立取样，邻岸只供本册对读。点词义查看推演。</p><table><thead><tr><th>词义</th><th>祖录</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table><div class="ask"><div class="kicker">ASK THE FERRYMAN</div><h3>向船工询词</h3><p class="muted">哪个祖词能检验先后？选词后抄入三地读音。</p><div class="queries">'+queries+'</div>'+(p.location==='ask'?feedback(p):'')+'</div></article>'+
     '<article class="bench"><div class="kicker">RULE WORKBENCH</div><h3>排列音变卡</h3><p>从三张里选两张，先点的先发生。再点可撤下。</p><div class="cards">'+cards+'</div><div class="test"><div class="trail-label">试推 · '+row[0]+' <span>实录 '+phon(row[c.target+2])+'</span></div><div class="trail">'+stages+(p.chain.length===2?'':'<i>→</i><span class="vacant">待选规则</span>')+'</div></div>'+
     '<fieldset><legend>现有证据能确定次序吗？</legend><div class="verdicts">'+["次序唯一","目前无法判断"].map((label,i)=>'<button data-verdict="'+i+'" aria-pressed="'+(p.verdict===String(i))+'">'+label+'</button>').join('')+'</div></fieldset>'+(p.location==='ask'?'':feedback(p))+'<button class="primary" id="examine">核对推断，打开封存词 <span>→</span></button></article></div>';
   }
@@ -98,11 +121,11 @@
     if(btn.id==="stamp"){
       const wrong=c.seal.filter((r,i)=>r[2]!==p.picks[i]);
       if(wrong.length){tell(p,p.picks.includes("")?"两枚词签各需一个预测。":"「"+wrong.map(r=>r[0]).join("、")+"」的预测与封签不合。再按两步各推一次。",true);render("#stamp");return;}
-      p.phase="end";book.unlocked=Math.max(book.unlocked,Math.min(2,book.current+1));jump(book.current);return;
+      p.phase="end";book.archives[book.current]=archived(p);book.unlocked=Math.max(book.unlocked,Math.min(2,book.current+1));jump(book.current);return;
     }
     if(btn.id==="next"){jump(book.current+1);return;}
     if(btn.id==="retry"){book.leaves[book.current]=fresh();jump(book.current);return;}
-    if(btn.id==="again"){book={current:0,unlocked:0,leaves:cases.map(fresh)};jump(0);}
+    if(btn.id==="again"){book={current:0,unlocked:0,leaves:cases.map(fresh),archives:cases.map(()=>null)};jump(0);}
   });
   document.querySelector("#guide").onclick=()=>dialog.showModal();
   document.querySelector("#close-guide").onclick=()=>dialog.close();
