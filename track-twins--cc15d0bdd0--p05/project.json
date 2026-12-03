@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "同行时标",
+  "category": "C",
+  "project_path": "track-twins--cc15d0bdd0--p05",
+  "purpose": "轨迹档案人员将Google Earth带时间轨迹交给GPX读者",
+  "main_user_action": "读取KML gx:Track/MultiTrack，输出分段GPX和各行对齐诊断",
+  "core_mechanism": "按平行when/coord数组的位置保留轨迹段与空槽，明确报告不可配对位置，避免时刻错位",
+  "distinct_from_related_projects": "trace-breaks 从GPX内部找断点，本作处理输入格式的并行数组再转换",
+  "exploration": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P05/",
+  "run": "python track_twins.py fixtures/edge705-excerpt.kml new-output",
+  "demo": "evidence/edge705/audit.json",
+  "reviewed_commit": "d5bd66fde8cf65cb06e49bcd783440cbc2ced124",
+  "reviewers": [
+    "p01"
+  ],
+  "result": "将 Garmin 带时轨迹按原槽位转为 GPX。缺坐标时保留后续点的真实时间；50,000 点样本用独立 XML 解析器逐点核实。"
+}

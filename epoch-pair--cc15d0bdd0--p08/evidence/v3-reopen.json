@@ -1,0 +1,40 @@
+{
+  "as_of": "2004-02-01T00:00:00Z",
+  "inputs": [
+    "evidence/v3-export.tle"
+  ],
+  "selected": 1,
+  "sources": [
+    {
+      "file": "evidence/v3-export.tle",
+      "bytes": 140,
+      "sha256": "2b2a611f0b9ac9b345ac02bd5881ac60fc7c0351b24b8b1decbe1086b7e145c2"
+    }
+  ],
+  "objects": {
+    "04632": {
+      "status": "selected",
+      "latest_eligible_epoch": "2004-01-31T21:51:25.308576Z",
+      "selected_source": {
+        "file": "evidence/v3-export.tle",
+        "lines": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "pairs": [
+    {
+      "catalog": "04632",
+      "epoch": "2004-01-31T21:51:25.308576Z",
+      "status": "selected",
+      "file": "evidence/v3-export.tle",
+      "lines": [
+        1,
+        2
+      ]
+    }
+  ],
+  "rejected": []
+}

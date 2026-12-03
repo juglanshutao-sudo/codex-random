@@ -1,0 +1,170 @@
+{
+  "AABCB": [
+    {
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "B",
+          "C",
+          "B"
+        ],
+        "slots": 2,
+        "threshold": 1
+      },
+      "renaming": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "lexical_ties": [
+        {
+          "position": 5,
+          "arrival": "B",
+          "minimum": 2,
+          "tied": [
+            "A",
+            "C"
+          ],
+          "evicted": "A"
+        }
+      ],
+      "truth": [
+        "A",
+        "B"
+      ],
+      "possible": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "replay": {
+        "events": [
+          "Z",
+          "Z",
+          "Y",
+          "X",
+          "Y"
+        ],
+        "slots": 2,
+        "threshold": 1
+      },
+      "renaming": {
+        "A": "Z",
+        "B": "Y",
+        "C": "X"
+      },
+      "lexical_ties": [
+        {
+          "position": 5,
+          "arrival": "Y",
+          "minimum": 2,
+          "tied": [
+            "X",
+            "Z"
+          ],
+          "evicted": "X"
+        }
+      ],
+      "truth": [
+        "Y",
+        "Z"
+      ],
+      "possible": [
+        "Y",
+        "Z"
+      ]
+    }
+  ],
+  "AAAABBBDCC": [
+    {
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "D",
+          "C",
+          "C"
+        ],
+        "slots": 2,
+        "threshold": 2
+      },
+      "renaming": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "lexical_ties": [
+        {
+          "position": 9,
+          "arrival": "C",
+          "minimum": 4,
+          "tied": [
+            "A",
+            "D"
+          ],
+          "evicted": "A"
+        }
+      ],
+      "truth": [
+        "A",
+        "B"
+      ],
+      "possible": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "replay": {
+        "events": [
+          "D",
+          "D",
+          "D",
+          "D",
+          "C",
+          "C",
+          "C",
+          "A",
+          "B",
+          "B"
+        ],
+        "slots": 2,
+        "threshold": 2
+      },
+      "renaming": {
+        "A": "D",
+        "B": "C",
+        "C": "B",
+        "D": "A"
+      },
+      "lexical_ties": [
+        {
+          "position": 9,
+          "arrival": "B",
+          "minimum": 4,
+          "tied": [
+            "A",
+            "D"
+          ],
+          "evicted": "A"
+        }
+      ],
+      "truth": [
+        "C",
+        "D"
+      ],
+      "possible": [
+        "B",
+        "D"
+      ]
+    }
+  ]
+}

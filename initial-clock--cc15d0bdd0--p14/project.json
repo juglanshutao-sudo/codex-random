@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "首拍时钟",
+  "category": "G",
+  "project_path": "initial-clock--cc15d0bdd0--p14",
+  "purpose": "同步数据流语言学习者逐拍排查初始化和寄存语义",
+  "main_user_action": "输入流方程及输入轨迹，输出逐拍值、未定义读和即时代数环诊断",
+  "core_mechanism": "实现有明确定义的Lustre子集，首拍箭头与pre分时求值，并分离即时依赖和迟一拍反馈",
+  "distinct_from_related_projects": "寄存器可视化和定速actor队列缺少逐流初始化、表达式级报错",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P14/",
+  "run": "python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 1",
+  "demo": "evidence/v3-demo.txt",
+  "reviewed_commit": "54b98c66e088f80f2ee7daefad7420a43662ccf1",
+  "reviewers": [
+    "p11"
+  ],
+  "result": "以 why 从某个输出拍号逐步回到实际输入、分支及上一拍样本，能解释“当前值为什么还是空的”。表格与记录可按声明复演。"
+}

@@ -1,0 +1,7 @@
+-- A simultaneous exchange; each voice hears yesterday's partner.
+node duet() returns (alto, bass, beat: int);
+let
+  alto = 1 -> pre bass;
+  bass = 4 -> pre alto;
+  beat = 0 -> pre beat + 1;
+tel

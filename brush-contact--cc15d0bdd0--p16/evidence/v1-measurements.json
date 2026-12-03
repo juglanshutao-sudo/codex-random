@@ -1,0 +1,42 @@
+{
+  "outbound": {
+    "rms": 0.24195,
+    "centroid_hz": 5078.8
+  },
+  "return": {
+    "rms": 0.1187,
+    "centroid_hz": 1018.9
+  },
+  "light": {
+    "rms": 0.04419,
+    "centroid_hz": 3392.9
+  },
+  "slow": {
+    "rms": 0.08015,
+    "centroid_hz": 5483.9
+  },
+  "vellum": {
+    "rms": 0.11965,
+    "centroid_hz": 1887.5
+  },
+  "stationary": {
+    "rms": 0.0,
+    "centroid_hz": null
+  },
+  "moving_lift": {
+    "rms": 0.01,
+    "centroid_hz": 2661.9,
+    "air_interval_nonzero": 0
+  },
+  "invalid_score": "distant: first point must start at 0 and points must advance by at least one sample",
+  "piece": {
+    "rms": 0.21436,
+    "centroid_hz": 4366.3,
+    "frames": 320000,
+    "peak_pcm": 31102,
+    "in_air_nonzero": 0,
+    "wav_sha256": "03cb4f647afb232a9d0e58da110b6754f1134c080069024ac293eab7c7836436",
+    "repeat_all_three": true,
+    "new_seed_same_trace": true
+  }
+}

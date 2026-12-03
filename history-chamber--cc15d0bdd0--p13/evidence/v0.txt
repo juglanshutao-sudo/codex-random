@@ -1,0 +1,4 @@
+input active: session/edit/proof | exit session | enter its history
+shallow saved edit restored leaf draft
+deep saved proof restored leaf proof
+counterexample: saving only the leaf for shallow would incorrectly restore proof

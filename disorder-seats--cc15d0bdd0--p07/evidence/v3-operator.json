@@ -1,0 +1,114 @@
+{
+  "tolerance": "0.001",
+  "needs_review": true,
+  "blocks": [
+    {
+      "name": "solvent",
+      "site_count": 2,
+      "ordered_full_count": 0,
+      "defaulted_occupancies": [],
+      "full_sites_without_group": [],
+      "assemblies": [
+        {
+          "id": "S",
+          "groups": [
+            {
+              "id": "1",
+              "sites": [
+                {
+                  "label": "O 1",
+                  "line": 7,
+                  "occupancy": "0.28(1)",
+                  "assembly": "?",
+                  "group": "?",
+                  "field_lines": {
+                    "label": 7,
+                    "occupancy": 7,
+                    "disorder_assembly": 7,
+                    "disorder_group": 7
+                  },
+                  "occupancy_source": "explicit",
+                  "effective_occupancy": "0.28(1)",
+                  "assignment": [
+                    "S",
+                    "1"
+                  ]
+                }
+              ],
+              "value": "0.28",
+              "su_envelope": "0.01",
+              "common_band": {
+                "low": "0.27",
+                "high": "0.29",
+                "nonempty": true,
+                "lower_witness": {
+                  "label": "O 1",
+                  "line": 7
+                },
+                "upper_witness": {
+                  "label": "O 1",
+                  "line": 7
+                }
+              },
+              "status": "same_value"
+            },
+            {
+              "id": "2",
+              "sites": [
+                {
+                  "label": "O 2",
+                  "line": 8,
+                  "occupancy": "0.54(1)",
+                  "assembly": "?",
+                  "group": "?",
+                  "field_lines": {
+                    "label": 8,
+                    "occupancy": 8,
+                    "disorder_assembly": 8,
+                    "disorder_group": 8
+                  },
+                  "occupancy_source": "explicit",
+                  "effective_occupancy": "0.54(1)",
+                  "assignment": [
+                    "S",
+                    "2"
+                  ]
+                }
+              ],
+              "value": "0.54",
+              "su_envelope": "0.01",
+              "common_band": {
+                "low": "0.53",
+                "high": "0.55",
+                "nonempty": true,
+                "lower_witness": {
+                  "label": "O 2",
+                  "line": 8
+                },
+                "upper_witness": {
+                  "label": "O 2",
+                  "line": 8
+                }
+              },
+              "status": "same_value"
+            }
+          ],
+          "complete_declaration": [
+            "1",
+            "2"
+          ],
+          "total": "0.82",
+          "sum_su_envelope": "0.02",
+          "joint_band": {
+            "low": "0.80",
+            "high": "0.84",
+            "contains_one": false
+          },
+          "status": "underfilled",
+          "reasons": []
+        }
+      ],
+      "unresolved_sites": []
+    }
+  ]
+}
