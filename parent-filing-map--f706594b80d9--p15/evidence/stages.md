@@ -38,3 +38,11 @@ python3 -B tests/official_oracle.py demo/official-map.json
 ```
 
 9 项新增的双期 CLI 回归通过，覆盖分母、时序、部分名录重叠、范围差异、记录重排、同义时间、换母、例外转换、续办提示、有效期边界及复查优先级。[V3 CLI 实测](v3-tests.txt) · [合成审计案例输出](../demo/changes-audit-case.json)。两份官方包是不同构成的教学/格式样本，真实企业的两期经营情况没有在此得到验证。V3 交付等待独立复验。
+
+## V4：混合待查与缺证据的审计队列
+
+[V3 独立复验](../reviews/final-product.md) 的 PFM-3 复现了四种漏项。作者用相同子 LEI、会计直接角色和原生合成 XML 重现首例。前期删除首条 RR，后期保留原记录并追加另一母公司的有效关系，调整两期的 RecordCount。修改前 CLI 将 MISSING→CONFLICT 归入 EVIDENCE_FIRST_OBSERVED，REVIEW_REQUIRED 汇总为零。两条候选均为可定位的真实输入行。其余三个方向和状态组合见原独立报告。
+
+V4 的比较 JSON schema_version 为 2。每条并集行导出 review_required、review_sides 和 missing_sides，按照每一侧的原始状态计算；统计只对同一角色计一次。可比角色如有冲突或待查，主要观察码为 REVIEW_REQUIRED。清单变化或发布范围变化时保留这些主要观察码，并同时标出已有一侧的待查事实。全体复查与可比复查的数量分别列明，两期的冲突和歧义另按状态计数。原始证据序号、候选标识、覆盖分母均可单独核对。
+
+执行 `python3 -B tests/test_review_visibility.py`，15 项正常 CLI 案例分别重读 CSV 和 JSON。四个双向混合反例都进入复查汇总且保留缺证侧。原 PFM-3 的后期证据仍为 RR 第 1、3 条。两侧均需审核时，一个角色在总体只计一次。对照组包含正常初见/缺失、进入/退出清单、发布方变化和范围变化叠加名录变化。证据及逐侧汇总见 [15 项结果](v4-review-visibility.json)。双期成品已按新结构再生成。历史 V1–V3 验证结果和独立报告保留，等待 V4 独立复验。

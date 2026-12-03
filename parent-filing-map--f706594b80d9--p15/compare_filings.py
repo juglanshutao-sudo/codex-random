@@ -10,6 +10,9 @@ from pathlib import Path
 from filing_map import build_for_entities, instant, read_watchlist
 
 
+REVIEW_STATES = {'CONFLICT', 'AMBIGUOUS'}
+
+
 def timestamp_key(text):
     if not text:
         return ''
@@ -47,8 +50,6 @@ def observation_change(before, after):
     if old == 'MISSING':
         return 'EVIDENCE_FIRST_OBSERVED'
 
-    if old in {'AMBIGUOUS', 'CONFLICT'} or new in {'AMBIGUOUS', 'CONFLICT'}:
-        return 'REVIEW_REQUIRED'
     if old == new == 'REPORTED' and before['parent_ids'] != after['parent_ids']:
         return 'REPORTED_PARENT_CHANGED'
     if (old, new) == ('REPORTED', 'EXCEPTION'):
@@ -105,29 +106,42 @@ def compare(before, after, before_watch, after_watch, mode):
     rows = []
     for key in sorted(a.keys() | b.keys()):
         prev, curr = a.get(key), b.get(key)
+        sides = {'before': prev, 'after': curr}
+        review_sides = [side for side, row in sides.items() if row and row['status'] in REVIEW_STATES]
+        missing_sides = [side for side, row in sides.items() if row and row['status'] == 'MISSING']
         if prev is None:
             event = 'WATCHLIST_ENTERED'
         elif curr is None:
             event = 'WATCHLIST_LEFT'
         elif not same_scope:
             event = 'PUBLICATION_SCOPE_CHANGED'
+        elif review_sides:
+            event = 'REVIEW_REQUIRED'
         else:
             event = observation_change(prev, curr)
         rows.append({'child_lei': key[0], 'role': key[1], 'observation': event,
-                     'before': prev, 'after': curr})
-    return {'schema_version': 1, 'watchlist_mode': mode, 'same_publication_scope': same_scope,
+                     'review_required': bool(review_sides), 'review_sides': review_sides,
+                     'missing_sides': missing_sides, 'before': prev, 'after': curr})
+
+    review = {'required_slots': sum(r['review_required'] for r in rows),
+              'comparable_review_slots': sum(r['observation'] == 'REVIEW_REQUIRED' for r in rows)}
+    for side in ('before', 'after'):
+        review[side] = dict(sorted(Counter(r[side]['status'] for r in rows if side in r['review_sides']).items()))
+    return {'schema_version': 2, 'watchlist_mode': mode, 'same_publication_scope': same_scope,
             'before': summarize_side(before, before_watch), 'after': summarize_side(after, after_watch),
             'comparison': {'union_slots': len(rows), 'common_watchlist_slots': len(common),
                            'entered_slots': len(b.keys() - a.keys()), 'left_slots': len(a.keys() - b.keys()),
                            'comparable_slots': len(comparable),
                            'before_coverage_on_comparable_slots': coverage([a[k] for k in comparable]),
                            'after_coverage_on_comparable_slots': coverage([b[k] for k in comparable]),
+                           'review': review,
                            'observations': dict(sorted(Counter(row['observation'] for row in rows).items()))},
             'rows': rows}
 
 
 def write_csv(report, stream):
-    base = ['child_lei', 'role', 'observation', 'watchlist_mode', 'same_publication_scope']
+    base = ['child_lei', 'role', 'observation', 'review_required', 'review_sides', 'missing_sides',
+            'watchlist_mode', 'same_publication_scope']
     cols = ['rr_content_date', 'repex_content_date', 'scope', 'originator', 'status', 'parent_ids',
             'exception_reasons', 'evidence_refs', 'evidence_json']
     writer = csv.DictWriter(stream, fieldnames=base+[f'{p}_{c}' for p in ('before', 'after') for c in cols],
@@ -135,6 +149,8 @@ def write_csv(report, stream):
     writer.writeheader()
     for row in report['rows']:
         item = {k: row[k] for k in ('child_lei', 'role', 'observation')}
+        item.update(review_required=row['review_required'], review_sides='|'.join(row['review_sides']),
+                    missing_sides='|'.join(row['missing_sides']))
         item.update({k: report[k] for k in ('watchlist_mode', 'same_publication_scope')})
         for side in ('before', 'after'):
             sources = report[side]['sources']

@@ -25,9 +25,10 @@ python3 -B compare_filings.py --before-rr "$old/rr.xml" --before-exceptions "$ol
 **判读顺序**
 
 1. 清单外的一侧在 JSON 中为 `null`，在 CSV 中为 `OUTSIDE_WATCHLIST`。进出清单与 `MISSING` 分开记录。如果对照了不同发布范围，例如全局数据与单 LOU、不同 LOU，共同清单的行保留双方证据，并标为 `PUBLICATION_SCOPE_CHANGED`，可比角色数为零。两份同日发布可以比较，但前次全部输入时间必须早于后次全部输入时间。
-2. 相同发布范围和共同清单内，一侧无记录会标为 `EVIDENCE_ABSENT_AFTER` 或 `EVIDENCE_FIRST_OBSERVED`。双方都无记录为 `NO_EVIDENCE_BOTH`。若证据涉及冲突或待确认，保留双方状态并送 `REVIEW_REQUIRED` 复查。
+2. 相同发布范围和共同清单内，一侧无记录会标为 `EVIDENCE_ABSENT_AFTER` 或 `EVIDENCE_FIRST_OBSERVED`。双方都无记录为 `NO_EVIDENCE_BOTH`。如果一侧为 CONFLICT 或 AMBIGUOUS，该角色的主要观察码优先为 `REVIEW_REQUIRED`，即便另一侧为 MISSING。
 3. 两侧各有确认的不同母公司 LEI 才报 `REPORTED_PARENT_CHANGED`。母公司申报和例外互转、例外原因变化各有专门的观察码。相同的有效期数据因时钟跨界产生 `RELATIONSHIP_TIME_BOUNDARY`；单纯续办提示变化、源期间字段修订、维护状态变化分开记录。下表展示完全虚构的四行核对案例。
-4. 每行给出一个主要观察码。发生多项改动时可通过两侧的完整 `evidence` 查看同期变化。原始证据重排、等价时区与原因列表次序不改变认定。快照仅显示两次观察，不能重建期间每个事件或真实业务生效日。
+4. 建立完整复查队列时，CSV 筛选 `review_required=True`，JSON 筛选同名布尔值。`review_sides` 给出 before、after 或双方，`missing_sides` 指明哪一侧在其观察清单内缺记录。清单外侧不计作缺记录。清单进出、发布范围变化仍保留各自的主要观察码，其中已有证据的冲突也会进入复查队列。
+5. JSON 的 `comparison.review.required_slots` 为并集内待查角色数，每个角色最多计一次。`comparable_review_slots` 只计可比较的待查角色。`before` 和 `after` 分别按 CONFLICT / AMBIGUOUS 汇总，两侧都有问题时各计一次。比较输出的 schema_version 为 2。每行给出一个主要观察码。发生多项改动时可通过两侧的完整 `evidence` 查看同期变化。原始证据重排、等价时区与原因列表次序不改变认定。快照仅显示两次观察，不能重建期间每个事件或真实业务生效日。
 
 | 虚构案例 | direct | ultimate |
 |---|---|---|
@@ -92,6 +93,6 @@ python3 tests/test_filing_map.py
 python3 tests/official_oracle.py demo/official-map.json
 ```
 
-第二条命令需要可选的 lxml，独立执行 XPath 查询、核对三个原始文件的 SHA-256，并逐行比较双方的角色、状态、母公司和原因。已保存的[逐行比对](evidence/v1-xpath.json)、[CLI 回归输出](evidence/v1-tests.txt)、[阶段记录](evidence/stages.md)和[来源与能力边界](evidence/research.md)可离线查阅。[V1 独立评审意见](reviews/product.md) 与 [V2 反例回归](evidence/v2-counterexamples.json) 已归档。V3 等待独立复验。
+第二条命令需要可选的 lxml，独立执行 XPath 查询、核对三个原始文件的 SHA-256，并逐行比较双方的角色、状态、母公司和原因。已保存的[逐行比对](evidence/v1-xpath.json)、[CLI 回归输出](evidence/v1-tests.txt)、[阶段记录](evidence/stages.md)和[来源与能力边界](evidence/research.md)可离线查阅。[V1 独立评审意见](reviews/product.md) 与 [V2 反例回归](evidence/v2-counterexamples.json) 已归档。[V3 独立复验](reviews/final-product.md) 记录了 PFM-3 的四个混合反例。[V4 回归证据](evidence/v4-review-visibility.json) 涵盖 15 种情形，可运行 `python3 -B tests/test_review_visibility.py` 重现。V4 等待独立复验。
 
 本表用于特定快照的会计合并关系申报核对。样本文件还含有 GLEIF 为演示编制的实体。生产使用时需换成所需日期和发布范围的完整数据。程序按流读取 XML，只保留清单和命中证据。它检查计算所需字段，没有执行完整 XSD 或全部 GLEIF 数据质量规则。

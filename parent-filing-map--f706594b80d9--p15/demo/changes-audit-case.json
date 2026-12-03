@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "watchlist_mode": "fixed",
   "same_publication_scope": true,
   "before": {
@@ -101,6 +101,12 @@
       "slots": 4,
       "percent": 50.0
     },
+    "review": {
+      "required_slots": 0,
+      "comparable_review_slots": 0,
+      "before": {},
+      "after": {}
+    },
     "observations": {
       "FILING_TO_EXCEPTION": 1,
       "NO_EVIDENCE_BOTH": 1,
@@ -113,6 +119,9 @@
       "child_lei": "TEST0000000000000172",
       "role": "direct",
       "observation": "REPORTED_PARENT_CHANGED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [],
       "before": {
         "child_lei": "TEST0000000000000172",
         "role": "direct",
@@ -190,6 +199,9 @@
       "child_lei": "TEST0000000000000172",
       "role": "ultimate",
       "observation": "FILING_TO_EXCEPTION",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [],
       "before": {
         "child_lei": "TEST0000000000000172",
         "role": "ultimate",
@@ -252,6 +264,9 @@
       "child_lei": "TEST0000000000000269",
       "role": "direct",
       "observation": "RELATIONSHIP_TIME_BOUNDARY",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [],
       "before": {
         "child_lei": "TEST0000000000000269",
         "role": "direct",
@@ -327,6 +342,12 @@
       "child_lei": "TEST0000000000000269",
       "role": "ultimate",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "TEST0000000000000269",
         "role": "ultimate",

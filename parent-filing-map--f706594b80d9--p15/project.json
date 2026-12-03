@@ -4,9 +4,9 @@
   "title": "Parent Filing Map",
   "category": "C",
   "core_mechanism": "按子 LEI 与合并角色核对同批 RR-CDF 和 RepEx；双期按发布范围、观测清单、有效期与证据比较逐角色申报变化，输出前后原始依据和共同分母。",
-  "version": "V3",
+  "version": "V4",
   "status": "awaiting_independent_retest",
   "run": "python3 -B compare_filings.py --before-rr examples/releases/2021-11-18/rr.xml --before-exceptions examples/releases/2021-11-18/repex.xml --after-rr examples/releases/2022-02-09/rr.xml --after-exceptions examples/releases/2022-02-09/repex.xml --watchlist examples/releases/fixed-watchlist.txt",
   "demo": "demo/changes-fixed.csv",
-  "review": "reviews/product.md"
+  "review": "reviews/final-product.md"
 }

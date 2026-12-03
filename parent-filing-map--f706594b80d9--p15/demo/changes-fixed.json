@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "watchlist_mode": "fixed",
   "same_publication_scope": true,
   "before": {
@@ -106,6 +106,12 @@
       "slots": 58,
       "percent": 62.07
     },
+    "review": {
+      "required_slots": 0,
+      "comparable_review_slots": 0,
+      "before": {},
+      "after": {}
+    },
     "observations": {
       "EVIDENCE_ABSENT_AFTER": 14,
       "EVIDENCE_FIRST_OBSERVED": 36,
@@ -117,6 +123,11 @@
       "child_lei": "529900P5TAD0ABFTMV10",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "529900P5TAD0ABFTMV10",
         "role": "direct",
@@ -149,6 +160,11 @@
       "child_lei": "529900P5TAD0ABFTMV10",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "529900P5TAD0ABFTMV10",
         "role": "ultimate",
@@ -181,6 +197,11 @@
       "child_lei": "5493007BPZS3LU7J0U61",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "5493007BPZS3LU7J0U61",
         "role": "direct",
@@ -239,6 +260,11 @@
       "child_lei": "5493007BPZS3LU7J0U61",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "5493007BPZS3LU7J0U61",
         "role": "ultimate",
@@ -297,6 +323,11 @@
       "child_lei": "549300HYGYJKXU2J8X74",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "549300HYGYJKXU2J8X74",
         "role": "direct",
@@ -329,6 +360,11 @@
       "child_lei": "549300HYGYJKXU2J8X74",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "549300HYGYJKXU2J8X74",
         "role": "ultimate",
@@ -361,6 +397,11 @@
       "child_lei": "6354009BJOFO62XYIX17",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "6354009BJOFO62XYIX17",
         "role": "direct",
@@ -393,6 +434,11 @@
       "child_lei": "6354009BJOFO62XYIX17",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "6354009BJOFO62XYIX17",
         "role": "ultimate",
@@ -425,6 +471,11 @@
       "child_lei": "635400OCWIKPSEDOHY65",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "635400OCWIKPSEDOHY65",
         "role": "direct",
@@ -457,6 +508,11 @@
       "child_lei": "635400OCWIKPSEDOHY65",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "635400OCWIKPSEDOHY65",
         "role": "ultimate",
@@ -489,6 +545,11 @@
       "child_lei": "7245008LXZZHBNNMOP06",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "7245008LXZZHBNNMOP06",
         "role": "direct",
@@ -521,6 +582,11 @@
       "child_lei": "7245008LXZZHBNNMOP06",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "7245008LXZZHBNNMOP06",
         "role": "ultimate",
@@ -553,6 +619,12 @@
       "child_lei": "815600828BCFF72F0954",
       "role": "direct",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "815600828BCFF72F0954",
         "role": "direct",
@@ -574,6 +646,12 @@
       "child_lei": "815600828BCFF72F0954",
       "role": "ultimate",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "815600828BCFF72F0954",
         "role": "ultimate",
@@ -595,6 +673,12 @@
       "child_lei": "969500QK2JTHB072UO56",
       "role": "direct",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "969500QK2JTHB072UO56",
         "role": "direct",
@@ -616,6 +700,12 @@
       "child_lei": "969500QK2JTHB072UO56",
       "role": "ultimate",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "969500QK2JTHB072UO56",
         "role": "ultimate",
@@ -637,6 +727,11 @@
       "child_lei": "TEST000TASYDG4PVGX76",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST000TASYDG4PVGX76",
         "role": "direct",
@@ -690,6 +785,11 @@
       "child_lei": "TEST000TASYDG4PVGX76",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST000TASYDG4PVGX76",
         "role": "ultimate",
@@ -743,6 +843,11 @@
       "child_lei": "TEST0033WLIZ5R2IE259",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST0033WLIZ5R2IE259",
         "role": "direct",
@@ -775,6 +880,11 @@
       "child_lei": "TEST0033WLIZ5R2IE259",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST0033WLIZ5R2IE259",
         "role": "ultimate",
@@ -807,6 +917,11 @@
       "child_lei": "TEST00AAC7FSN6913Y37",
       "role": "direct",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00AAC7FSN6913Y37",
         "role": "direct",
@@ -839,6 +954,11 @@
       "child_lei": "TEST00AAC7FSN6913Y37",
       "role": "ultimate",
       "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00AAC7FSN6913Y37",
         "role": "ultimate",
@@ -871,6 +991,11 @@
       "child_lei": "TEST00CFPLJNM9ZT5A04",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00CFPLJNM9ZT5A04",
         "role": "direct",
@@ -903,6 +1028,11 @@
       "child_lei": "TEST00CFPLJNM9ZT5A04",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00CFPLJNM9ZT5A04",
         "role": "ultimate",
@@ -935,6 +1065,11 @@
       "child_lei": "TEST00CMZ8YXZLN58Z28",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00CMZ8YXZLN58Z28",
         "role": "direct",
@@ -967,6 +1102,11 @@
       "child_lei": "TEST00CMZ8YXZLN58Z28",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00CMZ8YXZLN58Z28",
         "role": "ultimate",
@@ -999,6 +1139,11 @@
       "child_lei": "TEST00DKTUNCA5A7N881",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00DKTUNCA5A7N881",
         "role": "direct",
@@ -1031,6 +1176,11 @@
       "child_lei": "TEST00DKTUNCA5A7N881",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00DKTUNCA5A7N881",
         "role": "ultimate",
@@ -1063,6 +1213,11 @@
       "child_lei": "TEST00FX1EZXQRJDLZ25",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00FX1EZXQRJDLZ25",
         "role": "direct",
@@ -1095,6 +1250,11 @@
       "child_lei": "TEST00FX1EZXQRJDLZ25",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00FX1EZXQRJDLZ25",
         "role": "ultimate",
@@ -1127,6 +1287,11 @@
       "child_lei": "TEST00HRVYC4JFTR1624",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00HRVYC4JFTR1624",
         "role": "direct",
@@ -1159,6 +1324,11 @@
       "child_lei": "TEST00HRVYC4JFTR1624",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00HRVYC4JFTR1624",
         "role": "ultimate",
@@ -1191,6 +1361,11 @@
       "child_lei": "TEST00KMU5Y1N9KOLO09",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00KMU5Y1N9KOLO09",
         "role": "direct",
@@ -1223,6 +1398,11 @@
       "child_lei": "TEST00KMU5Y1N9KOLO09",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00KMU5Y1N9KOLO09",
         "role": "ultimate",
@@ -1255,6 +1435,12 @@
       "child_lei": "TEST00LHE1LDN4D7RJ37",
       "role": "direct",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00LHE1LDN4D7RJ37",
         "role": "direct",
@@ -1276,6 +1462,12 @@
       "child_lei": "TEST00LHE1LDN4D7RJ37",
       "role": "ultimate",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00LHE1LDN4D7RJ37",
         "role": "ultimate",
@@ -1297,6 +1489,11 @@
       "child_lei": "TEST00MQAW5HO72MA343",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00MQAW5HO72MA343",
         "role": "direct",
@@ -1329,6 +1526,11 @@
       "child_lei": "TEST00MQAW5HO72MA343",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00MQAW5HO72MA343",
         "role": "ultimate",
@@ -1361,6 +1563,11 @@
       "child_lei": "TEST00MWUV12VP51SD83",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00MWUV12VP51SD83",
         "role": "direct",
@@ -1393,6 +1600,11 @@
       "child_lei": "TEST00MWUV12VP51SD83",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00MWUV12VP51SD83",
         "role": "ultimate",
@@ -1425,6 +1637,11 @@
       "child_lei": "TEST00NLEUNOT4RLHG91",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00NLEUNOT4RLHG91",
         "role": "direct",
@@ -1457,6 +1674,11 @@
       "child_lei": "TEST00NLEUNOT4RLHG91",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00NLEUNOT4RLHG91",
         "role": "ultimate",
@@ -1489,6 +1711,11 @@
       "child_lei": "TEST00O308Z10Q2ILT13",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00O308Z10Q2ILT13",
         "role": "direct",
@@ -1521,6 +1748,11 @@
       "child_lei": "TEST00O308Z10Q2ILT13",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00O308Z10Q2ILT13",
         "role": "ultimate",
@@ -1553,6 +1785,11 @@
       "child_lei": "TEST00OMTOGX9Z6IN826",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00OMTOGX9Z6IN826",
         "role": "direct",
@@ -1585,6 +1822,11 @@
       "child_lei": "TEST00OMTOGX9Z6IN826",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00OMTOGX9Z6IN826",
         "role": "ultimate",
@@ -1617,6 +1859,11 @@
       "child_lei": "TEST00PTM582Z8F2S919",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00PTM582Z8F2S919",
         "role": "direct",
@@ -1649,6 +1896,11 @@
       "child_lei": "TEST00PTM582Z8F2S919",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00PTM582Z8F2S919",
         "role": "ultimate",
@@ -1681,6 +1933,11 @@
       "child_lei": "TEST00PYMIZZ9B75I024",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00PYMIZZ9B75I024",
         "role": "direct",
@@ -1713,6 +1970,11 @@
       "child_lei": "TEST00PYMIZZ9B75I024",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00PYMIZZ9B75I024",
         "role": "ultimate",
@@ -1745,6 +2007,11 @@
       "child_lei": "TEST00R8J7OTMF1AQX48",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00R8J7OTMF1AQX48",
         "role": "direct",
@@ -1777,6 +2044,11 @@
       "child_lei": "TEST00R8J7OTMF1AQX48",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00R8J7OTMF1AQX48",
         "role": "ultimate",
@@ -1809,6 +2081,12 @@
       "child_lei": "TEST00SOQMU4ZX8UHK57",
       "role": "direct",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00SOQMU4ZX8UHK57",
         "role": "direct",
@@ -1830,6 +2108,12 @@
       "child_lei": "TEST00SOQMU4ZX8UHK57",
       "role": "ultimate",
       "observation": "NO_EVIDENCE_BOTH",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before",
+        "after"
+      ],
       "before": {
         "child_lei": "TEST00SOQMU4ZX8UHK57",
         "role": "ultimate",
@@ -1851,6 +2135,11 @@
       "child_lei": "TEST00TMK9T49CEL2767",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00TMK9T49CEL2767",
         "role": "direct",
@@ -1883,6 +2172,11 @@
       "child_lei": "TEST00TMK9T49CEL2767",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00TMK9T49CEL2767",
         "role": "ultimate",
@@ -1915,6 +2209,11 @@
       "child_lei": "TEST00TRLGPML17ONA17",
       "role": "direct",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00TRLGPML17ONA17",
         "role": "direct",
@@ -1947,6 +2246,11 @@
       "child_lei": "TEST00TRLGPML17ONA17",
       "role": "ultimate",
       "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_required": false,
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
       "before": {
         "child_lei": "TEST00TRLGPML17ONA17",
         "role": "ultimate",
