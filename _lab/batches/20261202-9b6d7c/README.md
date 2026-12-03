@@ -19,7 +19,7 @@
 | P13 剪枝的归属 | 基础系统 | 源码顺序深度优先 SLD、按调用刷新变量、带 occurs-check 的有限树合一、调用边界剪枝与分支证明恢复 | 研发与独立终验通过 | [运行与源码](../../../cut-scope--9b6d7c--p13/README.md) · [体验](../../../cut-scope--9b6d7c--p13/evidence/proofs.txt) · [验收](../../../cut-scope--9b6d7c--p13/reviews/systems-final.md) |
 | P14 闭圈乘法 | 基础系统 | 上下粘合两张平面配对图，用具名边追踪外端通路和纯内圈；每圈贡献形式因子 δ。按基图归并稀疏整数多项式得到和式乘积及相消。 | 研发与独立终验通过 | [运行与源码](../../../loop-product--9b6d7c--p14/README.md) · [体验](../../../loop-product--9b6d7c--p14/examples/first.svg) · [验收](../../../loop-product--9b6d7c--p14/reviews/systems-final.md) |
 | P15 开行时钟 | 工程与科研 | 初始关闭的单个只读银行串行执行 PRE、ACT、RD。依据队首与开行命中优先两种规则，重放相同到达流，逐拍核对命令、排队与忙闲差，再改变一个到达时刻寻找完工次序的翻转点。 | 研发与独立终验通过 | [运行与源码](../../../open-row-clock--9b6d7c--p15/README.md) · [体验](../../../open-row-clock--9b6d7c--p15/evidence/late-demo.txt) · [文献](../../../open-row-clock--9b6d7c--p15/reviews/theory-final.md) · [方法](../../../open-row-clock--9b6d7c--p15/reviews/method-final.md) · [验收](../../../open-row-clock--9b6d7c--p15/reviews/systems-final.md) |
-| P16 方格航线 | 工程与科研 | 有理时刻合并格线相交，计算单回合穿边词在方格上的置换轨道；同刻触及两边时从角点等价类取得首触证书。 | 待终验 | [运行与源码](../../../square-voyages--9b6d7c--p16/README.md) · [体验](../../../square-voyages--9b6d7c--p16/static/order-study.html) |
+| P16 方格航线 | 工程与科研 | 有理时刻合并格线相交，计算单回合穿边词在方格上的置换轨道；同刻触及两边时从角点等价类取得首触证书。 | 研发与独立终验通过 | [运行与源码](../../../square-voyages--9b6d7c--p16/README.md) · [体验](../../../square-voyages--9b6d7c--p16/static/order-study.html) · [方法](../../../square-voyages--9b6d7c--p16/reviews/method-v4-final.md) · [文献](../../../square-voyages--9b6d7c--p16/reviews/theory-v4-final.md) · [验收](../../../square-voyages--9b6d7c--p16/reviews/systems-final.md) |
 
 ## 从源码运行
 

@@ -6,19 +6,52 @@
   "category": "F",
   "core_mechanism": "有理时刻合并格线相交，计算单回合穿边词在方格上的置换轨道；同刻触及两边时从角点等价类取得首触证书。",
   "version": "V4",
-  "status": "待终验",
-  "keywords": ["方格曲面", "平移曲面", "首返时间", "穿边词", "置换", "亏格", "square-tiled surface", "monodromy"],
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "方格曲面",
+    "平移曲面",
+    "首返时间",
+    "穿边词",
+    "置换",
+    "亏格",
+    "square-tiled surface",
+    "monodromy"
+  ],
   "run": "python3 voyage.py --serve 7416",
   "demo": "static/order-study.html",
-  "review": "reviews/",
+  "review": "reviews/method-v4-final.md",
   "evidence": [
-    {"source":"src/voyages.py","artifact":"evidence/diagonal-flight.json"},
-    {"source":"tests/walker.py","artifact":"evidence/v0.json"},
-    {"source":"tests/experiment.py","artifact":"evidence/experiment.csv"},
-    {"source":"tests/certificate.py","artifact":"tests/test_certificate.py"},
-    {"source":"static/app.js","artifact":"evidence/v2-browser.txt"},
-    {"source":"study.py","artifact":"evidence/order-study.json"},
-    {"source":"tests/study_browser.py","artifact":"evidence/v3-browser.txt"},
-    {"source":"tests/audit_v4.py","artifact":"evidence/v4-field-audit.txt"}
+    {
+      "source": "src/voyages.py",
+      "artifact": "evidence/diagonal-flight.json"
+    },
+    {
+      "source": "tests/walker.py",
+      "artifact": "evidence/v0.json"
+    },
+    {
+      "source": "tests/experiment.py",
+      "artifact": "evidence/experiment.csv"
+    },
+    {
+      "source": "tests/certificate.py",
+      "artifact": "tests/test_certificate.py"
+    },
+    {
+      "source": "static/app.js",
+      "artifact": "evidence/v2-browser.txt"
+    },
+    {
+      "source": "study.py",
+      "artifact": "evidence/order-study.json"
+    },
+    {
+      "source": "tests/study_browser.py",
+      "artifact": "evidence/v3-browser.txt"
+    },
+    {
+      "source": "tests/audit_v4.py",
+      "artifact": "evidence/v4-field-audit.txt"
+    }
   ]
 }

@@ -283,5 +283,32 @@
         "code_commit": "18e89b0cefd40a99f14346e6a7d6b970e8667be8"
       }
     ]
+  },
+  {
+    "slot": "P16",
+    "project_id": "20261202-9b6d7c-P16",
+    "owner": "/root/p16",
+    "research": true,
+    "demand": false,
+    "final_reviews": [
+      {
+        "agent": "/root/review_method",
+        "path": "reviews/method-v4-final.md",
+        "sha256": "ed1d1ebe3c627009b0beb85f2e0749f7920c5c36a7fe517a473aa21ef5f24af5",
+        "code_commit": "d49363e1eacf240d265e7cd3fcc21a2b565d9398"
+      },
+      {
+        "agent": "/root/review_theory",
+        "path": "reviews/theory-v4-final.md",
+        "sha256": "b22e964ae3a62689f48a13d0b32bf3bbb993f230e867f7fce2bd4c05964f4af8",
+        "code_commit": "d49363e1eacf240d265e7cd3fcc21a2b565d9398"
+      },
+      {
+        "agent": "/root/review_systems",
+        "path": "reviews/systems-final.md",
+        "sha256": "9ee72fab9007ad7c7f6dc581dee74731b3f03ad19d7c60c5d3d9930d6f96d060",
+        "code_commit": "d49363e1eacf240d265e7cd3fcc21a2b565d9398"
+      }
+    ]
   }
 ]
