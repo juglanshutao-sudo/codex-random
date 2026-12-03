@@ -1,0 +1,5 @@
+Independent move values and captures match all 128 endgame subsets / 448 legal edges.
+Seven first-edge projections match the coordinate oracle; 7 forward/back steps preserve the live match.
+D1–D2: expected / reached [4, 4], sequence [('D1–D2', 1), ('E1–E2', 1), ('E2–E3', 0), ('D2–D3', 1), ('C2–C3', 1), ('B2–B3', 1), ('A2–A3', 1)]
+E1–E2: expected / reached [6, 2], sequence [('E1–E2', 0), ('D1–D2', 2), ('E2–E3', 0), ('D2–D3', 1), ('C2–C3', 1), ('B2–B3', 1), ('A2–A3', 1)]
+Saved lines restored both complete records and scores after reload.

@@ -1,0 +1,6 @@
+step_limit at step 4
+t=0  pc=0  queue=011  | head=0  rule=00  append=ε
+t=1  pc=1  queue=11  | head=1  rule=010  append=010
+t=2  pc=2  queue=1010  | head=1  rule=11  append=11
+t=3  pc=0  queue=01011  | head=0  rule=00  append=ε
+t=4  pc=1  queue=1011  [step_limit: 4/4 steps used; unknown]

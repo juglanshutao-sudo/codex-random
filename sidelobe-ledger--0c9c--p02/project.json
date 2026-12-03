@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-0c9c263bc407-P02",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "射电成像学习者",
+  "main_user_action": "调整干涉覆盖与点源分离并复现实验",
+  "core_mechanism": "基于合成可见度的脏波束与 Högbom CLEAN 盲源恢复对照",
+  "project_path": "sidelobe-ledger--0c9c--p02",
+  "title": "Sidelobe Ledger",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "README.md",
+  "demo": "results/example.png",
+  "run": "python -B experiment.py sweep --out replay",
+  "review": "reviews/",
+  "review_evidence": [
+    "reviews/sources-p07.md",
+    "reviews/method-p06.md",
+    "reviews/reproduction-p03.md"
+  ],
+  "independent_reviewers": [
+    "/root/p07",
+    "/root/p06",
+    "/root/p03"
+  ],
+  "exploratory": true,
+  "demand_driven": false,
+  "verified_code_commit": "f9712e09caa6802955beb70842635b8be47b7b2d"
+}

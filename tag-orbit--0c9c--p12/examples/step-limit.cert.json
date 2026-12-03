@@ -1,0 +1,22 @@
+{
+  "format": "tag-orbit/1",
+  "machine": {
+    "initial": "011",
+    "program": [
+      "00",
+      "010",
+      "11"
+    ]
+  },
+  "limits": {
+    "steps": 4,
+    "cells": 8192
+  },
+  "outcome": "step_limit",
+  "steps": 4,
+  "repeat_from": null,
+  "final": [
+    1,
+    "1011"
+  ]
+}

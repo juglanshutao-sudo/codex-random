@@ -1,0 +1,9 @@
+step_limit at step 3
+t=0  pc=0  queue=00000000000000000000000000000000…0000000000000000 (80 bits)  | head=0  rule=ε  append=ε
+    queue[35:45] = 0000101000  (length 80)
+t=1  pc=0  queue=00000000000000000000000000000000…0000000000000000 (79 bits)  | head=0  rule=ε  append=ε
+    queue[35:45] = 0001010000  (length 79)
+t=2  pc=0  queue=00000000000000000000000000000000…0000000000000000 (78 bits)  | head=0  rule=ε  append=ε
+    queue[35:45] = 0010100000  (length 78)
+t=3  pc=0  queue=00000000000000000000000000000000…0000000000000000 (77 bits)  [step_limit: 3/3 steps used; unknown]
+    queue[35:45] = 0101000000  (length 77)
