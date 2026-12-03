@@ -50,11 +50,11 @@ def one_seed(p, g, rho, lengths, seed, horizon=25, test_episodes=192, archive=No
     return rows, {"first_training_path": train[0].tolist(), "first_test_path": test[0].tolist()}
 
 
-def analyze(p, g, rho, lengths, seed, horizon=25, test_episodes=192):
+def analyze(p, g, rho, lengths, seed, horizon=25, test_episodes=192, lags=(2,3)):
     joint = ensemble_triples(p,g,rho,[1]*horizon)
     rows, paths = one_seed(p,g,rho,lengths,seed,horizon,test_episodes)
     return {"matrix": p.tolist(), "groups": g.tolist(), "initial": rho.tolist(),
-            "stationary_diagnostics": stationary_diagnostics(p,g),
+            "stationary_diagnostics": stationary_diagnostics(p,g,lags),
             "episode_horizon": horizon, "test_episodes": test_episodes,
             "exact_episode_triples": joint.tolist(), "exact_episode": theory(joint),
             "history_witness": example_histories(joint), "paired_scores": rows, **paths}

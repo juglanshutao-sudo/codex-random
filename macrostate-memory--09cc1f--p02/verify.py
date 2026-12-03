@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
+from chain_checks import near_check, xor_check
 from experiment import one_seed
 from model import (counts, filter_loss, generated, initial_distribution, normalize_counts,
                    stationary, stationary_diagnostics, validate)
@@ -40,6 +41,23 @@ class Mechanisms(unittest.TestCase):
         self.assertEqual(rows[0]["unseen_histories"],15)
         self.assertTrue(all(r["loss2"]>=0 for r in rows))
 
+    def test_weak_bridge_stationary_and_conditional_information(self):
+        evidence = near_check()
+        self.assertEqual(evidence["max_abs_error"],0)
+        self.assertGreater(evidence["diagnostics"]["cmi"],0)
+
+    def test_stationary_mass_below_output_range(self):
+        e = 2.**-600
+        p,g = validate([[1,e,0,0],[.5,.5,e,0],[0,.5,.5,e],[0,0,.5,.5]],[0,0,1,1])
+        with self.assertRaisesRegex(ValueError,"output range"):
+            stationary(p)
+
+    def test_xor_false_negative_and_third_lag(self):
+        report = xor_check()
+        self.assertEqual(len(report["paired_scores"]),48)
+        self.assertEqual([s["order2_wins"] for s in report["means"]],[16,16,16])
+        self.assertAlmostEqual(report["diagnostics"]["lag_scan"][1]["ck_max"],.18)
+
     def test_invalid_inputs(self):
         p,g = generated(.05,0,.5)
         for matrix,groups in [(p[:-1],g),(p,[0,0,2,3]),(p*2,g),(p,[0.,0.,1.,1.])]:
@@ -61,6 +79,8 @@ class Mechanisms(unittest.TestCase):
         self.assertEqual(doc["paired_scores"][0]["n"],7)
         error = subprocess.run(cmd+["--lengths","-1"],capture_output=True,text=True)
         self.assertEqual(error.returncode,2)
+        bad_lag = subprocess.run(cmd+["--lags","0"],capture_output=True,text=True)
+        self.assertEqual(bad_lag.returncode,2)
 
     def test_training_prefix_and_independent_test(self):
         p,g = generated(.4,.45,.5)

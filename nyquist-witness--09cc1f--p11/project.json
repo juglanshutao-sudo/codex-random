@@ -8,11 +8,30 @@
   "user": "反馈控制学习者与课程设计者",
   "mechanism": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
   "form": "离线 Python 命令行与配对数值实验",
-  "keywords": ["Nyquist", "winding number", "feedback stability", "adaptive sampling"],
+  "keywords": [
+    "Nyquist",
+    "winding number",
+    "feedback stability",
+    "adaptive sampling"
+  ],
   "directory": "nyquist-witness--09cc1f--p11",
   "run": "python -B run.py examples/lesson.json --out replay",
   "verify": "python -B verify.py",
   "demo": "evidence/v1/outcomes.svg",
-  "version": "V1",
-  "status": "待独立评审"
+  "version": "V3",
+  "status": "已根据三方意见修订，待最终独立复验",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0/stdout.txt",
+    "evidence/v1/trials.csv",
+    "evidence/v1/summary.json",
+    "evidence/v1/outcomes.svg",
+    "evidence/v2/NOTES.md",
+    "evidence/v2/before.txt",
+    "evidence/v2/verification.txt",
+    "evidence/v3/PROTOCOL.md",
+    "evidence/v3/matrix.csv",
+    "evidence/v3/effects.csv",
+    "evidence/v3/trials.csv.gz"
+  ]
 }

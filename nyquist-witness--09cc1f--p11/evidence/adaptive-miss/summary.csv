@@ -1,3 +1,3 @@
-method,gain,budget,evaluations,p,w,z_est,status,boundary_omega,max_step,min_sample,min_chord,turns_raw,reference_z,outcome,contour
-fixed,0.005002050019999729,16,16,0,0,0,stable,,0.0017100209971365385,0.9994467044464828,0.9994467044464828,-6.359944357893212e-20,2,wrong,gain-00-fixed.csv
-adaptive,0.005002050019999729,16,16,0,0,0,stable,,2.365475900507898,0.7072270758647593,0.31048625738670177,-3.6359254393683326e-17,2,wrong,gain-00-adaptive.csv
+method,gain,budget,evaluations,p,w,z_raw,z_est,status,boundary_omega,open_axis_omega,max_step,min_sample,min_chord,turns_raw,reference_z,outcome,contour
+fixed,0.005002050019999729,16,16,0,0,0,0,stable,,,0.0017100209971365385,0.9994467044464828,0.9994467044464828,-6.359944357893212e-20,2,wrong,gain-00-fixed.csv
+adaptive,0.005002050019999729,16,16,0,0,0,0,stable,,,2.365475900507898,0.7072270758647593,0.31048625738670177,-3.6359254393683326e-17,2,wrong,gain-00-adaptive.csv

@@ -144,6 +144,9 @@ def source_spec(arg):
 
 def inspect(roms, sources, stack, report):
     sizes = {key[0] for key, merges in roms.values()}
+    keys = {(key[0], int(key[1], 16)) for key, _ in roms.values()}
+    scan = report["scan"] = {"non_directory": 0, "skipped_size": 0, "skipped_crc": 0,
+                             "hashed_members": 0, "hashed_bytes": 0}
     labels = set(roms)
     for _, merges in roms.values():
         labels.update(merges)
@@ -153,10 +156,20 @@ def inspect(roms, sources, stack, report):
             raise Blocked(f"Source outside target ancestry: {owner}={path}")
         z = stack.enter_context(zipfile.ZipFile(path))
         for ordinal, info in enumerate(z.infolist()):
-            if info.is_dir() or (info.file_size not in sizes and info.filename not in labels):
+            if info.is_dir():
                 continue
+            scan["non_directory"] += 1
+            if info.filename not in labels:
+                if info.file_size not in sizes:
+                    scan["skipped_size"] += 1
+                    continue
+                if (info.file_size, info.CRC) not in keys:
+                    scan["skipped_crc"] += 1
+                    continue
             with z.open(info) as stream:
                 actual = fingerprint(stream)
+            scan["hashed_members"] += 1
+            scan["hashed_bytes"] += actual[0]
             evidence = {"source_id": source_id, "machine": owner, "archive": str(path),
                         "ordinal": ordinal, "member": info.filename, **fields(actual)}
             candidate = (evidence, actual, z, info)
@@ -223,7 +236,7 @@ def main():
     try:
         roms = load_manifest(args.xml, args.machine, report)
         with ExitStack() as stack:
-            if not report["blockers"]:
+            if roms:
                 winners = inspect(roms, args.source, stack, report)
                 if not report["blockers"]:
                     repack(staging, winners)

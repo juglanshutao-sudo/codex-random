@@ -40,11 +40,8 @@ def draw(summary, path):
     path.write_text("\n".join(parts+["</g></svg>"])+"\n")
 
 
-def study(out):
-    out.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(27411)
-    rows, cell, primary = [], defaultdict(Counter), defaultdict(Counter)
-    diffs = defaultdict(int)
+def systems(seed):
+    rng = random.Random(seed)
     for block in range(16):
         w = 10**rng.uniform(-.55,.55)
         a = w*10**rng.uniform(-.65,.65)
@@ -56,22 +53,30 @@ def study(out):
             low = w/137
             for ratio in (.92,1.02,1.4):
                 k = float(kc*ratio)
-                for budget in (24,48,96):
-                    pair = {}
-                    for method in ("fixed","adaptive"):
-                        r, _ = estimate(loop, k, low, radius, budget, method)
-                        truth = reference(loop, k)
-                        outcome = score(r,truth)
-                        assert r["evaluations"] == budget and truth == (2 if ratio>1 else 0)
-                        rows.append(dict(block=block,omega=w,a=a,zeta=zeta,ratio=ratio,kcrit=kc,
-                                         numerator="[1]",denominator=json.dumps(d.tolist()),omega_min=low,radius=radius,
-                                         **r,reference_z=truth,outcome=outcome))
-                        cell[budget,method,zeta,ratio][outcome] += 1
-                        pair[method] = (outcome=="correct")
-                        if zeta <= .01 and ratio > 1:
-                            primary[f"{budget}_{method}"][outcome] += 1
-                    if zeta<=.01 and ratio>1 and budget==48:
-                        diffs[block] += int(pair["adaptive"]) - int(pair["fixed"])
+                yield block,w,a,zeta,ratio,kc,k,low,radius,loop
+
+
+def study(out):
+    out.mkdir(parents=True, exist_ok=True)
+    rows, cell, primary = [], defaultdict(Counter), defaultdict(Counter)
+    diffs = defaultdict(int)
+    for block,w,a,zeta,ratio,kc,k,low,radius,loop in systems(27411):
+        for budget in (24,48,96):
+            pair = {}
+            for method in ("fixed","adaptive"):
+                r, _ = estimate(loop, k, low, radius, budget, method)
+                truth = reference(loop, k)
+                outcome = score(r,truth)
+                assert r["evaluations"] == budget and truth == (2 if ratio>1 else 0)
+                rows.append(dict(block=block,omega=w,a=a,zeta=zeta,ratio=ratio,kcrit=kc,
+                                 numerator="[1]",denominator=json.dumps(loop.d.tolist()),omega_min=low,radius=radius,
+                                 **r,reference_z=truth,outcome=outcome))
+                cell[budget,method,zeta,ratio][outcome] += 1
+                pair[method] = (outcome=="correct")
+                if zeta <= .01 and ratio > 1:
+                    primary[f"{budget}_{method}"][outcome] += 1
+            if zeta<=.01 and ratio>1 and budget==48:
+                diffs[block] += int(pair["adaptive"]) - int(pair["fixed"])
     table(out/"trials.csv", rows, list(rows[0]))
     cells = [dict(budget=b,method=m,zeta=z,ratio=r,correct=c["correct"],wrong=c["wrong"],undecided=c["undecided"])
              for (b,m,z,r),c in sorted(cell.items())]

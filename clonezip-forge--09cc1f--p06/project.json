@@ -20,8 +20,8 @@
     "分卷",
     "街机ROM"
   ],
-  "status": "V1 待独立审核",
-  "version": "V1",
+  "status": "V3 待独立复验",
+  "version": "V3",
   "run": "python3 clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
   "demo": "evidence/rebuilt/audit.json",
   "stages": "STAGES.md",
@@ -35,6 +35,15 @@
       "evidence/rebuilt/clockj.zip",
       "evidence/native.json",
       "evidence/tests.txt"
+    ],
+    "V2": [
+      "evidence/v2-tests.txt"
+    ],
+    "V3": [
+      "evidence/v3-tests.txt",
+      "evidence/v2-scan.json",
+      "evidence/v3-scan.json",
+      "evidence/v3-native.json"
     ]
   },
   "demand_evidence": "brief.json"

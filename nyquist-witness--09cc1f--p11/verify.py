@@ -1,5 +1,6 @@
 """Regression checks; writes replay files only into a temporary directory."""
 import csv
+import gzip
 import json
 import math
 import tempfile
@@ -7,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from nyquist import Loop, estimate, reference, score
+from nyquist import METHODS, Loop, estimate, reference, score
 from run import process
 
 ROOT = Path(__file__).resolve().parent
@@ -19,7 +20,70 @@ def case(n, d, k, method="adaptive", radius=150, budget=64):
     return r, path, reference(loop,k)
 
 
+def check_boundaries():
+    count = 0
+    for multiplicity in (1,2,3,4):
+        for omega in (.125,1.,8.):
+            d = np.polynomial.polynomial.polypow([omega**2,0.,1.],multiplicity)[::-1]
+            loop = Loop.build([1],d)
+            for method in METHODS:
+                r,path = estimate(loop,1,.031,900,48,method)
+                assert r["status"]=="open_axis_pole" and r["evaluations"]==0 and not path
+                assert math.isclose(r["open_axis_omega"],omega,rel_tol=1e-9)
+                assert r["p"] is None and r["z_est"] is None and r["z_raw"] is None
+                assert reference(loop,0) is None
+                count += 1
+    # Repeated imaginary poles in mixed parity; resolved low-damping controls.
+    for method in METHODS:
+        mixed = np.polymul([1,2], np.polymul([1,0,4],[1,0,4]))
+        r,_,_=case([1],mixed,0.1,method)
+        assert r["status"]=="open_axis_pole" and math.isclose(r["open_axis_omega"],2.)
+        for damping in (.03,.003,.00003):
+            r,_,truth = case([1],[1,2*damping,1],.2,method)
+            assert r["open_axis_omega"] is None and truth==0
+        for k,omega in ((1,0.),(8,math.sqrt(3))):
+            d=[1,-1] if k==1 else [1,3,3,1]
+            r,_,truth=case([1],d,k,method)
+            assert r["status"]=="critical_point" and r["z_est"] is None and truth is None
+            assert r["z_raw"] is not None and math.isclose(r["boundary_omega"],omega)
+    for k,want in ((7.999,0),(8.001,2)):
+        r,_,truth=case([1],[1,3,3,1],k,"adaptive",radius=100)
+        assert r["z_est"]==truth==want
+        r,_,truth=case([1],[1,3,3,1],k,"fixed",radius=100)
+        assert r["status"]=="budget_unresolved" and r["z_est"] is None and r["z_raw"] is not None
+    print(f"PASS: {count} open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.")
+
+
+def check_ablation():
+    with gzip.open(ROOT/"evidence/v3/trials.csv.gz","rt") as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==4608
+    groups=Counter()
+    for i in range(0,len(rows),4):
+        quartet=rows[i:i+4]
+        assert [r["method"] for r in quartet]==list(METHODS)
+        for key in ("seed","block","omega","a","zeta","ratio","gain","budget","radius","omega_min","reference_z"):
+            assert len({r[key] for r in quartet})==1
+        for r in quartet:
+            assert r["evaluations"]==r["budget"]
+            assert bool(r["z_est"]) == (r["status"] in ("stable","unstable"))
+            groups[r["seed"],"all",r["budget"],r["method"],r["outcome"]]+=1
+            if float(r["zeta"])<=.01 and float(r["ratio"])>1:
+                groups[r["seed"],"primary",r["budget"],r["method"],r["outcome"]]+=1
+    with (ROOT/"evidence/v3/matrix.csv").open() as f:
+        matrix=list(csv.DictReader(f))
+    assert len(matrix)==48
+    for r in matrix:
+        for outcome in ("correct","wrong","undecided"):
+            key=(r["seed"],r["group"],r["budget"],r["method"],outcome)
+            assert int(r[outcome])==groups[key]
+    assert groups["27411","primary","48","anchored_static","correct"] == 19
+    print("PASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.")
+
+
 def main():
+    check_boundaries()
+    check_ablation()
     for method in ("fixed","adaptive"):
         for k,z,w,p,label in [(0,1,0,1,"unstable"),(2,0,1,1,"stable")]:
             r,path,t = case([1],[1,-1],k,method)

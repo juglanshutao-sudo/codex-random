@@ -57,3 +57,5 @@ python3 examples/native_demo.py --mame mame --zip /path/to/supertnk.zip
 ```
 
 [实测阶段记录](STAGES.md) · [官方样本核对单](evidence/native.json) · [原创三片样本的审计](evidence/rebuilt/audit.json) · [自测结果](evidence/tests.txt)
+
+存在 CHD 等无法打包的依赖时，可解析的常规 ROM 仍列在审计中。对目录中与名称无关且大小或 CRC 不可能匹配的条目，程序跳过解压。已选成员始终核验实际数据；扫描统计见 audit.json 的 scan。用 `python3 -B examples/scan_study.py` 可以重建带 384 个干扰芯片的负载。[版本对照与原生验证](STAGES.md)

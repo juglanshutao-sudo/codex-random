@@ -43,23 +43,35 @@ def exterior_safe(loop, k, r):
     return d_tail + n_tail < 1 - 1e-12
 
 
-def boundary_frequency(loop, k):
-    # Check only for common positive q=w² of E(q), O(q) on the imaginary axis.
-    # Does not count roots in either half-plane or evaluate the frequency response.
-    c = np.polyadd(loop.d, k*loop.n)[::-1]
-    if abs(c[0]) <= 1e-13 * (abs(loop.d[-1]) + abs(k*loop.n[-1])):
+def axis_frequency(polynomial):
+    """Find a possible imaginary-axis root of a real polynomial, including repeats."""
+    c = np.asarray(polynomial)[::-1]
+    if c[0] == 0:
         return 0.0
-    e = np.trim_zeros(c[::2] * (-1.)**np.arange(len(c[::2])), "b")
-    o = np.trim_zeros(c[1::2] * (-1.)**np.arange(len(c[1::2])), "b")
-    polys = [v for v in (e, o) if len(v)]
-    probe = min(polys, key=len)
-    for z in np.roots(probe[::-1]):
-        if z.real <= 0 or abs(z.imag) > 1e-9*abs(z.real):
-            continue
-        q = z.real
-        if all(abs(horner(v[::-1], q)) <= 1e-12*horner(abs(v[::-1]), q) for v in polys):
-            return float(math.sqrt(q))
+    even = np.trim_zeros(c[::2] * (-1.)**np.arange(len(c[::2])), "b")
+    odd = np.trim_zeros(c[1::2] * (-1.)**np.arange(len(c[1::2])), "b")
+    parts = [v[::-1] for v in (even, odd) if len(v)]
+    # A real root of multiplicity m is simple in the (m-1)th derivative.
+    # Test projected candidates against BOTH original parity polynomials.
+    # Separate relative scales prevent a small odd part from vanishing by normalization.
+    probe = min(parts, key=len)
+    for order in reversed(range(len(probe)-1)):
+        for root in np.roots(np.polyder(probe, order)):
+            q = float(root.real)
+            if q > 0 and all(abs(horner(v, q)) <= 1e-12*horner(abs(v), q) for v in parts):
+                return math.sqrt(q)
     return None
+
+
+def boundary_frequency(loop, k):
+    poly = np.polyadd(loop.d, k*loop.n)
+    if abs(poly[-1]) <= 1e-13 * (abs(loop.d[-1]) + abs(k*loop.n[-1])):
+        return 0.0
+    return axis_frequency(poly)
+
+
+class UnresolvedResponse(ArithmeticError):
+    """Horner division is not reliable at this sampled point."""
 
 
 def chord_distance(a, b):
@@ -76,7 +88,7 @@ def turn(a, b):
     return cmath.phase(b/a)
 
 
-def adaptive_axis(loop, low, high, count, response):
+def pole_seeds(loop, low, high, count):
     # Open-loop poles locate possible rapid changes; no closed-loop roots are available.
     seeds = [0., low, high]
     for p in sorted(loop.poles, key=lambda p: (abs(p.real), p.imag)):
@@ -85,6 +97,25 @@ def adaptive_axis(loop, low, high, count, response):
         for center in (p.imag, p.imag + abs(p.real), p.imag - abs(p.real)):
             if low < center < high and center not in seeds and len(seeds) < count:
                 seeds.append(float(center))
+    return seeds
+
+
+def static_axis(seeds, low, high, count, response):
+    interior = np.geomspace(low, high, count-len(seeds)+2)[1:-1]
+    grid = set(seeds).union(interior)
+    # Handle a supplied pole anchor coinciding exactly with an interior log node.
+    while len(grid) < count:
+        freq = sorted(w for w in grid if w > 0)
+        left, right = max(zip(freq, freq[1:]), key=lambda pair: math.log(pair[1]/pair[0]))
+        mid = math.sqrt(left)*math.sqrt(right)
+        if not left < mid < right:
+            raise ValueError("static frequency grid cannot provide distinct points")
+        grid.add(mid)
+    return [(w,response(1j*w)) for w in sorted(grid)]
+
+
+def adaptive_axis(loop, low, high, count, response, *, anchors=True):
+    seeds = pole_seeds(loop, low, high, count) if anchors else [0., low, high]
     base = np.geomspace(low, high, min(6, count-1))
     for w in base:
         if w not in seeds and len(seeds) < count:
@@ -115,21 +146,28 @@ def adaptive_axis(loop, low, high, count, response):
     return sorted(values.items())
 
 
+METHODS = ("fixed", "anchored_static", "unanchored_adaptive", "adaptive")
+
+
 def estimate(loop, gain, low, radius, budget, method):
     k, low, radius = map(float, (gain, low, radius))
     if not all(map(math.isfinite, (k, low, radius))) or not 0 < low < radius:
         raise ValueError("gain and band must be finite; require 0 < omega_min < radius")
-    if type(budget) is not int or not 8 <= budget <= 10000 or method not in ("fixed", "adaptive"):
-        raise ValueError("require integer budget 8..10000 and method fixed or adaptive")
+    if type(budget) is not int or not 8 <= budget <= 10000 or method not in METHODS:
+        raise ValueError(f"require integer budget 8..10000 and method from {METHODS}")
     poles = loop.poles
     p_count = int(sum(p.real > 0 for p in poles))
-    result = dict(method=method, gain=k, budget=budget, evaluations=0, p=p_count,
-                  w=None, z_est=None, status="", boundary_omega=None,
+    result = dict(method=method, gain=k, budget=budget, evaluations=0, p=None,
+                  w=None, z_raw=None, z_est=None, status="", boundary_omega=None, open_axis_omega=None,
                   max_step=None, min_sample=None, min_chord=None, turns_raw=None)
 
-    if any(abs(p.real) <= 1e-10*max(abs(p), 1e-12) for p in poles):
+    axis = axis_frequency(loop.d)
+    near_pole = next((p for p in poles if abs(p.real) <= 1e-10*max(abs(p), 1e-12)), None)
+    if axis is not None or near_pole is not None:
+        result["open_axis_omega"] = axis if axis is not None else abs(near_pole.imag)
         result["status"] = "open_axis_pole"
         return result, []
+    result["p"] = p_count
     if not exterior_safe(loop, k, radius):
         result["status"] = "radius_unverified"
         return result, []
@@ -138,19 +176,32 @@ def estimate(loop, gain, low, radius, budget, method):
 
     def response(s):
         result["evaluations"] += 1
-        return 1 + k*horner(loop.n,s)/horner(loop.d,s)
+        den = horner(loop.d, s)
+        scale = horner(abs(loop.d), abs(s))
+        if abs(den) <= 32*np.finfo(float).eps*scale:
+            raise UnresolvedResponse
+        value = 1 + k*horner(loop.n,s)/den
+        if not cmath.isfinite(value):
+            raise UnresolvedResponse
+        return value
 
     arcs = max(2, min(12, budget//8))
     count = budget - arcs
-    if method == "adaptive":
-        axis = adaptive_axis(loop, low, radius, count, response)
-    else:
-        omega = [0., *np.geomspace(low, radius, count-1)]
-        axis = [(f, response(1j*f)) for f in omega]
-    pos = [("axis", 1j*f, complex(value)) for f, value in axis]
-    for i in range(1, arcs+1):
-        s = complex(radius) if i == arcs else radius*cmath.exp(1j*math.pi/2*(1-i/arcs))
-        pos.append(("arc", s, complex(response(s))))
+    try:
+        if method == "adaptive":
+            axis = adaptive_axis(loop, low, radius, count, response)
+        elif method == "unanchored_adaptive":
+            axis = adaptive_axis(loop, low, radius, count, response, anchors=False)
+        else:
+            seeds = pole_seeds(loop, low, radius, count) if method == "anchored_static" else [0., low, radius]
+            axis = static_axis(seeds, low, radius, count, response)
+        pos = [("axis", 1j*f, complex(value)) for f, value in axis]
+        for i in range(1, arcs+1):
+            s = complex(radius) if i == arcs else radius*cmath.exp(1j*math.pi/2*(1-i/arcs))
+            pos.append(("arc", s, complex(response(s))))
+    except UnresolvedResponse:
+        result["status"] = "response_unresolved"
+        return result, []
     full = [(*v, False) for v in pos] + [(part,s.conjugate(),f.conjugate(),True)
                                            for part,s,f in pos[-2::-1]]
     steps = [turn(a[2], b[2]) for a,b in zip(full,full[1:])]
@@ -158,21 +209,32 @@ def estimate(loop, gain, low, radius, budget, method):
     w = round(turns)
     d_chord = min(chord_distance(a[2], b[2]) for a,b in zip(full,full[1:]))
     d_node = min(abs(p[2]) for p in full)
-    result.update(w=w, z_est=p_count-w, max_step=max(map(abs, steps)),
+    result.update(w=w, z_raw=p_count-w, max_step=max(map(abs, steps)),
                   turns_raw=turns, min_sample=d_node, min_chord=d_chord)
     if crossing is not None or d_node < 1e-10:
         result["status"] = "critical_point"
     elif result["max_step"] > 2.7 or d_chord < 1e-6 or p_count < w or abs(turns-w) > 1e-7:
         result["status"] = "budget_unresolved"
     else:
+        result["z_est"] = p_count-w
         result["status"] = "stable" if p_count == w else "unstable"
     return result, full
 
 
 def reference(loop, k):
-    roots = np.roots(np.polyadd(loop.d, k*loop.n))
-    boundary = any(abs(r.real) <= 1e-9*max(abs(r),1e-12) for r in roots)
-    return None if boundary else int(sum(r.real > 0 for r in roots))
+    poly = np.polyadd(loop.d, k*loop.n)
+    roots = np.roots(poly)
+    derivative = np.polyder(poly)
+    for r in roots:
+        slope = abs(horner(derivative, r))
+        # Independent caution for ill-conditioned roots of the full characteristic
+        # polynomial: estimate sensitivity to coefficient-scale rounding.
+        if slope == 0:
+            return None
+        uncertainty = 32*np.finfo(float).eps * horner(abs(poly), abs(r)) / slope
+        if abs(r.real) <= max(uncertainty, 1e-9*max(abs(r), 1e-12)):
+            return None
+    return int(sum(r.real > 0 for r in roots))
 
 
 def score(result, truth):

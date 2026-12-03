@@ -16,6 +16,7 @@ def main():
     run.add_argument("--balance", type=float, default=.5)
     run.add_argument("--initial", choices=["stationary","point"], help="override the input initial")
     run.add_argument("--lengths", nargs="+", type=int, default=[100,1000,10000])
+    run.add_argument("--lags", nargs="+", type=int, default=[2,3], help="stationary CK comparisons, 1 through 64")
     run.add_argument("--seed", type=int, default=20261202)
     run.add_argument("--horizon", type=int, default=25, help="scored targets per independent episode")
     run.add_argument("--test-episodes", type=int, default=192)
@@ -39,7 +40,7 @@ def main():
         rho = initial_distribution(args.initial or start,p)
         if args.horizon < 1:
             raise ValueError("horizon must be positive")
-        doc = analyze(p,g,rho,args.lengths,args.seed,args.horizon,args.test_episodes)
+        doc = analyze(p,g,rho,args.lengths,args.seed,args.horizon,args.test_episodes,args.lags)
         print(json.dumps(doc, indent=2, allow_nan=False))
     except (KeyError, OSError, ValueError, TypeError) as error:
         parser.error(str(error))

@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from nyquist import Loop, estimate, reference, score, turn
+from nyquist import METHODS, Loop, estimate, reference, score, turn
 
 
 def table(path, rows, fields):
@@ -15,14 +15,14 @@ def table(path, rows, fields):
         writer.writerows(rows)
 
 
-def process(spec, out):
+def process(spec, out, methods=("fixed","adaptive")):
     loop = Loop.build(spec["numerator"], spec["denominator"])
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     if not isinstance(spec["gains"], list) or not spec["gains"]:
         raise ValueError("expected nonempty gains list")
     for i, k in enumerate(spec["gains"]):
-        for method in ("fixed", "adaptive"):
+        for method in methods:
             result, path = estimate(loop, k, spec["omega_min"], spec["radius"], spec["budget"], method)
             file = f"gain-{i:02}-{method}.csv"
             points = []
@@ -45,9 +45,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=["fixed","adaptive"])
     args = parser.parse_args()
     try:
-        for row in process(json.loads(args.input.read_text()), args.out):
-            print(f"{row['method']:8s} K={row['gain']:.7g} status={row['status']:17s} Z_raw={row['z_est']} Z_ref={row['reference_z']} calls={row['evaluations']}")
+        for row in process(json.loads(args.input.read_text()), args.out, args.methods):
+            print(f"{row['method']:8s} K={row['gain']:.7g} status={row['status']:17s} Z_est={row['z_est']} Z_raw={row['z_raw']} Z_ref={row['reference_z']} calls={row['evaluations']}")
     except (KeyError, ValueError, OverflowError, ArithmeticError) as e:
         parser.exit(2, f"input or numerical range error: {e}\n")

@@ -76,6 +76,24 @@ class Forge(unittest.TestCase):
         self.edit(lambda root: demo.rom(root[2], "firmware", b"firmware"))
         self.check_block("external device assets")
 
+    def test_chd_and_partial_set_preserve_member_evidence(self):
+        self.edit(lambda root: ET.SubElement(root[1], "disk", name="missing-disc"))
+        self.check_block("CHD", self.sources[:1])
+        audit = json.loads((self.out / "audit.json").read_text())
+        selected = {item["name"]: item["selected"] is not None for item in audit["members"]}
+        self.assertEqual(selected, {"boot.u2": True, "tiles-j.u4": False, "pattern.u8": False})
+        self.assertTrue(audit["members"][-1]["name_mismatches"])
+
+    def test_unrelated_equal_size_chips_skip_decompression(self):
+        with zipfile.ZipFile(self.input / "clockj.zip") as child:
+            size = child.getinfo("boot.u2").file_size
+        with zipfile.ZipFile(self.input / "clock.zip", "a") as parent:
+            parent.writestr("unrelated-chip", b"x" * size)
+        self.assertEqual(self.run_forge().returncode, 0)
+        audit = json.loads((self.out / "audit.json").read_text())
+        self.assertGreaterEqual(audit["scan"]["skipped_crc"], 1)
+        self.assertTrue(audit["members"][-1]["name_mismatches"])
+
     def test_unknown_device(self):
         self.edit(lambda root: root.remove(root[2]))
         self.check_block("Device definition unavailable")
