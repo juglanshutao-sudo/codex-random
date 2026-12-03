@@ -42,7 +42,7 @@
 
 ## 运行入口
 
-- P01　`python -B tests.py -v`
+- P01　`python -B post.py receive examples/received.json recovered.bin` 可从演示包还原原信。运行 `python -B tests.py -v` 核对边界。
 - P02　`python -B experiment.py sweep --out replay`
 - P03　`python -B lab.py sweep --out /tmp/queue-study`
 - P04　`python -B run.py examples/desk.json --audit`
@@ -51,8 +51,8 @@
 - P07　`python -B lux.py examples/rotation.json examples/gallery.csv`
 - P08　`python -B boxmark.py MSCU9721961`
 - P09　`python -m http.server 3000 --bind 127.0.0.1`
-- P10　`python -B verify.py`
-- P11　`python -B framejetty.py inspect examples/packets.cobs --chunk 2`
+- P10　`ffplay -autoexit release/moving-score.mp4` 可播放动态谱。运行 `python -B verify.py` 核对声带与剪口。
+- P11　`python -B framejetty.py inspect examples/packets.cobs --chunk 2`。该演示特意夹入坏帧；输出会保留前后有效帧并返回退出码 1。换用 `examples/clean.cobs` 可观察全有效输入。
 - P12　`python -B tag.py walk examples/phase-trap.json`
 - P13　`python -B binding.py examples/mixed.json`
 - P14　`python -B bead.py suggest examples/lanterns.json --goal smooth`
