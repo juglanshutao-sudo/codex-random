@@ -62,3 +62,17 @@ python3 -B seats.py /tmp/mw2156sup1.cif
 ```
 
 完整文件本次下载为 2,638,400 字节，SHA-256 为 `2ba10e1c6bafe125e64eb7794ab9f3660846595ee752f1de1cc4113404d8c131`。
+
+### 评审后的校正与定量复核
+
+**V2 · 默认值与人工声明。** 独立评审构造了没有原子行的元数据块，并向该块指定了不存在的位点。V1 跳过它并返回成功。V2 在运行核算前审查这些声明，诊断包含块名与字段。关系文件中的重复 JSON 键和非对象根也会被拒绝。无声明的元数据块可与结构块共存。采用 coreCIF 2.4.5 的占据率缺列默认 1.0，并在 `defaulted_occupancies` 中逐行列出；显式问号（未知）或句点（不适用）各自留待审查，JSON 保留 `occupancy` 原文、`effective_occupancy` 和 `occupancy_source`。发布日期后的复核时间为 2026-12-03。[评审意见](../_lab/batches/20261202-cc15d0bdd0/reviews/P07/p02-V1.md) · [IUCr 数值默认定义](https://www.iucr.org/__data/iucr/cifdic_html/1/cif_core.dic/Iatom_site_occupancy.html) · [修复前](evidence/v2-before.txt) · [修复后](evidence/v2-after.txt)
+
+**V3 · 在无法给出单一标称值时，怎样核对闭合的可能性？** 对每个有效占据率，用其标称值上下各一个已报标准不确定度，与物理域 [0,1] 相交。每个组以所有成员的区间交集作为共同取值范围，报告两端的限制原子和原行号。如果某组的下端大于上端，两条见证就足以定位矛盾。存在至少两组、关系可解、无特殊位置且每组均有非空交集时，将这些区间各加一次，并显示总区间能否包含 1。`joint_band` 是按已列组构造的边界；它假设各组可在所示范围中独立取值，精修协方差、额外约束和组清单完整性仍需查原模型。没有报告不确定度的数值在此筛查中保持固定。它不提供置信水平，也不把相容的区间转换为精修参数。
+
+在同一篇铱配合物的原始数据中，V1 给出两组都有重叠；V3 定位 A/1 的下端 C9A@244、上端 H7A@232，组交集为 [0.496, 0.504]。A/2 的交集相同，两个构型合起来为 [0.992, 1.008]，涵盖 1。标称值分歧继续返回待审，总和保持空值。溶剂人工声明例则给出 [0.80, 0.84]，排除目标 1。15 项测试通过，另检查区间不交、组号为负、字段未知时抑制联合结果。仍只使用一份真实期刊补充资料，跨资料库表现有待测量。独立复验见批次评审目录。[V1 期刊结果](evidence/extract.txt) · [V3 期刊结果](evidence/v3-real.txt) · [V3 溶剂结果](evidence/v3-operator.json) · [测试记录](evidence/v3-tests.txt)
+
+```sh
+python3 -B seats.py examples/omitted-and-unknown.cif --json
+python3 -B seats.py examples/mw2156-block1-sites.cif --json
+python3 -B -m unittest -v
+```

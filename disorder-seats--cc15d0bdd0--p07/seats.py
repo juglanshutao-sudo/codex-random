@@ -16,11 +16,13 @@ ZERO, ONE = D(0), D(1)
 
 
 def quantity(raw):
-    m = NUMBER.fullmatch(raw or "")
+    if raw is None or len(raw) > 65:
+        return None
+    m = NUMBER.fullmatch(raw)
     if not m or (m[2] and m[4]):
         return None
     exponent = int(m[3] or "0")
-    if abs(exponent) > 100 or len(raw) > 65:
+    if abs(exponent) > 100:
         return None
     value = D(m[1] + "e" + str(exponent))
     places = len(m[1].partition(".")[2])
@@ -39,6 +41,8 @@ def validate_plan(plan, blocks):
             entries = rules.get(key, {})
             if not isinstance(entries, dict):
                 raise ValueError(f"{name}: {key} must be an object")
+            if entries and not blocks[name]:
+                raise ValueError(f"{name}: {key} refers to a block without atom_site rows")
             for item, ids in entries.items():
                 if (not item or item in MISSING or not isinstance(ids, list) or len(ids) < 2
                     or not all(isinstance(v, str) and v and v not in MISSING for v in ids)
@@ -48,13 +52,28 @@ def validate_plan(plan, blocks):
 
 
 def group_result(gid, sites):
-    readings = [quantity(s["occupancy"]) for s in sites]
+    readings = [quantity(s["effective_occupancy"]) for s in sites]
     result = {"id": gid, "sites": sites, "value": None, "su_envelope": None}
     if any(x is None or not ZERO <= x[0] <= ONE for x in readings):
         return dict(result, status="unknown_or_invalid_occupancy")
+    # A common occupancy must lie within every site's declared one-SU band.
+    # Unreported SUs add no slack. Bound the diagnostic by physical occupancy.
+    low_index = max(range(len(sites)), key=lambda i: readings[i][0] - readings[i][1])
+    high_index = min(range(len(sites)), key=lambda i: sum(readings[i]))
+    low = max(ZERO, readings[low_index][0] - readings[low_index][1])
+    high = min(ONE, sum(readings[high_index]))
+
+    def witness(i):
+        site = sites[i]
+        return {"label": site["label"], "line": site["field_lines"].get("occupancy", site["line"])}
+
+    result["common_band"] = {
+        "low": str(low), "high": str(high), "nonempty": low <= high,
+        "lower_witness": witness(low_index), "upper_witness": witness(high_index),
+    }
     distinct = {v for v, _ in readings}
     if len(distinct) > 1:
-        overlap = max(v-u for v, u in readings) <= min(v+u for v, u in readings)
+        overlap = low <= high
         return dict(result, status="different_values_overlapping_su" if overlap else "different_values")
     v, u = readings[0][0], max(u for _, u in readings)
     return dict(result, status="same_value", value=str(v), su_envelope=str(u))
@@ -74,6 +93,13 @@ def assembly_result(aid, members, issues, complete, tolerance):
         reasons.append("special_position_needs_symmetry")
     if len(groups) < 2:
         reasons.append("fewer_than_two_groups")
+    result["joint_band"] = None
+    bands = [g.get("common_band") for g in groups]
+    if not reasons and all(b and b["nonempty"] for b in bands):
+        low = sum(D(b["low"]) for b in bands)
+        high = sum(D(b["high"]) for b in bands)
+        result["joint_band"] = {"low": str(low), "high": str(high),
+                                "contains_one": low <= ONE <= high}
     if any(g["value"] is None for g in groups):
         reasons.append("group_has_no_single_value")
     if reasons:
@@ -99,6 +125,7 @@ def block_result(block, rows, rules, tolerance):
         raise ValueError(f"{block}: relation refers to absent labels {sorted(missing)}")
     parts, issues, common = {}, [], []
     bad_assemblies = set()
+    defaulted = []
     ordered = 0
     for start, tags in rows:
         data = {k: t.value for k, t in tags.items()}
@@ -106,13 +133,22 @@ def block_result(block, rows, rules, tolerance):
         assembly, group = data.get("disorder_assembly"), data.get("disorder_group")
         site = {"label": label, "line": start, "occupancy": occ, "assembly": assembly, "group": group,
                 "field_lines": {k: t.line for k, t in tags.items()}}
+        occupancy_token = tags.get("occupancy")
+        if occupancy_token is None:
+            source, effective = "coreCIF_2.4.5_default", "1.0"
+            defaulted.append({"label": label, "line": start})
+        elif occupancy_token.bare and occ in {"?", "."}:
+            source, effective = ("unknown" if occ == "?" else "inapplicable"), None
+        else:
+            source, effective = "explicit", occ
+        site.update(occupancy_source=source, effective_occupancy=effective)
         if label in assignments:
             a, g = assignments[label]
             if counts[label] != 1 or (assembly not in MISSING and a != assembly) or (group not in MISSING and g != group):
                 raise ValueError(f"{block} line {start}: ambiguous or conflicting assignment for {label}")
             assembly, group = a, g
             site["assignment"] = [a, g]
-        numeric = quantity(occ)
+        numeric = quantity(effective)
         fully_occupied = numeric is not None and numeric[0] == ONE
         if assembly not in MISSING:
             members = parts.setdefault(assembly, defaultdict(list))
@@ -129,7 +165,9 @@ def block_result(block, rows, rules, tolerance):
             continue
         elif assembly in MISSING and group not in MISSING:
             reason = "group_without_assembly"
-        elif occ in MISSING or numeric is None or not ZERO <= numeric[0] <= ONE:
+        elif source in {"unknown", "inapplicable"}:
+            reason = f"occupancy_{source}"
+        elif numeric is None or not ZERO <= numeric[0] <= ONE:
             reason = "unknown_or_invalid_occupancy"
         else:
             reason = "unassigned_site"
@@ -141,7 +179,7 @@ def block_result(block, rows, rules, tolerance):
     assemblies = [assembly_result(a, members, a in bad_assemblies, complete.get(a), tolerance)
                   for a, members in parts.items()]
     return {"name": block, "site_count": len(rows), "ordered_full_count": ordered,
-            "full_sites_without_group": common, "assemblies": assemblies, "unresolved_sites": issues}
+            "defaulted_occupancies": defaulted, "full_sites_without_group": common, "assemblies": assemblies, "unresolved_sites": issues}
 
 
 def audit(text, relations=None, tolerance=D("0.001")):
@@ -159,17 +197,42 @@ def audit(text, relations=None, tolerance=D("0.001")):
 def display(report):
     for block in report["blocks"]:
         print(f"data_{block['name']}  •  {block['site_count']} atom rows, {block['ordered_full_count']} ungrouped full sites")
+        for s in block["defaulted_occupancies"]:
+            print(f"  line {s['line']}  {s['label']}  occupancy column omitted; coreCIF default 1.0")
         for a in block["assemblies"]:
             print(f"  Assembly {a['id']}  {a['status']}  sum={a['total'] or '—'}")
             for g in a["groups"]:
-                atoms = ", ".join(f"{s['label']}={s['occupancy']}@{s['field_lines'].get('occupancy',s['line'])}" for s in g["sites"])
+                atoms = ", ".join(f"{s['label']}={s['effective_occupancy'] or s['occupancy']}@{s['field_lines'].get('occupancy',s['line'])}" for s in g["sites"])
                 print(f"    Group {g['id']}  {g['status']}  {atoms}")
+                if g["value"] is None and (band := g.get("common_band")):
+                    detail = "intersection" if band["nonempty"] else "incompatible endpoints"
+                    lo, hi = band["lower_witness"], band["upper_witness"]
+                    print(f"      {detail}: {band['low']} ({lo['label']}@{lo['line']}) to "
+                          f"{band['high']} ({hi['label']}@{hi['line']})")
+            if band := a["joint_band"]:
+                covers = "includes" if band["contains_one"] else "excludes"
+                print(f"    Joint one-SU range for observed groups [{band['low']}, {band['high']}] {covers} 1")
             if a["reasons"]:
                 print("    " + ", ".join(a["reasons"]))
         for s in block["full_sites_without_group"]:
             print(f"  line {s['line']}  {s['label']}  full occupancy without group in {s['assembly']}")
         for s in block["unresolved_sites"]:
             print(f"  line {s['line']}  {s['label']}  {s['reason']}  occupancy={s['occupancy']}")
+
+
+def read_relations(path):
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"repeated key in relations file: {key!r}")
+            result[key] = value
+        return result
+
+    data = json.loads(path.read_text(), object_pairs_hook=unique_keys)
+    if not isinstance(data, dict):
+        raise ValueError("relations file must contain an object")
+    return data
 
 
 def main():
@@ -184,7 +247,7 @@ def main():
         t = quantity(args.tolerance)
         if t is None or t[1] != 0:
             raise ValueError("invalid absolute tolerance")
-        plan = json.loads(args.relations.read_text()) if args.relations else {}
+        plan = read_relations(args.relations) if args.relations else {}
         report = audit(args.cif.read_text(encoding="utf-8-sig"), plan, t[0])
     except (ValueError, OSError) as exc:
         parser.exit(2, f"seats: {exc}\n")

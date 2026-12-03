@@ -17,6 +17,28 @@ def first(rows, plan=None):
 
 
 class AuditTests(unittest.TestCase):
+    def test_empty_block_relations(self):
+        text = "data_metadata\n_title example\n" + HEAD + "C 1 . ."
+        for rule in ({"assignments": {"C": ["A","1"]}}, {"complete":{"A":["1","2"]}}):
+            with self.assertRaisesRegex(ValueError, "metadata.*without atom_site rows"):
+                audit(text, {"metadata":rule})
+        self.assertFalse(audit(text, {"metadata":{}})["needs_review"])
+
+    def test_dictionary_default_and_markers(self):
+        a, b = audit((EXAMPLES / "omitted-and-unknown.cif").read_text())["blocks"]
+        self.assertEqual(a["defaulted_occupancies"], [{"label":"C1", "line":5}])
+        self.assertEqual(a["ordered_full_count"], 1)
+        self.assertEqual(b["ordered_full_count"], 1)
+        self.assertEqual([s["occupancy_source"] for s in b["unresolved_sites"]], ["unknown", "inapplicable"])
+        self.assertEqual(b["defaulted_occupancies"], [])
+        text = "data_x\nloop_\n_atom_site.label\n_atom_site.disorder_assembly\n_atom_site.disorder_group\nC A 1\nN A 2"
+        group = audit(text)["blocks"][0]["assemblies"][0]
+        self.assertEqual(group["status"], "overfilled")
+        s = group["groups"][0]["sites"][0]
+        self.assertIsNone(s["occupancy"])
+        self.assertEqual(s["effective_occupancy"], "1.0")
+        self.assertNotIn("occupancy", s["field_lines"])
+
     def test_reference_structure(self):
         report = audit((EXAMPLES / "mw2156-block1-sites.cif").read_text())
         b = report["blocks"][0]
@@ -27,6 +49,22 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(all(g["status"] == "different_values_overlapping_su" for g in a["groups"]))
         self.assertIsNone(a["total"])
         self.assertIn(("C9A", 244), [(s["label"], s["line"]) for s in a["groups"][0]["sites"]])
+
+    def test_constrained_joint_band(self):
+        real = audit((EXAMPLES / "mw2156-block1-sites.cif").read_text())["blocks"][0]["assemblies"][0]
+        self.assertEqual(real["joint_band"], {"low":"0.992", "high":"1.008", "contains_one":True})
+        self.assertIsNone(real["total"])
+        band = real["groups"][0]["common_band"]
+        self.assertEqual(band["lower_witness"]["line"], 244)
+        self.assertEqual(band["upper_witness"]["line"], 232)
+        apart = first("C .5 A 1\nH .7 A 1\nO .5 A 2")
+        self.assertFalse(apart["groups"][0]["common_band"]["nonempty"])
+        self.assertIsNone(apart["joint_band"])
+        for r in ("C .4 A 1\nH .3 A -2", "C .4 A 1\nH .6 A ?", "C .4 A 1\nH ? A 2"):
+            self.assertIsNone(first(r)["joint_band"])
+        a = first("C .40(3) A 1\nH .42(3) A 1\nO .40(1) A 2")
+        self.assertFalse(a["joint_band"]["contains_one"])
+        self.assertEqual((D(a["joint_band"]["low"]),D(a["joint_band"]["high"])), (D(".78"),D(".84")))
 
     def test_each_group_once(self):
         a = audit((EXAMPLES / "paired.cif").read_text())["blocks"][0]["assemblies"][0]
