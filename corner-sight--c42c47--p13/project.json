@@ -1,0 +1,13 @@
+{
+  "title": "墙角那一格 · Corner Sight",
+  "category": "G",
+  "core_mechanism": "整数交叉乘法比较格边到达时间，同刻按开闭方格约定保留完整阻挡集合，并用独立有理数矩形裁剪复核。",
+  "project_id": "20261202-c42c47b00d5e-P13",
+  "batch_id": "20261202-c42c47b00d5e",
+  "registration": "bf19e9e7",
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 sight.py run examples/gallery.json",
+  "demo": "examples/twin-closed.svg",
+  "review": "reviews/README.md"
+}
