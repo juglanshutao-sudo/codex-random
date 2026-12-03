@@ -3,34 +3,92 @@
     "slot": "P01",
     "project_id": "20261202-f706594b80d9-P01",
     "directory": "duct-blind-bands--f706594b80d9--p01",
+    "title": "声管双探针的盲频",
+    "category": "F",
+    "owner": "/root/p01",
+    "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
+    "demo": "results/blind-bands.png",
+    "review": "reviews/README.md",
     "source_commit": "00b604b449b630812706c07705481243e7927123",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      "/root/literature_review",
+      "/root/method_review",
+      "/root/repro_review"
+    ],
+    "highlights": "36 个配对种子与独立扫频验证三探头布置。保留集内名义布置由 237 提至 256 个达标频点，极端校准失配可全部失效。"
   },
   {
     "slot": "P02",
     "project_id": "20261202-f706594b80d9-P02",
     "directory": "flash-half-rise--f706594b80d9--p02",
+    "title": "闪射后的半升温时间",
+    "category": "F",
+    "owner": "/root/p02",
+    "run": "python flash.py --fit-clock --offset -.0016656 --seed 0 --out flash-output",
+    "demo": "evidence/bias.png",
+    "review": "reviews/README.md",
     "source_commit": "0ceffbf9ee532685ffd89dae7eaf9631b24cd41f",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      "/root/literature_review",
+      "/root/method_review",
+      "/root/repro_review"
+    ],
+    "highlights": "在 1,088 条合成温升曲线上比较半升温与卷积反演。16 组偏移条件的扩散率误差 p95 由 9.94%–12.76% 降至 1.12%–2.28%。"
   },
   {
     "slot": "P03",
     "project_id": "20261202-f706594b80d9-P03",
     "directory": "parallel-copy-floor--f706594b80d9--p03",
+    "title": "并行复制的最短落地序列",
+    "category": "G",
+    "owner": "/root/p03",
+    "run": "python -B copyfloor.py solve examples/double-fanout.json --distance",
+    "demo": "evidence/v3/double-fanout.txt",
+    "review": "reviews/README.md",
     "source_commit": "0a295ce5b5103aac11e33f224ea17eaa22154dc9",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      "/root/literature_review",
+      "/root/method_review",
+      "/root/repro_review"
+    ],
+    "highlights": "生成同步寄存器赋值的顺序移动。对 1 至 6 个寄存器的全部 50,069 个目标，调度长度均等于独立最短距离。"
   },
   {
     "slot": "P04",
     "project_id": "20261202-f706594b80d9-P04",
     "directory": "lexicon-right-languages--f706594b80d9--p04",
+    "title": "词尾共享能省下多少状态",
+    "category": "G",
+    "owner": "/root/p04",
+    "run": "python3 lexicon.py demo",
+    "demo": "examples/demo.txt",
+    "review": "reviews/README.md",
     "source_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
-    "state": "V3 已冻结，待独立复验"
+    "state": "已通过独立复验",
+    "review_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      "/root/literature_review",
+      "/root/method_review",
+      "/root/repro_review"
+    ],
+    "highlights": "用同一文件格式比较 trie 与最小无环接受器。CMUdict 8,192 词从 401,071 缩至 143,930 字节，三个位置保频对照节省 54.35%–54.54%。"
   },
   {
     "slot": "P05",
     "project_id": "20261202-f706594b80d9-P05",
     "directory": "replicate-table--f706594b80d9--p05",
+    "title": "Replicate Table",
+    "category": "C",
+    "owner": "/root/p05",
+    "run": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts",
+    "demo": "examples/dc_contrast_result/contrasts.csv",
+    "review": "reviews/product.md",
     "source_commit": "94873e8a06991512aa8d0978950d08de27a9fe32",
     "state": "V3 已冻结，待独立复验"
   },
@@ -38,13 +96,25 @@
     "slot": "P06",
     "project_id": "20261202-f706594b80d9-P06",
     "directory": "tender-rewind--f706594b80d9--p06",
-    "source_commit": "b529feafe7ef97041582f661d37cf7991a2e84f5",
-    "state": "V1 已冻结，独立审查及修订中"
+    "title": "Tender Rewind",
+    "category": "C",
+    "owner": "/root/p06",
+    "run": "python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown",
+    "demo": "examples/output/zambia-diff.md",
+    "review": "reviews/product.md",
+    "source_commit": "987bff9cde08ef3fd38d51d8d3b8ad11598d202b",
+    "state": "V3 已冻结，待独立复验"
   },
   {
     "slot": "P07",
     "project_id": "20261202-f706594b80d9-P07",
     "directory": "buoy-spectrum-check--f706594b80d9--p07",
+    "title": "Buoy Spectrum Check",
+    "category": "C",
+    "owner": "/root/p07",
+    "run": "python spectrum.py --out audit-output",
+    "demo": "examples/exact-2005/energy.svg",
+    "review": "reviews/product.md",
     "source_commit": "7d0ec43fa6506611f4586c4a60352b02a0063cb1",
     "state": "V3 已冻结，待独立复验"
   },
@@ -52,34 +122,64 @@
     "slot": "P08",
     "project_id": "20261202-f706594b80d9-P08",
     "directory": "choice-bank-press--f706594b80d9--p08",
-    "source_commit": "31a07935b199c90dbfdcc86daf55d48542a9ba42",
-    "state": "V1 已冻结，独立审查及修订中"
+    "title": "Choice Bank Press",
+    "category": "C",
+    "owner": "/root/p08",
+    "run": "python press.py convert examples/field-notes.gift -o bank.zip",
+    "demo": "examples/field-notes.zip",
+    "review": "reviews/product.md",
+    "source_commit": "96d09497de6ca57c8d45e53846b9243e220e9555",
+    "state": "V3 已冻结，待独立复验"
   },
   {
     "slot": "P09",
     "project_id": "20261202-f706594b80d9-P09",
     "directory": "missing-six--f706594b80d9--p09",
-    "state": "V1 已冻结，独立审查及修订中",
-    "source_commit": "0c287ecfdb2ead7fde404b8289dcfb554d0a23b5"
+    "title": "缺号前锋 · The Missing Six",
+    "category": "B",
+    "owner": "/root/p09",
+    "run": "python -m http.server 8009 --bind 127.0.0.1",
+    "demo": "examples/variation.json",
+    "review": "reviews/product.md",
+    "state": "V3 已冻结，待独立复验",
+    "source_commit": "356f240dfa797dd91933b077dddeef884ccff018"
   },
   {
     "slot": "P10",
     "project_id": "20261202-f706594b80d9-P10",
     "directory": "pallet-contents-replay--f706594b80d9--p10",
-    "source_commit": "cd52af272770f88ad214ccce1705241674e874c0",
-    "state": "V1 已冻结，独立审查及修订中"
+    "title": "Pallet Contents Replay",
+    "category": "C",
+    "owner": "/root/p10",
+    "run": "python3 -B compare.py examples/repack-shift.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --from 2024-01-02T08:00:00Z --to 2024-01-02T14:00:00Z --format csv",
+    "demo": "examples/repack-difference.json",
+    "review": "reviews/product.md",
+    "source_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "state": "V3 已冻结，待独立复验"
   },
   {
     "slot": "P11",
     "project_id": "20261202-f706594b80d9-P11",
     "directory": "four-hole-rehearsal--f706594b80d9--p11",
-    "state": "V1 已冻结，独立审查及修订中",
-    "source_commit": "77d1bc91329800a4ca6651bbed93d0f441724edc"
+    "title": "四眼穿书 · Four-Hole Rehearsal",
+    "category": "D",
+    "owner": "/root/p11",
+    "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+    "demo": "evidence/desktop-back.png",
+    "review": "reviews/product.md",
+    "state": "V3 已冻结，待独立复验",
+    "source_commit": "8ea4ef781431c288b00724507e008cd4b7cd3043"
   },
   {
     "slot": "P12",
     "project_id": "20261202-f706594b80d9-P12",
     "directory": "ferry-scroll-theatre--f706594b80d9--p12",
+    "title": "河岸最后一盏灯 · The Ferry Scroll",
+    "category": "A",
+    "owner": "/root/p12",
+    "run": "python3 -m http.server 8012 --bind 127.0.0.1",
+    "demo": "evidence/performance.webp",
+    "review": "reviews/",
     "state": "V1 已冻结，独立审查及修订中",
     "source_commit": "1ad86be5dddaeefd019ba0034b9dc97bd346848c"
   },
@@ -87,6 +187,12 @@
     "slot": "P13",
     "project_id": "20261202-f706594b80d9-P13",
     "directory": "borrowed-atoms--f706594b80d9--p13",
+    "title": "借来的名字",
+    "category": "G",
+    "owner": "/root/p13",
+    "run": "python3 -B atoms.py solve examples/rebind.nom --trace",
+    "demo": "examples/rebind.certificate.json",
+    "review": null,
     "source_commit": "e3b9334ca6e4039bbf50ce9892f97035129e4421",
     "state": "V1 已冻结，待独立审查"
   },
@@ -94,6 +200,12 @@
     "slot": "P14",
     "project_id": "20261202-f706594b80d9-P14",
     "directory": "unsigned-kinletters--f706594b80d9--p14",
+    "title": "没有署名的家书",
+    "category": "B",
+    "owner": "/root/p14",
+    "run": "python3 -B play.py",
+    "demo": "editions/letters.pdf",
+    "review": null,
     "state": "V1 已冻结，独立评审中",
     "source_commit": "5405c38ecb59f8a94b54a8e59b1bc825916d52be"
   },
@@ -101,6 +213,12 @@
     "slot": "P15",
     "project_id": "20261202-f706594b80d9-P15",
     "directory": "parent-filing-map--f706594b80d9--p15",
+    "title": "Parent Filing Map",
+    "category": "C",
+    "owner": "/root/p15",
+    "run": "python3 filing_map.py --rr examples/official/GoldenCopy_rr.xml --exceptions examples/official/GoldenCopy_repex.xml --watchlist examples/watchlist.txt --as-of 2021-11-10",
+    "demo": "demo/official-map.csv",
+    "review": null,
     "state": "V1 已冻结，独立评审中",
     "source_commit": "c8c2def5d6c531c3eca2acced99afff921e5da3e"
   },
@@ -108,6 +226,12 @@
     "slot": "P16",
     "project_id": "20261202-f706594b80d9-P16",
     "directory": "rebound-stations--f706594b80d9--p16",
+    "title": "回弹车站",
+    "category": "B",
+    "owner": "/root/p16",
+    "run": "python3 -B play.py",
+    "demo": "evidence/desktop-relay.png",
+    "review": null,
     "state": "V1 已冻结，独立评审中",
     "source_commit": "133fabcaeb2074fb1fc7baf899a19e8770226f30"
   }
