@@ -9,6 +9,26 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 out = root / "evidence"
 log = []
+layout = []
+def measure_words(page,width,case,stage):
+    readings = page.locator(".sheet > table tbody td, .phon").evaluate_all("""nodes => nodes.map(node => {
+        const range=document.createRange();
+        range.selectNodeContents(node);
+        const rects=Array.from(range.getClientRects());
+        const frame=(node.matches("td") ? node : node.parentElement).getBoundingClientRect();
+        const lines=new Set(rects.map(rect => rect.top)).size;
+        const fits=rects.every(rect => rect.left >= Math.max(0,frame.left)-0.5 &&
+            rect.right <= Math.min(innerWidth,frame.right)+0.5);
+        return {word:node.textContent,lines,fits};
+    })""")
+    assert readings and all(r["lines"]==1 and r["fits"] for r in readings), (
+        width,case,stage,[r for r in readings if r["lines"]!=1 or not r["fits"]])
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    layout.append({"viewport":width,"case":case,"stage":stage,"readings_checked":len(readings),
+        "longest":max((r["word"] for r in readings),key=len),"max_lines":max(r["lines"] for r in readings),
+        "all_within_parent_and_viewport":True,
+        "nashira_instances":sum(r["word"]=="nashira" for r in readings)})
+
 plans = [
     ("lift","arch",1,"0",["tamuchi","chiri"]),
     ("round","hush",2,"0",["mosu","shiru"]),
@@ -23,9 +43,12 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFiles, directory=str
 Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-    for width,height,tag in [(1360,900,"desktop"),(375,812,"phone")]:
+    for width,height,tag in [(1360,900,"desktop"),(375,812,"phone"),(320,740,"narrow")]:
         page=browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
         errors=[]
+        def capture(path):
+            if tag!="narrow":
+                page.screenshot(path=str(path))
         page.on("pageerror",lambda err:errors.append(str(err)))
         page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
         page.locator("#guide").focus()
@@ -86,8 +109,19 @@ with sync_playwright() as pw:
                         "replay_and_refresh":True})
             if n in (0,2):
                 page.locator("#probe-desk").evaluate("node => node.scrollIntoView({block:'start'})")
-                page.screenshot(path=str(out/f"{tag}-probe-{n+1}.png"))
+                capture(out/f"{tag}-probe-{n+1}.png")
             query(ask)
+            # Exercise all current dictionary rows while both probe columns are open.
+            if width<=375:
+                for q in range(3):
+                    if page.locator(f"[data-ask='{q}']").is_enabled():
+                        query(q)
+                if n==1:
+                    page.get_by_role("button",name="沙纹",exact=True).click()
+                    page.locator(".sheet > table").evaluate("node=>node.scrollIntoView({block:'center'})")
+                    page.screenshot(path=str(out/f"ledger-stone-{width}.png"))
+                measure_words(page,width,n+1,"ledger and parallel traces")
+                page.get_by_role("button",name=["灯罩","潮眼","渡钱"][n],exact=True).click()
             page.locator(f"[data-verdict='{1-int(verdict)}']").click()
             page.locator("#examine").click()
             assert any(s in page.locator("#message").inner_text() for s in ["反例","另一种"])
@@ -99,12 +133,14 @@ with sync_playwright() as pw:
                     page.evaluate("window.scrollTo(0,0)")
                 else:
                     page.locator(".bench").scroll_into_view_if_needed()
-                page.screenshot(path=str(out/f"{tag}-workspace.png"))
+                capture(out/f"{tag}-workspace.png")
                 if tag=="phone":
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=str(out/"phone-ledger.png"))
             page.locator("#examine").click()
             assert page.locator(".envelope").count()==2
+            if width<=375:
+                measure_words(page,width,n+1,"sealed choices")
             page.locator("#stamp").click()
             assert "各需" in page.locator("#message").inner_text()
             for j,w in enumerate(picks):
@@ -118,6 +154,8 @@ with sync_playwright() as pw:
             page.locator("#stamp").click()
             assert ("本册归档" if n<2 else "三渡归档") in page.locator(".ending h3").inner_text()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            if width<=375:
+                measure_words(page,width,n+1,"archive and parallel traces")
             if n==2:
                 assert paths()==expected
                 assert "0 个" in page.locator(".domain").inner_text()
@@ -126,7 +164,7 @@ with sync_playwright() as pw:
                 page.locator("[data-probe='0']").click()
             log.append({"viewport":[width,height],"case":n+1,"ending":page.locator(".resultnote").inner_text(),"chain":[a,b],"picks":picks})
             if n<2: page.locator("#next").click()
-        page.screenshot(path=str(out/f"{tag}-ending.png"))
+        capture(out/f"{tag}-ending.png")
         page.locator("#retry").click()
         a,b,q,v,answers=plans[2]
         card(b);card(a);query(q)
@@ -142,7 +180,7 @@ with sync_playwright() as pw:
         previous.locator("summary").click()
         assert "mosu、shiru" in previous.inner_text()
         assert page.locator("[data-port='1']").inner_text().endswith("✓")
-        page.screenshot(path=str(out/f"{tag}-retrial.png"))
+        capture(out/f"{tag}-retrial.png")
         page.locator("[data-port='2']").click()
         assert all("✓" in tab.inner_text() for tab in page.locator("[data-port]").all())
         page.locator("#again").click()
@@ -154,5 +192,6 @@ with sync_playwright() as pw:
     browser.close()
 server.shutdown()
 server.server_close()
+(out/"v4-layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
 (out/"ui-run.json").write_text(json.dumps(log,ensure_ascii=False,indent=2)+"\n")
 print(json.dumps(log,ensure_ascii=False))

@@ -71,6 +71,8 @@ python tools/operate.py
 
 [阶段日志](STAGES.md) · [原型原始轨迹](evidence/v0.json) · [六种排列的筛选和询词分歧](evidence/corpus-audit.json) · [桌面与小屏操作记录](evidence/ui-run.json)
 
+[320 像素石埠词簿](evidence/ledger-stone-320.png) · [375 像素石埠词簿](evidence/ledger-stone-375.png) · [窄屏词形行框核对](evidence/v4-layout.json)
+
 [桌面推演台](evidence/desktop-workspace.png) · [小屏词簿](evidence/phone-ledger.png) · [小屏推演](evidence/phone-workspace.png) · [桌面归档](evidence/desktop-ending.png) · [小屏归档](evidence/phone-ending.png)
 
 代码、原创词料、文字、插图及本项目截图均采用 [MIT 许可证](LICENSE)。参照的课程和软件资料仅提供链接。
