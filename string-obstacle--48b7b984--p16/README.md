@@ -15,6 +15,8 @@ python3 -B string_lab.py examples/spike.json --oracle
 python3 -B string_lab.py examples/heterogeneous.json --oracle
 python3 -B verify.py
 python3 -B study.py reproduced
+python3 -B transitions.py
+python3 -B refinement.py reproduced
 python3 -B plot.py reproduced/loads.csv reproduced/profile.svg
 ```
 
@@ -45,10 +47,16 @@ python3 -B plot.py reproduced/loads.csv reproduced/profile.svg
 
 在图 B 的载荷扫描中，第三柱在 1/4 时仍悬空，在 3/8 时已经承重；第二柱在系数 1 时轻触，高于 1 的所有采样点上承重。裁剪从 1 起通过检验。由于包络修正两端都为零，一旦某处严格抬高，凹性要求所有内点修正均严格为正。故只裁剪部分内点必然失败；全抬高时还需修正斜率递减或持平，才会平衡。此条件由模型推出；本格点只测了两种刚度和两种载荷形状。[17 级载荷扫描](evidence/loads.csv)
 
-原始 CSV 中空格分隔的向量按节点顺序排列，`energy` 为总势能，`excess_energy` 为裁剪减包络。穿透量为 max(0,−min g)，负反力幅度为 max(0,−min r)，互补误差为 max |gr|。三项单位各异。表中力只计内柱，固定端另可提供约束力。实验没有连续网格间障碍、弯曲刚度、大挠度、摩擦、惯性或实测材料。
+V1 的原始 CSV 中空格分隔的向量按节点顺序排列，`energy` 为总势能，`excess_energy` 为裁剪减包络。穿透量为 max(0,−min g)，负反力幅度为 max(0,−min r)，互补误差为 max |gr|。三项单位各异。表中力只计内柱，固定端另可提供约束力。原 768 行实验没有连续网格间障碍、弯曲刚度、大挠度、摩擦、惯性或实测材料。
+
+## 精确转变与网格误差
+
+对于图中的尖峰，第三柱恰在均布载荷 1/3 轻触，第二柱在 1 轻触。把刚度改为 (1,4,1/2,2)，两点变成 2/5 与 4。命令 `python3 -B transitions.py --k 1 4 1/2 2` 会输出两个临界点、两侧近邻、位移、反力与枚举证书；对任意四个正刚度，其闭式推导与数据见 [临界载荷实验](evidence/V2.md)。
+
+另一个有连续解析解的平障碍实例，在保持张力与每单位长度载荷不变时，将网格从 8 段细化至 65 段。接触边界落在节点上时，节点高度全部正确，节点间仍有插值误差；边界落在两个节点之间时，最左承重点偏移、总反力也有误差。[网格对照、推导与原始数据](evidence/V3.md)
 
 ## 记录和许可
 
-[事先登记的预测、格点与失败条件](PROTOCOL.md) · [四份原作实读与取舍](REFERENCES.md) · [版本与验证记录](evidence/V1.md)
+[事先登记的预测、格点与失败条件](PROTOCOL.md) · [四份原作实读与取舍](REFERENCES.md) · [V0/V1 验证](evidence/V1.md) · [文献审查](reviews/alpha-v1.md) · [方法审查](reviews/method-v1.md) · [复现审查](reviews/replica-v1.md)
 
 全部源码、合成输入、表格、说明及据表生成的图由本项目编制，按 [MIT 许可证](LICENSE) 发布。外部资料各自保留权利，文中仅链接原作。
