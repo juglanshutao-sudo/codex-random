@@ -69,3 +69,29 @@ python3 decimal_regression.py
 ```
 
 CSV 入口按所给十进制数构成分数，精确比较 `|score| >= threshold`，`score_fraction` 给出未舍入的分数。其余数字列最多显示 34 位有效数，数值文本各支持至多 1,000 位有效数字及绝对值至多 1,000 的十进制幂。研究规则把恰好 2 计入复测；Eurachem 指南 7.2 的通常约定是 |z|≤2 无信号，2<|z|<3 警示，|z|≥3 行动。比对研究的操作阈值应明确记录。[当前完整单轮输出](demo/scores-exact.csv) · [原问题与修复后重放](evidence/v2/decimal-replay.txt) · [Eurachem 指南](https://www.eurachem.org/images/stories/Guides/pdf/EPT_2021_P1_EN.pdf)
+
+## 将中位数放到独立校准、留出检验中
+
+各取 15,000 轮独立训练与检验，分别在正态、方差相同的 Laplace 和三点分布中将**训练目标**定为 5% 逐室误警。每种噪声用相同留出读数评估两种中心。五室场景的结果如下。最后一列是留一减含自身的漏警百分点差，括号为按轮配对的一个标准误。
+
+| 噪声 | 含自身/留一中位数的留出误警 | 含自身/留一中位数的单室偏移漏警 | 漏警差（标准误） |
+|---|---:|---:|---:|
+| 正态 | 4.975% / 4.965% | 42.91% / 40.95% | −1.96（0.21） |
+| Laplace | 5.075% / 5.104% | 39.53% / 38.71% | −0.82（0.21） |
+| 三点 | 5.051% / 5.057% | 18.99% / 18.87% | −0.13（0.03） |
+
+五室正态的 15,000 个单室偏移判定中，两种中位数有 958 次分歧。同样的比较扩大到十室，正态留一中位数的漏警率反而增加 0.593 个百分点（配对标准误 0.145 个百分点）。在本次 630 万对覆盖各场景的均值对照中，匹配规则仍全部逐室相同。读者可按所需规模查看 [原始留出率](evidence/v3/robust/holdout.csv)、[逐室分歧及率差](evidence/v3/robust/differences.csv) 和 [九组可手算的中位数分歧](evidence/v3/robust/witnesses.json)。
+
+![以同一误警目标校准，在正态、Laplace 和离散噪声下的五室漏警率。](demo/heldout.png)
+
+三点分布中，五室含自身中位数的临界点为 2，训练样本使用严格大于时误警 0.176%，含等号时 24.091%。用 20.172% 概率纳入边界点才得到 5% 训练目标。留一中位数的边界纳入概率为 13.854%。两种方法在同室共用同一边界随机数。该随机化仅用于研究操作特性，实测评分命令保持预定的含等号规则。留出误警随有限样本波动；报告的标准误以已训练截点为条件，未涵盖重新抽取校准样本带来的不确定度。宽度、相关性和报告格点不同的实际网络需要另行校准。[各截点与边界概率](evidence/v3/robust/cutoffs.csv) · [预案](research/v3-design.md)
+
+```sh
+python3 robust_study.py --out my-holdout
+python3 robust_study.py --replay evidence/v3/robust/uniforms.npy --out my-holdout-replay
+python3 verify_robust.py
+python3 research/plot_robust.py evidence/v3/robust/holdout.csv my-holdout.png
+python3 consensus.py demo/mattingly/meter3082.csv --scale 30
+```
+
+最后一条命令使用 NIST 流量计比对的 18 家真实实验室读数。按示意尺度 30，四种内部中心都提示复测 4、6、7 室。该轮次只能核验各中心会点名谁，实际偏移真值未知。完整原件、提取程序、实际输出及许可见 [NIST 流量计示例](demo/mattingly/README.md)。

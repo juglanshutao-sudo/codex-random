@@ -20,13 +20,13 @@
   "claim_event_id": "55ca865826-intake-P02",
   "claim_sequence": 1321,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v2-ready",
-  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "status": "v3-ready",
+  "last_material_progress_at": "2026-12-03",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立复现与审查",
+  "blocker_or_next_action": "独立复验",
   "run": "python3 consensus.py demo/five_labs.csv --scale 1 --reference 10",
-  "demo": "demo/operating-rates.png",
-  "review": "three independent V1 initial reviews received; author corrections awaiting revalidation",
-  "version": "V2",
-  "evidence": "evidence/v2/calibration/decisions.csv"
+  "demo": "demo/heldout.png",
+  "review": "three independent V1 reviews addressed; V3 awaits independent revalidation",
+  "version": "V3",
+  "evidence": "evidence/v3/run.txt"
 }
