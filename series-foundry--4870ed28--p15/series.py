@@ -163,10 +163,10 @@ def solve(spec):
 def verify(spec, cert):
     """Validate against the supplied original case, without calling the inverse solver."""
     op, f, _, n, bound = parse_case(spec)
-    if op != "revert":
-        raise Invalid("verify expects a revert case")
-    keys(cert, ("operation", "precision", "guaranteed_precision", "coefficients",
-                "steps", "f_of_g", "g_of_f"))
+    if op not in ("revert", "reciprocal"):
+        raise Invalid("verify expects a revert or reciprocal case")
+    fields = ("steps", "f_of_g", "g_of_f") if op == "revert" else ("f_times_g",)
+    keys(cert, ("operation", "precision", "guaranteed_precision", "coefficients", *fields))
     for field, expected in (("operation", op), ("precision", n), ("guaranteed_precision", bound)):
         if type(cert[field]) is not type(expected) or cert[field] != expected:
             raise Invalid(f"certificate {field} differs from case")
@@ -174,6 +174,18 @@ def verify(spec, cert):
     if not isinstance(raw, list) or len(raw) != n:
         raise Invalid("certificate must include exactly precision coefficients")
     g = [fraction(x) for x in raw]
+    if op == "reciprocal":
+        # Independent Cauchy diagonals, without the reciprocal solver or its product routine.
+        claimed = cert["f_times_g"]
+        if not isinstance(claimed, list) or len(claimed) != n:
+            raise Invalid("f_times_g must include exactly precision coefficients")
+        for k in range(n):
+            actual = sum(f[i] * g[k-i] for i in range(k+1))
+            if str(actual) != claimed[k]:
+                raise Invalid(f"f_times_g differs from the recomputed product at degree {k}")
+            if actual != int(k == 0):
+                raise Invalid(f"product differs from the unit at degree {k}")
+        return
     if g[0]:
         raise Invalid("candidate inverse must have zero constant coefficient")
     left, right = compose(f, g, n), compose(g, f, n)
@@ -220,8 +232,17 @@ def report(d):
             print(label, "=", polynomial(d[key], n))
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise Invalid(f"duplicate JSON key {key!r}")
+        obj[key] = value
+    return obj
+
+
 def read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
 
 
 def main():
@@ -230,7 +251,7 @@ def main():
     run = sub.add_parser("run", help="read a JSON case and compute its result")
     run.add_argument("case")
     run.add_argument("--json", action="store_true", help="emit a machine-readable result/certificate")
-    check = sub.add_parser("verify", help="replay a compositional inverse certificate against its case")
+    check = sub.add_parser("verify", help="replay a compositional or multiplicative inverse certificate against its case")
     check.add_argument("case")
     check.add_argument("certificate")
     args = parser.parse_args()
@@ -238,7 +259,10 @@ def main():
         case = read(args.case)
         if args.action == "verify":
             verify(case, read(args.certificate))
-            print("通过：各阶方程、f(g(x)) 和 g(f(x)) 均已按原输入重算。")
+            if case["operation"] == "reciprocal":
+                print("通过：逐阶重算 f(x)g(x)，乘积等于单位元。")
+            else:
+                print("通过：各阶方程、f(g(x)) 和 g(f(x)) 均已按原输入重算。")
         else:
             result = solve(case)
             if args.json:

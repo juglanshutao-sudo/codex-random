@@ -21,12 +21,12 @@
   "project_path": "series-foundry--4870ed28--p15",
   "work_branch": "batch/20261202-4870ed28",
   "status": "审查中",
-  "last_material_progress_at": "2026-12-03T10:56:55.129943+00:00",
+  "last_material_progress_at": "2026-12-03T11:15:53.845818+00:00",
   "challenges": "单位与线性项可逆、截断传播",
   "uncertainty": "常数非零复合会混入未给项",
   "validation": "双向复合、已知 Catalan 系列",
   "title": "有限幂级数工坊",
-  "version": "V1",
+  "version": "V3",
   "run": "python3 series.py run examples/catalan.json",
   "demo": "examples/catalan.json",
   "keywords": [
@@ -40,6 +40,12 @@
     "evidence/catalan-certificate.json",
     "evidence/v1-tests.txt",
     "evidence/references.md",
-    "evidence/iterations.md"
+    "evidence/iterations.md",
+    "evidence/v2-before.txt",
+    "evidence/v2-tests.txt",
+    "evidence/unit-certificate.json",
+    "evidence/precision-witness.json",
+    "evidence/v3-tests.txt",
+    "evidence/v3-demo.txt"
   ]
 }

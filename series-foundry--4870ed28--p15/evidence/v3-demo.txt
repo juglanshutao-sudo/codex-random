@@ -1,0 +1,16 @@
+$ python3 series.py verify examples/unit.json evidence/unit-certificate.json
+通过：逐阶重算 f(x)g(x)，乘积等于单位元。
+$ python3 series.py verify examples/catalan.json evidence/catalan-certificate.json
+通过：各阶方程、f(g(x)) 和 g(f(x)) 均已按原输入重算。
+$ python3 boundary.py examples/precision.json
+共同前缀 = 1 + 1/2x^4 + O(x^7)
+延拓 A  [x^4]f = 0, [x^5]g = 0  →  [x^7]结果 = 0
+延拓 B  [x^4]f = 0, [x^5]g = 1  →  [x^7]结果 = 1
+精度界为 O(x^7)，原输入允许上述两种结果。
+$ python3 boundary.py examples/joint-tail.json
+共同前缀 = 0 + O(x^6)
+延拓 A  [x^2]f = 0, [x^3]g = 0  →  [x^6]结果 = 0
+延拓 B  [x^2]f = 1, [x^3]g = 1  →  [x^6]结果 = 1
+精度界为 O(x^6)，原输入允许上述两种结果。
+$ python3 boundary.py examples/precision.json --verify evidence/precision-witness.json
+通过：两个延拓均保留原始输入，共同前缀及首个分歧系数已重算。

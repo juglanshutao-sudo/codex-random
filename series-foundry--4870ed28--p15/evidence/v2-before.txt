@@ -1,0 +1,46 @@
+test_duplicate_case_and_certificate_keys (test_review.ReviewRegressions.test_duplicate_case_and_certificate_keys) ... FAIL
+test_false_product_even_if_candidate_and_claim_match (test_review.ReviewRegressions.test_false_product_even_if_candidate_and_claim_match) ... FAIL
+test_reciprocal_verifier (test_review.ReviewRegressions.test_reciprocal_verifier) ... ERROR
+
+======================================================================
+ERROR: test_reciprocal_verifier (test_review.ReviewRegressions.test_reciprocal_verifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/series-foundry--4870ed28--p15/tests/test_review.py", line 33, in test_reciprocal_verifier
+    series.verify(case, cert)
+  File "/workspace/lab-lark/series-foundry--4870ed28--p15/series.py", line 167, in verify
+    raise Invalid("verify expects a revert case")
+series.Invalid: verify expects a revert case
+
+======================================================================
+FAIL: test_duplicate_case_and_certificate_keys (test_review.ReviewRegressions.test_duplicate_case_and_certificate_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/series-foundry--4870ed28--p15/tests/test_review.py", line 25, in test_duplicate_case_and_certificate_keys
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : revert  ·  Q[x]/(x^2)  ·  输入保证到 O(x^2)
+结果 = x + O(x^2)
+
+阶 k    已知贡献 Rₖ    线性系数 a₁    目标 δₖ₁    解 bₖ
+   1              0              1            1          1
+f(g(x)) = x + O(x^2)
+g(f(x)) = x + O(x^2)
+
+
+======================================================================
+FAIL: test_false_product_even_if_candidate_and_claim_match (test_review.ReviewRegressions.test_false_product_even_if_candidate_and_claim_match)
+----------------------------------------------------------------------
+series.Invalid: verify expects a revert case
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-lark/series-foundry--4870ed28--p15/tests/test_review.py", line 47, in test_false_product_even_if_candidate_and_claim_match
+    with self.assertRaisesRegex(series.Invalid, "unit.*degree 2"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unit.*degree 2" does not match "verify expects a revert case"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (failures=2, errors=1)

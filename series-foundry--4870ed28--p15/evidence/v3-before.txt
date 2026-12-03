@@ -1,0 +1,21 @@
+test_boundary (unittest.loader._FailedTest.test_boundary) ... ERROR
+
+======================================================================
+ERROR: test_boundary (unittest.loader._FailedTest.test_boundary)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_boundary
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-lark/series-foundry--4870ed28--p15/tests/test_boundary.py", line 5, in <module>
+    import boundary
+ModuleNotFoundError: No module named 'boundary'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
