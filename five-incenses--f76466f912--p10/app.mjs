@@ -1,11 +1,18 @@
 import {canonical,deal,duration,groupNames,judge,motif,numerals,samples,serial,voices} from './core.mjs';
+import {foldSvg,readRound,recordRound,roundNotes} from './archive.mjs';
 const $=s=>document.querySelector(s);
 const storageKey='fiveIncenses.gallery.v1';
 function readShelf(){
   try{
     const raw=JSON.parse(localStorage.getItem(storageKey)||'[]');
     if(!Array.isArray(raw)) return [];
-    return raw.filter(x=>x && typeof x.id==='string' && typeof x.date==='string' && Array.isArray(x.rounds) && x.rounds.length===3 && x.rounds.every(r=>r && Array.isArray(r.truth) && r.truth.length===5 && r.truth.every(v=>Number.isInteger(v)&&v>=0&&v<5) && Number.isInteger(r.score)&&r.score>=0&&r.score<=10));
+    const shelf=[];
+    for(const item of raw){
+      if(!item || typeof item.id!=='string' || typeof item.date!=='string' || !Array.isArray(item.rounds) || item.rounds.length!==3)continue;
+      const rounds=item.rounds.map(readRound);
+      if(rounds.every(Boolean))shelf.push({id:item.id,date:item.date,rounds});
+    }
+    return shelf;
   }catch{return []}
 }
 let library=readShelf(),round=0,truth=deal(0),guess=Array(5).fill(null),heard=new Set(),result=null;
@@ -65,7 +72,7 @@ async function run(picks) {
   }
   while(ticket===token && queue.length) {
     active=queue[0];const id=truth[active];
-    $('#cue').textContent='第'+numerals[active]+'声'+(silent?'　'+voices[id].shape+'　'+'●'.repeat(voices[id].pulses):'');
+    $('#cue').textContent='第'+numerals[active]+'声（听完计入）'+(silent?'　'+voices[id].shape+'　'+'●'.repeat(voices[id].pulses):'');
     if(!silent){
       if(!buffers.has(id)){
         const samplesOut=samples(id,context.sampleRate);
@@ -114,7 +121,7 @@ function showPair(){
 }
 function reveal(){
   if(heard.size<5 || guess.includes(null) || result)return;
-  cancel();result=judge(truth,guess);pairIndex=0;history.push({truth:truth.slice(),score:result.score});
+  cancel();result=judge(truth,guess);pairIndex=0;history.push(recordRound(truth,guess));
   $('#sheet').innerHTML='';
   $('#atitle').textContent=result.score===10?'同纹合札':'比对两纹';
   $('#instruction').textContent='五柱从左向右读，柱顶横线连接同组位置。';
@@ -122,7 +129,7 @@ function reveal(){
   showPair();readout();$('#next').onclick=next;$('#next').focus({preventScroll:true});
 }
 function prints(rows){
-  return '<div class="results">'+rows.map(r=>'<div class="print">'+motif(r.truth)+'<small>纹 '+format(serial(r.truth))+' · '+r.score+'/10</small></div>').join('')+'</div>';
+  return '<div class="results">'+rows.map(r=>'<div class="print">'+motif(r.truth)+'<small>纹 '+format(serial(r.truth))+' · '+r.score+'/10</small><div class="roundNotes">'+roundNotes(r).map(line=>'<p>'+line+'</p>').join('')+'</div></div>').join('')+'</div>';
 }
 function next(){
   cancel();
@@ -143,8 +150,7 @@ function summary(){
   $('#export').onclick=()=>download(history);$('#restart').onclick=restart;
 }
 function download(rows){
-  const content=rows.map((r,i)=>'<g transform="translate('+(34+166*i)+' 82)"><text y="0">第'+numerals[i]+'札 · 纹 '+format(serial(r.truth))+'</text><g transform="translate(0 14)">'+motif(r.truth,'#234136').replace('<svg ','<svg width="138" height="85" ')+'</g><text y="125">'+labelSet(r.truth)+'</text><text y="149">'+r.score+' / 10 对</text></g>').join('');
-  const xml='<svg xmlns="http://www.w3.org/2000/svg" width="550" height="266" viewBox="0 0 550 266"><title>五缕香札 · 三札折帖</title><rect width="550" height="266" fill="#f4f0e5"/><g fill="#234136" font-family="serif"><text x="34" y="43" font-size="26">五缕香札 · 三札折帖</text>'+content+'</g></svg>';
+  const xml=foldSvg(rows);
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));link.download='五缕香札-三札折帖.svg';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
 }
 function restart(){

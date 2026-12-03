@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readRound, recordRound, foldSvg, roundNotes} from '../archive.mjs';
+const truth=[0,0,0,1,0];
+const a=recordRound(truth,[0,0,0,0,0]), b=recordRound(truth,[0,0,0,1,1]);
+assert.equal(a.score,b.score);
+assert.deepEqual(a.errors,[[0,3],[1,3],[2,3],[3,4]]);
+assert.deepEqual(b.errors,[[0,4],[1,4],[2,4],[3,4]]);
+assert.notDeepEqual(roundNotes(a),roundNotes(b));
+assert.notEqual(foldSvg([a,b,a]),foldSvg([b,b,a]));
+assert.deepEqual(readRound({...a,score:0,errors:[]}),a);
+const old=readRound({truth,score:6});
+assert.equal(old.score,6);assert.ok(!old.guess);
+assert.match(foldSvg([a,old,b]),/旧藏仅记录/);
+assert.equal(readRound({truth:[0,1],score:2}),null);
+console.log(JSON.stringify({a,b,old,roundTrip:'ok, different SVG and notes'}));
