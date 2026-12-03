@@ -14,25 +14,42 @@
     const s=state(), turn=cursor%2, terminal=s.lost!==null, past=!atLive(), auto=automatic(s);
     const who=terminal?s.lost:turn, edge=selected.length===2?g.pair(...selected):null;
     const triangles=s.triangles.map(t=>`<polygon points="${[...t].map(c=>coords[c].join(',')).join(' ')}" fill="${s.lost===0?'#ff906d':'#8ee0d5'}" fill-opacity=".23"/>`).join('');
-    const painted=s.moves.map((e,i)=>svgLine(e,'wireShadow')+svgLine(e,'wire'+i%2)).join('');
+    const painted=s.moves.map((e,i)=>svgLine(e,'wireShadow')+(past && i===cursor-1?svgLine(e,'inspected'):'')+svgLine(e,'wire'+i%2)).join('');
     $('wires').innerHTML=triangles+g.edges.map(e=>svgLine(e,'waterline')).join('')+painted+(edge?svgLine(edge,'proposal'):'');
     for(const lamp of g.lamps){const b=$('lamp'+lamp);b.disabled=terminal||past||auto;b.setAttribute('aria-pressed',String(selected.includes(lamp)));}
     $('selectionlabel').textContent=past?'棋谱回放':terminal?'最终航线':'航线预览';
-    $('selection').textContent=past?`第 ${cursor} 手 / 共 ${history.length} 手`:terminal?s.moves.at(-1).split('').join(' — '):selected.length?selected.join(' — ')+(edge?'':' — ？'):'选择第一座灯';
+    $('selection').textContent=past?(cursor?`第 ${cursor} 手 · ${colors[(cursor-1)%2]} ${s.moves.at(-1)}`:'第 0 手 · 空盘'):terminal?s.moves.at(-1).split('').join(' — '):selected.length?selected.join(' — ')+(edge?'':' — ？'):'选择第一座灯';
     $('commit').disabled=!edge||terminal||past||auto;
+    $('commit').hidden=terminal||past; $('preloss').hidden=!terminal; $('chartNav').hidden=!past;
+    $('chartPrev').disabled=cursor===0;
     $('chartmode').textContent=modes[mode]+(puzzle()?' · '+puzzle().name:'');
-    $('turnicon').classList.toggle('teal',(terminal?1-s.lost:who)===1);
+    const shownPlayer=terminal?1-s.lost:past&&cursor?(cursor-1)%2:who;
+    $('turnicon').classList.toggle('teal',shownPlayer===1);
     $('turnnumber').textContent=terminal?`第 ${cursor} 手 · 终局`:past?`回看第 ${cursor} 手`:`第 ${cursor+1} 手 · ${who===0?'实线':'虚线'}`;
     $('turnname').textContent=terminal?`${colors[1-s.lost]}获胜`:past?'回放中':auto?`${colors[who]}电脑思考中`:`${colors[who]}接线`;
-    $('feedback').textContent=notice||(past?'用下方滑杆逐手核对航线。':terminal?`${colors[s.lost]}接通 ${s.moves.at(-1)}，闭合了自己的三角。`:auto?'电脑正在选择航线。':edge?'检查预览，然后确认接线。':selected.length?'选择另一座灯，预览航线。':'点选两座灯，预览后确认接线。');
+    $('feedback').textContent=notice||(past?(cursor?'金色轮廓标出刚接通的边。可在海图下逐手回看。':'这是第一手之前的空盘。按海图下方右箭头继续。'):terminal?`${colors[s.lost]}接通 ${s.moves.at(-1)}，闭合了自己的三角。`:auto?'电脑正在选择航线。':edge?'检查预览，然后确认接线。':selected.length?'选择另一座灯，预览航线。':'点选两座灯，预览后确认接线。');
     $('occupied').textContent=cursor;$('remaining').textContent=15-cursor;
     $('hint').disabled=terminal||past||auto;
     const an=$('analysis');an.hidden=!hint;
     if(hint){an.replaceChildren();const title=document.createElement('strong');title.textContent=hint.exact?(hint.win?'精确提示 · 可保胜':'精确提示 · 延迟败局'):'开局估计 · 当手安全';an.append(title);
       const text=document.createElement('p');text.textContent=hint.exact?`建议 ${hint.line[0]}。双方各自求最快胜、最迟败，${hint.line.length} 手后封盘。`:`建议 ${hint.line[0]}。根据双方剩余安全边估计，未求解整局。`;an.append(text);
-      if(hint.exact){const pv=document.createElement('div');pv.className='sampleline';pv.textContent=hint.line.join(' → ');an.append(pv);}}
+      if(hint.exact){const pv=document.createElement('div');pv.className='sampleline';pv.textContent=hint.line.join(' → ');an.append(pv);
+        const compare=document.createElement('button');compare.id='compare';compare.className='inkbtn';compare.textContent='比较所有首手 →';compare.onclick=()=>window.openCurfewStudy(s);an.append(compare);}}
     const cert=$('certificate');cert.hidden=!terminal;
-    if(terminal){cert.innerHTML='<strong>败局证书</strong>';const check=document.createElement('p');check.textContent=s.triangles.map(t=>`${t}（${t[0]+t[1]}、${t[1]+t[2]}、${t[0]+t[2]}）`).join('；');cert.append(check);
+    if(terminal){
+      cert.innerHTML='<strong>败局证书</strong><p>点一条边，回看它接通的那一手。</p>';
+      for (const [a,b,c] of s.triangles) {
+        const row=document.createElement('div');row.className='cert-row';
+        const title=document.createElement('b');title.textContent=a+b+c;row.append(title);
+        for(const edge of [a+b,b+c,a+c]) {
+          const n=s.moves.indexOf(edge)+1, button=document.createElement('button');
+          button.dataset.ply=n;button.textContent=`${edge} · ${n}`;
+          button.setAttribute('aria-label',`回看 ${a+b+c} 的 ${edge}，第 ${n} 手`);
+          button.onclick=()=>{seek(n);$(atLive()?'preloss':'chartLive').focus();};
+          row.append(button);
+        }
+        cert.append(row);
+      }
       if(puzzle()){const optimal=g.best(g.replay(puzzle().moves));const passed=optimal.win?s.lost!==human():s.moves.length-puzzle().moves.length===optimal.line.length;const result=document.createElement('b');result.textContent=passed?'残局目标达成':'本次未达成残局目标';cert.append(result);}}
     $('mission').textContent=puzzle()?puzzle().goal+` 你执${colors[human()]}，电脑应答。`:mode==='cpu'?'你执朱方先手。剩八条航线起，电脑精确搜索。':'两人共用一张海图，朱方先手。';
     $('viewstate').textContent=`${past?'回放':'实况'} · 第 ${cursor} / ${history.length} 手`+(puzzle()?` · 前 ${puzzle().moves.length} 手为残局前史`:'');
@@ -53,6 +70,10 @@
   for(const letter of g.lamps)$('lamp'+letter).onclick=()=>choose(letter);
   $('commit').onclick=()=>{if(!$('commit').disabled)advance(g.pair(...selected));};
   $('hint').onclick=()=>{hint=g.advise(state());render();};
+  $('preloss').onclick=()=>{seek(history.length-1);$('chartLive').focus();};
+  $('chartPrev').onclick=()=>seek(cursor-1);
+  $('chartNext').onclick=()=>{seek(cursor+1);if(atLive())$(state().lost!==null?'preloss':'lampA').focus();};
+  $('chartLive').onclick=()=>{seek(history.length);$(state().lost!==null?'preloss':'lampA').focus();};
   $('prev').onclick=()=>seek(cursor-1);$('next').onclick=()=>seek(cursor+1);$('live').onclick=()=>seek(history.length);
   $('cursor').oninput=e=>seek(Number(e.target.value));$('start').onclick=()=>start($('mode').value);
   const dialog=$('dialog');
@@ -61,7 +82,7 @@
   $('exchange').onclick=()=>{modal('<h2>航线棋谱</h2><p>复制本局棋谱即可留存。粘贴另一局棋谱，载入后从第一手开始回看。</p><label for="share">棋谱代码</label><textarea id="share" spellcheck="false"></textarea><div class="modal-actions"><button id="copy">复制棋谱</button><button id="read">载入回放</button></div><p id="error" role="status"></p>');$('share').value=g.code(history);
     $('copy').onclick=async()=>{const text=$('share');text.select();try{await navigator.clipboard.writeText(text.value);$('error').textContent='棋谱已复制。';}catch{const ok=document.execCommand('copy');$('error').textContent=ok?'棋谱已复制。':'已选中棋谱，可用系统复制。';}};
     $('read').onclick=()=>{try{const moves=g.decode($('share').value);clearTimeout(timer);mode='local';$('mode').value='local';history=moves;seek(0);dialog.close();}catch(err){$('error').textContent=err.message;}};};
-  document.addEventListener('keydown',e=>{if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  document.addEventListener('keydown',e=>{if(dialog.open||$('study').open||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
     const c=e.key.toUpperCase();if(g.lamps.includes(c)){e.preventDefault();choose(c);if(!$('lamp'+c).disabled)$('lamp'+c).focus();}
     else if(c==='ENTER'&&!$('commit').disabled&&(e.target===document.body||e.target.classList.contains('lamp'))){e.preventDefault();$('commit').click();}});
   render();

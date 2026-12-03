@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     assert desk.locator('#commit').bounding_box()['y']+desk.locator('#commit').bounding_box()['height']<=720
     checks.append({'laptop1280x720':'confirmation visible without scrolling'})
     desk.set_viewport_size({'width':1360,'height':900})
-    desk.locator('#rules').click(); assert desk.locator('dialog').is_visible(); desk.keyboard.press('Escape')
+    desk.locator('#rules').click(); assert desk.locator('#dialog').is_visible(); desk.keyboard.press('Escape')
     desk.keyboard.press('a'); desk.keyboard.press('c'); assert 'A — C' in desk.locator('#selection').inner_text(); desk.keyboard.press('Enter')
     assert desk.locator('#occupied').inner_text()=='1'
     desk.locator('#lampA').click(); desk.locator('#lampC').click()
