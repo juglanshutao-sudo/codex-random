@@ -8,7 +8,7 @@ Python 3.12 和 SciPy。以下命令均从此项目目录运行。
 
 ```sh
 python -m pip install -r requirements.txt
-python -B meteor.py examples/leonids-1999.csv
+python -B meteor.py examples/leonids-1999.csv --r-relative .10
 python -B meteor.py examples/midnight.csv --format json --out night.json
 python -B meteor.py examples/midnight.csv --format segments --out segments.csv
 python -B meteor.py examples/midnight.csv --format groups --confidence .90 --out groups.csv
@@ -52,10 +52,18 @@ IMO 手册 §7.3.6 的五颗教学例，T=0.5 h、lm=6、h=30°、r=2 时，本�
 | 已发表的四组 1999 LEO 数据 | 四舍五入至表中四个整数，明确模型局限 |
 | 小样本、交错分组、非法输入、导出 | 双尾概率可复算，坏输入保留旧报告，JSON/CSV 能重读 |
 
-[参照与数据](SOURCES.md) · [阶段记录](STAGES.md) · [实测输出](evidence/leonids.txt) · [练习的逐段审计](evidence/midnight.json)。负责人为 P08。采用 Python 的 csv、datetime、unittest 和 SciPy 的逆不完全 Gamma 函数。外部依赖 SciPy 为 BSD-3-Clause，NumPy 为 BSD-3-Clause，其捆绑库许可见各自发行包。本项目未复制出版物原页。
+[参照与数据](SOURCES.md) · [阶段记录](STAGES.md) · [实测输出](evidence/v3/leonids-r.txt) · [练习的逐段审计](evidence/midnight.json)。负责人为 P08。采用 Python 的 csv、datetime、unittest 和 SciPy 的逆不完全 Gamma 函数。外部依赖 SciPy 为 BSD-3-Clause，NumPy 为 BSD-3-Clause，其捆绑库许可见各自发行包。本项目未复制出版物原页。
 
 ### 科学备注与交班表
 
 可选 CSV 列 `model_note` 接受单行文字。用它记录该段实际已知的模型局限，例如实测星等分布出现暗流星缺失。逐段导出原样保留，分组摘要汇集组内各条非空备注并去重。备注供接班人判断，不改变点估计与区间。默认表按原 CSV 行序显示观测者、群、时段和组内曝光占比。高置信水平的百分数保留可区分输入的位数。
 
 [附带原发表偏差说明的四组交班表](evidence/v2/leonids-handover.txt) · [交错分组的 99.99% 报告](evidence/v2/after.txt)
+
+### 群体指数对经典 ZHR 的影响
+
+运行 `python -B meteor.py examples/leonids-1999.csv --r-relative .10`。假设各段已采用的 r 一起乘以同一个系数 q，此命令在 [0.9, 1.1] 内求可能的最低和最高经典 ZHR。每段的 r × q 必须始终大于 1。此处 ±10% 是操作者选择的扰动幅度，手册没有给这四组指定这条误差界。JSON 与分组 CSV 给出上下界、相应曝光、达到最小与最大曝光的 q；逐段 CSV 保留各自 r 的上下界。
+
+峰后观测 A 在这组设定下是 199.82–208.01/h，标称 204.08/h 的 95% Garwood 计数区间是 181.71–228.44/h。峰后 B 的 r 敏感范围是 186.23–216.47/h，两位的 LM 不同，同幅度扰动对率的作用也不同。这项确定性敏感性分析沿用指数星等模型，无法恢复峰值已缺少的暗流星。参见[带备注的真实报告](evidence/v3/leonids-r.txt)。
+
+不同分段的 LM 可以分处 6.5 的两侧。此时最高 ZHR 可能出现在给定范围内部。令 t = ln(q)，各段标称曝光为 Eᵢ，则总曝光为 Σ Eᵢ exp((LMᵢ−6.5)t)。二阶导数为非负项之和，最大曝光在端点，最小值可由导数的唯一变号点得到；所有斜率为零时曝光恒定。判别极值后用总计数除以对应曝光。两段合成检查的曝光可手算为 1.125/q + q，最大率在 q = √1.125 ≈ 1.06066，而非端点。运行 `python -B meteor.py examples/mixed-lm.csv --r-relative .2 --format json` 可复现[这份结果](evidence/v3/mixed-lm.json)。

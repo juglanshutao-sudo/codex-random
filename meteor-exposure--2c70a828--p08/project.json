@@ -4,15 +4,21 @@
   "core_mechanism": "按分段遮挡、间歇、极限星等与辐射点高度换算等效曝光，按观测者、流星群和时段计算经典 ZHR 与 Garwood 计数区间。",
   "project_id": "20261202-2c70a828-P08",
   "batch_id": "20261202-2c70a828",
-  "version": "V2",
-  "status": "冻结，待独立复验",
-  "run": "python -B meteor.py examples/leonids-1999.csv",
-  "demo": "evidence/v2/leonids-handover.txt",
+  "version": "V3",
+  "status": "候选冻结，待独立复验",
+  "run": "python -B meteor.py examples/leonids-1999.csv --r-relative .10",
+  "demo": "evidence/v3/leonids-r.txt",
   "keywords": [
     "目视流星",
     "ZHR",
     "有效曝光",
     "Garwood 区间",
     "狮子座流星雨"
+  ],
+  "evidence": [
+    "evidence/v3/leonids-r.txt",
+    "evidence/v3/mixed-lm.json",
+    "evidence/v3/tests.txt",
+    "STAGES.md"
   ]
 }

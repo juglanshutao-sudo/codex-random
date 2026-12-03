@@ -14,7 +14,8 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
-from scipy.special import gammainccinv, gammaincinv
+from scipy.optimize import brentq
+from scipy.special import gammainccinv, gammaincinv, logsumexp
 
 
 FIELDS = "observer shower period start_utc end_utc break_min count lm r altitude_deg blocked".split()
@@ -76,6 +77,50 @@ def segment(row, line):
     return item, start, end
 
 
+def population_sensitivity(rows, count, fraction):
+    """Range when all per-segment r values share one multiplicative perturbation."""
+    low, high = 1 - fraction, 1 + fraction
+    for row in rows:
+        row["r_low"] = low * row["r"]
+        row["r_high"] = high * row["r"]
+        if row["r_low"] <= 1 or not math.isfinite(row["r_high"]):
+            raise ValueError(f"CSV line {row['line']}: requested r range must be finite and above 1")
+    logs = [math.log(row["exposure_h"]) for row in rows]
+    slopes = [row["lm"] - 6.5 for row in rows]
+
+    def log_terms(t):
+        return [log_e + slope * t for log_e, slope in zip(logs, slopes)]
+
+    def gradient(t):
+        terms = log_terms(t)
+        offset = max(terms)
+        return math.fsum(slope * math.exp(term - offset) for slope, term in zip(slopes, terms))
+
+    # E(t) = sum_i E_i exp(s_i t) is convex in t = log(multiplier).
+    # The upper exposure is at an endpoint. The lower may be interior.
+    left, right = math.log(low), math.log(high)
+    candidates = [0.0, left, right]
+    if gradient(left) < 0 < gradient(right):
+        candidates.append(brentq(gradient, left, right, xtol=1e-14))
+    baseline = math.fsum(row["exposure_h"] for row in rows)
+    def exposure_at(t):
+        if t == 0 or not any(slopes):
+            return baseline
+        return math.exp(float(logsumexp(log_terms(t))))
+
+    evaluations = [(t, exposure_at(t)) for t in candidates]
+    if any(not 0 < exposure < math.inf for _, exposure in evaluations):
+        raise ValueError("population sensitivity exposure outside numeric range")
+    t_min, min_e = min(evaluations, key=lambda pair: pair[1])
+    t_max, max_e = max(evaluations, key=lambda pair: pair[1])
+    low_zhr, high_zhr = count / max_e, count / min_e
+    if not all(map(math.isfinite, (low_zhr, high_zhr))):
+        raise ValueError("population sensitivity rate outside numeric range")
+    return dict(r_relative=fraction, r_scale_for_min_exposure=math.exp(t_min),
+                r_scale_for_max_exposure=math.exp(t_max), r_min_exposure_h=min_e,
+                r_max_exposure_h=max_e, r_min_zhr=low_zhr, r_max_zhr=high_zhr)
+
+
 def group_summary(key, rows, confidence):
     total = sum(row["count"] for row in rows)
     if total > COUNT_LIMIT:
@@ -97,7 +142,9 @@ def group_summary(key, rows, confidence):
                 model_notes=list(dict.fromkeys(row["model_note"] for row in rows if row["model_note"])))
 
 
-def analyze(data, confidence=.95):
+def analyze(data, confidence=.95, r_relative=None):
+    if r_relative is not None and not (0 < 1 - r_relative < 1 < 1 + r_relative):
+        raise ValueError("r-relative must define distinct, positive bounds around 1")
     if not 0 < confidence < 1 or not (1 - confidence) / 2 < .5:
         raise ValueError("confidence must be representable and strictly between 0 and 1")
     reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
@@ -123,11 +170,17 @@ def analyze(data, confidence=.95):
         for earlier, later in zip(ordered, ordered[1:]):
             if later[0] < earlier[1]:
                 raise ValueError(f"CSV lines {earlier[2]}, {later[2]}: overlapping segments for observer/shower")
-    summaries = [group_summary(k, groups[k], confidence) for k in sorted(groups)]
-    return dict(schema_version=2, input_sha256=hashlib.sha256(data).hexdigest(),
+    summaries = []
+    for key, rows in sorted(groups.items()):
+        group = group_summary(key, rows, confidence)
+        if r_relative is not None:
+            group.update(population_sensitivity(rows, group["count"], r_relative))
+        summaries.append(group)
+    return dict(schema_version=3, input_sha256=hashlib.sha256(data).hexdigest(),
                 estimator="classical count / equivalent zenith exposure (gamma=1)",
                 interval="central exact Poisson (Garwood), conditional on fixed exposure",
-                confidence=confidence, groups=summaries, segments=segments)
+                confidence=confidence, groups=summaries, segments=segments,
+                r_sensitivity_relative_fraction=r_relative)
 
 
 def render(report, fmt):
@@ -153,6 +206,11 @@ def render(report, fmt):
         lines.append(f"{g['observer']} / {g['shower']} / {g['period']}   {g['count']}   "
                      f"{g['live_h']:.4f}   {g['exposure_h']:.6g}    "
                      f"{g['zhr']:.5g} [{g['ci_low']:.5g}, {g['ci_high']:.5g}]")
+        if "r_relative" in g:
+            lines.append(f"  Shared r multiplier [{1-g['r_relative']}, {1+g['r_relative']}]"
+                         f"  |  ZHR sensitivity [{g['r_min_zhr']:.7g}, {g['r_max_zhr']:.7g}]/h"
+                         f"  |  min/max exposure at multipliers "
+                         f"{g['r_scale_for_min_exposure']:.8g}, {g['r_scale_for_max_exposure']:.8g}")
         for note in g["model_notes"]:
             lines.append(f"  Model note: {note}")
     lines.append("\nCSV line   observer / shower / period   N   live h × visible × sin(h) × LM factor = equivalent h   within-group exposure share   flags")
@@ -179,13 +237,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="UTF-8 CSV with dated UTC intervals")
     parser.add_argument("--confidence", type=float, default=.95, help="central confidence level (default .95)")
+    parser.add_argument("--r-relative", type=float, metavar="FRACTION",
+                        help="vary all group r values together by this relative fraction (e.g. .10)")
     parser.add_argument("--format", choices=("table", "json", "segments", "groups"), default="table")
     parser.add_argument("--out", type=Path, help="atomically replace this report after validation")
     args = parser.parse_args()
     try:
         if args.out and args.out.resolve() == args.input.resolve():
             raise ValueError("output must differ from input")
-        report = analyze(args.input.read_bytes(), args.confidence)
+        report = analyze(args.input.read_bytes(), args.confidence, args.r_relative)
         content = render(report, args.format)
         if args.out:
             save(args.out, content)

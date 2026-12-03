@@ -1,0 +1,20 @@
+Classical ZHR (/h), 95% central Garwood CI
+observer / shower / period   N   live h   equivalent h    ZHR [lower, upper]
+A / LEO / outburst   842   1.0200   0.392361    2146 [2003.5, 2296]
+  Shared r multiplier [0.9, 1.1]  |  ZHR sensitivity [2101.235, 2187.281]/h  |  min/max exposure at multipliers 1.1, 0.9
+  Model note: IMO Table 7.14: deficit of faint Leonids beyond +5 mag during outburst; constant-r LM correction can be biased.
+A / LEO / post   302   2.2300   1.47982    204.08 [181.71, 228.44]
+  Shared r multiplier [0.9, 1.1]  |  ZHR sensitivity [199.8239, 208.0067]/h  |  min/max exposure at multipliers 1.1, 0.9
+B / LEO / outburst   1505   1.0000   1.15449    1303.6 [1238.6, 1371.2]
+  Shared r multiplier [0.9, 1.1]  |  ZHR sensitivity [1213.669, 1410.792]/h  |  min/max exposure at multipliers 0.9, 1.1
+  Model note: IMO Table 7.14: deficit of faint Leonids beyond +5 mag during outburst; constant-r LM correction can be biased.
+B / LEO / post   514   1.9300   2.56966    200.03 [183.11, 218.09]
+  Shared r multiplier [0.9, 1.1]  |  ZHR sensitivity [186.2273, 216.4741]/h  |  min/max exposure at multipliers 0.9, 1.1
+
+CSV line   observer / shower / period   N   live h × visible × sin(h) × LM factor = equivalent h   within-group exposure share   flags
+       2   A / LEO / outburst    842   1.02 × 1 × 0.48481 × 0.79344 = 0.392361   100.00%   —
+           Model note: IMO Table 7.14: deficit of faint Leonids beyond +5 mag during outburst; constant-r LM correction can be biased.
+       3   B / LEO / outburst   1505   1 × 1 × 0.48481 × 2.3813 = 1.15449   100.00%   lm_outside_5_to_7
+           Model note: IMO Table 7.14: deficit of faint Leonids beyond +5 mag during outburst; constant-r LM correction can be biased.
+       4   A / LEO / post    302   2.23 × 1 × 0.76604 × 0.86626 = 1.47982   100.00%   —
+       5   B / LEO / post    514   1.93 × 1 × 0.77715 × 1.7132 = 2.56966   100.00%   lm_outside_5_to_7
