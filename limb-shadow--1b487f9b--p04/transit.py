@@ -5,7 +5,7 @@ from math import acos, asin, atan2, cos, expm1, fsum, isfinite, log1p, pi, sin, 
 
 
 def geometry(z, k):
-    if z > 1 and z >= 1+k:
+    if z > 1 and z-1 >= k:
         return 'external_contact' if z == 1+k else 'outside'
     if z == 0:
         return 'concentric'
@@ -26,7 +26,7 @@ def _segment(angle):
 
 def uniform_depth(z, k):
     """Exact area of the lens divided by pi, including both containment cases."""
-    if (z > 1 and z >= 1+k) or k == 0:
+    if (z > 1 and z-1 >= k) or k == 0:
         return 0.
     if (k <= 1 and k <= 1-z) or (k >= 1 and z <= k-1):
         return min(1., k*k)
@@ -55,7 +55,7 @@ def _ring_angle(r, z, k):
 
 def radial_quadrature(z, k, u, n=64):
     """Composite Simpson rule after a cosine map on each geometric interval."""
-    if z > 1 and z >= 1+k:
+    if z > 1 and z-1 >= k:
         return 0.
     if k >= z+1:
         return 1.
@@ -132,7 +132,7 @@ def _near_full_visible(z,k,u,n):
 
 def flux_pair(z,k,u,n=64):
     """Return (lost, visible) flux. Geometry determines physical endpoints."""
-    if z > 1 and z >= 1+k:
+    if z > 1 and z-1 >= k:
         return 0.,1.
     if k >= 1 and z <= k-1:
         return 1.,0.

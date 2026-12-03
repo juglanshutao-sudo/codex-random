@@ -47,6 +47,18 @@ class TransitTest(unittest.TestCase):
             self.assertGreater(depth,0)
             self.assertAlmostEqual(infer_uniform(z,depth).value,.08,places=12)
 
+    def test_tiny_overlap_above_unit_radius(self):
+        k, z = 3e-16, 1.0000000000000002
+        for u in (0., .6):
+            result = measure(k,z,u,64)
+            self.assertEqual(result['geometry'], 'partial')
+            self.assertEqual(result['inference_status'], 'unique')
+            self.assertGreater(result['depth'], 0.)
+        result = measure(k,z,0.,64)
+        self.assertAlmostEqual(result['depth']/6.86967513558e-33,1,places=10)
+        self.assertAlmostEqual(result['inferred_k']/k,1,places=12)
+        self.assertEqual(measure(z-1,z,0.,64)['inference_status'], 'zero_depth_interval')
+
     def test_branch_labels(self):
         for z,label in [(0.,'concentric'),(.2,'planet_inside'),(1.-.08,'internal_contact'),
                         (1.,'partial'),(1.+.08,'external_contact'),(1.1,'outside')]:

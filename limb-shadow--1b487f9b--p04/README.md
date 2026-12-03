@@ -75,3 +75,7 @@ python -B experiment.py measure --k 0.08 --b 1.079 --u 0.6 --n 256 --precision-p
 measure 给出 inference_status。unique 为在已知 b 的均匀模型中有唯一半径。zero_depth_interval 和 full_coverage_interval 只出现在真实无交叠或完全覆盖的几何条件。正交叠但损失通量小于双精度最小正规数，或剩余亮面太小以至深度舍入为 1 时，标记 precision_limit，两端半径留空。visible_flux 另存可见通量，接近全遮时直接积分暴露的环带以保留小量。完全遮挡与数值极限因此可以分别核查。
 
 均匀亮度与同心情形优先取闭式。微小行星用以行星半径为单位的纵条积分，在遮挡圆上计算局部星光；近全遮用从星缘向内的距离积分剩余光。运行 edge_audit.py 可逐项检查七个评审输入和五个补充输入，包括 k=10⁻⁹、u=0.6 的全入盘行星，所得非零深度为 1.1495190528 × 10⁻¹⁸。[V1 反例重放](evidence/v2-before.txt) · [V2 命令行输出](evidence/v2-edge.csv)
+
+### 极小半径与外切分界
+
+V4 对位于星缘外侧的中心先求 b−1，再与 k 比较。独立评审给出的 k=3×10⁻¹⁶、b=1.0000000000000002 实际有一条重叠弧。均匀亮度下，工具得到正深度 6.86967513558×10⁻³³，反演半径为 3×10⁻¹⁶。把 k 换成恰等于 b−1 的二进制数，程序仍正确给出零深度区间。[复现报告](reviews/reproduction-final.md) · [回归测试](evidence/v4-tests.txt)
