@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 import sys
 
-from fingerprint import METHODS, aligned, index, match, tokenize
+from fingerprint import METHODS, span_evidence, index, match, tokenize
 
 
 def describe(idx):
-    return dict(tokens=idx.tokens, kgram_hashes=[hex(h) for h in idx.hashes],
+    return dict(tokens=idx.tokens, selection_hashes=[hex(h) for h in idx.hashes],
+                join_hashes=[hex(h) for h in idx.join_hashes],
                 window_winners=idx.windows, selected_positions=idx.selected)
 
 
@@ -22,7 +23,8 @@ def main():
     p.add_argument("right")
     p.add_argument("--k", type=int, default=3)
     p.add_argument("--w", type=int, default=5)
-    p.add_argument("--bits", type=int, default=64)
+    p.add_argument("--bits", "--select-bits", type=int, default=64, help="selection width; also the default join width")
+    p.add_argument("--join-bits", type=int, help="number of digest bits used for the candidate join")
     p.add_argument("--method", choices=METHODS, default="winnow")
     p.add_argument("--passage", help="insert the same normalized passage in both texts")
     p.add_argument("--at", type=int, nargs=2, metavar=("LEFT","RIGHT"))
@@ -41,18 +43,18 @@ def main():
                 raise ValueError("insertion position or passage length outside token range")
             left=left[:i]+words[:length]+left[i:]
             right=right[:j]+words[:length]+right[j:]
-        a=index(left,args.k,args.w,args.bits,args.method)
-        b=index(right,args.k,args.w,args.bits,args.method)
-        summary=dict(method=args.method,k=args.k,w=args.w,bits=args.bits,
+        a=index(left,args.k,args.w,args.bits,args.method,join_bits=args.join_bits)
+        b=index(right,args.k,args.w,args.bits,args.method,join_bits=args.join_bits)
+        summary=dict(method=args.method,k=args.k,w=args.w,selection_bits=args.bits,
+                     join_bits=args.bits if args.join_bits is None else args.join_bits,
                      tokens=[len(left),len(right)],anchors=[len(a.selected),len(b.selected)],
-                     **match(a,b))
+                     **match(a,b,counters=True))
         if args.passage:
-            relative=aligned(a,b,i,j,length,args.k)
             summary["injection"]=dict(start_left=i,start_right=j,length=length,
-                relative_anchors=relative,
-                guaranteed=args.method=="winnow" and length>=args.k+args.w-1)
+                **span_evidence(a,b,i,j,length,args.k),
+                classic_theorem_applies=args.method=="winnow" and length>=args.k+args.w-1)
         if args.json:
-            report=dict(format="text-anchor-v1",summary=summary,left=describe(a),right=describe(b))
+            report=dict(format="text-anchor-ledger-v3",summary=summary,left=describe(a),right=describe(b))
             with args.json.open("x",encoding="utf-8") as f:
                 json.dump(report,f,ensure_ascii=False,indent=2)
                 f.write("\n")

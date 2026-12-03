@@ -10,11 +10,23 @@
   "owner": "/root/p03",
   "path": "window-fingerprints--c42c47--p03",
   "core_mechanism": "最右最小值选局部文本指纹，按注入段相对位置验证长度保证，分计重复出现与哈希碰撞的代价。",
-  "version": "V1",
-  "status": "待独立审查",
+  "version": "V3",
+  "status": "待独立复验",
   "entry": "README.md",
   "run": "python ledger.py examples/left.txt examples/right.txt --passage examples/passage.txt --at 3 6 --take 7",
-  "demo": "evidence/injection.json",
+  "demo": "DEMO.md",
   "review": "reviews/README.md",
-  "evidence": ["evidence/probe.json", "evidence/injection.json", "evidence/study/replicates.csv", "evidence/study/means.csv", "evidence/repetition.png"]
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/injection.json",
+    "evidence/study/replicates.csv",
+    "evidence/study/means.csv",
+    "evidence/repetition.png",
+    "evidence/replay-v3.json",
+    "evidence/controls/widths-raw.csv",
+    "evidence/controls/names-raw.csv",
+    "evidence/controls/injection-raw.csv",
+    "evidence/controls/witnesses.json",
+    "evidence/order-controls.png"
+  ]
 }

@@ -6,8 +6,9 @@ import random
 from pathlib import Path
 from statistics import mean
 
-from fingerprint import METHODS, index, match, winners
+from fingerprint import index, match, winners
 
+METHODS = ("winnow", "threshold", "periodic", "all")  # frozen V1 protocol
 N=1024
 K,W=3,7
 RATES=(0,.25,.5,.75,.9,.99,1)

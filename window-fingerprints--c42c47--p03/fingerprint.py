@@ -4,7 +4,7 @@ import unicodedata
 from collections import defaultdict, deque
 from dataclasses import dataclass
 
-METHODS = ("winnow", "threshold", "periodic", "all")
+METHODS = ("winnow", "robust", "threshold", "periodic", "all")
 
 
 def tokenize(text):
@@ -38,8 +38,10 @@ def digest(gram, bits):
     return int.from_bytes(stream.digest(), "big") & ((1 << bits) - 1)
 
 
-def winners(values, w):
+def winners(values, w, *, retain_ties=False):
+    """Rightmost minimum, optionally preserving an equally minimal incumbent."""
     q = deque()
+    previous = -1
     for i, value in enumerate(values):
         if q and q[0] <= i - w:
             q.popleft()
@@ -47,7 +49,9 @@ def winners(values, w):
             q.pop()
         q.append(i)
         if i + 1 >= w:
-            yield q[0]
+            if not (retain_ties and previous > i - w and values[previous] == values[q[0]]):
+                previous = q[0]
+            yield previous
 
 
 @dataclass
@@ -57,16 +61,27 @@ class Index:
     hashes: list
     windows: list
     selected: list
+    join_hashes: list | None = None
+
+    def __post_init__(self):
+        if self.join_hashes is None:
+            self.join_hashes = self.hashes
 
 
-def index(tokens, k, w, bits=64, method="winnow"):
+def index(tokens, k, w, bits=64, method="winnow", *, join_bits=None):
+    join_bits = bits if join_bits is None else join_bits
     if k < 1 or w < 1 or not 1 <= bits <= 64 or method not in METHODS:
         raise ValueError("require k,w >= 1, 1 <= bits <= 64 and a known method")
+    if not 1 <= join_bits <= 64:
+        raise ValueError("require 1 <= join_bits <= 64")
     tokens = tuple(tokens)
     grams = [tokens[i:i+k] for i in range(len(tokens)-k+1)]
-    hashes = [digest(g, bits) for g in grams]
-    windows = list(winners(hashes, w)) if method == "winnow" else []
-    if method == "winnow":
+    full = [digest(g, max(bits, join_bits)) for g in grams]
+    hashes = full if bits >= join_bits else [h & ((1 << bits) - 1) for h in full]
+    keys = full if join_bits >= bits else [h & ((1 << join_bits) - 1) for h in full]
+    windows = []
+    if method in ("winnow", "robust"):
+        windows = list(winners(hashes, w, retain_ties=method == "robust"))
         selected = [p for i, p in enumerate(windows) if i == 0 or windows[i-1] != p]
     elif method == "threshold":
         selected = [i for i, h in enumerate(hashes) if h * (w+1) < 2 * (1 << bits)]
@@ -74,15 +89,15 @@ def index(tokens, k, w, bits=64, method="winnow"):
         selected = [i for i in range(len(grams)) if (2*i) % (w+1) < 2]
     else:
         selected = list(range(len(grams)))
-    return Index(tokens, grams, hashes, windows, selected)
+    return Index(tokens, grams, hashes, windows, selected, keys)
 
 
-def match(a, b, limit=10):
+def match(a, b, limit=10, *, counters=False):
     """Count all position pairs by bucket multiplicity, with bounded examples."""
     def buckets(idx):
         table = defaultdict(lambda: defaultdict(list))
         for pos in idx.selected:
-            table[idx.hashes[pos]][idx.grams[pos]].append(pos)
+            table[idx.join_hashes[pos]][idx.grams[pos]].append(pos)
         return table
     left, right = buckets(a), buckets(b)
     candidates = verified = 0
@@ -105,8 +120,15 @@ def match(a, b, limit=10):
                 other = next((g for g in others if g != gram), None)
                 if other is not None:
                     collisions.append((source[0], others[other][0], gram, other))
-    return dict(candidates=candidates, verified=verified, false_collisions=candidates-verified,
+    result = dict(candidates=candidates, verified=verified, false_collisions=candidates-verified,
                 examples=examples, collision_examples=collisions)
+    if counters:
+        result["group_work"] = {
+            "shared_join_buckets": len(left.keys() & right.keys()),
+            "distinct_grams": [sum(map(len, table.values())) for table in (left, right)],
+            "gram_lookups_in_shared_buckets": sum(len(left[h]) for h in left.keys() & right.keys()),
+        }
+    return result
 
 
 def aligned(a, b, start_a, start_b, length, k):
@@ -114,3 +136,19 @@ def aligned(a, b, start_a, start_b, length, k):
     offsets = {p-start_b for p in b.selected if start_b <= p <= start_b+length-k}
     return [p-start_a for p in a.selected if start_a <= p <= start_a+length-k
             and p-start_a in offsets and a.grams[p] == b.grams[start_b+p-start_a]]
+
+
+def span_evidence(a, b, start_a, start_b, length, k):
+    """Distinguish shared rank, shared join key, shared text and aligned text."""
+    selected_a = [p for p in a.selected if start_a <= p <= start_a + length - k]
+    selected_b = [p for p in b.selected if start_b <= p <= start_b + length - k]
+    def has_common(values_a, values_b):
+        left = {values_a[p] for p in selected_a}
+        return any(values_b[p] in left for p in selected_b)
+
+    return {
+        "same_selection_value": has_common(a.hashes, b.hashes),
+        "same_join_key": has_common(a.join_hashes, b.join_hashes),
+        "same_gram": has_common(a.grams, b.grams),
+        "relative_anchors": aligned(a, b, start_a, start_b, length, k),
+    }

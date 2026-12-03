@@ -4,6 +4,8 @@
 
 ![常用词比例与索引密度、已核实位置对数量](evidence/repetition.png)
 
+[打开引文与并列选窗演示](DEMO.md)。展示三种可区分的命中条件、交叉位宽对照和相同词频下的排序效应。
+
 ## 体验与复算
 
 Python 3.10+，核心和研究脚本只用标准库。以下命令在本目录运行，环境实测为 Python 3.12.14。可把自己的 UTF-8 文本存成任意两个文件。
@@ -15,12 +17,14 @@ python probe.py
 python checks.py
 ```
 
-添加 `--json my-ledger.json` 可导出完整词元、每个 k-gram 的散列、逐窗胜出位置及去重锚点。已有同名文件会得到错误。打开 [七词注入账本](evidence/injection.json) 可直接回放实例。左、右插入起点为 3 和 6，两侧内部相对位置均为 3，对应文档坐标 6 和 9。省略 `--passage` 可比较任意两篇现成文本。可选 `--method threshold|periodic|all` 切换基线；默认 `winnow`。不指定插入起点时在两份文末接入。终端最多展示十组正确位置和十个碰撞示例，数量字段始终计全。
+添加 `--json my-ledger.json` 可导出完整词元、每个 k-gram 的散列、逐窗胜出位置及去重锚点。已有同名文件会得到错误。打开 [七词注入账本](evidence/replay-v3.json) 可直接回放实例。左、右插入起点为 3 和 6，两侧内部相对位置均为 3，对应文档坐标 6 和 9。省略 `--passage` 可比较任意两篇现成文本。可选 `--method robust|threshold|periodic|all` 切换变体和基线，默认 `winnow`。用 `--select-bits`（和 `--bits` 同义）设置选窗位数，`--join-bits` 独立指定连接位数，省略时二者相同。不指定插入起点时在两份文末接入。终端最多展示十组正确位置和十个碰撞示例，数量字段始终计全。
 
 要从零重跑 896 条观测并重绘图，请指定新的目录及图名。绘图额外使用 Matplotlib，开发环境版本为 3.10.8。
 
 ```sh
 python study.py --out recreated-study
+python controls.py --out recreated-controls
+python plot_controls.py recreated-controls reproduced-controls.png
 python plot_study.py recreated-study/means.csv reproduced.png
 ```
 
@@ -33,7 +37,7 @@ python plot_study.py recreated-study/means.csv reproduced.png
 
 ### 长度保证与反例
 
-t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固定次序、相同最右平局规则让两侧选中同一相对位置。较长片段含有这样的子窗。散列碰撞也不会破坏这个论证，但会增加回查原词的工作量。
+t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固定次序、相同最右平局规则让两侧选中同一相对位置。较长片段含有这样的子窗。散列碰撞也不会破坏这个论证。连接键碰撞会增加逻辑候选位置对；程序按词组分桶计数，分组连接时实际进行的查找数另列于 group_work。
 
 取 k=2，w=3，t=4。两侧分别为 `ash ash [ash ink ash] ash` 和 `ash ink [ash ink ash] ink`。括号前后立即出现不同词。长度为三的相同段在两文都始于 2，内部可用起点是 2、3；左侧选中 1、4，右侧选中 2、4，故这段引文没有任何对齐锚点。有关末端的 k-gram 跨出了片段。[逐窗证据与碰撞实例](evidence/probe.json)
 
@@ -49,7 +53,7 @@ t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固�
 
 密度实验每个条件取 16 对独立生成的 1,024 词元文档，每个词元以给定概率变成同一个常用词。余下词从 10,000 种编号词汇中抽取。所有概率复用同一底层抽样，全部策略在相同样本上运行。16 条无平局均匀随机排序校准流，w=7 时平均密度为 .248535，有限长理论期望约 .2493。含重复 k-gram 的文本无需服从这项期望。
 
-| 常用词概率 | winnow 每千词锚点，64 位 | 核实的位置对，64 位 | 8 位散列误候选 |
+| 常用词概率 | winnow 每千词锚点，64 位 | 核实的位置对，64 位 | 8 位选窗与 8 位连接的误候选 |
 | --- | ---: | ---: | ---: |
 | 0 | 251.6 | 0 | 684.0 |
 | .50 | 263.4 | 4,285.3 | 809.8 |
@@ -57,7 +61,7 @@ t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固�
 | .99 | 946.0 | 927,081.8 | 429.3 |
 | 1 | 992.2 | 1,032,256 | 0 |
 
-表内是每组平均值。全相同词时共有 1,022 个三词组，1,016 个完整窗的最右位置逐个变化，于是保留 99.41% 的可选位置。大量候选来自确实相同的短语，增加散列位数不能消除它们。64 位、上述样本中未观察到异词碰撞。这个比较给出具体词分布下的结果，不将其外推为真实文集的误报概率、抄袭判定或墙钟吞吐。[原始重复表](evidence/study/replicates.csv) · [全部基线](evidence/study/means.csv) · [校准流](evidence/study/iid.json)
+表内是每组平均值。8 位列同时截短了选窗与连接，单独改变一者的实测见[四种位宽组合](DEMO.md)。全相同词时共有 1,022 个三词组，1,016 个完整窗的最右位置逐个变化，于是保留 99.41% 的可选位置。大量候选来自确实相同的短语，增加散列位数不能消除它们。64 位、上述样本中未观察到异词碰撞。这个比较给出具体词分布下的结果，不将其外推为真实文集的误报概率、抄袭判定或墙钟吞吐。[原始重复表](evidence/study/replicates.csv) · [全部基线](evidence/study/means.csv) · [校准流](evidence/study/iid.json)
 
 ## 参照与边界
 
@@ -67,4 +71,4 @@ t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固�
 * Marçais 等比较自然次序与随机次序，给出有序/重复串上的高密度案例，并分析随机次序密度的适用条件。这里固定一种散列次序，分别注入重复词及短散列碰撞，观察两者造成的候选增长。[Improving the performance of minimizers and winnowing schemes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5870760/)
 * Zheng 等研究局部最小值方案的密度界并提出 Miniception。这里按文章区分窗口、长度和次序，测量经典 winnowing；专门优化词组次序的方案属于后续比较范围。[Improved design and analysis of practical minimizers](https://pmc.ncbi.nlm.nih.gov/articles/PMC8248892/)
 
-示例文本与合成数据由本项目编写或生成，示例和数据以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。论文只作方法参照，未分发论文或第三方语料。协议及文件格式版本为 text-anchor-v1。阶段记录见 [研发记录](STAGES.md)。
+示例文本与合成数据由本项目编写或生成，示例和数据以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。论文只作方法参照，未分发论文或第三方语料。原始协议及 BLAKE2 个性化串为 text-anchor-v1，现有账本文件格式为 text-anchor-ledger-v3。[V1 冻结演示](evidence/injection.json)保留最初的输出。阶段记录见 [研发记录](STAGES.md)。
