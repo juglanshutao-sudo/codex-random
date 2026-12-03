@@ -11,6 +11,8 @@
 
 “一次分存并附索引能减少人工切换与定位”是本项目对工作流的推断。尚未组织编辑用户进行用时研究。当前可观察的结果是一次命令产生两份可重开的文档，索引的九条记录可以定位到三种部件。
 
-同库近邻 [样式继承检视器](../style-descent--deda--p07/README.md) 从两份 ODT 对照属性及声明来源。[Margin Anchor](../margin-anchor--fadabdc2--p06/README.md) 在两版纯文本之间迁移外部批注位置。本项目输入单份 DOCX，读取其内部修订并交付两份文件。
+同库近邻 [样式继承检视器](https://github.com/juglanshutao-sudo/codex-random/blob/main/style-descent--deda--p07/README.md) 从两份 ODT 对照属性及声明来源。[Margin Anchor](https://github.com/juglanshutao-sudo/codex-random/blob/main/margin-anchor--fadabdc2--p06/README.md) 在两版纯文本之间迁移外部批注位置。本项目输入单份 DOCX，读取其内部修订并交付两份文件。
 
-本项目的程序、测试、通告和路线图均为本次原创，见 [MIT 许可](LICENSE)。引用资料、软件及上游测试样本保有各自许可。
+2026-12-03 查阅 Open XML 的注释 ID 与类型定义。正文引用通过 ID 关联到对应种类的注，缺省类型是普通注；特殊分隔符另有类型。程序依据关系表及原注号建立定位，脚注与尾注各自计数。[注释标识](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.footnoteendnoteseparatorreferencetype.id) · [注释类型](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.footnoteendnotetype.type)
+
+本项目程序、测试、通告和路线图为本批次原创，Policy 样本来自本批独立评审者，见 [MIT 许可](LICENSE)。引用资料、软件及上游测试样本保有各自许可。

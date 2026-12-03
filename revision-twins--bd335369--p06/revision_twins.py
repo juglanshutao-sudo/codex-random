@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import posixpath
+import re
 from tempfile import TemporaryDirectory
 from xml.dom import Node, minidom
 from xml.parsers.expat import ExpatError
@@ -99,11 +100,17 @@ def story_parts(data, mime):
     if len(main) != 1 or mime.get(main[0]) != WTYPE + "document.main+xml":
         raise InputError("A single Transitional DOCX main document is required")
     stories = {main[0]: "document"}
+    note_roles = set()
     for kind, target in related(data, main[0]):
-        for role, root in (("header", "hdr"), ("footer", "ftr")):
+        for role, root in (("header", "hdr"), ("footer", "ftr"),
+                           ("footnotes", "footnotes"), ("endnotes", "endnotes")):
             if kind == R + role:
                 if mime.get(target) != WTYPE + role + "+xml":
                     raise InputError(f"Missing or invalid {role} part: {target}")
+                if role in ("footnotes", "endnotes"):
+                    if role in note_roles:
+                        raise InputError(f"More than one {role} relationship")
+                    note_roles.add(role)
                 stories[target] = root
     return stories
 
@@ -119,21 +126,59 @@ def revision_marker(el):
             or (name.startswith("customXml") and ("RangeStart" in name or "RangeEnd" in name)))
 
 
-def find_paragraph(mark, root):
+def revision_context(mark, root):
     node = mark.parentNode
     if is_word(node, "hyperlink"):
         node = node.parentNode
     if not is_word(node, "p"):
-        return None
+        raise InputError("revision outside supported paragraph text")
     paragraph = node
     node = paragraph.parentNode
     while is_word(node, "tc"):
         if not is_word(node.parentNode, "tr") or not is_word(node.parentNode.parentNode, "tbl"):
-            return None
+            raise InputError("invalid cell ancestry")
         node = node.parentNode.parentNode.parentNode
-    if is_word(root, "document"):
-        return paragraph if is_word(node, "body") and node.parentNode is root else None
-    return paragraph if node is root else None
+    if is_word(root, "document") and is_word(node, "body") and node.parentNode is root:
+        return paragraph, None
+    if is_word(root, "hdr", "ftr") and node is root:
+        return paragraph, None
+    if is_word(root, "footnotes", "endnotes") and is_word(node, root.localName[:-1]) and node.parentNode is root:
+        if node.getAttributeNS(W, "type") not in ("", "normal"):
+            raise InputError("revision in a special note separator or continuation notice")
+        return paragraph, node
+    raise InputError("revision outside supported paragraph text")
+
+
+def note_id(node, part):
+    value = node.getAttributeNS(W, "id")
+    if not re.fullmatch(r"[+-]?[0-9]+", value):
+        raise InputError(f"{part} {location(node)}: invalid note ID")
+    return int(value)
+
+
+def inspect_note_ids(root, part):
+    ids = set()
+    for node in elements(root):
+        if is_word(node, root.localName[:-1]):
+            key = note_id(node, part)
+            if key in ids:
+                raise InputError(f"{part} {location(node)}: duplicate note ID {key}")
+            ids.add(key)
+
+
+def note_anchors(doc, part):
+    paragraphs = {p: i for i, p in enumerate(doc.getElementsByTagNameNS(W, "p"), start=1)}
+    result = {}
+    for kind in ("footnote", "endnote"):
+        for ref in doc.getElementsByTagNameNS(W, kind + "Reference"):
+            parent = ref.parentNode
+            while parent.nodeType == Node.ELEMENT_NODE and not is_word(parent, "p"):
+                parent = parent.parentNode
+            if parent in paragraphs:
+                key = (kind, note_id(ref, part))
+                anchor = {"part": part, "paragraph": paragraphs[parent], "path": location(ref)}
+                result.setdefault(key, []).append(anchor)
+    return result
 
 
 def run_content(mark):
@@ -166,18 +211,22 @@ def inspect(part, doc, role):
     if role and not is_word(root, role):
         raise InputError(f"{part}: expected Transitional w:{role} root")
     paragraphs = {p: i for i, p in enumerate(doc.getElementsByTagNameNS(W, "p"), start=1)}
+    if role in ("footnotes", "endnotes"):
+        inspect_note_ids(root, part)
     edits = []
     for el in doc.getElementsByTagName("*"):
         try:
             if is_word(el, "ins", "del"):
-                paragraph = find_paragraph(el, root) if role else None
-                if paragraph is None:
+                if not role:
                     raise InputError("revision outside supported paragraph text")
+                paragraph, note = revision_context(el, root)
                 text = run_content(el)
                 edits.append({"part": part, "paragraph": paragraphs[paragraph],
                               "path": location(el), "type": el.localName,
                               "id": el.getAttributeNS(W, "id"), "author": el.getAttributeNS(W, "author"),
                               "date": el.getAttributeNS(W, "date") or None, "text": text})
+                if note is not None:
+                    edits[-1]["note"] = {"kind": note.localName, "id": note.getAttributeNS(W, "id")}
             elif is_word(el, "delText"):
                 if not (is_word(el.parentNode, "r") and is_word(el.parentNode.parentNode, "del")):
                     raise InputError("deleted text outside a supported deletion")
@@ -226,17 +275,28 @@ def export(source, output):
         data, mime = read_package(archive)
         stories = story_parts(data, mime)
         accept, reject = {}, {}
+        anchors = {}
         for part, payload in data.items():
             if not (part in stories or part.endswith((".xml", ".rels", ".vml")) or mime[part].endswith("+xml")
                     or mime[part] in ("text/xml", "application/xml")):
                 continue
             dom = parse(payload, part)
-            edits = inspect(part, dom, stories.get(part))
+            role = stories.get(part)
+            edits = inspect(part, dom, role)
+            if role == "document" and any(r in ("footnotes", "endnotes") for r in stories.values()):
+                anchors = note_anchors(dom, part)
             if edits:
                 index.extend(edits)
                 accept[part] = project(dom, True)
                 reject[part] = project(dom, False)
             dom.unlink()
+        for change in index:
+            if "note" in change:
+                note = change["note"]
+                key = (note["kind"], int(note["id"]))
+                if key not in anchors:
+                    raise InputError(f"{change['part']} {change['path']}: edited note {key} has no body reference")
+                note["references"] = anchors[key]
         with TemporaryDirectory(dir=output.parent, prefix=".revision-twins-") as temp:
             stage = Path(temp) / "delivery"
             stage.mkdir()
