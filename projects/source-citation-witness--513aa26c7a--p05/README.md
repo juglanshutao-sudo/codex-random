@@ -54,6 +54,6 @@ Software Heritage 的引用教程说明如何把软件归档与论文中的代�
 - 核心标识符规范给出 blob 和 tree 的字节结构、模式和排序规则。[SWHID core](https://www.swhid.org/specification/v1.1/5.Core_identifiers/)
 - 限定标识符规范给出 anchor、path、lines 等上下文与片段的含义。[SWHID qualified](https://www.swhid.org/specification/v1.2/6.Qualified_identifiers/)
 - Git 的树展示命令用于核对测试夹具中的真实模式、顺序和对象 ID。[git ls-tree](https://git-scm.com/docs/git-ls-tree)
-- swh identify 支持本地对象识别。本项目把目录和目标文件的识别结果绑定到同一条引文，保留行段与错误分量。[swh identify](https://docs.softwareheritage.org/_modules/swh/model/cli.html)
+- swh identify 支持本地对象识别。本项目把目录和目标文件的识别结果绑定到同一条引文，保留行段与错误分量。[swh identify](https://github.com/SoftwareHeritage/swh-model/blob/731ffbf755330a048a02612c19db5188da9188c5/swh/model/cli.py#L64-L107)
 
 同仓 leaf-delta 比较两棵树的改动，bag-witness 检查 BagIt 清单。这里的输入是文献引文及其本地见证树。项目源码、测试夹具与中文中位数示例均为本次原创。规范和 Git 文档只作为参照链接；执行基线会调用本机已有 Git，交付不含 Git 或 Software Heritage 的代码与数据。
