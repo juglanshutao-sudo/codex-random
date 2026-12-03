@@ -1,0 +1,13 @@
+same input protected fixture.json 2
+same input protected soft 2
+same input protected hard 2
+actual short write 2 题板错误：[Errno 27] File too large prior bytes intact
+three 500 rank shortest 13 None 53 53 0
+three 500 pairs shortest 13 10 117 21 96
+long 3500 rank budget None None 3500 3500 0
+long 3500 pairs shortest 61 46 3249 1713 1536
+long 5000 rank shortest 61 None 4751 4751 0
+sealed 0 pairs budget None 1 0 0 0
+parity 100 pairs unreachable None 1 16 4 12
+projected cut tamper 拒绝：投影闭包漏边 ('101', '110') --甲二--> ('111', '110')
+independent mixed-width projected/full results {'origins': 16448, 'runs': 49344, 'stronger': 2909, 'projection_unreachable': 2775, 'budget': 19204, 'nontrivial_infinite_only_in_full': 276}

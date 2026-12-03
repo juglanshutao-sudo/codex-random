@@ -26,7 +26,7 @@
 | [P13 方言失物处](../../../dialect-locker--05fda3--p13/README.md) | 三案词表、地方、规则均为教学虚构，三件物证 SVG 为项目绘制。 | 比较语言学方法、SCA² 与语言学奥赛用于设计教学结构。[参照](../../../dialect-locker--05fda3--p13/DESIGN.md) · [物证图](../../../dialect-locker--05fda3--p13/art/) |
 | [P14 余字回信](../../../remainder-letter--05fda3--p14/README.md) | 三篇底稿、作者读法与三枚邮票插画为项目原创，题库和印样绘制代码随包。 | 擦除诗、Tom Phillips、Austin Kleon 及交织串研究用作形式参照。[参照](../../../remainder-letter--05fda3--p14/DESIGN.md) · [邮票绘制](../../../remainder-letter--05fda3--p14/stamp.js) |
 | [P15 绳图修复师](../../../peg-isotopy--05fda3--p15/README.md) | 三张原创钉板摹本、三角片移形关卡及走法证书，以本地几何和脚本呈现。 | MathWorld、Knot Atlas 和 KnotPlot 提供动作定义、交点标记及展示参照。[参照](../../../peg-isotopy--05fda3--p15/DESIGN.md) · [题板](../../../peg-isotopy--05fda3--p15/levels.js) |
-| [P16 共闩九连环](../../../linked-ring-latches--05fda3--p16/README.md) | 项目自编跨排接线与六组机关输入，最短拉杆序列与不可达闭包由本地程序生成。 | 中国环及格雷序参照 Storer，最短搜索与抽象下界参照 Hart、Nilsson、Raphael 等研究。[参照](../../../linked-ring-latches--05fda3--p16/DESIGN.md) · [接线样本](../../../linked-ring-latches--05fda3--p16/examples/) |
+| [P16 共闩九连环](../../../linked-ring-latches--05fda3--p16/README.md) | 项目自编跨排接线、六组首版机关及新增的长架和奇偶约束反例，最短拉杆序列与不可达闭包由本地程序生成。 | 中国环及格雷序参照 Storer，最短搜索与抽象下界参照 Hart、Nilsson、Raphael 等研究。[参照](../../../linked-ring-latches--05fda3--p16/DESIGN.md) · [接线样本](../../../linked-ring-latches--05fda3--p16/examples/) |
 
 ## 安装依赖、字体与署名范围
 

@@ -1,0 +1,16 @@
+three shortest 最短 13 拉已证 · 合法走步 13，下界区 51 个状态
+pair shortest 最短 10 拉已证 · 合法走步 10，下界区 10 个状态
+offset shortest 最短 5 拉已证 · 合法走步 5，下界区 3 个状态
+split shortest 最短 14 拉已证 · 合法走步 14，下界区 49 个状态
+sealed unreachable 不可达已证 · 核验封闭状态 32 个
+opened shortest 最短 1 拉已证 · 合法走步 1，下界区 0 个状态
+longer but legal 2 拒绝：下界区漏边 010:110:110 --共闩--> 011:111:111
+missing cut node 2 拒绝：下界区漏边 001:011:011 --甲二--> 011:011:011
+partial common pull 2 拒绝：第 1 拉非合法原子动作
+missing closure 2 拒绝：闭包漏边 101:111 --甲二--> 111:111
+budget {'format': 'rings-v1', 'board_sha256': '6c120f2bf2ca2bae7d2b422df2a1b90f8f75ef610ac211d0f4dff7ab8d05121a', 'status': 'budget', 'expanded': 0, 'frontier_lower_bound': 7}
+budget to check 2 拒绝：没有可核验的数学结论
+30-bit tiny component (0, '不可达已证 · 核验封闭状态 2 个')
+31 bits 2 题板错误：rows 需要 1–6 排，每排 1–12 环，总计不超过 30
+duplicate (2, '题板错误：重复 JSON 键 title')
+aliased output (V1 should illustrate reported issue) (0, 'shortest  expanded=53  /tmp/tmpz88fd2b1/alias') 2

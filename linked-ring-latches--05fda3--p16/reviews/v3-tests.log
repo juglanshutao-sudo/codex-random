@@ -1,0 +1,16 @@
+test写入失败保留上个证书 (test_output.SafeOutput.test写入失败保留上个证书) ... ok
+test拒绝输入与输出同一文件 (test_output.SafeOutput.test拒绝输入与输出同一文件) ... ok
+test原证书与新证书可独立携带 (test_pairs.PairBounds.test原证书与新证书可独立携带) ... ok
+test抽象负例与全排奇偶负例 (test_pairs.PairBounds.test抽象负例与全排奇偶负例) ... ok
+test每个可达态投影下界可采纳且相邻一致 (test_pairs.PairBounds.test每个可达态投影下界可采纳且相邻一致) ... ok
+test预算不把残库当不可达 (test_pairs.PairBounds.test预算不把残库当不可达) ... ok
+test公开样例与发行证书 (test_rings.Rings.test公开样例与发行证书) ... ok
+test原子回退与畸形输入 (test_rings.Rings.test原子回退与畸形输入) ... ok
+test拒绝篡改 (test_rings.Rings.test拒绝篡改) ... ok
+test随机板独立广搜 (test_rings.Rings.test随机板独立广搜) ... ok
+test预算和零步 (test_rings.Rings.test预算和零步) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.725s
+
+OK

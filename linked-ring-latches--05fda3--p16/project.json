@@ -9,11 +9,12 @@
   "inputs_outputs": "排长、各拉杆布线及起终位→合法逐步见证、最短性或不可达证书及相邻机构对照",
   "project_path": "linked-ring-latches--05fda3--p16",
   "title": "共闩九连环",
-  "version": "V1",
-  "status": "独立初审中",
+  "version": "V3",
+  "status": "已通过独立复验",
   "owner": "/root/p16",
-  "demo": "demo/three.json",
-  "run": "python src/solve.py examples/three.json --out /tmp/three-rings-proof.json",
-  "verified_code_commit": "1807944994fda99f485adc201c9da19e4df1a730",
-  "claim_event": "20261202-05fda3b412/P16/2"
+  "demo": "demo/three-pairs.json",
+  "run": "python src/solve.py examples/three.json --heuristic pairs --out /tmp/three-rings-proof.json",
+  "verified_code_commit": "589190b0c7aad33cdd5683bbce209c255c6d17a6",
+  "claim_event": "20261202-05fda3b412/P16/2",
+  "review": "reviews/README.md"
 }

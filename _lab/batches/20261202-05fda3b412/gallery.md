@@ -126,6 +126,6 @@
 
 ### P16　共闩九连环
 
-**独立初审中**。三排连环由一组共享拉杆驱动。提交动作与最短性证明，另一个程序能据此验真。
+**已通过独立复验**。三排五环长架在 3,500 次总展开预算内，用成对投影证得最短 61 拉；另附所有双排可达而联合不可达的反例。
 
-[运行和源码](../../../linked-ring-latches--05fda3--p16/README.md) · [体验材料](../../../linked-ring-latches--05fda3--p16/demo/three.json)
+[运行和源码](../../../linked-ring-latches--05fda3--p16/README.md) · [体验材料](../../../linked-ring-latches--05fda3--p16/demo/three-pairs.json) · [独立审查](../../../linked-ring-latches--05fda3--p16/reviews/README.md)
