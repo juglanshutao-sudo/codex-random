@@ -4,6 +4,7 @@ Intentionally independent of the writer. This is a reader for the Press profile,
 not a general QTI player. Unknown processing fails closed.
 """
 import csv
+import re
 from decimal import Decimal
 from itertools import combinations
 from pathlib import PurePosixPath
@@ -75,12 +76,27 @@ class Item:
         require(len(self.entries) == len(self.mapping), 'duplicate map key')
         interaction = exactly(exactly(root, Q+'qti-item-body'), Q+'qti-choice-interaction')
         require(interaction.get('response-identifier') == self.response, 'unbound interaction')
-        self.limit = int(interaction.get('max-choices', '1'))
         self.prompt = content(exactly(interaction, Q+'qti-prompt'))
         choices = interaction.findall(Q+'qti-simple-choice')
         self.labels = {c.attrib['identifier']: content(c) for c in choices}
         require(len(choices) == len(self.labels) and self.entries.keys() == self.labels.keys(),
                 'ambiguous choices or missing map entries')
+        def bound(name, default):
+            raw = interaction.get(name, default).strip()
+            require(re.fullmatch(r'[+-]?[0-9]+', raw) and int(raw) >= 0,
+                    f'{self.key}: {name} must be a nonnegative integer')
+            return int(raw)
+
+        self.minimum = bound('min-choices', '0')
+        maximum = bound('max-choices', '1')
+        self.maximum = len(choices) if maximum == 0 else maximum
+        require(self.minimum <= self.maximum <= len(choices),
+                f'{self.key}: infeasible choice bounds {self.minimum}..{self.maximum} '
+                f'for {len(choices)} options')
+        require(self.cardinality in {'single', 'multiple'},
+                f'{self.key}: unsupported response cardinality {self.cardinality}')
+        require(self.cardinality != 'single' or self.maximum == 1,
+                f'{self.key}: a single response cannot store up to {self.maximum} selections')
         self.process = exactly(root, Q+'qti-response-processing')
         self.outcomes = {d.attrib['identifier']: d for d in root.findall(Q+'qti-outcome-declaration')}
         self.messages = [(f.attrib['outcome-identifier'], f.attrib['identifier'],
@@ -89,6 +105,9 @@ class Item:
                 'unsupported visibility rule')
 
     def evaluate(self, selection):
+        require(self.minimum <= len(selection) <= self.maximum and
+                len(selection) == len(set(selection)) and all(k in self.labels for k in selection),
+                f'{self.key}: illegal response {selection}')
         values = {self.response: (tuple(selection) if selection else None)}
         for name, declaration in self.outcomes.items():
             default = declaration.find(Q+'qti-default-value/'+Q+'qti-value')
@@ -147,7 +166,10 @@ def audit(questions, path, stream, *, responses=False):
         require((question.title, question.prompt, card, [c.label for c in question.choices]) ==
                 (item.title, item.prompt, item.cardinality, list(item.labels.values())),
                 f'{item.key}: title, prompt, choices or cardinality mismatch')
-        require(item.limit == (0 if multi else 1), f'{item.key}: choice limit mismatch')
+        source_maximum = len(keys) if multi else 1
+        require((item.minimum, item.maximum) == (0, source_maximum),
+                f'{item.key}: package allows {item.minimum}..{item.maximum} selections; '
+                f'source allows 0..{source_maximum}')
         correct = [k for k,c in zip(keys, question.choices) if c.score == 1 or (multi and c.score > 0)]
         require(item.correct == correct, f'{item.key}: correct response mismatch')
         for ordinal, (key, c) in enumerate(zip(keys, question.choices), 1):
@@ -156,7 +178,7 @@ def audit(questions, path, stream, *, responses=False):
                 writer.writerow([question.line, item.key, question.title, question.kind, href, key, c.label,
                                  c.score, item.entries[key], key in correct, c.feedback, question.feedback])
         options = dict(zip(keys, question.choices))
-        for count in range((len(keys) if multi else 1) + 1):
+        for count in range(item.minimum, item.maximum + 1):
             for selection in combinations(keys, count):
                 expected = sum((options[k].score for k in selection), Decimal(0))
                 if multi:

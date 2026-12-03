@@ -19,3 +19,5 @@
 | Moodle GIFT format.php | c3ad7527e092eada8ca3529eee63e3aad1082ee314b645acd2a4ff038b5feece |
 | Moodle multichoice question.php | 1471907c5f9499287a3c1af5a92c3ba605d0cf346010f52cb3f09c914277164d |
 | 官方 simple.zip | a68606dc5ee0c4b421e4cd802572aabd26ea0f0c23dcba744198f7543ee17446 |
+
+2026-12-03 又核对了 CitoLab 的 npm 发行包 9.6.2。先用发布的 SHA-512 验证 tarball，再从其中提取浏览器模块。观察其真实 choice 组件、交互 validate、processResponse、SCORE 变量及 modal feedback 的 dialog。单选、判断题和多选分别用实际点击提交。包内仅保存独立编写的调用工具与运行报告，第三方模块使用者可按选择获取到本机缓存；对应版本与代码散列见[播放器报告](player.json)。[npm 发行版本](https://www.npmjs.com/package/@citolab/qti-components/v/9.6.2)

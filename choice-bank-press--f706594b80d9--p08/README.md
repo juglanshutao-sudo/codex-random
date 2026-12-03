@@ -16,6 +16,8 @@ python press.py review examples/field-notes.gift bank.zip --responses -o scores.
 
 第一步把每道题写成独立 XML，并在 ZIP 根目录的 `imsmanifest.xml` 登记资源。第二、三步重新打开交付的 ZIP，逐题比较题干、选项、标准答案、评分和反馈。通过后才会写入 CSV。重复题名保留，按源文件顺序分配独立 ID。题目插入或移动后须重新生成整套题库与校对表。
 
+校对还会比较允许的作答集合。空答为零分，单选和判断题允许选 0 或 1 项，多选允许选 0 至全部选项。QTI 默认最小值为 0、默认最大值为 1；显式最大值 0 表示可选全部。对四项多选，将最大值改为 4 仍等价；若设最小值为 2，包将无法提交单项部分分答案，校对会指明题号与两边的范围，保留之前的 CSV。
+
 校对表示例中的第一题有一个 50% 部分正确项和一个 −25% 罚分项。第二题是多选，选中两个保护动作再加选一个 −25% 的动作，得 0.75 分。CSV 使用 1 表示满分，保留源行号、条目标识和包内文件路径。阅卷用表包含答案，供教学设计人员使用。
 
 ## 输入约定
@@ -51,4 +53,27 @@ python tools/schema_check.py --cache /tmp/press-qti-schemas --fetch examples/fie
 python tools/schema_check.py --cache /tmp/press-qti-schemas examples/field-notes.zip
 ```
 
-本版证据覆盖题目 XSD、资源引用、ZIP 回读以及评分、反馈的逐个组合。实际 LMS 导入与播放器中的反馈呈现仍待验证。参照来源和原始验证分别见[调研与样本说明](evidence/references.md)、[阶段与验证记录](evidence/stages.md)和[实际运行输出](evidence/v1.txt)。独立评审路径由批次评审完成后登记在 [project.json](project.json)。
+## 用真实播放器验收
+
+将题包和逐作答 CSV 交给独立的 CitoLab QTI Components 9.6.2。小工具逐个打开包内题目，在 Chromium 中点击参考选择，调用播放器的提交处理，再读取实际 RESPONSE、SCORE 和打开的反馈框文字。它也记录播放器是否允许提交该选择。浏览器请求直接从内存中的题包和校验过的模块应答，可离线重跑。
+
+```bash
+python -m pip install 'playwright>=1.50,<2'
+python -m playwright install chromium
+python tools/player_check.py examples/field-notes.zip evidence/responses.csv --cache /tmp/press-player --fetch -o player.json
+```
+
+已有 Chromium 时可追加 `--chromium /usr/bin/chromium`。首次运行核对 npm 发布包的 SHA-512，并缓存 903272 字节的 JS 模块。以后省略 `--fetch`。脚本读取 ZIP 清单，测试由输入 CSV 指定的作答，逐例保存结果；出现差异时返回 1。要复验自己的完整题库，先运行上面的 `review --responses` 生成全组合作答表。
+
+在 Chromium 156.0.8078.79 中，原创题库的 27 种作答全部匹配；官方 Moodle 夹具的四题另有 26 种作答全部匹配。把第二题的最小选择数改成 2，播放器将空答及四种单项作答判为无效，产生五个差异。此次测试覆盖包内每个题目的呈现、交互、处理和反馈；商业 LMS 的整库导入仍待实测。[逐例实测](evidence/player.json) · [Moodle 实测](evidence/player-moodle.json) · [负对照](evidence/player-control.json)
+
+复验官方题时，先将上游样例下载到前述位置，再运行以下命令。中间文件保存在本机临时目录。
+
+```bash
+python tools/upstream_check.py /tmp/moodle-questions.gift.txt --write-supported /tmp/supported.gift
+python press.py convert /tmp/supported.gift -o /tmp/moodle.zip
+python press.py review /tmp/supported.gift /tmp/moodle.zip --responses -o /tmp/moodle.csv
+python tools/player_check.py /tmp/moodle.zip /tmp/moodle.csv --cache /tmp/press-player -o /tmp/moodle-player.json
+```
+
+[调研与样本说明](evidence/references.md) · [V0–V3 阶段记录](evidence/stages.md) · [V1 运行输出](evidence/v1.txt) · [V2 回归](evidence/v2.txt) · [V1 独立评审](reviews/product.md)

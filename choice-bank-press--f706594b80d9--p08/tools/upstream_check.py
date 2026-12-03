@@ -17,7 +17,11 @@ from package import write_bank
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('fixture', type=Path)
+    parser.add_argument('--write-supported', type=Path,
+                        help='write the four verified source items for a local player test')
     args = parser.parse_args()
+    if args.write_supported and args.write_supported.resolve() == args.fixture.resolve():
+        parser.error('use a separate output for the supported subset')
     raw = args.fixture.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == 'ace35246c0f563bfdf9926d2e14a226fcb8fc520a5c76e75ba31497636c08887'
     blocks = raw.decode().strip().split('\n\n')
@@ -60,6 +64,9 @@ def main():
     print(f'{len(failures)} other upstream blocks explicitly rejected')
     for err in failures:
         print(' ', err)
+    if args.write_supported:
+        args.write_supported.write_text(full + '\n', encoding='utf-8')
+        print('Wrote supported fixture subset to', args.write_supported)
 
 
 if __name__ == '__main__':
