@@ -1,4 +1,5 @@
 """Emit deterministic rows comparing unfolded words with independent local integration."""
+from copy import deepcopy
 import csv
 import itertools
 import sys
@@ -21,11 +22,8 @@ writer.writerow('surface h v sheet x y dx dy kind base_period word_time walked_t
 for name, (h,v) in surfaces.items():
     for sheet, (x,y), (dx,dy) in itertools.product(range(1,len(h)+1), starts, speeds):
         d=dict(h=h,v=v,sheet=sheet,x=x,y=y,dx=dx,dy=dy)
-        cert=solve(d)
+        cert=solve(deepcopy(d))
         events=verify(d, cert)
-        for c in cert['components']:
-            corner_sizes = sorted(cert['vertices'][i-1]['angle_turns'] for i in c['vertices'])
-            assert corner_sizes == sorted(map(len,c['commutator_cycles'])), d
         ok = ('yes' if cert['time']==cert['base_period'] else 'no') if cert['kind']=='return' else 'inapplicable'
         writer.writerow([name,' '.join(map(str,h)),' '.join(map(str,v)),sheet,x,y,dx,dy,cert['kind'],
                          cert['base_period'],cert['time'],events[-1][0],len(events),ok])

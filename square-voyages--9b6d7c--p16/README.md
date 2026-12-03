@@ -97,6 +97,12 @@ cmp evidence/experiment.csv /tmp/square-voyages-experiment.csv
 - **V2**．复现首轮方法评审的故障注入，V1 会输出 450 条顶层时间为零、局部起点和目的格错误的记录。新校验器从输入重新积分，逐段核对 t₀、t₁、原格、出发与到达坐标、向量位移、事件、贴合后的目的格，并核对顶层时间、类型和终点。原故障在第一个数据行生成前被拒绝；14 种单字段破坏分别检验。450 行真实结果与 V1 逐字节一致。图中补上目的格入口，结果栏直接给出最终格和位置。390×844 视口选择日志第二行时，修改前作者复现图底 −219px，修改后为 +472px，图与段号均可见。[证书复核](tests/certificate.py) · [故障注入](tests/test_certificate.py) · [浏览器原始记录](evidence/v2-browser.txt)
 - **V3**．原页面允许手工改七个字段，新增控制变量的 3×2 实验，把边词、同位格序列和倍速时刻并列。选一行即可检查先后两次穿边的精确时刻、回合末格、完整日志、角点和拓扑。六例由生产求解器生成，逐份与局部步进器及手算的两组置换核对。借鉴 surface-dynamics 的置换、sage-flatsurf 的逐段查询及 Zorich 的顶点循环，在同一证书中检查这三层的对应。三个起点使用同一曲面，不能由这一组例子估计一般曲面的周期分布。
 
+- **V4**．方法终验发现篡改基周期为 0 时，V3 仍生成 450 行，390 次闭返全部被记为基线提前。校验器现在从原始七字段独立重建整份证书。以 gcd 复算本原方向与基周期，从局部步进日志的第一个基周期读出穿边词。各方格分别发射，读取第一个基周期末所处方格，组成单回合置换；再从起始格逐个读取整数基周期末的方格，得到完整轨道。遇到顶点时检验词的已走前缀和空的单回合置换、轨道。
+  
+  拓扑的复核从每个尚未访问的角顺着接缝绕行一周，独立列出全部角标签、角度和西南角交换子循环。由方格与顶点的关联图求连通分量，通过环绕次数求分歧阶数、Euler 特征和亏格。严格比较每个字段和 JSON 类型。实验把原始输入另存一份供核对。
+  
+  原终验中的全局基周期故障在第一行数据输出前被拒绝。另有 19 组变异覆盖非本原速度、闭返边词与置换、顶点前缀和空轨道、角点/分量的拓扑字段、类型及多余字段。每组均在第一份受影响的证书处停止。正确样本的 450 行 CSV 逐字节相同，117 次基线正确、273 次基线提前、60 次顶点。[V4 验证器](tests/certificate.py) · [20 组故障注入记录](evidence/v4-field-audit.txt)
+
 ### 分轮复验
 
 以下命令从项目目录执行。第一组验证 V2 的数据生成，第二组验证 V3 的六个算例、原始证书及自包含展品。
@@ -111,6 +117,9 @@ python3 -B study.py > /tmp/square-voyages-six.json
 cmp /tmp/square-voyages-six.json evidence/order-study.json
 python3 -B study.py --html > /tmp/square-voyages-order.html
 cmp /tmp/square-voyages-order.html static/order-study.html
+
+python3 -B tests/audit_v4.py > /tmp/square-voyages-fields.txt
+cmp /tmp/square-voyages-fields.txt evidence/v4-field-audit.txt
 ```
 
 启动自由设定服务后，小屏回看可用 `python3 -B reviews/systems_browser.py http://127.0.0.1:7416` 独立重走。V3 交互可用 `python3 -B tests/study_browser.py http://127.0.0.1:7416 /tmp/square-voyages-study-shots` 复跑。桌面端从常规入口点击进入对照，移动端断网后将独立 HTML 文件内容载入 Chromium，六种状态、逐段回看、实际下载、横向溢出和外部请求数均已核对。当前托管 Chromium 限制直接导航到 file://，离线文件按字节载入的路径与本地双击打开有此差异。[浏览器验证输出](evidence/v3-browser.txt)

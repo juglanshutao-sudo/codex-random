@@ -1,0 +1,22 @@
+scope,corrupted_field,expected_result,data_rows_written_before_rejection
+all,base_period,rejected,0
+selected,base_period,rejected,37
+selected,primitive,rejected,32
+selected,word,rejected,32
+selected,orbit,rejected,32
+selected,unit_permutation,rejected,32
+selected,word,rejected,42
+selected,unit_permutation,rejected,42
+selected,orbit,rejected,42
+selected,vertex.class,rejected,42
+selected,vertices.0.id,rejected,32
+selected,vertices.0.angle_turns,rejected,32
+selected,vertices.0.corners.0,rejected,32
+selected,components.0.chi,rejected,32
+selected,components.0.genus,rejected,32
+selected,components.0.vertices,rejected,332
+selected,components.1.sheets,rejected,212
+selected,components.0.commutator_cycles,rejected,32
+selected,input.sheet,rejected,32
+selected,unexpected,rejected,32
+valid_rows=450, base_correct=117, base_early=273, vertex=60; CSV byte-identical

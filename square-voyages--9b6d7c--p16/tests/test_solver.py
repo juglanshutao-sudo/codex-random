@@ -6,6 +6,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.voyages import solve, Invalid
+from certificate import verify
 from walker import walk
 
 
@@ -20,7 +21,7 @@ class Geometry(unittest.TestCase):
                     for dx,dy in [(1,0),(0,-1),(2,-1),(-3,2),(-2,-2)]:
                         d=dict(self.base,h=list(h),v=list(v),sheet=sheet,dx=dx,dy=dy)
                         result=solve(d)
-                        self.assertEqual(walk(d),[[s['t1'],s['sheet'],s['edge'],*s['to']] for s in result['segments']])
+                        verify(d,result)
                         for component in result['components']:
                             vertices=[result['vertices'][i-1] for i in component['vertices']]
                             sw_sets={frozenset(int(c.split(':')[0]) for c in vertex['corners'] if c.endswith(':SW')) for vertex in vertices}
