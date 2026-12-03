@@ -156,6 +156,56 @@ def read_tasks(stream):
     return tasks
 
 
+# Only a direct, cooperating client announces that it owns recursive cleanup.
+PARENT_CHANNEL = "MAKE_SEATS_PARENT_CHANNEL"
+LEAF_GRACE = 0.25
+CLIENT_GRACE = 2.5
+
+
+def announce_client(server=None):
+    channel = os.environ.pop(PARENT_CHANNEL, "")
+    parent, _, descriptor = channel.partition(",")
+    if parent != str(os.getppid()) or not re.fullmatch(r"[0-9]{1,10}", descriptor):
+        return
+    fd = int(descriptor)
+    if not 2 < fd <= 2**31 - 1 or (server and fd in (server.read_fd, server.write_fd)):
+        return
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISFIFO(info.st_mode) or fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE != os.O_WRONLY:
+            return
+    except OSError:
+        return
+    try:
+        os.write(fd, b"R")
+    finally:
+        os.close(fd)
+
+
+def spawn_job(argv, jobserver_fds):
+    # Separate channels tie each acknowledgement to one direct process, including
+    # a wrapper that execs a client without changing its PID.
+    reader, writer = os.pipe()
+    try:
+        os.set_blocking(reader, False)
+        env = dict(os.environ, **{PARENT_CHANNEL: f"{os.getpid()},{writer}"})
+        proc = subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL, stdout=sys.stderr,
+                                start_new_session=True, pass_fds=(*jobserver_fds, writer))
+    except BaseException:
+        os.close(reader)
+        raise
+    finally:
+        os.close(writer)
+    return proc, reader
+
+
+def signal_group(proc, signum):
+    try:
+        os.killpg(proc.pid, signum)
+    except ProcessLookupError:
+        pass
+
+
 class Runner:
     def __init__(self, tasks, server, jobs, events):
         self.tasks = tasks
@@ -209,10 +259,8 @@ class Runner:
             if self.stop_signal:
                 self.report(line, "skipped")
                 return True
-            proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=sys.stderr,
-                                    start_new_session=True,
-                                    pass_fds=self.server.pass_fds if self.server else ())
-            self.active[proc] = (line, slot, token)
+            proc, channel = spawn_job(argv, self.server.pass_fds if self.server else ())
+            self.active[proc] = (line, slot, token, channel)
             self.event("start", line, slot, token, pid=proc.pid)
         except OSError as exc:
             if proc is not None:
@@ -224,21 +272,34 @@ class Runner:
         return True
 
     def reap(self, proc, code):
-        line, slot, token = self.active.pop(proc)
+        line, slot, token, channel = self.active.pop(proc)
+        os.close(channel)
         self.release(line, slot, token)
         self.report(line, "ok" if code == 0 else "failed", returncode=code)
 
     def terminate(self):
-        # Each leaf is a process-group leader. Give every group a short grace period.
-        groups = [proc.pid for proc in self.active]
-        for sig in (signal.SIGTERM, signal.SIGKILL):
-            for group in groups:
-                try:
-                    os.killpg(group, sig)
-                except ProcessLookupError:
-                    pass
-            if groups and sig == signal.SIGTERM:
-                time.sleep(0.25)
+        deadline = time.monotonic() + CLIENT_GRACE
+        for proc in self.active:
+            signal_group(proc, signal.SIGTERM)
+        time.sleep(LEAF_GRACE)
+        clients = []
+        for proc, (_, _, _, channel) in self.active.items():
+            try:
+                registered = os.read(channel, 1) == b"R"
+            except BlockingIOError:
+                registered = False
+            if registered:
+                clients.append(proc)
+            else:
+                # Keep its leader unreaped until after signalling the whole group.
+                signal_group(proc, signal.SIGKILL)
+        # A cooperating client may itself be escalating its leaves. Its exit
+        # acknowledges that it has reaped them and returned their exact bytes.
+        for proc in clients:
+            try:
+                proc.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                signal_group(proc, signal.SIGKILL)
         # Even a failed output stream must not prevent later tokens being returned.
         first_error = None
         for proc in list(self.active):
@@ -309,6 +370,7 @@ def main():
         runner = Runner(tasks, server, args.jobs or 1, events)
         for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
             signal.signal(sig, runner.interrupt)
+        announce_client(server)  # Handlers are live; no child or borrowed token exists yet.
         return runner.run()
     except (OSError, ValueError) as exc:
         print(f"seats: {exc}", file=sys.stderr)
