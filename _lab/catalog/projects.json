@@ -398,6 +398,25 @@
     "path": "annealing-room--7f16ad890e--p09"
   },
   {
+    "title": "公共宣告剧场",
+    "summary": "有限Kripke模型上的嵌套知识公式求值与公开宣告限制，保留消去世界与反例可达见证",
+    "category": "G",
+    "status": "已通过独立终审",
+    "source": "announcement-stage--39ef7443--p09/project.json",
+    "source_sha256": "d6d37a5cbfa81d47163a11277cb4d1e69a794842b8c9affcd8988da7110ced6a",
+    "project_id": "20261202-39ef7443-P09",
+    "version": "V3",
+    "review": "docs/reviews/arts-final.md",
+    "demo": "results/bell-cut.txt",
+    "run": "python stage.py cut examples/bell-signoff.json",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "announcement-stage",
+      "公共宣告剧场"
+    ],
+    "path": "announcement-stage--39ef7443--p09"
+  },
+  {
     "title": "圆度见证",
     "summary": "为有限圆心域内的最小区域圆度计算上下界，给出点集和可核对的误差证据。",
     "category": "F",
@@ -11046,6 +11065,25 @@
     "path": "heat-supersteps--e013--p03"
   },
   {
+    "title": "火候换班",
+    "summary": "每拍给三层货物同步累加不同热量；不可逆出窑和先进先出补货把单件火候窗口与整批交期耦合",
+    "category": "B",
+    "status": "已通过独立终审",
+    "source": "heatwork-relay--39ef7443--p13/project.json",
+    "source_sha256": "eb33930aaeab762d331a31452689c09322677a94b8e38981dc20c5c9b0639946",
+    "project_id": "20261202-39ef7443-P13",
+    "version": "V3",
+    "review": "docs/reviews/game-final.md",
+    "demo": "evidence/v3/mobile-fork.png",
+    "run": "python -m http.server 8013 --bind 127.0.0.1",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "heatwork-relay",
+      "火候换班"
+    ],
+    "path": "heatwork-relay--39ef7443--p13"
+  },
+  {
     "title": "Heel Table",
     "summary": "水平面裁切有序剖面多边形，二分求吃水并从浸没形心得到带符号力臂",
     "category": "F",
@@ -14630,6 +14668,25 @@
     "run": "python -m margin_compass inspect example/press-sheet.jpg --out my-review",
     "batch_id": "20261201-993475da",
     "path": "margin-compass--993475da--p11"
+  },
+  {
+    "title": "棋盘上的乘法",
+    "summary": "行列权值乘成单格的二次幂，每次保值平移或二并一进位建立来源图；动作重放可验证读数和原始因子项",
+    "category": "G",
+    "status": "已通过独立终审",
+    "source": "margin-counters--39ef7443--p14/project.json",
+    "source_sha256": "fc8a67bdbc9fe6af0727ad10fa5a416f967e8830f7cbcab03f56bc1a1f249e64",
+    "project_id": "20261202-39ef7443-P14",
+    "version": "V3",
+    "review": "docs/reviews/arts-final.md",
+    "demo": "examples/print-cases/seed-1.pdf",
+    "run": "python counters.py reach examples/seven/exchange.json o0.1 32",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "margin-counters",
+      "棋盘上的乘法"
+    ],
+    "path": "margin-counters--39ef7443--p14"
   },
   {
     "title": "三方稿本合并",

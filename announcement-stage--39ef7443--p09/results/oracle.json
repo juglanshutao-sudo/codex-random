@@ -1,0 +1,823 @@
+{
+  "python": "3.12.14",
+  "cases": [
+    {
+      "case": "night-watch",
+      "brute_force_subsequences": 128,
+      "oracle_minimum": [
+        "bell",
+        "s1-1",
+        "s2-2"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "bell",
+          "s1-1",
+          "s2-2"
+        ],
+        "selected": [
+          {
+            "id": "bell",
+            "round": 1,
+            "says": [
+              "or",
+              "青灯亮",
+              "白灯亮",
+              "赤灯亮"
+            ]
+          },
+          {
+            "id": "s1-1",
+            "round": 2,
+            "says": [
+              "not",
+              [
+                "or",
+                [
+                  "K",
+                  "青",
+                  "青灯亮"
+                ],
+                [
+                  "K",
+                  "青",
+                  [
+                    "not",
+                    "青灯亮"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "s2-2",
+            "round": 3,
+            "says": [
+              "not",
+              [
+                "or",
+                [
+                  "K",
+                  "白",
+                  "白灯亮"
+                ],
+                [
+                  "K",
+                  "白",
+                  [
+                    "not",
+                    "白灯亮"
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "omitted": [
+          "s1-2",
+          "s1-3",
+          "s2-1",
+          "s2-3"
+        ],
+        "worlds": [
+          "001",
+          "011",
+          "101",
+          "111"
+        ],
+        "explored": 18,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 0,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 1,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 2,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 3,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 4,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-1"
+        ],
+        "selected": [
+          {
+            "id": "0-1",
+            "round": 1,
+            "says": "q"
+          }
+        ],
+        "omitted": [
+          "0-0",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "2",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 5,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 6,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 10
+      }
+    },
+    {
+      "case": 7,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "2-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "2-1"
+        ],
+        "selected": [
+          {
+            "id": "2-1",
+            "round": 3,
+            "says": [
+              "or",
+              [
+                "or",
+                "q",
+                "p"
+              ],
+              "q"
+            ]
+          }
+        ],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 8,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 12
+      }
+    },
+    {
+      "case": 9,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-0"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-0"
+        ],
+        "selected": [
+          {
+            "id": "0-0",
+            "round": 1,
+            "says": "p"
+          }
+        ],
+        "omitted": [
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 10,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 11,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 11
+      }
+    },
+    {
+      "case": 12,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 13,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 14,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 5
+      }
+    },
+    {
+      "case": 15,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 4
+      }
+    },
+    {
+      "case": 16,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 17,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-0"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-0"
+        ],
+        "selected": [
+          {
+            "id": "0-0",
+            "round": 1,
+            "says": "p"
+          }
+        ],
+        "omitted": [
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 18,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 6
+      }
+    },
+    {
+      "case": 19,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 20,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 10
+      }
+    },
+    {
+      "case": 21,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 22,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 23,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 24,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 7
+      }
+    },
+    {
+      "case": 25,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 8
+      }
+    },
+    {
+      "case": 26,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 27,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-1"
+        ],
+        "selected": [
+          {
+            "id": "0-1",
+            "round": 1,
+            "says": "q"
+          }
+        ],
+        "omitted": [
+          "0-0",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "2"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 28,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 29,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 30,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "selected": [],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0",
+          "3-1"
+        ],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 31,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "3-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "3-1"
+        ],
+        "selected": [
+          {
+            "id": "3-1",
+            "round": 4,
+            "says": "q"
+          }
+        ],
+        "omitted": [
+          "0-0",
+          "0-1",
+          "1-0",
+          "1-1",
+          "2-0",
+          "2-1",
+          "3-0"
+        ],
+        "worlds": [
+          "0"
+        ],
+        "explored": 6,
+        "budget": 10000
+      }
+    }
+  ]
+}

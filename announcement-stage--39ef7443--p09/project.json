@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "公共宣告剧场",
+  "project_id": "20261202-39ef7443-P09",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P09",
+  "category": "G",
+  "purpose": "让逻辑学习者编写一个多角色知情故事并检验宣告之后谁知道什么",
+  "core_mechanism": "有限Kripke模型上的嵌套知识公式求值与公开宣告限制，保留消去世界与反例可达见证",
+  "user_action": "描述世界、可见性及宣告，执行脚本，查看逐步见证",
+  "input_output": "故事模型及宣告程序 → 真值、幸存世界、反例路径",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "9141a7cb8351c982f4336011914ad9803db8532a",
+  "owner": "/root/p09",
+  "path": "announcement-stage--39ef7443--p09",
+  "run": "python stage.py cut examples/bell-signoff.json",
+  "demo": "results/bell-cut.txt",
+  "review": "docs/reviews/arts-final.md",
+  "keywords": [
+    "announcement-stage",
+    "公共宣告剧场"
+  ]
+}

@@ -143,7 +143,7 @@
 - [Vowel Glass · 出窑以后](../../vowel-glass--33f78d6c--p15/) · 已交付。逐采样插值声源、基频与三个复数谐振器的中心频率 · 元音、共振峰、艺术、作曲 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav) [审查](../../vowel-glass--33f78d6c--p15/reviews/README.md)
 - [刷子过桥时的口哨](../../whistle-under-the-brush--48b7b984--p12/) · 研发通过独立复验。对原创口哨九处做样本级静音，用同频刷声占据删段，再于第三幕撤去刷声。通过相同时轴的连续、静默、带内与带外条件核对归因。 · 声音艺术、口哨、听觉连续性、掩蔽、单声道、分轨、原创作曲 [体验](../../whistle-under-the-brush--48b7b984--p12/audio/bridge.wav) [审查](../../whistle-under-the-brush--48b7b984--p12/reviews/DELIVERY.md)
 
-## 完整游戏（203）
+## 完整游戏（204）
 
 - [Amber Vault](../../amber-vault--b7f31--p09/) · 研发及独立复验通过。每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。 [体验](../../amber-vault--b7f31--p09/index.html) [审查](../../amber-vault--b7f31--p09/../_lab/batches/20261201-b7f31/report.md)
 - [余温窑室](../../annealing-room--7f16ad890e--p09/) · 已通过独立复验。相邻工位热传递、有限隔板、分阶段冷却与每块玻璃的应力阈值构成回合玩法 · 解谜、热传递、回放 [体验](../../annealing-room--7f16ad890e--p09/index.html) [审查](../../annealing-room--7f16ad890e--p09/../_lab/batches/20261202-7f16ad890e/reviews/P09-final.md)
@@ -212,6 +212,7 @@
 - [末线跳球](../../goal-chain--7ab368--p09/) · 已完成。Phutball 型连跳每一步重算剩余棋形；终线攻守、有限回合残局与可验证重放结合 · 连跳、公共棋子、战术、分支回放 [体验](../../goal-chain--7ab368--p09/index.html) [审查](../../goal-chain--7ab368--p09/../_lab/batches/20261202-7ab3684e07cb/reviews/P09/)
 - [Graft Table](../../graft-table--a93e6c--p16/) · 已验收。骰池选取、旋转枝形和网络连通加分 · graft、table [体验](../../graft-table--a93e6c--p16/index.html) [审查](../../graft-table--a93e6c--p16/docs/reviews/README.md)
 - [半转邮路 · Halfturn Courier](../../halfturn-courier--6e0609a3--p09/) · 研发与独立验收通过。莫比乌斯格带将位置与手性联动，门约束需要带方向状态搜索 [体验](../../halfturn-courier--6e0609a3--p09/Halfturn-Courier.zip) [审查](../../halfturn-courier--6e0609a3--p09/docs/reviews/README.md)
+- [火候换班](../../heatwork-relay--39ef7443--p13/) · 已通过独立终审。每拍给三层货物同步累加不同热量；不可逆出窑和先进先出补货把单件火候窗口与整批交期耦合 · heatwork-relay、火候换班 [体验](../../heatwork-relay--39ef7443--p13/evidence/v3/mobile-fork.png) [审查](../../heatwork-relay--39ef7443--p13/docs/reviews/game-final.md)
 - [遗词渡口](../../heirloom-lexicon--aab35e--p10/) · V3 独立复验通过。十二件货物只能留六张名签。三代玩家按口信辨货，终局可以换寄一签并重算后代的误读。 · 迭代学习、纸上语言接力、合成词根、有限继承、可打印桌游、词汇传递、纸上接力、换签推演 [体验](../../heirloom-lexicon--aab35e--p10/evidence/browser/mist.pdf) [审查](../../heirloom-lexicon--aab35e--p10/docs/delivery.md)
 - [Hex Courier · 六角邮差](../../hex-courier--c714--p15/) · 研发及独立复验通过。六角回合图受周期淹没，带取送先后约束及最短通关证书 [体验](../../hex-courier--c714--p15/demo/saltmere.json) [审查](../../hex-courier--c714--p15/docs/independent-review/README.md)
 - [两盏灯的纸戏](../../hinge-shadows--05fda3--p12/) · 已通过独立复验。共享铰链约束下离散折角同时改变两方向投影，两个目标影像共用同一可折构型 [体验](../../hinge-shadows--05fda3--p12/index.html) [审查](../../hinge-shadows--05fda3--p12/reviews/README.md)
@@ -1492,11 +1493,12 @@
 - [抄本枝谱 · Witness Bough](../../witness-bough--b2cf--p15/) · 完成 · 独立复验通过。逐叶插边穷举无根二叉拓扑；多状态 Fitch 集合计分、严格共识分割与逐位删除重评；按边动态规划重建最简赋值并精确统计可变位置 · 文本校勘、抄本传承、Fitch、最大简约、无根树、Newick、删位敏感性 [体验](../../witness-bough--b2cf--p15/demo/river-ferry.txt) [审查](../../witness-bough--b2cf--p15/REVIEW.md)
 - [波带焦线](../../zone-plate-focus--7cefd08fc5--p03/) · 已完成。关闭单个透光环或改变波长，测量环带振幅的相干叠加怎样移动轴向焦点。 · zone-plate-focus [体验](../../zone-plate-focus--7cefd08fc5--p03/evidence/v3/spherical-desktop.png) [审查](../../zone-plate-focus--7cefd08fc5--p03/REVIEW.md)
 
-## 基础系统（312）
+## 基础系统（314）
 
 - [伴随磁带](../../adjoint-tape--deda--p14/) · 已通过独立复验。逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式 [体验](../../adjoint-tape--deda--p14/evidence/demo.txt) [审查](../../adjoint-tape--deda--p14/../_lab/batches/20261201-deda2bae/reviews/P14/)
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
 - [Anchor Diff | 文本锚点实验](../../anchor-diff--7ef6--p01/) · 已通过独立验收。Unique common lines are ordered by LIS. Linear-space Hirschberg LCS solves gaps, with global LCS and SequenceMatcher baselines. · diff、LCS、patience、text alignment、benchmark、patch replay [体验](../../anchor-diff--7ef6--p01/examples/report.json) [审查](../../anchor-diff--7ef6--p01/reviews/final.md)
+- [公共宣告剧场](../../announcement-stage--39ef7443--p09/) · 已通过独立终审。有限Kripke模型上的嵌套知识公式求值与公开宣告限制，保留消去世界与反例可达见证 · announcement-stage、公共宣告剧场 [体验](../../announcement-stage--39ef7443--p09/results/bell-cut.txt) [审查](../../announcement-stage--39ef7443--p09/docs/reviews/arts-final.md)
 - [隔枝相认](../../axial-neighbors--b92052a88a--p14/) · 已通过独立验收。括号跳表索引主轴与侧枝的双向邻接，规则按同一旧代取样并同时拼接后继，逐模块解释邻居、跳过区间与新代位置。 · L-system、轴向邻接、并行重写、旧代、上下文 [体验](../../axial-neighbors--b92052a88a--p14/evidence/crossing.txt) [审查](../../axial-neighbors--b92052a88a--p14/REVIEW.md)
 - [Bag Ledger](../../bag-ledger--fd6--p16/) · 独立复验通过。Typed multiset relational algebra with counted hash joins, colliding projections, duplicate-aware set operations and recursive tuple witnesses and per-tuple query-result comparison [体验](../../bag-ledger--fd6--p16/evidence/query-comparison.txt) [审查](../../bag-ledger--fd6--p16/REVIEW.md)
 - [折返行 · Bidi Run Sheet](../../bidi-run-sheet--e4635f3d--p14/) · 已通过独立复验。先以 Unicode UAX #9 的段落规则求方向层级，再按换行重置末尾空白并作按级翻转，输出按码点的双向位置索引及隔离区间。 [体验](../../bidi-run-sheet--e4635f3d--p14/evidence/after.txt) [审查](../../bidi-run-sheet--e4635f3d--p14/../_lab/batches/20261202-e4635f3d/reviews/P14-acceptance.md)
@@ -1633,6 +1635,7 @@
 - [失位字](../../lost-bit--d389ba24--p16/) · 完成。从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。 · VT 码、单删信道、校验证书 [体验](../../lost-bit--d389ba24--p16/evidence/example.json) [审查](../../lost-bit--d389ba24--p16/reviews/final.md)
 - [临时变量从哪来 · Macro Birthmark](../../macro-birthmark--f3af00c7--p14/) · 已通过独立复验。语法对象携带作用域集合，每次引入分配新作用域；按子集偏序选择绑定，再执行编号核心树。 · 卫生宏、绑定、作用域集合、解释器 [体验](../../macro-birthmark--f3af00c7--p14/evidence/session.txt) [审查](../../macro-birthmark--f3af00c7--p14/REVIEW.md)
 - [构建作业席](../../make-seats--ad33--p16/) · 独立复验通过。接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌 [体验](../../make-seats--ad33--p16/evidence/v4/trees.jsonl) [审查](../../make-seats--ad33--p16/../_lab/batches/20261202-ad336fbe1d/acceptance/P16.md)
+- [棋盘上的乘法](../../margin-counters--39ef7443--p14/) · 已通过独立终审。行列权值乘成单格的二次幂，每次保值平移或二并一进位建立来源图；动作重放可验证读数和原始因子项 · margin-counters、棋盘上的乘法 [体验](../../margin-counters--39ef7443--p14/examples/print-cases/seed-1.pdf) [审查](../../margin-counters--39ef7443--p14/docs/reviews/arts-final.md)
 - [三方稿本合并](../../margin-merge--62de97--p12/) · 已通过独立复验。从同一祖先定位双方修改，以重叠簇判别自动合并与冲突 [体验](../../margin-merge--62de97--p12/evidence/manual.txt) [审查](../../margin-merge--62de97--p12/reviews/README.md)
 - [展望符合并镜](../../merge-lookahead--ad33--p15/) · 独立复验通过。在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源 [体验](../../merge-lookahead--ad33--p15/evidence/v3/declaration.txt) [审查](../../merge-lookahead--ad33--p15/../_lab/batches/20261202-ad336fbe1d/acceptance/P15.md)
 - [方法四重奏 · Method Quartet](../../method-quartet--bd335369--p16/) · 研发与独立终验通过。按各参数类树筛选与排序，再逐层执行 around、before、primary 和 after，对照候选、每次 next 与返回值，并重放完整调用记录。 [体验](../../method-quartet--bd335369--p16/evidence/v3-compare.txt) [审查](../../method-quartet--bd335369--p16/reviews/README.md)

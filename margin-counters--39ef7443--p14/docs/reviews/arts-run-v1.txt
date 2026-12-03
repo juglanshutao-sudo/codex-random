@@ -1,0 +1,22 @@
+first m2 ← (m1 ← (o0.3 [1 × 8] + o1.2 [2 × 4]) + o1.3 [2 × 8])
+last m2 ← (o1.3 [2 × 8] + o4.0 [16 × 1])
+1206 × 604  |  value=728424  |  canonical  |  121 moves  |  10 counters
+error: expected a completed path; state is overflow
+overflow Counter({(2, 2): 3, (0, 0): 1}) independent tally 49
+small printed 终局时每种格值至多留一枚
+small printed 最高格仍有两枚时，保留两枚
+PDF pages and size
+Pages:           2
+Page size:       595.276 x 841.89 pts (A4)
+7 × 7  |  value=49  |  canonical  |  14 moves  |  3 counters
+7 × 7  |  value=49  |  canonical  |  14 moves  |  3 counters
+margin weights: [1, 16, 32]
+canonical values: 49 49
+same moves: False
+same origin groups: False
+weight 16: o0.2 + o1.1 + o2.1  |  o0.1 + o0.2 + o1.0 + o1.1 + o2.0
+weight 32: o0.1 + o1.0 + o1.2 + o2.0 + o2.2  |  o1.2 + o2.1 + o2.2
+board.svg byte identical True
+counters.svg byte identical True
+7 × 7  |  value=49  |  playing  |  3 moves  |  9 counters
+error: step 2: slide exactly one equal-weight diagonal square
