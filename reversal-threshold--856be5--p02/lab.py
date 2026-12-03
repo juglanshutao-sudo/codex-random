@@ -30,6 +30,8 @@ def main():
             if not args.no_plot:
                 from figures import trace_figure
                 trace_figure(d, result, trials, grid, profile, args.out/"trajectory.png")
+            else:
+                (args.out/"trajectory.png").unlink(missing_ok=True)
             print(json.dumps(result, indent=2))
         else:
             config = json.loads(args.config.read_text())
@@ -37,6 +39,8 @@ def main():
             if not args.no_plot:
                 from figures import study_figure
                 study_figure(table, args.out/"errors.png")
+            else:
+                (args.out/"errors.png").unlink(missing_ok=True)
             print(f"{len(table)} comparisons written to {args.out}")
     except (ValueError, TypeError, OSError) as exc:
         p.error(str(exc))

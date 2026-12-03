@@ -1,5 +1,6 @@
 """Choose a dating comparison by its worst surviving optimal-order count."""
 import argparse
+import csv
 from itertools import combinations
 import json
 from pathlib import Path
@@ -37,5 +38,5 @@ if __name__ == '__main__':
     a=p.parse_args()
     try:
         print(json.dumps(recommend(Matrix.read(a.matrix),a.before),indent=2))
-    except (ValueError,OSError) as exc:
+    except (ValueError,OSError,csv.Error) as exc:
         p.error(str(exc))
