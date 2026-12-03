@@ -275,6 +275,24 @@
     "path": "annealing-room--7f16ad890e--p09"
   },
   {
+    "title": "圆度见证",
+    "summary": "为有限圆心域内的最小区域圆度计算上下界，给出点集和可核对的误差证据。",
+    "category": "F",
+    "status": "已完成",
+    "source": "annulus-witness--7cefd08fc5--p15/project.json",
+    "source_sha256": "00156ebf225ef644edffa8a6567fec487f0e249ee67179a14cda8080093fa6f0",
+    "project_id": "20261202-7cefd08fc5-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-checked.json",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "annulus-witness"
+    ],
+    "path": "annulus-witness--7cefd08fc5--p15"
+  },
+  {
     "title": "Aperture Card",
     "summary": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
     "category": "C",
@@ -2047,6 +2065,24 @@
       "B"
     ],
     "path": "cairn-courier--a91b87--p09"
+  },
+  {
+    "title": "锚堆棋",
+    "summary": "移动整叠棋子并预测哪些棋群会因失去与锚点的连接而消失。",
+    "category": "B",
+    "status": "已完成",
+    "source": "cairn-drift--7cefd08fc5--p09/project.json",
+    "source_sha256": "1bc3d5d9a7001208ca25e1760f28be288a914027b1133c529ccc79837b55eedc",
+    "project_id": "20261202-7cefd08fc5-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/desktop-variation.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "cairn-drift"
+    ],
+    "path": "cairn-drift--7cefd08fc5--p09"
   },
   {
     "title": "双岸播棋",
@@ -4620,6 +4656,24 @@
     "path": "cushion-run--6e0609a3--p10"
   },
   {
+    "title": "四线谱案",
+    "summary": "将音节、音群和谱号排入四线谱，换行时给出下一行的起始音提示。",
+    "category": "D",
+    "status": "已完成",
+    "source": "custos-desk--7cefd08fc5--p12/project.json",
+    "source_sha256": "247e431799a421acc50d5c6a017f295cd3b251fbae375e57d6d618f4a48c6363",
+    "project_id": "20261202-7cefd08fc5-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/browser/score.svg",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "custos-desk"
+    ],
+    "path": "custos-desk--7cefd08fc5--p12"
+  },
+  {
     "title": "剪辑表帧审计",
     "summary": "在受支持事件中按帧计算缺口与重叠，保留源行证据",
     "category": "C",
@@ -5074,6 +5128,24 @@
     "path": "dependency-docket--f9ea--p11"
   },
   {
+    "title": "递减捕获",
+    "summary": "从逐轮移除计数重建种群规模的似然曲线，检查数据何时只能给出很弱的上界。",
+    "category": "F",
+    "status": "已完成",
+    "source": "depletion-passes--7cefd08fc5--p04/project.json",
+    "source_sha256": "6b47070a2bd352ecf3eeaa74af46d1c329234254f06b86429754cbc4036c44b9",
+    "project_id": "20261202-7cefd08fc5-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/desktop.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "depletion-passes"
+    ],
+    "path": "depletion-passes--7cefd08fc5--p04"
+  },
+  {
     "title": "口述影像留白排程",
     "summary": "合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。",
     "category": "C",
@@ -5479,6 +5551,24 @@
     "source": "drop-score/README.md",
     "source_sha256": "becdde8d8fd4babf390fdcd43df85bfad0fcf1ca99a784ced43dbe38b5249065",
     "path": "drop-score"
+  },
+  {
+    "title": "针幕片场",
+    "summary": "压下或耙过针幕，用斜光和逐帧变化给同一组针制作短片。",
+    "category": "D",
+    "status": "已完成",
+    "source": "dusk-pins--7cefd08fc5--p10/project.json",
+    "source_sha256": "573925f549cb9751dba914bf24370a8e53ba1f3a6e64729b6b6cbb1cda2e3705",
+    "project_id": "20261202-7cefd08fc5-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/the-last-window.mp4",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "dusk-pins"
+    ],
+    "path": "dusk-pins--7cefd08fc5--p10"
   },
   {
     "title": "标本附表对账 · DwC Link",
@@ -5987,6 +6077,24 @@
     "run": "python exposure_weights.py examples/rxte-bins.fits examples/xte_test.evt.gz --gti-hdu 2 --json --gaps",
     "batch_id": "20261201-b19e74a3",
     "path": "exposure-weights--b19e--p05"
+  },
+  {
+    "title": "晶面消隐",
+    "summary": "改变晶面边能，观察哪些晶面消失，用解析临界值和独立几何算法复核。",
+    "category": "F",
+    "status": "已完成",
+    "source": "facet-envelope--7cefd08fc5--p01/project.json",
+    "source_sha256": "1c94d164866491a886fb5a8a78b3e765209bf52e451fca3b3434bfac20a8491c",
+    "project_id": "20261202-7cefd08fc5-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/desktop.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "facet-envelope"
+    ],
+    "path": "facet-envelope--7cefd08fc5--p01"
   },
   {
     "title": "Facet Ledger",
@@ -12799,6 +12907,24 @@
     "path": "piano-fingers--7e91ac--p16"
   },
   {
+    "title": "梭线针样",
+    "summary": "编排四股线的交叉与扭转，从一张针位图追踪单线的去向。",
+    "category": "D",
+    "status": "已完成",
+    "source": "pillow-pricking--7cefd08fc5--p11/project.json",
+    "source_sha256": "9dc134d9a1ff29d3aafacdbb6a1f06d2ea1c506c200001a7a3c527a7a2e6018d",
+    "project_id": "20261202-7cefd08fc5-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/copper-lesson.pdf",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "pillow-pricking"
+    ],
+    "path": "pillow-pricking--7cefd08fc5--p11"
+  },
+  {
     "title": "钉住的堆 · Pin Compact",
     "summary": "分区稳定滑动、跨分区贪心搬移、按复制成本的可达布局最优搜索和逐字节回放",
     "category": "G",
@@ -13301,6 +13427,24 @@
       "无源性"
     ],
     "path": "port-paper--4326--p07"
+  },
+  {
+    "title": "跨页拼印",
+    "summary": "把按实际尺寸设计的图稿分幅，生成带重叠、对位标和校准尺的可打印文件。",
+    "category": "C",
+    "status": "已完成",
+    "source": "poster-seams--7cefd08fc5--p08/project.json",
+    "source_sha256": "d9225d41743f299e3be1edd22c23a5e3e2ec8224bde74db58bbc9deb40525669",
+    "project_id": "20261202-7cefd08fc5-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/desktop.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "poster-seams"
+    ],
+    "path": "poster-seams--7cefd08fc5--p08"
   },
   {
     "title": "Postern Pulse · 邮务中转站",
@@ -16668,6 +16812,24 @@
     "path": "rate-reversal--fd6--p01"
   },
   {
+    "title": "评分席位",
+    "summary": "把评分者的系统偏差与排序误差分开，比较改变评审人数后两种信度的差别。",
+    "category": "F",
+    "status": "已完成",
+    "source": "rater-budget--7cefd08fc5--p02/project.json",
+    "source_sha256": "7ffac1467a1b53a811c03c512e303dfb0f70bc9b399cb7793caa5960f4ca1be1",
+    "project_id": "20261202-7cefd08fc5-P02",
+    "version": "V6",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/desktop-sensitivity.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "rater-budget"
+    ],
+    "path": "rater-budget--7cefd08fc5--p02"
+  },
+  {
     "title": "比值罗盘 · Ratio Compass",
     "summary": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
     "category": "F",
@@ -16894,6 +17056,24 @@
     "path": "reef-mosaic--33bd978d--p14"
   },
   {
+    "title": "放映场记卡",
+    "summary": "把多卷数字电影播放清单的本地标记转换成跨卷放映提示卡。",
+    "category": "C",
+    "status": "已完成",
+    "source": "reel-cuecard--7cefd08fc5--p07/project.json",
+    "source_sha256": "7865bb5cc03b6b0baddd38c4fabc55e689fe6a39a50f29ff5bcf4d79bb400c4c",
+    "project_id": "20261202-7cefd08fc5-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/revision-print.pdf",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "reel-cuecard"
+    ],
+    "path": "reel-cuecard--7cefd08fc5--p07"
+  },
+  {
     "title": "回卷",
     "summary": "聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择",
     "category": "D",
@@ -16972,6 +17152,24 @@
       "事件回放"
     ],
     "path": "region-step--856be5--p14"
+  },
+  {
+    "title": "寄存器移时",
+    "summary": "沿同步电路移动寄存器，检查指定时钟周期是否可达并输出可核实见证。",
+    "category": "G",
+    "status": "已完成",
+    "source": "register-retimer--7cefd08fc5--p16/project.json",
+    "source_sha256": "4acaf5ac6caadee1d5fd136cb0d9cf3903c06e6cf76d57ef171c5071adac2520",
+    "project_id": "20261202-7cefd08fc5-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/optimal.json",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "register-retimer"
+    ],
+    "path": "register-retimer--7cefd08fc5--p16"
   },
   {
     "title": "台词抽页室 · Rehearsal Sides",
@@ -17320,6 +17518,24 @@
     "run": "python3 -B restart.py case examples/bimodal.csv --deadline 12 --cost 8",
     "batch_id": "20261201-60acf055",
     "path": "restart-horizon--60acf055--p02"
+  },
+  {
+    "title": "续算剧场",
+    "summary": "在小型语言中恢复同一个续延多次，追踪深层代数效应处理器的执行。",
+    "category": "G",
+    "status": "已完成",
+    "source": "resumption-room--7cefd08fc5--p13/project.json",
+    "source_sha256": "a1a8e129fcf935f420b6f701b388c29fd685e78361198d326e0c583880b936f3",
+    "project_id": "20261202-7cefd08fc5-P13",
+    "version": "V5",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1-forward.txt",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "resumption-room"
+    ],
+    "path": "resumption-room--7cefd08fc5--p13"
   },
   {
     "title": "复测批板",
@@ -19764,6 +19980,24 @@
       "Monte Carlo"
     ],
     "path": "slot-census--7c41--p04"
+  },
+  {
+    "title": "木芯余量",
+    "summary": "把木芯板的纹向与湿度变化换算成槽内余量，检查卡死及脱槽边界。",
+    "category": "C",
+    "status": "已完成",
+    "source": "slot-season--7cefd08fc5--p05/project.json",
+    "source_sha256": "fd616790bc7022730694e09d2ec148d947c494e989b99b3eb1f8a82efc915855",
+    "project_id": "20261202-7cefd08fc5-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/shop-wet.txt",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "slot-season"
+    ],
+    "path": "slot-season--7cefd08fc5--p05"
   },
   {
     "title": "慢波邮局 · Slowpost",
@@ -24200,6 +24434,24 @@
     "path": "wrench-fixture--d5305138--p08"
   },
   {
+    "title": "让时终点",
+    "summary": "给俱乐部计时表补上起航组、圈数和本地让时系数，重算每位选手的成绩。",
+    "category": "C",
+    "status": "已完成",
+    "source": "yardstick-finish--7cefd08fc5--p06/project.json",
+    "source_sha256": "8ea0cb76f3fef3372904a7df420ed91ee7f807a059aea025b4bee61ffd9ee5fa",
+    "project_id": "20261202-7cefd08fc5-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/dusk.txt",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "yardstick-finish"
+    ],
+    "path": "yardstick-finish--7cefd08fc5--p06"
+  },
+  {
     "title": "色池试织 · Pooling Swatch",
     "summary": "由段染纱的色段长度预测针织配色，反推耗线区间",
     "category": "D",
@@ -24239,6 +24491,42 @@
       "可达性"
     ],
     "path": "zone-clock--d389ba24--p13"
+  },
+  {
+    "title": "波带焦线",
+    "summary": "关闭单个透光环或改变波长，测量环带振幅的相干叠加怎样移动轴向焦点。",
+    "category": "F",
+    "status": "已完成",
+    "source": "zone-plate-focus--7cefd08fc5--p03/project.json",
+    "source_sha256": "a39f4de91f35ace830f9cd06524dd3655fd8b8462750bdc28799cc86fa874d46",
+    "project_id": "20261202-7cefd08fc5-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/spherical-desktop.png",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "zone-plate-focus"
+    ],
+    "path": "zone-plate-focus--7cefd08fc5--p03"
+  },
+  {
+    "title": "分区回收机",
+    "summary": "在顺序写分区之间搬迁有效块，切换回收策略并验证逻辑数据是否完整。",
+    "category": "G",
+    "status": "已完成",
+    "source": "zone-reclaimer--7cefd08fc5--p14/project.json",
+    "source_sha256": "d89e0a5c8dfc749da172db068bbdae87bd91f501e365447205bc8614c7c6fb6b",
+    "project_id": "20261202-7cefd08fc5-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/replay.html",
+    "run": "README.md",
+    "batch_id": "20261202-7cefd08fc5",
+    "keywords": [
+      "zone-reclaimer"
+    ],
+    "path": "zone-reclaimer--7cefd08fc5--p14"
   },
   {
     "title": "Zone Transition Lens",
