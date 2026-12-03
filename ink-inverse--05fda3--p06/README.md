@@ -75,3 +75,5 @@ python proofstrip.py verify docs/evidence/v3-simulated-reading.csv
 V3 从已导出的两张灰阶版读回真正使用的墨量，选出总墨量最高的配方，再按画面像素数补到最多 12 色。两层复测条以 300 dpi 输出，按从左到右的 P01、P02 顺序测量，填入表末三个实测 Lab 列，再运行 verify 读出各色块的 ΔE00。表中保留每个配方在原稿的像素数、两版灰度对应的墨量编码和预测 Lab；出片文件的散列记录在 source.json。随附复测样例将预测亮度人为下调 0.5，只验证读数流程。[可印复测条与空测量表](examples/demo/check-strip/) · [合成复测结果](docs/evidence/v3-simulated-delta.csv)
 
 V2 已拒绝重复 CSV 列名。独立初审使用含两列 L 的色表将白图误算为近黑，修订后在读取源数据时返回明确错误。[重复列反例](docs/evidence/v2-source-error.txt)
+
+[独立评审与修复复验](reviews/README.md)

@@ -51,3 +51,5 @@ python tests/browser.py
 - [共享规则引擎](engine.js)、[关卡图形及扰动](levels.js)、[网页入口](index.html)
 
 本作的移动词汇是固定穿越绳图上的三角片移形。三维绳动力学、改变交叉数的 Reidemeister 模板、真人辨形和棉绳实物复演均未作验证。
+
+[独立评审与修复复验](reviews/README.md)

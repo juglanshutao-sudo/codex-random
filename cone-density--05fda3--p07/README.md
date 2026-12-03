@@ -57,3 +57,5 @@ python cone.py reopen dispersion-audit.json
 新版档案使用 `sandcone-archive/3`。每一条带符号的干密度变化按统一 SI 单位四舍五入至 0.000000000001 kg/m³，再取绝对值并比较最大来源。这个分辨率仅用于变化值和归因，现场数据的精度取决于实际器具。历史档案 `/1`、`/2` 按建档时算法回读，对原报告逐栏校验。若要给历史数据做新版分析，可以把档案的 `input` 对象另存为批次 JSON，再用 `audit` 写入新文件。
 
 立项假设与三个产品参照见 [DESIGN](DESIGN.md)。环境、独立基线与命令回读见[验证记录](docs/evidence/README.md)。
+
+[独立评审与修复复验](reviews/README.md)

@@ -48,3 +48,5 @@ python tests/browser.py
 ```
 
 核心与纸样测试只需 Node.js。浏览器录证脚本另需 Python 的 Playwright 和 `/usr/bin/chromium`，自行占用本地 3412 端口，请先停掉预览服务器。记录包括三场最短操作、单幕伪解、折动途中碰撞、双尺寸通关以及实际截图。[验证记录](docs/evidence/README.md) · [小屏幕](docs/evidence/mobile.png) · [第三场谢幕](docs/evidence/curtain-call.png)
+
+[独立评审与修复复验](reviews/README.md)

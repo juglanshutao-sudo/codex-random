@@ -41,3 +41,5 @@ python tests/browser.py
 ```
 
 前三条仅需 Node。浏览器操作脚本使用 Python Playwright、系统 Chromium（脚本中的 `/usr/bin/chromium`）和本地回环连接，可用 `--screens /tmp/remainder-shots` 留存截图与一份合印。题库见 `letters.js`，按地址拆字、通配符和最近解提示见 `engine.js`，网页与印样导出见 `app.js`。所有文字和三枚邮票插画均为本项目原创。
+
+[独立评审与修复复验](reviews/README.md)

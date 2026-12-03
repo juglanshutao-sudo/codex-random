@@ -45,3 +45,5 @@ python scripts/browser.py
 可用第三卷比较两道裁决。按 ↑ ↑ 后对水条试印：印可落，但废水成墙的位置会让本卷无解。重开后按 ↑ → →，对山条试印：F3–F5 凝墙、E1 山门开放、F3 承墙，余局尚有 18 步解。运行 `node scripts/trial.cjs` 可复算两项结果。
 
 [修订前后图审证据](docs/evidence/v2/README.md) · [预演与回放复验](docs/evidence/v3/README.md)
+
+[独立评审与修复复验](reviews/README.md)
