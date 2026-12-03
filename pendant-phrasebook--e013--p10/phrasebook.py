@@ -31,20 +31,26 @@ def main():
         cmd.add_argument("source", type=Path)
         if action == "build":
             cmd.add_argument("output", type=Path)
-            cmd.add_argument("--shift", type=int, help="固定移调半音数")
+        cmd.add_argument("--shift", type=int, help="固定移调半音数，优先于谱面 shift")
     args = parser.parse_args()
     score = load(args.source)
     chart, events = validate(score)
     proof = solve(chart, events)
     legal = proof["legal_shifts"]
-    if args.command == "check" or not legal:
+    if not legal:
         print(serial(proof), end="")
-        return 0 if legal else 2
-    shift = args.shift if args.shift is not None else score.get("shift")
-    if shift is None:
-        shift = min(legal, key=lambda v: (abs(v), v))
-    if type(shift) is not int or shift not in legal:
-        raise ValueError(f"移调 {shift!r} 不可用；可行半音数为 {legal}。")
+        return 2
+    if args.shift is not None:
+        shift, location = args.shift, "--shift"
+    elif "shift" in score:
+        shift, location = score["shift"], "$.shift"
+    else:
+        shift, location = min(legal, key=lambda v: (abs(v), v)), "automatic"
+    valid = type(shift) is int and shift in legal
+    selection = {"field": location, "value": shift, "valid": valid}
+    if args.command == "check" or not valid:
+        print(serial({**proof, "selection": selection}), end="")
+        return 0 if valid else 1
     from engrave import cards
     from rehearsal import write_wav
     target = args.output

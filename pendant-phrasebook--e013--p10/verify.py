@@ -67,6 +67,24 @@ class Book(unittest.TestCase):
         self.assertIn("重复",run("check",p,status=1))
         self.assertFalse((self.root/"invalid").exists())
 
+    def test_saved_shift_consistency(self):
+        for bad, expected_source in [(5,"$.shift"),("5","$.shift"),(None,"$.shift"),(True,"$.shift")]:
+            source = self.edited(shift=bad)
+            target = self.root/"bad"
+            for args in [("check",source),("build",source,target)]:
+                result = json.loads(run(*args,status=1))
+                self.assertEqual(result["legal_shifts"],[-2])
+                self.assertEqual(result["selection"],{"value":bad,"field":expected_source,"valid":False})
+            self.assertFalse(target.exists())
+        for args in [("check",source,"--shift","4"),("build",source,target,"--shift","4")]:
+            self.assertEqual(json.loads(run(*args,status=1))["selection"]["field"],"--shift")
+        good = json.loads(run("check",source,"--shift","-2"))
+        self.assertEqual(good["selection"],{"value":-2,"field":"--shift","valid":True})
+        run("build",source,target,"--shift","-2")
+        recovered = json.loads(run("check",target/"source.json"))
+        self.assertEqual(recovered["selection"],{"value":-2,"field":"$.shift","valid":True})
+        self.assertEqual(json.loads(run("check",FIXTURE))["selection"]["field"],"automatic")
+
     def test_pages_mask_and_print(self):
         folder = self.root/"proof"
         run("build",self.edited(bars=self.base["bars"]+["D4/8"]),folder)
