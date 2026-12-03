@@ -1,0 +1,22 @@
+{
+  "chromium": "156.0.8078.79",
+  "limit": {
+    "file_bytes": 3000000,
+    "bridges": 61507,
+    "sha256": "625f286eaf331de1ef007242954bdae8378927952aa2200bafe026fae7ab68cb",
+    "rejected_file_bytes": 3000001,
+    "notices": {
+      "#apply": "本次更改会使工程超过 3 MB，已保留原设计。可先保存副本，再减少桥位或分次搭桥。",
+      "#all": "本次更改会使工程超过 3 MB，已保留原设计。可先保存副本，再减少桥位或分次搭桥。",
+      "file": "无法打开设计。文件超过 3 MB。已保留当前设计。"
+    }
+  },
+  "recovery": {
+    "protected_bytes": 3000001,
+    "old_draft_download_sha256": "80de4c68f2b2e5ff99b9020c43d58259d65f2c5a1e16186e1148c6ace2e3ac6b",
+    "cancel_preserved_original": true,
+    "confirmed_replacement_count": 3001,
+    "quota_failure_retained_previous": 3001,
+    "manual_download_after_quota_failure": 3002
+  }
+}
