@@ -1,0 +1,28 @@
+1. 公开样例两种几何表达
+Boundary Twins  |  rp1810-02.geometry.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  双侧一致 1  单侧一致 8  遮阳面 2
+Surface	结果	声明房间	几何房间
+aim0194	双侧一致	aim0030,aim0090	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 —
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+2. 注入一处错邻、一处漏邻，导出复核清单
+Boundary Twins  |  fault.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  单侧一致 7  漏邻 1  遮阳面 2  错邻 1
+Surface	结果	声明房间	几何房间
+aim0138	错邻	aim0090	aim0030
+aim0182	声明无效	aim0030,aim0030	aim0030
+aim0194	漏邻	aim0030	aim0030,aim0090
+aim0250	声明无效	aim0090,aim0090	aim0090
+3. 从 JSON 重开虚拟分隔面的诊断
+Boundary Twins  |  fault.gbxml  |  2 个空间 · 13 个表面
+声明无效 2  单侧一致 7  漏邻 1  遮阳面 2  错邻 1
+Surface	结果	声明房间	几何房间
+aim0194	漏邻	aim0030	aim0030,aim0090
+  面积 9.290303999999997 m²   标记 undeclared_geometry
+  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²
+  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²
+已回读 CSV，15 行。请比较 aim0138 与 aim0194 的 declared、geometry_rooms。
+报告目录 /tmp/boundary-twins-run/demo
