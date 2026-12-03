@@ -5,11 +5,23 @@
   "category": "F",
   "title": "禁格如何挤掉排班",
   "core_mechanism": "禁格子集动态规划计算车数与容斥，允许格子集 DP 和直接排列枚举独立对照，在每个密度层搜索边际保持反例。",
-  "keywords": ["rook polynomial", "forbidden positions", "permutation census", "排班"],
-  "version": "V1",
-  "status": "V1 已完成，等待独立评审",
-  "run": "python3 rook.py examples/cycle.board examples/blocks.board --json",
+  "keywords": [
+    "rook polynomial",
+    "forbidden positions",
+    "permutation census",
+    "排班"
+  ],
+  "version": "V3",
+  "status": "V3 作者复验完成，等待最终独立复验",
+  "run": "python3 rook.py --move --hits examples/move-before.board examples/move-after.board",
   "demo": "evidence/comparison.png",
-  "review": "reviews/README.md",
-  "verify": "python3 experiment.py reproduced"
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P01/README.md",
+  "verify": "python3 experiment.py reproduced",
+  "evidence": [
+    "evidence/v2/verification.txt",
+    "evidence/v3/replay.txt",
+    "evidence/v3/move-hits.json",
+    "evidence/v3/limit.txt",
+    "evidence/v3/cli.txt"
+  ]
 }

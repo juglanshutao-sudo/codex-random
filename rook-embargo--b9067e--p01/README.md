@@ -45,3 +45,30 @@ python3 -m json.tool reproduced/summary.json
 ```sh
 python3 figure.py reproduced/histogram.csv reproduced/comparison.png
 ```
+
+## 一次换位会得到哪些排班？
+
+```sh
+python3 rook.py --move --hits examples/move-before.board examples/move-after.board
+```
+
+把第 2 行第 4 列的禁格移至第 4 行第 2 列，维持六格禁用。互不攻击的禁格对数 r₂ 从 9 增至 10，但合法数 **4 → 3**。容斥三项变化为 +2、−4、+1，净值 −1。因此“两格相互独立”在多项禁配下无法单独预测结果。
+
+去掉待移动的禁格，保留共同的五项限制，可排 4 种。其中 0 种使用旧格，1 种使用新格。同时用两格的有 0 种，故真正增加 0 种、失去 1 种。一般情形设共同背景中使用旧格、新格、同时使用两格的排班数分别为 U、V、W。放开旧格且禁掉新格后，新增 U−W，失去 V−W，净变 U−V。同一行移动或同一列移动也可使用此命令；坐标从 1 起。程序对定向换位逐个核对 n≤3 的所有 9,264 次移动，其中 2,320 次 W>0。四阶的六禁格换位是具体反例，其极小性未作结论。[换位的完整机器输出](evidence/v3/move-hits.json)
+
+## 如果一次违约都不允许，是否有解？
+
+```sh
+python3 rook.py --hits examples/bottleneck.board
+```
+
+五名员工中有三人只能值前两个班。精确零违约排班为 0 个，最低需承担一次违约，共有 36 个这样的排班。全部 120 个排列按违约数 0…5 分别为 **0、36、0、72、0、12**。这里的“违约数”指一个排班占用多少个禁格。选项 `--hits` 在任一输入上都可使用，并能与 `--json`、`--move` 组合。[瓶颈输出](evidence/v3/bottleneck.json)
+
+设 Hⱼ 为恰有 j 个违约的排班数。每个 k 车放置有 (n−k)! 个完整扩展，同时一个 j 违约排班含 C(j,k) 个 k 车子集，所以 Σⱼ C(j,k)Hⱼ=rₖ(n−k)!。实验用枚举得到的 Hⱼ 反求各阶 rₖ；命令行则从 rₖ 展开 Σₖ rₖ(n−k)!(x−1)ᵏ，输出每个 xʲ 的系数 Hⱼ。在上面的 66,066 张表与另外 75 张样本上，这两条路径和逐排列实测完全一致。在十八阶全禁表上进一步以完整矩形闭式校验每阶系数与最高阶的 n! 个排班。[NIST DLMF 式 26.15.7](https://dlmf.nist.gov/26.15.E7)
+
+```sh
+python3 verify_moves.py
+python3 check_limit.py
+```
+
+V1 的三份独立审查针对已冻结基线。V2、V3 的作者回归记录包括插入互相抵消的错误系数、逐项命中核验、换位复验与十八阶控制。最终独立复验结果由批次审查目录维护。[文献审查](../_lab/batches/20261202-b9067e688427/reviews/P01/literature.md) · [方法审查](../_lab/batches/20261202-b9067e688427/reviews/P01/methods.md) · [复现审查](../_lab/batches/20261202-b9067e688427/reviews/P01/reproduction.md)

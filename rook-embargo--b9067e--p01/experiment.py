@@ -11,7 +11,7 @@ from math import comb, factorial
 from pathlib import Path
 from random import Random
 
-from rook import analyze, margins, rook_numbers
+from rook import analyze, rook_numbers
 
 
 def require(condition, message):
@@ -28,9 +28,17 @@ def unpack(mask, n):
 
 
 def audit(mask, n, permutation_masks):
-    result = analyze(unpack(mask, n))
-    brute = sum(mask & p == 0 for p in permutation_masks)
-    require(result["legal"] == brute, f"permutation mismatch for {n=} {mask=}")
+    result = analyze(unpack(mask, n), include_hits=True)
+    hits = [0] * (n + 1)
+    for placement in permutation_masks:
+        hits[(mask & placement).bit_count()] += 1
+    require(result["legal"] == hits[0], f"permutation mismatch for {n=} {mask=}")
+    for k, calculated in enumerate(result["rook_numbers"]):
+        extensions = sum(comb(j, k) * hits[j] for j in range(k, n+1))
+        recovered, remainder = divmod(extensions, factorial(n-k))
+        require(remainder == 0 and recovered == calculated,
+                f"rook coefficient k={k} on {n=} {mask=}: expected {recovered}, got {calculated}")
+    require(result["hit_counts"] == hits, f"full hit distribution mismatch for {n=} {mask=}")
     return result
 
 
