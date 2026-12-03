@@ -1,0 +1,4 @@
+('Int', 'Int') head matches ['SamePair', 'LeftIntNeedsTag'] satisfiable ['SamePair']
+('Int', 'Bool') head matches ['LeftIntNeedsTag'] satisfiable []
+('Bool', 'Int') head matches [] satisfiable []
+('Bool', 'Bool') head matches ['SamePair'] satisfiable ['SamePair']
