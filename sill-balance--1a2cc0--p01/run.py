@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from water import DEFAULT, LENGTH, SCHEMES, coordinates, evolve, initial, validate
+from water import DEFAULT, LENGTH, SCHEMES, coordinates, evolve, initial, step_index, validate
 
 BEDS = [("flat", 0.), ("hill", .8), ("step", .45), ("step", .8), ("step", 1.2)]
 AMPLITUDES = (0., .00001, .0001, .001, .01, .05, .2)
@@ -19,15 +19,19 @@ def save_rows(path, rows):
         writer.writerows(rows)
 
 
-def solution(case, method, frames=1):
-    bed, h, q = initial(case)
+def solution(case, method, frames=1, step_face=None):
+    bed, h, q = initial(case, step_face=step_face)
     return evolve(bed, h, q, case["time"], method, frames)
 
 
 def fine_delta(case, cells, frames):
     fine = dict(case, cells=cells)
-    forced = solution(fine, "reference", frames)
-    blank = solution(dict(fine, amplitude=0.), "reference", frames)
+    n = case["cells"]
+    if cells % n or cells < n:
+        raise ValueError("reference must be nested in the observation mesh")
+    face = step_index(n) * (cells // n)
+    forced = solution(fine, "reference", frames, face)
+    blank = solution(dict(fine, amplitude=0.), "reference", frames, face)
     return forced.q - blank.q
 
 
@@ -56,6 +60,35 @@ def compare(case, delta, frames=1):
                                      h=h[i], q=q[i], initial_h=h0[i],
                                      blank_h=hb[i], blank_q=qb[i]))
     return rows, profiles
+
+
+def geometry(case, fine_cells):
+    n = case["cells"]
+    idx = step_index(n)
+    fine_face = idx * (fine_cells // n)
+    blank = dict(case, amplitude=0.)
+    _, coarse_h, _ = initial(blank)
+    _, fine_h, _ = initial(dict(blank, cells=fine_cells), step_face=fine_face)
+    return dict(cells=n, ref_cells=fine_cells,
+                requested_step_m=5 if case["bed"] == "step" else "",
+                aligned_step_m=idx * LENGTH/n if case["bed"] == "step" else "",
+                coarse_rest_mass_m2=LENGTH * np.mean(coarse_h),
+                ref_rest_mass_m2=LENGTH * np.mean(fine_h))
+
+
+def zones(case, delta):
+    n = case["cells"]
+    x = coordinates(n)
+    q = delta.reshape(n, -1).mean(axis=1)
+    face = step_index(n) if case["bed"] == "step" else np.searchsorted(x, 5.)
+    records = []
+    for name, region in (("whole", slice(None)), ("upstream", slice(None, face)),
+                         ("downstream", slice(face, None))):
+        local_q = q[region]
+        k = int(np.argmax(abs(local_q)))
+        records.append(dict(region=name, ref_cells=len(delta), peak_abs_q=abs(local_q[k]),
+                            signed_q=local_q[k], peak_x_m=x[region][k] if local_q[k] != 0 else ""))
+    return records
 
 
 def ritter_average(n, t=.42):
@@ -102,6 +135,7 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     case_parser = actions.add_parser("case", help="write snapshots and paired final errors")
     case_parser.add_argument("input", type=Path)
+    case_parser.add_argument("--ref-factor", type=int, default=4, help="nested reference factor, at least 2; maximum 4096 cells")
     matrix_parser = actions.add_parser("matrix", help="run the preregistered sweep")
     for p in (case_parser, matrix_parser):
         p.add_argument("--out", type=Path, required=True)
@@ -117,11 +151,15 @@ def main():
         # Use a nested fine mesh; no interpolation or mismatched final time.
         if n > 1024:
             raise ValueError("case supports at most 1024 cells (4x reference required)")
-        fine_cells = 4*n
+        fine_cells = args.ref_factor*n
+        if args.ref_factor < 2 or fine_cells > 4096:
+            raise ValueError("ref-factor must be >=2 and reference mesh <=4096 cells")
         delta = fine_delta(case, fine_cells, 8)
         rows, traces = compare(case, delta, frames=8)
         save_rows(args.out/"metrics.csv", rows)
         save_rows(args.out/"profiles.csv", traces)
+        save_rows(args.out/"zones.csv", zones(case, delta))
+        save_rows(args.out/"geometry.csv", [geometry(case, fine_cells)])
         for row in rows:
             print(f"{row['method']:12s} S={row['signal']:.6g} B={row['background']:.6g} above_floor={row['above_floor']}")
     except (ValueError, TypeError, OSError, FloatingPointError) as err:

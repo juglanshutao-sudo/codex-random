@@ -8,12 +8,12 @@
   "category": "F",
   "owner": "/root/p01",
   "purpose": "量化非平底浅水计算的静水伪流与脉冲可辨幅度",
-  "core_mechanism": "静水重构与分侧压力修正对照中心床坡源项，用细网格 HLL 和 Ritter 单元平均复验波形、正深与干岸",
+  "core_mechanism": "静水重构与中心床坡对照，并用湿台阶长波解析单元平均、界面特征通量和 Ritter 干床解分别核验透射及静水伪流",
   "inputs_outputs": "河床形状、初始湖面、扰动幅值、网格与时间 → 配对流量剖面、背景与信号、守恒和网格对照",
   "research": true,
-  "version": "V1",
-  "status": "V1 已冻结，待独立审查",
+  "version": "V3",
+  "status": "V3 候选已冻结，待独立复验",
   "run": "python -B run.py case examples/sill.json --out /tmp/sill-example",
   "demo": "evidence/comparison.png",
-  "review": "versions.md"
+  "review": "reviews/method-v1.md"
 }

@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from energy import LEVELS, barrier_curve, energy_figure, stationary_points
 from arch import Arch, arc_path, load_sequence, newton, true_roots
 
 
@@ -46,7 +47,7 @@ def chart(folder, arch, curve, arc, load, ds, fraction):
     plt.close(fig)
 
 
-def run(folder, height, steps, fractions, make_chart):
+def run(folder, height, steps, fractions, make_chart, energy_factor=.75):
     arch = Arch(height)
     peak = arch.load(arch.peak_x)
     curve = [dict(x=i/100, p=arch.load(i/100)) for i in range(233)]
@@ -86,7 +87,14 @@ def run(folder, height, steps, fractions, make_chart):
     save_csv(folder/"load_steps.csv",load_rows)
     result=dict(rise_span=height, fold_x=arch.peak_x, fold_p=peak, paths=paths, loading=histories,
                 roots_per_level=[sum(q["factor"]==f for q in roots) for f in [.95,1.,1.05]])
+    levels = sorted(set(LEVELS) | {energy_factor})
+    energies = {f: stationary_points(height,f) for f in levels}
+    save_csv(folder/"energy.csv", [state for states in energies.values() for state in states])
+    barriers = barrier_curve(height)
+    save_csv(folder/"barriers.csv", barriers)
+    result["energy_factor"] = energy_factor
     if make_chart:
+        energy_figure(folder/"energy.png", arch, energy_factor, energies[energy_factor],barriers)
         chart(folder,arch,curve,path,loading,ds,fraction)
     (folder/"summary.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     return result
@@ -98,11 +106,14 @@ def main():
     parser.add_argument("--arc-step",type=float,default=.07,help="step in normalized (x,p) plane")
     parser.add_argument("--load-step",type=float,default=.12,help="fraction of first peak per step")
     parser.add_argument("--matrix",action="store_true",help="use all preregistered parameter levels")
+    parser.add_argument("--energy-factor",type=float,default=.75,help="dead load / positive peak, range [-1.25,1.25]")
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     if not (.005 <= args.rise_span <= .25 and .005 <= args.arc_step <= .25
             and .01 <= args.load_step <= .5):
         parser.error("require .005 ≤ rise-span ≤ .25, .005 ≤ arc-step ≤ .25, .01 ≤ load-step ≤ .5")
+    if not -1.25 <= args.energy_factor <= 1.25:
+        parser.error("require -1.25 ≤ energy-factor ≤ 1.25")
     if args.matrix:
         jobs=[(h,[.025,.07,.14],[.05,.12,.27]) for h in [.025,.075,.15]]
     else:
@@ -110,7 +121,7 @@ def main():
     for height,steps,fractions in jobs:
         folder=args.out/(f"rise-{height:g}" if args.matrix else "")
         folder.mkdir(parents=True,exist_ok=True)
-        result=run(folder,height,steps,fractions,True)
+        result=run(folder,height,steps,fractions,True,args.energy_factor)
         print(f"{folder}  peak=({result['fold_x']:.6f}, {result['fold_p']:.6f}) "
               f"roots={result['roots_per_level']}  last load={result['loading'][-1]['status']}")
 

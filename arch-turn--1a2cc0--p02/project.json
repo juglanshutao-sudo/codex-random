@@ -6,11 +6,12 @@
   "category": "F",
   "purpose": "让结构力学学习者查看峰顶附近的静力多解与数值跳枝。",
   "main_user_action": "改变矢跨比和步长，重建两折点的平衡线，再追查残差合格的跳枝记录。",
-  "core_mechanism": "对称双杆桁架精确几何平衡、切线预测与法平面校正、定荷载 Newton 和单调区间枚根。",
+  "core_mechanism": "对称双杆桁架伪弧长延续、定荷载分支存在检验、恒载总势能与相邻势阱能垒。",
   "run": "python -B experiment.py --rise-span .075 --arc-step .14 --load-step .27 --out /tmp/arch-demo",
   "demo": "evidence/matrix/rise-0.075/equilibrium.png",
   "verify": "python -B verify.py",
-  "review": "reviews/repro-v1.md",
-  "version": "V2",
-  "status": "近折点分支判定已修正，等待独立复验与深化"
+  "review": "reviews/",
+  "version": "V3",
+  "status": "V3 能量深化与原始方法回归已冻结，待三方终审",
+  "energy_demo": "evidence/matrix/rise-0.075/energy.png"
 }

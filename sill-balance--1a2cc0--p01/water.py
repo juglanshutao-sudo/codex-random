@@ -29,12 +29,18 @@ def coordinates(cells):
     return (np.arange(cells) + .5) * (LENGTH / cells)
 
 
-def initial(case):
+def step_index(n):
+    """Place a discontinuity on a face; exact midpoint ties use the upstream face."""
+    return n // 2
+
+
+def initial(case, *, step_face=None):
     validate(case)
     x = coordinates(case["cells"])
     shape = np.zeros_like(x)
     if case["bed"] == "step":
-        shape = (x >= 5).astype(float)
+        face = step_index(len(x)) if step_face is None else step_face
+        shape = (np.arange(len(x)) >= face).astype(float)
     elif case["bed"] == "hill":
         shape = np.cos(.5 * np.pi * np.clip((x - 5.5) / 1.75, -1, 1)) ** 2
     bed = case["height"] * shape

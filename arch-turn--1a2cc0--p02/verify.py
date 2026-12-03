@@ -50,6 +50,8 @@ def main():
     print(f"9 load paths beyond first peak: {checked.count('converged')} remote roots, "
           f"{len(checked)-checked.count('converged')} stopped")
     print("3,2,1 distinct roots at each of 3 geometries, independently substituted")
+    from check_energy import check as check_energy
+    check_energy()
 
 
 if __name__ == '__main__':
