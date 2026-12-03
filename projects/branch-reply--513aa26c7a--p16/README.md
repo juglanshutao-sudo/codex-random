@@ -26,6 +26,23 @@ python3 -B branch_reply.py walk examples/loop-split.json examples/loop-single.js
 
 在初态对处，右图只有一个 `open` 后继，左图有两个。两处左后继均与右图的 `running` 组成闭合状态对，能持续匹配 `tick`。关系共三对。两份演示的导出文件和原输入放在 [examples](examples)，重开时 `check` 和 `walk` 都会核验原文件与证书。
 
+## 协议维护案例：修复发送后的提前承诺
+
+规格要求发送请求后，调用方仍可选择重试（回到可发送状态）或取消（关闭请求）。旧实现根据计时器路径和取消路径分流。两种动作序列均能执行，但请求一经发送，当前路径已经丢失一个选择。
+
+```sh
+cd examples/protocol
+python3 -B ../../branch_reply.py walk spec.json before.json before-proof.json --choose 1
+python3 -B ../../branch_reply.py walk spec.json before.json before-proof.json --choose 2
+python3 -B ../../branch_reply.py check spec.json before.json before-proof.json
+python3 -B ../../branch_reply.py check spec.json after.json after-proof.json
+python3 -B ../../branch_reply.py walk spec.json after.json after-proof.json --pair 1 2
+cd ../..
+python3 -B test_protocol.py
+```
+
+第一种 `send` 应答进入 `timer-armed`，接下来无 `cancel` 出边；第二种进入 `cancel-armed`，接下来无 `retry` 出边。修订仅在旧实现末尾增加两条边，分别允许这两个应答。改后 `pending` 能与两个实现状态各自闭合，总关系为四对。独立的子集乘积遍历在修改前后均只到达四种子集对，左右集合的空性始终相同，故任意长度的有限迹均相同。参见[修订模型及前后证书](examples/protocol)和[实际命令输出](evidence/v2/workflow.txt)。
+
 ## 数据约定
 
 每个 UTF-8 JSON 输入包含且仅包含三个字段。以下是只有一条自环的完整输入。
@@ -53,7 +70,7 @@ python3 -B -m unittest -v
 python3 -B evidence/v0/probe.py
 python3 -B test_branch_reply.py --samples > /tmp/p16-repeated.jsonl
 cmp evidence/v1-random.jsonl /tmp/p16-repeated.jsonl
-sha256sum -c evidence/v1-sha256.txt
+sha256sum -c evidence/v2/sha256.txt
 ```
 
 固定种子 934922，共 120 对 1～6 状态图，44 对成立、76 对失败。每次保存两图、求解结论、签名基线和证书大小。另穷举全部 256 对二状态单标号图，直接枚举所有候选关系验证基线。回归覆盖左右交换、复制等价后继、重复边、重命名、不可达结点、循环、DAG 汇合、精确标签、删错分支、改轮次、残缺的正证书、导出重开和输入异常。阶段命令、变更及边界见 [阶段记录](STAGES.md)，实际原始结果见 [evidence](evidence)。

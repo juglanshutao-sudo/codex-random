@@ -1,0 +1,49 @@
+{
+  "format": "branch-reply/1",
+  "inputs": [
+    "f8ed64f02b93d76c04e34a7d91cab89a67208d3db339b5cffa2fd47465a34601",
+    "91bbfeeb7ad35dc5025cff4bff50ebe7327cbae21d5fcb8874e697005dab5239"
+  ],
+  "equivalent": false,
+  "nodes": [
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "round": 2,
+      "side": "left",
+      "edge": 0,
+      "responses": [
+        {
+          "edge": 0,
+          "node": 1
+        },
+        {
+          "edge": 1,
+          "node": 2
+        }
+      ]
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "round": 1,
+      "side": "left",
+      "edge": 2,
+      "responses": []
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "round": 1,
+      "side": "left",
+      "edge": 1,
+      "responses": []
+    }
+  ]
+}

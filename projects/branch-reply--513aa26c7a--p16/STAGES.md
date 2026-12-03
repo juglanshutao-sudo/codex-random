@@ -14,4 +14,10 @@
 | `python3 -B test_branch_reply.py --samples` | 120 对图，44 对成立、76 对失败，签名分割与求解器分歧 0 | [逐例输入与结果](evidence/v1-random.jsonl) |
 | `branch_reply.py compare / check / walk`（完整参数见输出） | 双例导出与读回，两个失败分支都走到无应答；非法第三选项退出 2 | [CLI 记录](evidence/v1-cli.txt) |
 
-V1 冻结内容绑定 [SHA-256 清单](evidence/v1-sha256.txt)。尚待独立审查反馈，尚无 V2 修正或 V3 深化结论。当前范围及规模限制见 README。
+V1 冻结内容绑定 [SHA-256 清单](evidence/v1-sha256.txt)。该记录对应 V1 当时的冻结点。当前范围及规模限制见 README。
+
+## V2 · 从失败应答定位两条协议修订
+
+独立评审在 V1 重开证书、覆盖三分支并穷举额外 42 对小图，指出原演示没有覆盖同一模型修订前后的复查工作流。[首轮报告](reviews/independent-v1.md)
+
+针对该项增加可重试 / 取消协议规格、修前修后两个实现、两份证书、维护者操作示例和独立的有限迹检查。旧模型第 2 轮失配，两个 `send` 应答分别缺 `cancel`、`retry`；两条补边后正关系恰为四对。沿重试循环的全部有限迹在修前修后均与规格相等，子集乘积的四种可达状态对提供完备检查。运行两次 `check`、四次 `walk`、`test_protocol.py` 与 10 组回归，均成功。模型模拟离散事件，不包含真实计时器与网络。冻结版本文件、完整参数与输出见 [V2 清单](evidence/v2/sha256.txt)和[原始记录](evidence/v2/workflow.txt)。
