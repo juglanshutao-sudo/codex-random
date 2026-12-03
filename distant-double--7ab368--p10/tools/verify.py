@@ -97,8 +97,49 @@ def main():
         page.locator('#far').click();mobileFar=page.locator('#plate').bounding_box()['width']
         page.set_viewport_size({'width':320,'height':660});page.locator('summary').click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        # Cross-context reopen: the parameter file carries art, both filters and scale.
+        page.locator('#sigmaL').fill('8');page.locator('#sigmaL').dispatch_event('input')
+        page.locator('#sigmaH').fill('3');page.locator('#sigmaH').dispatch_event('input')
+        page.wait_for_function("document.querySelector('#plate').dataset.params==='0/8/3'")
+        with page.expect_download() as dl:page.click('#saveRecipe')
+        recipe=temp/'proof.json';dl.value.save_as(recipe)
+        data=json.loads(recipe.read_text());assert data['low']==8 and data['high']==3 and data['scale']==8
+        with page.expect_download() as dl:page.click('#download')
+        before=temp/'custom-before.png';dl.value.save_as(before)
+        fresh=browser.new_context(viewport={'width':320,'height':680})
+        other=fresh.new_page();other.goto(page.url);other.wait_for_selector('.thumb[src]')
+        other.locator('#recipeFile').set_input_files(recipe)
+        other.wait_for_function("document.querySelector('#plate').dataset.params==='0/8/3' && document.querySelector('#scale').value==='8'")
+        assert '自调校样' in other.locator('#edition').inner_text()
+        with other.expect_download() as dl:other.click('#download')
+        after=temp/'custom-after.png';dl.value.save_as(after)
+        assert before.read_bytes()==after.read_bytes()
+        other.locator('#recipeFile').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
+        other.wait_for_function("document.querySelector('#status').innerText.includes('未打开')")
+        assert other.locator('#plate').get_attribute('data-params')=='0/8/3'
+        for kind,observer in [('mobile',other),('desktop',page)]:
+            captured=False
+            if kind=='desktop': observer.set_viewport_size({'width':1280,'height':900})
+            observer.click('#startReading')
+            sizes=[]
+            for idx in range(9):
+                observer.wait_for_function("!document.querySelector('#answerNext').disabled")
+                w=observer.locator('#blindPlate').bounding_box()['width'];sizes.append(w)
+                assert w in (36,100,240)
+                assert not any(word in observer.locator('#reading').inner_text() for word in ('飞蛾','沙漏','水母','灯泡','游鱼','帆船'))
+                if w==100 and not captured:
+                    observer.screenshot(path=out/f'blind-{kind}.png')
+                    captured=True
+                observer.locator('#answer').fill('操作测试 '+str(idx));observer.click('#answerNext')
+            with observer.expect_download() as dl:observer.click('#exportReading')
+            path=temp/f'{kind}.json';dl.value.save_as(path);answers=json.loads(path.read_text())['answers']
+            assert len({(r['plate'],r['width']) for r in answers})==9
+            assert all(r['response']=='操作测试 '+str(i) for i,r in enumerate(answers))
+            assert observer.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            observer.click('#closeReading')
+        fresh.close()
         assert not errors,errors
-        report=dict(browser=browser.version,plates=rows,mobile_far_width=mobileFar,client_errors=errors)
+        report=dict(browser=browser.version,plates=rows,mobile_far_width=mobileFar,client_errors=errors,portable_recipe_png_equal=True,blind_sessions=2,blind_records_per_session=9,css_widths=[36,100,240])
         (out/'results.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

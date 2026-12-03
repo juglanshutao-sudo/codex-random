@@ -9,10 +9,13 @@
   "inputs_outputs": "原创图对和频率参数→复合影像、近远观看和分层说明",
   "nearest_difference": "柱镜多视图/立体图依赖视差，此作依赖空间频率和观察尺度",
   "owner": "/root/p10",
-  "status": "校样标签、浏览器恢复已修订，待复验",
-  "version": "V2",
+  "status": "候选版本，待独立复验",
+  "version": "V3",
   "entry": "index.html",
-  "demo": "evidence/v1/desktop.png",
-  "evidence": "evidence/v1/results.json",
-  "verify": "python tools/verify.py"
+  "demo": "index.html",
+  "evidence": "evidence/v3/results.json",
+  "verify": "python tools/verify.py",
+  "run": "python3 -m http.server 8000",
+  "exhibit_image": "evidence/v3/desktop.png",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P10/"
 }

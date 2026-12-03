@@ -7,8 +7,8 @@ const plates=[
 ];
 const storageKey='distant-double.proofs.v1';
 let recipes={};
-try{recipes=JSON.parse(localStorage.getItem(storageKey))||{};}catch{recipes={};}
-function validInk(l,h){return Number.isInteger(l)&&l>=2&&l<=15&&Number.isInteger(h*2)&&h>=1&&h<=5;}
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object' && !Array.isArray(saved))recipes=saved;}catch{}
+function validInk(l,h){return Number.isInteger(l)&&l>=2&&l<=15&&typeof h==='number'&&Number.isInteger(h*2)&&h>=1&&h<=5;}
 function remember(i,l,h){
   recipes[i]={l,h};
   try{localStorage.setItem(storageKey,JSON.stringify(recipes));}catch{}
