@@ -24,6 +24,9 @@ NSEEDS = 12
 
 def grid(kind, count=361):
     t = np.linspace(0, 1, count)
+    if kind == "mirrored":
+        left = grid("warped", count)
+        return left[0] + left[-1] - left[::-1]
     if kind == "warped":
         t = .12 * t + .88 * t ** 2
     elif kind != "uniform":
@@ -70,6 +73,12 @@ def asls(y, lam, p):
         raise ValueError("AsLS requires at least four finite ordinates")
     if not np.isfinite(lam) or lam <= 0 or not 0 < p < .5:
         raise ValueError("Require lambda > 0 and 0 < p < 0.5 for positive bands")
+    # An affine trace lies in the nullspace of the second-difference penalty.
+    # Its optimal baseline is the trace itself, up to endpoint roundoff.
+    chord = np.linspace(y[0], y[-1], len(y))
+    roundoff = 8 * np.finfo(float).eps * np.max(np.abs(y))
+    if np.max(np.abs(y - chord)) <= roundoff:
+        return y.copy()
     penalty = np.zeros((3, len(y)))
     penalty[0] = 6
     penalty[0, [0, 1, -2, -1]] = [1, 5, 5, 1]

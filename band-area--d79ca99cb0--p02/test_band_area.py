@@ -2,6 +2,9 @@ import math
 import unittest
 
 import numpy as np
+from scipy.integrate import quad
+from scipy.sparse import diags
+from scipy.sparse.linalg import spsolve
 
 import band_area as b
 
@@ -24,11 +27,48 @@ class AreaTests(unittest.TestCase):
         self.assertAlmostEqual(b.gaussian_area([(1, 800, 10)], 800, 1000),
                                10 * math.sqrt(math.pi / 2), places=10)
 
+    def test_analytical_truth_matches_adaptive_quadrature(self):
+        for peaks, (lo, hi) in b.CASES.values():
+            def signal(x):
+                return sum(a * math.exp(-.5 * ((x-c)/s)**2) for a, c, s in peaks)
+            estimate, _ = quad(signal, lo, hi, epsabs=1e-12)
+            self.assertAlmostEqual(b.gaussian_area(peaks, lo, hi), estimate, places=10)
+
+    def test_sparse_reference_for_irregular_edge_spectrum(self):
+        x = b.grid("warped")
+        y, _, _ = b.simulate(x, b.CASES["edge"][0], 1701)
+        n = len(y)
+        d = diags([1., -2., 1.], [0, 1, 2], shape=(n-2, n), format="csc")
+        for lam in (1e4, 1e5):
+            w = np.ones(n)
+            for _ in range(50):
+                ref = spsolve((lam * (d.T @ d) + diags(w)).tocsc(), w*y)
+                updated = np.where(y > ref, .01, .99)
+                if np.array_equal(w, updated):
+                    break
+                w = updated
+            else:
+                self.fail("Sparse reference failed to converge")
+            np.testing.assert_allclose(b.asls(y, lam, .01), ref, atol=1e-8, rtol=0)
+
     def test_uniform_grid_methods_agree(self):
         x = b.grid("uniform")
         y = .2 + .01 * x + np.exp(-((x - 1200) / 22) ** 2)
         fits = b.estimates(x, y, 1e5, .01)
         np.testing.assert_allclose(fits["asls_index"], fits["asls_uniform"], atol=1e-8)
+
+    def test_exact_affine_zero_penalty_minimizers(self):
+        # These have zero residual and zero second-difference penalty at z = y.
+        for y in (np.full(15, .1), np.linspace(.1, 2, 361)):
+            with self.subTest(length=len(y)):
+                z = b.asls(y, 1e5, .01)
+                np.testing.assert_allclose(z, y, atol=1e-12, rtol=0)
+
+    def test_mirrored_spacing_flips_density_at_fixed_endpoints(self):
+        left = b.grid("warped")
+        right = b.grid("mirrored")
+        np.testing.assert_allclose(np.diff(right), np.diff(left)[::-1], atol=5e-13)
+        np.testing.assert_array_equal(left[[0,-1]], right[[0,-1]])
 
     def test_banded_asls_matches_dense_small_system(self):
         y = np.array([.2, .3, 1.1, .46, .4, .55, .49, .5])
