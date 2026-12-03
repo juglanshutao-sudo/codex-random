@@ -3382,6 +3382,21 @@
     "path": "congruence-kiln--fen--p11"
   },
   {
+    "title": "谁参与了共识值",
+    "summary": "在固定外部考核尺度上，配对比较含自身共识与逐室留一均值/稳健中心，并用解析比例和模拟检验",
+    "category": "F",
+    "status": "已完成",
+    "source": "consensus-offset--55ca86--p02/project.json",
+    "source_sha256": "a624ec62cc97925b8a9e54685e32102b32f508704d608980dfc592b6a829db59",
+    "project_id": "20261202-55ca865826-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P02/",
+    "demo": "evidence/v3/robust/differences.csv",
+    "run": "python3 consensus.py demo/mattingly/meter3082.csv --scale 30",
+    "batch_id": "20261202-55ca865826",
+    "path": "consensus-offset--55ca86--p02"
+  },
+  {
     "title": "Constraint Rig · 闭链约束台",
     "summary": "带物理有符号时钟的三子步 RATTLE 组合、普通 RATTLE 与双投影 RK4；独立约化动力学分离几何残差、轨迹误差和实际失败工作",
     "category": "F",
@@ -3429,6 +3444,21 @@
     "run": "python3 lineage.py examples/sync-left.vcf examples/collision.vcf",
     "batch_id": "20261202-ef739a",
     "path": "contact-lineage--ef739a--p09"
+  },
+  {
+    "title": "不确定时钟",
+    "summary": "在声明的有限离散时间/情景语义中对不可区分观察前缀求存在决策与全称环境的制胜策略",
+    "category": "G",
+    "status": "已完成",
+    "source": "contingent-clock--55ca86--p15/project.json",
+    "source_sha256": "3475cb598da205fdfb02290a50d7e9739cb9135502012aded4d910859a017502",
+    "project_id": "20261202-55ca865826-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P15/",
+    "demo": "evidence/v3/scale.json",
+    "run": "python3 clock.py verify-counter examples/before.json demo/before.counter.json",
+    "batch_id": "20261202-55ca865826",
+    "path": "contingent-clock--55ca86--p15"
   },
   {
     "title": "哪个控制点不能省 · 可变字形的稀疏位移",
@@ -4570,6 +4600,21 @@
       "可复现实验"
     ],
     "path": "delta-fold--ece7--p01"
+  },
+  {
+    "title": "撤回之后",
+    "summary": "用时间戳批次与递归支持维护避免循环自证，输出撤回传播并和全量固定点核对",
+    "category": "G",
+    "status": "已完成",
+    "source": "delta-folio--55ca86--p16/project.json",
+    "source_sha256": "cfafbfca2db89c2c9d80371e1e0f7ff11b34eac0285a43f728d1541391e4f100",
+    "project_id": "20261202-55ca865826-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P16/",
+    "demo": "evidence/proofs-v3.jsonl",
+    "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 3",
+    "batch_id": "20261202-55ca865826",
+    "path": "delta-folio--55ca86--p16"
   },
   {
     "title": "差值溪流 · delta-rill",
@@ -5851,6 +5896,21 @@
     "path": "foldback-bench--2791--p01"
   },
   {
+    "title": "双面家书",
+    "summary": "以两套经纬与换层约束求逐综提花和镜读反面，以交织回算检验织稿",
+    "category": "D",
+    "status": "已完成",
+    "source": "foldback-cloth--55ca86--p09/project.json",
+    "source_sha256": "9ee5cf22a094da281730297d2a2a1f94eb95972780b306d5f137919b6f2c5ca3",
+    "project_id": "20261202-55ca865826-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P09/",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-55ca865826",
+    "path": "foldback-cloth--55ca86--p09"
+  },
+  {
     "title": "归档建议台",
     "summary": "从有标签路径训练词元模型、以置信度拒答、人工反馈后再估计",
     "category": "E",
@@ -6218,6 +6278,21 @@
     "path": "fox-thread--7c41--p09"
   },
   {
+    "title": "双向帧谱",
+    "summary": "同一类型化字段序列控制增量解码与编码，对切分等价、长度依赖和不完整帧给出见证",
+    "category": "G",
+    "status": "已完成",
+    "source": "frame-duet--55ca86--p13/project.json",
+    "source_sha256": "838ceebbad26484eeccc7308fbfa460563730f89112a6060aef88be022c669af",
+    "project_id": "20261202-55ca865826-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P13/",
+    "demo": "demo/v3/score-trace.jsonl",
+    "run": "python3 tools/replay.py duet-session",
+    "batch_id": "20261202-55ca865826",
+    "path": "frame-duet--55ca86--p13"
+  },
+  {
     "title": "Frame Jetty",
     "summary": "COBS 的流式有界接收、坏帧拒绝与下一分隔点恢复",
     "category": "G",
@@ -6427,6 +6502,21 @@
       "FluidSynth"
     ],
     "path": "fugue-deck--5abd1a--p09"
+  },
+  {
+    "title": "测站资格簿",
+    "summary": "对齐两次USGS连续观测快照的UTC瞬间，区分值修订、资格变更和真实缺测，以来源证据重算夏令时当地日覆盖",
+    "category": "C",
+    "status": "已完成",
+    "source": "gage-qualifier--55ca86--p06/project.json",
+    "source_sha256": "e374add13d8f5ab8ad417825d053ddf1b9cca835c70abb4ad682f361b33f4f5e",
+    "project_id": "20261202-55ca865826-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P06/",
+    "demo": "demo/v3/salmon-qualified.csv",
+    "run": "sh tools/replay.sh gage-report",
+    "batch_id": "20261202-55ca865826",
+    "path": "gage-qualifier--55ca86--p06"
   },
   {
     "title": "缺测频稳谱",
@@ -9202,6 +9292,21 @@
     "path": "light-post"
   },
   {
+    "title": "检出线之下",
+    "summary": "对多阈值左删失观测反向构造乘积极限阶梯，与限值替代和已知真值配对比较",
+    "category": "F",
+    "status": "已完成",
+    "source": "limit-stair--55ca86--p01/project.json",
+    "source_sha256": "9761e1e736062f89ae08ba1eeb63365d851d264a9c4b1b0ec1b64d5c48033de5",
+    "project_id": "20261202-55ca865826-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P01/",
+    "demo": "demo/v2/groundwater/report.json",
+    "run": "python3 src/analyze.py demo/atrazine-june.csv --out june-report",
+    "batch_id": "20261202-55ca865826",
+    "path": "limit-stair--55ca86--p01"
+  },
+  {
     "title": "行铸",
     "summary": "全段动态规划，计算各候选行的坏度与路径代价",
     "category": "G",
@@ -10616,6 +10721,21 @@
     "path": "node-verdict--4326--p01"
   },
   {
+    "title": "正午还没到站",
+    "summary": "把经度偏移、均时差、民用日期与换乘不等式组合成可查验的时间证书",
+    "category": "B",
+    "status": "已完成",
+    "source": "noon-transfer--55ca86--p12/project.json",
+    "source_sha256": "5b1a5f247888255183ea22b65ff351a85adb2214c688da6761e31cf6f3d4188e",
+    "project_id": "20261202-55ca865826-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P12/",
+    "demo": "demo/index.html",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-55ca865826",
+    "path": "noon-transfer--55ca86--p12"
+  },
+  {
     "title": "北岔调车场 · North Siding",
     "summary": "一台机车，三条尽头线，八节货车。你值守北岔站的六个货运班次，要用有限的线长，把每班要发的车厢排进 A 道。玩法取材于经典的 Inglenook Sidings 调车谜题。",
     "category": "历史",
@@ -11034,6 +11154,21 @@
     "source": "overprint-studio/README.md",
     "source_sha256": "1a9e3a252bcf5e690d7dc6dd2b23a176a5de21689497db9e82fa6f212c9147ac",
     "path": "overprint-studio"
+  },
+  {
+    "title": "折信侦探台",
+    "summary": "离散翻折跟踪纸片方向和层序，通过可见痕迹搜索等价折史",
+    "category": "B",
+    "status": "已完成",
+    "source": "packet-witness--55ca86--p10/project.json",
+    "source_sha256": "d894db1e42ea9ee2b511170f6c4487e8d74b61f6fe2ff557600af82c3aa8ed28",
+    "project_id": "20261202-55ca865826-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P10/",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-55ca865826",
+    "path": "packet-witness--55ca86--p10"
   },
   {
     "title": "纸电页码对照簿",
@@ -12504,6 +12639,21 @@
     "run": "python3 -B press_trace.py rehearse examples/exchange.json --count 3.5",
     "batch_id": "20261201-fadabdc2",
     "path": "press-trace--fadabdc2--p13"
+  },
+  {
+    "title": "交印凭单",
+    "summary": "依据明确的PDF/X子集查出页框、输出意图、字体嵌入与色版风险，报告未知项",
+    "category": "C",
+    "status": "已完成",
+    "source": "press-witness--55ca86--p08/project.json",
+    "source_sha256": "4fdaf997812d6ec815160a4d6e9b9532192a59f144051795c8ee7ed7ad2b11f1",
+    "project_id": "20261202-55ca865826-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P08/",
+    "demo": "demo/v3/image-pattern/page-0001/proof.png",
+    "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out press-report",
+    "batch_id": "20261202-55ca865826",
+    "path": "press-witness--55ca86--p08"
   },
   {
     "title": "素数证词 · Prime Affidavit",
@@ -17357,6 +17507,21 @@
     "path": "seamorder--13021313--p15"
   },
   {
+    "title": "台站接缝",
+    "summary": "从记录头、CRC和采样时基重建各通道时间区间，区分缺口重叠与速率变化",
+    "category": "C",
+    "status": "已完成",
+    "source": "seamseed--55ca86--p05/project.json",
+    "source_sha256": "ae82b17f779da35baf998e4b2740fd9c18b5af0306b7679b2dee43df08b3932a",
+    "project_id": "20261202-55ca865826-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P05/",
+    "demo": "demo/v3/daily.csv",
+    "run": "python3 seamseed.py data/ge-wlf.ms3",
+    "batch_id": "20261202-55ca865826",
+    "path": "seamseed--55ca86--p05"
+  },
+  {
     "title": "SeatForge",
     "summary": "比较两种学位分配规则，枚举单个申请人改填志愿可获得的收益",
     "category": "F",
@@ -18058,6 +18223,21 @@
     "path": "shift-isolator--789b--p11"
   },
   {
+    "title": "浅滩双栅",
+    "summary": "配对读取BAG高程与不确定度及填充值，按连通片输出缺值与异常证据",
+    "category": "C",
+    "status": "已完成",
+    "source": "shoal-pair--55ca86--p07/project.json",
+    "source_sha256": "d99fc4931680e4b2c8f5747ecfc9c1a201ec73c79b3ef8776ba2c546601933a1",
+    "project_id": "20261202-55ca865826-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P07/",
+    "demo": "demo/v3/fixed-runs/regions.csv",
+    "run": "python3 shoal.py samples/D00158_MB_VR_MLLW_7of11.bag --out shoal-report --threshold 25",
+    "batch_id": "20261202-55ca865826",
+    "path": "shoal-pair--55ca86--p07"
+  },
+  {
     "title": "Shockband",
     "summary": "Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks",
     "category": "F",
@@ -18270,6 +18450,21 @@
       "counterexample"
     ],
     "path": "signal-tricks--c7a91--p09"
+  },
+  {
+    "title": "静场换景",
+    "summary": "用占位、翻面、通行冲突和同时操作限制求可行换场，产出重放与最短步证据",
+    "category": "B",
+    "status": "已完成",
+    "source": "silent-change--55ca86--p11/project.json",
+    "source_sha256": "d6c298b5b6752c0d02a51fcb09c293c52b6868295dd1cff5167077a6f90456ae",
+    "project_id": "20261202-55ca865826-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P11/",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-55ca865826",
+    "path": "silent-change--55ca86--p11"
   },
   {
     "title": "岸槛上的静水",
@@ -21932,6 +22127,21 @@
     "path": "unspool-vm--33f78d6c--p13"
   },
   {
+    "title": "展开账本",
+    "summary": "正常与异常控制流和线性资源的抽象状态汇合，输出违反恰好释放约束的路径",
+    "category": "G",
+    "status": "已完成",
+    "source": "unwind-ledger--55ca86--p14/project.json",
+    "source_sha256": "7eff7d2d3719e07ede8fe1c98c9c7a84141199cc8f83140076a3f36c9229a48d",
+    "project_id": "20261202-55ca865826-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P14/",
+    "demo": "evidence/v3/witness-tour.txt",
+    "run": "python3 demo/witnesses.py",
+    "batch_id": "20261202-55ca865826",
+    "path": "unwind-ledger--55ca86--p14"
+  },
+  {
     "title": "初碰分布 · urn-collision",
     "summary": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
     "category": "F",
@@ -22401,6 +22611,21 @@
     "path": "weak-key-heap--a91b87--p14"
   },
   {
+    "title": "轮换日历",
+    "summary": "阶梯楔形集群时序矩阵投影、残差信息与秩诊断，比较平衡与集中切换",
+    "category": "F",
+    "status": "已完成",
+    "source": "wedge-calendar--55ca86--p04/project.json",
+    "source_sha256": "0a7b1dbf6d1f2792936ea4fde670b1d5542a82e5297908db727b7d59dc0875ab",
+    "project_id": "20261202-55ca865826-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P04/",
+    "demo": "demo/stress.png",
+    "run": "python3 wedge.py inspect demo/service.json",
+    "batch_id": "20261202-55ca865826",
+    "path": "wedge-calendar--55ca86--p04"
+  },
+  {
     "title": "感光楔账本",
     "summary": "底片底灰扣除、对数曝光插值、未覆盖阈值和不单调诊断",
     "category": "C",
@@ -22516,6 +22741,21 @@
       "回放"
     ],
     "path": "wick-press--4326--p16"
+  },
+  {
+    "title": "容许限能涵盖多少",
+    "summary": "按次序统计量二项尾选择单侧Wilks容许上限，与已知总体真分位和按独立批次校准做配对检验",
+    "category": "F",
+    "status": "已完成",
+    "source": "wilks-bench--55ca86--p03/project.json",
+    "source_sha256": "80748442ddfb75079681140844a9f91e98dfe1b2644018f6c0ebb4c021eb4ada",
+    "project_id": "20261202-55ca865826-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-55ca865826/reviews/P03/",
+    "demo": "demo/v3/selection-calibration.png",
+    "run": "python3 wilks.py plan --batches 60",
+    "batch_id": "20261202-55ca865826",
+    "path": "wilks-bench--55ca86--p03"
   },
   {
     "title": "Wind Triangle · 船上风三角",
