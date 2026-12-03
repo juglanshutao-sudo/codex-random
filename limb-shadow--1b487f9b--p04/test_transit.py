@@ -59,10 +59,48 @@ class TransitTest(unittest.TestCase):
         self.assertAlmostEqual(result['inferred_k']/k,1,places=12)
         self.assertEqual(measure(z-1,z,0.,64)['inference_status'], 'zero_depth_interval')
 
+    def test_skinny_crescent_physics_and_85_digit_reference(self):
+        k,b = .16,1.16
+        expected = {0.:1.69372188137673625e-25,.3:1.31733924536242943e-25,
+                    .6:8.46860950344545899e-26,.9:2.4196028532155267e-26,
+                    1.:1.93123554657281153e-33}
+        width = k-(b-1)
+        area = uniform_depth(b,k)
+        for u,truth in expected.items():
+            row = measure(k,b,u,64)
+            self.assertLess(abs(row['depth']/truth-1),1e-7)
+            for n in (8,32,64,256):
+                ratio = ring_depth(b,k,u,n)/area
+                lower = (1-u)/(1-u/3)
+                upper = ((1-u)+u*math.sqrt(width*(2-width)))/(1-u/3)
+                self.assertLessEqual(lower-2e-15,ratio)
+                self.assertLessEqual(ratio,upper+2e-15)
+            if u:
+                self.assertEqual(row['inference_status'],'radius_precision_limit')
+                lo,hi=row['k_low'],row['k_high']
+                self.assertEqual(math.nextafter(lo,math.inf),hi)
+                self.assertLessEqual(uniform_depth(b,lo),row['depth'])
+                self.assertGreaterEqual(uniform_depth(b,hi),row['depth'])
+
+    def test_float_contact_has_no_tolerance_zone(self):
+        from fractions import Fraction
+        b = math.nextafter(1.,math.inf)
+        d = b-1.
+        for k in (2e-16,math.nextafter(d,0.),d,math.nextafter(d,math.inf),3e-16,.08):
+            width = 1+Fraction(k)-Fraction(b)
+            wanted = 'partial' if width>0 else 'outside' if width<0 else 'external_contact'
+            row = measure(k,b,.6,64)
+            self.assertEqual(row['geometry'],wanted)
+            self.assertEqual(row['depth']>0,width>0)
+        for k,z,correct in [(.08,1.08,'outside'),(.16,1.16,'partial'),(.125,1.125,'external_contact')]:
+            self.assertEqual(geometry(z,k),correct)
+
     def test_branch_labels(self):
-        for z,label in [(0.,'concentric'),(.2,'planet_inside'),(1.-.08,'internal_contact'),
-                        (1.,'partial'),(1.+.08,'external_contact'),(1.1,'outside')]:
+        for z,label in [(0.,'concentric'),(.2,'planet_inside'),(1.-.08,'partial'),
+                        (1.,'partial'),(1.+.08,'outside'),(1.1,'outside')]:
             self.assertEqual(geometry(z,.08),label)
+        self.assertEqual(geometry(.875,.125),'internal_contact')
+        self.assertEqual(geometry(1.125,.125),'external_contact')
 
     def test_review_tiny_and_near_full(self):
         for k,b,u,n in [(.99999,0,0,8),(.99999999,0,0,64),(.999999,1e-6,0,8),

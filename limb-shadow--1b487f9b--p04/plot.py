@@ -55,7 +55,7 @@ def plot_applicability(folder):
            xlabel='均匀星盘模型的相容半径比',ylabel='冲击参数 b',xlim=(-.002,.102),ylim=(4.5,-.55))
     ax.set_title('允许测量误差后，半径可以落在哪里',loc='left',weight='bold',color=INK)
     ax.legend(frameon=False,loc='upper left',ncol=2,fontsize=9)
-    fig.text(.086,.052,'左图每组覆盖 0 ≤ b ≤ 1 − k；右图固定 k = 0.08、u = 0.6。外切 b = 1.08 时，零误差也允许一整段半径。',fontsize=9,color='#56666a')
+    fig.text(.086,.052,'左图每组覆盖 0 ≤ b ≤ 1 − k；右图固定 k = 0.08、u = 0.6。b = 1.08 时无交叠，零误差也允许一整段半径。',fontsize=9,color='#56666a')
     fig.savefig(folder/'applicability.png',dpi=144,facecolor=fig.get_facecolor())
     plt.close(fig)
 

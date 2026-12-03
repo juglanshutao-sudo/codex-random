@@ -1,17 +1,19 @@
 """A radial stellar transit integral and a separate uniform-disc inversion."""
 from dataclasses import dataclass
 from sys import float_info
-from math import acos, asin, atan2, cos, expm1, fsum, isfinite, log1p, pi, sin, sqrt
+from math import acos, asin, atan2, cos, expm1, fsum, isfinite, log1p, pi, sin, sqrt, ulp
 
 
-def geometry(z, k):
+def geometry(z,k):
+    # At possible external contact 1 <= z <= 2, z-1 is exact in binary64.
     if z > 1 and z-1 >= k:
-        return 'external_contact' if z == 1+k else 'outside'
+        return 'external_contact' if z-1 == k else 'outside'
     if z == 0:
         return 'concentric'
-    if z == abs(1-k) and abs(1-k) != 1:
+    inner = fsum((z,k,-1.)) if k<=1 else fsum((z,1.,-k))
+    if inner == 0:
         return 'internal_contact'
-    if (k < 1 and k < 1-z) or (k > 1 and z < k-1):
+    if inner < 0:
         return 'planet_inside' if k < 1 else 'star_inside'
     return 'partial'
 
@@ -53,12 +55,40 @@ def _ring_angle(r, z, k):
     return 2*acos(max(-1., min(1., c)))
 
 
+def _limb_crescent_depth(z,k,u,n):
+    """Factor out lens area and average mu using scaled inward stellar distance."""
+    area = uniform_depth(z,k)
+    if u == 0 or area == 0:
+        return area
+    outside = z-1.
+    width = k-outside
+    # q is distance inward from r=1. Integrate t=q/width over [0,1].
+    # Each ring's arc is 4 asin(sqrt((width-q)*(k+outside+q)/(4*r*z))).
+    scale = sqrt(width)*sqrt(2*k)/2
+    weights, moments = [],[]
+    for j in range(1,n):
+        phase = pi*j/n
+        t = sin(phase/2)**2
+        q = width*t
+        r = 1-q
+        shape = sqrt((1-t)*((k+outside+q)/(2*k))/(r*z))
+        arg = scale*shape
+        correction = asin(arg)/arg if arg else 1.
+        weight = (2 if j%2 == 0 else 4)*sin(phase)*r*shape*correction
+        weights.append(weight)
+        moments.append(weight*sqrt(q*(2-q)))
+    mu = fsum(moments)/fsum(weights)
+    return area*((1-u)+u*mu)/(1-u/3)
+
+
 def radial_quadrature(z, k, u, n=64):
     """Composite Simpson rule after a cosine map on each geometric interval."""
     if z > 1 and z-1 >= k:
         return 0.
-    if k >= z+1:
+    if k >= 1 and z <= k-1:
         return 1.
+    if z >= 1 and (k-(z-1) < .01*k or k < .0001):
+        return _limb_crescent_depth(z,k,u,n)
     cuts = sorted({0., 1., min(1., abs(z-k)), min(1., z+k)})
 
     def interval(a, b):
@@ -145,7 +175,7 @@ def flux_pair(z,k,u,n=64):
         d = uniform_depth(z,k)
     elif z == 0:
         d = central_depth(k,u)
-    elif k < .0001:
+    elif k < .0001 and z < 1:
         d = _local_depth(z,k,u,n)
     else:
         d = radial_quadrature(z,k,u,n)
@@ -185,7 +215,11 @@ def infer_uniform(z, depth):
             a = m
         else:
             b = m
-    k = (a+b)/2
+    # A tiny lens can change substantially between consecutive float radii.
+    # Keep the enclosing bracket if no binary64 value reproduces the depth.
+    k = min((a,b),key=lambda trial: abs(uniform_depth(z,trial)-depth))
+    if abs(uniform_depth(z,k)-depth) > max(1e-7*depth,2*ulp(depth)):
+        return Radius(None,a,b)
     return Radius(k,k,k)
 
 
@@ -208,6 +242,8 @@ def measure(k, b, u, n):
     radius = None if numeric_limit else infer_uniform(b,depth)
     if numeric_limit:
         status = 'precision_limit'
+    elif radius.value is None and 0 < depth < 1:
+        status = 'radius_precision_limit'
     elif full:
         status = 'full_coverage_interval'
     elif depth == 0:
