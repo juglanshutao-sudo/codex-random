@@ -55,3 +55,7 @@ python3 well_datum.py --readings examples/readings.csv \
 - USGS 对错误测点记录、精度提高和未知时刻发生沉降分别给出修订情景，并有机构阈值和审批程序。产品推断是签发人员需要在人工审批前获取受影响的观测和批次。样例用签认生效日示范未知起始的沉降，对其他情况依输入签单确定适用期。[USGS 地下水记录修订指南](https://water.usgs.gov/osw/RevisionsGuidance.html)
 
 源码、文档、原创合成案例依 [MIT 许可](LICENSE) 发布。仅在 F1A/F1B 使用公开技术报告的数值事实，所列标准与指引的原文、图片与现场私人数据均未随包分发。演示中的井、签单、批次和转换不对应实际监测结果。
+
+## 按发布批次交接
+
+在生成目录打开 `releases.csv`。每个发布批次按井及新版垂直基准分组，列出需修订与待查的原始观测编号、尚有将来签单的观测数，以及已能比较的最大绝对修订幅度。当前不可比较时该数值留空；无批次标识也原样留存。同一生效时刻有多份将来签单时，`prospective_state=multiple`，可回读明细上的编号及修订账。对照[有签认基准转换](evidence/v3/with-tie/releases.csv)与[撤去转换](evidence/v3/no-tie-releases.csv)时 2024-Q4 的结果。[独立审查](../_lab/batches/20261202-7ab3684e07cb/reviews/P08/workflow/)

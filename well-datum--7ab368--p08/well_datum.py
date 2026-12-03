@@ -184,6 +184,29 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
+RELEASE_FIELDS = ["release", "well", "target_datum", "observations", "affected", "unchanged",
+                  "review", "with_future_warrants", "max_abs_delta_m", "affected_ids_json", "review_ids_json"]
+
+
+def release_impact(rows):
+    """Partition each reading once, and keep action queues traceable to the audit."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[(row["release"], row["well"], row["new_datum"])].append(row)
+    for (release, well, datum), group in sorted(groups.items()):
+        by_status = defaultdict(list)
+        for row in group:
+            by_status[row["status"]].append(row["observation"])
+        deltas = [abs(Decimal(row["delta_m"])) for row in group if row["delta_m"]]
+        yield dict(release=release, well=well, target_datum=datum, observations=len(group),
+                   affected=len(by_status["affected"]), unchanged=len(by_status["unchanged"]),
+                   review=len(by_status["review"]),
+                   with_future_warrants=sum(bool(row["later_prospective_entry"]) for row in group),
+                   max_abs_delta_m=fmt(max(deltas)) if deltas else "",
+                   affected_ids_json=json.dumps(sorted(by_status["affected"]), ensure_ascii=False),
+                   review_ids_json=json.dumps(sorted(by_status["review"]), ensure_ascii=False))
+
+
 def run(args):
     if args.out.exists() or args.out.is_symlink():
         raise Issue("output path already exists")
@@ -195,7 +218,7 @@ def run(args):
     ties = Periods(links, ("well", "from_datum", "to_datum"))
     rows = [replay(observation, old, new, ties) for observation in observations]
     counts = Counter(row["status"] for row in rows)
-    report = {"schema": 1, "observations": len(rows), "counts": dict(sorted(counts.items())),
+    report = {"schema": 2, "observations": len(rows), "counts": dict(sorted(counts.items())),
               "input_sha256": hashes}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
@@ -205,6 +228,7 @@ def run(args):
         for state in ("affected", "review"):
             write_csv(package / f"{state}.csv", OUTPUT, (row for row in rows if row["status"] == state))
         write_csv(package / "prospective.csv", OUTPUT, (row for row in rows if row["later_prospective_entry"]))
+        write_csv(package / "releases.csv", RELEASE_FIELDS, release_impact(rows))
         (package / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         package.rename(args.out)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
