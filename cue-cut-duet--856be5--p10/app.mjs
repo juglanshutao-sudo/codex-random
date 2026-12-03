@@ -347,7 +347,14 @@ function refresh() {
     el('diffTitle').textContent = beats.length ? '与上一版相比 · 音门有变化的拍号：'+beats.join('、') : '与上一版相比 · 音门相同';
     const inBeat = changes.filter(c=>c.beat===beat);
     const percent = t => Number(((t-beat)*100).toFixed(2))+'%';
-    el('diffTimes').textContent = '第 '+(beat+1)+' 拍：'+(inBeat.length ? inBeat.map(c=>percent(c.start)+'–'+percent(c.end)+' '+(c.value?'关→开':'开→关')).join('；') : '开闭相同')+'。';
+    const intervals = inBeat.map(({start, end, value}) => {
+      const from = percent(start), to = percent(end);
+      const direction = value ? '关→开' : '开→关';
+      return from === to
+        ? '约 '+from+' 处，不足 0.01% 拍长，'+direction
+        : from+'–'+to+' '+direction;
+    });
+    el('diffTimes').textContent = '第 '+(beat+1)+' 拍：'+(intervals.join('；') || '开闭相同')+'。';
   }
   showNeedle(); draw();
 }

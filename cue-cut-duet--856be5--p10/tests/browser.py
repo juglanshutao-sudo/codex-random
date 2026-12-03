@@ -121,6 +121,9 @@ with sync_playwright() as playwright:
     p.locator('#undo').click(); assert saved(p) == original
     p.locator('#cutTrack').select_option('both'); p.locator('#cutApply').click()
     download(p,'json',OUT/'reverse-duet.json'); download(p,'wav',OUT/'reverse-duet.wav')
+    intervals = p.locator('#diffTimes').inner_text()
+    assert intervals == ('第 4 拍：12%–20% 关→开；26%–38% 开→关；'
+                         '约 64% 处，不足 0.01% 拍长，开→关；79%–100% 关→开。'), intervals
     p.screenshot(path=str(OUT/'cut-desktop.png'),full_page=True)
     mobile=browser.new_context(viewport={'width':390,'height':844},locale='zh-CN',has_touch=True,is_mobile=True,device_scale_factor=1,reduced_motion='reduce')
     m=mobile.new_page(); m.on('pageerror',lambda err:errors.append(str(err))); m.goto(url); m.locator('#beats button').first.wait_for(); m.evaluate('document.fonts.ready')
