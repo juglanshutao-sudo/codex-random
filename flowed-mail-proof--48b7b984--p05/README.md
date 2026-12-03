@@ -47,4 +47,4 @@ python tools/case_result.py newline.eml
 - 宽度按近似显示格计算，制表位为 8、宽字符为 2、组合标记为 0；普通长词保持完整，尽量在空格或中日韩宽字母处断行。精确的字体字宽、emoji 字素簇与完整 Unicode 断行规则不在本版能力内。输出校样只使用规范所传达的软断意图；中转已删除的尾空格无法重建。
 - 传输错误、解码错误、NUL 与部件选择错误退出 2。每份制品只处理一个 text/plain 部件。参考日期、决策与许可见[参照记录](evidence/references.md)。阶段记录见[验收记录](evidence/stages.md)。
 
-传输保护及两次改进的比较见[阶段证据](evidence/stages.md)。[独立评审](reviews/alpha-v1.md)发现的三处问题已修正，等待独立复验。
+传输保护及两次改进的比较见[阶段证据](evidence/stages.md)。[独立评审](reviews/alpha-v1.md)发现的三处问题已修正。[最终独立复验](reviews/alpha-final.md)在固定版本重测通过。
