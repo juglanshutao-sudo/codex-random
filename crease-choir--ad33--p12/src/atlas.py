@@ -67,12 +67,12 @@ def tree(x,y):
 def zone(i,b):
     # Shared join points at x=300, y=153 and x=600, y=52.
     data=(
-        (("M0,166 Q45,170 84,141 L111,131 Q183,141 224,136 T300,153",99,135),
-         ("M0,166 Q48,182 104,178 Q164,171 197,151 T300,153",103,177)),
-        (("M300,153 Q348,174 400,184 L426,190 L450,131 Q498,117 544,82 T600,52",438,161),
-         ("M300,153 Q341,168 366,175 Q409,204 449,193 Q474,145 490,123 Q537,91 600,52",469,156)),
-        (("M600,52 Q658,32 713,43 Q748,52 787,47 T830,43",736,47),
-         ("M600,52 Q647,27 675,30 Q719,22 746,42 T830,43",711,31)))
+        (("M0,166 Q45,170 84,141 L111,131 Q183,141 224,136 T260,153 H300",99,135),
+         ("M0,166 Q48,182 104,178 Q164,171 197,151 T260,153 H300",103,177)),
+        (("M300,153 H340 Q360,174 400,184 L426,190 L450,131 Q498,117 544,82 T560,52 H600",438,161),
+         ("M300,153 H340 Q353,166 366,175 Q409,204 449,193 Q474,145 490,123 Q537,91 560,52 H600",469,156)),
+        (("M600,52 H640 Q658,32 713,43 Q748,52 787,47 T830,43",736,47),
+         ("M600,52 H640 Q657,27 675,30 Q719,22 746,42 T830,43",711,31)))
     d,x,y=data[i][b]
     art=path(d,stroke="#f8ecd2",width=6)+path(d,stroke=ROUTE,width=2.7,extra='stroke-dasharray="6 3" data-route="true"')
     if i==0 and b==0:
@@ -102,3 +102,17 @@ def zone(i,b):
     if i==2:
         art+=path("M821,43v-12l9,-8l11,8v13zm0,-12l9,-8l12,9m-15,11v-8h5v8",fill="#ddc99d",width=1.7)
     return art
+
+def route_joins():
+    """Pair of flared mooring stations; a flat centre survives horizontal drift."""
+    stamps=[]
+    for number,(x,y) in enumerate(((300,153),(600,52)),1):
+        shoulder=f"M{x-40},{y}h80"
+        court=(f"M{x-29},{y}l10,-5l4,-12h30l4,12l10,5l-10,5l-4,12h-30l-4,-12Z")
+        stamps.extend((path(shoulder,stroke="#f7eccf",width=6),
+                       path(shoulder,stroke=ROUTE,width=2.7),
+                       path(court,fill=ROUTE,stroke=ROUTE,width=.5)))
+        # The one- and two-post signatures sit above the ink route.
+        for dx in ((0,) if number==1 else (-5,5)):
+            stamps.append(path(f"M{x+dx},{y-19}v-5m-2,-1h4",stroke=INK,width=2))
+    return "".join(stamps)

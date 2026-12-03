@@ -26,7 +26,7 @@
             "clearance_after_offset_mm": 1.489
           }
         ],
-        "pixel_hash": "6f5a7fa4eedad8c62ddbcaa58e61f1478dcc2379262acf10ef55fe0a5f852083"
+        "pixel_hash": "2a97a776a787e6501d597628ede9ab11c9a0c568830662c8fabaa3c4e6d65bcd"
       },
       {
         "state": "001",
@@ -47,7 +47,7 @@
             "clearance_after_offset_mm": 1.508
           }
         ],
-        "pixel_hash": "dd90eab221a715bda0e31a6ae9cf05e84234cac29e77aa13c870dadb3cb7e0ce"
+        "pixel_hash": "b00dbb3fea371a88c47217450e041bdc6b52e82748151244be7eb82252976065"
       },
       {
         "state": "010",
@@ -68,7 +68,7 @@
             "clearance_after_offset_mm": 1.489
           }
         ],
-        "pixel_hash": "a021203e497669dba35a261b82b0ed919461770a9de177879742846d015ec894"
+        "pixel_hash": "460e9f879cc95f034129d472bf1c6c00ac4a742aa2c7267bdc6fa91063975c61"
       },
       {
         "state": "011",
@@ -89,7 +89,7 @@
             "clearance_after_offset_mm": 1.508
           }
         ],
-        "pixel_hash": "f48daadd7ea0b69e412038b0088951cc42fbd9bc86b183390d69a21a6a393f0e"
+        "pixel_hash": "2e00c5b34fa5d1bd0ca17ba84fad1355bb48be65d7d8b242ec65dbd585fa319a"
       },
       {
         "state": "100",
@@ -110,7 +110,7 @@
             "clearance_after_offset_mm": 1.489
           }
         ],
-        "pixel_hash": "399940a0ada55f10cefaf333b0ba57e0156d8c39c5f8129c1463edea3db31448"
+        "pixel_hash": "f91d926cd91dfd3070421df61d39203c994beca7dd21b2289cfbfe574119c28c"
       },
       {
         "state": "101",
@@ -131,7 +131,7 @@
             "clearance_after_offset_mm": 1.508
           }
         ],
-        "pixel_hash": "062a5c9d9778516bbe04043d33cdc068abbbd8faca48a9b9d5b7fd5a8e0cbb83"
+        "pixel_hash": "e099670ce29faa4228680accb26a2cd76900c199ada5ce65272bc3d3ddc7c4a6"
       },
       {
         "state": "110",
@@ -152,7 +152,7 @@
             "clearance_after_offset_mm": 1.489
           }
         ],
-        "pixel_hash": "db16f096abf4cf8769f23f227e0b56964e42885391476a23705eb3cd267fb67d"
+        "pixel_hash": "d87cd7d40db9a1327f333101c2d50d226b0595c3b1a7d647dce5ac686b3aa97a"
       },
       {
         "state": "111",
@@ -173,7 +173,7 @@
             "clearance_after_offset_mm": 1.508
           }
         ],
-        "pixel_hash": "eac1e6a0d6559815d6cbb970e6943063075507520e78d81e6d1aefc4e8c6c33d"
+        "pixel_hash": "12be1531709a2728e896282ac01c69c84dce4f01a53147964fb7d4bce9dfff71"
       }
     ],
     "physical_prints": 0,
@@ -538,5 +538,15 @@
       "PDF download",
       "390px reduced motion"
     ]
+  },
+  "seams": {
+    "trials": 272,
+    "connected": 272,
+    "min_shared_edge_mm": 2.417
+  },
+  "gauges": {
+    "trials": 272,
+    "max_error_mm": 0.01,
+    "px_per_mm": 12
   }
 }

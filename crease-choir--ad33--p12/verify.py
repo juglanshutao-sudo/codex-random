@@ -171,6 +171,9 @@ def test_pdf():
 
 if __name__=="__main__":
     OUT.mkdir(exist_ok=True)
-    result={"pdf":test_pdf(),"screen":test_browser()}
+    from seam_check import run as check_seams
+    from gauge_check import run as read_gauges
+    result={"pdf":test_pdf(),"screen":test_browser(),
+            "seams":check_seams(ROOT/"river-book.pdf","v3",True),"gauges":read_gauges()}
     (OUT/"verification.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print("8 PDF folds, 24 browser transitions, 6 route geometries, offline asset navigation")
