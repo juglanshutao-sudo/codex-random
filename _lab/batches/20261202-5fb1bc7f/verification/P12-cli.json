@@ -1,0 +1,13 @@
+{
+  "project": "P12",
+  "tested_commit": "eaf00184474faa449de08aa1f020322d55d87041",
+  "command": [
+    "python",
+    "score.py",
+    "counter",
+    "CBDDA",
+    "--hint"
+  ],
+  "exit": 0,
+  "stdout": "逆行四响 ｜目标铃谱 0 4 1 0 2\n1  投 C  入汇 0  放电 无  稳态 2 2 2 2\n2  投 B  入汇 4  放电 BACDBCDABC  稳态 2 1 0 2\n3  投 D  入汇 1  放电 D  稳态 2 2 1 0\n4  投 D  入汇 0  放电 无  稳态 2 2 1 1\n5  投 A  入汇 2  放电 ABCD  稳态 2 2 1 0\n局面 won 每拍与终局均已合谱。 余币 1 1 0 0\n可通关续谱数 1 下一手 无\n"
+}

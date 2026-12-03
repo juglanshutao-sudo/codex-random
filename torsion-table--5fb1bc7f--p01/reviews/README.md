@@ -1,0 +1,13 @@
+# Torsion Table 独立审查
+
+项目负责人为 `/root/p01`。
+
+| 独立评审 | 范围 | 报告与问题复验 |
+|---|---|---|
+| `/root/science_a` | 问题、已有工作与适用范围 | [核验记录](science-a.md) |
+| `/root/science_b` | 方法、基线与实现 | [核验记录](science-b.md) |
+| `/root/science_c` | 独立复现与反例 | [核验记录](science-c.md) |
+
+## 代码版本
+
+- V1，[`da7fa96433`](https://github.com/juglanshutao-sudo/codex-random/tree/da7fa96433d707cdf5a793b7d5309c0334a7e4b5/torsion-table--5fb1bc7f--p01)

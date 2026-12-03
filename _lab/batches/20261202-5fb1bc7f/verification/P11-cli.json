@@ -1,0 +1,10 @@
+{
+  "project": "P11",
+  "tested_commit": "49678983563529c483b85157e189f0593f3e4ca0",
+  "command": [
+    "python",
+    "check.py"
+  ],
+  "exit": 0,
+  "stdout": "watch: 4 histories, every prefix agrees with independent name-map simulation; guided solve in 2 stamps for every possible history; best fixed set 2. Input, scoring and replay pass.\ntide: 8 histories, every prefix agrees with independent name-map simulation; guided solve in 3 stamps for every possible history; best fixed set 4. Input, scoring and replay pass.\nseed: 8 histories, every prefix agrees with independent name-map simulation; guided solve in 4 stamps for every possible history; best fixed set 5. Input, scoring and replay pass.\nPressure: AA and BA share final [1,2,2]. The opened watch wrapper is consistent with three distinct final allocations.\nPASS\n"
+}
