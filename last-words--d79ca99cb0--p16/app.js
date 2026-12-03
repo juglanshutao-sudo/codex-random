@@ -116,22 +116,79 @@
     persist();draw();report('Opening moved to line '+(active+1)+'.');
   }
   $('up').onclick=()=>swap(-1);$('down').onclick=()=>swap(1);
+  let assignments=null, pending=null, destination=0;
+  function nextDraft(){
+    return G.create($('inputsource').value,$('mode').value,$('namefield').value,$('creditfield').value);
+  }
   function plannedRevision(){
-    const next=G.create($('inputsource').value,$('mode').value,$('namefield').value,$('creditfield').value);
-    return G.revise(draft,next,$('retain').value);
+    const next=nextDraft(), mode=$('retain').value;
+    if(mode==='manual' && !assignments)assignments=G.revise(draft,structuredClone(next)).oldForNew;
+    return G.revise(draft,next,mode,assignments);
   }
   function previewRevision(){
+    $('arrangewrap').hidden=operation!=='source' || $('retain').value!=='manual';
     if(operation!=='source')return;
     try{
       const plan=plannedRevision();
       const displaced=plan.unused.filter(x=>x.body);
       const detail=displaced.map(x=>'L'+x.line+' «'+x.body+' … '+x.anchor+'»').join(' · ');
       $('formhint').textContent=plan.matched+' retained, '+plan.added+' new. '+(detail?'Previous draft keeps: '+detail:'No written opening displaced.');
-    }catch(err){$('formhint').textContent=err.message;}
+      $('arrange').disabled=false;
+    }catch(err){$('formhint').textContent=err.message;$('arrange').disabled=true;}
   }
-  for(const id of ['inputsource','mode','retain'])$(id).addEventListener('input',previewRevision);
+  for(const id of ['inputsource','mode'])$(id).addEventListener('input',()=>{
+    if(assignments)$('resetnote').textContent='The passage changed. Placements start again from matching end words.';
+    assignments=null;previewRevision();
+  });
+  $('retain').addEventListener('input',previewRevision);
+  function option(value,label){
+    const o=el('option','',label);o.value=value;return o;
+  }
+  function placementPreview(){
+    const next=nextDraft();
+    const plan=G.revise(draft,next,'manual',pending);
+    const tokens=G.validate(next).tokens;
+    $('destination').replaceChildren(...next.rows.map((r,j)=>option(j,'Line '+(j+1)+' · '+r.anchor)));
+    $('destination').value=destination;
+    const menu=[option('blank','Leave this opening unwritten')];
+    draft.rows.forEach((r,i)=>{
+      const used=pending.indexOf(i);
+      const where=used<0?'available':'at new '+(used+1);
+      const preview=r.body.length>38?r.body.slice(0,38)+'…':r.body;
+      menu.push(option(i,'Old '+(i+1)+' ['+r.anchor+'] · '+(preview||'(empty)')+' · '+where));
+    });
+    $('origin').replaceChildren(...menu);$('origin').value=pending[destination]??'blank';
+    const row=next.rows[destination];
+    $('previewline').replaceChildren(document.createTextNode(row.body?row.body+row.join:''),el('em','',tokens[destination].stem+row.tail));
+    $('placement-status').textContent=plan.matched+' assigned · '+plan.unused.length+' original lines unassigned';
+    $('sequence').replaceChildren(...next.rows.map((r,j)=>{
+      const item=el('li');const link=el('button','',pad(j+1)+' · '+r.anchor);
+      link.type='button';link.setAttribute('aria-pressed',String(j===destination));
+      link.onclick=()=>{destination=j;placementPreview();$('origin').focus();};
+      const from=pending[j];item.append(link,el('span','',from===null?'Unwritten':'Old '+(from+1)+' · '+(r.body||'(empty)')));
+      return item;
+    }));
+  }
+  $('arrange').onclick=()=>{
+    plannedRevision();pending=assignments.slice();destination=0;
+    placementPreview();$('placement').showModal();$('destination').focus();
+  };
+  $('destination').onchange=()=>{destination=Number($('destination').value);placementPreview();};
+  $('origin').onchange=()=>{
+    const chosen=$('origin').value==='blank'?null:Number($('origin').value);
+    const previous=pending[destination];
+    const other=chosen===null?-1:pending.indexOf(chosen);
+    if(other>=0)pending[other]=previous;
+    pending[destination]=chosen;placementPreview();
+  };
+  $('discard-placement').onclick=()=>$('placement').close();
+  $('keep-placement').onclick=()=>{
+    assignments=pending.slice();$('placement').close();$('resetnote').textContent='Placements ready. Apply changes to revise the manuscript.';
+    previewRevision();
+  };
   function setup(action){
     operation=action;const fresh=action==='new';
+    assignments=null;$('resetnote').textContent='';
     $('dialogtitle').textContent=fresh?'New draft':action==='rename'?'Edit title and credit':'Revise the source';
     $('namefield').value=fresh?'':draft.title;$('inputsource').value=fresh?'':draft.source;
     $('mode').value=fresh?'words':draft.mode;$('creditfield').value=fresh?'':draft.credit;

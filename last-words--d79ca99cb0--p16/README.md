@@ -26,3 +26,11 @@
 [来源、真实写作任务与四个方向](DESIGN.md) · [轮次与实测记录](ROUNDS.md)
 
 编辑引句时，“Matching end words in order” 会在新旧引句中找出尽可能长、次序一致的相同末词段列，优先采用前面的可配对词。保留的末词带着原开头、间隔及分节一起移动。对话框预览新增数和无法保留的原诗行。可切换 “Existing line numbers” 按原行位换词；“Restore previous draft” 可完整找回上一次的稿件。重复相同末词的主观对应由诗人判断。
+
+## 重复的末词如何择行
+
+《The porch light》的初稿以 `rain on rain` 为引句。改成 `rain on tin` 时，两处旧的 rain 都能给第一行提供句首。打开[初稿](examples/eaves-before.lastwords.json)，点 **Edit source**，改好引句，再选 **Place individual openings → Arrange openings…**。点新序列的第一行，在 **Take the opening from** 里选旧第三行，就能让“我带着雨的气味回家”成为开头。再把旧第一行放到新第三行，预览会显示它如何读到新的 tin。还可以继续在正文中改写这一行。
+
+每个旧句首最多使用一次。选择已被占用的旧句首，会交换两个新位置的分配。选择 **Leave this opening unwritten** 会释放原来的句首。词相同时原行自定标点随之迁移；跨词重配时使用新词本身的标点与间隔。**Keep placements** 保留这次试排，外层 **Apply changes** 才改动诗稿。再次更改引句或分词方式会从自动匹配重新开始。
+
+[修订后母稿](examples/eaves-after.lastwords.json) · [修订后印本](examples/eaves-after.pdf) · [两种读法](examples/eaves-after.txt)。这首诗和引句同样为项目原创，采用 CC0 1.0。

@@ -26,7 +26,14 @@
 <label>Word boundaries<select id="mode"><option value="words">Spaces separate words</option><option value="marks">I place | between units</option></select></label>
 <p class="hint">For Chinese, choose | and write 灯影|落在|水面。 Each new line starts a new unit. Empty lines preserve the source stanzas.</p>
 <label>Source credit<input id="creditfield" maxlength="300" placeholder="Poet, title or original passage"></label>
-<label id="retainlabel" hidden>Carry openings by<select id="retain"><option value="anchors">Matching end words in order</option><option value="lines">Existing line numbers</option></select></label>
+<label id="retainlabel" hidden>Carry openings by<select id="retain"><option value="anchors">Matching end words in order</option><option value="lines">Existing line numbers</option><option value="manual">Place individual openings</option></select></label>
+<div id="arrangewrap" hidden><button type="button" id="arrange">Arrange openings…</button><p id="resetnote" class="hint" role="status"></p></div>
 <p class="hint" id="formhint" aria-live="polite"></p><p id="formerror" role="alert"></p><div class="dialogbuttons"><button type="button" id="cancel">Cancel</button><button class="ink" id="apply">Create draft</button></div></form></dialog>
+<dialog id="placement" aria-labelledby="placement-title"><div class="small">Manuscript revision</div><h2 id="placement-title">Place the openings</h2><p class="hint">Choose a destination, then an original line. Choosing an opening already in use exchanges the two assignments.</p>
+<label>Destination in the new poem<select id="destination"></select></label>
+<label>Take the opening from<select id="origin"></select></label>
+<div class="placement-proof"><div class="small">Revised line</div><p id="previewline"></p><div id="placement-status" aria-live="polite"></div></div>
+<div class="placement-list"><div class="small">New sequence</div><ol id="sequence"></ol></div>
+<div class="dialogbuttons"><button id="discard-placement">Cancel</button><button id="keep-placement" class="ink">Keep placements</button></div></dialog>
 <footer><span>Last Words</span><span>Golden Shovel writing desk</span></footer>
 </body></html>

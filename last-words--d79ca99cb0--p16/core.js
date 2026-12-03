@@ -78,11 +78,21 @@
   }
   // Preserve a maximum-length sequence of equal end words. When a repeated
   // word admits multiple alignments, prefer the earliest still-available pair.
-  function revise(old, next, mode='anchors') {
+  function revise(old, next, mode='anchors', placements=null) {
     validate(old); validate(next);
-    requireValue(['anchors','lines'].includes(mode), 'Unknown revision mode.');
+    requireValue(['anchors','lines','manual'].includes(mode), 'Unknown revision mode.');
     const a=old.rows, b=next.rows, pairs=[];
-    if(mode==='lines'){
+    if(mode==='manual'){
+      requireValue(Array.isArray(placements) && placements.length===b.length,'Every new line needs a placement.');
+      const taken=new Set();
+      for(let j=0;j<b.length;j++){
+        const i=placements[j];
+        if(i===null)continue;
+        requireValue(Number.isInteger(i) && i>=0 && i<a.length,'Invalid original line.');
+        requireValue(!taken.has(i),'An original opening can be placed once.');
+        taken.add(i);pairs.push([i,j]);
+      }
+    }else if(mode==='lines'){
       for(let i=0;i<Math.min(a.length,b.length);i++)pairs.push([i,i]);
     }else{
       const remaining=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
@@ -96,14 +106,14 @@
         else i++;
       }
     }
-    const used=new Set();
+    const used=new Set(), oldForNew=b.map(()=>null);
     for(const [i,j] of pairs){
-      used.add(i);
+      used.add(i);oldForNew[j]=i;
       Object.assign(b[j],{body:a[i].body,before:j>0 && a[i].before});
       if(a[i].anchor===b[j].anchor)Object.assign(b[j],{tail:a[i].tail,join:a[i].join});
     }
     validate(next);
-    return {draft:next,matched:pairs.length,added:b.length-pairs.length,
+    return {draft:next,oldForNew,matched:pairs.length,added:b.length-pairs.length,
       unused:a.map((row,i)=>({line:i+1,anchor:row.anchor,body:row.body})).filter(x=>!used.has(x.line-1))};
   }
   const api={tokenize,extract,create,validate,readings,transpose,revise};
