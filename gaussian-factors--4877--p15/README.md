@@ -75,3 +75,5 @@ python3 -B gaussian.py squares 325
 [V0 风险协议](experiments/v0_protocol.md) · [V0 原始输出](evidence/v0.txt) · [V1 检查输出](evidence/v1-check.txt) · [V1 独立评审](reviews/systems/V1.md) · [V2 复验](evidence/v2-check.txt) · [V3 平方和实测](evidence/v3-check.txt) · [演进记录](HISTORY.md)
 
 实现、测试、示例说明按 [MIT 许可证](LICENSE) 发布。列出的外部手册与讲义归各权利人，本项目仅链接并用自己的语言说明。
+
+[独立初审、终审及受审提交](reviews/README.md)

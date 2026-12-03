@@ -9,7 +9,15 @@
   "input_output": "整数格点 → 单位、规范因子、重数、乘回校验",
   "path": "gaussian-factors--4877--p15",
   "owner": "/root/p15",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "examples/111-plus-78i.txt",
+  "run": "python3 -B gaussian.py factor 111 78",
+  "review": "reviews/README.md",
+  "v1_commit": "896714f85f919fd4a6289f899f063f889d2a8225",
+  "source_commit": "b0726defab1c04ebee88a45225553006b4fbb881",
+  "verified_commits": {
+    "review_systems": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
 }

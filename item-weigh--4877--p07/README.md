@@ -50,3 +50,5 @@ python3 -B checks/official.py
 ## 修订前后有哪些作答改变了得分
 
 运行 `python3 -B weigh.py examples/press-revised.xml --compare examples/press-check.xml --all`。示例把默认选项分值从 0.5 改为 0，并将可选项数限制为 2。按相同题号和同一组选项标识符逐组合对照，分别列出分数变化、失去或新增提交资格的作答。即使两份 XML 里的选项顺序发生变化，仍可对照同一组答案。图片选项采用替代文字，没有可读标签时会给出提示。[全部修订见证](evidence/revision-diff.json)
+
+[独立初审、终审及受审提交](reviews/README.md)

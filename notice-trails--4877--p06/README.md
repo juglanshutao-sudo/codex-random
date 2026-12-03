@@ -64,3 +64,5 @@ Crossref 将一般书目事实列作可自由复用，将 Crossref 生成数据�
 ## 打开通知关系背后的原记录
 
 运行 `python3 notice_trails.py trace L1 examples/bibliography.txt examples/snapshots/*.json`，按同一份书目和快照的报告编号定位证词。输出包含每条证词的原始 JSON、对应的源文件、SHA-256 和精确位置。例如 L1 可以直接看到两种报告日期由哪个字段和哪一方记录。程序将无效日期和同一证词内部相互矛盾的表示单独列出。L 编号只在同一份输入中使用。[来源摘录](evidence/concern-trace.json) · [逐位置回读](evidence/trace-check.txt)
+
+[独立初审、终审及受审提交](reviews/README.md)

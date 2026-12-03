@@ -9,7 +9,15 @@
   "input_output": "逐步方向 → 球路、进球或困局、棋谱回放",
   "path": "rebound-paper--4877--p11",
   "owner": "/root/p11",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+  "review": "reviews/README.md",
+  "v1_commit": "539f75f05b20722715ea093b4af8eb35bae515be",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_games": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
 }

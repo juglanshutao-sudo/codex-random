@@ -67,3 +67,5 @@ python -B experiment.py && python -B verify.py
 ```
 
 代码、示范和图版为本项目原创，按 [MIT License](LICENSE) 提供。PDF 制作依赖 ReportLab（BSD），测试依赖 PyMuPDF（AGPL 或商业授权），布局对照图另用 Pillow（HPND）。仓内不分发这些依赖。第三方文章、照片和模板归原作者，文中仅引用链接与工艺事实。
+
+[独立初审、终审及受审提交](reviews/README.md)

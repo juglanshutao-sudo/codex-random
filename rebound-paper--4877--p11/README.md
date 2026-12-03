@@ -65,3 +65,5 @@ V0 的 64 场随机实战分别出现 39 次封死、13 次进球、12 次乌龙
 推演穷举从该局面起至多三笔的合法后继，有连续反弹时三笔可能都属同一队。若无论对手如何应对都能在窗口内取胜，标明该队可锁胜；其余标“三笔未定”。展示的线路只是同结论下的一种走法。相比电脑使用的推进评分，推演的判定仅使用真实终局。重跑独立布尔递归交叉验证可用 `node tests/tactics.mjs`。
 
 [独立 V1 评审](reviews/game/V1.md) · [V2 复验](evidence/V2-browser.json) · [V3 推演原始结果](evidence/V3-tactics.json) · [V3 浏览器记录](evidence/V3-browser.json) · [手机射门前](evidence/chance-small.png) · [推演界面](evidence/tactics.png)
+
+[独立初审、终审及受审提交](reviews/README.md)

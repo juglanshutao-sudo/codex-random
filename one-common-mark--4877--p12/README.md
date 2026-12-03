@@ -84,3 +84,5 @@ python3 tests/browser.py
 - Simon Tatham’s Portable Puzzle Collection 的 Solo 讲解从给定线索、行列和子块约束推断，以及不同尺寸和变体。这里借鉴参数化挑战和明确的合法解约束；当前仅两种阶数、三种取证条件，未实现其丰富的难度校准。[Solo 手册](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/solo.html)
 
 代码、中文文案、十三枚线描印花与样例由本项目创作，按 [MIT 许可证](LICENSE) 提供。默认使用系统字体，无打包字库或第三方素材。
+
+[独立初审、终审及受审提交](reviews/README.md)

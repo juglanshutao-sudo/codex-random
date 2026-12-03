@@ -9,7 +9,15 @@
   "input_output": "种子和修复选择 → 被破坏不变量、验印报告与通关",
   "path": "one-common-mark--4877--p12",
   "owner": "/root/p12",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8012 --bind 127.0.0.1",
+  "review": "reviews/README.md",
+  "v1_commit": "add4f88677b8106c713bb5a7332d7a7edd4196cf",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_games": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
 }

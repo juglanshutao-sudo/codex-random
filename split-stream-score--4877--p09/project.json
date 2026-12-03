@@ -9,10 +9,15 @@
   "input_output": "分幕乐谱 → 立体声录音、分轨与听辨谱",
   "path": "split-stream-score--4877--p09",
   "owner": "/root/p09",
-  "status": "V1 已冻结，待独立复验",
-  "version": "V1",
+  "status": "已完成独立复验",
+  "version": "V3",
   "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
   "v1_commit": "f1231f79bbb5edbd9e45304dae935242caa4e7b3",
   "demo": "release/one-ear-two-lines.flac",
-  "run": "python3 verify.py"
+  "run": "python3 -B verify.py",
+  "review": "reviews/README.md",
+  "source_commit": "62e8125ebd72e5d914127dd2b37836bf9edae544",
+  "verified_commits": {
+    "review_editions": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
 }

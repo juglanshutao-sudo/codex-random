@@ -9,10 +9,17 @@
   "input_output": "模拟震级和观测方案 → 各方法误差、覆盖率与反例",
   "path": "magnitude-steps--4877--p04",
   "owner": "/root/p04",
-  "status": "V1 已冻结，独立审查中",
-  "version": "V1",
+  "status": "已完成独立复验",
+  "version": "V3",
   "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
   "v1_commit": "36d9f9a98879c2304690885f7954acc28ea23511",
-  "demo": "evidence/study.json",
-  "run": "python3 -B magnitude_steps.py examples/ridgecrest-ml.csv --width 0.01 --first-center 2.0 --cut 0 20 40"
+  "demo": "evidence/small-coverage.csv",
+  "run": "python3 -B magnitude_steps.py examples/ridgecrest-ml.csv --width 0.01 --first-center 2.0 --cut 0 20 40",
+  "review": "reviews/README.md",
+  "source_commit": "6e92d09c437d08dd95511c73d6a284832643bad3",
+  "verified_commits": {
+    "research_sources": "539f75f05b20722715ea093b4af8eb35bae515be",
+    "research_methods": "b0726defab1c04ebee88a45225553006b4fbb881",
+    "research_repro": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
 }

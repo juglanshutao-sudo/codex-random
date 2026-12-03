@@ -9,10 +9,15 @@
   "input_output": "清单和本机 .gmi → EPUB 与逐行诊断",
   "path": "gemtext-folio--4877--p05",
   "owner": "/root/p05",
-  "status": "V1 已冻结，待独立复验",
-  "version": "V1",
+  "status": "已完成独立复验",
+  "version": "V3",
   "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
   "v1_commit": "246588676c9ff9bc0362f8289ec793401291f79f",
   "demo": "example/fog-radio.epub",
-  "run": "python3 folio.py build example/folio.json fog-radio.epub"
+  "run": "python3 -B folio.py build example/folio.json fog-radio.epub",
+  "review": "reviews/README.md",
+  "source_commit": "4292acc17e111f554e23778977ff7e1aa02b6eef",
+  "verified_commits": {
+    "review_practical": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
 }

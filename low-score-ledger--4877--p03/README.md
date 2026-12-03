@@ -80,3 +80,5 @@ python3 plot_results.py evidence/registered/summary.json transfer.png
 `python3 ledger.py boundary` 将四段训练前缀各自在三种边界内缩量下重新拟合。80 场时，内缩 10⁻¹⁴ 得到 −0.000672 nats/场，10⁻⁶ 得到 +0.000782，方向不稳定。其余三个前缀在本次扫描中没有出现边界解。[数值扫描](evidence/boundary.csv)
 
 `python3 ledger.py transfer --train 2400 -0.16 -0.10 -0.081139 0 0.16` 对任意合法的未来相关参数逐个求四十个已学模型的精确期望增益，报告平均值、跨训练重复的蒙特卡洛均值区间，以及期望增益为正的训练历史数。这些数值描述给定合成赛程与已知进球率的模拟训练重复，区间不能解释为一场真实比赛的预测区间。[情景清单](evidence/transfer-grid.csv)
+
+[独立初审、终审及受审提交](reviews/README.md)

@@ -78,3 +78,5 @@ python verify_no_solution.py evidence/rank-obstruction.json
 ```
 
 [版本实验记录](evidence/iterations.md) 说明假设、实验和修复。[V3 十组回归结果](evidence/v3-tests.txt) 涵盖数学判定、跨实现对照、端点奇异、篡改证书与 CLI。
+
+[独立初审、终审及受审提交](reviews/README.md)

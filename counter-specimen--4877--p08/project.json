@@ -9,10 +9,15 @@
   "input_output": "JSON 样式族和整数 → 带码位的校样及回退轨迹",
   "path": "counter-specimen--4877--p08",
   "owner": "/root/p08",
-  "status": "V1 已冻结，待独立复验",
-  "version": "V1",
+  "status": "已完成独立复验",
+  "version": "V3",
   "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
   "v1_commit": "310156443282af78ded8cf6a5d946adfd8ce6811",
-  "demo": "evidence/specimen.pdf",
-  "run": "node counter.mjs examples/press.json cs-plate -2,0..5"
+  "demo": "evidence/v3/accents.pdf",
+  "run": "node counter.mjs examples/accents.json cs-accent 1,2,3,2,4..7 --audit",
+  "review": "reviews/README.md",
+  "source_commit": "b0726defab1c04ebee88a45225553006b4fbb881",
+  "verified_commits": {
+    "review_practical": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
 }

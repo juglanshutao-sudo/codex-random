@@ -81,3 +81,5 @@ V3 把「只要碰到框就计数」的偏差也做成了可验算的数值。�
 | 8 | 2.0587 | 2.0668 |
 
 这组结果适用于球形颗粒、已知粒径混合及完整守护区。自定义实验的起始随机种子须为非负整数。[新版汇总](evidence/quantitative/summary.csv) · [17 项核对](evidence/quantitative/checks.csv) · [独立公式重算](evidence/quantitative/touch-oracle.txt)
+
+[独立初审、终审及受审提交](reviews/README.md)

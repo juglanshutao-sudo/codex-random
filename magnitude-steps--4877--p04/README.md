@@ -57,3 +57,5 @@ python3 -B -m unittest -v test_magnitude
 运行 `python3 -B magnitude_steps.py examples/two-events.csv --width .2 --first-center 2.0`，可同时查看似然比区间和反演负二项分布尾概率的等尾精确区间。后者仅在 1–64 个保留事件时计算，假设独立、完整且无上截尾的几何格距分布。离散分布会使覆盖率高于名义水平。漏检会使模型失配，两种区间都不能修复该问题。数值输出的保留事件数与格距和上限各为 10²⁴，大计数使用高精度似然。
 
 运行 `python3 -B small_coverage.py` 可枚举八个预设条件，并保留未枚举的尾概率。在 n=2、格宽 0.2、b=1 时，名义 95% 似然比区间只覆盖约 84.92%；精确区间的结果见完整表。[覆盖率枚举](evidence/small-coverage.csv) · [两事件示例](evidence/two-events.txt)
+
+[独立初审、终审及受审提交](reviews/README.md)

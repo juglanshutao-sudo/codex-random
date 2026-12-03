@@ -9,7 +9,15 @@
   "input_output": "原创图文与实尺折线 → 可印图册与模拟折后见证",
   "path": "folded-platform--4877--p16",
   "owner": "/root/p16",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "art/platform-a4.pdf",
+  "run": "python3 -B build.py --out my-proof",
+  "review": "reviews/README.md",
+  "v1_commit": "7b945dfffed48874b9bdc93c20a1bb0dfe53cdf6",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_editions": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
 }

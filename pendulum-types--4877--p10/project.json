@@ -9,10 +9,15 @@
   "input_output": "运动乐谱 → 矢量图版、对照与可复现版次",
   "path": "pendulum-types--4877--p10",
   "owner": "/root/p10",
-  "status": "V1 已冻结，待独立复验",
-  "version": "V1",
+  "status": "已完成独立复验",
+  "version": "V4",
   "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
   "v1_commit": "f1231f79bbb5edbd9e45304dae935242caa4e7b3",
   "demo": "plates/pendulum-types.pdf",
-  "run": "python3 -B edition.py --score score.json --phase 0 --out reprint"
+  "run": "python3 -B edition.py --score score.json --phase 0 --out reprint",
+  "review": "reviews/README.md",
+  "source_commit": "ec055007fc2bc35b13a9735be8deb92fa71e9c71",
+  "verified_commits": {
+    "review_editions": "ec055007fc2bc35b13a9735be8deb92fa71e9c71"
+  }
 }

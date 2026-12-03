@@ -12,7 +12,7 @@
 python3 -B edition.py --score score.json --phase 0 --out reprint
 ```
 
-打开 `reprint/pendulum-types.pdf`。用 `--phase 30 --out reprint-plus30` 改变三个手势的 B 模起始相位并另存。版次指纹取自制版程序代次、解析后的整份谱和相位。V3 默认指纹为 C461FD51。相同程序、谱与相位在本机逐字节重印。输出为四页 A3 PDF、四张可分开处理的 SVG、穿越记录 crossings.csv 和九格套准数据 registration.csv。输出目录中同名结果会重写。打印选 A3、原尺寸 100%，或在阅读器中放大。渲染图为数字打样，纸张、墨水和实际印刷质量尚未测量。
+打开 `reprint/pendulum-types.pdf`。用 `--phase 30 --out reprint-plus30` 改变三个手势的 B 模起始相位并另存。版次指纹取自制版程序代次、解析后的整份谱和相位。V3 和 V4 的默认指纹同为 C461FD51。此指纹用于辨识谱面与制版系列，同一系列的算法修订由 Git 提交标识。相同程序、谱与相位在本机逐字节重印。输出为四页 A3 PDF、四张可分开处理的 SVG、穿越记录 crossings.csv 和九格套准数据 registration.csv。输出目录中同名结果会重写。打印选 A3、原尺寸 100%，或在阅读器中放大。渲染图为数字打样，纸张、墨水和实际印刷质量尚未测量。
 
 |图版|读什么|默认谱结果|
 |---|---|---|
@@ -55,3 +55,5 @@ python3 -B edition.py --score score.json --phase 0 --out reprint
 3. UC San Diego 经典力学讲义 26.1 从两个等质量耦合振子推导正则坐标及逆变换。这里采用正交模态与共同衰减，并测纸轴方程残差。讲义中更一般的质量矩阵、任意耦合和多自由度情形超出这张谱。[UCSD · Lecture 12-02](https://courses.physics.ucsd.edu/2009/Fall/physics110a/documents/Lecture12-02.pdf)
 
 本项目的 Python、谱、文字与图版以 MIT 授权，第三方参照仅作阅读链接。所有笔迹由本地解析式生成，无复制的馆藏图像。PDF 使用标准 PDF 字体名，SVG 提供通用衬线、无衬线和等宽回退，具体替代字体取决于阅读器。[许可证](LICENSE)
+
+[独立初审、终审及受审提交](reviews/README.md)

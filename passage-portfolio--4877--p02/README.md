@@ -61,3 +61,5 @@ python3 -B plan.py evidence/witness.json --verify
 在四段链上，令权重为 M、1、M、2，三个初始通行率均为零，每次修复成本为一，预算为二。贪心先选最后一边，最优解则打通中间的两块大栖息地。贪心获得最优增益的 (3M+2)/(M²+2M)，随 M 增大趋于零。四个 M 均用独立路径穷举和手算复验。这是针对该贪心规则的反例族；实际河网的发生频率未测。[实测输出](evidence/chain-family.txt)
 
 若上行和下行各有 0.5 的通行概率，往返因子是 0.25。两段相同权重的未修复河段中，对角两项贡献 2，越过障碍的两个有序对各贡献 0.25，因此 DCI = 100(2+2×0.25)/4 = 62.5。直接填 0.5 会变成另一种指标，值为 75。[输入](examples/paired-directions.json) · [实测报告](evidence/paired-directions.json)
+
+[独立初审、终审及受审提交](reviews/README.md)

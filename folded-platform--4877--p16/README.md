@@ -43,3 +43,5 @@ python -B build.py --out /tmp/folded-platform-proof && python -B verify.py --out
 - Cleveland Museum of Art 的广重《大桥安宅骤雨》藏品页记录了相逆行人、远岸和斜向细雨形成的空间层次。第三幕将远城剪影、大块伞面和不同长度的斜线分开；规则的矢量边缘与木刻的印色变化仍有距离。[Sudden Shower over Shin-Ōhashi Bridge and Atake](https://www.clevelandart.org/art/1921.318)
 
 句子、虚构站名、角色轮廓、景物、构图与程序均为本项目原创。外部参照只用于研究。原创建模代码按 MIT 授权；原创图文可按 CC BY 4.0 使用，署名“折起站台 / The Folded Platform”。字体的嵌入子集依原许可，详见 [Noto](licenses/Noto-CJK.txt) 和 [DejaVu](licenses/DejaVu.txt)。[代码许可](LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[独立初审、终审及受审提交](reviews/README.md)

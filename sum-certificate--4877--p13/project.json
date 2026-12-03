@@ -9,7 +9,15 @@
   "input_output": "相邻项比与区间 → 证书、有理恒等式与可验算有限和",
   "path": "sum-certificate--4877--p13",
   "owner": "/root/p13",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "evidence/rank-obstruction.json",
+  "run": "python3 -B ledger.py demo",
+  "review": "reviews/README.md",
+  "v1_commit": "99a76d724e3a8de04a00272a866b49a326002e7a",
+  "source_commit": "dbdaf0d35c4dfa751f9420605f0b86b5179b62e3",
+  "verified_commits": {
+    "review_systems": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
 }
