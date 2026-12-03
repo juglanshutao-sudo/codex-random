@@ -13,7 +13,7 @@
 
 ## 槽位与当前进展
 
-本登记基线没有已验收项目。下表记录已选方向和待执行的责任，开工及验收以各项目独立证据为准。
+16 项 V1 均有独立目录、可运行入口和冻结提交。P01–P04 四项研究已冻结 V3，三路独立复验进行中。P05–P07 的 V3 通过独立工单、编目与天球几何复验。其余槽位状态以作者冻结版本和独立复验文件为准。分支已保存，目标分支整合仍待完成。
 
 |槽位|项目|类别|核心问题或使用动作|
 |---|---|---|---|
@@ -33,3 +33,7 @@
 |P14|短语分包台 · Phrase Packets|G|Encode a short symbol message and replay finite Tunstall phrases and framing overhead|
 |P15|素数证词 · Prime Affidavit|G|Build and independently verify partial-factorization primality certificates|
 |P16|曲线里程钉 · Cord Stations|G|Locate equal-distance stations on cubic drawing paths with bounds|
+
+## 阶段依据
+
+[四项研究及十二项作品的独立审查目录](reviews/) · [16 项 V1 在同一提交中的目录快照](https://github.com/juglanshutao-sudo/codex-random/tree/f63de1d90febda9e4aa52ec0cfe88c16dec4f5ae) · [本批工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/batch/20261202-1369b9aa2b)

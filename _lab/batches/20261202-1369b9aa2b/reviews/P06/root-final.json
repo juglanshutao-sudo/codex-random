@@ -1,0 +1,125 @@
+{
+  "unit": {
+    "argv": [
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "test_all_reference_corners_and_tight_endpoints (test_calibration.CalibrationTests.test_all_reference_corners_and_tight_endpoints) ... ok\ntest_calibration_constraints (test_calibration.CalibrationTests.test_calibration_constraints) ... ok\ntest_cli_full_replay (test_calibration.CalibrationTests.test_cli_full_replay) ... ok\ntest_provenance_and_multispeed (test_calibration.CalibrationTests.test_provenance_and_multispeed) ... ok\ntest_unit_conversion (test_calibration.CalibrationTests.test_unit_conversion) ... ok\ntest_altered_length (test_handoff.HandoffTests.test_altered_length) ... ok\ntest_duplicate_and_conflicting_sources (test_handoff.HandoffTests.test_duplicate_and_conflicting_sources) ... ok\ntest_legacy_card_return (test_handoff.HandoffTests.test_legacy_card_return) ... ok\ntest_lost_reel_or_changed_basis_with_source (test_handoff.HandoffTests.test_lost_reel_or_changed_basis_with_source) ... ok\ntest_missing_one_speed (test_handoff.HandoffTests.test_missing_one_speed) ... ok\ntest_order_independent_and_round_trip (test_handoff.HandoffTests.test_order_independent_and_round_trip) ... ok\ntest_catalog_replay_and_failure_preserves_old_copy (test_ruler.BenchTests.test_catalog_replay_and_failure_preserves_old_copy) ... ok\ntest_error_inputs (test_ruler.BenchTests.test_error_inputs) ... ok\ntest_frame_standards (test_ruler.BenchTests.test_frame_standards) ... ok\ntest_industrial_published_example (test_ruler.BenchTests.test_industrial_published_example) ... ok\ntest_metric_matches_inches (test_ruler.BenchTests.test_metric_matches_inches) ... ok\ntest_monotonicity (test_ruler.BenchTests.test_monotonicity) ... ok\ntest_point_empty_and_overlap (test_ruler.BenchTests.test_point_empty_and_overlap) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.205s\n\nOK\n"
+  },
+  "catalog": {
+    "argv": [
+      "ruler.py",
+      "examples/bench.csv",
+      "-o",
+      "/tmp/tmpa63zx9cx/catalog"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "oracle_feet": 2729.135127528869,
+  "reopen": {
+    "argv": [
+      "ruler.py",
+      "--verify",
+      "/tmp/tmpa63zx9cx/catalog",
+      "--against",
+      "examples/bench.csv"
+    ],
+    "code": 0,
+    "stdout": "核对通过：5 卷，6 个情景。\n",
+    "stderr": ""
+  },
+  "length": {
+    "argv": [
+      "ruler.py",
+      "--verify",
+      "/tmp/tmpa63zx9cx/length",
+      "--against",
+      "examples/bench.csv"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "无法生成目录：卷号/速度 ('UK-7-DEMO', '24') 的 ft_lo 不符：清单 '0'，应为 '375.1'\n"
+  },
+  "missing_speed": {
+    "argv": [
+      "ruler.py",
+      "--verify",
+      "/tmp/tmpa63zx9cx/missing_speed",
+      "--against",
+      "examples/bench.csv"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "无法生成目录：清单缺少卷号/速度 ('BOX-12', '18')\n"
+  },
+  "whole": {
+    "argv": [
+      "ruler.py",
+      "--verify",
+      "/tmp/tmpa63zx9cx/whole",
+      "--against",
+      "examples/bench.csv"
+    ],
+    "code": 2,
+    "stdout": "",
+    "stderr": "无法生成目录：清单缺少卷号/速度 ('SHOW-15', '24')\n"
+  },
+  "linked": {
+    "argv": [
+      "ruler.py",
+      "examples/linked-bench.csv",
+      "--references",
+      "examples/known-reels.csv",
+      "-o",
+      "/tmp/tmpa63zx9cx/linked"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "linked_reopen": {
+    "argv": [
+      "ruler.py",
+      "--verify",
+      "/tmp/tmpa63zx9cx/linked",
+      "--against",
+      "examples/linked-bench.csv",
+      "--references",
+      "examples/known-reels.csv"
+    ],
+    "code": 0,
+    "stdout": "核对通过：1 卷，2 个情景。\n",
+    "stderr": ""
+  },
+  "reference_oracle_um": [
+    147.34421373445008,
+    150.4505640534938
+  ],
+  "linked_row": {
+    "reel_id": "BOX-A18",
+    "gauge": "16mm",
+    "unit": "in",
+    "pack_lo": "5.60",
+    "pack_hi": "5.65",
+    "core_lo": "1.99",
+    "core_hi": "2.01",
+    "pitch_lo_um": "147.344213",
+    "pitch_hi_um": "150.450565",
+    "fps": "18|24",
+    "basis": "教学用模拟收件单 A18；按相同绕法复核；片包两轴直径扩界 | 校准 REF-7242-DEMO，组 7242-bench-A，片包 118.6–119.2、芯 50.6–51.0 mm，已计长 199.5–200.5 ft，来源 教学用模拟计长记录 A17；长度和尺寸均为构造数值，适用条件 16 mm 同批 7242 且由同一绕片机按同一张力收卷；不混片基或接长片头",
+    "scenario_fps": "24",
+    "frames_per_ft": "40",
+    "m_lo": "92.01",
+    "m_hi": "96.17",
+    "ft_lo": "301.8",
+    "ft_hi": "315.5",
+    "sec_lo": "503",
+    "sec_hi": "526",
+    "condition": "估算"
+  }
+}
