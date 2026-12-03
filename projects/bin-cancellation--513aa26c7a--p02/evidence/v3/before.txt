@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_quantile_rules_and_attainability (verify.CalibrationTests.test_quantile_rules_and_attainability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/bin-cancellation--513aa26c7a--p02/verify.py", line 57, in test_quantile_rules_and_attainability
+    edges = choose_edges(rows, quantiles=2, quantile_rule=rule)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: choose_edges() got an unexpected keyword argument 'quantile_rule'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

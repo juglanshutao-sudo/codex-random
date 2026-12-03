@@ -50,6 +50,62 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(choose_edges(rows,quantiles=4),[0,F(7,20),1])
         self.assertEqual(choose_edges(rows[-1:],quantiles=8),[0,1])
 
+    def test_quantile_rules_and_attainability(self):
+        for f, fine, brier in [("rank-imbalance.csv", 0, F(1,8)), ("rank-signed.csv", F(1,5), F(9,40))]:
+            rows = load_table(ROOT/"examples"/f)
+            for rule, gap, masses in [("crossing", F(3,4), [99,1]), ("nearest", F(1,4), [49,51])]:
+                edges = choose_edges(rows, quantiles=2, quantile_rule=rule)
+                self.assertEqual(edges, [0, gap, 1])
+                _, bins, scores = certificate(rows, edges)
+                self.assertEqual([b["n"] for b in bins], masses)
+                self.assertEqual(scores["brier"], brier)
+                self.assertEqual(scores["fine"], fine)
+                self.assertEqual(scores["cancelled"], fine if rule == "crossing" else 0)
+        rows = load_table(ROOT/"examples/single-probability.csv")
+        for rule in ("nearest", "crossing"):
+            edges = choose_edges(rows, quantiles=4, quantile_rule=rule)
+            self.assertEqual(edges, [0,1])
+
+    def test_nearest_binary_optimum_and_distinct_bins(self):
+        rng = random.Random(479)
+        for _ in range(100):
+            sizes = [rng.randrange(1,30) for _ in range(rng.randrange(2,10))]
+            rows = [Stratum(F(i,len(sizes)), count, 0) for i,count in enumerate(sizes)]
+            total = sum(sizes)
+            edges = choose_edges(rows, quantiles=2, quantile_rule="nearest")
+            _, bins, _ = certificate(rows,edges)
+            candidates = [sum(sizes[:i]) for i in range(1,len(sizes))]
+            # Independent exhaustive oracle; ties use the lower rank.
+            best = min(candidates, key=lambda m: (abs(2*m-total), m))
+            self.assertEqual(bins[0]["n"], best)
+            for k in (1, 3, len(rows)+2):
+                edges = choose_edges(rows, quantiles=k, quantile_rule="nearest")
+                _, bins, _ = certificate(rows,edges)
+                self.assertEqual(len(bins), min(k, len(rows)))
+                self.assertTrue(all(b["n"] > 0 for b in bins))
+
+    def test_quantile_diagnostics_cli(self):
+        with TemporaryDirectory() as temp:
+            for k, filename, possible, masses, delta in [
+                (2,"rank-imbalance.csv", False, [49,51], 1),
+                (4,"single-probability.csv", False, [100], 75),
+                (2,"cancellation.csv", True, [100,100], 0),
+            ]:
+                dest = Path(temp)/filename
+                subprocess.run([sys.executable, "-B", ROOT/"run.py", ROOT/"examples"/filename,
+                                "--quantiles", str(k), "--quantile-rule", "nearest", "--out", dest],
+                               check=True, capture_output=True)
+                diag = json.loads((dest/"summary.json").read_text())["quantile_balance"]
+                self.assertEqual(diag["equal_counts_possible"], possible)
+                self.assertEqual(diag["occupied_bins"], len(masses))
+                self.assertEqual(diag["missing_bins"], k-len(masses))
+                self.assertEqual(F(diag["max_abs_count_gap"]), delta)
+                with (dest/"bins.csv").open() as f:
+                    bins = list(csv.DictReader(f))
+                self.assertEqual([int(b["n"]) for b in bins], masses)
+                self.assertEqual([F(b["count_minus_target"]) for b in bins],
+                                 [n-F(sum(masses), k) for n in masses])
+
     def test_nested_and_per_bin_identity(self):
         rng = random.Random(157)
         for _ in range(80):
@@ -122,7 +178,7 @@ class CalibrationTests(unittest.TestCase):
                 self.assertEqual(len(list(csv.DictReader(stream))),5)
             self.assertEqual(cli(source,"--out",dest).returncode,2)
             bad = Path(temp)/"bad"
-            for option in (["--edges","0,.5,.5,1"],["--width","0"],["--quantiles","-1"],["--reps","-1"]):
+            for option in (["--edges","0,.5,.5,1"],["--width","0"],["--quantiles","-1"],["--reps","-1"],["--width","1","--quantile-rule","nearest"]):
                 self.assertEqual(cli(source,*option,"--out",bad).returncode,2)
                 self.assertFalse(bad.exists())
             for table in ("p,n,events\n.5,2,3\n","p,n,events\n1.5,2,0\n","p,n,events\n","p,n,n\n.5,2,1\n"):

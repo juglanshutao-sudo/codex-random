@@ -44,3 +44,20 @@ python -B reviews/literature-probe.py .
 ```
 
 作者逐张打开渲染结果，三图图题、图例、抵消箱数与证书一致，零抵消图中央能同时看到圆和菱形。[9 项回归](evidence/v2/verification.txt)、[方法探针](evidence/v2/method-probe.txt)、[文献探针](evidence/v2/literature-probe.txt)均完成。此阶段的等频策略仍会产生 99/1 分割。[V2 文件摘要](evidence/v2/SHA256SUMS)对应该阶段快照。历史 V1、V2 的源码摘要应在相应冻结版本核验。
+
+## V3 · 可复现的等频规则与失衡诊断
+
+评审输入有 49、50、1 次三个概率层，第二层由同一预报概率的两行组合。原规则跨过第 50 条后切，得到 99/1。新增可选 `--quantile-rule nearest`，在保留同值层完整的可行切点中选择距累计目标最近者。对同一输入，切点由 3/4 移到 1/4，实际各箱 49/51。最大次数差从 49 降到 1，Brier 均为 1/8。程序输出请求与可实现箱数、是否能精确等分、实际各箱次数、各箱与目标的有符号差。全体同值、请求四箱时，报告实际一箱、缺三箱、目标 25、最大差 75。
+
+```bash
+python -B run.py examples/rank-signed.csv --quantiles 2 --quantile-rule crossing --out reports/sc
+python -B run.py examples/rank-signed.csv --quantiles 2 --quantile-rule nearest --out reports/sn
+python -B run.py examples/three-bin-limit.csv --quantiles 3 --quantile-rule nearest --out reports/gn
+python -B run.py examples/three-bin-limit.csv --edges 0,5/8,7/8,1 --out reports/fixed
+python -B verify.py
+sha256sum -c evidence/v3/SHA256SUMS
+```
+
+带偏差案例的 Brier 均为 9/40，合箱造成的抵消从 1/5 变为 0，各箱次数与误差可同时核对。[原规则](evidence/v3/signed-crossing/bins.csv) · [新规则](evidence/v3/signed-nearest/bins.csv)
+
+[修改前运行](evidence/v3/before.txt)记录旧接口无法选择策略。[当前回归](evidence/v3/verification.txt)覆盖两箱时 100 张确定种子的随机表与穷举切点的独立比较，并校验精确等分可行性、重复值、单一概率、请求的箱数超出层数及无效命令。另以五层九条数据实际导出两种三箱分区，记录逐个选点会错过全局最小最大次数差的反例，详见 README。版本源文件和原始证据绑定至 [V3 摘要](evidence/v3/SHA256SUMS)。

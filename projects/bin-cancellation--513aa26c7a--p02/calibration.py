@@ -40,7 +40,29 @@ def load_table(path):
     return [Stratum(p, *totals[p]) for p in sorted(totals)]
 
 
-def choose_edges(rows, *, width=None, edges=None, quantiles=None):
+def nearest_rank_gaps(prefix, requested):
+    """Choose distinct interior cuts, reserving one stratum per remaining bin."""
+    count = min(requested, len(prefix))
+    gaps = []
+    first = 0
+    for j in range(1, count):
+        target = F(j * prefix[-1], count)
+        last = len(prefix) - 1 - (count-j)
+        higher = bisect_left(prefix, target, first, last+1)
+        # The two neighbours bracket the target unless it falls beyond a bound.
+        candidates = [i for i in (higher-1, higher) if first <= i <= last]
+        cut = min(candidates, key=lambda i: (abs(prefix[i]-target), i))
+        gaps.append(cut)
+        first = cut+1
+    return gaps
+
+
+def choose_edges(rows, *, width=None, edges=None, quantiles=None, quantile_rule=None):
+    if quantile_rule is not None:
+        if quantiles is None:
+            raise ValueError("--quantile-rule requires --quantiles")
+        if quantile_rule not in ("crossing", "nearest"):
+            raise ValueError("quantile rule must be crossing or nearest")
     if edges is not None:
         result = [F(token.strip()) for token in edges.split(",")]
         if len(result) < 2 or result[0] != 0 or result[-1] != 1 or any(a >= b for a, b in zip(result, result[1:])):
@@ -49,10 +71,12 @@ def choose_edges(rows, *, width=None, edges=None, quantiles=None):
     if quantiles is not None:
         if not 1 <= quantiles <= 10000:
             raise ValueError("quantile count must be between 1 and 10000")
-        # Cut after the stratum that reaches each target rank. Ties stay intact.
-        # Several ranks may select the same gap, or reach the final stratum.
         prefix = list(accumulate(row.n for row in rows))
-        gaps = {bisect_left(prefix, F(j * prefix[-1], quantiles)) for j in range(1, quantiles)}
+        if quantile_rule == "nearest":
+            gaps = nearest_rank_gaps(prefix, quantiles)
+        else:
+            # The legacy rule cuts after crossing; tied ranks may choose one gap.
+            gaps = {bisect_left(prefix, F(j * prefix[-1], quantiles)) for j in range(1, quantiles)}
         return [F(0)] + [(rows[i].p + rows[i+1].p)/2 for i in sorted(gaps) if i+1 < len(rows)] + [F(1)]
     step = F(width if width is not None else "0.1")
     if not F(1, 10000) <= step <= 1:
@@ -91,6 +115,24 @@ def certificate(rows, edges):
     scores = {key: sum(b[key] for b in bins) for key in ("fine", "coarse", "cancelled")}
     scores.update(brier=brier_sum/total, n=total, events=sum(row.events for row in rows))
     return strata, bins, scores
+
+
+def quantile_balance(rows, bins, requested):
+    """Compare masses to the requested ideal, also accounting for missing bins."""
+    total = sum(r.n for r in rows)
+    target = F(total, requested)
+    prefix = set(accumulate(r.n for r in rows))
+    occupied = sum(b["n"] > 0 for b in bins)
+    missing = requested-occupied
+    count_gaps = [target] if missing else []
+    for b in bins:
+        b["count_minus_target"] = b["n"] - target
+        count_gaps.append(abs(b["count_minus_target"]))
+    equal_possible = (total % requested == 0 and
+                      all(j * (total // requested) in prefix for j in range(1, requested)))
+    return dict(requested_bins=requested, occupied_bins=occupied, missing_bins=missing,
+                max_possible_bins=min(requested,len(rows)), target_count=target,
+                max_abs_count_gap=max(count_gaps), equal_counts_possible=equal_possible)
 
 
 def simulate_null(rows, edges, reps, seed):

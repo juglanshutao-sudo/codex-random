@@ -5,17 +5,18 @@ import csv
 import json
 import os
 import tempfile
-from fractions import Fraction
 from pathlib import Path
 
-from calibration import certificate, choose_edges, load_table, simulate_null, write_csv
+from calibration import certificate, choose_edges, load_table, quantile_balance, simulate_null, write_csv
 from plate import svg_plate
 
 
 def export(args):
     rows = load_table(args.input)
-    edges = choose_edges(rows, width=args.width, edges=args.edges, quantiles=args.quantiles)
+    edges = choose_edges(rows, width=args.width, edges=args.edges, quantiles=args.quantiles,
+                         quantile_rule=args.quantile_rule)
     strata, bins, scores = certificate(rows, edges)
+    balance = quantile_balance(rows, bins, args.quantiles) if args.quantiles is not None else None
     dest = args.out
     if dest.exists():
         raise ValueError(f"output path already exists: {dest}")
@@ -30,6 +31,9 @@ def export(args):
         data = dict(schema=1, edges=[str(v) for v in edges], scores=scores,
                     binning=dict(width=args.width, edges=args.edges, quantiles=args.quantiles),
                     null_reps=args.reps, seed=args.seed)
+        if balance is not None:
+            data["binning"]["quantile_rule"] = args.quantile_rule or "crossing"
+            data["quantile_balance"] = balance
         if args.reps:
             series = []
             def capture():
@@ -48,7 +52,7 @@ def export(args):
         (stage/"summary.json").write_text(json.dumps(data, indent=2, default=str)+"\n", encoding="utf8")
         (stage/"reliability.svg").write_text(svg_plate(strata, bins, scores)+"\n", encoding="utf8")
         os.rename(stage, dest)
-    return scores
+    return scores, balance, [b["n"] for b in bins]
 
 
 def main():
@@ -59,14 +63,22 @@ def main():
     group.add_argument("--width", help="equal width, default 0.1; the last bin can be shorter")
     group.add_argument("--edges", help="strictly increasing comma-separated edges, including 0,1")
     group.add_argument("--quantiles", type=int, help="requested frequency-weighted bins; preserve tied forecasts")
+    parser.add_argument("--quantile-rule", choices=("crossing", "nearest"),
+                        help="with --quantiles: first crossed rank (default) or nearest feasible rank")
     parser.add_argument("--seed", type=int, default=20261202)
     parser.add_argument("--reps", type=int, default=0, help="conditional calibrated-null replicates")
     args = parser.parse_args()
     try:
-        scores = export(args)
+        scores, balance, counts = export(args)
     except (OSError, ValueError, ZeroDivisionError, csv.Error) as error:
         parser.exit(2, f"error: {error}\n")
     print(f"n={scores['n']} fine={scores['fine']} binned={scores['coarse']} cancelled={scores['cancelled']} brier={scores['brier']}")
+    if balance is not None:
+        shown = ",".join(map(str, counts[:12]))
+        if len(counts) > 12:
+            shown += ",... (all counts in bins.csv)"
+        print(f"quantiles={balance['occupied_bins']}/{balance['requested_bins']} occupied "
+              f"target={balance['target_count']} max_abs_gap={balance['max_abs_count_gap']} counts={shown}")
 
 
 if __name__ == "__main__":

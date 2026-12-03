@@ -15,7 +15,7 @@ python -B run.py examples/cancellation.csv --quantiles 2 --out reports/by-count
 python -B verify.py
 ```
 
-输入是 UTF-8 CSV，表头恰含 `p,n,events` 三列。概率接受十进制或有理数字串，次数为正整数，事件数在 0 与次数之间。程序先合并等值的概率，如 `0.5` 和 `1/2`。固定边界从 0 严格递增到 1，内侧边界向右分箱，最后一箱包含 1。等宽的末箱可更短。等频用累计样本量定位每个目标秩，在达到该秩的概率层之后取相邻概率的中点。重复切点只保留一次，目标落入最后一层时不产生切点，因此输出箱数可小于请求值。
+输入是 UTF-8 CSV，表头恰含 `p,n,events` 三列。概率接受十进制或有理数字串，次数为正整数，事件数在 0 与次数之间。程序先合并等值的概率，如 `0.5` 和 `1/2`。固定边界从 0 严格递增到 1，内侧边界向右分箱，最后一箱包含 1。等宽的末箱可更短。等频默认使用 crossing 规则，用累计样本量定位每个目标秩，在达到该秩的概率层之后取相邻概率的中点。重复切点只保留一次，目标落入最后一层时不产生切点，因此输出箱数可小于请求值。
 
 打开输出中的 `reliability.svg` 可查看原始层的观测率与箱均值。图题适用于任意输入，右下角列出发生抵消的箱数与非空箱数。空心圆的外缘在其与菱形重合时仍可见。[零抵消图](evidence/v2/zero.png)和[两箱抵消图](evidence/v2/several.png)展示另两种状态。再查看以下文件。
 
@@ -25,6 +25,28 @@ python -B verify.py
 | `bins.csv` | 一箱一行，索引从 0 开始。左右端点、次数、事件总数、期望数、正负残差的幅值、均值、误差和抵消量均可复算。空箱均值留空，各贡献记零。 |
 | `summary.json` | 实际箱边、总次数、原始 Brier 分数和三项 ECE 读数。有理数为字符串，解析时可用 `fractions.Fraction`。 |
 | `null-draws.csv` | 使用 `--reps R` 时输出。每次模拟保留按 `strata.csv` 顺序排列的事件数，以及误差和抵消量。摘要含均值、经验第 5 和第 95 百分位。 |
+
+## 等频目标能否实现
+
+```bash
+python -B run.py examples/rank-imbalance.csv --quantiles 2 --out reports/crossing
+python -B run.py examples/rank-imbalance.csv --quantiles 2 --quantile-rule nearest --out reports/nearest
+python -B run.py examples/single-probability.csv --quantiles 4 --quantile-rule nearest --out reports/tied
+```
+
+`nearest` 先合并相同概率，按顺序选最接近各累计目标秩的可用切点。等距时选较小累计量，并为余下每箱留出一个不同概率层。其非空箱数为请求数和不同概率数中较小者。切点只取决于概率与验证次数，观测事件数不会参与选点。`crossing` 保留 V1 的切分规则。
+
+| 输入及规则 | 实际各箱次数 | 每箱目标 | 最大次数差 | 抵消量 | Brier |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 49/50/1 的完全校准输入，crossing | 99、1 | 50 | 49 | 0 | 1/8 |
+| 同样输入，nearest | 49、51 | 50 | 1 | 0 | 1/8 |
+| 同样次数、带偏差输入，crossing | 99、1 | 50 | 49 | 1/5 | 9/40 |
+| 同样次数、带偏差输入，nearest | 49、51 | 50 | 1 | 0 | 9/40 |
+| 100 条预报都为 1/2，请求 4 箱 | 100；缺 3 箱 | 25 | 75 | 0 | 1/4 |
+
+终端直接给出非空箱数、目标和各箱次数。等频输出的 `bins.csv` 增加 `count_minus_target`，所有箱均与原请求的 N/K 比较。`summary.json` 的 `quantile_balance` 给出缺少的箱数、可实现的最大箱数、最大绝对次数差，以及保持同一概率完整时能否精确等分。判断条件是所有内部累计目标均恰好出现在概率层边界。最大差也计入无法形成的箱（其次数为零）。[99/1 各箱证书](evidence/v3/crossing/bins.csv) · [49/51 各箱证书](evidence/v3/nearest/bins.csv) · [同值案例摘要](evidence/v3/tied/summary.json)
+
+两个非空箱时，nearest 给出可行切点中最小的最大次数差。三箱及以上时，它逐个邻近累计目标。次数为 1、1、2、3、2 的五层预报请求三箱，目标为每箱 3 条；该规则给出 2、5、2，另一组固定边界可得 4、3、2。可见用户若希望全局最小化最大次数差，还需比较其他分区。[邻近规则结果](evidence/v3/greedy-three/bins.csv) · [固定边界结果](evidence/v3/manual-three/bins.csv)
 
 ## 逐箱抵消证书
 
