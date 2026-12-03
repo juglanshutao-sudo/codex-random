@@ -4,6 +4,7 @@ import argparse
 import csv
 from dataclasses import asdict, dataclass
 import hashlib
+import filecmp
 import json
 import math
 import os
@@ -135,17 +136,18 @@ def open_label(path):
     tables = []
     for area in root.findall(NS + "File_Area_Observational"):
         for elem in area.findall(NS + "Table_Binary"):
-            name = string(child(area, "File"), "file_name")
+            file_node = child(area, "File")
+            name = string(file_node, "file_name")
             if name in (".", "..") or any(c in name for c in ("/", "\\", ":", "\0")):
                 raise Problem(f"expected adjacent data file name, got {name!r}")
-            tables.append((optional(elem, "local_identifier"), name, elem))
+            tables.append((optional(elem, "local_identifier"), name, elem, file_node))
     if not tables:
         raise Problem("no PDS4 File_Area_Observational/Table_Binary found")
     return hashlib.sha256(data).hexdigest(), tables
 
 
 def parse_table(entry, index):
-    identifier, name, node = entry
+    identifier, name, node, file_node = entry
     record = child(node, "Record_Binary")
     width = number(record, "record_length", byte_unit=True)
     offset = number(node, "offset", 0, byte_unit=True)
@@ -154,6 +156,13 @@ def parse_table(entry, index):
     layout(record, width, (), fields, warnings)
     summary = dict(index=index, identifier=identifier, file_name=name, offset=offset,
                    records=count, record_length=width, stop=offset + count*width, warnings=warnings)
+    if file_node.find(NS + "file_size") is not None:
+        summary["declared_file_size"] = number(file_node, "file_size", 0, byte_unit=True)
+    if file_node.find(NS + "md5_checksum") is not None:
+        digest = string(file_node, "md5_checksum").lower()
+        if not re.fullmatch(r"[a-f0-9]{32}", digest):
+            raise Problem("invalid declared md5_checksum")
+        summary["declared_md5"] = digest
     return summary, fields
 
 
@@ -260,7 +269,17 @@ def export(args, digest, tables):
         before = os.fstat(stream.fileno())
         if not stat.S_ISREG(before.st_mode) or before.st_size < table["stop"]:
             raise Problem(f"truncated table: needs {table['stop']} bytes, file size {before.st_size}")
-        meta = dict(format="orbital-fieldcut/1", label=args.label.name, label_sha256=digest,
+        if "declared_file_size" in table and before.st_size != table["declared_file_size"]:
+            raise Problem("entity length disagrees with declared file_size")
+        entity_hash = hashlib.sha256()
+        declared_hash = hashlib.md5(usedforsecurity=False) if "declared_md5" in table else None
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            entity_hash.update(chunk)
+            if declared_hash is not None:
+                declared_hash.update(chunk)
+        if declared_hash is not None and declared_hash.hexdigest() != table["declared_md5"]:
+            raise Problem("entity bytes disagree with declared md5_checksum")
+        meta = dict(format="orbital-fieldcut/2", entity_sha256=entity_hash.hexdigest(), label=args.label.name, label_sha256=digest,
                     file_size=before.st_size, table=table, field=asdict(field), records=args.records,
                     group_selection=selectors, sample_count=len(records)*math.prod(len(r) for r in ranges),
                     convention="records/groups 1-based; bytes absolute [start,stop)",
@@ -286,7 +305,28 @@ def export(args, digest, tables):
         finally:
             if staging.exists():
                 shutil.rmtree(staging)
-    print(f"{meta['sample_count']} samples → {dest}/values.csv and {dest}/evidence.json")
+    if not getattr(args, "quiet", False):
+        print(f"{meta['sample_count']} samples → {dest}/values.csv and {dest}/evidence.json")
+
+
+def verify_export(label, directory, digest, tables):
+    saved = json.loads((directory / "evidence.json").read_text(encoding="utf-8"))
+    meta = saved["metadata"]
+    if meta["format"] != "orbital-fieldcut/2":
+        raise Problem("verification requires an export with a recorded entity SHA-256")
+    if meta["label_sha256"] != digest:
+        raise Problem("input label differs from the export")
+    with tempfile.TemporaryDirectory() as temporary:
+        replay = Path(temporary) / "replay"
+        args = argparse.Namespace(label=label, table=f"#{meta['table']['index']}",
+            field=meta["field"]["path"], records=meta["records"],
+            groups=",".join(meta["group_selection"]) or None,
+            allow_count_mismatch=bool(meta["table"]["warnings"]), out=replay, quiet=True)
+        export(args, digest, tables)
+        for name in ("evidence.json", "values.csv"):
+            if not filecmp.cmp(replay / name, directory / name, shallow=False):
+                raise Problem(f"{name} differs from the replay against the supplied archive")
+    print(f"Verified {meta['sample_count']} samples against entity {meta['entity_sha256']}")
 
 
 def main():
@@ -303,14 +343,19 @@ def main():
     cut.add_argument("--groups", help="comma-separated N, FIRST:LAST or '*' per group, outer to inner (default all)")
     cut.add_argument("--allow-count-mismatch", action="store_true", help="use actual children; record count warnings in evidence")
     cut.add_argument("--out", required=True, type=Path, help="new directory in an existing parent")
+    verify = sub.add_parser("verify", help="re-extract and compare both saved products with this source")
+    verify.add_argument("label", type=Path)
+    verify.add_argument("directory", type=Path)
     args = parser.parse_args()
     try:
         digest, tables = open_label(args.label)
         if args.action == "inspect":
             inspect(tables, args.json)
+        elif args.action == "verify":
+            verify_export(args.label, args.directory, digest, tables)
         else:
             export(args, digest, tables)
-    except (OSError, ValueError, ET.ParseError, OverflowError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, ET.ParseError, OverflowError) as exc:
         parser.exit(2, f"fieldcut: {exc}\n")
 
 

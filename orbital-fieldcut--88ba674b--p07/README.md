@@ -61,3 +61,10 @@ python verification/public_reader.py
 ## 样本与许可
 
 fixtures 中的 XML 和 DAT 原样来自 University of Maryland / Small Bodies Node 的 pds4_tools，已核对不可变提交的字节。XML 自述由 MAVEN/IUVS 产品改为功能测试用途，不能用作科学观测结论。原仓库版权为 2015–2024 University of Maryland，随作品提供完整 [LICENSES](fixtures/LICENSES)。本项目其余命令行代码、负例、测试和示例导出由本批编写或生成。[源仓库定版目录](https://github.com/Small-Bodies-Node/pds4_tools/tree/686ca0b31628f6d7ba40a54da9626a90cb3a33a7/pds4_tools/tests/data)
+
+## 用原始档案复验一次摘取
+
+`python fieldcut.py verify fixtures/test_group_fields.xml sample/last-corners` 按已保存的表、路径、记录及组选择重做摘取，逐字节对照 CSV 和 JSON。样例包含四个值。接手者可以确认文件的其余 35,248 字节与该次取样的原始实体一致。
+
+- V2 依独立评审意见检查 File 声明的字节数和 MD5，并在新产物中记录整个实体的 SHA-256。改变不在摘取范围的首字节也会被正确的 MD5 声明检出。
+- V3 加入离线重放命令，让接手人从标签和原始数据核验两份导出物。运行 `python verification/archive_check.py` 覆盖正常回放、改写 CSV、改写未选字节及不符的声明长度。[原始输出](verification/archive.txt)
