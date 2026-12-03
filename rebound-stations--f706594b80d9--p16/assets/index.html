@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>回弹车站 · Rebound Stations</title><link rel="stylesheet" href="/map.css"></head>
+<body>
+<header><div class="header-inner"><div class="identity"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#d9eea2"/><g fill="none" stroke="#143e39" stroke-width="3.5" stroke-linecap="round"><path d="M9 30V19a5 5 0 0 1 5-5h13m-4-5 5 5-5 5M33 12v12a5 5 0 0 1-5 5H15m4-5-5 5 5 5"/></g></svg><div><h1>回弹车站</h1><span lang="en">Rebound Stations</span></div></div><button id="rulesBtn" class="outline">行车规则 <span aria-hidden="true">↗</span></button></div></header>
+<main>
+<div class="linehead"><div><span class="eyebrow">线路图 / LINE MAP</span><h2 id="lineName">通勤线</h2></div><label class="picker"><span>线路档案</span><select id="line" aria-label="线路档案"><option value="opening">通勤线 · 标准开局</option><option value="switchback">折返线 · 反击棋谱</option><option value="vacancy">空台快车 · 反击棋谱</option><option value="junction">双岔支线 · 反击棋谱</option><option value="blocked">封锁终局 · 判负棋谱</option><option value="threefold">环线和棋 · 重复棋谱</option></select></label></div>
+<div class="console">
+<section class="map-panel" aria-label="棋盘"><div class="map-top"><span class="map-tag">轨道网络</span><span id="scale"></span></div><svg id="map" viewBox="0 0 540 492" aria-label="交互轨道图"></svg><div class="legend"><span><i class="dot"></i>空站</span><span><i class="chip"></i>共用站牌</span><span><i class="available"></i>可选站</span><span><i class="track"></i>已选路线</span></div></section>
+<aside>
+<div class="ticket"><div class="ticket-top"><span>发车签 / DISPATCH</span><b id="turnNumber">01</b></div><div class="ticket-body"><div id="statusTag"></div><h3 id="turn">南方发车</h3><p id="help" role="status"></p><div id="itinerary" aria-live="polite"></div><label class="routes-label" for="routes">完整路线</label><select id="routes"></select><div class="actions"><button id="send" class="primary">确认发车 <span aria-hidden="true">→</span></button><button id="back" title="撤回一步">回退</button></div></div></div>
+<section class="mode-panel"><h4>对局方式</h4><div class="mode-buttons"><button id="local" aria-pressed="true">本地双人</button><button id="cpu" aria-pressed="false">挑战电脑</button></div><small id="modeNote"></small></section>
+</aside></div>
+<section class="record"><div class="record-head"><h3>行车记录</h3><div><button id="upload">导入棋谱</button><input id="file" type="file" accept=".json,application/json" hidden><button id="download">导出棋谱</button></div></div><p id="story"></p><div class="timeline"><button id="prev" aria-label="上一手">←</button><strong id="cursor"></strong><button id="next" aria-label="下一手">→</button><button id="branch">从此处对弈</button><button id="restart">重开本线</button></div><p id="lastRun"></p></section>
+<div id="error" role="alert"></div>
+</main>
+<dialog id="rules"><div class="dialog-head"><h2>行车规则</h2><button id="closeRules">关闭</button></div><ol><li>南方从下方向北终点 N 行驶，北方从上方向南终点 S 行驶。仅中列接通终点。每手从己方最近的有牌横排任选一枚出发。</li><li>大数为当前步数，小数是背面。每段必须走足当前步数，沿横竖轨道行进、可拐弯，中间格须为空。本手不可重复使用同一条边。</li><li>段末遇牌，必须借用该牌的旧步数继续；同一牌每手只能借一次。段末遇空站即停。起点出发后为空站，可循别的边绕回。</li><li>落定后移动起点牌，所有借力牌同时翻面。恰走到对方终点即胜；轮到一方但无合法整手路线即负。同一牌面、位置与行棋方第三次出现为和棋，计入开局。</li><li>在图上逐站点选，或从清单选择整条路线，再确认发车。可用 Tab 切换可选站，Enter 或空格选中。行车记录可逐手回放与另开分支。</li></ol></dialog>
+<script src="/map.js"></script></body></html>
