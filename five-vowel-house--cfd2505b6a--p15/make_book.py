@@ -1,6 +1,7 @@
-"""Set the original poems as an eight-page A5 reading copy. Requires PyMuPDF."""
+"""Set the original poems as a twelve-page A5 reading copy. Requires PyMuPDF."""
 from pathlib import Path
 import random
+import json
 
 import fitz
 
@@ -127,6 +128,54 @@ def chinese_block(p,x,y,text,size=12,limit=343,leading=19):
     return y
 
 
+def counterpoints(doc, toc):
+    score = json.loads((ROOT/"reading-score.json").read_text(encoding="utf-8"))
+    voices = "AEIOU"
+    for page_no, scene in enumerate(score, 7):
+        page = background(doc)
+        chrome(page, page_no, "COUNTERPOINT")
+        put(page, 32, 87, scene["title"], 30, "tiit")
+        put(page, 33, 115, scene["caption"], 13, "CJK", RED)
+        put(page, 33, 141, "左栏标出原篇页码和节次，点按可回到该行。", 9, "CJK", SOFT)
+        y = 178
+        for v, first, last in scene["excerpts"]:
+            source = (ROOT/"poems"/f"{v.lower()}.txt").read_text(encoding="utf-8").splitlines()
+            excerpt = source[first-1:last]
+            if not excerpt or "" in excerpt:
+                raise ValueError(f"Empty excerpt in {v} {first}–{last}")
+            body_page = voices.index(v)+2
+            stanza = 1+source[:first-1].count("")
+            put(page, 33, y+1, v, 20, "tiit", RED)
+            put(page, 53, y, f"{body_page:02} / {stanza}", 7.5, "helv", SOFT)
+            line(page, 88, y-12, 88, y+(len(excerpt)-1)*16+3, PALE)
+            row_top = y-15
+            for row in excerpt:
+                put(page, 98, y, row, 13.6)
+                y += 16
+            start_y = 150+sum(20 if row else 10 for row in source[:first-1])
+            page.insert_link({"kind":fitz.LINK_GOTO, "from":fitz.Rect(31,row_top,385,y-9),
+                              "page":body_page-1,"to":fitz.Point(0,max(0,start_y-30))})
+            y += 14
+        line(page, 33, 468, 385, 468, SOFT, .45)
+        chinese_block(page, 33, 489, scene["prompt"], 10.8, 349, 17)
+        toc.append([1, scene["title"], page_no])
+
+
+def evening(doc, toc):
+    page = background(doc)
+    chrome(page,10,"CODA")
+    put(page,32,87,"At closing time",32,"tiit")
+    put(page,33,114,"收摊以后 · 五人各添两行",13,"CJK",RED)
+    y = 170
+    for v, _, _ in CAST:
+        first, last = (ROOT/"coda"/f"{v.lower()}.txt").read_text(encoding="utf-8").splitlines()
+        put(page,33,y+10,v,25,"tiit",RED)
+        put(page,79,y,first,15.6)
+        put(page,79,y+21,last,15.6)
+        y += 73
+    toc.append([1,"At closing time / 尾声",10])
+
+
 def main():
     doc=fitz.open()
     p=background(doc)
@@ -142,7 +191,7 @@ def main():
         put(p,x+23,453,v,21,"tiit",RED)
     line(p,31,506,388,506,SOFT,0.55)
     put(p,33,533,"一座码头，五个人，各自认领一个元音。",11,"CJK")
-    put(p,33,554,"正文 02–06    /    编者手记 07–08",9,"CJK",SOFT)
+    put(p,33,554,"正文 02–06    /    对读与尾声 07–10    /    编者手记 11–12",9,"CJK",SOFT)
     toc=[[1,BOOK,1]]
     for n,(v,title,zh) in enumerate(CAST,2):
         p=background(doc)
@@ -163,8 +212,10 @@ def main():
         if y>543:
             raise ValueError(f"Poem {v} exceeds one page")
         toc.append([1,f"{v} / {title}",n])
+    counterpoints(doc,toc)
+    evening(doc,toc)
     p=background(doc)
-    chrome(p,7,"EDITOR'S NOTES")
+    chrome(p,11,"EDITOR'S NOTES")
     put(p,32,87,"After the third bell",32,"tiit")
     put(p,33,113,"读过五篇以后",14,"CJK",RED)
     notes=[
@@ -179,28 +230,28 @@ def main():
         put(p,33,y,label,12,"CJK",RED)
         y=chinese_block(p,33,y+20,para,10.6,348,16)+14
     assert y<554,y
-    toc.append([1,"读过五篇以后",7])
+    toc.append([1,"读过五篇以后",11])
     p=background(doc)
-    chrome(p,8,"EDITOR'S NOTES")
+    chrome(p,12,"EDITOR'S NOTES")
     put(p,32,87,"The letters allowed",32,"tiit")
     put(p,33,113,"读本与校勘",14,"CJK",RED)
     blocks=[
         ("01   /   读出声","五个人说的是同一刻，却没有一个共有的词。报时的是铃还是锅？先只读 E 与 O 的第二节，再读 I 听到铃声停下的几行。"),
         ("02   /   怎样数","按 A、E、I、O、U 分篇。每个词至少有一个本篇元音；另四个元音和 Y 一律禁用。大小写等同。数的是拼写，英文念法照常。页眉、标题、角色名与这些手记都在正文之外。"),
         ("03   /   字的边界","只准英文字母、词内直撇号、空格、换行及规定标点。连字符、数字、缩略首字母、补字省拼均不用。正常缩合与所有格保留完整拼写。专名、拟声、引语与亲称同样过检。"),
-        ("04   /   查到原稿","每篇的原稿在 poems/ 文件夹。逐词清单 edition/words.tsv 保留原稿行、行内词序、起止列和逐个元音。行列从 1 起，空行也占行号。"),
+        ("04   /   查到原稿","五篇在 poems/，尾声在 coda/。edition/ 中两份 TSV 按原稿列出每个词、行列和元音。行列从 1 起，空行也算。对读页只重排原句，保持各自声部。"),
     ]
     y=157
     for label,para in blocks:
         put(p,33,y,label,12,"CJK",RED)
         y=chinese_block(p,33,y+22,para,11,348,17)+20
     assert y<552,y
-    toc.append([1,"读本与校勘",8])
+    toc.append([1,"读本与校勘",12])
     doc.set_toc(toc)
     doc.set_metadata({"title":BOOK+" / 五扇元音窗","subject":"A constrained verse cycle in five voices","author":"五扇元音窗创作组"})
     doc.subset_fonts()
     doc.save(ROOT / "edition" / "five-windows.pdf",garbage=4,deflate=True)
-    print("Wrote edition/five-windows.pdf (8 pages, A5).")
+    print("Wrote edition/five-windows.pdf (12 pages, A5).")
 
 
 if __name__=="__main__":

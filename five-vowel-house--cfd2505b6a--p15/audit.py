@@ -38,9 +38,12 @@ def inspect(text, voice):
 def write_report(report, source, rows):
     destination = report.resolve()
     if destination.exists():
-        for voice in VOICES:
-            if destination.samefile(source / f"{voice}.txt"):
-                raise OSError("report path refers to a manuscript")
+        project = Path(__file__).resolve().parent
+        for directory in {source, project/"poems", project/"coda"}:
+            for voice in VOICES:
+                manuscript = directory / f"{voice}.txt"
+                if manuscript.exists() and destination.samefile(manuscript):
+                    raise OSError("report path refers to a manuscript")
         if not destination.is_file():
             raise OSError("report destination must be a regular file")
     temporary = None

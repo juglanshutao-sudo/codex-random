@@ -30,6 +30,20 @@ def main():
             assert result.returncode == 1 and "Traceback" not in result.stderr and "Cannot write" in result.stderr
             assert original == {f.name: f.read_bytes() for f in source.iterdir()}
             print(f"reject {dest.relative_to(directory)}; source byte-for-byte unchanged")
+        # Cross-corpus protection in an isolated copy of the published layout.
+        app = directory / "publication"
+        app.mkdir()
+        shutil.copy(ROOT/"audit.py", app/"audit.py")
+        for name in ("poems","coda"):
+            shutil.copytree(ROOT/name, app/name)
+        for input_name, output_name in (("coda","poems"),("poems","coda")):
+            dest = app/output_name/"a.txt"
+            before = dest.read_bytes()
+            result = subprocess.run([sys.executable,str(app/"audit.py"),"--source",str(app/input_name),
+                                     "--report",str(dest)],capture_output=True,text=True)
+            assert result.returncode == 1 and "refers to a manuscript" in result.stderr
+            assert dest.read_bytes()==before
+            print(f"reject cross-publication alias {input_name} -> {output_name}/a.txt")
         report = directory / "index.tsv"
         report.write_text("previous edition")
         for failure in ["os.fsync", "os.replace"]:

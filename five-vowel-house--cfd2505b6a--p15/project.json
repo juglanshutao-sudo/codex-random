@@ -3,7 +3,7 @@
   "project_id": "20261202-cfd2505b6a-P15",
   "title": "五扇元音窗",
   "category": "A",
-  "core_mechanism": "五篇英文单元音诗写同一码头事故，以跨篇线索、逐词索引和双路扫描供重读校勘。",
+  "core_mechanism": "五篇英文单元音诗写同一码头事故，通过三页可跳回原句的对读谱、五段受限尾声、逐词索引和双路扫描供重读校勘。",
   "keywords": [
     "原创英文诗",
     "单元音",
@@ -13,7 +13,7 @@
     "可打印诗集"
   ],
   "status": "review_ready",
-  "version": "V2",
-  "run": "python audit.py",
+  "version": "V3",
+  "run": "python verify.py",
   "demo": "edition/five-windows.pdf"
 }
