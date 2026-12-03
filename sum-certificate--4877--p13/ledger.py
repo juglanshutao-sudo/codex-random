@@ -3,6 +3,8 @@ import argparse
 import ast
 from fractions import Fraction
 import json
+import re
+import sys
 from pathlib import Path
 
 import sympy as sp
@@ -76,6 +78,7 @@ def finite(report, ratio, lower, upper, first):
         raise Unsupported("需要闭区间，长度为 1 到 1000")
     if max(abs(lower), abs(upper)).bit_length() > 64:
         raise Unsupported("端点超过 64 位")
+    first = first.strip()
     if len(first) > 256:
         raise Unsupported("首项过长")
     try:
@@ -147,7 +150,11 @@ def main():
     s.add_argument("--range", nargs=2, type=int, metavar=("L", "U"))
     s.add_argument("--first", help="t(L) 的精确值")
     commands.add_parser("demo", help="运行内置算例")
-    args = parser.parse_args()
+    # argparse recognizes signed integers but mistakes "-2/3" and "-n" for flags.
+    # Whitespace protects arithmetic tokens; both input parsers accept it.
+    argv = [" " + arg if arg != "--" and re.fullmatch(r"-[n0-9 /()*+^\-]+", arg) else arg
+            for arg in sys.argv[1:]]
+    args = parser.parse_args(argv)
     if args.action == "demo":
         for case in json.loads((BASE/"examples/cases.json").read_text()):
             record = run(case["ratio"], case["range"], case["first"])

@@ -22,7 +22,7 @@ python -S verify.py report.json
 ## 怎样读报告
 
 1. **正规形**。化简有理函数，在有理系数多项式环中分解分子和分母。若两个等次首一不可约因子相差平移，从次高项系数即可得到唯一候选距离，再检验完整多项式是否相等。按距离由小到大移走公因子，得到 `r=A/B · C(n+1)/C(n)`，且对每个非负整数 h，`gcd(A(n),B(n+h))=1`。
-2. **有限维问题**。解 `A(n)X(n+1)−B(n−1)X(n)=C(n)`。比较两端最高两项的次数与系数得到所有非负整数候选次数，取上界后对系数矩阵做精确行化简。自由变量取零。报告给出 A、B、C、候选次数及所得 X，供教师逐步验算。
+2. **有限维问题**。解 `A(n)X(n+1)−B(n−1)X(n)=C(n)`。比较两端最高两项的次数与系数得到所有非负整数候选次数，对限内候选取最大值，用精确行化简同时搜索该次数及以下的解。若限内找不到而更高候选仍待搜索，返回 unsupported。自由变量取零。报告给出 A、B、C、候选次数及所得 X，供教师逐步验算。
 3. **正证书**。取 `R=B(n−1)X/C`。求解器符号化简一次，独立核对器用常数项在前的系数数组做卷积与二项平移，逐个验证 `r(n)R(n+1)−R(n)=1` 的交叉相乘式。独立核对器的对象是 `proof` 中的比与乘子，不能认证文件来源或其余描述；读者应核对其中的输入比。可把单独的 `proof` 对象交给另一台机器。
 4. **有限和**。从给定首项按已约分的有理递推生成各项，用 `G(L)=R(L)t(L)`、`G(U+1)=(1+R(U))t(U)` 比较端点差与逐项和。后式给出从区间内推得的边界值，避免向右跨越极点。若区间内乘子有极点，保留逐项和与极点索引；若生成下一项所需的比有极点，指出第一处阻断位置，不能由这些输入唯一推出总和。
 
@@ -36,6 +36,23 @@ python -S verify.py report.json
 | singular_recurrence | 内部递推所需的比例未定义，详见 blocked_index |
 
 `n/(n+1)`、区间 [1,5]、首项 1 给出 `no_solution`，原因是系数矩阵秩 0、增广秩 1，但数值和仍是 137/60。`n/(n+2)`、首项 1/12、区间 [−4,−2] 给出 3/4；将右端扩到 −1，程序在 −2 停止。两次计算只差一项。
+
+## 独立复核无解结论
+
+```sh
+python verify_no_solution.py evidence/rank-obstruction.json
+```
+
+这个例子的系数矩阵有两列，`C(n)=n²+3n+2`。按常数项在前排列系数，左零空间证人 `y=(0,1/4,1/4)` 与两列的点积均为零，与右端的点积却为 1。任何 X 都必须满足 0=1，故被排除。[完整无解报告](evidence/rank-obstruction.json)
+
+核对器依赖 SymPy 多项式运算，独立于求解代码。它先复核输入比的分解，然后使用关于平移量的结式检验所有非负整平移的互素性，再重算次数候选。若候选为空，次数比较即完成证明；若候选非空，则核对 `y` 与所有基向量像及 C 的点积。这只使用报告中的 `obstruction` 对象。可检查另一个无解但有限和为 137/60 的[调和项报告](evidence/harmonic.json)。
+
+```sh
+python ledger.py solve '-2/3' --range 0 4 --first 1
+python ledger.py solve 'n/(n+1000)' --range 1 3 --first 1
+```
+
+前一例得到 55/81。后一例的候选次数为 0、999，常数解已经足够，三项之和为 502003/501501。
 
 ## 范围与依据
 
@@ -57,6 +74,7 @@ python -S verify.py report.json
 python probe.py
 python test_ledger.py
 python -S verify.py evidence/factorial.json
+python verify_no_solution.py evidence/rank-obstruction.json
 ```
 
-[版本实验记录](evidence/iterations.md) 说明假设、实验和修复。[回归输出](evidence/v1-tests.txt) 涵盖数学判定、跨实现对照、端点奇异、篡改证书与 CLI。
+[版本实验记录](evidence/iterations.md) 说明假设、实验和修复。[V3 十组回归结果](evidence/v3-tests.txt) 涵盖数学判定、跨实现对照、端点奇异、篡改证书与 CLI。

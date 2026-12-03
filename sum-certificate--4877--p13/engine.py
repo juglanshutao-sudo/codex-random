@@ -67,11 +67,15 @@ def solve(r):
     degrees = candidate_degrees(a, back, c)
     out = dict(ratio=str(r), A=str(a.as_expr()), B=str(b.as_expr()), C=str(c.as_expr()),
                candidate_degrees=degrees)
+    obstruction = dict(schema="gosper-obstruction/1", ratio=encode(r), A=coeffs(a),
+                       B=coeffs(b), C=coeffs(c), candidate_degrees=degrees)
     if not degrees:
-        return dict(out, status="no_solution", reason="没有非负整数候选次数")
-    degree = max(degrees)
-    if degree > 64:
+        return dict(out, status="no_solution", obstruction=obstruction, reason="没有非负整数候选次数")
+    affordable = [d for d in degrees if d <= 64]
+    if not affordable:
         raise Unsupported("多项式未知量次数超过 64")
+    degree = max(affordable)
+    out["searched_degree"] = degree
     # Column j records the image of n**j under the linear difference operator.
     columns = [a * poly(n+1)**j - back * poly(n)**j for j in range(degree+1)]
     height = int(max(c.degree(), *(col.degree() for col in columns))) + 1
@@ -79,7 +83,13 @@ def solve(r):
     rhs = sp.Matrix([c.nth(i) for i in range(height)])
     reduced, pivots = matrix.row_join(rhs).rref()
     if degree+1 in pivots:
-        return dict(out, status="no_solution", rank=len(pivots)-1, augmented_rank=len(pivots),
+        if degree < max(degrees):
+            raise Unsupported(f"次数 {degree} 的方程不相容，剩余候选次数超过 64")
+        # The left null vector is an exact contradiction after multiplying both sides.
+        witness = next(v for v in matrix.T.nullspace() if v.dot(rhs) != 0)
+        obstruction["left_null_witness"] = [str(y/witness.dot(rhs)) for y in witness]
+        return dict(out, status="no_solution", obstruction=obstruction,
+                    rank=len(pivots)-1, augmented_rank=len(pivots),
                     reason="系数矩阵与增广矩阵的秩不同")
     x = sum(reduced[i, -1]*n**j for i, j in enumerate(pivots))
     multiplier = sp.cancel(back.as_expr()*x/c.as_expr())

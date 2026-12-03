@@ -13,6 +13,7 @@ from sympy.concrete.gosper import gosper_term
 from engine import n, poly, normal_form
 from ledger import run
 from verify import check
+from verify_no_solution import verify
 
 BASE = Path(__file__).resolve().parent
 
@@ -29,7 +30,9 @@ class Workbook(unittest.TestCase):
                 report = run(str(ratio))
                 oracle = gosper_term(term, n)
                 self.assertEqual(report["status"], "no_solution" if oracle is None else "certified")
-                if oracle is not None:
+                if oracle is None:
+                    self.assertTrue(verify(report["obstruction"]))
+                else:
                     self.assertTrue(check(report["proof"]))
 
     def test_positive_family(self):
@@ -64,6 +67,23 @@ class Workbook(unittest.TestCase):
         self.assertEqual((report["status"], report["direct_sum"]), ("direct_only","0"))
         self.assertEqual(report["multiplier_poles"], [0])
 
+    def test_large_candidate_and_signed_cli(self):
+        for shift in [66, 1000]:
+            record = run(f"n/(n+{shift})", [1, 3], "1")
+            self.assertEqual(record["candidate_degrees"], [0,shift-1])
+            self.assertEqual(record["searched_degree"], 0)
+            self.assertTrue(check(record["proof"]))
+            expected = 1 + Fraction(1,shift+1) + Fraction(2,(shift+1)*(shift+2))
+            self.assertEqual(record["interval"]["endpoint_sum"], str(expected))
+        deferred = run("(n^2+1)*(n+3)/((n^2+102*n+1)*(n+2))")
+        self.assertEqual(deferred["status"], "unsupported")
+        self.assertIn("次数 0 的方程不相容", deferred["reason"])
+        for ratio, first, total in [("-2/3","1","7/9"), ("2","-1/2","-7/2"),
+                                    ("-(n+1)/2","-1/2","-1/2")]:
+            cli = subprocess.run([sys.executable, str(BASE/"ledger.py"), "solve",ratio,
+                                  "--range","0","2","--first",first], capture_output=True, check=True)
+            self.assertEqual(json.loads(cli.stdout)["interval"]["direct_sum"],total)
+
     def test_negative(self):
         self.assertEqual(run("n+1")["candidate_degrees"], [])
         out = run("n/(n+1)", [1,5], "1")
@@ -72,12 +92,27 @@ class Workbook(unittest.TestCase):
 
     def test_input(self):
         for bad in ("", "m", "1/(n-n)", "n^1000", "9**n", "True", "0",
-                    "n/(n+1000)", "(n+1000)/n", 'open("x")', "n+0.5"):
+                    "(n*n+1)/(n*n+100*n+1)", "(n+1000)/n", 'open("x")', "n+0.5"):
             with self.subTest(bad=bad):
                 self.assertEqual(run(bad)["status"], "unsupported")
         for span, seed in [([0,0],None), ([9,8],"2"), ([1,1001],"1"),
                            ([0,1],"1/0"), ([0,1],"nan"), ([0,1],"1.2")]:
             self.assertEqual(run("1", span, seed)["interval"]["status"],"unsupported")
+
+    def test_negative_witness_and_tampering(self):
+        proof = run("(n^2+1)*(n+3)/((n+1)*(n^2+2*n+3))")["obstruction"]
+        self.assertTrue(verify(proof))
+        self.assertTrue(verify(run("n+1")["obstruction"]))
+        self.assertEqual(proof["left_null_witness"], ["0","1/4","1/4"])
+        for key, replacement in [("left_null_witness", ["0","1/3","1/4"]),
+                                 ("candidate_degrees",[]), ("C",["1"])]:
+            self.assertFalse(verify(dict(proof, **{key:replacement})))
+        harmonic = run("n/(n+1)")["obstruction"]
+        # Same ratio, same C, but A and B are no longer coprime at shift zero.
+        self.assertFalse(verify(dict(harmonic,A=["0","1","1"],B=["1","2","1"])))
+        # Same ratio n/(n+1) using C=n-1, A=n-1, B=n+1:
+        # this violates the gcd(A,C) condition even though reconstruction holds.
+        self.assertFalse(verify(dict(harmonic,A=["-1","1"],C=["-1","1"])))
 
     def test_checker_rejects_modified_proof(self):
         proof = run("2")["proof"]

@@ -15,6 +15,8 @@ from sheet import fmt, pages_for, pdf
 
 PAPERS = {"A4": (210, 297), "Letter": (215.9, 279.4)}
 FIELDS = ["name","length_mm","thickness_mm","core_radius_mm","quantity"]
+TRIAL_FIELDS = ["thickness_min_mm","thickness_max_mm"]
+TRIAL_RESULTS = ["thin_turns","thin_gauge_diameter_mm","thick_turns","thick_gauge_diameter_mm"]
 
 
 def measurement(value, field, low, high):
@@ -27,6 +29,30 @@ def measurement(value, field, low, high):
 
 
 @dataclass(frozen=True)
+class StockTrial:
+    thickness: float
+    turns: float
+    diameter: float
+
+
+def stock_trials(fields, coil):
+    raw = [fields.get(key, "").strip() for key in TRIAL_FIELDS]
+    if not any(raw):
+        return ()
+    if not all(raw):
+        raise ValueError("stock trial: provide both paper thickness endpoints")
+    low, high = [measurement(value, key, .03, 1) for value, key in zip(raw, TRIAL_FIELDS)]
+    if not low <= coil.thickness <= high or low == high:
+        raise ValueError("stock trial: require distinct endpoints bracketing the nominal paper thickness")
+    trials = []
+    for t in (low, high):
+        candidate = Coil(coil.length, t, coil.mandrel)
+        angle = candidate.angle()
+        trials.append(StockTrial(t, angle/math.tau, 2*candidate.envelope(angle)))
+    return tuple(trials)
+
+
+@dataclass(frozen=True)
 class Row:
     index: int
     name: str
@@ -34,6 +60,7 @@ class Row:
     coil: Coil
     angle: float
     radius: float
+    trials: tuple
 
     @property
     def total(self):
@@ -41,19 +68,28 @@ class Row:
 
     @property
     def height(self):
-        return 42 if self.radius <= 15 else 51+2*self.radius
+        return self.base_height + (18 if self.trials else 0)
+
+    @property
+    def base_height(self):
+        return 47 if self.radius <= 15 else 54+2*self.radius
+
+    def cut_steps(self):
+        # Keep start and stop at least 1 mm apart, even for 150.001 mm.
+        length_um = round(self.coil.length * 1000)
+        advances, final_offset = divmod(length_um - 1000, 150000)
+        return advances, (final_offset + 1000) / 1000
 
     def walk(self):
-        whole, rest = divmod(round(self.coil.length*1000),150000)
-        if not whole:
-            return f"Mark at {fmt(rest/1000)} mm"
-        return f"{whole} x 150 mm" + (f" + {fmt(rest/1000)} mm" if rest else "")
+        advances, stop = self.cut_steps()
+        return f"Advance {advances} x 150 mm  /  stop {fmt(stop)} mm" if advances else f"Stop {fmt(stop)} mm"
+
 
 
 def read_rows(src):
     with Path(src).open(encoding="utf-8-sig",newline="") as f:
         inp=csv.DictReader(f,strict=True)
-        if inp.fieldnames != FIELDS:
+        if inp.fieldnames not in (FIELDS, FIELDS+TRIAL_FIELDS):
             raise ValueError(f"expected CSV header {','.join(FIELDS)}")
         rows=[]
         for num,fields in enumerate(inp,1):
@@ -71,7 +107,7 @@ def read_rows(src):
                 c=Coil(*(measurement(fields[k].strip(),k,a,b) for k,a,b in
                          [("length_mm",1,2000),("thickness_mm",.03,1),("core_radius_mm",0,50)]))
                 theta=c.angle()
-                rows.append(Row(num,name,int(raw),c,theta,c.envelope(theta)))
+                rows.append(Row(num,name,int(raw),c,theta,c.envelope(theta),stock_trials(fields,c)))
             except ValueError as exc:
                 raise ValueError(f"CSV line {inp.line_num}: {exc}") from exc
     if not rows:
@@ -93,10 +129,19 @@ def build(source, paper, output):
             p.svg(staging/f"sheet-{index:02d}.svg")
         with (staging/"cut-list.csv").open("w",encoding="utf-8",newline="") as f:
             writer=csv.writer(f)
-            writer.writerow(FIELDS+["turns","gauge_diameter_mm","subtotal_mm","ruler_marks"])
+            with_trials = any(r.trials for r in rows)
+            writer.writerow(FIELDS+["turns","gauge_diameter_mm","subtotal_mm","ruler_marks"]+
+                            (TRIAL_FIELDS+TRIAL_RESULTS if with_trials else []))
             for r in rows:
+                extra = []
+                if with_trials:
+                    extra = [""]*6
+                    if r.trials:
+                        lo,hi = r.trials
+                        extra = [fmt(lo.thickness),fmt(hi.thickness),f"{lo.turns:.6f}",f"{lo.diameter:.4f}",
+                                 f"{hi.turns:.6f}",f"{hi.diameter:.4f}"]
                 writer.writerow([r.name,fmt(r.coil.length),fmt(r.coil.thickness),fmt(r.coil.mandrel),r.qty,
-                                 f"{r.angle/math.tau:.6f}",f"{2*r.radius:.4f}",fmt(r.total),r.walk()])
+                                 f"{r.angle/math.tau:.6f}",f"{2*r.radius:.4f}",fmt(r.total),r.walk()]+extra)
         os.rename(staging,output)
     finally:
         if staging.exists():

@@ -1,0 +1,3 @@
+python -S verify.py evidence/factorial.json => VALID polynomial identity
+python verify_no_solution.py evidence/harmonic.json => VALID no rational multiplier
+python verify_no_solution.py evidence/rank-obstruction.json => VALID no rational multiplier

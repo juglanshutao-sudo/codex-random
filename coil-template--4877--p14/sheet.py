@@ -112,7 +112,8 @@ def header(p, paper, index, count):
     for yy in (50,70):
         p.line(x-2,yy,x+2,yy)
     p.text(x-3,61,"20",2.8,"mono",right=True)
-    p.text(15,76,"Keep long strips whole. Advance 150 mm per step, then mark the remainder.",3.25)
+    p.text(15,74,"Keep the strip whole. Make any 150 mm advances on the top rule.",3.25)
+    p.text(15,79,"Align your last mark (or the strip end) to the left tick on its row. Cut at the right tick.",3.25)
 
 
 def draw_coil(p, row, x, y):
@@ -139,9 +140,15 @@ def draw_row(p,row,y):
     p.text(15,y+6,f"{row.index:02d}   /   {row.name}",3.6,"bold",GREEN)
     p.text(15,y+17,f"{fmt(row.coil.length)} mm",7.7,"serif")
     p.text(15,y+24,f"{row.qty} strips   /   {fmt(row.total)} mm total",3.15)
-    p.text(15,y+31,row.walk(),3,"mono")
+    p.text(15,y+32,row.walk(),2.9,"mono")
+    # The two vertical tick centerlines locate the physical cut on the strip.
+    _, stop = row.cut_steps()
+    base = y+40
+    p.line(15,base,15+stop,base,GREEN,.14,"cut-span")
+    p.line(15,base-2,15,base+2,GREEN,.22,"cut-start")
+    p.line(15+stop,base-2,15+stop,base+2,GREEN,.22,"cut-stop")
     big = row.radius>15
-    cx,cy=(p.width/2,y+45+row.radius) if big else (p.width*.48,y+20)
+    cx,cy=(p.width/2,y+49+row.radius) if big else (p.width*.48,y+20)
     draw_coil(p,row,cx,cy)
     rx=x2-54
     p.text(rx,y+7,"WINDING SPECIFICATION",2.8,"bold",GREEN)
@@ -152,6 +159,15 @@ def draw_row(p,row,y):
         yy=y+15+7*k
         p.text(rx,yy,label,3.2)
         p.text(x2,yy,value,3.15,"mono",right=True)
+
+    if row.trials:
+        band = y+row.base_height
+        p.line(15,band,x2,band,LIGHT,.16)
+        p.text(15,band+6,"PAPER THICKNESS TRIAL",2.9,"bold",GREEN)
+        p.text(15,band+12,"Same strip and mandrel",3.1)
+        for x,trial in zip((78,137),row.trials):
+            p.text(x,band+6,f"{fmt(trial.thickness)} mm paper",3.1,"bold")
+            p.text(x,band+12,f"{trial.turns:.3f} turns  /  {trial.diameter:.2f} mm gauge",3.0)
 
 
 def pages_for(rows, paper, dimensions):
