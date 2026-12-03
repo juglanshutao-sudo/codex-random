@@ -4,6 +4,8 @@ import hashlib
 import itertools
 import json
 import math
+import os
+import tempfile
 import re
 import sys
 from decimal import Decimal, InvalidOperation
@@ -167,6 +169,26 @@ def solve(p):
     return dict(counts, minimum_edits=best, minimum_choices=opt)
 
 
+def save_ticket(path, document):
+    """Publish a fully written file without replacing an existing file or alias."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".ward-", delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(document, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        try:
+            os.link(temporary, path)
+        except FileExistsError as exc:
+            raise ValueError("保存路径已占用，请另选新文件") from exc
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description="比较器修理间 · 查看、跟踪、提交修线和验票")
     sub = ap.add_subparsers(dest="action", required=True)
@@ -203,7 +225,7 @@ def main():
             changes[name] = int(num)
         result = certificate(p,args.input,changes)
         if args.save:
-            args.save.write_text(json.dumps(result, indent=2)+"\n",encoding="utf-8")
+            save_ticket(args.save, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

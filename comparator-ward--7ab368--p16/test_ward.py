@@ -1,5 +1,9 @@
 import itertools
 import json
+import os
+import concurrent.futures
+from unittest.mock import patch
+import ward
 import subprocess
 import sys
 import tempfile
@@ -34,6 +38,38 @@ class WardTest(unittest.TestCase):
             doc["repaired"]["layers"][0] = []
             cert.write_text(json.dumps(doc))
             self.assertNotEqual(invoke("verify", TUTORIAL, cert).returncode, 0)
+
+    def test_save_keeps_source_files_and_occupied_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "puzzle.json"
+            source.write_bytes(TUTORIAL.read_bytes())
+            existing = root / "ticket.json"
+            existing.write_bytes(b"prior ticket")
+            symlink = root / "alias.json"
+            symlink.symlink_to(source)
+            hardlink = root / "hardlink.json"
+            os.link(source, hardlink)
+            for target in (source, existing, symlink, hardlink, root / "absent" / "out"):
+                out = invoke("submit", source, "0101", "M=2", "--save", target)
+                self.assertEqual(out.returncode, 2, out.stdout)
+            self.assertEqual(source.read_bytes(), TUTORIAL.read_bytes())
+            self.assertEqual(existing.read_bytes(), b"prior ticket")
+            self.assertEqual(list(root.glob(".ward-*")), [])
+
+    def test_failed_flush_and_concurrent_creation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cert = root / "ticket.json"
+            with patch.object(ward.os, "fsync", side_effect=OSError("full")):
+                with self.assertRaises(OSError):
+                    ward.save_ticket(cert, {"doc":1})
+            self.assertEqual(list(root.iterdir()), [])
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                futures = [pool.submit(invoke, "submit", TUTORIAL, "0101", "M=2",
+                                       "--save", cert) for _ in range(2)]
+                self.assertEqual(sorted(f.result().returncode for f in futures), [0, 2])
+            self.assertEqual(invoke("verify", TUTORIAL, cert).returncode, 0)
 
     def test_requires_original_failure(self):
         r = invoke("submit", TUTORIAL, "0001", "M=2")
