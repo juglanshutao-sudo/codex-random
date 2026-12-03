@@ -1,9 +1,9 @@
 {
   "batch_id": "20261202-f706594b80d9",
-  "source_commit": "e16f72a85e2d61bf1c548df47f555c4523379f47",
+  "source_commit": "5431cfb2f9a83bd15aa21afcd6972cf99b2caa69",
   "environment": "Python 3.12.14, Node 24.22.3, Chromium 156, Linux x86_64",
   "method": "Each project was extracted independently via git archive REV:path into a temporary directory. Commands were run from that directory. The external QTI player cache was checked against the pinned npm integrity and module SHA-256. Per-project reports contain full acceptance observations and limits.",
-  "successful_commands": 50,
+  "successful_commands": 51,
   "projects": [
     {
       "slot": "P01",
@@ -12,13 +12,13 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 0.828,
+          "seconds": 0.971,
           "unittest_count": 14
         },
         {
           "command": "python study.py invert examples/pressures.csv --output run/inverted.csv",
           "exit_code": 0,
-          "seconds": 0.148
+          "seconds": 0.163
         }
       ]
     },
@@ -29,13 +29,13 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 2.525,
+          "seconds": 3.039,
           "unittest_count": 10
         },
         {
           "command": "python flash.py --fit-clock --offset -.0016656 --seed 0 --out flash-output",
           "exit_code": 0,
-          "seconds": 0.557
+          "seconds": 0.592
         }
       ]
     },
@@ -46,13 +46,13 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 7.941,
+          "seconds": 8.176,
           "unittest_count": 13
         },
         {
           "command": "python -B copyfloor.py solve examples/double-fanout.json --distance",
           "exit_code": 0,
-          "seconds": 3.549
+          "seconds": 3.497
         }
       ]
     },
@@ -63,13 +63,13 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 5.869,
+          "seconds": 5.559,
           "unittest_count": 13
         },
         {
           "command": "python3 lexicon.py demo",
           "exit_code": 0,
-          "seconds": 0.061
+          "seconds": 0.04
         }
       ]
     },
@@ -80,18 +80,18 @@
         {
           "command": "python3 -B -m unittest discover -s tests -q",
           "exit_code": 0,
-          "seconds": 3.302,
+          "seconds": 3.123,
           "unittest_count": 17
         },
         {
           "command": "python3 -B tools/contrast_probe.py",
           "exit_code": 0,
-          "seconds": 0.578
+          "seconds": 0.355
         },
         {
           "command": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts",
           "exit_code": 0,
-          "seconds": 0.275
+          "seconds": 0.305
         }
       ]
     },
@@ -102,18 +102,18 @@
         {
           "command": "python3 -B -m unittest discover -s tests -q",
           "exit_code": 0,
-          "seconds": 0.591,
+          "seconds": 0.614,
           "unittest_count": 15
         },
         {
           "command": "python3 -B tools/verify_diff.py",
           "exit_code": 0,
-          "seconds": 0.174
+          "seconds": 0.182
         },
         {
           "command": "python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown",
           "exit_code": 0,
-          "seconds": 0.043
+          "seconds": 0.053
         }
       ]
     },
@@ -124,18 +124,18 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 1.196,
+          "seconds": 1.122,
           "unittest_count": 15
         },
         {
           "command": "python3 -B tools/compare_strategies.py",
           "exit_code": 0,
-          "seconds": 0.515
+          "seconds": 0.585
         },
         {
           "command": "python spectrum.py --out audit-output",
           "exit_code": 0,
-          "seconds": 0.06
+          "seconds": 0.082
         }
       ]
     },
@@ -146,28 +146,28 @@
         {
           "command": "python3 -B -m unittest discover -s tests -q",
           "exit_code": 0,
-          "seconds": 0.879,
+          "seconds": 0.854,
           "unittest_count": 16
         },
         {
           "command": "python press.py convert examples/field-notes.gift -o bank.zip",
           "exit_code": 0,
-          "seconds": 0.051
+          "seconds": 0.057
         },
         {
           "command": "python -B press.py convert examples/decimal.gift -o decimal.zip",
           "exit_code": 0,
-          "seconds": 0.062
+          "seconds": 0.045
         },
         {
           "command": "python -B press.py review examples/decimal.gift decimal.zip --responses -o decimal.csv",
           "exit_code": 0,
-          "seconds": 0.046
+          "seconds": 0.045
         },
         {
           "command": "python -B tools/player_check.py decimal.zip decimal.csv --cache <verified-player-cache> --chromium /usr/bin/chromium -o score.json",
           "exit_code": 0,
-          "seconds": 8.389
+          "seconds": 8.124
         }
       ]
     },
@@ -178,27 +178,27 @@
         {
           "command": "node tests/game.mjs",
           "exit_code": 0,
-          "seconds": 0.049
+          "seconds": 0.076
         },
         {
           "command": "node tests/risk.mjs",
           "exit_code": 0,
-          "seconds": 0.039
+          "seconds": 0.079
         },
         {
           "command": "node tests/variations.mjs",
           "exit_code": 0,
-          "seconds": 0.098
+          "seconds": 0.061
         },
         {
           "command": "python3 -B tests/browser.py",
           "exit_code": 0,
-          "seconds": 12.921
+          "seconds": 12.578
         },
         {
           "command": "python3 -B tests/variations_browser.py",
           "exit_code": 0,
-          "seconds": 9.078
+          "seconds": 9.668
         }
       ]
     },
@@ -209,13 +209,13 @@
         {
           "command": "python3 -B -m unittest discover -s tests -q",
           "exit_code": 0,
-          "seconds": 0.452,
+          "seconds": 0.453,
           "unittest_count": 27
         },
         {
           "command": "python3 -B compare.py examples/repack-shift.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --from 2024-01-02T08:00:00Z --to 2024-01-02T14:00:00Z --format csv",
           "exit_code": 0,
-          "seconds": 0.05
+          "seconds": 0.047
         }
       ]
     },
@@ -226,17 +226,17 @@
         {
           "command": "node tests/geometry.cjs",
           "exit_code": 0,
-          "seconds": 0.096
+          "seconds": 0.1
         },
         {
           "command": "node tests/calibration.cjs",
           "exit_code": 0,
-          "seconds": 0.06
+          "seconds": 0.034
         },
         {
           "command": "python3 -B tests/end_to_end.py",
           "exit_code": 0,
-          "seconds": 5.005
+          "seconds": 4.81
         }
       ]
     },
@@ -247,17 +247,17 @@
         {
           "command": "python3 -B tests/v0.py",
           "exit_code": 0,
-          "seconds": 0.02
+          "seconds": 0.026
         },
         {
           "command": "python3 -B tests/performance.py --output root-check",
           "exit_code": 0,
-          "seconds": 19.253
+          "seconds": 19.773
         },
         {
           "command": "python3 -B tests/score.py --output root-score",
           "exit_code": 0,
-          "seconds": 16.132
+          "seconds": 16.331
         }
       ]
     },
@@ -268,23 +268,23 @@
         {
           "command": "python3 -B -m unittest discover -q",
           "exit_code": 0,
-          "seconds": 1.436,
+          "seconds": 1.413,
           "unittest_count": 23
         },
         {
           "command": "python3 -B validate.py",
           "exit_code": 0,
-          "seconds": 0.544
+          "seconds": 0.634
         },
         {
           "command": "python3 -B validate_cores.py",
           "exit_code": 0,
-          "seconds": 0.046
+          "seconds": 0.049
         },
         {
           "command": "python3 -B atoms.py replay examples/cores/borrowed-name.nom examples/cores/borrowed-name.core.json",
           "exit_code": 0,
-          "seconds": 0.052
+          "seconds": 0.048
         }
       ]
     },
@@ -295,13 +295,13 @@
         {
           "command": "python3 -B -m unittest discover -s tests -q",
           "exit_code": 0,
-          "seconds": 0.316,
+          "seconds": 0.382,
           "unittest_count": 9
         },
         {
           "command": "python3 -B tools/oracle.py",
           "exit_code": 0,
-          "seconds": 0.035
+          "seconds": 0.028
         }
       ]
     },
@@ -312,29 +312,34 @@
         {
           "command": "python3 -B tests/test_filing_map.py",
           "exit_code": 0,
-          "seconds": 1.637,
+          "seconds": 1.572,
           "unittest_count": 14
         },
         {
           "command": "python3 -B tests/test_comparison.py",
           "exit_code": 0,
-          "seconds": 0.867,
+          "seconds": 0.924,
           "unittest_count": 9
+        },
+        {
+          "command": "python3 -B tests/test_review_visibility.py",
+          "exit_code": 0,
+          "seconds": 2.048
         },
         {
           "command": "python3 -B tests/release_oracle.py",
           "exit_code": 0,
-          "seconds": 0.048
+          "seconds": 0.08
         },
         {
           "command": "python3 -B tests/official_oracle.py demo/official-map.json",
           "exit_code": 0,
-          "seconds": 0.053
+          "seconds": 0.054
         },
         {
           "command": "python3 -B compare_filings.py --before-rr examples/releases/2021-11-18/rr.xml --before-exceptions examples/releases/2021-11-18/repex.xml --after-rr examples/releases/2022-02-09/rr.xml --after-exceptions examples/releases/2022-02-09/repex.xml --watchlist examples/releases/fixed-watchlist.txt",
           "exit_code": 0,
-          "seconds": 0.063
+          "seconds": 0.052
         }
       ]
     },
@@ -345,23 +350,23 @@
         {
           "command": "python3 -B tests/test_game.py",
           "exit_code": 0,
-          "seconds": 0.288,
+          "seconds": 0.129,
           "unittest_count": 7
         },
         {
           "command": "python3 -B tests/oracle.py",
           "exit_code": 0,
-          "seconds": 0.479
+          "seconds": 0.417
         },
         {
           "command": "python3 -B tests/tablebase_audit.py",
           "exit_code": 0,
-          "seconds": 0.399
+          "seconds": 0.437
         },
         {
           "command": "python3 -B tests/browser_flow.py --evidence root-check",
           "exit_code": 0,
-          "seconds": 7.93
+          "seconds": 8.174
         }
       ]
     }
