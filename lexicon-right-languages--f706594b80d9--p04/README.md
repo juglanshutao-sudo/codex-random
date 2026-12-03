@@ -119,3 +119,5 @@ python3 plot_results.py
 | V3 | 固定 CMUdict 样本及三个等边际对照，复核完整语言、状态最小性、8 个文件散列与 40 轮构建、重开和查询记录。13 项自动化测试通过。[结果](evidence/cmudict/files.csv) · [测试日志](evidence/tests-v3.txt) | 结论限于该抽样、对照过程及 LXR1；真实数据的词内关联含多种来源。 |
 
 V1 冻结后的三份独立评审分别验证了问题范围、有序增量实现及整套实验的复现。V2 的剂量计数和单族边界来自这些评审核查。[问题与文献](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

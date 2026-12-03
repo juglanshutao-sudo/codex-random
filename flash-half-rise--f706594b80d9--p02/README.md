@@ -79,4 +79,6 @@ python joint_study.py --out joint-output
 - [逐试验原始估计](evidence/trials.csv) · [分组偏差、方差、绝对误差 95 分位及超限频率](evidence/groups.csv)
 - [空间/时间收敛与热量守恒](evidence/convergence.csv) · [无噪声误差分解](evidence/ablation.csv) · [V1 自动测试](evidence/tests-v1.txt) · [V2 边界修复与配对复跑](evidence/v2-replay.txt) · [V3 自动测试](evidence/tests-v3.txt) · [V3 配对与复跑核对](evidence/v3-replay.txt)
 
-V1 独立评审涵盖[问题与文献](reviews/literature.md)、[方法与实现](reviews/method.md)及[复现](reviews/reproduction.md)。V2 已针对两项反例修订。V3 等待独立复验，见[项目记录](project.json)。
+V1 独立评审涵盖[问题与文献](reviews/literature.md)、[方法与实现](reviews/method.md)及[复现](reviews/reproduction.md)。V2 已针对两项反例修订。V3 的三份终验见[项目记录](project.json)。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

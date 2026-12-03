@@ -5,8 +5,26 @@
   "category": "G",
   "core_mechanism": "快照、单槽破环及追踪已保存副本的标量并行赋值调度，与结构下界和两种独立编码的最短状态搜索逐例对照。",
   "version": "V3",
-  "status": "ready_for_independent_recheck",
+  "status": "已通过独立复验",
   "run": "python -B copyfloor.py solve examples/double-fanout.json --distance",
   "demo": "evidence/v3/double-fanout.txt",
-  "review": "reviews/reproduction.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "0a295ce5b5103aac11e33f224ea17eaa22154dc9",
+  "independent_review": {
+    "frozen_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      {
+        "reviewer": "/root/literature_review",
+        "report": "reviews/final-literature.md"
+      },
+      {
+        "reviewer": "/root/method_review",
+        "report": "reviews/final-method.md"
+      },
+      {
+        "reviewer": "/root/repro_review",
+        "report": "reviews/final-reproduction.md"
+      }
+    ]
+  }
 }

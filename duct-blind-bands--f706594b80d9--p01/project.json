@@ -7,14 +7,32 @@
   "category": "F",
   "core_mechanism": "同步复声压的平面行波分解、按行列式择优的探头对和三点复数最小二乘的配对扫频比较",
   "version": "V3",
-  "status": "V3 ready for independent re-verification",
+  "status": "已通过独立复验",
   "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
   "verify": "python -m unittest -v && python audit.py results",
   "demo": "results/blind-bands.png",
-  "review": "reviews/reproduction.md",
+  "review": "reviews/README.md",
   "reviews": [
-    "reviews/literature.md",
-    "reviews/method.md",
-    "reviews/reproduction.md"
-  ]
+    "reviews/final-literature.md",
+    "reviews/final-method.md",
+    "reviews/final-reproduction.md"
+  ],
+  "validated_source_commit": "00b604b449b630812706c07705481243e7927123",
+  "independent_review": {
+    "frozen_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      {
+        "reviewer": "/root/literature_review",
+        "report": "reviews/final-literature.md"
+      },
+      {
+        "reviewer": "/root/method_review",
+        "report": "reviews/final-method.md"
+      },
+      {
+        "reviewer": "/root/repro_review",
+        "report": "reviews/final-reproduction.md"
+      }
+    ]
+  }
 }

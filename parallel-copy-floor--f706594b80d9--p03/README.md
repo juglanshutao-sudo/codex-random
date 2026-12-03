@@ -73,3 +73,5 @@ python -B copyfloor.py audit --out /tmp/parallel-copy-v3
 - [扩展实验的 50,069 行 CSV](evidence/v3/extended-cases.csv.gz) · [分层汇总、可达状态数和语义校验数量](evidence/v3/extended-summary.json) · [当前测试日志](evidence/v3/tests.txt)
 - [V1 的 288 行 CSV](evidence/cases.csv) · [V1 汇总和零槽可达性](evidence/summary.json) · [V1 原始反例](evidence/counterexample.txt) · [事前假设和反驳条件](evidence/protocol.md)
 - [V0–V3 阶段记录与分工](evidence/stages.md) · [问题与文献评审](reviews/literature.md) · [方法评审](reviews/method.md) · [独立复现](reviews/reproduction.md)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。
