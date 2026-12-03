@@ -8,6 +8,7 @@ import random
 import statistics
 from pathlib import Path
 
+from diagnostics import diagnose
 from model import Shelf, check_probs, draw, fit, naive, optimal, pair, positive_int, replay, sale, validate_log
 
 ROOT = Path(__file__).resolve().parent
@@ -179,6 +180,7 @@ def main():
             shelf = Shelf.read(json.loads(args.design.read_text())["shelf"])
             counts = read_csv(args.log)
             data = fit(counts)
+            data["support"] = diagnose(counts, data)
             probs = (data["p_A"],data["p_B"],*data["switch"])
             if data["identified"]:
                 data["order"], data["predicted_daily_cost"] = optimal(probs,shelf)

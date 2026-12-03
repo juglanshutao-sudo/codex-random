@@ -3,14 +3,24 @@
   "project_id": "20261202-0f263ef70aef-P03",
   "batch_id": "20261202-0f263ef70aef",
   "category": "F",
-  "status": "V1 已冻结，待独立审查",
-  "version": "V1",
+  "status": "V2 审查修订已实测，准备深化",
+  "version": "V2",
   "summary": "双品缺货转购的识别条件、容量约束订货与配对留出客流实验",
   "core_mechanism": "按可售状态估计方向转购率、Bellman 递推枚举容量配置、整数前推反例",
-  "keywords": ["库存", "替代需求", "可识别性", "配对实验"],
+  "keywords": [
+    "库存",
+    "替代需求",
+    "可识别性",
+    "配对实验"
+  ],
   "run": "python3 -B study.py fit examples/sales.csv",
   "demo": "evidence/outcomes.png",
   "review": "reviews/README.md",
   "author": "/root/p03",
-  "evidence": ["STUDY.md", "evidence/summary.csv", "evidence/witness.json", "evidence/verification.txt"]
+  "evidence": [
+    "STUDY.md",
+    "evidence/summary.csv",
+    "evidence/witness.json",
+    "evidence/verification.txt"
+  ]
 }
