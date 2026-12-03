@@ -5,8 +5,18 @@
   "category": "G",
   "core_mechanism": "异名抽象的交换与新鲜性守卫、同一未知项悬置的分歧集、带 occurs check 的替换传播、独立绑定索引核查、带逐删地项见证的不可删冲突子集证书",
   "version": "V3",
-  "status": "ready_for_freeze",
+  "status": "已通过独立复验",
   "run": "python3 -B atoms.py replay examples/cores/borrowed-name.nom examples/cores/borrowed-name.core.json",
   "demo": "examples/cores/borrowed-name.core.json",
-  "review": "reviews/product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "bfe329f1b23a6149953fe0a2483846ec45359012",
+  "independent_review": {
+    "frozen_commit": "bfe329f1b23a6149953fe0a2483846ec45359012",
+    "reviewers": [
+      {
+        "reviewer": "/root/arts_topics",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
 }
