@@ -22,6 +22,14 @@
   const agrees = (r,e)=>predicts(r,e.a,e.b)===e.yes;
   const possible = g=>all.filter(r=>g.evidence.every(e=>agrees(r,e)));
   const last = g=>g.line[g.line.length-1];
+  function partition(pool, predecessor, card) {
+    const pass=[], reject=[];
+    for (const rule of pool) {
+      const group=predicts(rule,predecessor,card) ? pass : reject;
+      group.push(rule);
+    }
+    return {pass,reject};
+  }
   function random(seed) {
     let x=seed>>>0;
     return ()=>{ x=(x+0x6d2b79f5)>>>0; let t=Math.imul(x^(x>>>15),1|x);
@@ -55,6 +63,15 @@
   function move(g,action) {
     if (g.status!=='open') throw Error('本局已结束');
     const a=last(g), at=g.line.length-1, value=action.value;
+    const record={kind:action.kind,value};
+    if (action.compare !== undefined) {
+      const pair=action.compare, candidates=possible(g);
+      if (action.kind!=='test' || !Array.isArray(pair) || pair.length!==2 ||
+          pair[0]===pair[1] || !pair.every(r=>candidates.includes(r))) {
+        throw Error('待比较的假说必须为两条不同的相容规则');
+      }
+      record.compare=[...pair];
+    }
     if (action.kind==='test') {
       if (!cards.includes(value)||g.trials===0) throw Error('试牌不可用');
       const b=value, yes=predicts(g.secret,a,b);
@@ -74,7 +91,7 @@
         if (!g.seals) g.status='lost';
       }
     } else throw Error('未知动作');
-    g.actions.push({kind:action.kind,value});
+    g.actions.push(record);
     return g;
   }
   function replay(seed,actions) {
@@ -83,7 +100,7 @@
     for (const act of actions) move(g,act);
     return g;
   }
-  const api={suits,cards,rules,all,suit,rank,name,predicts,agrees,possible,last,create,move,replay};
+  const api={suits,cards,rules,all,suit,rank,name,predicts,agrees,possible,partition,last,create,move,replay};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Induction=api;
 })(globalThis);

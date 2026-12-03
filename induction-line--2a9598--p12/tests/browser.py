@@ -1,12 +1,19 @@
 """Exercise the offline UI. Run from the project root with Chromium + Playwright."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import argparse
+import tempfile
 import json
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 root = Path(__file__).resolve().parents[1]
-evidence = root / 'evidence'
+parser=argparse.ArgumentParser(description='重跑原版交互回归，生成新的本机证据')
+parser.add_argument('--output',type=Path,help='写入新截图和局谱的目录')
+args=parser.parse_args()
+evidence=args.output or Path(tempfile.mkdtemp(prefix='induction-recheck-'))
+evidence.mkdir(parents=True,exist_ok=True)
+print('重跑输出:', evidence)
 server=ThreadingHTTPServer(('127.0.0.1', 4442), partial(SimpleHTTPRequestHandler,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as p:

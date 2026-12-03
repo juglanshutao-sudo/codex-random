@@ -7,6 +7,12 @@ function printTape(path) {
   console.log('局号',g.seed,'· 开局：'+g.line.map(E.name).join(' → '));
   console.log('开局拒绝：'+g.evidence.filter(e=>!e.yes).map(e=>E.name(e.a)+' → '+E.name(e.b)).join('、'));
   for(const [i,act] of tape.actions.entries()){
+    if (act.compare) {
+      const pair=act.compare.map(r=>E.rules[r][0]);
+      const groups=E.partition(E.possible(g),E.last(g),act.value);
+      const names=pool=>pool.map(r=>E.rules[r][0]).join('、') || '无';
+      console.log('试出前比较：'+pair.join('、')+'　预测通过：'+names(groups.pass)+'　预测拒绝：'+names(groups.reject));
+    }
     E.move(g,act);
     console.log(i+1,g.lastMessage,'剩余候选：'+E.possible(g).map(r=>E.rules[r][0]).join('、'));
   }
