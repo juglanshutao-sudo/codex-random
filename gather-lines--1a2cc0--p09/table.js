@@ -12,7 +12,12 @@ function notify(text) {
 }
 function reset(id) {
   clearTimeout(timer); setup=id; states=[start(id)]; journal=[]; idx=0;
-  selected=null; direction=null; message=""; focusId=parse("b8");
+  selected=null; direction=null; message="";
+  const position=states[0];
+  const preferred=parse("b8");
+  focusId=position.board[preferred]===position.side
+    ? preferred
+    : position.board.findIndex(piece=>piece===position.side);
   $("setup").value=id; render(); schedule();
 }
 function visit(n) {
@@ -39,6 +44,16 @@ function analyze(selectedRay,s) {
   const trial=step(s,notation(selectedRay),states.slice(0,idx+1).map(key));
   const outcome=trial.winner===null?"":trial.winner===0?" 这手将成和棋。":" 走后"+sign(trial.winner)+"胜。";
   return dir+"线共 "+steps+" 子（"+members+"）。"+(capture?"可吃 ":"可到 ")+square(to)+"。"+outcome;
+}
+function revealLine(origin, ray) {
+  if (!window.matchMedia("(max-width:740px)").matches) return;
+  const visible=[cells[origin], $("lensText"), cells[ray.to]].filter(Boolean);
+  const bounds=visible.map(element=>element.getBoundingClientRect());
+  const top=Math.min(...bounds.map(rect=>rect.top))-10;
+  const bottom=Math.max(...bounds.map(rect=>rect.bottom))+10;
+  if (bottom-top>window.innerHeight) return;
+  if (top<0) window.scrollBy(0,top);
+  else if (bottom>window.innerHeight) window.scrollBy(0,bottom-window.innerHeight);
 }
 function handleCell(id) {
   const s=states[idx]; focusId=id;
@@ -107,7 +122,12 @@ function render() {
   paths.forEach((r,i)=>{
     const btn=document.createElement("button");btn.textContent=r.dir+" "+r.steps;
     btn.className=(r.issue?"":"valid")+(i===direction?" active":"");btn.setAttribute("aria-pressed",String(i===direction));
-    btn.onclick=()=>{direction=i;render();$("rays").children[i].focus({preventScroll:true});};
+    btn.onclick=()=>{
+      direction=i;
+      render();
+      $("rays").children[i].focus({preventScroll:true});
+      revealLine(selected,r);
+    };
     $("rays").append(btn);
   });
   $("records").replaceChildren();

@@ -1,12 +1,12 @@
 {
-  "project_id":"20261202-1a2cc08d37-P09",
-  "batch_id":"20261202-1a2cc08d37",
-  "title":"合队之线 · Gather Lines",
-  "category":"B",
-  "core_mechanism":"按整线双方棋子数确定位移，可越己子不可越敌子，以八邻连通决胜；提供逐线计数、原创反直觉残局与确定性电脑对手。",
-  "version":"V1",
-  "status":"V1 已冻结待独立评审",
-  "run":"python -m http.server 8000 --bind 127.0.0.1",
-  "demo":"index.html",
-  "review":"evidence/versions.md"
+  "project_id": "20261202-1a2cc08d37-P09",
+  "batch_id": "20261202-1a2cc08d37",
+  "title": "合队之线 · Gather Lines",
+  "category": "B",
+  "core_mechanism": "按整线双方棋子数确定位移，可越己子不可越敌子，以八邻连通决胜；提供逐线计数、原创反直觉残局与确定性电脑对手。",
+  "version": "V2",
+  "status": "矮屏读线及键盘进入已修正，待深化和独立复验",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/p10-v1.md"
 }
