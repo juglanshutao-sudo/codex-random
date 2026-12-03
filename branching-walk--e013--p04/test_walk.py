@@ -24,6 +24,14 @@ class WalkTest(unittest.TestCase):
         self.assertEqual(seconds[4], (2*72**2+7*108**2)//9)
         self.assertEqual(seconds[3], 36**2)
 
+    def test_exact_variance_order_and_six_step_growth(self):
+        counts, seconds = enumerate_moments()
+        for n in range(4):
+            self.assertEqual(seconds[n], counts[n]**2)
+        for n in range(4, 15):
+            self.assertLess(seconds[n], counts[n]*4*3**(n-1))
+        self.assertEqual(seconds[6]-counts[6]**2, 43488)
+
     def test_arrive_at_closed_tip(self):
         corner = [1, 1j, 1j, -1, -1, -1j, 1]
         completed = growth(7, Script(corner))

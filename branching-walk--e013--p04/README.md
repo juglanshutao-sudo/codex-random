@@ -62,3 +62,7 @@ Rosenbluth 生长和无偏重要性权重均来自既有研究。本项目贡献
 **文件入口**：`experiment.py` 负责独立随机流、采样、分组统计及报告，`exact.py` 为精确基准，`audit.py` 从压缩 CSV 反查区组与摘要，`test_walk.py` 包含边界与已知答案测试，`replay.py` 逐步重放。可用 `python3 plot.py` 从已保存的 JSON 重绘 PNG；仅绘图需要 Matplotlib 及中文字体。实测环境为 CPython 3.12.14。
 
 `evidence/attempts.csv.gz` 每行包含长度、算法、从 0 起算的区组和试次、权重、已接受步数及停止原因。`blocks.csv` 保留整数尝试数、权重和、平方和及失败数。`results.json` 保留完整精度估计和参数。[原始试次](evidence/attempts.csv.gz) · [区组](evidence/blocks.csv) · [机器可读摘要](evidence/results.json)
+
+## 独立评审后的修订
+
+[V2 理论边界与审计修复](V2.md) 给出各链长的方差序关系，并复现三种篡改预登记结论的失败样本。运行 `python3 -B check_tamper.py` 可验证审计器会拒绝这些副本。等期望查询数的追加实验使用[独立方案](COST-PLAN.md)。
