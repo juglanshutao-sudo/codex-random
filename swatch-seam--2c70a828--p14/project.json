@@ -1,0 +1,11 @@
+{
+  "title": "拼缝取样台 · Swatch Seam",
+  "category": "D",
+  "core_mechanism": "重叠 SSD 筛选源块；双支动态规划在 L 形重叠选择共同拐点；导出最终所有者与每个像素的素材坐标",
+  "project_id": "20261202-2c70a828-P14",
+  "batch_id": "20261202-2c70a828",
+  "version": "V1",
+  "status": "frozen_for_independent_review",
+  "run": "python -B swatch.py make samples/tideline.png prints/first --title Tideline --seed 731",
+  "demo": "demo/tideline/proof.png"
+}
