@@ -1,5 +1,4 @@
 import copy
-import itertools
 import json
 from pathlib import Path
 import subprocess
@@ -7,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from grove import BudgetError, InputError, check_saved, compare, new_tuples, parse, read_json
+from grove import BudgetError, InputError, check_saved, compare, parse, read_json
 
 HERE = Path(__file__).parent
 DEMO = read_json(HERE / "examples/assignment.json")
@@ -28,6 +27,17 @@ class GroveTests(unittest.TestCase):
         self.assertEqual(w["nodes"][2]["children"], [0, 1])
         self.assertEqual(w["nodes"][2]["right"]["rule_index"], 4)
         self.assertEqual(check_saved(alpha, machines, result)["distinct_subtrees"], 4)
+
+    def test_distinct_subtrees_independent_of_sharing(self):
+        alphabet, machines = parse(read_json(HERE / "examples/shared-leaves.json"))
+        orig = compare(alphabet, machines)
+        split = read_json(HERE / "examples/split-leaves-report.json")
+        for report in (orig, split):
+            summary = check_saved(alphabet, machines, report)
+            self.assertEqual((summary["node_count"], summary["distinct_subtrees"]), (3, 2))
+        split["witness"]["nodes"][0]["occurrences"] = 2
+        with self.assertRaisesRegex(InputError, "metadata"):
+            check_saved(alphabet, machines, split)
 
     def test_only_constants(self):
         left = dict(states=["NULL"], final=["NULL"], rules=[["c", [], "NULL"]])
@@ -64,10 +74,45 @@ class GroveTests(unittest.TestCase):
         self.assertEqual(w["nodes"][0]["occurrences"], 2**20)
         self.assertEqual(sum(n["occurrences"] for n in w["nodes"]), w["node_count"])
 
-    def test_tuple_generation_has_no_gaps_or_duplicates(self):
-        for rank in range(1, 5):
-            rows = [x for n in range(1, 5) for x in new_tuples(list(range(n)), rank)]
-            self.assertCountEqual(rows, itertools.product(range(4), repeat=rank))
+    def test_closure_and_sparse_high_rank(self):
+        obj = read_json(HERE / "examples/sparse-rank18.json")
+        alphabet, machines = parse(obj)
+        report = compare(alphabet, machines)
+        summary = check_saved(alphabet, machines, report)
+        self.assertEqual(summary["settled_pairs"], 3)
+        self.assertTrue(summary["double_trap_reachable"])
+        self.assertEqual(summary["unreachable_states"]["right"], ["ghost"])
+        original = copy.deepcopy(report)
+        for key, value in [("closure", report["closure"][:-1]), ("double_trap_reachable", False),
+                           ("settled_pairs", True), ("unreachable_states", {})]:
+            report = dict(original)
+            report[key] = value
+            with self.assertRaises(InputError):
+                check_saved(alphabet, machines, report)
+        obj["right"]["final"].append("Y")
+        self.assertEqual(compare(*parse(obj))["witness"]["node_count"], 1)
+        obj["right"]["final"].pop()
+        obj["left"]["rules"].append(["wide", ["A", "B"] * 9, "A"])
+        alphabet, machines = parse(obj)
+        different = compare(alphabet, machines)
+        summary = check_saved(alphabet, machines, different)
+        self.assertEqual((summary["accepted_by"], summary["node_count"]), ("left", 19))
+        self.assertEqual(different["witness"]["nodes"][-1]["children"], [0, 1] * 9)
+
+    def test_implicit_trap_without_nontrap_pairs_and_enormous_unused_rank(self):
+        for alphabet, bottom in [({}, False), ({"a": 0, "huge": 10**20}, True)]:
+            obj = dict(alphabet=alphabet, left=EMPTY, right=EMPTY)
+            alpha, machines = parse(obj)
+            report = compare(alpha, machines)
+            self.assertEqual(report["closure"], [])
+            self.assertEqual(check_saved(alpha, machines, report)["double_trap_reachable"], bottom)
+
+    def test_saturated_total_high_rank(self):
+        # Avoid false double-trap reachability when a single pair covers every tuple.
+        left = dict(states=["q"], rules=[["a", [], "q"], ["f", ["q"] * 19, "q"]], final=["q"])
+        alpha, machines = parse(dict(alphabet={"a": 0, "f": 19}, left=left, right=left))
+        report = compare(alpha, machines)
+        self.assertFalse(check_saved(alpha, machines, report)["double_trap_reachable"])
 
     def test_tampering(self):
         alphabet, machines = parse(DEMO)

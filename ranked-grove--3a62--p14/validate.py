@@ -3,7 +3,7 @@ import csv
 import itertools
 import random
 import sys
-from grove import compare, parse
+from grove import check_saved, compare, parse
 from oracle import closure_by_height, oracle_layers
 
 
@@ -39,7 +39,9 @@ def cases():
 
 
 def check_id(label, obj):
-    result = compare(*parse(obj))
+    alphabet, machines = parse(obj)
+    result = compare(alphabet, machines)
+    check_saved(alphabet, machines, result)
     closure = closure_by_height(obj)
     equivalent = all((a in obj["left"]["final"]) == (b in obj["right"]["final"]) for a, b in closure)
     assert equivalent == result["equivalent"], label

@@ -1,4 +1,5 @@
 """Ranked Grove: minimum-size separators for partial deterministic tree automata."""
+from collections import defaultdict
 import argparse
 import heapq
 import itertools
@@ -140,65 +141,151 @@ def certificate(alphabet, machines, parent, goal):
     return replay(alphabet, machines, dag)
 
 
-def new_tuples(settled, rank):
-    """Choose the first occurrence of the newest child; every ordered tuple occurs once."""
-    previous = range(len(settled) - 1)
-    all_ids = range(len(settled))
-    newest = (len(settled) - 1,)
-    positions = range(rank) if previous else range(1)
-    for first in positions:
-        pools = [previous] * first + [newest] + [all_ids] * (rank - first - 1)
-        for indices in itertools.product(*pools):
-            yield tuple(settled[i] for i in indices)
+class Work:
+    def __init__(self, budget):
+        require(type(budget) is int and budget > 0, "budget must be a positive integer")
+        self.limit = budget
+        self.used = 0
+
+    def charge(self, cost):
+        self.used += cost
+        if self.used > self.limit:
+            raise BudgetError("transition work limit reached; increase --budget and retry")
+
+
+def has_uncovered_tuple(count, rank, covered):
+    """Test count**rank > covered without constructing an enormous integer."""
+    if count > 1 and rank >= covered.bit_length():
+        return True
+    return pow(count, rank) > covered
+
+
+def equivalence_facts(alphabet, machines, pairs, covered):
+    # A minimal double-trap tree has no double-trap child.
+    bottom = any(has_uncovered_tuple(len(pairs), rank, covered.get(op, 0))
+                 for op, rank in alphabet.items())
+    unreachable = {side: sorted(machine.states - {pair[i] for pair in pairs})
+                   for i, (side, machine) in enumerate(zip(("left", "right"), machines))}
+    return {"settled_pairs": len(pairs) + int(bottom), "double_trap_reachable": bottom,
+            "ground_universe_empty": 0 not in alphabet.values(), "unreachable_states": unreachable}
 
 
 def compare(alphabet, machines, budget=2_000_000):
-    require(type(budget) is int and budget > 0, "budget must be a positive integer")
-    pending, best, parent, sizes, settled = [], {}, {}, {}, []
+    work = Work(budget)
+    pending, best, parent, sizes = [], {}, {}, {}
     serial = itertools.count()
-    work = 0
+    covered = defaultdict(int)
+    by_state = [defaultdict(list), defaultdict(list)]
+    uses = defaultdict(list)
+    for side, machine in enumerate(machines):
+        for op, expected in machine.rules:
+            for pos, state in enumerate(expected):
+                uses[side, state].append((op, expected, pos))
 
-    def candidate(op, children):
-        nonlocal work
-        work += 1 + len(children)
-        if work > budget:
-            raise BudgetError("transition work limit reached; increase --budget and retry")
-        pair = tuple(machine.transition(op, tuple(child[i] for child in children))[0]
-                     for i, machine in enumerate(machines))
+    def candidate(op, children, side):
+        work.charge(1 + len(children))
+        left_args = tuple(child[0] for child in children)
+        left = machines[0].transition(op, left_args)[0]
+        if side == 1 and left is not None:
+            return  # This entire tuple is also lifted from its left rule.
+        right = machines[1].transition(op, tuple(child[1] for child in children))[0]
+        pair = (left, right)
+        if pair == (None, None):
+            return
+        covered[op] += 1
         cost = 1 + sum(sizes[child] for child in children)
         if pair not in parent and (pair not in best or cost < best[pair]):
             best[pair] = cost
             heapq.heappush(pending, (cost, next(serial), pair, op, children))
 
-    symbols = sorted(alphabet.items())
-    for op, rank in symbols:
+    for op, rank in sorted(alphabet.items()):
         if rank == 0:
-            candidate(op, ())
+            candidate(op, (), None)
     while pending:
         cost, _, pair, op, children = heapq.heappop(pending)
         if pair in parent or cost != best[pair]:
             continue
         parent[pair] = (op, children)
         sizes[pair] = cost
-        settled.append(pair)
         if (pair[0] in machines[0].final) != (pair[1] in machines[1].final):
             return {"equivalent": False, "metric": "unfolded-nodes",
-                    "settled_pairs": len(settled), "transition_work": work,
+                    "settled_pairs": len(parent), "transition_work": work.used,
                     "witness": certificate(alphabet, machines, parent, pair)}
-        for op, rank in symbols:
-            if rank > 0:
-                if rank + 1 > budget - work:
-                    raise BudgetError("transition work limit reached; increase --budget and retry")
-                for args in new_tuples(settled, rank):
-                    candidate(op, args)
-    unreachable = {side: sorted(machine.states - {pair[i] for pair in settled})
-                   for i, (side, machine) in enumerate(zip(("left", "right"), machines))}
-    return {"equivalent": True, "metric": "unfolded-nodes", "settled_pairs": len(settled),
-            "transition_work": work, "ground_universe_empty": not settled,
-            "unreachable_states": unreachable}
+        for side, state in enumerate(pair):
+            by_state[side][state].append(pair)
+            for op, expected, first in uses[side, state]:
+                work.charge(1 + len(expected))
+                pools = []
+                for pos, wanted in enumerate(expected):
+                    pool = by_state[side][wanted]
+                    if first == pos:
+                        pool = (pair,)
+                    elif pos < first and wanted == state:
+                        pool = pool[:-1]
+                    if not pool:
+                        break
+                    pools.append(pool)
+                else:
+                    for args in itertools.product(*pools):
+                        candidate(op, args, side)
+
+    ids = {pair: i for i, pair in enumerate(parent)}
+    closure = [{"pair": list(pair), "symbol": op, "children": [ids[c] for c in children]}
+               for pair, (op, children) in parent.items()]
+    return {"equivalent": True, "metric": "unfolded-nodes", "transition_work": work.used,
+            **equivalence_facts(alphabet, machines, parent, covered), "closure": closure}
 
 
-def check_saved(alphabet, machines, report):
+def verify_closure(alphabet, machines, report, budget):
+    work = Work(budget)
+    rows = report.get("closure")
+    require(isinstance(rows, list), "equivalence report requires a closure list; regenerate with compare")
+    pairs, known = [], set()
+    by_state = [defaultdict(list), defaultdict(list)]
+    for i, row in enumerate(rows):
+        path = f"closure[{i}]"
+        fields(row, ("pair", "symbol", "children"), path)
+        op, children = row["symbol"], row["children"]
+        require(name(op) and op in alphabet, f"{path}: undeclared symbol")
+        require(isinstance(children, list) and len(children) == alphabet[op]
+                and all(type(c) is int and 0 <= c < i for c in children),
+                f"{path}: invalid ordered child references")
+        work.charge(1 + len(children))
+        pair = tuple(machine.transition(op, tuple(pairs[c][side] for c in children))[0]
+                     for side, machine in enumerate(machines))
+        require(list(pair) == row["pair"] and pair != (None, None) and pair not in known,
+                f"{path}: incorrect, duplicate or double-trap pair")
+        require((pair[0] in machines[0].final) == (pair[1] in machines[1].final),
+                f"{path}: final states disagree")
+        pairs.append(pair)
+        known.add(pair)
+        for side, state in enumerate(pair):
+            by_state[side][state].append(pair)
+
+    # Independent of search order: use the complete submitted relation at once.
+    covered = defaultdict(int)
+    for side, machine in enumerate(machines):
+        for (op, expected), (result, _) in machine.rules.items():
+            work.charge(1 + len(expected))
+            pools = [by_state[side][state] for state in expected]
+            for args in itertools.product(*pools):
+                work.charge(1 + len(expected))
+                other = machines[1 - side].transition(op, tuple(c[1 - side] for c in args))[0]
+                if side == 1 and other is not None:
+                    continue
+                target = (result, other) if side == 0 else (other, result)
+                require(target in known, f"closure omits {target!r} generated by symbol {op!r}")
+                covered[op] += 1
+    facts = equivalence_facts(alphabet, machines, pairs, covered)
+    for key, value in facts.items():
+        require(json.dumps(report.get(key), sort_keys=True) == json.dumps(value, sort_keys=True),
+                f"equivalence metadata disagrees with closure: {key}")
+    return {"verified": "language equivalence", **facts, "verification_work": work.used}
+
+
+def check_saved(alphabet, machines, report, budget=2_000_000):
+    if isinstance(report, dict) and report.get("equivalent") is True:
+        return verify_closure(alphabet, machines, report, budget)
     require(isinstance(report, dict) and report.get("equivalent") is False,
             "replay requires a comparison report with a distinguishing witness")
     witness = report.get("witness")
@@ -211,9 +298,14 @@ def check_saved(alphabet, machines, report):
     # JSON serialization distinguishes booleans from integers when verifying numeric claims.
     require(json.dumps(actual, sort_keys=True) == json.dumps(witness, sort_keys=True),
             "witness metadata disagrees with replay; regenerate the report from the original input")
+    structural_ids = {}
+    row_ids = []
+    for row in actual["nodes"]:
+        key = (row["symbol"], tuple(row_ids[c] for c in row["children"]))
+        row_ids.append(structural_ids.setdefault(key, len(structural_ids)))
     return {"verified": "distinguishing run", "accepted_by": actual["accepted_by"],
             "node_count": actual["node_count"], "edge_height": actual["edge_height"],
-            "distinct_subtrees": len(actual["nodes"])}
+            "distinct_subtrees": len(structural_ids)}
 
 
 def main():
@@ -222,8 +314,9 @@ def main():
     cmp = commands.add_parser("compare", help="decide equivalence and find a minimum-node witness")
     cmp.add_argument("input", help="automaton pair JSON")
     cmp.add_argument("--budget", type=int, default=2_000_000, help="transition work units (default 2000000)")
-    check = commands.add_parser("replay", help="verify every certificate node against the original rules")
+    check = commands.add_parser("replay", help="verify a distinguishing run or an equivalence closure against the original rules")
     check.add_argument("input")
+    check.add_argument("--budget", type=int, default=2_000_000, help="equivalence closure work limit")
     check.add_argument("report", help="JSON output of compare")
     args = cli.parse_args()
     try:
@@ -231,7 +324,7 @@ def main():
         if args.command == "compare":
             result = compare(alphabet, machines, args.budget)
         else:
-            result = check_saved(alphabet, machines, read_json(args.report))
+            result = check_saved(alphabet, machines, read_json(args.report), args.budget)
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0
     except InputError as exc:
