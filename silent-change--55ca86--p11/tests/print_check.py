@@ -1,9 +1,9 @@
 """Check both actual A4 output pages and make a review contact sheet."""
-import re,subprocess,tempfile
+import re,subprocess,tempfile,json
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
-e=root/'evidence'/'v1'
+e=root/'evidence'/json.loads((root/'project.json').read_text())['version'].lower()
 report=[]
 for f in sorted((root/'demo').glob('*.pdf')):
     info=subprocess.check_output(['pdfinfo',str(f)],text=True)

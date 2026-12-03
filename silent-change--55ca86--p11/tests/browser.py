@@ -6,7 +6,9 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-E=ROOT/'evidence'/'v1'
+version=json.loads((ROOT/'project.json').read_text())['version'].lower()
+E=ROOT/'evidence'/version
+E.mkdir(exist_ok=True)
 D=ROOT/'demo'
 def fire(page,cmd):
     for i,a in enumerate(cmd):
@@ -44,17 +46,17 @@ with sync_playwright() as pw:
                 page.click('#reset')
                 pdf(page,name+'-blank.pdf')
         fire(page,('C','hold'))
-        assert '静默拍' in page.locator('#notice').inner_text() and page.locator('#count').inner_text()=='00 / 06'
+        assert '静默拍' in page.locator('#notice').inner_text() and page.locator('#count').inner_text()=='已发令 00 / 06 拍'
         cmds=json.loads((D/'lights-up.json').read_text())
         for command in cmds[:3]:fire(page,command)
-        assert page.locator('#count').inner_text()=='03 / 06'
+        assert page.locator('#count').inner_text()=='已发令 03 / 06 拍'
         page.reload()
-        assert page.locator('#count').inner_text()=='03 / 06'
+        assert page.locator('#count').inner_text()=='已发令 03 / 06 拍'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.evaluate('window.scrollTo(0,0)')
         page.screenshot(path=E/(label+'.png'))
         page.click('#undo')
-        assert page.locator('#count').inner_text()=='02 / 06'
+        assert page.locator('#count').inner_text()=='已发令 02 / 06 拍'
         for command in cmds[2:]:fire(page,command)
         assert '换景完成' in page.locator('#go').inner_text()
         with page.expect_download() as save:
@@ -62,12 +64,12 @@ with sync_playwright() as pw:
         assert json.loads(Path(save.value.path()).read_text())==cmds
         if label=='desktop':pdf(page,'lights-up-called.pdf')
         page.click('#reset')
-        assert page.locator('#count').inner_text()=='00 / 06'
+        assert page.locator('#count').inner_text()=='已发令 00 / 06 拍'
         page.set_input_files('#upload',D/'lights-up.json')
         page.wait_for_function("document.querySelector('#notice').textContent.includes('导入验解通过')")
         page.set_input_files('#upload',{'name':'bad.json','mimeType':'application/json','buffer':b'[["C","hold"]]'})
         page.wait_for_function("document.querySelector('#notice').textContent.includes('导入失败')")
-        assert page.locator('#count').inner_text()=='06 / 06'
+        assert page.locator('#count').inner_text()=='已发令 06 / 06 拍'
         assert not failures,failures
         print(label,w,h,'three scene wins, quiet rejection, rollback, reload, full export/import and invalid-file rollback; screenshot verified')
         page.close()

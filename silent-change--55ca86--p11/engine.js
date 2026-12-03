@@ -60,7 +60,12 @@
       history.push({beat:i+1,cmd:[...cmd],state:tx.state,...explain(p,state,tx.state,i+1,cmd)});
       state=tx.state;
     }
-    return {state,history,win:wins(p,state)};
+    const win=wins(p,state);
+    let phase='rehearsing';
+    if(win) phase='won';
+    else if(commands.length===p.limit) phase='missed';
+    else if(!commands.length) phase='blank';
+    return {state,history,win,phase};
   }
   function search(p,start=p.start, elapsed=0) {
     if(wins(p,start)) return {path:[],count:1,layers:[]};

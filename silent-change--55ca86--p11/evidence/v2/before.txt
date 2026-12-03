@@ -1,0 +1,4 @@
+{"case": "blank", "input": [], "screen": "第 1 拍　可发声", "import_receipt": "导入了 0 拍有效指令，可继续排练。", "counter": "00 / 03", "pdf_page1_and_page2": [true, false], "print_label": "　　空白排练谱布景架▲铜雨棚P "}
+{"case": "prefix", "input": [["T", "hold"]], "screen": "第 2 拍　可发声", "import_receipt": "导入了 1 拍有效指令，可继续排练。", "counter": "01 / 03", "pdf_page1_and_page2": [true, false], "print_label": "　　排练中布景架▲铜雨棚P 候场"}
+{"case": "missed", "input": [["hold", "hold"], ["hold", "hold"], ["hold", "hold"]], "screen": "本次亮灯未就位", "import_receipt": "导入了 3 拍有效指令，可继续排练。", "counter": "03 / 03", "pdf_page1_and_page2": [false, false], "print_label": "　　排练中布景架▲铜雨棚P 候场"}
+{"case": "won", "input": [["T", "hold"], ["flip", "hold"], ["C", "hold"]], "screen": "已亮灯 · 两块景片就位", "import_receipt": "导入验解通过 · 两车均已就位。", "counter": "03 / 03", "pdf_page1_and_page2": [false, false], "print_label": "　　已验解布景架▲铜雨棚P 候场"}
