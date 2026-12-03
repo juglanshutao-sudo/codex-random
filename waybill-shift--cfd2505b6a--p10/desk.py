@@ -83,7 +83,14 @@ def page(state, message="", error=False, static=False):
     for car in cars:
         dest, cargo, hold = current_bill(car)
         cards.append(f'<article class="card"><b class="carname">{esc(car["id"])}</b><p>{esc(car["owner"])} · {esc(car["type"])} · {car["length"]} 尺 · 第 {car["face"]}/4 面</p><p>现址　{esc(car["track"] or ("列上 · "+station))}<br>送往　{esc(dest)}<br>货载　{esc(cargo)}</p><small>最早可取　班 {car["ready"]} · 交付后留 {hold} 班</small></article>')
-    archives="".join(f'<details class="man"><summary>第 {old["no"]} 班 · {esc(old["route"][0])} → {esc(old["route"][old["cursor"]])} · {len(old["receipts"])} 张作业回执</summary>{manifest(old)}</details>' for old in reversed(state["archive"]))
+    archived = []
+    for old in reversed(state["archive"]):
+        no_old = old["no"]
+        link = "" if static else f'<a class="receipt-link" href="/handoff/{no_old}">查看第 {no_old} 班交接收据</a>'
+        archived.append(f'<div class="man">{link}<details><summary>第 {no_old} 班 · {esc(old["route"][0])} → {esc(old["route"][old["cursor"]])} · {len(old["receipts"])} 张作业回执</summary>{manifest(old)}</details></div>')
+    archives = "".join(archived)
+    if closed and not static:
+        controls.insert(0, f'<a class="receipt-link" href="/handoff/{no}">查看本班交接收据</a>')
     feedback=f'<p class="result {"error" if error else ""}" role="status">{esc(message)}</p>' if message else ''
     onlist="".join(f'<li>{esc(c["id"])} · {c["length"]} 尺</li>' for c in aboard)
     handoff_heading = "实际交班站" if closed else "实际停站"
@@ -99,6 +106,38 @@ def page(state, message="", error=False, static=False):
     <section class="section archive" id="archive"><h2>交班簿</h2>{archives or "<p class=small>首班交班后显示回执与未完成作业。</p>"}</section></main></html>'''
 
 
+
+def receipt_page(record, static=False):
+    no, stop = record["shift"], record["station"]
+    old = record["source"] == "legacy"
+    if old:
+        context = "旧班簿 · 依据原作业回执还原"
+        consist = "旧班簿未保存全列辆数、尺数或完整车册。以下仅列有实际回执的车辆，面号按原结班规则还原。"
+    else:
+        context = f'{esc(record["line"])} · {esc(record["train"])}'
+        count, length = record["consist"]["count"], record["consist"]["length"]
+        consist = f'交班时在列 {count} 辆 · 货车总长 {length} 尺' if count else '交班时为空编组 · 0 辆 · 0 尺'
+    cards = []
+    for car in record["cars"]:
+        aboard = car["track"] is None
+        where = "列上" if aboard else esc(car["track"])
+        body = f'<p>{esc(car["station"])} · {where} · 第 {car["face"]}/4 面</p>'
+        if not old:
+            body += f'<p>送往 {esc(car["target"])} · {esc(car["cargo"])}</p><small>{car["length"]} 尺 · 最早可取班 {car["ready"]}</small>'
+        cards.append(f'<article class="{"aboard" if aboard else ""}"><b class="carname">{esc(car["id"])}</b>{body}</article>')
+    rows = []
+    for cursor, op, cid, track, cargo, face in record["operations"]:
+        rows.append(f'<li>{esc(record["route"][cursor])} · {LABEL[op]} {esc(cid)} · {esc(track)} · {esc(cargo)} · 当时第 {face} 面</li>')
+    back = '' if static else '<nav><a href="/#archive">返回交班簿</a></nav>'
+    return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>第 {no} 班交接收据 · {esc(record["number"])}</title><style>{STYLE}</style>
+    <header><div class="wrap top"><div class="brand">下一班货列</div>{back}</div></header>
+    <main class="wrap"><div class="receipt-head"><div class="line"><p class="receipt-id">{esc(record["number"])}</p><button class="quiet screen" onclick="window.print()">重印本班收据</button></div>
+    <h1>第 {no} 班交接收据</h1><p class="sub">{context}</p></div><section class="section"><h2>实际交班站 · {esc(stop)}</h2><p>{consist}</p></section>
+    <section class="section"><h2>{"可还原的交班车位" if old else "交班时的车卡"}</h2><div class="receipt-cars">{"".join(cards) or "无车辆记录"}</div></section>
+    <section class="section"><h2>已登记的作业</h2><ul class="reject">{"".join(rows) or "<li>本班无作业回执</li>"}</ul></section></main></html>'''
+
+
 def server(ledger, port):
     class Handler(BaseHTTPRequestHandler):
         def send_html(self, status, content):
@@ -112,6 +151,15 @@ def server(ledger, port):
 
         def do_GET(self):
             url = urlparse(self.path)
+            if url.path.startswith("/handoff/"):
+                try:
+                    shift = int(url.path.removeprefix("/handoff/"))
+                    record = ledger.handoff(shift)
+                except (ValueError, OverflowError):
+                    self.send_html(404, "<html lang=zh-CN><meta charset=utf-8><p>该班尚无交班收据。</p><a href='/#archive'>返回交班簿</a>")
+                    return
+                self.send_html(200, receipt_page(record))
+                return
             if url.path != "/":
                 self.send_error(404)
                 return
@@ -143,12 +191,21 @@ def main():
     parser.add_argument("--layout",default=ROOT/"layout.json",help="新班簿的 JSON 车册")
     parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--export",choices=["json","html"],help="导出当前完整业务状态或打印班单到标准输出")
+    parser.add_argument("--shift",type=int,help="按班号导出当时的交接收据，配合 --export json 或 html")
     args=parser.parse_args()
+    if args.shift is not None and not args.export:
+        parser.error("--shift 需配合 --export")
     try:
         ledger=Ledger(args.db,args.layout)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"载入失败：{exc}\n")
-    if args.export:
+    if args.shift is not None:
+        try:
+            record = ledger.handoff(args.shift)
+        except (ValueError, OverflowError) as exc:
+            parser.exit(2, f"无法导出：{exc}\n")
+        print(receipt_page(record, static=True) if args.export == "html" else json.dumps(record,ensure_ascii=False,indent=2))
+    elif args.export:
         state = ledger.state()
         print(page(state, static=True) if args.export == "html" else json.dumps(state,ensure_ascii=False,indent=2))
     else:

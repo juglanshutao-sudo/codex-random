@@ -4,6 +4,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from handoff import make_receipt
+
 
 def require(ok, message):
     if not ok:
@@ -174,6 +176,23 @@ class Ledger:
                 state = load_layout(json.loads(Path(layout_path).read_text(encoding="utf-8")))
                 db.execute("INSERT INTO ledger VALUES(1,?)", (json.dumps(state, ensure_ascii=False),))
 
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='handoffs'").fetchone():
+                db.execute("CREATE TABLE handoffs(shift INTEGER PRIMARY KEY, record TEXT NOT NULL)")
+                stored = json.loads(db.execute("SELECT data FROM ledger WHERE id=1").fetchone()[0])
+                for run in stored["archive"]:
+                    self._store_handoff(db, make_receipt(run))
+
+    @staticmethod
+    def _store_handoff(db, receipt):
+        db.execute("INSERT INTO handoffs VALUES(?,?)",
+                   (receipt["shift"], json.dumps(receipt, ensure_ascii=False)))
+
+    def handoff(self, shift):
+        with self.connect() as db:
+            row = db.execute("SELECT record FROM handoffs WHERE shift=?", (shift,)).fetchone()
+        require(row, "该班尚无交班收据")
+        return json.loads(row[0])
+
     def connect(self):
         return sqlite3.connect(self.path, timeout=10)
 
@@ -192,6 +211,8 @@ class Ledger:
                 return prior[1] + "（已登记）"
             state = json.loads(db.execute("SELECT data FROM ledger WHERE id=1").fetchone()[0])
             message = apply(state, op, no, cursor, cid, direction)
+            if op == "close":
+                self._store_handoff(db, make_receipt(state["run"], state["layout"]))
             db.execute("UPDATE ledger SET data=? WHERE id=1", (json.dumps(state, ensure_ascii=False),))
             db.execute("INSERT INTO events VALUES(?,?,?)", (token, payload, message))
             return message

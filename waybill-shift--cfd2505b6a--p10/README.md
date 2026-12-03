@@ -19,6 +19,19 @@ python desk.py
 
 [第 2 班可打印成品（A4 PDF）](evidence/handoff.pdf) · [离线班单和车卡](evidence/handoff.html) · [桌面操作现场](evidence/desktop.png) · [小屏操作现场](evidence/mobile.png)
 
+## 找回某次交班时的车卡
+
+交班成功后点「查看本班交接收据」。日后从「交班簿」选择所需班号，可在浏览器中重印。收据保留交班站、当时编组、全部车辆的停放位置或列上状态、交班后面号与目的股道，并另列每张实际作业回执的原面号。
+
+松港支线第 1 班收据 `HJ-0001-F232057E18E3` 记录 CP 8027 在谷仓仍挂车、第 4 面、42 尺。第 2 班该车已在海港码头翻到第 1 面，再重印第 1 班仍能核对谷仓交接现场。[第 1 班冻结收据](evidence/receipt-shift-1.html) · [重印 A4 PDF](evidence/receipt-shift-1.pdf) · [同号 JSON](evidence/receipt-shift-1.json)
+
+```sh
+python desk.py --db club.sqlite --shift 1 --export html > shift-1.html
+python desk.py --db club.sqlite --shift 1 --export json > shift-1.json
+```
+
+V3 首次打开 V1/V2 班簿会在一个事务内为已结班次建立可重印的旧班收据。旧班原有班号、站序、最后停站和实际作业仍可核实；每车根据最后一次已登记取送还原位置与交班面号，页面标出其来源。那些旧档没有保存的全列尺数、未办理作业车辆、当时的完整运单均留空。接下来新结的班次开始保存完整收据。备份时复制整个已关闭的 SQLite 文件即可同时保留历史收据和回执。
+
 ## 导入、留档与恢复
 
 复制并修改 `layout.json`，通过新数据库载入。已有数据库始终恢复已保存的班簿。`--port` 可改用空闲本机端口。
@@ -46,7 +59,7 @@ python desk.py --db club.sqlite --export html > club-sheet.html
 
 ```sh
 python evidence/v0.py
-python -B test_ledger.py
+python -B -m unittest -v test_ledger test_handoff
 python -B replay.py --out /tmp/waybill-demo
 ```
 

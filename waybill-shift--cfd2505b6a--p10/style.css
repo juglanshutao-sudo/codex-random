@@ -12,3 +12,9 @@ main{padding:28px 0 46px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,60px);l
 
 .print-handoff{display:none}
 @media print{.print-handoff{display:block;break-inside:avoid;border-block:1pt solid;padding:3mm 0}.print-handoff p,.print-handoff ul{margin:1mm 0}}
+.receipt-head{border-top:5px solid var(--rust);padding:21px;background:var(--paper);margin-bottom:18px}
+.receipt-head h1{font-size:clamp(28px,4vw,46px);margin:7px 0}.receipt-id{font:700 15px var(--mono);color:var(--rust);overflow-wrap:anywhere}
+.receipt-cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin-top:12px}
+.receipt-cars article{border:1px solid var(--line);padding:12px;break-inside:avoid}.receipt-cars article.aboard{border-left:5px solid var(--sea)}
+.receipt-cars p{margin-top:4px;overflow-wrap:anywhere}.receipt-link{display:inline-block;padding:7px 0;font-weight:bold;color:var(--sea)}
+@media print{.receipt-head{padding:0 0 8px;margin:0 0 7px;border-top:0;border-bottom:2px solid var(--ink)}.receipt-cars{grid-template-columns:repeat(2,1fr)}.receipt-cars article{padding:7px}.receipt-cars p{margin:0}}
