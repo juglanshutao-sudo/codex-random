@@ -1,0 +1,151 @@
+{
+  "parameters": {
+    "seed": 20261202,
+    "lengths": [
+      0,
+      3,
+      4,
+      8,
+      14,
+      24
+    ],
+    "blocks": 24,
+    "attempts_per_block": 1024,
+    "bootstrap_resamples": 5000
+  },
+  "results": [
+    {
+      "n": 0,
+      "exact": 1,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 1.0,
+        "rel_error": 0.0,
+        "rel_variance": 0.0,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 1.0,
+        "rel_error": 0.0,
+        "rel_variance": 0.0,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "reduction": null,
+      "lower": null
+    },
+    {
+      "n": 3,
+      "exact": 36,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 36.0,
+        "rel_error": 0.0,
+        "rel_variance": 0.0,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 36.0,
+        "rel_error": 0.0,
+        "rel_variance": 0.0,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "reduction": null,
+      "lower": null
+    },
+    {
+      "n": 4,
+      "exact": 100,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 100.25244140625,
+        "rel_error": 0.0025244140625000355,
+        "rel_variance": 0.07767432697259664,
+        "failures": 1763,
+        "failure_rate": 0.07173665364583333
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 100.025390625,
+        "rel_error": 0.0002539062499999911,
+        "rel_variance": 0.022350063708036622,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "reduction": 0.7122593194026428,
+      "lower": null
+    },
+    {
+      "n": 8,
+      "exact": 5916,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 5927.04052734375,
+        "rel_error": 0.0018662148992139027,
+        "rel_variance": 0.47774492787056233,
+        "failures": 7925,
+        "failure_rate": 0.3224690755208333
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 5911.7080078125,
+        "rel_error": -0.0007254888755070521,
+        "rel_variance": 0.14743874677129798,
+        "failures": 68,
+        "failure_rate": 0.0027669270833333335
+      },
+      "reduction": 0.6913860552565736,
+      "lower": null
+    },
+    {
+      "n": 14,
+      "exact": 2374444,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 2373060.5200195312,
+        "rel_error": -0.0005826542889487696,
+        "rel_variance": 1.685472995624878,
+        "failures": 15431,
+        "failure_rate": 0.6278889973958334
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 2369716.6596679688,
+        "rel_error": -0.001990925173232627,
+        "rel_variance": 0.528744895819918,
+        "failures": 854,
+        "failure_rate": 0.034749348958333336
+      },
+      "reduction": 0.6862928701958293,
+      "lower": 0.6808956126865888
+    },
+    {
+      "n": 24,
+      "exact": 46146397316,
+      "blind": {
+        "attempts": 24576,
+        "estimate": 45539311112.2793,
+        "rel_error": -0.013155657625090744,
+        "rel_variance": 7.07946349421989,
+        "failures": 21604,
+        "failure_rate": 0.8790690104166666
+      },
+      "growth": {
+        "attempts": 24576,
+        "estimate": 45828770184.86572,
+        "rel_error": -0.0068830320373493015,
+        "rel_variance": 1.741887377147551,
+        "failures": 3196,
+        "failure_rate": 0.13004557291666666
+      },
+      "reduction": 0.753952064507468,
+      "lower": 0.7425449737351284
+    }
+  ],
+  "decision": "通过，两处下界均达到 50%"
+}
