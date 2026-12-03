@@ -50,3 +50,25 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 ## 读出无法修复的原因
 
 当内齿圈齿数小于或等于行星齿数时，实际内啮合中心距为空。另存的 ring_pitch_difference_mm 仅是带符号的节圆半径差。尝试单孔换位时，程序逐对检查所有固定孔，同一对的相位与齿顶问题均保留孔号及量值。用 --replace 导出的图右下列出最近两个角位、转角和各自与固定孔的最小净距；分离的最紧孔对以中性灰线标出。
+
+## 全圈重排与容量上界
+
+如果其余孔均可重开，选择 --layout N。第一孔保持在原角位，其他孔按全圈一起重排，目标是让最小齿顶净距尽量大。输入方案与新方案同时保存在 JSON 的 original 与顶层。图与文本显示重排结果。使用 --save-layout 可另存为能在普通核对模式中直接重开的 JSON。
+
+```sh
+python check.py examples/five.json --layout 5 --svg five.svg --json five-report.json --save-layout five-input.json
+python check.py five-input.json
+python check.py examples/seven.json --layout 7
+```
+
+设相位格数为 G=S+R。两个或更多孔的相邻弧长都是整数格且总和为 G，故最短弧至多为 floor(G/N) 格。按 floor(iG/N) 落孔，间隔只有这一格数和大一格两种，恰好达到上限。最近孔对取在相邻短弧上，弦长随短弧增加而增加，因此这一摆法实现当前孔数的最大可达净距。枚举短弧格数可取第一个严格分离值 k，整圈理想容量为 floor(G/k)。若没有任何两点能严格分离，容量为 1。孔数为一时没有最小净距。程序可画 1–12 孔；容量由几何计算，所以有时会超出可画孔数。
+
+| 24/18/60，模数 1 mm | 原等距 | 全圈重排 | 可验证的结论 |
+|---|---|---|---|
+| 五孔 | 余隙 +4.687 mm，四孔相位错 | 16、17、17、17、17 格，+3.659442 mm | 改成不等距可使五孔全部对齐 |
+| 六孔 | 每段 14 格 | 14 格 ×6，+1 mm | 最多能放六孔，13 格尚未分离 |
+| 七孔 | 余隙 −1.776883 mm | 最短弧上限 12 格，仍为 −1.776883 mm | 无论怎样重排，都至少有一对齿顶包络冲突 |
+
+记录里保留无解请求的最优尝试供量测，pass_all 显示结果。方案以相位格点与名义圆间距为目标，未优化动平衡及载荷均分；不等距尤其需要另行复核这些因素。
+
+[五孔重排图](evidence/five-balanced.svg) · [可重开的五孔输入](examples/five-balanced.json) · [七孔上界](evidence/seven-limit.txt) · [十一组回归](evidence/test-v3.txt)

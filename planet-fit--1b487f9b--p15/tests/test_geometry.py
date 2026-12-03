@@ -95,3 +95,31 @@ class Geometry(unittest.TestCase):
         output=svg(x)
         for evidence in ('13/21','53/84','-1/168','+13.793'):
             self.assertIn(evidence,output)
+
+    def test_layout_best_vs_exhaustive_pair_distances(self):
+        from planet import balanced_layout
+        for s,p in ((3,3),(4,3),(5,4)):
+            r=s+2*p
+            g=s+r
+            a=(s+p)/2
+            points=[(a*math.cos(2*math.pi*k/g),a*math.sin(2*math.pi*k/g)) for k in range(g)]
+            for n in range(2,6):
+                oracle=max(min(math.dist(points[i],points[j])-(p+2)
+                               for i,j in itertools.combinations((0,)+others,2))
+                           for others in itertools.combinations(range(1,g),n-1))
+                result=balanced_layout(s,p,r,1,F(19,37),n)
+                self.assertAlmostEqual(oracle,result["layout"]["best_min_gap_mm"])
+                self.assertEqual(result["pass_all"],oracle>1e-10)
+                self.assertEqual(result["holes"][0]["turn"],"19/37")
+                self.assertEqual(sum(result["layout"]["interval_ticks"]),g)
+                self.assertTrue(result["phase"])
+
+    def test_capacity_and_impossibility(self):
+        from planet import balanced_layout
+        for n in range(1,13):
+            result=balanced_layout(24,18,60,1,F(0),n)
+            self.assertEqual(result["layout"]["capacity"],6)
+            self.assertEqual(result["pass_all"],n<=6)
+        self.assertIsNone(balanced_layout(24,18,60,1,F(0),1)["layout"]["max_min_ticks"])
+        with self.assertRaises(ValueError):
+            balanced_layout(24,18,59,1,F(0),3)

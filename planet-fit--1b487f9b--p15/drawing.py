@@ -31,7 +31,7 @@ def svg(report):
 
     text(10,10,"传 动 工 程   /   几 何 实 验",3,teal,"bold")
     text(10,24,"行星合齿",9,ink,"bold")
-    text(58,23,"装配核对图",5,muted)
+    text(58,23,"全圈重排核对图" if "layout" in report else "装配核对图",5,muted)
     text(287,14,f"S {s}  /  P {p}  /  R {r}",6,ink,"bold","end")
     text(287,23,f"共模数 {m:g} mm   ·   直齿   ·   零变位",3.3,muted,anchor="end")
     line(10,30,287,30,ink,.65)
@@ -98,6 +98,13 @@ def svg(report):
         if not alt["choices"]:
             message = "单孔角位自由" if len(centers)==1 and report["coaxial"] else "没有可行格点，详见数值报告"
             text(173,160,message,3,muted)
+    if "layout" in report:
+        layout=report["layout"]
+        line(173,147,287,147)
+        text(173,153,f"重排证据 · 全圈 {layout['grid']} 格  /  理想容量 {layout['capacity']} 孔",3.2,teal,"bold")
+        text(173,159,"孔间弧长（格）  "+"  ·  ".join(map(str,layout["interval_ticks"])),2.9)
+        if layout["max_min_ticks"] is not None:
+            text(173,165,f"最短弧上限 {layout['max_min_ticks']} 格    最优最小净距 {layout['best_min_gap_mm']:+.6g} mm",3.0)
     text(173,171,"孔 1 定相；每颗行星先对准太阳轮。",3.1,muted)
     text(173,176,"内齿圈侧余数为零时，两副啮合同时成立。",3.1,muted)
     text(173,182,f"图上 1 mm 对应实物 {1/scale:.5g} mm。",3.1,muted)

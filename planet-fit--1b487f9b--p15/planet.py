@@ -106,3 +106,23 @@ def candidates(s,p,r,m,angles,hole):
             result.append(dict(turn=str(a),delta=str(change),moving_tip_gap_mm=min(q[1] for q in gaps)))
     result.sort(key=lambda q:(abs(F(q["delta"])), F(q["turn"])))
     return result, "按最短转角排序" if result else "整圈格点全部被齿顶圆排除"
+
+
+def balanced_layout(s,p,r,m,anchor,count):
+    """Maximum achievable minimum tip gap on the common phase grid."""
+    if s+2*p!=r:
+        raise ValueError("重排前须满足同轴关系 R=S+2P。请先运行普通核对查看齿数偏差")
+    if not 1<=count<=12:
+        raise ValueError("重排需要 1 至 12 个孔")
+    grid=s+r
+    indices=[i*grid//count for i in range(count)]
+    turns=[(anchor+F(k,grid))%1 for k in indices]
+    intervals=[b-a for a,b in zip(indices,indices[1:]+[grid])]
+    step=next((k for k in range(1,grid//2+1)
+               if clearance(s,p,m,F(0),F(k,grid))[2]=="分离"),None)
+    result=evaluate(s,p,r,m,turns)
+    result["layout"]=dict(grid=grid,anchor=str(anchor),interval_ticks=intervals,
+                          max_min_ticks=min(intervals) if count>1 else None,
+                          first_separated_ticks=step,capacity=grid//step if step else 1,
+                          best_min_gap_mm=(result["worst"]["tip_gap_mm"] if count>1 else None))
+    return result
