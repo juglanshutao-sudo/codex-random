@@ -2,6 +2,7 @@ import copy
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -41,8 +42,41 @@ class EdgeYear(unittest.TestCase):
             years = [r['year'] for r in self.table if r['origin'] == country]
             self.assertEqual(sorted(years), list(range(first, 2006)))
 
+    def test_france_and_germany(self):
+        for country, codes in [('FR', ['HHH', 'HSH', 'SHH', 'HHS', 'SSH', 'HSS']),
+                               ('DE', ['SSS', 'OSO', 'SOO', 'OOS', 'SOS', 'SSO'])]:
+            for y, code in enumerate(codes, 1934):
+                r = self.item(code, origin=country)
+                self.assertEqual(r['years'], [y])
+                self.assertEqual(r['surviving'][0]['within_year']['state'], 'unmeasured')
+            self.assertEqual(len([r for r in self.table if r['origin'] == country]), 6)
+        self.assertEqual(self.item('●■●', origin='DE')['years'], [1935])
+        self.assertEqual(self.item('●■●', origin='US')['years'], [2002])
+        self.assertEqual(self.item('●■●', origin=None)['years'], [1935, 2002])
+
+    def test_film_m_gap_is_evidence_for_local_rows_only(self):
+        for inch, verified, state, months in [
+            ('1/16', True, 'matched', [1, 6]), ('0.1875', True, 'matched', [7, 12]),
+            ('3/16', True, 'matched', [7, 12]), ('1/8', True, 'unlisted_spacing', None),
+            ('0.062499', True, 'unlisted_spacing', None),
+            ('1/16', False, 'unverified', None), (None, False, 'unmeasured', None)]:
+            gap = dict(inches=inch, verified=verified, source='inspection card 2')
+            with self.subTest(inch=inch, verified=verified):
+                r = self.item('HSH', origin='FR', film_m_gap=gap)
+                self.assertEqual(r['years'], [1935])
+                period = r['surviving'][0]['within_year']
+                self.assertEqual((period['state'], period['months']), (state, months))
+                self.assertIn('page=2', period['rule_source'])
+                collision = self.item('●■●', origin=None, film_m_gap=gap)
+                self.assertEqual(collision['years'], [1935, 2002])
+                for row in collision['surviving']:
+                    self.assertEqual(row['within_year'], period if row['origin'] == 'DE' else None)
+        for inch in (False, 0.0625, '-1', '1/0', '0', 'lots'):
+            with self.subTest(inch=inch), self.assertRaises(ValueError):
+                self.item('HSH', origin='FR', film_m_gap=dict(inches=inch, verified=True, source='x'))
+
     def test_unknowns_keep_transcription(self):
-        for change in [dict(mark='●?'), dict(mark=None), dict(origin='FR'), dict(gauge_mm=None),
+        for change in [dict(mark='●?'), dict(mark=None), dict(origin='IT'), dict(gauge_mm=None),
                        dict(gauge_mm=8), dict(manufacturer=None), dict(attribution='uncertain'),
                        dict(attribution='printed_through')]:
             mark = change.pop('mark', 'circle')
@@ -64,7 +98,7 @@ class EdgeYear(unittest.TestCase):
         self.assertEqual(self.item('OT', evidence=[dict(ev, earliest=None, latest=1943)])['years'], [1923, 1943])
 
     def test_archive_example_and_cli_determinism(self):
-        for name in ('bench', 'hoogerhyde'):
+        for name in ('bench', 'hoogerhyde', 'border'):
             with self.subTest(name=name):
                 path = ROOT / 'examples' / (name + '.json')
                 cmd = [sys.executable, str(ROOT / 'edge_year.py'), str(path)]
@@ -74,6 +108,35 @@ class EdgeYear(unittest.TestCase):
                 self.assertEqual(subprocess.check_output(cmd), saved)
         report = e.analyze(json.loads((ROOT / 'examples/hoogerhyde.json').read_text()))
         self.assertEqual(report['results'][0]['years'], [1936, 1956, 1976])
+
+    def test_unicode_and_literal_stock_letters(self):
+        for mark in ('ß', 'ſ', 'ſT', '?', 'SD 2000'):
+            with self.subTest(mark=mark):
+                self.assertEqual(self.item(mark)['status'], 'unresolved')
+        for fmt in ('literal', 'unknown'):
+            r = self.item('ST', mark_format=fmt)
+            self.assertEqual(r['normalized_mark'], None)
+            self.assertEqual(r['years'], [])
+            self.assertEqual(r['observation']['mark'], 'ST')
+        self.assertEqual(self.item('ST', mark_format='symbols')['years'], [1927, 1947, 1967])
+
+    def test_duplicate_json_fields_never_emit_partial_report(self):
+        doc = json.loads((ROOT / 'examples/bench.json').read_text())
+        raw = json.dumps(doc, ensure_ascii=False)
+        for original, repeated in [
+            ('"case":', '"case":"other", "case":'),
+            ('"mark":', '"mark":"++", "mark":'),
+            ('"verified":', '"verified":false, "verified":'),
+            ('"latest":', '"latest":1910, "latest":'),
+        ]:
+            with self.subTest(original=original), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'case.json'
+                path.write_text(raw.replace(original, repeated, 1), encoding='utf-8')
+                proc = subprocess.run([sys.executable, str(ROOT / 'edge_year.py'), str(path),
+                                       '--json'], text=True, capture_output=True)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(proc.stdout, '')
+                self.assertIn('duplicate JSON key', proc.stderr)
 
     def test_validation(self):
         doc = json.loads((ROOT / 'examples/bench.json').read_text())
